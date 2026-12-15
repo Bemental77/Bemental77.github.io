@@ -96,7 +96,7 @@
   function build() {
     const root = el('div'); root.id = 'tbl';
     root.innerHTML = '' +
-      '<div class="tb-top"><button id="tbLeave" type="button">Leave</button><div class="tb-phase"><b id="tbTurn"></b><span class="who" id="tbWho"></span><span class="steps" id="tbSteps"></span></div><button id="tbAuto" type="button" title="Skip the steps where you have nothing to do"></button><button id="tbClassic" type="button" title="Show the original game picture">Classic view</button></div>' +
+      '<div class="tb-top"><button id="tbLeave" type="button">Leave</button><div class="tb-phase"><b id="tbTurn"></b><span class="clock" id="tbClock" title="Game time"></span><span class="who" id="tbWho"></span><span class="steps" id="tbSteps"></span></div><button id="tbAuto" type="button" title="Skip the steps where you have nothing to do"></button><button id="tbClassic" type="button" title="Show the original game picture">Classic view</button></div>' +
       '<div class="side opp"><div class="pl opp" id="plO"></div><div class="bf" id="bfO"></div></div>' +
       '<div class="mid" id="tbMid"><div class="stack" id="tbStack"></div></div>' +
       '<div class="side me"><div class="bf" id="bfM"></div><div class="pl me" id="plM"></div></div>' +
@@ -104,12 +104,14 @@
       // #tbLog: recent events (shown only where the dock has room: the right column of a sideways phone)
       '<div class="dock" id="tbDock"><div class="prompt" id="tbPrompt"></div><div class="log" id="tbLog" aria-live="off"></div><div class="acts" id="tbActs"></div></div>' +
       '<div class="hand" id="tbHand"></div>' +
+      // big screens: the last spell cast (its picture, who cast it) and the recent events, on the felt at the right (table.css .lastp)
+      '<div class="lastp" id="tbLast" aria-live="off" hidden><div class="lph">Last played</div><div class="lpc"><div class="lpi"></div></div><div class="lpw"></div><div class="lpl"></div></div>' +
       '<div class="mod" id="tbPick" hidden></div><div class="mod" id="tbZoom" hidden></div><div class="mod" id="tbMenu" hidden></div><div class="mod" id="tbZone" hidden></div><div class="toast" id="tbToast" hidden></div><div class="tbBanner" id="tbBanner" aria-live="polite"></div>';
     document.body.appendChild(root);
     R = { root, turn: root.querySelector('#tbTurn'), who: root.querySelector('#tbWho'), steps: root.querySelector('#tbSteps'), plO: root.querySelector('#plO'), plM: root.querySelector('#plM'), bfO: root.querySelector('#bfO'), bfM: root.querySelector('#bfM'),
-      stack: root.querySelector('#tbStack'), mid: root.querySelector('#tbMid'), prompt: root.querySelector('#tbPrompt'), log: root.querySelector('#tbLog'), acts: root.querySelector('#tbActs'), hand: root.querySelector('#tbHand'), zoom: root.querySelector('#tbZoom'), menu: root.querySelector('#tbMenu'), zone: root.querySelector('#tbZone'), pick: root.querySelector('#tbPick'), toast: root.querySelector('#tbToast'), banner: root.querySelector('#tbBanner') };
+      stack: root.querySelector('#tbStack'), mid: root.querySelector('#tbMid'), prompt: root.querySelector('#tbPrompt'), log: root.querySelector('#tbLog'), acts: root.querySelector('#tbActs'), hand: root.querySelector('#tbHand'), last: root.querySelector('#tbLast'), clock: root.querySelector('#tbClock'), zoom: root.querySelector('#tbZoom'), menu: root.querySelector('#tbMenu'), zone: root.querySelector('#tbZone'), pick: root.querySelector('#tbPick'), toast: root.querySelector('#tbToast'), banner: root.querySelector('#tbBanner') };
     // "!..." are the page's own buttons (no engine command): "!pick" shows the choices list again
-    R.acts.addEventListener('click', (e) => { const b = e.target.closest('button[data-c]'); if (!b || b.disabled) return; if (b.dataset.c === '!pick') { S.pickOff = null; render(); return; } send(b.dataset.c); });
+    R.acts.addEventListener('click', (e) => { const b = e.target.closest('button[data-c]'); if (!b || b.disabled) return; if (b.dataset.c === '!pick') { S.pickOff = null; render(); return; } if (b.dataset.c === 'cancel') return cancelTc(); send(b.dataset.c); });
     root.querySelector('#tbLeave').addEventListener('click', () => { const b = document.getElementById('leaveBtn'); if (b) b.click(); });
     root.querySelector('#tbClassic').addEventListener('click', () => { document.body.classList.toggle('tbl-classic'); root.querySelector('#tbClassic').textContent = document.body.classList.contains('tbl-classic') ? 'Table view' : 'Classic view'; });
     const ab = root.querySelector('#tbAuto'), abTxt = () => { ab.textContent = autoOn() ? 'Auto-pass on' : 'Full control'; ab.classList.toggle('on', autoOn()); };
@@ -161,7 +163,7 @@
     const can = z === 'm' ? playState(c, seat) === 'can' : (z === 'b' && combatReady(c, seat));
     const ctr = counterText(c);
     const haspt = c.k === 'c' && c.p != null;
-    const cls = 'chip' + (land ? ' land' : '') + (gn > 1 ? ' grp' : '') + (haspt ? ' haspt' : '') + (c.tp ? ' tapped' : '') + (c.vt ? ' vt' : '') + (c.sel ? ' sel' : '') + (atk ? ' atk' : '') + (blk ? ' blk' : '') + (ctr ? ' hasctr' : '') + (S.s && (S.s.tc || S.s.pay) && mySide(S.s.loc) && actingMe() && !c.vt && !c.sel ? ' dim' : '') + (can ? ' can' : '');
+    const cls = 'chip' + (land ? ' land' : '') + (c.tk ? ' tok' : '') + (gn > 1 ? ' grp' : '') + (haspt ? ' haspt' : '') + (c.tp ? ' tapped' : '') + (c.vt ? ' vt' : '') + (c.sel ? ' sel' : '') + (atk ? ' atk' : '') + (blk ? ' blk' : '') + (ctr ? ' hasctr' : '') + (S.s && (S.s.tc || S.s.pay) && mySide(S.s.loc) && actingMe() && !c.vt && !c.sel ? ' dim' : '') + (can ? ' can' : '');
     if (e.className !== cls) e.className = cls;
     const nm = c.n || c.ty || (c.tk ? 'Token' : 'Card');                 // a nameless engine object still gets a readable label
     if (e._n.textContent !== nm) { e._n.textContent = nm; e._n.title = nm; }
@@ -360,6 +362,9 @@
     if (R.menu._k === key && !R.menu.hidden) return; R.menu._k = key;
     R.menu.hidden = false; R.menu.textContent = '';
     const box = el('div', 'box');
+    // the card the choice is about, as on Arena: its picture at the top of the box (a title that is not a card name finds no picture: nothing shows)
+    const top = s.stack.length ? s.stack[s.stack.length - 1] : null, pn = menu ? (menu.cmdr || menu.src || menu.title) : (top && (/^StackAbility/.test(top.n) ? ((/Source: ([^)]*)\)/.exec(top.n) || [])[1] || top.src || '').trim() : top.n));
+    if (pn) { const pic = el('div', 'mpic'); paintArt(pic, pn, true); box.appendChild(pic); }
     if (menu && menu.cmdr) {
       // the Commander rule's "may" ability (rules/Commander.txt: "@movedTo(*[iscommander]|mygraveyard):may name(Put back to command zone)"): Cancel declines it
       const where = { g: 'graveyard', x: 'exile', h: 'hand', l: 'library' }[menu.from] || '';
@@ -427,9 +432,13 @@
     const bt = el('div', 'pbtns'), add = (t, cls, fn, dis) => { const b = el('button', cls, t); b.type = 'button'; b.disabled = !!dis; b.addEventListener('click', fn); bt.appendChild(b); };
     add('Done', 'pri', () => send('done'), doneOff());
     add('Back to the table', null, () => { S.pickOff = id; R.pick.hidden = true; });
-    add('Cancel', 'bad', () => send('cancel'));
+    add('Cancel', 'bad', () => cancelTc());
     box.appendChild(bt); R.pick.appendChild(box);
   }
+  // Cancel on a choice the engine will not drop (it refuses while a valid choice exists - e.g. Mox Diamond after "Discard" with lands in hand):
+  // the button would do nothing at all, so say so and point at the ringed cards
+  function cancelTc() { const t0 = S.s && S.s.tc, k = t0 && JSON.stringify([t0.src, t0.ab, t0.n]); send('cancel');
+    if (k) setTimeout(() => { const t1 = S.s && S.s.tc; if (t1 && JSON.stringify([t1.src, t1.ab, t1.n]) === k) toast('This choice cannot be cancelled - tap a ringed card', 3200); }, 900); }
   function toast(t, ms) { R.toast.textContent = t; R.toast.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { R.toast.hidden = true; }, ms || 2200); }
 
   // ---- actions ----
@@ -663,8 +672,18 @@
     function before() { for (const x of gone) x.g.remove(); snap = null; gone = []; if (off()) return; snap = new Map(); each((e) => { if (e._fx) { e._fx.cancel(); e._fx = null; } }); each((e) => snap.set(e, pos(e))); }
     function leave(e) {
       const p = snap && snap.get(e); if (!p || p.r.width <= 0) return;
-      const g = e.cloneNode(true); g.classList.add('fx-ghost'); g.removeAttribute('data-z'); g.removeAttribute('data-seat');
+      let g = e.cloneNode(true); g.classList.add('fx-ghost'); g.removeAttribute('data-z'); g.removeAttribute('data-seat');
       Object.assign(g.style, { position: 'fixed', left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', margin: '0', zIndex: 40, pointerEvents: 'none' });
+      const host = e.closest('.bf');
+      if (host && host.classList.contains('d0')) {
+        // a card tile is drawn by its battlefield's level styles (table.css .bf.d0): the ghost goes in a wrapper with that level, sized to the tile.
+        // A turned (tapped) tile keeps its own box, centred where the turned picture was (the bounding rectangle is the turned one)
+        const w = e.offsetWidth || p.r.width, h = e.offsetHeight || p.r.height, wr = document.createElement('div');
+        wr.className = host.className + ' fx-ghost';
+        Object.assign(wr.style, { position: 'fixed', left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', margin: '0', padding: '0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'visible', zIndex: 40, pointerEvents: 'none' });
+        wr.style.setProperty('--tw', w + 'px'); wr.style.setProperty('--th', h + 'px'); wr.style.setProperty('--lw', w + 'px'); wr.style.setProperty('--lh', h + 'px');
+        Object.assign(g.style, { position: 'static', left: '', top: '', width: '', height: '', flex: 'none' }); wr.appendChild(g); g = wr;
+      }
       R.root.appendChild(g); gone.push({ n: e._c && e._c.n, g, r: p.r });
     }
     function after() {
@@ -733,7 +752,9 @@
     }
     host._life = p.life;
     if (r.life.firstChild && r.life.firstChild.nodeType === 3) { if (r.life.firstChild.data !== String(p.life)) r.life.firstChild.data = String(p.life); } else r.life.insertBefore(document.createTextNode(String(p.life)), r.life.firstChild);
-    r.life.className = 'life' + (p.life <= (cmdr ? 10 : 5) ? ' low' : '');
+    // the medallion shows the player's commander behind the number (found wherever it is: command zone, battlefield, graveyard, exile, hand)
+    if (cmdr && !host._avn) { const cc = (p.cmd || []).concat(p.bf || [], p.gy || [], p.ex || [], p.hand || []).find((c) => c.cm || (p.cmd || []).includes(c)); if (cc && cc.n) { host._avn = cc.n; Img.get(cc.n).then((u) => { if (u && host._avn === cc.n) { host._avu = u; r.life.style.setProperty('--ava', 'url("' + u + '")'); r.life.classList.add('ava'); } }); } }
+    r.life.className = 'life' + (p.life <= (cmdr ? 10 : 5) ? ' low' : '') + (host._avu ? ' ava' : '');
     r.lib.textContent = p.lib; r.hn.textContent = p.handN; r.gy.textContent = p.gyN; r.ex.textContent = p.exN;
     r.pz.hidden = !p.poison; r.po.textContent = p.poison;
     setMana(r.pool, p.pool);
@@ -752,7 +773,8 @@
   // them (opp's chips sit at the top of its half, mine at the bottom of mine: the spare room is the open felt in the middle).
   // The stack pill floats in a zero-height row, so it never changes these heights.
   const DENS = ['d1', 'd2', 'd3'];
-  const setLv = (host, lv) => { for (let j = 0; j < DENS.length; j++) host.classList.toggle(DENS[j], j + 1 === lv); host.dataset.fit = String(lv); };
+  // d0 (the roomiest level) = card tiles, table.css "the Arena look"
+  const setLv = (host, lv) => { host.classList.toggle('d0', lv === 0); for (let j = 0; j < DENS.length; j++) host.classList.toggle(DENS[j], j + 1 === lv); host.dataset.fit = String(lv); };
   function fieldNeed(host) {                                              // the height this battlefield's content needs at its current level
     const cs = getComputedStyle(host), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     let t = Infinity, b = -Infinity;
@@ -778,12 +800,16 @@
       hosts.forEach((h, n) => {
         h.classList.remove('more'); h.style.overflowY = 'hidden';          // no scroll bar while measuring: it would change the width the chips wrap in
         const fixed = h.parentElement.offsetHeight - h.offsetHeight;        // player strip, paddings, gap
-        for (let lv = 0; lv <= DENS.length; lv++) { setLv(h, lv); need[n][lv] = fixed + fieldNeed(h); }
+        // a big landscape screen puts the player strip in a column beside the battlefield (table.css): then the half is at least that column's height
+        const side = h.parentElement, cs = getComputedStyle(side), pl = side.querySelector('.pl');
+        let colMin = 0; if (/^row/.test(cs.flexDirection) && pl) { pl.style.alignSelf = 'flex-start'; colMin = pl.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); pl.style.alignSelf = ''; }   // (its own height: stretched, it is the whole area's)
+        for (let lv = 0; lv <= DENS.length; lv++) { setLv(h, lv); need[n][lv] = Math.max(colMin, fixed + fieldNeed(h)); }
         h.style.overflowY = '';
       });
       best = null;
       for (let a = 0; a <= 3; a++) for (let b = 0; b <= 3; b++) {
         if (need[0][a] + need[1][b] > H - 2) continue;
+        if ((a === 0) !== (b === 0)) continue;                              // one look for the whole table: both halves card tiles, or both chips
         // least dense first: the denser of the two, then the sum, then my side the less dense one (it is the side the player works with)
         const sc = Math.max(a, b) * 100 + (a + b) * 10 + (b > a ? 1 : 0);
         if (!best || sc < best.sc) best = { a, b, sc };
@@ -826,7 +852,7 @@
   }
   // ---- recent events (state diffs): lands played, spells cast, creatures dying / leaving, life changes. Newest first, last 6. ----
   // Wagic gives a card a new id when it changes zone, so cards are followed by NAME counts per zone, not by id.
-  const Log = { items: [], prev: null, casts: [], turn: -1 };
+  const Log = { items: [], prev: null, casts: [], turn: -1, last: null, t0: 0 };
   S.log = Log;
   function zSnap(s) {
     const cnt = (l) => { const m = new Map(); for (const c of l || []) m.set(c.n, (m.get(c.n) || 0) + 1); return m; };
@@ -836,7 +862,7 @@
   function logEvents(s) {
     const now = zSnap(s), prev = Log.prev; Log.prev = now;
     // a new game (the first state, or the turn count went back): start empty and diff from here on - never against the last game's table
-    if (!prev || s.turn < Log.turn || prev.players.length !== now.players.length) { Log.items = []; Log.casts = []; Log.turn = s.turn; return true; }
+    if (!prev || s.turn < Log.turn || prev.players.length !== now.players.length) { Log.items = []; Log.casts = []; Log.last = null; Log.t0 = Date.now(); Log.turn = s.turn; return true; }
     Log.turn = s.turn;
     const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
     const who = (seat) => { const p = s.players.find((x) => x.seat === seat); return p ? (p.local ? 'You' : (p.ai ? 'Computer' : 'Opponent')) : '?'; };
@@ -848,7 +874,7 @@
       const j = ps.indexOf(n); if (j >= 0) { ps.splice(j, 1); continue; }
       let seat = -1; now.players.forEach((p, i) => { const a = prev.players[i]; if (seat < 0 && ((a.hand.get(n) || 0) > (p.hand.get(n) || 0) || (a.cmd.get(n) || 0) > (p.cmd.get(n) || 0))) seat = p.seat; });
       if (seat < 0) { const o = s.players.find((p) => !p.local); seat = o ? o.seat : s.cur; }
-      ev.push(B(who(seat)) + ' cast ' + B(n)); Log.casts.push(n);
+      ev.push(B(who(seat)) + ' cast ' + B(n)); Log.casts.push(n); Log.last = { n, who: who(seat) };
     }
     now.players.forEach((b, i) => {
       const a = prev.players[i], seat = b.seat, W = B(who(seat));
@@ -859,7 +885,7 @@
         const j = Log.casts.indexOf(c.n); if (j >= 0) { Log.casts.splice(j, 1); continue; }   // already said when it went on the stack
         if (c.tk) ev.push(W + ' got a token: ' + B(c.n));
         else if ((a.gy.get(c.n) || 0) > (b.gy.get(c.n) || 0)) ev.push(B(c.n) + ' returned from the graveyard');
-        else ev.push(W + ' cast ' + B(c.n));
+        else { ev.push(W + ' cast ' + B(c.n)); Log.last = { n: c.n, who: who(seat) }; }
       }
       for (const c of left) {
         if (grew('gy', c.n) >= 0 || c.tk) ev.push(B(c.n) + (c.k === 'c' ? ' died' : ' went to the graveyard'));
@@ -882,9 +908,22 @@
     R.log.appendChild(el('b', 'lh', 'Recent'));
     Log.items.forEach((h, i) => { const d = el('div', 'li' + (i === 0 ? ' new' : '')); d.innerHTML = h; R.log.appendChild(d); });
   }
+  // the last spell cast and the recent events beside it (shown by table.css only where the felt has room: a big landscape screen)
+  function renderLast() {
+    const L = Log.last, k = (L ? L.who + ':' + L.n : '') + '|' + Log.items.join('|'); if (R.last._k === k) return; R.last._k = k;
+    R.last.hidden = !L && !Log.items.length;
+    const pic = R.last.querySelector('.lpi'), who = R.last.querySelector('.lpw'), list = R.last.querySelector('.lpl');
+    R.last.querySelector('.lpc').hidden = !L;
+    if (L) { paintArt(pic, L.n, true); who.textContent = ''; who.appendChild(el('b', null, L.who)); who.appendChild(document.createTextNode(' cast ')); who.appendChild(el('b', null, L.n)); }
+    else who.textContent = '';
+    list.textContent = ''; Log.items.slice(0, 5).forEach((h, i) => { const d = el('div', 'li' + (i === 0 ? ' new' : '')); d.innerHTML = h; list.appendChild(d); });
+  }
+  // the game clock (SpellTable's timer): minutes:seconds since this game's first state, ticking once a second while the table shows
+  setInterval(() => { if (!R || !Log.t0 || !document.body.classList.contains('dom-table')) return; const t = Math.max(0, Math.floor((Date.now() - Log.t0) / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60;
+    const txt = (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0'); if (R.clock && R.clock.textContent !== txt) R.clock.textContent = txt; }, 1000);
   function render() {
     const s = S.s; if (!s || !R) return;
-    logEvents(s); renderLog();
+    logEvents(s); renderLog(); renderLast();
     const loc = s.players[s.loc], opp = s.players.find((p) => p.seat !== s.loc) || s.players[1 - s.loc] || loc;
     Fx.before();
     R.root.classList.toggle('direct', directMode() && actingMe());
@@ -904,7 +943,7 @@
     revealPlayable();
     // stack
     // when the stack empties the pill keeps its last items while it fades out (clearing it first showed an empty pill for the fade)
-    const sk = JSON.stringify(s.stack); R.mid.classList.toggle('on', !!s.stack.length); if (s.stack.length && R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; R.stack.appendChild(el('span', 'sl', 'Stack')); for (const it of s.stack.slice().reverse()) { const e = el('span', 'si' + (it.vt ? ' vt' : '') + (it.sel ? ' sel' : ''), stackLabel(it)); if (it.vt || it.sel) e.dataset.k = it.k; R.stack.appendChild(e); } }
+    const sk = JSON.stringify(s.stack); R.mid.classList.toggle('on', !!s.stack.length); if (s.stack.length && R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; R.stack.appendChild(el('span', 'sl', 'Stack')); for (const it of s.stack.slice().reverse()) { const e = el('span', 'si' + (it.vt ? ' vt' : '') + (it.sel ? ' sel' : '')); const pn = /^StackAbility/.test(it.n) ? ((/Source: ([^)]*)\)/.exec(it.n) || [])[1] || it.src || '').trim() : it.n; const th = el('span', 'sth' + (/^StackAbility/.test(it.n) ? ' ab' : '')); if (pn) paintArt(th, pn, true); e.appendChild(th); e.appendChild(el('span', 'stx', stackLabel(it))); if (it.vt || it.sel) e.dataset.k = it.k; R.stack.appendChild(e); } }
     // ---- next step (the dock): always say what to do now, like Arena does; the forward button is loud only when nothing else is worth doing ----
     const mine = actingMe(), my = myTurn(), phase = PH[s.ph] || s.phn || '';
     let landN = 0, spellN = 0; for (const c of loc.hand.concat(loc.cmd)) if (playState(c, loc.seat) === 'can') { if (c.k === 'l') landN++; else spellN++; }

@@ -531,3 +531,222 @@ html body #tbl .gn, html body #tbl .log .lh, html body #tbl .log b, html body #t
   #tbl .hc, #tbl .hc .face, #tbl .chip, #tbl .dock, #tbl .acts button, #tbl .mid .stack, #tbl .tbBanner { transition: none; }
   #tbl .lifefx { display: none; }
 }
+
+/* ---------- the Arena look (level d0, table.js layoutSides): while a battlefield fits at its roomiest level, every permanent is a CARD TILE - the
+   card's art filling a card-shaped frame, its name whole on a dark band at the bottom, the P/T in a corner box. A tapped permanent turns sideways
+   (its margins make room for the turned box, so nothing overlaps). Identical lands are one tile with the edges of the others stacked behind it and
+   the count in a corner. The opponent's lands are on the far side of their half (Arena's back row), mine on the near side.
+   Denser boards (d1-d3) keep the compact chips above, whose names stay whole in a smaller space. ---------- */
+#tbl .bf.d0 { --k: 1.3; --kl: 1.08; --tw: clamp(72px, 11.4vh, 136px); --th: calc(var(--tw) * var(--k)); --lw: max(calc(var(--tw) * .82), 74px); --lh: calc(var(--lw) * var(--kl)); gap: calc(var(--g) * 1.3); }
+#tbl .bf.d0 .chip { flex-direction: column; justify-content: flex-end; width: var(--tw) !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important;
+  aspect-ratio: 1 / var(--k) !important; border-radius: calc(var(--tw) * .07); border: 2px solid #050807; background: #141c19; box-shadow: 0 3px 8px rgba(0,0,0,.55), inset 0 0 0 1px rgba(236,230,214,.16); }
+#tbl .bf.d0 .chip.land { width: var(--lw) !important; height: auto !important; aspect-ratio: 1 / var(--kl) !important; }
+#tbl .bf.d0 .chip .art { position: absolute; inset: 0; width: auto !important; flex: none; background-size: auto 232% !important; background-position: 50% 19% !important; background-color: #1d2925; }
+/* a token has no picture of its own: its tile is a plain frame with the name (and the P/T) */
+#tbl .bf.d0 .chip .nb { position: relative; z-index: 1; flex: none !important; padding: calc(var(--tw) * .2) 5px 4px !important; background: linear-gradient(180deg, transparent, rgba(4,6,5,.82) 42%, rgba(4,6,5,.94)); justify-content: flex-end; }
+#tbl .bf.d0 .chip .nl { flex-wrap: nowrap; align-items: flex-end; gap: 3px; }
+#tbl .bf.d0 .chip .cn { flex: 1 1 0 !important; min-width: 0; white-space: normal !important; display: block !important; -webkit-line-clamp: unset !important; overflow-wrap: break-word; word-break: normal; hyphens: auto; -webkit-hyphens: auto;
+  font-size: max(12px, calc(var(--tw) * .115)) !important; line-height: 1.08 !important; text-shadow: 0 1px 2px #000, 0 0 6px #000; color: #fff; }
+#tbl .bf.d0 .chip .ct { display: none !important; }
+#tbl .bf.d0 .chip.hasctr .ct { display: block !important; padding: 0 !important; font-size: 12px !important; color: #ffe6a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tbl .bf.d0 .chip .pt { position: static !important; flex: none; margin: 0 !important; padding: 0 5px !important; border: 1px solid rgba(236,230,214,.75) !important; border-radius: 6px !important; background: #0b0f0e !important;
+  font-size: max(13px, calc(var(--tw) * .13)) !important; line-height: 1.2 !important; color: #fff; }
+#tbl .bf.d0 .chip .pt.dmg { color: #ff8a80; border-color: var(--red) !important; }
+/* the group count: a round badge in the top-right corner of the tile */
+#tbl .bf.d0 .chip .gn { position: absolute; right: 4px; top: 4px; z-index: 2; padding: 1px 7px; border-radius: 999px; font-size: max(12px, calc(var(--tw) * .14)); background: #0b0f0e; border: 1px solid rgba(236,230,214,.85); }
+/* the read button: top-right (below the count when the tile is a group) */
+#tbl .bf.d0 .chip .info { position: absolute !important; left: auto !important; right: 4px !important; top: 4px !important; bottom: auto !important; transform: none !important; margin: 0 !important; z-index: 3; width: 26px; height: 26px; }
+#tbl .bf.d0 .chip.grp .info { top: 32px !important; }
+#tbl.direct .bf.d0 .chip .nb { padding-right: 5px !important; }
+/* badges: the top-left corner of the art; a turned (tapped) tile says TAP by its angle, so that word is not repeated */
+#tbl .bf.d0 .chip .bd { z-index: 2; max-width: 70% !important; }
+#tbl .bf.d0 .chip .bd i { font-size: 12px; border-radius: 0 0 6px 0; }
+#tbl .bf.d0 .chip .bd i.tp { display: none; }
+/* a stack of identical lands: the edges of the cards under the top one */
+#tbl .bf.d0 .chip.grp { margin: 7px 7px 0 0; box-shadow: 3px -3px 0 -1px #2a3531, 3px -3px 0 0 #050807, 6px -6px 0 -1px #2a3531, 6px -6px 0 0 #050807, 0 3px 8px rgba(0,0,0,.55); }
+/* tapped: turned a quarter clockwise; the margins give the turned box its room in the row (percent margins are of the row's width, as the sizes) */
+#tbl .bf.d0 .chip.tapped { rotate: 90deg; opacity: .92; filter: saturate(.72) brightness(.86);
+  margin: calc((var(--th) - var(--tw)) / -2) calc((var(--th) - var(--tw)) / 2); }
+#tbl .bf.d0 .chip.land.tapped { margin: calc((var(--lh) - var(--lw)) / -2) calc((var(--lh) - var(--lw)) / 2); }
+#tbl .bf.d0 .chip.land.grp.tapped { margin: calc((var(--lh) - var(--lw)) / -2 + 7px) calc((var(--lh) - var(--lw)) / 2 + 7px) calc((var(--lh) - var(--lw)) / -2) calc((var(--lh) - var(--lw)) / 2); }
+#tbl .bf.d0 .chip.tapped.can, #tbl .bf.d0 .chip.tapped.vt, #tbl .bf.d0 .chip.tapped.sel, #tbl .bf.d0 .chip.tapped.atk, #tbl .bf.d0 .chip.tapped.blk { opacity: 1; filter: none; }
+/* states keep their colours on a tile (the rule at the top of this file); a stack's edges stay under a state ring */
+#tbl .bf.d0 .chip.can { border-color: var(--can); box-shadow: var(--can-glow), 0 3px 8px rgba(0,0,0,.55); }
+#tbl .bf.d0 .chip.vt { border-color: var(--tgt); box-shadow: 0 0 0 3px var(--tgt), 0 3px 8px rgba(0,0,0,.55); }
+#tbl .bf.d0 .chip.sel { border-color: var(--tgt); box-shadow: 0 0 0 4px var(--tgt), 0 0 12px 3px #f3c64a99; }
+#tbl .bf.d0 .chip.atk { border-color: var(--red); box-shadow: 0 0 0 3px var(--red), 0 0 9px 2px #e5483f99; }
+#tbl .bf.d0 .chip.blk { border-color: var(--blk); box-shadow: 0 0 0 3px var(--blk), 0 0 9px 2px #3b82f699; }
+/* the opponent's lands: the far edge of their half (order works across the display:contents rows); the line break follows them */
+#tbl .side.opp .bf.d0 > .row:nth-child(3) > .chip { order: -2; }
+#tbl .side.opp .bf.d0 > .row:not(:empty) ~ .row:nth-child(3):not(:empty)::before { order: -1; }
+/* a phone held upright: four tiles in a row (the row's own width), lands a little smaller */
+@media (orientation: portrait) {
+  #tbl .bf.d0 { --k: 1.16; --kl: 1; --tw: min(calc((100% - 3 * var(--g) * 1.3) / 4 - .5px), 128px); --lw: max(calc(var(--tw) * .78), 74px); padding: 8px 8px; }
+  #tbl .side .bf.d0 .chip .cn { font-size: 12.5px !important; }
+}
+
+/* ---------- the table itself: a dark play mat (light falls on the middle, the edges darken), each half lit from its own player's side ---------- */
+#tbl { background:
+  radial-gradient(90% 55% at 50% 50%, rgba(214,196,150,.07), transparent 70%),
+  radial-gradient(130% 60% at 50% 0%, rgba(56,84,104,.28), transparent 65%),
+  radial-gradient(130% 60% at 50% 100%, rgba(98,78,42,.24), transparent 65%),
+  radial-gradient(160% 120% at 50% 50%, #13201c 0%, #0c1412 62%, #060a09 100%); }
+
+/* ---------- life: a medallion with the commander's art behind the number (table.js sets --ava), else the dark disc ---------- */
+#tbl .pl .life.ava { background: radial-gradient(circle at 50% 45%, rgba(0,0,0,.22), rgba(0,0,0,.72) 78%), var(--ava) 50% 18% / 175% auto no-repeat, #121a17; text-shadow: 0 2px 4px #000, 0 0 10px #000; }
+#tbl .pl .life.ava.low { background: radial-gradient(circle at 50% 45%, rgba(90,10,6,.35), rgba(40,0,0,.8) 78%), var(--ava) 50% 18% / 175% auto no-repeat, #1d0c0b; }
+
+/* ---------- hand: a card that cannot be played now is darker, its picture still clean (the old grey wash made the hand look dead) ---------- */
+#tbl .hc.no { opacity: 1; filter: brightness(.52) saturate(.7); }
+#tbl .hc.no.vt, #tbl .hc.no.sel { filter: none; }
+#tbl .hc .face { box-shadow: 0 4px 12px rgba(0,0,0,.5); border-color: #0b0f0e; }
+#tbl .hc.can .face { border-color: var(--can); box-shadow: var(--can-glow), 0 4px 12px rgba(0,0,0,.5); }
+#tbl .hand { background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.55)); }
+
+/* ---------- a big landscape screen (desktop, tablet): each player's strip is a column at the left of their half - life medallion, name, counts,
+   commander - so the battlefield gets the whole height of the half for its card tiles (a strip across the top took ~110px from each half) ---------- */
+@media (orientation: landscape) and (min-height: 860px) {
+  #tbl .side { flex-direction: row !important; align-items: stretch; gap: calc(var(--u) * .6); }
+  #tbl .side .bf { flex: 1 1 auto; min-width: 0; }
+  #tbl .side > .pl { flex: none; width: clamp(150px, calc(var(--u) * 11), 230px); flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: center; gap: calc(var(--u) * .45); text-align: center; padding: calc(var(--u) * .6); align-self: stretch; }
+  #tbl .side.me > .pl { order: -1; }
+  #tbl .side > .pl .pinfo { align-items: center; }
+  #tbl .side > .pl .ptop, #tbl .side > .pl .prow { justify-content: center; }
+  #tbl .side > .pl .grow { display: none; }
+  #tbl .side > .pl .nm { max-width: 100%; }
+  #tbl .side > .pl .cmdrow { padding: 0; width: 100%; justify-content: center; }
+  #tbl .side > .pl .cmdrow .chip { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
+  #tbl .side > .pl .cnt > span { display: none; }
+  #tbl .side > .pl .cnt b.lib::before { content: 'Lib '; } #tbl .side > .pl .cnt b.hn::before { content: 'Hand '; } #tbl .side > .pl .cnt b.gy::before { content: 'Grave '; } #tbl .side > .pl .cnt b.ex::before { content: 'Exile '; } #tbl .side > .pl .cnt b.po::before { content: 'Poison '; }
+  #tbl .side > .pl .cnt b::before { color: var(--dim); font-weight: 600; font-size: max(12px, calc(var(--u) * .8)); }
+}
+
+/* ---------- the stack: each spell or ability shows its card's picture beside its name (an ability: its source's picture, smaller and dimmed) ---------- */
+#tbl .mid .stack { border-radius: 18px; padding: calc(var(--u) * .4) calc(var(--u) * .8); }
+#tbl .mid .stack .si { display: inline-flex; align-items: center; gap: calc(var(--u) * .5); padding: 3px calc(var(--u) * .7) 3px 3px; border-radius: 10px; }
+#tbl .mid .stack .sth { flex: none; width: clamp(34px, calc(var(--u) * 3.6), 72px); aspect-ratio: 488 / 680; border-radius: 4px; background: #1d2925 center / cover no-repeat; box-shadow: 0 2px 6px rgba(0,0,0,.7); }
+#tbl .mid .stack .sth.ab { width: clamp(26px, calc(var(--u) * 2.6), 52px); filter: brightness(.8); }
+#tbl .mid .stack .stx { max-width: 16em; }
+html body #tbl .mid .stack .stx { font-family: var(--mtg-name) !important; }
+
+/* ---------- a phone held upright: the player strip is ONE row - medallion, name over the counts, and the commander at the right end (its name whole
+   on up to three lines, the tax under it only when there is one) - so the battlefields have the height for card tiles ---------- */
+@media (orientation: portrait) {
+  #tbl .pl { flex-wrap: nowrap; align-items: center; padding: 4px 6px; gap: 7px; }
+  #tbl .pl .life { font-size: 19px; }
+  #tbl .pl .pinfo { flex: 1 1 auto; min-width: 0; gap: 3px; }
+  #tbl .pl .nm { font-size: 14px; max-width: 100%; }
+  #tbl .pl .grow { display: none; }
+  #tbl .pl .prow { gap: 3px; flex-wrap: wrap; }
+  #tbl .pl .prow .cnt { min-height: 22px !important; padding: 0 4px; }
+  #tbl .cnt b { font-size: 12px; }
+  #tbl .pl .cmdrow { flex: 0 1 auto; min-width: 0; padding: 0; flex-wrap: wrap; justify-content: flex-end; max-width: 46%; }
+  #tbl .pl .cmdrow .chip { width: 132px !important; min-width: 0 !important; height: auto !important; min-height: 46px; }
+  #tbl .pl .cmdrow .chip .art { width: 34px !important; }
+  #tbl .pl .cmdrow .chip .nb { padding: 2px 4px; }
+  #tbl .pl .cmdrow .chip .cn { font-size: 12px !important; white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-height: 1.08; }
+  #tbl .pl .cmdrow .chip .ct { display: none; }
+  #tbl .pl .cmdrow .chip .ct.ctr { display: block; font-size: 12px; }
+  #tbl .pl .cmdrow .chip.haspt .ct { padding-right: 0; }
+  #tbl .pl .cmdrow .chip .pt { position: static; margin-left: auto; font-size: 12px; padding: 0 4px; border: 1px solid #3a4f47; border-radius: 6px; }
+  #tbl .pl .cmdrow .chip .nl { align-items: flex-end; }
+  /* the hand gives a little height back: ~4 cards in view instead of ~3.3 */
+  #tbl .hc { width: clamp(90px, 25vw, 140px); }
+}
+
+/* ---------- centring: the tiles of a row and the hand sit in the middle of the table, as on Arena (an overflowing hand still starts at its first card) ---------- */
+#tbl .bf.d0 { justify-content: center !important; }
+#tbl .hand { justify-content: safe center; }
+/* the big landscape player column: never taller than its half (it overflowed up under the status bar); a smaller medallion; the commander's name whole */
+@media (orientation: landscape) and (min-height: 860px) {
+  #tbl .side > .pl { justify-content: safe center; overflow: hidden; }
+  #tbl .side > .pl .life { font-size: clamp(22px, calc(var(--u) * 1.55), 34px); }
+  #tbl .side > .pl .nm { font-size: max(14px, calc(var(--u) * 1.05)); }
+  #tbl .side > .pl .cmdrow .chip { height: auto !important; min-height: calc(var(--u) * 3.6); }
+  #tbl .side > .pl .cmdrow .chip .cn { white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3; text-align: left; line-height: 1.1; font-size: max(13px, calc(var(--u) * .85)) !important; }
+  #tbl .side > .pl .cmdrow .chip .ct { display: none; }
+  #tbl .side > .pl .cmdrow .chip .ct.ctr { display: block; text-align: left; }
+  #tbl .side > .pl .cmdrow .chip .art { width: calc(var(--u) * 3) !important; }
+  #tbl .side > .pl .cmdrow .chip .nb { padding: 3px 6px !important; }
+}
+
+/* ---------- the game clock (top bar) and, on a big landscape screen, the "Last played" panel on the felt at the right: the last spell's picture,
+   who cast it, and the recent events (SpellTable's last-card panel). Nothing on it is a control: taps go through to the table ---------- */
+#tbl .clock { font-weight: 700; font-size: max(12px, calc(var(--u) * .95)); color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#tbl .clock:empty { display: none; }
+#tbl .lastp { display: none; }
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) {
+  #tbl { --lpw: clamp(170px, 11vw, 240px); }
+  #tbl .side .bf { padding-right: calc(var(--lpw) + 24px); }
+  #tbl .lastp:not([hidden]) { display: flex; flex-direction: column; gap: 8px; position: absolute; right: 14px; top: 50%; transform: translateY(-55%); width: var(--lpw); z-index: 5; pointer-events: none;
+    padding: 10px; border-radius: 14px; background: rgba(4,7,6,.62); border: 1px solid rgba(236,230,214,.14); box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  #tbl .lastp .lph { font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8f9e97; }
+  #tbl .lastp .lpc[hidden] { display: none; }
+  #tbl .lastp .lpi { width: 100%; aspect-ratio: 488 / 680; border-radius: 4.5%; background: #1d2925 center / cover no-repeat; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
+  #tbl .lastp .lpw { font-size: max(13px, calc(var(--u) * .8)); line-height: 1.25; color: var(--dim); }
+  #tbl .lastp .lpw b, #tbl .lastp .lpl b { color: var(--ink); }
+  #tbl .lastp .lpl { display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.2; color: #a9b5af; border-top: 1px solid rgba(236,230,214,.12); padding-top: 6px; }
+  #tbl .lastp .lpl:empty { display: none; }
+  #tbl .lastp .lpl .li.new { color: var(--ink); }
+  #tbl .lastp .lpl .lv.dn { color: #ff8a80; }
+}
+html body #tbl .clock, html body #tbl .lastp .lph, html body #tbl .lastp b { font-family: var(--mtg-name) !important; }
+/* a token has no picture: a framed stone face - "Token" at the top, its name large in the middle, its type under it (it must not read as a picture
+   that failed to load) */
+#tbl .bf.d0 .chip.tok { background: #202a27; }
+#tbl .bf.d0 .chip.tok .art { inset: 5px !important; border-radius: calc(var(--tw) * .05); border: 1px solid rgba(236,230,214,.22); background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 6px, transparent 6px 12px), radial-gradient(120% 90% at 50% 30%, #3f4b46, #1c2422 75%) !important; }
+#tbl .bf.d0 .chip.tok::before { content: 'Token'; position: absolute; left: 0; right: 0; top: 9px; z-index: 1; text-align: center; font-family: var(--mtg-name); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #d8d2c4; }
+#tbl .bf.d0 .chip.tok .nb { position: absolute; inset: 0; justify-content: center; background: none; padding: 22px 8px 6px !important; }
+#tbl .bf.d0 .chip.tok .nl { flex-direction: column; align-items: center; gap: 4px; }
+#tbl .bf.d0 .chip.tok .cn { flex: none !important; text-align: center; font-size: max(13px, calc(var(--tw) * .14)) !important; }
+#tbl .bf.d0 .chip.tok .ct { display: block !important; text-align: center; font-size: 12px !important; color: #c3cdc8; white-space: normal; padding: 0 !important; }
+
+@media (orientation: landscape) and (min-height: 860px) {
+  #tbl .side > .pl .cmdrow .chip .pt { position: static !important; flex: none; margin-left: auto; padding: 0 5px; border: 1px solid #3a4f47; border-radius: 6px; }
+  #tbl .side > .pl .cmdrow .chip .nl { align-items: flex-end; }
+}
+/* a phone held upright: the stack is one row of small cards (picture over the name), never a tall box over the board */
+@media (orientation: portrait) {
+  #tbl .mid .stack { flex-wrap: nowrap; max-width: 96%; overflow-x: auto; gap: 6px; padding: 6px 8px; }
+  #tbl .mid .stack .sl { writing-mode: vertical-rl; transform: rotate(180deg); }
+  #tbl .mid .stack .si { flex-direction: column; flex: none; padding: 3px; gap: 3px; width: 84px; }
+  #tbl .mid .stack .sth { width: 40px; } #tbl .mid .stack .sth.ab { width: 32px; }
+  #tbl .mid .stack .stx { max-width: 100%; font-size: 12px; line-height: 1.1; text-align: center; white-space: normal; }
+}
+
+/* ---------- status bar: quiet - the phase is the headline; Leave / Classic view are outline buttons that do not compete with the table ---------- */
+#tbl .tb-top { background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.3)); border-bottom: 1px solid rgba(236,230,214,.09); }
+#tbl #tbLeave, #tbl #tbClassic { background: transparent; border-color: rgba(236,230,214,.2); color: #c3cdc8; }
+#tbl #tbLeave:hover, #tbl #tbClassic:hover { border-color: var(--neutral-hi); color: var(--ink); }
+#tbl .pl { background: linear-gradient(180deg, rgba(0,0,0,.34), rgba(0,0,0,.22)); border-color: rgba(236,230,214,.07); }
+/* the card zoom's buttons share the panel's width (two equal buttons under the picture, not two small ones at its left) */
+#tbl .card-z .btns button { flex: 1 1 0; text-align: center; }
+#tbl .card-z { box-shadow: 0 18px 60px #000, 0 0 0 1px rgba(236,230,214,.08); }
+
+/* ---------- a choice box shows the card it is about (table.js renderMenu); a name that is not a card shows no picture ---------- */
+#tbl .box .mpic { align-self: center; width: clamp(120px, 34vw, 200px); aspect-ratio: 488 / 680; border-radius: 4.5%; background: center / cover no-repeat; box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+#tbl .box .mpic:not([style*="url("]) { display: none; }
+@media (max-height: 460px) and (orientation: landscape) { #tbl .box .mpic { width: 110px; } }
+#tbl .box { box-shadow: 0 18px 60px #000, 0 0 0 1px rgba(236,230,214,.08); }
+
+/* ---------- the counts: quiet labels with their numbers, not a row of boxes ---------- */
+#tbl .pl .cnt { background: transparent; padding-left: 2px; padding-right: 2px; }
+#tbl .pl button.cnt { text-decoration: underline; text-decoration-color: rgba(236,230,214,.25); text-underline-offset: 3px; }
+#tbl .pl button.cnt:hover { background: rgba(255,255,255,.08); }
+#tbl .pl .cnt.cdmg { background: rgba(255,255,255,.1); padding: 1px 6px; }
+#tbl .pl .cnt.cdmg.danger { background: #8a2620; }
+
+/* ---------- the middle line of the table: where one player's half ends and the other's begins (it moves with the halves' shares) ---------- */
+#tbl .side.me { position: relative; }
+#tbl .side.me::before { content: ''; position: absolute; left: 4%; right: 4%; top: -1px; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(236,230,214,.22) 20%, rgba(236,230,214,.22) 80%, transparent); }
+
+/* ---------- tile text room: the name takes the whole width of the tile (the P/T box moves under it when both do not fit on one line); counters may wrap ---------- */
+#tbl .bf.d0 .chip .nl { flex-wrap: wrap; justify-content: flex-end; row-gap: 3px; }
+#tbl .bf.d0 .chip .cn { flex: 1 1 auto !important; min-width: 64%; }
+#tbl .bf.d0 .chip .pt { margin-left: auto !important; }
+#tbl .bf.d0 .chip.hasctr .ct { white-space: normal !important; text-overflow: clip; overflow: visible; line-height: 1.1; }
+
+/* ---------- big screens: the turn pill in the player column reads at 14px ---------- */
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) {
+  #tbl .pl .who { font-size: 14px; padding: 4px 9px; }
+}
