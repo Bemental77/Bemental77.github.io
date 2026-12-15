@@ -54,6 +54,8 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
 #tbl .steps { display: flex; gap: 2px; }
 #tbl .steps i { font-style: normal; padding: 1px calc(var(--u) * .5); border-radius: 4px; font-size: max(12px, calc(var(--u) * .85)); color: var(--dim); background: rgba(255,255,255,.05); }
 #tbl .steps i.on { background: var(--pri); color: var(--pri-ink); font-weight: 700; }
+#tbl .steps i { transition: background-color .16s ease-out, color .16s ease-out; }   /* the lit step slides along as steps pass by */
+@media (prefers-reduced-motion: reduce) { #tbl .steps i { transition: none; } }
 
 /* the dock: what to do next + the forward button, right above the hand (thumb reach) */
 #tbl .dock { display: flex; align-items: center; gap: calc(var(--u) * .8); padding: calc(var(--u) * .5) calc(var(--u) * .9); min-width: 0; background: rgba(0,0,0,.5); border-top: 2px solid var(--edge); transition: background-color .2s, border-color .2s; }

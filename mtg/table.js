@@ -111,7 +111,7 @@
     R = { root, turn: root.querySelector('#tbTurn'), who: root.querySelector('#tbWho'), steps: root.querySelector('#tbSteps'), plO: root.querySelector('#plO'), plM: root.querySelector('#plM'), bfO: root.querySelector('#bfO'), bfM: root.querySelector('#bfM'),
       stack: root.querySelector('#tbStack'), mid: root.querySelector('#tbMid'), prompt: root.querySelector('#tbPrompt'), log: root.querySelector('#tbLog'), acts: root.querySelector('#tbActs'), hand: root.querySelector('#tbHand'), last: root.querySelector('#tbLast'), clock: root.querySelector('#tbClock'), zoom: root.querySelector('#tbZoom'), menu: root.querySelector('#tbMenu'), zone: root.querySelector('#tbZone'), pick: root.querySelector('#tbPick'), toast: root.querySelector('#tbToast'), banner: root.querySelector('#tbBanner') };
     // "!..." are the page's own buttons (no engine command): "!pick" shows the choices list again
-    R.acts.addEventListener('click', (e) => { const b = e.target.closest('button[data-c]'); if (!b || b.disabled) return; if (b.dataset.c === '!pick') { S.pickOff = null; render(); return; } if (b.dataset.c === 'cancel') return cancelTc(); send(b.dataset.c); });
+    R.acts.addEventListener('click', (e) => { const b = e.target.closest('button[data-c]'); if (!b || b.disabled) return; if (b.dataset.c === '!pick') { S.pickOff = null; render(); return; } if (b.dataset.c === 'cancel') return cancelTc(); if (b.dataset.c === 'n' && S.s) { S.passedKey = passKey(S.s); S.passedAt = performance.now(); onState(S.s); } send(b.dataset.c); });
     root.querySelector('#tbLeave').addEventListener('click', () => { const b = document.getElementById('leaveBtn'); if (b) b.click(); });
     root.querySelector('#tbClassic').addEventListener('click', () => { document.body.classList.toggle('tbl-classic'); root.querySelector('#tbClassic').textContent = document.body.classList.contains('tbl-classic') ? 'Table view' : 'Classic view'; });
     const ab = root.querySelector('#tbAuto'), abTxt = () => { ab.textContent = autoOn() ? 'Auto-pass on' : 'Full control'; ab.classList.toggle('on', autoOn()); };
@@ -123,6 +123,9 @@
     R.stack.addEventListener('mouseover', (e) => { const si = e.target.closest('.si'); if (si && si._fid != null && S.stkHover !== si._fid) { S.stkHover = S.stkFocus = si._fid; drawArrows(); } });
     R.stack.addEventListener('mouseleave', () => { if (S.stkHover != null) { S.stkHover = null; S.stkFocus = null; drawArrows(); } });
     R.stack.addEventListener('scroll', () => drawArrows(), { passive: true });
+    // the arrows also follow the cards they point at: a battlefield that scrolls (.more), a turned phone, any box that changes size
+    for (const h of [R.bfO, R.bfM]) h.addEventListener('scroll', arrowsFrame, { passive: true });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(arrowsFrame); for (const n of [R.root, R.bfO, R.bfM, R.stack]) ro.observe(n); }
     root.addEventListener('contextmenu', (e) => { const t = e.target.closest('[data-z]'); if (t && t._c) { e.preventDefault(); openZoom(t._c, +t.dataset.seat, t.dataset.z); } });
     let lp = null;
     // after a long-press Chrome on Android fires contextmenu and often no click, so the "swallow the click" flag is cleared on the next press
@@ -610,6 +613,8 @@
     if (my && (s.ph === 4 || s.ph === 10) && hasAbility(loc)) return null;
     return { cmd: 'n', key };
   }
+  // the state a pass was sent from: until the engine moves on, the dock already shows the run (one frame of the old stop's line flashed after a tap)
+  const passKey = (s) => JSON.stringify([s.turn, s.ph, s.cur, s.act, s.ask, s.stack.length]);
   let autoT = 0, autoKey = '';
   function autoTick() {                                                  // paced: the pass goes out ~330 ms after the state settles, once per state
     const d = autoDecide();
@@ -620,7 +625,11 @@
     }
     if (autoKey !== d.key) {
       clearTimeout(autoT); autoKey = d.key;
-      autoT = setTimeout(() => { autoT = 0; const d2 = autoDecide(); if (d2 && d2.key === autoKey && d2.key !== S.autoSent) { S.autoSent = d2.key; S.autoSentAt = performance.now(); send(d2.cmd); } autoKey = ''; }, 330);
+      // the first pass after a stop the player sat on waits 330 ms (the state settles, they see where they are); inside a run of steps (the dock was
+      // in its waiting state moments ago: my pass, the computer's step, a tap on Next) the next pass goes after 40 ms, so my own steps move at about
+      // the computer's pace (~120 ms a step) instead of 540 ms each (tr6/skipprobe.mjs timelines)
+      const wait = R && R._skipAt && performance.now() - R._skipAt < 1200 ? 40 : 330;
+      autoT = setTimeout(() => { autoT = 0; const d2 = autoDecide(); if (d2 && d2.key === autoKey && d2.key !== S.autoSent) { S.autoSent = d2.key; S.autoSentAt = performance.now(); send(d2.cmd); } autoKey = ''; }, wait);
     }
     return d;
   }
@@ -866,8 +875,10 @@
       for (let a = 0; a <= LVMAX; a++) for (let b = 0; b <= LVMAX; b++) {
         if (need[0][a] + need[1][b] > H - 2 - pillH) continue;
         if (isTile(a) !== isTile(b)) continue;                              // one look for the whole table: both halves card tiles, or both chips
-        // least dense first: the denser of the two, then the sum, then my side the less dense one (it is the side the player works with)
-        const sc = Math.max(a, b) * 100 + (a + b) * 10 + (b > a ? 1 : 0);
+        // least dense first: the denser of the two; then as few art-only halves as can be (one side's bare pictures beside the other side's roomy
+        // chips was lopsided: z_stack on a sideways phone); then the most balanced pair (both halves the same size of chip where possible); then the
+        // sum; then my side the less dense one (it is the side the player works with)
+        const sc = Math.max(a, b) * 100000 + ((a === LVMAX) + (b === LVMAX)) * 10000 + Math.abs(a - b) * 1000 + (a + b) * 10 + (b > a ? 1 : 0);
         if (!best || sc < best.sc) best = { a, b, sc };
       }
       // a fit's rank: 0 card tiles, 1 chips with names, 2 the art-only level; the best rank wins, the earliest (roomiest) config among equals
@@ -925,6 +936,7 @@
     if (!best && pillH) { const hp = Math.ceil(pillH / 2) + 'px'; R.bfO.style.marginBottom = hp; R.bfM.style.marginTop = hp; }
     // still more than fits: the field scrolls (overflow-y), and a pill at its bottom edge says so, so no permanent is out of sight unannounced
     for (const h of hosts) h.classList.toggle('more', h.clientHeight > 0 && h.scrollHeight > h.clientHeight + 1);
+    arrowsFrame();                                                         // the tiles moved: the arrows go where the cards are now
   }
   // a card name is never cut and never broken inside a word: a word wider than its box (a tile, a hand band, a commander chip) first gets tighter
   // letter spacing (.nfit1 / .nfit2), and only a word that still does not fit may break (.nfit3). Measured where the name wraps by itself
@@ -957,13 +969,17 @@
       }
       out.push(w.slice(from)); return out;
     };
-    const cc = (isV, lo, i) => !isV(i - 1) && !isV(i) && !KEEP.test(lo[i - 1] + lo[i]);
+    // (in a run of three consonants the break goes before the pair that starts a syllable: "Hell-kite", "Chain-whirler", not "Hel-lkite")
+    const cc = (isV, lo, i) => !isV(i - 1) && !isV(i) && !KEEP.test(lo[i - 1] + lo[i]) && !(i + 1 < lo.length && !isV(i + 1) && !KEEP.test(lo[i] + lo[i + 1]));
     // a piece still longer than 8 letters (one-word names: "Asmoranomardicadaistinaculdacar") also splits before a lone consonant between vowels
     // ("Asmo-ra-no-mar-di-ca-..."), so overflow-wrap:anywhere (.nfit3) never has to break it at a random letter without a hyphen
     const vcv = (isV, lo, i) => isV(i - 1) && !isV(i) && lo[i] !== 'x' && isV(i + 1);
     return t.replace(/[A-Za-z]{7,}/g, (w) => split(w, cc).map((x) => (x.length > 8 ? split(x, vcv).join('\u00ad') : x)).join('\u00ad'));
   }
   window.addEventListener('resize', () => { if (!R) return; S.layK = ''; render(); });
+  // a turned phone: some browsers report the new size a little after the event - laid out (and the arrows drawn) again once it has settled
+  window.addEventListener('orientationchange', () => { if (!R) return; arrowsFrame(); setTimeout(() => { if (!R) return; S.layK = ''; render(); }, 350); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', arrowsFrame);
   // the card fonts arrive after the first render: names are measured again with the real type (a fallback font measured narrower)
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (!R || !S.s) return; S.layK = ''; render(); });
   // the hand scrolls sideways on a phone: when the set of glowing cards changes and none of them is in view, slide the first one into view
@@ -1165,12 +1181,23 @@
     // an item scrolled out of the stack's own view draws nothing (its arrow came out of nowhere)
     const a = foc.getBoundingClientRect(), box = R.stack.getBoundingClientRect(); if (a.width <= 0 || a.bottom < box.top + 8 || a.top > box.bottom - 8 || a.right < box.left + 8 || a.left > box.right - 8) return;
     const NS = 'http://www.w3.org/2000/svg', mk = (tag, at) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); return n; };
-    const defs = mk('defs', {}), mrk = mk('marker', { id: 'tbArrowHead', viewBox: '0 0 10 10', refX: '6', refY: '5', markerWidth: '4', markerHeight: '4', orient: 'auto-start-reverse' });
-    mrk.appendChild(mk('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#f3c64a', stroke: '#1c1503', 'stroke-width': '1' })); defs.appendChild(mrk); svg.appendChild(defs);
     const vis = { l: Math.max(a.left, box.left), r: Math.min(a.right, box.right), t: Math.max(a.top, box.top), b: Math.min(a.bottom, box.bottom) };
+    // what the arrow must not lie on: every name, P/T, type line and count drawn on the table (a wrapped name: one box per line), and the player strips' text
+    const OBS = '.chip .cn, .chip .pt, .chip .ct, .chip .gn, .hc .hbn, .pl .nm, .pl .cnt, .pl .life';
+    const obs = []; for (const n of R.root.querySelectorAll(OBS)) { if (!n.offsetParent || n.closest('.fx-ghost')) continue; for (const r of n.getClientRects()) if (r.width > 0 && r.height > 0) obs.push({ n, l: r.left - 3, r: r.right + 3, t: r.top - 3, b: r.bottom + 3 }); }
+    const W0 = window.innerWidth, H0 = window.innerHeight;
     for (const t of foc._tg || []) {
       const te = targetEl(t); if (!te || te === foc) continue;
-      const b = te.getBoundingClientRect(); if (b.width <= 0) continue;
+      let b = te.getBoundingClientRect(); if (b.width <= 0) continue;
+      // a target in a battlefield that scrolls (.more) and is out of its view: the arrow stops at the board's edge on the target's side (where
+      // "Scroll for more" is), not on a card scrolled out of sight; a target half in view: at the part in view
+      const sc = te.closest('.bf');
+      if (sc && sc.scrollHeight > sc.clientHeight + 1) {
+        const v = sc.getBoundingClientRect(), vt = v.top + sc.clientTop, vb = vt + sc.clientHeight;
+        if (b.bottom <= vt + 4) b = { left: b.left, right: b.right, top: vt, bottom: vt + 2 };
+        else if (b.top >= vb - 4) b = { left: b.left, right: b.right, top: vb - 2, bottom: vb };
+        else b = { left: b.left, right: b.right, top: Math.max(b.top, vt), bottom: Math.min(b.bottom, vb) };
+      }
       const bx = (b.left + b.right) / 2, by = (b.top + b.bottom) / 2;
       // start: the middle of the item's side that faces the target
       let sx, sy;
@@ -1179,14 +1206,38 @@
       let dx = bx - sx, dy = by - sy; const d = Math.hypot(dx, dy); if (d < 30) continue;
       const hw = (b.right - b.left) / 2 + 3, hh = (b.bottom - b.top) / 2 + 3, f = Math.min(Math.abs(dx) > .01 ? hw / Math.abs(dx) : Infinity, Math.abs(dy) > .01 ? hh / Math.abs(dy) : Infinity, 1);
       const ex = bx - dx * f, ey = by - dy * f; dx = ex - sx; dy = ey - sy; if (Math.hypot(dx, dy) < 12) continue;
-      const cx = (sx + ex) / 2 - dy * .16, cy = (sy + ey) / 2 + dx * .16, path = 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1);
-      svg.appendChild(mk('path', { d: path, fill: 'none', stroke: '#000', 'stroke-opacity': '.6', 'stroke-width': '7', 'stroke-linecap': 'round' }));
-      svg.appendChild(mk('path', { d: path, fill: 'none', stroke: '#f3c64a', 'stroke-width': '3.5', 'stroke-linecap': 'round', 'marker-end': 'url(#tbArrowHead)' }));
+      // the curve's bend is chosen so the arrow crosses as little printed text as it can (Arena's arrows arc over the cards; a name under a gold
+      // line was unreadable): each bend is sampled along its length, a sample on a name / P/T counts, a sample off the screen counts more;
+      // among equals the gentle default bend wins. The target's own text is not in the way (the head stops at its edge)
+      const own = (n) => te.contains(n) || foc.contains(n), mine = obs.filter((o) => !own(o.n)), mx = (sx + ex) / 2, my = (sy + ey) / 2;
+      let bestK = .16, bestS = Infinity;
+      for (const k of [.16, -.16, .3, -.3, .45, -.45, 0, .6, -.6]) {
+        const qx = mx - dy * k, qy = my + dx * k; let s = Math.abs(k - .16) * 2;
+        for (let i = 1; i < 40; i++) {
+          const u = i / 40, v = 1 - u, px = v * v * sx + 2 * v * u * qx + u * u * ex, py = v * v * sy + 2 * v * u * qy + u * u * ey;
+          if (px < 2 || py < 2 || px > W0 - 2 || py > H0 - 2) { s += 4; continue; }
+          for (const o of mine) if (px >= o.l && px <= o.r && py >= o.t && py <= o.b) { s += 1; break; }
+        }
+        if (s < bestS) { bestS = s; bestK = k; }
+      }
+      const cx = mx - dy * bestK, cy = my + dx * bestK, path = 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1);
+      // the shaft is see-through (a dark edge so it still reads on gold art, a gold core at 60%): a name it has to cross stays readable through it.
+      // The head and the start dot are solid - they say where it points
+      svg.appendChild(mk('path', { d: path, fill: 'none', stroke: '#000', 'stroke-opacity': '.38', 'stroke-width': '6.5', 'stroke-linecap': 'round' }));
+      svg.appendChild(mk('path', { d: path, fill: 'none', stroke: '#f3c64a', 'stroke-opacity': '.6', 'stroke-width': '3.5', 'stroke-linecap': 'round' }));
+      let ux = ex - cx, uy = ey - cy; const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
+      const tx = ex + ux * 3, ty = ey + uy * 3, hx = tx - ux * 15, hy = ty - uy * 15, nx = -uy * 7.5, ny = ux * 7.5;
+      svg.appendChild(mk('path', { d: 'M' + tx.toFixed(1) + ',' + ty.toFixed(1) + ' L' + (hx + nx).toFixed(1) + ',' + (hy + ny).toFixed(1) + ' L' + (hx + ux * 4).toFixed(1) + ',' + (hy + uy * 4).toFixed(1) + ' L' + (hx - nx).toFixed(1) + ',' + (hy - ny).toFixed(1) + ' z', fill: '#f3c64a', stroke: '#1c1503', 'stroke-width': '1.5', 'stroke-linejoin': 'round' }));
       svg.appendChild(mk('circle', { cx: sx.toFixed(1), cy: sy.toFixed(1), r: '4', fill: '#f3c64a', stroke: '#1c1503', 'stroke-width': '1.5' }));
     }
   }
-  let arrowT = 0;
-  function arrowsSoon() { drawArrows(); clearTimeout(arrowT); arrowT = setTimeout(drawArrows, 380); }   // again once the pill's grow-in and the cards' slides end
+  // drawn again every frame while the pill grows in and the cards slide to their new places (Fx, ~320-420 ms), so the arrow rides with its target
+  let arrowT = 0, arrowRaf = 0;
+  function arrowsSoon() {
+    drawArrows(); cancelAnimationFrame(arrowT); const end = performance.now() + 480;
+    const step = () => { drawArrows(); arrowT = performance.now() < end ? requestAnimationFrame(step) : 0; }; arrowT = requestAnimationFrame(step);
+  }
+  function arrowsFrame() { if (!arrowRaf && R) arrowRaf = requestAnimationFrame(() => { arrowRaf = 0; drawArrows(); }); }   // (scroll / resize: once a frame)
   function render() {
     const s = S.s; if (!s || !R) return;
     logEvents(s); renderLog(); renderLast();
@@ -1197,10 +1248,11 @@
     if (R._tk !== tk) { if (R._tk != null && !s.over) Fx.banner(s.cur === s.loc ? 'Your turn' : (opp.ai ? "Computer's turn" : "Opponent's turn"), s.cur === s.loc ? 'me' : 'opp'); R._tk = tk; }
     // the engine counts from 0 (GameObserver::startGame sets turn = 0; nextPlayer() adds 1 at each end of turn), people count from 1
     const tt = 'Turn ' + (s.turn + 1) + '  -  ' + (PH[s.ph] || s.phn);
-    if (R.turn.textContent !== tt) { R.turn.textContent = tt; Fx.pop(R.turn, [{ opacity: .35, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], 220); }
+    if (R.turn.textContent !== tt) { R.turn.textContent = tt; if (!S.skipping) Fx.pop(R.turn, [{ opacity: .35, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], 220); }
     R.who.textContent = myTurn() ? 'Your turn' : (s.cur === opp.seat ? (opp.ai ? "Computer's turn" : "Opponent's turn") : ''); R.who.className = 'who ' + (myTurn() ? 'me' : 'opp');
     if (!R.steps._b) { R.steps._b = true; for (const [id, t] of STEPS) { const i = el('i', null, t); i.dataset.ph = id; R.steps.appendChild(i); } }
-    for (const i of R.steps.children) i.classList.toggle('on', +i.dataset.ph === s.ph);
+    const stripPh = { 1: 2, 5: 6, 9: 8, 12: 11, 13: 11 }[s.ph] || s.ph;   // (the highlight vanished on those four steps: the strip blinked as turns went by)
+    for (const i of R.steps.children) i.classList.toggle('on', +i.dataset.ph === stripPh);
     renderPlayer(R.plO, opp, true); renderPlayer(R.plM, loc, false);
     renderField(R.bfO, opp); renderField(R.bfM, loc);
     syncList(R.hand, loc.hand, loc.seat, 'h', mkHand, updHand, 'h');
@@ -1224,6 +1276,15 @@
     const top = s.stack.length ? stackLabel(s.stack[s.stack.length - 1]) : '', oppWho = opp.ai ? 'the computer' : 'your opponent';
     // "Confirm blockers" only while the block is really mine to confirm (a greyed "Confirm blockers" beside "waiting" said two things at once)
     const lab = (my ? NEXT[s.ph] : (s.ph === 7 && mine ? 'Confirm blockers' : 'Pass')) || 'Next';
+    // the line while the game is not waiting on me - the same line whichever player holds priority inside the step (the auto-pass answers mine), or the
+    // dock swapped two sentences every time priority went to the computer and back
+    const waitLine = () => {
+      const inc = opp.bf.filter((c) => c.at).length;
+      if (s.stack.length && !my) return 'Waiting for ' + oppWho + ' - ' + B(top) + ' is on the stack';
+      if (my) return s.ph === 7 ? 'Waiting for ' + oppWho + ' to declare blockers' : 'Your turn - skipping to your next decision';
+      if (inCombat() && inc) return (opp.ai ? 'The computer' : 'Your opponent') + ' attacks with ' + pl(inc, 'creature') + ' - waiting for ' + (opp.ai ? 'it' : 'them');
+      return (opp.ai ? "Computer's turn" : "Opponent's turn") + ' - nothing for you to do yet';   // no step name: it changed the line every step (the top bar has it)
+    };
     let prompt = '', acts = [];
     if (s.tc && mine) {
       const need = s.tc.max >= 1000 ? 'any number' : (s.tc.n + ' of ' + s.tc.max), pk = pickItems().length;
@@ -1247,16 +1308,11 @@
     }
     else if (s.combat && mine) { prompt = 'Combat damage: assign damage / order blockers, then tap ' + B('OK'); acts.push(['OK', 'go pri', 'cok']); }
     else {
-      if (s.mull) acts.push(['Mulligan', null, 'mull']);
+      if (s.mull && mine) acts.push(['Mulligan', null, 'mull']);
       let soft = false;
       if (s.over) prompt = s.won != null && s.won >= 0 ? (s.won === s.loc ? 'You won the game' : 'You lost the game') : 'The game is over';
-      else if (!mine) {                                                   // not our decision: say who we are waiting for and on what
-        const inc = opp.bf.filter((c) => c.at).length;
-        if (s.stack.length) prompt = 'Waiting for ' + oppWho + ' - ' + B(top) + ' is on the stack';
-        else if (my) prompt = s.ph === 7 ? 'Waiting for ' + oppWho + ' to declare blockers' : 'Your turn - skipping to your next decision';   // same line as auto-pass: priority flips every step
-        else if (inCombat() && inc) prompt = (opp.ai ? 'The computer' : 'Your opponent') + ' attacks with ' + pl(inc, 'creature') + ' - waiting for ' + (opp.ai ? 'it' : 'them');
-        else prompt = (opp.ai ? "Computer's turn" : "Opponent's turn") + ' - nothing for you to do yet';   // no step name: it changed the line every step (the top bar has it)
-      } else if (s.menu) prompt = 'Make a choice' + (s.menu.title ? ': ' + B(s.menu.title) : '');
+      else if (!mine) prompt = waitLine();                              // not our decision: say who we are waiting for and on what
+      else if (s.menu) prompt = 'Make a choice' + (s.menu.title ? ': ' + B(s.menu.title) : '');
       else if (respondOffer()) prompt = B(top) + ' is on the stack - respond or let it resolve';
       else if (s.mull) {
         // the engine also offers it in the upkeep of the second player's first turn (wagic_ui.h: turn 1, before DRAW), when no land can be played yet
@@ -1282,9 +1338,30 @@
       else prompt = (my ? 'Your ' : (opp.ai ? "Computer's " : "Opponent's ")) + esc(phase) + ' - tap ' + B(lab) + ' to continue';
       acts.push([lab, 'go ' + (soft ? 'soft' : 'pri'), 'n', !mine]);
     }
-    // while steps pass by themselves the line stays the same for the whole run (a new sentence every 330 ms read as flicker); the top bar shows the step
-    const ad = autoTick(); if (ad) prompt = my ? 'Your turn - skipping to your next decision' : (opp.ai ? "Computer's turn" : "Opponent's turn") + ' - nothing for you to do yet';
-    const ak = JSON.stringify([prompt, acts]); if (R.acts._k !== ak) {
+    // while steps pass by themselves the line stays the same for the whole run (a new sentence every 330 ms read as flicker); the top bar shows the step.
+    // An empty-stack "respond?" offer is answered by autoAsk() at once: it is part of the run too (its own line flashed for ~50 ms)
+    const ad = autoTick(), autoAnswer = s.ask != null && s.ask === s.loc && !s.stack.length, passed = S.passedKey === passKey(s) && performance.now() - S.passedAt < 1500;
+    if (ad || autoAnswer || passed) prompt = waitLine();
+    // during a run the button stays one greyed "Next" (my turn) / "Pass" (theirs): priority goes to the other player and back inside every step, and
+    // the button changed label and greyed/lit 2-3 times a step ("Declare attackers", "Confirm attackers", "Continue"...)
+    const hard = s.over || (mine && (s.tc || s.pay || s.combat || s.menu));
+    const skipping = !hard && (!!ad || autoAnswer || passed || !mine);
+    if (skipping && !s.over) acts = [[my ? 'Next' : 'Pass', 'go pri', 'n', true]];
+    // a real stop right after a run shows once it has held for 160 ms: the engine passes through states that last one frame (a priority flip, an
+    // offer answered at once) and each of them redrew the dock
+    const now = performance.now(); if (skipping) R._skipAt = now;
+    const holdMs = !skipping && !hard && R._skipAt ? 160 - (now - R._skipAt) : 0;
+    S.skipping = skipping || holdMs > 0;
+    const later = (ms) => { clearTimeout(R._holdT); R._holdT = setTimeout(() => { R._holdT = 0; if (S.s) onState(S.s); }, ms); };
+    if (holdMs > 0) later(holdMs + 10);
+    else if (passed) later(1510 - (now - S.passedAt));                     // a pass the engine dropped gives the button back (it is never greyed for good)
+    // inside a run a new line shows once it has held for 120 ms (the computer's spell: "on the stack" -> "nothing to do" -> "on the stack" in 60 ms)
+    if (skipping && R._wasSkip && R.prompt._p && prompt !== R.prompt._p) {
+      if (R._pendP !== prompt) { R._pendP = prompt; R._pendAt = now; }
+      if (now - R._pendAt < 120) { prompt = R.prompt._p; later(130 - (now - R._pendAt)); }
+    } else R._pendP = null;
+    R._wasSkip = skipping;
+    const ak = JSON.stringify([prompt, acts]); if (holdMs <= 0 && R.acts._k !== ak) {
       R.acts._k = ak;
       if (R.prompt._p !== prompt) { R.prompt._p = prompt; R.prompt.innerHTML = prompt; Fx.pop(R.prompt, [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], 240); }
       // the buttons are kept and updated in place (rebuilding them flashed the dock on every step); a click reads data-c
