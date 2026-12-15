@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Admin\AppData\Local\Temp\tmpb27tln32.js
+// include: C:\Users\Admin\AppData\Local\Temp\tmpzep1nr0r.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -67,7 +67,7 @@ Module["expectedDataFileDownloads"]++;
       // web worker
       PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf("/")) + "/");
     }
-    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm/dist_e/wagic.data";
+    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm/dist_g/wagic.data";
     var REMOTE_PACKAGE_BASE = "wagic.data";
     var REMOTE_PACKAGE_NAME = Module["locateFile"] ? Module["locateFile"](REMOTE_PACKAGE_BASE, "") : REMOTE_PACKAGE_BASE;
     var REMOTE_PACKAGE_SIZE = metadata["remote_package_size"];
@@ -517,9 +517,9 @@ Module["expectedDataFileDownloads"]++;
           // canOwn this data in the filesystem, it is a slice into the heap that will never change
           Module["FS_createDataFile"](name, null, data, true, true, true);
         }
-        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_e/wagic.data");
+        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_g/wagic.data");
       }
-      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_e/wagic.data");
+      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_g/wagic.data");
       if (!Module["preloadResults"]) Module["preloadResults"] = {};
       Module["preloadResults"][PACKAGE_NAME] = {
         fromCache: false
@@ -4587,7 +4587,7 @@ Module["expectedDataFileDownloads"]++;
   });
 }))();
 
-// end include: C:\Users\Admin\AppData\Local\Temp\tmpb27tln32.js
+// end include: C:\Users\Admin\AppData\Local\Temp\tmpzep1nr0r.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -4780,6 +4780,52 @@ class EmscriptenSjLj extends EmscriptenEH {}
 // end include: runtime_exceptions.js
 // include: runtime_debug.js
 // end include: runtime_debug.js
+// include: runtime_stack_check.js
+const stackCookie1 = 34821223;
+
+const stackCookie2 = 2310721022;
+
+// Initializes the stack cookie. Called at the startup of main and at the startup of each thread in pthreads mode.
+function writeStackCookie() {
+  let max = _emscripten_stack_get_end();
+  // If the stack ends at address zero we write our cookies 4 bytes into the
+  // stack.  This prevents interference with SAFE_HEAP and ASAN which also
+  // monitor writes to address zero.
+  if (max == 0) {
+    max += 4;
+  }
+  // The stack grow downwards towards _emscripten_stack_get_end.
+  // We write cookies to the final two words in the stack and detect if they are
+  // ever overwritten.
+  (growMemViews(), HEAPU32)[((max) >> 2)] = stackCookie1;
+  (growMemViews(), HEAPU32)[(((max) + (4)) >> 2)] = stackCookie2;
+  // Also test the global address 0 for integrity.
+  (growMemViews(), HEAPU32)[((0) >> 2)] = 1668509029;
+}
+
+function u32ToHexString(num) {
+  return "0x" + (num >>> 0).toString(16).padStart(8, "0");
+}
+
+function checkStackCookie() {
+  if (ABORT) return;
+  let max = _emscripten_stack_get_end();
+  // See writeStackCookie().
+  if (max == 0) {
+    max += 4;
+  }
+  const val1 = (growMemViews(), HEAPU32)[((max) >> 2)];
+  const val2 = (growMemViews(), HEAPU32)[(((max) + (4)) >> 2)];
+  if (val1 != stackCookie1 || val2 != stackCookie2) {
+    abort(`Stack overflow! Stack cookie has been overwritten at ${ptrToString(max)}, expected hex dwords ${u32ToHexString(stackCookie2)} and ${u32ToHexString(stackCookie1)}, but received ${u32ToHexString(val2)} ${u32ToHexString(val1)}`);
+  }
+  // Also test the global address 0 for integrity.
+  if ((growMemViews(), HEAPU32)[((0) >> 2)] != 1668509029) {
+    abort("Runtime error: The application has corrupted its heap memory area (address zero)!");
+  }
+}
+
+// end include: runtime_stack_check.js
 // Support for growable heap + pthreads, where the buffer may change, so JS views
 // must be updated.
 function growMemViews() {
@@ -4884,6 +4930,7 @@ function preRun() {
 function initRuntime() {
   runtimeInitialized = true;
   if (ENVIRONMENT_IS_PTHREAD) return;
+  checkStackCookie();
   // Begin ATINITS hooks
   if (!Module["noFSInit"] && !FS.initialized) FS.init();
   TTY.init();
@@ -4891,9 +4938,12 @@ function initRuntime() {
   wasmExports["__wasm_call_ctors"]();
   // Begin ATPOSTCTORS hooks
   FS.ignorePermissions = false;
+  // End ATPOSTCTORS hooks
+  checkStackCookie();
 }
 
 function postRun() {
+  checkStackCookie();
   var postRun = Module["postRun"];
   if (postRun) {
     if (typeof postRun === "function") postRun = [ postRun ];
@@ -5053,13 +5103,15 @@ class ExitStatus {
   }
 }
 
+/** @type {!Int32Array} */ var HEAP32;
+
 /** @type {!Int8Array} */ var HEAP8;
+
+/** @type {!Uint32Array} */ var HEAPU32;
 
 const CMD_CLEANUP_THREAD = 6;
 
 const CMD_SPAWN_THREAD = 5;
-
-/** @type {!Int32Array} */ var HEAP32;
 
 var callRuntimeCallbacks = callbacks => {
   while (callbacks.length > 0) {
@@ -5104,6 +5156,12 @@ var handleException = e => {
   //    that wish to return to JS event loop.
   if (e instanceof ExitStatus || e == "unwind") {
     return EXITSTATUS;
+  }
+  checkStackCookie();
+  if (e instanceof WebAssembly.RuntimeError) {
+    if (_emscripten_stack_get_current() <= 0) {
+      err("Stack overflow detected.  You can try increasing -sSTACK_SIZE (currently set to 1048576)");
+    }
   }
   quit_(1, e);
 };
@@ -5491,8 +5549,6 @@ var onPostRuns = [];
 
 var addOnPostRun = cb => onPostRuns.push(cb);
 
-/** @type {!Uint32Array} */ var HEAPU32;
-
 function establishStackSpace(pthread_ptr) {
   var stackHigh = (growMemViews(), HEAPU32)[(((pthread_ptr) + (48)) >> 2)];
   var stackSize = (growMemViews(), HEAPU32)[(((pthread_ptr) + (52)) >> 2)];
@@ -5502,6 +5558,9 @@ function establishStackSpace(pthread_ptr) {
   _emscripten_stack_set_limits(stackHigh, stackLow);
   // Call inside wasm module to set up the stack frame for this pthread in wasm module scope
   stackRestore(stackHigh);
+  // Write the stack cookie last, after we have set up the proper bounds and
+  // current position of the stack.
+  writeStackCookie();
 }
 
 var wasmTableMirror = [];
@@ -5536,6 +5595,7 @@ var invokeEntryPoint = (ptr, arg) => {
   // flag -sEMULATE_FUNCTION_POINTER_CASTS to add in emulation for this x86
   // ABI extension.
   var result = getWasmTableEntry(ptr)(arg);
+  checkStackCookie();
   function finish(result) {
     // In MINIMAL_RUNTIME the noExitRuntime concept does not apply to
     // pthreads. To exit a pthread with live runtime, use the function
@@ -5550,6 +5610,12 @@ var invokeEntryPoint = (ptr, arg) => {
 };
 
 var noExitRuntime = true;
+
+function ptrToString(ptr) {
+  // Convert to 32-bit unsigned value
+  ptr >>>= 0;
+  return "0x" + ptr.toString(16).padStart(8, "0");
+}
 
 var registerTLSInit = tlsInitFunc => PThread.tlsInitFunctions.push(tlsInitFunc);
 
@@ -6166,6 +6232,7 @@ var MainLoop = {
     for (var post of MainLoop.postMainLoop) {
       post();
     }
+    checkStackCookie();
   },
   nextRAF: 0,
   fakeRequestAnimationFrame(func) {
@@ -7863,12 +7930,6 @@ var GLctx;
 /** @type {!Uint16Array} */ var HEAPU16;
 
 const POINTER_MAX = 4294967295;
-
-function ptrToString(ptr) {
-  // Convert to 32-bit unsigned value
-  ptr >>>= 0;
-  return "0x" + ptr.toString(16).padStart(8, "0");
-}
 
 var webglBufferSubData = (target, offset, size, data, src = (growMemViews(), HEAPU8)) => {
   GLctx.bufferSubData(target, offset, src.subarray(data, data + size));
@@ -15922,7 +15983,7 @@ var __emscripten_init_main_thread_js = tb => {
   // Pass the thread address to the native code where they are stored in wasm
   // globals which act as a form of TLS. Global constructors trying
   // to access this value will read the wrong value, but that is UB anyway.
-  __emscripten_thread_init(tb, /*is_main=*/ !ENVIRONMENT_IS_WORKER, /*is_runtime=*/ 1, can_block, /*default_stacksize=*/ 65536, /*start_profiling=*/ false);
+  __emscripten_thread_init(tb, /*is_main=*/ !ENVIRONMENT_IS_WORKER, /*is_runtime=*/ 1, can_block, /*default_stacksize=*/ 1048576, /*start_profiling=*/ false);
   PThread.threadInitTLS();
 };
 
@@ -17118,7 +17179,7 @@ function wn_recv(p, max) {
 }
 
 // Imports from the Wasm binary.
-var _free, _malloc, _main, _wagic_card_art_ready, _calloc, __emscripten_tls_init, _pthread_self, _memcpy, __emscripten_thread_init, ___set_thread_state, __emscripten_thread_crashed, __emscripten_run_js_on_main_thread_done, __emscripten_run_js_on_main_thread, _realloc, __emscripten_thread_free_data, __emscripten_thread_exit, __emscripten_check_mailbox, _setThrew, _emscripten_stack_set_limits, __emscripten_stack_restore, __emscripten_stack_alloc, _emscripten_stack_get_current, __indirect_function_table, wasmTable;
+var _free, _malloc, _main, _wagic_card_art_ready, _calloc, __emscripten_tls_init, _pthread_self, _memcpy, __emscripten_thread_init, ___set_thread_state, __emscripten_thread_crashed, _emscripten_stack_get_end, _emscripten_stack_get_base, __emscripten_run_js_on_main_thread_done, __emscripten_run_js_on_main_thread, _realloc, __emscripten_thread_free_data, __emscripten_thread_exit, __emscripten_check_mailbox, _setThrew, _emscripten_stack_init, _emscripten_stack_set_limits, _emscripten_stack_get_free, __emscripten_stack_restore, __emscripten_stack_alloc, _emscripten_stack_get_current, __indirect_function_table, wasmTable;
 
 function assignWasmExports(wasmExports) {
   _free = wasmExports["free"];
@@ -17132,6 +17193,8 @@ function assignWasmExports(wasmExports) {
   __emscripten_thread_init = wasmExports["_emscripten_thread_init"];
   ___set_thread_state = wasmExports["__set_thread_state"];
   __emscripten_thread_crashed = wasmExports["_emscripten_thread_crashed"];
+  _emscripten_stack_get_end = wasmExports["emscripten_stack_get_end"];
+  _emscripten_stack_get_base = wasmExports["emscripten_stack_get_base"];
   __emscripten_run_js_on_main_thread_done = wasmExports["_emscripten_run_js_on_main_thread_done"];
   __emscripten_run_js_on_main_thread = wasmExports["_emscripten_run_js_on_main_thread"];
   _realloc = wasmExports["realloc"];
@@ -17139,7 +17202,9 @@ function assignWasmExports(wasmExports) {
   __emscripten_thread_exit = wasmExports["_emscripten_thread_exit"];
   __emscripten_check_mailbox = wasmExports["_emscripten_check_mailbox"];
   _setThrew = wasmExports["setThrew"];
+  _emscripten_stack_init = wasmExports["emscripten_stack_init"];
   _emscripten_stack_set_limits = wasmExports["emscripten_stack_set_limits"];
+  _emscripten_stack_get_free = wasmExports["emscripten_stack_get_free"];
   __emscripten_stack_restore = wasmExports["_emscripten_stack_restore"];
   __emscripten_stack_alloc = wasmExports["_emscripten_stack_alloc"];
   _emscripten_stack_get_current = wasmExports["emscripten_stack_get_current"];
@@ -17417,11 +17482,21 @@ function callMain(args = []) {
   }
 }
 
+function stackCheckInit() {
+  // This is normally called automatically during __wasm_call_ctors but need to
+  // get these values before even running any of the ctors so we call it redundantly
+  // here.
+  _emscripten_stack_init();
+  // TODO(sbc): Move writeStackCookie to native to to avoid this.
+  writeStackCookie();
+}
+
 async function run(args = programArgs) {
   if ((ENVIRONMENT_IS_PTHREAD)) {
     initRuntime();
     return;
   }
+  stackCheckInit();
   preRun();
   if (runDependencies) {
     await resolveRunDependencies();
