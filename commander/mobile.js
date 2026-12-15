@@ -48,8 +48,8 @@
   // ---- permanent names: the battlefield is a scaled 3D scene, so a computed 10px label is drawn ~5px. Counter-scale it to 12px on screen ----
   function fitSceneText(row) {
     var k = parseFloat(row.getAttribute("data-scene-scale")); if (!(k > 0)) return;
-    var sc = row.querySelector(".battlefield-scene"), z = 1;
-    if (sc) { var m = /^matrix\(([^,]+),/.exec(getComputedStyle(sc).transform || ""); if (m) z = parseFloat(m[1]) || 1; }
+    var sc = row.querySelector(".battlefield-scene"), z = laneZoom(row);
+    if (sc) { var m = /^matrix\(([^,]+),/.exec(getComputedStyle(sc).transform || ""); if (m) z = (parseFloat(m[1]) || 1) * laneZoom(row); }   // (times the lane's zoom, phone landscape)
     // (on a phone mobile.css also draws each card larger around its centre; its name rule divides this size by that card scale itself)
     var px = Math.min(40, 12 / Math.max(0.05, k * z)).toFixed(2) + "px";
     if (row.style.getPropertyValue("--mob-bf-text") !== px) row.style.setProperty("--mob-bf-text", px);
@@ -84,7 +84,7 @@
     if (!(parseFloat(getComputedStyle(row).getPropertyValue("--mob-cs")) > 1)) {
       var st = sc.querySelectorAll(".game-card"); for (var j = 0; j < st.length; j++) st[j].style.removeProperty("--mob-dx"); return;
     }
-    var k = parseFloat(row.getAttribute("data-scene-scale")) || 1, fit = parseFloat(row.style.getPropertyValue("--mob-fit")) || 1, f = k * fit;
+    var k = parseFloat(row.getAttribute("data-scene-scale")) || 1, fit = parseFloat(row.style.getPropertyValue("--mob-fit")) || 1, f = k * fit * laneZoom(row);
     var s = sc.getBoundingClientRect(), cards = sc.querySelectorAll(".game-card");
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i], r = c.getBoundingClientRect(); if (!r.width) continue;
@@ -93,7 +93,23 @@
       if ((c.style.getPropertyValue("--mob-dx") || "0px") !== nd) c.style.setProperty("--mob-dx", nd);
     }
   }
-  function fitAllScenes() { var r = doc.querySelectorAll("[data-scene-scale]"); for (var i = 0; i < r.length; i++) { fitSceneWidth(r[i]); fitSceneText(r[i]); keepCardsInside(r[i]); } }
+  // Phone landscape: the engine sizes each battlefield lane for its own peeking hand (a 57px land lane + an 83px creature lane in what mobile.css
+  // makes a 108px band), so one player's creatures were drawn over the other's. mobile.css sets the rows to fit the band; each lane is drawn at its
+  // row's height with CSS zoom (row height / the lane's own inline height, never above 1). The name counter-scale and the edge nudge include it.
+  var LAND = W.matchMedia ? W.matchMedia("(max-width: 1023px) and (max-height: 540px) and (orientation: landscape)") : null;
+  function fitLanes() {
+    var ls = doc.querySelectorAll(".mobile-mtga-battlefield-band .mobile-mtga-battlefield-lane");
+    for (var i = 0; i < ls.length; i++) {
+      var l = ls[i], z = "";
+      if (LAND && LAND.matches) {
+        var h = parseFloat(l.style.height), row = l.parentElement, rh = row ? row.clientHeight : 0;
+        if (h > 0 && rh > 0 && rh < h - 0.5) z = (rh / h).toFixed(4);
+      }
+      if (l.style.zoom !== z) l.style.zoom = z;
+    }
+  }
+  function laneZoom(el) { var l = el.closest(".mobile-mtga-battlefield-lane"); var z = l ? parseFloat(l.style.zoom) : NaN; return z > 0 ? z : 1; }
+  function fitAllScenes() { fitLanes(); var r = doc.querySelectorAll("[data-scene-scale]"); for (var i = 0; i < r.length; i++) { fitSceneWidth(r[i]); fitSceneText(r[i]); keepCardsInside(r[i]); } }
   on(W, "ironsmith:battlefield-layout-fitted", function () { requestAnimationFrame(fitAllScenes); });
   on(W, "resize", function () { requestAnimationFrame(fitAllScenes); });
   var fitQueued = false;

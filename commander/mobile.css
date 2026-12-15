@@ -217,6 +217,15 @@ body:has(.hand-card) #ironsmith-join-bar{display:none!important}
 @media (max-width: 1023px) and (max-height: 540px) and (orientation: landscape) {
   body:has(.mobile-decision-dock) .floating-card-preview{display:none!important}
 }
+/* phone landscape: each player's half of the table is 108px here (the hand above is a whole-card strip), but the engine sizes the lanes in it for
+   its own peeking hand: a 57px land lane and an 83px creature lane - 140px in a 108px band. The opponent's creatures were drawn over the top of
+   mine (45px of overlap, measured) and my lands ran under the zone piles. The rows are set to fit the band (44px lands + 64px creatures) and
+   mobile.js draws each lane at its row's height (CSS zoom = row height / the engine's lane height), so every card is whole and nothing overlaps */
+@media (max-width: 1023px) and (max-height: 540px) and (orientation: landscape) {
+  .mobile-mtga-scene{--mob-land-row:44px;--mob-creature-row:64px}
+  .mobile-mtga-battlefield-band .arena-resource-row{height:var(--mob-land-row)!important;min-height:0!important;max-height:var(--mob-land-row)!important}
+  .mobile-mtga-battlefield-band .arena-combat-row{height:var(--mob-creature-row)!important;min-height:0!important;max-height:var(--mob-creature-row)!important}
+}
 /* phone landscape: an opponent's creature lane is drawn taller (83px) than its row (70px), so the bottom of their creatures lies under the top of
    my board, and my board's empty row caught the tap meant for their creature (a Burst Lightning could not target a Goblin Guide). The rows and
    lanes let taps through to whatever is under them; the cards themselves still take them */

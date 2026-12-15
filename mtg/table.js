@@ -118,6 +118,11 @@
     abTxt(); ab.addEventListener('click', () => { try { localStorage.setItem('mtg.autopass', autoOn() ? '0' : '1'); } catch (_e) { /* private mode */ } S.autoOff = !S.autoOff; abTxt(); R.acts._k = ''; render(); });
     for (const m of [R.zoom, R.zone]) m.addEventListener('click', (e) => { if (e.target === m) closeMods(); });
     root.addEventListener('click', onClick);
+    // pointing at a stack item (a mouse) shows its target arrows; leaving the stack goes back to the top item's. A scrolled stack redraws them
+    // (only the arrows move: every item's text already shows where there is a mouse)
+    R.stack.addEventListener('mouseover', (e) => { const si = e.target.closest('.si'); if (si && si._fid != null && S.stkHover !== si._fid) { S.stkHover = S.stkFocus = si._fid; drawArrows(); } });
+    R.stack.addEventListener('mouseleave', () => { if (S.stkHover != null) { S.stkHover = null; S.stkFocus = null; drawArrows(); } });
+    R.stack.addEventListener('scroll', () => drawArrows(), { passive: true });
     root.addEventListener('contextmenu', (e) => { const t = e.target.closest('[data-z]'); if (t && t._c) { e.preventDefault(); openZoom(t._c, +t.dataset.seat, t.dataset.z); } });
     let lp = null;
     // after a long-press Chrome on Android fires contextmenu and often no click, so the "swallow the click" flag is cleared on the next press
@@ -233,7 +238,8 @@
       g.members.push(c);
     }
     // (a group record must not reuse card field names: a card's own "m" is its mana cost)
-    return out.map((x) => (x.members ? Object.assign({}, x.members[x.members.length - 1], { gk: x.grpKey, gn: x.members.length }) : x));
+    // (gus: every member's "u", so a stack target arrow finds the group tile of the land it aims at)
+    return out.map((x) => (x.members ? Object.assign({}, x.members[x.members.length - 1], { gk: x.grpKey, gn: x.members.length, gus: x.members.map((m) => m.u) }) : x));
   }
   // keyed list: reuse the element of each card (so its picture does not reload), in engine order
   function syncList(host, cards, seat, z, mk, upd, keyPrefix) {
@@ -351,6 +357,7 @@
     if (!list.length) zl.appendChild(el('div', 'emp', 'Empty'));
     list.forEach((c, i) => { const ch = mkChip(); updChip(ch, c, S.zone.seat, S.zone.z, i); zl.appendChild(ch); });
     const b = el('button', null, 'Close'); b.type = 'button'; b.addEventListener('click', closeMods); box.appendChild(b); R.zone.appendChild(box);
+    fitNames(R.zone);                                                      // (opened by a tap, between renders: its names are fitted now, not at the next state)
   }
   function renderMenu() {
     const s = S.s;
@@ -402,9 +409,11 @@
   }
   function renderPick() {
     const s = S.s, items = pickItems();
-    if (!items.length) { R.pick.hidden = true; R.pick._k = ''; S.pickOff = null; return; }
+    // a hidden list keeps no chips: its old ringed cards (still in the DOM, out of sight) were found by element searches as if they were choices
+    const hide = () => { R.pick.hidden = true; R.pick._k = ''; if (R.pick.firstChild) R.pick.textContent = ''; };
+    if (!items.length) { hide(); S.pickOff = null; return; }
     const id = JSON.stringify([s.tc.src, s.tc.max, s.turn]);                // this chooser; "Back to the table" hides it until the next one
-    if (S.pickOff === id) { R.pick.hidden = true; return; }
+    if (S.pickOff === id) { hide(); return; }
     const key = JSON.stringify([id, s.tc.n, s.tc.min, items.map((x) => [x.seat, x.z, x.c.u, x.c.i, !!x.c.sel, !!x.c.vt])]);
     if (R.pick._k === key && !R.pick.hidden) return; R.pick._k = key;
     R.pick.hidden = false; R.pick.textContent = '';
@@ -432,7 +441,7 @@
     }
     const bt = el('div', 'pbtns'), add = (t, cls, fn, dis) => { const b = el('button', cls, t); b.type = 'button'; b.disabled = !!dis; b.addEventListener('click', fn); bt.appendChild(b); };
     add('Done', 'pri', () => send('done'), doneOff());
-    add('Back to the table', null, () => { S.pickOff = id; R.pick.hidden = true; });
+    add('Back to the table', null, () => { S.pickOff = id; R.pick.hidden = true; R.pick._k = ''; R.pick.textContent = ''; });
     add('Cancel', 'bad', () => cancelTc());
     box.appendChild(bt); R.pick.appendChild(box);
   }
@@ -458,6 +467,9 @@
     let out = ''; const t = rulesOf(c); if (/any color|any one color/i.test(t)) return 'WUBRG';
     t.replace(/(^|[^A-Za-z])([WUBRG])(?![a-z])/g, (_m, _p, k) => { if (out.indexOf(k) < 0) out += k; return ''; }); return out;
   }
+  // only a land whose rules add mana pays: a fetch land (Evolving Wilds, Bloodstained Mire) or Urza's Saga tapped for a spell opened its library search
+  // instead and the cast was lost (tr4/suite/tstack_cmd.log, tr2_eng/tpay run 2)
+  const makesMana = (c) => { const t = rulesOf(c); return !!BASIC[(c.n || '').toLowerCase()] || !t.trim() || /\badd\b/i.test(t); };   // text unknown (some lands arrive with none): may make mana
   function parseCost(str) {                                               // "{1}{w}{w}" -> { W:2, gen:1, hyb:[['R','G']] }
     const need = { W: 0, U: 0, B: 0, R: 0, G: 0, gen: 0, hyb: [] };
     (str || '').replace(/\{([^}]+)\}/g, (_m, t) => {
@@ -471,7 +483,7 @@
     const need = parseCost(cost), pool = parseCost(p.pool);
     for (const k of ['W', 'U', 'B', 'R', 'G']) { const use = Math.min(need[k], pool[k]); need[k] -= use; pool[k] -= use; }
     let gen = need.gen; const spare = pool.W + pool.U + pool.B + pool.R + pool.G + pool.gen; gen = Math.max(0, gen - spare);
-    const lands = p.bf.map((c, i) => ({ c, i, col: landColors(c) })).filter((x) => x.c.k === 'l' && !x.c.tp);
+    const lands = p.bf.map((c, i) => ({ c, i, col: landColors(c) })).filter((x) => x.c.k === 'l' && !x.c.tp && makesMana(x.c));
     const taken = new Set(), plan = [];
     const take = (pred, want) => { const x = lands.filter((l) => !taken.has(l.i) && pred(l)).sort((a, b) => a.col.length - b.col.length)[0]; if (!x) return false; taken.add(x.i); plan.push({ i: x.i, want: want || '' }); return true; };
     for (const k of ['W', 'U', 'B', 'R', 'G']) for (let n = 0; n < need[k]; n++) if (!take((l) => l.col.indexOf(k) >= 0, k)) return null;
@@ -515,18 +527,34 @@
     const isKind = (x, kind) => kind === 'creature' ? x.k === 'c' : (kind === 'land' ? x.k === 'l' : (kind === 'permanent' || (TKIND[kind] || /./).test(x.ty || '')));
     return !pools.some((p) => p.bf.some((x) => qual(x) && kinds.some((kind) => isKind(x, kind))));
   }
+  // extra costs and graveyard targets the engine's "pl" does not check: Trash for Treasure ("As an additional cost ..., sacrifice an artifact" +
+  // "target artifact card from your graveyard") glowed with no artifact anywhere and the tap ended in a pay prompt nothing could pay (tr4/suite_fix)
+  const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5 };
+  function lacksExtra(c) {
+    const s = S.s, meP = s && s.players[s.loc]; if (!meP) return '';
+    const tx = rulesOf(c), kindOk = (x, kind) => kind === 'creature' ? x.k === 'c' : (kind === 'land' ? x.k === 'l' : (kind === 'permanent' || new RegExp(kind, 'i').test(x.ty || '')));
+    let m = /additional cost to cast [^.]*?,\s*sacrifice (a|an|one|two|three|four|five) (?:other )?(creature|artifact|enchantment|land|permanent)s?\b/i.exec(tx);
+    if (m && meP.bf.filter((x) => kindOk(x, m[2].toLowerCase())).length < NUM[m[1].toLowerCase()]) return 'Nothing to sacrifice';
+    m = /additional cost to cast [^.]*?,\s*discard (a|an|one|two|three) cards?\b/i.exec(tx);
+    if (m && ((meP.hand || []).length - 1) < NUM[m[1].toLowerCase()]) return 'No card to discard';
+    if (/choose (one|two|any)/i.test(tx) || !(c.k === 'i' || c.k === 's')) return '';
+    m = /\btarget (creature|artifact|enchantment|land|planeswalker|permanent|instant|sorcery) card from your graveyard\b/i.exec(tx);
+    if (m && !/ or /i.test(tx.slice(m.index, m.index + m[0].length + 4)) && !(meP.gy || []).some((x) => x !== c && new RegExp(m[1] === 'permanent' ? '.' : m[1], 'i').test(x.ty || ''))) return 'No legal target';
+    return '';
+  }
   // a "respond?" offer is a decision too: a card that can answer it glows, and a tap on it says "respond" first (castCard)
   const answering = () => { const s = S.s; return !!s && respondOffer() && actingMe() && !s.tc && !s.pay && !s.menu && !s.combat && !s.over; };
   function playState(c, seat) {                                          // 'can' | 'no' | '' ('' = not the local player's decision: dim nothing)
     if (!mySide(seat) || !(deciding() || answering())) return '';
     if (!c.pl) return 'no';
-    if (lacksTarget(c)) return 'no';
+    if (lacksTarget(c) || lacksExtra(c)) return 'no';
     if (c.k === 'l' || c.af) return 'can';
     const p = me(); return p && planTaps(p, c.m || '') !== null ? 'can' : 'no';
   }
   function whyNot(c) {                                                   // best guess at the reason; the engine only says yes/no
     const s = S.s, sorcery = !myTurn() || !(s.ph === 4 || s.ph === 10) || s.stack.length > 0;
     if (c.pl && lacksTarget(c)) return 'No legal target';
+    if (c.pl && lacksExtra(c)) return lacksExtra(c);
     if (c.pl) return 'Not enough mana';
     if (c.k === 'l') return sorcery ? 'Lands: your main phase only' : 'Land already played this turn';
     if (c.k === 'i') return 'Cannot be cast right now';
@@ -544,7 +572,7 @@
   // (a looser "any instant / flash text" test held 32 of 32 offers for a flash enchantment the engine said could not be cast)
   function canNow(c) {
     if (!c.pl) return false;
-    if (lacksTarget(c)) return false;
+    if (lacksTarget(c) || lacksExtra(c)) return false;
     if (c.k === 'l' || c.af) return true;
     const p = me(); return !!p && planTaps(p, c.m || '') !== null;
   }
@@ -637,6 +665,8 @@
   }
   function onClick(e) {
     const sk = e.target.closest('.si[data-k]'); if (sk) { if (S.s && S.s.tc && actingMe()) send('s ' + sk.dataset.k); return; }
+    // a tap on any other stack item shows ITS target arrows (again: back to the top item's)
+    const si = e.target.closest('#tbStack .si'); if (si) { S.stkFocus = si._fid != null && S.stkFocus !== si._fid ? si._fid : null; stackFocus(); render(); return; }
     if (e.target.closest('button.info')) { const t = e.target.closest('[data-z]'); if (t && t._c) openZoom(t._c, +t.dataset.seat, t.dataset.z); return; }
     // a player who is a valid target takes the tap ANYWHERE on their bar: the middle of the opponent's bar is the 'Grave 1' / 'Exile 1' counter, and a
     // tap there opened the graveyard list instead of choosing the player - the target choice then never moved (Lightning Bolt, hub_autopass TARGET STUCK)
@@ -783,10 +813,12 @@
   // of leaving an empty band while the other half's names shrink. The rows are then sized to what each half needs; the spare height is split between
   // them (opp's chips sit at the top of its half, mine at the bottom of mine: the spare room is the open felt in the middle).
   // The stack pill floats in a zero-height row, so it never changes these heights.
-  const DENS = ['d1', 'd2', 'd3'];
+  // d4 = the last resort before a scroll bar: art-only card tiles (table.css "mini") - every permanent stays in view, its name is one tap away
+  // (the zoom); no name is drawn, so none is cut. Used only when no level with names fits, even with the smaller hand
+  const DENS = ['d1', 'd2', 'd3', 'd4'];
   // levels 0 and 1 = card tiles (table.css "the Arena look"; 1 = .flat: the lands on the same line as the other permanents when there is width),
   // 2-4 = the chips d1-d3
-  const LVMAX = DENS.length + 1, isTile = (lv) => lv <= 1;
+  const LVMAX = DENS.length + 1, isTile = (lv) => lv <= 1, NAMETOL = 6;
   const setLv = (host, lv) => { host.classList.toggle('d0', lv <= 1); host.classList.toggle('flat', lv === 1); for (let j = 0; j < DENS.length; j++) host.classList.toggle(DENS[j], j + 2 === lv); host.dataset.fit = String(lv); };
   function fieldNeed(host) {                                              // the height this battlefield's content needs at its current level
     const cs = getComputedStyle(host), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
@@ -813,10 +845,11 @@
     // Card tiles beat chips: when the full-size hand leaves room only for chips but the smaller hand lets both halves be tiles, the smaller hand wins.
     let H = 0, need = null, best = null, pick = null;
     for (const h of hosts) h.style.removeProperty('--tz');
+    R.bfO.style.marginBottom = R.bfM.style.marginTop = '';               // (the pill's room in a scrolling table, set below)
     const cfgs = [[false, false], [true, false], [true, true]];
     for (let ci = 0; ci < cfgs.length; ci++) {
       const [small, tight] = cfgs[ci];
-      if (tight && pick) break;                                             // (.tight only when nothing fits at all)
+      if (tight && pick && pick.rank <= 1) break;                           // (.tight only when nothing with names fits)
       R.root.classList.toggle('hand-s', small); R.root.classList.toggle('tight', tight);
       H = sO.offsetHeight; need = [[], []];                                 // (both halves span the whole play area, see below)
       hosts.forEach((h, n) => {
@@ -837,26 +870,41 @@
         const sc = Math.max(a, b) * 100 + (a + b) * 10 + (b > a ? 1 : 0);
         if (!best || sc < best.sc) best = { a, b, sc };
       }
-      if (best && isTile(best.a)) { pick = { small, tight, H, need, best }; break; }
-      if (best && !pick) pick = { small, tight, H, need, best };
+      // a fit's rank: 0 card tiles, 1 chips with names, 2 the art-only level; the best rank wins, the earliest (roomiest) config among equals
+      let rank = !best ? 9 : (isTile(best.a) ? 0 : (Math.max(best.a, best.b) === LVMAX ? 2 : 1));
+      // the densest level WITH names that misses by a few px (its halves' paddings) beats the art-only level: a blockers step on a sideways phone
+      // missed by 1px and drew every attacker as a bare picture (x_mid_combat). Rank 1.5: a real fit with names, in a later config, still wins
+      if (rank >= 2) { const d = LVMAX - 1; if (need[0][d] + need[1][d] - (H - 2 - pillH) <= NAMETOL) { best = { a: d, b: d, sc: d * 200 }; rank = 1.5; } }
+      if (best && (!pick || rank < pick.rank)) pick = { small, tight, H, need, best, rank };
+      if (rank === 0) break;
     }
     if (pick) { ({ H, need, best } = pick); R.root.classList.toggle('hand-s', pick.small); R.root.classList.toggle('tight', pick.tight); }
-    // a wide screen with room to spare: the tiles grow (the largest step at which both halves still fit)
+    // a wide screen with room to spare: the tiles grow (the largest step at which both halves still fit).
+    // Each step is tried with the hand as it is, then with the smaller hand (bigger cards on the table beat bigger cards in the hand). The lands keep a
+    // line of their own (Arena's back row) unless putting them on the creatures' line (.flat) lets the tiles grow a fifth more - a short laptop table
+    // that fits ~90px tiles with two lines fits ~150px tiles with one
     if (best && isTile(best.a) && isTile(best.b) && R.root.clientWidth > R.root.clientHeight) {
-      setLv(R.bfO, best.a); setLv(R.bfM, best.b);
-      // (each step is tried with the hand as it is, then with the smaller hand: bigger cards on the table beat bigger cards in the hand)
-      const small0 = R.root.classList.contains('hand-s'); let grown = false;
-      for (const z of [1.6, 1.45, 1.3, 1.15]) {
+      const small0 = R.root.classList.contains('hand-s'), ZS = [2.2, 2, 1.9, 1.75, 1.6, 1.45, 1.3, 1.15];
+      const tryZ = (z, la, lb) => {
+        setLv(R.bfO, la); setLv(R.bfM, lb);
         for (const sm of small0 ? [true] : [false, true]) {
           R.root.classList.toggle('hand-s', sm);
           for (const h of hosts) h.style.setProperty('--tz', String(z));
           const Hz = sO.offsetHeight;
           const nz = hosts.map((h) => { h.style.overflowY = 'hidden'; fitNames(h); const v = Math.max(h._colMin || 0, h.parentElement.offsetHeight - h.offsetHeight + fieldNeed(h)); h.style.overflowY = ''; return v; });
-          if (nz[0] + nz[1] <= Hz - 2 - pillH) { H = Hz; need = [need[0].slice(), need[1].slice()]; need[0][best.a] = nz[0]; need[1][best.b] = nz[1]; grown = true; break; }
+          if (nz[0] + nz[1] <= Hz - 2 - pillH) return { z, la, lb, sm, Hz, nz };
         }
-        if (grown) break;
-      }
-      if (!grown) { for (const h of hosts) h.style.removeProperty('--tz'); R.root.classList.toggle('hand-s', small0); }
+        return null;
+      };
+      // (--tz caps: clamp() keeps a tile at most 136px * tz, so steps past what the height allows are skipped quickly)
+      let sep = null, flat = null;
+      for (const z of ZS) if ((sep = tryZ(z, best.a, best.b))) break;
+      if (best.a === 0 || best.b === 0) for (const z of ZS) { if (sep && z < sep.z * 1.2) break; if ((flat = tryZ(z, 1, 1))) break; }
+      const g = flat || sep;
+      if (g) {
+        setLv(R.bfO, g.la); setLv(R.bfM, g.lb); R.root.classList.toggle('hand-s', g.sm); for (const h of hosts) h.style.setProperty('--tz', String(g.z));
+        best = Object.assign({}, best, { a: g.la, b: g.lb }); H = g.Hz; need = [need[0].slice(), need[1].slice()]; need[0][g.la] = g.nz[0]; need[1][g.lb] = g.nz[1];
+      } else { setLv(R.bfO, best.a); setLv(R.bfM, best.b); for (const h of hosts) h.style.removeProperty('--tz'); R.root.classList.toggle('hand-s', small0); }
     }
     const room = H - 2;
     S.layDbg = { H, need, best, small: R.root.classList.contains('hand-s') };
@@ -873,6 +921,8 @@
     hM = Math.round(hM); hO = H - hM;
     sO._bx = hM; sO.style.borderBottom = hM + 'px solid transparent'; sM._bx = hO; sM.style.borderTop = hO + 'px solid transparent';
     R.root.style.setProperty('--ro', Math.max(1, Math.round(hO * 10)) + 'fr'); R.root.style.setProperty('--rm', Math.max(1, Math.round(hM * 10)) + 'fr');
+    // a table that scrolls has no open felt between the halves: the stack pill gets its room from both fields' inner edges (it covered cards)
+    if (!best && pillH) { const hp = Math.ceil(pillH / 2) + 'px'; R.bfO.style.marginBottom = hp; R.bfM.style.marginTop = hp; }
     // still more than fits: the field scrolls (overflow-y), and a pill at its bottom edge says so, so no permanent is out of sight unannounced
     for (const h of hosts) h.classList.toggle('more', h.clientHeight > 0 && h.scrollHeight > h.clientHeight + 1);
   }
@@ -885,7 +935,7 @@
     const chips = [...root.querySelectorAll('.chip')], names = [...root.querySelectorAll('.chip .cn, .hc .hbn, .stack .stx')];
     for (const c of chips) if (c.classList.contains('fitgrow')) { c.classList.remove('fitgrow'); c.style.minHeight = ''; }
     for (const e of names) { if (e.classList.contains('nfit3')) e.textContent = e.textContent.replace(/\u00ad/g, ''); e.classList.remove('nfit1', 'nfit2', 'nfit3'); }
-    const grow = chips.filter((c) => c._n && c.offsetParent && !c.closest('.bf.d0') && (cut(c._n) || (c._t && getComputedStyle(c._t).display !== 'none' && cut(c._t)))).map((c) => [c, c.offsetHeight]);
+    const grow = chips.filter((c) => c._n && c.offsetParent && !c.closest('.bf.d0') && !c.closest('.bf.d4') && (cut(c._n) || (c._t && getComputedStyle(c._t).display !== 'none' && cut(c._t)))).map((c) => [c, c.offsetHeight]);
     for (const [c, h] of grow) { c.style.minHeight = h + 'px'; c.classList.add('fitgrow'); }   // (not 'grow': that is the player strip's spacer, hidden in portrait / big landscape - a commander chip given it vanished)
     let todo = names.filter((e) => e.offsetParent && getComputedStyle(e).whiteSpace !== 'nowrap');
     for (const k of ['nfit1', 'nfit2', 'nfit3']) {
@@ -1011,9 +1061,132 @@
     if (L.scrollHeight > L.clientHeight + 1) pc.style.display = 'none';
     L.style.top = (t + 8 + Math.max(0, (room - L.offsetHeight) / 2)) + 'px';
   }
+  // a big screen with a mouse (table.css "the hand fan"): the hand is a fan at the bottom edge, as on Arena - the cards overlap when they do not fit
+  // side by side, turn a little away from the middle and sit lower toward the ends; the lower part of each card is under the screen's edge, and the
+  // card under the pointer rises whole. Sets per card --rot / --arc, and the overlap --ov on the hand
+  const FAN = '(orientation: landscape) and (min-width: 1200px) and (min-height: 700px)', COARSE = '(pointer: coarse)';   // (table.css: not on a touch tablet)
+  function fanHand() {
+    const h = R.hand, on = !!(window.matchMedia && matchMedia(FAN).matches && !matchMedia(COARSE).matches); R.root.classList.toggle('fan', on);
+    const cs = [...h.children].filter((e) => e.classList.contains('hc'));
+    if (!on || !cs.length) { if (h._fan) { h._fan = ''; h.style.removeProperty('--ov'); for (const e of cs) { e.style.removeProperty('--rot'); e.style.removeProperty('--arc'); } } return; }
+    const n = cs.length, w = cs[0].offsetWidth || 1, W = h.clientWidth - 48;
+    // the fan's width: side by side with a small gap while that fits in 4/5 of the screen (Arena's hand never spans the whole width), else overlapping
+    const room = Math.max(w * 2, Math.min(W, Math.max(w * 5.2, W * .8))), gap = 10;
+    const ov = n < 2 ? 0 : (n * w + (n - 1) * gap <= room ? -gap : Math.min(w * .72, (n * w - room) / (n - 1)));   // (margin-left = -ov)
+    // (the cards' identities are in the key: a card played and one drawn keep the count, and the new card had no angle - the others kept their old ones)
+    const k = JSON.stringify([n, w, W, cs.map((e) => (e._c ? e._c.u : ''))]); if (h._fan === k) return; h._fan = k;
+    h.style.setProperty('--ov', ov.toFixed(1) + 'px');
+    const mid = (n - 1) / 2, deg = Math.min(3.2, 22 / Math.max(n, 1));
+    cs.forEach((e, i) => { const d = i - mid; e.style.setProperty('--rot', (d * deg).toFixed(2) + 'deg'); e.style.setProperty('--arc', (Math.abs(d) * Math.abs(d) * Math.min(2.4, 30 / (n * n / 4 + 1)) + Math.abs(d) * 1.5).toFixed(1) + 'px'); });
+  }
+  // a big landscape screen: the stack is a column on the felt at the right (table.css), between the opponent's side and the dock - never over the top
+  // bar or the dock (a long stack ran up under "Classic view"). Taller than that room: it scrolls (and redraws its arrows)
+  const DESK = '(orientation: landscape) and (min-width: 1200px) and (min-height: 700px)';
+  function fitStack() {
+    const st = R.stack;
+    if (!(window.matchMedia && matchMedia(DESK).matches) || R.mid.parentElement !== R.root) { if (st.style.top) { st.style.top = ''; st.style.maxHeight = ''; } return; }
+    if (!S.s || !S.s.stack.length) return;                                // (an emptied stack keeps its place while it fades out)
+    const t = R.plO.parentElement.getBoundingClientRect().top + 8, b = R.prompt.parentElement.getBoundingClientRect().top - 8, room = Math.max(120, b - t);
+    st.style.maxHeight = room + 'px'; st.style.top = (t + Math.max(0, (room - st.offsetHeight) / 2)) + 'px';
+  }
   // the game clock (SpellTable's timer): minutes:seconds since this game's first state, ticking once a second while the table shows
   setInterval(() => { if (!R || !Log.t0 || !document.body.classList.contains('dom-table')) return; const t = Math.max(0, Math.floor((Date.now() - Log.t0) / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60;
     const txt = (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0'); if (R.clock && R.clock.textContent !== txt) R.clock.textContent = txt; }, 1000);
+  // ---- the stack: one item per object, newest first. Each item: the card's picture, its name, an ability's own text (engine "txt"), and what it
+  // aims at (engine "tg") - as a line "Target: ..." and as an arrow on the table (drawArrows).
+  // When the stack empties the pill keeps its last items while it fades out (clearing it first showed an empty pill for the fade).
+  // Only EXACT duplicates share an item with a count ("x3"): same source card (engine "su"), same ability text and same targets - e.g. three
+  // "Urza's Saga" chapter triggers. Two Soul Wardens' triggers are two items (two sources); an entry that is a target choice is always its own item
+  // (it is tapped by its own index). An engine without "su" (before PATCHES.md item 17) groups alike neighbours by name, as before.
+  const isAb = (it) => /^StackAbility/.test(it.n);
+  const stackSrc = (it) => (isAb(it) ? ((/Source: ([^)]*)\)/.exec(it.n) || [])[1] || it.src || '').trim() : it.n);
+  function sameEntry(a, b) {
+    if (a.vt || a.sel || b.vt || b.sel || a.n !== b.n || !!a.sp !== !!b.sp) return false;
+    if (a.su != null || b.su != null) return a.su === b.su && (a.txt || '') === (b.txt || '') && JSON.stringify(a.tg || []) === JSON.stringify(b.tg || []);
+    return a.src === b.src && a.own === b.own;
+  }
+  // a target in words: a card / spell by its name, a player as "you" / "the computer" / "your opponent"
+  function targetWords(t) {
+    const s = S.s;
+    if (t.p != null) { if (t.p === s.loc) return 'you'; const p = s.players[t.p]; return p ? (p.ai ? 'the computer' : 'your opponent') : 'a player'; }
+    return (t.n || 'a card') + (t.k != null ? ' (on the stack)' : '');
+  }
+  function renderStack(s) {
+    R.mid.classList.toggle('on', !!s.stack.length);
+    if (!s.stack.length) { if (R.arrows) R.arrows.textContent = ''; S.stkFocus = S.stkHover = null; return; }
+    const sk = JSON.stringify([s.stack, s.loc]); if (R.stack._k === sk) return; R.stack._k = sk;
+    R.stack.textContent = ''; R.stack.scrollTop = 0; R.stack.appendChild(el('span', 'sl', 'Stack'));   // (a new stack starts at its top item)
+    const grp = [];
+    for (const it of s.stack.slice().reverse()) { const g = grp[grp.length - 1]; if (g && sameEntry(g.it, it)) { g.n++; g.ks.push(it.k); } else grp.push({ it, n: 1, ks: [it.k] }); }
+    for (const { it, n, ks } of grp) {
+      const ab = isAb(it), pn = stackSrc(it), e = el('span', 'si' + (it.vt ? ' vt' : '') + (it.sel ? ' sel' : '') + (ab ? ' isab' : ''));
+      const th = el('span', 'sth' + (ab ? ' ab' : '')); if (pn) paintArt(th, pn, true); e.appendChild(th);
+      const body = el('span', 'sbd');
+      const head = el('span', 'shd'); head.appendChild(el('span', 'stx', ab ? (pn || ownerAbility(it)) : stackLabel(it))); if (n > 1) head.appendChild(el('b', 'sn', 'x' + n)); body.appendChild(head);
+      // the ability's text in the engine's words ("Deal 4 Damage"); a spell's own text is on its card (the zoom)
+      if (ab) body.appendChild(el('span', 'sab', 'Ability' + (it.txt ? ': ' + it.txt : '')));
+      const tg = (it.tg || []).map(targetWords); if (tg.length) body.appendChild(el('span', 'stg', 'Target: ' + tg.join(', ')));
+      e.appendChild(body);
+      e._tg = it.tg || []; e._ks = ks;                                    // (ks: the engine indices this item stands for - a target "k" points at one)
+      e._fid = it.id != null ? 'i' + it.id : 'k' + it.k;                 // (the focus follows the OBJECT: an index is reused by the next object once this one resolves)
+      if (it.vt || it.sel) e.dataset.k = it.k;
+      R.stack.appendChild(e);
+    }
+    stackFocus();
+  }
+  // the element on the table that stands for a target: a permanent's tile (a group of lands counts for each of its members), a commander chip,
+  // a player's strip, or another item on the stack
+  function targetEl(t) {
+    if (t.p != null) { const s = S.s; return t.p === s.loc ? R.plM : (s.players[t.p] ? R.plO : null); }
+    if (t.k != null) { for (const e of R.stack.querySelectorAll('.si')) if (e._ks && e._ks.indexOf(t.k) >= 0) return e; return null; }
+    if (t.u == null) return null;
+    for (const h of [R.bfO, R.bfM, R.plO, R.plM]) for (const e of h.querySelectorAll('[data-z]')) if (e._c && (e._c.u === t.u || (e._c.gus && e._c.gus.indexOf(t.u) >= 0))) return e;
+    return null;
+  }
+  // target arrows (gold = target, the colour rule), as on Arena: from ONE stack item - the one about to resolve (the top), or the one the player points
+  // at (hover) or taps - to what it aims at. All items at once crossed the whole board with lines. Drawn over the felt; nothing to tap (taps go through).
+  // The arrow starts at the item's edge that faces the target and its head stops at the target's edge, so it never lies on the target's name.
+  // the item whose text and arrows show: the one the player points at / tapped, else the top one (.open: on a phone held upright the other items are
+  // only their pictures - a row of whole texts ran off the screen - and a tap opens one; .aim: its arrows are drawn)
+  function stackFocus() {
+    const items = [...R.stack.querySelectorAll('.si')];
+    let foc = items.find((e) => S.stkFocus != null && e._fid === S.stkFocus) || null;
+    if (!foc && S.stkFocus != null) S.stkFocus = null;                     // (that object left the stack)
+    foc = foc || items[0] || null;
+    for (const e of items) { e.classList.toggle('open', e === foc); e.classList.toggle('aim', e === foc && !!(e._tg && e._tg.length)); }
+    return foc;
+  }
+  function drawArrows() {
+    if (!R) return;
+    if (!R.arrows) { R.arrows = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); R.arrows.setAttribute('class', 'tbarrows'); R.arrows.setAttribute('aria-hidden', 'true'); R.root.appendChild(R.arrows); }
+    const svg = R.arrows; svg.textContent = '';
+    const foc = stackFocus();
+    if (!foc || !S.s || !S.s.stack.length || !R.mid.classList.contains('on') || document.body.classList.contains('tbl-classic')) return;
+    // an item scrolled out of the stack's own view draws nothing (its arrow came out of nowhere)
+    const a = foc.getBoundingClientRect(), box = R.stack.getBoundingClientRect(); if (a.width <= 0 || a.bottom < box.top + 8 || a.top > box.bottom - 8 || a.right < box.left + 8 || a.left > box.right - 8) return;
+    const NS = 'http://www.w3.org/2000/svg', mk = (tag, at) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); return n; };
+    const defs = mk('defs', {}), mrk = mk('marker', { id: 'tbArrowHead', viewBox: '0 0 10 10', refX: '6', refY: '5', markerWidth: '4', markerHeight: '4', orient: 'auto-start-reverse' });
+    mrk.appendChild(mk('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#f3c64a', stroke: '#1c1503', 'stroke-width': '1' })); defs.appendChild(mrk); svg.appendChild(defs);
+    const vis = { l: Math.max(a.left, box.left), r: Math.min(a.right, box.right), t: Math.max(a.top, box.top), b: Math.min(a.bottom, box.bottom) };
+    for (const t of foc._tg || []) {
+      const te = targetEl(t); if (!te || te === foc) continue;
+      const b = te.getBoundingClientRect(); if (b.width <= 0) continue;
+      const bx = (b.left + b.right) / 2, by = (b.top + b.bottom) / 2;
+      // start: the middle of the item's side that faces the target
+      let sx, sy;
+      if (bx < vis.l) { sx = vis.l; sy = (vis.t + vis.b) / 2; } else if (bx > vis.r) { sx = vis.r; sy = (vis.t + vis.b) / 2; } else if (by < vis.t) { sx = (vis.l + vis.r) / 2; sy = vis.t; } else { sx = (vis.l + vis.r) / 2; sy = vis.b; }
+      // end: where the line from the start to the target's centre enters the target's box, a few px outside it
+      let dx = bx - sx, dy = by - sy; const d = Math.hypot(dx, dy); if (d < 30) continue;
+      const hw = (b.right - b.left) / 2 + 3, hh = (b.bottom - b.top) / 2 + 3, f = Math.min(Math.abs(dx) > .01 ? hw / Math.abs(dx) : Infinity, Math.abs(dy) > .01 ? hh / Math.abs(dy) : Infinity, 1);
+      const ex = bx - dx * f, ey = by - dy * f; dx = ex - sx; dy = ey - sy; if (Math.hypot(dx, dy) < 12) continue;
+      const cx = (sx + ex) / 2 - dy * .16, cy = (sy + ey) / 2 + dx * .16, path = 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1);
+      svg.appendChild(mk('path', { d: path, fill: 'none', stroke: '#000', 'stroke-opacity': '.6', 'stroke-width': '7', 'stroke-linecap': 'round' }));
+      svg.appendChild(mk('path', { d: path, fill: 'none', stroke: '#f3c64a', 'stroke-width': '3.5', 'stroke-linecap': 'round', 'marker-end': 'url(#tbArrowHead)' }));
+      svg.appendChild(mk('circle', { cx: sx.toFixed(1), cy: sy.toFixed(1), r: '4', fill: '#f3c64a', stroke: '#1c1503', 'stroke-width': '1.5' }));
+    }
+  }
+  let arrowT = 0;
+  function arrowsSoon() { drawArrows(); clearTimeout(arrowT); arrowT = setTimeout(drawArrows, 380); }   // again once the pill's grow-in and the cards' slides end
   function render() {
     const s = S.s; if (!s || !R) return;
     logEvents(s); renderLog(); renderLast();
@@ -1033,16 +1206,12 @@
     syncList(R.hand, loc.hand, loc.seat, 'h', mkHand, updHand, 'h');
     // an empty hand gives its row back to the battlefields (a sideways phone kept 36% of its height for no cards)
     R.root.classList.toggle('nohand', !loc.hand.length);
-    revealPlayable();
+    fanHand(); revealPlayable();
     // stack. A sideways phone has no free felt between the two rows of tiles: the stack goes into the right column, under the prompt (table.css)
     { const side = !!(window.matchMedia && matchMedia('(max-height: 460px) and (orientation: landscape)').matches);
       if (side && R.mid.parentElement !== R.acts.parentElement) R.acts.parentElement.insertBefore(R.mid, R.log);
       else if (!side && R.mid.parentElement !== R.root) R.root.insertBefore(R.mid, R.bfM.parentElement); }
-    // when the stack empties the pill keeps its last items while it fades out (clearing it first showed an empty pill for the fade)
-    // The engine can hold several separate objects that read exactly alike (seen: three "StackAbility (Source: Urza's Saga)", engine indices 5/6/7 -
-    // the state gives no ability text or target to tell them apart). They are not merged away: alike entries next to each other show as ONE item
-    // with a count ("x3"); an entry that is a target choice is always its own item (it is tapped by its own index)
-    const sk = JSON.stringify(s.stack); R.mid.classList.toggle('on', !!s.stack.length); if (s.stack.length && R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; R.stack.appendChild(el('span', 'sl', 'Stack')); const grp = []; for (const it of s.stack.slice().reverse()) { const g = grp[grp.length - 1], same = g && !it.vt && !it.sel && !g.it.vt && !g.it.sel && g.it.n === it.n && g.it.src === it.src && g.it.own === it.own && !!g.it.sp === !!it.sp; if (same) g.n++; else grp.push({ it, n: 1 }); } for (const { it, n } of grp) { const e = el('span', 'si' + (it.vt ? ' vt' : '') + (it.sel ? ' sel' : '')); const pn = /^StackAbility/.test(it.n) ? ((/Source: ([^)]*)\)/.exec(it.n) || [])[1] || it.src || '').trim() : it.n; const th = el('span', 'sth' + (/^StackAbility/.test(it.n) ? ' ab' : '')); if (pn) paintArt(th, pn, true); e.appendChild(th); e.appendChild(el('span', 'stx', stackLabel(it))); if (n > 1) e.appendChild(el('b', 'sn', 'x' + n)); if (it.vt || it.sel) e.dataset.k = it.k; R.stack.appendChild(e); } }
+    renderStack(s);
     // ---- next step (the dock): always say what to do now, like Arena does; the forward button is loud only when nothing else is worth doing ----
     const mine = actingMe(), my = myTurn(), phase = PH[s.ph] || s.phn || '';
     let landN = 0, spellN = 0; for (const c of loc.hand.concat(loc.cmd)) if (playState(c, loc.seat) === 'can') { if (c.k === 'l') landN++; else spellN++; }
@@ -1130,6 +1299,9 @@
     }
     // the halves are sized last, once every other row (the dock's prompt and buttons too) has its height for this state
     fitNames(); layoutSides(); fitNames(); fitLast();
+    if (s.stack.length) fitNames(R.mid);
+    fitStack();
+    arrowsSoon();                                                          // (before Fx.after: the rectangles are the cards' final places, not mid-slide)
     Fx.after();
     renderPick(); renderMenu(); renderZoom(); if (S.zone) renderZone();
     for (const m of [R.pick, R.zone]) if (!m.hidden) fitNames(m);

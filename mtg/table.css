@@ -128,7 +128,7 @@ body.dom-table:not(.tbl-classic) #tbl { display: grid; }
    A group's count ("x4") follows the name on the same line, so it never covers the art strip, the TAP badge or the read button */
 #tbl .chip .nl { display: flex; align-items: center; gap: 4px; min-width: 0; }
 #tbl .chip .cn { display: block; flex: 0 1 auto; min-width: 0; font-weight: 700; font-size: max(12px, calc(var(--u) * 1)); line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; word-break: normal; overflow-wrap: normal; }
-#tbl .chip .ct { font-size: max(12px, calc(var(--u) * .8)); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tbl .chip .ct { font-size: max(12px, calc(var(--u) * .8)); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: clip; }   /* never an ellipsis: a cut type line makes the chip grow (table.js fitNames .fitgrow) */
 #tbl .chip.haspt .ct { padding-right: 3.2em; }
 #tbl .chip .pt { position: absolute; right: 0; bottom: 0; background: #0c1210e6; border-top-left-radius: 8px; padding: 0 calc(var(--u) * .5); font-weight: 800; font-size: max(13px, calc(var(--u) * 1.15)); line-height: 1.2; border-left: 1px solid #3a4f47; border-top: 1px solid #3a4f47; }
 #tbl .chip .pt.dmg { color: #ff8a80; }
@@ -939,3 +939,130 @@ html body #tbl .mid .stack .sn { font-family: var(--mtg-name) !important; }
 #tbl.direct .bf.d0 .chip .info { flex: none !important; min-height: 24px !important; }
 #tbl.direct .bf.d0 .chip.tok .cn { flex-basis: auto !important; }
 #tbl .lastp .lpl .li[hidden] { display: none; }
+
+/* ---------- a stack item: picture, then the name (with an "xN" count for exact duplicates), an ability's own text, and its target (table.js
+   renderStack); target arrows run from the item to what it aims at, gold like every target (table.js drawArrows) ---------- */
+#tbl .mid .stack .si { align-items: center; }
+#tbl .mid .stack .sbd { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#tbl .mid .stack .shd { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#tbl .mid .stack .sab, #tbl .mid .stack .stg { font-size: max(12px, calc(var(--u) * .78)); line-height: 1.18; font-weight: 400; white-space: normal; overflow-wrap: normal; }
+#tbl .mid .stack .sab { color: #d9d3c4; }
+#tbl .mid .stack .stg { color: #f3d98a; }
+#tbl .tbarrows { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 5; pointer-events: none; overflow: visible; }
+body.tbl-classic #tbl .tbarrows { display: none; }
+@media (orientation: portrait) {
+  #tbl .mid .stack .sab, #tbl .mid .stack .stg { font-size: 12px; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  #tbl .dock .mid .stack .sab, #tbl .dock .mid .stack .stg { font-size: 12px; }
+}
+/* the stack can be scrolled and pointed at (a tap / hover on an item shows its arrows) while it shows */
+#tbl .mid.on .stack { pointer-events: auto; }
+#tbl .mid .stack { overflow-anchor: none; }
+/* a column stack that scrolls starts at its top (centred, its first items were above the scroll start and out of reach) */
+#tbl .dock .mid .stack { justify-content: flex-start; }
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) { #tbl .mid .stack { justify-content: flex-start; } }
+#tbl .mid .stack .si.aim { border-color: var(--pri); box-shadow: 0 0 0 1px var(--pri); }
+#tbl .mid .stack .si.vt.aim, #tbl .mid .stack .si.sel.aim { border-color: var(--tgt); box-shadow: 0 0 0 2px var(--tgt); }
+/* a big landscape screen: a fixed column at the right, placed by table.js fitStack between the opponent's side and the dock; it scrolls when taller */
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) {
+  #tbl .mid .stack { position: fixed; top: 64px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; transform: scale(.94); transform-origin: 100% 50%; }
+  #tbl .mid.on .stack { transform: none; }
+  #tbl .mid .stack .si { flex: none; }
+}
+/* a sideways phone: the stack shares the right column with the prompt; the prompt stays whole and the stack scrolls in what is left */
+@media (max-height: 460px) and (orientation: landscape) {
+  #tbl .dock .prompt { flex: 0 0 auto; }
+  #tbl .dock .mid.on { display: flex; flex-direction: column; }
+  #tbl .dock .mid .stack { flex: 0 1 auto; min-height: 0; }
+  #tbl .dock .mid .stack .si { flex: none; }
+}
+/* a phone held upright: the stack is one row - the open item (the top one, or the one tapped) with its name, ability text and target, the others as
+   their pictures (a tap opens one); a choice on the stack always shows its name */
+@media (orientation: portrait) {
+  #tbl .mid .stack .si.open { flex: 0 1 auto; min-width: min(60vw, 250px); max-width: none; }
+  #tbl .mid .stack .si:not(.open) { flex: none; }
+  #tbl .mid .stack .si:not(.open):not(.vt):not(.sel) { padding: 2px; }
+  #tbl .mid .stack .si:not(.open):not(.vt):not(.sel) .sbd { display: none; }
+  #tbl .mid .stack .si:not(.open):not(.vt):not(.sel) .sth { width: 30px; }
+}
+
+/* ---------- the hand fan (a big screen with a mouse; table.js fanHand sets .fan, --ov, --rot, --arc): as on Arena, the hand is a fan along the bottom
+   edge - each card shows its band (name, cost, read button) and the top of its art, the rest is under the screen's edge - so the battlefields get the
+   height for big card tiles. The card under the pointer rises whole. The dock (prompt + buttons) moves to the right-hand column, above the hand. ---------- */
+/* (a big screen whose main pointer is not a finger: a mouse / trackpad - a touch tablet keeps the whole-card hand) */
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) { @media not all and (pointer: coarse) {
+  #tbl { --hcw: min(calc(var(--u) * 9.6), 19vh); --hvis: .5; --hrow: calc(var(--hcw) * 1.3934 * var(--hvis) + 14px); }
+  #tbl.nohand { --hrow: 40px; }
+  #tbl .hand { height: var(--hrow); box-sizing: border-box; overflow: visible; padding: 14px 24px 0; gap: 0; justify-content: center; align-items: flex-start; position: relative; z-index: 8;
+    background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.45)); border-top: 0; scroll-snap-type: none; }
+  #tbl .hc, #tbl.hand-s .hc { width: var(--hcw); margin-left: calc(-1 * var(--ov, 0px)); rotate: var(--rot, 0deg); transform: translateY(var(--arc, 0px)); transform-origin: 50% 100%;
+    transition: transform .22s cubic-bezier(.2,.8,.2,1), rotate .22s cubic-bezier(.2,.8,.2,1), filter .2s; }
+  #tbl .hc:first-child { margin-left: 0; }
+  #tbl .hc.can { transform: translateY(calc(var(--arc, 0px) - 10px)); }
+  #tbl .hc:hover { z-index: 20; rotate: 0deg; transform: translateY(calc(var(--hcw) * 1.3934 * (var(--hvis) - 1) - 22px)) scale(1.14); }
+  #tbl .hc .face { box-shadow: 0 -2px 14px rgba(0,0,0,.6); }
+  /* the band over the card's title bar (the part that shows) */
+  #tbl .hc .hb { top: 0; bottom: auto; border-top: 0; border-bottom: 1px solid rgba(236,230,214,.2); background: linear-gradient(180deg, rgba(6,8,7,.97), rgba(6,8,7,.9)); }
+  #tbl.nohand .hand::before { align-self: center; }
+  /* the dock: the right-hand column, right above the hand (the stack / last-played column ends above it, table.js fitStack / fitLast) */
+  #tbl .dock { position: fixed; right: 14px; bottom: calc(var(--hrow) + 10px); width: calc(var(--lpw) + 10px); box-sizing: border-box; z-index: 7; flex-direction: column; align-items: stretch; gap: 8px;
+    padding: 10px; border-radius: 14px; border: 1px solid rgba(236,230,214,.16); border-top-width: 2px; background: rgba(4,7,6,.78); box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  #tbl.acting .dock { border-color: #6f7f78; }
+  #tbl.has-plays .dock { border-color: var(--can); background: linear-gradient(180deg, rgba(87,240,138,.14), rgba(4,7,6,.82) 60%); }
+  #tbl .prompt { font-size: max(15px, calc(var(--u) * .9)); line-height: 1.25; }
+  #tbl .acts { flex-direction: column; margin: 0; max-width: none; align-items: stretch; gap: 8px; }
+  #tbl .acts button { width: 100%; min-width: 0; min-height: 48px; font-size: max(15px, calc(var(--u) * .85)); padding: 6px 10px; }
+  #tbl .acts button.go { order: 9; min-height: 56px; min-width: 0; font-size: max(17px, calc(var(--u) * .95)); }
+} }
+
+/* ---------- zone lists (graveyard, exile, command zone, choices): every chip's name and type line whole - the chip grows to the lines they take
+   (the type line was cut "Land..." by an ellipsis) ---------- */
+#tbl .zl .chip, #tbl .zl .chip.land { height: auto; min-height: 48px; }
+#tbl .zl .chip .nb { padding-top: 4px; padding-bottom: 4px; }
+#tbl .zl .chip .cn, #tbl .zl .chip .ct { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: normal; }
+#tbl .zl .chip .art { align-self: stretch; }
+
+/* ---------- a big landscape screen's player column: the commander is a small card - its art as a band across the top (the P/T on it, the badges
+   at its left), then the name across the chip's whole width (a long one-word name takes two tidy lines, not five beside the art), then the tax ---------- */
+@media (orientation: landscape) and (min-height: 860px) {
+  #tbl .side > .pl .cmdrow .chip { flex-direction: column; align-items: stretch; height: auto !important; min-height: 0 !important; }
+  #tbl .side > .pl .cmdrow .chip .art { width: auto !important; height: calc(var(--u) * 3.2); flex: none; background-size: 100% auto !important; background-position: 50% 24% !important; }
+  #tbl .side > .pl .cmdrow .chip .nb { padding: 5px 8px 6px !important; }
+  #tbl .side > .pl .cmdrow .chip .nl { align-items: center; }
+  #tbl .side > .pl .cmdrow .chip .cn { flex: 1 1 auto !important; text-align: left; }
+  #tbl .side > .pl .cmdrow .chip .pt { position: absolute !important; right: 4px; top: calc(var(--u) * 3.2 - 1.55em); bottom: auto !important; left: auto; height: auto; margin: 0 !important; background: #0b0f0e; border: 1px solid rgba(236,230,214,.75) !important; }
+  #tbl .side > .pl .cmdrow .chip .ct.ctr { margin-top: 2px; }
+  /* (the "i" sits on the art band, at its bottom-left, not over the name) */
+  #tbl .side > .pl .cmdrow .chip .info { position: absolute !important; left: 4px !important; right: auto !important; top: calc(var(--u) * 3.2 - 28px) !important; bottom: auto !important; transform: none !important; margin: 0 !important; z-index: 2; }
+}
+
+/* ---------- level d4 ("mini", table.js layoutSides): a board too crowded for any level with names (a late Commander board on a phone) - every
+   permanent is a small square of its art, so all of them stay in view instead of a scroll that cuts rows off. No name is drawn (none is cut): a tap
+   opens the card (in a target / attack prompt a long press does). The P/T, a group's count and the state colours stay; a tapped card is turned. ---------- */
+#tbl .bf.d4 { --mw: 54px; gap: 4px; padding: 4px 6px; }
+#tbl .bf.d4 > .row:not(:empty) ~ .row:nth-child(3):not(:empty)::before { content: none; display: none; }
+#tbl .bf.d4 .chip, #tbl .bf.d4 .chip.land, #tbl .side .bf.d4 .chip:not(.land), #tbl .side .bf.d4 .chip.land { width: var(--mw) !important; min-width: 0 !important; max-width: none !important; height: var(--mw) !important; min-height: 0 !important;
+  aspect-ratio: auto !important; flex-direction: column; border-radius: 6px; padding: 0; }
+#tbl .bf.d4 .chip .art { position: absolute; inset: 0; width: auto !important; flex: none; background-size: 250% auto !important; background-position: 50% 17% !important; }
+#tbl .bf.d4 .chip .nb { position: absolute; left: 0; right: 0; bottom: 0; top: auto; padding: 0 !important; background: none; display: flex; flex-direction: row; justify-content: flex-end; }
+#tbl .bf.d4 .chip .nl { width: 100%; justify-content: flex-end; gap: 0; }
+#tbl .bf.d4 .chip .cn, #tbl .bf.d4 .chip .ct, #tbl .bf.d4 .chip .info { display: none !important; }
+#tbl .bf.d4 .chip .pt { position: static !important; margin: 0 !important; font-size: 12px !important; line-height: 1.2 !important; padding: 0 3px !important; border-radius: 5px 0 0 0 !important;
+  background: #0b0f0ee8 !important; border: 1px solid rgba(236,230,214,.6) !important; border-right: 0 !important; border-bottom: 0 !important; color: #fff; }
+#tbl .bf.d4 .chip .gn { position: absolute; right: 1px; top: 1px; z-index: 2; font-size: 12px !important; padding: 0 3px; line-height: 1.15; }
+#tbl .bf.d4 .chip .bd i { font-size: 12px !important; padding: 0 2px; line-height: 1.15; }
+#tbl .bf.d4 .chip .bd i.b2, #tbl .bf.d4 .chip .bd i.tp { display: none; }
+#tbl .bf.d4 .chip.tapped { rotate: 90deg; opacity: .8; filter: saturate(.7) brightness(.85); }
+#tbl .bf.d4 .chip.tapped.can, #tbl .bf.d4 .chip.tapped.vt, #tbl .bf.d4 .chip.tapped.sel, #tbl .bf.d4 .chip.tapped.atk, #tbl .bf.d4 .chip.tapped.blk { opacity: 1; filter: none; }
+/* a token has no picture: its name is its face (whole, at 12px, on as many lines as it takes; a word too long for the square gets fitNames' tighter spacing) */
+#tbl .bf.d4 .chip.tok .nb { top: 0; flex-direction: column; justify-content: center; }
+#tbl .bf.d4 .chip.tok .nl { flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+#tbl .bf.d4 .chip.tok .cn { display: block !important; font-size: 12px !important; line-height: 1.05; text-align: center; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; padding: 0 2px; }
+#tbl .bf.d4 .chip.tok .pt { align-self: flex-end; }
+@media (orientation: portrait) { #tbl .bf.d4 { --mw: max(46px, calc((100vw - 24px - 6 * 4px) / 7 - 2px)); } }   /* (seven a row; vw: a % would be of the height too) */
+@media (max-height: 460px) and (orientation: landscape) { #tbl .bf.d4 { --mw: 44px; padding: 3px 6px !important; } }
+/* the hand fan on a laptop (a slim player strip across the half): the strip ends where the right-hand column (stack, last played, dock) begins */
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) and (max-height: 859px) { @media not all and (pointer: coarse) {
+  #tbl .side > .pl { margin-right: calc(var(--lpw) + 24px); }
+} }
