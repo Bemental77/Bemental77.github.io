@@ -644,11 +644,15 @@
   }
   async function castCard(seat, z, u) {
     if (S.busy) return; S.busy = true;
+    // "said" = this tap answered "respond?" with yes (the player now holds the interruption); "went" = the card was played or the engine asks
+    // something about it. A yes that ends in no cast is taken back with the same key (ActionStack::CheckUserInput: SEC while interrupting =
+    // endOfInterruption), or the player kept the hold and the engine ignored Next / Pass: the game stood still (tr5/tinterrupt.mjs, 0 of 3 on dist_d)
+    let said = false, went = false;
     try {
       let f = findCard(seat, z, u); if (!f) return;
       const isLand = f.c.k === 'l';
       if (respondOffer()) {                                                // the engine is asking "respond?": say yes first, then cast
-        send('k sec'); await nextState(600); await sleep(200);
+        send('k sec'); said = true; await nextState(600); await sleep(200);
         if (respondOffer()) { toast('Tap Respond first, then cast ' + f.c.n); return; }
         f = findCard(seat, z, u); if (!f) return;
       }
@@ -664,13 +668,17 @@
       }
       // click the card, once. A commander's "m" already includes its tax (the engine adds {2} per cast when it returns to the command zone,
       // MTGGameZones.cpp:607), so the plan above paid it; a refusal is a target / rule the page cannot see, and tapping more lands would only burn them
-      f = findCard(seat, z, u); if (!f) return;                            // it left the zone: played / cast
+      f = findCard(seat, z, u); if (!f) { went = true; return; }           // it left the zone: played / cast
       const before = JSON.stringify([S.s.stack.length, S.s.players[seat].hand.length, S.s.players[seat].cmd.length]);
       const moved = () => !S.s || !findCard(seat, z, u) || !!(S.s.menu || S.s.tc || S.s.pay) || JSON.stringify([S.s.stack.length, S.s.players[seat].hand.length, S.s.players[seat].cmd.length]) !== before;
       send('c ' + seat + ' ' + z + ' ' + f.i); await waitFor(moved, 2500);
-      if (moved()) return;                                                   // played / cast, or the engine asks something: the prompt takes over
+      if (moved()) { went = true; return; }                                  // played / cast, or the engine asks something: the prompt takes over
       toast('Cannot ' + (isLand ? 'play ' : 'cast ') + f.c.n + ' now' + (isLand ? '' : ' (no legal target, or a rule blocks it)'));
-    } finally { S.busy = false; }
+    } finally {
+      const s = S.s;
+      if (said && !went && s && s.ask !== s.loc && !s.tc && !s.menu && !s.pay && !s.over) send('k sec');
+      S.busy = false;
+    }
   }
   function onClick(e) {
     const sk = e.target.closest('.si[data-k]'); if (sk) { if (S.s && S.s.tc && actingMe()) send('s ' + sk.dataset.k); return; }
@@ -847,7 +855,7 @@
     if (S.layK === k) return;
     if (sO.offsetHeight <= 0) return;                    // hidden (Classic view): measured when the table shows again
     S.layK = k;
-    const hosts = [R.bfO, R.bfM];
+    const hosts = [R.bfO, R.bfM], keepTop = hosts.map((h) => h.scrollTop);   // (measuring at each level reset a scrolled board to its top)
     sO._bx = sM._bx = 0; sO.style.borderBottom = sM.style.borderTop = '';  // measured on the whole area, then shared out below
     // a board that does not fit even at the densest level first takes height from the hand (smaller hand cards, .hand-s), then from the paddings
     // around the halves (.tight), and only then scrolls
@@ -936,6 +944,8 @@
     if (!best && pillH) { const hp = Math.ceil(pillH / 2) + 'px'; R.bfO.style.marginBottom = hp; R.bfM.style.marginTop = hp; }
     // still more than fits: the field scrolls (overflow-y), and a pill at its bottom edge says so, so no permanent is out of sight unannounced
     for (const h of hosts) h.classList.toggle('more', h.clientHeight > 0 && h.scrollHeight > h.clientHeight + 1);
+    // a board the player scrolled stays where it was (a drawn card changes the hand and lays the table out again; it jumped back to the top)
+    hosts.forEach((h, i) => { if (keepTop[i] && h.classList.contains('more')) h.scrollTop = keepTop[i]; });
     arrowsFrame();                                                         // the tiles moved: the arrows go where the cards are now
   }
   // a card name is never cut and never broken inside a word: a word wider than its box (a tile, a hand band, a commander chip) first gets tighter
@@ -970,11 +980,22 @@
       out.push(w.slice(from)); return out;
     };
     // (in a run of three consonants the break goes before the pair that starts a syllable: "Hell-kite", "Chain-whirler", not "Hel-lkite")
-    const cc = (isV, lo, i) => !isV(i - 1) && !isV(i) && !KEEP.test(lo[i - 1] + lo[i]) && !(i + 1 < lo.length && !isV(i + 1) && !KEEP.test(lo[i] + lo[i + 1]));
+    // (and a ch / ck / gh / ph / sh / th / wh followed by another consonant closes the syllable before it: "Earth-shaker", "Arch-mage", "Witch-stalker",
+    // not "Ear-thshaker", "Ar-chmage", "Wit-chstalker")
+    // a compound's first word ending in a silent e closes its own syllable ("Fire-shrieker", "Grave-born", "Life-crafter", "Shape-shifter"), and
+    // "Arch-angel": these heads are split off first when what follows can start a syllable
+    const HEAD = /^(fire|grave|life|shape|stone|blade|flame|spike|bone|smoke|scale|snake|horse|rage|sage|tide|wave|gate|rune|dune(?!dain)|whale|plate|spire|glade|shade|game|home|time|lore|wise|mage|fate|hope|bile|hive|vine|wire|wake(?!n)|lake|maze|haze|blaze|forge|edge|ridge|bridge|glare|flare|slime|brine|shore|rose|cave|dawn|dusk|soul|blood|storm|death|night|thorn|iron|mind|dread|shadow|frost|spell|sword|heart|ghost|gold|hell|earth|battle|wolf|doom|wild|light|dark|dream|steel|thunder|cloud|mist(?!ral)|ember|sky|moon|wind|star|war|sun|arch(?=angel))/;
+    const onset = (r) => r.length >= 3 && /[aeiouy]/.test(r) && !/^[aeiou]/.test(r) && (/^.[aeiouy]/.test(r) || KEEP.test(r.slice(0, 2)) || /^(str|spr|scr|shr|thr|spl|squ|sch)/.test(r)) || /^angel/.test(r);
+    const heads = (w) => { const m = HEAD.exec(w.toLowerCase()); if (!m || !onset(w.slice(m[0].length).toLowerCase())) return [w]; return [w.slice(0, m[0].length)].concat(heads(w.slice(m[0].length))); };
+    // a consonant pair right before an ending stays together in a piece after a compound split (the word already breaks there) ("Shape-shifter", "Life-crafter", "Grave-digger", not "shif-ter", "craf-ter", "dig-ger")
+    const tail = (lo, i) => /^[^aeiouy][^aeiouy](er|ers|ed|ing|est)$/.test(lo.slice(i - 1));
+    const DIG = /^(ch|ck|gh|ph|sh|th|wh)$/;
+    const cc = (isV, lo, i) => !isV(i - 1) && !isV(i) && !KEEP.test(lo[i - 1] + lo[i]) && !(i + 1 < lo.length && !isV(i + 1) && !KEEP.test(lo[i] + lo[i + 1])) && !(i + 2 < lo.length && DIG.test(lo[i] + lo[i + 1]) && !isV(i + 2));
+    const cct = (isV, lo, i) => !tail(lo, i) && cc(isV, lo, i);
     // a piece still longer than 8 letters (one-word names: "Asmoranomardicadaistinaculdacar") also splits before a lone consonant between vowels
     // ("Asmo-ra-no-mar-di-ca-..."), so overflow-wrap:anywhere (.nfit3) never has to break it at a random letter without a hyphen
     const vcv = (isV, lo, i) => isV(i - 1) && !isV(i) && lo[i] !== 'x' && isV(i + 1);
-    return t.replace(/[A-Za-z]{7,}/g, (w) => split(w, cc).map((x) => (x.length > 8 ? split(x, vcv).join('\u00ad') : x)).join('\u00ad'));
+    return t.replace(/[A-Za-z]{7,}/g, (w0) => heads(w0).map((w, _i, hs) => split(w, hs.length > 1 ? cct : cc).map((x) => (x.length > 8 ? split(x, vcv).join('\u00ad') : x)).join('\u00ad')).join('\u00ad'));
   }
   window.addEventListener('resize', () => { if (!R) return; S.layK = ''; render(); });
   // a turned phone: some browsers report the new size a little after the event - laid out (and the arrows drawn) again once it has settled
@@ -1183,19 +1204,28 @@
     const NS = 'http://www.w3.org/2000/svg', mk = (tag, at) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); return n; };
     const vis = { l: Math.max(a.left, box.left), r: Math.min(a.right, box.right), t: Math.max(a.top, box.top), b: Math.min(a.bottom, box.bottom) };
     // what the arrow must not lie on: every name, P/T, type line and count drawn on the table (a wrapped name: one box per line), and the player strips' text
-    const OBS = '.chip .cn, .chip .pt, .chip .ct, .chip .gn, .hc .hbn, .pl .nm, .pl .cnt, .pl .life';
+    const OBS = '.chip .cn, .chip .pt, .chip .ct, .chip .gn, .hc .hbn, .pl .nm, .pl .cnt, .pl .life, .tb-top b, .tb-top .who, .tb-top .clock, .tb-top .steps i, .tb-top button';   // (the top bar too: an arc over the board ran through the step names)
     const obs = []; for (const n of R.root.querySelectorAll(OBS)) { if (!n.offsetParent || n.closest('.fx-ghost')) continue; for (const r of n.getClientRects()) if (r.width > 0 && r.height > 0) obs.push({ n, l: r.left - 3, r: r.right + 3, t: r.top - 3, b: r.bottom + 3 }); }
     const W0 = window.innerWidth, H0 = window.innerHeight;
+    const aimK = String(foc._fid) + '|' + JSON.stringify(foc._tg || []), aimNew = R._aimK !== aimK;   // (taken once a target's board was seen scrolling: the first draws come before the layout sets the heights)
     for (const t of foc._tg || []) {
       const te = targetEl(t); if (!te || te === foc) continue;
       let b = te.getBoundingClientRect(); if (b.width <= 0) continue;
       // a target in a battlefield that scrolls (.more) and is out of its view: the arrow stops at the board's edge on the target's side (where
       // "Scroll for more" is), not on a card scrolled out of sight; a target half in view: at the part in view
-      const sc = te.closest('.bf');
+      const sc = te.closest('.bf'); let off = false;
       if (sc && sc.scrollHeight > sc.clientHeight + 1) {
-        const v = sc.getBoundingClientRect(), vt = v.top + sc.clientTop, vb = vt + sc.clientHeight;
-        if (b.bottom <= vt + 4) b = { left: b.left, right: b.right, top: vt, bottom: vt + 2 };
-        else if (b.top >= vb - 4) b = { left: b.left, right: b.right, top: vb - 2, bottom: vb };
+        let v = sc.getBoundingClientRect(), vt = v.top + sc.clientTop, vb = vt + sc.clientHeight;
+        // a NEW aim (another item focused, or its targets changed) whose target is scrolled out of view, or shows only a sliver at the edge, scrolls
+        // that board to it once: an arrow to a sliver at the edge was mostly hidden under the stack pill (z_crowdstack, portrait). After that the
+        // player's own scrolling wins
+        if (aimNew) R._aimK = aimK;
+        if (aimNew && Math.min(b.bottom, vb) - Math.max(b.top, vt) < Math.min(24, (b.bottom - b.top) / 2)) {   // (out of view, or a sliver of it)
+          sc.scrollTop += (b.top + b.bottom) / 2 - (vt + vb) / 2;
+          b = te.getBoundingClientRect(); v = sc.getBoundingClientRect(); vt = v.top + sc.clientTop; vb = vt + sc.clientHeight;
+        }
+        if (b.bottom <= vt + 4) { b = { left: b.left, right: b.right, top: vt, bottom: vt + 2 }; off = true; }
+        else if (b.top >= vb - 4) { b = { left: b.left, right: b.right, top: vb - 2, bottom: vb }; off = true; }
         else b = { left: b.left, right: b.right, top: Math.max(b.top, vt), bottom: Math.min(b.bottom, vb) };
       }
       const bx = (b.left + b.right) / 2, by = (b.top + b.bottom) / 2;
@@ -1205,26 +1235,61 @@
       // end: where the line from the start to the target's centre enters the target's box, a few px outside it
       let dx = bx - sx, dy = by - sy; const d = Math.hypot(dx, dy); if (d < 30) continue;
       const hw = (b.right - b.left) / 2 + 3, hh = (b.bottom - b.top) / 2 + 3, f = Math.min(Math.abs(dx) > .01 ? hw / Math.abs(dx) : Infinity, Math.abs(dy) > .01 ? hh / Math.abs(dy) : Infinity, 1);
-      const ex = bx - dx * f, ey = by - dy * f; dx = ex - sx; dy = ey - sy; if (Math.hypot(dx, dy) < 12) continue;
+      const ex0 = bx - dx * f, ey0 = by - dy * f; if (Math.hypot(ex0 - sx, ey0 - sy) < 12) continue;
       // the curve's bend is chosen so the arrow crosses as little printed text as it can (Arena's arrows arc over the cards; a name under a gold
-      // line was unreadable): each bend is sampled along its length, a sample on a name / P/T counts, a sample off the screen counts more;
-      // among equals the gentle default bend wins. The target's own text is not in the way (the head stops at its edge)
-      const own = (n) => te.contains(n) || foc.contains(n), mine = obs.filter((o) => !own(o.n)), mx = (sx + ex) / 2, my = (sy + ey) / 2;
-      let bestK = .16, bestS = Infinity;
-      for (const k of [.16, -.16, .3, -.3, .45, -.45, 0, .6, -.6]) {
-        const qx = mx - dy * k, qy = my + dx * k; let s = Math.abs(k - .16) * 2;
-        for (let i = 1; i < 40; i++) {
-          const u = i / 40, v = 1 - u, px = v * v * sx + 2 * v * u * qx + u * u * ex, py = v * v * sy + 2 * v * u * qy + u * u * ey;
-          if (px < 2 || py < 2 || px > W0 - 2 || py > H0 - 2) { s += 4; continue; }
-          for (const o of mine) if (px >= o.l && px <= o.r && py >= o.t && py <= o.b) { s += 1; break; }
+      // line was unreadable): each bend is sampled along its length; every name / P/T it touches counts once, the share of it off the screen counts
+      // 4 per 40th; among equals the gentle default bend wins. The target's own text is not in the way (the head stops at its edge)
+      const own = (n) => te.contains(n) || foc.contains(n), mine = obs.filter((o) => !own(o.n));
+      const dbg = S.arrowDbg = [];                                         // (read by the test renders: every candidate's score and what it crosses)
+      const choose = (ex, ey, pen0) => {
+        const dx = ex - sx, dy = ey - sy, mx = (sx + ex) / 2, my = (sy + ey) / 2;
+        // (one sample every ~6 px of chord: at a fixed 40 a desktop-long arrow stepped ~37 px and walked over a turned tile's 30 px name unseen)
+        const ns = Math.max(40, Math.min(400, Math.ceil(Math.hypot(dx, dy) / 6)));
+        // a candidate curve = its control points (1: quadratic, 2: cubic); its score = names it touches + its share off screen + its own penalty
+        const score = (c, pen) => {
+          const hit = new Set(); let offN = 0;
+          for (let i = 1; i < ns; i++) {
+            const u = i / ns, v = 1 - u; let px, py;
+            if (c.length === 2) { px = v * v * v * sx + 3 * v * v * u * c[0][0] + 3 * v * u * u * c[1][0] + u * u * u * ex; py = v * v * v * sy + 3 * v * v * u * c[0][1] + 3 * v * u * u * c[1][1] + u * u * u * ey; }
+            else { px = v * v * sx + 2 * v * u * c[0][0] + u * u * ex; py = v * v * sy + 2 * v * u * c[0][1] + u * u * ey; }
+            if (px < 2 || py < 2 || px > W0 - 2 || py > H0 - 2) { offN++; continue; }
+            for (const o of mine) if (px >= o.l && px <= o.r && py >= o.t && py <= o.b) { hit.add(o); break; }
+          }
+          dbg.push([Math.round(ey), +(pen0 + pen + hit.size + offN * 160 / ns).toFixed(2), [...hit].map((o) => o.n.textContent.slice(0, 16))]);
+          return pen0 + pen + hit.size + offN * 160 / ns;
+        };
+        let best = [[mx - dy * .16, my + dx * .16]], bestS = Infinity;
+        for (const k of [.16, -.16, .3, -.3, .45, -.45, 0, .6, -.6]) { const c = [[mx - dy * k, my + dx * k]], sc = score(c, Math.abs(k - .16) * 2); if (sc < bestS) { bestS = sc; best = c; } }
+        // still over a name (a long desktop arrow across a whole board, past a turned tile's name): an S-shaped curve whose middle runs along one
+        // height (or one column) - the gap between two rows of cards - is tried at 29 heights (a row gap is ~30 px); it wins only by crossing fewer names
+        if (bestS - pen0 >= 1) {
+          const across = Math.abs(dx) >= Math.abs(dy);
+          for (let j = 1; j <= 29; j++) {
+            const at = (across ? H0 : W0) * (j / 30);
+            const c = across ? [[sx + dx / 3, at], [sx + 2 * dx / 3, at]] : [[at, sy + dy / 3], [at, sy + 2 * dy / 3]];
+            const sc = score(c, .9); if (sc < bestS) { bestS = sc; best = c; }
+          }
         }
-        if (s < bestS) { bestS = s; bestK = k; }
+        return { best, bestS, ex, ey };
+      };
+      let pick = choose(ex0, ey0, 0);
+      // a tall target (a player's strip, 400 px high on a desktop) does not have to be hit in its middle: when the middle cannot be reached without
+      // crossing a name (a turned tile's name stands across the way), other points along the side it is approached from are tried (+.5: the middle wins a tie)
+      if (pick.bestS >= 1) {
+        const side = Math.abs(ex0 - (b.left - 3)) < 1 || Math.abs(ex0 - (b.right + 3)) < 1, tall = b.bottom - b.top > 120, wide = b.right - b.left > 120;
+        for (const fr of [.12, .25, .38, .62, .75, .88]) {
+          if (side && tall) { const p2 = choose(ex0, b.top + (b.bottom - b.top) * fr, .5); if (p2.bestS < pick.bestS) pick = p2; }
+          else if (!side && wide) { const p2 = choose(b.left + (b.right - b.left) * fr, ey0, .5); if (p2.bestS < pick.bestS) pick = p2; }
+        }
       }
-      const cx = mx - dy * bestK, cy = my + dx * bestK, path = 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1);
+      const { best, ex, ey } = pick;
+      const cub = best.length === 2, cx = best[best.length - 1][0], cy = best[best.length - 1][1];
+      const path = 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + (cub ? ' C' + best[0][0].toFixed(1) + ',' + best[0][1].toFixed(1) + ' ' : ' Q') + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1);
       // the shaft is see-through (a dark edge so it still reads on gold art, a gold core at 60%): a name it has to cross stays readable through it.
       // The head and the start dot are solid - they say where it points
       svg.appendChild(mk('path', { d: path, fill: 'none', stroke: '#000', 'stroke-opacity': '.38', 'stroke-width': '6.5', 'stroke-linecap': 'round' }));
-      svg.appendChild(mk('path', { d: path, fill: 'none', stroke: '#f3c64a', 'stroke-opacity': '.6', 'stroke-width': '3.5', 'stroke-linecap': 'round' }));
+      // (a target scrolled out of its board's view: the shaft is dashed - the head marks the edge it is past, not the card drawn there)
+      svg.appendChild(mk('path', Object.assign({ d: path, fill: 'none', stroke: '#f3c64a', 'stroke-opacity': '.6', 'stroke-width': '3.5', 'stroke-linecap': 'round' }, off ? { 'stroke-dasharray': '7 7' } : {})));
       let ux = ex - cx, uy = ey - cy; const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
       const tx = ex + ux * 3, ty = ey + uy * 3, hx = tx - ux * 15, hy = ty - uy * 15, nx = -uy * 7.5, ny = ux * 7.5;
       svg.appendChild(mk('path', { d: 'M' + tx.toFixed(1) + ',' + ty.toFixed(1) + ' L' + (hx + nx).toFixed(1) + ',' + (hy + ny).toFixed(1) + ' L' + (hx + ux * 4).toFixed(1) + ',' + (hy + uy * 4).toFixed(1) + ' L' + (hx - nx).toFixed(1) + ',' + (hy - ny).toFixed(1) + ' z', fill: '#f3c64a', stroke: '#1c1503', 'stroke-width': '1.5', 'stroke-linejoin': 'round' }));
@@ -1281,7 +1346,9 @@
     const waitLine = () => {
       const inc = opp.bf.filter((c) => c.at).length;
       if (s.stack.length && !my) return 'Waiting for ' + oppWho + ' - ' + B(top) + ' is on the stack';
-      if (my) return s.ph === 7 ? 'Waiting for ' + oppWho + ' to declare blockers' : 'Your turn - skipping to your next decision';
+      if (my && s.ph === 7) return 'Waiting for ' + oppWho + ' to declare blockers';
+      // (with auto-pass off nothing is skipped: "skipping to your next decision" was untrue there - Full control says who it waits for and on what)
+      if (my) return autoOn() ? 'Your turn - skipping to your next decision' : 'Waiting for ' + oppWho + (s.stack.length ? ' - ' + B(top) + ' is on the stack' : '');
       if (inCombat() && inc) return (opp.ai ? 'The computer' : 'Your opponent') + ' attacks with ' + pl(inc, 'creature') + ' - waiting for ' + (opp.ai ? 'it' : 'them');
       return (opp.ai ? "Computer's turn" : "Opponent's turn") + ' - nothing for you to do yet';   // no step name: it changed the line every step (the top bar has it)
     };
@@ -1303,7 +1370,9 @@
       const todo = (P.what || []).filter((x) => !x.ok).map((x) => VERB[x.k] || String(x.k).toLowerCase()), lp = s.players[s.loc];
       const ringed = s.players.some((p) => ['bf', 'cmd', 'hand', 'gy', 'ex'].some((z) => (p[z] || []).some((c) => c.vt)));
       const where = lp && lp.hand.some((c) => c.vt) && !s.players.some((p) => ['bf', 'cmd', 'gy', 'ex'].some((z) => (p[z] || []).some((c) => c.vt))) ? 'tap a ringed card in your hand' : 'tap a ringed card';
-      prompt = (P.src ? B(P.src) + ': ' : '') + 'to cast it, ' + (todo.length ? esc(todo.join(', then ')) : 'pay the cost') + (P.mana ? (todo.length ? ' and ' : ' ') + 'pay ' + esc(P.mana.toUpperCase()) + ' (tap lands)' : '') + ' - ' + (ringed ? where : (P.mana ? 'tap your lands' : 'nothing can pay it')) + ', or ' + B('Cancel');
+      // a permanent already on my battlefield asks for an ability's (or an optional trigger's, Flameblast Dragon "may pay {X}{R}") cost, not a cast
+      const abil = !!P.src && lp && lp.bf.some((c) => c.n === P.src);
+      prompt = (P.src ? B(P.src) + ': ' : '') + (abil ? 'for its ability, ' : 'to cast it, ') + (todo.length ? esc(todo.join(', then ')) : (P.mana ? '' : 'pay the cost')) + (P.mana ? (todo.length ? ' and ' : '') + 'pay ' + esc(P.mana.toUpperCase()) + ' (tap lands)' : '') + ' - ' + (ringed ? where : (P.mana ? 'tap your lands' : 'nothing can pay it')) + ', or ' + B('Cancel');
       acts.push(['Cancel', 'bad', 'cancel']);
     }
     else if (s.combat && mine) { prompt = 'Combat damage: assign damage / order blockers, then tap ' + B('OK'); acts.push(['OK', 'go pri', 'cok']); }

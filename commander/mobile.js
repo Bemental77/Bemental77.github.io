@@ -109,7 +109,60 @@
     }
   }
   function laneZoom(el) { var l = el.closest(".mobile-mtga-battlefield-lane"); var z = l ? parseFloat(l.style.zoom) : NaN; return z > 0 ? z : 1; }
-  function fitAllScenes() { fitLanes(); var r = doc.querySelectorAll("[data-scene-scale]"); for (var i = 0; i < r.length; i++) { fitSceneWidth(r[i]); fitSceneText(r[i]); keepCardsInside(r[i]); } }
+  function fitAllScenes() { fitLanes(); var r = doc.querySelectorAll("[data-scene-scale]"); for (var i = 0; i < r.length; i++) { fitSceneWidth(r[i]); fitSceneText(r[i]); keepCardsInside(r[i]); } fitNames(); }
+
+  // ---- a permanent's name is never broken inside a word at a random letter ("Trashmaste r"): as on the Magic table (mtg/table.js fitNames),
+  // a word wider than its card first gets tighter letter spacing (mob-nfit1 / mob-nfit2), and only a word that still does not fit gets soft
+  // hyphens between syllables (mob-nfit3: "Trash-master"), so it breaks with a hyphen. The text node is changed in place (the table's own code
+  // keeps its reference to it); a name it changes later is measured again
+  var SHY = /­/g;
+  function hyphenate(t) {
+    var V = "aeiouy", KEEP = /^(bl|br|ch|ck|cl|cr|dr|fl|fr|gh|gl|gr|kn|ng|ph|pl|pr|qu|sc|sh|sk|sl|sm|sn|sp|st|sw|th|tr|tw|wh|wr)$/;
+    function split(w, rule) {
+      var lo = w.toLowerCase(), out = [], from = 0;
+      var isV = function (i) { return V.indexOf(lo[i]) >= 0 || (lo[i] === "w" && i > 0 && V.indexOf(lo[i - 1]) >= 0); };
+      for (var i = 2; i <= lo.length - 3; i++) {
+        if (!rule(isV, lo, i)) continue;
+        if (!/[aeiouy]/.test(lo.slice(from, i)) || !/[aeiouy]/.test(lo.slice(i))) continue;
+        out.push(w.slice(from, i)); from = i;
+      }
+      out.push(w.slice(from)); return out;
+    }
+    // (in a run of three consonants the break goes before the pair that starts a syllable: "Hell-kite", "Chain-whirler", not "Hel-lkite")
+    // (and a ch / ck / gh / ph / sh / th / wh followed by another consonant closes the syllable before it: "Earth-shaker", "Arch-mage", not "Ear-thshaker")
+    // a compound's first word ending in a silent e closes its own syllable ("Fire-shrieker", "Grave-born", "Life-crafter"), and "Arch-angel" (same list as mtg/table.js)
+    var HEAD = /^(fire|grave|life|shape|stone|blade|flame|spike|bone|smoke|scale|snake|horse|rage|sage|tide|wave|gate|rune|dune(?!dain)|whale|plate|spire|glade|shade|game|home|time|lore|wise|mage|fate|hope|bile|hive|vine|wire|wake(?!n)|lake|maze|haze|blaze|forge|edge|ridge|bridge|glare|flare|slime|brine|shore|rose|cave|dawn|dusk|soul|blood|storm|death|night|thorn|iron|mind|dread|shadow|frost|spell|sword|heart|ghost|gold|hell|earth|battle|wolf|doom|wild|light|dark|dream|steel|thunder|cloud|mist(?!ral)|ember|sky|moon|wind|star|war|sun|arch(?=angel))/;
+    var onset = function (r) { return r.length >= 3 && /[aeiouy]/.test(r) && !/^[aeiou]/.test(r) && (/^.[aeiouy]/.test(r) || KEEP.test(r.slice(0, 2)) || /^(str|spr|scr|shr|thr|spl|squ|sch)/.test(r)) || /^angel/.test(r); };
+    var heads = function (w) { var m = HEAD.exec(w.toLowerCase()); if (!m || !onset(w.slice(m[0].length).toLowerCase())) return [w]; return [w.slice(0, m[0].length)].concat(heads(w.slice(m[0].length))); };
+    // a consonant pair right before an ending stays together in a piece after a compound split ("Shape-shifter", "Grave-digger", not "shif-ter")
+    var tail = function (lo, i) { return /^[^aeiouy][^aeiouy](er|ers|ed|ing|est)$/.test(lo.slice(i - 1)); };
+    var DIG = /^(ch|ck|gh|ph|sh|th|wh)$/;
+    var cc = function (isV, lo, i) { return !isV(i - 1) && !isV(i) && !KEEP.test(lo[i - 1] + lo[i]) && !(i + 1 < lo.length && !isV(i + 1) && !KEEP.test(lo[i] + lo[i + 1])) && !(i + 2 < lo.length && DIG.test(lo[i] + lo[i + 1]) && !isV(i + 2)); };
+    var cct = function (isV, lo, i) { return !tail(lo, i) && cc(isV, lo, i); };
+    var vcv = function (isV, lo, i) { return isV(i - 1) && !isV(i) && lo[i] !== "x" && isV(i + 1); };
+    return t.replace(/[A-Za-z]{7,}/g, function (w0) { var hs = heads(w0); return hs.map(function (w) { return split(w, hs.length > 1 ? cct : cc).map(function (x) { return x.length > 8 ? split(x, vcv).join("­") : x; }).join("­"); }).join("­"); });
+  }
+  function textNodes(e) { var out = [], w = doc.createTreeWalker(e, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) out.push(n); return out; }
+  function fitNames() {
+    var ns = doc.querySelectorAll(".arena-permanent-name");
+    for (var i = 0; i < ns.length; i++) {
+      var e = ns[i]; if (!e.offsetParent || !(e.clientWidth > 0)) continue;
+      // (the key is taken AFTER the fit: the table redrawing the name's text or class changes it, and the name is fitted again)
+      var keyOf = function () { return e.textContent + "|" + e.className + "|" + e.clientWidth + "|" + getComputedStyle(e).fontSize; };
+      if (e._mobKey === keyOf()) continue;
+      var tn = textNodes(e); for (var j = 0; j < tn.length; j++) if (tn[j].data.indexOf("\u00ad") >= 0) tn[j].data = tn[j].data.replace(SHY, "");
+      e.classList.remove("mob-nfit1", "mob-nfit2", "mob-nfit3");
+      var k = 0, steps = ["mob-nfit1", "mob-nfit2", "mob-nfit3"];
+      while (e.scrollWidth > e.clientWidth + 0.5 && k < steps.length) {
+        if (k) e.classList.remove(steps[k - 1]);
+        e.classList.add(steps[k]);
+        if (steps[k] === "mob-nfit3") for (j = 0; j < tn.length; j++) { var h = hyphenate(tn[j].data); if (h !== tn[j].data) tn[j].data = h; }
+        k++;
+      }
+      e._mobKey = keyOf();
+    }
+  }
+  if (doc.fonts && doc.fonts.addEventListener) on(doc.fonts, "loadingdone", function () { var ns = doc.querySelectorAll(".arena-permanent-name"); for (var i = 0; i < ns.length; i++) ns[i]._mobKey = null; requestAnimationFrame(fitAllScenes); });
   on(W, "ironsmith:battlefield-layout-fitted", function () { requestAnimationFrame(fitAllScenes); });
   on(W, "resize", function () { requestAnimationFrame(fitAllScenes); });
   var fitQueued = false;

@@ -194,7 +194,10 @@
 
 /* rev 2: redeploy after failed Pages deploy of 188983da */
 /* card names on the battlefield are never cut: no ellipsis; a long name wraps onto a second line over the art (tap the card for the full card) */
-@layer base { .arena-permanent-name{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;height:auto!important;bottom:auto!important;max-height:none!important;line-height:1.08!important;overflow-wrap:break-word!important;word-break:normal!important;hyphens:auto!important} }
+@layer base { .arena-permanent-name{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;height:auto!important;bottom:auto!important;max-height:none!important;line-height:1.08!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important}
+  /* a word wider than its card: tighter spacing first, then soft hyphens between syllables (mobile.js fitNames) - never a break at a random letter */
+  .arena-permanent-name.mob-nfit1{letter-spacing:-.035em!important} .arena-permanent-name.mob-nfit2,.arena-permanent-name.mob-nfit3{letter-spacing:-.07em!important}
+  .arena-permanent-name.mob-nfit3{overflow-wrap:anywhere!important} }
 /* the "Bring your own deck?" bar (deck-import.js) is for the lobby: once the match has started (cards in hand) it only covered the hand */
 body:has(.hand-card) #ironsmith-join-bar{display:none!important}
 /* player names are never cut either: the seat nameplate was capped at 92px ("ALICE ...") */
