@@ -205,8 +205,17 @@
     return true;
   }
 
+  // Ironsmith has no computer player (its Goldfish seat only passes and answers its own choices: commander/assets/index-D-T_zLM3.js, function cSe), so a
+  // game of Commander against the computer is the hub's other Commander tile (#t-commander, Wagic). Say so here and make it one tap away.
+  function aboutComputer() {
+    var a = $('ironAbout'); if (!a || a.querySelector('#ironVsCpu')) return;
+    a.innerHTML = 'Play with friends: pick your deck, make a table, send the link. Nobody else yet? Practise alone. This table has <b>no computer opponent</b>: '
+      + 'an empty seat only passes. To play Commander against the computer, use <button type="button" id="ironVsCpu" style="background:none;border:0;padding:0;margin:0;min-height:0;font:inherit;font-weight:700;color:#ffd978;text-decoration:underline;cursor:pointer">Commander against the computer</button>.';
+    $('ironVsCpu').addEventListener('click', function () { hub().home(); var t = $('t-commander'); if (t) t.click(); });
+  }
   function init() {
     if (!$('v-iron')) return;
+    aboutComputer();
     $('ironBack').addEventListener('click', function () { hub().home(); });
     $('ironTabs').addEventListener('click', function (e) { var b = e.target.closest('button[data-src]'); if (b) setSrc(b.dataset.src); });
     $('ironDeck').addEventListener('input', function () { sel = null; fitNote = ''; check(); });

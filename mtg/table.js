@@ -192,11 +192,12 @@
       e._p.classList.toggle('dmg', !!c.dm);
     } else e._p.hidden = true;
   }
-  // hand card: the card picture alone once it has loaded (.pic: no cost circles, no P/T badge, no caption - the picture prints all three);
-  // without a picture, the text face: name + cost on one row, type, rules (one line per ability), P/T
+  // hand card: the card picture, and over its own title bar (printed at a size nobody can read in a hand) a band with the name whole in real
+  // type, the cost as symbols and the read button - so the button never covers anything printed on the card.
+  // Without a picture the text face is under the band: type, rules (one line per ability), P/T
   function mkHand() {
-    const h = el('div', 'hc'); h.innerHTML = '<div class="face"><div class="cdface"><div class="hd"><div class="h"></div><div class="mc"></div></div><div class="ty"></div><div class="tx"></div><div class="pt3" hidden></div></div><img class="im" alt="" draggable="false"></div><button class="info" type="button" aria-label="Read card">i</button>';
-    h._h = h.querySelector('.h'); h._ty = h.querySelector('.ty'); h._tx = h.querySelector('.tx'); h._im = h.querySelector('.im'); h._pt = h.querySelector('.pt3'); h._mc = h.querySelector('.mc'); return h;
+    const h = el('div', 'hc'); h.innerHTML = '<div class="face"><img class="im" alt="" draggable="false"><div class="hb"><span class="hbn"></span><span class="hbr"><span class="mc"></span><button class="info" type="button" aria-label="Read card">i</button></span></div><div class="cdface"><div class="ty"></div><div class="tx"></div><div class="pt3" hidden></div></div></div>';
+    h._h = h.querySelector('.hbn'); h._ty = h.querySelector('.ty'); h._tx = h.querySelector('.tx'); h._im = h.querySelector('.im'); h._pt = h.querySelector('.pt3'); h._mc = h.querySelector('.mc'); return h;
   }
   function updHand(e, c, seat, z, i) {
     e._c = c; e.dataset.seat = seat; e.dataset.z = z; e.dataset.i = c.i;
@@ -444,6 +445,11 @@
   // ---- actions ----
   let waiter = null;
   const nextState = (ms) => new Promise((r) => { const t = setTimeout(() => { waiter = null; r(false); }, ms || 500); waiter = () => { clearTimeout(t); waiter = null; r(true); }; });
+  // waits for the engine to show the RESULT of a command (pred true), not just for the next state: a state can arrive for another reason (the computer's
+  // spell, a stack change), and the engine can take longer than one fixed wait (frames of 400-550 ms were measured while the computer thinks). A land
+  // whose "which colour?" menu had not arrived within the old 450 ms wait was left unanswered, the next land tap and the card tap went into that open
+  // menu, and the cast was refused ("Cannot cast Arcane Denial now", tr4/suite/tstack.log).
+  async function waitFor(pred, ms) { const end = performance.now() + (ms || 2500); while (!pred()) { const left = end - performance.now(); if (left <= 0) return false; await nextState(Math.min(left, 500)); } return true; }
   const tappedCount = (p) => p.bf.filter((c) => c.tp).length;
   // Wagic does not tap lands for a spell: the player taps lands (each adds mana to the pool), then clicks the card. This does the same, in that order.
   const BASIC = { plains: 'W', island: 'U', swamp: 'B', mountain: 'R', forest: 'G' };
@@ -613,24 +619,29 @@
         const plan = planTaps(S.s.players[seat], f.c.m || '');
         if (plan === null) { toast('Not enough mana for ' + f.c.n + ' (' + (f.c.m ? f.c.m.replace(/[{}]/g, ' ').toUpperCase().trim() : 'free') + ')'); return; }
         for (const t of plan) {
-          send('c ' + seat + ' b ' + t.i); await nextState(450); await sleep(140);
-          if (S.s.menu) await answerMana(t.want);                          // a land that makes any colour asks which ("Add 1 red mana")
+          const lu = S.s.players[seat].bf[t.i] && S.s.players[seat].bf[t.i].u, landDone = () => { const l = findCard(seat, 'b', lu); return !l || !!l.c.tp || !!S.s.menu; };
+          send('c ' + seat + ' b ' + t.i); await waitFor(landDone, 2500); await sleep(80);
+          if (!S.s) return;
+          if (S.s.menu) { await answerMana(t.want); await waitFor(() => !S.s || !S.s.menu, 2500); if (!S.s) return; }   // a land that makes any colour asks which ("Add 1 red mana")
         }
       }
       // click the card, once. A commander's "m" already includes its tax (the engine adds {2} per cast when it returns to the command zone,
       // MTGGameZones.cpp:607), so the plan above paid it; a refusal is a target / rule the page cannot see, and tapping more lands would only burn them
       f = findCard(seat, z, u); if (!f) return;                            // it left the zone: played / cast
       const before = JSON.stringify([S.s.stack.length, S.s.players[seat].hand.length, S.s.players[seat].cmd.length]);
-      send('c ' + seat + ' ' + z + ' ' + f.i); await nextState(500); await sleep(260);
-      if (!findCard(seat, z, u)) return;
-      if (S.s.menu || S.s.tc || S.s.pay) return;                             // the engine asks something: the prompt takes over
-      if (JSON.stringify([S.s.stack.length, S.s.players[seat].hand.length, S.s.players[seat].cmd.length]) !== before) return;
+      const moved = () => !S.s || !findCard(seat, z, u) || !!(S.s.menu || S.s.tc || S.s.pay) || JSON.stringify([S.s.stack.length, S.s.players[seat].hand.length, S.s.players[seat].cmd.length]) !== before;
+      send('c ' + seat + ' ' + z + ' ' + f.i); await waitFor(moved, 2500);
+      if (moved()) return;                                                   // played / cast, or the engine asks something: the prompt takes over
       toast('Cannot ' + (isLand ? 'play ' : 'cast ') + f.c.n + ' now' + (isLand ? '' : ' (no legal target, or a rule blocks it)'));
     } finally { S.busy = false; }
   }
   function onClick(e) {
     const sk = e.target.closest('.si[data-k]'); if (sk) { if (S.s && S.s.tc && actingMe()) send('s ' + sk.dataset.k); return; }
     if (e.target.closest('button.info')) { const t = e.target.closest('[data-z]'); if (t && t._c) openZoom(t._c, +t.dataset.seat, t.dataset.z); return; }
+    // a player who is a valid target takes the tap ANYWHERE on their bar: the middle of the opponent's bar is the 'Grave 1' / 'Exile 1' counter, and a
+    // tap there opened the graveyard list instead of choosing the player - the target choice then never moved (Lightning Bolt, hub_autopass TARGET STUCK)
+    const plT = !e.target.closest('[data-z]') && !e.target.closest('button.info') && e.target.closest('.pl.vt[data-seat]');   // incl. the counters (they are buttons)
+    if (plT && S.s && S.s.tc && actingMe()) { send('p ' + plT.dataset.seat); return; }
     const cnt = e.target.closest('[data-zone]'); if (cnt) { openZone(+cnt.dataset.seat, cnt.dataset.zone); return; }
     const pl = !e.target.closest('[data-z]') && e.target.closest('.pl[data-seat]'); if (pl && !e.target.closest('button')) { if (S.s && S.s.tc && pl.classList.contains('vt')) send('p ' + pl.dataset.seat); return; }
     const t = e.target.closest('[data-z]'); if (!t || !t._c || !S.s) return;
@@ -745,7 +756,7 @@
     r.who.hidden = !active; const wt = p.local ? 'Your turn' : 'Their turn'; if (r.who.textContent !== wt) r.who.textContent = wt;
     // commander damage (engine field "cdm" on the commanders of the other player): 21 from one commander loses
     const cd = cmdDamageTaken(p); r.cd.hidden = !(cd > 0);
-    if (cd > 0) { const t = 'Commander damage ' + cd + '/21'; if (r.cd.textContent !== t) r.cd.textContent = t; r.cd.classList.toggle('danger', cd >= 15); }
+    if (cd > 0) { const t = cd + '/21'; if (r.cd._t !== t) { r.cd._t = t; r.cd.innerHTML = '<span class="cdl">Commander damage </span><span class="cds">Cmdr damage </span>' + t; } r.cd.classList.toggle('danger', cd >= 15); }
     if (host._life != null && host._life !== p.life) {
       const d = p.life - host._life, f = el('span', 'lifefx ' + (d < 0 ? 'down' : 'up'), (d > 0 ? '+' : '') + d); r.life.appendChild(f); setTimeout(() => f.remove(), 1200);
       Fx.pop(r.life, [{ scale: '1.45', color: d < 0 ? '#ff6b5e' : '#7dffa8' }, { scale: '1' }], 520);
@@ -780,14 +791,18 @@
   function fieldNeed(host) {                                              // the height this battlefield's content needs at its current level
     const cs = getComputedStyle(host), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     let t = Infinity, b = -Infinity;
-    for (const e of host.querySelectorAll('.chip, .emp')) { const r = e.getBoundingClientRect(); if (r.height <= 0) continue; t = Math.min(t, r.top); b = Math.max(b, r.bottom); }
+    // (a positive margin counts: a stack of lands has 7px above it for the edges of the cards under it; a turned tile's negative margins do not)
+    for (const e of host.querySelectorAll('.chip, .emp')) { const r = e.getBoundingClientRect(); if (r.height <= 0) continue; const cs2 = getComputedStyle(e); t = Math.min(t, r.top - Math.max(0, parseFloat(cs2.marginTop) || 0)); b = Math.max(b, r.bottom + Math.max(0, parseFloat(cs2.marginBottom) || 0)); }
     return Math.ceil(pad + (b > t ? b - t : 0));
   }
   function layoutSides() {
     const sO = R.bfO.parentElement, sM = R.bfM.parentElement;
     // (a chip is as wide as its text on a landscape screen: the name, count, P/T and counters are in the signature, and so is the read button of .direct)
     const sig = (h) => [...h.querySelectorAll('.chip')].map((e) => (e._c ? e._c.u : '') + (e.classList.contains('hasctr') ? 'c' : '') + (e.classList.contains('land') ? 'l' : '') + ':' + e.textContent).join(',');
-    const k = [R.root.classList.contains('direct'), R.root.clientWidth, R.root.clientHeight, R.root.classList.contains('nohand'), R.hand.childElementCount, R.prompt.parentElement.offsetHeight, R.root.firstElementChild.offsetHeight, R.plO.offsetHeight, R.plM.offsetHeight, sig(R.bfO), sig(R.bfM)].join('|');
+    // the stack pill floats on the open felt between the halves (where it is not in a side column): while it shows, that felt must be at least its
+    // height, so it never covers a card
+    const pillH = R.mid.parentElement === R.root && R.mid.classList.contains('on') && !(window.matchMedia && matchMedia('(orientation: landscape) and (min-width: 1200px) and (min-height: 700px)').matches) ? R.stack.offsetHeight + 6 : 0;
+    const k = [pillH, R.root.classList.contains('direct'), R.root.clientWidth, R.root.clientHeight, R.root.classList.contains('nohand'), R.hand.childElementCount, R.prompt.parentElement.offsetHeight, R.root.firstElementChild.offsetHeight, R.plO.offsetHeight, R.plM.offsetHeight, sig(R.bfO), sig(R.bfM)].join('|');
     if (S.layK === k) return;
     if (sO.offsetHeight <= 0) return;                    // hidden (Classic view): measured when the table shows again
     S.layK = k;
@@ -811,12 +826,12 @@
         const side = h.parentElement, cs = getComputedStyle(side), pl = side.querySelector('.pl');
         let colMin = 0; if (/^row/.test(cs.flexDirection) && pl) { pl.style.alignSelf = 'flex-start'; colMin = pl.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); pl.style.alignSelf = ''; }   // (its own height: stretched, it is the whole area's)
         h._colMin = colMin;
-        for (let lv = 0; lv <= LVMAX; lv++) { setLv(h, lv); need[n][lv] = Math.max(colMin, fixed + fieldNeed(h)); }
+        for (let lv = 0; lv <= LVMAX; lv++) { setLv(h, lv); fitNames(h); need[n][lv] = Math.max(colMin, fixed + fieldNeed(h)); }
         h.style.overflowY = '';
       });
       best = null;
       for (let a = 0; a <= LVMAX; a++) for (let b = 0; b <= LVMAX; b++) {
-        if (need[0][a] + need[1][b] > H - 2) continue;
+        if (need[0][a] + need[1][b] > H - 2 - pillH) continue;
         if (isTile(a) !== isTile(b)) continue;                              // one look for the whole table: both halves card tiles, or both chips
         // least dense first: the denser of the two, then the sum, then my side the less dense one (it is the side the player works with)
         const sc = Math.max(a, b) * 100 + (a + b) * 10 + (b > a ? 1 : 0);
@@ -836,8 +851,8 @@
           R.root.classList.toggle('hand-s', sm);
           for (const h of hosts) h.style.setProperty('--tz', String(z));
           const Hz = sO.offsetHeight;
-          const nz = hosts.map((h) => { h.style.overflowY = 'hidden'; const v = Math.max(h._colMin || 0, h.parentElement.offsetHeight - h.offsetHeight + fieldNeed(h)); h.style.overflowY = ''; return v; });
-          if (nz[0] + nz[1] <= Hz - 2) { H = Hz; need = [need[0].slice(), need[1].slice()]; need[0][best.a] = nz[0]; need[1][best.b] = nz[1]; grown = true; break; }
+          const nz = hosts.map((h) => { h.style.overflowY = 'hidden'; fitNames(h); const v = Math.max(h._colMin || 0, h.parentElement.offsetHeight - h.offsetHeight + fieldNeed(h)); h.style.overflowY = ''; return v; });
+          if (nz[0] + nz[1] <= Hz - 2 - pillH) { H = Hz; need = [need[0].slice(), need[1].slice()]; need[0][best.a] = nz[0]; need[1][best.b] = nz[1]; grown = true; break; }
         }
         if (grown) break;
       }
@@ -861,7 +876,46 @@
     // still more than fits: the field scrolls (overflow-y), and a pill at its bottom edge says so, so no permanent is out of sight unannounced
     for (const h of hosts) h.classList.toggle('more', h.clientHeight > 0 && h.scrollHeight > h.clientHeight + 1);
   }
+  // a card name is never cut and never broken inside a word: a word wider than its box (a tile, a hand band, a commander chip) first gets tighter
+  // letter spacing (.nfit1 / .nfit2), and only a word that still does not fit may break (.nfit3). Measured where the name wraps by itself
+  // A compact chip whose name or type line does not fit its fixed height / width grows (.fitgrow: at least its old height, the name wrapping whole) -
+  // it is never cut with an ellipsis. Reads are batched before writes (this runs at every density level layoutSides measures)
+  function fitNames(scope) {
+    const root = scope || R.root, cut = (x) => !!x && (x.scrollWidth > x.clientWidth || x.scrollHeight > x.clientHeight + 1);   // (width strictly: a 0.6px overflow already draws the ellipsis)
+    const chips = [...root.querySelectorAll('.chip')], names = [...root.querySelectorAll('.chip .cn, .hc .hbn, .stack .stx')];
+    for (const c of chips) if (c.classList.contains('fitgrow')) { c.classList.remove('fitgrow'); c.style.minHeight = ''; }
+    for (const e of names) { if (e.classList.contains('nfit3')) e.textContent = e.textContent.replace(/\u00ad/g, ''); e.classList.remove('nfit1', 'nfit2', 'nfit3'); }
+    const grow = chips.filter((c) => c._n && c.offsetParent && !c.closest('.bf.d0') && (cut(c._n) || (c._t && getComputedStyle(c._t).display !== 'none' && cut(c._t)))).map((c) => [c, c.offsetHeight]);
+    for (const [c, h] of grow) { c.style.minHeight = h + 'px'; c.classList.add('fitgrow'); }   // (not 'grow': that is the player strip's spacer, hidden in portrait / big landscape - a commander chip given it vanished)
+    let todo = names.filter((e) => e.offsetParent && getComputedStyle(e).whiteSpace !== 'nowrap');
+    for (const k of ['nfit1', 'nfit2', 'nfit3']) {
+      todo = todo.filter((e) => e.scrollWidth > e.clientWidth); if (!todo.length) break;
+      for (const e of todo) { e.classList.remove('nfit1', 'nfit2'); e.classList.add(k); if (k === 'nfit3') e.textContent = hyphenate(e.textContent); }
+    }
+  }
+  // the last resort for a word wider than its box: soft hyphens between syllables (two consonants that are not one sound: "Blood-soaked",
+  // "Con-fluence", "Jugger-naut"), so the word breaks with a hyphen, never at a random letter
+  function hyphenate(t) {
+    const V = 'aeiouy', KEEP = /^(bl|br|ch|ck|cl|cr|dr|fl|fr|gh|gl|gr|kn|ng|ph|pl|pr|qu|sc|sh|sk|sl|sm|sn|sp|st|sw|th|tr|tw|wh|wr)$/;
+    const split = (w, rule) => {
+      const lo = w.toLowerCase(), isV = (i) => V.indexOf(lo[i]) >= 0 || (lo[i] === 'w' && i > 0 && V.indexOf(lo[i - 1]) >= 0);
+      const out = []; let from = 0;
+      for (let i = 2; i <= lo.length - 3; i++) {
+        if (!rule(isV, lo, i)) continue;
+        if (!/[aeiouy]/.test(lo.slice(from, i)) || !/[aeiouy]/.test(lo.slice(i))) continue;
+        out.push(w.slice(from, i)); from = i;
+      }
+      out.push(w.slice(from)); return out;
+    };
+    const cc = (isV, lo, i) => !isV(i - 1) && !isV(i) && !KEEP.test(lo[i - 1] + lo[i]);
+    // a piece still longer than 8 letters (one-word names: "Asmoranomardicadaistinaculdacar") also splits before a lone consonant between vowels
+    // ("Asmo-ra-no-mar-di-ca-..."), so overflow-wrap:anywhere (.nfit3) never has to break it at a random letter without a hyphen
+    const vcv = (isV, lo, i) => isV(i - 1) && !isV(i) && lo[i] !== 'x' && isV(i + 1);
+    return t.replace(/[A-Za-z]{7,}/g, (w) => split(w, cc).map((x) => (x.length > 8 ? split(x, vcv).join('\u00ad') : x)).join('\u00ad'));
+  }
   window.addEventListener('resize', () => { if (!R) return; S.layK = ''; render(); });
+  // the card fonts arrive after the first render: names are measured again with the real type (a fallback font measured narrower)
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (!R || !S.s) return; S.layK = ''; render(); });
   // the hand scrolls sideways on a phone: when the set of glowing cards changes and none of them is in view, slide the first one into view
   // (only on a change, so it never fights the player's own scrolling)
   function revealPlayable() {
@@ -945,6 +999,18 @@
     else who.textContent = '';
     list.textContent = ''; Log.items.slice(0, 5).forEach((h, i) => { const d = el('div', 'li' + (i === 0 ? ' new' : '')); d.innerHTML = h; list.appendChild(d); });
   }
+  // the last-played panel stays on the felt between the opponent's side and the dock: it never covers the dock's buttons.
+  // Recent lines that do not fit are hidden from the bottom (the oldest first); if even the picture does not fit, the picture goes too.
+  function fitLast() {
+    const L = R.last; if (L.hidden || getComputedStyle(L).display === 'none') return;
+    const rr = R.root.getBoundingClientRect(), t = R.plO.parentElement.getBoundingClientRect().top - rr.top, b = R.prompt.parentElement.getBoundingClientRect().top - rr.top;
+    const room = Math.max(0, b - t - 16), lis = [...L.querySelectorAll('.lpl .li')], pc = L.querySelector('.lpc');
+    lis.forEach((d) => { d.hidden = false; }); pc.style.display = '';
+    L.style.transform = 'none'; L.style.top = (t + 8) + 'px'; L.style.maxHeight = room + 'px'; L.style.overflow = 'hidden';
+    for (let i = lis.length - 1; i >= 0 && L.scrollHeight > L.clientHeight + 1; i--) lis[i].hidden = true;
+    if (L.scrollHeight > L.clientHeight + 1) pc.style.display = 'none';
+    L.style.top = (t + 8 + Math.max(0, (room - L.offsetHeight) / 2)) + 'px';
+  }
   // the game clock (SpellTable's timer): minutes:seconds since this game's first state, ticking once a second while the table shows
   setInterval(() => { if (!R || !Log.t0 || !document.body.classList.contains('dom-table')) return; const t = Math.max(0, Math.floor((Date.now() - Log.t0) / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60;
     const txt = (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0'); if (R.clock && R.clock.textContent !== txt) R.clock.textContent = txt; }, 1000);
@@ -968,9 +1034,15 @@
     // an empty hand gives its row back to the battlefields (a sideways phone kept 36% of its height for no cards)
     R.root.classList.toggle('nohand', !loc.hand.length);
     revealPlayable();
-    // stack
+    // stack. A sideways phone has no free felt between the two rows of tiles: the stack goes into the right column, under the prompt (table.css)
+    { const side = !!(window.matchMedia && matchMedia('(max-height: 460px) and (orientation: landscape)').matches);
+      if (side && R.mid.parentElement !== R.acts.parentElement) R.acts.parentElement.insertBefore(R.mid, R.log);
+      else if (!side && R.mid.parentElement !== R.root) R.root.insertBefore(R.mid, R.bfM.parentElement); }
     // when the stack empties the pill keeps its last items while it fades out (clearing it first showed an empty pill for the fade)
-    const sk = JSON.stringify(s.stack); R.mid.classList.toggle('on', !!s.stack.length); if (s.stack.length && R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; R.stack.appendChild(el('span', 'sl', 'Stack')); for (const it of s.stack.slice().reverse()) { const e = el('span', 'si' + (it.vt ? ' vt' : '') + (it.sel ? ' sel' : '')); const pn = /^StackAbility/.test(it.n) ? ((/Source: ([^)]*)\)/.exec(it.n) || [])[1] || it.src || '').trim() : it.n; const th = el('span', 'sth' + (/^StackAbility/.test(it.n) ? ' ab' : '')); if (pn) paintArt(th, pn, true); e.appendChild(th); e.appendChild(el('span', 'stx', stackLabel(it))); if (it.vt || it.sel) e.dataset.k = it.k; R.stack.appendChild(e); } }
+    // The engine can hold several separate objects that read exactly alike (seen: three "StackAbility (Source: Urza's Saga)", engine indices 5/6/7 -
+    // the state gives no ability text or target to tell them apart). They are not merged away: alike entries next to each other show as ONE item
+    // with a count ("x3"); an entry that is a target choice is always its own item (it is tapped by its own index)
+    const sk = JSON.stringify(s.stack); R.mid.classList.toggle('on', !!s.stack.length); if (s.stack.length && R.stack._k !== sk) { R.stack._k = sk; R.stack.textContent = ''; R.stack.appendChild(el('span', 'sl', 'Stack')); const grp = []; for (const it of s.stack.slice().reverse()) { const g = grp[grp.length - 1], same = g && !it.vt && !it.sel && !g.it.vt && !g.it.sel && g.it.n === it.n && g.it.src === it.src && g.it.own === it.own && !!g.it.sp === !!it.sp; if (same) g.n++; else grp.push({ it, n: 1 }); } for (const { it, n } of grp) { const e = el('span', 'si' + (it.vt ? ' vt' : '') + (it.sel ? ' sel' : '')); const pn = /^StackAbility/.test(it.n) ? ((/Source: ([^)]*)\)/.exec(it.n) || [])[1] || it.src || '').trim() : it.n; const th = el('span', 'sth' + (/^StackAbility/.test(it.n) ? ' ab' : '')); if (pn) paintArt(th, pn, true); e.appendChild(th); e.appendChild(el('span', 'stx', stackLabel(it))); if (n > 1) e.appendChild(el('b', 'sn', 'x' + n)); if (it.vt || it.sel) e.dataset.k = it.k; R.stack.appendChild(e); } }
     // ---- next step (the dock): always say what to do now, like Arena does; the forward button is loud only when nothing else is worth doing ----
     const mine = actingMe(), my = myTurn(), phase = PH[s.ph] || s.phn || '';
     let landN = 0, spellN = 0; for (const c of loc.hand.concat(loc.cmd)) if (playState(c, loc.seat) === 'can') { if (c.k === 'l') landN++; else spellN++; }
@@ -1057,9 +1129,11 @@
       });
     }
     // the halves are sized last, once every other row (the dock's prompt and buttons too) has its height for this state
-    layoutSides();
+    fitNames(); layoutSides(); fitNames(); fitLast();
     Fx.after();
     renderPick(); renderMenu(); renderZoom(); if (S.zone) renderZone();
+    for (const m of [R.pick, R.zone]) if (!m.hidden) fitNames(m);
+    if (s.stack.length) fitNames(R.mid);
   }
   let raf = 0;
   function onState(st) {

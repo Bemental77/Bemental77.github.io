@@ -784,3 +784,158 @@ html body #tbl .clock, html body #tbl .lastp .lph, html body #tbl .lastp b { fon
   #tbl .pl .cmdrow .chip .cn { overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
   #tbl .pl .cmdrow .chip .pt { position: static !important; flex: none; margin-left: 8px !important; }
 }
+
+/* ---------- hand cards: a band over the card's own title bar (printed far below 12px in a hand) - the name whole in real type, the cost as symbols,
+   and the read button, so the button never covers anything printed on the card. A card that cannot be played darkens its picture, not the band ---------- */
+#tbl .hc .hb { position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; padding: 3px 4px 4px 6px;
+  background: linear-gradient(180deg, rgba(6,8,7,.96), rgba(6,8,7,.9)); border-bottom: 1px solid rgba(236,230,214,.2); }
+#tbl .hc .hbn { flex: 1 1 auto; min-width: 0; font-weight: 700; font-size: clamp(13px, calc(var(--u) * 1.05), 17px); line-height: 1.12; color: #fff; overflow: hidden; overflow-wrap: normal; word-break: normal; }
+#tbl .hc .hbr { flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
+#tbl .hc .hb .mc { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; gap: 1px; }
+#tbl .hc .hb .mc:empty { display: none; }
+#tbl .hc .hb .ms { font-size: 12px; min-width: 1.42em; height: 1.42em; padding: 0 .22em; }
+#tbl .hc .hb .info { position: static; order: -1; margin-right: auto; flex: none; width: 24px; height: 24px; font-size: 13px; opacity: 1; }
+#tbl .hc:not(.pic) .face { display: flex; flex-direction: column; }
+#tbl .hc:not(.pic) .hb { position: relative; }
+#tbl .hc:not(.pic) .cdface { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; }
+#tbl .hc.no, #tbl .hc.no.vt, #tbl .hc.no.sel { filter: none; }
+#tbl .hc.no .im, #tbl .hc.no .cdface { filter: brightness(.52) saturate(.7); }
+#tbl .hc.no .hbn { color: #d6d0c2; }
+#tbl .hc.no.vt .im, #tbl .hc.no.sel .im, #tbl .hc.no.vt .cdface, #tbl .hc.no.sel .cdface { filter: none; }
+html body #tbl .hc .hbn { font-family: var(--mtg-name) !important; }
+
+/* ---------- names: a word wider than its box gets tighter spacing first (table.js fitNames); only a word that still does not fit may break ---------- */
+#tbl .bf.d0 .chip .cn { overflow-wrap: normal !important; word-break: normal !important; text-overflow: clip !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
+#tbl .nfit1 { letter-spacing: -.035em; } #tbl .nfit2 { letter-spacing: -.07em; } #tbl .nfit3 { letter-spacing: -.07em; overflow-wrap: anywhere !important; }
+/* the commander in a big landscape player column: the whole name, however many lines it takes (three lines cut "Arcades, the Strateg...") */
+@media (orientation: landscape) and (min-height: 860px) {
+  #tbl .side > .pl .cmdrow .chip .cn { display: block !important; -webkit-line-clamp: unset !important; overflow: hidden; text-overflow: clip !important; overflow-wrap: normal; }
+}
+/* nothing under 12px: the dense chips' badges */
+#tbl .bf.d2 .chip .bd i, #tbl .bf.d3 .chip .bd i { font-size: 12px !important; }
+
+/* ---------- the stack: alike entries are one item with a count ---------- */
+#tbl .mid .stack .sn { flex: none; padding: 0 6px; border-radius: 999px; background: #0b0f0e; border: 1px solid rgba(236,230,214,.7); color: #fff; font-size: 12px; line-height: 1.4; }
+html body #tbl .mid .stack .sn { font-family: var(--mtg-name) !important; }
+
+/* ---------- a phone held sideways (short): card tiles. The hand is a peek - each card's band (name, cost, read button) and the top of its art; the
+   whole card is one tap away (the zoom) - and the player strips are one slim line, so both battlefields keep the height for a row of tiles ---------- */
+@media (max-height: 460px) and (orientation: landscape) {
+  #tbl { --hh: 100px; }
+  #tbl.hand-s:not(.nohand) { --hh: 88px; }
+  #tbl.nohand { --hh: 36px; }
+  #tbl .hand { padding: 11px 10px 0; gap: 7px; }
+  #tbl .hc, #tbl.hand-s .hc { width: 92px; }
+  #tbl .hc .hbn { font-size: 13px; }
+  #tbl .pl { padding: 1px 6px; gap: 8px; min-height: 0; }
+  #tbl .pl .life { font-size: 17px !important; width: auto !important; min-width: 2.3em; height: 1.5em !important; }
+  #tbl .pl .nm { font-size: 14px; }
+  #tbl .cnt, #tbl button.cnt { min-height: 24px !important; }
+  #tbl .pl .cmdrow .chip { width: auto !important; min-width: 0 !important; max-width: none !important; height: 30px !important; min-height: 0 !important; }
+  #tbl .pl .cmdrow .chip .art { width: 30px !important; }
+  #tbl .pl .cmdrow .chip .nb { flex-direction: row; align-items: center; gap: 6px; padding: 0 6px !important; }
+  #tbl .pl .cmdrow .chip .cn { font-size: 13px !important; white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; display: block !important; -webkit-line-clamp: unset !important; }
+  #tbl .pl .cmdrow .chip .ct { display: none !important; }
+  #tbl .pl .cmdrow .chip .ct.ctr { display: block !important; padding: 0 !important; white-space: nowrap; }
+  #tbl .pl .cmdrow .chip .pt { position: static !important; flex: none; margin-left: 6px !important; font-size: 13px; padding: 0 4px; border: 1px solid #3a4f47; border-radius: 6px; }
+  #tbl .bf.d0 { --k: 1.18; --kl: 1; --tw: calc(76px * var(--tz, 1)); --lw: max(calc(var(--tw) * .92), 70px); padding: 5px 8px !important; gap: 7px; }
+  #tbl .bf.d0 .chip .cn { font-size: 12px !important; }
+  #tbl .bf.d0 .chip .pt { font-size: 13px !important; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  #tbl { --hh: 112px; }
+  #tbl.hand-s:not(.nohand) { --hh: 96px; }
+  #tbl .hc .hb { padding: 2px 3px 3px 5px; gap: 2px 3px; }
+  #tbl .hc .hbn { font-size: 12.5px; line-height: 1.08; }
+  #tbl .hc .hb .ms { min-width: 1.3em; height: 1.3em; padding: 0 .15em; }
+  #tbl .hc .hb .info { width: 22px; height: 22px; font-size: 12px; }
+  #tbl .pl .cmdrow { padding: 0; }
+  #tbl .bf.d0 { --k: 1.1; }
+}
+/* the sideways phone's hand peek: the band, then the card's art (cropped from its picture), the whole row height - no slice of a type line */
+@media (max-height: 460px) and (orientation: landscape) {
+  #tbl .hand { padding-bottom: 4px; align-items: stretch; }
+  #tbl .hc { align-self: stretch; }
+  #tbl .hc .face { aspect-ratio: auto; height: 100%; display: flex; flex-direction: column; }
+  #tbl .hc .hb { position: relative; flex: none; }
+  #tbl .hc .im { position: relative; inset: auto; flex: 1 1 0; min-height: 0; height: auto; object-fit: cover; object-position: 50% 24%; object-view-box: inset(11.5% 8% 44.5% 8%); }
+  #tbl .hc:not(.pic) .im { display: none; }
+}
+/* the band sits over the card's rules box (printed far too small to read in a hand), so the art and the type line stay in view */
+#tbl .hc .hb { top: auto; bottom: 0; border-bottom: 0; border-top: 1px solid rgba(236,230,214,.2); background: linear-gradient(180deg, rgba(6,8,7,.9), rgba(6,8,7,.97)); }
+@media (max-height: 460px) and (orientation: landscape) { #tbl .hc .hb { border-top: 1px solid rgba(236,230,214,.2); } }
+
+/* ---------- a compact chip never cuts a name or a type line: table.js fitNames gives a chip that would cut one .fitgrow - its old height becomes its
+   minimum and the text wraps whole (every word whole; a word wider than the chip gets tighter spacing, .nfit1-3) ---------- */
+#tbl .chip.fitgrow { height: auto !important; }
+#tbl .chip.fitgrow .cn { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block !important; -webkit-line-clamp: unset !important; overflow-wrap: normal; }
+#tbl .chip.fitgrow .ct { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+#tbl .chip.fitgrow .nl { align-items: flex-start; }
+#tbl .chip.fitgrow .nl .pt, #tbl .chip.fitgrow .nl .info, #tbl .chip.fitgrow .nl .gn { align-self: center; }
+#tbl .bf.d0 .chip .cn.nfit3, #tbl .chip .cn.nfit3, #tbl .hc .hbn.nfit3 { overflow-wrap: anywhere !important; hyphens: manual !important; }
+@media (max-height: 460px) and (orientation: landscape) { #tbl .bf.d0 { --k: 1.2; } #tbl .bf.d0 .chip .nb { padding-top: calc(var(--tw) * .12) !important; } }
+/* a card tile in a prompt answered by tapping cards: the read button is on the line under the name (left, the P/T right), never over the name */
+#tbl.direct .bf.d0 .chip .cn { flex-basis: 100% !important; min-width: 0 !important; }
+#tbl.direct .bf.d0 .chip .info { position: static !important; order: 2; margin: 0 auto 0 0 !important; width: 24px; height: 24px; font-size: 13px; }
+#tbl.direct .bf.d0 .chip .pt { order: 3; }
+/* commander damage: the short label where the strip is narrow */
+#tbl .cnt.cdmg > span.cds { display: none; }
+@media (orientation: portrait), (max-height: 460px) and (orientation: landscape) {
+  #tbl .cnt.cdmg > span.cdl { display: none !important; } #tbl .cnt.cdmg > span.cds { display: inline !important; }
+}
+@media not all and (orientation: portrait) { @media not all and (max-height: 460px) { #tbl .cnt.cdmg > span.cdl { display: inline !important; } } }
+/* the band: the name has its own line(s); the read button (left) and the cost (right) the line under it, on every card */
+#tbl .hc .hbn { flex: 1 1 100%; }
+#tbl .hc .hb .mc { flex-wrap: nowrap; }
+@media (max-height: 460px) and (orientation: landscape) { #tbl .bf.d0 { --k: 1.3; } }
+/* the sideways phone's strip stays one line with a commander, commander damage and the turn pill (a second line cost the tiles their row) */
+@media (max-height: 460px) and (orientation: landscape) {
+  #tbl .pl { gap: 6px; padding: 1px 4px; }
+  #tbl .pl .pinfo { gap: 6px; column-gap: 6px; }
+  #tbl .pl .ptop { gap: 5px; }
+  #tbl .pl .prow { gap: 2px; }
+  #tbl .pl .who { padding: 3px 6px; }
+  #tbl .pl .cnt { padding-left: 2px; padding-right: 2px; gap: 3px; }
+  #tbl .pl .cnt.cdmg { padding: 1px 5px; }
+  #tbl .pl .cmdrow .chip .nb { gap: 4px; padding: 0 4px !important; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  #tbl .pl .grow { display: none; } #tbl .pl .cmdrow { margin-left: auto; }
+  #tbl .pl .cmdrow .chip .pt { margin-left: 2px !important; }
+}
+/* a group's count: just above the name band at the right (inside the band it covered the end of the name: "Moun x2") */
+#tbl .bf.d0 .chip .gn { top: auto !important; bottom: calc(100% + 2px) !important; right: 3px !important; }
+/* the sideways phone: the stack is in the right column under the prompt (table.js moves it there), one line per spell, the recent events give way */
+@media (max-height: 460px) and (orientation: landscape) {
+  #tbl .dock .mid { position: static; height: auto; flex: 0 1 auto; min-height: 0; overflow: hidden; z-index: auto; pointer-events: auto; }
+  #tbl .dock .mid:not(.on) { display: none; }
+  #tbl .dock .mid .stack { position: static; transform: none !important; opacity: 1; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 4px; max-width: none; max-height: 100%;
+    overflow-y: auto; padding: 6px; border-radius: 10px; box-shadow: none; background: rgba(8,10,10,.7); }
+  #tbl .dock .mid .stack .sl { font-size: 12px; letter-spacing: .08em; }
+  #tbl .dock .mid .stack .si { display: flex; padding: 2px 6px 2px 2px; gap: 6px; }
+  #tbl .dock .mid .stack .sth { width: 26px; } #tbl .dock .mid .stack .sth.ab { width: 22px; }
+  #tbl .dock .mid .stack .stx { max-width: none; min-width: 0; font-size: 13px; line-height: 1.12; }
+  #tbl .dock:has(.mid.on) .log { display: none; }
+}
+/* a phone held upright: the stack is one short row (small picture beside the name), so the felt it needs between the halves stays small */
+@media (orientation: portrait) {
+  #tbl .mid .stack { padding: 4px 8px; gap: 6px; border-radius: 14px; }
+  #tbl .mid .stack .sl { writing-mode: horizontal-tb; transform: none; font-size: 12px; }
+  #tbl .mid .stack .si { flex-direction: row; width: auto; max-width: 70vw; padding: 2px 8px 2px 2px; gap: 6px; }
+  #tbl .mid .stack .sth { width: 26px; } #tbl .mid .stack .sth.ab { width: 22px; }
+  #tbl .mid .stack .stx { text-align: left; font-size: 13px; white-space: normal; }
+}
+@media (orientation: portrait) { #tbl .mid .stack { width: max-content; max-width: 96vw; justify-content: safe center; } }
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) {
+  #tbl .mid .stack .sth { width: 44px; } #tbl .mid .stack .sth.ab { width: 36px; }
+  #tbl .mid .stack .stx { flex: 1 1 auto; font-size: max(13px, calc(var(--u) * .8)); overflow-wrap: normal; }
+}
+/* a sideways phone's compact chips are as wide as their name (a 220px cap wrapped names onto two lines and made every chip taller) */
+@media (max-height: 460px) and (orientation: landscape) { #tbl .bf:not(.d0) .chip, #tbl .bf:not(.d0) .chip.land { max-width: 100% !important; } }
+/* a token tile in a prompt answered by tapping cards: "Token", the name, the read button centred under it (the type line is in the zoom) */
+#tbl.direct .bf.d0 .chip.tok:not(.hasctr) .ct { display: none !important; }
+#tbl.direct .bf.d0 .chip.tok .info { align-self: center; margin: 2px auto 0 !important; }
+#tbl .bf.d0 .chip.tok .nl { flex-wrap: nowrap !important; }
+#tbl.direct .bf.d0 .chip .info { flex: none !important; min-height: 24px !important; }
+#tbl.direct .bf.d0 .chip.tok .cn { flex-basis: auto !important; }
+#tbl .lastp .lpl .li[hidden] { display: none; }

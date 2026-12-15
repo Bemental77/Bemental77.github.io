@@ -12,20 +12,82 @@
   .table-shell{grid-template-rows:minmax(0,36fr) minmax(0,64fr)!important}
   .battlefield-panel--self{padding-bottom:160px!important}
   .my-zone-mobile-body-grid{grid-template-columns:minmax(0,1fr)!important}
-  .player-zone-chat-dock{transform:translateY(-12px)}
   /* a decision (pay mana, choose targets, ...) gets the whole width as a sheet above the hand instead of a 180px column */
-  .my-zone-action-strip-shell:has(.action-strip-decision-stack){position:fixed!important;left:8px;width:calc(100vw - 16px);box-sizing:border-box;right:auto;bottom:172px;top:auto;z-index:80;height:auto!important;max-height:calc(100dvh - 240px);overflow:auto;flex-direction:column;background:#100e0c;border:1px solid #8b7a50;padding:6px;box-shadow:0 -12px 40px #000b}
-  .my-zone-action-strip-shell:has(.action-strip-decision-stack) .table-action-bar,.my-zone-action-strip-shell:has(.action-strip-decision-stack) .table-decision-submit-slot{width:100%!important;height:auto!important;position:relative}
-  .my-zone-action-strip-shell:has(.action-strip-decision-stack) .table-action-bar>div{position:static!important;inset:auto!important;padding:0!important}
-  .my-zone-action-strip-shell:has(.action-strip-decision-stack) .priority-inline-panel{padding:0 4px!important}
-  .my-zone-action-strip-shell:has(.action-strip-decision-stack) .action-strip-decision-toolbar,.my-zone-action-strip-shell:has(.action-strip-decision-stack) .action-strip-decision-toolbar>div{flex-wrap:wrap}
-  .my-zone-action-strip-shell:has(.action-strip-decision-stack) .mana-payment-toolbar-meta{width:100%!important;flex-basis:100%}
-  .my-zone-action-strip-shell:has(.action-strip-decision-stack) .mana-payment-toolbar-pools{width:100%!important;display:flex;flex-wrap:wrap;gap:4px}
-  .my-zone-action-strip-shell:has(.action-strip-decision-stack) .mana-payment-editor-header{width:100%!important;height:auto!important}
+  html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack){position:fixed!important;left:8px;width:calc(100vw - 16px);box-sizing:border-box;right:auto;bottom:172px;top:auto;z-index:80;height:auto!important;max-height:calc(100dvh - 240px);overflow:auto;flex-direction:column;background:#100e0c;border:1px solid #8b7a50;padding:6px;box-shadow:0 -12px 40px #000b}
+  html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .table-action-bar,html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .table-decision-submit-slot{width:100%!important;height:auto!important;position:relative}
+  html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .table-action-bar>div{position:static!important;inset:auto!important;padding:0!important}
+  html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .priority-inline-panel{padding:0 4px!important}
+  html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .action-strip-decision-toolbar,html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .action-strip-decision-toolbar>div{flex-wrap:wrap}
+  html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .mana-payment-toolbar-meta{width:100%!important;flex-basis:100%}
+  html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .mana-payment-toolbar-pools{width:100%!important;display:flex;flex-wrap:wrap;gap:4px}
+  html:not([data-mob-waiting]) .my-zone-action-strip-shell:has(.action-strip-decision-stack) .mana-payment-editor-header{width:100%!important;height:auto!important}
   .table-decision-submit-slot:empty{display:none!important}
-  /* battlefield tiles: the layout engine fits six 124px columns (+18px gaps) into 374px, i.e. 44px cards. Scale the scene up from its top-left corner;
-     the row already scrolls (overflow:auto, no scrollbar), so a wide board is a swipe away and the tap sheet shows any card in full. */
-  .battlefield-panel .battlefield-scene{transform:scale(1.3)!important;transform-origin:0 0!important}
+  /* someone else's choice (mobile.js sets data-mob-waiting): stays a one-line strip, my board stays in view */
+  html[data-mob-waiting] .my-zone-action-strip-shell{max-height:52px!important;min-height:52px!important;overflow:hidden!important}
+  html[data-mob-waiting] .my-zone-action-strip-shell>*{visibility:hidden!important}
+  html[data-mob-waiting] .my-zone-action-strip-shell::after{content:attr(data-mob-wait-text);position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;font:600 15px/1.2 MPlantin,serif;color:#e8dcc0;background:#14110c;border-top:1px solid #3a3226;border-bottom:1px solid #3a3226}
+  /* zone piles (command zone, library, graveyard, exile) were a column laid OVER the right edge of each board, which is exactly where the engine
+     puts artifacts and enchantments: a Goblin Bombardment was under the library pile. On a phone they become one row in a corner the cards do
+     not use: the opponent's at the top right (their cards sit at the bottom of their board), mine at the bottom left above the hand. */
+  @layer base{
+    .battlefield-panel .player-zone-piles{width:auto!important;height:auto!important;display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-start!important;gap:4px!important;pointer-events:none}
+    .battlefield-panel .player-zone-piles>*{pointer-events:auto;margin:0!important;position:relative!important;inset:auto!important}
+    .battlefield-panel--opponents .player-zone-piles{inset:18px 6px auto auto!important}
+    .battlefield-panel--self .player-zone-piles{inset:auto auto 4px 6px!important}
+    .battlefield-panel--self .player-zone-chat-dock{left:auto!important;right:6px!important;width:auto!important;max-width:calc(100% - 180px)!important;transform:none!important;bottom:4px!important;top:auto!important}
+    .battlefield-panel--self .player-zone-chat-dock .lobby-chat{width:136px!important;min-width:0!important}
+  }
+  /* top bar: the "Ironsmith" title took 163 of 396px, so the opponent chip (the only place the opponent's NAME is shown on a phone) was squeezed to
+     a 0px name, and the phase / turn chip was not shown at all. The title goes (the menu button stays); the chip and the phase get the room. */
+  @layer base{
+    .topbar-shell .topbar-brand{display:none!important}
+    .topbar-minor-controls a[href*="discord" i]{display:none!important}
+    .topbar-side-cluster--left{flex:1 1 auto!important;min-width:0!important}
+    .topbar-mobile-status{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;display:flex!important;gap:6px!important;align-items:center!important}
+    .topbar-phase-chip{display:flex!important;flex-direction:column!important;align-items:flex-start!important;flex:none!important;width:auto!important;height:auto!important;line-height:1.05!important}
+    .topbar-phase-chip-label,.topbar-phase-chip-turn{display:block!important;font-size:12px!important;white-space:nowrap!important;width:auto!important;height:auto!important;overflow:visible!important}
+    .topbar-phase-chip-label[data-mob-none]{display:none!important}
+    .topbar-opponent-chip{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important}
+    .topbar-opponent-chip-body{width:100%!important;max-width:none!important;height:auto!important;min-height:28px!important;gap:6px!important}
+    .topbar-opponent-chip-name{width:auto!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;font-size:12px!important;flex:none!important}
+  }
+  /* attack / block prompts: one compact row (title + help on the left, the buttons on the right) instead of a 200px block that covered the
+     player's own creatures - the very cards a block or attack is chosen from */
+  @layer base{
+    .my-zone-action-strip-shell:has(.combat-decision-panel){height:auto!important;min-height:0!important}
+    .my-zone-action-strip-shell:has(.combat-decision-panel) .table-action-bar{min-height:0!important;height:auto!important}
+    .my-zone-action-strip-shell:has(.combat-decision-panel) .table-action-bar>div{position:relative!important;inset:auto!important}
+    .combat-decision-panel{height:auto!important}
+    .combat-decision-toolbar{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 10px!important;padding:6px 10px!important;height:auto!important}
+    .combat-decision-heading{flex:1 1 180px!important;min-width:0!important;width:auto!important}
+    .combat-decision-actions{flex:0 1 auto!important;width:auto!important;flex-wrap:wrap!important;gap:6px!important;justify-content:flex-end!important}
+  }
+  /* battlefield tiles: the layout engine always reserves at least six columns (Xm=6) and sizes a card to about 1/6 of the row less its padding
+     and an 18px gap, so a 396px phone row got 44px cards with 26px of empty table between neighbours. Each card is drawn larger (the CSS "scale"
+     property, which composes with the engine's transforms), so the empty space between cards becomes card; the engine's positions stay. The tap
+     sheet shows any card in full. */
+  /* Lands are packed into an overlapping pile (each ~35px, 41px apart), so they grow less and carry no name label on a phone (a 12px "Mountain"
+     needs 55px; it would be cut or covered by the next land). The art and the coloured mana strip show which land it is; a tap opens the sheet
+     with the whole card. Every other permanent keeps its whole name, wrapped at 12px (hyphenated where the browser
+     has the dictionary, else a long single word breaks onto the next line: never cut off). */
+  .battlefield-panel{--mob-cs:1.55;--mob-ls:1.15}
+  .battlefield-panel .battlefield-scene .game-card{scale:var(--mob-cs)}
+  /* the engine's six columns are 405px wide in a 396px row (wider with more columns) and a grown card spills more each side: mobile.js sets
+     --mob-fit so the scene, grown cards included, is drawn no wider than the row: no column is ever off the screen */
+  .battlefield-panel .battlefield-scene{transform:scale(var(--mob-fit,.93))!important;transform-origin:0 0!important;margin-left:3px!important}
+  /* a grown card must not cross the scene's own edge (the engine clips the scene): my cards sit at the top of my board, so they grow downwards;
+     an opponent's sit at the bottom of theirs, so they grow upwards (the "translate" property moves a card by half its growth, 107.8px card) */
+  .battlefield-panel--self .battlefield-scene .game-card{translate:var(--mob-dx,0px) calc((var(--mob-cs) - 1) * 54px)}
+  .battlefield-panel--self .battlefield-scene .game-card.battlefield-small-land{translate:var(--mob-dx,0px) calc((var(--mob-ls) - 1) * 54px)}
+  .battlefield-panel:not(.battlefield-panel--self) .battlefield-scene .game-card{translate:var(--mob-dx,0px) calc((1 - var(--mob-cs)) * 54px)}
+  .battlefield-panel:not(.battlefield-panel--self) .battlefield-scene .game-card.battlefield-small-land{translate:var(--mob-dx,0px) calc((1 - var(--mob-ls)) * 54px)}
+  .battlefield-panel .battlefield-scene .game-card.battlefield-small-land{scale:var(--mob-ls)}
+  @layer base{
+    .battlefield-panel .battlefield-scene .game-card .arena-permanent-name{font-size:calc(var(--mob-bf-text,12px) / var(--mob-cs))!important;z-index:5!important}
+    /* power / toughness is game state: it stays on top of a three-line name */
+    .battlefield-panel .battlefield-scene .arena-permanent-pt{position:absolute;z-index:6!important}
+    .battlefield-panel .battlefield-scene .game-card.battlefield-small-land .arena-permanent-name{display:none!important}
+  }
   /* own seat header: the name was squeezed to 16px ("A...") by the life total, H, Full control, Priority and the counts on one row */
   .my-zone-header-meta{flex-wrap:wrap!important;row-gap:2px!important;height:auto!important;max-width:100%}
   .my-zone-header-meta .player-identity-box{flex:1 1 100%!important;min-width:0!important}
@@ -68,6 +130,8 @@
 /* ---- phone landscape: the Keep hand / Mulligan / Pass / Cast buttons sit above the fanned hand, not under it ---- */
 @media (max-width: 1023px) and (max-height: 540px) and (orientation: landscape) {
   .mobile-mtga-turn-action-stack,.mobile-action-controls{z-index:200!important}
+  /* ...but a decision sheet (Pay Mana, choices) stays above them: at 147 the hand and the HUD were drawn through it */
+  .mobile-decision-sheet-shell{z-index:210!important}
 }
 /* ---- the "Bring your own deck?" bar (deck-import.js) must not sit on top of the joiner's deck list ---- */
 @media (max-width: 720px), (max-height: 560px) {
@@ -84,7 +148,7 @@
     .mobile-mtga-hand-fan{clip-path:none!important;height:106px!important;}
     .mobile-mtga-hand-fan-viewport,.mobile-mtga-hand-fan .hand-zone-viewport-mobile-fan{align-items:flex-end!important;height:100%!important}
     .mobile-mtga-hand-fan .hand-zone-scroll-mobile-fan{overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:4px!important}
-    .mobile-action-controls .mobile-phase-dock{bottom:calc(108px + env(safe-area-inset-bottom,0px))!important;left:max(132px,env(safe-area-inset-left))!important}
+    .mobile-action-controls .mobile-phase-dock{bottom:calc(134px + env(safe-area-inset-bottom,0px))!important;left:max(132px,env(safe-area-inset-left))!important}
     .mobile-mtga-hand-fan .hand-layout-item{flex:0 0 74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:102px!important;min-height:102px!important;max-height:102px!important;margin-left:2px!important}
     .mobile-mtga-hand-fan .hand-card{--card-rotate:0deg!important;--card-translate-y:0px!important;--card-translate-x:0px!important;--card-scale:1!important}
   }
@@ -125,6 +189,49 @@
   .phase-track-legend-player{width:auto!important;white-space:nowrap!important;gap:6px!important}
   .phase-track-player-name,.phase-track-turn-cue,.phase-track-priority-cue{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;width:auto!important} }
 /* the phase name under PASS (Main I) was light grey on the yellow PASS bar */
-@layer base{ .action-strip-main-region .action-strip-current-phase{color:#3b2c06!important;opacity:1!important} }
+@layer base{ .action-strip-main-region .action-strip-current-phase{color:#3b2c06!important;opacity:1!important}
+  .action-strip-main-region:has(button:disabled) .action-strip-current-phase{color:#cfc3a6!important} }
 
 /* rev 2: redeploy after failed Pages deploy of 188983da */
+/* card names on the battlefield are never cut: no ellipsis; a long name wraps onto a second line over the art (tap the card for the full card) */
+@layer base { .arena-permanent-name{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;height:auto!important;bottom:auto!important;max-height:none!important;line-height:1.08!important;overflow-wrap:break-word!important;word-break:normal!important;hyphens:auto!important} }
+/* the "Bring your own deck?" bar (deck-import.js) is for the lobby: once the match has started (cards in hand) it only covered the hand */
+body:has(.hand-card) #ironsmith-join-bar{display:none!important}
+/* player names are never cut either: the seat nameplate was capped at 92px ("ALICE ...") */
+@layer base { .battlefield-name{max-width:none!important;overflow:visible!important}
+  .battlefield-name>span,.battlefield-name-text--active{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;max-width:none!important} }
+/* desktop: the collapsed chat button was 86px for "LOBBY CHAT ^" (cut to "OBBY CHAT") */
+@media (min-width:1024px) and (min-height:541px){ @layer base{ .lobby-chat:not(:has(.lobby-chat-body-inner:not(:empty))) {width:auto!important;min-width:max-content!important} .lobby-chat-header{white-space:nowrap!important;min-width:max-content!important} } }
+/* decision titles name a card ("PAY FOR KRENKO, MOB BOSS"): they wrap, they are never cut with an ellipsis */
+@layer base { .mana-payment-toolbar-title,.action-strip-decision-title,.action-strip-decision-inline-summary{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;max-width:none!important;height:auto!important}
+  .mana-payment-toolbar-meta{overflow:visible!important;height:auto!important} }
+/* desktop: with 7+ cards the hand fan (z 1000) was drawn over the seat bar's LOBBY CHAT / LOBBY / SURRENDER buttons ("SU"); the bar stays on top */
+@media (min-width:1024px) and (min-height:541px){ .table-shared-control-band:has(.table-shared-player-header){z-index:1001!important} }
+/* phone landscape: lands are a packed, overlapping pile here too; their names were covered by the next land ("Mounta"). As in portrait, the land
+   shows its art and mana strip and a tap opens the whole card */
+@media (max-width: 1023px) and (max-height: 540px) and (orientation: landscape) { @layer base {
+  .battlefield-scene .game-card.battlefield-small-land .arena-permanent-name{display:none!important}
+} }
+/* phone landscape: while a spell waits for its targets the engine shows the card at 396px tall over the right half of the table, which hid the
+   creatures to target and the Submit Targets button. The stack lane already names the spell (a tap opens the whole card), so the preview goes */
+@media (max-width: 1023px) and (max-height: 540px) and (orientation: landscape) {
+  body:has(.mobile-decision-dock) .floating-card-preview{display:none!important}
+}
+/* phone landscape: an opponent's creature lane is drawn taller (83px) than its row (70px), so the bottom of their creatures lies under the top of
+   my board, and my board's empty row caught the tap meant for their creature (a Burst Lightning could not target a Goblin Guide). The rows and
+   lanes let taps through to whatever is under them; the cards themselves still take them */
+@media (max-width: 1023px) and (max-height: 540px) and (orientation: landscape) {
+  .mobile-mtga-battlefield-band,.mobile-mtga-battlefield-band *{pointer-events:none!important}
+  .mobile-mtga-battlefield-band :is(.game-card,.game-card *,button,button *,a,input,[role="button"],.mobile-zone-piles,.mobile-zone-piles *){pointer-events:auto!important}
+}
+/* desktop seat bar: the chat dock kept its old 66px while "LOBBY CHAT" now needs 107px, so the header ran under the LOBBY button */
+@media (min-width:1024px) and (min-height:541px){ @layer base{ .player-header-chat-dock{min-width:112px!important;width:auto!important} } }
+/* the lobby sheet (Create / Join) lays out setup, deck browser and "my deck" as three columns of 190 + 340 + 230px: on a phone two of them were
+   off the right edge, so a host never saw the deck they pasted or its format check (in landscape too: 764px for 760px of columns plus
+   padding). On a phone they stack, full width, in the same order */
+@media (max-width: 720px), (max-width: 1023px) and (max-height: 540px) { @layer base {
+  .play-setup-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:auto!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;flex:none!important}
+  .lobby-sheet-setup:has(.play-setup-grid){flex:none!important;height:auto!important}
+  .play-setup-grid>*{width:auto!important;min-width:0!important;max-width:none!important;grid-column:auto!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  .play-setup-grid .lobby-deck-picker{height:auto!important;max-height:520px!important}
+} }

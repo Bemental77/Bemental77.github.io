@@ -181,12 +181,28 @@
     if (!saved) return; var p = hub().cur(); p.deck = 'my' + saved.slot; hub().save();
     var m = (window.__mtgModes || []).filter(function (x) { return x.id === (saved.cmd ? 'commander' : 'solo'); })[0]; if (m) m.go();
   }
+  // a deck title for the 40-character name box, never cut inside a word: "Savra, Queen of the Golgari - Aristocrats" (41) -> "Savra - Aristocrats"
+  function shortTitle(t) {
+    t = String(t).replace(/\s+/g, ' ').trim(); if (t.length <= 40) return t;
+    var m = /^([^,]+),[^-]*? - (.+)$/.exec(t); if (m && (m[1] + ' - ' + m[2]).length <= 40) return m[1] + ' - ' + m[2];
+    var cut = t.slice(0, 41), sp = cut.lastIndexOf(' '); return (sp > 10 ? cut.slice(0, sp) : t.slice(0, 40)).replace(/[\s,:-]+$/, '');
+  }
   async function fromLink() {
     var I = window.IronsmithDeckImport, u = $('impLink').value.trim();
     if (!u) { show('Paste a deck link first.', 'bad'); return; }
     $('impFetch').disabled = true; show('Getting the deck...');
-    try { $('impText').value = await I.fetchLink(u); await check(); }
-    catch (e) { show(e instanceof TypeError ? 'Could not reach Scryfall to get that deck (' + e.message + '). Check the connection, or copy the deck as text and paste it above.' : (e.message || 'Could not get that deck.'), 'bad'); }
+    // an Archidekt link goes through mtg/decklink.js (Archidekt's own API only lets localhost:3000 read it, so the page uses its relay chain:
+    // the site's proxy if one is set, Archidekt directly, then the public reader r.jina.ai); every other link through the Ironsmith helper (Scryfall)
+    var D = window.DeckLink, isArchidekt = !!(D && D.parseUrl(u));
+    try {
+      if (isArchidekt) {
+        var r = await D.fetchDeckText(u);
+        $('impText').value = r.text;
+        if (!$('impName').value.trim() && r.title) $('impName').value = shortTitle(r.title);
+      } else $('impText').value = await I.fetchLink(u);
+      await check();
+    }
+    catch (e) { show(isArchidekt ? (e.message || 'Could not get that deck from Archidekt.') : e instanceof TypeError ? 'Could not reach Scryfall to get that deck (' + e.message + '). Check the connection, or copy the deck as text and paste it above.' : (e.message || 'Could not get that deck.'), 'bad'); }
     $('impFetch').disabled = false;
   }
 

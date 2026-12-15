@@ -48,7 +48,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: C:\Users\Admin\AppData\Local\Temp\tmpk8f9i84u.js
+// include: C:\Users\Admin\AppData\Local\Temp\tmpwp7l0w56.js
 if (!Module["expectedDataFileDownloads"]) Module["expectedDataFileDownloads"] = 0;
 
 Module["expectedDataFileDownloads"]++;
@@ -67,7 +67,7 @@ Module["expectedDataFileDownloads"]++;
       // web worker
       PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf("/")) + "/");
     }
-    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm/dist_hd/wagic.data";
+    var PACKAGE_NAME = "C:/Users/Admin/Dev/wagic-wasm/dist_c/wagic.data";
     var REMOTE_PACKAGE_BASE = "wagic.data";
     var REMOTE_PACKAGE_NAME = Module["locateFile"] ? Module["locateFile"](REMOTE_PACKAGE_BASE, "") : REMOTE_PACKAGE_BASE;
     var REMOTE_PACKAGE_SIZE = metadata["remote_package_size"];
@@ -440,9 +440,11 @@ Module["expectedDataFileDownloads"]++;
       Module["FS_createPath"]("/Res/sets", "SIS", true, true);
       Module["FS_createPath"]("/Res/sets", "SLD", true, true);
       Module["FS_createPath"]("/Res/sets", "SNC", true, true);
+      Module["FS_createPath"]("/Res/sets", "SOC", true, true);
       Module["FS_createPath"]("/Res/sets", "SOI", true, true);
       Module["FS_createPath"]("/Res/sets", "SOK", true, true);
       Module["FS_createPath"]("/Res/sets", "SOM", true, true);
+      Module["FS_createPath"]("/Res/sets", "SOS", true, true);
       Module["FS_createPath"]("/Res/sets", "SPG", true, true);
       Module["FS_createPath"]("/Res/sets", "SS1", true, true);
       Module["FS_createPath"]("/Res/sets", "SS2", true, true);
@@ -515,9 +517,9 @@ Module["expectedDataFileDownloads"]++;
           // canOwn this data in the filesystem, it is a slice into the heap that will never change
           Module["FS_createDataFile"](name, null, data, true, true, true);
         }
-        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_hd/wagic.data");
+        Module["removeRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_c/wagic.data");
       }
-      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_hd/wagic.data");
+      Module["addRunDependency"]("datafile_C:/Users/Admin/Dev/wagic-wasm/dist_c/wagic.data");
       if (!Module["preloadResults"]) Module["preloadResults"] = {};
       Module["preloadResults"][PACKAGE_NAME] = {
         fromCache: false
@@ -4109,471 +4111,483 @@ Module["expectedDataFileDownloads"]++;
       "start": 22221646,
       "end": 22252121
     }, {
-      "filename": "/Res/sets/SOI/_cards.dat",
+      "filename": "/Res/sets/SOC/_cards.dat",
       "start": 22252121,
-      "end": 22274041
+      "end": 22252359
+    }, {
+      "filename": "/Res/sets/SOI/_cards.dat",
+      "start": 22252359,
+      "end": 22274279
     }, {
       "filename": "/Res/sets/SOK/_cards.dat",
-      "start": 22274041,
-      "end": 22285462
+      "start": 22274279,
+      "end": 22285700
     }, {
       "filename": "/Res/sets/SOM/_cards.dat",
-      "start": 22285462,
-      "end": 22301620
+      "start": 22285700,
+      "end": 22301858
+    }, {
+      "filename": "/Res/sets/SOS/_cards.dat",
+      "start": 22301858,
+      "end": 22302084
     }, {
       "filename": "/Res/sets/SPG/_cards.dat",
-      "start": 22301620,
-      "end": 22306094
+      "start": 22302084,
+      "end": 22306558
     }, {
       "filename": "/Res/sets/SS1/_cards.dat",
-      "start": 22306094,
-      "end": 22306718
+      "start": 22306558,
+      "end": 22307182
     }, {
       "filename": "/Res/sets/SS2/_cards.dat",
-      "start": 22306718,
-      "end": 22307343
+      "start": 22307182,
+      "end": 22307807
     }, {
       "filename": "/Res/sets/SS3/_cards.dat",
-      "start": 22307343,
-      "end": 22308052
+      "start": 22307807,
+      "end": 22308516
     }, {
       "filename": "/Res/sets/STA/_cards.dat",
-      "start": 22308052,
-      "end": 22312141
+      "start": 22308516,
+      "end": 22312605
     }, {
       "filename": "/Res/sets/STH/_cards.dat",
-      "start": 22312141,
-      "end": 22320992
+      "start": 22312605,
+      "end": 22321456
     }, {
       "filename": "/Res/sets/STX/_cards.dat",
-      "start": 22320992,
-      "end": 22348784
+      "start": 22321456,
+      "end": 22349248
     }, {
       "filename": "/Res/sets/SVT/_cards.dat",
-      "start": 22348784,
-      "end": 22353946
+      "start": 22349248,
+      "end": 22354410
     }, {
       "filename": "/Res/sets/TD0/_cards.dat",
-      "start": 22353946,
-      "end": 22366564
+      "start": 22354410,
+      "end": 22367028
     }, {
       "filename": "/Res/sets/TD2/_cards.dat",
-      "start": 22366564,
-      "end": 22372523
+      "start": 22367028,
+      "end": 22372987
     }, {
       "filename": "/Res/sets/TDC/_cards.dat",
-      "start": 22372523,
-      "end": 22399935
+      "start": 22372987,
+      "end": 22400399
     }, {
       "filename": "/Res/sets/TDM/_cards.dat",
-      "start": 22399935,
-      "end": 22428719
+      "start": 22400399,
+      "end": 22429183
     }, {
       "filename": "/Res/sets/THB/_cards.dat",
-      "start": 22428719,
-      "end": 22449185
+      "start": 22429183,
+      "end": 22449649
     }, {
       "filename": "/Res/sets/THS/_cards.dat",
-      "start": 22449185,
-      "end": 22465567
+      "start": 22449649,
+      "end": 22466031
     }, {
       "filename": "/Res/sets/TMP/_cards.dat",
-      "start": 22465567,
-      "end": 22486916
+      "start": 22466031,
+      "end": 22487380
     }, {
       "filename": "/Res/sets/TOR/_cards.dat",
-      "start": 22486916,
-      "end": 22496049
+      "start": 22487380,
+      "end": 22496513
     }, {
       "filename": "/Res/sets/TPR/_cards.dat",
-      "start": 22496049,
-      "end": 22512875
+      "start": 22496513,
+      "end": 22513339
     }, {
       "filename": "/Res/sets/TSB/_cards.dat",
-      "start": 22512875,
-      "end": 22520659
+      "start": 22513339,
+      "end": 22521123
     }, {
       "filename": "/Res/sets/TSP/_cards.dat",
-      "start": 22520659,
-      "end": 22540177
+      "start": 22521123,
+      "end": 22540641
     }, {
       "filename": "/Res/sets/TSP/booster.txt",
-      "start": 22540177,
-      "end": 22540875
+      "start": 22540641,
+      "end": 22541339
     }, {
       "filename": "/Res/sets/TSR/_cards.dat",
-      "start": 22540875,
-      "end": 22569489
+      "start": 22541339,
+      "end": 22569953
     }, {
       "filename": "/Res/sets/UDS/_cards.dat",
-      "start": 22569489,
-      "end": 22578506
+      "start": 22569953,
+      "end": 22578970
     }, {
       "filename": "/Res/sets/UGIN/_cards.dat",
-      "start": 22578506,
-      "end": 22580319
+      "start": 22578970,
+      "end": 22580783
     }, {
       "filename": "/Res/sets/UGL/_cards.dat",
-      "start": 22580319,
-      "end": 22585887
+      "start": 22580783,
+      "end": 22586351
     }, {
       "filename": "/Res/sets/ULG/_cards.dat",
-      "start": 22585887,
-      "end": 22594920
+      "start": 22586351,
+      "end": 22595384
     }, {
       "filename": "/Res/sets/UMA/_cards.dat",
-      "start": 22594920,
-      "end": 22611584
+      "start": 22595384,
+      "end": 22612048
     }, {
       "filename": "/Res/sets/UND/_cards.dat",
-      "start": 22611584,
-      "end": 22618226
+      "start": 22612048,
+      "end": 22618690
     }, {
       "filename": "/Res/sets/UNH/_cards.dat",
-      "start": 22618226,
-      "end": 22627327
+      "start": 22618690,
+      "end": 22627791
     }, {
       "filename": "/Res/sets/USG/_cards.dat",
-      "start": 22627327,
-      "end": 22648613
+      "start": 22627791,
+      "end": 22649077
     }, {
       "filename": "/Res/sets/UST/_cards.dat",
-      "start": 22648613,
-      "end": 22666390
+      "start": 22649077,
+      "end": 22666854
     }, {
       "filename": "/Res/sets/V12/_cards.dat",
-      "start": 22666390,
-      "end": 22667474
+      "start": 22666854,
+      "end": 22667938
     }, {
       "filename": "/Res/sets/V13/_cards.dat",
-      "start": 22667474,
-      "end": 22668892
+      "start": 22667938,
+      "end": 22669356
     }, {
       "filename": "/Res/sets/V14/_cards.dat",
-      "start": 22668892,
-      "end": 22669950
+      "start": 22669356,
+      "end": 22670414
     }, {
       "filename": "/Res/sets/V15/_cards.dat",
-      "start": 22669950,
-      "end": 22671089
+      "start": 22670414,
+      "end": 22671553
     }, {
       "filename": "/Res/sets/V16/_cards.dat",
-      "start": 22671089,
-      "end": 22672216
+      "start": 22671553,
+      "end": 22672680
     }, {
       "filename": "/Res/sets/V17/_cards.dat",
-      "start": 22672216,
-      "end": 22674387
+      "start": 22672680,
+      "end": 22674851
     }, {
       "filename": "/Res/sets/VIS/_cards.dat",
-      "start": 22674387,
-      "end": 22684730
+      "start": 22674851,
+      "end": 22685194
     }, {
       "filename": "/Res/sets/VMA/_cards.dat",
-      "start": 22684730,
-      "end": 22705541
+      "start": 22685194,
+      "end": 22706005
     }, {
       "filename": "/Res/sets/VOC/_cards.dat",
-      "start": 22705541,
-      "end": 22719754
+      "start": 22706005,
+      "end": 22720218
     }, {
       "filename": "/Res/sets/VOW/_cards.dat",
-      "start": 22719754,
-      "end": 22755465
+      "start": 22720218,
+      "end": 22755929
     }, {
       "filename": "/Res/sets/VVK/_cards.dat",
-      "start": 22755465,
-      "end": 22760450
+      "start": 22755929,
+      "end": 22760914
     }, {
       "filename": "/Res/sets/W16/_cards.dat",
-      "start": 22760450,
-      "end": 22761567
+      "start": 22760914,
+      "end": 22762031
     }, {
       "filename": "/Res/sets/W17/_cards.dat",
-      "start": 22761567,
-      "end": 22763580
+      "start": 22762031,
+      "end": 22764044
     }, {
       "filename": "/Res/sets/WAR/_cards.dat",
-      "start": 22763580,
-      "end": 22781963
+      "start": 22764044,
+      "end": 22782427
     }, {
       "filename": "/Res/sets/WOC/_cards.dat",
-      "start": 22781963,
-      "end": 22792569
+      "start": 22782427,
+      "end": 22793033
     }, {
       "filename": "/Res/sets/WOE/_cards.dat",
-      "start": 22792569,
-      "end": 22819412
+      "start": 22793033,
+      "end": 22819876
     }, {
       "filename": "/Res/sets/WOT/_cards.dat",
-      "start": 22819412,
-      "end": 22824833
+      "start": 22819876,
+      "end": 22825297
     }, {
       "filename": "/Res/sets/WTH/_cards.dat",
-      "start": 22824833,
-      "end": 22835201
+      "start": 22825297,
+      "end": 22835665
     }, {
       "filename": "/Res/sets/WWK/_cards.dat",
-      "start": 22835201,
-      "end": 22845065
+      "start": 22835665,
+      "end": 22845529
     }, {
       "filename": "/Res/sets/XLN/_cards.dat",
-      "start": 22845065,
-      "end": 22864948
+      "start": 22845529,
+      "end": 22865412
     }, {
       "filename": "/Res/sets/YMID/_cards.dat",
-      "start": 22864948,
-      "end": 22869347
+      "start": 22865412,
+      "end": 22869811
     }, {
       "filename": "/Res/sets/ZEN/_cards.dat",
-      "start": 22869347,
-      "end": 22886658
+      "start": 22869811,
+      "end": 22887122
     }, {
       "filename": "/Res/sets/ZNC/_cards.dat",
-      "start": 22886658,
-      "end": 22896708
+      "start": 22887122,
+      "end": 22897172
     }, {
       "filename": "/Res/sets/ZNE/_cards.dat",
-      "start": 22896708,
-      "end": 22898783
+      "start": 22897172,
+      "end": 22899247
     }, {
       "filename": "/Res/sets/ZNR/_cards.dat",
-      "start": 22898783,
-      "end": 22928938
+      "start": 22899247,
+      "end": 22929402
     }, {
       "filename": "/Res/sets/ZVE/_cards.dat",
-      "start": 22928938,
-      "end": 22933935
+      "start": 22929402,
+      "end": 22934399
     }, {
       "filename": "/Res/sets/artifact.jpg",
-      "start": 22933935,
-      "end": 22944894
+      "start": 22934399,
+      "end": 22945358
     }, {
       "filename": "/Res/sets/artifact_thumb.jpg",
-      "start": 22944894,
-      "end": 22945755
+      "start": 22945358,
+      "end": 22946219
     }, {
       "filename": "/Res/sets/back.jpg",
-      "start": 22945755,
-      "end": 22967528
+      "start": 22946219,
+      "end": 22967992
     }, {
       "filename": "/Res/sets/back_thumb.jpg",
-      "start": 22967528,
-      "end": 22968950
+      "start": 22967992,
+      "end": 22969414
     }, {
       "filename": "/Res/sets/black.jpg",
-      "start": 22968950,
-      "end": 22979318
+      "start": 22969414,
+      "end": 22979782
     }, {
       "filename": "/Res/sets/black_thumb.jpg",
-      "start": 22979318,
-      "end": 22980235
+      "start": 22979782,
+      "end": 22980699
     }, {
       "filename": "/Res/sets/blue.jpg",
-      "start": 22980235,
-      "end": 22991639
+      "start": 22980699,
+      "end": 22992103
     }, {
       "filename": "/Res/sets/blue_thumb.jpg",
-      "start": 22991639,
-      "end": 22992624
+      "start": 22992103,
+      "end": 22993088
     }, {
       "filename": "/Res/sets/gold.jpg",
-      "start": 22992624,
-      "end": 23004705
+      "start": 22993088,
+      "end": 23005169
     }, {
       "filename": "/Res/sets/gold_thumb.jpg",
-      "start": 23004705,
-      "end": 23005667
+      "start": 23005169,
+      "end": 23006131
     }, {
       "filename": "/Res/sets/green.jpg",
-      "start": 23005667,
-      "end": 23016873
+      "start": 23006131,
+      "end": 23017337
     }, {
       "filename": "/Res/sets/green_thumb.jpg",
-      "start": 23016873,
-      "end": 23017766
+      "start": 23017337,
+      "end": 23018230
     }, {
       "filename": "/Res/sets/land.jpg",
-      "start": 23017766,
-      "end": 23029081
+      "start": 23018230,
+      "end": 23029545
     }, {
       "filename": "/Res/sets/land_thumb.jpg",
-      "start": 23029081,
-      "end": 23029996
+      "start": 23029545,
+      "end": 23030460
     }, {
       "filename": "/Res/sets/morph.jpg",
-      "start": 23029996,
-      "end": 23031418
+      "start": 23030460,
+      "end": 23031882
     }, {
       "filename": "/Res/sets/primitives/_macros.txt",
-      "start": 23031418,
-      "end": 23060327
+      "start": 23031882,
+      "end": 23060791
+    }, {
+      "filename": "/Res/sets/primitives/bement.txt",
+      "start": 23060791,
+      "end": 23073561
     }, {
       "filename": "/Res/sets/primitives/borderline.txt",
-      "start": 23060327,
-      "end": 30706363
+      "start": 23073561,
+      "end": 30719597
     }, {
       "filename": "/Res/sets/primitives/mtg.txt",
-      "start": 30706363,
-      "end": 35594629
+      "start": 30719597,
+      "end": 35607863
     }, {
       "filename": "/Res/sets/primitives/planeswalkers.txt",
-      "start": 35594629,
-      "end": 35995031
+      "start": 35607863,
+      "end": 36008265
     }, {
       "filename": "/Res/sets/primitives/unsupported.txt",
-      "start": 35995031,
-      "end": 36549982
+      "start": 36008265,
+      "end": 36563216
     }, {
       "filename": "/Res/sets/red.jpg",
-      "start": 36549982,
-      "end": 36561697
+      "start": 36563216,
+      "end": 36574931
     }, {
       "filename": "/Res/sets/red_thumb.jpg",
-      "start": 36561697,
-      "end": 36562705
+      "start": 36574931,
+      "end": 36575939
     }, {
       "filename": "/Res/sets/scheme_todo.dat",
-      "start": 36562705,
-      "end": 36574289
+      "start": 36575939,
+      "end": 36587523
     }, {
       "filename": "/Res/sets/white.jpg",
-      "start": 36574289,
-      "end": 36585228
+      "start": 36587523,
+      "end": 36598462
     }, {
       "filename": "/Res/sets/white_thumb.jpg",
-      "start": 36585228,
-      "end": 36585993
+      "start": 36598462,
+      "end": 36599227
     }, {
       "filename": "/Res/settings/options.orig.txt",
-      "start": 36585993,
-      "end": 36586010
+      "start": 36599227,
+      "end": 36599244
     }, {
       "filename": "/Res/sound/README.txt",
-      "start": 36586010,
-      "end": 36586177
+      "start": 36599244,
+      "end": 36599411
     }, {
       "filename": "/Res/sound/Track0.mp3",
-      "start": 36586177,
-      "end": 39041896
+      "start": 36599411,
+      "end": 39055130
     }, {
       "filename": "/Res/sound/Track1.mp3",
-      "start": 39041896,
-      "end": 41531156
+      "start": 39055130,
+      "end": 41544390
     }, {
       "filename": "/Res/sound/ai_baka_music.mp3",
-      "start": 41531156,
-      "end": 43226398
+      "start": 41544390,
+      "end": 43239632
     }, {
       "filename": "/Res/sound/sfx/README.txt",
-      "start": 43226398,
-      "end": 43226768
+      "start": 43239632,
+      "end": 43240002
     }, {
       "filename": "/Res/sound/sfx/artifact.wav",
-      "start": 43226768,
-      "end": 43278990
+      "start": 43240002,
+      "end": 43292224
     }, {
       "filename": "/Res/sound/sfx/bear.wav",
-      "start": 43278990,
-      "end": 43324044
+      "start": 43292224,
+      "end": 43337278
     }, {
       "filename": "/Res/sound/sfx/beast.wav",
-      "start": 43324044,
-      "end": 43386506
+      "start": 43337278,
+      "end": 43399740
     }, {
       "filename": "/Res/sound/sfx/bonus.wav",
-      "start": 43386506,
-      "end": 43548296
+      "start": 43399740,
+      "end": 43561530
     }, {
       "filename": "/Res/sound/sfx/cat.wav",
-      "start": 43548296,
-      "end": 43631238
+      "start": 43561530,
+      "end": 43644472
     }, {
       "filename": "/Res/sound/sfx/chain.wav",
-      "start": 43631238,
-      "end": 43735638
+      "start": 43644472,
+      "end": 43748872
     }, {
       "filename": "/Res/sound/sfx/creature.wav",
-      "start": 43735638,
-      "end": 43770452
+      "start": 43748872,
+      "end": 43783686
     }, {
       "filename": "/Res/sound/sfx/dragon.wav",
-      "start": 43770452,
-      "end": 43861586
+      "start": 43783686,
+      "end": 43874820
     }, {
       "filename": "/Res/sound/sfx/enchantment.wav",
-      "start": 43861586,
-      "end": 43973200
+      "start": 43874820,
+      "end": 43986434
     }, {
       "filename": "/Res/sound/sfx/faerie.wav",
-      "start": 43973200,
-      "end": 43994702
+      "start": 43986434,
+      "end": 44007936
     }, {
       "filename": "/Res/sound/sfx/flying.wav",
-      "start": 43994702,
-      "end": 44073548
+      "start": 44007936,
+      "end": 44086782
     }, {
       "filename": "/Res/sound/sfx/goblin.wav",
-      "start": 44073548,
-      "end": 44121674
+      "start": 44086782,
+      "end": 44134908
     }, {
       "filename": "/Res/sound/sfx/graveyard.wav",
-      "start": 44121674,
-      "end": 44235336
+      "start": 44134908,
+      "end": 44248570
     }, {
       "filename": "/Res/sound/sfx/human.wav",
-      "start": 44235336,
-      "end": 44272198
+      "start": 44248570,
+      "end": 44285432
     }, {
       "filename": "/Res/sound/sfx/imp.wav",
-      "start": 44272198,
-      "end": 44366404
+      "start": 44285432,
+      "end": 44379638
     }, {
       "filename": "/Res/sound/sfx/instant.wav",
-      "start": 44366404,
-      "end": 44400194
+      "start": 44379638,
+      "end": 44413428
     }, {
       "filename": "/Res/sound/sfx/knight.wav",
-      "start": 44400194,
-      "end": 44422720
+      "start": 44413428,
+      "end": 44435954
     }, {
       "filename": "/Res/sound/sfx/mana.wav",
-      "start": 44422720,
-      "end": 44456510
+      "start": 44435954,
+      "end": 44469744
     }, {
       "filename": "/Res/sound/sfx/sorcery.wav",
-      "start": 44456510,
-      "end": 44504636
+      "start": 44469744,
+      "end": 44517870
     }, {
       "filename": "/Res/sound/sfx/troll.wav",
-      "start": 44504636,
-      "end": 44552762
+      "start": 44517870,
+      "end": 44565996
     }, {
       "filename": "/Res/sound/sfx/tutorial.wav",
-      "start": 44552762,
-      "end": 44586562
+      "start": 44565996,
+      "end": 44599796
     }, {
       "filename": "/Res/sound/sfx/vampire.wav",
-      "start": 44586562,
-      "end": 44656192
+      "start": 44599796,
+      "end": 44669426
     }, {
       "filename": "/Res/sound/sfx/wurm.wav",
-      "start": 44656192,
-      "end": 44743230
+      "start": 44669426,
+      "end": 44756464
     }, {
       "filename": "/Res/sound/sfx/zombie.wav",
-      "start": 44743230,
-      "end": 44785212
+      "start": 44756464,
+      "end": 44798446
     }, {
       "filename": "/Res/themes/readme.txt",
-      "start": 44785212,
-      "end": 44785273
+      "start": 44798446,
+      "end": 44798507
     } ],
-    "remote_package_size": 44785273
+    "remote_package_size": 44798507
   });
 }))();
 
-// end include: C:\Users\Admin\AppData\Local\Temp\tmpk8f9i84u.js
+// end include: C:\Users\Admin\AppData\Local\Temp\tmpwp7l0w56.js
 var programArgs = [];
 
 var thisProgram = "./this.program";
@@ -11579,7 +11593,7 @@ var UTF8ToString_cache = {};
    */ var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) => {
   // Only cache full string reads (when maxBytesToRead is omitted).
   // We use `== null` here since its shorter than `=== undefined`
-  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 180905;
+  var useCache = maxBytesToRead == null && ptr >= 1024 && ptr < 180953;
   if (useCache) {
     var rtn = UTF8ToString_cache[ptr];
     if (rtn != null) {
@@ -16991,9 +17005,9 @@ Module["FS_createLazyFile"] = FS_createLazyFile;
 var proxiedFunctionTable = [ exitOnMainThread, _proc_exit, _SDL_GL_SetAttribute, _SDL_GetTicks, _SDL_LockSurface, _SDL_GL_SwapBuffers, _SDL_GetError, _SDL_GetKeyName, _SDL_GetVideoInfo, _SDL_Init, _SDL_PollEvent, _SDL_PushEvent, _SDL_SetVideoMode, _SDL_SetWindowFullscreen, _SDL_WM_SetCaption, _emscripten_set_window_title, pthreadCreateProxied, ___syscall_fcntl64, ___syscall_fstat64, ___syscall_getdents64, ___syscall_ioctl, ___syscall_lstat64, ___syscall_mkdirat, ___syscall_newfstatat, ___syscall_openat, ___syscall_renameat, ___syscall_rmdir, ___syscall_stat64, ___syscall_unlinkat, _environ_get, _environ_sizes_get, _fd_close, _fd_read, _fd_seek, _fd_write ];
 
 var ASM_CONSTS = {
-  183168: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  183252: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  183336: () => {
+  183216: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  183300: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  183384: () => {
     if (window.WagicUI) {
       window.WagicUI.state = null;
       window.WagicUI.rev++;
@@ -17004,31 +17018,31 @@ var ASM_CONSTS = {
       }
     }
   },
-  183520: () => {
+  183568: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.useDeck === true) ? 1 : 0;
   },
-  183625: () => {
+  183673: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
   },
-  183762: () => {
+  183810: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     var o = p ? (p.opp | 0) : 0;
     return o > 0 ? o : 0;
   },
-  183876: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  183969: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
-  184062: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
-  184146: () => {
+  183924: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  184017: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role() === "host") ? 1 : 0,
+  184110: () => (typeof WagicNet !== "undefined" && WagicNet.role && WagicNet.role()) ? 1 : 0,
+  184194: () => {
     var p = (typeof WagicPlay !== "undefined") ? WagicPlay : null;
     return (p && p.mode === "solo") ? 1 : ((p && p.mode === "editor") ? 2 : 0);
   },
-  184283: () => {
+  184331: () => {
     var s = window.WagicSize;
     return (s && s.w > 0 && s.h > 0) ? ((s.w << 16) | s.h) : 0;
   },
-  184373: () => {
+  184421: () => {
     var s = window.WagicSize;
     return (s && s.w > 0 && s.h > 0) ? ((s.w << 16) | s.h) : 0;
   }

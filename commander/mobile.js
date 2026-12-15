@@ -26,15 +26,76 @@
   off.push(function () { mo.disconnect(); });
   defuseGate();
 
+  // ---- the phone top bar's phase chip says "None" in a main phase (the engine has no step there): hide that word, keep "Turn N" ----
+  function phaseChip() {
+    var l = doc.querySelector('.topbar-phase-chip-label'); if (!l) return;
+    var none = /^\s*none\s*$/i.test(l.textContent || '');
+    if (none !== l.hasAttribute('data-mob-none')) { if (none) l.setAttribute('data-mob-none', ''); else l.removeAttribute('data-mob-none'); }
+  }
+  // ---- another player's pending choice is mirrored into my action strip ("Waiting for Bob"): on a phone that must not take the decision sheet over my board ----
+  function waitingFlag() {
+    var st = doc.querySelector('.my-zone-action-strip-shell .action-strip-decision-stack'), wait = false;
+    if (st && /waiting for/i.test(st.textContent || '')) {
+      var act = Array.prototype.some.call(st.querySelectorAll('button'), function (b) { return !b.disabled && b.getAttribute('aria-disabled') !== 'true' && !/hide options|show options/i.test(b.textContent || '') && b.offsetParent; });
+      wait = !act;
+    }
+    var sh = st && st.closest('.my-zone-action-strip-shell');
+    if (wait && sh) { var m = /waiting for [^\n.]*?(?=hide options|show options|cancel|$)/i.exec((st.textContent || '').replace(/\s+/g, ' ')); var t = m ? m[0].trim() : 'Waiting for another player'; if (sh.getAttribute('data-mob-wait-text') !== t) sh.setAttribute('data-mob-wait-text', t); }
+    var r = doc.documentElement; if (wait !== r.hasAttribute('data-mob-waiting')) { if (wait) r.setAttribute('data-mob-waiting', ''); else r.removeAttribute('data-mob-waiting'); }
+  }
+  var pcT = setInterval(function () { phaseChip(); waitingFlag(); fitAllScenes(); }, 400); off.push(function () { clearInterval(pcT); });
+
   // ---- permanent names: the battlefield is a scaled 3D scene, so a computed 10px label is drawn ~5px. Counter-scale it to 12px on screen ----
   function fitSceneText(row) {
     var k = parseFloat(row.getAttribute("data-scene-scale")); if (!(k > 0)) return;
     var sc = row.querySelector(".battlefield-scene"), z = 1;
     if (sc) { var m = /^matrix\(([^,]+),/.exec(getComputedStyle(sc).transform || ""); if (m) z = parseFloat(m[1]) || 1; }
+    // (on a phone mobile.css also draws each card larger around its centre; its name rule divides this size by that card scale itself)
     var px = Math.min(40, 12 / Math.max(0.05, k * z)).toFixed(2) + "px";
     if (row.style.getPropertyValue("--mob-bf-text") !== px) row.style.setProperty("--mob-bf-text", px);
   }
-  function fitAllScenes() { var r = doc.querySelectorAll("[data-scene-scale]"); for (var i = 0; i < r.length; i++) fitSceneText(r[i]); }
+  // On a phone mobile.css draws each card larger (--mob-cs). Fit the whole scene, grown cards included, into the row's width so no column is off
+  // the screen: the engine's scene is never narrower than six columns and gets wider than the row when a board needs more.
+  // The growth is for the engine's small phone tiles (about 44px): a card is grown only up to about 70px wide, so a board of one or two cards,
+  // which the engine already draws large, is not doubled (and its name stays at 12px).
+  function cardScale(row) {
+    var panel = row.closest(".battlefield-panel"); if (!panel) return;
+    var base = parseFloat(getComputedStyle(panel).getPropertyValue("--mob-cs")), lbase = parseFloat(getComputedStyle(panel).getPropertyValue("--mob-ls"));
+    if (!(base > 1)) { row.style.removeProperty("--mob-cs"); row.style.removeProperty("--mob-ls"); return; }
+    var cw = parseFloat(getComputedStyle(row).getPropertyValue("--bf-card-width")) || 44;
+    var cs = Math.min(base, Math.max(1, 70 / cw)), ls = cs > 1 ? Math.min(lbase || 1, cs) : 1;
+    if (row.style.getPropertyValue("--mob-cs") !== cs.toFixed(3)) row.style.setProperty("--mob-cs", cs.toFixed(3));
+    if (row.style.getPropertyValue("--mob-ls") !== ls.toFixed(3)) row.style.setProperty("--mob-ls", ls.toFixed(3));
+  }
+  function fitSceneWidth(row) {
+    cardScale(row);
+    var cs = parseFloat(getComputedStyle(row).getPropertyValue("--mob-cs"));
+    if (!(cs >= 1)) return;
+    var sc = row.querySelector(".battlefield-scene"); if (!sc) return;
+    var cw = parseFloat(getComputedStyle(row).getPropertyValue("--bf-card-width")) || 44;
+    var need = sc.offsetWidth + (cs - 1) * cw + 6, have = row.clientWidth;
+    var fit = need > 0 && have > 0 ? Math.min(1, have / need).toFixed(3) : "1";
+    if (row.style.getPropertyValue("--mob-fit") !== fit) row.style.setProperty("--mob-fit", fit);
+  }
+  // The scene clips what crosses its own edge, so a grown card in the first or last column is moved inwards just enough (--mob-dx, in the card's
+  // own px, read by the "translate" rules in mobile.css)
+  function keepCardsInside(row) {
+    var sc = row.querySelector(".battlefield-scene"); if (!sc) return;
+    if (!(parseFloat(getComputedStyle(row).getPropertyValue("--mob-cs")) > 1)) {
+      var st = sc.querySelectorAll(".game-card"); for (var j = 0; j < st.length; j++) st[j].style.removeProperty("--mob-dx"); return;
+    }
+    var k = parseFloat(row.getAttribute("data-scene-scale")) || 1, fit = parseFloat(row.style.getPropertyValue("--mob-fit")) || 1, f = k * fit;
+    var s = sc.getBoundingClientRect(), cards = sc.querySelectorAll(".game-card");
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i], r = c.getBoundingClientRect(); if (!r.width) continue;
+      var dx = parseFloat(c.style.getPropertyValue("--mob-dx")) || 0, bl = r.left - dx * f, br = r.right - dx * f;
+      var shift = Math.max(0, s.left + 2 - bl) - Math.max(0, br - (s.right - 2)), nd = Math.round(shift / f) + "px";
+      if ((c.style.getPropertyValue("--mob-dx") || "0px") !== nd) c.style.setProperty("--mob-dx", nd);
+    }
+  }
+  function fitAllScenes() { var r = doc.querySelectorAll("[data-scene-scale]"); for (var i = 0; i < r.length; i++) { fitSceneWidth(r[i]); fitSceneText(r[i]); keepCardsInside(r[i]); } }
+  on(W, "ironsmith:battlefield-layout-fitted", function () { requestAnimationFrame(fitAllScenes); });
+  on(W, "resize", function () { requestAnimationFrame(fitAllScenes); });
   var fitQueued = false;
   var mo2 = new MutationObserver(function () { if (fitQueued) return; fitQueued = true; requestAnimationFrame(function () { fitQueued = false; fitAllScenes(); }); });
   mo2.observe(doc.documentElement, { attributes: true, attributeFilter: ["data-scene-scale"], subtree: true, childList: true });
