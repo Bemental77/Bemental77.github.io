@@ -773,8 +773,10 @@
   // them (opp's chips sit at the top of its half, mine at the bottom of mine: the spare room is the open felt in the middle).
   // The stack pill floats in a zero-height row, so it never changes these heights.
   const DENS = ['d1', 'd2', 'd3'];
-  // d0 (the roomiest level) = card tiles, table.css "the Arena look"
-  const setLv = (host, lv) => { host.classList.toggle('d0', lv === 0); for (let j = 0; j < DENS.length; j++) host.classList.toggle(DENS[j], j + 1 === lv); host.dataset.fit = String(lv); };
+  // levels 0 and 1 = card tiles (table.css "the Arena look"; 1 = .flat: the lands on the same line as the other permanents when there is width),
+  // 2-4 = the chips d1-d3
+  const LVMAX = DENS.length + 1, isTile = (lv) => lv <= 1;
+  const setLv = (host, lv) => { host.classList.toggle('d0', lv <= 1); host.classList.toggle('flat', lv === 1); for (let j = 0; j < DENS.length; j++) host.classList.toggle(DENS[j], j + 2 === lv); host.dataset.fit = String(lv); };
   function fieldNeed(host) {                                              // the height this battlefield's content needs at its current level
     const cs = getComputedStyle(host), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     let t = Infinity, b = -Infinity;
@@ -793,8 +795,13 @@
     sO._bx = sM._bx = 0; sO.style.borderBottom = sM.style.borderTop = '';  // measured on the whole area, then shared out below
     // a board that does not fit even at the densest level first takes height from the hand (smaller hand cards, .hand-s), then from the paddings
     // around the halves (.tight), and only then scrolls
-    let H = 0, need = null, best = null;
-    for (const [small, tight] of [[false, false], [true, false], [true, true]]) {
+    // Card tiles beat chips: when the full-size hand leaves room only for chips but the smaller hand lets both halves be tiles, the smaller hand wins.
+    let H = 0, need = null, best = null, pick = null;
+    for (const h of hosts) h.style.removeProperty('--tz');
+    const cfgs = [[false, false], [true, false], [true, true]];
+    for (let ci = 0; ci < cfgs.length; ci++) {
+      const [small, tight] = cfgs[ci];
+      if (tight && pick) break;                                             // (.tight only when nothing fits at all)
       R.root.classList.toggle('hand-s', small); R.root.classList.toggle('tight', tight);
       H = sO.offsetHeight; need = [[], []];                                 // (both halves span the whole play area, see below)
       hosts.forEach((h, n) => {
@@ -803,25 +810,45 @@
         // a big landscape screen puts the player strip in a column beside the battlefield (table.css): then the half is at least that column's height
         const side = h.parentElement, cs = getComputedStyle(side), pl = side.querySelector('.pl');
         let colMin = 0; if (/^row/.test(cs.flexDirection) && pl) { pl.style.alignSelf = 'flex-start'; colMin = pl.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); pl.style.alignSelf = ''; }   // (its own height: stretched, it is the whole area's)
-        for (let lv = 0; lv <= DENS.length; lv++) { setLv(h, lv); need[n][lv] = Math.max(colMin, fixed + fieldNeed(h)); }
+        h._colMin = colMin;
+        for (let lv = 0; lv <= LVMAX; lv++) { setLv(h, lv); need[n][lv] = Math.max(colMin, fixed + fieldNeed(h)); }
         h.style.overflowY = '';
       });
       best = null;
-      for (let a = 0; a <= 3; a++) for (let b = 0; b <= 3; b++) {
+      for (let a = 0; a <= LVMAX; a++) for (let b = 0; b <= LVMAX; b++) {
         if (need[0][a] + need[1][b] > H - 2) continue;
-        if ((a === 0) !== (b === 0)) continue;                              // one look for the whole table: both halves card tiles, or both chips
+        if (isTile(a) !== isTile(b)) continue;                              // one look for the whole table: both halves card tiles, or both chips
         // least dense first: the denser of the two, then the sum, then my side the less dense one (it is the side the player works with)
         const sc = Math.max(a, b) * 100 + (a + b) * 10 + (b > a ? 1 : 0);
         if (!best || sc < best.sc) best = { a, b, sc };
       }
-      if (best) break;
+      if (best && isTile(best.a)) { pick = { small, tight, H, need, best }; break; }
+      if (best && !pick) pick = { small, tight, H, need, best };
+    }
+    if (pick) { ({ H, need, best } = pick); R.root.classList.toggle('hand-s', pick.small); R.root.classList.toggle('tight', pick.tight); }
+    // a wide screen with room to spare: the tiles grow (the largest step at which both halves still fit)
+    if (best && isTile(best.a) && isTile(best.b) && R.root.clientWidth > R.root.clientHeight) {
+      setLv(R.bfO, best.a); setLv(R.bfM, best.b);
+      // (each step is tried with the hand as it is, then with the smaller hand: bigger cards on the table beat bigger cards in the hand)
+      const small0 = R.root.classList.contains('hand-s'); let grown = false;
+      for (const z of [1.6, 1.45, 1.3, 1.15]) {
+        for (const sm of small0 ? [true] : [false, true]) {
+          R.root.classList.toggle('hand-s', sm);
+          for (const h of hosts) h.style.setProperty('--tz', String(z));
+          const Hz = sO.offsetHeight;
+          const nz = hosts.map((h) => { h.style.overflowY = 'hidden'; const v = Math.max(h._colMin || 0, h.parentElement.offsetHeight - h.offsetHeight + fieldNeed(h)); h.style.overflowY = ''; return v; });
+          if (nz[0] + nz[1] <= Hz - 2) { H = Hz; need = [need[0].slice(), need[1].slice()]; need[0][best.a] = nz[0]; need[1][best.b] = nz[1]; grown = true; break; }
+        }
+        if (grown) break;
+      }
+      if (!grown) { for (const h of hosts) h.style.removeProperty('--tz'); R.root.classList.toggle('hand-s', small0); }
     }
     const room = H - 2;
     S.layDbg = { H, need, best, small: R.root.classList.contains('hand-s') };
     let hO, hM;
     if (best) { setLv(R.bfO, best.a); setLv(R.bfM, best.b); const spare = room - need[0][best.a] - need[1][best.b]; hO = need[0][best.a] + spare / 2; hM = H - hO; }
     else {                                                                 // more than fits even at the densest level: each half scrolls, sized by its share
-      setLv(R.bfO, 3); setLv(R.bfM, 3); const nO = need[0][3], nM = need[1][3];
+      setLv(R.bfO, LVMAX); setLv(R.bfM, LVMAX); const nO = need[0][LVMAX], nM = need[1][LVMAX];
       hO = Math.max(Math.min(nO, H * .3), H * nO / (nO + nM)); hM = H - hO;
     }
     // Both halves span the whole play area (table.css): each keeps the other's share as a transparent border on its inner edge (opp: bottom, mine:

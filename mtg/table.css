@@ -537,7 +537,7 @@ html body #tbl .gn, html body #tbl .log .lh, html body #tbl .log b, html body #t
    (its margins make room for the turned box, so nothing overlaps). Identical lands are one tile with the edges of the others stacked behind it and
    the count in a corner. The opponent's lands are on the far side of their half (Arena's back row), mine on the near side.
    Denser boards (d1-d3) keep the compact chips above, whose names stay whole in a smaller space. ---------- */
-#tbl .bf.d0 { --k: 1.3; --kl: 1.08; --tw: clamp(72px, 11.4vh, 136px); --th: calc(var(--tw) * var(--k)); --lw: max(calc(var(--tw) * .82), 74px); --lh: calc(var(--lw) * var(--kl)); gap: calc(var(--g) * 1.3); }
+#tbl .bf.d0 { --k: 1.3; --kl: 1.08; --tw: calc(clamp(72px, 11.4vh, 136px) * var(--tz, 1)); --th: calc(var(--tw) * var(--k)); --lw: max(calc(var(--tw) * .82), 74px); --lh: calc(var(--lw) * var(--kl)); gap: calc(var(--g) * 1.3); }
 #tbl .bf.d0 .chip { flex-direction: column; justify-content: flex-end; width: var(--tw) !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important;
   aspect-ratio: 1 / var(--k) !important; border-radius: calc(var(--tw) * .07); border: 2px solid #050807; background: #141c19; box-shadow: 0 3px 8px rgba(0,0,0,.55), inset 0 0 0 1px rgba(236,230,214,.16); }
 #tbl .bf.d0 .chip.land { width: var(--lw) !important; height: auto !important; aspect-ratio: 1 / var(--kl) !important; }
@@ -749,4 +749,38 @@ html body #tbl .clock, html body #tbl .lastp .lph, html body #tbl .lastp b { fon
 /* ---------- big screens: the turn pill in the player column reads at 14px ---------- */
 @media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) {
   #tbl .pl .who { font-size: 14px; padding: 4px 9px; }
+}
+
+/* ---------- tiles, level 1 (.flat, table.js layoutSides): when two lines of tiles do not fit, the lands follow the other permanents on the same line
+   (and wrap when the line is full) before the table falls back to chips ---------- */
+#tbl .bf.d0.flat > .row:not(:empty) ~ .row:nth-child(3):not(:empty)::before { content: none; display: none; }
+
+/* ---------- a medium landscape screen (a laptop, a small tablet: 461-859px tall): each player strip is one slim line - a smaller life medallion,
+   the name and counts beside it, the commander a one-line chip at the right - so both halves keep room for card tiles ---------- */
+@media (orientation: landscape) and (min-height: 461px) and (max-height: 859px) {
+  #tbl .side > .pl { padding-top: 4px !important; padding-bottom: 4px !important; }
+  #tbl .pl .life { font-size: 22px !important; width: 2.2em; height: 2.2em; }
+  #tbl .pl .nm { font-size: 17px; }
+  #tbl .pl .cmdrow { padding: 0; }
+  #tbl .pl .cmdrow .chip { height: 46px !important; min-height: 0 !important; }
+  #tbl .pl .cmdrow .chip .ct { display: none !important; }
+  #tbl .pl .cmdrow .chip .art { width: 40px !important; }
+}
+
+/* ---------- a big landscape screen: the stack lives in the right-hand column (the space kept free for "Last played"), one card per line, so it never
+   covers a card on the table; while something is on the stack, that column shows the stack instead of the last-played panel ---------- */
+@media (orientation: landscape) and (min-width: 1200px) and (min-height: 700px) {
+  #tbl .mid .stack { left: auto; right: 14px; width: calc(var(--lpw) + 10px); max-width: none; flex-direction: column; flex-wrap: nowrap; align-items: stretch; border-radius: 14px;
+    padding: 10px; gap: 6px; transform: translate(0, -50%) scale(.92); }
+  #tbl .mid.on .stack { transform: translate(0, -50%) scale(1); }
+  #tbl .mid .stack .sl { align-self: flex-start; font-size: 12px; letter-spacing: .08em; }
+  #tbl .mid .stack .si { display: flex; white-space: normal; }
+  #tbl .mid .stack .stx { max-width: none; min-width: 0; line-height: 1.15; }
+  #tbl:has(.mid.on) .lastp { display: none !important; }
+}
+/* the slim strip's commander: the whole name on one line (the chip grows to it), the P/T beside it */
+@media (orientation: landscape) and (min-height: 461px) and (max-height: 859px) {
+  #tbl .pl .cmdrow .chip { max-width: none !important; width: auto !important; }
+  #tbl .pl .cmdrow .chip .cn { overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
+  #tbl .pl .cmdrow .chip .pt { position: static !important; flex: none; margin-left: 8px !important; }
 }
