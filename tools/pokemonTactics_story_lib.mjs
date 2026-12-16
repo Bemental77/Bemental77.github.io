@@ -231,7 +231,7 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
       if (d.c.scene === 'lost') { if (tries === maxRetries) return 'lost'; d.press('a'); continue; }
       break;
     }
-    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit'].includes(d.c.scene); i++) d.press('a');
+    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'bond'].includes(d.c.scene); i++) d.press('a');   // (integrated: + the supports' BOND scene, track B)
     return d.c.scene === 'ow' || d.c.scene === 'card' || d.c.scene === 'world' ? 'won' : 'stuck:' + d.c.scene;
   };
   return d;

@@ -228,13 +228,13 @@ const tryStep = (s, cmd) => { try { return step(s, cmd, combat); } catch (e) { i
 /* ------------------------------------------------------------------------------------------------ 5. the save, schema 5 */
 const N = G.story.stages.length, W = G.saveWorld;
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4)], [5, true], 'SAVE_SCHEMA 5; schema 4 still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5)], [6, true, true], 'SAVE_SCHEMA 6 (integrated: the story shipped schema 5, so the MART fields are 6); schemas 4 and 5 still read');
   const run4 = { starter: 155, roster: [P.newMember(pack, 155, 9), P.newMember(pack, 16, 4)], cleared: 1, at: 'cherrygrove', bag: {}, region: 'johto' };
   const back = P.decodeSave(pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: run4, battle: null, at: 0 }), N, W);
   c.eq(back && [back.migrated, back.run.money, back.run.box, back.run.dex, back.run.repel, back.run.center], [true, 3000, [], { seen: [16, 155], caught: [16, 155] }, 0, 'newbark'],
     'a schema-4 save migrates: the ROM starting money, an empty box, the dex = the roster, no Repel, the start as the last Center');
   const ok5 = { ...run4, money: 500, box: [], dex: { seen: [16, 155], caught: [155] }, repel: 2, center: 'cherrygrove' };
-  c.ok(!!P.decodeSave(pack, P.encodeSave(ok5), N, W), 'a valid schema-5 run decodes');
+  c.ok(!!P.decodeSave(pack, P.encodeSave(ok5), N, W), 'a valid schema-6 run decodes');
   const bad = { money: -1, money2: 1000000, box: 'x', nick: 'ABCDEFGHIJK', dexUnsorted: { seen: [155, 16], caught: [] }, repel: 6, center: 'nowhere' };
   for (const [k, v] of Object.entries(bad)) {
     const r = { ...ok5 };
@@ -454,7 +454,7 @@ async function browserJourney(page) {
   c.eq((await camp()).scene, 'world', 'browser: B leaves the shop');
   await sleep(400);
   const saved = await page.eval(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
-  c.eq(saved && [saved.v, saved.run.money, saved.run.bag[ID['Poké Ball']]], [5, 2700, 3], 'browser: the autosave holds schema 5, $2700 and the Poke Balls');
+  c.eq(saved && [saved.v, saved.run.money, saved.run.bag[ID['Poké Ball']]], [6, 2700, 3], 'browser: the autosave holds schema 6 (integrated: the story is 5), $2700 and the Poke Balls');
   await page.eval(`${H}.pause(false)`);
   await boot(BASE + '/pokemonTactics/?seed=4');
   await page.eval(`${H}.pause(true)`);

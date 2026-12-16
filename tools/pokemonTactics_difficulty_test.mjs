@@ -20,9 +20,9 @@ const seeds = (process.argv[2] || '1').split(',').map(Number), TRIES = +(process
 c.ok(RULE_FEATURES.includes('curve'), 'this build plays the curve (RULE_FEATURES ' + J(RULE_FEATURES) + ')');
 const idxOf = (id) => story.stages.findIndex((s) => s.id === id);
 const roster = [152, 155, 158].map((sp) => ({ ...newMember(pack, sp, 9), held: 0 }));
-const foesOf = (g) => g.units.filter((u) => u.side === 1);
+const foesOf = (g) => g.units.filter((u) => u.side === 1 && !u.extra);   // (integrated) the curve sets the TRAINERS' levels; a stage's extraWild Pokemon (genre_stage.js u.extra, e.g. sprout2's two since rules v3) keep their ROM land levels
 for (const id of Object.keys(CURVE.johto)) {
-  const i = idxOf(id), p = CURVE.johto[id];
+  const i = idxOf(id), p0 = CURVE.johto[id], p = p0.act && RULE_FEATURES.includes('act') ? { ...p0, ...p0.act } : p0;   // (integrated) the patch a new game plays: its `act` overrides under 'act'
   const on = G.stageGame(i, 155, roster, {}, false, RULE_FEATURES), off = G.stageGame(i, 155, roster, {}, false, []);
   const fo = foesOf(on), ff = foesOf(off);
   if (p.foeCap) c.eq(fo.length, Math.min(p.foeCap, ff.length), id + ': foeCap ' + p.foeCap + ' (without the curve: ' + ff.length + ' foes)');

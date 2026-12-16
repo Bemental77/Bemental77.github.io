@@ -50,7 +50,7 @@ if (old) {
   const { schema, version, deploy, sectionNames, ...johtoOld } = old;
   // [genre] the tactics-genre track adds its own stage fields to Johto (genre_stage.js: objective, turnLimit, foeCap, extraWild, a trainer's ai): without
   // them the block is the old manifest's content, moved unchanged; with them it is exactly the genre track's own manifest (68ba9345)
-  const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild', 'fog', 'reinforce'];   // [mapx] Track C's stage fields (mapx_stage.js) aside too
+  const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild', 'fog', 'reinforce', 'storyTrainers'];   // (+ storyTrainers, the v1 merge: story hand-off ids, not battle content)   // [mapx] Track C's stage fields (mapx_stage.js) aside too
   const MAPX_KEYS = ['fog', 'reinforce'];
   const unMapx = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of MAPX_KEYS) delete o[k]; return o; }) });
   // [story] the story track adds one key to Johto: its beat file's name (`beats`, story.beats.johto.json); everything else is as it was
@@ -315,7 +315,7 @@ let firstKanto = null;
 // same moments now. The zones' own moments are in "frames".
 const johto = {};
 {
-  const H = (m, n) => { johto[n] = fnv(G.render(m).rgba); };
+  const H = (m, n) => { const r = G.render(m); johto[n] = fnv(r.rgba); if (process.env.ZONES_JOHTO_PNG) writePNG(path.join(process.env.ZONES_JOHTO_PNG, 'johto-' + n + '.png'), 240, 160, r.rgba); };   // (ZONES_JOHTO_PNG=<dir>: the Johto moments as PNGs, to LOOK at before a johtoIntended entry)
   let m = C.init({ seed: 1 }); H(m, 'title'); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */ H(m, 'starter');
   m = C.press(m, 'right').model; H(m, 'starter-right'); m = C.press(m, 'a').model; H(m, 'starter-confirm'); m = C.press(m, 'a').model; H(m, 'world');
   const n = G.region.nodes.find((x) => x.id === 'cherrygrove'); m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model;

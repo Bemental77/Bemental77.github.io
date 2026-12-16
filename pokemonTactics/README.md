@@ -20,7 +20,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
 | `js/rom_frlg.js` | THE SECOND ROM (Pokemon Ultra Violet, FireRed's layouts) for the Kanto zone: the pinned fetch + check + Cache Storage, its pack in the Arena engine's shape (species, moves, learnsets, type chart, numbered as Ultra Violet numbers them; abilities / items bridged to SoulGold's by name), FireRed trainers and script text, party icons and battle pictures |
 | `js/world_frlg.js` | Ultra Violet's overworld in world_rom.js's shape (maps, tilesets, 2-layer metatiles, people, Centers, connections) + FireRed's region map picture and section grid |
-| `js/progress.js` | EXP, level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 5 = the story state; schemas 1-4 migrated on load, `decodeSave` never throws) |
+| `js/progress.js` | EXP, level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 6 = schema 5 (the story state) + the MART fields; schemas 1-5 migrated on load, `decodeSave` never throws) |
 
 | `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 2, schema 1 migrated on load, `decodeSave` never throws) |
 | `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title, starter, WORLD MAP, node menu, Pokemon Center, party + member card, deploy, story text, EXP, recruit, wild battles), its ROM-drawn screens, and the wiring |

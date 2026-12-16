@@ -12,17 +12,24 @@
 export const CURVE = Object.freeze({
   johto: Object.freeze({
     cherrygrove: Object.freeze({ levels: [4, 4] }),     // the rival's starter at L4 (ROM: L5) against yours at L5: the prologue is won by any starter
-    route30: Object.freeze({ foeCap: 3, levels: [4, 4], ai: [null, 'hold'] }),   // 3 foes (was 4) at L4 (ROM L2-5), the second trainer HOLDS: a lone starter (all a run has here) takes them as the ROM does, a few at a time
+    route30: Object.freeze({ foeCap: 3, levels: [4, 4], ai: [null, 'hold'],   // 3 foes (was 4) at L4 (ROM L2-5), the second trainer HOLDS: a lone starter (all a run has here) takes them as the ROM does, a few at a time
+      act: { levels: [2, 3] } }),   // under 'act' (counters + follow-ups): L2-3, the ROM's own low end -- at L3-4 a lone Chikorita / Totodile lost 4 of 4 (difficulty test, v1 merge)
+    route31: Object.freeze({ act: { levels: [2, 3] } }),  // under 'act': the trainer at L2-3 (its two wild Pokemon stay) -- at ROM levels Totodile L6 + its L3 recruit fell on turn 6 of SURVIVE 6, 4 of 4
     sprout2: Object.freeze({ levels: [5, 6] }),         // ROM L5-7 -> L5-6
     sprout3: Object.freeze({ levels: [7, 9] }),         // ROM L8-10 -> L7-9 (Li's at L9): recruits join at their trainers' levels, below the starter
   }),
 });
 
 const on = (feat) => Array.isArray(feat) && feat.indexOf('curve') >= 0;
-const patchOf = (zone, entry) => (CURVE[zone] && entry && CURVE[zone][entry.id]) || null;
+// (integrated v1) a patch may carry `act`: its overrides under the rules feature 'act' (act-then-move, rules_features.js). The curve was measured under
+// the rules before 'act'; a battle whose feat list lacks 'act' (every save from before) keeps the patch it was played with, so its command log replays.
+const patchOf = (zone, entry, feat) => {
+  const p = (CURVE[zone] && entry && CURVE[zone][entry.id]) || null;
+  return p && p.act && Array.isArray(feat) && feat.indexOf('act') >= 0 ? { ...p, ...p.act } : p;
+};
 
 export function curveEntry(zone, entry, feat) {
-  const p = on(feat) ? patchOf(zone, entry) : null;
+  const p = on(feat) ? patchOf(zone, entry, feat) : null;
   if (!p) return entry;
   const out = { ...entry };
   for (const k of ['foeCap', 'extraWild', 'turnLimit', 'levels']) if (p[k] !== undefined) out[k] = Array.isArray(p[k]) ? p[k].slice() : p[k];
@@ -33,7 +40,7 @@ export function curveEntry(zone, entry, feat) {
 /** `list` = story.js stages[i].trainers(starter) (already at the manifest's own `levels`, if any). With the curve's `levels`, the ROM trainers are
  *  scaled from their ROM levels (romLevel / romSpecies when the manifest scaled them first). */
 export function curveTrainers(zone, entry, list, feat, scale) {
-  const p = on(feat) ? patchOf(zone, entry) : null;
+  const p = on(feat) ? patchOf(zone, entry, feat) : null;
   if (!p || !p.levels) return list;
   const rom = list.map((x) => ({ ...x.trainer, party: x.trainer.party.map((m) => (m.romLevel ? { ...m, level: m.romLevel, species: m.romSpecies } : m)) }));
   const tr = scale(rom, p.levels);

@@ -210,7 +210,7 @@ taking a different action, not for re-rolling the same one.
   phase, or FOE RANGE. It goes to the corner (top-right, bottom-right, top-left, bottom-left, in that order) that covers neither the cursor's cell
   nor the selected unit nor the unit window with its type badges nor an open menu. The terrain window counts the ROM frame drawn 6 px outside every
   window when it looks for a free corner, so it never covers a type badge.
-- **The STATUS screen** has three pages (LEFT / RIGHT, L / R, or a tap on the page arrows at its top right; UP / DOWN pick a move on page 3):
+- **The STATUS screen** has three pages (LEFT / RIGHT, L / R, or a tap on the page arrows at its top right; R on the last page closes it, as R opened it; UP / DOWN pick a move on page 3):
   1. the ROM front sprite, name, level, HP, types, status, MOV, the held item, the five stats as they stand (the stage applied by the Gen III ratio
      (2+n)/2 or 2/(2-n), the number blue when raised and red when lowered, with {UP}n / {DOWN}n), and every move with its range and PP;
   2. the ROM ability (name and the ROM's long description), the ROM nature (the stat it raises in blue, lowers in red), and for your units EXP,
@@ -393,9 +393,9 @@ Errors the sim refuses with: `no-item` (none in the bag; a VERSUS battle has no 
 **A loss keeps the bag.** Under `items3` a stage that is lost, retreated from or fled from keeps the bag **as the battle left it** (what was used is
 spent); without the feature (an old battle) losing changes nothing, as before.
 
-**The save, schema 5**: as schema 4 plus `run.money` (0..999999), `run.box` (the PC: at most 420), `member.nick` (at most 10 characters), `run.dex =
+**The save, schema 6** (integrated: schema 5 is the story's `run.story`, so the MART fields are 6): as schema 5 plus `run.money` (0..999999), `run.box` (the PC: at most 420), `member.nick` (at most 10 characters), `run.dex =
 { seen, caught }` (sorted, unique, known species), `run.repel` (0..5) and `run.center` (a node id). A schema-4 save is MIGRATED on load: the zone ROM's
-starting money, an empty box, the dex = the roster's species, no Repel, the zone's start as the last Center.
+starting money, an empty box, the dex = the roster's species, no Repel, the zone's start as the last Center (a schema-4 save becomes 5 first, then 6).
 
 Inferred, not read from code: Cherrygrove's early-list condition, the half-price sell, Dire Hit's +2, the Premier Ball rule (series rule, ROM line), the HP byte 252 = a quarter of max HP (Sitrus Berry; 255 = all, 254 = half).
 
@@ -462,9 +462,12 @@ went in (EXP earned in that battle included: a retreat is like a loss's BACK), t
 
 ### Saves from before these rules (rules version 2, rules version 3)
 
-**Rules version 3** (`sim.js RULES_VERSION = 3`: act-then-move, follow-ups, the counter status gate, flinch, abilities, every move kind, GUARD / EQUIP,
-MOV from Speed stages, ranges 1-3, the version-3 AI) applies to battles begun under it. A battle saved under version 2 resumes as `plain` (version 1
-rules, as below): the existing mechanism, so its command log may not replay exactly under the old rules and is then dropped as below.
+**Rules version 3** (act-then-move, follow-ups, the counter status gate, flinch, abilities, every move kind, GUARD / EQUIP, MOV from Speed stages,
+ranges 1-3, the version-3 AI) applies to battles begun under it. **Integrated build (v1):** these rules were written as `RULES_VERSION` 3 on a base
+where the shipped build's version 3 already meant "version 2 plus a named feature set" (CONTRACT.md "Rule features"), so they are the rule FEATURE
+**`act`** (`rules_features.js actOn`): every new battle plays them; a battle saved before them (its `genre.ft` has no `act`) resumes under the rules
+it was played with (`sim.js legacyMoves`: the old 'off' move kinds, no grid move kinds, no ability immunities); a battle saved before the genre
+rules resumes as `plain` (version 1 rules, as below). Everywhere this file says "rules version 3" for these rules, read "rule feature `act`".
 
 These rules, together with the status layer ("Status": conditions, secondary effects, drain / recoil, status moves), are combat rules version 2
 (`sim.js RULES_VERSION`). A battle save records the version it is played under (`battle.genre.gr`, quick save
@@ -601,6 +604,13 @@ level or two below the lord. The ROM itself makes the player fight Route 30's tr
 | Sprout Tower 2F | L5-7 | `levels [5,6]` | 9/12 -> 11/12 for a three-Pokemon roster (L8/5/6) |
 | Sprout Tower 3F | L8-10 (Li L10) | `levels [7,9]` (Li L9) | 2/12 -> 9/12 for the roster a run has there (L10/5/6/6); `foeCap` cannot be used (it would cut the boss) |
 | Route 31, Violet Gym | ROM | unchanged | the gym is the act's test: 0/12 for the L13/6/6/6/9 roster (a player levels up first: stages can be replayed for EXP, wild battles) |
+
+**Under the rules feature `act`** (act-then-move, counters, follow-ups; a curve patch's `act` overrides apply only to a battle whose feature list holds
+`act`, so a battle saved before keeps the patch it was played with). Measured when the act rules met the curve (the v1 merge, seed 1, the difficulty
+test): with the patches above, Chikorita and Totodile lost Route 30 on all 4 tries (cleared 1/6); foes at L3-4, L3, `foeCap 2` or both trainers `hold`
+still lost 4/4. The `act` overrides: Route 30 `levels [2,3]` (the ROM's own low end; won by all three starters in 12-18 turns) and Route 31 `levels [2,3]` for
+its trainer, its two wild Pokemon kept (at ROM levels, SURVIVE 6: Totodile L6 + its L3 recruit fell on turn 6, 4/4). With both: seed 1 cleared 3/6, 5/6,
+4/6 (Totodile lost Route 31 once, then won).
 
 ## Track B: preparations, promotion, supports (site choices unless marked ROM)
 

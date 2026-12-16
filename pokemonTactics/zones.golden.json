@@ -36,6 +36,10 @@
     "cherrygrove-menu": {
       "hash": "b3483d8d",
       "why": "[mart] Cherrygrove has a ROM POKe MART: its menu gains the POKe MART row (nine rows), so the window shows eight and scrolls, a {DOWN} mark at its foot (campaign.js WMENU_ROWS)"
+    },
+    "battle": {
+      "hash": "2a4675f7",
+      "why": "owner: \"Where the fuck is all the story?\" / audit F62+F127 -- the rival's intro line now carries a name plate (his ROM class and name) and the ROM \"more\" arrow, and every unit has its side mark and HP gauge (F25/F28: nothing told your units from the foes) (kept in the v1 merge: tfix-2's entry, LOOKED at again -- the rival's intro with the plate \"Trainer ???\" above the message, vs the plate-less frame of prod)"
     }
   },
   "frames": {

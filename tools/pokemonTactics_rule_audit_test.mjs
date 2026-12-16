@@ -107,7 +107,7 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   '.world.nodes[].gridBox[]',
   // [genre:stage] the tactics-genre fields (genre_stage.js): an objective (a kind word + numbers), a turn limit, a foe cap, extra wild count, a trainer's AI tag word
   '.stages[].objective', '.stages[].objective.kind', '.stages[].objective.trainer', '.stages[].objective.turns', '.stages[].objective.cell', '.stages[].objective.cell[]',
-  '.stages[].turnLimit', '.stages[].foeCap', '.stages[].extraWild', '.stages[].trainers[].ai',
+  '.stages[].turnLimit', '.stages[].foeCap', '.stages[].extraWild', '.stages[].storyTrainers', '.stages[].storyTrainers[]' /* (integrated) trainer ids that hand off to the stage (story_mode.js) */, '.stages[].trainers[].ai',
   // [story] a zone's beat file (its file name: story.beats.<zone>.json; the beats are ids, map numbers and ROM var / flag numbers, checked below)
   '.beats',
   // [mapx:stage] Track C (mapx_stage.js): fog sight (a number), reinforcement waves (turn, ROM warp index or map cell, a wild count or a trainer index)

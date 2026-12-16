@@ -62,7 +62,8 @@
           "extraWild": 2,
           "trainers": [
             { "id": 491, "object": 1, "script": 3760275, "ai": "guard" }
-          ]
+          ],
+          "storyTrainers": [222]
         },
         {
           "id": "sprout3",

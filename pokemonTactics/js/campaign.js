@@ -136,6 +136,7 @@ export function createCampaign(host) {
       word: wordOf,
       createRun(species, level, S) {
         c.run = { starter: species, roster: [newMember(pack, species, level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, story: { [RID]: S } };
+        if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [species], caught: [species] }, repel: 0, center: NODES[region.start].id });   // [mart] (integrated) a story run starts with the zone's money too
         c.saved = null;
       },
       addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(newMember(pack, species, level)); },
@@ -793,7 +794,7 @@ export function createCampaign(host) {
           if (action === 'a') {
             const st = story.starters[c.cur];
             c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, faint: c.faint || DEFAULT_MODE /* [trackA:fainting] */ };
-            if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [st.species], caught: [st.species] }, repel: 0, center: NODES[region.start].id });   // [mart] schema 5
+            if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [st.species], caught: [st.species] }, repel: 0, center: NODES[region.start].id });   // [mart] schema 6
             c.saved = null; c.confirm = null; toWorld(c); fx.push({ type: 'newRun', starter: st.species, region: RID });
           }
           return out();

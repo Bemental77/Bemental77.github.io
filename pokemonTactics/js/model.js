@@ -949,6 +949,7 @@ export function createTactics(env) {
     if (m.mode === 'status') {
       if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m);
       else if (action === 'left' || action === 'l') statusPage(m, -1);
+      else if (action === 'r' && (m.status.page | 0) === STATUS_PAGES - 1) closeStatus(m);   // (integrated: tfix-0's F48 R closes the STATUS, from its last page)
       else if (action === 'right' || action === 'r') statusPage(m, 1);
       else if ((action === 'up' || action === 'down') && (m.status.page | 0) === 2) { const u = unitById(m.sim, m.status.unit), n = u ? u.moves.length : 1; m.status.mv = (((m.status.mv | 0) + (action === 'up' ? -1 : 1)) % n + n) % n; }
       return out();
@@ -1326,7 +1327,9 @@ export function createTactics(env) {
       const plain = !stat && !foeSt && !selfSt;
       const cid = plain && (mk.target === 1 || mk.target === 6) ? counterOf(s, u, d) : null;
       const cf = cid !== null ? combat.forecast(d, u, cid, s) : null;         // [genre:terrain]
-      const effect = foeSt || selfSt ? { right: foeSt, rows: stageRows(foeSt ? mk.foe : mk.self, foeSt ? d : u).slice(0, 2).map((r) => ({ label: r.label, text: r.n > 0 ? word('txPlus', { n: r.n }) : r.n < 0 ? word('txMinus', { n: -r.n }) : word('none') })) } : null;
+      // (integrated: tfix-0's stage forecast + the act rules' self heals) a Recover / Rest-type self move: the HP it gives, in the HP row's word
+      const healN = selfSt && (mk.sx === 'heal' || mk.sx === 'rest') ? (mk.sx === 'rest' ? u.maxHp - u.hp : Math.min(u.maxHp - u.hp, Math.max(1, Math.floor(u.maxHp / (mk.frac || 2))))) : -1;
+      const effect = foeSt || selfSt ? { right: foeSt, rows: healN >= 0 ? [{ label: word('hp'), text: healN > 0 ? word('txPlus', { n: healN }) : word('none') }] : stageRows(foeSt ? mk.foe : mk.self, foeSt ? d : u).slice(0, 2).map((r) => ({ label: r.label, text: r.n > 0 ? word('txPlus', { n: r.n }) : r.n < 0 ? word('txMinus', { n: -r.n }) : word('none') })) } : null;
       const g = forecastGeom(m), ch = moveChoice(m);
       const labels = [word('hp'), effect ? word('txEffect') : word('dmg'), word('hit'), word('crit')];
       if (effect && effect.rows.length > 1) labels[3] = '';
@@ -1342,7 +1345,7 @@ export function createTactics(env) {
         inflict: stat && mk.inflict ? mk.inflict : 0,
         effect,
         right: selfSt ? null : { ...unitInfo(m, d, d.hp), after: Math.max(0, d.hp - hitOn), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0,   // [genre:terrain] (terr)
-          eff: cid !== null ? effWord(cid, u) : null, noCounter: plain ? word('noCounter') : null },
+          eff: cid !== null ? effWord(cid, u) : null, noCounter: word('noCounter') },   // (a status or stat move is never countered: NO COUNTER too)
         // [rules:break] a hit that lands BREAKS the defender (sim.js breaks): its counter is shown, marked BREAK (it comes only on a miss)
         brk: cid !== null && f.max > 0 && featOn(s, 'break') && combat.typeMult && combat.typeMult(u, d, mk.id) > 0x1000 ? word('txBreak') : null,
         chips: m.mode === 'forecast' ? forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })) : [],

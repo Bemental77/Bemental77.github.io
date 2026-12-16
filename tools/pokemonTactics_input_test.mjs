@@ -107,7 +107,7 @@ const mine0 = m0.sim.units.filter((u) => u.side === 0);
   let m = { ...m0, cursor: mine0[0].cell };
   const r = T.press(m, 'r').model;
   c.eq([r.mode, r.status && r.status.unit], ['status', mine0[0].id], 'F48 R on a unit: its STATUS');
-  c.eq(T.press(r, 'r').model.mode, 'free', 'F48 R again: the STATUS closes');
+  { let rr = r; for (let i = 0; i < 2; i++) rr = T.press(rr, 'r').model; c.eq([rr.mode, T.press(rr, 'r').model.mode], ['status', 'free'], 'F48 R again: the STATUS turns its pages (tfix-2: three pages), and R on the last page closes it'); }
   const l1 = T.press(m, 'l').model, l2 = T.press(l1, 'l').model;
   const ready = mine0.map((u) => u.cell);
   c.ok(ready.includes(l1.cursor) && ready.includes(l2.cursor) && l1.cursor !== l2.cursor, 'F48 L: the next ready unit, and the next', J([m.cursor, l1.cursor, l2.cursor]));
@@ -120,13 +120,14 @@ const mine0 = m0.sim.units.filter((u) => u.side === 0);
 
 /* ---- F86: a refused press is an effect; disabled rows are skipped; a greyed FIGHT says why ---- */
 {
-  let a = tapM(tapM(m0, mine0[0].cell), mine0[0].cell);
+  const nf = mine0.find((u) => !u.moves.some((k) => k.kind === 'selfStat' && k.pp > 0)) || mine0[0];   // (act rules: a self move -- Protect, Recover -- can be used anywhere, so FIGHT is greyed only for a unit with none)
+  let a = tapM(tapM(m0, nf.cell), nf.cell);
   const v = T.view(a);
   c.eq(a.mode, 'action', 'the unit chosen on its own cell: the action menu');
   const fightOff = v.menu.rows[0].id === 'fight' && v.menu.rows[0].disabled;
   c.ok(fightOff, 'turn 1, no foe in reach: FIGHT is greyed', J(v.menu.rows));
   c.ok(v.menu.why && v.menu.why.lines[0] === 'NO TARGET' && /^RANGE /.test(v.menu.why.lines[1]), 'F86 the greyed FIGHT says why: NO TARGET + the reach', J(v.menu.why));
-  c.ok(v.menu.why && !covers(v.menu.why, a, mine0[0].cell) && !covers({ x: v.menu.x, y: v.menu.y, w: v.menu.w, h: v.menu.rows.length * v.menu.pitch }, a, mine0[0].cell), 'F130 the action menu and its reason cover the unit not', J(v.menu));
+  c.ok(v.menu.why && !covers(v.menu.why, a, nf.cell) && !covers({ x: v.menu.x, y: v.menu.y, w: v.menu.w, h: v.menu.rows.length * v.menu.pitch }, a, nf.cell), 'F130 the action menu and its reason cover the unit not', J(v.menu));
   c.ok(v.menu.cursor !== 0, 'F86 the menu does not open on the greyed FIGHT', v.menu.cursor);
   // up / down skip the greyed row
   let cur = a; const seen = new Set(); for (let i = 0; i < 6; i++) { cur = T.press(cur, 'up').model; seen.add(cur.menu.cursor); }
@@ -281,7 +282,7 @@ if (found) {
   const self = (() => {
     for (const seed of [7, 11, 3, 5, 1, 2, 4, 6, 8, 9]) {
       const m = settle(T.begin(seed));
-      const u = m.sim.units.find((x) => x.side === 0 && x.moves.some((k) => k.kind === 'selfStat' && k.pp > 0));
+      const u = m.sim.units.find((x) => x.side === 0 && x.moves.some((k) => k.kind === 'selfStat' && !k.sx && k.pp > 0));   // (a stage move: the act rules' Protect / Endure / screens are selfStat with no stage change)
       if (u) return { m, u };
     }
     return null;
@@ -290,7 +291,7 @@ if (found) {
     const { m, u } = self;
     let a = tapM(tapM(m, u.cell), u.cell); a.menu.cursor = T.view(a).menu.rows.findIndex((r) => r.id === 'fight');
     if (!T.view(a).menu.rows[a.menu.cursor].disabled) {
-      let mv = T.press(a, 'a').model; mv = { ...mv, menu: { ...mv.menu, cursor: u.moves.findIndex((k) => k.kind === 'selfStat') } };
+      let mv = T.press(a, 'a').model; mv = { ...mv, menu: { ...mv.menu, cursor: u.moves.findIndex((k) => k.kind === 'selfStat' && !k.sx) } };
       const sf = T.press(mv, 'a').model;
       const fv = T.view(sf).forecast;
       c.ok(sf.mode === 'forecast' && fv && fv.right === null && fv.effect && !fv.effect.right && fv.effect.rows.length >= 1, 'F132 a self move: the forecast shows the change on the unit itself', J(fv && { right: fv.right, effect: fv.effect }));

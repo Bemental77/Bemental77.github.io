@@ -138,6 +138,8 @@ if (found) {
   found.frame = fnv(G.render(q).rgba);
   const was = q.run.roster[k].species;
   let r = G.press(q, 'a'), m = r.model;
+  // (integrated) the SUPPORTS screen of a pair whose rank went up comes before the PROMOTION (RULES.md "Promotion": after the items and the support rank-ups)
+  for (let i = 0; i < 8 && m.scene === 'bond'; i++) { r = G.press(m, 'a'); m = r.model; }
   c.eq([m.scene, m.promo && m.promo.phase], ['promote', 'anim'], 'A on EVOLVE: the PROMOTION screen, the evolution scene');
   c.eq(A.songFor(m, P0).key, 'evolution', 'the scene plays the evolution song');
   c.ok(r.effects.some((e) => e.type === 'evolving') && !r.effects.some((e) => e.type === 'evolved'), 'effects: evolving, not yet evolved', J(r.effects));

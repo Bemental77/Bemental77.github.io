@@ -253,7 +253,7 @@ Stage = {
 
 ```js
 export const SIM_VERSION = 1;
-export const RULES_VERSION = 3;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js); 3 = act-then-move, follow-ups, abilities, every move kind, GUARD / EQUIP (RULES.md). The versus hello's `sim` is this number
+export const RULES_VERSION = 3;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js); 3 = 2 + the named rule features. (Integrated v1: the act-then-move rules below are the FEATURE 'act', actOn(state).) Was: 3 = act-then-move, follow-ups, abilities, every move kind, GUARD / EQUIP (RULES.md). The versus hello's `sim` is this number
 export function createState({ seed, raw, anchors, units, order = 'fe', objective = null, plain = false }) -> State   // (genre) objective: see below; plain: rules 1 (state.plain = 1, no terrain bonus, no status layer: status / drain / recoil moves 'off', no afterHit, no upkeep)
 export function step(state, command, combat) -> { state, events }   // pure: never mutates its input; throws SimError on an illegal command
 export function hash(state) -> string        // 8 hex: FNV-1a 32 over canonicalJSON(state)
@@ -560,7 +560,7 @@ phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups
 ## Track C (map systems) under the integrated rules versioning
 
 (Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
-['break', 'curve', 'mapx', 'sup']` (sim.js `RULE_FEATURES` is that list; `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+['act', 'break', 'curve', 'items3', 'mapx', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules) and `items3` (MART); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
 `gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
 when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
 - Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):

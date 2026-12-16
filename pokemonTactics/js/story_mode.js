@@ -32,6 +32,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   // ids, one per starter -- story.js rivalFor), else the trainer itself
   const idsOf = (t) => (t.rival ? manifest.rivals[t.rival].trainer : t.id === 0 && manifest.rival ? manifest.rival.trainer : [t.id]);
   manifest.stages.forEach((s, i) => { for (const t of s.trainers || []) for (const tid of idsOf(t)) if (!trainerStage.has(tid)) trainerStage.set(tid, i); });
+  // (integrated v1) a stage's `storyTrainers`: ROM trainers whose overworld battle hands off to the stage although its battle map does not field them
+  // (Sprout Tower 2F: rules v3 fields Sage 491 alone -- the SEIZE stage -- while the story's alt trigger, object 2, is Sage 222)
+  manifest.stages.forEach((s, i) => { for (const tid of s.storyTrainers || []) if (!trainerStage.has(tid)) trainerStage.set(tid, i); });
   const stageTrainers = (i) => (manifest.stages[i].trainers || []).flatMap(idsOf);
   // trainers whose scripted battle has no stage (beat file `noStage`: SoulGold's friend in New Bark): the ROM's script goes on as if won
   const noStage = new Set(beatFile.noStage || []);
