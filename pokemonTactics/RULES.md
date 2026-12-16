@@ -29,6 +29,15 @@ mean for a player. Names, numbers and lines that the ROM holds are not copied he
 
 A on a foe shows its range: where it can stop (darkened) and the cells it could attack from there (blinking).
 
+**Attacking where it stands / attacking a foe directly (site choice, Fire Emblem's).** A unit's own cell is always one of its stops (`reach.js`), so
+it can act without moving: choose the unit, then choose its own cell again (A, or a second tap) for the action menu. And with a unit chosen that
+has not moved yet, choosing a FOE (a tap on it, or A with the cursor on it) attacks it: the unit takes the stop that reaches the foe that costs
+least (its own cell first, then the path cost, then the lower cell number), walks there if that is not its own cell, and the forecast opens with
+the first move in its move list that hits that foe (a damaging move aimed at it, then a damaging move whose spread catches it, then the same two
+for status moves; a move that only lowers stats is never chosen this way, so nothing fires without a forecast). B steps back through the target,
+the moves, the action menu and the walk, as the menu path does. When nothing reaches the foe, the old behaviour stays (a tap cancels the
+selection; A does nothing). No new command: the sim sees the usual `move` + `fight` (`model.js` directAttack), so replays and saves are untouched.
+
 **Win** when every foe unit has fainted. **Lose** when every one of yours has. (In M1 both sides cannot empty at once: a unit never takes damage from
 its own move, and a counter only follows when its target is still standing. The sim checks your win first anyway.)
 
@@ -150,7 +159,8 @@ when a save exists (the newer of the campaign save and the quick battle's suspen
 | Stage names | the ROM's own map-section names (the town / route name the game shows), read through the ROM's section-name table | ROM |
 | Story text | each trainer's ROM intro line (its `trainerbattle` intro pointer, or the message its script shows just before the battle) at the start, the camera on that trainer; each trainer's ROM defeat line after the win. A name the game fills in at run time (the player's) is left out of a line | ROM |
 | Deploy | up to 4 of your roster, chosen before each stage (default: the first 4) | **site choice** |
-| EXP | the unit that knocks a foe out gets floor(floor(yield x L / 7) x 3 / 2): the Gen III trainer-battle formula with the ROM's EXP yield of the foe's species and the foe's level. No EXP share, no EXP for damage alone | ROM tables + **site choice** (KO-er only) |
+| EXP | each foe that faints pays its ROM EXP P = floor(floor(yield x L / 7) x 3 / 2) (the Gen III trainer-battle formula with the ROM's EXP yield of the foe's species and the foe's level) **once, shared**: every one of your units that fought it (any event between the two in the battle: a hit, a counter, a miss, a status move, a status or stat change it caused, or a hit the foe aimed at it; fainted units included, since they are back after the stage) is a participant; the KO-er (the unit whose hit is the event right before the faint, or, for a faint from poison / burn, the unit that gave the status) takes a kill bonus of floor(P / 2); the rest is split equally among all participants, the KO-er included, the remainder to the KO-er (no KO-er: to the lowest-numbered participant). A lone KO-er gets all of P, as before. A foe that never faints pays nothing, so hitting or buffing for EXP cannot be farmed. The EXP screen shows each member's KO and ASSIST EXP (foes in brackets) | ROM tables + ROM split (Gen III `getexp`: the EXP divided among the Pokemon that fought, pokeemerald `battle_script_commands.c` Cmd_getexp) + **site choice** (the kill bonus, Fire Emblem's; participation on the grid; fainted units share) (`progress.js` expSplit) |
+| Exp. Share / Lucky Egg | not on the grid: their hold effects (ROM 25 / 39) are not in `items.js` GRID_HOLD, so a member cannot hold either in a battle, and the split above has no Exp. Share term | **site choice** |
 | Level-up | the ROM growth-rate table of the species (`pack.exp`); several levels at once if the EXP allows | ROM |
 | Moves | a member always knows the last four level-up moves of its level (the ROM learnset): the newest four are learned automatically | ROM + **site choice** |
 | Evolution | on reaching the level of a ROM level-up evolution with no extra condition (method 1), the member evolves into the ROM target | ROM |

@@ -335,9 +335,9 @@ async function main() {
       const tail = (src) => {
         const g = (a) => { try { return input.glyph(a, src) || ''; } catch (_e) { return ''; } };
         if (hintMode === 'lobby') return src === 'keyboard' || src === 'gamepad' ? 'UP to the page name, then LEFT / RIGHT (or ' + g('l') + ' / ' + g('r') + '): squad page \u00b7 ' + g('start') + ': READY' : 'tap the page name: next squad page';
-        if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return g('a') + ' on an empty cell or ' + g('start') + ': END TURN or FORFEIT' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
-        if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + word('txDangerHint').replace('SELECT', g('select') || 'SELECT') /* [genre:danger] */ + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
-        if (src === 'mouse' || src === 'touch') return 'an empty cell: END TURN \u00b7 a foe: its range';
+        if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return g('a') + ' on an empty cell or ' + g('start') + ': END TURN or FORFEIT' + ' \u00b7 ' + g('a') + ' on a foe: its range (your unit chosen: attack it)' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
+        if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range (your unit chosen: attack it)' + ' \u00b7 ' + word('txDangerHint').replace('SELECT', g('select') || 'SELECT') /* [genre:danger] */ + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
+        if (src === 'mouse' || src === 'touch') return 'an empty cell: END TURN \u00b7 a foe: its range \u00b7 your unit, then a foe: attack it (where it stands if it reaches)';
         return '';
       };
       const paint = (src) => { const t = hintFor(input, src, { menu: false, pad: () => touchPad }), x = t ? tail(src) : ''; keysEl.textContent = t ? t + (x ? ' \u00b7 ' + x : '') : first; keysEl.dataset.hintSource = t ? src : ''; };
