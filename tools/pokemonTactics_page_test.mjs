@@ -196,6 +196,30 @@ async function mobileArm(page) {
   c.eq(m.log.filter((x) => x.t === 'wait').length >= 3, true, 'mobile: three wait commands were logged', J(m.log.map((x) => x.t)));
   await sleep(500); await shot(page, 'm04_enemy_phase');
   c.eq(errsOf(page), [], 'mobile: no page errors');
+
+  // THE SUSPEND SAVE on a phone: let the enemy phase finish, read the save, reload the page, CONTINUE by a tap, same game state
+  await page.eval(`${H}.pause(true)`);
+  for (let i = 0; i < 4000 && await page.eval(`${H}.model().sim.phase === 1 && !${H}.model().sim.over`); i += 50) await page.eval(`${H}.tick(50)`);
+  await page.eval(`${H}.tick(200)`);
+  const before = await page.eval(`({ hash: ${H}.hash(), n: ${H}.commands().length, save: JSON.parse(localStorage.getItem('tactics.suspend.v1') || 'null') })`);
+  c.ok(before.save && before.save.v === 1, 'mobile save: a suspend save is in localStorage', J(before.save && { v: before.save.v, n: before.save.commands.length }));
+  c.eq(before.save && before.save.commands.length, before.n, 'mobile save: it holds every command played so far (' + before.n + ')');
+  await page.navigate(BASE + '/pokemonTactics/?seed=' + (SEED + 1));
+  const st2 = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 90000 });
+  c.eq(st2, 'ready', 'mobile save: the page boots again after the reload');
+  await sleep(300);
+  const tv = await page.eval(`${H}.view()`);
+  c.eq(tv.title && tv.title.menu.rows[0].id, 'continue', 'mobile save: the title offers CONTINUE first', J(tv.title && tv.title.menu.rows.map((r) => r.id)));
+  await shot(page, 'm05_continue');
+  const tm = tv.title.menu;
+  await tapLogical(page, tm.x + 8, tm.y + 6);
+  await sleep(300);
+  const after = await page.eval(`({ hash: ${H}.hash(), n: ${H}.commands().length, scene: ${H}.model().scene })`);
+  c.eq(after.scene, 'map', 'mobile save: tapping CONTINUE goes back to the map');
+  c.eq(after.n, before.n, 'mobile save: the resumed game has the same commands');
+  c.eq(after.hash, before.hash, 'mobile save: the resumed game state hash equals the state before the reload');
+  await page.eval(`${H}.pause(false)`); await sleep(800); await shot(page, 'm06_resumed');
+  c.eq(errsOf(page), [], 'mobile save: no page errors');
 }
 
 /* ------------------------------------------------------------------------------------------------ the ROM error screens */

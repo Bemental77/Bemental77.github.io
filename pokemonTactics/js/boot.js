@@ -87,12 +87,32 @@ async function main() {
   async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); }
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
 
+  /* ---- the suspend save: the seed + every sim command so far (sim.js replays them exactly), in localStorage, written after each command ---- */
+  const SAVE_KEY = 'tactics.suspend.v1';
+  const store = (() => { try { const s = window.localStorage; s.getItem(SAVE_KEY); return s; } catch (_e) { return null; } })();
+  let savedLen = -1;
+  function readSave() {
+    if (!store) return null;
+    try { const s = JSON.parse(store.getItem(SAVE_KEY) || 'null'); return s && s.v === 1 && Number.isInteger(s.seed) && Array.isArray(s.commands) && s.commands.length ? s : null; } catch (_e) { return null; }
+  }
+  function clearSave() { savedLen = -1; if (store) try { store.removeItem(SAVE_KEY); } catch (_e) { /* storage refused: nothing to clear */ } }
+  function writeSave() {
+    if (!store || !model || model.scene !== 'map' || !model.sim) return;
+    if (model.sim.over) { clearSave(); return; }
+    const cmds = T.commands(model);
+    if (cmds.length === savedLen || !cmds.length) return;
+    try { store.setItem(SAVE_KEY, JSON.stringify({ v: 1, seed: model.seed >>> 0, commands: cmds, at: Date.now() })); savedLen = cmds.length; hook.saved = savedLen; } catch (_e) { /* quota / private mode: the game goes on unsaved */ }
+  }
+
   /* ---- the model ---- */
   function run(r) {
     model = r.model;
     for (const e of r.effects || []) {
       if (e.type === 'controls') openControls();
+      if (e.type === 'start' || e.type === 'badSave') clearSave();
+      if (e.type === 'continue') savedLen = T.commands(model).length;
     }
+    writeSave();
   }
   const press = (a) => { if (!model) return; run(T.press(model, a)); };
   const pointer = (ev) => { if (!model) return; run(T.pointer(model, ev)); };
@@ -228,7 +248,7 @@ async function main() {
       T = game.tactics;
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
-      model = T.init(seed);
+      model = T.init(seed, readSave());
       makeHook(seed);
     } catch (e) {
       if (!verify) { showError(describeRomError(e)); return; }

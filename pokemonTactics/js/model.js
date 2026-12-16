@@ -138,8 +138,21 @@ export function createTactics(env) {
     m.queue.push({ k: 'banner', side: 0, turn: 1, t: 0 });
     return m;
   }
-  function init(seed = 1) {
-    return { v: MODEL_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, titleCursor: 0, sim: null, log: [], shown: null, queue: [], cur: null, aiPending: [], mode: 'free', cursor: 0, cam: { x: 0, y: 0 }, camGoal: { x: 0, y: 0 }, sel: null, menu: null, target: null, peek: null, duel: null, result: null, look: null, games: 0 };
+  /** Resume a suspended game: the same seed and the same sim commands, replayed (sim.js is deterministic), shown from the current phase's banner. */
+  function resume(m, save) {
+    newGame(m, save.seed);
+    for (const cmd of save.commands) { m.sim = simStep(m.sim, cmd, combat).state; m.log.push(cmd); }
+    m.shown = null; syncShown(m);
+    m.queue = []; m.cur = null; m.aiPending = [];
+    if (!m.sim.over) {
+      const r = m.sim.units.find((u) => u.side === 0 && order.canAct(m.sim, u.id)) || m.sim.units.find((u) => u.side === 0 && u.alive);
+      if (r) { m.cursor = r.cell; const c = xy(r.cell); m.cam = centre(c.x, c.y, W, H); m.camGoal = m.cam; }
+      m.queue.push({ k: 'banner', side: m.sim.phase, turn: m.sim.turn, t: 0 });
+    }
+    return m;
+  }
+  function init(seed = 1, save = null) {
+    return { save: save && Number.isInteger(save.seed) && Array.isArray(save.commands) ? { seed: save.seed >>> 0, commands: save.commands } : null, v: MODEL_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, titleCursor: 0, sim: null, log: [], shown: null, queue: [], cur: null, aiPending: [], mode: 'free', cursor: 0, cam: { x: 0, y: 0 }, camGoal: { x: 0, y: 0 }, sel: null, menu: null, target: null, peek: null, duel: null, result: null, look: null, games: 0 };
   }
 
   /* ------------------------------------------------------------------------------------------------ messages */
@@ -342,7 +355,7 @@ export function createTactics(env) {
     return [{ id: 'fight', label: word('fight'), disabled: !canFight(m.sim, u) }, { id: 'wait', label: word('wait'), disabled: false }];
   }
   const mapMenuRows = () => [{ id: 'end', label: word('endTurn'), disabled: false }, { id: 'back', label: word('back'), disabled: false }];
-  const titleRows = () => [{ id: 'start', label: word('start'), disabled: false }, { id: 'controls', label: word('controls'), disabled: false }];
+  const titleRows = (m) => [...(m && m.save ? [{ id: 'continue', label: word('continue'), disabled: false }] : []), { id: 'start', label: word('start'), disabled: false }, { id: 'controls', label: word('controls'), disabled: false }];
   const resultRows = () => [{ id: 'retry', label: word('retry'), disabled: false }, { id: 'title', label: word('toTitle'), disabled: false }];
   function moveRows(m) {
     const u = unitById(m.sim, m.sel.unit);
@@ -483,10 +496,15 @@ export function createTactics(env) {
     const m = clone(m0), fx = [];
     const out = () => ({ model: m, effects: fx });
     if (m.scene === 'title') {
-      const rows = titleRows();
+      const rows = titleRows(m);
       if (action === 'up' || action === 'down') { m.titleCursor = (m.titleCursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
       if (action === 'a' || action === 'start') {
         if (rows[m.titleCursor].id === 'controls') { fx.push({ type: 'controls' }); return out(); }
+        if (rows[m.titleCursor].id === 'continue') {
+          try { resume(m, m.save); } catch (_e) { m.save = null; fx.push({ type: 'badSave' }); m.scene = 'title'; m.sim = null; m.shown = null; m.titleCursor = 0; return out(); }
+          m.save = null; m.games++; fx.push({ type: 'continue', seed: m.seed }); return out();
+        }
+        m.save = null;
         newGame(m, m.games ? nextSeed(m.seed) : m.seed); m.games++; fx.push({ type: 'start', seed: m.seed }); return out();
       }
       return out();
@@ -577,7 +595,7 @@ export function createTactics(env) {
       return true;
     };
     if (m.scene === 'title') {
-      menuPick(GEOM.titleMenu, titleRows(), (i) => { m.titleCursor = i; }, () => { const r = press(m, 'a'); Object.assign(m, r.model); fx.push(...r.effects); });
+      menuPick(GEOM.titleMenu, titleRows(m), (i) => { m.titleCursor = i; }, () => { const r = press(m, 'a'); Object.assign(m, r.model); fx.push(...r.effects); });
       return out();
     }
     if (m.scene === 'result') {
@@ -656,7 +674,7 @@ export function createTactics(env) {
   function view(m) {
     const v = { scene: m.scene, tick: m.tick };
     if (m.scene === 'title') {
-      v.title = { text: word('title'), sub: word('stageName'), menu: { rows: titleRows(), cursor: m.titleCursor, ...GEOM.titleMenu } };
+      v.title = { text: word('title'), sub: word('stageName'), menu: { rows: titleRows(m), cursor: m.titleCursor, ...GEOM.titleMenu } };
       return v;
     }
     const s = m.sim;

@@ -13,6 +13,7 @@ export const WORDS = Object.freeze({
   title: 'POK{E}MON TACTICS',
   stageName: 'VIOLET GYM',          // TEMPORARY (M1): the ROM's map-section name table (plan.md §5 M3) is not decoded yet; RULES.md lists this
   start: 'START',
+  continue: 'CONTINUE',
   controls: 'CONTROLS',
   playerPhase: 'PLAYER PHASE',
   enemyPhase: 'ENEMY PHASE',
