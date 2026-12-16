@@ -78,16 +78,32 @@ c.eq(extra, [], 'stage.manifest.json carries only whitelisted keys');
 const badStrings = strings.filter(([p, s]) => !(p === '.stages[].id' || (/Sha1$/.test(p) && /^[0-9a-f]{40}$/.test(s))));
 c.eq(badStrings, [], 'stage.manifest.json strings are only the stage id and SHA-1 hex checks (no names, no text)');
 
+/* ---- STORY MANIFEST: numbers only (ids, offsets, rectangles, levels), the stage ids the only strings ---- */
+const storyM = JSON.parse(fs.readFileSync(tfile('story.manifest.json'), 'utf8'));
+const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames.offset', '.sectionNames.first', '.sectionNames.stride', '.starters', '.starters.level',
+  '.starters.species', '.starters.species[]', '.starters.showAt', '.starters.showAt[]', '.rival', '.rival.script', '.rival.script[]', '.rival.trainer', '.rival.trainer[]',
+  '.rival.forStarter', '.rival.forStarter[]', '.rival.introAt', '.stages', '.stages[].id', '.stages[].map', '.stages[].map.group', '.stages[].map.num', '.stages[].rect',
+  '.stages[].rect.x', '.stages[].rect.y', '.stages[].rect.w', '.stages[].rect.h', '.stages[].entryWarp', '.stages[].trainers', '.stages[].trainers[].id',
+  '.stages[].trainers[].object', '.stages[].trainers[].coord', '.stages[].trainers[].script', '.stages[].trainers[].introAt'];
+const sSeen = new Set(), sStrings = [];
+(function walk(o, p) {
+  if (Array.isArray(o)) { if (!o.length || typeof o[0] !== 'object') sSeen.add(p + '[]'); for (const x of o) walk(x, p + '[]'); return; }
+  if (o && typeof o === 'object') { for (const k of Object.keys(o)) { sSeen.add(p + '.' + k); walk(o[k], p + '.' + k); } return; }
+  if (typeof o === 'string') sStrings.push([p, o]);
+})(storyM, '');
+c.eq([...sSeen].filter((k) => SKEYS.indexOf(k) < 0), [], 'story.manifest.json carries only whitelisted keys');
+c.eq(sStrings.filter(([p]) => p !== '.stages[].id'), [], 'story.manifest.json strings are only the stage ids (no names, no story text, no parties)');
+
 /* ---- DRAWING ---- */
 const src = (n) => fs.readFileSync(tfile('js', n), 'utf8');
-for (const n of ['screen.js', 'frame.js', 'model.js', 'game.js', 'words.js', 'camera.js']) {
+for (const n of ['screen.js', 'frame.js', 'model.js', 'game.js', 'words.js', 'camera.js', 'campaign.js', 'campaign_screen.js', 'campaign_game.js', 'story.js', 'progress.js']) {
   const s = src(n);
   c.ok(!/getContext|fillRect|strokeRect|fillText|drawImage|createImageData|new ImageData|OffscreenCanvas|document\.|\bfetch\(/.test(s), 'no canvas API, DOM or fetch in ' + n);
 }
 const boot = src('boot.js');
 c.ok(/putImageData/.test(boot) && !/fillRect|fillText|drawImage|strokeRect/.test(boot), 'boot.js only puts the finished frame on the canvas (putImageData), it draws nothing itself');
 const fetched = [...boot.matchAll(/json\(new URL\('([^']+)'/g)].map((m) => m[1]);
-c.eq(fetched, ['../stage.manifest.json', '../../pokemonarena/text_manifest.json'], 'boot.js fetches only the stage manifest and the Arena text manifest (the ROM through romfetch.js)');
+c.eq(fetched, ['../stage.manifest.json', '../story.manifest.json', '../../pokemonarena/text_manifest.json'], 'boot.js fetches only the stage manifest, the story manifest and the Arena text manifest (the ROM through romfetch.js)');
 
 /* ---- WORDS: a whole game in Node, every drawn string accounted for ---- */
 const rom = readRom();

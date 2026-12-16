@@ -12,30 +12,26 @@ import { loadWorld } from '../../pokemonarena/js/world_rom.js';
 import { createBattleUi } from '../../pokemonarena/js/battle_ui.js';
 import { createArtKit } from '../../pokemonarena/js/editor_art.js';
 import { loadBattleText } from '../../pokemonarena/js/battle_text.js';
-import { loadStage } from './field.js';
+import { loadStage, loadCampaignStage } from './field.js';
 import { readTrainer } from './trainers_rom.js';
-import { squadUnits, foeUnits } from './units.js';
+import { squadUnits, foeUnits, memberUnits, armyUnits } from './units.js';
 import { createCombat } from './combat.js';
 import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
 import { replay } from './sim.js';
 
-export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, pack: pack0 = null, ui: ui0 = null }) {
-  const pack = pack0 || loadPack(rom, { verify: 'header', dexText: false });
-  const world = loadWorld(rom);
-  const ui = ui0 || createBattleUi(rom);
-  const art = createArtKit(rom);
-  const text = loadBattleText(rom, textManifest);
-  const entry = manifest.stages[stageIndex];
-  const stage = loadStage(world, entry);
-  const trainer = readTrainer(rom, pack, stage.trainer);
-  if (!trainer) throw new Error('stage ' + entry.id + ': trainer ' + stage.trainer + ' is not in the ROM');
-  const units = [...squadUnits(pack, stage.squad), ...foeUnits(pack, trainer)];
-  const combat = createCombat(pack);
+/** The ROM pieces every stage shares (decoded once). */
+export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
+  const p = pack || loadPack(rom, { verify: 'header', dexText: false });
+  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), combat: createCombat(p) };
+}
+
+function envFor(kit, stage, units, foeName, extra = {}) {
+  const pack = kit.pack, text = kit.text, ui = kit.ui;
   const uniq = (xs) => [...new Set(xs)];
-  const env = {
+  return {
     stage: { w: stage.raw.w, h: stage.raw.h, raw: stage.raw, anchors: stage.anchors },
-    units, combat,
+    units, combat: kit.combat,
     speciesName: (id) => pack.species[id].name,
     moveName: (id) => pack.moves[id].name,
     moveType: (id) => pack.moves[id].type,
@@ -47,15 +43,47 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
       return m;
     },
     msg: (key, roles) => text.compose(key, roles),
-    foeName: trainer.className + ' ' + trainer.name,
+    foeName,
     measure: (font, s) => ui.measure(font, s),
     msgPx: ui.R.msg.w - 4,
+    ...extra,
   };
+}
+
+export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, pack: pack0 = null, ui: ui0 = null, kit: kit0 = null }) {
+  const kit = kit0 || buildKit({ rom, textManifest, pack: pack0, ui: ui0 });
+  const { pack, world, ui, art, text, combat } = kit;
+  const entry = manifest.stages[stageIndex];
+  const stage = loadStage(world, entry);
+  const trainer = readTrainer(kit.rom, pack, stage.trainer);
+  if (!trainer) throw new Error('stage ' + entry.id + ': trainer ' + stage.trainer + ' is not in the ROM');
+  const units = [...squadUnits(pack, stage.squad), ...foeUnits(pack, trainer)];
+  const env = envFor(kit, stage, units, trainer.className + ' ' + trainer.name);
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage });
   return {
-    pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen,
+    kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen,
     /** sim.replay of this stage: the same seed and commands give the same hash in Node and in the browser. */
+    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands }, combat),
+  };
+}
+
+/**
+ * One CAMPAIGN stage: a story.js stage, its trainers for this run (story.stages[i].trainers(starter)) and the deployed members (progress.js).
+ * The trainers' ROM intro lines are read at the start (the camera on each trainer in turn); the leader (the last trainer) is the one named in the
+ * ROM's challenge and result lines.
+ */
+export function buildCampaignStage(kit, { entry, trainers, members }) {
+  const { pack, world, ui, art, combat } = kit;
+  const stage = loadCampaignStage(world, entry);
+  const units = [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)];
+  const lead = trainers[trainers.length - 1].trainer;
+  const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: t.intro })).filter((x) => x.text);
+  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true });
+  const tactics = createTactics(env);
+  const screen = createScreen({ ui, world, art, stage });
+  return {
+    kit, entry, stage, trainers, units, combat, env, tactics, screen,
     replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands }, combat),
   };
 }

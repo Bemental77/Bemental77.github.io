@@ -19,7 +19,8 @@ import { describeRomError, showRomError } from '../../pokemonarena/js/rom_error.
 import { fitPicture, createFullscreen, stackBelow } from '../../pokemonarena/js/screenfit.js';
 import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
 import { hintFor } from '../../pokemonarena/js/hints.js';
-import { buildGame } from './game.js';
+import { buildCampaignGame } from './campaign_game.js';
+import { decodeSave, encodeSave } from './progress.js';
 import { fallbacks } from './words.js';
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
@@ -50,7 +51,7 @@ async function main() {
   const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null };
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
-  let game = null, T = null, model = null, touchPad = false, dialogOpen = false, errNav = null;
+  let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null;
   const mbs = (n) => (n / 1048576).toFixed(1);
 
   /* ---- errors: the Arena's one error experience ---- */
@@ -87,49 +88,79 @@ async function main() {
   async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); }
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
 
-  /* ---- the suspend save: the seed + every sim command so far (sim.js replays them exactly), in localStorage, written after each command ---- */
-  const SAVE_KEY = 'tactics.suspend.v1';
+  /* ---- the saves (localStorage, keys under 'tactics.'):
+   *   tactics.campaign.v1  the campaign (progress.js schema 1): the run (starter, roster, stages cleared) and the battle in progress (its stage, the
+   *                        deployed members as they began it, the seed and every sim command so far), written after every change, so a reload in the
+   *                        middle of a stage on a phone resumes in the middle of that stage; a stage's result is saved when the story map comes back
+   *   tactics.suspend.v1   the quick battle's suspend save (the seed + every sim command, sim.js replays them exactly), as before
+   * A save that does not parse or fails the schema check is never loaded: it is moved aside to <key>.bad and the title offers no CONTINUE for it. */
+  const SAVE_KEY = 'tactics.suspend.v1', CAMP_KEY = 'tactics.campaign.v1';
   const store = (() => { try { const s = window.localStorage; s.getItem(SAVE_KEY); return s; } catch (_e) { return null; } })();
-  let savedLen = -1;
+  const lastWritten = { quick: null, campaign: null };
+  const get = (k) => { try { return store ? store.getItem(k) : null; } catch (_e) { return null; } };
+  const put = (k, v) => { try { if (store) store.setItem(k, v); return true; } catch (_e) { return false; } };
+  const drop = (k) => { try { if (store) store.removeItem(k); } catch (_e) { /* storage refused */ } };
   function readSave() {
-    if (!store) return null;
-    try { const s = JSON.parse(store.getItem(SAVE_KEY) || 'null'); return s && s.v === 1 && Number.isInteger(s.seed) && Array.isArray(s.commands) && s.commands.length ? s : null; } catch (_e) { return null; }
+    try { const s = JSON.parse(get(SAVE_KEY) || 'null'); return s && s.v === 1 && Number.isInteger(s.seed) && Array.isArray(s.commands) && s.commands.length ? s : null; } catch (_e) { return null; }
   }
-  function clearSave() { savedLen = -1; if (store) try { store.removeItem(SAVE_KEY); } catch (_e) { /* storage refused: nothing to clear */ } }
+  function readCampaign() {
+    const raw = get(CAMP_KEY);
+    if (!raw) return null;
+    const s = decodeSave(game.pack, raw, G.story.stages.length);
+    if (!s) { put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); hook.badSave = true; }
+    return s;
+  }
+  function clearSave() { lastWritten.quick = null; drop(SAVE_KEY); }
   function writeSave() {
-    if (!store || !model || model.scene !== 'map' || !model.sim) return;
-    if (model.sim.over) { clearSave(); return; }
-    const cmds = T.commands(model);
-    if (cmds.length === savedLen || !cmds.length) return;
-    try { store.setItem(SAVE_KEY, JSON.stringify({ v: 1, seed: model.seed >>> 0, commands: cmds, at: Date.now() })); savedLen = cmds.length; hook.saved = savedLen; } catch (_e) { /* quota / private mode: the game goes on unsaved */ }
+    if (!store || !C || !camp) return;
+    const r = C.saveRecord(camp);
+    if (!r) return;
+    if (r.key === 'quick') {
+      if (!r.record) { if (lastWritten.quick !== '') { clearSave(); lastWritten.quick = ''; } return; }
+      const sig = JSON.stringify(r.record.commands);
+      if (sig === lastWritten.quick) return;
+      if (put(SAVE_KEY, JSON.stringify({ ...r.record, at: Date.now() }))) { lastWritten.quick = sig; hook.saved = r.record.commands.length; }
+      return;
+    }
+    const sig = JSON.stringify(r.record);
+    if (sig === lastWritten.campaign) return;
+    if (put(CAMP_KEY, encodeSave(r.record.run, r.record.battle, Date.now()))) { lastWritten.campaign = sig; hook.campaignSaved = (hook.campaignSaved | 0) + 1; }
   }
 
-  /* ---- the model ---- */
+  /* ---- the model: the campaign (campaign.js) around the stage games (model.js) ---- */
   function run(r) {
-    model = r.model;
+    camp = r.model;
+    const st = C.stage(camp);
+    model = st ? st.model : null;
+    T = st ? st.game.tactics : game.tactics;
     for (const e of r.effects || []) {
       if (e.type === 'controls') openControls();
-      if (e.type === 'start' || e.type === 'badSave') clearSave();
-      if (e.type === 'continue') savedLen = T.commands(model).length;
+      if (e.mode === 'quick' && (e.type === 'start' || e.type === 'badSave')) clearSave();
+      if (e.mode === 'campaign' && e.type === 'badSave') { const raw = get(CAMP_KEY); if (raw) put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); lastWritten.campaign = null; }
+      if (e.type === 'newRun') { drop(CAMP_KEY); lastWritten.campaign = null; }
+      if (e.type === 'continue' && e.mode === 'quick') lastWritten.quick = JSON.stringify(T.commands(model));
     }
     writeSave();
   }
-  const press = (a) => { if (!model) return; run(T.press(model, a)); };
-  const pointer = (ev) => { if (!model) return; run(T.pointer(model, ev)); };
+  const press = (a) => { if (!camp) return; run(C.press(camp, a)); };
+  const pointer = (ev) => { if (!camp) return; run(C.pointer(camp, ev)); };
 
   /* ---- drawing ---- */
   const img = new ImageData(SCREEN_W, SCREEN_H);
   let lastSpoken = '', renders = 0;
   function draw() {
-    const v = T.view(model);
-    const f = game.screen.render(v);
+    const f = G.render(camp);
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
-    speak(v);
+    speak(C.view(camp));
   }
   // a plain-text mirror of the picture for screen readers (the canvas itself has only a static label)
   function speak(v) {
     let s = '';
-    if (v.scene === 'title') s = 'Pokemon Tactics. ' + v.title.menu.rows[v.title.menu.cursor].label + '.';
+    if (v.inner) { const w = v.inner; v = { ...w, msg: v.msg || w.msg, menu: v.menu || w.menu }; }
+    if (v.starters) s = v.header + '. ' + v.starters.filter((x) => x.on).map((x) => x.name).join('') + '.' + (v.msg ? ' ' + v.msg.join(' ') + ' ' + v.menu.rows[v.menu.cursor].label + '.' : '');
+    else if (v.rows && v.scene === 'hub') s = v.header + '. ' + v.rows[v.menu.cursor].no + ' ' + v.rows[v.menu.cursor].label + (v.rows[v.menu.cursor].clear ? ' ' + v.rows[v.menu.cursor].clear : '') + '.';
+    else if (v.cells) { const k = v.cursor; s = v.header + '. ' + (k >= 0 && k < v.cells.length ? v.cells[k].name + ' level ' + v.cells[k].level + (v.cells[k].exp ? ' ' + v.cells[k].exp : '') : v.chip ? v.chip.label : '') + '.'; }
+    else if (v.scene === 'title') s = 'Pokemon Tactics. ' + v.title.menu.rows[v.title.menu.cursor].label + '.';
     else if (v.result) s = v.result.lines.join(' ') + ' ' + v.result.menu.rows[v.result.menu.cursor].label + '.';
     else if (v.banner) s = v.banner.lines.join(', ') + '.';
     else if (v.msg) s = v.msg.join(' ');
@@ -186,7 +217,7 @@ async function main() {
       requestAnimationFrame(loop);
       try {
         const dt = Math.min(250, now - last); last = now;
-        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; run(T.tick(model)); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; run(C.tick(camp)); } if (n >= 8) acc = 0; }
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
     };
@@ -199,20 +230,25 @@ async function main() {
   function makeHook(seed) {
     Object.assign(hook, {
       seed,
-      model: () => model,
-      view: () => T.view(model),
-      press: (a) => { press(a); return T.view(model).mode; },
-      pointer: (ev) => { pointer(ev); return T.view(model).mode; },
-      tick: (n = 1) => { for (let i = 0; i < n; i++) run(T.tick(model)); draw(); return T.view(model).mode; },
+      // model() / view() are the live STAGE's (model.js) while a stage is up, else the campaign's; campaign() / cview() are always the campaign's
+      model: () => model || camp,
+      view: () => (model ? T.view(model) : C.view(camp)),
+      campaign: () => camp,
+      cview: () => C.view(camp),
+      press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
+      pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
+      tick: (n = 1) => { for (let i = 0; i < n; i++) run(C.tick(camp)); draw(); return C.view(camp).mode || camp.scene; },
       pause: (v) => { hook.paused = !!v; },
       busy: () => T.busy(model),
-      hash: () => T.hash(model),
-      commands: () => T.commands(model),
-      replayHash: () => (model.sim ? game.replay(model.seed, T.commands(model)).hash : ''),
-      frameHash: () => fnv(game.screen.render(T.view(model)).rgba),
+      hash: () => (model ? T.hash(model) : ''),
+      commands: () => (model ? T.commands(model) : []),
+      replayHash: () => { const st = C.stage(camp); return st && model.sim ? st.game.replay(model.seed, T.commands(model)).hash : ''; },
+      frameHash: () => fnv(G.render(camp).rgba),
+      stageId: () => { const st = C.stage(camp); return st ? st.game.entry.id : null; },
+      saves: () => ({ campaign: get(CAMP_KEY), quick: get(SAVE_KEY) }),
       canvasHash: () => fnv(ctx.getImageData(0, 0, SCREEN_W, SCREEN_H).data),
       words: () => fallbacks(),
-      said: () => game.screen.said(),
+      said: () => G.said(camp),
       dialogOpen: () => dialogOpen,
       openControls,
     });
@@ -243,12 +279,13 @@ async function main() {
 
   async function start({ bytes, sha256, cached, verify }) {
     try {
-      const [manifest, textManifest] = await Promise.all([json(new URL('../stage.manifest.json', import.meta.url)), json(new URL('../../pokemonarena/text_manifest.json', import.meta.url)).catch(() => null)]);
-      game = buildGame({ rom: bytes, manifest, textManifest });
-      T = game.tactics;
+      const [manifest, storyManifest, textManifest] = await Promise.all([json(new URL('../stage.manifest.json', import.meta.url)), json(new URL('../story.manifest.json', import.meta.url)), json(new URL('../../pokemonarena/text_manifest.json', import.meta.url)).catch(() => null)]);
+      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest });
+      game = G.quick; C = G.C; T = game.tactics;
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
-      model = T.init(seed, readSave());
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave() });
+      model = null;
       makeHook(seed);
     } catch (e) {
       if (!verify) { showError(describeRomError(e)); return; }

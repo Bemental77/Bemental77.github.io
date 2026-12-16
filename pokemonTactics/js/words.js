@@ -37,6 +37,25 @@ export const WORDS = Object.freeze({
   times: 'x{n}',
   none: '--',
   noTarget: 'NO TARGET',
+  // the campaign (story v1)
+  newGame: 'NEW GAME',
+  quick: 'QUICK BATTLE',
+  choose: 'CHOOSE A POK{E}MON',
+  thisOne: 'THIS POK{E}MON?',
+  yes: 'YES',
+  no: 'NO',
+  story: 'STORY',
+  stageNo: '{n}',
+  cleared: 'CLEAR',
+  deploy: 'DEPLOY {a}/{b}',
+  begin: 'BEGIN',
+  expGain: '+{n} EXP',
+  lvUp: 'LV UP',
+  evolved: 'EVOLVED',
+  recruit: 'RECRUIT ONE',
+  skip: 'SKIP',
+  next: 'NEXT',
+  saved: 'SAVED',
 });
 
 const used = new Set();

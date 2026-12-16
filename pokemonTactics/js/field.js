@@ -16,9 +16,8 @@ function mapOf(world, entry) {
   return m;
 }
 
-/** The stage's RawGrid and anchors. */
-export function loadStage(world, entry) {
-  const m = mapOf(world, entry), r = entry.rect;
+function cutGrid(m, entry) {
+  const r = entry.rect;
   if (!(Number.isInteger(r.x) && Number.isInteger(r.y) && r.w > 0 && r.h > 0 && r.x >= 0 && r.y >= 0 && r.x + r.w <= m.width && r.y + r.h <= m.height)) {
     throw new StageError('stage ' + entry.id + ': rect ' + JSON.stringify(r) + ' is outside the ' + m.width + 'x' + m.height + ' map', 'bad-rect');
   }
@@ -27,6 +26,13 @@ export function loadStage(world, entry) {
     const src = (r.y + y) * m.width + (r.x + x), i = y * r.w + x;
     b[i] = m.behavior[src]; c[i] = m.collision[src]; e[i] = m.elevation[src];
   }
+  return { w: r.w, h: r.h, b, c, e };
+}
+
+/** The stage's RawGrid and anchors. */
+export function loadStage(world, entry) {
+  const m = mapOf(world, entry), r = entry.rect;
+  const raw = cutGrid(m, entry);
   const cellOf = (mx, my, what) => {
     const x = mx - r.x, y = my - r.y;
     if (x < 0 || y < 0 || x >= r.w || y >= r.h) throw new StageError('stage ' + entry.id + ': the ' + what + ' at (' + mx + ',' + my + ') is outside the rect', 'anchor-outside');
@@ -38,7 +44,7 @@ export function loadStage(world, entry) {
   if (!obj) throw new StageError('stage ' + entry.id + ': map has no object with localId ' + entry.foeObject, 'no-object');
   return {
     id: entry.id, map: { group: entry.map.group, num: entry.map.num }, rect: { x: r.x, y: r.y, w: r.w, h: r.h },
-    raw: { w: r.w, h: r.h, b, c, e },
+    raw,
     anchors: { 0: cellOf(warp.x, warp.y, 'entry warp'), 1: cellOf(obj.x, obj.y, 'trainer object') },
     trainer: entry.trainer,
     squad: { species: entry.squad.species.slice(), level: entry.squad.level },
@@ -51,4 +57,32 @@ export async function stageHashes(world, entry) {
   const m = mapOf(world, entry), bytes = new Uint8Array(m.blocks.length * 2);
   for (let i = 0; i < m.blocks.length; i++) { bytes[2 * i] = m.blocks[i] & 0xff; bytes[2 * i + 1] = m.blocks[i] >> 8; }
   return { size: [m.width, m.height], layoutId: m.layoutId, blocksSha1: hex(await globalThis.crypto.subtle.digest('SHA-1', bytes)) };
+}
+
+/** A CAMPAIGN stage (story.manifest.json): the same RawGrid, the entry warp as the player's anchor, and one anchor per trainer (its ROM object event,
+ *  `object: localId`, or for a trainer the ROM starts with a step trigger rather than an object, its coord event, `coord: index`).
+ *  -> { id, map, rect, raw, anchors: { 0, 1 }, trainerAnchors: number[] }   (anchors[1] = the last trainer's: the stage's leader) */
+export function loadCampaignStage(world, entry) {
+  const m = mapOf(world, entry), r = entry.rect;
+  const first = entry.trainers && entry.trainers[0];
+  if (!first) throw new StageError('stage ' + entry.id + ': no trainers', 'no-trainer');
+  const raw = cutGrid(m, entry);
+  const cellOf = (mx, my, what) => {
+    const x = mx - r.x, y = my - r.y;
+    if (x < 0 || y < 0 || x >= r.w || y >= r.h) throw new StageError('stage ' + entry.id + ': the ' + what + ' at (' + mx + ',' + my + ') is outside the rect', 'anchor-outside');
+    return y * r.w + x;
+  };
+  const trainerAnchors = entry.trainers.map((t) => {
+    if (Number.isInteger(t.coord)) {
+      const ce = (m.events.coords || [])[t.coord];
+      if (!ce) throw new StageError('stage ' + entry.id + ': map has no coord event ' + t.coord, 'no-coord');
+      return cellOf(ce.x, ce.y, 'coord event of trainer ' + t.id);
+    }
+    const obj = m.events.objects.find((o) => o.localId === t.object);
+    if (!obj) throw new StageError('stage ' + entry.id + ': map has no object with localId ' + t.object, 'no-object');
+    return cellOf(obj.x, obj.y, 'object of trainer ' + t.id);
+  });
+  const warp = m.events.warps[entry.entryWarp];
+  if (!warp) throw new StageError('stage ' + entry.id + ': map has no warp ' + entry.entryWarp, 'no-warp');
+  return { id: entry.id, map: { group: entry.map.group, num: entry.map.num }, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, raw, anchors: { 0: cellOf(warp.x, warp.y, 'entry warp'), 1: trainerAnchors[trainerAnchors.length - 1] }, trainerAnchors };
 }

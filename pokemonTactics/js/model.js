@@ -129,10 +129,17 @@ export function createTactics(env) {
     m.queue = []; m.cur = null; m.aiPending = [];
     m.mode = 'free'; m.sel = null; m.menu = null; m.target = null; m.peek = null; m.duel = null; m.result = null; m.look = null;
     const first = m.sim.units.find((u) => u.side === 0 && u.alive);
-    const leader = m.sim.units.find((u) => u.side === 1 && u.alive);
+    const foes = m.sim.units.filter((u) => u.side === 1 && u.alive), lastT = Math.max(0, ...foes.map((u) => u.trainer | 0));
+    const leader = env.campaign ? foes.find((u) => (u.trainer | 0) === lastT) : foes[0];
     m.cursor = first ? first.cell : 0;
     const c = xy(m.cursor);
     m.cam = centre(c.x, c.y, W, H); m.camGoal = m.cam;
+    // a campaign stage first reads each trainer's own ROM intro line, the camera on that trainer (env.intro: [{ cell: its anchor, text }])
+    for (const it of env.intro || []) {
+      const at = m.sim.units.find((u) => u.side === 1 && u.anchor === it.cell);
+      m.queue.push({ k: 'look', cell: at ? at.cell : it.cell });
+      m.queue.push(...msgSteps(it.text));
+    }
     if (leader) m.queue.push({ k: 'look', cell: leader.cell });           // the camera pans to the foe while the challenge is read, back at the banner
     m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })));
     m.queue.push({ k: 'banner', side: 0, turn: 1, t: 0 });
@@ -753,8 +760,16 @@ export function createTactics(env) {
     return v;
   }
 
+  /** A game already on the map (the campaign skips this stage's own title): a new game on `seed`, or `save` ({ seed, commands }) resumed. */
+  function begin(seed, save = null) {
+    const m = init(seed);
+    if (save && Number.isInteger(save.seed) && Array.isArray(save.commands) && save.commands.length) resume(m, save); else newGame(m, seed);
+    m.games = 1;
+    return m;
+  }
+
   return {
-    init, press, pointer, tick, view,
+    init, begin, press, pointer, tick, view,
     /** The sim commands played so far (for sim.replay). */
     commands: (m) => (m.log || []).slice(),
     /** sim.hash of the live state ('' before a game). */

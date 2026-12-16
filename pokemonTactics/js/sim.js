@@ -36,7 +36,7 @@ export function createState({ seed, raw, anchors, units, order = 'fe' }) {
       // one cell per unit, in slot order, so each unit's own standability (water) applies. Among the cells in spawnCells (BFS) order, the first
       // one with no unit directly above or below it is taken (site choice: a 32x32 follower stands on a 16x16 cell, so a unit one cell south
       // covers the one north of it); only when every candidate has such a neighbour does the plain BFS order decide.
-      const got = spawnCells(terrain, u, anchors[side], terrain.w * terrain.h, taken);
+      const got = spawnCells(terrain, u, Number.isInteger(u.anchor) && u.anchor >= 0 ? u.anchor : anchors[side], terrain.w * terrain.h, taken);   // (a unit may carry its own anchor: the campaign's trainers each start at their own ROM object)
       if (!got.length) throw new Error('createState: no spawn cell for ' + u.id);
       const stacked = (c) => taken.indexOf(c - terrain.w) >= 0 || taken.indexOf(c + terrain.w) >= 0;
       const free = got.find((c) => !stacked(c));
