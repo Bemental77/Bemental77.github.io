@@ -242,7 +242,7 @@ async function main() {
     if (audio && before) { try { const sc = camp.scene, inStage = sc === 'battle' || sc === 'quick', mode = inStage && model ? T.view(model).mode : null;
       // a press while the stage is still playing out (an attack, a message, a banner: mode 'busy' BEFORE the press) is no menu choice: no menu sound
       const bs = lastAction && (before.scene === 'battle' || before.scene === 'quick') ? C.stage(before) : null, wasBusy = !!(bs && bs.game.tactics.view(bs.model).mode === 'busy');
-      audio.step(before, camp, wasBusy ? null : lastAction, inStage ? ['action', 'moves', 'mapmenu', 'status'].includes(mode) || !!(model && model.scene === 'result') : !(sc === 'world' && !camp.wmenu)); } catch (e) { loopFault('sound', e); } }
+      audio.step(before, camp, wasBusy ? null : lastAction, inStage ? ['action', 'moves', 'mapmenu', 'status'].includes(mode) || !!(model && model.scene === 'result') : !(sc === 'world' && !camp.wmenu), r.effects); } catch (e) { loopFault('sound', e); } }
     lastAction = null;
   }
   // VERSUS sound: the same rules as the campaign's (audio.js) on the match's stage model and the lobby's state -- hit sounds, faint cries, menu sounds

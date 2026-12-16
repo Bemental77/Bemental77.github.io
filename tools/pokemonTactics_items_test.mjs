@@ -379,10 +379,10 @@ async function browserJourney(page) {
   const shot = async (n) => { for (const d of shotDirs) await page.screenshot(path.join(d, 'browser_' + n + '.png')); };
   const key = async (k) => { await page.press(...KEY[k]); await sleep(30); };
   const boot = async (url) => { await page.navigate(url); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 120000 }); c.eq(st, 'ready', 'browser: the page boots to ready', await page.eval(`${H}.error`)); await sleep(300); };
-  await boot(BASE + '/pokemonTactics/?seed=' + gymSeed);
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + gymSeed);
   // a run at the Violet Gym, saved as the page would (schema 2), then a fresh load
   await page.eval(`localStorage.clear(); localStorage.setItem('tactics.campaign.v1', ${J(encodeSave(gymSave().run, null, 1))})`);
-  await boot(BASE + '/pokemonTactics/?seed=' + gymSeed);
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + gymSeed);
   await page.eval(`${H}.pause(true)`);
   await key('a');                                            // CONTINUE
   c.eq(await page.eval(`${H}.campaign().scene`), 'world', 'browser: CONTINUE -> the world map');
@@ -430,7 +430,7 @@ async function browserJourney(page) {
   const saved = await page.eval(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
   c.ok(saved && saved.v === SAVE_SCHEMA && saved.run.roster[0].held === ID['Oran Berry'], 'browser: the autosave (schema 3) holds the equipped item', J(saved && { v: saved.v, held: saved.run.roster[0].held }));
   await page.eval(`${H}.pause(false)`);
-  await boot(BASE + '/pokemonTactics/?seed=' + (gymSeed + 1));
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + (gymSeed + 1));
   await page.eval(`${H}.pause(true)`);
   await key('a');
   c.eq([await page.eval(`${H}.campaign().scene`), await page.eval(`${H}.campaign().run.roster[0].held`)], ['world', ID['Oran Berry']], 'browser reload: CONTINUE, member 1 STILL holds the Oran Berry');

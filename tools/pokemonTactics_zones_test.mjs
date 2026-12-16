@@ -51,11 +51,13 @@ if (old) {
   // [genre] the tactics-genre track adds its own stage fields to Johto (genre_stage.js: objective, turnLimit, foeCap, extraWild, a trainer's ai): without
   // them the block is the old manifest's content, moved unchanged; with them it is exactly the genre track's own manifest (68ba9345)
   const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild'];
-  const unGenre = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) });
+  // [story] the story track adds one key to Johto: its beat file's name (`beats`, story.beats.johto.json); everything else is as it was
+  const unStory = ({ beats: _b, ...blk }) => blk;
+  const unGenre = (blk) => ({ ...unStory(blk), stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) });
   c.eq(unGenre(storyManifest.regions.johto), johtoOld, 'the Johto block is the old manifest\'s content, moved unchanged (deep-equal, the genre track\'s stage fields aside)');
   let genreM = null;
   try { genreM = JSON.parse(execFileSync('git', ['show', '68ba9345:pokemonTactics/story.manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_e) { genreM = null; }
-  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(storyManifest.regions.johto, johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly'); }
+  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(unStory(storyManifest.regions.johto), johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly (its story beat file\'s name aside)'); c.eq(storyManifest.regions.johto.beats, 'story.beats.johto.json', 'Johto names its story beat file'); }
   c.eq([storyManifest.version, storyManifest.deploy, storyManifest.sectionNames], [version, deploy, sectionNames], 'the shared keys (version, deploy, section names) are unchanged');
   // the Johto story and world, loaded from the OLD schema-1 manifest and from the NEW schema-2 manifest: deep-equal
   const s1 = S.loadStory(rom, pack, world, old), s2 = G.regions.johto.story;
@@ -333,9 +335,9 @@ async function browserJourney(page) {
   const camp = () => ev(`${H}.campaign()`);
   const canvasRect = () => ev(`(() => { const c = document.getElementById('hub'), b = c.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; })()`);
   const tapAt = async (x, y) => { const r = await canvasRect(); await page.tap(r.x + (x / 240) * r.w, r.y + (y / 160) * r.h); await sleep(80); };
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   await key('a');
   let cv = await ev(`${H}.cview()`);
@@ -346,7 +348,7 @@ async function browserJourney(page) {
   // a stored SoulGold Kanto run (the hidden zone) still CONTINUEs after a reload
   const legacy = P.encodeSave({ starter: 4, roster: [{ species: 4, level: 5, exp: 0, held: 0 }], cleared: 0, at: 'pallet', bag: {}, region: 'kanto' }, null, 1);
   await ev(`localStorage.setItem('tactics.campaign.v1', ${JSON.stringify(legacy)})`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   c.eq((await ev(`${H}.cview()`)).title.menu.rows.map((r) => r.id)[0], 'continue', 'browser: a stored SoulGold Kanto run offers CONTINUE');
   await key('a');
@@ -355,7 +357,7 @@ async function browserJourney(page) {
   await ev(`${H}.tick(1)`); await shot('b04_kanto_world');
   // Johto unchanged: a fresh profile, NEW GAME -> JOHTO -> the starter -> New Bark Town
   await ev(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   await key('a'); await ev(`${H}.tick(1)`); await key('a');
   c.eq([(await camp()).scene, (await camp()).zone], ['starter', 'johto'], 'browser: NEW GAME -> JOHTO opens the Johto starters');

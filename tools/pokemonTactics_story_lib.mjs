@@ -11,7 +11,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const UV_PATH = process.env.TACTICS_UV || path.join(root, 'gba', 'gbaWasm', 'roms', 'pokemonUltraViolet.gba');
 export const ZONE = 'kanto-uv';
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
-export const beatFile = () => rd('pokemonTactics/story.beats.' + ZONE + '.json');
+export const beatFile = (zone = ZONE) => rd('pokemonTactics/story.beats.' + zone + '.json');
 
 export async function buildStoryGame() {
   if (!fs.existsSync(UV_PATH)) return null;
@@ -22,11 +22,20 @@ export async function buildStoryGame() {
     textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles: { [ZONE]: beatFile() } });
   return G;
 }
+/** The campaign game with Johto's story (SoulGold's own scripts, story.beats.johto.json) -- and Kanto's when the Ultra Violet ROM is here. */
+export const JOHTO = 'johto';
+export async function buildJohtoGame({ withUv = false } = {}) {
+  const { buildCampaignGame } = await tmod('campaign_game.js');
+  const rom = readRom();
+  const uv = withUv && fs.existsSync(UV_PATH) ? new Uint8Array(fs.readFileSync(UV_PATH)) : null;
+  return buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest: rd('pokemonTactics/story.manifest.json'),
+    textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles: { [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) } });
+}
 
 const DXY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 /** A driver over one campaign model. Every step goes through G.press / G.tick (the game's own entry points). */
-export function makeDriver(G, seed = 7) {
-  const M = G.regions[ZONE].storyMode, W = G.regions[ZONE].world;
+export function makeDriver(G, seed = 7, zone = ZONE) {
+  const M = G.regions[zone].storyMode, W = G.regions[zone].world;
   const d = { c: G.C.init({ seed }), fx: [], frames: 0 };
   const take = (r) => { d.c = r.model; for (const e of r.effects) d.fx.push(e); return r.effects; };
   const IDLE = { b: false, start: false, dir: null };                // what the page's input layer reads with no key down (boot.js heldNow)
@@ -45,7 +54,7 @@ export function makeDriver(G, seed = 7) {
   /** NEW GAME in the Ultra Violet zone, through the card */
   d.newGame = () => {
     d.press('a');
-    for (let i = 0; i < 4 && d.view().zones && d.view().zones[d.c.cur].id !== ZONE; i++) d.press('down');
+    for (let i = 0; i < 4 && d.view().zones && d.view().zones[d.c.cur].id !== zone; i++) d.press('down');
     d.press('a');
     d.card();
   };
@@ -78,6 +87,8 @@ export function makeDriver(G, seed = 7) {
     const o = d.c.ow, m = W.map(o.map.group, o.map.num), key = (x, y) => y * m.width + x;
     const occ = new Set(o.objs.filter((q) => q.vis && !q.hidden).map((q) => key(q.x, q.y)));
     const prev = new Map([[key(o.player.x, o.player.y), null]]), q = [[o.player.x, o.player.y]];
+    const zOf = new Map([[key(o.player.x, o.player.y), o.player.z | 0]]);           // the walker's elevation on the way (town.js blockedAt's rule)
+    const water = M.ops.waterBehaviors || [];
     while (q.length) {
       const [x, y] = q.shift(); if (x === tx && y === ty) break;
       for (const [dir, [dx, dy]] of Object.entries(DXY)) {
@@ -87,6 +98,9 @@ export function makeDriver(G, seed = 7) {
         const k = key(nx, ny); if (prev.has(k)) continue;
         const goal = nx === tx && ny === ty;
         if ((m.collision[k] || occ.has(k)) && !goal) continue;
+        const z = zOf.get(key(x, y)), e = m.elevation[k];
+        if (!goal && (water.includes(m.behavior[k]) || (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z))) continue;
+        zOf.set(k, e === 15 || m.elevation[key(x, y)] === 15 ? z : e);
         prev.set(k, [x, y, dir]); q.push([nx, ny]);
       }
     }
@@ -161,6 +175,35 @@ export function makeDriver(G, seed = 7) {
     const r = d.walk(w.x, w.y); if (r === 'map') return r;
     if (r !== 'there') return r;
     d.step('down'); return d.c.ow && d.c.ow.map.group + '.' + d.c.ow.map.num !== before ? 'map' : 'stuck';
+  };
+  /** step into warp `w` (a door is walked into from the tile beside it; a mat is stood on, then pressed toward its wall) -> 'map' | 'stuck' */
+  const mapKey = () => (d.c.ow ? d.c.ow.map.group + '.' + d.c.ow.map.num : d.c.scene);
+  d.enter = (w) => {
+    const k0 = mapKey();
+    for (const [dx, dy, dir] of [[0, 1, 'up'], [0, -1, 'down'], [-1, 0, 'right'], [1, 0, 'left']]) {
+      if (!d.c.ow || !d.path(w.x + dx, w.y + dy)) continue;
+      const r = d.walk(w.x + dx, w.y + dy); if (mapKey() !== k0) return 'map'; if (r !== 'there') continue;
+      d.step(dir); if (mapKey() !== k0) return 'map';
+      if (d.c.ow.player.x === w.x && d.c.ow.player.y === w.y) for (const e of ['up', 'down', 'left', 'right']) { d.step(e); if (mapKey() !== k0) return 'map'; }
+    }
+    return 'stuck';
+  };
+  /** reach map g.n through the warps (a depth-first search over this map's warps, the model put back after each dead end) -> true | false */
+  d.travel = (g, n, depth = 8) => {
+    const target = g + '.' + n, tried = new Set();
+    const dfs = (lvl) => {
+      if (mapKey() === target) return true;
+      if (lvl === 0 || !d.c.ow) return false;
+      const here = mapKey(), ws = W.map(d.c.ow.map.group, d.c.ow.map.num).events.warps;
+      for (let i = 0; i < ws.length; i++) {
+        const k = lvl + ':' + here + '@' + d.c.ow.player.x + ',' + d.c.ow.player.y + '#' + i; if (tried.has(k)) continue; tried.add(k);   // per arrival point (a floor split in parts reaches different warps) and depth left
+        const snap = structuredClone(d.c), nfx = d.fx.length, frames = d.frames, rec = d.rec ? d.rec.length : 0;
+        if (d.enter(ws[i]) === 'map' && dfs(lvl - 1)) return true;
+        d.c = snap; d.fx.length = nfx; d.frames = frames; if (d.rec) d.rec.length = rec;
+      }
+      return false;
+    };
+    return dfs(depth);
   };
   /** talk to object `id`: walk beside it, face it, A, play the scene */
   d.talk = (id, answer = null) => {
@@ -238,7 +281,7 @@ export function walkScript(rom, ops, addr, { limit = 4000 } = {}) {
       const d = ops.args(rom, pc);
       if (!d) { unknown.push(pc); break; }
       const nm = d.name, a = d.a || [];
-      if (nm === 'message' || nm === 'messageautoscroll') { if (a[0] > 0) texts.push(a[0]); }
+      if (nm === 'message' || nm === 'messageautoscroll' || nm === 'messageinstant' || nm === 'pokenavcall') { if (a[0] > 0) texts.push(a[0]); }
       else if (nm === 'loadword' && a[0] === 0 && a[1] > 0) texts.push(a[1]);
       else if (nm === 'bufferstring' && a[1] > 0) texts.push(a[1]);
       else if (nm === 'special' || nm === 'specialvar') specials.add(nm === 'special' ? a[0] : a[1]);

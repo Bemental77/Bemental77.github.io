@@ -28,8 +28,14 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   const stageIds = manifest.stages.map((s) => s.id);
   const stageIdx = (sid) => stageIds.indexOf(sid);
   const trainerStage = new Map();
-  manifest.stages.forEach((s, i) => { for (const t of s.trainers || []) for (const tid of t.rival ? manifest.rivals[t.rival].trainer : [t.id]) if (!trainerStage.has(tid)) trainerStage.set(tid, i); });
-  const stageTrainers = (i) => (manifest.stages[i].trainers || []).flatMap((t) => (t.rival ? manifest.rivals[t.rival].trainer : [t.id]));
+  // a stage trainer's ROM trainer ids: a FireRed rival meeting (t.rival: its three ids), SoulGold's rival (id 0 with the region's one `rival`: his three
+  // ids, one per starter -- story.js rivalFor), else the trainer itself
+  const idsOf = (t) => (t.rival ? manifest.rivals[t.rival].trainer : t.id === 0 && manifest.rival ? manifest.rival.trainer : [t.id]);
+  manifest.stages.forEach((s, i) => { for (const t of s.trainers || []) for (const tid of idsOf(t)) if (!trainerStage.has(tid)) trainerStage.set(tid, i); });
+  const stageTrainers = (i) => (manifest.stages[i].trainers || []).flatMap(idsOf);
+  // trainers whose scripted battle has no stage (beat file `noStage`: SoulGold's friend in New Bark): the ROM's script goes on as if won
+  const noStage = new Set(beatFile.noStage || []);
+  const starters = manifest.starters || null;
 
   // the hooks see the model of the call in progress (set by each entry point; never kept between calls)
   let cur = null;
@@ -57,6 +63,12 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         return 1;                                                   // room in the bag: always
       },
       party: () => (cur && cur.c.run ? cur.c.run.roster.length : 0),
+      // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
+      // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
+      special: (meaning) => {
+        if (meaning !== 'starter' || !starters || !ops.starterVars) return 0;
+        return { kind: 'choice', choice: 'starter', values: starters.species.slice(), def: 0, noB: 1, give: starters.level || 5, sets: [[ops.starterVars.species, 'value'], [ops.starterVars.index, 'index']] };
+      },
     },
   });
   const names = (c) => ({ player: (c.me && c.me.name) || cur0.word('playerDefault'), rival: rivalName() });
@@ -96,7 +108,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (addr <= 0) return { stop: 'noscript' };
     const ow = town.enter(S, beatAt(b, trig), { fadeIn: false });
     const ctx = 'object' in trig ? { talked: trig.object, facing: 2 } : { facing: 2 };
-    const r = town.runHeadless(ow, S, addr, ctx, { trig, follow: false, battle: (w) => { const i = trainerStage.get(w.tb ? w.tb.trainer : -1); return i === undefined || won(i) ? 'won' : null; } });
+    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' ? 1 : w.def | 0);   // the run's own starter
+    const r = town.runHeadless(ow, S, addr, ctx, { trig, follow: false, answer, battle: (w) => { const i = trainerStage.get(w.tb ? w.tb.trainer : -1); return i === undefined || won(i) ? 'won' : null; } });
     r.at = { map: { ...ow.map }, x: ow.player.x, y: ow.player.y, dir: ow.player.dir };
     if (!S.seen.includes(b.id)) S.seen.push(b.id);
     for (const e of ow.events || []) if (e.type === 'stop') stops.push({ beat: b.id, pc: e.pc, op: e.op });
@@ -195,6 +208,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       if (e.type === 'battle') {
         const i = trainerStage.has(e.tb.trainer) ? trainerStage.get(e.tb.trainer) : -1;
         if (c.replay) { const r = town.battleDone(c.ow, S, 'won'); handle(c, r, api, fx); continue; }
+        if (i < 0 && noStage.has(e.tb.trainer)) { const r = town.battleDone(c.ow, S, 'won'); fx.push({ type: 'storyNoStage', trainer: e.tb.trainer }); handle(c, r, api, fx); continue; }
         if (!c.run || i < 0 || i > c.run.cleared) {
           const r = town.battleDone(c.ow, S, 'refuse');
           c.owNote = { text: api.word(i < 0 ? 'storyNoStage' : 'storyLater') };
@@ -209,7 +223,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       if (e.type === 'heal') api.heal();
       else if (e.type === 'menu') c.owMenu = { cur: 0 };
       else if (e.type === 'chronicle') openChron(c, 'ow');
-      else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id });
+      else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id, region: id });
       else if (e.type === 'seen') fx.push({ type: 'storyBeat', beat: e.beat });
       else if (e.type === 'stop') fx.push({ type: 'storyStop', pc: e.pc, op: e.op });
     }
@@ -333,6 +347,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       v.ow = town.view(c.ow, S);
       if (c.me && Number.isInteger(c.me.gfx)) v.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
       if (v.ow.choice && v.ow.choice.kind === 'yesno') v.ow.choice.labels = [api.word('yes'), api.word('no')];
+      if (v.ow.choice && v.ow.choice.kind === 'starter') { v.ow.choice.labels = v.ow.choice.values.map((sp) => speciesName(sp)); v.ow.monpic = { species: v.ow.choice.values[v.ow.choice.cur], x: 10, y: 3 }; }
       if (c.owMenu) v.owMenu = { rows: menuRows(c).map((r) => ({ id: r, label: api.word('ow_' + r) })), cursor: c.owMenu.cur };
       if (c.owNote) v.owNote = c.owNote.text;
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
