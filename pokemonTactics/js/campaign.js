@@ -454,7 +454,7 @@ export function createCampaign(host) {
       }
       case 'world': worldPress(c, action, fx); return out();
       case 'profile': profilePress(c, action, fx); return out();
-      case 'center': { if (action === 'a' || action === 'b' || action === 'start') toWorld(c, true); return out(); }
+      case 'center': { if (action === 'a' || action === 'b' || action === 'start') { toWorld(c); openMenu(c); } return out(); }   // back on the menu at the stage that waits here
       case 'party': {
         const n = c.run.roster.length, G = CGEOM.grid, P = c.party, total = n + 1;    // the last cell is BACK
         if (ud) { P.cur = Math.max(0, Math.min(total - 1, P.cur + ud * G.cols)); return out(); }
@@ -560,8 +560,12 @@ export function createCampaign(host) {
     if (c0.scene === 'profile' && (c0.prof.msg || c0.prof.busy)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     const under = (v.hits || []).filter((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
     // a node's tap area reaches 4 px past its box, so neighbours overlap: the first row hit wins, else the node whose box centre is nearest the tap
+    // (a tap inside a node's own box goes to the smallest such box first, so a dungeon pin on top of a route stays tappable)
+    const inBox = (r) => { const b = NODES[r.i].box; return ev.x >= b.x && ev.y >= b.y && ev.x < b.x + b.w && ev.y < b.y + b.h; };
+    const own = under.filter((r) => r.kind === 'node' && inBox(r)), area = (r) => NODES[r.i].box.w * NODES[r.i].box.h;
     const d2 = (r) => (r.kind === 'node' ? (ev.x - NODES[r.i].cx) ** 2 + (ev.y - NODES[r.i].cy) ** 2 : -1);
-    const hit = under.length ? under.reduce((a, b) => (d2(b) < d2(a) ? b : a)) : undefined;
+    const rowHit = under.find((r) => r.kind !== 'node');
+    const hit = rowHit || (own.length > 1 ? own.reduce((a, b) => (area(b) < area(a) ? b : a)) : under.length ? under.reduce((a, b) => (d2(b) < d2(a) ? b : a)) : undefined);
     if (!hit) {
       if (click && ((c0.scene === 'world' && c0.wmenu) || c0.scene === 'member')) return press(c0, 'b');     // a tap off the menu / the card closes it
       return { model: c0, effects: [] };
@@ -642,7 +646,7 @@ export function createCampaign(host) {
       }
       case 'world': {
         const cl = c.run.cleared, at = here(c);
-        v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at }));
+        v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(n.pin ? { pin: true } : {}) }));
         v.cursorNode = c.walk ? -1 : c.wsel;
         v.header = NODES[c.walk ? c.walk.path[c.walk.path.length - 1] : c.wsel].name;
         v.marker = { ...markerOf(c), species: c.run.roster[0].species };

@@ -7,7 +7,7 @@
     "starter-right": "adf951b1",
     "starter-confirm": "2eba0c7f",
     "world": "7673d5c0",
-    "walking": "560fe557",
+    "walking": "ea27f8ad",
     "cherrygrove-menu": "560fe557",
     "deploy": "dfab9b07",
     "battle": "ce5e63f1"
@@ -17,8 +17,8 @@
     "zone-johto": "55c731e0",
     "zone-kanto": "cb1e183b",
     "kanto-starter": "0cc4d34b",
-    "kanto-world": "3f503be8",
-    "kanto-forest-menu": "74734b9f",
+    "kanto-world": "b8a9cef5",
+    "kanto-forest-menu": "19c2c820",
     "johto-world": "c3051b11"
   }
 }

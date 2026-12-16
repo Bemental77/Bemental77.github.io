@@ -78,15 +78,43 @@ export function regionManifest(sm, id = DEFAULT_REGION) {
 }
 
 /** SITE CHOICE (RULES.md "Zones"): a stage with `levels: [lo, hi]` plays its ROM trainers at scaled levels: the stage's ROM levels (min..max over every
- *  party member of its trainers) are mapped linearly onto lo..hi (all equal -> hi), rounded. Species, party order, item, ability, nature, IVs and EVs
- *  stay the ROM's; the moves are re-derived (moves: [] -> units.js levelUpMoves at the scaled level), because a ROM move set of level 60 is not one a
- *  Pokemon of level 8 knows. `romLevel` keeps the ROM's level. */
-export function scaleTrainers(trainers, levels) {
+ *  party member of its trainers) are mapped linearly onto lo..hi (all equal -> hi), rounded. Each member then takes the form of its ROM evolution line
+ *  that a Pokemon of the scaled level can be (preForm: back down the line while the evolution into it is not a plain level-up evolution at or below
+ *  that level), so a level-4 Golem is a Geodude. Party order, item, ability slot, nature, IVs and EVs stay the ROM's; the moves are re-derived
+ *  (moves: [] -> units.js levelUpMoves of that form at the scaled level), because a ROM move set of level 60 is not one a Pokemon of level 8 knows.
+ *  `romLevel` / `romSpecies` keep the ROM's. Without `pack` the species are left as they are. */
+export function scaleTrainers(trainers, levels, pack = null) {
   if (!levels) return trainers;
   const [lo, hi] = levels, all = trainers.flatMap((t) => t.party.map((p) => p.level));
   const a = Math.min(...all), b = Math.max(...all);
   const at = (L) => (b === a ? hi : Math.round(lo + ((L - a) * (hi - lo)) / (b - a)));
-  return trainers.map((t) => ({ ...t, party: t.party.map((p) => ({ ...p, romLevel: p.level, level: Math.max(1, Math.min(100, at(p.level))), moves: [] })) }));
+  return trainers.map((t) => ({ ...t, party: t.party.map((p) => {
+    const level = Math.max(1, Math.min(100, at(p.level)));
+    return { ...p, romLevel: p.level, romSpecies: p.species, species: pack ? preForm(pack, p.species, level) : p.species, level, moves: [] };
+  }) }));
+}
+/** The ROM pre-evolution of each species: { [target]: { from, method, param, conditions } } (the first species whose evolutions name it). */
+const preMemo = new WeakMap();
+function preEvolutions(pack) {
+  if (!preMemo.has(pack)) {
+    const pre = {};
+    pack.species.forEach((sp, from) => { for (const e of (sp && sp.evolutions) || []) if (pack.species[e.target] && !(e.target in pre) && e.target !== from) pre[e.target] = { from, ...e }; });
+    preMemo.set(pack, pre);
+  }
+  return preMemo.get(pack);
+}
+/** The form of `species`'s ROM evolution line a Pokemon of `level` can be: step back while the evolution into the current form is not a plain
+ *  level-up evolution (method 1, no condition) at or below `level` (progress.js evolutionAt's rule). */
+export function preForm(pack, species, level) {
+  const pre = preEvolutions(pack), seen = new Set();
+  let s = species;
+  while (pre[s] && !seen.has(s)) {
+    seen.add(s);
+    const e = pre[s];
+    if (e.method === 1 && e.param > 0 && (!e.conditions || e.conditions.length === 0) && level >= e.param) break;
+    s = e.from;
+  }
+  return s;
 }
 
 export function loadStory(rom, pack, world, sm0, regionId = DEFAULT_REGION) {
@@ -132,7 +160,7 @@ export function loadStory(rom, pack, world, sm0, regionId = DEFAULT_REGION) {
         });
         if (!entry.levels) return list;
         const k = 'scaled:' + starter;
-        if (!scaled.has(k)) { const tr = scaleTrainers(list.map((x) => x.trainer), entry.levels); scaled.set(k, list.map((x, i) => ({ ...x, trainer: tr[i] }))); }
+        if (!scaled.has(k)) { const tr = scaleTrainers(list.map((x) => x.trainer), entry.levels, pack); scaled.set(k, list.map((x, i) => ({ ...x, trainer: tr[i] }))); }
         return scaled.get(k);
       },
     };

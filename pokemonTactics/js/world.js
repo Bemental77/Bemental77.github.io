@@ -194,7 +194,7 @@ export function loadRegion(rom, world, sm0, story) {
     }
     if (!pts.length) throw new WorldError('node ' + e.id + ': no map on the picture and no warp into it from one', 'section');
     const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
-    return { x: Math.round(cx - 4), y: Math.round(cy - 4), w: 8, h: 8 };
+    return { x: Math.round(cx - 4), y: Math.round(cy - 4), w: 8, h: 8, pin: true };
   };
   const maps = world.maps();
   const info = (g, n) => { const mi = maps.find((x) => x.group === g && x.num === n); if (!mi) throw new WorldError('no map ' + g + '.' + n, 'no-map'); return mi; };
@@ -206,7 +206,8 @@ export function loadRegion(rom, world, sm0, story) {
     for (const [g, n] of e.maps) info(g, n);
     const section = mi.regionSection;
     let box;
-    if (stitched) box = stitchedBox(e);
+    let pin = false;
+    if (stitched) { box = stitchedBox(e); pin = !!box.pin; delete box.pin; }
     else {
       const o = W.sections.offset + section * W.sections.stride;
       const x = rom[o], y = rom[o + 1], w = rom[o + 2], h = rom[o + 3];
@@ -226,7 +227,7 @@ export function loadRegion(rom, world, sm0, story) {
       if (!center) throw new WorldError('node ' + e.id + ': no warp into a ROM Pokemon Center', 'center');
     }
     return { id: e.id, kind: e.kind, need: e.need | 0, maps: e.maps.map((m) => m.slice()), section, box, cx: box.x + box.w / 2, cy: box.y + box.h / 2,
-      name: sectionName(rom, sm.sectionNames, section), stages, wild, field: e.field ? { id: 'wild-' + e.id, ...e.field } : null, center };
+      name: sectionName(rom, sm.sectionNames, section), stages, wild, field: e.field ? { id: 'wild-' + e.id, ...e.field } : null, center, ...(pin ? { pin: true } : {}) };
   });
   // the roads: two nodes are joined when one of A's maps has a ROM connection or a warp into one of B's maps (either way round)
   const owner = new Map();

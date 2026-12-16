@@ -115,9 +115,17 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
     for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) { const a = (y * s.width + x) * 4, b = (y * s.width + (s.width - 1 - x)) * 4; o[b] = s.rgba[a]; o[b + 1] = s.rgba[a + 1]; o[b + 2] = s.rgba[a + 2]; o[b + 3] = s.rgba[a + 3]; }
     f.blit(s.width, s.height, o, dx, dy);
   }
+  /** SITE CHOICE (RULES.md "Zones"): a pinned node's 8x8 box drawn as a ring, dark outside and light inside (dimmed while locked). */
+  function pinRing(f, b, open) {
+    const px = (x, y, c) => { if (x < 0 || y < 0 || x >= SCREEN_W || y >= SCREEN_H) return; const o = (y * SCREEN_W + x) * 4; f.rgba[o] = f.rgba[o + 1] = f.rgba[o + 2] = c; f.rgba[o + 3] = 255; };
+    const ring = (x0, y0, x1, y1, c) => { for (let x = x0; x <= x1; x++) { px(x, y0, c); px(x, y1, c); } for (let y = y0; y <= y1; y++) { px(x0, y, c); px(x1, y, c); } };
+    ring(b.x - 1, b.y - 1, b.x + b.w, b.y + b.h, 0);
+    ring(b.x, b.y, b.x + b.w - 1, b.y + b.h - 1, open ? 248 : 120);
+  }
   function worldMap(f, v) {
     f.rgba.set(regionOfView(v).picture.rgba);
     for (const n of v.nodes) if (!n.open) shade(f, n.box, WORLD_SHADE.locked);
+    for (const n of v.nodes) if (n.pin) pinRing(f, n.box, n.open);     // a node with no map on the picture (Kanto's forest, Mt. Moon): its box, ringed
     const em = world.emotes[0];
     for (const n of v.nodes) if (n.next && n.open) f.blit(16, 16, em.frames[(v.tick >> 4) % em.frames.length], Math.round(n.cx - 8), n.box.y - 17 - ((v.tick >> 3) & 1));
     if (v.cursorNode >= 0) {
@@ -126,7 +134,7 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
       f.blit(6, 6, corners.bl, b.x - 4 - d, b.y + b.h - 2 + d); f.blit(6, 6, corners.br, b.x + b.w - 2 + d, b.y + b.h - 2 + d);
     }
     const mk = v.marker, s = walker(mk.species, mk.dir, mk.step, mk.look || null);
-    blitFlip(f, s, mk.x - (s.width >> 1), mk.y - s.height + 6);
+    blitFlip(f, s, mk.x - (s.width >> 1), Math.min(mk.y - s.height + 6, SCREEN_H - s.height));     // never cut off by the bottom edge
     header(f, v.header, 8, 120);
   }
   const centerPics = new Map();

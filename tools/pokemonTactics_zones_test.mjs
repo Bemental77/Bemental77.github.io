@@ -145,6 +145,19 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
   }
   c.eq(S.scaleTrainers([{ party: [{ level: 54, moves: [1] }, { level: 66, moves: [2] }] }], [4, 10])[0].party.map((p) => [p.level, p.romLevel, p.moves.length]), [[4, 54, 0], [10, 66, 0]], 'scaleTrainers maps the stage\'s ROM levels linearly onto the band, keeps romLevel, drops the moves');
   c.eq(S.scaleTrainers([{ party: [{ level: 60, moves: [] }] }], [3, 5])[0].party[0].level, 5, 'scaleTrainers: one ROM level -> the top of the band');
+  // the scaled foe is the form of its ROM line a Pokemon of that level can be (site choice): back down while the evolution into it is not a plain level-up one at or below the level
+  const plainAt = (from, to, L) => (pack.species[from].evolutions || []).some((e) => e.target === to && e.method === 1 && e.param > 0 && (!e.conditions || !e.conditions.length) && L >= e.param);
+  const preOf = (s) => pack.species.findIndex((sp, i) => i !== s && sp && (sp.evolutions || []).some((e) => e.target === s));
+  for (const st of K.story.stages) for (const t of st.trainers(K.story.starters[0].species)) for (const p of t.trainer.party) {
+    const pre = preOf(p.species);
+    c.ok(pre < 0 || plainAt(pre, p.species, p.level), 'Kanto ' + st.id + ': ' + pack.species[p.species].name + ' L' + p.level + ' is a form a Pokemon of that level can be (ROM ' + pack.species[p.romSpecies].name + ')');
+    c.eq(S.preForm(pack, p.romSpecies, p.level), p.species, 'Kanto ' + st.id + ': the foe is preForm of its ROM species');
+  }
+  const brock = K.story.stages.find((s) => s.id === 'pewter-brock').trainers(4)[0].trainer.party;
+  c.ok(brock.some((p) => p.species !== p.romSpecies), 'Brock\'s scaled party holds early forms (his ROM party is fully evolved)');
+  const hiLvl = pack.species.findIndex((sp, i) => sp && (sp.evolutions || []).some((e) => e.method === 1 && e.param > 0 && (!e.conditions || !e.conditions.length) && pack.species[e.target] && preOf(e.target) === i));
+  const ev = pack.species[hiLvl].evolutions.find((e) => e.method === 1 && e.param > 0);
+  c.eq([S.preForm(pack, ev.target, ev.param), S.preForm(pack, ev.target, ev.param - 1)], [ev.target, hiLvl], 'preForm: an evolved form stays at its evolution level, steps back one level below it');
   // the wild Pokemon: borrowed ROM tables (site choice), each node's field cut from the Kanto map
   for (const n of KN.filter((x) => x.wild)) {
     const t = W.wildLand(rom, KM.world.wild, n.wild.group, n.wild.num);
@@ -225,6 +238,18 @@ let firstKanto = null;
   for (let i = 0; i < 400 && m.walk; i++) m = C.tick(m).model;
   c.eq([m.scene, m.run.at, !!m.wmenu], ['world', 'viridian-forest', true], 'a tap on Viridian Forest walks there and opens its menu');
   snap(m, 'kanto-forest-menu');
+  // a tap inside a pin's own box picks the pin even where a route's box lies under it (the smallest box wins)
+  { const r2 = KN[kidx('route2')], fb = f.box; const inside = (b, x, y) => x >= b.x && y >= b.y && x < b.x + b.w && y < b.y + b.h;
+    let pt = null; for (let y = fb.y; y < fb.y + fb.h && !pt; y++) for (let x = fb.x; x < fb.x + fb.w && !pt; x++) if (inside(r2.box, x, y)) pt = [x, y];
+    c.ok(!!pt, 'the forest pin overlaps Route 2 on the Kanto picture');
+    const w0 = { ...m, wmenu: null }; const tapd = C.pointer(w0, { kind: 'tap', x: fb.x + fb.w - 1, y: fb.y + fb.h - 1 }).model;
+    c.eq(tapd.wsel, kidx('viridian-forest'), 'a tap on the forest pin\'s far corner (nearer Route 2\'s centre) still selects the forest'); }
+  c.ok(C.view(m).nodes.filter((n) => n.pin).map((n) => n.id).join() === 'viridian-forest,mt-moon', 'the pinned nodes are Viridian Forest and Mt. Moon');
+  // after a Center heal at a two-stage node the menu opens on the stage that waits (not the cleared one)
+  { const pw = { ...m, scene: 'center', wmenu: null, run: { ...m.run, at: 'pewter', cleared: 3 } };
+    const after = C.press(pw, 'a').model, vr = C.view(after);
+    c.eq([after.scene, !!after.wmenu], ['world', true], 'A in the Center goes back to the Pewter menu');
+    c.eq(vr.menu.rows[after.wmenu.cursor].stage, 3, 'after the heal the cursor is on the stage that waits here (Brock), not the cleared one'); }
   m = C.press(m, 'a').model;
   c.eq([m.scene, m.pending && m.pending.stage], ['deploy', 0], 'its first row is Kanto stage 1 (deploy)');
   while (m.cur !== m.run.roster.length) m = C.press(m, 'right').model;
@@ -252,7 +277,7 @@ const johto = {};
   let m = C.init({ seed: 1 }); H(m, 'title'); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; H(m, 'starter');
   m = C.press(m, 'right').model; H(m, 'starter-right'); m = C.press(m, 'a').model; H(m, 'starter-confirm'); m = C.press(m, 'a').model; H(m, 'world');
   const n = G.region.nodes.find((x) => x.id === 'cherrygrove'); m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model;
-  for (let i = 0; i < 20; i++) m = C.tick(m).model; H(m, 'walking'); for (let i = 0; i < 400 && m.walk; i++) m = C.tick(m).model; H(m, 'cherrygrove-menu');
+  for (let i = 0; i < 3; i++) m = C.tick(m).model; c.ok(!!m.walk, 'the Johto walking moment is mid-walk'); H(m, 'walking'); for (let i = 0; i < 400 && m.walk; i++) m = C.tick(m).model; H(m, 'cherrygrove-menu');
   m = C.press(m, 'a').model; H(m, 'deploy'); while (m.cur !== m.run.roster.length) m = C.press(m, 'right').model; m = C.press(m, 'a').model;
   for (let i = 0; i < 30; i++) m = C.tick(m).model; H(m, 'battle');
 }
