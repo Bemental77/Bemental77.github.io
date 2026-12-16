@@ -14,14 +14,21 @@ const { varSet } = await tmod('script_vm.js');
 const R = G.regions[ZONE], M = R.storyMode, B = M.B, N = R.story.stages.length;
 // 1. the chapter a run of k stages won is in (the ROM's vars decide; the stage order of story.manifest.json: lab, Route 22, forest x2, Liam, Brock,
 //    Route 3 x2, Mt. Moon x2, the Cerulean rival, Nugget Bridge, the gym, Misty)
-const want = ['pallet', 'old-man', 'forest', 'forest', 'pewter', 'pewter', 'mt-moon', 'mt-moon', 'mt-moon', 'mt-moon', 'cerulean', 'cerulean', 'cerulean', 'cerulean', null];
+const want0 = ['pallet', 'old-man', 'forest', 'forest', 'pewter', 'pewter', 'mt-moon', 'mt-moon', 'mt-moon', 'mt-moon', 'cerulean', 'cerulean', 'cerulean', 'cerulean'];
+// [story:parts] past the base file's 14 stages the story parts' chapters (story_parts.js): a run of k stages won waits in the first main chapter that
+// still holds a stage of index >= k (the chapters' own `stages`, in the campaign order); null when none is left
+const sIdx = (sid) => R.story.stages.findIndex((st) => st.id === sid);
+const partWant = (k) => { const ch = B.chapters.find((x) => !x.optional && (x.stages || []).some((sid) => sIdx(sid) >= k)); return ch ? ch.id : null; };
+const want = [...want0, ...Array.from({ length: N + 1 - want0.length }, (_, j) => partWant(want0.length + j))];
 c.eq(N + 1, want.length, 'the table covers every stage count');
+c.eq(want0.length, 14, 'the base file holds the first 14 stages');
 const settled = [];
 for (let k = 0; k <= N; k++) {
   const S = M.settle({ cleared: k, starter: 4, seed: 1 });
   settled.push(S);
   c.eq(S.chapterId, want[k], 'cleared ' + k + ': the story waits in chapter ' + want[k]);
   for (const ch of B.chapters) {
+    if (ch.optional) continue;                                       // [story:parts] a side chapter is the player's to walk: never settled
     const ci = B.chapters.indexOf(ch), ai = want[k] ? B.chapters.findIndex((x) => x.id === want[k]) : B.chapters.length;
     if (ci < ai) c.ok(B.done(ch, S), 'cleared ' + k + ': chapter ' + ch.id + ' (before the one waiting) is done on the ROM\'s own condition', J(ch.until));
     if (ci >= ai) c.ok(!B.done(ch, S), 'cleared ' + k + ': chapter ' + ch.id + ' is not done yet');

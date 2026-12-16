@@ -36,6 +36,9 @@
 //          stage?: stage id (battle beats), requires: [beat ids], optional?: bool }
 // Chapter = { id, title: { section } , start: { map, x, y, dir } | null, area: [[group, num], ...], until: Cond, beats: [Beat ...], node?: world node id,
 //             stages?: [stage ids this chapter's battles hand off to], requires: [chapter ids] }
+//             when?: Cond, optional?: bool   ([story:parts] story_parts.js: a ROM gate besides `requires`; a side chapter)
+// Beat.chain?: [trigger ...]   ([story:full-2]) the triggers the player sets off next on the same map; a headless run (settle, a world-map clear) runs them on
+//             at once after the beat's own, with no map load between (temp flags stay)
 // Cond = { var, op: '=='|'>='|'!=', value } | { flag, set: bool } | { all: [Cond] } | { seen: beatId }
 // BeatFile = { schema: 1, zone, rom: 'uv'|'sg', engine: 'frlg'|'emer', start: { map, x, y, dir }, chapters: [Chapter] }
 
@@ -93,11 +96,14 @@ export function checkBeatFile(bf) {
     if (!Array.isArray(ch.area) || !ch.area.every((a) => Array.isArray(a) && a.length === 2 && a.every(Number.isInteger))) bad.push('chapter ' + ch.id + ' area');
     if (ch.start && !(isMap(ch.start.map) && Number.isInteger(ch.start.x) && Number.isInteger(ch.start.y))) bad.push('chapter ' + ch.id + ' start');
     if (!condOk(ch.until)) bad.push('chapter ' + ch.id + ' until');
+    if (ch.when !== undefined && !condOk(ch.when)) bad.push('chapter ' + ch.id + ' when');          // [story:parts] story_parts.js
+    if (ch.optional !== undefined && typeof ch.optional !== 'boolean') bad.push('chapter ' + ch.id + ' optional');
     for (const b of ch.beats || []) {
       if (typeof b.id !== 'string' || beats.has(b.id)) bad.push('beat id ' + b.id);
       if (!BEAT_KINDS.includes(b.kind)) bad.push('beat ' + b.id + ' kind');
       if (!isMap(b.map)) bad.push('beat ' + b.id + ' map');
       if (b.kind !== 'chapter' && !triggerOk(b.trigger)) bad.push('beat ' + b.id + ' trigger');
+      if (b.chain !== undefined && !(Array.isArray(b.chain) && b.chain.every(triggerOk))) bad.push('beat ' + b.id + ' chain');   // [story:full-2] story_mode.js runBeat
       for (const r of b.requires || []) if (!beats.has(r)) bad.push('beat ' + b.id + ' requires a later or unknown ' + r);
       beats.add(b.id);
     }

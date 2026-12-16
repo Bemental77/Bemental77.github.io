@@ -18,8 +18,9 @@ export async function buildStoryGame() {
   const { buildCampaignGame } = await tmod('campaign_game.js');
   const rom = readRom();
   const uv = new Uint8Array(fs.readFileSync(UV_PATH));
-  const G = buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest: rd('pokemonTactics/story.manifest.json'),
-    textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles: { [ZONE]: beatFile() } });
+  const { storyManifest, beatFiles } = await mergedStory();
+  const G = buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest,
+    textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles });
   return G;
 }
 /** The campaign game with Johto's story (SoulGold's own scripts, story.beats.johto.json) -- and Kanto's when the Ultra Violet ROM is here. */
@@ -28,8 +29,18 @@ export async function buildJohtoGame({ withUv = false } = {}) {
   const { buildCampaignGame } = await tmod('campaign_game.js');
   const rom = readRom();
   const uv = withUv && fs.existsSync(UV_PATH) ? new Uint8Array(fs.readFileSync(UV_PATH)) : null;
-  return buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest: rd('pokemonTactics/story.manifest.json'),
-    textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles: { [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) } });
+  // the story parts merged in as boot.js does (their stages and nodes always join the region; their chapters join Kanto's beat file when it is loaded)
+  const { storyManifest, beatFiles } = await mergedStory({ [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) });
+  return buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest,
+    textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles });
+}
+/** [story:parts] the story manifest and the zone's beat file with every part story.manifest.json names merged in (story_parts.js), as boot.js does */
+export const partFiles = () => { const sm = rd('pokemonTactics/story.manifest.json'); return Object.values(sm.regions).flatMap((r) => (r && Array.isArray(r.parts) ? r.parts : [])); };
+/** [story:parts] the zone's beat file with every part's chapters (what the game plays: the base file's chapters, then each part's) */
+export const mergedBeatFile = async () => (await mergedStory()).beatFiles[ZONE];
+export async function mergedStory(beatFiles = { [ZONE]: beatFile() }) {
+  const { mergeStoryParts } = await tmod('story_parts.js');
+  return mergeStoryParts(rd('pokemonTactics/story.manifest.json'), beatFiles, partFiles().map((f) => rd('pokemonTactics/' + f)));
 }
 
 const DXY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -99,7 +110,8 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
         if (ledge) { if (ledge !== dir) continue; nx += dx; ny += dy; if (!m.inside(nx, ny)) continue; }   // a ledge: jumped downhill only, 2 tiles
         const k = key(nx, ny); if (prev.has(k)) continue;
         const goal = nx === tx && ny === ty;
-        if ((m.collision[k] || occ.has(k)) && !goal) continue;
+        const tl = o.tiles && o.tiles[nx + ',' + ny];                  // a metatile the ROM's script set (an opened door): its collision, as town.js
+        if (((tl ? tl.c : m.collision[k]) || occ.has(k)) && !goal) continue;
         const z = zOf.get(key(x, y)), e = m.elevation[k];
         if (!goal && (water.includes(m.behavior[k]) || (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z))) continue;
         zOf.set(k, e === 15 || m.elevation[key(x, y)] === 15 ? z : e);
@@ -159,6 +171,15 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
       const a = v0.nodes[d.c.wsel], b = v0.nodes[target], dx = b.cx - a.cx, dy = b.cy - a.cy;
       const before = d.c.wsel; d.press(Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'));
       if (d.c.wsel === before) d.press(Math.abs(dx) >= Math.abs(dy) ? (dy < 0 ? 'up' : 'down') : (dx < 0 ? 'left' : 'right'));
+    }
+    if (d.c.wsel !== target) {
+      // [story:full-2] the greedy walk can corner itself (a far node: Saffron from Pallet): the shortest press sequence over the node graph, each
+      // node's neighbours found by pressing on a copy of the model, then pressed for real
+      const nbr = (w) => ['up', 'down', 'left', 'right'].map((dir) => { const m = structuredClone(d.c); m.wsel = w; return [dir, G.press(m, dir).model.wsel]; });
+      const prev = new Map([[d.c.wsel, null]]), q = [d.c.wsel];
+      while (q.length && !prev.has(target)) { const w = q.shift(); for (const [dir, w2] of nbr(w)) if (!prev.has(w2)) { prev.set(w2, [w, dir]); q.push(w2); } }
+      const path = []; for (let w = target; prev.get(w); w = prev.get(w)[0]) path.unshift(prev.get(w)[1]);
+      for (const dir of prev.has(target) ? path : []) d.press(dir);
     }
     if (d.c.wsel !== target) return null;
     if (!d.c.wmenu) { d.press('a'); for (let i = 0; i < 400 && d.c.walk; i++) d.tick(); }

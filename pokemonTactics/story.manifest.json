@@ -126,6 +126,7 @@
     },
     "kanto-uv": {
       "rom": "uv", "beats": "story.beats.kanto-uv.json",
+      "parts": ["story.part.kanto-uv.k1k2.json"],
       "sectionNames": { "offset": 4136108, "first": 88, "stride": 4 },
       "starters": { "level": 5, "species": [1, 4, 7], "setvarAt": [1481650, 1482165, 1482111] },
       "rival": { "forStarter": [1, 4, 7], "trainer": [328, 326, 327], "script": [1479716, 1479596, 1479839], "introAt": 1479461 },

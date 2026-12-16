@@ -23,7 +23,7 @@ const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
 export const OW_MENU = Object.freeze(['chronicle', 'party', 'save', 'world', 'title']);
 export const CARD_MIN = 30;          // ticks a chapter card stands before A dismisses it (site choice)
 
-export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', moveName = () => '', textAt = () => '' }) {
+export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', moveName = () => '', textAt = () => '', fieldMove = null /* [story:full-2] */ }) {
   const B = loadBeats(beatFile);
   const stageIds = manifest.stages.map((s) => s.id);
   const stageIdx = (sid) => stageIds.indexOf(sid);
@@ -48,7 +48,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         if (b.species) return speciesName(b.species);
         if (b.item) return itemName(b.item);
         if (b.num !== undefined) return String(b.num);
-        if ((b.lead || b.nick !== undefined) && cur && cur.c.run) { const m = cur.c.run.roster[b.lead ? 0 : b.nick | 0]; return m ? speciesName(m.species) : ''; }
+        // (a run settled headless may carry no party: settle({ cleared, starter, seed }) -- the name is then '')
+        if ((b.lead || b.nick !== undefined) && cur && cur.c.run && Array.isArray(cur.c.run.roster)) { const m = cur.c.run.roster[b.lead ? 0 : b.nick | 0]; return m ? speciesName(m.species) : ''; }
         if (b.move) return moveName(b.move);
         if (b.text > 0) return textAt(b.text);
         if (b.std !== undefined && ops.stdStrings > 0) { const o = ops.stdStrings + 4 * (b.std | 0), p = o + 3 < rom.length ? (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0 : 0; return addrOf(p) > 0 ? textAt(addrOf(p)) : ''; }
@@ -72,6 +73,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         if (meaning !== 'starter' || !starters || !ops.starterVars) return 0;
         return { kind: 'choice', choice: 'starter', values: starters.species.slice(), def: 0, noB: 1, give: starters.level || 5, sets: [[ops.starterVars.species, 'value'], [ops.starterVars.index, 'index']] };
       },
+      // [story:full-2] SITE RULE (RULES.md "The story"): an HM is a field key, not a move slot -- checkpartymove answers with the first roster member whose
+      // species can learn the move by the ROM's TM/HM table while that HM is in the story bag (the script itself checks the badge); 6: none
+      partyMove: (move) => (cur && cur.c && cur.c.run && Array.isArray(cur.c.run.roster) && fieldMove ? fieldMove(cur.c.run.roster, move, cur.S.items || {}) : 6),
     },
   });
   const names = (c) => ({ player: (c.me && c.me.name) || cur0.word('playerDefault'), rival: rivalName() });
@@ -95,24 +99,40 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   /** where a beat's trigger stands (a scratch overworld for its headless run is loaded there) */
   function beatAt(b, trig = b.trigger) {
     const ev = world.map(b.map.group, b.map.num).events;
-    let x = 0, y = 0;
-    if ('object' in trig) { const o = ev.objects.find((q) => q.localId === trig.object); if (o) { x = o.x; y = o.y + 1; } }
+    let x = 0, y = 0, dir = 'up';
+    // [story:full-2] a person or a sign is talked to from a tile the player can stand on: below it, else above, left, right (the Celadon Mansion's
+    // old lady sits behind a table: "below her" was inside it, and a run settled there could not walk out)
+    const beside = (o) => { const m = world.map(b.map.group, b.map.num); for (const [dx, dy, d] of [[0, 1, 'up'], [0, -1, 'down'], [-1, 0, 'right'], [1, 0, 'left']]) if (m.walkable(o.x + dx, o.y + dy)) return [o.x + dx, o.y + dy, d]; return [o.x, o.y + 1, 'up']; };
+    if ('object' in trig) { const o = ev.objects.find((q) => q.localId === trig.object); if (o) [x, y, dir] = beside(o); }
     else if ('coord' in trig) { const o = ev.coords[trig.coord]; if (o) { x = o.x; y = o.y; } }
-    else if ('bg' in trig) { const o = ev.bgs[trig.bg]; if (o) { x = o.x; y = o.y + 1; } }
+    else if ('bg' in trig) { const o = ev.bgs[trig.bg]; if (o) [x, y, dir] = beside(o); }
     else if (ev.warps[0]) { x = ev.warps[0].x; y = ev.warps[0].y; }
-    return { map: { ...b.map }, x, y, dir: 'up' };
+    return { map: { ...b.map }, x, y, dir };
   }
   const stops = [];                  // commands a headless run met that the VM does not know (the decode test wants none)
   /** a beat run to its end with nothing shown (settle / migration / world-map stage clears): battles answered by `won(stageIndex)` */
-  function runBeat(S, b, { pick = null, won = () => true } = {}) {
+  function runBeat(S, b, { pick = null, won = () => true, run = null } = {}) {
     let trig = b.trigger;
     if (b.pick && pick !== null && b.pick[String(pick)] !== undefined) trig = { object: b.pick[String(pick)] };
     const addr = beatScript(b, S, trig);
     if (addr <= 0) return { stop: 'noscript' };
     const ow = town.enter(S, beatAt(b, trig), { fadeIn: false });
     const ctx = 'object' in trig ? { talked: trig.object, facing: 2 } : { facing: 2 };
+    // [story:full-2] the hooks (the story bag, the party) read the state being run and ITS run (`run`: the party a field move is checked on), never
+    // the model of the last call (a stale one answered Cut's checkpartymove from another run's party)
+    const keep = cur; cur = { c: { run }, S, names: keep ? keep.names : { player: '', rival: '' }, given: [], replay: false, fx: [] };
     const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' ? 1 : w.def | 0);   // the run's own starter
-    const r = town.runHeadless(ow, S, addr, ctx, { trig, follow: false, answer, battle: (w) => { const i = trainerStage.get(w.tb ? w.tb.trainer : -1); return i === undefined || won(i) ? 'won' : null; } });
+    const battle = (w) => { const i = trainerStage.get(w.tb ? w.tb.trainer : -1); return i === undefined || won(i) ? 'won' : null; };
+    let r = town.runHeadless(ow, S, addr, ctx, { trig, follow: false, answer, battle });
+    // [story:full-2] a beat's `chain`: the triggers the player sets off next on the same map, run on at once (no map load between: the temp flags a
+    // scene set for the next one stay, as when it is walked -- Bill's TELEPORTER: talk to him, run the PC, talk to him again)
+    for (const t of b.chain || []) {
+      if (r && r.stop) break;
+      const a2 = beatScript({ ...b, trigger: t }, S, t);
+      if (a2 <= 0) continue;
+      r = town.runHeadless(ow, S, a2, 'object' in t ? { talked: t.object, facing: 2 } : { facing: 2 }, { trig: t, follow: false, answer, battle });
+    }
+    cur = keep;
     r.at = { map: { ...ow.map }, x: ow.player.x, y: ow.player.y, dir: ow.player.dir };
     if (!S.seen.includes(b.id)) S.seen.push(b.id);
     for (const e of ow.events || []) if (e.type === 'stop') stops.push({ beat: b.id, pc: e.pc, op: e.op });
@@ -136,11 +156,12 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     for (let ci = 0; ci < B.chapters.length; ci++) {
       const ch = B.chapters[ci];
       if (openAt >= 0 && ci > openAt) break;
+      if (ch.optional) continue;                                   // [story:parts] a side chapter is never settled: it is the player's to walk
       for (const b of ch.beats || []) {
         if (b.optional) continue;
         const si = b.stage ? stageIdx(b.stage) : -1;
         if (ci === openAt && si >= k) break;                       // the first battle still to win: the story stops before it
-        const r = runBeat(S, b, { pick: run.starter, won: (i) => i < k });
+        const r = runBeat(S, b, { pick: run.starter, won: (i) => i < k, run });
         if (r && r.at) lastAt = { ch: ch.id, at: r.at };
       }
       if (ci !== openAt && B.done(ch, S) && !S.done.includes(ch.id)) S.done.push(ch.id);
@@ -180,15 +201,26 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   function storyRows(c, nodeId) {
     const S = SOf(c); if (!S) return [];
     const a = B.active(S);
-    return a && a.walk && a.node === nodeId ? [a] : [];
+    return [...(a && a.walk && a.node === nodeId ? [a] : []), ...B.sides(S).filter((ch) => ch.node === nodeId)];   // [story:parts] + the side chapters here
   }
   function marks(c) {
     const S = SOf(c); if (!S) return new Set();
     const a = B.active(S);
     return new Set(a && a.node ? [a.node] : []);
   }
-  function enterNode(c, nodeId, api, fx) {
+  function enterNode(c, nodeId, api, fx, chapterId = null) {
     const S = SOf(c); bind(c, api, fx);
+    // [story:parts] a side chapter named by the STORY row: walked from its start; the world map again when its `until` holds (progress)
+    const side = chapterId ? B.sides(S).find((ch) => ch.id === chapterId && ch.node === nodeId) : null;
+    if (side) {
+      S.side = side.id;
+      enterAt(c, side.start || beatFile.start, side);
+      c.scene = 'ow';
+      if (!(S.carded || []).includes(side.id)) card(c, side, 'ow');
+      fx.push({ type: 'storyEnter', chapter: side.id, side: true });
+      return true;
+    }
+    S.side = null;
     const a = B.active(S);
     if (!a || !a.walk) return false;
     const at = S.at && inArea(a.area, S.at.map) ? S.at : a.start || S.at || beatFile.start;
@@ -208,6 +240,17 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   function handle(c, evs, api, fx) {
     const S = cur.S;
     for (const e of evs) {
+      if (e.type === 'battle' && e.tb && e.tb.wild) {             // [story:legend] a legendary's battle (special 0x138): a WILD battle of that one Pokemon
+        const node = (B.chapterOf(S.side || S.chapterId) || {}).node;
+        if (c.replay) { handle(c, town.battleDone(c.ow, S, 'won'), api, fx); continue; }
+        if (!c.run || !api.toWild || !node || !api.toWild(node, [{ species: e.tb.wild.species, level: e.tb.wild.level }], { recruit: !e.tb.resultVar /* [story:full-2] the Tower ghost */ })) {
+          c.owNote = { text: api.word('storyNoStage') };
+          handle(c, town.battleDone(c.ow, S, 'refuse'), api, fx); continue;
+        }
+        c.owBattle = { wild: true };
+        fx.push({ type: 'storyWild', species: e.tb.wild.species, level: e.tb.wild.level, node });   // CATCH HOOK: tactics-catch replaces the recruit offer here
+        return;
+      }
       if (e.type === 'battle') {
         const i = trainerStage.has(e.tb.trainer) ? trainerStage.get(e.tb.trainer) : -1;
         if (c.replay) { const r = town.battleDone(c.ow, S, 'won'); handle(c, r, api, fx); continue; }
@@ -241,8 +284,18 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   function progress(c, api, fx) {
     if (c.replay || !c.ow || town.running(c.ow) || c.scene !== 'ow') return;
     const S = SOf(c);
+    // [story:parts] a side chapter being walked: back to the world map once its own `until` holds (the main chapter's place is kept)
+    if (S.side) {
+      const sc = B.chapterOf(S.side);
+      if (sc && !B.done(sc, S)) return;
+      if (sc && !S.done.includes(sc.id)) S.done.push(sc.id);
+      S.side = null;
+      fx.push({ type: 'chapter', chapter: S.chapterId, side: sc ? sc.id : null });
+      if (c.run) { c.ow = null; api.toWorld(false); }
+      return;
+    }
     if (!c.ow.player.walk && !c.ow.pending) S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir };
-    for (const ch of B.chapters) if (!S.done.includes(ch.id) && B.done(ch, S)) S.done.push(ch.id);
+    for (const ch of B.chapters) if (!ch.optional && !S.done.includes(ch.id) && B.done(ch, S)) S.done.push(ch.id);
     const a = B.active(S), aid = a ? a.id : null;
     if (aid === S.chapterId) return;
     S.chapterId = aid; S.chapter = a ? B.chapters.indexOf(a) : B.chapters.length;
@@ -332,9 +385,11 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   function stageCleared(c, i, fromOw) {
     const S = SOf(c); if (!S) return;
     bind(c, cur0, []);
+    // [story:full-2] a stage won on the world map runs its battle beats BEFORE its trainers' flags are set, as settle() does: a leader's talk script
+    // (trainerbattle with a continue script: the badge) skips the continue script for a trainer already beaten (Sabrina's Marsh Badge never came)
+    if (!fromOw) for (const b of B.beats) if (b.stage && stageIdx(b.stage) === i && b.kind === 'battle') runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i, run: c.run });
     setStageFlags(S, i);
     if (fromOw) return;
-    for (const b of B.beats) if (b.stage && stageIdx(b.stage) === i && b.kind === 'battle') runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i });
     for (const ch of B.chapters) if (!S.done.includes(ch.id) && B.done(ch, S)) S.done.push(ch.id);
     const a = B.active(S); S.chapterId = a ? a.id : null; S.chapter = a ? B.chapters.indexOf(a) : B.chapters.length;
     if (a && a.start && !(S.at && inArea(a.area, S.at.map))) S.at = clone(a.start);

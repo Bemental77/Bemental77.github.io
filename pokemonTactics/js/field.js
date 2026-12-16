@@ -26,6 +26,8 @@ function cutGrid(m, entry) {
     const src = (r.y + y) * m.width + (r.x + x), i = y * r.w + x;
     b[i] = m.behavior[src]; c[i] = m.collision[src]; e[i] = m.elevation[src];
   }
+  // [story:doors] the cells the ROM's own scripts open (story.js reads them from the stage's `doors` scripts: stage_doors.js); nothing else changes
+  for (const [mx, my] of entry.openCells || []) { const x = mx - r.x, y = my - r.y; if (x >= 0 && y >= 0 && x < r.w && y < r.h) c[y * r.w + x] = 0; }
   return { w: r.w, h: r.h, b, c, e };
 }
 

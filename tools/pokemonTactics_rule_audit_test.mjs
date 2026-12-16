@@ -80,7 +80,8 @@ c.eq(badStrings, [], 'stage.manifest.json strings are only the stage id and SHA-
 
 /* ---- STORY MANIFEST: numbers only (ids, offsets, rectangles, levels), the stage ids the only strings ---- */
 const storyM = JSON.parse(fs.readFileSync(tfile('story.manifest.json'), 'utf8'));
-const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames.offset', '.sectionNames.first', '.sectionNames.stride', '.starters', '.starters.level',
+const SKEYS = ['.parts', '.parts[]',   // [story:parts] a zone's story parts: file names only (story_parts.js)
+  '.schema', '.version', '.deploy', '.sectionNames', '.sectionNames.offset', '.sectionNames.first', '.sectionNames.stride', '.starters', '.starters.level',
   '.starters.species', '.starters.species[]', '.starters.showAt', '.starters.showAt[]', '.rival', '.rival.script', '.rival.script[]', '.rival.trainer', '.rival.trainer[]',
   '.rival.forStarter', '.rival.forStarter[]', '.rival.introAt', '.stages', '.stages[].id', '.stages[].map', '.stages[].map.group', '.stages[].map.num', '.stages[].rect',
   '.stages[].rect.x', '.stages[].rect.y', '.stages[].rect.w', '.stages[].rect.h', '.stages[].entryWarp', '.stages[].trainers', '.stages[].trainers[].id',
@@ -130,7 +131,7 @@ const SENUM = { '.world.nodes[].kind': ['town', 'route', 'dungeon'], '.starters.
   '.stages[].objective.kind': ['rout', 'boss', 'seize', 'defend', 'survive'], '.stages[].trainers[].ai': ['charge', 'hold', 'zone', 'guard', 'boss'] };   // [genre:stage]
 // a trainer's rival meeting names one of its zone's meetings
 for (const id of zoneIds) for (const st of storyM.regions[id].stages || []) for (const t of st.trainers) if (t.rival !== undefined) c.ok(!!(storyM.regions[id].rivals && storyM.regions[id].rivals[t.rival]), 'zone ' + id + ' stage ' + st.id + ': rival meeting ' + t.rival + ' exists');
-const SFILE = { '.beats': /^story\.beats\.[a-z0-9-]+\.json$/ };   // [story] a beat file's name, nothing else
+const SFILE = { '.beats': /^story\.beats\.[a-z0-9-]+\.json$/, '.parts[]': /^story\.part\.[a-z0-9-]+\.[a-z0-9-]+\.json$/ };   // [story:parts] a part file's name   // [story] a beat file's name, nothing else
 c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (SENUM[p] && SENUM[p].includes(v)) || (SFILE[p] && SFILE[p].test(v)))), [], 'story.manifest.json strings are only ids (zone / stage / node ids, a node kind, the site-starter and stitched-picture flags, an objective kind and an AI tag): no names, no story text, no parties');
 const zonesM = storyM.schema === 2 ? storyM.order.map((id) => storyM.regions[id]) : [storyM];
 c.ok(zonesM.every((Z) => Z.world.nodes.every((n) => (n.stages || []).every((id) => Z.stages.some((x) => x.id === id))) && Z.world.nodes.some((n) => n.id === Z.world.start)), 'every id a zone\'s world names is a stage / node id of that zone');
@@ -145,7 +146,8 @@ for (const n of ['screen.js', 'frame.js', 'model.js', 'game.js', 'words.js', 'ca
 const boot = src('boot.js');
 c.ok(/putImageData/.test(boot) && !/fillRect|fillText|drawImage|strokeRect/.test(boot), 'boot.js only puts the finished frame on the canvas (putImageData), it draws nothing itself');
 const fetched = [...boot.matchAll(/json\(new URL\('([^']+)'/g)].map((m) => m[1]);
-c.eq(fetched, ['../stage.manifest.json', '../story.manifest.json', '../../pokemonarena/text_manifest.json', '../'], 'boot.js fetches only the stage manifest, the story manifest, the Arena text manifest (the ROM through romfetch.js) and the beat files the story manifest names (\'../\' + regions[z].beats)');
+c.eq(fetched, ['../stage.manifest.json', '../story.manifest.json', '../../pokemonarena/text_manifest.json', '../', '../'], 'boot.js fetches only the stage manifest, the story manifest, the Arena text manifest (the ROM through romfetch.js), the beat files the story manifest names (\'../\' + regions[z].beats) and its story parts (\'../\' + regions[z].parts[], story_parts.js PART_FILE)');
+c.ok(/filter\(\(f\) => PART_FILE\.test\(f\)\)/.test(boot), 'boot.js fetches a story part only when its name is a part file\'s (PART_FILE)');
 c.ok(/json\(new URL\('\.\.\/' \+ r\.beats, import\.meta\.url\)\)/.test(boot) && /typeof r\.beats === 'string'/.test(boot), 'boot.js builds a beat file\'s URL only from story.manifest.json regions[z].beats (a file name the MANIFEST check holds to story.beats.<zone>.json)');
 // [story] every beat file in the tree: ids, map numbers, ROM var / flag numbers and coordinates only -- no ROM text, no names, no pixels
 for (const fn of fs.readdirSync(DIR).filter((f) => /^story\.beats\..+\.json$/.test(f))) {

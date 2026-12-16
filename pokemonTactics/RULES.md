@@ -363,6 +363,17 @@ in the order they will act; the one that acts next is underlined in red.
   on the world map. A chapter ENDS on the ROM's own condition (a story var or flag, e.g. the
   lab var reaching the value the ROM sets after the rival's battle), so it ends exactly when the cartridge's story moves on. Each opens on a card:
   CHAPTER n over the ROM's section name.
+- [story:parts] STORY PARTS (`story.part.<zone>.<part>.json`, listed in story.manifest.json `regions[z].parts`, merged by `story_parts.js` after
+  the base file in their `order`): part k1k2 holds chapters 9-23 -- Route 24/25 and Bill's SEA COTTAGE, Vermilion (the Dig grunt's backyard in
+  Cerulean, Route 6, the S.S. Ticket), the S.S. Anne, Lt. Surge, Rock Tunnel (world map), Lavender, Route 8 (world map), Celadon (Erika, the
+  Game Corner poster), the Rocket Hideout (world map), Pokemon Tower and Mr. Fuji, Snorlax, Routes 12-15 (world map), Fuchsia (Koga), Silph Co.
+  (world map), Saffron (world map: the Dojo, Sabrina). A world-map chapter waits at the node of its first stage.
+- HMs are field keys: a Cut tree / boulder runs the ROM's own script, which asks the party (`checkpartymove`): the first roster member whose
+  species can learn the move (the ROM's TM/HM table) answers, once the HM is in the story bag. The Vermilion Gym's trash cans (special 0x15B)
+  are drawn by the site from the story's seed: the first switch one of the 15 cans, the second one beside it; the ROM's scripts do the rest. A stage won on the world map runs its battle beats before its
+  trainers are marked beaten, so a leader's badge script runs (Sabrina's Marsh Badge).
+- A story stage is cut so that no cell its entry reaches is a TRAP (a one-way ledge away from a trainer): Route 9, Route 10, Route 8 were re-cut
+  and Route 15 is three stages (south-east, north, south-west), because units stranded below a ledge could only end in TIME UP.
 - A chapter played in the overworld is a FREE-ROAM AREA (its maps); walking out of it is a bump. A chapter of world-map stages is played on the
   world map; the node where the story waits is marked "!" and its menu offers STORY.
 - NOTHING SKIPS PAST STORY: a world-map stage a chapter names in `gates` is not offered until that chapter is done; a ROM trainer in the overworld

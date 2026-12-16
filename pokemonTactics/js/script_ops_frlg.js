@@ -121,7 +121,17 @@ export const OPS_FRLG = Object.freeze({
   mapGroups: 0x72af04,                         // gMapGroups (world_frlg.js FW.mapGroups: the hack's table)
   /** The specials the beat path calls, by meaning (the rest return 0 and are reported once): 0x00 HealPlayerParty and 0x9E the nickname screen are
    *  pokefirered's gSpecials order (INFERRED); 0xD4 is read by Oak's later Pokedex check into 0x8005 / 0x8006 (meaning INFERRED: the Pokedex count). */
-  specials: Object.freeze({ 0x00: 'heal', 0x9e: 'nickname', 0xd4: 'dexCount', 0x174: 'none', 0x16f: 'none' }),
+  specials: Object.freeze({ 0x00: 'heal', 0x9e: 'nickname', 0xd4: 'dexCount', 0x174: 'none', 0x16f: 'none',
+    // [story:legend] 0x138 StartLegendaryBattle and 0xB4 GetBattleOutcome (pokefirered gSpecials order, INFERRED; both read in the ROM's own legendary
+    // scripts: setwildbattle, special 0x138, waitstate, specialvar VAR_RESULT 0xB4, then B_OUTCOME_WON == 1 sets the gone flag)
+    0x138: 'legendaryBattle', 0xb4: 'battleOutcome',
+    // [story:full-2] the Kanto story's middle (meanings INFERRED from the ROM scripts that call them): 0x156 the Pokemon Tower ghost's battle (after
+    // setwildbattle; VAR_RESULT 0 = the spirit calmed, read by the script after waitstate), 0x15B Vermilion Gym's trash-can switches (writes 0x8004 /
+    // 0x8005, which the gym copies to 0x4000 / 0x4001 and compares with each can's number 1..15), 0x187 / 0x188 the quest-log hooks around field
+    // actions (0x187 answers in VAR_RESULT: 2 = a quest-log replay, the script ends at once; here never), 0x8E the map redraw after setmetatile
+    0x156: 'marowak', 0x15b: 'trashCans', 0x187: 'questLog', 0x188: 'none', 0x8e: 'none' }),
+  tmItem0: 289,                                // [story:full-2] ITEM_TM01's number; TM/HM k (the ROM's machine table order, HM01 = k 50) is item tmItem0 + k
+  scopeItem: 0x167,                            // [story:full-2] the SILPH SCOPE's item number (the ghost battle's condition, pokefirered StartMarowakBattle)
   objectGfxVarBase: 240, gfxVar0: 0x4010,      // a graphics id 240..255 is the value of var 0x4010 + (id - 240) (FireRed OBJ_EVENT_GFX_VAR_0)
   counterBehavior: 0x80,                       // MB_COUNTER: talk across it (INFERRED: pokefirered metatile_behaviors.h)
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x19, 0x1a],

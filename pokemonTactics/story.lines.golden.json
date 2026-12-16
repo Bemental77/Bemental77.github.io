@@ -121,6 +121,434 @@
   "dig-grunt": {
    "n": 6,
    "sha1": "06038469f2755b263c0937eea7fbeea95fe8aac1"
+  },
+  "route24-south": {
+   "n": 32,
+   "sha1": "42e6876053d8ddbee67e0461eb8441a7bc3bfaf9"
+  },
+  "route25-west": {
+   "n": 6,
+   "sha1": "d8e7ae756f3fa8289950d15ea719d3bdc978055c"
+  },
+  "route25-east": {
+   "n": 8,
+   "sha1": "dec5d62b7e8e22373d551c8327063dde50eb3430"
+  },
+  "ss-ticket": {
+   "n": 41,
+   "sha1": "d23847b99651eb68da7dc6aa05cc88c67cf352ac"
+  },
+  "cerulean-backyard": {
+   "n": 18,
+   "sha1": "01ebaf161e99ae191102724cb80155edae76970f"
+  },
+  "route6": {
+   "n": 6,
+   "sha1": "9ffaa1a76d586c981c54e0ca79ab56465e620b56"
+  },
+  "vermilion-sign": {
+   "n": 1,
+   "sha1": "c50371328dcef49c45d1191316839eb79ed56f15"
+  },
+  "old-rod": {
+   "n": 14,
+   "sha1": "9beb8e95ed543e7c13cabbb7ec1e5cc87f3f155f"
+  },
+  "vs-seeker": {
+   "n": 13,
+   "sha1": "e97b1adbc07c86f7909a835172e1b694374d956b"
+  },
+  "fan-club": {
+   "n": 27,
+   "sha1": "43dcd56791abc9cbb61a9333d492ba6a46bccb1d"
+  },
+  "board-ss-anne": {
+   "n": 52,
+   "sha1": "02ed8b2f570b50ae00cda6d6a3458fe37d627c05"
+  },
+  "ssanne-1f-a": {
+   "n": 4,
+   "sha1": "0a3777643955f125eb6ddd2870763119cc8a24b6"
+  },
+  "ssanne-1f-b": {
+   "n": 3,
+   "sha1": "b297f91ab9bf20eae2271f9122d5b7c66e22dc5d"
+  },
+  "ssanne-1f-c": {
+   "n": 4,
+   "sha1": "a71dc75944d930217b2eb9d680975de561315655"
+  },
+  "ssanne-b1f-a": {
+   "n": 5,
+   "sha1": "09a532f0d570be1e74bf7241ef375ec7fef0724d"
+  },
+  "ssanne-b1f-b": {
+   "n": 3,
+   "sha1": "0792c6daed4763278fc41d07e40abb186f3fade7"
+  },
+  "ssanne-b1f-c": {
+   "n": 3,
+   "sha1": "5544bd9db93e5e6d8d54328dc3dbdf66ba4f3f29"
+  },
+  "ssanne-b1f-d": {
+   "n": 3,
+   "sha1": "c10d2678ac9f08d1927c7c3f80ad1e2bc6fa4798"
+  },
+  "ssanne-2f-a": {
+   "n": 4,
+   "sha1": "539b622e70a866232f63b3cf491937e02c9dc773"
+  },
+  "ssanne-2f-b": {
+   "n": 3,
+   "sha1": "16cd8ee7298e942c353cb50b1a341f7a082f7778"
+  },
+  "ssanne-deck": {
+   "n": 3,
+   "sha1": "246f456a5b43502fbe424fc3e56424e0eb5f8985"
+  },
+  "ssanne-rival": {
+   "n": 45,
+   "sha1": "0913e85affa99a771cc578dada8cbe582a4a5eb3"
+  },
+  "captain": {
+   "n": 17,
+   "sha1": "d5f54f4329778e234aa49bf9f1d48b1a5429197f"
+  },
+  "ship-departs": {
+   "n": 0,
+   "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  },
+  "vermilion-cut-tree": {
+   "n": 4,
+   "sha1": "4fe33f009744648c411730e296ffaa514fd3a004"
+  },
+  "vermilion-gym": {
+   "n": 5,
+   "sha1": "885dbed596f006d03395fba29bf8fffc96d01e39"
+  },
+  "lt-surge": {
+   "n": 19,
+   "sha1": "07cdd4fd87684321d2df82ea870b2071c93007db"
+  },
+  "route9-west": {
+   "n": 8,
+   "sha1": "ee7cbf425dd860bd35d76c9f08ccf7e6a5a2d132"
+  },
+  "route9-east": {
+   "n": 7,
+   "sha1": "6babd8b93ec365d5afbc6c25c4ce50ea2f1a4e3e"
+  },
+  "route10-north": {
+   "n": 10,
+   "sha1": "9ff47bb08496cf27a40fdb5caa85116e045eec68"
+  },
+  "rocktunnel-1f-north": {
+   "n": 4,
+   "sha1": "7220f8526c83f522bb4f59077deaf13899ea45d4"
+  },
+  "rocktunnel-b1f-west": {
+   "n": 3,
+   "sha1": "f1e28beffb716a196476a7d668def0004a5a4050"
+  },
+  "rocktunnel-1f-east": {
+   "n": 3,
+   "sha1": "9159785732cc38069dceedf7826b67b9186ff70d"
+  },
+  "rocktunnel-b1f-east": {
+   "n": 3,
+   "sha1": "4785fab0bf1438619ed329173ef420a47e3734cb"
+  },
+  "rocktunnel-b1f-south": {
+   "n": 4,
+   "sha1": "657a3aa1c590ef89e3f69b2121c8df3f3e024ea1"
+  },
+  "rocktunnel-1f-south": {
+   "n": 3,
+   "sha1": "dcb5a7caffd7c84a8eb88b45d0b0deaf73bd3ebc"
+  },
+  "route10-south": {
+   "n": 8,
+   "sha1": "18784aec41a251bb4999353a03a28655467a6cfd"
+  },
+  "lavender-ghosts": {
+   "n": 4,
+   "sha1": "6d0089bf532d66ee1eb8ce79322ef252231f3355"
+  },
+  "fuji-away": {
+   "n": 2,
+   "sha1": "d0c980790e4272de88120f3903f4f33ac9cd443d"
+  },
+  "tower-channeler": {
+   "n": 2,
+   "sha1": "cdf81ffa7904d899ea904ab4bed7556450affe0e"
+  },
+  "tower-rival": {
+   "n": 32,
+   "sha1": "7a32abcee5c3f68ba0fba4ee0e4c4733bb10b5bd"
+  },
+  "route8-east": {
+   "n": 11,
+   "sha1": "9ee0719e14b8bb9514e724bd9315920eeb3dc0f3"
+  },
+  "route8-west": {
+   "n": 6,
+   "sha1": "3f22bb7b3cb58183e60b394d4e35e1b2f9835759"
+  },
+  "route8-far-west": {
+   "n": 6,
+   "sha1": "06697179943417e4761d23c56a68b5d7e2609631"
+  },
+  "celadon-sign": {
+   "n": 1,
+   "sha1": "87b1df107d64badaa45d7ab83a5876e48b153de6"
+  },
+  "scope-thief": {
+   "n": 4,
+   "sha1": "ce245edc1213116960f9efbfc8a1e65f13f3a537"
+  },
+  "mansion-tea": {
+   "n": 12,
+   "sha1": "f80ed9e2e6deadeb89d1bd1f9b47a43f0d9afabb"
+  },
+  "eevee": {
+   "n": 14,
+   "sha1": "4e0847aada43a06f2b653f0006ee8dac38de5d87"
+  },
+  "coin-case": {
+   "n": 7,
+   "sha1": "3e317f59b25acdcf9c74d4ed951bd6abee98704c"
+  },
+  "celadon-gym-a": {
+   "n": 4,
+   "sha1": "e04e9084d97798f8062f2b10b674e35617b58eb8"
+  },
+  "celadon-gym-b": {
+   "n": 5,
+   "sha1": "b1e38d9ac4bf4bbf554351ddfe0a7adb415c5602"
+  },
+  "erika": {
+   "n": 22,
+   "sha1": "ea9f8f317e6ca96339ce5fb72003a32c405d697f"
+  },
+  "gamecorner-grunt": {
+   "n": 6,
+   "sha1": "cb2beb05fc803be792e7f4104dd741832c648ea7"
+  },
+  "poster-switch": {
+   "n": 2,
+   "sha1": "6c68e9bc5beebc1e15d95d1e031e62696c015103"
+  },
+  "hideout-b1f-north": {
+   "n": 3,
+   "sha1": "fb8c7e1fbc9fa8b59b486f8f24f44ec2ee899854"
+  },
+  "hideout-b1f-south": {
+   "n": 3,
+   "sha1": "ea498d6fd7815a817aabe69460728826c41e8baa"
+  },
+  "hideout-b2f": {
+   "n": 4,
+   "sha1": "16370eb34f6bb746528a645c65bcce77d825545b"
+  },
+  "hideout-b3f": {
+   "n": 4,
+   "sha1": "b9964ab27dc94684d572e06a3d442394e5a36ac6"
+  },
+  "hideout-b4f": {
+   "n": 4,
+   "sha1": "8caf9114494200739661ea41e51bcd25ca586f3f"
+  },
+  "giovanni-hideout": {
+   "n": 10,
+   "sha1": "0d99cf245f632b58134f1e9551828c8737f5d226"
+  },
+  "tower-3f": {
+   "n": 3,
+   "sha1": "530467b7953eb7f10c9e4451f3a4260775340752"
+  },
+  "tower-4f": {
+   "n": 3,
+   "sha1": "977e85e9c7d51cd36383c4813bb041f4ecaa570b"
+  },
+  "tower-5f": {
+   "n": 3,
+   "sha1": "22941b13b45d368931f403cad30e66edcfaf5dbb"
+  },
+  "tower-6f": {
+   "n": 3,
+   "sha1": "bf7183818007c2dc0b5af2f6d91dcd4c78fa6364"
+  },
+  "marowak": {
+   "n": 8,
+   "sha1": "dba7c8a1d86ea96b8ecdaa5734a4049272273d35"
+  },
+  "tower-7f": {
+   "n": 4,
+   "sha1": "c5d70f7be8723c282e431161d1b8d3e50440d775"
+  },
+  "fuji-rescued": {
+   "n": 6,
+   "sha1": "7494da1cb87567d9315759ea851015d754258ebc"
+  },
+  "poke-flute": {
+   "n": 10,
+   "sha1": "1c2b00369ceb90cb8a1b6651386558c3307fb732"
+  },
+  "route12-north": {
+   "n": 7,
+   "sha1": "448aa4f6753fd7de0319f2285c04fdfb0353fd47"
+  },
+  "route12-mid": {
+   "n": 8,
+   "sha1": "5fc42292ee158fbe3de7283a2d46a62d69189fe7"
+  },
+  "snorlax": {
+   "n": 7,
+   "sha1": "3b1e0943a94f279f2abe06179b3f67bcc104a7bf"
+  },
+  "route12-south": {
+   "n": 8,
+   "sha1": "70c47ac0b1eb9c930e7e4667433eeeaf07d66b45"
+  },
+  "route13-east": {
+   "n": 6,
+   "sha1": "6a2c6b676bf2e4ddc5ff52bb68ed91b36210470b"
+  },
+  "route13-west": {
+   "n": 6,
+   "sha1": "35e314d15e448688ab53f63871534b3709e59498"
+  },
+  "route14-north": {
+   "n": 6,
+   "sha1": "021b758bba92b2b1ccbd170a50b426f4219b9a15"
+  },
+  "route14-mid": {
+   "n": 6,
+   "sha1": "13bee73be4f03136736bdd697964daf600cdf31c"
+  },
+  "route14-south": {
+   "n": 8,
+   "sha1": "a4694c11e558d5854373cf25ced7d89e71ba6114"
+  },
+  "route15-east": {
+   "n": 8,
+   "sha1": "7d09dbef2fd38d53224e268835620277bcaa60fd"
+  },
+  "route15-north": {
+   "n": 8,
+   "sha1": "f9809070c44b11863ed74dd581d0cf093e7d8a27"
+  },
+  "route15-west": {
+   "n": 8,
+   "sha1": "7a85b4ba8c31f70a1ef73334d488b29b5833991d"
+  },
+  "fuchsia-sign": {
+   "n": 1,
+   "sha1": "0a939326dc2c9f962dc95983c7e3044883c9445e"
+  },
+  "warden": {
+   "n": 19,
+   "sha1": "42b125bcace1e6b526f9160f8bf9e9ea83cc6cf7"
+  },
+  "gold-teeth": {
+   "n": 5,
+   "sha1": "711d5461e3a8b7622d30fa6776db5b5480444f49"
+  },
+  "secret-house": {
+   "n": 16,
+   "sha1": "aff061f3ec216e1fa20dea380b44a80f37089168"
+  },
+  "fuchsia-gym": {
+   "n": 6,
+   "sha1": "34465b2143ef4ebc39f12061be5f79435f76a620"
+  },
+  "koga": {
+   "n": 19,
+   "sha1": "efd2e6ce9bb4ce625797f5b4217b51339e5a309e"
+  },
+  "silph-2f": {
+   "n": 3,
+   "sha1": "5e952c8317ce1f0797f635b368853986c2476961"
+  },
+  "silph-3f": {
+   "n": 3,
+   "sha1": "4eff4e8ac0d9dd3bec1b6af50e2f6badb68732cb"
+  },
+  "silph-4f": {
+   "n": 3,
+   "sha1": "60ad177d78ca52e23b136d04cc53cff711abec5d"
+  },
+  "silph-5f": {
+   "n": 4,
+   "sha1": "b1836bd7c9a0aa538357fa95b7eb5b2ab18d492c"
+  },
+  "silph-6f": {
+   "n": 3,
+   "sha1": "521474b2db4e78e3ed2ac137a537f2a3869ef5be"
+  },
+  "silph-7f": {
+   "n": 3,
+   "sha1": "7c2c48f4198683bd0946b83114ba3ab82c24a17c"
+  },
+  "silph-rival": {
+   "n": 36,
+   "sha1": "bcd912fd4c256287942b062dec62713292efb5c4"
+  },
+  "silph-8f": {
+   "n": 3,
+   "sha1": "a5d78b1a391990687881a064d9fdaafcbca04690"
+  },
+  "silph-9f": {
+   "n": 3,
+   "sha1": "030449848af57326b7be8db799ade6282db57dfa"
+  },
+  "silph-10f": {
+   "n": 3,
+   "sha1": "3e87aa4a581de15dd317371264db976fa053005a"
+  },
+  "silph-11f": {
+   "n": 3,
+   "sha1": "12425de7dda9e3f56fb0eaf6d3bf7f2f1ed96ba4"
+  },
+  "giovanni-silph": {
+   "n": 9,
+   "sha1": "06fd55e609898de732447d2a3b9e26859bd45a44"
+  },
+  "karate-master": {
+   "n": 10,
+   "sha1": "50cbe31b1d2134eb3cc6a46d013321293ac99c44"
+  },
+  "saffron-gym-1": {
+   "n": 4,
+   "sha1": "d145f944cc1a450fff52f6b212ecab44f33dd3d1"
+  },
+  "saffron-gym-2": {
+   "n": 4,
+   "sha1": "2330d90b2eedd595414e3e3860b4dc23a5b6786d"
+  },
+  "saffron-gym-3": {
+   "n": 3,
+   "sha1": "ec50a00a35ad089b0faa95869f9502358be09e86"
+  },
+  "saffron-gym-4": {
+   "n": 5,
+   "sha1": "729029cb8c5e9be3fcd2eb4f3299f9a36bb603d5"
+  },
+  "saffron-gym-5": {
+   "n": 4,
+   "sha1": "9bf7db56b7f201e59a69cebd1350293a3b6f3c73"
+  },
+  "saffron-gym-6": {
+   "n": 3,
+   "sha1": "5e6d9c4de16679e487822f3ae11b1736aee17b81"
+  },
+  "saffron-gym-7": {
+   "n": 6,
+   "sha1": "5a81c662e205166fabdd586fee5e58eab68d3d5b"
+  },
+  "sabrina": {
+   "n": 18,
+   "sha1": "dc61f88934b3486c9267d067b0487226a8185fcd"
   }
  }
 }
