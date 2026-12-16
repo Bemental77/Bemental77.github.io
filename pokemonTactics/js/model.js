@@ -43,6 +43,8 @@ import { createMapx } from './mapx_view.js';   // [mapx:model] fog of war, reinf
 import { forecast as catchForecast, inThrowRange, isWild } from './catch.js';
 // [catch] end
 import { itemTargets, gridEffect } from './item_use.js';          // [items3] the ITEM action under the rule feature 'items3'
+import { createFacingView } from './facing_view.js';   // [fh:model] FFT facing + height: the facing select at WAIT, the sprite's direction, the marks
+import { createCx } from './cx_view.js';       // [cx:model] charge time and rescue (rule features 'charge', 'rescue')
 
 export const MODEL_VERSION = 1;
 
@@ -127,11 +129,13 @@ export function createTactics(env) {
   const T = (m) => G.T(m);                                  // [genre:tempo] the accessor: TIMING scaled by the battle speed (tempo.js)
   // [genre:core] end
   const X = createMapx(env, { ME, VS, xy, CELL });          // [mapx:model]
+  const F = createFacingView(env, { ME, W, CELL, GEOM, VIEW_H, apply: (m, c) => apply(m, c), afterAct: (m) => afterAct(m), actionRows: (m) => actionRows(m), screenOf: (m, c) => screenOf(m, c) });   // [fh:model]
 
   /* ------------------------------------------------------------------------------------------------ helpers over a sim state */
   const nameOf = (u) => env.speciesName(u.species);
   const subjOf = (u) => (u.side !== ME ? env.msg('pfx.foe.cap', {}) + nameOf(u) : nameOf(u));
   const otherOf = (u) => (u.side !== ME ? lowerFirst(env.msg('pfx.foe.cap', {})) + nameOf(u) : nameOf(u));      // (scene.js monName(side, false))
+  const CXV = createCx(env, { ME, VS, xy, CELL, msgSteps: (t) => msgSteps(t), subjOf: (u) => subjOf(u), apply: (m, c) => apply(m, c), afterAct: (m) => afterAct(m), actionRows: (m) => actionRows(m), hidden: (m) => X.hidden(m), face: (m, u, c) => F.wait(m, u, c) });   // [cx:model] ([fh] RESCUE / DROP end with the facing select)
   function hasTargets(s, u, k, from) {
     const m = u.moves[k];
     if (!m || m.kind === 'off' || !(m.pp > 0)) return false;
@@ -223,10 +227,11 @@ export function createTactics(env) {
       const old = m.shown && m.shown[u.id];
       const c = u.alive ? u.cell : (old ? old.cell : -1);
       const p = c >= 0 ? xy(c) : { x: 0, y: 0 };
-      shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: 'down', step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
+      shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: F.dir(m.sim, u) /* [fh:model] its face ('down' without facing) */, step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
       if (old && old.pop && u.alive) shown[u.id].pop = old.pop;            // a damage number still rising finishes its rise
     }
     m.shown = shown;
+    CXV.shown(m);                                                      // [cx:model] a carried unit is off the map
     m.shake = 0;
   }
 
@@ -244,7 +249,7 @@ export function createTactics(env) {
     m.scene = 'map';
     m.seed = seed >>> 0;
     m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat, fog: env.fog || null, waves: env.waves || null /* [mapx:model] */,
-      dex: env.dex || null, barred: env.barred || null, dark: !!env.dark /* [catch] read only under the feature 'catch' */ });   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
+      dex: env.dex || null, barred: env.barred || null, dark: !!env.dark /* [catch] read only under the feature 'catch' */ }, combat /* [cx:model] the ROM's charge moves */);   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
@@ -332,6 +337,7 @@ export function createTactics(env) {
     let inDuel = false, pair = '', solo = false;
     for (const e of events) {
       if (X.events(m, e)) continue;                                            // [mapx:model] an arrival, an ambushed walk
+      if (CXV.events(m, e)) { if (e.t === 'charge' || e.t === 'release' || e.t === 'rescue') { inDuel = false; pair = ''; } continue; }   // [cx:model]
       if (e.t === 'move') m.queue.push({ k: 'walk', unit: e.unit, path: e.path, t: 0 });
       else if (e.t === 'cancel') m.queue.push({ k: 'snap', unit: e.unit, to: e.to });
       else if (e.t === 'hit' || e.t === 'smove') {
@@ -354,7 +360,7 @@ export function createTactics(env) {
         m.sid = (m.sid | 0) + 1;
         m.queue.push({ k: 'strike', sid: m.sid, unit: e.unit, target: e.target, move: e.move, hit, smove, eff: ef, crit: !!e.crit, dmg, t: 0 });
         if (e.t === 'smove') continue;
-        if (!e.hit) { m.queue.push(...msgSteps(env.msg('miss', { subj: subjOf(a) }))); continue; }
+        if (!e.hit) { m.queue.push(...msgSteps(e.avoid ? env.msg('avoid', { subj: subjOf(d) }) : env.msg('miss', { subj: subjOf(a) }))); continue; }   // [cx:model] (avoid: a semi-invulnerable target)
         if (e.status) continue;                                                 // a stat move: its 'stat' events say what happened
         m.queue.push({ k: 'drain', unit: e.target, from: units[e.target].hp, to: e.hp, t: 0, eff: ef });     // (sound) eff: the hit sound at the drain's start (audio.js)
         units[e.target] = { ...units[e.target], hp: e.hp };
@@ -553,6 +559,7 @@ export function createTactics(env) {
     if (G.anim(m, a)) { if (!busy(m)) syncShown(m); return; }        // [genre:tempo] SKIP in the enemy phase; the objective / TIME UP banners
     const TIMING = T(m);                                              // [genre:tempo] every TIMING read below is the scaled one
     if (X.anim(m, a, TIMING)) { if (!busy(m)) syncShown(m); return; }  // [mapx:model]
+    if (CXV.anim(m, a)) { if (!busy(m)) syncShown(m); return; }         // [cx:model]
     switch (a.k) {
       case 'walk': {
         const sh = S[a.unit], seg = Math.floor(a.t / TIMING.walkPerCell), path = a.path;
@@ -690,7 +697,7 @@ export function createTactics(env) {
       case 'banner': {
         if (a.t === 0) m.look = null;
         if (a.t === 0 && a.side === ME) {
-          const first = m.sim.units.find((u) => u.side === ME && u.alive);
+          const first = m.sim.units.find((u) => u.side === ME && u.alive && u.cell >= 0 /* [cx:model] not a carried one */);
           if (first) { m.cursor = first.cell; m.look = first.cell; }      // the camera CENTRES your lead unit while the banner shows (whole sprite in view)
           m.camFree = false;                                             // the new phase: the camera follows the cursor to the first unit again
         }
@@ -765,7 +772,7 @@ export function createTactics(env) {
     if (m.sim.bag) rows.splice(2, 0, { id: 'item', label: word('item'), disabled: !itemRows(m).some((r) => !r.disabled) });   // (items track) ITEM: a bag medicine
     // [catch] THROW (the rule feature 'catch', a stage with a bag): greyed with no ball in the bag or no wild Pokemon 1..2 cells away
     if (m.sim.bag && featOn(m.sim, 'catch')) rows.splice(rows.findIndex((r) => r.id === 'item') + 1, 0, { id: 'throw', label: word('cThrow'), disabled: !ballRows(m).length || !throwCells(m, u).some((c) => isWild(unitAt(m.sim, c))) });
-    return rows;
+    return CXV.rows(m, u, rows);                                      // [cx:model] RESCUE / DROP
   }
   /** The action menu's first cursor: FIGHT when it can; a unit that MOVED and cannot fight: WAIT (Fire Emblem's); a unit that has not moved and cannot
    *  fight: STATUS -- so an A mashed through a text box can never spend a unit that was not even moved (the owner lost turn 1 that way). */
@@ -993,16 +1000,20 @@ export function createTactics(env) {
     if (!foe || foe.side === ME || !m.sel || m.sel.moved) return false;
     const u = unitById(m.sim, m.sel.unit), r = reach(m.sim, u.id);
     const stops = m.sel.stops.slice().sort((a, b) => (a === u.cell ? -1 : b === u.cell ? 1 : r.cost[a] - r.cost[b] || a - b));
-    const reachesFrom = (stop, kinds) => u.moves.some((mv, k) => mv && kinds.indexOf(mv.kind) >= 0 && mv.pp > 0 && shapeCells(m.sim, u.id, k, stop).some((c) => targetsOf(m.sim, u.id, k, stop, c).indexOf(foe.id) >= 0));
-    let stop = stops.find((st) => reachesFrom(st, ['damage']));
-    if (stop === undefined) stop = stops.find((st) => reachesFrom(st, ['damage', 'status', 'foeStat']));
+    const later = (mv) => !!(mv && (mv.chg || mv.rch));               // [cx:model] a charge / recharge move only when nothing else reaches
+    const reachesFrom = (stop, kinds, now) => u.moves.some((mv, k) => mv && kinds.indexOf(mv.kind) >= 0 && mv.pp > 0 && (!now || !later(mv)) && shapeCells(m.sim, u.id, k, stop).some((c) => targetsOf(m.sim, u.id, k, stop, c).indexOf(foe.id) >= 0));
+    let stop;
+    for (const now of [true, false]) {                                // [cx:model] (now: no charge / recharge move)
+      if (stop === undefined) stop = stops.find((st) => reachesFrom(st, ['damage'], now));
+      if (stop === undefined) stop = stops.find((st) => reachesFrom(st, ['damage', 'status', 'foeStat'], now));
+    }
     if (stop === undefined) return false;
     confirmStop(m, stop);
     const u2 = unitById(m.sim, u.id);
     let best = null;
     for (const o of movesOnto(m.sim, u2, foe.id, foe.cell)) {
-      const dmg = u2.moves[o.k].kind === 'damage', w = dmg ? worth(m.sim, u2, o.k, o.tc) : -1;
-      if (!best || (dmg && !best.dmg) || (dmg === best.dmg && w > best.w)) best = { ...o, dmg, w };
+      const dmg = u2.moves[o.k].kind === 'damage', w = dmg ? worth(m.sim, u2, o.k, o.tc) : -1, now = !later(u2.moves[o.k]);   // [cx:model] (now)
+      if (!best || (now && !best.now) || (now === best.now && ((dmg && !best.dmg) || (dmg === best.dmg && w > best.w)))) best = { ...o, dmg, w, now };
     }
     if (!best || !chooseMove(m, best.k)) return true;
     m.target.i = Math.max(0, m.target.cells.indexOf(best.tc));
@@ -1016,11 +1027,11 @@ export function createTactics(env) {
   function statusPage(m, d) { const st = m.status; st.page = (((st.page | 0) + d) % STATUS_PAGES + STATUS_PAGES) % STATUS_PAGES; }
   function closeStatus(m) { const st = m.status; m.status = null; m.mode = st ? st.back : 'free'; m.menu = st ? st.menu : null; }
   function chooseAction(m, id, fx) {
+    if (CXV.choose(m, id)) return;                                    // [cx:model]
     const u = unitById(m.sim, m.sel.unit);
-    if (id === 'wait') { apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
+    if (id === 'wait') { if (F.wait(m, u)) return; /* [fh:model] FFT's facing select */ apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
     if (id === 'status') { openStatus(m, u.id); return; }
     if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) { if (fx) fx.push(BLOCKED); return; } m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
-    if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) return; m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
     if (id === 'throw') { if (!ballRows(m).length) { if (fx) fx.push(BLOCKED); return; } m.mode = 'balls'; m.menu = { cursor: 0 }; return; }   // [catch]
     if (id === 'fight') {
       if (!canFight(m.sim, u)) { if (fx) fx.push(BLOCKED); return; }
@@ -1136,6 +1147,7 @@ export function createTactics(env) {
         if (m.target.direct) return backToUnit(m);                                     // a tapped foe: one step back to the unit, not through screens never seen
         if (m.target.self) { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'moves'; m.menu = { cursor: m.target.move }; m.target = null; return true; }
         m.mode = 'target'; m.cursor = m.target.cells[m.target.i]; m.menu = null; return true;
+      case 'cxPick': return CXV.back(m);                              // [cx:model]
       default: return false;
     }
   }
@@ -1165,6 +1177,7 @@ export function createTactics(env) {
   const locked = (m) => !!(m.lockUntil && m.tick < m.lockUntil);
   function press(m0, action) {
     const m = clone(m0), fx = [];
+    F.via(false);                                                     // [fh:model] keys: the facing select says ARROWS
     const out = () => ({ model: m, effects: fx });
     if (m.scene === 'title') {
       const rows = titleRows(m);
@@ -1207,7 +1220,9 @@ export function createTactics(env) {
       else if ((action === 'up' || action === 'down') && (m.status.page | 0) === 2) { const u = unitById(m.sim, m.status.unit), n = u ? u.moves.length : 1; m.status.mv = (((m.status.mv | 0) + (action === 'up' ? -1 : 1)) % n + n) % n; }
       return out();
     }
+    if (F.press(m, action)) return out();                             // [fh:model] the facing select
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    if (CXV.press(m, action)) return out();                           // [cx:model] the RESCUE / DROP cell pick
     switch (m.mode) {
       case 'free': case 'select': case 'peek':
         if (dirs[action]) { moveCursor(m, ...dirs[action]); return out(); }
@@ -1335,6 +1350,7 @@ export function createTactics(env) {
    */
   function pointer(m0, ev) {
     const m = clone(m0), fx = [];
+    F.via(true);                                                      // [fh:model] a tap or click: the facing select says so
     const out = () => ({ model: m, effects: fx });
     if (!ev) return out();
     const kind = ev.kind;
@@ -1373,6 +1389,8 @@ export function createTactics(env) {
       if (click) { if (ev.x >= STATUS_TAB.x && ev.y < STATUS_TAB.y) statusPage(m, ev.x >= STATUS_TAB.mid ? 1 : -1); else closeStatus(m); }
       return out();
     }
+    if (F.pointer(m, ev, cellAt)) return out();                       // [fh:model] the facing select
+    if (CXV.pointer(m, ev, cellAt(m, ev.x, ev.y))) return out();      // [cx:model]
     if (kind === 'long') {                                            // a held finger on a unit: its STATUS (Fire Emblem Heroes: touch and hold)
       const c = cellAt(m, ev.x, ev.y, cam), u = c >= 0 ? unitAt(m.sim, c) : null;
       if (u && ['free', 'select', 'peek', 'target'].indexOf(m.mode) >= 0) openStatus(m, u.id);
@@ -1558,7 +1576,7 @@ export function createTactics(env) {
     if (m.shake > 0) v.shake = { dx: ((m.shake >> 1) & 1) ? 2 : -2, dy: (m.shake & 1) ? 1 : 0 };
     if (m.fade) v.fade = m.fade;
     const idle = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
-    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'balls' /* [catch] */ && m.mode !== 'itemTarget' && m.mode !== 'itemMove' /* [items3] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1), unit: !!unitAt(s, m.cursor) } : null;
+    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'balls' /* [catch] */ && m.mode !== 'itemTarget' && m.mode !== 'itemMove' /* [items3] */ && m.mode !== 'face' /* [fh:model] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1), unit: !!unitAt(s, m.cursor) } : null;
     // the range overlay: LAYERS of cells, each TINTED by the GBA's alpha blend toward one ROM colour (screen.js TINT): your reach blue, the attack
     // ring red, a foe's reach (peek) purple with its attack ring red, the aim cells red and the cells a chosen aim hits deep red. Every layer is
     // steady (no blink: a screenshot mid-blink read as a checkerboard). `path`: the route the selected unit would walk to the cursor (FE's arrow).
@@ -1632,8 +1650,8 @@ export function createTactics(env) {
       else if (selfSt) f = { min: 0, max: 0, hitPct: null, critOdds: 0, terrain: null };                                // a self move cannot miss
       else f = combat.forecast(u, d, mk.id, s);                                                                          // [genre:terrain]
       const plain = !stat && !foeSt && !selfSt;
-      const cid = plain && (mk.target === 1 || mk.target === 6) ? counterOf(s, u, d) : null;
-      const cf = cid !== null ? combat.forecast(d, u, cid, s) : null;         // [genre:terrain]
+      const cid = plain && (mk.target === 1 || mk.target === 6) && !(mk.chg && featOn(s, 'charge')) /* [cx:model] a declared charge draws no counter */ ? counterOf(s, u, d) : null;
+      const cf = cid !== null ? combat.forecast(d, F.turned(s, u, tc), cid, s) : null;         // [genre:terrain] [fh:model] (the attacker turned to its target)
       // (integrated: tfix-0's stage forecast + the act rules' self heals) a Recover / Rest-type self move: the HP it gives, in the HP row's word
       const healN = selfSt && (mk.sx === 'heal' || mk.sx === 'rest') ? (mk.sx === 'rest' ? u.maxHp - u.hp : Math.min(u.maxHp - u.hp, Math.max(1, Math.floor(u.maxHp / (mk.frac || 2))))) : -1;
       const effect = foeSt || selfSt ? { right: foeSt, rows: healN >= 0 ? [{ label: word('hp'), text: healN > 0 ? word('txPlus', { n: healN }) : word('none') }] : stageRows(foeSt ? mk.foe : mk.self, foeSt ? d : u).slice(0, 2).map((r) => ({ label: r.label, text: r.n > 0 ? word('txPlus', { n: r.n }) : r.n < 0 ? word('txMinus', { n: -r.n }) : word('none') })) } : null;
@@ -1669,6 +1687,7 @@ export function createTactics(env) {
       // [track-b:support] begin -- each side's support bonus now (support.js: HIT and AVO from ranked partners within range), drawn beside its HP
       v.forecast.left.sup = supportOf(s, u).hit; if (v.forecast.right) v.forecast.right.sup = supportOf(s, d).hit;   /* (a self move has no right side) */
       // [track-b:support] end
+      F.forecast(m, v.forecast, stat ? null : f, cf);                 // [fh:model] BACK+20 / SIDE+10 / HI+10%
     }
     // the exchange: both units' HP while a fight is shown
     if (m.duel) {
@@ -1748,6 +1767,8 @@ export function createTactics(env) {
     v.mode = busy(m) ? 'busy' : m.mode;
     G.view(m, v);                                                     // [genre:core] v.gx: danger, terrain window, strip, banners, prompts, panel
     X.view(m, v);                                                     // [mapx:model] v.mx: the fog, the wave marks, its banners; hidden foes left out
+    F.view(m, v);                                                     // [fh:model] v.fh: the facing select; the terrain window's height
+    CXV.view(m, v);                                                   // [cx:model] v.cx: charge areas, the charge strip, carried units, the pick
     return v;
   }
 
@@ -1761,6 +1782,8 @@ export function createTactics(env) {
 
   return {
     init, begin, press, pointer, tick, view,
+    /** [cx:model] (tests) the shown units rebuilt from m.sim after a test placed units by hand. */
+    resync: (m0) => { const m = clone(m0); m.shown = null; syncShown(m); return m; },
     /** The sim commands played so far (for sim.replay). */
     commands: (m) => (m.log || []).slice(),
     /** sim.hash of the live state ('' before a game). */

@@ -38,6 +38,7 @@ export function statusDefaults(u) {
 
 function faintIf(u, events) {
   if (u.hp > 0) return false;
+  if (u.held) u.fellAt = u.cell;                             // [cx:rescue] a carrier: where it fell (sim.js -> rescue.js settle sets its unit down there)
   u.hp = 0; u.alive = false; u.cell = -1; u.st = 0; u.sc = 0; u.conf = 0; u.flinch = 0;
   events.push({ t: 'faint', unit: u.id });
   return true;

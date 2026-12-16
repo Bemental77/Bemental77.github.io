@@ -28,6 +28,15 @@
     "status-panel": "1c6c2527",
     "status-panel-boss": "188231ce",
     "terrain-window": "db017816",
-    "timeup": "f2a189c8"
+    "timeup": "f2a189c8",
+    "cx_can_hit_fly": "1c3a2a0b",
+    "cx_danger_air": "22bd65df",
+    "cx_danger_reach_x2": "3f756171",
+    "cx_forecast_charge": "1e3d1d6f",
+    "cx_initiative_charge": "5fc37d1f",
+    "cx_telegraph": "5633bc11",
+    "fh-face-select": "a5947e17",
+    "fh-forecast-back-high": "ed533a70",
+    "fh-terrain-height": "fbd8eea1"
   }
 }

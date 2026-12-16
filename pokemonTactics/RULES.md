@@ -757,7 +757,7 @@ Two party members build **support points** in the run (per pair; kept in the sav
 damaging hit a member makes (not a counter, not a miss) with a partner standing next to it (4-neighbour) gives that pair 1 point, at most **4 per
 pair per battle**, only in a won battle. **C at 5 points, B at 15, A at 30.** After the battle a SUPPORTS screen names every pair whose rank went up.
 **The bonus:** while a ranked partner stands within **3 tiles** (Manhattan), the unit gets **+5 HIT and +5 AVO (C), +10 (B), +15 (A)** per partner,
-at most **+20** in all. The forecast shows each side's SUP+n beside its HP (the bonus is already in its HIT and in the other side's HIT). The member card
+at most **+20** in all. The forecast shows each side's SUP+n in orange on its HIT row, after any terrain mark, or beside its HP when the HIT row has no room left before the HIT label (the bonus is already in its HIT and in the other side's HIT). The member card
 has a SUPPORT chip (X): every partner with points, its rank and the points to the next rank. The ranks a battle begins with are written onto its
 deployed members, so a saved battle replays with the ranks it began with. VERSUS teams have no supports.
 ## Track C: map systems -- reinforcements and fog of war (site choices; rule feature `mapx`)
@@ -791,6 +791,104 @@ deployed members, so a saved battle replays with the ranks it began with. VERSUS
 - Placed: **Sprout Tower 2F and 3F** (the tower is dark) and **Mt. Moon 1F** (Ultra Violet), sight 2.
 
 ### Saves and versus
-- A battle's save records `genre.ft`, the rule features it plays (one list for every track: `break`, `curve`, `mapx`, `sup`). A save with no
+- A battle's save records `genre.ft`, the rule features it plays (one list for every track: `break`, `charge`, `curve`, `fh`, `mapx`, `rescue`, `sup`). A save with no
   `ft` (made before these features) resumes **without fog and without waves** (its old unit list). The versus hello and the saved match carry
   `feat` (the feature key); peers whose features differ refuse each other (as different `sim` versions do).
+
+## Track D: FACING and HEIGHT, Final Fantasy Tactics' (site choices adapted from FFT; rule feature `fh`, `facing.js`)
+
+What FFT does, from the research this track was given: a unit's evasion counts fully only against attacks from its FRONT; from the side part of it
+is gone and from the BACK none of it works (a War of the Lions walkthrough: class evade is "effective only against attacks from the FRONT", shield
+evade works "from the front and side" but "NOT from the back"; a forum post disagrees about the shield from behind, so the exact FFT table is
+unresolved). FFT's own height numbers were NOT verified by that research, so every number below is this site's, chosen for Pokemon accuracy.
+
+### Facing
+- Every unit has a face: down, up, left or right. Its ROM overworld sprite looks that way on the map.
+- A battle starts with every unit looking at the nearest unit of the other side. A walk leaves it facing along its last step (a cancelled walk puts
+  the face back). An attack turns the attacker toward its target before it strikes. A unit that counters turns toward its attacker. An item does not
+  turn it.
+- **WAIT opens the facing select** (FFT's; its hint names the input that opened it: ARROWS TO TURN from the keys, TAP OR CLICK TO TURN from a tap or
+  a click): the unit turns with the arrows or with a tap on any cell (it looks toward the tap), the ROM cursor sits on
+  the cell it faces and the cell behind it blinks dark (where a back attack would come from). A, the WAIT chip, or a tap on the unit itself ends its
+  turn facing that way; B or the BACK chip returns to the action menu. The foes' AI ends each WAIT facing the nearest unit of yours.
+- Where the attacker stands, seen from the defender: FRONT when it is more ahead than aside, BACK when more behind than aside, else SIDE (an exact
+  diagonal is the side).
+
+| From the | HIT | Defender's terrain AVO | Critical-hit stage |
+|---|---|---|---|
+| front | - | counts | - |
+| side | +10 | counts | - |
+| back | +20 | does not count | +1 |
+
+A move that cannot miss still cannot miss (HIT stays 100); its back attack still gets the crit stage. The forecast marks the bonus beside the
+attacker's CRIT (`BACK+20`, `SIDE+10`). The attacker turns to its target before it strikes, so a counter from straight ahead comes at its
+front; from an exact diagonal (a range-2 move) its turned face leaves the counter at its side, and the counter gets `SIDE+10` (the forecast shows it).
+Combined with BREAK: a super-effective hit from behind leaves the target unable to counter and still looking away, so a second unit gets the back too.
+
+### Height
+The ROM's own elevation of each metatile (0..15) is the height; 0 and 15 are the ROM's "any level" (stairs, ramps) and never count as higher or
+lower. Water is height 1, low ground.
+- **High ground.** An attacker standing higher than its target: +10 HIT and +10 % damage (floored, at least 1), marked `HI+10%` beside the attacker's
+  DMG. (A defender standing higher already gets DEF 10 / AVO 10: "Terrain bonuses".)
+- **Reach.** A ranged (non-contact) move from higher ground reaches 1 tile farther (1-3); aimed at a cell 2 or more levels above the user it reaches
+  only 1. A contact move cannot reach a cell 2 or more levels above or below the user, unless the user is a Flying type.
+- **Climbing.** Each level climbed costs 1 more movement: the unit carries the last real height it stood on across "any level" cells, so stairs
+  from 3 up to 4 cost the steps plus 1. Going down costs nothing extra. Flying units climb for free; a unit coming out of water climbs for free.
+- The terrain window shows the cell's height (`3h`, `-h` for "any level").
+- The enemy AI scores every stop with the same forecast (so it prefers a back, a side and high ground), walks with the same climbing costs and aims
+  with the same reach.
+
+### Saves and versus
+`fh` is one name in the rule feature list (CONTRACT.md "Rule features"). A battle saved without it resumes with no faces, no height bonus, no climb
+cost and the old reach, byte-identical. A VERSUS peer without `fh` is refused (its feature key differs).
+## Charge time and rescue (rule features `charge` and `rescue`; CONTRACT.md "Charge time and rescue")
+
+### Charge time (Final Fantasy Tactics; the moves and their reach are the ROM's)
+- **Which moves** (charge.js, from each ROM's own move records, keyed by ROM move ids): the two-turn moves charge -- Razor Wind, Solar Beam,
+  Skull Bash, Sky Attack (SoulGold effect kinds `twoturn` / `solarbeam`; Ultra Violet's FireRed effect ids 39 / 151 / 145 / 75). Fly and Bounce
+  put the user **in the air**, Dig **underground**, Dive **underwater** (the semi-invulnerable effect; which state is the move id, as
+  `battle_script_commands.c:8618-8650` sets it). The recharge moves (Hyper Beam, Blast Burn, Hydro Cannon, Frenzy Plant, Giga Impact: SoulGold's
+  ADDITIONAL `recharge`; UV's effect 80) make the user **skip its next turn**.
+- **Declaring**: FIGHT, the move, the target cell, as for any move; the forecast says **STRIKES NEXT TURN**. The move's PP is spent now (the ROM
+  spends PP on the first turn; the release spends none), no random draw happens, the unit's turn ends, and the ROM's first-turn line is read
+  ("Noctowl became cloaked in a harsh light!", "flew up high!", "burrowed its way under the ground!" ...). Skull Bash raises the user's Defense now.
+- **The telegraph**: the aimed cells (the move's own area) are shaded on the map and framed, blinking -- orange for yours, red for a foe's -- and
+  the CHARGE strip at the top lists every charging Pokemon (its ROM icon and the ROM name of its move). In the enemy phase the initiative strip
+  (the foes' turn list) ends with your charges, each underlined orange: FFT's turn list shows a charge as a turn of its own.
+- **The release**: at the start of the unit's next phase (after status upkeep), the move strikes **whoever stands in the aimed cells then** --
+  FFT's panel target: a target that walked out is missed ("used X!", then the ROM's miss line). That is the unit's whole turn. A unit stopped by
+  its status at that moment (asleep, frozen, fully paralysed) **loses** the charge. A charging unit never counters, a declared charge draws
+  no counter, and a two-turn or recharge move is never used AS a counter (the ROM cannot fire it at once); the forecast shows `--` there.
+- **Semi-invulnerable** (in the air / underground / underwater, from the declare to the release): moves cannot reach it -- they miss with the
+  ROM's "avoided the attack!" and no draw -- except the ones the ROM lets through, with the ROM's factor:
+  - **Kanto (Ultra Violet, the FireRed engine; pret/pokefirered `data/battle_scripts_1.s`)**: in the air Gust x2 (1888-1891), Twister x2
+    (1822-1825), Thunder x1 (1916-1918), Sky Uppercut x1 (2704-2705); underground Earthquake x2 (1830-1843) and Magnitude x2 (1679-1687);
+    underwater Surf x2 (239-243) and Whirlpool x2 (829-833). Fissure does **not** reach Dig there (`battle_script_commands.c:1024`).
+  - **Johto (the SoulGold hack's engine)**: the moves whose ROM flags byte marks them as hitting that state, doubled where the engine doubles
+    them -- the same list, plus the hack's later moves (Smack Down, Hurricane, Thousand Arrows in the air) and **Fissure x1 underground**.
+  - A unit in the air is drawn a little high; one underground or underwater is not drawn (its cell is marked). The forecast on such a target says
+    **CAN HIT** <its move> **x2** (or x1) with the multiplied damage, or **OUT OF REACH** <its move> with HIT 0. The danger zone leaves out your
+    semi-invulnerable unit unless a foe can reach it this phase (then the factor is shown over it), and holds the foes' telegraphed cells.
+- **The enemy**: it does not swing at a Pokemon it cannot reach, expects no counter from a charging Pokemon and half the HIT from a carrier, steps out of (never into) your telegraphed cells, prices a charge at half its
+  damage (the target may walk away) and a recharge move at two thirds.
+
+### Rescue (Fire Emblem's Rescue / Drop; weights are the ROMs' Pokedex weights)
+- **RESCUE** (the action menu, after FIGHT): pick up an adjacent ally that **weighs less** than the unit (the ROM Pokedex weight stands in for
+  FE's Con / Aid). The carried Pokemon leaves the map: it cannot be targeted and cannot act. The carrier's turn ends.
+- **The carrier** has its **Speed and HIT halved** (FE halves the rescuer's Skl and Spd; Skl is FE's hit stat), MOV unchanged.
+- **DROP** (a later turn): set the carried Pokemon on a free cell beside the carrier (one it can stand on). It counts as having acted that turn
+  and acts again on the next. With facing on it faces the way it was set down (away from the carrier).
+- RESCUE and DROP cross only a **legal step**: the carrier could step onto the ally's cell, and the carried Pokemon could step from the carrier's
+  cell onto the drop cell (no wall, no height a walker cannot climb).
+- With facing on, RESCUE and DROP end the turn with **the facing select** (as WAIT does; its chip says RESCUE / DROP, B returns to the action menu).
+- **A carrier that faints, however it faints** (a hit, poison, burn, recoil, a confused self-hit, an item), sets its load down where it fell; on a
+  cell the carried Pokemon cannot stand on (water, for one that cannot swim), on the **nearest free cell it can stand on** (Manhattan distance, then
+  the lower cell), as Fire Emblem puts a rescued unit on the nearest tile it may occupy.
+- **Supports**: a carried Pokemon stands beside no one; a dropped one stands where it was set down (`support.js pointsOf` follows `rescue` and
+  `unload`).
+- The move list says when a move charges: **STRIKES NEXT TURN** (or **THEN RECHARGES**) under its range, as FFT lists charge time with the ability.
+
+### Saves and versus
+- `charge` and `rescue` are names in the one feature list. A battle saved before them resumes under its own rules: the two-turn moves stay
+  greyed and there is no RESCUE. Versus peers whose feature lists differ refuse each other, and the notice says OTHER GAME VERSION / RELOAD BOTH
+  PAGES (not TEAM REFUSED, which is kept for a team that breaks the rules); a peer on another ROM gets OTHER ROM.

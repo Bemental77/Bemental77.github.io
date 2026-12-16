@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const SRC = path.join(ROOT, 'pokemonTactics', 'js');
-const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js', 'status.js', 'objective.js', 'ai_tags.js', 'danger.js', 'fog.js', 'waves.js', 'rules_features.js', 'terrain_fx.js', 'catch.js' /* [catch] sim.js's THROW and flight */, 'item_use.js'];   // [items3] item_use.js (sim.js imports it)   // [mapx] fog.js + waves.js + rules_features.js; (terrain_fx.js: the AI's terrain tie-break, rule feature 'act')
+const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js', 'status.js', 'objective.js', 'ai_tags.js', 'danger.js', 'fog.js', 'waves.js', 'rules_features.js', 'terrain_fx.js', 'catch.js' /* [catch] sim.js's THROW and flight */, 'item_use.js', 'facing.js' /* [fh] reach.js / sim.js / foe_ai.js import it */, 'charge_sim.js', 'rescue.js' /* [cx] sim.js imports them */];   // [items3] item_use.js (sim.js imports it)   // [mapx] fog.js + waves.js + rules_features.js; (terrain_fx.js: the AI's terrain tie-break, rule feature 'act')
 const argv = process.argv.slice(2);
 const NO_MUTANTS = argv.includes('--no-mutants');
 const ONLY = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
@@ -1276,7 +1276,7 @@ export const MUTANTS = [
   ['S04 a fainted unit keeps its cell', 'sim.js', 'def.hp = 0; def.alive = false; def.cell = -1;', 'def.hp = 0; def.alive = false;', 'damage-cap-faint'],
   ['S05 PP is spent per target', 'sim.js', '      const dealt = strike(s, u, def, m.id, counter, combat, events,', '      m.pp -= 1; const dealt = strike(s, u, def, m.id, counter, combat, events,', 'pp-once-per-use'],
   ['S06 code 11 moves are countered', 'sim.js', 'if (m.target !== 1 && m.target !== 6) { clearFlinch(s); return; }', 'if (m.target !== 1 && m.target !== 6 && m.target !== 11) { clearFlinch(s); return; }', 'no-counter-code11'],
-  ['S07 the counter ignores range', 'sim.js', "if (pm.kind === 'damage' && pm.pp > 0 && strikes(s, p.id, j, p.cell, u.cell)) ids.push(pm.id);", "if (pm.kind === 'damage' && pm.pp > 0) ids.push(pm.id);", 'counter-range'],
+  ['S07 the counter ignores range', 'sim.js', " /* [cx:sim] a two-turn or recharge move is no counter */ && strikes(s, p.id, j, p.cell, u.cell)) ids.push(pm.id);", " /* [cx:sim] a two-turn or recharge move is no counter */) ids.push(pm.id);", 'counter-range'],   // [cx] snippet after the charge-feature clause
   ['S08 the counter costs no PP', 'sim.js', "  pm.pp -= 1;\n  const back = strike(s, p, u, pick, true, combat, events, !actOn(s) ? null : { hit: 0 });", "  const back = strike(s, p, u, pick, true, combat, events, !actOn(s) ? null : { hit: 0 });", 'counter-pp'],
   ['S09 the counter comes from the last target', 'sim.js', '  const p = unitById(s, tids[0]);\n  if (!p || p.side', '  const p = unitById(s, tids[tids.length - 1]);\n  if (!p || p.side', 'counter-primary-only'],
   ['S10 a fainted primary still counters', 'sim.js', '  if (!p || !p.alive || !u || !u.alive || p.side === u.side) return [];', '  if (!p || !u || !u.alive || p.side === u.side) return [];', 'no-counter-when-fainted'],
@@ -1303,7 +1303,7 @@ export const MUTANTS = [
   ['A07 the AI draws from its stream', 'foe_ai.js', 'const u = ready[0];', 'const u = ready[0]; rng(7);', 'ai-rng-untouched'],
   ['A08 the AI never uses selfStat moves', 'foe_ai.js', '          const sc = scoreSelf(state, u, k, here > 0);', '          const sc = null;', 'ai-selfstat'],
   ['A09 the AI uses moves with no PP', 'foe_ai.js', "          if (m.kind !== 'damage' || !(m.pp > 0)) continue;", "          if (m.kind !== 'damage') continue;", 'ai-skips-no-pp'],
-  ['A10 the counter estimate is always made', 'foe_ai.js', '    if (primaryExp < p.hp * 100) {', '    if (true) {', 'ai-score-exact'],
+  ['A10 the counter estimate is always made', 'foe_ai.js', "    if (primaryExp < p.hp * 100 && !((p.chg || p.sinv) && featOn(state, 'charge'))) {", "    if (!((p.chg || p.sinv) && featOn(state, 'charge'))) {", 'ai-score-exact'],   // [cx] (the charge clause kept)
   ['A12 approach measures the players\' walk (forward steps from the players), not the foe\'s', 'foe_ai.js', 'if (s) rev[s.to].push([a, s.cost]);', 'if (s) rev[a].push([s.to, s.cost]);', 'ai-approach-ledge'],
   ['S26 spawns may stack vertically', 'sim.js', 'u.cell = free === undefined ? got[0] : free;', 'u.cell = got[0];', 'create-state'],
   ['A11 the AI acts outside its phase', 'foe_ai.js', 'if (state.over || state.phase !== FOE_SIDE) return [];', 'if (state.over) return [];', 'ai-end'],

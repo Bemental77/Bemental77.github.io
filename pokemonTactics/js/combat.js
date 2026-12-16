@@ -34,6 +34,13 @@ import { typeEffectiveness } from '../../pokemonarena/js/tables.js';
 import { supportOf } from './support.js';
 import { actOn } from './rules_features.js';   // [act] the act-then-move rules (rule feature 'act')
 // [track-b:support] end
+import { fhFx } from './facing.js';   // [fh:combat] FFT facing (side / back) and height (high ground) on HIT, DMG and the crit stage
+// [cx:combat] begin -- rule feature 'charge' (charge.js: the ROM's two-turn moves, semi-invulnerable targets) and 'rescue' (rescue.js: a carrier's HIT)
+import { chargeMoveMeta } from './units.js';
+import { reachMult } from './charge.js';
+import { carryHit } from './rescue.js';
+const featOnC = (s, f) => !!(s && Array.isArray(s.feat) && s.feat.indexOf(f) >= 0);
+// [cx:combat] end
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 
@@ -83,13 +90,13 @@ export function createCombat(pack, host = null) {
       const base = mv.type === TY.ICE && !(pack.species[att.species] && pack.species[att.species].types.includes(TY.ICE)) ? 20 : 30;
       return Math.max(1, Math.min(100, base + att.level - def.level));
     }
-    if (mv.accuracy === 0 || mv.accuracy === undefined) return 100;
+    if (mv.accuracy === 0 || mv.accuracy === undefined) return carryHit(att, 100);   // [cx:combat] (carryHit: a carrier's HIT is halved, rescue.js)
     let aStage = (att.stages && att.stages.acc) || 0, eStage = (def.stages && def.stages.eva) || 0;
-    if (!b) { const acc0 = applyAccStage(mv.accuracy, aStage - eStage); return acc0 >= 100 ? 100 : Math.max(1, acc0); }
+    if (!b) { const acc0 = applyAccStage(mv.accuracy, aStage - eStage); return carryHit(att, acc0 >= 100 ? 100 : Math.max(1, acc0)); }   // [cx:combat]
     const sb = b.scratch(), user = sb.act(0), t = sb.act(1);
     const c = sb.makeCtx(0, mv, ef, K || {}, {});
-    { const sh = sb.abFn(user, 'sureHit'); if (sh && sh(sb, c)) return 100; }
-    if (sb.abFn(user, 'noGuard') || sb.abFn(t, 'noGuard')) return 100;
+    { const sh = sb.abFn(user, 'sureHit'); if (sh && sh(sb, c)) return carryHit(att, 100); }   // [cx:combat]
+    if (sb.abFn(user, 'noGuard') || sb.abFn(t, 'noGuard')) return carryHit(att, 100);
     if (sb.abFn(user, 'ignoreEva')) eStage = eStage > 0 ? 0 : eStage;
     if (sb.abFn(t, 'unaware', true)) aStage = 0;
     if (sb.abFn(user, 'unaware')) eStage = 0;
@@ -100,7 +107,7 @@ export function createCombat(pack, host = null) {
     const ia = sb.itFn(user, 'acc'); if (ia) { const r = ia(sb, c); if (r) mods.push(r); }
     const ie = sb.itFn(t, 'evade'); if (ie) { const r = ie(sb, c); if (r) mods.push(r); }
     if (mods.length) acc = pokeMod(acc, chain(mods));
-    return acc >= 100 ? 100 : Math.max(1, acc);
+    return carryHit(att, acc >= 100 ? 100 : Math.max(1, acc));                          // [cx:combat]
   }
   /** ONE hit's damage, as engine.js previewDamage computes it, plus what rules version 3 needs from the real hit (engine_exec.js runDamage):
    *    o.roll / o.crit   as previewDamage;   o.bp   a power already drawn (Magnitude, Present);   o.hit   the strike index (Triple Kick's power)
@@ -163,11 +170,21 @@ export function createCombat(pack, host = null) {
     }
     return f;
   }
+  // [cx:combat] begin -- a semi-invulnerable defender (sim.js: unit.sinv, feature 'charge'): the move's factor on it (0 = it cannot reach it)
+  const sinvOf = (state, def) => (featOnC(state, 'charge') && def && def.sinv ? def.sinv : null);
+  function sinvForecast(r, state, def, moveId) {
+    const k = sinvOf(state, def);
+    if (!k) return r;
+    const x = reachMult(pack, moveId, k);
+    if (!x) return { ...r, min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 0, sinv: { kind: k, mult: 0 } };
+    return { ...r, min: r.min * x, max: r.max * x, critMin: r.critMin * x, critMax: r.critMax * x, sinv: { kind: k, mult: x } };
+  }
+  // [cx:combat] end
   const v3 = (state) => !!(state && state.terrain && actOn(state));
   const chainOf = (att, mv) => (att.chain && att.chain.mv === mv.id ? att.chain.n | 0 : 0);
   // the crit stage: the move's own, plus the attacker's held item (Scope Lens, Leek, Lucky Punch: the engine's critBoost hook)
-  function critOddsOf(mv, b, att = null) {
-    let st = (mv.critStage | 0) + ((att && att.focus) | 0);                 // [items3] Dire Hit: unit.focus critical-hit stages (item_use.js)
+  function critOddsOf(mv, b, att = null, extra = 0) {   // [fh:combat] (extra: a back attack's +1)
+    let st = (mv.critStage | 0) + ((att && att.focus) | 0) + (extra | 0);                 // [items3] Dire Hit: unit.focus critical-hit stages (item_use.js)
     if (b) { const u = b.s.sides[0].team[0], f = b.itFn(u, 'critBoost'); if (f) st += f(b, { user: u, target: b.s.sides[1].team[0], mv, id: mv.id }) | 0; }
     return E.critOdds[Math.max(0, Math.min(3, st))];
   }
@@ -177,7 +194,8 @@ export function createCombat(pack, host = null) {
   const fxOf0 = (state, att, def) => (state && state.terrain && !state.plain ? terrainFx(state, def, att, typesOf) : null);
   // [track-b:support] begin -- a ranked pair within range (support.js): the attacker's support HIT and the defender's support AVO ride on the terrain's
   // AVO (avo = terrain AVO + defender's support AVO - attacker's support HIT); tavo keeps the terrain's own part for the forecast's terrain mark
-  const fxOf = (state, att, def) => {
+  const fxOf = (state, att, def) => fhFx(state, att, def, fxOf1(state, att, def));   // [fh:combat] the facing / height bonus on top (facing.js; none without 'fh')
+  const fxOf1 = (state, att, def) => {
     const t = fxOf0(state, att, def);
     if (!state || state.plain) return t;
     const sa = supportOf(state, att), sd = supportOf(state, def);
@@ -188,23 +206,30 @@ export function createCombat(pack, host = null) {
   // [track-b:support] end
   const sure = (mv) => mv.accuracy === 0 || mv.accuracy === undefined;
   // [genre:terrain] end
+  /** The forecast's extra parts: the terrain's own part and the support (track-b), the facing / height part (fh: fx.fh, the terrain DEF then fx.tdef),
+   *  then a semi-invulnerable target's factor (charge: sinvForecast). (integrated v1: one place for both rules paths) */
+  function dressOf(r, fx, mv, state, def, moveId) {
+    let out = r;
+    if (fx && fx.fh) out = { ...r, terrain: { def: fx.tdef, avo: sure(mv) ? 0 : fx.tavo }, ...(fx.sup ? { support: { ...fx.sup } } : {}), fh: { ...fx.fh } };
+    else if (fx && fx.sup) out = { ...r, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } };
+    return sinvForecast(out, state, def, moveId);
+  }
   function forecast(att, def, moveId, state = null) {
     const mv = moveOf(moveId), b = prepared(att, def);
     if (!v3(state)) {                                                                       // the rules of versions 1-2 (and no state): as before
       const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
       const fx = fxOf(state, att, def);
-      const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b, att) /* [items3] (att: Dire Hit) */ }, fx, sure(mv));   // [genre:terrain] (applyFx)
-      return fx && fx.sup ? { ...r, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } } : r;   // [track-b:support]
+      const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b, att, fx && fx.crit) /* [items3] (att: Dire Hit) [fh:combat] */ }, fx, sure(mv));   // [genre:terrain] (applyFx)
+      return dressOf(r, fx, mv, state, def, moveId);                                         // [track-b:support] [fh:combat] [cx:combat]
     }
     const chainN = chainOf(att, mv), f = modsOf(att, def, mv, state);
     const first = calc(b, moveId, { roll: 0, crit: false, chain: chainN });
-    if (first.immune) return { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: critOddsOf(mv, b, att), immune: first.immune };
+    if (first.immune) return { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: critOddsOf(mv, b, att), immune: first.immune };   // (an ability immunity: no facing / reach part)
     const pv = (roll, crit) => Math.floor(calc(b, moveId, { roll, crit, chain: chainN }).d * f);
     const fx = fxOf(state, att, def);
-    let out = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def, b), critOdds: critOddsOf(mv, b, att) /* [items3] (att: Dire Hit) */ }, fx, sure(mv) || hitPctOf(mv, att, def, b) === 0);
-    if (fx && fx.sup) out = { ...out, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } };   // [track-b:support]
+    let out = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def, b), critOdds: critOddsOf(mv, b, att, fx && fx.crit) /* [items3] (att: Dire Hit) [fh:combat] (crit) */ }, fx, sure(mv) || hitPctOf(mv, att, def, b) === 0);
     if (hitPctOf(mv, att, def, b) === 0) out.hitPct = 0;                                    // (an OHKO move on a higher level: it cannot hit)
-    return out;
+    return dressOf(out, fx, mv, state, def, moveId);                                         // [track-b:support] [fh:combat] [cx:combat]
   }
 
   /** -> { hit, crit, roll, damage, immune?, absorb?, heal? }. Rules version 3 (a state that is not plain): the ability immunity first (no draw), then
@@ -216,7 +241,7 @@ export function createCombat(pack, host = null) {
       const hitPct = fx && !sure(mv) ? Math.max(0, Math.min(100, hitPctOf(mv, att, def) - fx.avo)) : hitPctOf(mv, att, def);   // [genre:terrain]
       if (hitPct < 100 && !(rand(100) < hitPct)) return { hit: false, crit: false, roll: -1, damage: 0 };
       const b = prepared(att, def);
-      const crit = rand(critOddsOf(mv, b, att)) === 0;
+      const crit = rand(critOddsOf(mv, b, att, fx && fx.crit)) === 0;
       const roll = rand(16);
       return { hit: true, crit, roll, damage: fxDamage(b.previewDamage(0, moveId, { roll, crit }), fx) };   // [genre:terrain] (fxDamage)
     }
@@ -235,7 +260,7 @@ export function createCombat(pack, host = null) {
       bp = r < 40 ? 40 : r < 70 ? 80 : 120;
     }
     const K = ef ? MOVE_KINDS[ef.kind] : null;
-    const crit = K && K.noCrit ? false : rand(critOddsOf(mv, b, att)) === 0;
+    const crit = K && K.noCrit ? false : rand(critOddsOf(mv, b, att, fx && fx.crit)) === 0;
     const roll = rand(16);
     const d = calc(b, moveId, { roll, crit, chain: chainN, bp, hit: hitIdx }).d;
     return { hit: true, crit, roll, damage: fxDamage(Math.floor(d * modsOf(att, def, mv, state)), fx) };   // [genre:terrain] (fxDamage)
@@ -314,6 +339,7 @@ export function createCombat(pack, host = null) {
   /** [genre:terrain] with the sim state, the defender's terrain AVO comes off a status move's HIT too (as off a damaging or a foeStat move's) */
   function accuracy(att, def, moveId, state = null) {
     const mv = moveOf(moveId), fx = fxOf(state, att, def), h = v3(state) ? hitPctOf(mv, att, def, prepared(att, def)) : hitPctOf(mv, att, def);
+    if (sinvOf(state, def) && !reachMult(pack, moveId, def.sinv)) return 0;                   // [cx:combat] the target is out of the move's reach
     return fx && !sure(mv) ? Math.max(0, Math.min(100, h - fx.avo)) : h;
   }
   /** engine.js canMove's confusion hit: floor(floor(floor(2L/5+2) * 40 * A / D) / 50) + 2 with the unit's own staged Attack and Defense, then the roll
@@ -404,6 +430,12 @@ export function createCombat(pack, host = null) {
   // [items3] begin -- the bag item's effect on the grid (items.js effectOf: the ROM item-effect bytes), for item_use.js; null = none
   const itemEffect = (itemId) => (host && host.effectOf ? host.effectOf(itemId) : null);
   // [items3] end
+  // [cx:combat] begin -- the ROM rules the sim asks for (feature 'charge': the two-turn move's meta, a move's reach on a semi-invulnerable target;
+  // feature 'rescue': the ROM Pokedex weight)
+  const chargeMeta = (moveId) => chargeMoveMeta(pack, moveId);
+  const invOf = (moveId, sinv) => reachMult(pack, moveId, sinv);
+  const weightOf = (species) => (pack.species[species] ? pack.species[species].weight | 0 : 0);
+  // [cx:combat] end
   return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */, ball, catchInfo /* [catch] */, itemEffect /* [items3] */,
-    onHit, intimidate, abilityFlags, statusImmune /* [act] */ };
+    onHit, intimidate, abilityFlags, statusImmune /* [act] */, chargeMeta, invOf, weightOf /* [cx:combat] */ };
 }

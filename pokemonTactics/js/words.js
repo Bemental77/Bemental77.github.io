@@ -162,6 +162,9 @@ export const WORDS = Object.freeze({
   desync: 'OUT OF SYNC',
   desyncAt: 'COMMAND {n}',
   refused: 'TEAM REFUSED',
+  refusedRules: 'OTHER GAME VERSION',          // a VERSUS peer on another rule set (RULES_VERSION / feature key): not the team's fault
+  refusedRules2: 'RELOAD BOTH PAGES',
+  refusedRom: 'OTHER ROM',
   noRoom: 'COULD NOT JOIN',
   player1: 'PLAYER 1',
   player2: 'PLAYER 2',
@@ -333,6 +336,19 @@ export const WORDS = Object.freeze({
   supUp: 'RANK UP',
   supPts: '{a}/{b}',
   supMark: 'SUP+{n}',
+  // [fh:words] begin -- FFT facing + height (facing.js)
+  fhFaceDown: 'FACE DOWN',
+  fhFaceUp: 'FACE UP',
+  fhFaceLeft: 'FACE LEFT',
+  fhFaceRight: 'FACE RIGHT',
+  fhFaceHint: 'ARROWS TO TURN',                // the facing select opened from the keys
+  fhFaceHintPtr: 'TAP OR CLICK TO TURN',        // ... from a tap or a click
+  fhBack: 'BACK+{n}',
+  fhSide: 'SIDE+{n}',
+  fhHigh: 'HI+{n}%',
+  fhHeight: '{n}h',
+  fhAny: '-h',
+  // [fh:words] end
   noSupports: 'NO SUPPORTS YET',
   rankC: 'C',
   rankB: 'B',
@@ -391,6 +407,17 @@ export const WORDS = Object.freeze({
   // [mart] begin -- the POKe MART row of a town's menu (the shop's own words are the ROM's: mart.js SHOP_TEXT)
   mart: 'POK{E} MART',
   // [mart] end
+  // [cx:words] begin -- charge time and rescue (rule features 'charge', 'rescue'); move and species names beside them are the ROM's
+  cxRescue: 'RESCUE',
+  cxDrop: 'DROP',
+  cxCanHit: 'CAN HIT',
+  cxNoReach: 'OUT OF REACH',
+  cxTimes: 'x{n}',
+  cxNextTurn: 'STRIKES NEXT TURN',
+  cxRecharge: 'THEN RECHARGES',
+  cxCharge: 'CHARGE',
+  cxCarrying: 'CARRYING',
+  // [cx:words] end
 });
 
 /** THE PAGE'S OWN WORDS UNDER THE PICTURE (DOM text, not drawn on the picture): the device hint line and the Controls panel's row names. {A}-style

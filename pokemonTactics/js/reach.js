@@ -5,6 +5,7 @@
 import { DIRS, neighbor, stepTo, canStand } from './terrain.js';
 import { seenSet, isHidden } from './fog.js';   // [mapx:fog]
 import { actOn } from './rules_features.js';   // [act] the act-then-move rules (rule feature 'act')
+import { fhOn, reachFh, pathFh, cellRange, HEIGHT } from './facing.js';   // [fh:reach] climbing costs movement; a move's reach depends on the height difference
 
 /** MOV = 4, +1 if base Speed >= 100, -1 if base Speed <= 50, +1 for Flying types (plan section 2; a site choice); then the unit's Speed
  *  STAGES move it (site choice, RULES.md "Speed"): +1 MOV per 2 stages up (Agility, Rock Polish: +2 stages = +1 MOV), -1 MOV per stage down
@@ -64,6 +65,7 @@ export function reach(state, unitId, budgetOverride) {
   for (const o of state.units) if (o.alive && o.cell >= 0 && o.id !== u.id && !isHidden(state, o, seen)) occ[o.cell] = o;
   // [mapx:fog] end
   const budget = Number.isInteger(budgetOverride) ? budgetOverride : u.acted && (u.canto | 0) > 0 ? u.canto | 0 : movOf(u, state);
+  if (fhOn(state)) return reachFh(state, u, occ, budget);   // [fh:reach] (integrated v1: the canto budget too)
   cost[u.cell] = 0;
   for (;;) {
     let cur = -1;
@@ -88,6 +90,7 @@ export function reach(state, unitId, budgetOverride) {
 /** start .. cell inclusive (ledge cells are jumped and never appear); [] when not reached. */
 export function pathTo(r, cell) {
   if (!(cell >= 0 && cell < r.cost.length) || r.cost[cell] < 0) return [];
+  if (r.fh) return pathFh(r, cell);                         // [fh:reach] the walk along the (cell, height) chain
   const out = [];
   for (let c = cell; c >= 0; c = r.prev[c]) out.push(c);
   return out.reverse();
@@ -105,12 +108,13 @@ export function shapeCells(state, unitId, moveIndex, fromCell) {
   if (m.target !== 1 && m.target !== 6) return [];
   const { w, h } = state.terrain;
   const [lo, hi] = !actOn(state) ? [1, m.contact ? 1 : 2] : rangeOf(m);     // (a version-1 battle keeps the old 1 / 1-2 ranges)
+  const fh = fhOn(state), hh = fh && !m.contact ? hi + HEIGHT.rangeUp : hi;   // [fh:reach] (a ranged move from higher ground reaches 1 farther; cellRange decides per cell)
   const out = [];
   const fx = fromCell % w, fy = (fromCell / w) | 0;
-  for (let y = Math.max(0, fy - hi); y <= Math.min(h - 1, fy + hi); y++) {
-    for (let x = Math.max(0, fx - hi); x <= Math.min(w - 1, fx + hi); x++) {
+  for (let y = Math.max(0, fy - hh); y <= Math.min(h - 1, fy + hh); y++) {
+    for (let x = Math.max(0, fx - hh); x <= Math.min(w - 1, fx + hh); x++) {
       const d = Math.abs(x - fx) + Math.abs(y - fy);
-      if (d >= lo && d <= hi) out.push(y * w + x);
+      if (d >= lo && d <= (fh ? cellRange(state, u, m, fromCell, y * w + x, hi) : hi)) out.push(y * w + x);   // [fh:reach]
     }
   }
   return out;

@@ -85,12 +85,12 @@ for (const seed of [2, 3]) {
   // every unit waits, except one: the prompt says 1
   let m1 = settle(T, T.begin(6));
   const mine = m1.sim.units.filter((u) => u.side === 0);
-  for (const u of mine.slice(0, -1)) { m1.cursor = u.cell; m1 = T.press(m1, 'a').model; m1 = T.press(m1, 'a').model; const rows = T.view(m1).menu.rows; m1.menu.cursor = rows.findIndex((x) => x.id === 'wait'); m1 = T.press(m1, 'a').model; m1 = settle(T, m1); }
+  for (const u of mine.slice(0, -1)) { m1.cursor = u.cell; m1 = T.press(m1, 'a').model; m1 = T.press(m1, 'a').model; const rows = T.view(m1).menu.rows; m1.menu.cursor = rows.findIndex((x) => x.id === 'wait'); m1 = T.press(m1, 'a').model; if (m1.mode === 'face') m1 = T.press(m1, 'a').model; /* [fh] */ m1 = settle(T, m1); }
   m1.cursor = 0; m1 = T.press(m1, 'start').model; m1.menu.cursor = T.view(m1).menu.rows.findIndex((x) => x.id === 'end'); m1 = T.press(m1, 'a').model;
   c.eq(J(T.view(m1).gx.confirm && T.view(m1).gx.confirm.lines), J(['1 READY. END TURN?']), 'one ready unit: "1 READY. END TURN?"');
   // no ready unit: a unit that acts last passes the phase itself; check the pick directly on a model whose units all acted (sim 'wait' by hand)
   let m0 = settle(T, T.begin(6));
-  for (const u of m0.sim.units.filter((x) => x.side === 0).slice(0, -1)) { m0.cursor = u.cell; m0 = T.press(m0, 'a').model; m0 = T.press(m0, 'a').model; m0.menu.cursor = T.view(m0).menu.rows.findIndex((x) => x.id === 'wait'); m0 = T.press(m0, 'a').model; m0 = settle(T, m0); }
+  for (const u of m0.sim.units.filter((x) => x.side === 0).slice(0, -1)) { m0.cursor = u.cell; m0 = T.press(m0, 'a').model; m0 = T.press(m0, 'a').model; m0.menu.cursor = T.view(m0).menu.rows.findIndex((x) => x.id === 'wait'); m0 = T.press(m0, 'a').model; if (m0.mode === 'face') m0 = T.press(m0, 'a').model; /* [fh] */ m0 = settle(T, m0); }
   const last = m0.sim.units.filter((x) => x.side === 0 && !x.acted)[0];
   m0.sim = { ...m0.sim, units: m0.sim.units.map((x) => (x.id === last.id ? { ...x, acted: true } : x)) };       // (a state with 0 ready units)
   m0.cursor = 0; m0 = T.press(m0, 'start').model; m0.menu.cursor = T.view(m0).menu.rows.findIndex((x) => x.id === 'end');

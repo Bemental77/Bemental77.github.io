@@ -19,7 +19,9 @@ function moveWait(m, u, to) {
   m.cursor = to; m = T.press(m, 'a').model;
   m = settle(T, m);
   m.menu.cursor = T.view(m).menu.rows.findIndex((r) => r.id === 'wait');
-  return settle(T, T.press(m, 'a').model);
+  m = T.press(m, 'a').model;
+  if (m.mode === 'face') m = T.press(m, 'a').model;   // [fh] FFT's facing select: WAIT as it stands
+  return settle(T, m);
 }
 
 let m = settle(T, T.begin(5));
@@ -107,6 +109,7 @@ c.eq(J(replay({ seed: 5, raw: quick.stage.raw, anchors: quick.stage.anchors, uni
   const u = cc.inner.sim.units.find((x) => x.side === 0);
   cc.inner.cursor = u.cell; cc = G.press(cc, 'a').model; cc = G.press(cc, 'a').model;
   cc.inner.menu.cursor = G.C.view(cc).inner.menu.rows.findIndex((r) => r.id === 'wait'); cc = G.press(cc, 'a').model;
+  if (cc.inner.mode === 'face') cc = G.press(cc, 'a').model;   // [fh] FFT's facing select: WAIT as it stands
   for (let i = 0; i < 6000 && CT.busy(cc.inner); i++) cc = G.tick(cc).model;
   cc = G.press(cc, 'start').model; cc.inner.menu.cursor = G.C.view(cc).inner.menu.rows.findIndex((r) => r.id === 'gxRewind'); cc = G.press(cc, 'a').model; cc = G.press(cc, 'a').model;
   c.eq(cc.inner.gx.wheel.charges, 2, 'campaign: a rewind spends a charge');

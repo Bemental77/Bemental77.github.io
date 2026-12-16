@@ -19,6 +19,7 @@ import { learnableMoves } from '../../pokemonarena/js/tables.js';
 import { EFFECTS, ADDITIONAL, compileData, T } from '../../pokemonarena/js/engine_data.js';
 import { ST } from './status.js';
 import { ABILITIES } from '../../pokemonarena/js/engine_abilities.js';
+import { chargeSpec } from './charge.js';   // [cx:charge]
 
 export const SURF_MOVE = 57;
 export const PLAYER_IV = 31;          // site choice (CONTRACT.md §4): the Arena's famous sets use 31
@@ -28,6 +29,16 @@ const DAMAGE_TARGETS = [1, 5, 6, 11];          // (5 = "a random foe": Thrash, O
 /** Damaging moves whose ROM mechanics are more than one previewDamage hit. Rules version 3 gives each a GRID version (sim.js; RULES.md "Moves"), so
  *  this list is what is still 'off': none of the engine kinds below has a grid rule yet. Site choice (RULES.md). */
 export const OFF_EFFECT_KINDS = Object.freeze([]);
+// [cx:charge] begin -- under rule feature 'charge' these 'off' reasons play as FFT charge time (charge.js): the move is a 'damage' move with chg / rch
+export const CHARGE_OFF = Object.freeze(['semiinvuln', 'solarbeam', 'twoturn', 'recharge']);   // (integrated v1) the LEGACY offReason codes (offReason(mv, true)); under 'charge' these play as charge time, not as the 'act' grid kind (gk)
+/** The MoveMeta a two-turn or recharge move has under rule feature 'charge' ({ ...damage meta, chg | rch, cself? }), or null (not one, or not run). */
+export function chargeMoveMeta(pack, moveId) {
+  const spec = chargeSpec(pack, moveId);
+  if (!spec) return null;
+  const m = moveMeta(pack, moveId, { charge: true });
+  return m.kind === 'damage' ? { ...m, ...spec } : null;
+}
+// [cx:charge] end
 /** The grid version of each damaging move kind that is more than one plain hit (RULES.md "Moves", site choices):
  *    multihit / triplekick / popbomb  N strikes in one exchange (shown xN), N drawn by the engine's own 35/35/15/15 rule or the ROM strike count
  *    recharge / twoturn / solarbeam / semiinvuln / skydrop   the hit lands NOW and the user is LOCKED (loses) its next phase: the charge or the
@@ -96,7 +107,7 @@ export function levelUpMoves(pack, species, level) {
 }
 
 /** What Tactics knows about one move (CONTRACT.md §4 `kind` rule). */
-export function moveMeta(pack, moveId) {
+export function moveMeta(pack, moveId, opts = null) {   // [cx:charge] opts.charge: the two-turn / recharge kinds play (rule feature 'charge')
   const mv = pack.moves[moveId];
   if (!mv) throw new RangeError('unknown move ' + String(moveId));
   const ef = EFFECTS[mv.effect];
@@ -105,7 +116,10 @@ export function moveMeta(pack, moveId) {
   const supported = engineSupports(pack).moves.has(moveId);
   if (mv.category !== 2 && DAMAGE_TARGETS.includes(mv.target) && supported) {
     kind = offReason(mv) ? 'off' : 'damage';
-    const gk = kind === 'damage' ? gridKind(mv) : null;
+    // [cx:charge] (integrated v1) under rule feature 'charge' (opts.charge) a two-turn / recharge move is FFT charge time (chg / rch, charge.js), so it
+    // carries no 'act' grid kind: the charge rule, not the act lock, plays it
+    const chargeKind = !!(opts && opts.charge && CHARGE_OFF.includes(offReason(mv, true)));
+    const gk = kind === 'damage' && !chargeKind ? gridKind(mv) : null;
     if (gk) extra.gk = gk;
     if (gk === 'multihit' || gk === 'triplekick' || gk === 'popbomb') extra.hits = mv.strikeCount > 1 ? [mv.strikeCount, mv.strikeCount] : gk === 'triplekick' ? [3, 3] : gk === 'popbomb' ? [10, 10] : [2, 5];
     if (kind === 'damage') {

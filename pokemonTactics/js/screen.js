@@ -38,6 +38,8 @@ import { word } from './words.js';
 import { createGenreScreen } from './genre_screen.js';
 // [genre:screen] end
 import { createMapxScreen } from './mapx_screen.js';   // [mapx:screen]
+import { createFacingScreen } from './facing_screen.js';   // [fh:screen] the facing select, the forecast's BACK / SIDE / HIGH marks, the height
+import { createCxScreen } from './cx_screen.js';       // [cx:screen] charge time and rescue
 
 export const CELL = 16;
 /** BLDY EVY (0..16, the GBA brightness-decrease coefficient) per overlay layer and for an acted unit. */
@@ -70,6 +72,8 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
   const gs = createGenreScreen({ ui, h, items, statusIcon: (st) => statusIcon(st), overview: (step) => overviewPicture(step), bannerY: (v, hh) => bannerY(v, hh) });   // [genre:screen]
   const TEXT = ui.TEXT, COL = ui.COL;
   const xs = createMapxScreen({ ui, h, emotes: world.emotes });   // [mapx:screen]
+  const fs = createFacingScreen({ ui, h });                 // [fh:screen]
+  const cs = createCxScreen({ ui, h, halfIcon: gs.halfIcon });   // [cx:screen]
   const map = world.map(stage.map.group, stage.map.num);
   const ox = stage.rect.x * CELL, oy = stage.rect.y * CELL;
   const buf = { under: new Uint8Array(SCREEN_W * SCREEN_H * 4), over: new Uint8Array(SCREEN_W * SCREEN_H * 4) };
@@ -338,6 +342,8 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
       }
     }
     gs.under(f, v, shadeCell, tintCell);                      // [genre:screen] the danger zone, the seize / defend mark
+    fs.under(f, v, shadeCell);                                // [fh:screen] the facing select: the exposed back cell
+    cs.under(f, v, shadeCell);                                // [cx:screen] the charge areas, a dug-in unit's cell, the RESCUE / DROP cells
     drawPath(f, v);
     // the units, top to bottom (a 32x32 follower stands with its feet on its cell's bottom edge, centred on the cell); the unit under the cursor
     // is drawn last, so one standing just north of another is never hidden while you look at it
@@ -358,6 +364,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     f.blit(SCREEN_W, SCREEN_H, buf.over, 0, 0);
     for (const u of list) hpGauge(f, u, u.x - cx, u.y - cy);
     xs.map(f, v, shadeCell);                                  // [mapx:screen] the fog, the reinforcement marks
+    cs.map(f, v);                                             // [cx:screen] the carried icons, the DROP ghost, the danger xN
     // (items track) a foe carrying an item: the ROM item icon at half size over its sprite's top-right (Fire Emblem's drop marker)
     if (items) for (const u of list) {
       if (!u.item) continue;
@@ -427,6 +434,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
       if (mv.acc) h.textRight(f, 'smallNarrow', mv.acc, ix + iw - 2, mv.y + 14);
     }
     h.text(f, h.fitFont(mv.range, iw - 4, ['small', 'smallNarrow']), mv.range, ix + 2, mv.y + 27);
+    if (mv.note) h.text(f, h.fitFont(mv.note, iw - 4, ['small', 'smallNarrow']), mv.note, ix + 2, mv.y + 40, TEXT.dark);   // [cx:screen] a charging move (STRIKES NEXT TURN / THEN RECHARGES)
   }
   // (items track) the ITEM list: the bag's medicines with their counts, and the chosen one's ROM icon and ROM description beside them
   function drawItems(f, it) {
@@ -532,6 +540,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     // more than one move reaches this unit: which of them is shown ("1/3"), between FIGHT and BACK (L / R, or a tap on it or on the name, changes it)
     if (fc.choice) { const b = fc.choice; ui.drawWindow(f, b.x + 2, b.y + 2, b.w - 4, b.h - 4); h.textCentre(f, h.fitFont(b.text, b.w - 2, ['small', 'smallNarrow']), b.text, b.x + b.w / 2, b.y + 1, TEXT.dark); }
     gs.forecastMark(f, fc);                                   // [genre:screen] the terrain's +AVO beside HIT
+    fs.forecast(f, fc);                                       // [fh:screen] BACK+20 / SIDE+10 (CRIT row), HI+10% (DMG row)
     // [track-b:support] begin -- a side's support bonus (support.js) on its HIT row, after the value and any terrain mark: SUP+n (n is its HIT and its AVO bonus), in the ROM's orange (a bonus, not the red of a penalty)
     for (const [u, right] of [[fc.left, false], [fc.right, true]]) {
       if (!u || !(u.sup > 0)) continue;
@@ -539,6 +548,16 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
       const hv = u.hit === null || u.hit === undefined ? word('none') : String(u.hit);
       const tw = u.terr && !(u.hit === null || u.hit === undefined) ? h.width('smallNarrow', word('txMinus', { n: u.terr })) + 3 : 0;
       const off = h.width('small', hv) + 3 + tw;
+      // [fh:screen] begin -- a HIT row already holding a terrain mark can leave no room before the centred HIT label (SUP+15 ran into it once
+      // facing changed which fight the forecast shows): then SUP+n stands on the HP row, beside the HP value, which no other mark uses
+      const room = fc.w / 2 - xm - Math.ceil(h.width('small', fc.labels[2] || '') / 2) - 2;
+      if (off + h.width('smallNarrow', s) > room) {
+        const hy = (fc.rowY || fc.y + 14) - 3, hw = h.width('small', String(u.hp)) + 3;
+        if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - xm - hw, hy + 1, TEXT.orange);
+        else h.text(f, 'smallNarrow', s, fc.x + xm + hw, hy + 1, TEXT.orange);
+        continue;
+      }
+      // [fh:screen] end
       if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - xm - off, y + 1, TEXT.orange);
       else h.text(f, 'smallNarrow', s, fc.x + xm + off, y + 1, TEXT.orange);
     }
@@ -731,6 +750,8 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     if (view.status) drawStatusScreen(f, view.status, view.gx && view.gx.ai);   // [genre:screen] (the foe's AI words, page 2)
     gs.over(f, view);                                         // [genre:screen] strip, terrain window, banners, rewind, prompts, panel
     xs.over(f, view);                                         // [mapx:screen] REINFORCEMENTS! / AMBUSH! / FOG OF WAR
+    fs.over(f, view);                                         // [fh:screen] the facing select's window and chips; the terrain window's height
+    cs.over(f, view);                                         // [cx:screen] the CHARGE strip, the forecast's reach line, CARRYING
     if (view.msg) h.drawMessage(f, view.msg, view.msgOpts);
     if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
     return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };

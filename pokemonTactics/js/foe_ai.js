@@ -13,6 +13,22 @@ import { cellFx } from './terrain_fx.js';
 // [rules:break] begin
 import { featOn, actOn } from './sim.js';   // [act] (actOn)
 // [rules:break] end
+import { fhOn, faceToward, nearestFoeFace } from './facing.js';   // [fh:ai]
+// [cx:ai] begin -- rule feature 'charge' (charge_sim.js): the AI knows charge time, recharge and the telegraphed areas
+import { pending as chargesPending } from './charge_sim.js';
+/** Expected damage (hundredths of HP) the other side's PENDING charges would deal to `u` standing on `cell`: each charge whose telegraphed area holds
+ *  the cell, at its forecast (a semi-invulnerable u only by a move that reaches it: combat.forecast says 0 otherwise). */
+export function chargeThreat(state, u, cell, combat) {
+  if (!featOn(state, 'charge')) return 0;
+  let sum = 0;
+  for (const p of chargesPending(state, 1 - u.side)) {
+    if (p.cells.indexOf(cell) < 0) continue;
+    const a = unitById(state, p.unit);
+    if (a) sum += expOf(combat.forecast(a, { ...u, cell }, p.id, state));
+  }
+  return sum;
+}
+// [cx:ai] end
 
 export const FOE_SIDE = 1;
 
@@ -36,8 +52,9 @@ function counterRisk(state, p, u, stop, combat) {
   for (let j = 0; j < p.moves.length; j++) {
     const pm = p.moves[j];
     if (pm.kind !== 'damage' || !(pm.pp > 0)) continue;
+    if ((pm.chg || pm.rch) && featOn(state, 'charge')) continue;   // [cx:ai] a two-turn or recharge move is no counter (sim.js)
     if (!strikes(state, p.id, j, p.cell, stop)) continue;
-    const f = combat.forecast(p, { ...u, cell: stop }, pm.id, state);   // [genre:terrain] (u as it would stand at stop)
+    const f = combat.forecast(p, { ...u, cell: stop, ...(fhOn(state) ? { face: faceToward(state.terrain.w, stop, p.cell) } : {}) }, pm.id, state);   // [genre:terrain] (u as it would stand at stop) [fh:ai] (turned to its target)
     const e = expOf(f);
     if (e > best) best = e;
     const k = (f.hitPct / 100) * killShare(f, u.hp);
@@ -64,10 +81,11 @@ export function scoreCandidate(state, u, k, stop, tc, combat) {
   const tids = targetsOf(state, u.id, k, stop, tc);
   if (!tids.length) return null;
   const v3 = actOn(state);   // [act]
-  let exp = 0, ko = 0, primaryExp = 0, primaryHit = 0, primaryMax = 0;
+  let exp = 0, ko = 0, primaryExp = 0, primaryHit = 0, primaryMax = 0, reached = 0;   // [cx:ai] (reached: targets the move can reach)
   for (let i = 0; i < tids.length; i++) {
     const t = unitById(state, tids[i]);
     const f = combat.forecast({ ...u, cell: stop }, t, m.id, state);          // [genre:terrain] (u as it would stand at stop)
+    if (!(f.sinv && f.sinv.mult === 0)) reached++;                            // [cx:ai] in the air / underground out of this move's reach
     const e = expOf(f);
     if (t.side === u.side) exp -= e;
     else {
@@ -78,9 +96,9 @@ export function scoreCandidate(state, u, k, stop, tc, combat) {
     if (i === 0) { primaryExp = e; primaryHit = f.hitPct; primaryMax = f.max; }
   }
   let counter = 0, death = 0;
-  if (m.target === 1 || m.target === 6) {
+  if ((m.target === 1 || m.target === 6) && !(m.chg && featOn(state, 'charge'))) {   // [cx:ai] a declared charge is never countered
     const p = unitById(state, tids[0]);
-    if (primaryExp < p.hp * 100) {
+    if (primaryExp < p.hp * 100 && !((p.chg || p.sinv) && featOn(state, 'charge'))) {   // [cx:ai] (a charging unit does not counter)
       const r = counterRisk(state, p, u, stop, combat);
       counter = r.exp;
       if (v3) death = Math.floor(r.kill * (u.maxHp + u.hp) * 100);   // (its own worth: its HP now plus its max HP, in hundredths)
@@ -89,6 +107,17 @@ export function scoreCandidate(state, u, k, stop, tc, combat) {
     if (counter > 0 && primaryMax > 0 && featOn(state, 'break') && combat.typeMult && p.side !== u.side && combat.typeMult(u, p, m.id) > 0x1000) { counter = Math.floor(counter * (100 - Math.min(100, primaryHit)) / 100); death = Math.floor(death * (100 - Math.min(100, primaryHit)) / 100); }
     // [rules:break] end
   }
+  // [cx:ai] begin -- charge time: a charged move lands a turn later on whoever is still in its area (half its worth: the target may walk out);
+  // a recharge move costs the next turn (a third of its worth); a stop inside the player's telegraphed area costs what that charge would deal
+  if (featOn(state, 'charge')) {
+    if (!reached && !m.chg) return null;                                      // nobody it could hit: not an attack at all (no swing at Fly / Dig)
+    let sc = exp + ko - counter - death;
+    if (m.chg) sc = Math.floor((exp + ko) / 2);
+    else if (m.rch) sc -= Math.floor(exp / 3);
+    sc -= chargeThreat(state, u, stop, combat);
+    return { score: sc, exp, ko, counter, death };
+  }
+  // [cx:ai] end
   return { score: exp + ko - counter - death, exp, ko, counter, death };
 }
 
@@ -145,7 +174,7 @@ function threatMap(state0, u) {
 /** The terrain bonus a stop gives the unit (terrain_fx.js DEF + AVO, no attacker): the AI's second tie-break. */
 function coverOf(state, cell, u) { const f = cellFx(state, cell, u, null); return (f.def | 0) + (f.avo | 0); }
 
-function approach(state, u) {
+function approach(state, u, combat0 = null) {   // [cx:ai] (combat0: the telegraphed charges' threat)
   const t = state.terrain;
   const n = t.w * t.h;
   // dist[c] = what it costs THIS foe to walk from c to a player unit's cell, by its own forward steps (stepTo from c). Steps are not symmetric (a
@@ -173,7 +202,8 @@ function approach(state, u) {
   }
   const r = reach(state, u.id);
   let best = -1;
-  for (const c of r.stops) {                                  // stops ascend (start included), so a tie keeps the lower cell
+  const safe = combat0 ? r.stops.filter((c) => !chargeThreat(state, u, c, combat0)) : r.stops;   // [cx:ai] step out of (never into) a telegraphed charge
+  for (const c of (safe.length ? safe : r.stops)) {                                  // stops ascend (start included), so a tie keeps the lower cell
     if (dist[c] < 0) continue;
     if (best < 0 || dist[c] < dist[best]) best = c;
   }
@@ -188,10 +218,21 @@ function approach(state, u) {
 
 export function createFoeAi({ seed = 0, tags = null } = {}) {   // [genre:ai] tags: env.aiTags (ai_tags.js)
   const rng = createRng(seed);
-  return {
+  const api = {   // [fh:ai] (named, so nextCommands can call nextCommands0)
     rng,
     /** Commands for the first foe unit (by slot) that can act; [{t:'end'}] when none can; [] outside the foe phase. */
+    // [fh:ai] begin -- with facing on, a WAIT turns the foe toward the nearest unit of yours (seen from where it ends its walk), so its back is not left open
     nextCommands(state, combat) {
+      const out = api.nextCommands0(state, combat);
+      if (!fhOn(state)) return out;
+      return out.map((c, i) => {
+        if (c.t !== 'wait') return c;
+        const u = unitById(state, c.unit), mv = out.slice(0, i).reverse().find((x) => x.t === 'move' && x.unit === c.unit);
+        return { ...c, face: nearestFoeFace(state, u, mv ? mv.to : u.cell) };
+      });
+    },
+    // [fh:ai] end
+    nextCommands0(state, combat) {
       if (state.over || state.phase !== FOE_SIDE) return [];
       const v3 = actOn(state);
       const ready = state.units.filter((x) => x.side === FOE_SIDE && x.alive && (!x.acted || (v3 && (x.canto | 0) > 0))).sort((a, b) => a.slot - b.slot);
@@ -267,11 +308,12 @@ export function createFoeAi({ seed = 0, tags = null } = {}) {   // [genre:ai] ta
         for (const c of stops) if ((threat[c] | 0) < (threat[safe] | 0)) safe = c;
         return safe !== u.cell ? [{ t: 'move', unit: u.id, to: safe }, { t: 'wait', unit: u.id }] : [{ t: 'wait', unit: u.id }];   // (nowhere safer: it holds)
       }
-      if (!best) return u.moved ? [{ t: 'wait', unit: u.id }] : approach(state, u);
+      if (!best) return u.moved ? [{ t: 'wait', unit: u.id }] : approach(state, u, featOn(state, 'charge') ? combat : null);   // [cx:ai]
       const out = [];
       if (best.stop !== u.cell) out.push({ t: 'move', unit: u.id, to: best.stop });
       out.push({ t: 'fight', unit: u.id, move: best.k, target: best.tc });
       return out;
     },
   };
+  return api;   // [fh:ai]
 }

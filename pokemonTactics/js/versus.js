@@ -71,8 +71,8 @@ export function createVersus(host) {
     salt: null, ended: null, resCur: 0, confirm: null, wantRematch: false, peerRematch: false,
   };
   const HEAD = () => pageOf().mons.length + 2;          // the squad header's cursor stop (LEFT / RIGHT change the page there)
-  const CMD_T = new Set(['move', 'cancel', 'fight', 'wait', 'end']);
-  const CMD_K = new Set(['t', 'unit', 'to', 'move', 'target']);
+  const CMD_T = new Set(['move', 'cancel', 'fight', 'wait', 'end', 'rescue', 'drop' /* [cx:versus] rule feature 'rescue' (both peers play the same features) */]);
+  const CMD_K = new Set(['t', 'unit', 'to', 'move', 'target', 'face' /* [fh:versus] WAIT's facing (sim.js) */]);
   const smallInt = (v) => Number.isInteger(v) && v >= 0 && v < 65536;
   /** A command from the peer has the shape of a sim.js command (the sim then judges whether it is legal). */
   function cmdShape(c) {
@@ -80,6 +80,7 @@ export function createVersus(host) {
     for (const k of Object.keys(c)) if (!CMD_K.has(k)) return false;
     if (c.unit !== undefined && !(typeof c.unit === 'string' && c.unit.length <= 8)) return false;
     for (const k of ['to', 'move', 'target']) if (c[k] !== undefined && !smallInt(c[k])) return false;
+    if (c.face !== undefined && !(c.t === 'wait' && Number.isInteger(c.face) && c.face >= 0 && c.face < 4)) return false;   // [fh:versus]
     return true;
   }
   const sameJson = (x, y) => JSON.stringify(x) === JSON.stringify(y);
@@ -191,7 +192,8 @@ export function createVersus(host) {
     try { if (JSON.stringify(m).length > 256 * 1024) return fx; } catch (_e) { return fx; }
     switch (m.k) {
       case 'hello': {
-        if (m.sim !== RULES_VERSION /* [genre:versus] */ || (typeof m.feat === 'string' ? m.feat : '') !== featKey(RULE_FEATURES) /* [rules:features] */ || (host.romSha && m.rom && m.rom !== host.romSha)) return fail([word('refused')]);
+        if (m.sim !== RULES_VERSION /* [genre:versus] */ || (typeof m.feat === 'string' ? m.feat : '') !== featKey(RULE_FEATURES) /* [rules:features] */) return fail([word('refusedRules'), word('refusedRules2')]);   // (the rule set, not the team)
+        if (host.romSha && m.rom && m.rom !== host.romSha) return fail([word('refusedRom')]);
         const j = judgeTeam(pack, m.team);
         if (!j.ok) { fx.push(msg('bad', { why: j.why })); return [...fx, ...fail([word('refused')])]; }
         if (m.map !== undefined && !mapOk(m.map)) return fail([word('refused')]);

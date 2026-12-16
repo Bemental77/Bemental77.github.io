@@ -343,7 +343,7 @@ function take(name, rgba) { frames[name] = fnv(rgba); png(name, rgba); }
   b.inner.sim.units.find((u) => u.id === 'P0').hp = 7;
   b = C.press(b, 'a').model; b = C.press(b, 'a').model;
   const rows = C.view(b).inner.menu.rows;
-  c.eq(rows.map((r) => r.id), ['fight', 'status', 'item', 'throw', 'wait'], 'the action menu has ITEM (the campaign has a bag) and THROW (rules 3)');   // [catch] THROW
+  c.eq(rows.map((r) => r.id), ['fight', 'cxRescue', 'status', 'item', 'throw', 'wait'], 'the action menu has ITEM (the campaign has a bag), THROW (rules 3) and RESCUE');   // [catch] THROW [cx] + RESCUE (rule feature 'rescue': P0 stands beside a lighter ally)
   take('action-item', G.render(b).rgba);
   while (C.view(b).inner.menu.rows[C.view(b).inner.menu.cursor].id !== 'item') b = C.press(b, 'down').model;
   b = C.press(b, 'a').model; take('items-menu', G.render(b).rgba);

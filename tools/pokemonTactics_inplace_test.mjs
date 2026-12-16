@@ -130,7 +130,7 @@ function adjacentStart(seed, maxTurns = 14) {
     if (mine.every((u) => !u.acted && !u.moved)) for (const u of mine) { const f = foes.find((x) => dist(u.cell, x.cell) === 1); if (f) return { m, u, f, tap, W }; }
     const u = mine.find((x) => !x.acted); if (!u) continue;
     let r = tap(tap(m, u.cell), u.cell); const v = T.view(r);
-    r.menu.cursor = v.menu.rows.findIndex((x) => x.id === 'wait'); m = settle(T.press(r, 'a').model);
+    r.menu.cursor = v.menu.rows.findIndex((x) => x.id === 'wait'); r = T.press(r, 'a').model; if (r.mode === 'face') r = T.press(r, 'a').model; /* [fh] */ m = settle(r);
   }
   return null;
 }
@@ -202,6 +202,7 @@ if (process.env.TACTICS_BROWSER && found) {
         }
         if (m.mode === 'select') { const u = m.units.find((x) => x.id === m.sel.unit); await page.eval(`${H}.pointer({kind:'click', x: ${(u.cell % m.W) * 16 - m.cam.x + 8}, y: ${((u.cell / m.W) | 0) * 16 - m.cam.y + 8}})`); continue; }
         if (m.mode === 'action') { const i = v.menu.rows.findIndex((r) => r.id === 'wait'); await page.eval(`${H}.pointer({kind:'click', x: ${v.menu.x + 8}, y: ${v.menu.y + i * (v.menu.pitch || 16) + 6}})`); continue; }
+        if (m.mode === 'face') { const ch = v.fh && v.fh.chips.find((x) => x.id === 'wait'); if (ch) await page.eval(`${H}.pointer({kind:'click', x: ${ch.x + 8}, y: ${ch.y + 8}})`); else await sleep(60); continue; }   // [fh] FFT's facing select: its WAIT chip
         await sleep(60);
       }
       c.ok(!!tgt, 'phone: a player phase starts with a unit next to a foe', J(tgt));

@@ -73,7 +73,9 @@ async function journey(page, tag, phone) {
   await page.eval(`(${H}.model().cursor = ${u.cell}, true)`); await press('a');
   const to = await page.eval(`${H}.model().sel.stops.find((x) => x !== ${u.cell})`);
   await page.eval(`(${H}.model().cursor = ${to}, true)`); await press('a'); await settle();
-  const wr = await rows(); await page.eval(`(${H}.model().menu.cursor = ${wr.indexOf('wait')}, true)`); await press('a'); await settle();
+  const wr = await rows(); await page.eval(`(${H}.model().menu.cursor = ${wr.indexOf('wait')}, true)`); await press('a');
+  if ((await page.eval(`${H}.model().mode`)) === 'face') await press('a');   // [fh] FFT's facing select: WAIT as it stands
+  await settle();
   const h1 = await hub('hash()');
   await pickRow('gxRewind');
   const rw = await page.eval(`${H}.view().gx.rewind`);

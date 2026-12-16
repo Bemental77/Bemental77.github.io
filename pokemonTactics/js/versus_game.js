@@ -35,7 +35,7 @@ export function buildVersusStage(kit, { stage, teams, names, me }) {
     stage: { w: stage.raw.w, h: stage.raw.h, raw: stage.raw, anchors: { 0: stage.anchors[0], 1: stage.anchors[1] } },
     units, combat,
     speciesName: (id) => pack.species[id].name,
-    moveName: (id) => pack.moves[id].name,
+    moveName: (id) => pack.moves[id].name, moveKey: (id) => pack.moves[id].name,   // [cx:env] (moveKey: charge.js' first-turn line)
     moveType: (id) => pack.moves[id].type,
     speciesTypes: (id) => uniq(pack.species[id].types),
     eff: (moveId, unit) => {

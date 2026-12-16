@@ -41,7 +41,9 @@ const { reach, movOf, rangeOf } = await tmod('reach.js');
   for (const u of s.units.filter((x) => x.side === 1)) {
     const d = dangerOf(s, u.id), stops = reach(s, u.id).stops;
     // (rules version 3) each move's own reach (reach.js rangeOf: contact 1, damaging 1-2, status / stat drop / sound 1-3); danger.js counts damage and status moves
-    const range = Math.max(0, ...u.moves.filter((m) => (m.kind === 'damage' || m.kind === 'status') && m.pp > 0).map((m) => (m.target === 11 ? 1 : s.plain ? (m.contact ? 1 : 2) : rangeOf(m)[1])));
+    // [fh] a ranged (non-contact) move reaches 1 farther from higher ground (facing.js HEIGHT.rangeUp)
+    const fhUp = (s.feat || []).includes('fh') && !s.plain;
+    const range = Math.max(0, ...u.moves.filter((m) => (m.kind === 'damage' || m.kind === 'status') && m.pp > 0).map((m) => (m.target === 11 ? 1 : s.plain ? (m.contact ? 1 : 2) : rangeOf(m)[1] + (fhUp && !m.contact ? 1 : 0))));
     const man = (a, b) => Math.abs((a % W) - (b % W)) + Math.abs(((a / W) | 0) - ((b / W) | 0));
     c.ok(d.every((x) => stops.includes(x) || stops.some((st) => man(st, x) <= range)), 'sprout2 ' + u.id + ': every danger cell is a stop or within ' + range + ' of one');
     c.ok(d.every((x) => t.cls[x] !== 'wall' && t.cls[x] !== 'ledge'), 'sprout2 ' + u.id + ': no wall or ledge cell is in it');

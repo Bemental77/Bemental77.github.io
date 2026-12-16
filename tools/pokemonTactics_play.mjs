@@ -20,6 +20,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tm = (n) => import(pathToFileURL(path.join(root, 'pokemonTactics', 'js', n)).href);
 const { reach, shapeCells, targetsOf, unitById } = await tm('reach.js');
 const { DIRS, stepTo } = await tm('terrain.js');
+const { nearestFoeFace } = await tm('facing.js');   // [fh]
 
 /** [genre] What it costs unit u to walk from each cell to a cell next to a foe, by u's own steps (stepTo over the reversed step graph, as foe_ai.js
  *  approach does): a person walks AROUND a wall, so the plan does too (a straight-line distance walked the squad into the Violet Gym's dead ends). */
@@ -115,6 +116,7 @@ export function makePlayer(game) {
       case 'moves': return v.moves.cursor === plan.k ? 'a' : (v.moves.cursor < plan.k ? 'down' : 'up');
       case 'target': return m.cursor === plan.tc ? 'a' : 'right';
       case 'forecast': return v.forecast.chips[0].on ? 'a' : 'left';
+      case 'face': { const want = nearestFoeFace(s, unitById(s, m.fh.unit), unitById(s, m.fh.unit).cell); return m.fh.dir === want ? 'a' : DIRS[want]; }   // [fh] FFT's facing select: look at the nearest foe (the AI's own rule), then WAIT
       default: return 'b';
     }
   }

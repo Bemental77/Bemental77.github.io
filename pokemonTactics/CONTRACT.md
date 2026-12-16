@@ -580,7 +580,7 @@ phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups
 ## Track C (map systems) under the integrated rules versioning
 
 (Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
-['act', 'break', 'catch', 'curve', 'items3', 'mapx', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8), then `charge`, `fh` and `rescue` (round 3, tr3-d); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
 `gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
 when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
 - Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
@@ -627,3 +627,62 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
 **progress.js** `SAVE_SCHEMA` 6 (schema 5 = the story's `run.story`; 6 adds `run.money`, `run.box`, `member.nick`, `run.dex`, `run.repel`, `run.center`), `migrateCatch(save, zoneWorld)` v5 -> v6 (a v4 save goes through `migrateStory` first);
 `saveWorld(...).startMoney`.
 <!-- [mart] end -->
+## Track D: facing + height (rule feature `fh`, 2026-12-16)
+
+`fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']`); every rule asks `facing.js fhOn(state)`
+(= `state.feat` holds `fh` and the state is not `plain`). Code sits in `// [fh:...]` fences and in new modules (`facing.js`, `facing_view.js`,
+`facing_screen.js`). RULES.md "Track D" has the numbers.
+
+- **State.** `unit.face` = 0..3 (DIRS order: down, up, left, right), on every unit (and every reinforcement) of an `fh` state; `unit.ff` = the face
+  before the unit's walk (for `cancel`). Absent without `fh`, so every older state hashes as before.
+- **Commands.** `{ t: 'wait', unit, face? }`: `face` an integer 0..3 turns the unit (else SimError `bad-command`); absent keeps its face; ignored
+  without `fh`. The wait event carries `face` when it was given. `move` sets the face from the walk's last step (`facing.js pathFace`), `cancel`
+  restores it, `fight` turns the attacker toward `cmd.target` (not for a target on its own cell), a counter turns the counter-striker toward its
+  attacker. No draw is added or removed anywhere.
+- **reach.js.** Under `fh`: `reach` is `facing.js reachFh` (Dijkstra over (cell, carried height), queue order (cost, cell, carried), climb cost
+  `HEIGHT.climb` per level); the result carries `fh: { best, sp }` and `pathTo` follows it. `shapeCells` asks `cellRange` per cell (ranged 1-3 / 1-1,
+  contact blocked across a 2-level gap). Without `fh` both are the old code, unchanged.
+- **combat.js.** `fxOf` = `fhFx(state, att, def, terrain+support fx)`: SIDE `avo -= 10`, BACK `avo -= 20 + terrain AVO`, `crit = 1`; attacker
+  higher `avo -= 10`, `def -= 10` (damage x1.1). `forecast` returns `terrain` = the terrain's own part and `fh: { rel, hit, crit, high, dmg }` when
+  facing or height changed the numbers; `critOddsOf` takes the extra stage. `resolve` reads the same fx: forecast and resolve agree exactly.
+- **foe_ai.js.** `nextCommands` adds `face: nearestFoeFace(...)` to each WAIT under `fh`; `counterExp` forecasts the counter on the unit turned to
+  its target. `createFoeAi` returns the same object it calls (`nextCommands0` is the old body).
+- **model.js.** Mode `'face'` (`m.fh = { unit, dir }`) between WAIT and the command; `view.fh = { back, on, lines, win, chips }`; the forecast's
+  `left/right.fhMark` / `.hiMark`; `view.gx.terrain.hgt`. `syncShown` sets each sprite's `dir` from its face.
+## Charge time and rescue (rule features `charge`, `rescue`)
+
+`js/rules_features.js RULES_FEATURES = ['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']`; `RULES_VERSION` stays 3. Code is fenced
+`// [cx:...]`; new modules `charge.js` (ROM classification), `charge_sim.js` and `rescue.js` (pure sim helpers), `cx_view.js`, `cx_screen.js`.
+
+- **charge.js**: `chargeSpec(pack, moveId)` -> `{ chg: 'charge'|'air'|'ground'|'water', cself? } | { rch: 1 } | null`; `reachMult(pack, moveId, sinv)`
+  -> 0 / 1 / 2; `reachList(pack, sinv)`. SoulGold records use `EFFECTS[effect].kind`, ADDITIONAL `recharge` and the flags byte (`bytes[8]`);
+  Ultra Violet records (`rom: 'uv'`) use their own FireRed effect id `effect3` (rom_frlg.js) under the decomp's rules (cited in the header).
+- **units.js** `chargeMoveMeta(pack, id)`: the move as playable (`kind: 'damage'`) plus the spec. `createState(opts, combat)`: under `charge`, every
+  `'off'` move `combat.chargeMeta(id)` knows becomes playable (`{ ..., chg | rch, cself? }`); without the feature (or without `combat`) nothing changes.
+- **combat.js** adds `chargeMeta(id)`, `invOf(moveId, sinv)`, `weightOf(species)` (the ROM Pokedex weight, hg; UV from `gPokedexEntries`); forecast on a
+  semi-invulnerable defender returns `sinv: { kind, mult }` with min/max/crit multiplied (0: hitPct 0); `accuracy` is 0 when out of reach; HIT is
+  halved for a carrier (`rescue.js carryHit`), Speed too (`initiative.js speedOf`).
+- **State keys** (absent unless used, so other states hash as before): `unit.chg = { k, id, cell }` (a declared charge), `unit.sinv = 'air'|'ground'|'water'`,
+  `unit.rch = 1` (recharge next turn), `unit.held = carriedId`, `unit.by = carrierId` (the carried unit: `cell -1`).
+- **Commands**: `{ t: 'rescue', unit, to: allyCell, face? }`, `{ t: 'drop', unit, to: cell, face? }` (`bad-command` without `rescue`, or a `face`
+  without `fh` / not 0..3; `bad-target` when illegal, including a step a walker could not take; the unit's action; `face` turns the carrier as WAIT's
+  does). A carried unit given any command: SimError `carried`. Versus `CMD_T` carries both.
+- **Every faint path sets a carried unit down**: `strike` calls `rescue.js carrierDown` directly; `status.js faintIf` and `sim.js itemHook` write
+  `unit.fellAt` (the carrier's cell) and `rescue.js settle` (run by `step` after each command and by `upkeepLoop` after the upkeep and the releases,
+  under `rescue`) sets the unit down and deletes `fellAt` in the same step, so no saved state holds it. `carrierDown` lands on the nearest free cell
+  the carried unit can stand on.
+- **Events**: `{ t:'charge', unit, move, cell, sinv?, pp }` (+ `stat` for Skull Bash); at the side's phase start after upkeep: `{ t:'recharge', unit }`,
+  `{ t:'release', unit, move, cell, none? }` then its `hit`s (never countered), `{ t:'chargeLost', unit, move }`; `hit` with `hit:false, avoid: sinv`
+  (no draw) for a move that cannot reach; `{ t:'rescue', unit, target, from }`, `{ t:'unload', unit, target, cell, fell? }`.
+- **foe_ai.js** `chargeThreat(state, u, cell, combat)`; candidates with no reachable target are not attacks; charge / recharge pricing; `approach`
+  avoids telegraphed cells. **model.js** hooks `// [cx:model]` (action rows `cxRescue` / `cxDrop`, mode `cxPick`, steps `cxHide` / `cxShow`, the
+  `avoid` line, `resync(m)` for tests); view `v.cx = { zones, strip, stripMarks, down, reach, dangerTags, carry, pick, ghost, infoCarry }`; in the enemy
+  phase `v.gx.strip` gets the player's pending charges appended (`{ id, species, cx: 1 }`, indices in `v.cx.stripMarks`).
+- **With `act` (integrated v1).** Under `charge` a two-turn / recharge move (units.js `CHARGE_OFF`, the legacy codes `semiinvuln`, `solarbeam`,
+  `twoturn`, `recharge`) is charge time (`chg` / `rch`), never the `act` grid kind of the same name: `chargeMoveMeta` gives it no `gk`, and
+  `charge_sim.js upgradeMoves` also converts a move whose `gk` is one of those. `act`'s per-move ranges (`reach.js rangeOf`) are the base of `fh`'s
+  height rule (`facing.js cellRange(s, u, m, from, to, base)`; a ranged move from higher ground reaches base + `HEIGHT.rangeUp`); `reachFh` takes
+  `act`'s Canto budget. `critOddsOf(mv, b, att, extra)`: Dire Hit (`att.focus`, `items3`) plus a back attack's stage (`fh`). A unit with `chg` / `sinv`
+  gives no counter (`counterMoves` returns none), and the `act` follow-up never repeats a `chg` / `rch` move.
+- **Counters** under `charge`: none from a unit with `chg` / `sinv`, none against a declared charge, and no `chg` / `rch` move is a counter (sim.js,
+  model.js counterOf, foe_ai.js counterExp agree).
