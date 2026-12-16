@@ -4,16 +4,18 @@
 //   TACTICS_PORT=9300 TACTICS_CDP=10500 node tools/pokemonTactics_controls_test.mjs
 //
 // ONE headless phone browser (muted, throwaway profile, touch emulation, dpr 3). The page boots, QUICK BATTLE starts, and then at every size
-// (portrait 360x780, 390x844, 412x917, 430x932; landscape 844x390, 932x430), each in the normal layout and in fullscreen (body[data-full="1"]):
-//   P3  every pad button's rect is fully inside the viewport and does not overlap the picture
+// (portrait 320x568, 360x780, 375x667, 390x844, 412x917, 430x932; landscape 568x320, 667x375, 844x390, 932x430; tablet 768x1024, 1024x768 -- which
+// screenfit.js lays out as portrait, since it is not under 560 px tall), each in the normal layout and in fullscreen (body[data-full="1"]):
+//   P3  every pad button's rect is fully inside the viewport and does not overlap the picture; the ROM line too, and it overlaps no button
 //   S1  d-pad arms, A, B >= 52 x 52 CSS px            S2  L, R, INFO, MENU >= 48 x 48 CSS px
 //   G1  >= 12 px between any two targets of different functions (the picture, the header buttons and the floating exit button count as targets)
-//   G2  >= 32 px between MENU and every other target
+//   G2  >= 32 px between MENU and A / B
 //   P1  L and R: same size, same top, the same inset from their own edge, above the d-pad / A / B
-//   P2  portrait: INFO centred between L and R, MENU centred above it; landscape: MENU in the d-pad's column, INFO in A / B's
-//   P4  landscape: the d-pad, A and B centres lie 13.8-41.3 mm from their lower corner (Li et al. 2021's comfortable + secondary zones), at 0.1875 mm/px (INFERRED)
+//   P2  one top row in both orientations: L, MENU, INFO, R left to right at one height, MENU on the d-pad's (left) half, INFO on A / B's
+//   P4  landscape: the d-pad, A and B centres lie 13.8-27.5 mm from their lower corner (Li et al. 2021's recommended secondary zone), at 0.1875 mm/px
+//       (INFERRED), and every bottom-row button keeps >= 12 px from the bottom edge (Delta: 15 pt)
 //   taps (real touch events on the button centres): R and L put the cursor on a ready unit and cycle; INFO opens the unit's status, B closes it;
-//   MENU opens the map menu (END TURN), B closes it; A on a unit selects it, B goes back; the d-pad moves the cursor.
+//   MENU opens the map menu ON BACK (A there goes back, the turn is not ended), MENU + B closes it; A on a unit selects it, B goes back; the d-pad moves the cursor.
 // Screenshots: TACTICS_ERGO_OUT (default TACTICS_OUT/controls), one per size and layout.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,8 +27,8 @@ const H = 'window.__tacticsHub';
 const shots = process.env.TACTICS_ERGO_OUT || outDir('controls');
 fs.mkdirSync(shots, { recursive: true });
 const MM = 0.1875;                       // mm per CSS px: INFERRED from Google's "48x48dp ... about 9mm"
-const SIZES = [[360, 780], [390, 844], [412, 917], [430, 932], [844, 390], [932, 430]];
-const S1 = 52, S2 = 48, G1 = 12, G2 = 32, LI_MIN = 13.8 / MM, LI_MAX = 41.3 / MM;
+const SIZES = [[320, 568], [360, 780], [375, 667], [390, 844], [412, 917], [430, 932], [568, 320], [667, 375], [844, 390], [932, 430], [768, 1024], [1024, 768]];
+const S1 = 52, S2 = 48, G1 = 12, G2 = 32, LI_MIN = 13.8 / MM, LI_MAX = 27.5 / MM, BOTTOM = 12;
 const GROUP = { bUp: 'dpad', bDown: 'dpad', bLeft: 'dpad', bRight: 'dpad', bA: 'a', bB: 'b', bL: 'l', bR: 'r', bX: 'info', bStart: 'menu' };
 
 const MEASURE = `(() => {
@@ -35,6 +37,7 @@ const MEASURE = `(() => {
   const out = { vw: document.documentElement.clientWidth, vh: innerHeight, layout: document.body.dataset.layout, full: document.body.dataset.full, pad: document.body.dataset.pad, btn: {}, other: {} };
   for (const e of document.querySelectorAll('.pbtn')) if (vis(e)) out.btn[e.id] = box(e);
   const cv = document.getElementById('hub'); if (vis(cv)) out.other.canvas = box(cv);
+  const rs = document.getElementById('romStatus'); if (vis(rs) && rs.textContent.trim()) out.rom = box(rs);
   for (const e of document.querySelectorAll('#top a, #top button, #fullExit')) if (vis(e) && e.offsetParent !== null || (e.id === 'fullExit' && vis(e))) out.other[e.id || e.className] = box(e);
   return out;
 })()`;
@@ -67,10 +70,18 @@ function judge(tag, g) {
     const d = gapOf(a.r, b.r);
     if (d < minG1) { minG1 = d; minG1pair = a.id + '/' + b.id; }
     c.ok(d >= G1 - 0.01, tag + ' G1: ' + a.id + ' / ' + b.id + ' >= ' + G1 + ' px apart', f1(d));
-    if (a.id === 'bStart' || b.id === 'bStart') {
+    if ((a.id === 'bStart' || b.id === 'bStart') && ['bA', 'bB'].includes(a.id === 'bStart' ? b.id : a.id)) {
       if (d < minMenu) { minMenu = d; minMenuPair = a.id + '/' + b.id; }
       c.ok(d >= G2 - 0.01, tag + ' G2: MENU / ' + (a.id === 'bStart' ? b.id : a.id) + ' >= ' + G2 + ' px apart', f1(d));
     }
+  }
+  // P3: the ROM line
+  if (g.rom) {
+    const r = g.rom;
+    c.ok(r.left >= -0.5 && r.top >= 0 && r.right <= g.vw + 0.5 && r.bottom <= g.vh + 0.5, tag + ' P3: the ROM line is fully on screen', J(r) + ' vw ' + g.vw + ' vh ' + g.vh);
+    c.ok(!cv || gapOf(r, cv) > 0, tag + ' P3: the ROM line does not overlap the picture', J({ r, cv }));
+    const hit = ids.filter((id) => B[id] && gapOf(r, B[id]) === 0);
+    c.eq(hit, [], tag + ' P3: the ROM line overlaps no button');
   }
   // P1
   const L = B.bL, R = B.bR;
@@ -83,9 +94,9 @@ function judge(tag, g) {
   // P2
   const X = B.bX, M = B.bStart;
   if (g.layout === 'portrait') {
-    c.ok(Math.abs(cx(X) - g.vw / 2) <= 1 && Math.abs(cx(M) - g.vw / 2) <= 1, tag + ' P2: INFO and MENU are centred', f1(cx(X)) + ' / ' + f1(cx(M)) + ' vs ' + g.vw / 2);
-    c.ok(Math.abs(cy(X) - cy(L)) <= 1 && X.left > L.right && X.right < R.left, tag + ' P2: INFO sits between L and R at their height');
-    c.ok(M.bottom < X.top, tag + ' P2: MENU is above INFO (the top of the controls)');
+    c.ok(Math.abs(cy(X) - cy(L)) <= 1 && Math.abs(cy(M) - cy(L)) <= 1, tag + ' P2: MENU and INFO are at L / R\'s height', J([cy(L), cy(M), cy(X)]));
+    c.ok(L.right < M.left && M.right < X.left && X.right < R.left, tag + ' P2: the top row reads L, MENU, INFO, R');
+    c.ok(cx(M) < g.vw / 2 && cx(X) > g.vw / 2, tag + ' P2: MENU on the d-pad (left) half, INFO on A / B\'s');
   } else {
     c.ok(cx(M) < cv.left && cx(M) > B.bL.left, tag + ' P2: MENU is in the d-pad column (left of the picture), away from A');
     c.ok(cx(X) > cv.right, tag + ' P2: INFO is in the A / B column');
@@ -97,9 +108,11 @@ function judge(tag, g) {
     const dl = Math.hypot(dp.x, g.vh - dp.y), da = Math.hypot(g.vw - cx(B.bA), g.vh - cy(B.bA)), db = Math.hypot(g.vw - cx(B.bB), g.vh - cy(B.bB));
     for (const [n, d] of [['dpad', dl], ['A', da], ['B', db]]) {
       zone[n] = f1(d) + 'px=' + f1(d * MM) + 'mm';
-      c.ok(d >= LI_MIN && d <= LI_MAX, tag + ' P4: the ' + n + ' centre is 13.8-41.3 mm from its lower corner', zone[n]);
+      c.ok(d >= LI_MIN && d <= LI_MAX, tag + ' P4: the ' + n + ' centre is 13.8-27.5 mm from its lower corner', zone[n]);
     }
+    for (const id of ['bDown', 'bLeft', 'bRight', 'bA', 'bB']) c.ok(g.vh - B[id].bottom >= BOTTOM - 0.01, tag + ' P4: ' + id + ' keeps >= ' + BOTTOM + ' px from the bottom edge', f1(g.vh - B[id].bottom));
   }
+  if (g.rom) rows.push('rom ' + f1(g.rom.w) + 'x' + f1(g.rom.h) + '@' + f1(g.rom.left) + ',' + f1(g.rom.top));
   return { rows, minG1: f1(minG1) + ' (' + minG1pair + ')', minMenu: f1(minMenu) + ' (' + minMenuPair + ')', canvas: cv ? f1(cv.w) + 'x' + f1(cv.h) + '@' + f1(cv.left) + ',' + f1(cv.top) : null, zone };
 }
 
@@ -128,6 +141,10 @@ async function taps(page, tag) {
   c.eq(i2.mode, 'free', tag + ' tap B: the status closes');
   const m1 = await tapBtn(page, 'bStart');
   c.eq(m1.mode, 'mapmenu', tag + ' tap MENU: the map menu (END TURN) opens');
+  c.eq(await page.eval(`${H}.model().menu.cursor`), 1, tag + ' tap MENU: its cursor is on BACK, not END TURN');
+  const m1a = await tapBtn(page, 'bA');
+  c.eq(m1a.mode, 'free', tag + ' tap MENU then A: back to the map, the turn is NOT ended');
+  await tapBtn(page, 'bStart');
   const m2 = await tapBtn(page, 'bB');
   c.eq(m2.mode, 'free', tag + ' tap B: the map menu closes, the turn is NOT ended');
   const a1 = await tapBtn(page, 'bA');
@@ -164,7 +181,7 @@ async function run(page) {
       await page.eval(`${H}.fullscreen.${full ? 'enter' : 'leave'}()`);
       await sleep(350);
       const g = await page.eval(MEASURE);
-      c.eq([g.layout, g.full], [w > h ? 'landscape' : 'portrait', full ? '1' : '0'], tag + ': layout / fullscreen as asked');
+      c.eq([g.layout, g.full], [w > h && h < 560 ? 'landscape' : 'portrait', full ? '1' : '0'], tag + ': layout / fullscreen as asked');
       const m = judge(tag, g);
       await taps(page, tag);
       await page.screenshot(path.join(shots, w + 'x' + h + (full ? '_full' : '_normal') + '.png'));
@@ -185,7 +202,7 @@ try {
   stopServer(server);
 }
 for (const r of report) {
-  console.log('\n' + r.tag + '  canvas ' + r.canvas + '  min G1 gap ' + r.minG1 + '  min MENU gap ' + r.minMenu + (Object.keys(r.zone).length ? '  Li zone ' + J(r.zone) : ''));
+  console.log('\n' + r.tag + '  canvas ' + r.canvas + '  min G1 gap ' + r.minG1 + '  min MENU-A/B gap ' + r.minMenu + (Object.keys(r.zone).length ? '  Li zone ' + J(r.zone) : ''));
   console.log('  ' + r.rows.join('  '));
 }
 console.log('screenshots: ' + shots);
