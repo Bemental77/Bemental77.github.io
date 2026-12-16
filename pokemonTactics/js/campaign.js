@@ -21,7 +21,14 @@
 //   stats(member) -> { maxHp, stats, moves } // units.js memberUnits of one member (the party screen)
 //   measure(font, s), msgPx,                // ROM font widths (message wrapping)
 //   msg(key, roles)                         // battle_text.js compose (the ROM's result lines)
+//   looks                                   // trainer.js trainerOptions (the ROM's looks, colours, hair, front figures); absent: no TRAINER screen
 // }
+//
+// THE PLAYER'S TRAINER (the Pokemon Arena account, trainer.js / account.js): c.me = the active Arena trainer ({ id, name, gfx, paint, hair, front } or
+// null), set from outside with C.setMe(c, me, stats); it is the world map's marker (the ROM walker of the look, in its colours) and the front figure of
+// the battle intro. The TRAINER screen (scene 'profile', from the title and from any town) edits a draft of it: NAME (effect nameEntry: the host opens
+// the Arena's text entry, then C.setName), LOOK / COLOURS / HAIR / FIGURE (left / right through the ROM's lists), SAVE (effect saveTrainer with the
+// draft: the host writes it through trainer_store.js and answers C.saved(c, result)), BACK.
 //
 // PURE as model.js is: no DOM, no clock, no storage, no randomness of its own (a stage's seed is derived from the run's seed with model.js nextSeed).
 
@@ -29,6 +36,7 @@ import { word } from './words.js';
 import { nextSeed } from './model.js';
 import { newMember, gainExp, expGain, recruitOptions, wildRecruitOptions, MAX_ROSTER } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
+import { draftOf, cycle, placeOf } from './trainer.js';
 
 export const CAMPAIGN_VERSION = 2;
 export const WALK_T = 10;                    // ticks the marker takes along one road (site choice)
@@ -41,6 +49,7 @@ export const CGEOM = Object.freeze({
   swap: Object.freeze({ x: 172, y: 136, w: 62, h: 18 }),
   grid: Object.freeze({ x: 4, y: 28, w: 114, h: 20, pitch: 21, cols: 2, rows: 6 }),
   chip: Object.freeze({ x: 172, y: 6, w: 62, h: 18 }),
+  prof: Object.freeze({ x: 102, y: 24, w: 134, pitch: 16 }),
 });
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
@@ -83,13 +92,15 @@ export function createCampaign(host) {
   function titleRows(c) {
     const rows = [];
     if (c.saved || c.quickSave) rows.push({ id: 'continue', label: word('continue') });
-    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'controls', label: word('controls') });
+    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') });
+    if (host.looks) rows.push({ id: 'trainer', label: word('trainer') });
+    rows.push({ id: 'controls', label: word('controls') });
     return rows;
   }
   function init({ seed = 1, saved = null, quick = null } = {}) {
     return { v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
-      wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null };
+      wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null };
   }
 
   /* ---- the world map ---- */
@@ -104,6 +115,7 @@ export function createCampaign(host) {
     for (const s of n.stages) if (s <= c.run.cleared) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') });
+    if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
     rows.push({ id: 'party', label: word('party') }, { id: 'save', label: word('save') }, { id: 'title', label: word('toTitle') });
     return rows;
   }
@@ -152,6 +164,7 @@ export function createCampaign(host) {
       if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); }
+      else if (r.id === 'trainer') openProfile(c, 'world');
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'save') { c.wmenu = null; c.wmsg = [word('saved')]; fx.push({ type: 'save' }); }
       else if (r.id === 'title') { c.scene = 'title'; c.cur = 0; c.wmenu = null; c.saved = { run: clone(c.run), battle: null, at: 0 }; }
@@ -230,6 +243,61 @@ export function createCampaign(host) {
     c.games++;
   }
 
+  /* ---- the TRAINER screen (the Arena account's trainer: name, look, colours, hair, front figure) ---- */
+  const PROF_ROWS = ['name', 'look', 'paint', 'hair', 'front', 'save', 'back'];
+  const CYCLED = ['look', 'paint', 'hair', 'front'];
+  function openProfile(c, from) {
+    c.prof = { from, row: c.me ? 1 : 0, draft: draftOf(c.me, host.looks), msg: null, busy: false };
+    c.scene = 'profile'; c.wmenu = null;
+  }
+  function closeProfile(c) {
+    const from = c.prof.from; c.prof = null;
+    if (from === 'world' && c.run) toWorld(c, true);
+    else { c.scene = 'title'; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'trainer')); }
+  }
+  function profilePress(c, action, fx) {
+    const P = c.prof, ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
+    if (P.busy) return;
+    if (P.msg) { if (action === 'a' || action === 'b' || action === 'start') P.msg = null; return; }
+    if (ud) { P.row = (P.row + PROF_ROWS.length + ud) % PROF_ROWS.length; return; }
+    const id = PROF_ROWS[P.row];
+    if (lr) { if (CYCLED.includes(id)) { P.draft = cycle(P.draft, id, lr, host.looks); fx.push({ type: 'look', key: id }); } return; }
+    if (action === 'b') { closeProfile(c); return; }
+    if (action !== 'a' && action !== 'start') return;
+    if (id === 'name') { fx.push({ type: 'nameEntry', value: P.draft.name }); return; }
+    if (CYCLED.includes(id)) { P.draft = cycle(P.draft, id, 1, host.looks); fx.push({ type: 'look', key: id }); return; }
+    if (id === 'save') {
+      if (!P.draft.name.trim()) { fx.push({ type: 'nameEntry', value: '', thenSave: true }); return; }
+      P.busy = true; fx.push({ type: 'saveTrainer', draft: clone(P.draft) }); return;
+    }
+    if (id === 'back') closeProfile(c);
+  }
+  /** The host's text entry closed with a name: the draft takes it (and, when SAVE asked for the name first, the save goes on). */
+  function setName(c0, name, thenSave = false) {
+    const c = clone(c0), fx = [];
+    if (c.scene !== 'profile' || !c.prof) return { model: c, effects: fx };
+    c.prof.draft.name = String(name);
+    if (thenSave && c.prof.draft.name.trim()) { c.prof.busy = true; c.prof.row = PROF_ROWS.indexOf('save'); fx.push({ type: 'saveTrainer', draft: clone(c.prof.draft) }); }
+    return { model: c, effects: fx };
+  }
+  /** The host wrote the draft (a trainer_store.js result): SAVED, or why not. */
+  function saved(c0, r) {
+    const c = clone(c0);
+    if (c.scene !== 'profile' || !c.prof) return c;
+    c.prof.busy = false;
+    if (r && r.ok) c.prof.msg = r.notSaved ? [word('saved'), word('notKept')] : [word('saved')];
+    else c.prof.msg = [word('notSaved'), r && r.code === 'read-only' ? word('readOnly') : r && r.code === 'name' ? word('badName') : ''].filter(Boolean);
+    return c;
+  }
+  /** The active Arena trainer (trainer.js meOf) and its Tactics record ({ won, lost }). An open TRAINER screen whose draft was not edited follows it. */
+  function setMe(c0, me, stats) {
+    const c = clone(c0);
+    c.me = me ? clone(me) : null;
+    if (stats) c.mestats = { won: stats.won | 0, lost: stats.lost | 0 };
+    if (c.prof && !c.prof.busy && !c.prof.msg && JSON.stringify(c.prof.draft) === JSON.stringify(draftOf(c0.me, host.looks))) c.prof.draft = draftOf(c.me, host.looks);
+    return c;
+  }
+
   /* ---- input ---- */
   function deployCount(c) { return c.run ? c.run.roster.length : 0; }
   function press(c0, action) {
@@ -243,6 +311,7 @@ export function createCampaign(host) {
         if (action !== 'a' && action !== 'start') return out();
         const id = rows[c.cur].id;
         if (id === 'controls') { fx.push({ type: 'controls' }); return out(); }
+        if (id === 'trainer') { openProfile(c, 'title'); return out(); }
         if (id === 'new') { c.scene = 'starter'; c.cur = 1; c.confirm = null; c.run = null; return out(); }
         if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed); if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
         if (id === 'continue') {
@@ -280,6 +349,7 @@ export function createCampaign(host) {
         return out();
       }
       case 'world': worldPress(c, action, fx); return out();
+      case 'profile': profilePress(c, action, fx); return out();
       case 'center': { if (action === 'a' || action === 'b' || action === 'start') toWorld(c, true); return out(); }
       case 'party': {
         const n = c.run.roster.length, G = CGEOM.grid, P = c.party, total = n + 1;    // the last cell is BACK
@@ -375,6 +445,7 @@ export function createCampaign(host) {
     const v = view(c0), click = ev.kind === 'click';
     if (c0.scene === 'story' || c0.scene === 'gain' || c0.scene === 'center') return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'world' && (c0.wmsg || c0.walk)) return click ? press(c0, 'a') : { model: c0, effects: [] };
+    if (c0.scene === 'profile' && (c0.prof.msg || c0.prof.busy)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     const under = (v.hits || []).filter((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
     // a node's tap area reaches 4 px past its box, so neighbours overlap: the first row hit wins, else the node whose box centre is nearest the tap
     const d2 = (r) => (r.kind === 'node' ? (ev.x - NODES[r.i].cx) ** 2 + (ev.y - NODES[r.i].cy) ** 2 : -1);
@@ -389,6 +460,7 @@ export function createCampaign(host) {
     else if (c.scene === 'lost') c.lost.cur = hit.i;
     else if (c.scene === 'world') { if (hit.kind === 'row') c.wmenu.cursor = hit.i; else if (hit.kind === 'node') { if (c.wmenu) return click ? press(c0, 'b') : { model: c0, effects: [] }; c.wsel = hit.i; } }
     else if (c.scene === 'party') c.party.cur = hit.i;
+    else if (c.scene === 'profile') { c.prof.row = hit.i; if (click && hit.arrow) return press(c, hit.arrow); }
     else if (c.scene === 'member') { /* the SWAP chip */ }
     else c.cur = hit.i;
     if (!click) return { model: c, effects: [] };
@@ -451,6 +523,7 @@ export function createCampaign(host) {
         v.cursorNode = c.walk ? -1 : c.wsel;
         v.header = NODES[c.walk ? c.walk.path[c.walk.path.length - 1] : c.wsel].name;
         v.marker = { ...markerOf(c), species: c.run.roster[0].species };
+        if (c.me && Number.isInteger(c.me.gfx)) v.marker.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
         v.walking = !!c.walk;
         v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
         if (c.wmenu) {
@@ -459,6 +532,31 @@ export function createCampaign(host) {
           v.hits = rows.map((_, i) => ({ kind: 'row', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
         }
         if (c.wmsg) v.msg = c.wmsg.slice();
+        return v;
+      }
+      case 'profile': {
+        const P = c.prof, d = P.draft, G = CGEOM.prof, L = host.looks;
+        const run = c.run || (c.saved && c.saved.run) || null;
+        v.header = word('trainer');
+        v.draft = clone(d);
+        v.rows = PROF_ROWS.map((id) => {
+          const label = word({ paint: 'colours', front: 'figure' }[id] || id);
+          if (id === 'name') return { id, label, value: d.name || word('none') };
+          if (id === 'save' || id === 'back') return { id, label, value: '' };
+          const p = placeOf(id, d, L);
+          return { id, label, value: word('count', { a: p.i, b: p.n }), arrows: p.n > 1 };
+        });
+        v.menu = { rows: v.rows, cursor: P.row, ...G };
+        v.stats = [word('storyCount', { a: run ? Math.min(run.cleared, N) : 0, b: N }), word('won', { n: c.mestats.won }), word('lost', { n: c.mestats.lost })];
+        v.me = c.me ? { id: c.me.id, name: c.me.name } : null;
+        v.busy = !!P.busy;
+        if (P.msg) v.msg = P.msg.slice();
+        v.hits = [];
+        v.rows.forEach((r, i) => {
+          const y = G.y + i * G.pitch;
+          if (r.arrows) v.hits.push({ i, arrow: 'left', x: G.x + 40, y, w: 28, h: G.pitch }, { i, arrow: 'right', x: G.x + G.w - 28, y, w: 28, h: G.pitch });
+          v.hits.push({ i, x: G.x, y, w: G.w, h: G.pitch });
+        });
         return v;
       }
       case 'center': {
@@ -533,6 +631,8 @@ export function createCampaign(host) {
       case 'battle': case 'quick': {
         v.inner = innerGame(c).tactics.view(c.inner);
         v.mode = v.inner.mode;
+        // the battle intro: the player's own front figure beside the first PLAYER PHASE banner (the Arena trainer's card.front)
+        if (c.scene === 'battle' && c.me && Number.isInteger(c.me.front) && v.inner.banner && v.inner.banner.side === 0 && c.inner.sim && c.inner.sim.turn === 1) v.intro = { front: c.me.front, name: c.me.name };
         return v;
       }
       default: return v;
@@ -556,10 +656,10 @@ export function createCampaign(host) {
       battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
       if (b.kind === 'wild') battle.foes = clone(b.foes);
     }
-    if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center'].includes(c.scene)) return null;     // mid-reward: the save waits for the map
+    if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'profile'].includes(c.scene)) return null;     // mid-reward: the save waits for the map
     return { key: 'campaign', record: { run: clone(c.run), battle } };
   }
   function stage(c) { const g = innerGame(c); return g && c.inner ? { game: g, model: c.inner } : null; }
 
-  return { init, press, pointer, tick, view, saveRecord, stage, titleRows, menuRows, CGEOM, region, nodeOfStage: (i) => nodeOfStage(region, i) };
+  return { init, press, pointer, tick, view, saveRecord, stage, titleRows, menuRows, CGEOM, region, nodeOfStage: (i) => nodeOfStage(region, i), setMe, setName, saved, PROF_ROWS };
 }

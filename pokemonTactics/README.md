@@ -71,6 +71,18 @@ Not done, and why: haptics (iOS Safari has no `navigator.vibrate`, and Delta mak
 L / R (Apple advises against controller letters, but the game's own text says L / R); the map menu still opens with its cursor on END TURN (a
 `model.js` change, outside this pad).
 
+## The trainer (shared with the Pokemon Arena account)
+
+Tactics opens the Arena's own profile store (`pokemonarena/js/store.js`, the same IndexedDB) and takes the ACTIVE Arena trainer as the player
+(`js/account.js`, `js/trainer.js`): its name, its card's look (the ROM walker, in its ROM colours and hair: `look_paint.js`) and its front figure.
+The look is the world-map marker; the front figure and the name stand beside the first PLAYER PHASE banner of every campaign battle. TRAINER (on the
+title, and in every town's menu) is an in-picture profile: NAME (the Arena's text entry, `textentry.js`; a real keyboard types), LOOK, COLOURS, HAIR,
+FIGURE (left / right, or a tap on the arrows, through the ROM's lists), SAVE, BACK, and the Tactics record (STORY cleared / stages, battles WON and
+LOST). SAVE writes back only through `trainer_store.js` (`updateTrainer`: name + card, a compare-and-swap; `createTrainer` when the browser has no
+trainer yet), copies the look to `arena.avatar` as the Arena does, and refuses a profile of a newer build (read-only). The battle record is kept
+OUT of the profile (`localStorage tactics.stats.v1`, per trainer id) so Tactics never fills the profile's undo ring. The ROM's story lines Tactics
+shows hold no player-name buffer (no 0xFD byte in any of them, checked against the ROM), so there is no {PLAYER} slot to fill yet.
+
 ## Tests
 
 Run from the repo root, one at a time:
@@ -86,6 +98,8 @@ node tools/pokemonTactics_campaign_test.mjs    # the campaign: ROM story, progre
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_campaign_test.mjs   # + phone journey: new game, starter, stage 1, reload, CONTINUE, mid-stage reload
 node tools/pokemonTactics_world_test.mjs       # the world map: region picture, nodes, roads, unlock order, ROM wild tables, wild battle + recruit, Center, party, save v2 + migration
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_world_test.mjs      # + phone journey: world map, Cherrygrove, a wild battle on Route 30, Center, reload, CONTINUE
+node tools/pokemonTactics_trainer_test.mjs     # the trainer: ROM looks / figures, the Arena profile read and written back (name + card only), TRAINER screen, marker, battle intro
+TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_trainer_test.mjs    # + cross-app proof: a trainer made on the Arena page shows in Tactics; a change in Tactics shows in the Arena hub
 ```
 
 `tools/pokemonTactics_play.mjs` is the scripted player the screen, audit and page tests use. Scratch output goes to `TACTICS_OUT` (default

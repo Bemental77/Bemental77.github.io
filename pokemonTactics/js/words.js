@@ -67,6 +67,22 @@ export const WORDS = Object.freeze({
   swap: 'SWAP',
   healed: 'YOUR POK{E}MON ARE HEALED',
   hpOf: 'HP {a}/{b}',
+  // the trainer (the Pokemon Arena account: name, look, colours, hair, front figure)
+  trainer: 'TRAINER',
+  name: 'NAME',
+  look: 'LOOK',
+  colours: 'COLOURS',
+  hair: 'HAIR',
+  figure: 'FIGURE',
+  count: '{a}/{b}',
+  storyCount: 'STORY {a}/{b}',
+  won: 'WON {n}',
+  lost: 'LOST {n}',
+  yourName: 'YOUR NAME?',
+  notSaved: 'NOT SAVED',
+  notKept: 'THIS BROWSER KEEPS NO SAVES',
+  readOnly: 'MADE BY A NEWER VERSION',
+  badName: 'THAT NAME CANNOT BE USED',
 });
 
 const used = new Set();

@@ -12,16 +12,23 @@
 // Import-safe in Node: nothing runs unless `document` exists.
 //
 // Test hook: window.__tacticsHub = { state: 'boot' | 'ready' | 'error', kind, error, seed, model(), view(), press(a), pointer(ev), tick(n), pause(v),
-//   hash(), commands(), replayHash(), frameHash(), canvasHash(), words(), said() }
+//   hash(), commands(), replayHash(), frameHash(), canvasHash(), words(), said(), entry(), type(input), me(), account() }
+//
+// THE ARENA ACCOUNT (account.js): the page opens the Arena's own profile store (pokemonarena/js/store.js, the same IndexedDB as /pokemonarena/) and
+// hands the active trainer to the campaign (C.setMe): the world-map marker, the battle intro's front figure, the TRAINER screen. SAVE there writes back
+// through trainer_store.js (name + card only). Another tab's change arrives on the store's channel and is shown at once. Tactics' own record (battles
+// won / lost) is localStorage tactics.stats.v1, beside the profile, never inside it. While the Arena's text entry is open, a real keyboard types.
 
 import { loadVerifiedRom } from '../../pokemonarena/js/romfetch.js';
 import { describeRomError, showRomError } from '../../pokemonarena/js/rom_error.js';
 import { fitPicture, createFullscreen, stackBelow } from '../../pokemonarena/js/screenfit.js';
 import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
 import { hintFor } from '../../pokemonarena/js/hints.js';
+import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
 import { fallbacks } from './words.js';
+import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
 const STEP_MS = 1000 / GBA_FPS;
@@ -51,7 +58,7 @@ async function main() {
   const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null };
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
-  let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null;
+  let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
   const mbs = (n) => (n / 1048576).toFixed(1);
 
   /* ---- errors: the Arena's one error experience ---- */
@@ -129,6 +136,30 @@ async function main() {
   }
 
   /* ---- the model: the campaign (campaign.js) around the stage games (model.js) ---- */
+  /* ---- the Arena account ---- */
+  const statsNow = () => statsOf(parseStats(get(STATS_KEY)), acct && acct.row() ? acct.row().id : null);
+  function applyMe() { if (!camp || !G) return; camp = C.setMe(camp, acct ? meOf(acct.row(), G.looks, lookOf()) : null, statsNow()); }
+  async function openAcct() {
+    try {
+      const [S, A, L] = await Promise.all([import('../../pokemonarena/js/store.js'), import('./account.js'), import('../../pokemonarena/js/center_look.js')]);
+      lookOf = () => L.loadLook(store);
+      const st = await S.openStore();
+      acct = await A.openAccount({ store: st, storage: store });
+      acct.onChange(() => { applyMe(); hook.meChanged = (hook.meChanged | 0) + 1; });
+      hook.accountStatus = acct.status;
+    } catch (e) { acct = null; hook.accountError = String(e && e.message ? e.message : e); }
+    applyMe();
+    hook.accountReady = true;
+  }
+  async function saveTrainer(draft) {
+    let r;
+    try { r = acct ? await acct.save(patchOf(draft)) : { ok: false, code: 'not-saved' }; } catch (e) { r = { ok: false, code: 'store', message: String(e && e.message) }; }
+    hook.lastTrainerSave = { ok: !!r.ok, code: r.code || null };
+    camp = C.saved(camp, r);
+    applyMe();
+  }
+  function bump(won) { put(STATS_KEY, JSON.stringify(bumpStats(parseStats(get(STATS_KEY)), acct && acct.row() ? acct.row().id : null, won))); applyMe(); }
+
   function run(r) {
     camp = r.model;
     const st = C.stage(camp);
@@ -140,11 +171,14 @@ async function main() {
       if (e.mode === 'campaign' && e.type === 'badSave') { const raw = get(CAMP_KEY); if (raw) put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); lastWritten.campaign = null; }
       if (e.type === 'newRun') { drop(CAMP_KEY); lastWritten.campaign = null; }
       if (e.type === 'continue' && e.mode === 'quick') lastWritten.quick = JSON.stringify(T.commands(model));
+      if (e.type === 'saveTrainer') saveTrainer(e.draft);
+      if ((e.type === 'won' || e.type === 'lost') && camp.battle) bump(e.type === 'won');
     }
     writeSave();
   }
-  const press = (a) => { if (!camp) return; run(C.press(camp, a)); };
-  const pointer = (ev) => { if (!camp) return; run(C.pointer(camp, ev)); };
+  const press = (a) => { if (!camp) return; run(G.press(camp, a)); };
+  const pointer = (ev) => { if (!camp) return; run(G.pointer(camp, ev)); };
+  const typeText = (input) => { if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
 
   /* ---- drawing ---- */
   const img = new ImageData(SCREEN_W, SCREEN_H);
@@ -157,6 +191,9 @@ async function main() {
   // a plain-text mirror of the picture for screen readers (the canvas itself has only a static label)
   function speak(v) {
     let s = '';
+    const ent = G.entry();
+    if (ent) { s = speakEntry(ent); if (s !== lastSpoken) { lastSpoken = s; els.live.textContent = s; } return; }
+    if (v.scene === 'profile') { const r = v.rows[v.menu.cursor]; s = 'Trainer. ' + (v.draft.name || 'No name') + '. ' + r.label + (r.value ? ' ' + r.value : '') + '.' + (v.msg ? ' ' + v.msg.join(' ') + '.' : ''); if (s !== lastSpoken) { lastSpoken = s; els.live.textContent = s; } return; }
     if (v.inner) { const w = v.inner; v = { ...w, msg: v.msg || w.msg, menu: v.menu || w.menu }; }
     if (v.starters) s = v.header + '. ' + v.starters.filter((x) => x.on).map((x) => x.name).join('') + '.' + (v.msg ? ' ' + v.msg.join(' ') + ' ' + v.menu.rows[v.menu.cursor].label + '.' : '');
     else if (v.scene === 'world') { const r = v.menu && v.menu.rows[v.menu.cursor]; s = 'World map. ' + v.header + '.' + (v.msg ? ' ' + v.msg.join(' ') + '.' : r ? ' ' + (r.no ? r.no + ' ' : '') + r.label + (r.clear ? ' ' + r.clear : '') + '.' : ''); }
@@ -173,6 +210,19 @@ async function main() {
     else if (v.info) s = v.info.name + ', level ' + v.info.level + ', HP ' + v.info.hp + ' of ' + v.info.maxHp + '.';
     if (s !== lastSpoken) { lastSpoken = s; els.live.textContent = s; }
   }
+
+  /* ---- a REAL KEYBOARD types into the Arena's text entry while it is open (the Arena's rule, pokemonarena/js/boot.js): printable keys, Backspace, Enter,
+   *      Escape, Delete, Home / End and left / right are text, taken before the input layer can read M as A or N as B ---- */
+  const TEXT_KEYS = Object.freeze({ Backspace: 'backspace', Enter: 'enter', Escape: 'escape', Delete: 'delete', ArrowLeft: 'left', ArrowRight: 'right', Home: 'home', End: 'end' });
+  window.addEventListener('keydown', (e) => {
+    if (!G || !G.entry() || dialogOpen || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229) return;
+    let inp = null;
+    if (Object.prototype.hasOwnProperty.call(TEXT_KEYS, e.key)) inp = { key: TEXT_KEYS[e.key] };
+    else if (typeof e.key === 'string' && e.key.length === 1) inp = { text: e.key };
+    else return;
+    e.preventDefault(); e.stopPropagation();
+    typeText(inp);
+  }, true);
 
   /* ---- input ---- */
   function wireInput() {
@@ -220,7 +270,7 @@ async function main() {
       requestAnimationFrame(loop);
       try {
         const dt = Math.min(250, now - last); last = now;
-        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; run(C.tick(camp)); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; run(G.tick(camp)); } if (n >= 8) acc = 0; }
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
     };
@@ -240,7 +290,12 @@ async function main() {
       cview: () => C.view(camp),
       press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
-      tick: (n = 1) => { for (let i = 0; i < n; i++) run(C.tick(camp)); draw(); return C.view(camp).mode || camp.scene; },
+      tick: (n = 1) => { for (let i = 0; i < n; i++) run(G.tick(camp)); draw(); return C.view(camp).mode || camp.scene; },
+      type: (input) => { typeText(input); return G.entry(); },
+      entry: () => G.entry(),
+      me: () => camp.me,
+      account: () => (acct ? { row: acct.row(), status: acct.status } : null),
+      refreshAccount: async () => { if (acct) { await acct.refresh(); applyMe(); } return camp.me; },
       pause: (v) => { hook.paused = !!v; },
       busy: () => T.busy(model),
       hash: () => (model ? T.hash(model) : ''),
@@ -290,6 +345,7 @@ async function main() {
       camp = C.init({ seed, saved: readCampaign(), quick: readSave() });
       model = null;
       makeHook(seed);
+      openAcct();
     } catch (e) {
       if (!verify) { showError(describeRomError(e)); return; }
       let bad = null; try { await verify(); } catch (ve) { bad = ve; }
