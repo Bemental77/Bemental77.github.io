@@ -431,6 +431,22 @@ export function createTactics(env) {
     const u = id ? unitById(m.sim, id) : null;
     if (u && u.alive) m.cursor = u.cell;
     m.sel = null;
+    if (m.sim && !m.sim.over && m.sim.phase === 0) { const nx = nextReady(m, id, 1); if (nx) m.cursor = nx.cell; }
+  }
+  /** Your units that can still act this phase, in unit order. */
+  function readyUnits(m) { return m.sim ? m.sim.units.filter((u) => u.side === 0 && order.canAct(m.sim, u.id)) : []; }
+  /** The ready unit after (dir 1) or before (dir -1) unit id `from` (or the one under the cursor), wrapping; null when none can act. */
+  function nextReady(m, from, dir) {
+    const r = readyUnits(m);
+    if (!r.length) return null;
+    const all = m.sim.units.filter((u) => u.side === 0);
+    let at = all.findIndex((u) => u.id === from);
+    if (at < 0) { const c = unitAt(m.sim, m.cursor); at = c ? all.findIndex((u) => u.id === c.id) : -1; }
+    for (let k = 1; k <= all.length; k++) {
+      const u = all[((at + dir * k) % all.length + all.length) % all.length];
+      if (r.indexOf(u) >= 0 && (u.id !== from || r.length === 1)) return u;
+    }
+    return r[0];
   }
   function back(m) {
     switch (m.mode) {
@@ -498,6 +514,13 @@ export function createTactics(env) {
           return out();
         }
         if (action === 'b') { back(m); return out(); }
+        if (action === 'l' || action === 'r' || action === 'select') {
+          if (m.mode === 'select') back(m); else if (m.mode === 'peek') { m.peek = null; m.mode = 'free'; }
+          const c = unitAt(m.sim, m.cursor);
+          const nx = nextReady(m, c && c.side === 0 ? c.id : null, action === 'l' ? -1 : 1);
+          if (nx) m.cursor = nx.cell;
+          return out();
+        }
         if (action === 'start' && m.mode === 'free') { m.mode = 'mapmenu'; m.menu = { cursor: 0 }; return out(); }
         return out();
       case 'action': case 'mapmenu': {
@@ -698,6 +721,11 @@ export function createTactics(env) {
       v.duel = { left: unitInfo(m, L, m.shown[L.id].hp), right: unitInfo(m, R, m.shown[R.id].hp) };
     }
     const a = m.cur || null;
+    if (m.scene === 'map' && !s.over && !(a && a.k === 'banner') && !v.duel && !v.forecast && !v.moves && !(a && a.k === 'msg')) {
+      const mine = s.units.filter((u) => u.side === 0 && u.alive), rdy = readyUnits(m).length;
+      const up = (v.info && v.info.place === 'top') || (v.cursor && v.cursor.y - m.cam.y < 40) || (v.menu && v.menu.y < 40 && v.menu.x > 120);
+      v.turnTag = { side: s.phase, place: up ? 'bottom' : 'top', lines: [word('turn', { n: s.turn }), s.phase === 0 ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };
+    }
     if (a && a.k === 'msg') v.msg = a.lines.slice();
     if (a && a.k === 'banner') v.banner = { lines: [word(a.side === 0 ? 'playerPhase' : 'enemyPhase'), word('turn', { n: a.turn })], side: a.side };
     if (m.scene === 'result' && m.result) {

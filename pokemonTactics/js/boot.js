@@ -136,7 +136,7 @@ async function main() {
       const keysEl = els.keys, first = keysEl.textContent;
       const tail = (src) => {
         const g = (a) => { try { return input.glyph(a, src) || ''; } catch (_e) { return ''; } };
-        if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range';
+        if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
         if (src === 'mouse' || src === 'touch') return 'an empty cell: END TURN \u00b7 a foe: its range';
         return '';
       };

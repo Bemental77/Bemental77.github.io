@@ -17,6 +17,8 @@ export const WORDS = Object.freeze({
   playerPhase: 'PLAYER PHASE',
   enemyPhase: 'ENEMY PHASE',
   turn: 'TURN {n}',
+  readyCount: 'PLAYER {a}/{b}',
+  enemy: 'ENEMY',
   fight: 'FIGHT',
   wait: 'WAIT',
   endTurn: 'END TURN',

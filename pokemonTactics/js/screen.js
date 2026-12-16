@@ -208,6 +208,13 @@ export function createScreen({ ui, world, art, stage }) {
     h.textCentre(f, 'normal', b.lines[0], g.x + g.w / 2, g.y + 1, b.side === 0 ? TEXT.dark : TEXT.red);
     h.textCentre(f, 'normal', b.lines[1], g.x + g.w / 2, g.y + 17);
   }
+  // the turn tag (Fire Emblem's phase/turn box): always on the map, top-right, or bottom-right when the cursor or a top window is up there
+  function drawTurnTag(f, t) {
+    const w = 72, x = SCREEN_W - 8 - w, y = t.place === 'top' ? 10 : SCREEN_H - 10 - 26;
+    ui.drawWindow(f, x, y, w, 26);
+    h.textCentre(f, 'small', t.lines[0], x + w / 2, y - 3);
+    h.textCentre(f, 'small', t.lines[1], x + w / 2, y + 10, t.side === 0 ? TEXT.dark : TEXT.red);
+  }
   function drawTitle(f, t, tick) {
     f.rgba.set(ui.env(0).rgba);
     let sp = null; try { sp = ui.sprite(155, 'foe', { frame: (tick >> 5) & 1 }); } catch (_e) { sp = null; }
@@ -223,6 +230,7 @@ export function createScreen({ ui, world, art, stage }) {
     const f = new Frame();
     if (view.scene === 'title') { drawTitle(f, view.title, view.tick | 0); return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba }; }
     drawMap(f, view);
+    if (view.turnTag) drawTurnTag(f, view.turnTag);
     if (view.info) drawInfo(f, view.info);
     if (view.duel) drawDuel(f, view.duel);
     if (view.menu) drawMenu(f, view.menu);
