@@ -195,7 +195,7 @@ const starts = [];   // [{ chapter, save }]: each chapter's start, for the page
 
 // 6. every Johto save in the part's range continues, its progress kept
 for (let k = K0; k <= R.story.stages.length; k++) {
-  const f = { v: 4, kind: 'tactics.campaign', run: { starter: STARTER, roster: [P.newMember(pack, STARTER, 60)], cleared: k, at: 'newbark', bag: {}, region: 'johto' }, battle: null, at: 1 };
+  const f = { v: P.SAVE_SCHEMA /* (v3) the current order: a schema-4 save counts without the friend's stage 0 */, kind: 'tactics.campaign', run: { starter: STARTER, roster: [P.newMember(pack, STARTER, 60)], cleared: k, at: 'newbark', bag: {}, region: 'johto' }, battle: null, at: 1 };
   const s = P.decodeSave(pack, JSON.stringify(f), R.story.stages.length, G.saveWorld);
   c.ok(!!s, 'a Johto save of ' + k + ' stages won loads');
   const d = makeDriver(G, 11, JOHTO); d.c = G.C.init({ seed: 11, saved: s }); d.press('a');

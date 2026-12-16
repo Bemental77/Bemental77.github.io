@@ -63,6 +63,7 @@
   },
   {
    "id": "lake-of-rage",
+   "turnLimit": 45,
    "map": {
     "group": 24,
     "num": 23

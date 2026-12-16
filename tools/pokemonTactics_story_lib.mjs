@@ -25,15 +25,17 @@ export async function buildStoryGame() {
 }
 /** The campaign game with Johto's story (SoulGold's own scripts, story.beats.johto.json) -- and Kanto's when the Ultra Violet ROM is here. */
 export const JOHTO = 'johto';
-export async function buildJohtoGame({ withUv = false, parts = true } = {}) {
+export async function buildJohtoGame({ withUv = false, parts = false } = {}) {
   const { buildCampaignGame } = await tmod('campaign_game.js');
   const rom = readRom();
   const uv = withUv && fs.existsSync(UV_PATH) ? new Uint8Array(fs.readFileSync(UV_PATH)) : null;
   // the story parts merged in as boot.js does (their stages and nodes always join the region; their chapters join the zone's beat file when it is loaded).
-  // [story:johto-rockets] `parts`: true (default) every part the manifest names, false none, a list of file names just those
-  const beatFiles0 = { [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) };
-  const { storyManifest, beatFiles } = parts === false ? { storyManifest: rd('pokemonTactics/story.manifest.json'), beatFiles: beatFiles0 }
-    : await mergedStory(rd('pokemonTactics/story.manifest.json'), beatFiles0, parts === true ? null : parts);
+  // [story:johto-rockets] `parts`: Johto's own parts -- false (default) none (the base file's story: New Bark .. Falkner), true every one the manifest
+  // names, a list of file names just those. Every other zone's parts are always merged
+  const sm0 = rd('pokemonTactics/story.manifest.json'), beatFiles0 = { [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) };
+  const johtoParts = (sm0.regions[JOHTO] && sm0.regions[JOHTO].parts) || [];
+  const only = partFiles().filter((f) => !johtoParts.includes(f) || parts === true || (Array.isArray(parts) && parts.includes(f)));
+  const { storyManifest, beatFiles } = await mergedStory(sm0, beatFiles0, only);
   return buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest,
     textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles });
 }

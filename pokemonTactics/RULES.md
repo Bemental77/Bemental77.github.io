@@ -700,6 +700,9 @@ in the order they will act; the one that acts next is underlined in red and name
   merged by `js/story_parts.js` before the game is built): each carries its own stages, world nodes, rival meetings and chapters, is placed by its
   `order` number, and its first chapter's `requires: ['@prev']` waits for whatever chapter is before it. A part whose node id already exists
   extends that node (the Radio Tower's stages join Goldenrod's).
+- ONE loader for every part file (Kanto's `story.part.kanto-uv.k1k2.json` and Johto's two): parts merge by `order` (ties: the manifest's order);
+  a part with `after: { stage, chapter }` and no `order` is pinned straight after the part that owns that chapter or stage. A part whose stage,
+  rival, chapter or beat id is already taken is REFUSED (story_parts.js throws PartError; the rule audit names it), never half merged.
 - The Rockets' span, order 30, 7 chapters, every beat SoulGold's own script: 1 Mahogany (Route 43, the toll gate, the Lake of Rage, the red
   Gyarados, Lance, the souvenir shop), 2 the Rocket Hideout (the alarm statues, Lance's heal, the passwords, the rival, Petrel, the Murkrow, the
   door, Ariana's two-on-one with Lance, the three Electrodes, HM Whirlpool), 3 the Mahogany Gym (Pryce, the Glacierbadge, Elm's call), 4 the Radio
@@ -710,14 +713,28 @@ in the order they will act; the one that acts next is underlined in red and name
   picks between several trainers (`alias`: Pryce's three badge-count versions, the friend as Gold or Crystal); the hideout's B2F is two stages
   (its top and its bottom are joined only through B3F's stairs); a stage's deploy cell (`entryCell`) is chosen where the party can reach every
   foe; the Blackthorn Gym is one floor on the battle grid (`open`: exactly the cells the Gym's own floor-puzzle scripts lay, the test checks it).
+  The Lake of Rage (a 46x46 lake, its four trainers on three shores) has 45 turns before TIME UP, not 30 (`turnLimit`): with FACING and HEIGHT
+  (`fh`) climbing the shores, the suite's player needed 34-40 turns there (MEASURED, 3 seeds, a L100 team of six; 27 without `fh`).
 - **The walker, as the ROM has it:** a closed door with a sign on it whose own script lays that very tile (the Underground's basement door, the
   Basement Key) is a wall until the script has laid it; a cell with a one-way wall behaviour (0x30-0x37, the Radio Tower's shutter) cannot be
   crossed through its blocked edge; `checkpartymove` answers "a Pokemon knows it" when the bag holds the HM and the badge flag is set (the
   whirlpool asks for move 15 after its own Glacierbadge check; the HM is Whirlpool, item 691: **inferred**, the move -> HM pairing is read off the
   scripts). The Elder's quiz is the ROM's five lists; its right rows are the ones its script's branches accept.
 - **Not played:** the Elder's optional Dratini gift (its script calls native code 0x0A2380E5 whose inline arguments are not measured); the
-  post-game rematches; the wild battles (the red Gyarados, the Electrodes) pass as won until the catching system takes the hook, and the red
-  Gyarados joins the run while the roster has room (the beat file's `wildJoin`).
+  post-game rematches. The wild battles (the red Gyarados, the Electrodes): the catching system takes them as wild battles on the chapter node's
+  wild field (`field`); this span's nodes have none, so the ROM script goes on as after a won battle and the red Gyarados joins the run while the
+  roster has room (the beat file's `wildJoin`; only a zone whose beat file has that list falls back this way, any other refuses: NO BATTLE HERE).
+
+### Johto's League part (`story.part.johto-league.json`)
+
+- Order 40, after the Rockets' span (`'@prev'` = Blackthorn), 10 chapters, every beat SoulGold's own script on its own map: 1 Elm's Master Ball,
+  2 the Dance Theater (Silver thrown out, then the five Kimono Girls, one boss stage per ROM trainerbattle), 3 the Tin Tower (its floors, the
+  dance, Ho-Oh; the ROM's own setflag 0x2AF), 4 the Whirl Islands (Lugia, only when the Radio Director's answer, var 0x406F, is 1; optional), 5
+  Route 27, 6 Route 26, 7 the Victory Road gate, 8 the rival on Victory Road 3F (his trainer by starter from var 0x4023), 9 the Elite Four (Will,
+  Koga, Bruno, Karen, each a boss stage on its own ROM room), 10 Lance and the Hall of Fame's map script run to its end.
+- **Site choices:** Route 27's Jose (on a land patch reached only by Surf) is not a stage; Victory Road 1F / 2F are not walked; the legendary
+  encounter special 0x158 does nothing (no legendary battle); the credits (special 0x12E) are not played; the callnative before Ho-Oh's cry
+  (0xA05BDC1) takes 8 inline bytes (MEASURED: the next command is playmoncry 250). The Kanto post-game is not in this part.
 
 ## Track A: BREAK, fainting modes, the difficulty curve (2026-12-16; rules version 3, features `break` and `curve`: CONTRACT.md "Rule features")
 

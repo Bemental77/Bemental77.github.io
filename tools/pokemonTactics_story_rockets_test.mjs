@@ -53,7 +53,7 @@ const bf = ms.beatFiles[JOHTO];
 c.ok((ms.merged[JOHTO] || []).includes('johto-rockets'), 'the part merges onto the Johto story', J(ms.merged));
 c.eq(SC.checkBeatFile(bf), [], 'the Johto story with the parts merged is a BeatFile');
 const at = bf.chapters.findIndex((ch) => ch.id === part.chapters[0].id);
-c.eq(bf.chapters.slice(at).map((ch) => ch.id), part.chapters.map((ch) => ch.id), 'the part\'s chapters follow the story before it, in the part\'s order');
+c.eq(bf.chapters.slice(at, at + part.chapters.length).map((ch) => ch.id), part.chapters.map((ch) => ch.id), 'the part\'s chapters follow the story before it, in the part\'s order');
 c.eq(bf.chapters[at].requires, [bf.chapters[at - 1].id], 'the first chapter\'s \'@prev\' is the chapter before it (' + bf.chapters[at - 1].id + ')');
 const G = await buildJohtoGame({ parts: true });
 const R = G.regions[JOHTO], M = R.storyMode, rom = R.kit.rom, W = R.world, pack = R.pack;
@@ -153,7 +153,7 @@ for (let i = 0; i < 3; i++) c.eq(firstTrainer('underground-rival', (S) => { S.va
 
 // 5. played as a player, from a save at the span's first stage to the end
 function saveAt(k) {
-  const f = { v: 4, kind: 'tactics.campaign', run: { starter: STARTER, roster: [P.newMember(pack, STARTER, 40)], cleared: k, at: 'newbark', bag: {}, region: 'johto' }, battle: null, at: 1 };
+  const f = { v: P.SAVE_SCHEMA /* (v3) the current order: a schema-4 save counts without the friend's stage 0 */, kind: 'tactics.campaign', run: { starter: STARTER, roster: [P.newMember(pack, STARTER, 40)], cleared: k, at: 'newbark', bag: {}, region: 'johto' }, battle: null, at: 1 };
   return P.decodeSave(pack, JSON.stringify(f), R.story.stages.length, G.saveWorld);
 }
 const starts = [];

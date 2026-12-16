@@ -260,6 +260,16 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         const node = (B.chapterOf(S.side || S.chapterId) || {}).node;
         if (c.replay) { handle(c, town.battleDone(c.ow, S, 'won'), api, fx); continue; }
         if (!c.run || !api.toWild || !node || !api.toWild(node, [{ species: e.tb.wild.species, level: e.tb.wild.level }], { recruit: !e.tb.resultVar /* [story:full-2] the Tower ghost */ })) {
+          // [story:wild] (v3 merge) a zone whose beat file has a `wildJoin` list (Johto's Rockets' span: the red Gyarados, the hideout's Electrodes)
+          // and no wild field on the chapter's node: the ROM script goes on as after a won battle, and a species the list names joins the run (the
+          // recruit path: only while the roster has room); any other is passed as beaten
+          if (c.run && Array.isArray(beatFile.wildJoin)) {
+            const w = e.tb.wild, r = town.battleDone(c.ow, S, 'won');
+            const joined = wildJoin.has(w.species) && c.run.roster.length < MAX_ROSTER;
+            if (joined) api.addMember(w.species, w.level);
+            fx.push({ type: 'storyWild', species: w.species, level: w.level, joined });
+            handle(c, r, api, fx); continue;
+          }
           c.owNote = { text: api.word('storyNoStage') };
           handle(c, town.battleDone(c.ow, S, 'refuse'), api, fx); continue;
         }
