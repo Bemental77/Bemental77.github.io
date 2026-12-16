@@ -62,10 +62,12 @@ for (const [i, st] of story.stages.entries()) {
   for (const s of story.starters) {
     const tr = st.trainers(s.species);
     if (s !== story.starters[0] && st.entry.trainers.every((t) => t.id !== 0)) continue;
-    const g = G.stageGame(i, s.species, [newMember(pack, s.species, s.level)], null, false, []);   // [curve] the manifest's own stage (no rules features); the curve's: pokemonTactics_difficulty_test.mjs
+    const g = G.stageGame(i, s.species, [newMember(pack, s.species, s.level)], null, false, ['mapx']);   // [curve] the manifest's own stage (no curve; 'mapx' on: its waves); the curve's: pokemonTactics_difficulty_test.mjs
     // [genre:stage] the army is every trainer's whole party, capped by the manifest's foeCap, plus its extraWild wild Pokemon (genre_stage.js)
     const whole = tr.reduce((n, t) => n + t.trainer.party.length, 0), want = Math.min(whole, st.entry.foeCap || whole) + (st.entry.extraWild | 0);
-    c.ok(g.units.filter((u) => u.side === 1).length === want, 'stage ' + st.id + ': the foe army is every trainer\'s whole party (foeCap ' + (st.entry.foeCap || '-') + ', +' + (st.entry.extraWild | 0) + ' wild)', g.units.filter((u) => u.side === 1).length + ' vs ' + want);
+    // [mapx:stage] a wave trainer's party is not on the map at the start (it comes in a reinforcement wave); a wild wave adds its count
+    const onMap = g.units.filter((u) => u.side === 1).length, inWaves = (g.env.waves || []).reduce((n, w) => n + w.units.length, 0), wildW = (st.entry.reinforce || []).reduce((n, w) => n + (w.wild | 0), 0);
+    c.ok(onMap + inWaves === want + wildW, 'stage ' + st.id + ': the foe army is every trainer\'s whole party (foeCap ' + (st.entry.foeCap || '-') + ', +' + (st.entry.extraWild | 0) + ' wild, ' + inWaves + ' in waves)', onMap + '+' + inWaves + ' vs ' + want + '+' + wildW);
     c.ok(g.units.filter((u) => u.extra).every((u) => u.wild && u.trainer === tr.length), 'stage ' + st.id + ': the extra wild Pokemon are their own group and carry a wild record');
     const placed = g.tactics.begin(1).sim.units;
     c.ok(placed.every((u) => u.cell >= 0) && new Set(placed.map((u) => u.cell)).size === placed.length, 'stage ' + st.id + ': every unit starts on its own cell');

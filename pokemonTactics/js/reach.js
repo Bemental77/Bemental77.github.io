@@ -3,6 +3,7 @@
 // lower cell index (CONTRACT.md section 1).
 
 import { DIRS, neighbor, stepTo, canStand } from './terrain.js';
+import { seenSet, isHidden } from './fog.js';   // [mapx:fog]
 
 /** MOV = 4, +1 if base Speed >= 100, -1 if base Speed <= 50, +1 for Flying types (plan section 2; a site choice). */
 export function movOf(unit) {
@@ -36,7 +37,10 @@ export function reach(state, unitId) {
   const cost = new Array(n).fill(-1), prev = new Array(n).fill(-1), done = new Array(n).fill(false);
   if (!u || !u.alive || u.cell < 0) return { cost, prev, stops: [] };
   const occ = new Array(n).fill(null);
-  for (const o of state.units) if (o.alive && o.cell >= 0 && o.id !== u.id) occ[o.cell] = o;
+  // [mapx:fog] begin -- on a fog stage the player's units walk as if the foes they cannot see were not there (sim.js stops the walk at one: the ambush)
+  const seen = state.fog && u.side === 0 ? seenSet(state, 0) : null;
+  for (const o of state.units) if (o.alive && o.cell >= 0 && o.id !== u.id && !isHidden(state, o, seen)) occ[o.cell] = o;
+  // [mapx:fog] end
   const budget = movOf(u);
   cost[u.cell] = 0;
   for (;;) {

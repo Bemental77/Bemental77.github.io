@@ -17,16 +17,21 @@ import { check as objectiveCheck } from './objective.js';
 // hello carries their key, and a new feature is a new name in RULE_FEATURES, never a renumbering.
 export const RULES_VERSION = 3;
 export const GENRE_RULES = 2;                               // a save whose genre.gr is at least this plays the genre rules (below: plain)
-export const RULE_FEATURES = Object.freeze(['break', 'curve', 'sup']);   // what this build plays a NEW battle under (sorted): 'break' (Engage's BREAK, below), 'curve' (curve.js: the campaign's early-stage tuning), 'sup' (support.js: FE supports)
+import { RULES_FEATURES as RF_ALL } from './rules_features.js';
+export const RULE_FEATURES = RF_ALL;   // what this build plays a NEW battle under (rules_features.js, sorted): 'break' (Engage's BREAK, below), 'curve' (curve.js), 'mapx' (fog.js, waves.js), 'sup' (support.js)
 export const featKey = (list) => (Array.isArray(list) ? list.slice().sort().join(',') : '');
 export const featOn = (s, f) => !!(s && Array.isArray(s.feat) && s.feat.indexOf(f) >= 0);
 // [rules:features] end
 // [genre:objective] end
 // [track-b:rules] begin -- (integrated) track B's names for the one feature list above: 'sup' = supports (support.js: a ranked pair's HIT / AVO within 3 tiles)
-export const RULES_FEATURES = RULE_FEATURES;
 export const rulesTag = (features = RULE_FEATURES) => featKey([...features]);
 // [track-b:rules] end
 import { statusDefaults, afterHit, useStatus, upkeep } from './status.js';
+// [mapx:sim] begin -- Track C: reinforcements (waves.js) and fog of war (fog.js), rule feature 'mapx' (rules_features.js)
+import { initReserve, arrive, pending } from './waves.js';
+import { ambushCut } from './fog.js';
+export { RULES_FEATURES } from './rules_features.js';
+// [mapx:sim] end
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
@@ -46,7 +51,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, feat = null }) {   // [genre:objective] (plain) [rules:features] (feat)
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, feat = null, fog = null, waves = null }) {   // [genre:objective] (plain) [rules:features] (feat) [mapx:sim] (fog, waves)
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -84,6 +89,16 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
   }
   // [genre:objective] end
   if (!plain && Array.isArray(feat) && feat.length) st.feat = feat.slice().sort();   // [rules:features]
+  // [mapx:sim] begin -- a fog stage's sight, and the reinforcement waves still to come (made ready as the starting foes were)
+  if (fog) st.fog = { sight: Math.max(1, fog.sight | 0 || 3) };
+  initReserve(st, waves, (u) => {
+    if (!u.stages) u.stages = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0, eva: 0 };
+    if (u.hp === undefined) u.hp = u.maxHp;
+    if (u.wild && !(u.item > 0)) u.item = wildHeld(u.wild, dropDraw(seed, u.slot));
+    statusDefaults(u);
+    if (plain) for (const mv of u.moves || []) if (mv.kind === 'status' || mv.drain !== undefined || mv.recoil !== undefined) { mv.kind = 'off'; delete mv.inflict; delete mv.conf; delete mv.drain; delete mv.recoil; }
+  });
+  // [mapx:sim] end
   return st;
 }
 
@@ -250,6 +265,11 @@ export function step(state, command, combat) {
       const r = reach(s, u.id);
       if (r.stops.indexOf(cmd.to) < 0) throw new SimError('unreachable', u.id + ' -> ' + cmd.to);
       const from = u.cell;
+      // [mapx:sim] begin -- fog: a walk into a foe the player could not see stops on the cell before it (the ambush); that move cannot be cancelled
+      delete u.amb;
+      const amb = s.fog ? ambushCut(s, u, pathTo(r, cmd.to)) : null;
+      if (amb) { u.from = from; u.cell = amb.to; u.elev = s.terrain.e[amb.to]; u.moved = true; u.amb = 1; events.push({ t: 'move', unit: u.id, from, to: amb.to, path: amb.path, ambush: amb.foe }); break; }
+      // [mapx:sim] end
       u.from = from; u.cell = cmd.to; u.elev = s.terrain.e[cmd.to]; u.moved = true;
       events.push({ t: 'move', unit: u.id, from, to: cmd.to, path: pathTo(r, cmd.to) });
       break;
@@ -258,6 +278,7 @@ export function step(state, command, combat) {
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
       if (!u.moved) throw new SimError('not-moved', u.id);
+      if (u.amb) throw new SimError('already-moved', u.id + ' (ambushed)');   // [mapx:sim]
       u.cell = u.from; u.elev = s.terrain.e[u.cell]; u.moved = false; u.from = -1;
       events.push({ t: 'cancel', unit: u.id, to: u.cell });
       break;
@@ -301,7 +322,7 @@ export function step(state, command, combat) {
   const ob = alive[0] > 0 ? objectiveCheck(s, 'cmd') : null;
   if (ob) s.over = { winner: ob.winner };
   // [genre:objective] end
-  if (s.over) { /* decided by the objective */ } else if (alive[1] === 0) s.over = { winner: 0 };
+  if (s.over) { /* decided by the objective */ } else if (alive[1] === 0 && !pending(s) /* [mapx:sim] foes still to come */) s.over = { winner: 0 };
   else if (alive[0] === 0) s.over = { winner: 1 };
   if (s.over) { events.push({ t: 'over', winner: s.over.winner }); return { state: s, events }; }
   if (order.phaseOver(s)) {
@@ -309,6 +330,7 @@ export function step(state, command, combat) {
     s.phase = nx.phase; s.turn = nx.turn;
     for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
+    arrive(s, events);                                       // [mapx:sim] the reinforcements due this enemy phase
     upkeepLoop(s, order, combat, events);
   }
   return { state: s, events };
@@ -321,7 +343,7 @@ function upkeepLoop(s, order, combat, events) {
     // (items track) the new phase's units' turn-start items (Leftovers, Black Sludge), in unit order, then status.js upkeep
     if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
     if (!s.plain) upkeep(s, s.phase, combat, (n) => rand(s, n), events);
-    const has = (side) => s.units.some((x) => x.alive && x.side === side);
+    const has = (side) => s.units.some((x) => x.alive && x.side === side) || (side === 1 && pending(s) > 0);   // [mapx:sim] (foes still to come)
     const w = !has(1) ? 0 : !has(0) ? 1 : -1;
     if (w >= 0) { s.over = { winner: w }; events.push({ t: 'over', winner: w }); return; }
     // [genre:objective] begin -- defend / survive decide when a phase passes (objective.js)
@@ -333,6 +355,7 @@ function upkeepLoop(s, order, combat, events) {
     s.phase = nx.phase; s.turn = nx.turn;
     for (const x of s.units) if (x.side === s.phase) { x.moved = false; x.acted = false; x.from = -1; }
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
+    arrive(s, events);                                       // [mapx:sim]
   }
 }
 
@@ -354,8 +377,8 @@ export function fnv1a(str) {
 export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
-export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, feat = null }, combat) {
-  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, feat });   // [rules:features] (feat)   // [genre:objective] (objective)
+export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, feat = null, fog = null, waves = null }, combat) {   // [mapx:sim] (fog, waves)
+  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, feat, fog, waves });   // [rules:features] (feat)   // [genre:objective] (objective)
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);

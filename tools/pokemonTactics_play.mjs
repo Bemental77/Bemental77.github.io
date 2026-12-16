@@ -106,6 +106,7 @@ export function makePlayer(game) {
         // rows are found by id (FIGHT / STATUS / WAIT), never by position
         const rowOf = (id) => v.menu.rows.findIndex((r) => r.id === id);
         if (v.menu.rows[rowOf('fight')].disabled && plan.k !== null) { plan.k = null; }
+        if (plan.k !== null && unitById(s, plan.unit).cell !== plan.stop) plan.k = null;   // [integrate] an AMBUSH (fog.js) stopped the walk short: the planned target may be out of reach, so wait
         const w2 = plan.k === null ? rowOf('wait') : rowOf('fight');
         return v.menu.cursor === w2 ? 'a' : (v.menu.cursor < w2 ? 'down' : 'up');
       }

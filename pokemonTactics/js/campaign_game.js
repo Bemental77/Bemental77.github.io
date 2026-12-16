@@ -37,6 +37,7 @@ import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 // [genre:stage] begin
 import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
+import { waveWild } from './mapx_stage.js';   // [mapx:stage]
 
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null }) {
   const kit = kit0 || buildKit({ rom, textManifest });
@@ -66,7 +67,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         id, story: st, region: rg, kit: zk, pack: zk.pack, ui: zk.ui, world: zk.world, rom: romOf(id), hidden: hiddenOf(id), stats: statsOf(zk),
         // [genre:stage] plain: a battle saved before the genre rules (sim.js RULES_VERSION): the old unit list (no foe cap, no extra wild Pokemon) and the old rules
         // [curve] feat: the rules features the battle is played under (sim.js RULE_FEATURES; a saved battle: its own) -- 'curve' patches the entry (curve.js)
-        stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat }); },
+        // [mapx:stage] fog + waves only when the battle's features hold 'mapx' (a battle saved before it: none)
+        stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) } }); },
         wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, feat }),
       };
       delete regionErrors[id];

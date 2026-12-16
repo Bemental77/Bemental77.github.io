@@ -38,6 +38,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/curve.js`, `js/fainting.js` | (track A) the early-stage difficulty curve (rules feature `curve`) and the CLASSIC / CASUAL fainting modes; BREAK is sim.js `breaks` (rules feature `break`); the feature scheme is CONTRACT.md "Rule features" |
 | `js/support.js`, `js/promote.js` | track B: SUPPORTS (pair points, ranks, the HIT / AVO bonus through the sim) and EVOLUTION AS PROMOTION (which ROM evolution is offered when, the ROM's evolution lines, the scene's timeline); PREPARATIONS' MAP lives in campaign.js (RULES.md "Track B") |
 | `prep.golden.json` | FNV-1a 32 hashes of the PREPARATIONS / PROMOTION / SUPPORTS frames (`tools/pokemonTactics_prep_test.mjs --update`) |
+| `js/fog.js`, `waves.js`, `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js` | Track C, the map systems (RULES.md "Track C"), hooked in by fenced `[mapx:...]` blocks: fog of war (sight, hidden foes, the ambush stop), reinforcement waves (arrival, the warning mark, the rout that waits for them), a stage's `fog` / `reinforce` from `story.manifest.json`, and the rule-feature list saves and versus check |
 | `genre.golden.json` | FNV-1a 32 hashes of the genre frames (the `tools/pokemonTactics_*_test.mjs` below, `--update`) |
 
 ## How it looks
@@ -162,6 +163,12 @@ node tools/pokemonTactics_break_test.mjs        # (track A) BREAK: a super-effec
 node tools/pokemonTactics_fainting_test.mjs     # (track A) CLASSIC / CASUAL: the picker after the zone; a fainted member leaves for good in CLASSIC
 node tools/pokemonTactics_difficulty_test.mjs [seeds] [tries]   # (track A) the curve's stages, and the whole campaign by the scripted player with a Center visit per try
 TACTICS_PORT=10440 TACTICS_CDP=11640 node tools/pokemonTactics_genre_page_test.mjs   # headless Chrome, desktop + phone: banner, danger, terrain, STATUS, REWIND, prompt
+```
+
+Track C, the map systems (RULES.md "Track C"):
+
+```bash
+node tools/pokemonTactics_mapx_test.mjs        # reinforcements (arrival, telegraph, rout waits) + fog of war (sight, hidden foes, ambush) on the sim and the campaign; ft saves (feature mapx); versus feat
 ```
 
 `tools/pokemonTactics_play.mjs` is the scripted player the screen, audit and page tests use. Scratch output goes to `TACTICS_OUT` (default

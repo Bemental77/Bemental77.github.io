@@ -546,3 +546,16 @@ time), `frameAt(t)`, `EVO_T` / `EVO_END`.
 phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups: [{ a, b, rank }] }). After the EXP screen: loot -> bond -> promote
 -> recruit -> the world map. Effects: `prepMap`, `formation`, `evolving`, `evolved`, `evoStop`, `evoCancel`. The deploy view of a story battle has
 `prepChips` (MAP = cursor n + 1, ITEMS = n + 2; BEGIN stays n at CGEOM.chip). The member view has `supChip` and, with X, `supPage`.
+## Track C (map systems) under the integrated rules versioning
+
+(Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
+['break', 'curve', 'mapx', 'sup']` (sim.js `RULE_FEATURES` is that list; `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+`gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
+when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
+- Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
+  `state.fog = { sight }`, `state.reserve = [{ turn, cell, unit }]`, `unit.eye` (fog stages), `unit.amb` (an ambushed move, cleared by the unit's next
+  move). Events: `{ t:'arrive', unit, cell }` (right after the enemy-phase `phase` event), `{ t:'move', ..., ambush: foeId }` (the walk cut short).
+  `createState` / `replay` take `fog` and `waves` (`[{ turn, cell, units }]`, mapx_stage.js applyMapx). SimError: `cancel` after an ambush is
+  `already-moved`. Win rule: side 0 wins a rout only when `alive[1] === 0 && pending(state) === 0`.
+- Code of each track sits in fenced blocks (`// [mapx:...] begin/end` or a trailing `/* [mapx:...] */`) and new modules (`fog.js`, `waves.js`,
+  `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js`).

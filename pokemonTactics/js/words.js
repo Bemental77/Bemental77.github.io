@@ -225,6 +225,14 @@ export const WORDS = Object.freeze({
   rankB: 'B',
   rankA: 'A',
   // [track-b:words] end
+  // [mapx:words] begin -- Track C: fog of war and reinforcements
+  mxFog: 'FOG OF WAR',
+  mxWaveAt: 'REINFORCEMENTS TURN {n}',
+  mxWave: 'REINFORCEMENTS!',
+  mxWaveSoon: 'REINFORCEMENTS INCOMING',
+  mxAmbush: 'AMBUSH!',
+  mxFogHint: 'FOES HIDE OUTSIDE YOUR SIGHT',
+  // [mapx:words] end
 });
 
 const used = new Set();

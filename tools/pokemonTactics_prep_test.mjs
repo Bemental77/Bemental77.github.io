@@ -379,7 +379,7 @@ async function browserJourney(page) {
   await ev(`${H}.pause(true)`);
   const P = async (k) => { await ev(`${H}.press(${JSON.stringify(k)})`); await ev(`${H}.tick(1)`); };
   const scene = async () => (await ev(`${H}.cview()`)).scene;
-  await P('a'); if ((await scene()) === 'zone') await P('a');          // NEW GAME -> JOHTO
+  await P('a'); if ((await scene()) === 'zone') await P('a'); if ((await scene()) === 'fmode') await P('a');   // NEW GAME -> JOHTO -> CASUAL [integrate]
   await P('a'); await P('a');                                            // a starter, YES
   c.eq(await scene(), 'world', 'browser: a new run on the world map');
   const nodeId = G.region.nodes[C.nodeOfStage(0)].id;

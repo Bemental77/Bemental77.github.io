@@ -420,3 +420,37 @@ pair per battle**, only in a won battle. **C at 5 points, B at 15, A at 30.** Af
 at most **+20** in all. The forecast shows each side's SUP+n beside its HP (the bonus is already in its HIT and in the other side's HIT). The member card
 has a SUPPORT chip (X): every partner with points, its rank and the points to the next rank. The ranks a battle begins with are written onto its
 deployed members, so a saved battle replays with the ranks it began with. VERSUS teams have no supports.
+## Track C: map systems -- reinforcements and fog of war (site choices; rule feature `mapx`)
+
+### Reinforcements (`waves.js`, `mapx_stage.js`)
+- A story stage may list waves (`story.manifest.json` `reinforce: [{ turn, warp | at, wild | trainer }]`). A wave with `turn: N` appears **at the
+  start of the enemy phase of turn N**, on the stage map's ROM warp `warp` (its index in the map's warp events) or map cell `at: [x, y]`; each unit
+  takes the free cell nearest that anchor it can stand on (BFS, the anchor first). A unit with no free cell is dropped.
+- Arrivals **have acted** that enemy phase (they show up; they move from the next one). Reinforcements CHARGE (they are `extra` units).
+- `wild: n` = n wild Pokemon from the ROM land table of the stage's node, drawn on a fixed seed of the stage id and wave index (the same stage always
+  sends the same ones). `trainer: k` = the stage's own ROM trainer k (its ROM party) is not on the map at the start and reads no intro; it walks in
+  with the wave. The boss trainer can never be a wave.
+- **Telegraph (Fire Emblem):** the player phases of turns N-1 and N show a blinking red frame on the wave cell with the ROM's "!" emote over it;
+  the player phase of turn N opens with REINFORCEMENTS INCOMING / TURN N; the STATUS panel shows REINFORCEMENTS TURN N; the stage opens with a
+  banner naming the first wave's turn. The arrival: REINFORCEMENTS!, the camera on each cell, the unit blinking in.
+- A **rout is not won while a wave is still to come** (`sim.js`: side 1 counts its pending units). Boss / seize / survive / defend are unchanged.
+- Placed (owner's brief: 1-2 later Johto stages and the Kanto gym approach): **Sprout Tower 3F** turn 3, 2 wild from the tower's ROM table at the
+  ladder (warp 1); **Violet Gym** turn 3, the first ROM trainer (Bird Keeper) at the door (warp 0) -- a pincer from behind; **Cerulean Gym** (Ultra
+  Violet) turn 3, the first ROM trainer at the door (warp 2).
+
+### Fog of war (`fog.js`)
+- Optional per stage (`fog: { sight }`). A unit of yours sees every cell within `sight` steps (Manhattan; walls do not block sight). Default sight 3;
+  **the dark stages use 2**. Bonus (`unit.eye`): **+1 for a Dark or Ghost type** (they see in the dark), **+1 for base Speed >= 100** (a quick scout).
+- A foe on a cell no unit of yours sees is **not drawn**, not in the danger zone, not in the initiative strip, not in the STATUS list or the FOE
+  count, and its cell shows no unit window. Unseen cells are drawn under the GBA's BLDY (EVY 9) over the map's top layer. A reinforcement is shown
+  while it arrives, then the dark takes it.
+- **Ambush:** your units' reach walks as if the foes you cannot see were not there; a walk whose path runs into a foe stops on the last free cell
+  before it, the unit bumps toward it with the ROM "!" (AMBUSH!). The unit may still act (FIGHT / WAIT); its move cannot be taken back (B / CANCEL
+  refused: `already-moved`).
+- The enemy AI is not fogged (it sees every cell, as Fire Emblem's does).
+- Placed: **Sprout Tower 2F and 3F** (the tower is dark) and **Mt. Moon 1F** (Ultra Violet), sight 2.
+
+### Saves and versus
+- A battle's save records `genre.ft`, the rule features it plays (one list for every track: `break`, `curve`, `mapx`, `sup`). A save with no
+  `ft` (made before these features) resumes **without fog and without waves** (its old unit list). The versus hello and the saved match carry
+  `feat` (the feature key); peers whose features differ refuse each other (as different `sim` versions do).
