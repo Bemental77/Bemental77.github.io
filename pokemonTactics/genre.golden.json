@@ -2,17 +2,17 @@
   "schema": 1,
   "note": "FNV-1a 32 of the 240x160 RGBA of each named tactics-genre frame (tools/pokemonTactics_*_test.mjs --update). Hashes only: no pixels.",
   "frames": {
-    "campaign-mapmenu": "2315c3cc",
-    "danger-route30": "46eb5be5",
+    "campaign-mapmenu": "a161c2ac",
+    "danger-route30": "bf5bdcaa",
     "end-ready": "f2be97f9",
-    "forecast-terrain": "e3f20f4a",
-    "initiative-strip": "d1570ca2",
-    "objective-banner": "2888b347",
-    "retreat-ask": "cdb2ec02",
-    "rewind-scrub": "cb3a5aa5",
-    "status-panel": "5960f0a8",
-    "status-panel-boss": "96f29327",
-    "terrain-window": "cce35fce",
-    "timeup": "487ead56"
+    "forecast-terrain": "45197278",
+    "initiative-strip": "5d51b205",
+    "objective-banner": "612fc540",
+    "retreat-ask": "d33c20de",
+    "rewind-scrub": "e3aa696f",
+    "status-panel": "9e7f7744",
+    "status-panel-boss": "41dd38a2",
+    "terrain-window": "bb9500d1",
+    "timeup": "b3bde240"
   }
 }

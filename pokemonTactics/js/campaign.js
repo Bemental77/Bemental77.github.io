@@ -37,7 +37,7 @@
 
 import { word } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, MAX_ROSTER } from './progress.js';
+import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, MAX_ROSTER, expAt } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip } from './bag.js';
@@ -278,7 +278,9 @@ export function createCampaign(host) {
     const opts = c.run.roster.length < MAX_ROSTER ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
     c.recruit = opts.length ? { options: opts, cursor: 0 } : null;
     const defeat = wild ? '' : g.trainers.map((t) => t.defeat).filter(Boolean).join('\\p');
-    c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain' };
+    // (C2) who speaks each page: the trainer's ROM class + name (the message's name plate)
+    const who = wild ? [] : g.trainers.filter((t) => t.defeat).flatMap((t) => pagesOf(t.defeat).map(() => (t.trainer ? [t.trainer.className, t.trainer.name] : null)));
+    c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain', who };
     if (!c.pages.lines.length) { c.pages = null; c.scene = 'gain'; } else c.scene = 'story';
     if (!wild) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);
     c.cur = 0;
@@ -746,6 +748,10 @@ export function createCampaign(host) {
         v.member = { species: m.species, name: name(m.species), level: m.level, hp: h.hp, maxHp: h.max, hpLabel: word('hp'), exp: m.exp,
           stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => ({ key: k, label: host.msg('stat.' + k, {}), value: st.stats[k] })),
           moves: st.moves.map((mv) => ({ id: mv.id, name: pack.moves[mv.id].label || pack.moves[mv.id].name, pp: mv.pp, maxPp: mv.maxPp })) };
+        // (C2) the card's title is the Pokemon (the header word moves under its level), its ROM types, and EXP to the next level (the ROM growth table)
+        { const sp = pack.species[m.species], lo = expAt(pack, m.species, m.level), hi = m.level < 100 ? expAt(pack, m.species, m.level + 1) : null;
+          v.member.types = sp ? [...new Set(sp.types)] : [];
+          if (Number.isInteger(lo)) v.member.expBar = { label: word('exp'), into: Math.max(0, (m.exp | 0) - lo), span: Number.isInteger(hi) ? hi - lo : 0, next: word('toNext', { n: Number.isInteger(hi) ? Math.max(0, hi - (m.exp | 0)) : 0 }) }; }
         v.chip = { label: word('swap'), ...CGEOM.swap };
         v.hits = [{ i: 0, ...CGEOM.swap }];
         return v;
@@ -795,6 +801,7 @@ export function createCampaign(host) {
         if (g && c.inner) v.inner = g.tactics.view(c.inner);
         if (v.inner) { delete v.inner.result; delete v.inner.turnTag; v.inner.cursor = null; }
         v.msg = c.pages.lines[c.pages.i].slice();
+        v.msgOpts = { more: true, tick: v.tick | 0, who: (c.pages.who && c.pages.who[c.pages.i]) || null };   // (C2) the plate + the ROM arrow (A turns the page)
         return v;
       }
       case 'lost': {

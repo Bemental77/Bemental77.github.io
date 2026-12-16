@@ -19,15 +19,17 @@ mean for a player. Names, numbers and lines that the ROM holds are not copied he
 
 ## A turn
 
-1. **Player phase.** Choose any of your units that has not acted. Its reach (the cells it can stop on) is darkened, and the cells it could attack
-   from one of those stops blink darker around it. Pick a cell; the unit walks there.
+1. **Player phase.** Choose any of your units that has not acted. Its reach (the cells it can stop on) is tinted blue, and the cells it could
+   attack from one of those stops are tinted red around it (both steady). With the cursor on a stop, a white arrow shows the route the unit will
+   walk (Fire Emblem's movement arrow). Pick a cell; the unit walks there.
 2. **Action.** FIGHT (pick a move, pick a target, read the forecast, confirm) or WAIT. B goes back one step. B after moving puts the unit back where it
    started, until it has acted.
 3. When all your units have acted (or you choose END TURN from the map menu: A on an empty cell, or Start), the **enemy phase** runs. The leader's
    units act one at a time.
 4. The turn number goes up when the phase returns to you.
 
-A on a foe shows its range: where it can stop (darkened) and the cells it could attack from there (blinking).
+A on a foe shows its range: where it can stop (tinted purple, never your blue) and the cells it could attack from there (deep red); the turn tag
+says FOE RANGE while it shows.
 
 **Attacking where it stands / attacking a foe directly (site choice, Fire Emblem's).** A unit's own cell is always one of its stops (`reach.js`), so
 it can act without moving: choose the unit, then choose its own cell again (A, or a second tap) for the action menu. And with a unit chosen that
@@ -72,9 +74,13 @@ its own move, and a counter only follows when its target is still standing. The 
 - **Counter (Fire Emblem rule, site choice).** After a single-target or both-foes attack, the unit attacked strikes back once if it is still standing
   and has a damaging move that reaches the attacker from where it stands. It picks its best such move. A counter cannot be countered, and costs 1 PP.
   All-adjacent moves (code 11) get no counter.
-- **The forecast** shows HP, the damage range (lowest roll to highest roll, no critical hit), the hit chance and the critical-hit chance for your
-  attack and for the counter, before you confirm. A move that will hit more than one unit shows x2, x3 ... next to its name, and every unit it will
-  hit stays dark on the map while you aim.
+- **The forecast** shows, for your unit and the defender: the move each uses (your move; the counter the defender will use, or NO COUNTER), HP as
+  "now {RIGHT} after" (the HP left if the highest roll lands; red when that is 0), the damage range (lowest roll to highest roll, no critical hit)
+  with the ROM type chart's verdict as an arrow ({UP} super effective, {DOWN} not very effective, x0 no effect), the hit chance and the
+  critical-hit chance, before you confirm. The defender panel always holds a FOE. A move that will hit more than one unit shows x2, x3 ... in your
+  DMG row and lists every unit it will hit under the forecast (HP now {RIGHT} after, damage); your own units in that list are red and a FRIENDLY
+  FIRE line warns. While you aim, every unit the aim does not hit is drawn dimmed. FIGHT and BACK: the chosen chip is the ROM's selected panel with
+  the ROM ring and arrow; the other is the plain panel under the GBA's brightness decrease, so the two never look alike.
 - A unit at 0 HP faints and leaves the map.
 
 ## Status (`status.js`)
@@ -106,7 +112,8 @@ numbers of its own. Only the battle rolls are random.
 ### Foe AI tags (genre track; site choices)
 
 Each story trainer's party carries one tag (`story.manifest.json` `trainers[].ai`, default ZONE). A wild Pokemon, an extra wild Pokemon and every foe of the
-quick battle are CHARGE (the rule above). The STATUS screen of a foe names its tag (AI CHARGE / HOLD / ZONE / GUARD / BOSS).
+quick battle are CHARGE (the rule above). Page 2 of a foe's STATUS screen says its tag in plain words: CHARGES AT YOU (charge), NEVER MOVES
+(hold), WAITS TILL PROVOKED (zone), STAYS AT ITS POST (guard), LEADER: STAYS AT POST (boss).
 
 | Tag | Behaviour |
 |---|---|
@@ -132,13 +139,45 @@ taking a different action, not for re-rolling the same one.
   **overworld follower sprite**, 32x32, with its ROM walk frames), the party icons in the windows, the ROM's window frame, fonts, HP bar, type badges,
   the "!" emote, the battle background and front sprite on the title, and every battle message (the ROM's own lines, filled with ROM names and ROM
   words: the stat names and the adverbs are the ROM's too).
-- **The ranges** are shown by darkening the map's own pixels the way the GBA's brightness-decrease blend (BLDY) does: each colour is taken back to the
-  ROM's 5-bit value and lowered by the hardware's rule, so every pixel is a colour the GBA itself would show for that ROM pixel (the screen test checks
-  every pixel of every key frame). Reach: EVY 8 of 16, steady. The attack ring around a reach and the cells a move can be aimed at: EVY 12, blinking.
-  The cells a chosen aim hits: EVY 12, steady. A foe's range: its stops EVY 8 steady, its attack ring blinking. Units that have acted: EVY 6. No
-  colour is painted on. **Pending the owner's ruling**: plan §6.3's default is to blink the cell's own metatile with no darkening.
-- The cursor is the four corners of the ROM's window frame. The unit under the cursor is drawn on top of the others.
-- Your units' window opens on the left, a foe's on the right.
+- **The ranges** are TINTED with the GBA's alpha blend (BLDALPHA): each cell's own ROM pixels and one ROM colour, both taken to their 5-bit
+  values, are mixed by the hardware's rule `min(31, (pixel * EVA + colour * EVB) >> 4)`, so every pixel is still a colour the GBA itself would show
+  (the screen test checks every pixel of every key frame). The colours are the ROM's: blue = the Water type badge's blue, purple = the Poison
+  badge's, red = the ROM text palette's red. Your reach: blue (EVA 8 / EVB 8). Its attack ring: red (9 / 7). A foe's reach: purple (8 / 8), its
+  attack ring deep red (7 / 9). Aiming: the cells a move can be aimed at red (10 / 6), the cells a chosen aim hits deep red (5 / 11). The danger
+  zone: red (12 / 4) with a 2-px red edge. All steady: nothing blinks (a picture taken mid-blink read as a checkerboard). Units that have acted:
+  the brightness decrease (BLDY) at EVY 6. **Owner's ruling still pending (plan §6.3)**: the old default darkened with BLDY only and blinked; this
+  is the owner's own request ("difficult to tell what is selected") answered with Fire Emblem's blue / red, and it reverts by setting
+  `screen.js TINT` back.
+- **The side mark** (Fire Emblem blue / red, Three Houses' bar under the unit): under every unit the cell's pixels at its feet are blended toward
+  its side's colour (yours blue, a foe red) in an ellipse, and a 14x4 HP gauge sits at its feet: a frame in the side colour around the ROM HP bar's
+  own fill colour (green / yellow / red by the ROM rule). Two Totodiles on opposite sides never look alike. A unit with raised or lowered stats
+  shows the ROM font's {UP} / {DOWN} beside its gauge (blue up, red down); a unit's status icon sits at its sprite's top-left.
+- The cursor is the four corners of the ROM's window frame, each with a 1-px halo in the ROM's white (it reads on dark tiles and on the tints),
+  and the ROM font's {DOWN} arrow bobbing over the cell (over the unit's head when one stands there). The unit under the cursor is drawn on top.
+- Your units' window opens on the left, a foe's on the right. Its name row carries the ROM status icon and the stage arrows; the HP numbers sit
+  beside the bar, which narrows by a tile when the numbers have 3 digits. A unit holding an item shows that item's ROM icon under its type badges.
+- **The turn tag** reads TURN n and FOES k (foes still standing), then READY a/b (your units that can still act / your units), ENEMY in the enemy
+  phase, or FOE RANGE. It goes to the corner (top-right, bottom-right, top-left, bottom-left, in that order) that covers neither the cursor's cell
+  nor the selected unit nor the unit window with its type badges nor an open menu. The terrain window counts the ROM frame drawn 6 px outside every
+  window when it looks for a free corner, so it never covers a type badge.
+- **The STATUS screen** has three pages (LEFT / RIGHT, L / R, or a tap on the page arrows at its top right; UP / DOWN pick a move on page 3):
+  1. the ROM front sprite, name, level, HP, types, status, MOV, the held item, the five stats as they stand (the stage applied by the Gen III ratio
+     (2+n)/2 or 2/(2-n), the number blue when raised and red when lowered, with {UP}n / {DOWN}n), and every move with its range and PP;
+  2. the ROM ability (name and the ROM's long description), the ROM nature (the stat it raises in blue, lowers in red), and for your units EXP,
+     EXP to the next level (the ROM growth-rate table) and the ROM EXP bar; for a foe, its AI tag in plain words;
+  3. every move: the ROM type badge, name, the ROM category icon (physical / special / status), POW, ACC (-- for a move that never misses or has no
+     fixed power) and PP; the chosen move's range, the ROM description, and why a greyed move is greyed (UNAVAILABLE: a move this game does not run
+     yet; NO PP).
+- **The move list** names the unit choosing (its ROM icon and name on a tab), and its detail pane shows the ROM type badge and category icon,
+  POW and ACC, the range, and why a greyed move is greyed (UNAVAILABLE, NO PP, NO TARGET). PP is in the list only.
+- **Messages** carry the ROM's "more text" arrow (the battle box's own, from the ROM) while they wait, and a name plate (a ROM window with the
+  trainer's ROM class and name) when a trainer speaks: the intro lines, the challenge, and the defeat lines after a story battle. When the speaker
+  stands where the bottom box would cover them, the box is drawn at the top of the picture.
+- **Phase banners** go to the band (middle, top or bottom) that covers the fewest units. While your PLAYER PHASE banner shows, the camera centres
+  your lead unit; a wild battle (no trainer line) first pans to where the foes stand.
+- In the enemy phase a strip at the top-left says NEXT, shows the foes still to act in order (the ROM menu icons at half size), underlines the next
+  one in red and names it.
+- The map menu's STATUS panel lists every unit in Speed order with its name, {LV}, HP (red at a quarter or less) and Speed.
 - Idle units face the camera. While the leader's challenge is read, the camera shows his side of the map.
 - After every hit the HP bar's final value stays on screen for a moment (A skips it); the two windows stay open from an attack into its counter.
 - The camera stops above the map's last row that holds an open cell (on this map, the black wall row under the door).
@@ -344,5 +383,5 @@ touch, a tap on the scrubber rewinds and a tap left or right of it steps. 3 rewi
 
 END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first); holding START DOWN for half a second (30 frames) on the map menu or on that question ends the turn without it. Separate START taps
 never end the turn. SELECT shows every cell any foe
-could hit next phase (darkened, outlined in red); the setting is kept in the save. In the enemy phase a strip at the top shows the foes still to act,
-in the order they will act; the one that acts next is underlined in red.
+could hit next phase (tinted red, outlined with a 2-px red edge); the setting is kept in the save. In the enemy phase a strip at the top shows NEXT
+and the foes still to act, in the order they will act; the one that acts next is underlined in red and named.

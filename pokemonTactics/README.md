@@ -41,7 +41,9 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 
 - Units are each Pokemon's **overworld follower sprite** (`world.ow.walker(GFX.MON | species)`, 32x32, with its ROM walk frames). Their **party icons**
   are used in the windows (unit window, forecast, exchange).
-- Reach and attack range dim the map's own pixels in those cells, blinking (the GBA's brightness blend). No colour is painted on.
+- Reach (blue), attack range (red), a foe's reach (purple) and the danger zone (red) TINT the map's own pixels with the GBA's alpha blend toward a
+  ROM colour (the Water / Poison type badges' colours, the ROM text red), steady. Every unit has a side mark (a blue / red blend at its feet) and a
+  14x4 HP gauge in the ROM HP bar's fill colour. RULES.md "How it looks" has every rule.
 - Windows, fonts, HP bars, type badges, the "!" emote, messages: the ROM's own (via `battle_ui.js`, `editor_art.js`, `battle_text.js`).
 
 ## Controls

@@ -308,6 +308,8 @@ if (won) {
   for (const it of pack.items) if (it && it.name) names.add(it.name);          // (items track) ROM item names (the stage's drops and spoils)
   for (const st of story.stages) names.add(st.name);
   for (const id of G.order) for (const n of G.regions[id].region.nodes) names.add(n.name);     // (zones) every zone's ROM node names (the zone picker shows each start town)
+  // (C2) the speaker plate: each story trainer's ROM class and ROM name (trainers_rom.js), drawn as two ROM strings
+  for (const st of story.stages) for (const s of story.starters) for (const t of st.trainers(s.species)) if (t.trainer) { names.add(t.trainer.className); names.add(t.trainer.name); }
   const lines = story.stages.flatMap((st) => story.starters.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));

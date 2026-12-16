@@ -67,6 +67,12 @@ function envFor(kit, stage, units, foeName, extra = {}) {
       return m;
     },
     msg: (key, roles) => text.compose(key, roles),
+    // (C2 unit info) the ROM records the STATUS screen reads: a move's power / accuracy / category / description, a unit's ability and nature, the
+    // growth-rate EXP table. All decoded from the pack (tables.js); null when this ROM's pack lacks the record
+    moveData: (id) => { const mv = pack.moves[id]; return mv ? { power: mv.power | 0, accuracy: mv.accuracy | 0, category: mv.category | 0, desc: String(mv.desc || '') } : null; },
+    abilityOf: (species, slot) => { const sp = pack.species[species], ab = pack.abilities && sp && sp.abilities ? pack.abilities[sp.abilities[slot | 0] || sp.abilities[0]] : null; return ab && ab.name ? { name: ab.name, desc: String(ab.long || ab.short || '') } : null; },
+    natureOf: (id) => { const n = pack.natures ? pack.natures[id | 0] : null; return n ? { name: n.name, up: n.up, down: n.down } : null; },
+    expAt: (species, level) => { const sp = pack.species[species], row = sp && pack.exp ? pack.exp[sp.growthRate] : null; return row && Number.isInteger(row[level]) ? row[level] : null; },
     itemName: (id) => (pack.items[id] ? pack.items[id].name : ''),       // (items track) ROM item names
     items: kit.items,
     foeName,
@@ -84,7 +90,7 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
   const trainer = readTrainer(kit.rom, pack, stage.trainer);
   if (!trainer) throw new Error('stage ' + entry.id + ': trainer ' + stage.trainer + ' is not in the ROM');
   const units = [...squadUnits(pack, stage.squad), ...foeUnits(pack, trainer)];
-  const env = envFor(kit, stage, units, trainer.className + ' ' + trainer.name);
+  const env = envFor(kit, stage, units, trainer.className + ' ' + trainer.name, { foeWho: [trainer.className, trainer.name] });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
@@ -108,8 +114,8 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   const units = gx.units;
   // [genre:stage] end
   const lead = trainers[trainers.length - 1].trainer;
-  const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: t.intro })).filter((x) => x.text);
-  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */ });
+  const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: t.intro, who: [t.trainer.className, t.trainer.name] })).filter((x) => x.text);   // who: the speaker's ROM class + name (the message's name plate)
+  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, foeWho: [lead.className, lead.name], campaign: true, memberExp: members.map((mb) => mb.exp | 0), bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */ });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
@@ -132,7 +138,7 @@ export function buildWildStage(kit, { field, foes, members, bag = null, plain = 
   // (items track) a wild Pokemon may carry its species' ROM held item (common 50 % / rare 5 %), rolled by sim.createState on the stage seed
   for (const u of foeUnits) { const sp = pack.species[u.species]; u.wild = { common: sp && sp.heldItems ? sp.heldItems.common | 0 : 0, rare: sp && sp.heldItems ? sp.heldItems.rare | 0 : 0 }; }
   const units = [...memberUnits(pack, members), ...foeUnits];
-  const env = envFor(kit, stage, units, (pack.species[foes[0].species].label || pack.species[foes[0].species].name), { intro: [], campaign: true, noChallenge: true, bag: bag ? { ...bag } : null, plain: !!plain /* [genre:stage] */ });
+  const env = envFor(kit, stage, units, (pack.species[foes[0].species].label || pack.species[foes[0].species].name), { intro: [], campaign: true, memberExp: members.map((mb) => mb.exp | 0), noChallenge: true, bag: bag ? { ...bag } : null, plain: !!plain /* [genre:stage] */ });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {

@@ -18,7 +18,8 @@ export const WORDS = Object.freeze({
   playerPhase: 'PLAYER PHASE',
   enemyPhase: 'ENEMY PHASE',
   turn: 'TURN {n}',
-  readyCount: 'PLAYER {a}/{b}',
+  readyCount: 'READY {a}/{b}',           // your units that can still act this phase / your units (labelled: F28)
+  foesLeft: 'FOES {n}',                   // the turn tag: foes still standing
   enemy: 'ENEMY',
   fight: 'FIGHT',
   wait: 'WAIT',
@@ -39,6 +40,36 @@ export const WORDS = Object.freeze({
   times: 'x{n}',
   none: '--',
   noTarget: 'NO TARGET',
+  noPp: 'NO PP',
+  offMove: 'UNAVAILABLE',                 // a move this game does not run yet (units.js offReason): greyed, and says so
+  // the map + forecast readouts (C2 map/HUD): arrows are the ROM font's own {UP} {DOWN} {LEFT} {RIGHT} glyphs
+  foeRange: 'FOE RANGE',
+  hpAfter: '{a}{RIGHT}{b}',
+  noCounter: 'NO COUNTER',
+  friendlyFire: 'FRIENDLY FIRE',
+  arrowL: '{LEFT}',
+  arrowR: '{RIGHT}',
+  effUp: '{UP}',
+  effDown: '{DOWN}',
+  effNone: 'x0',
+  stageUp: '{UP}',
+  stageDown: '{DOWN}',
+  stageUpN: '{UP}{n}',
+  stageDownN: '{DOWN}{n}',
+  next: 'NEXT',
+  pageOf: '{LEFT}{a}/{b}{RIGHT}',
+  ability: 'ABILITY',
+  nature: 'NATURE',
+  exp: 'EXP',
+  toNext: 'NEXT {n}',
+  expPts: '{n}',
+  pow: 'POW',
+  acc: 'ACC',
+  powVal: 'POW {n}',
+  accVal: 'ACC {n}',
+  accNever: 'ACC --',
+  powNone: 'POW --',
+  moveCount: 'MOVES',
   // the campaign (story v1)
   newGame: 'NEW GAME',
   quick: 'QUICK BATTLE',
@@ -67,7 +98,6 @@ export const WORDS = Object.freeze({
   evolved: 'EVOLVED',
   recruit: 'RECRUIT ONE',
   skip: 'SKIP',
-  next: 'NEXT',
   saved: 'SAVED',
   // the world map
   wild: 'WILD POK{E}MON',
@@ -191,11 +221,11 @@ export const WORDS = Object.freeze({
   // [genre:words] begin -- (continued)
   txTimeUp: 'TIME UP',
   txEndReady: '{n} READY. END TURN?',
-  txAiCharge: 'AI CHARGE',
-  txAiHold: 'AI HOLD',
-  txAiZone: 'AI ZONE',
-  txAiGuard: 'AI GUARD',
-  txAiBoss: 'AI BOSS',
+  txAiCharge: 'CHARGES AT YOU',          // the foe's AI tag (ai_tags.js) in plain words on its STATUS screen
+  txAiHold: 'NEVER MOVES',               // ai_tags.js 'hold': attacks only from where it stands
+  txAiZone: 'WAITS TILL PROVOKED',       // 'zone': its group wakes when one is hurt or you step into its reach
+  txAiGuard: 'STAYS AT ITS POST',         // 'guard': within 1 cell of its start
+  txAiBoss: 'LEADER: STAYS AT POST',
   // [genre:words] end
 });
 

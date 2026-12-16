@@ -114,9 +114,9 @@ const stageState = (id, seed = 1) => campaignStage(id, { seed, level: 9 }).inner
   for (let i = 0; i < 6000 && T.busy(cc.inner); i++) cc = G.tick(cc).model;
   const f = cc.inner.sim.units.find((u) => u.side === 1);
   cc.inner.cursor = f.cell; cc = G.press(cc, 'x').model;
-  c.eq(G.C.view(cc).inner.gx.ai, 'AI ZONE', 'a story trainer\'s foe: STATUS reads AI ZONE');
+  c.eq(G.C.view(cc).inner.gx.ai, 'WAITS TILL PROVOKED', 'a story trainer\'s foe: STATUS reads its ZONE tag in plain words (WAITS TILL PROVOKED)');
   let q = settle(quick.tactics, quick.tactics.begin(1));
   q.cursor = q.sim.units.find((u) => u.side === 1).cell; q = quick.tactics.press(q, 'x').model;
-  c.eq(quick.tactics.view(q).gx.ai, 'AI CHARGE', 'the quick battle\'s foes: AI CHARGE (today\'s behaviour)');
+  c.eq(quick.tactics.view(q).gx.ai, 'CHARGES AT YOU', 'the quick battle\'s foes: CHARGE in plain words (CHARGES AT YOU, today\'s behaviour)');
 }
 c.finish();

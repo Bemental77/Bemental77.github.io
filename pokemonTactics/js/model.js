@@ -50,13 +50,18 @@ export const GEOM = Object.freeze({
   movesTop: Object.freeze({ x: 8, y: 8, w: 128, h: 46, pitch: 11 }),
   moveInfo: Object.freeze({ dx: 142, w: 90 }),
   info: Object.freeze({ w: 100, h: 26 }),
-  forecastTop: Object.freeze({ x: 8, y: 8, w: 224, h: 62 }),
-  forecastBottom: Object.freeze({ x: 8, y: 90, w: 224, h: 62 }),
+  forecastTop: Object.freeze({ x: 8, y: 8, w: 224, h: 70 }),
+  forecastBottom: Object.freeze({ x: 8, y: 82, w: 224, h: 70 }),
   chipW: 64, chipH: 16,
   banner: Object.freeze({ x: 60, y: 52, w: 120, h: 34 }),
   duel: Object.freeze({ y: 6, w: 108, h: 26 }),
   resultMenu: Object.freeze({ x: 160, y: 66, w: 64, pitch: 16 }),
 });
+export const STATUS_PAGES = 3;
+/** The turn tag's interior (screen.js drawTurnTag): TURN n + FOES k on the first line, READY a/b (or ENEMY / FOE RANGE) on the second. */
+export const TURN_TAG = Object.freeze({ w: 84, h: 26 });
+/** The STATUS screen's page arrows (screen.js drawStatusScreen draws {LEFT}n/3{RIGHT} here): a tap at x >= x and y < y turns the page. */
+export const STATUS_TAB = Object.freeze({ x: 176, y: 24, mid: 204 });
 export const TIMING = Object.freeze({ walkPerCell: 8, bump: 12, emote: 18, msgHold: 80, hold: 48, faint: 30, banner: 72, blink: 16, idle: 16 });
 const EMOTE_EXCLAIM = 0;          // world_rom.js emotes[0] is the ROM's "!" icon
 
@@ -161,10 +166,13 @@ export function createTactics(env) {
     for (const it of env.intro || []) {
       const at = m.sim.units.find((u) => u.side === 1 && u.anchor === it.cell);
       m.queue.push({ k: 'look', cell: at ? at.cell : it.cell });
-      m.queue.push(...msgSteps(it.text));
+      m.queue.push(...msgSteps(it.text).map((st) => (it.who ? { ...st, who: it.who } : st)));
     }
     if (leader) m.queue.push({ k: 'look', cell: leader.cell });           // the camera pans to the foe while the challenge is read, back at the banner
-    if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })));     // (a wild battle has no trainer to challenge)
+    if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })).map((st) => ({ ...st, who: env.foeWho || env.foeName })));     // (a wild battle has no trainer to challenge)
+    // FE's opening pan: a stage with no trainer line (a wild battle) still shows where the foes stand before the first banner, then the camera
+    // comes back to your lead unit (the banner clears the look)
+    else if (foes.length) { const fc = foes.reduce((a, u) => a + xy(u.cell).x, 0) / foes.length, fr = foes.reduce((a, u) => a + xy(u.cell).y, 0) / foes.length; m.queue.push({ k: 'look', cell: Math.round(fr) * W + Math.round(fc) }, { k: 'hold', t: 0 }); }
     m.queue.push({ k: 'banner', side: 0, turn: 1, t: 0 });
     G.onNewGame(m);                                                    // [genre:core] the objective banner, m.gx
     return m;
@@ -432,10 +440,10 @@ export function createTactics(env) {
         if (a.t === 0) m.look = null;
         if (a.t === 0 && a.side === ME) {
           const first = m.sim.units.find((u) => u.side === ME && u.alive);
-          if (first) m.cursor = first.cell;
+          if (first) { m.cursor = first.cell; m.look = first.cell; }      // the camera CENTRES your lead unit while the banner shows (whole sprite in view)
         }
         a.t++;
-        if (a.t >= TIMING.banner) done();
+        if (a.t >= TIMING.banner) { if (a.side === ME) m.look = null; done(); }
         break;
       }
       case 'over': {
@@ -486,11 +494,25 @@ export function createTactics(env) {
   function actionGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.x >= VIEW_W / 2 ? GEOM.actionL : GEOM.actionR; }
   function mapMenuGeom(m) { const s = screenOf(m, m.cursor); return s.x >= VIEW_W / 2 ? GEOM.actionL : GEOM.actionR; }
   function movesGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.y >= VIEW_H / 2 ? GEOM.movesTop : GEOM.moves; }
-  function forecastGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.y >= 72 ? GEOM.forecastTop : GEOM.forecastBottom; }
+  /** The forecast window: 70 px tall, plus one 11-px row per unit a spread move hits (and a FRIENDLY FIRE row when one is yours). It goes to the
+   *  half of the screen that leaves the TARGET's sprite (then the attacker's) uncovered; on a tie, the old rule (attacker low -> window on top). */
+  function forecastGeom(m) {
+    const s = m.sim, u = unitById(s, m.sel.unit);
+    const tc = m.target ? m.target.cells[m.target.i] : u.cell;
+    const tids = m.target ? targetsOf(s, u.id, m.target.move, u.cell, tc) : [];
+    const rows = tids.length > 1 ? tids.length + (tids.some((id) => unitById(s, id).side === ME) ? 1 : 0) : 0;
+    const h = GEOM.forecastTop.h + rows * 11;
+    const su = screenOf(m, u.cell), st = screenOf(m, tc);
+    const topEnd = GEOM.forecastTop.y + h + 6, botStart = VIEW_H - 8 - h - 6;
+    const covers = (top, p) => (top ? p.y - 16 < topEnd : p.y + CELL > botStart) ? 1 : 0;     // a 32x32 follower: its cell plus 16 px above
+    const score = (top) => covers(top, st) * 2 + covers(top, su);
+    const top = score(true) !== score(false) ? score(true) < score(false) : su.y >= 72;
+    return { x: GEOM.forecastTop.x, y: top ? GEOM.forecastTop.y : VIEW_H - 8 - h, w: GEOM.forecastTop.w, h, top };
+  }
   // FIGHT / BACK sit at the picture's far edge on the forecast's own side (bottom edge under a top forecast, top edge over a bottom one): the
   // forecast is placed away from the attacker, so the chips are too, and they never sit on the two units between them
   function forecastChips(g) {
-    const y = g === GEOM.forecastTop ? VIEW_H - 4 - GEOM.chipH : 4;
+    const y = g.top ? VIEW_H - 4 - GEOM.chipH : 4;
     return [{ id: 'fight', x: 120 - 8 - GEOM.chipW, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: 120 + 8, y, w: GEOM.chipW, h: GEOM.chipH }];
   }
   function rowAt(g, n, x, y) {
@@ -550,7 +572,9 @@ export function createTactics(env) {
     return false;
   }
   /** The unit STATUS screen (Fire Emblem / Final Fantasy Tactics): full stats, stages, MOV and moves of any unit; A or B (or a tap) returns. */
-  function openStatus(m, id) { m.status = { unit: id, back: m.mode, menu: m.menu }; m.mode = 'status'; }
+  function openStatus(m, id) { m.status = { unit: id, back: m.mode, menu: m.menu, page: 0, mv: 0 }; m.mode = 'status'; }
+  /** STATUS has three pages (stats / ability, nature + EXP / moves): LEFT / RIGHT or L / R turn them; UP / DOWN pick a move on the moves page. */
+  function statusPage(m, d) { const st = m.status; st.page = (((st.page | 0) + d) % STATUS_PAGES + STATUS_PAGES) % STATUS_PAGES; }
   function closeStatus(m) { const st = m.status; m.status = null; m.mode = st ? st.back : 'free'; m.menu = st ? st.menu : null; }
   function chooseAction(m, id) {
     const u = unitById(m.sim, m.sel.unit);
@@ -674,7 +698,13 @@ export function createTactics(env) {
     if (busy(m)) { if (action === 'a' || action === 'b') skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
     if (G.press(m, action, fx)) return out();                         // [genre:core] the danger toggle, SPEED, REWIND, the prompts, the STATUS panel
-    if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m); return out(); }
+    if (m.mode === 'status') {
+      if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m);
+      else if (action === 'left' || action === 'l') statusPage(m, -1);
+      else if (action === 'right' || action === 'r') statusPage(m, 1);
+      else if ((action === 'up' || action === 'down') && (m.status.page | 0) === 2) { const u = unitById(m.sim, m.status.unit), n = u ? u.moves.length : 1; m.status.mv = (((m.status.mv | 0) + (action === 'up' ? -1 : 1)) % n + n) % n; }
+      return out();
+    }
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
     switch (m.mode) {
       case 'free': case 'select': case 'peek':
@@ -767,7 +797,10 @@ export function createTactics(env) {
     if (busy(m)) { if (click) skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
     if (G.pointer(m, ev, fx)) return out();                           // [genre:core]
-    if (m.mode === 'status') { if (click) closeStatus(m); return out(); }
+    if (m.mode === 'status') {                                         // a tap on the page arrows (top right) turns the page; anywhere else closes
+      if (click) { if (ev.x >= STATUS_TAB.x && ev.y < STATUS_TAB.y) statusPage(m, ev.x >= STATUS_TAB.mid ? 1 : -1); else closeStatus(m); }
+      return out();
+    }
     switch (m.mode) {
       case 'free': case 'select': case 'peek': case 'target': {
         const c = cellAt(m, ev.x, ev.y);
@@ -838,10 +871,30 @@ export function createTactics(env) {
   }
 
   /* ------------------------------------------------------------------------------------------------ the view */
+  /** A unit's stat stages in one mark: 1 = only raised, -1 = only lowered, 2 = both, 0 = none (the map and the unit window show {UP} / {DOWN}). */
+  function stageMark(u) {
+    let up = false, dn = false;
+    for (const k of ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']) { const v = (u.stages && u.stages[k]) | 0; if (v > 0) up = true; if (v < 0) dn = true; }
+    return up && dn ? 2 : up ? 1 : dn ? -1 : 0;
+  }
   function unitInfo(m, u, hp) {
     const sh = m.shown && m.shown[u.id];
-    return { id: u.id, side: rel(u.side), species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species), st: sh ? sh.st | 0 : u.st | 0 };
+    return { id: u.id, side: rel(u.side), species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species), st: sh ? sh.st | 0 : u.st | 0, stg: stageMark(u) };
   }
+  /** Why a move is greyed (or null): a move this game does not run yet, no PP left, nothing in range. */
+  function whyOff(s, u, k, from) {
+    const mv = u.moves[k];
+    if (!mv) return null;
+    if (mv.kind === 'off') return word('offMove');
+    if (!(mv.pp > 0)) return word('noPp');
+    if (mv.kind !== 'selfStat' && from >= 0 && !hasTargets(s, u, k, from)) return word('noTarget');
+    return null;
+  }
+  const rangeWord = (mv) => (mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 }));
+  /** A move's ROM record for the windows: power, accuracy (0 = never misses), category (0 physical, 1 special, 2 status). */
+  function moveFacts(id) { const d = env.moveData ? env.moveData(id) : null; return d ? { power: d.power, acc: d.accuracy, cat: d.category, desc: d.desc } : { power: 0, acc: 0, cat: 2, desc: '' }; }
+  /** The stat a stage gives (the Gen III stage ratio: (2+n)/2 up, 2/(2-n) down). */
+  const staged = (v, n) => (n >= 0 ? Math.floor((v * (2 + n)) / 2) : Math.floor((v * 2) / (2 - n)));
   function view(m) {
     const v = { scene: m.scene, tick: m.tick };
     if (m.scene === 'title') {
@@ -860,35 +913,43 @@ export function createTactics(env) {
       const ready = u.alive && u.side === s.phase && !u.acted && !s.over;
       const idleStep = ready && !sh.walking ? (((m.tick / TIMING.idle) | 0) & 1) : sh.step;
       return { id: u.id, side: rel(u.side), species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id),
-        item: u.side !== ME && u.alive && u.item > 0 ? u.item : 0, st: sh.st | 0 };          // (items track) a foe that carries an item: the ROM item icon over it (a drop)
+        item: u.side !== ME && u.alive && u.item > 0 ? u.item : 0, st: sh.st | 0,          // (items track) a foe that carries an item: the ROM item icon over it (a drop)
+        hp: sh.hp, maxHp: u.maxHp, stg: u.alive ? stageMark(u) : 0 };                     // the side-coloured HP gauge under every unit, and its stage arrow
     });
+    // aiming: every unit the chosen aim does NOT hit (and is not the attacker) is drawn dimmed, so the one(s) the cursor frames stand out
+    if (idle0 && (m.mode === 'target' || m.mode === 'forecast') && m.target && m.sel) {
+      const au = unitById(s, m.sel.unit), hitIds = targetsOf(s, au.id, m.target.move, au.cell, m.target.cells[m.target.i]);
+      for (const vu of v.units) if (vu.id !== au.id && hitIds.indexOf(vu.id) < 0) vu.dim = true;
+    }
     const idle = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
-    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) } : null;
-    // the range overlay: LAYERS of cells, each drawn at its own depth (screen.js SHADE) on the frames where it is on. The reach (or a foe's reach)
-    // is steady; the attack ring around it blinks (where the unit could strike from some stop). Aiming: the cells a move can be aimed at blink, the
-    // cells of every unit the chosen aim would hit stay dark. `on` is the blinking layer's state.
+    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1), unit: !!unitAt(s, m.cursor) } : null;
+    // the range overlay: LAYERS of cells, each TINTED by the GBA's alpha blend toward one ROM colour (screen.js TINT): your reach blue, the attack
+    // ring red, a foe's reach (peek) purple with its attack ring red, the aim cells red and the cells a chosen aim hits deep red. Every layer is
+    // steady (no blink: a screenshot mid-blink read as a checkerboard). `path`: the route the selected unit would walk to the cursor (FE's arrow).
     v.overlay = null;
     if (idle && (m.mode === 'select' || m.mode === 'peek')) {
-      const o = m.mode === 'select' ? m.sel : m.peek;
-      v.overlay = { kind: m.mode === 'select' ? 'reach' : 'peek', on: blinkOn, layers: [{ cells: o.stops.slice(), shade: m.mode === 'select' ? 'reach' : 'peek', on: true }, { cells: (o.strike || []).slice(), shade: 'strike', on: blinkOn }] };
+      const o = m.mode === 'select' ? m.sel : m.peek, mine = m.mode === 'select';
+      v.overlay = { kind: mine ? 'reach' : 'peek', on: true, layers: [{ cells: o.stops.slice(), shade: mine ? 'reach' : 'peek', on: true }, { cells: (o.strike || []).slice(), shade: mine ? 'strike' : 'peekStrike', on: true }] };
+      if (mine && !o.moved && o.stops.indexOf(m.cursor) >= 0) { const su = unitById(s, o.unit); if (su && m.cursor !== su.cell) v.overlay.path = pathTo(reach(s, su.id), m.cursor); }
     } else if (idle && (m.mode === 'target' || m.mode === 'forecast')) {
       const u = unitById(s, m.sel.unit), tc = m.target.cells[m.target.i];
       const hit = targetsOf(s, u.id, m.target.move, u.cell, tc).map((id) => unitById(s, id).cell);
-      const on = ((m.tick >> 3) & 1) === 0;
-      v.overlay = { kind: 'attack', on, layers: [{ cells: m.target.cells.filter((c) => hit.indexOf(c) < 0), shade: 'attack', on }, { cells: hit, shade: 'attack', on: true }] };
+      v.overlay = { kind: 'attack', on: true, layers: [{ cells: m.target.cells.filter((c) => hit.indexOf(c) < 0), shade: 'attack', on: true }, { cells: hit, shade: 'hit', on: true }] };
     }
     // the unit window: the unit under the cursor
     if (idle && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek' || m.mode === 'target')) {
       const u = unitAt(s, m.cursor);
-      if (u) { const sc = screenOf(m, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1 }; }
+      if (u) { const sc = screenOf(m, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1, item: u.item > 0 ? u.item : 0 }; }   // item: the held item's ROM icon beside the badges (the map's drop marker, named)
     }
     if (idle && m.mode === 'action') v.menu = { rows: actionRows(m), cursor: m.menu.cursor, ...actionGeom(m) };
     if (idle && m.mode === 'mapmenu') v.menu = { rows: mapMenuRows(m), cursor: m.menu.cursor, ...mapMenuGeom(m) };
     if (idle && m.mode === 'moves') {
-      const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor];
-      const range = mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 });
-      const why = cur.disabled && (mv.kind === 'damage' || mv.kind === 'foeStat' || mv.kind === 'status') && mv.pp > 0 ? word('noTarget') : null;          // a greyed damaging move: nothing in range
-      v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range, why };
+      const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor], mf = moveFacts(mv.id);
+      const why = cur.disabled ? whyOff(s, u, m.menu.cursor, u.cell) : null;                  // every greyed move says why (UNAVAILABLE / NO PP / NO TARGET)
+      // the detail pane: the ROM type badge and category icon, POW / ACC (the ROM move record), the range, the reason; the tab names who chooses
+      v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range: rangeWord(mv), why,
+        cat: mf.cat, pow: mf.power > 1 ? word('powVal', { n: mf.power }) : word('powNone'), acc: mf.acc > 0 ? word('accVal', { n: mf.acc }) : word('accNever'),
+        who: { species: u.species, name: nameOf(u) } };
     }
     if (idle && m.mode === 'items') {
       const rows = itemRows(m), cur = rows[m.menu.cursor];
@@ -896,7 +957,9 @@ export function createTactics(env) {
     }
     if (idle && m.mode === 'forecast') {
       const u = unitById(s, m.sel.unit), k = m.target.move, tc = m.target.cells[m.target.i];
-      const tids = targetsOf(s, u.id, k, u.cell, tc), d = unitById(s, tids[0]), mk = u.moves[k];
+      const tids = targetsOf(s, u.id, k, u.cell, tc), mk = u.moves[k];
+      // the defender panel holds a FOE: a spread move that also catches your own unit lists it below, never as "the enemy"
+      const d = unitById(s, tids.find((id) => unitById(s, id).side !== u.side) || tids[0]);
       // a status move: no damage and no counter; HIT is its accuracy (0 when it would fail: the target already has it, or its type blocks it), and the
       // forecast shows the ROM status icon of what it gives
       const stat = mk.kind === 'status';
@@ -907,13 +970,27 @@ export function createTactics(env) {
       const cid = !stat && (u.moves[k].target === 1 || u.moves[k].target === 6) ? counterOf(s, u, d) : null;
       const cf = cid !== null ? combat.forecast(d, u, cid, s) : null;         // [genre:terrain]
       const g = forecastGeom(m);
+      // the ROM type chart's verdict as an arrow (FE's weapon-triangle arrows): {UP} super effective, {DOWN} not very effective, x0 no effect
+      const effWord = (mid, unit) => { if (!env.eff) return null; const e = env.eff(mid, unit); return e === 0 ? word('effNone') : e > 0x1000 ? word('effUp') : e < 0x1000 ? word('effDown') : null; };
+      const hitOn = stat ? 0 : f.max;                                          // the most one hit takes off (each unit a spread move catches takes one)
+      const back = cf ? cf.max : 0;
       v.forecast = {
         ...g, move: env.moveName(u.moves[k].id), count: tids.length, times: tids.length > 1 ? word('times', { n: tids.length }) : null, labels: [word('hp'), word('dmg'), word('hit'), word('crit')],
-        left: { ...unitInfo(m, u, u.hp), dmg: stat ? null : [f.min, f.max], hit: f.hitPct, crit: stat ? null : Math.floor(100 / f.critOdds), terr: f.terrain ? f.terrain.avo : 0 },   // [genre:terrain] (terr)
+        left: { ...unitInfo(m, u, u.hp), move: env.moveName(u.moves[k].id), after: Math.max(0, u.hp - back), dmg: stat ? null : [f.min, f.max], hit: f.hitPct, crit: stat ? null : Math.floor(100 / f.critOdds), terr: f.terrain ? f.terrain.avo : 0,   // [genre:terrain] (terr)
+          eff: stat ? null : effWord(mk.id, d) },
         inflict: stat && mk.inflict ? mk.inflict : 0,
-        right: { ...unitInfo(m, d, d.hp), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0 },   // [genre:terrain] (terr)
+        right: { ...unitInfo(m, d, d.hp), after: Math.max(0, d.hp - hitOn), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0,   // [genre:terrain] (terr)
+          eff: cid !== null ? effWord(cid, u) : null, noCounter: word('noCounter') },
         chips: forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })),
       };
+      // a spread move: one row per unit it hits (HP -> HP after, DMG), yours in red, and a FRIENDLY FIRE line when one of them is yours
+      if (tids.length > 1) {
+        v.forecast.list = tids.map((id) => {
+          const t = unitById(s, id), tf = stat ? null : combat.forecast(u, t, mk.id, s);
+          return { id, species: t.species, name: nameOf(t), side: rel(t.side), ally: t.side === u.side, hp: t.hp, after: Math.max(0, t.hp - (tf ? tf.max : 0)), dmg: tf ? [tf.min, tf.max] : null };
+        });
+        if (v.forecast.list.some((r) => r.ally)) v.forecast.warn = word('friendlyFire');
+      }
     }
     // the exchange: both units' HP while a fight is shown
     if (m.duel) {
@@ -923,24 +1000,61 @@ export function createTactics(env) {
     }
     if (!busy(m) && m.mode === 'status' && m.status) {
       const u = unitById(s, m.status.unit);
-      if (u) v.status = { ...unitInfo(m, u, u.hp), mov: movOf(u),
-        stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => ({ label: env.msg('stat.' + k, {}), value: u.stats[k], stage: (u.stages && u.stages[k]) | 0 })),
-        extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: env.msg('stat.' + k, {}), stage: u.stages[k] })),
-        moves: u.moves.map((mv) => ({ name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
-          range: mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 }) })) };
-      if (v.status) v.status.held = u.item > 0 ? { id: u.item, name: env.itemName ? env.itemName(u.item) : '' } : { id: 0, name: word('none') };   // (items track) the HELD row
+      // page 0: the stats AS THEY STAND (the stage applied: `value`; the unstaged stat: `base`), page 1: the ROM ability + its description, the ROM
+      // nature (the stat it raises / lowers) and EXP (the ROM growth table: to next level, the ROM EXP bar), page 2: every move with the ROM
+      // record (category, POW, ACC, PP, range, description) and why a greyed one is greyed
+      if (u) {
+        const rec = u.rec || {}, ab = env.abilityOf ? env.abilityOf(u.species, rec.abilitySlot | 0) : null, na = env.natureOf ? env.natureOf(rec.nature | 0) : null;
+        const statLabel = (k) => env.msg('stat.' + k, {});
+        let exp = null;
+        if (u.side === ME && !VS && env.expAt) {
+          const lo = env.expAt(u.species, u.level), hi = u.level < 100 ? env.expAt(u.species, u.level + 1) : null;
+          const mexp = env.memberExp && Number.isInteger(env.memberExp[u.slot]) ? env.memberExp[u.slot] : lo;
+          if (lo !== null) { const cur = Math.max(lo, mexp | 0); exp = { pts: cur, next: hi !== null ? Math.max(0, hi - cur) : 0, into: cur - lo, span: hi !== null ? hi - lo : 0 }; }
+        }
+        v.status = { ...unitInfo(m, u, u.hp), mov: movOf(u), page: m.status.page | 0, pages: STATUS_PAGES, mv: m.status.mv | 0,
+          stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => { const st = (u.stages && u.stages[k]) | 0; return { key: k, label: statLabel(k), value: staged(u.stats[k], st), base: u.stats[k], stage: st }; }),
+          extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: statLabel(k), stage: u.stages[k] })),
+          ability: ab ? { label: word('ability'), name: ab.name, desc: ab.desc } : null,
+          nature: na ? { label: word('nature'), name: na.name, up: na.up !== na.down ? statLabel(na.up) : null, down: na.up !== na.down ? statLabel(na.down) : null } : null,
+          exp: exp ? { label: word('exp'), pts: exp.pts, next: word('toNext', { n: exp.next }), into: exp.into, span: exp.span } : null,
+          moves: u.moves.map((mv, k) => { const mf = moveFacts(mv.id); return { name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
+            range: rangeWord(mv), cat: mf.cat, pow: mf.power > 1 ? String(mf.power) : word('none'), acc: mf.acc > 0 ? String(mf.acc) : word('none'), desc: mf.desc,
+            why: mv.kind === 'off' ? word('offMove') : !(mv.pp > 0) ? word('noPp') : null }; }),
+          labels: { pow: word('pow'), acc: word('acc') } };
+        v.status.held = u.item > 0 ? { id: u.item, name: env.itemName ? env.itemName(u.item) : '' } : { id: 0, name: word('none') };   // (items track) the HELD row
+      }
     }
     // one unit's own window while the start of a phase is read about it (poison, sleep, confusion ...)
     if (m.solo && !m.duel) { const u = unitById(s, m.solo); if (u && m.shown[u.id]) v.solo = unitInfo(m, u, m.shown[u.id].hp); }
     const a = m.cur || null;
     if (m.scene === 'map' && !s.over && !v.status && !(a && a.k === 'banner') && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !(a && a.k === 'msg')) {
-      const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length;
-      const up = (v.info && v.info.place === 'top') || (v.cursor && v.cursor.y - m.cam.y < 40) || (v.menu && v.menu.y < 40 && v.menu.x > 120);
-      v.turnTag = { side: rel(s.phase), place: up ? 'bottom' : 'top', lines: VS
-        ? (s.phase === ME ? [word('vsYourTurn'), word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
-        : [word('turn', { n: s.turn }), s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };
+      const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length, foes = s.units.filter((u) => u.side !== ME && u.alive).length;
+      // THE TURN TAG goes to the corner that covers nothing you are looking at (FE's corner windows): the cursor's cell, the selected unit (its
+      // 32x32 sprite), the unit window and an open menu. Order tried: top-right, bottom-right, top-left, bottom-left.
+      const T = TURN_TAG, keep = [];
+      const cellBox = (c) => { const p = screenOf(m, c); return { x: p.x, y: p.y - 16, w: CELL, h: CELL + 16 }; };
+      if (v.cursor) keep.push(cellBox(m.cursor));
+      if (m.sel) { const su = unitById(s, m.sel.unit); if (su && su.cell >= 0) keep.push(cellBox(su.cell)); }
+      if (v.info) { const span = 132 + 8 + v.info.types.length * 34; keep.push({ x: v.info.side === 1 ? VIEW_W - 2 - span : 2, y: (v.info.place === 'top' ? 10 : VIEW_H - 36) - 6, w: span, h: 38 }); }   // the window + its type badges
+      if (v.menu) keep.push({ x: v.menu.x - 6, y: v.menu.y - 6, w: v.menu.w + 12, h: v.menu.rows.length * (v.menu.pitch || 16) + 12 });
+      const box = (left, top) => ({ x: left ? 8 - 6 : VIEW_W - 8 - T.w - 6, y: (top ? 10 : VIEW_H - 10 - T.h) - 6, w: T.w + 12, h: T.h + 12 });
+      const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+      const order4 = [[false, true], [false, false], [true, true], [true, false]];
+      const at = order4.find(([l, t]) => !keep.some((k) => hits(box(l, t), k))) || order4.find(([l, t]) => !(v.cursor && hits(box(l, t), keep[0]))) || order4[0];
+      const peekLine = m.mode === 'peek' && idle ? word('foeRange') : null;      // a foe's reach on show: the tag says whose range it is
+      v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], w: T.w, foes: word('foesLeft', { n: foes }), peek: !!peekLine, lines: VS
+        ? (s.phase === ME ? [word('vsYourTurn'), peekLine || word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
+        : [word('turn', { n: s.turn }), peekLine || (s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy'))] };
     }
-    if (a && a.k === 'msg') v.msg = a.lines.slice();
+    if (a && a.k === 'msg') {
+      v.msg = a.lines.slice();
+      // who is speaking (a trainer's ROM class + name, on a plate over the box), the ROM's "more" arrow while the box waits, and the box at the TOP
+      // of the picture when the speaker stands where the bottom box would cover them
+      v.msgOpts = { more: true, tick: m.tick };
+      if (a.who) v.msgOpts.who = a.who;
+      if (m.look !== null && m.look !== undefined && m.look >= 0) { const g = m.camGoal || m.cam, p = xy(m.look); if (p.y * CELL - g.y + CELL > 112 - 4) v.msgOpts.top = true; }   // (the camera's GOAL: no flip while it glides)
+    }
     if (a && a.k === 'banner') v.banner = { lines: [VS ? (a.side === ME ? word('vsYourTurn') : word('vsTurnOf', { n: FOE_NO })) : word(a.side === ME ? 'playerPhase' : 'enemyPhase'), word('turn', { n: a.turn })], side: rel(a.side) };
     if (m.scene === 'result' && m.result) {
       v.result = { winner: m.result.winner, lines: msgSteps(env.msg(m.result.winner === ME ? 'result.win' : 'result.lose', { foeName: env.foeName }))[0].lines, menu: { rows: resultRows(), cursor: m.result.cursor, ...GEOM.resultMenu } };
