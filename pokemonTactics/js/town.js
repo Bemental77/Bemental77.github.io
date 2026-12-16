@@ -163,12 +163,37 @@ export function createTown(env) {
       warp(g, n, warpId, x, y) { ow.pending = { warp: { group: g, num: n, warpId, x, y } }; },
       givemon(species, level, item) { const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
       item(op, id, n) { return hooks.item ? hooks.item(op, id, n) : (op === 'check' ? 0 : 1); },
-      special(id) {
+      special(id, R) {
         const meaning = ops.specials ? ops.specials[id] : undefined;
         if (meaning === undefined) { if (!ow.unknown.includes(id)) { ow.unknown.push(id); ow.events.push({ type: 'special', id, meaning: null }); } return 0; }
         if (meaning === 'heal') ow.events.push({ type: 'heal' });
+        // [story:legend] a legendary's battle (the Pokemon set by setwildbattle) handed off like a dowildbattle; its outcome read back by the script
+        if (meaning === 'legendaryBattle' && R && R.wild) { ow.outcome = 0; this.battle({ wild: R.wild }); return { kind: 'battle', wild: R.wild, next: R.pc }; }
+        if (meaning === 'battleOutcome') return ow.outcome | 0;
+        // [story:full-2] begin -- the specials of the Kanto story's middle (meanings INFERRED from how the ROM's scripts use them, script_ops_frlg.js)
+        if (meaning === 'marowak') {                               // the Pokemon Tower ghost: with the SILPH SCOPE in the bag a wild battle against the
+          const has = hooks.item ? hooks.item('check', ops.scopeItem, 1) : 0;   // setwildbattle Pokemon (won: VAR_RESULT 0, the spirit is calmed); without
+          if (!has || !R || !R.wild) { varSet(S, VAR.result, 1); return 0; }    // it the ghost cannot be fought (VAR_RESULT 1: the ROM's push-back path)
+          varSet(S, VAR.result, 0);
+          const t = { wild: { ...R.wild }, resultVar: VAR.result };
+          this.battle(t);
+          return { kind: 'battle', wild: t.wild, next: R.pc, resultVar: VAR.result };
+        }
+        if (meaning === 'questLog') { varSet(S, VAR.result, 0); return 0; }   // never a quest-log replay
+        if (meaning === 'trashCans') {                             // Vermilion Gym: the first switch's can (1..15, 5 to a row) and one beside it
+          const rnd = () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; };
+          const a = (rnd() % 15) + 1, col = (a - 1) % 5, row = ((a - 1) / 5) | 0, nb = [];
+          if (col > 0) nb.push(a - 1); if (col < 4) nb.push(a + 1); if (row > 0) nb.push(a - 5); if (row < 2) nb.push(a + 5);
+          varSet(S, VAR.s4, a); varSet(S, VAR.s5, nb[rnd() % nb.length]);
+          return 0;
+        }
+        // [story:full-2] end
         return hooks.special ? hooks.special(meaning, id) | 0 : 0;
       },
+      // [story:full-2] begin -- a field move (Cut, Strength...): the party slot that may use it (hooks.partyMove; 6: none), and the elevator's dynamic warp
+      partyMove(move) { return hooks.partyMove ? hooks.partyMove(move) : 6; },
+      dynWarp(g, n, warpId, x, y) { S.dynWarp = { group: g, num: n, warpId, x, y }; },
+      // [story:full-2] end
       monpic(species, x, y) { ow.monpic = species ? { species, x, y } : null; },
       door(op, x, y) { ow.door = { op, x, y, t: silent ? 0 : 16 }; },
       metatile(x, y, id, coll) { ow.tiles[x + ',' + y] = { id, c: coll ? 1 : 0 }; },
@@ -232,6 +257,13 @@ export function createTown(env) {
 
   /* ---- free roam ---- */
   function warpTo(ow, S, w) {
+    // [story:full-2] a warp into map 127.127 goes where the last setdynamicwarp said (an elevator); none set: a wall
+    if (w.destGroup === 127 && w.destNum === 127) {
+      const dw = S.dynWarp;
+      if (!dw || !inArea(ow.area, dw)) { ow.events.push({ type: 'bump', why: dw ? 'area' : 'wall' }); return false; }
+      ow.pending = { warp: { group: dw.group, num: dw.num, warpId: dw.warpId, x: dw.x, y: dw.y } };
+      return true;
+    }
     const dest = { group: w.destGroup, num: w.destNum };
     if (!inArea(ow.area, dest)) { ow.events.push({ type: 'bump', why: 'area' }); return false; }
     ow.pending = { warp: { group: dest.group, num: dest.num, warpId: w.warpId, x: -1, y: -1 } };
@@ -458,7 +490,7 @@ export function createTown(env) {
       const w = ow.vm.wait;
       if (!w) { advance(ow, S); continue; }
       if (w.kind === 'choice') { const a = answer ? answer(w, ow) : (w.choice === 'yesno' ? 1 : w.def | 0); if (a === null || a === undefined) return { stop: 'choice', wait: w }; ow.choice = null; vmOf(ow, S).resume(a); advance(ow, S); continue; }
-      if (w.kind === 'battle') { const r = battle ? battle(w, ow) : 'won'; if (r === null || r === undefined) return { stop: 'battle', wait: w }; ow.pending = null; vmOf(ow, S).resume({ result: r }); advance(ow, S); continue; }
+      if (w.kind === 'battle') { const r = battle ? battle(w, ow) : 'won'; if (r === null || r === undefined) return { stop: 'battle', wait: w }; ow.pending = null; if (w.wild && r === 'won') ow.outcome = 1; /* [story:legend] */ vmOf(ow, S).resume({ result: r }); advance(ow, S); continue; }
       if (w.kind === 'move') instantMoves(ow);
       if (w.kind === 'fade') ow.fade.level = ow.fade.target;
       ow.delay = 0; if (ow.door) ow.door.t = 0;
@@ -471,6 +503,8 @@ export function createTown(env) {
     ow.events = [];
     ow.pending = null;
     if (ow.vm.wait && ow.vm.wait.kind === 'battle') {
+      // [story:legend] a legendary's battle: won -> the ROM's outcome 1 (B_OUTCOME_WON) for its specialvar; lost -> the scene ends (a white-out)
+      if (ow.vm.wait.wild) { if (result === 'won') ow.outcome = 1; else result = 'refuse'; }
       if (result === 'refuse') { vmOf(ow, S).resume({ result: 'refuse' }); ow.vm.done = true; ow.vm.wait = null; end(ow); }
       else { vmOf(ow, S).resume({ result }); advance(ow, S); }
     }

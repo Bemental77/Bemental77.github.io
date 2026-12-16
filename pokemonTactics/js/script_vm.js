@@ -69,7 +69,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       else if (r === 'lost') { if (t.type === 9) R.pc = t.next; else finish(); }
       else R.pc = t.next;                                   // 'beaten' (or nothing): the script after the command (the post-battle lines)
     }
-    if (w.kind === 'battle' && w.wild) { R.pc = w.next; }
+    if (w.kind === 'battle' && w.wild) { R.pc = w.next; if (w.resultVar) vs(w.resultVar, value && value.result === 'won' ? 0 : 1); }   // [story:full-2] a special's battle (the Tower ghost) reports in VAR_RESULT: 0 won
     if (w.kind === 'warp' || w.kind === 'stop') finish();
   }
 
@@ -131,7 +131,8 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
         host.warp(w.group, w.num, w.warpId, w.x, w.y); return wait(w);
       }
       case 'warphole': { const w = { kind: 'warp', group: a[0], num: a[1], warpId: 255, x: -1, y: -1, how: d.name }; host.warp(w.group, w.num, 255, -1, -1); return wait(w); }
-      case 'setwarp': case 'setdynamicwarp': case 'setdivewarp': case 'setholewarp': case 'setescapewarp': return null;
+      case 'setdynamicwarp': if (host.dynWarp) host.dynWarp(a[0], a[1], a[2], vg(a[3]), vg(a[4])); return null;   // [story:full-2] where a warp to map 127.127 goes (an elevator)
+      case 'setwarp': case 'setdivewarp': case 'setholewarp': case 'setescapewarp': return null;
       case 'getplayerxy': { const p = host.playerXY() || [0, 0]; vs(a[0], p[0] | 0); vs(a[1], p[1] | 0); return null; }
       case 'getpartysize': result(host.party ? host.party() : 1); return null;
       case 'additem': result(host.item('add', vg(a[0]), vg(a[1]))); return null;
@@ -182,7 +183,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'givemon': result(host.givemon(vg(a[0]), a[1], vg(a[2]))); return null;
       case 'giveegg': result(0); return null;
       case 'setmonmove': return null;
-      case 'checkpartymove': result(6); return null;
+      case 'checkpartymove': result(host.partyMove ? host.partyMove(a[0]) : 6); return null;   // [story:full-2] the party slot that can use field move a[0] (6: none)
       case 'bufferspeciesname': R.bufs[a[0] % 3] = { species: vg(a[1]) }; return null;
       case 'bufferleadmonspeciesname': R.bufs[a[0] % 3] = { lead: 1 }; return null;
       case 'bufferpartymonnick': R.bufs[a[0] % 3] = { nick: vg(a[1]) }; return null;

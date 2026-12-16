@@ -128,6 +128,9 @@ export function createCampaign(host) {
       addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(newMember(pack, species, level)); },
       heal() { if (c.run) for (const m of c.run.roster) delete m.hp; },
       toDeploy(i) { toDeploy(c, { kind: 'story', stage: i, node: nodeOfStage(region, i) }); },
+      // [story:legend] a legendary's battle from the overworld: a WILD battle of the ROM's Pokemon on the chapter node's field (the recruit offer after
+      // it is the catch until tactics-catch lands: CATCH HOOK)
+      toWild(nodeId, foes, { recruit = true } = {}) { const i = NODES.findIndex((n) => n.id === nodeId); if (i < 0 || !region.nodes[i].field) return false; toDeploy(c, { kind: 'wild', node: i, foes, ...(recruit ? {} : { noRecruit: 1 }) /* [story:full-2] the Tower ghost: no recruit */ }); return true; },
       toWorld(open) { c.ow = null; toWorld(c, open); },
     };
   }
@@ -199,7 +202,7 @@ export function createCampaign(host) {
   /** The rows of node i's menu: its story stages up to the next one (the next one first when it waits here), WILD, CENTER, PARTY, SAVE, TITLE. */
   function menuRows(c, i) {
     const n = NODES[i], rows = [];
-    if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word('storyRow') });
+    if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word(ch.optional ? 'storySide' : 'storyRow') });   // [story:parts] a side chapter's row
     for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') });
@@ -250,7 +253,7 @@ export function createCampaign(host) {
       if (action === 'b') { c.wmenu = null; return; }
       if (action !== 'a' && action !== 'start') return;
       const r = rows[c.wmenu.cursor];
-      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx); }
+      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx, r.chapter); }
       else if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); }
@@ -276,6 +279,7 @@ export function createCampaign(host) {
     if (RULE_FEATURES.includes('sup')) bondsFor(c.run.sup, deploy).forEach((bd, k) => { if (bd.length) roster[k].bond = bd; });   // [track-b:support] [rules:features]
     const b = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}), feat: RULE_FEATURES.slice() /* [rules:features] a new battle: this build's */ };
     if (p.kind === 'wild') b.foes = clone(p.foes);
+    if (p.noRecruit) b.noRecruit = 1;   // [story:full-2] (not saved: a resumed battle offers its recruit)
     return b;
   }
   function startBattle(c, p, deploy, seed) {
@@ -369,13 +373,14 @@ export function createCampaign(host) {
       if (c.bond) { c.bond.ups = c.bond.ups.filter((u) => !gone.has(u.a) && !gone.has(u.b)).map((u) => ({ ...u, a: to(u.a), b: to(u.b) })); if (!c.bond.ups.length) c.bond = null; }
     }
     // [integrate] end
-    const opts = c.run.roster.length < MAX_ROSTER ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
+    const opts = c.run.roster.length < MAX_ROSTER && !b.noRecruit /* [story:full-2] */ ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
     c.recruit = opts.length ? { options: opts, cursor: 0 } : null;
     const defeat = [...fallenText /* [trackA:fainting] */, ...(wild ? [] : g.trainers.map((t) => t.defeat).filter(Boolean))].join('\\p');
     c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain' };
     if (!c.pages.lines.length) { c.pages = null; c.scene = 'gain'; } else c.scene = 'story';
     if (!wild) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);
     if (!wild && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle); if (c.owBattle) c.owResult = 'won'; }
+    if (wild && SM() && c.owBattle) c.owResult = 'won';               // [story:legend] the overworld's legendary battle: the script goes on
     c.cur = 0;
   }
   function finishStage(c) {

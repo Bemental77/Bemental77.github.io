@@ -86,7 +86,15 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         regions[id].storyMode = createStoryMode({ id, rom: zk.rom, ops: OPS[bf.engine], world: zk.world, beatFile: bf, manifest: rm,
           sectionName: (sec) => sectionName(zk.rom, rm.sectionNames, sec), rivalName: () => rivalName,
           speciesName: (sp) => (P.species[sp] ? P.species[sp].label || P.species[sp].name : ''), itemName: (it) => (zk.zoneRom === 'uv' ? (it > 0 && it < FRLG.items.count ? romName(zk.rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen) : '') : P.items && P.items[it] ? P.items[it].name : ''),
-          moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a) });
+          moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a),
+          // [story:full-2] a field move: its HM (the machine table's entry for it, item tmItem0 + k) in the story bag, and the first roster member whose species
+          // can learn it (the ROM's TM/HM table, pack species.teachable) -> that member's slot; 6: none
+          fieldMove: (roster, move, items) => {
+            const ops = OPS[bf.engine], k = Array.isArray(P.machines) ? P.machines.findIndex((m) => m && m.move === move && m.kind === 'HM') : -1;
+            if (k < 0 || !(ops.tmItem0 > 0) || !((items[String(ops.tmItem0 + k)] | 0) > 0)) return 6;
+            const i = roster.findIndex((m) => P.species[m.species] && (P.species[m.species].teachable || []).includes(move));
+            return i < 0 ? 6 : i;
+          } });
       }
       delete regionErrors[id];
     } catch (e) { if (!order.length && id === all[0]) throw e; regionErrors[id] = String((e && e.message) || e); }
