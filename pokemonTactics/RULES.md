@@ -397,6 +397,31 @@ in the order they will act; the one that acts next is underlined in red.
   name is the ROM trainer table's: the name-entry special the police scene calls does nothing (no name-entry screen).
 - Not drawn yet: the hack's speaker-name box (`callnative` 0x8154B81, **inferred**), the PokeNav call frame (shown as a message box).
 
+### Johto's later chapters in parts; the Rockets' span (`story.part.johto-rockets.json`)
+
+- A zone's story past its beat file comes in PART files (`story.part.<zone>-<span>.json`, named in `story.manifest.json` regions[z].parts,
+  merged by `js/story_parts.js` before the game is built): each carries its own stages, world nodes, rival meetings and chapters, is placed by its
+  `order` number, and its first chapter's `requires: ['@prev']` waits for whatever chapter is before it. A part whose node id already exists
+  extends that node (the Radio Tower's stages join Goldenrod's).
+- The Rockets' span, order 30, 7 chapters, every beat SoulGold's own script: 1 Mahogany (Route 43, the toll gate, the Lake of Rage, the red
+  Gyarados, Lance, the souvenir shop), 2 the Rocket Hideout (the alarm statues, Lance's heal, the passwords, the rival, Petrel, the Murkrow, the
+  door, Ariana's two-on-one with Lance, the three Electrodes, HM Whirlpool), 3 the Mahogany Gym (Pryce, the Glacierbadge, Elm's call), 4 the Radio
+  Tower takeover (the fake Director, the Underground, the rival, the warehouse, the real Director's Card Key, Proton, Ariana, Archer, the wing
+  choice, the Mega Ring), 5 Route 44, 6 the Ice Path (the friend's battle), 7 Blackthorn (Clair, the Dragon's Den, the Elder's quiz, the
+  Risingbadge, Clair's apology). Each chapter ends on the ROM's own var / flag (0x405B, 0x4059, 0x40DE, 0x405F); the next opens only after it.
+- **Site choices:** Pryce waits for the hideout chapter (his script writes 0x405B = 15 whatever came before); one stage holds a battle the ROM
+  picks between several trainers (`alias`: Pryce's three badge-count versions, the friend as Gold or Crystal); the hideout's B2F is two stages
+  (its top and its bottom are joined only through B3F's stairs); a stage's deploy cell (`entryCell`) is chosen where the party can reach every
+  foe; the Blackthorn Gym is one floor on the battle grid (`open`: exactly the cells the Gym's own floor-puzzle scripts lay, the test checks it).
+- **The walker, as the ROM has it:** a closed door with a sign on it whose own script lays that very tile (the Underground's basement door, the
+  Basement Key) is a wall until the script has laid it; a cell with a one-way wall behaviour (0x30-0x37, the Radio Tower's shutter) cannot be
+  crossed through its blocked edge; `checkpartymove` answers "a Pokemon knows it" when the bag holds the HM and the badge flag is set (the
+  whirlpool asks for move 15 after its own Glacierbadge check; the HM is Whirlpool, item 691: **inferred**, the move -> HM pairing is read off the
+  scripts). The Elder's quiz is the ROM's five lists; its right rows are the ones its script's branches accept.
+- **Not played:** the Elder's optional Dratini gift (its script calls native code 0x0A2380E5 whose inline arguments are not measured); the
+  post-game rematches; the wild battles (the red Gyarados, the Electrodes) pass as won until the catching system takes the hook, and the red
+  Gyarados joins the run while the roster has room (the beat file's `wildJoin`).
+
 ## Track A: BREAK, fainting modes, the difficulty curve (2026-12-16; rules version 3, features `break` and `curve`: CONTRACT.md "Rule features")
 
 ### Break (feature `break`; site choice after Fire Emblem Engage)

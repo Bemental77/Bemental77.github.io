@@ -12,9 +12,9 @@
    },
    "rect": {
     "x": 8,
-    "y": 22,
+    "y": 20,
     "w": 20,
-    "h": 31
+    "h": 33
    },
    "entryWarp": 0,
    "trainers": [
@@ -43,9 +43,9 @@
    },
    "rect": {
     "x": 4,
-    "y": 11,
+    "y": 8,
     "w": 22,
-    "h": 23
+    "h": 26
    },
    "entryWarp": 3,
    "trainers": [
@@ -146,11 +146,10 @@
    },
    "rect": {
     "x": 1,
-    "y": 0,
-    "w": 31,
-    "h": 21
+    "y": 8,
+    "w": 34,
+    "h": 14
    },
-   "entryWarp": 0,
    "trainers": [
     {
      "id": 740,
@@ -171,6 +170,31 @@
      "id": 500,
      "object": 11,
      "script": 3983581
+    }
+   ],
+   "entryCell": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "hideout-b2f",
+   "map": {
+    "group": 24,
+    "num": 84
+   },
+   "rect": {
+    "x": 1,
+    "y": 2,
+    "w": 31,
+    "h": 14
+   },
+   "entryWarp": 2,
+   "trainers": [
+    {
+     "id": 45,
+     "object": 11,
+     "script": 3982632
     }
    ]
   },
@@ -212,13 +236,13 @@
    },
    "rect": {
     "x": 3,
-    "y": 0,
+    "y": 18,
     "w": 29,
-    "h": 30
+    "h": 11
    },
    "entryCell": [
-    15,
-    17
+    20,
+    27
    ],
    "trainers": [
     {
@@ -232,11 +256,6 @@
      "script": 3982448
     },
     {
-     "id": 45,
-     "object": 11,
-     "script": 3982632
-    },
-    {
      "id": 127,
      "object": 14,
      "script": 3979338,
@@ -245,7 +264,7 @@
    ],
    "objective": {
     "kind": "boss",
-    "trainer": 3
+    "trainer": 2
    }
   },
   {
@@ -778,7 +797,39 @@
    "objective": {
     "kind": "boss",
     "trainer": 5
-   }
+   },
+   "open": [
+    [
+     19,
+     47,
+     3,
+     8
+    ],
+    [
+     17,
+     35,
+     3,
+     6
+    ],
+    [
+     20,
+     32,
+     3,
+     3
+    ],
+    [
+     17,
+     26,
+     7,
+     3
+    ],
+    [
+     19,
+     11,
+     3,
+     5
+    ]
+   ]
   },
   {
    "id": "dragons-den",
@@ -870,6 +921,7 @@
    "stages": [
     "hideout-b1f",
     "hideout-b3f",
+    "hideout-b2f",
     "petrel-hideout",
     "ariana-hideout",
     "mahogany-gym"
@@ -1472,12 +1524,14 @@
    "stages": [
     "hideout-b1f",
     "hideout-b3f",
+    "hideout-b2f",
     "petrel-hideout",
     "ariana-hideout"
    ],
    "gates": [
     "hideout-b1f",
     "hideout-b3f",
+    "hideout-b2f",
     "petrel-hideout",
     "ariana-hideout"
    ],
@@ -1676,6 +1730,42 @@
      "stage": "hideout-b3f"
     },
     {
+     "id": "hideout-password-door",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "bg": 1
+     },
+     "alt": [
+      {
+       "bg": 0
+      },
+      {
+       "bg": 2
+      }
+     ],
+     "requires": [
+      "hideout-password-1",
+      "hideout-password-2"
+     ]
+    },
+    {
+     "id": "hideout-grunt-b2f-3",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "object": 11
+     },
+     "requires": [],
+     "stage": "hideout-b2f"
+    },
+    {
      "id": "petrel-hideout",
      "kind": "battle",
      "map": {
@@ -1686,7 +1776,8 @@
       "object": 16
      },
      "requires": [
-      "hideout-rival"
+      "hideout-rival",
+      "hideout-password-door"
      ],
      "stage": "petrel-hideout"
     },
@@ -1805,19 +1896,6 @@
      },
      "trigger": {
       "object": 10
-     },
-     "requires": [],
-     "stage": "ariana-hideout"
-    },
-    {
-     "id": "hideout-grunt-b2f-3",
-     "kind": "battle",
-     "map": {
-      "group": 24,
-      "num": 84
-     },
-     "trigger": {
-      "object": 11
      },
      "requires": [],
      "stage": "ariana-hideout"
@@ -2307,19 +2385,6 @@
      "stage": "radio-3f"
     },
     {
-     "id": "radio-3f-4",
-     "kind": "battle",
-     "map": {
-      "group": 5,
-      "num": 17
-     },
-     "trigger": {
-      "object": 6
-     },
-     "requires": [],
-     "stage": "radio-3f"
-    },
-    {
      "id": "radio-4f-1",
      "kind": "battle",
      "map": {
@@ -2588,6 +2653,21 @@
      "requires": [
       "director-card-key"
      ]
+    },
+    {
+     "id": "radio-3f-4",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 17
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [
+      "card-key-slot"
+     ],
+     "stage": "radio-3f"
     },
     {
      "id": "proton",
@@ -2932,10 +3012,6 @@
     [
      24,
      32
-    ],
-    [
-     24,
-     25
     ]
    ],
    "until": {
@@ -3135,6 +3211,8 @@
      "answers": [
       0,
       0,
+      1,
+      0,
       2
      ]
     },
@@ -3159,19 +3237,6 @@
      "requires": [
       "elder-quiz"
      ]
-    },
-    {
-     "id": "elder-dratini",
-     "kind": "scene",
-     "map": {
-      "group": 24,
-      "num": 32
-     },
-     "trigger": {
-      "object": 1
-     },
-     "requires": [],
-     "optional": true
     },
     {
      "id": "blackthorn-return",

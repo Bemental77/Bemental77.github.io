@@ -162,6 +162,13 @@ export const OPS_EMER = Object.freeze({
   // 'Weak person / Tough person / Anybody'): a multichoice's rows are its ROM strings, and the player can pick any of them
   multichoiceLists: 0xf3353c, multichoiceCount: 136,
   ledges: Object.freeze({ 0x38: 'right', 0x39: 'left', 0x3a: 'up', 0x3b: 'down' }),
+  // [story:johto-rockets] THE FIELD MOVES (the site's HM rule, as story:johto-2 has it: `checkpartymove move` answers "a Pokemon knows it" when the bag
+  //   holds the HM and the badge flag is set). The whirlpool's field script 0x33788A asks for move 15 (after its own Glacierbadge check, flag 0x999);
+  //   the HM is Whirlpool, item 691, the one Lance's hideout script gives (**inferred**: the move -> HM pairing is read off the scripts, not a table)
+  fieldMoves: Object.freeze({ 15: Object.freeze({ item: 691, flag: 0x999 }) }),
+  // [story:johto-rockets] the one-way walls (MB_IMPASSABLE_EAST .. _SOUTHWEST, 0x30-0x37): the edges of the cell a step cannot cross (the Radio
+  // Tower's shutter, closed until the Card Key's script lays an open tile)
+  blockedEdges: Object.freeze({ 0x30: 'e', 0x31: 'w', 0x32: 'n', 0x33: 's', 0x34: 'ne', 0x35: 'nw', 0x36: 'se', 0x37: 'sw' }),
   playerGfx: 0,
 });
 export default OPS_EMER;

@@ -194,7 +194,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'givemon': result(host.givemon(vg(a[0]), a[1], vg(a[2]))); return null;
       case 'giveegg': result(0); return null;
       case 'setmonmove': return null;
-      case 'checkpartymove': result(6); return null;
+      case 'checkpartymove': result(host.partyMove ? host.partyMove(a[0]) : 6); return null;   // [story:johto-2] the slot of a party Pokemon that knows the field move, 6 none (story_mode.js: the site's HM rule)
       case 'bufferspeciesname': R.bufs[a[0] % 3] = { species: vg(a[1]) }; return null;
       case 'bufferleadmonspeciesname': R.bufs[a[0] % 3] = { lead: 1 }; return null;
       case 'bufferpartymonnick': R.bufs[a[0] % 3] = { nick: vg(a[1]) }; return null;

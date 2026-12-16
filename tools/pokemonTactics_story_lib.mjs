@@ -100,6 +100,8 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
     const zOf = new Map([[key(o.player.x, o.player.y), o.player.z | 0]]);           // the walker's elevation on the way (town.js blockedAt's rule)
     const water = M.ops.waterBehaviors || [];
     const S0 = d.S(), surf = !!(M.ops.surfItem && S0 && S0.items && (S0.items[String(M.ops.surfItem)] | 0) > 0);   // [story:surf] town.js blockedAt's rule
+    const EDGE = { up: ['n', 's'], down: ['s', 'n'], left: ['w', 'e'], right: ['e', 'w'] };   // [story:johto-rockets] town.js edgeBlocked
+    const edgeOf = (x, y, dir, into) => { if (!m.inside(x, y) || (o.tiles && o.tiles[x + ',' + y])) return false; const e = M.ops.blockedEdges[m.behavior[key(x, y)]]; return !!e && e.includes(EDGE[dir][into]); };
     while (q.length) {
       const [x, y] = q.shift(); if (x === tx && y === ty) break;
       for (const [dir, [dx, dy]] of Object.entries(DXY)) {
@@ -108,7 +110,9 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
         if (ledge) { if (ledge !== dir) continue; nx += dx; ny += dy; if (!m.inside(nx, ny)) continue; }   // a ledge: jumped downhill only, 2 tiles
         const k = key(nx, ny); if (prev.has(k)) continue;
         const goal = nx === tx && ny === ty;
-        if ((m.collision[k] || occ.has(k)) && !goal) continue;
+        const tk = o.tiles && o.tiles[nx + ',' + ny];                                   // [story:johto-rockets] a ROM setmetatile (town.js ow.tiles) overrides the map
+        if (!goal && M.ops.blockedEdges && (edgeOf(x, y, dir, 0) || edgeOf(nx, ny, dir, 1))) continue;   // [story:johto-rockets] a one-way wall (town.js tryStep's rule)
+        if (((tk ? tk.c : m.collision[k]) || occ.has(k)) && !goal) continue;
         const z = zOf.get(key(x, y)), e = m.elevation[k];
         const wk = water.includes(m.behavior[k]), wh = water.includes(m.behavior[key(x, y)]);
         if (!goal && surf && (wk || wh)) { if (m.behavior[k] === M.ops.waterfallBehavior) continue; zOf.set(k, e); prev.set(k, [x, y, dir]); q.push([nx, ny]); continue; }   // [story:surf]
@@ -243,7 +247,7 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
       if (d.c.scene === 'lost') { if (tries === maxRetries) return 'lost'; d.press('a'); continue; }
       break;
     }
-    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit'].includes(d.c.scene); i++) d.press('a');
+    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'bond', 'promote'].includes(d.c.scene); i++) d.press('a');   // [story:johto-rockets] a support card (track-b 'bond') or a promotion after the battle too
     return d.c.scene === 'ow' || d.c.scene === 'card' || d.c.scene === 'world' ? 'won' : 'stuck:' + d.c.scene;
   };
   return d;

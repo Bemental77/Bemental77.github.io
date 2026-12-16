@@ -59,3 +59,32 @@ export function mergeStoryParts(storyManifest, beatFiles, parts) {
   }
   return { storyManifest: sm, beatFiles: bfs, merged };
 }
+
+// [story:parts] the same merge under the names a sibling builder's code calls (story.part.johto-2.json's track: boot.js / the story lib call
+// applyStoryParts and checkPart). A part placed by `after: { stage, chapter }` rather than `order` merges here too: one without `order` goes first,
+// in the order given (Array.prototype.sort is stable), and its `after` is the seam it was written for (not enforced: '@prev' and `order` place parts).
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+/** checkPart(part) -> [problem]: the shape of one part file (an empty list: it conforms) */
+export function checkPart(p) {
+  const bad = [];
+  if (!isObj(p)) return ['a part is an object'];
+  if (p.schema !== 1) bad.push('schema 1 expected');
+  for (const k of ['zone', 'part']) if (typeof p[k] !== 'string' || !/^[a-z0-9-]+$/.test(p[k])) bad.push(k + ' must be a lower-case id');
+  if (p.order !== undefined && !Number.isFinite(p.order)) bad.push('order must be a number');
+  if (p.after !== undefined && !(isObj(p.after) && typeof p.after.stage === 'string' && typeof p.after.chapter === 'string')) bad.push('after: { stage, chapter } expected');
+  if (p.order === undefined && p.after === undefined) bad.push('order or after expected');
+  for (const k of ['stages', 'chapters']) if (!Array.isArray(p[k])) bad.push(k + ' must be a list');
+  if (p.nodes !== undefined && !Array.isArray(p.nodes)) bad.push('nodes must be a list');
+  if (p.rivals !== undefined && !isObj(p.rivals)) bad.push('rivals must be an object');
+  for (const k of ['noStage', 'wildJoin']) if (p[k] !== undefined && !(Array.isArray(p[k]) && p[k].every(Number.isInteger))) bad.push(k + ' must be a list of numbers');
+  return bad;
+}
+/** applyStoryParts(storyManifest, beatFiles, parts) -> { storyManifest, beatFiles, errors: [{ zone, part, problems }] } (mergeStoryParts; a part left
+ *  out is named in errors) */
+export function applyStoryParts(storyManifest, beatFiles, parts) {
+  const errors = [], ok = {};
+  for (const [zone, list] of Object.entries(parts || {})) for (const p of list || []) { const bad = checkPart(p); if (p && p.zone !== zone) bad.push('part ' + (p && p.part) + ' is for zone ' + (p && p.zone)); if (bad.length) errors.push({ zone, part: p && p.part, problems: bad }); else (ok[zone] = ok[zone] || []).push({ ...p, order: Number.isFinite(p.order) ? p.order : 0 }); }
+  const r = mergeStoryParts(storyManifest, beatFiles, ok);
+  for (const [zone, list] of Object.entries(ok)) for (const p of list) if (!(r.merged[zone] || []).includes(p.part)) errors.push({ zone, part: p.part, problems: ['left out: no beat file for the zone, or a stage / chapter / beat id already taken'] });
+  return { storyManifest: r.storyManifest, beatFiles: r.beatFiles, merged: r.merged, errors };
+}

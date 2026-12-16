@@ -39,6 +39,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/terrain_fx.js`, `objective.js`, `ai_tags.js`, `danger.js`, `turnwheel.js`, `initiative.js`, `tempo.js`, `genre_stage.js` | pure rules for it: terrain DEF / AVO, chapter objectives, foe AI tags, the danger cells, the rewind stack, the next actors / Speed order, the battle speeds, a stage's objective / extra wild Pokemon / foe cap from `story.manifest.json` |
 | `story.beats.kanto-uv.json` | THE STORY of the Kanto zone (schema 1, `js/story_contract.js` BeatFile): 8 chapters (Pallet Town .. Cerulean City), each a free-roam area of ROM maps or a run of world-map stages, ended by a ROM var / flag condition, with its beats = ROM triggers (coord / object / sign / map-script entries). Ids, map numbers and var / flag numbers only |
 | `story.beats.johto.json` / `js/script_ops_emer.js` | THE STORY of the Johto zone: 6 chapters (New Bark Town .. Violet City, Falkner), SoulGold's own scripts through the Emerald command table (ids, offsets, var / flag numbers only) |
+| `story.part.johto-rockets.json` / `js/story_parts.js` | Johto's later chapters in parts (RULES.md "Johto's later chapters in parts"): the Rockets' span, 7 chapters (Mahogany .. Blackthorn, Clair and the Dragon's Den), merged after the chapters before it |
 | `js/story_contract.js` | the pinned interface between the story engine and an engine table / beat file (OpsTable, createVm, Beat, Chapter, Cond, BeatFile) + the conformance checks |
 | `js/script_ops_frlg.js` | FireRed's field-script command set (0x00-0xD5), movement codes, trainerbattle layouts, text codes, map-script table address: the engine table for Ultra Violet |
 | `js/script_vm.js` | the field-script interpreter: runs the ROM's own event scripts against a story state of ROM vars and flags (plain JSON), every visible effect through a host |
@@ -140,6 +141,7 @@ node tools/pokemonTactics_story_gate_test.mjs        # chapters in order on the 
 node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
 node tools/pokemonTactics_story_johto_test.mjs       # JOHTO: the Emerald table + Johto beat file vs the contract, every beat script walked, New Bark .. Falkner played (PNGs), 3 starters, Johto saves k=0..6
+node tools/pokemonTactics_story_rockets_test.mjs     # JOHTO, the Rockets' span: the part, every beat script walked, every stage built and reachable, Mahogany .. Dragon's Den played by the autoplayer (PNGs), saves
 node tools/pokemonTactics_story_migration_test.mjs   # save schema 5: schemas 1-4 load, story packing, CONTINUE settles a run of k stages
 TACTICS_PORT=11300 TACTICS_CDP=12500 TACTICS_BROWSER=1 node tools/pokemonTactics_story_phone_test.mjs   # the opening replayed on the page at 390x844: same state + pictures as Node
 ```

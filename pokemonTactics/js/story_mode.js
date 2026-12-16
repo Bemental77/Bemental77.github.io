@@ -67,6 +67,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         return 1;                                                   // room in the bag: always
       },
       party: () => (cur && cur.c.run ? cur.c.run.roster.length : 0),
+      // [story:johto-2] the site's HM rule (RULES.md "Story"): a field move (ops.fieldMoves) is usable when the bag holds its HM and its badge flag is set
+      partyMove: (move) => { const fm = ops.fieldMoves && ops.fieldMoves[move]; if (!fm || !cur) return 6; const S = cur.S; return (S.items && (S.items[String(fm.item)] | 0) > 0) && (!fm.flag || !!(S.flags && S.flags[fm.flag])) ? 0 : 6; },
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {
