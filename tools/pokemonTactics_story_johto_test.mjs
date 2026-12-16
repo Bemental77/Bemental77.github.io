@@ -81,6 +81,7 @@ function play(d, name, answer = null, n = 2) {
 }
 const fxs = (d) => { const f = d.fx.filter((e) => /^story|^chapter$|^newRun$/.test(e.type)); d.fx.length = 0; return f; };
 const beatsOf = (f) => f.filter((e) => e.type === 'storyBeat').map((e) => e.beat);
+function boostFriend(d) { d.c.run.roster = [P.newMember(pack, d.c.run.starter, 12)]; }   // the run's lone starter, a little stronger: the test is the story
 function boost(d) { d.c.run.roster = [d.c.run.starter, 25, 16].map((s) => P.newMember(pack, s, 22)); }   // a team that wins the fights: the test is the story, not the battles
 function opening(d, pick, shot) {
   const g = shot ? grab : () => {};
@@ -102,6 +103,13 @@ function opening(d, pick, shot) {
   d.walk(8, 6); p(d, 'errand');
   d.walk(6, 12); p(d, 'aide');
   d.step('down'); p(d, 'friend');
+  // the friend's battle is handed to its own stage (stage 0, schema 6: it used to be passed as won with nothing shown); a won battle goes on in the ROM's script
+  c.eq(d.c.scene, 'deploy', 'the friend\'s battle opens its stage\'s deploy screen');
+  const fr = d.fx.find((e) => e.type === 'storyBattle');
+  c.eq(fr && [fr.trainer, R.story.stages[fr.stage].id], [867, 'newbark-friend'], 'the friend (ROM trainer 867 for this player) is handed to stage newbark-friend', J(fr));
+  boostFriend(d);
+  c.eq(d.fight(), 'won', 'the friend\'s battle is won'); p(d, 'friend_after', null, 2);
+  c.eq(d.c.run.cleared, 1, 'the friend\'s stage counts as won');
   return fxs(d);
 }
 
@@ -110,7 +118,7 @@ function opening(d, pick, shot) {
   const f1 = opening(d, 1, true);
   c.eq(beatsOf(f1), ['clock', 'mom', 'marill', 'elm-favor', 'starter', 'errand', 'aide-potion', 'friend'], 'chapter 1, New Bark: every beat in the game\'s order', J(f1));
   c.eq(d.c.run && d.c.run.starter, 155, 'the run\'s starter is the one taken from the case');
-  c.ok(f1.some((e) => e.type === 'storyNoStage' && (e.trigger === 866 || e.trigger === 867 || e.trainer === 866 || e.trainer === 867)), 'the friend\'s battle (no stage of its own) is passed as won');
+  c.ok(!f1.some((e) => e.type === 'storyNoStage'), 'no battle of the story is passed as won with nothing shown');
   c.eq(d.S().chapterId, 'cherrygrove', 'chapter 2 opens: Cherrygrove'); d.tick(30); grab(d, 'card_cherrygrove'); d.card();
   boost(d);
   d.exit('left'); d.exit('left'); grab(d, 'cherrygrove'); play(d, 'guide');
@@ -147,7 +155,7 @@ function opening(d, pick, shot) {
   c.ok(d.travel(0, 2), 'out of the Center'); play(d, 'kimono');
   const f6 = fxs(d);
   c.eq(beatsOf(f6), ['exp-share', 'violet-arrival', 'sprout2', 'sprout-rival', 'elder-li', 'falkner', 'egg-call', 'aide-egg', 'kimono'], 'chapter 6, Violet: the gate, Sprout Tower, Elder Li, Falkner, the Egg, the Kimono house', J(f6));
-  c.eq([d.c.run.cleared, d.S().chapterId], [6, null], 'the Johto story is played through: 6 stages won, no chapter left');
+  c.eq([d.c.run.cleared, d.S().chapterId], [7, null], 'the Johto story is played through: 7 stages won (the friend .. Falkner), no chapter left');
   d.press('select'); if (d.c.scene === 'chron') { d.tick(); grab(d, 'chronicle'); c.ok(d.view().chron.rows.length >= 20, 'the Chronicle lists the beats seen', d.view().chron.rows.length); d.press('b'); }
   c.eq(M.stops(), [], 'no command the VM does not know was met');
 }
@@ -163,14 +171,14 @@ for (const [i, sp, tr] of [[0, 152, 558], [2, 158, 251]]) {
   void t; void tr;
 }
 
-// 5. every Johto save continues, its progress kept
-for (let k = 0; k <= R.story.stages.length; k++) {
+// 5. every Johto save continues, its progress kept: a schema-4 save counts in the OLD order (no friend stage), so k old stages won = k + 1 now
+for (let k = 0; k < R.story.stages.length; k++) {
   const f = { v: 4, kind: 'tactics.campaign', run: { starter: 155, roster: [P.newMember(pack, 155, 30)], cleared: k, at: 'newbark', bag: {}, region: 'johto' }, battle: null, at: 1 };
   const s = P.decodeSave(pack, JSON.stringify(f), R.story.stages.length, G.saveWorld);
   c.ok(!!s, 'a Johto save of ' + k + ' stages won loads');
   const d = makeDriver(G, 11, JOHTO); d.c = G.C.init({ seed: 11, saved: s }); d.press('a');
-  const S = d.S(), Wk = M.settle({ cleared: k, starter: 155, seed: 1 });
-  c.eq([d.c.run.cleared, S.seen, S.chapterId], [k, Wk.seen, Wk.chapterId], 'cleared ' + k + ': CONTINUE keeps the progress and settles the story as settle(' + k + ') does');
+  const S = d.S(), Wk = M.settle({ cleared: k + 1, starter: 155, seed: 1 });
+  c.eq([d.c.run.cleared, S.seen, S.chapterId], [k + 1, Wk.seen, Wk.chapterId], 'old cleared ' + k + ': CONTINUE keeps the progress (' + (k + 1) + ' in the schema-6 order) and settles the story as settle(' + (k + 1) + ') does');
   c.ok(['card', 'world', 'ow'].includes(d.c.scene), 'cleared ' + k + ': CONTINUE lands on the story or the world map', d.c.scene);
 }
 
@@ -188,7 +196,8 @@ for (let k = 0; k <= R.story.stages.length; k++) {
   const o = d.c.ow.objs.find((q) => q.id === 5); d.go(o.x, o.y + 2); d.go(o.x, o.y + 1); d.face('up'); d.press('a');
   let ch1 = false; d.scene((ch) => { if (ch.kind === 'starter' && !ch1) { ch1 = true; mark('starter_case'); } return ch.kind === 'starter' ? 2 : ch.cur; });
   mark('after_starter');
-  d.walk(8, 6); d.walk(6, 12); d.step('down'); d.scene(); mark('card_cherrygrove');
+  d.walk(8, 6); d.walk(6, 12); d.step('down'); d.scene(); mark('friend_deploy');
+  c.eq(d.fight(), 'won', 'Node (recorded): the friend\'s battle, handed to its stage, is won'); d.scene(); mark('card_cherrygrove');
   c.eq([d.c.run && d.c.run.starter, d.S().chapterId], [158, 'cherrygrove'], 'Node (recorded): Totodile taken, chapter 2 next');
   console.log('recorded ' + d.rec.length + ' actions, ' + checks.length + ' checkpoints');
   if (process.env.TACTICS_BROWSER === '1') {
@@ -217,7 +226,7 @@ for (let k = 0; k <= R.story.stages.length; k++) {
         c.eq(await ev(`${H}.campaign().run && ${H}.campaign().run.starter`), 158, 'browser: the run\'s starter is the one taken from the case');
         c.ok((await ev(`${H}.audio && ${H}.audio() ? ${H}.audio().cries : -1`)) >= 1, 'browser: taking the starter played its cry in the page', await ev(`${H}.audio && ${H}.audio() ? JSON.stringify(${H}.audio().log.filter((e) => e.op === 'cry')) : 'no audio'`));
         const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-        c.ok(saved && saved.v === 5 && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 5)', saved && J(Object.keys(saved.run.story || {})));
+        c.ok(saved && saved.v === 6 && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 6)', saved && J(Object.keys(saved.run.story || {})));
       });
     } catch (e) {
       c.ok(false, 'the browser journey ran to the end', String((e && e.stack) || e));

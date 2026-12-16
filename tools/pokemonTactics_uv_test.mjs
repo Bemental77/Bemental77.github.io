@@ -155,8 +155,8 @@ const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findInde
   function U_line(sp) { let x = sp; for (let i = 0; i < 3; i++) { const pre = K.pack.species.findIndex((q, k) => k !== x && q && q.evolutions.some((e) => e.target === x)); if (pre < 0) break; x = pre; } return x; }
   c.eq(K.story.stages.find((s) => s.id === 'cerulean-rival').trainers(1)[0].trainer.party.map((p) => p.level), [17, 16, 15, 18], 'the Cerulean rival: his ROM party levels (Pidgeotto 17, Abra 16, Rattata 15, the starter 18)');
   // the walkthrough
-  c.eq(K.story.stages.map((s) => s.id), ['lab-rival', 'forest-east', 'forest-north', 'pewter-liam', 'pewter-brock', 'route22-rival', 'route3-west', 'route3-east', 'mtmoon-1f', 'mtmoon-b2f', 'cerulean-rival', 'nugget-bridge', 'cerulean-gym', 'cerulean-misty'], 'the stages follow the FireRed walkthrough: Oak\'s lab, Viridian Forest, Pewter Gym (Brock), Route 22 (the rival, after Brock: RULES.md), Route 3, Mt. Moon, Cerulean (the rival), Nugget Bridge, Cerulean Gym (Misty)');
-  c.eq(K.story.stages.map((s, i) => KN[W.nodeOfStage(K.region, i)].id), ['pallet', 'viridian-forest', 'viridian-forest', 'pewter', 'pewter', 'route22', 'route3', 'route3', 'mt-moon', 'mt-moon', 'cerulean', 'route24', 'cerulean', 'cerulean'], 'each stage sits on its walkthrough node');
+  c.eq(K.story.stages.map((s) => s.id), ['lab-rival', 'route22-rival', 'forest-east', 'forest-north', 'pewter-liam', 'pewter-brock', 'route3-west', 'route3-east', 'mtmoon-1f', 'mtmoon-b2f', 'cerulean-rival', 'nugget-bridge', 'cerulean-gym', 'cerulean-misty'], 'the stages follow the FireRed walkthrough: Oak\'s lab, Route 22 (the rival, where the ROM\'s var 0x4054 puts him), Viridian Forest, Pewter Gym (Brock), Route 3, Mt. Moon, Cerulean (the rival), Nugget Bridge, Cerulean Gym (Misty)');
+  c.eq(K.story.stages.map((s, i) => KN[W.nodeOfStage(K.region, i)].id), ['pallet', 'route22', 'viridian-forest', 'viridian-forest', 'pewter', 'pewter', 'route3', 'route3', 'mt-moon', 'mt-moon', 'cerulean', 'route24', 'cerulean', 'cerulean'], 'each stage sits on its walkthrough node');
   const brockSt = K.story.stages.find((s) => s.id === 'pewter-brock').trainers(1)[0];
   c.eq(brockSt.trainer.party.map((p) => p.level), [12, 14], 'Brock\'s stage plays his ROM levels (12 / 14): no level band, no scaling');
   c.ok(/BROCK/.test(brockSt.intro), 'Brock\'s stage opens with his ROM line');
@@ -246,7 +246,7 @@ let firstUv = null;
     c.eq([m.scene, m.run.cleared, m.run.region], ['world', 1, 'kanto-uv'], 'won: back on the Kanto map, 1 cleared');
     c.ok(m.run.roster.every((x) => !!K.pack.species[x.species]), 'the roster holds Ultra Violet species only');
     c.eq(KN.filter((n) => W.isOpen(n, 1)).map((n) => n.id), ['pallet', 'route1', 'viridian', 'route22', 'route2', 'viridian-forest'], 'Route 1, Viridian City, Route 22, Route 2 and Viridian Forest open');
-    c.eq(KN.filter((n) => W.pendingAt(K.region, KN.indexOf(n), 1) >= 0).map((n) => n.id), ['viridian-forest'], 'the next story stage waits in Viridian Forest (the Route 22 rival comes after Brock)');
+    c.eq(KN.filter((n) => W.pendingAt(K.region, KN.indexOf(n), 1) >= 0).map((n) => n.id), ['route22'], 'the next story stage waits on Route 22 (the rival, where the ROM puts him once the Pokedex is given)');
   }
 }
 

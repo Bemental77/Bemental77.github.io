@@ -27,7 +27,7 @@ import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
-import { fallbacks, word } from './words.js';   // [genre:danger] (word)
+import { fallbacks, word, WORDS } from './words.js';   // [genre:danger] (word)
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
 
@@ -239,6 +239,8 @@ async function main() {
       if ((e.type === 'won' || e.type === 'lost') && camp.battle) bump(e.type === 'won');
     }
     writeSave();
+    { const mb = document.getElementById('bStart'), want = WORDS[['ow', 'card', 'chron'].includes(camp.scene) ? 'ariaMenuStory' : 'ariaMenuBattle'];   // (story) MENU's label follows what it does
+      if (mb && mb.getAttribute('aria-label') !== want) mb.setAttribute('aria-label', want); }
     if (audio && before) { try { const sc = camp.scene, inStage = sc === 'battle' || sc === 'quick', mode = inStage && model ? T.view(model).mode : null;
       // a press while the stage is still playing out (an attack, a message, a banner: mode 'busy' BEFORE the press) is no menu choice: no menu sound
       const bs = lastAction && (before.scene === 'battle' || before.scene === 'quick') ? C.stage(before) : null, wasBusy = !!(bs && bs.game.tactics.view(bs.model).mode === 'busy');

@@ -86,6 +86,7 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
   d.path = (tx, ty) => {
     const o = d.c.ow, m = W.map(o.map.group, o.map.num), key = (x, y) => y * m.width + x;
     const occ = new Set(o.objs.filter((q) => q.vis && !q.hidden).map((q) => key(q.x, q.y)));
+    for (const w of m.events.warps || []) occ.add(key(w.x, w.y));                    // a warp tile (a ladder, a mat) is stepped on only as the goal
     const prev = new Map([[key(o.player.x, o.player.y), null]]), q = [[o.player.x, o.player.y]];
     const zOf = new Map([[key(o.player.x, o.player.y), o.player.z | 0]]);           // the walker's elevation on the way (town.js blockedAt's rule)
     const water = M.ops.waterBehaviors || [];
@@ -221,6 +222,7 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
   /** a handed-off battle: deploy everyone (BEGIN), play it with the test player; -> 'won' | 'lost' */
   d.fight = (maxRetries = 6) => {
     if (d.c.scene !== 'deploy') return 'nodeploy';
+    const fx0 = d.fx.length;
     for (let g = 0; g < 20 && d.c.cur !== d.c.run.roster.length; g++) d.press('right');
     d.press('a');
     for (let tries = 0; tries <= maxRetries; tries++) {
@@ -231,6 +233,7 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
       break;
     }
     for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit'].includes(d.c.scene); i++) d.press('a');
+    if (d.fx.slice(fx0).some((e) => e.type === 'retreated')) return 'retreated';      // TIME UP (turn 31) or RETREAT: the stage was not won
     return d.c.scene === 'ow' || d.c.scene === 'card' || d.c.scene === 'world' ? 'won' : 'stuck:' + d.c.scene;
   };
   return d;

@@ -51,7 +51,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
   const rand = () => { st.rng = (Math.imul(st.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return st.rng >>> 16; };
 
   function start(addr, ctx = {}) {
-    R.pc = addr; R.stack = []; R.regs = [0, 0, 0, 0]; R.cmp = 0; R.wait = null; R.done = !(addr > 0); R.entry = addr; R.bufs = [null, null, null]; R.wild = null; R.color = 0; R.sign = 0; R.ops = 0; R.stop = null;
+    R.intro = 0; R.pc = addr; R.stack = []; R.regs = [0, 0, 0, 0]; R.cmp = 0; R.wait = null; R.done = !(addr > 0); R.entry = addr; R.bufs = [null, null, null]; R.wild = null; R.color = 0; R.sign = 0; R.ops = 0; R.stop = null;
     if (Number.isInteger(ctx.talked)) vs(VAR.talked, ctx.talked);
     if (Number.isInteger(ctx.facing)) vs(VAR.facing, ctx.facing);
   }
@@ -148,7 +148,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'removeitem': result(host.item('remove', vg(a[0]), vg(a[1]))); return null;
       case 'checkitemspace': result(1); return null;
       case 'checkitem': result(host.item('check', vg(a[0]), vg(a[1]))); return null;
-      case 'checkitemtype': result(1); return null;
+      case 'checkitemtype': result(ops.itemPocket ? ops.itemPocket(rom, vg(a[0])) : 1); return null;
       case 'addpcitem': result(1); return null;
       case 'checkpcitem': result(0); return null;
       case 'adddecoration': case 'removedecoration': case 'checkdecor': case 'checkdecorspace': result(0); return null;
@@ -167,6 +167,12 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'trainerbattle': {
         const t = a[0];
         if (flagGet(st, ops.trainerFlag(t.trainer))) { R.pc = t.next; return null; }          // already beaten: the lines after the command
+        // the trainer's intro line, in the field, before the battle starts (the game's trainer approach: the intro box, A, then the battle) -- when the
+        // host will start this battle (host.introFirst); the command runs again after the box (R.intro marks it shown)
+        if (t.intro > 0 && t.type !== 3 && t.type !== 9 && R.intro !== pc && host.introFirst && host.introFirst(t)) {
+          R.intro = pc; R.pc = pc; host.message(t.intro, R.bufs.slice(), R.color, R.sign); return wait({ kind: 'button' });
+        }
+        R.intro = 0;
         host.battle(t);
         return wait({ kind: 'battle', tb: t, trainer: t.trainer });
       }

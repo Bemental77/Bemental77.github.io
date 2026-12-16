@@ -30,10 +30,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   const trainerStage = new Map();
   // a stage trainer's ROM trainer ids: a FireRed rival meeting (t.rival: its three ids), SoulGold's rival (id 0 with the region's one `rival`: his three
   // ids, one per starter -- story.js rivalFor), else the trainer itself
-  const idsOf = (t) => (t.rival ? manifest.rivals[t.rival].trainer : t.id === 0 && manifest.rival ? manifest.rival.trainer : [t.id]);
+  const idsOf = (t) => (t.rival ? manifest.rivals[t.rival].trainer : t.id === 0 && manifest.rival ? manifest.rival.trainer : [t.id, ...(Array.isArray(t.also) ? t.also : [])]);   // `also`: the same battle's other ROM trainer (SoulGold's friend: 866 / 867 by the player's gender)
   manifest.stages.forEach((s, i) => { for (const t of s.trainers || []) for (const tid of idsOf(t)) if (!trainerStage.has(tid)) trainerStage.set(tid, i); });
   const stageTrainers = (i) => (manifest.stages[i].trainers || []).flatMap(idsOf);
-  // trainers whose scripted battle has no stage (beat file `noStage`: SoulGold's friend in New Bark): the ROM's script goes on as if won
+  // trainers whose scripted battle has no stage (beat file `noStage`, none today: SoulGold's friend has its stage since schema 6): the ROM's script goes on as if won
   const noStage = new Set(beatFile.noStage || []);
   const starters = manifest.starters || null;
 
@@ -51,6 +51,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         if ((b.lead || b.nick !== undefined) && cur && cur.c.run) { const m = cur.c.run.roster[b.lead ? 0 : b.nick | 0]; return m ? speciesName(m.species) : ''; }
         if (b.move) return moveName(b.move);
         if (b.text > 0) return textAt(b.text);
+        if (b.std !== undefined && ops.stdStrings > 0) { const o = ops.stdStrings + 4 * (b.std | 0), p = o + 3 < rom.length ? (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0 : 0; return addrOf(p) > 0 ? textAt(addrOf(p)) : ''; }
         return '';
       },
       item: (op, item, n) => {
@@ -63,6 +64,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         return 1;                                                   // room in the bag: always
       },
       party: () => (cur && cur.c.run ? cur.c.run.roster.length : 0),
+      // a trainer's intro box is shown in the field only before a battle that will be handed off (never before a NOT YET / NO BATTLE HERE refusal)
+      canBattle: (t) => { if (!cur || cur.replay || !cur.c.run) return false; const i = trainerStage.get(t.trainer); return i !== undefined && i <= cur.c.run.cleared; },
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {

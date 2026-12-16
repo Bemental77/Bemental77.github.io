@@ -146,5 +146,13 @@ export const OPS_EMER = Object.freeze({
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15],        // pond, interior deep, deep, waterfall, Sootopolis deep, ocean (puddles and shallow water are walked)
   ledges: Object.freeze({ 0x38: 'right', 0x39: 'left', 0x3a: 'up', 0x3b: 'down' }),
   playerGfx: 0,
+  /** gStdStrings (INFERRED by layout: the pointer table whose entries 0..0x12 are pokeemerald's STDSTRING order -- Cool, Beauty, Cute, Smart, Tough,
+   *  Normal, Super, Hyper, Master, the five contest names again, Items, Key Items, Poke Balls, TMs & HMs, Berries -- and whose 0x1E..0x20 are this
+   *  hack's Medicine, Mega Stones, Battle Items: the eight indices the ROM's own pocket switch at 0x3199D7 passes to bufferstdstring) */
+  stdStrings: 0xf334b8,
+  /** checkitemtype = the pocket (INFERRED: the high 5 bits of byte +0x1E of the 44-byte item record at pokemonarena tables.js LAYOUT.items 0x7451C4:
+   *  Rare Candy 0, Potion / Antidote 1, Poke Ball 3, TM 4, berries 6, Town Map / Mystery Egg / Parcel 7 -- each the pocket whose name the ROM's switch
+   *  gives it: 0 Items, 1 Medicine, 3 Poke Balls, 4 TMs & HMs, 6 Berries, 7 Key Items) */
+  itemPocket: (rom, item) => (item > 0 && item < 930 ? rom[0x7451c4 + item * 0x2c + 0x1e] >> 3 : 0),
 });
 export default OPS_EMER;

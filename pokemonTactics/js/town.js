@@ -160,6 +160,7 @@ export function createTown(env) {
         if (!silent) ow.events.push({ type: 'audio', kind, id });
       },
       battle(t) { ow.pending = { battle: t }; ow.events.push({ type: 'battle', tb: t }); },
+      introFirst(t) { return !silent && !!hooks.canBattle && !!hooks.canBattle(t); },
       warp(g, n, warpId, x, y) { ow.pending = { warp: { group: g, num: n, warpId, x, y } }; },
       givemon(species, level, item) { const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
       item(op, id, n) { return hooks.item ? hooks.item(op, id, n) : (op === 'check' ? 0 : 1); },
@@ -276,7 +277,7 @@ export function createTown(env) {
     for (const c of ce) {
       const s = addrOf(c.script);
       if (!(s > 0)) continue;
-      if (c.trigger === 0 || varRaw(S, c.trigger) === (c.index & 0xffff)) { ow.justWarped = false; start(ow, S, s, { coord: c.i }); return; }
+      if (c.trigger === 0 || varRaw(S, c.trigger) === (c.index & 0xffff)) { ow.justWarped = false; ow.stepIn = p.dir; start(ow, S, s, { coord: c.i }); return; }
     }
     const w = warpAt(ow, p.x, p.y);
     if (w && !ow.justWarped) { warpTo(ow, S, w); return; }
@@ -480,7 +481,13 @@ export function createTown(env) {
     ow.events = [];
     ow.pending = null;
     if (ow.vm.wait && ow.vm.wait.kind === 'battle') {
-      if (result === 'refuse') { vmOf(ow, S).resume({ result: 'refuse' }); ow.vm.done = true; ow.vm.wait = null; end(ow); }
+      if (result === 'refuse') {
+        // a battle refused on a step trigger (a coord event: the rival on the road, Miguel before the fossils) does not let the player through: the
+        // player steps back off the trigger tile, as if the way were still barred (the ROM has no way past such a battle but to win it)
+        const t = ow.trig, p = ow.player, d0 = ow.stepIn || p.dir;
+        if (t && 'coord' in t && DXY[d0]) { const [dx, dy] = DXY[d0], bx = p.x - dx, by = p.y - dy; if (mapOf(ow.map).inside(bx, by) && !blockedAt(ow, bx, by)) { p.x = bx; p.y = by; p.dir = OPP[d0]; } }
+        vmOf(ow, S).resume({ result: 'refuse' }); ow.vm.done = true; ow.vm.wait = null; end(ow);
+      }
       else { vmOf(ow, S).resume({ result }); advance(ow, S); }
     }
     return ow.events;

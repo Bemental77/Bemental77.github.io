@@ -12,10 +12,6 @@
   "y": 5,
   "dir": "down"
  },
- "noStage": [
-  866,
-  867
- ],
  "chapters": [
   {
    "id": "new-bark",
@@ -78,6 +74,7 @@
     ]
    },
    "gates": [
+    "newbark-friend",
     "cherrygrove"
    ],
    "requires": [],
@@ -214,7 +211,7 @@
     },
     {
      "id": "friend",
-     "kind": "scene",
+     "kind": "battle",
      "map": {
       "group": 0,
       "num": 0
@@ -228,8 +225,12 @@
      },
      "requires": [
       "errand"
-     ]
+     ],
+     "stage": "newbark-friend"
     }
+   ],
+   "stages": [
+    "newbark-friend"
    ]
   },
   {

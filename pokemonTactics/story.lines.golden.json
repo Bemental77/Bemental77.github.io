@@ -42,6 +42,10 @@
    "n": 28,
    "sha1": "c16b3709ae4f18a97877cb66814dd1b10646cfa2"
   },
+  "route22-rival": {
+   "n": 42,
+   "sha1": "0886996c0af27334a43bb0cab5eb24ae14d54ec3"
+  },
   "forest-east": {
    "n": 4,
    "sha1": "bd2ba6a23e73198ee3821bbfa6d2e7d1d3094f98"
@@ -80,11 +84,15 @@
   },
   "mtmoon-1f": {
    "n": 3,
-   "sha1": "eeb6be3f7395b5461a2931693b96d1fcdc8815fc"
+   "sha1": "99e7c45913fbaa617a1e3a058592663aca8da425"
   },
   "mtmoon-b2f": {
    "n": 4,
-   "sha1": "4ba8fb94e90a17423c97938c42d37fe0fe1f51a0"
+   "sha1": "c6dc63818d0b3d9eb2a97a147f3b460f2dca51c2"
+  },
+  "fossil": {
+   "n": 4,
+   "sha1": "47f6f933b4f01845454809a0a642e616028eec3a"
   },
   "cerulean-rival": {
    "n": 75,

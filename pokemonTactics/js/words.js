@@ -207,6 +207,8 @@ export const WORDS = Object.freeze({
   chronEvents: 'EVENTS',
   chronLog: 'LOG',
   chronEmpty: 'NOTHING YET',
+  ariaMenuStory: 'MENU: Chronicle, party, save, world map',   // the touch pad's MENU button in the story's overworld (screen readers)
+  ariaMenuBattle: 'MENU: end turn',                          // ... everywhere else (index.html's own label)
   // [story:words] end
 });
 

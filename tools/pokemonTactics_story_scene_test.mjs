@@ -71,7 +71,10 @@ const ws = G.regions[ZONE].world.map(3, 2).events.warps; e.door(ws.findIndex((w)
 const br = e.c.ow.objs.find((q) => q.id === 1); e.go(br.x, br.y + 1); e.face('up'); e.press('a');
 for (let i = 0; i < 4000 && !e.c.owNote; i++) { const v = e.view().ow; if (v && v.msg && (v.msg.more || v.msg.waiting)) e.press('a'); else e.tick(); }
 c.ok(!!e.c.owNote, 'Brock before Liam: the refusal note'); grab(e, 'refused');
-const w = makeDriver(G, 5); w.c = G.C.init({ seed: 5, saved: rec(5, 'pewter') }); w.press('a'); w.card(); w.tick(20); grab(w, 'world_story_mark');
+// (schema 6: 5 old stages won = 6, Mt. Moon's chapter, walked from Route 3: the world map is START -> WORLD MAP, Route 3 marked "!")
+const w = makeDriver(G, 5); w.c = G.C.init({ seed: 5, saved: rec(5, 'pewter') }); w.press('a'); w.card(); w.idle(); w.press('start');
+{ const rows = w.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) w.press('down'); w.press('a'); }
+c.eq(w.c.scene, 'world', 'START -> WORLD MAP: the world map'); if (w.c.wmenu) w.press('b'); c.ok(!w.c.wmenu && w.c.scene === 'world', 'the node menu closed: the world map itself'); w.tick(20); grab(w, 'world_story_mark');
 const GOLD = tfile('story.scene.golden.json');
 if (process.env.TACTICS_UPDATE === '1' || !fs.existsSync(GOLD)) { fs.writeFileSync(GOLD, JSON.stringify({ schema: 1, note: 'FNV-1a of each story scene picture (240x160 RGBA); hashes only', frames: got }, null, 1) + '\n'); console.log('wrote ' + GOLD); }
 const gold = JSON.parse(fs.readFileSync(GOLD, 'utf8'));

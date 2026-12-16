@@ -32,6 +32,10 @@
     "deploy": {
       "hash": "ea5a386e",
       "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    },
+    "cherrygrove-menu": {
+      "hash": "fb4e9abb",
+      "why": "(story track, schema 6) Johto's stage 0 is the friend's battle at New Bark, so Cherrygrove's stage row reads 2 CHERRYGROVE CITY (was 1); the frame is otherwise the one before (looked at: the same menu rows, the same map)"
     }
   },
   "frames": {
@@ -40,6 +44,6 @@
     "zone-kanto-loading": "32c0d130",
     "kanto-world": "b8a9cef5",
     "kanto-forest-menu": "19c2c820",
-    "johto-world": "c3051b11"
+    "johto-world": "72ae49a3"
   }
 }

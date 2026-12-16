@@ -91,7 +91,22 @@ export function buildSongPlan({ rom, G, manifest = null }) {
       return classMemo.get(k);
     };
     const cry = uv ? (sp) => (Z.pack.species[sp] && Z.pack.species[sp].sgSpecies) || 0 : null;
-    return { nodes, fieldSong, stageMap, stageClasses, cry, ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
+    // (story) the overworld of a second-ROM zone: the ROM map's own song, with the SoulGold song of the PLACE it belongs to as the default
+    // soundtrack's fallback -- the node whose maps hold it, else the node whose first map is in the same ROM region-map section (a house in Pallet ->
+    // Pallet); the same fallback the world map plays at that node
+    const secOf = (g, n) => { try { return Z.world.map(g, n).regionSection; } catch (_e) { return -1; } };
+    const owMemo = new Map();
+    const owNode = (g, n) => {
+      const k = g + '.' + n;
+      if (!owMemo.has(k)) {
+        let nd = region.nodes.find((x) => x.maps.some((m) => m[0] === g && m[1] === n));
+        if (!nd) { const s = secOf(g, n); nd = s >= 0 ? region.nodes.find((x) => secOf(x.maps[0][0], x.maps[0][1]) === s) : null; }
+        owMemo.set(k, nd ? nd.id : null);
+      }
+      return owMemo.get(k);
+    };
+    const owKey = uv ? (music, map) => uvKey(music, fbOf(owNode(map.group, map.num))) : null;
+    return { nodes, fieldSong, stageMap, stageClasses, cry, owKey, ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
   };
   let quickClasses = [];
   try { const qm = manifest; const tid = qm && qm.stages ? qm.stages[0].trainer : null; const t = Number.isInteger(tid) ? readTrainer(rom, pack, tid) : null; if (t) quickClasses = [t.classId]; } catch (_e) { quickClasses = []; }
@@ -119,6 +134,8 @@ export function songFor(c, plan0) {
     case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
       if (!(c.ow && c.ow.music > 0)) return T('town');
       const z = c.run ? c.run.region : c.zone;
+      const zp = plan0.zones && plan0.zones[z];
+      if (zp && zp.owKey) return T(zp.owKey(c.ow.music, c.ow.map));
       return z === 'johto' ? T(songKey(c.ow.music)) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');
     }
     case 'center': return T('heal', 'pokecenter');

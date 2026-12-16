@@ -19,6 +19,8 @@
 //   specials: { [id]: meaning } (the allowlist: 'heal', 'nickname', 'dexCount', 'none', 'nameEntry' ...; any other special returns 0),
 //   objectGfxVarBase, gfxVar0, counterBehavior, waterBehaviors: [], ledges: { [behavior]: dir }, playerGfx,
 //   callnative?(target) -> inline argument bytes | undefined   (Emerald hacks: SoulGold's callnative carries inline arguments)
+//   stdStrings?: file offset of gStdStrings (bufferstdstring's table: the pocket names of the item-gift lines),
+//   itemPocket?(rom, item) -> the item record's pocket (checkitemtype; the ROM's own script turns it into a std-string index)
 // }
 //
 // createVm({ rom, ops, state, host }) -> Vm          script_vm.js (state = { vars, flags }, plain JSON objects owned by the save)

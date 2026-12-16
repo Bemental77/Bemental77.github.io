@@ -51,20 +51,25 @@ if (old) {
   // [genre] the tactics-genre track adds its own stage fields to Johto (genre_stage.js: objective, turnLimit, foeCap, extraWild, a trainer's ai): without
   // them the block is the old manifest's content, moved unchanged; with them it is exactly the genre track's own manifest (68ba9345)
   const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild'];
-  // [story] the story track adds one key to Johto: its beat file's name (`beats`, story.beats.johto.json); everything else is as it was
-  const unStory = ({ beats: _b, ...blk }) => blk;
-  const unGenre = (blk) => ({ ...unStory(blk), stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) });
+  // [story] the story track adds to Johto: its beat file's name (`beats`, story.beats.johto.json) and (schema 6) the friend's battle as stage 0,
+  // `newbark-friend`, on New Bark's node, every later unlock count + 1; everything else is as it was
+  const FRIEND = 'newbark-friend';
+  const unStory = ({ beats: _b, ...blk }) => ({ ...blk, stages: blk.stages.filter((st) => st.id !== FRIEND),
+    ...(blk.world ? { world: { ...blk.world, nodes: blk.world.nodes.map((n) => { const o = { ...n }; if (o.need > 0) o.need -= 1; if (Array.isArray(o.stages)) { o.stages = o.stages.filter((x) => x !== FRIEND); if (!o.stages.length) delete o.stages; } return o; }) } } : {}) });
+  c.eq(storyManifest.regions.johto.stages[0].id, FRIEND, 'Johto\'s stage 0 is the friend\'s battle (the story track, schema 6)');
+  const unGenre = (blk0) => { const blk = unStory(blk0); return { ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) }; };
   c.eq(unGenre(storyManifest.regions.johto), johtoOld, 'the Johto block is the old manifest\'s content, moved unchanged (deep-equal, the genre track\'s stage fields aside)');
   let genreM = null;
   try { genreM = JSON.parse(execFileSync('git', ['show', '68ba9345:pokemonTactics/story.manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_e) { genreM = null; }
   if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(unStory(storyManifest.regions.johto), johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly (its story beat file\'s name aside)'); c.eq(storyManifest.regions.johto.beats, 'story.beats.johto.json', 'Johto names its story beat file'); }
   c.eq([storyManifest.version, storyManifest.deploy, storyManifest.sectionNames], [version, deploy, sectionNames], 'the shared keys (version, deploy, section names) are unchanged');
   // the Johto story and world, loaded from the OLD schema-1 manifest and from the NEW schema-2 manifest: deep-equal
-  const s1 = S.loadStory(rom, pack, world, old), s2 = G.regions.johto.story;
+  const s1 = S.loadStory(rom, pack, world, old), s2j = G.regions.johto.story, s2 = { ...s2j, stages: s2j.stages.filter((st) => st.id !== FRIEND) };
   const storyOf = (s) => ({ starters: s.starters, deploy: s.deploy, version: s.version, rival: s.starters.map((x) => s.rivalFor(x.species)),
     stages: s.stages.map((st) => ({ id: st.id, name: st.name, entry: unGenre({ stages: [st.entry] }).stages[0], trainers: s.starters.map((x) => st.trainers(x.species)) })) });
   c.eq(storyOf(s2), storyOf(s1), 'Johto\'s story (starters, rival, stages, trainers, lines) is deep-equal to the one the schema-1 manifest gives');
-  const r1 = W.loadRegion(rom, world, old, s1), r2 = G.regions.johto.region;
+  const r1 = W.loadRegion(rom, world, old, s1), r2j = G.regions.johto.region;
+  const r2 = { ...r2j, nodes: r2j.nodes.map((n) => ({ ...n, need: n.need > 0 ? n.need - 1 : n.need, stages: n.stages.filter((i) => i !== 0).map((i) => i - 1) })) };   // the friend's stage 0 taken out
   c.eq([r2.nodes, r2.adj, r2.start], [r1.nodes, r1.adj, r1.start], 'Johto\'s world (nodes, boxes, roads, wild tables, start) is deep-equal to the schema-1 one');
   c.eq(fnv(r2.picture.rgba), fnv(r1.picture.rgba), 'Johto\'s region map picture is the same picture');
   c.ok(!('stitched' in r2), 'Johto still uses the ROM region map (no stitched picture)');
@@ -189,13 +194,13 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
 
 /* ------------------------------------------------------------------------------------------------ 3. the save: schema 4, run.region */
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [5, [1, 2, 3, 4, 5]], 'the campaign save is schema 5 (run.region from 4, run.story from 5); schemas 1-4 are still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [6, [1, 2, 3, 4, 5, 6]], 'the campaign save is schema 6 (run.region from 4, run.story from 5, the story\'s stage order from 6); schemas 1-5 are still read');
   const SW = G.saveWorld, NJ = G.regions.johto.story.stages.length, NK = K.story.stages.length;
   c.eq(Object.keys(SW.regions), ['johto', 'kanto'], 'the save checks know every zone');
   const runJ = { starter: 155, roster: [{ species: 155, level: 7, exp: 300, held: 0, hp: 9 }], cleared: 2, at: 'route30', bag: { 17: 2 } };
   const v3 = JSON.stringify({ v: 3, kind: 'tactics.campaign', run: runJ, battle: null, at: 5 });
   const d3 = P.decodeSave(pack, v3, NJ, SW);
-  c.eq(d3 && [d3.run, d3.migrated], [{ ...runJ, region: 'johto', story: {} }, true], 'a schema-3 save migrates (to 4, then 5): every field kept, run.region = johto, run.story = {} (settled on Continue)');
+  c.eq(d3 && [d3.run, d3.migrated], [{ ...runJ, cleared: runJ.cleared + 1, region: 'johto', story: {} }, true], 'a schema-3 save migrates (to 4, 5, then 6): every field kept but the count of stages won (+ 1: the friend\'s battle is Johto\'s stage 0 since schema 6), run.region = johto, run.story = {} (settled on Continue)');
   const runK = { starter: 4, roster: [{ species: 4, level: 9, exp: 700, held: 0 }], cleared: 3, at: 'pewter', bag: {}, region: 'kanto' };
   const dk = P.decodeSave(pack, P.encodeSave(runK, null, 1), NJ, SW);
   c.eq(dk && dk.run, runK, 'a Kanto run round-trips (checked against Kanto\'s nodes and story length)');
@@ -203,7 +208,7 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runJ, region: 'johto', at: 'pewter' }, null, 1), NJ, SW), null, 'a Johto run standing on a Kanto node is refused');
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runK, region: 'hoenn' }, null, 1), NJ, SW), null, 'a save in an unknown zone is refused');
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runK, cleared: NK + 1 }, null, 1), NJ, SW), null, 'a Kanto run past Kanto\'s story length is refused');
-  c.eq(P.decodeSave(pack, JSON.stringify({ v: 6, kind: 'tactics.campaign', run: runK, battle: null }), NJ, SW), null, 'a newer schema (6) is not read');
+  c.eq(P.decodeSave(pack, JSON.stringify({ v: 7, kind: 'tactics.campaign', run: runK, battle: null }), NJ, SW), null, 'a newer schema (7) is not read');
   const kb = { kind: 'story', stage: 2, node: 'pewter', deploy: [0], roster: [runK.roster[0]], seed: 3, commands: [], bag: {} };
   const db = P.decodeSave(pack, P.encodeSave(runK, kb, 1), NJ, SW);
   c.eq(db && db.battle, kb, 'a Kanto story battle in progress round-trips');
@@ -298,7 +303,11 @@ const johto = {};
 {
   const H = (m, n) => { johto[n] = fnv(G.render(m).rgba); };
   let m = C.init({ seed: 1 }); H(m, 'title'); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; H(m, 'starter');
-  m = C.press(m, 'right').model; H(m, 'starter-right'); m = C.press(m, 'a').model; H(m, 'starter-confirm'); m = C.press(m, 'a').model; H(m, 'world');
+  m = C.press(m, 'right').model; H(m, 'starter-right'); m = C.press(m, 'a').model; H(m, 'starter-confirm'); m = C.press(m, 'a').model;
+  // schema 6: Johto's stage 0 is the friend's battle at New Bark (the story track, RULES.md); with it won, the road to Cherrygrove is the one before
+  // (the unlock counts moved + 1 with it), so these moments are the code before the zones' (the friend's own stage: pokemonTactics_story_johto_test)
+  c.eq(G.regions.johto.story.stages[0].id, 'newbark-friend', 'Johto\'s stage 0 is the friend\'s battle');
+  m = { ...m, run: { ...m.run, cleared: 1 } }; H(m, 'world');
   const n = G.region.nodes.find((x) => x.id === 'cherrygrove'); m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model;
   for (let i = 0; i < 3; i++) m = C.tick(m).model; c.ok(!!m.walk, 'the Johto walking moment is mid-walk'); H(m, 'walking'); for (let i = 0; i < 400 && m.walk; i++) m = C.tick(m).model; H(m, 'cherrygrove-menu');
   m = C.press(m, 'a').model; H(m, 'deploy'); while (m.cur !== m.run.roster.length) m = C.press(m, 'right').model; m = C.press(m, 'a').model;
