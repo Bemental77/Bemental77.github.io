@@ -192,11 +192,17 @@ export function createTown(env) {
           return 0;
         }
         // [story:full-2] end
+        // [story:k3] the Seagallop ferry: the ROM's own spawn table (ops.seagallop) indexed by the destination var (FireRed VAR_0x8006), a warp
+        if (meaning === 'seagallop' && ops.seagallop) {
+          const k = varRaw(S, ops.seagallop.destVar), t = ops.seagallop;
+          if (k >= 0 && k < t.count) { const o = t.table + 4 * k; this.warp(rom[o], rom[o + 1], 255, rom[o + 2], rom[o + 3]); return { kind: 'warp', group: rom[o], num: rom[o + 1], warpId: 255, x: rom[o + 2], y: rom[o + 3], how: 'seagallop' }; }
+          return 0;
+        }
         const r = dry ? 0 : hooks.special ? hooks.special(meaning, id) : 0;
         return r && typeof r === 'object' ? r : r | 0;                       // an object: a wait (the starter choice the native screen was)
       },
       // [story:full-2] begin -- a field move (Cut, Strength...): the party slot that may use it (hooks.partyMove; 6: none), and the elevator's dynamic warp
-      partyMove(move) { return hooks.partyMove ? hooks.partyMove(move) : 6; },
+      partyMove(move) { const r = hooks.partyMove ? hooks.partyMove(move) : 6; return Number.isInteger(r) ? r : 6; },   // [story:k3] 6 when none can (the ROM's PARTY_SIZE answer)
       dynWarp(g, n, warpId, x, y) { S.dynWarp = { group: g, num: n, warpId, x, y }; },
       // [story:full-2] end
       monpic(species, x, y) { ow.monpic = species ? { species, x, y } : null; },
@@ -251,10 +257,25 @@ export function createTown(env) {
   /* ---- the tiles ---- */
   const objAt = (ow, x, y) => ow.objs.find((o) => o.vis && !o.hidden && o.x === x && o.y === y && !(o.mv && o.mv.a && o.mv.a.kind === 'walk'));
   const warpAt = (ow, x, y) => { const m = mapOf(ow.map); return m.events.warps.find((w) => w.x === x && w.y === y) || null; };
+  // [story:surf] SURF in free roam: once the story holds the ROM's Surf HM (ops.surfItem, given by the ROM's own script into the story's items), water
+  // is walked; the step between the shore and the water crosses their heights (the game's surf mount / dismount). A waterfall stays a wall (Waterfall).
+  const isWater = (m, i) => (ops.waterBehaviors || []).includes(m.behavior[i]);
+  // [story:parts] the rows of a ROM multichoice list (ops.multichoiceLists: { list ptr, u8 count } entries; each row a { text ptr, func } MenuAction)
+  function multiRows(list) {
+    if (!ops.multichoiceLists || !(list >= 0 && list < (ops.multichoiceCount | 0))) return null;
+    const e = ops.multichoiceLists + 8 * list, p = u32(rom, e) - 0x08000000, n = rom[e + 4];
+    if (!(p > 0 && p < rom.length && n > 0 && n <= 16)) return null;
+    const out = [];
+    for (let i = 0; i < n; i++) { const t = u32(rom, p + 8 * i) - 0x08000000; out.push(t > 0 && t < rom.length ? t : -1); }
+    return out;
+  }
+  const surfOn = (S) => !!(S && ops.surfItem && S.items && (S.items[String(ops.surfItem)] | 0) > 0);
   function blockedAt(ow, x, y) {
     const m = mapOf(ow.map), i = y * m.width + x, t = ow.tiles[x + ',' + y];
     if (t ? t.c : m.collision[i]) return true;
-    if ((ops.waterBehaviors || []).includes(m.behavior[i])) return true;
+    if (isWater(m, i) && !(ow.surf && m.behavior[i] !== ops.waterfallBehavior)) return true;
+    if (ow.surf && (isWater(m, i) || (m.inside(ow.player.x, ow.player.y) && isWater(m, ow.player.y * m.width + ow.player.x)))) return !!objAt(ow, x, y);
+    // [story:surf] end
     const e = m.elevation[i], z = ow.player.z;
     if (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z) return true;
     return !!objAt(ow, x, y);
@@ -275,6 +296,7 @@ export function createTown(env) {
     return true;
   }
   function tryStep(ow, S, dir, run = false) {
+    ow.surf = surfOn(S);   // [story:surf]
     const p = ow.player, [dx, dy] = DXY[dir], m = mapOf(ow.map);
     p.dir = dir;
     const nx = p.x + dx, ny = p.y + dy;
@@ -306,6 +328,11 @@ export function createTown(env) {
       if (dw && !objAt(ow, nx, ny)) { warpTo(ow, S, dw); return; }                    // a door: walked into
       const here = warpAt(ow, p.x, p.y);
       if (here) { warpTo(ow, S, here); return; }                                      // a mat: pressed against the wall it lies on
+      // [story:k3] STRENGTH: with its field flag set (the boulder's own ROM script sets it), a pushable boulder walked into slides one tile on
+      const bo = objAt(ow, nx, ny), bx = nx + dx, by = ny + dy;
+      if (bo && bo.gfx === ops.boulderGfx && ops.strengthFlag && flagGet(S, ops.strengthFlag) && m.inside(bx, by) && !blockedAt(ow, bx, by) && !warpAt(ow, bx, by)) {
+        bo.x = bx; bo.y = by; ow.events.push({ type: 'boulder', id: bo.id, x: bx, y: by }); return;
+      }
       ow.events.push({ type: 'bump', why: 'wall' }); return;
     }
     p.walk = { dir, t: 0, frames: run ? RUN_FRAMES : WALK_FRAMES, tiles: 1 };
@@ -370,7 +397,11 @@ export function createTown(env) {
     if (w) {
       if (w.kind === 'delay') ow.delay = w.frames;
       else if (w.kind === 'sound') ow.delay = w.frames;
-      else if (w.kind === 'choice') ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}) };
+      else if (w.kind === 'choice') {
+        ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}), ...(w.texts ? { texts: w.texts.slice() } : {}) };   // [story:parts] texts: a dynmultichoice's ROM rows
+        const rows = w.choice === 'multi' && !w.texts ? multiRows(w.list) : null;   // [story:parts] a ROM multichoice list's rows
+        if (rows) { ow.choice.texts = rows; ow.choice.n = rows.length; }
+      }
       else if (w.kind === 'stop') { ow.events.push({ type: 'stop', pc: w.pc, op: w.op }); vm.resume(); end(ow); }
       else if (w.kind === 'warp') { vm.resume(); end(ow); }
     } else end(ow);
@@ -426,7 +457,7 @@ export function createTown(env) {
     if (ow.door && ow.door.t > 0) ow.door.t--;
     for (const o of [ow.player, ow.cam, ...ow.objs]) { stepMove(o); if (o.emote && !o.mv) { o.emote.t--; if (o.emote.t <= 0) o.emote = null; } }
     const p = ow.player;
-    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir]; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; stepDone(ow, S); } }
+    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], px = p.x, py = p.y; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; stepDone(ow, S, px, py); } }
     if (ow.msg) { const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)]; if (ow.msg.ch < screenLen(cur)) ow.msg.ch = ow.ff ? screenLen(cur) : ow.msg.ch + TEXT_RATE; }
     if (running(ow)) {
       if (ow.vm.wait && waitOver(ow)) { vmOf(ow, S).resume(); advance(ow, S); }
@@ -560,12 +591,12 @@ export function createTown(env) {
     }
     return { stop: 'loop' };
   }
-  function battleDone(ow, S, result) {
+  function battleDone(ow, S, result, caught = false) {
     ow.events = [];
     ow.pending = null;
     if (ow.vm.wait && ow.vm.wait.kind === 'battle') {
       // [story:legend] a legendary's battle: won -> the ROM's outcome 1 (B_OUTCOME_WON) for its specialvar; lost -> the scene ends (a white-out)
-      if (ow.vm.wait.wild) { if (result === 'won') ow.outcome = 1; else result = 'refuse'; }
+      if (ow.vm.wait.wild) { if (result === 'won') ow.outcome = caught ? 7 : 1; else result = 'refuse'; }   // [story:k3] 7: B_OUTCOME_CAUGHT (it joined the roster)
       if (result === 'refuse') {
         // a battle refused on a step trigger (a coord event: the rival on the road, Miguel before the fossils) does not let the player through: the
         // player steps back off the trigger tile, as if the way were still barred (the ROM has no way past such a battle but to win it)

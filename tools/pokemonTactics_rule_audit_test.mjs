@@ -117,7 +117,9 @@ const SKEYS = ['.parts', '.parts[]',   // [story:parts] a zone's story parts: fi
   '.stages[].fog', '.stages[].fog.sight', '.stages[].reinforce', '.stages[].reinforce[]', '.stages[].reinforce[].turn', '.stages[].reinforce[].warp', '.stages[].reinforce[].at',
   '.stages[].reinforce[].at[]', '.stages[].reinforce[].wild', '.stages[].reinforce[].trainer',
   // [story:parts] a stage's open floor (field.js: rectangles of map cells)
-  '.stages[].open', '.stages[].open[][]'];
+  '.stages[].open', '.stages[].open[][]',
+  // [story:k3] a stage's opened doors (stage_doors.js: ROM script file offsets, numbers only) and a SIDE stage (`side: true`, campaign.js sideStage)
+  '.stages[].doors', '.stages[].doors[]', '.stages[].side'];
 const zoneIds = storyM.schema === 2 ? Object.keys(storyM.regions) : [];
 const unzone0 = (p) => { const m = /^\.regions\.([a-z0-9-]+)(\..*)?$/.exec(p); return m && zoneIds.includes(m[1]) ? (m[2] || '.regions') : p; };
 const unzone = (p) => unzone0(p).replace(/^\.rivals\.[a-z0-9-]+/, '.rivals.<id>');

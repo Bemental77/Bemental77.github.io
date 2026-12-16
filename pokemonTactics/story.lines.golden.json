@@ -549,6 +549,258 @@
   "sabrina": {
    "n": 18,
    "sha1": "dc61f88934b3486c9267d067b0487226a8185fcd"
+  },
+  "route20-east": {
+   "n": 24,
+   "sha1": "147af1fc8f613fd24423eb482a8e701446571741"
+  },
+  "route20-mid": {
+   "n": 18,
+   "sha1": "00d126fd49dbff69afb2a03255482647fa75a9db"
+  },
+  "route20-west": {
+   "n": 25,
+   "sha1": "223ad506e63a130e7b1e090c959e5fdd3523560a"
+  },
+  "articuno": {
+   "n": 2,
+   "sha1": "195ef13bcc82e7682072dc868e57c4d4f492c1d4"
+  },
+  "mansion-1f": {
+   "n": 3,
+   "sha1": "c1a2e401bbcb5e9b6e448e5cb16d446a124d4d2b"
+  },
+  "mansion-2f": {
+   "n": 3,
+   "sha1": "4def04ce81ede682590c49b199bd0d2c8f3498a1"
+  },
+  "mansion-3f": {
+   "n": 3,
+   "sha1": "400739e2d183325e419162138a9a4fe76fe96a08"
+  },
+  "mansion-b1f": {
+   "n": 3,
+   "sha1": "1aac9d031d36609a35da74e25a7b2e20d8edb705"
+  },
+  "secret-key": {
+   "n": 5,
+   "sha1": "711d5461e3a8b7622d30fa6776db5b5480444f49"
+  },
+  "cinnabar-sign": {
+   "n": 1,
+   "sha1": "198773645df0d558aa18a9a56c22814fdf5ed00f"
+  },
+  "cinnabar-gym-a": {
+   "n": 10,
+   "sha1": "16af518911f1bcbe5f0832a02f096771f06af39a"
+  },
+  "cinnabar-gym-b": {
+   "n": 15,
+   "sha1": "4b2e2aa1c34dd8a8f01e780325866dd647df074b"
+  },
+  "blaine": {
+   "n": 17,
+   "sha1": "dc006f2458fbe56a0f139b94a17fb83f414d14fe"
+  },
+  "viridian-gym-a": {
+   "n": 3,
+   "sha1": "17d56c27e17fc69802c5d21afcec578d5c28adb5"
+  },
+  "viridian-gym-b": {
+   "n": 3,
+   "sha1": "cab7124e8b38c005770f4adcb06d37e4c8ba734a"
+  },
+  "giovanni": {
+   "n": 24,
+   "sha1": "e0a22a96fde666473e72f66e218cce58f9958b12"
+  },
+  "route22-rival2": {
+   "n": 42,
+   "sha1": "975617beb2ba3c10f5c3620c9eda882cb7eb250d"
+  },
+  "vroad-1f": {
+   "n": 3,
+   "sha1": "ba046f33d2355a7e3cfe3fc8e3948cbecb213848"
+  },
+  "vroad-2f-west": {
+   "n": 3,
+   "sha1": "9a50a28589455411a4933b01effa7c9004c24cb4"
+  },
+  "vroad-2f-east": {
+   "n": 3,
+   "sha1": "04355d2fa56f44b58855175e7984ed66469b8f82"
+  },
+  "vroad-3f-west": {
+   "n": 3,
+   "sha1": "ef73316540c431c2b6f7de70c4ef43cc55947508"
+  },
+  "vroad-3f-east": {
+   "n": 3,
+   "sha1": "9af62be78a5e793ae8f59860d11cc62baa16376c"
+  },
+  "league-gate": {
+   "n": 7,
+   "sha1": "bc7df12cd21206afb5e8e9836b63f617f20ae1dd"
+  },
+  "lorelei": {
+   "n": 19,
+   "sha1": "7376d9a12e13befb7e0ba488f71e1b745b67e665"
+  },
+  "bruno": {
+   "n": 20,
+   "sha1": "994e55a46788752a277ef777d12f535cf5df688e"
+  },
+  "agatha": {
+   "n": 22,
+   "sha1": "498aa640496d59e77122c36e9f7963d6383e6a55"
+  },
+  "lance": {
+   "n": 34,
+   "sha1": "9469dfd2a671b70d56a678521118fbb07a39f296"
+  },
+  "champion": {
+   "n": 63,
+   "sha1": "71baf8d6cbb13cb9634871ecc7d899e2ca8a9501"
+  },
+  "hall-of-fame": {
+   "n": 7,
+   "sha1": "4d33ddef3cfd3205dbc53a1d3c8209e21906051e"
+  },
+  "mew": {
+   "n": 2,
+   "sha1": "829f955b53d85a123413ba9ef442ea715cdd8715"
+  },
+  "letter": {
+   "n": 9,
+   "sha1": "295dede0dcae7a3bf5235c1b45366f9cb95f3baf"
+  },
+  "letter-friend": {
+   "n": 9,
+   "sha1": "8698206a2a6be0b36cb5c499d12b26c48b4435f5"
+  },
+  "isle-sign": {
+   "n": 1,
+   "sha1": "e1da649b9a60b202246fdb48d4d1412257733c92"
+  },
+  "isle-mayors": {
+   "n": 1,
+   "sha1": "4b3ede2abfa5447cb10b56a93a8440032687f84b"
+  },
+  "land-deed": {
+   "n": 9,
+   "sha1": "63a5e0aa062409bbbc6dd77b529998f25779fdc8"
+  },
+  "isle-gate": {
+   "n": 5,
+   "sha1": "5998d1f682126eb003de4606bc5468322c75d5d0"
+  },
+  "haunted-forest": {
+   "n": 3,
+   "sha1": "0eab7063ca017f1df32d4698b9afee190e41a4c5"
+  },
+  "meteor-rocks": {
+   "n": 5,
+   "sha1": "ef3ef385a45805fce0559c48b7086c424fa50063"
+  },
+  "jirachi-egg": {
+   "n": 4,
+   "sha1": "04dbc707d548796282a81e5957363c7ef06dbdc0"
+  },
+  "catacombs-gate": {
+   "n": 6,
+   "sha1": "36551779f594dbc156ecb3d01f56209664a72572"
+  },
+  "regi": {
+   "n": 9,
+   "sha1": "ed5856612e795acbae2214263498a08e08ea8610"
+  },
+  "rayquaza": {
+   "n": 2,
+   "sha1": "71e967d1587b22e578f6d364a08fe4c9b675f905"
+  },
+  "fossil-maniac": {
+   "n": 9,
+   "sha1": "58ecc5f322696b713d7d66c80d4979f77ed571af"
+  },
+  "groudon": {
+   "n": 2,
+   "sha1": "eeb5861722ed85e6d37b3ae39a4fbaed5e82628b"
+  },
+  "kyogre": {
+   "n": 2,
+   "sha1": "eeb5861722ed85e6d37b3ae39a4fbaed5e82628b"
+  },
+  "fossil-lab": {
+   "n": 44,
+   "sha1": "20c3cff1bcb8276cb6c276d3e395592aaf243f55"
+  },
+  "latias": {
+   "n": 1,
+   "sha1": "0380a9140dae07d82f6baa627aa01531ede5ae28"
+  },
+  "latios": {
+   "n": 4,
+   "sha1": "fa8773d9ea19c724414e9dacab9f5fd0d5ecfc37"
+  },
+  "bill-cinnabar": {
+   "n": 14,
+   "sha1": "4e30148fb905aecd66cea0b374799793749c5df1"
+  },
+  "bill-waits": {
+   "n": 3,
+   "sha1": "64d70f66f792dc4c9536e818bf7b31a187a5b9f5"
+  },
+  "one-island": {
+   "n": 5,
+   "sha1": "0d8d9e35061dfd886297f2485e2ecb62c5cfcc86"
+  },
+  "celio": {
+   "n": 33,
+   "sha1": "ec7805731606a31bc99ecae8a9ababe259256909"
+  },
+  "lostelle-daddy": {
+   "n": 18,
+   "sha1": "b64f35f27bb4e030461aa4e76438ef30f68af83c"
+  },
+  "bikers-boss": {
+   "n": 60,
+   "sha1": "bfbff3bbc2739c05d602bc74914835203186fafc"
+  },
+  "bikers": {
+   "n": 100,
+   "sha1": "6aee7a8f3fc90fb29ade1ae2055289b2d74ce629"
+  },
+  "bond-bridge-west": {
+   "n": 20,
+   "sha1": "8b4a5f24219091dafc4a14008ec120a309be805d"
+  },
+  "bond-bridge-east": {
+   "n": 22,
+   "sha1": "3469507049dc91fdcb6d293a2dc49ca0c1199716"
+  },
+  "lostelle": {
+   "n": 15,
+   "sha1": "e8588e1889f4c93f8434da9af5fcab802715c157"
+  },
+  "lostelle-home": {
+   "n": 4,
+   "sha1": "50ee6864fbd105c32bd116c939a063ded14ec42d"
+  },
+  "meteorite": {
+   "n": 36,
+   "sha1": "28b3771c19477ae52c6da3e093be104c3cef1965"
+  },
+  "celio-done": {
+   "n": 52,
+   "sha1": "649b2840b12f56f8be105c301309797b07faaf50"
+  },
+  "cinnabar-return": {
+   "n": 8,
+   "sha1": "19f5cfcc01d64b98428338d36945dd8c337f0d69"
+  },
+  "buried-alive": {
+   "n": 4,
+   "sha1": "14d14ce2fcdc2c1bf2033d367ca64602d31ecd25"
   }
  }
 }

@@ -129,9 +129,22 @@ export const OPS_FRLG = Object.freeze({
     // setwildbattle; VAR_RESULT 0 = the spirit calmed, read by the script after waitstate), 0x15B Vermilion Gym's trash-can switches (writes 0x8004 /
     // 0x8005, which the gym copies to 0x4000 / 0x4001 and compares with each can's number 1..15), 0x187 / 0x188 the quest-log hooks around field
     // actions (0x187 answers in VAR_RESULT: 2 = a quest-log replay, the script ends at once; here never), 0x8E the map redraw after setmetatile
-    0x156: 'marowak', 0x15b: 'trashCans', 0x187: 'questLog', 0x188: 'none', 0x8e: 'none' }),
-  tmItem0: 289,                                // [story:full-2] ITEM_TM01's number; TM/HM k (the ROM's machine table order, HM01 = k 50) is item tmItem0 + k
+    0x156: 'marowak', 0x15b: 'trashCans', 0x187: 'questLog', 0x188: 'none', 0x8e: 'none',
+    // [story:k3] 0x17B the Seagallop ferry (DoSeagallopFerryScene: every ferry script -- Bill's to ONE ISLAND, the VERMILION man's to 4-POINTS ISLE --
+    // sets the destination in 0x8006 and calls it; meaning INFERRED from that use and pokefirered's gSpecials order)
+    0x17b: 'seagallop' }),
+  tmItem0: 289,                                // [story:full-2] ITEM_TM01's number; TM/HM k (the ROM's machine table order, HM01 = k 50) is item tmItem0 + k ([story:k3]: Giovanni's TM26 is 0x13A = 289 + 25)
   scopeItem: 0x167,                            // [story:full-2] the SILPH SCOPE's item number (the ghost battle's condition, pokefirered StartMarowakBattle)
+  /** [story:k3] the Seagallop's spawn table ({group, num, x, y} bytes per destination, pokefirered sSeagallopSpawnLocations; found by its first entry
+   *  VERMILION 3.5 and its ninth CINNABAR 3.8) and the var holding the destination */
+  seagallop: Object.freeze({ table: 0x46aefc, count: 11, destVar: 0x8006 }),
+  /** [story:k3] FireRed's sMultichoiceLists ({ MenuAction *list; u8 count } per list id; town.js multiRows): found in the hack by its shape -- 65
+   *  entries, list 0 YES / NO, lists 44 / 45 the SEAGALLOP's island lists -- each row's text is the ROM's own */
+  multichoiceLists: 0x3e04b0, multichoiceCount: 65,
+  /** [story:k3] STRENGTH: the pushable boulder's object graphics id and the field flag its ROM script sets (DREAD MOUNTAIN's boulder, 0x1be11d: setflag 0x805) */
+  boulderGfx: 97, strengthFlag: 0x805,
+  /** [story:surf] HM03 SURF's bag id (tmItem0 + 50 TMs + 2: INFERRED from the machine order) and MB_WATERFALL (INFERRED: pokefirered metatile_behaviors.h) */
+  surfItem: 341, waterfallBehavior: 0x13,
   objectGfxVarBase: 240, gfxVar0: 0x4010,      // a graphics id 240..255 is the value of var 0x4010 + (id - 240) (FireRed OBJ_EVENT_GFX_VAR_0)
   counterBehavior: 0x80,                       // MB_COUNTER: talk across it (INFERRED: pokefirered metatile_behaviors.h)
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x19, 0x1a],
