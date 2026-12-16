@@ -33,6 +33,11 @@
 // THE ZONES: NEW GAME -> CHOOSE A STARTING ZONE (scene 'zone', only with more than one zone: host.order) -> that zone's starters; the run carries
 // run.region and every scene reads the zone of its run (see use() below).
 //
+// THE STORY (a zone with a beat file: story_mode.js): NEW GAME starts in the overworld on the ROM's maps (scenes 'ow' / 'card' / 'chron'), the ROM's own
+// event scripts play, the starter the ROM gives makes the run, every ROM trainer battle hands off to that trainer's stage (deploy -> battle -> back on
+// the map), chapters end on the ROM's own story vars; the world map's STORY row walks the chapter waiting at a node, and a stage the chapter being
+// played holds back is not offered. run.story[zone] is the ROM state (vars, flags, beats seen, the log).
+//
 // PURE as model.js is: no DOM, no clock, no storage, no randomness of its own (a stage's seed is derived from the run's seed with model.js nextSeed).
 
 import { word } from './words.js';
@@ -42,6 +47,7 @@ import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, enco
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip } from './bag.js';
 import { wildHeld, dropDraw } from './drops.js';
+import { word as wordOf } from './words.js';
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES)
@@ -109,6 +115,22 @@ export function createCampaign(host) {
     pack = REG[r].pack || host.pack; STATS = REG[r].stats || host.stats; BARRED = starterFamilies(pack, story.starters);
   }
   const zoneOf = (c) => (c && c.run && c.run.region) || (c && c.zone) || ORD()[0];
+  /* ---- THE STORY (story_mode.js): the zone's story mode, or null ---- */
+  const SM = () => REG[RID].storyMode || null;
+  let FX = [];                                                        // the effects of the press / tick in progress (toWorld's story hand-back)
+  function storyApi(c) {
+    return {
+      word: wordOf,
+      createRun(species, level, S) {
+        c.run = { starter: species, roster: [newMember(pack, species, level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, story: { [RID]: S } };
+        c.saved = null;
+      },
+      addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(newMember(pack, species, level)); },
+      heal() { if (c.run) for (const m of c.run.roster) delete m.hp; },
+      toDeploy(i) { toDeploy(c, { kind: 'story', stage: i, node: nodeOfStage(region, i) }); },
+      toWorld(open) { c.ow = null; toWorld(c, open); },
+    };
+  }
   let ME = '';
   const use = (c) => { useId(zoneOf(c)); ME = (c && c.me && c.me.name) || ''; if (host.setPlayer) host.setPlayer(ME); };
   useId(ORD()[0]);
@@ -159,20 +181,26 @@ export function createCampaign(host) {
     return { speed: speedOf(speed) /* [genre:tempo] */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
-      zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null,
-      prep: null, promo: null, bond: null /* [track-b] */ };
+      zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */ };
   }
 
   /* ---- the world map ---- */
   const here = (c) => idxOf(c.run.at);
   function toWorld(c, openMenu = false) {
+    if (c.ow && SM()) {                                               // the story: back into the overworld (a handed-off battle's result, PARTY)
+      c.party = null; c.member = null; c.wmenu = null; c.pending = null; c.bagUi = null; c.wmsg = null;
+      if (c.owBattle) { const res = c.owResult || 'refuse'; c.owResult = null; SM().battleDone(c, res, storyApi(c), FX); }
+      else c.scene = 'ow';
+      return;
+    }
     c.scene = 'world'; c.wsel = here(c); c.walk = null; c.wmsg = null; c.party = null; c.member = null; c.pending = null;
     c.wmenu = openMenu ? { cursor: 0 } : null;
   }
   /** The rows of node i's menu: its story stages up to the next one (the next one first when it waits here), WILD, CENTER, PARTY, SAVE, TITLE. */
   function menuRows(c, i) {
     const n = NODES[i], rows = [];
-    for (const s of n.stages) if (s <= c.run.cleared) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
+    if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word('storyRow') });
+    for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') });
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
@@ -198,7 +226,7 @@ export function createCampaign(host) {
     c.walk = null; c.run.at = NODES[dest].id; c.wsel = dest;
     fx.push({ type: 'arrive', node: NODES[dest].id });
     const n = NODES[dest], pend = pendingAt(region, dest, c.run.cleared);
-    if (pend >= 0) { openMenu(c); return; }
+    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); return; }
     if (n.wild && n.field) {
       c.seed = nextSeed(c.seed);
       if (((c.seed >>> 16) % 100) < encounterChance(n.wild.rate)) encounter(c, dest, fx);
@@ -211,6 +239,7 @@ export function createCampaign(host) {
     if (path.length > 1) c.walk = { path, seg: 0, t: 0 };
     else fx.push({ type: 'blocked', node: NODES[target].id });
   }
+  const n0 = (c) => NODES[here(c)].id;
   function worldPress(c, action, fx) {
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
     if (c.wmsg) { if (action === 'a' || action === 'b' || action === 'start') c.wmsg = null; return; }
@@ -221,7 +250,8 @@ export function createCampaign(host) {
       if (action === 'b') { c.wmenu = null; return; }
       if (action !== 'a' && action !== 'start') return;
       const r = rows[c.wmenu.cursor];
-      if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
+      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx); }
+      else if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); }
       else if (r.id === 'trainer') openProfile(c, 'world');
@@ -345,6 +375,7 @@ export function createCampaign(host) {
     c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain' };
     if (!c.pages.lines.length) { c.pages = null; c.scene = 'gain'; } else c.scene = 'story';
     if (!wild) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);
+    if (!wild && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle); if (c.owBattle) c.owResult = 'won'; }
     c.cur = 0;
   }
   function finishStage(c) {
@@ -561,7 +592,7 @@ export function createCampaign(host) {
   /* ---- input ---- */
   function deployCount(c) { return c.run ? c.run.roster.length : 0; }
   function press(c0, action) {
-    const c = clone(c0), fx = [];
+    const c = clone(c0), fx = []; FX = fx;
     const out = () => ({ model: c, effects: fx });
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
     switch (c.scene) {
@@ -604,7 +635,13 @@ export function createCampaign(host) {
               try { resumeBattle(c, b); c.seed = b.seed; } catch (_e) { c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node || c.run.at; toWorld(c); fx.push({ type: 'battleDropped', stage: b.stage, kind: b.kind }); }
               // [genre:campaign] end
             }
-            else toWorld(c);
+            else {
+              toWorld(c);
+              if (SM()) {                                             // (story) a run saved before the story: its ROM state settled from its stages won
+                if (!c.run.story || !c.run.story[RID]) { c.run.story = { ...(c.run.story || {}), [RID]: SM().settle(c.run) }; fx.push({ type: 'storySettled', cleared: c.run.cleared }); }
+                SM().enterNode(c, (SM().B.active(c.run.story[RID]) || {}).node, storyApi(c), fx);
+              }
+            }
             c.games++; fx.push({ type: 'continue', mode: 'campaign' });
           } catch (_e) { c.saved = null; c.run = null; c.battle = null; c.inner = null; c.scene = 'title'; c.cur = 0; fx.push({ type: 'badSave', mode: 'campaign' }); }
           return out();
@@ -645,10 +682,12 @@ export function createCampaign(host) {
         if (action !== 'a' && action !== 'start') return out();
         c.faint = FAINT_MODES[c.cur] || DEFAULT_MODE; c.scene = 'starter'; c.cur = Math.min(1, story.starters.length - 1); c.confirm = null;
         fx.push({ type: 'faintMode', mode: c.faint });
+        if (SM()) SM().newGame(c, storyApi(c), fx);   // [story] the story mode begins once the fainting mode is chosen (it shows the ROM's own starter event)
         return out();
       }
       // [trackA:fainting] end
       case 'world': worldPress(c, action, fx); return out();
+      case 'ow': case 'card': case 'chron': if (SM()) SM().press(c, action, storyApi(c), fx); return out();
       case 'profile': profilePress(c, action, fx); return out();
       case 'center': { if (action === 'a' || action === 'b' || action === 'start') { toWorld(c); openMenu(c); } return out(); }   // back on the menu at the stage that waits here
       case 'party': {
@@ -737,7 +776,7 @@ export function createCampaign(host) {
         if (action === 'a') {
           const b = c.battle;
           if (c.lost.cur === 0) { startBattle(c, pendingOf(b), b.deploy, stageSeed(c)); fx.push({ type: 'start', mode: 'campaign', stage: b.stage, kind: b.kind }); }
-          else { const node = b.node; c.battle = null; c.inner = null; c.lost = null; c.run.at = node; toWorld(c); }
+          else { const node = b.node; c.battle = null; c.inner = null; c.lost = null; c.run.at = node; if (c.owBattle) c.owResult = 'lost'; toWorld(c); }
         }
         return out();
       }
@@ -815,6 +854,7 @@ export function createCampaign(host) {
     else if (c.scene === 'member') { if (hit.i === 1) return click ? press(c, 'x') : { model: c, effects: [] }; /* [track-b:support] the SUPPORT chip; i 0: the SWAP chip */ }
     else if (c.scene === 'promote') c.promo.cur = hit.i;          // [track-b:promote] the branch choice
     else if (c.scene === 'bag') { if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i; }
+    else if (c.scene === 'fmode' && hit.i !== c.cur) { c.cur = hit.i; return { model: c, effects: [] }; }   // [fix:fmode] a first tap on the other mode shows its rule in the message box; a tap on the shown one picks it
     else c.cur = hit.i;
     if (!click) return { model: c, effects: c.scene === 'zone' && LIST()[c.cur] && !LIST()[c.cur].ready ? [{ type: 'zoneList' }] : [] };
     return press(c, 'a');
@@ -822,7 +862,8 @@ export function createCampaign(host) {
 
   function tick(c0, held = null) {                                   // [genre:campaign] held: the keys down this frame, for the battle (model.js tick)
     if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); c.tick = (c.tick + 1) >>> 0; return inner(c, [], (T, m) => T.tick(m, held)); }
-    const c = clone(c0), fx = []; c.tick = (c.tick + 1) >>> 0;
+    const c = clone(c0), fx = []; c.tick = (c.tick + 1) >>> 0; FX = fx;
+    if ((c.scene === 'ow' || c.scene === 'card') && SM()) SM().tick(c, held, storyApi(c), fx);
     // [track-b] begin -- the evolution scene runs on ticks; the map peek's cursor pulses
     if (c.scene === 'promote' && c.promo && c.promo.phase === 'anim') { c.promo.t++; if (c.promo.t >= EVO_END) promoApply(c, fx); }
     if (c.scene === 'prepmap' && c.inner) { const g = innerGame(c); if (g) c.inner = g.tactics.tick(c.inner).model; }
@@ -898,7 +939,8 @@ export function createCampaign(host) {
       }
       case 'world': {
         const cl = c.run.cleared, at = here(c);
-        v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(n.pin ? { pin: true } : {}) }));
+        const marks = SM() ? SM().marks(c) : new Set();
+        v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(marks.has(n.id) ? { story: true } : {}), ...(n.pin ? { pin: true } : {}) }));
         v.cursorNode = c.walk ? -1 : c.wsel;
         v.header = NODES[c.walk ? c.walk.path[c.walk.path.length - 1] : c.wsel].name;
         v.marker = { ...markerOf(c), species: c.run.roster[0].species };
@@ -1095,6 +1137,7 @@ export function createCampaign(host) {
         if (c.scene === 'battle' && c.me && Number.isInteger(c.me.front) && v.inner.banner && v.inner.banner.side === 0 && c.inner.sim && c.inner.sim.turn === 1) v.intro = { front: c.me.front, name: c.me.name };
         return v;
       }
+      case 'ow': case 'card': case 'chron': return SM() ? SM().view(c, v, { word: wordOf }) : v;
       default: return v;
     }
   }
@@ -1117,6 +1160,7 @@ export function createCampaign(host) {
       const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
       if (b.kind === 'wild') battle.foes = clone(b.foes);
     }
+    if (c.scene === 'ow' && SM() && SM().owIdle(c)) return { key: 'campaign', record: { run: clone(c.run), battle: null } };   // (story) the overworld, nothing running
     if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'profile', 'bag'].includes(c.scene)) return null;     // mid-reward: the save waits for the map
     return { key: 'campaign', record: { run: clone(c.run), battle } };
   }

@@ -108,6 +108,8 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   // [genre:stage] the tactics-genre fields (genre_stage.js): an objective (a kind word + numbers), a turn limit, a foe cap, extra wild count, a trainer's AI tag word
   '.stages[].objective', '.stages[].objective.kind', '.stages[].objective.trainer', '.stages[].objective.turns', '.stages[].objective.cell', '.stages[].objective.cell[]',
   '.stages[].turnLimit', '.stages[].foeCap', '.stages[].extraWild', '.stages[].trainers[].ai',
+  // [story] a zone's beat file (its file name: story.beats.<zone>.json; the beats are ids, map numbers and ROM var / flag numbers, checked below)
+  '.beats',
   // [mapx:stage] Track C (mapx_stage.js): fog sight (a number), reinforcement waves (turn, ROM warp index or map cell, a wild count or a trainer index)
   '.stages[].fog', '.stages[].fog.sight', '.stages[].reinforce', '.stages[].reinforce[]', '.stages[].reinforce[].turn', '.stages[].reinforce[].warp', '.stages[].reinforce[].at',
   '.stages[].reinforce[].at[]', '.stages[].reinforce[].wild', '.stages[].reinforce[].trainer'];
@@ -126,7 +128,8 @@ const SENUM = { '.world.nodes[].kind': ['town', 'route', 'dungeon'], '.starters.
   '.stages[].objective.kind': ['rout', 'boss', 'seize', 'defend', 'survive'], '.stages[].trainers[].ai': ['charge', 'hold', 'zone', 'guard', 'boss'] };   // [genre:stage]
 // a trainer's rival meeting names one of its zone's meetings
 for (const id of zoneIds) for (const st of storyM.regions[id].stages || []) for (const t of st.trainers) if (t.rival !== undefined) c.ok(!!(storyM.regions[id].rivals && storyM.regions[id].rivals[t.rival]), 'zone ' + id + ' stage ' + st.id + ': rival meeting ' + t.rival + ' exists');
-c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (SENUM[p] && SENUM[p].includes(v)))), [], 'story.manifest.json strings are only ids (zone / stage / node ids, a node kind, the site-starter and stitched-picture flags, an objective kind and an AI tag): no names, no story text, no parties');
+const SFILE = { '.beats': /^story\.beats\.[a-z0-9-]+\.json$/ };   // [story] a beat file's name, nothing else
+c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (SENUM[p] && SENUM[p].includes(v)) || (SFILE[p] && SFILE[p].test(v)))), [], 'story.manifest.json strings are only ids (zone / stage / node ids, a node kind, the site-starter and stitched-picture flags, an objective kind and an AI tag): no names, no story text, no parties');
 const zonesM = storyM.schema === 2 ? storyM.order.map((id) => storyM.regions[id]) : [storyM];
 c.ok(zonesM.every((Z) => Z.world.nodes.every((n) => (n.stages || []).every((id) => Z.stages.some((x) => x.id === id))) && Z.world.nodes.some((n) => n.id === Z.world.start)), 'every id a zone\'s world names is a stage / node id of that zone');
 c.ok(storyM.schema !== 2 || (storyM.order.every((id) => !!storyM.regions[id]) && Object.keys(storyM.regions).every((id) => storyM.order.includes(id))), 'the zone order names every zone exactly');
@@ -140,7 +143,18 @@ for (const n of ['screen.js', 'frame.js', 'model.js', 'game.js', 'words.js', 'ca
 const boot = src('boot.js');
 c.ok(/putImageData/.test(boot) && !/fillRect|fillText|drawImage|strokeRect/.test(boot), 'boot.js only puts the finished frame on the canvas (putImageData), it draws nothing itself');
 const fetched = [...boot.matchAll(/json\(new URL\('([^']+)'/g)].map((m) => m[1]);
-c.eq(fetched, ['../stage.manifest.json', '../story.manifest.json', '../../pokemonarena/text_manifest.json'], 'boot.js fetches only the stage manifest, the story manifest and the Arena text manifest (the ROM through romfetch.js)');
+c.eq(fetched, ['../stage.manifest.json', '../story.manifest.json', '../../pokemonarena/text_manifest.json', '../'], 'boot.js fetches only the stage manifest, the story manifest, the Arena text manifest (the ROM through romfetch.js) and the beat files the story manifest names (\'../\' + regions[z].beats)');
+c.ok(/json\(new URL\('\.\.\/' \+ r\.beats, import\.meta\.url\)\)/.test(boot) && /typeof r\.beats === 'string'/.test(boot), 'boot.js builds a beat file\'s URL only from story.manifest.json regions[z].beats (a file name the MANIFEST check holds to story.beats.<zone>.json)');
+// [story] every beat file in the tree: ids, map numbers, ROM var / flag numbers and coordinates only -- no ROM text, no names, no pixels
+for (const fn of fs.readdirSync(DIR).filter((f) => /^story\.beats\..+\.json$/.test(f))) {
+  const bf = JSON.parse(fs.readFileSync(path.join(DIR, fn), 'utf8')), bad = [];
+  (function walk(o, p) {
+    if (Array.isArray(o)) { o.forEach((x) => walk(x, p + '[]')); return; }
+    if (o && typeof o === 'object') { for (const k of Object.keys(o)) walk(o[k], p + '.' + k); return; }
+    if (typeof o === 'string' && !/^[a-z0-9][a-z0-9.-]*$/.test(o) && !(/\.op$/.test(p) && ['==', '!=', '>=', '<=', '>', '<'].includes(o))) bad.push([p, o]);   // an id / a zone / an engine / a rom tag / a dir (lower-case ids), or a condition's comparison
+  })(bf, '');
+  c.eq(bad, [], fn + ': every string is a lower-case id (no text, no names)');
+}
 
 /* ---- WORDS: a whole game in Node, every drawn string accounted for ---- */
 const rom = readRom();

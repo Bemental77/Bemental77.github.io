@@ -10,7 +10,11 @@
 //   evolutionAt(pack, species, level)       the ROM evolution a member at `level` takes (plain level-up evolution, method 1, no condition) or null
 //   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 4 = the world map (run.at,
 //         member hp, story/wild battles) + items (run.bag, battle.bag, each member's held item) + the zone (run.region: 'johto', 'kanto', ...);
-//         schemas 1, 2 and 3 are MIGRATED on load (an empty bag, nothing held; the zone 'johto', the only one before the zones), never refused
+//         schemas 1, 2 and 3 are MIGRATED on load (an empty bag, nothing held; the zone 'johto', the only one before the zones), never refused;
+//         schema 5 = THE STORY: run.story = { [zone]: { v: 1, vars: { hexKey: u16 }, flags: base64 bitset, seen: [beat ids], chapter, log: [[scriptAddr,
+//         textAddr]], at, done, carded, items, chapterId } } (packStory / unpackStory: the model keeps the open shape, story_mode.js); a schema-4 save
+//         becomes schema 5 with run.story = {} (pure, never refused): the campaign settles the zone's story from run.cleared on Continue (story_mode.js
+//         settle: the ROM's own scripts run headless)
 //
 //   expSplit(events, poolOf, n)             THE KNOCK-OUT SPLIT (RULES.md "EXP"): each fainted foe's ROM EXP shared among every player unit that fought it,
 //                                           the KO-er taking a kill bonus of half -> per player unit { exp, ko, koN, assist, assistN }
@@ -20,8 +24,9 @@
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 4;
-export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4]);
+export const SAVE_SCHEMA = 5;
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5]);
+export const STORY_FLAGS = 0x1000;          // the flag ids a story bitset holds (FireRed / Emerald: 0x000-0x8FF used; room to spare)
 export const DEFAULT_REGION = 'johto';
 export const MAX_ROSTER = 12;
 
@@ -197,7 +202,62 @@ function validBattle(pack, run, b, storyLen0, world0) {
   return b.kind === 'story' && isInt(b.stage, 0, storyLen - 1) && b.stage <= run.cleared;
 }
 export function encodeSave(run, battle = null, at = 0) {
-  return JSON.stringify({ v: SAVE_SCHEMA, kind: 'tactics.campaign', run, battle, at });
+  const r = run && run.story && typeof run.story === 'object' ? { ...run, story: Object.fromEntries(Object.entries(run.story).map(([z, S]) => [z, packStory(S)])) } : run;
+  return JSON.stringify({ v: SAVE_SCHEMA, kind: 'tactics.campaign', run: r, battle, at });
+}
+
+/* ---- THE STORY STATE (schema 5) ---- */
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+function bitsToB64(bytes) {
+  let out = '';
+  for (let i = 0; i < bytes.length; i += 3) {
+    const n = (bytes[i] << 16) | ((bytes[i + 1] | 0) << 8) | (bytes[i + 2] | 0);
+    out += B64[(n >> 18) & 63] + B64[(n >> 12) & 63] + (i + 1 < bytes.length ? B64[(n >> 6) & 63] : '=') + (i + 2 < bytes.length ? B64[n & 63] : '=');
+  }
+  return out;
+}
+function b64ToBits(s) {
+  const clean = String(s).replace(/=+$/, ''), out = [];
+  for (let i = 0; i < clean.length; i += 4) {
+    const v = [0, 1, 2, 3].map((k) => B64.indexOf(clean[i + k] || 'A'));
+    if (v.some((x) => x < 0)) return null;
+    const n = (v[0] << 18) | (v[1] << 12) | (v[2] << 6) | v[3];
+    out.push((n >> 16) & 255); if (i + 2 < clean.length) out.push((n >> 8) & 255); if (i + 3 < clean.length) out.push(n & 255);
+  }
+  return out;
+}
+/** The model's story state (story_mode.js / town.js newStory) in the saved shape. Pure. */
+export function packStory(S) {
+  if (!S || typeof S !== 'object') return S;
+  if (S.v === 1 && typeof S.flags === 'string') return S;                         // already packed
+  let top = 0; for (const k of Object.keys(S.flags || {})) if (S.flags[k]) top = Math.max(top, +k);
+  const bytes = new Array(Math.min(STORY_FLAGS, top + 1) + 7 >> 3).fill(0);
+  for (const k of Object.keys(S.flags || {})) { const f = +k; if (S.flags[k] && f >= 0 && f < STORY_FLAGS) bytes[f >> 3] |= 1 << (f & 7); }
+  const vars = {}; for (const k of Object.keys(S.vars || {})) { const v = S.vars[k] & 0xffff; if (v) vars[(+k).toString(16)] = v; }
+  const out = { v: 1, vars, flags: bitsToB64(bytes), seen: (S.seen || []).slice(), chapter: S.chapter | 0, log: (S.log || []).map((e) => [e[0] | 0, e[1] | 0]) };
+  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng']) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
+  return out;
+}
+/** A saved story state back in the model's shape, or null when it is not one (the run keeps going: its story is settled again). Pure. */
+export function unpackStory(P) {
+  if (!P || typeof P !== 'object' || P.v !== 1 || typeof P.flags !== 'string' || !P.vars || typeof P.vars !== 'object' || !Array.isArray(P.seen)) return null;
+  const bits = b64ToBits(P.flags); if (!bits) return null;
+  const flags = {}; bits.forEach((b, i) => { for (let k = 0; k < 8; k++) if (b & (1 << k)) flags[i * 8 + k] = 1; });
+  const vars = {};
+  for (const k of Object.keys(P.vars)) { const id = parseInt(k, 16), v = P.vars[k]; if (!(id >= 0 && id <= 0xffff) || !Number.isInteger(v) || v < 0 || v > 0xffff) return null; if (v) vars[id] = v; }
+  if (!P.seen.every((x) => typeof x === 'string')) return null;
+  const log = Array.isArray(P.log) ? P.log.filter((e) => Array.isArray(e) && e.length === 2 && e.every(Number.isInteger)) : [];
+  return { vars, flags, rng: Number.isInteger(P.rng) ? P.rng : 1, seen: P.seen.slice(), log, snaps: {}, chapter: P.chapter | 0, done: Array.isArray(P.done) ? P.done.filter((x) => typeof x === 'string') : [],
+    carded: Array.isArray(P.carded) ? P.carded.filter((x) => typeof x === 'string') : [], items: P.items && typeof P.items === 'object' ? { ...P.items } : {},
+    at: P.at && typeof P.at === 'object' ? P.at : null, chapterId: typeof P.chapterId === 'string' ? P.chapterId : null };
+}
+/** A schema-4 record in the schema-5 shape: no story state yet (run.story = {}: the campaign settles it from run.cleared). Pure, never refused. */
+export function migrateStory(s) {
+  if (!s || typeof s !== 'object' || s.v !== 4) return s;
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = SAVE_SCHEMA;
+  if (out.run && typeof out.run === 'object' && (out.run.story === undefined || typeof out.run.story !== 'object' || out.run.story === null)) out.run.story = {};
+  return out;
 }
 /** A schema-1 record moved to schema 3 (via the schema-2 world shape, see above), or null when it is not one. Pure: the input is not changed. */
 export function migrateSave(s, world) {
@@ -228,7 +288,7 @@ export function migrateItems(s) {
 export function migrateRegion(s) {
   if (!s || typeof s !== 'object' || s.v !== 3) return s;
   const out = JSON.parse(JSON.stringify(s));
-  out.v = SAVE_SCHEMA;
+  out.v = 4;
   if (out.run && typeof out.run === 'object' && out.run.region === undefined) out.run.region = DEFAULT_REGION;
   return out;
 }
@@ -242,7 +302,15 @@ export function decodeSave(pack, text, storyLen, world) {
   if (s.v === 1) { try { s = migrateSave(s, world); } catch (_e) { return null; } migrated = true; }
   if (s && s.v === 2) { s = migrateItems(s); migrated = true; }
   if (s && s.v === 3) { s = migrateRegion(s); migrated = true; }
+  if (s && s.v === 4) { s = migrateStory(s); migrated = true; }
   if (!s || s.v !== SAVE_SCHEMA) return null;
+  // the story: each zone's state unpacked; one that does not read is dropped (settled again on Continue), never the save. A run saved with no story
+  // key (a zone with no story file) loads without one, as it was saved.
+  if (s.run && typeof s.run === 'object' && s.run.story !== undefined) {
+    const st = s.run.story && typeof s.run.story === 'object' && !Array.isArray(s.run.story) ? s.run.story : {};
+    s.run.story = {};
+    for (const z of Object.keys(st)) { const S = unpackStory(st[z]); if (S) s.run.story[z] = S; }
+  }
   if (s.battle && typeof s.battle === 'object' && s.battle.bag !== undefined && !validBag(pack, s.battle.bag)) return null;
   if (!validRun(pack, s.run, storyLen, world)) return null;
   if (s.battle && !validBattle(pack, s.run, s.battle, storyLen, world)) return null;

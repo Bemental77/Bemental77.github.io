@@ -115,6 +115,7 @@ export function songFor(c, plan0) {
     case 'title': case 'zone': case 'fmode' /* [trackA:fainting] */: case 'starter': return T('title', 'title');
     case 'world': case 'party': case 'member': case 'bag': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
+    case 'ow': case 'card': case 'chron': return c.ow && c.ow.music > 0 && (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');   // (story) the ROM map's own song
     case 'center': return T('heal', 'pokecenter');
     case 'prepmap':                                            // [track-b:prep] PREPARATIONS' map: the deploy screen's song
     case 'deploy': {

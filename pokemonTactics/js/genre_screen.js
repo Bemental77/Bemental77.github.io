@@ -78,10 +78,10 @@ export function createGenreScreen({ ui, h }) {
     h.text(f, 'small', p.foe, p.x + 150, y, TEXT.red);
     y += 12;
     if (p.boss) { const ic = halfIcon(p.boss.species); f.blit(16, 16, ic.rgba, p.x + 2, y); h.text(f, 'small', p.boss.mon, p.x + 20, y); y += 14; }
+    if (p.mx && p.mx.length) { let x = p.x + 4; for (const s of p.mx) { h.text(f, 'small', s, x, y, TEXT.red); x += h.width('small', s) + 10; } y += 12; }   // [mapx:screen] FOG OF WAR, REINFORCEMENTS TURN n (genre.js panel.mx): their own row, above the Speed list
     h.text(f, 'smallNarrow', p.speLabel, p.x + 4, y, COL.line);
-    if (p.mx) { let r = p.x + p.w - 4; for (const s of p.mx.slice().reverse()) { h.textRight(f, 'smallNarrow', s, r, y, TEXT.red); r -= h.width('smallNarrow', s) + 8; } }   // [mapx:screen] FOG OF WAR, REINFORCEMENTS TURN n (genre.js panel.mx)
     y += 15;                                   // (11 put the first row's icon on the label)
-    const rows = 6, pitch = 14;
+    const pitch = 14, rows = Math.max(1, Math.min(6, Math.floor((p.y + p.h - 4 - y) / pitch)));   // (a boss line and a map-rule row leave room for fewer rows)
     p.speed.slice(0, rows * 2).forEach((r, i) => {
       const x = p.x + 2 + ((i / rows) | 0) * 112, yy = y + (i % rows) * pitch;
       const ic = halfIcon(r.species); f.blit(16, 16, ic.rgba, x, yy - 2);

@@ -271,9 +271,9 @@ async function browserJourney(page) {
   const ev = (s) => page.eval(s);
   const boot = async (url) => { await page.navigate(url); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); c.eq(st, 'ready', 'browser: the page boots to ready', await ev(`${H}.error`)); await sleep(300); };
   const camp = () => ev(`${H}.campaign()`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?seed=1&story=0');
   await ev(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?seed=1&story=0');
   await ev(`${H}.pause(true)`);
   c.eq(await ev(`${H}.uv || null`), null, 'browser: Ultra Violet is not fetched while nobody looks at the zones');
   await key('a');
@@ -297,7 +297,7 @@ async function browserJourney(page) {
   c.eq([(await ev(`${H}.cview()`)).scene, run.region, run.at, run.starter], ['world', 'kanto-uv', 'pallet', 4], 'browser: the Kanto run opens on the Ultra Violet world at Pallet Town');
   await ev(`${H}.tick(1)`); await shot('b03_world');
   const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-  c.eq(saved && [saved.v, saved.run.region], [4, 'kanto-uv'], 'browser: the autosave carries run.region kanto-uv');
+  c.eq(saved && [saved.v, saved.run.region], [5, 'kanto-uv'], 'browser: the autosave carries run.region kanto-uv');
   await key('a'); await key('a');
   c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: Pallet Town -> stage 1 -> deploy');
   for (let i = 0; i < 8 && (await ev(`${H}.campaign().cur`)) !== (await ev(`${H}.campaign().run.roster.length`)); i++) await key('right');
@@ -307,7 +307,7 @@ async function browserJourney(page) {
   await ev(`${H}.tick(8)`); await shot('b04_battle_intro');
   await ev(`${H}.tick(200)`); await shot('b05_battle');
   // reload: Ultra Violet comes back from Cache Storage before the save is read, and CONTINUE resumes the battle
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?seed=1&story=0');
   await ev(`${H}.pause(true)`);
   const uvh = await ev(`${H}.uv`);
   c.eq(uvh && [uvh.state, uvh.cached], ['ready', true], 'browser: after a reload the Kanto save brought Ultra Violet back from Cache Storage');
@@ -325,7 +325,7 @@ async function browserJourney(page) {
   c.eq(JSON.parse(kantoRec || 'null') && JSON.parse(kantoRec).run.region, 'kanto-uv', 'browser: a Kanto run is stored');
   await page.send('Network.enable'); await page.send('Network.setBlockedURLs', { urls: ['*pokemonUltraViolet*'] });
   await ev(`caches.delete('tactics-uv-v1')`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?seed=1&story=0');
   await ev(`${H}.pause(true)`);
   c.eq([await ev(`${H}.uv && ${H}.uv.state`), await ev(`${H}.uvSaveBlocked || false`)], ['failed', true], 'browser: Ultra Violet blocked -> it failed and the Kanto run is blocked');
   c.eq([await ev(`localStorage.getItem('${CK}')`), await ev(`localStorage.getItem('${HK}')`)], [null, kantoRec], 'browser: the Kanto run moved, byte for byte, to the held slot');
@@ -346,7 +346,7 @@ async function browserJourney(page) {
   c.eq(await ev(`localStorage.getItem('${HK}')`), kantoRec, 'browser: the held Kanto run is untouched by the new game');
   // Ultra Violet back: CONTINUE is the Johto run, KANTO RUN swaps the two
   await page.send('Network.setBlockedURLs', { urls: [] });
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?seed=1&story=0');
   await ev(`${H}.pause(true)`);
   c.eq(await ev(`${H}.uv && ${H}.uv.state`), 'ready', 'browser: unblocked, the held Kanto run fetched Ultra Violet at boot');
   c.ok(/Ultra Violet verified/.test(await ev(`document.getElementById('romStatus').textContent`)), 'browser: the ROM status line names Ultra Violet when it arrived during the boot');

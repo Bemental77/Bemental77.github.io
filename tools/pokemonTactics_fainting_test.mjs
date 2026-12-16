@@ -41,8 +41,16 @@ const P = (m, a) => G.press(m, a).model;
   // a tap on a row picks it
   let t = G.C.init({ seed: 1 }); t = P(t, 'a'); if (t.scene === 'zone') t = P(t, 'a');
   const row = G.C.view(t).fmodes[0];
+  c.ok(G.C.view(t).fmodes[0].id === 'classic' && !G.C.view(t).fmodes[0].on, 'the picker opens off CLASSIC');
   t = G.pointer(t, { kind: 'click', x: row.x + 20, y: row.y + 8 }).model;
-  c.ok(t.scene === 'starter' && t.faint === 'classic', 'a tap on CLASSIC picks it');
+  c.ok(t.scene === 'fmode' && FAINT_MODES[t.cur] === 'classic', 'a first tap on CLASSIC only moves the cursor (no permadeath in one tap)', t.scene);
+  c.eq(J(G.C.view(t).msg), J([G.C.view(t).msg[0], 'BATTLE LEAVES THE TEAM FOR GOOD.']), '... and the message box shows the CLASSIC rule');
+  t = G.pointer(t, { kind: 'click', x: row.x + 20, y: row.y + 8 }).model;
+  c.ok(t.scene === 'starter' && t.faint === 'classic', 'a second tap on CLASSIC picks it');
+  let u = G.C.init({ seed: 1 }); u = P(u, 'a'); if (u.scene === 'zone') u = P(u, 'a');
+  const cas = G.C.view(u).fmodes.find((r) => r.on);
+  u = G.pointer(u, { kind: 'click', x: cas.x + 20, y: cas.y + 8 }).model;
+  c.ok(u.scene === 'starter' && u.faint === cas.id, 'a tap on the shown mode (its rule already on screen) picks it in one tap', u.scene);
 }
 /* the rule (pure) */
 {
