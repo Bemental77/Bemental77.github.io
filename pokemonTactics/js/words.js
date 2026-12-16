@@ -197,6 +197,32 @@ export const WORDS = Object.freeze({
   txAiGuard: 'AI GUARD',
   txAiBoss: 'AI BOSS',
   // [genre:words] end
+  // [catch] begin -- catching (RULES.md "Catching"): the THROW row, the catch forecast, the catches screen, the PC box
+  cThrow: 'THROW',
+  cCatch: 'CATCH',
+  cPct: '{n}%',
+  cUnder1: 'UNDER 1%',
+  cSure: 'SURE',
+  cTimes: 'x{a}.{b}',
+  cPlus: '+{n}%',
+  cBall: 'BALL',
+  cStatus: 'STATUS',
+  cPin: 'PIN',
+  cTrainerMon: 'A TRAINER',
+  cBarred: 'CANNOT BE CAUGHT',
+  cNoCatch: 'OUT OF REACH',
+  cCaught: 'CAUGHT',
+  cToParty: 'TO PARTY',
+  cToBox: 'TO BOX',
+  cNickname: 'NICKNAME?',
+  cNickAsk: 'GIVE A NICKNAME?',
+  cBox: 'BOX',
+  cBoxCount: 'BOX {a}/{b}',
+  cBoxEmpty: 'THE BOX IS EMPTY',
+  cBoxFull: 'THE BOX IS FULL',
+  cPartyLast: 'THE LAST ONE STAYS',
+  cPartyFull: 'THE PARTY IS FULL',
+  // [catch] end
 });
 
 const used = new Set();

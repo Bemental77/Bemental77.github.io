@@ -42,7 +42,7 @@
 // Pure ES module apart from that state: no DOM, no clock, no storage, no network.
 
 import { word } from './words.js';
-import { RULES_VERSION } from './sim.js';   // [genre:versus] the handshake's `sim` is the combat RULES version (2: terrain), so a build of rules 1 refuses it and is refused
+import { RULES_VERSION } from './sim.js';   // [genre:versus] the handshake's `sim` is the combat RULES version (2: terrain; [catch] 3: catching -- a match has no bag, so no THROW and no ITEM), so a build of other rules refuses it and is refused
 import { VS_MAX, VS_VERSION, cleanMon, judgeTeam, mixSeed, sha256hex } from './versus_rules.js';
 import { buildVersusStage, versusMaps } from './versus_game.js';
 import { createEntrySlot } from '../../pokemonarena/js/textentry.js';

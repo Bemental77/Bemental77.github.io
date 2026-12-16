@@ -12,14 +12,20 @@ import { check as objectiveCheck } from './objective.js';
 /** The battle rules version: 2 = the tactics-genre rules (terrain DEF/AVO, objectives) and the status layer (status.js: conditions, secondary effects, drain / recoil, status moves). The versus handshake and its saved match carry it, so two builds
  *  with different combat rules refuse each other instead of drifting OUT OF SYNC. A state with `plain: 1` plays the rules of version 1 (no terrain
  *  bonuses, no status layer): a battle saved before version 2 replays under the rules it was played with. */
-export const RULES_VERSION = 2;
+export const RULES_VERSION = 3;   // [catch] 3 = catching (THROW), the wider ITEM action, wild Pokemon fleeing (catch.js; CONTRACT.md section 8)
 // [genre:objective] end
+// [catch] begin
+import { doThrow, fleeCheck } from './catch.js';
+/** [catch] The rules a save's genre.gr resumes under: gr >= 3 -> 3, gr = 2 -> 2, anything else (none, 1) -> 1 (campaign.js / model.js resume). */
+export function rulesOfGr(gr) { return Number.isInteger(gr) && gr >= 3 ? 3 : gr === 2 ? 2 : 1; }
+// [catch] end
 import { statusDefaults, afterHit, useStatus, upkeep } from './status.js';
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
 export const ERROR_CODES = Object.freeze(['over', 'not-your-phase', 'no-unit', 'fainted', 'already-acted', 'already-moved', 'not-moved',
-  'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command', 'no-item', 'item-off', 'full-hp']);
+  'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command', 'no-item', 'item-off', 'full-hp',
+  'not-wild', 'out-of-range', 'barred' /* [catch] */]);
 
 export class SimError extends Error {
   constructor(code, msg) { super(msg ? code + ': ' + msg : code); this.name = 'SimError'; this.code = code; }
@@ -34,7 +40,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false }) {   // [genre:objective] (plain)
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, rules = null, dex = null, barred = null, dark = false }) {   // [genre:objective] (plain) [catch] (rules, dex, barred, dark)
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -66,11 +72,24 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
   if (bag) st.bag = clone(bag);                              // (items track) the player's bag for this stage: the ITEM command spends from it
   // [genre:objective] begin -- the stage's objective (objective.js) lives in the state: replayed, hashed and saved with it; absent = rout
   if (objective && objective.kind && objective.kind !== 'rout') st.objective = clone(objective);
-  if (plain) {                                               // a pre-version-2 save: no terrain bonuses (combat.js fxOf), and no status layer (status.js):
+  if (plain || rules === 1) {                                // [catch] (rules 1 = plain) a pre-version-2 save: no terrain bonuses (combat.js fxOf), and no status layer (status.js):
     st.plain = 1;                                            // the moves are what version 1 made of them (a status move, a draining or a recoil move is 'off')
     for (const u of us) for (const mv of u.moves || []) if (mv.kind === 'status' || mv.drain !== undefined || mv.recoil !== undefined) { mv.kind = 'off'; delete mv.inflict; delete mv.conf; delete mv.drain; delete mv.recoil; }
   }
   // [genre:objective] end
+  // [catch] begin -- rules 3 (catching, the wider ITEM, fleeing): st.rv = 3. Rules 2 (the default) adds nothing, so a version-2 state is byte-identical
+  // to one built before version 3 (its hash, its replay). Only what a throw can read is kept: the caught species among the wild units (the Repeat
+  // Ball), the barred species among them (the starter families), and a dark map (the Dusk Ball).
+  if (rules === 3 && !st.plain) {
+    st.rv = 3;
+    const wildSp = new Set(us.filter((u) => u.side === 1 && u.wild).map((u) => u.species));
+    const pick = (list) => [...new Set((list || []).filter((sp) => Number.isInteger(sp) && wildSp.has(sp)))].sort((a, b) => a - b);
+    const d = pick(dex), b = pick(barred);
+    if (d.length) st.dex = d;
+    if (b.length) st.barred = b;
+    if (dark) st.dark = 1;
+  }
+  // [catch] end
   return st;
 }
 
@@ -251,6 +270,16 @@ export function step(state, command, combat) {
       u.acted = true;
       break;
     }
+    // [catch] begin -- THROW (rules 3 only): a Poke Ball from the bag at a wild Pokemon 1..2 cells away (catch.js); the unit's action
+    case 'throw': {
+      if (!(s.rv >= 3)) throw new SimError('bad-command', 'throw');
+      const u = needUnit(s, cmd.unit);
+      if (u.acted) throw new SimError('already-acted', u.id);
+      doThrow(s, u, cmd, combat, (n) => rand(s, n), events, SimError);
+      u.acted = true;
+      break;
+    }
+    // [catch] end
     case 'wait': {
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
@@ -293,6 +322,7 @@ export function step(state, command, combat) {
  *  version 1 (state.plain) there is no status layer: the turn-start items only, as that version played. */
 function upkeepLoop(s, order, combat, events) {
   for (let guard = 0; guard < 8; guard++) {
+    if (s.rv >= 3 && s.phase === 1) fleeCheck(s, (n) => rand(s, n), events);   // [catch] a wild Pokemon at 1/4 HP or less, unpinned, flees (catch.js)
     // (items track) the new phase's units' turn-start items (Leftovers, Black Sludge), in unit order, then status.js upkeep
     if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
     if (!s.plain) upkeep(s, s.phase, combat, (n) => rand(s, n), events);
@@ -329,8 +359,8 @@ export function fnv1a(str) {
 export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
-export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false }, combat) {
-  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain });   // [genre:objective] (objective)
+export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, rules = null, dex = null, barred = null, dark = false }, combat) {   // [catch] (rules, dex, barred, dark)
+  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, rules, dex, barred, dark });   // [genre:objective] (objective) [catch]
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);

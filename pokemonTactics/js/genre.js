@@ -214,7 +214,7 @@ export function createGenre(env, api) {
     if (Number.isInteger(s.rewinds)) g.wheel = TW.fresh(s.rewinds);
     refreshDanger(m);
   }
-  const saveOf = (m) => (m && m.gx ? { danger: !!m.gx.danger, rewinds: m.gx.wheel.charges, gr: m.sim && m.sim.plain ? 1 : RULES_VERSION } : null);   // gr: the rules it is played under (model.js resume)
+  const saveOf = (m) => (m && m.gx ? { danger: !!m.gx.danger, rewinds: m.gx.wheel.charges, gr: m.sim && m.sim.plain ? 1 : m.sim && m.sim.rv >= 3 ? RULES_VERSION : 2 } : null);   // gr: the rules it is played under (model.js resume) [catch] 1, 2 or 3
 
   /* ---- the view ---- */
   /** The turn count shown: of a survive / defend objective's own turns, else of the stage's limit (none: the plain TURN n). */

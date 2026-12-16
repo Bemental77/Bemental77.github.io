@@ -335,12 +335,12 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.msg) h.drawMessage(f, v.msg);
         break;
       }
-      case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': {
+      case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'caught': case 'pc': {   // [catch] (caught, pc)
         bg(f, 0);
         if (v.foes) {        // a wild battle: the header holds the wild Pokemon's party icons
           ui.drawWindow(f, 8, 6, 98, 14);
           v.foes.forEach((m, i) => ui.drawIcon(f, m.species, 6 + i * 25, 6, { bob: ((v.tick >> 4) + i) & 1, clip: [2, 22], centerIn: [4, 22] }));
-        } else header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
+        } else header(f, v.header, 8, v.scene === 'deploy' || (v.scene === 'pc' && v.count) ? 98 : 156);
         if (v.count) { ui.drawWindow(f, 114, 6, 52, 14); h.textCentre(f, 'smallNarrow', v.count, 140, 7); }
         grid(f, v);
         if (v.split) {       // the EXP screen's breakdown: a ROM window, one row per member, KO and ASSIST columns
@@ -353,6 +353,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
             h.textCentre(f, 'smallNarrow', r.ko, c1, y); h.textCentre(f, 'smallNarrow', r.assist, c2, y);
           });
         }
+        if (v.scene === 'caught' || v.scene === 'pc') { if (v.msg) h.drawMessage(f, v.msg); if (v.menu) menu(f, v.menu); }   // [catch] NICKNAME? / the PC's notes
         break;
       }
       case 'story': case 'lost': {

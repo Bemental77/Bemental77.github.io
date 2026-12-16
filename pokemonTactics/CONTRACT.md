@@ -253,7 +253,7 @@ Stage = {
 
 ```js
 export const SIM_VERSION = 1;
-export const RULES_VERSION = 2;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js). The versus hello's `sim` is this number
+export const RULES_VERSION = 3;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js); 3 = catching (below). The versus hello's `sim` is this number
 export function createState({ seed, raw, anchors, units, order = 'fe', objective = null, plain = false }) -> State   // (genre) objective: see below; plain: rules 1 (state.plain = 1, no terrain bonus, no status layer: status / drain / recoil moves 'off', no afterHit, no upkeep)
 export function step(state, command, combat) -> { state, events }   // pure: never mutates its input; throws SimError on an illegal command
 export function hash(state) -> string        // 8 hex: FNV-1a 32 over canonicalJSON(state)
@@ -298,6 +298,21 @@ Event =
 - `step` checks the objective (objective.js `check`) after each command (before the rout check, only while side 0 has units) and after a phase change.
 - A save's `genre.gr` is the rules version it is played under; a save with none resumes `plain` (model.js resume; a campaign story battle also gets
   the old unit list: game.js buildCampaignStage `plain`). A campaign battle that throws on replay is dropped (effect `battleDropped`), the run kept.
+
+**Rules version 3: catching** *(catch track; RULES.md "Catching")*. `RULES_VERSION = 3`. `createState({ ..., rules, dex, barred, dark })`:
+- `rules` absent or 2: the state is byte-identical to rules 2 (same keys, same hash as aa3e93df); `rules: 1` is the same as `plain`.
+- `rules: 3` (not plain) adds `state.rv = 3`; `state.dex` (the caught species among the wild units, sorted) and `state.barred` (the
+  species among the wild units that cannot be caught) only when non-empty; `state.dark = 1` only when true (a Dusk Ball's dark map).
+- `sim.rulesOfGr(gr)`: a save's `genre.gr` 3 or more -> 3, 2 -> 2, anything else -> 1 (campaign.js resumeBattle, model.js resume).
+- Command `{ t: 'throw', unit, item, target }` (`bad-command` unless `state.rv >= 3`); the unit's action. Errors in order after the common ones:
+  `no-item` (no bag, or none of `item` in it), `item-off` (not a ball: `combat.ball(item) < 0`), `bad-target`, `not-wild` (a trainer's
+  Pokemon), `out-of-range` (Manhattan distance not 1..2), `barred`. The ball is spent. Event
+  `{ t: 'throw', unit, target, item, ball, odds, shakes, caught }`; a catch sets the target `alive: false, cell: -1, caught: true` and pushes
+  `state.caught[] { species, level, hp, maxHp, held, ball, item, by, unit }`. It is not a faint (no EXP); the rout check follows.
+- Wild flight: at the start of each wild phase under rules 3, a wild unit at 1/4 HP or less with no player unit adjacent flees on `rand(2) === 0`
+  (event `{ t: 'flee', unit, cell }`; `alive: false, cell: -1, fled: true`).
+- Combat adds `ball(itemId) -> ballId | -1` (the ROM item record +6, pocket 3) and `catchInfo(unit) -> { rate, types, baseSpe }`.
+- VERSUS: no bag (`state.bag` absent), so `throw` and `item` raise `no-item`; its hello sends `sim: 3`, so a rules-2 build is refused.
 - REWIND (turnwheel.js) is UI only: it restores a `canonicalJSON` snapshot taken before the FIRST command of a unit action and cuts the model's command log to its length then;
   `replay` of the cut log rebuilds the same state. foe_ai.js reads AI tags (ai_tags.js) but draws no random numbers.
 

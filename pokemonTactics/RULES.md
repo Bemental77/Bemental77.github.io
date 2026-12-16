@@ -265,6 +265,38 @@ offsets and rules only.
 (the bag the stage began with, so the replay is exact). A schema-1 save is MIGRATED on load (an empty bag, nothing held), not refused. A bag with an id
 that is not a ROM item, a count outside 1..999, or a held item that is not a ROM item fails the save's checks.
 
+## Catching (rules version 3; catch track)
+
+Pokemon are caught with Poke Balls, as in the games. RECRUIT ONE is retired: a battle played under rules 3 offers no recruit (a battle saved under rules 2
+still ends with one).
+
+- **THROW** is in the action menu after ITEM whenever the battle has a bag. It is greyed when the bag holds no ball or no wild Pokemon is within reach of
+  the unit's cell. THROW -> the bag's balls (ROM names, counts, the ROM description and the ROM ball sprite) -> aim at a wild Pokemon 1 or 2 cells away
+  (Manhattan) -> A. It is the unit's action. A ball thrown at a trainer's Pokemon is not spent: the ROM's "The Trainer blocked your Poke Ball!" and
+  "Don't be a thief!" are shown and the unit can still act. A starter family's Pokemon cannot be caught (CANNOT BE CAUGHT).
+- **The formula is Generation III / IV** (inferred from the published formula; not traced in the ROM's code):
+  `a = floor(rate x ball / 10)` (the species' ROM catch rate; Level and Fast Ball cap it at 255),
+  `odds = floor(a x (3 maxHp - 2 hp) / (3 maxHp))`, then sleep or freeze x2, any other status x1.5 (floor), then **PIN** (site choice: +20 % for
+  each player unit next to the target, at most 4), at least 1. Odds above 254 catch at once; otherwise
+  `Y = floor(1048560 / isqrt(isqrt(floor(16711680 / odds))))` and up to four checks `rand(65536) < Y` (the shakes). The forecast's CATCH % is
+  `(Y / 65536)^4` rounded down (never shown as 100 unless sure; above 0 but under 1 reads UNDER 1%).
+- **Balls** (x10 of the rate; ids from the ROM item record): Poke 10, Great 15, Ultra 20, Safari 15, Master sure; Net 30 on Water or Bug; Dive 35 when the
+  target stands on water; Nest `max(10, 40 - level)` under level 40; Repeat 30 for a species already caught; Timer `min(40, turn + 10)`;
+  Quick 40 on turn 1; Dusk 35 on a dark map (an underground map, or an indoor dungeon map such as Sprout Tower); Level 80 / 40 / 20 / 10 by the
+  thrower's level against the target's (x4 / x2 / x1 / 1); Fast 40 for base Speed 100 or more; every other ball 10. Heal Ball: the catch comes
+  with full HP.
+- **On screen:** "<unit> used <ball>!", the ROM ball flies in an arc, drops, wobbles once per shake, then the ROM line for the count: 0 "Oh no! The
+  Pokemon broke free!", 1 "Aww! It appeared to be caught!", 2 "Aargh! Almost had it!", 3 "Gah! It was so close, too!", caught "Gotcha! ... was caught!".
+  Sounds: the ROM's ball throw, bounce and open effects; the wobble, the click and the catch jingle have no key in the shared sound
+  table (pokemonarena, not modified here), so they are not played.
+- **Flight (site choice):** at the start of each wild phase, a wild Pokemon at 1/4 HP or less with no player unit next to it flees on a coin flip
+  (ROM line "The wild ... fled!"). Pinning it stops the flight.
+- **After the battle:** a catch gives no EXP. CAUGHT lists each catch, TO PARTY while the party has room (12), else TO BOX; GIVE A NICKNAME? opens the
+  text entry (10 characters). Catches and spent items are kept even after a loss or a RETREAT; EXP, loot and money only on a win.
+- **The PC** is a row at every town with a Pokemon Center (the ROM's "Move Pokemon"): the box (up to 420), withdraw, deposit, and a swap when the party is
+  full. The run keeps a dex (`run.dex`: seen and caught species): every foe of a battle is seen when it starts.
+- **VERSUS** has no bag: no THROW, no ITEM. The rules version is in the hello, so a rules-2 build and a rules-3 build refuse each other.
+
 ## Versus (two players, one link)
 
 | Rule | Value | Source |
@@ -318,6 +350,8 @@ the map menu (campaign only) asks first (NO is the default) and leaves the stage
 went in (EXP earned in that battle included: a retreat is like a loss's BACK), the stage stays uncleared, and the battle is removed from the save.
 
 ### Saves from before these rules (rules version 2)
+
+(Rules version 3 adds catching, above: a battle saved with `gr` 2 resumes under rules 2 with no THROW; `gr` 3 under rules 3.)
 
 These rules, together with the status layer ("Status": conditions, secondary effects, drain / recoil, status moves), are combat rules version 2
 (`sim.js RULES_VERSION`). A battle save records the version it is played under (`battle.genre.gr`, quick save

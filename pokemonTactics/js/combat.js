@@ -182,5 +182,18 @@ export function createCombat(pack, host = null) {
     return Math.max(1, d);
   }
 
-  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */ };
+  // [catch] begin -- what a THROW reads (catch.js): the ball id of a bag item (the SoulGold item record's +6, pocket 3; host.ballOf reads the ROM) and
+  // the target species' ROM catch rate (this zone's ROM: SoulGold +0x08, Ultra Violet +8), types and base Speed
+  function ball(itemId) {
+    if (!Number.isInteger(itemId) || !(itemId > 0) || !(host && host.ballOf) || medicinePocket(itemId) !== 3) return -1;
+    const b = host.ballOf(itemId);
+    return Number.isInteger(b) && b >= 0 ? b : -1;
+  }
+  function catchInfo(unit) {
+    const sp = pack.species[unit.species];
+    return { rate: sp ? sp.catchRate | 0 : 0, types: sp ? typesOf(unit) : [], baseSpe: sp && sp.baseStats ? sp.baseStats.spe | 0 : 0 };
+  }
+  // [catch] end
+
+  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, ball, catchInfo /* [catch] */ };
 }

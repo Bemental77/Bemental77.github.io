@@ -113,7 +113,7 @@ export function songFor(c, plan0) {
   const overOf = (m) => (m && m.scene === 'result' && m.result ? m.result : null);
   switch (c.scene) {
     case 'title': case 'zone': case 'starter': return T('title', 'title');
-    case 'world': case 'party': case 'member': case 'bag': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
+    case 'world': case 'party': case 'member': case 'bag': case 'pc' /* [catch] */: return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'center': return T('heal', 'pokecenter');
     case 'deploy': {
@@ -127,7 +127,7 @@ export function songFor(c, plan0) {
       if (o) return o.winner === 0 ? T(victoryKey(cls)) : T('defeat', 'result_lose');
       return T(battleKey(cls));
     }
-    case 'story': case 'recruit': case 'loot': return T(victoryKey(battleClasses()));
+    case 'story': case 'recruit': case 'loot': case 'caught' /* [catch] */: return T(victoryKey(battleClasses()));
     case 'gain': {
       const rows = (c.gain && c.gain.rows) || [], v = victoryKey(battleClasses());
       if (rows.some((r) => r.evolved)) return T('evolved', v);
@@ -156,6 +156,9 @@ export function criesBetween(a, b) {
   if (fs) out.push({ species: fs.species, mode: 'faint' });
   const ra = a.run ? a.run.roster.length : 0, rb = b.run ? b.run.roster.length : 0;
   if (b.run && rb > ra && (a.scene === 'starter' || a.scene === 'recruit')) out.push({ species: b.run.roster[rb - 1].species, mode: 'normal' });
+  // [catch] each catch's cry as the CAUGHT screen comes to it (it joins)
+  const ua = a.scene === 'caught' && a.caughtUi ? a.caughtUi.i : -1, ub = b.scene === 'caught' && b.caughtUi ? b.caughtUi.i : -1;
+  if (ub >= 0 && ub !== ua && b.caughtUi.list[ub]) out.push({ species: b.caughtUi.list[ub].species, mode: 'normal' });
   return out;
 }
 /** The unit whose faint animation starts between stage models ma and mb, or null. */
@@ -172,6 +175,19 @@ export function hitSoundBetween(ma, mb) {
   if (ca && ca.k === 'drain' && ca.unit === cb.unit && ca.from === cb.from && ca.to === cb.to) return null;
   return cb.eff > 0x1000 ? 'se_hit_super' : cb.eff < 0x1000 ? 'se_hit_weak' : 'se_hit_normal';
 }
+// [catch] begin
+/** PURE: a throw's sounds (model.js's 'ball' step names its sound on the tick it belongs to: se_ball_throw as it leaves the hand, se_ball_bounce as it
+ *  lands and at each wobble, se_ball_open when the Pokemon breaks free) and se_flee as a wild Pokemon's flight starts; or null. The ROM's own wobble
+ *  (SE 23), click (SE 254) and caught jingle (song 531) have no key in the Arena's music map (pokemonarena/js/music_map.js SFX_KEYS), which this site
+ *  does not change, so the bounce stands in for the wobble and the caught Pokemon is marked by the ROM's line alone. */
+export function catchSoundBetween(ma, mb) {
+  const ba = ma && ma.ball, bb = mb && mb.ball;
+  if (bb && bb.sfx && !(ba && ba.sfx === bb.sfx && ba.x === bb.x && ba.y === bb.y && ba.frame === bb.frame)) return bb.sfx;
+  const ca = ma && ma.cur, cb = mb && mb.cur;
+  if (cb && cb.k === 'flee' && !(ca && ca.k === 'flee' && ca.unit === cb.unit)) return 'se_flee';
+  return null;
+}
+// [catch] end
 /** PURE: what VERSUS plays (its lobby keeps the title song; a match plays the trainer battle song, then the result for THIS player). vstate = versus.js
  *  state(), vview = its view(). The battle song is a site choice: a link battle has no trainer class, so the ROM rule's "any other class" song. */
 export function versusSongFor(vstate, vview) {
@@ -265,6 +281,7 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     step(before, after, action, inMenu) {
       const h = hitSoundBetween(before && before.inner, after && after.inner);
       if (h) sfx(h);
+      const cs = catchSoundBetween(before && before.inner, after && after.inner); if (cs) sfx(cs);   // [catch]
       const z = after && after.run && A.plan && A.plan.zones ? A.plan.zones[after.run.region] : null;      // a zone on the second ROM: its SoulGold twin's cry
       for (const cr of criesBetween(before, after)) { const sp = z && z.cry ? z.cry(cr.species) : cr.species; if (!sp) continue; cry(sp, cr.mode); if (cr.mode === 'faint') sfx('se_faint'); }     // the Arena's faint: the cry and SE se_faint
       if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) sfx(se); }

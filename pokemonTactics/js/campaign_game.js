@@ -32,6 +32,7 @@ import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 // [genre:stage] begin
 import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
+import { pcLines } from './catch_art.js';   // [catch]
 
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null }) {
   const kit = kit0 || buildKit({ rom, textManifest });
@@ -60,8 +61,9 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
       regions[id] = {
         id, story: st, region: rg, kit: zk, pack: zk.pack, ui: zk.ui, world: zk.world, rom: romOf(id), hidden: hiddenOf(id), stats: statsOf(zk),
         // [genre:stage] plain: a battle saved before the genre rules (sim.js RULES_VERSION): the old unit list (no foe cap, no extra wild Pokemon) and the old rules
-        stageGame: (i, starter, members, bag = null, plain = false) => buildCampaignStage(zk, { entry: st.stages[i].entry, trainers: named(st.stages[i].trainers(starter)), members, bag, extra: plain ? [] : extraFoes(st.stages[i].entry, rg, i), plain }),
-        wildGame: (nodeIdx, foes, members, bag = null, plain = false) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain }),
+        // [catch] cx = { rules, dex, barred, dungeon } (campaign.js stageGameOf): the battle's rules, its dex snapshot, the starter families, a dungeon map
+        stageGame: (i, starter, members, bag = null, plain = false, cx = {}) => buildCampaignStage(zk, { entry: st.stages[i].entry, trainers: named(st.stages[i].trainers(starter)), members, bag, extra: plain ? [] : extraFoes(st.stages[i].entry, rg, i), plain, ...(cx || {}) }),
+        wildGame: (nodeIdx, foes, members, bag = null, plain = false, cx = {}) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, ...(cx || {}) }),
       };
       delete regionErrors[id];
     } catch (e) { if (!order.length && id === all[0]) throw e; regionErrors[id] = String((e && e.message) || e); }
@@ -76,7 +78,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   /** the zones the CHOOSE A STARTING ZONE list shows, in the manifest's order: loaded or still waiting for their ROM; never a hidden one, a failed
    *  ROM's or one that threw */
   const zones = () => all.filter((id) => !hiddenOf(id) && !failed.has(romOf(id)) && !(id in regionErrors)).map((id) => ({ id, ready: !!regions[id] })).filter((z) => z.ready || !kits[romOf(z.id)]);
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
     setPlayer: (name) => { playerName = name || word('playerDefault'); } });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items });
   const slot = createEntrySlot();
@@ -84,6 +86,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   function opened(r) {
     for (const e of r.effects || []) if (e.type === 'nameEntry') {
       slot.open({ id: 'name', title: word('yourName'), value: e.value || '', max: NAME_MAX, charset: 'name' }, (res) => { done = { res, thenSave: !!e.thenSave }; return []; });
+    } else if (e.type === 'nickEntry') {                                                     // [catch] a catch's nickname (the CAUGHT screen)
+      slot.open({ id: 'nick', title: word('cNickname'), value: e.value || '', max: e.max || 10, charset: 'name' }, (res) => { done = { res, nick: true }; return []; });
     }
     return r;
   }
@@ -91,6 +95,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     fn();
     if (!done) return { model: c, effects: [] };
     const d = done; done = null;
+    if (d.nick) { const r = C.setNick(c, d.res.ok ? d.res.value : ''); return { model: r.model, effects: [{ type: 'nickDone', value: d.res.ok ? d.res.value : '' }, ...r.effects] }; }   // [catch] (cancel = no nickname)
     if (!d.res.ok) return { model: c, effects: [{ type: 'nameCancel' }] };
     const r = C.setName(c, d.res.value, d.thenSave);
     return { model: r.model, effects: [{ type: 'nameDone', value: d.res.value }, ...r.effects] };
