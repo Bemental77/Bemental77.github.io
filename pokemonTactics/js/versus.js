@@ -498,7 +498,7 @@ export function createVersus(host) {
     press, pointer, tick, net, view, boot, type, wantsText,
     stageScreen: () => (game ? game.screen : null),
     /** JSON for the tests: the scene, the role, the room, the match (seed, commands, hashes), the error. */
-    state: () => ({ scene: S.scene, role: S.role, room: S.room, link: S.link, team: S.team, page: S.page, pages: S.pages.map((p) => ({ kind: p.kind, name: p.name, n: p.mons.length })),
+    state: () => ({ scene: S.scene, ended: S.ended ? { ...S.ended } : null, role: S.role, room: S.room, link: S.link, team: S.team, page: S.page, pages: S.pages.map((p) => ({ kind: p.kind, name: p.name, n: p.mons.length })),
       sel: S.sel.filter((x) => x.p === S.page).map((x) => x.i), picks: S.sel.map((x) => [x.p, x.i]), cur: S.cur, ended: S.ended, confirm: S.confirm, rematch: { me: S.wantRematch, peer: S.peerRematch },
       match: S.match ? { seed: S.match.seed, map: S.match.map, teams: S.match.teams, cmds: cmdsOf(), hashes: S.hashes.slice(), hash: T().hash(inner), over: inner && inner.sim ? inner.sim.over : null, phase: inner && inner.sim ? inner.sim.phase : null } : null,
       error: S.error, me: S.role ? meSide() : null }),

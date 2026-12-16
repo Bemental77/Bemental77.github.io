@@ -34,7 +34,7 @@
 
 import { word } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, recruitOptions, wildRecruitOptions, MAX_ROSTER } from './progress.js';
+import { newMember, gainExp, expGain, recruitOptions, wildRecruitOptions, starterFamilies, MAX_ROSTER } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip } from './bag.js';
@@ -65,6 +65,7 @@ export function createCampaign(host) {
   const { story, pack, region } = host;
   const N = story.stages.length, DEPLOY = story.deploy || 4;
   const NODES = region.nodes;
+  const BARRED = starterFamilies(pack, story.starters);         // HGSS gives ONE starter: no starter-family species is ever a recruit
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
   function stageGameOf(b, starter) {
@@ -241,7 +242,7 @@ export function createCampaign(host) {
       if (id > 0 && pack.items[id]) { c.run.bag = bagAdd(c.run.bag, id, 1); got.push({ id, src: 'spoils' }); }
     });
     c.loot = got.length ? { items: got } : null;
-    const opts = c.run.roster.length < MAX_ROSTER ? (wild ? wildRecruitOptions(b.foes) : recruitOptions(g.trainers)) : [];
+    const opts = c.run.roster.length < MAX_ROSTER ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
     c.recruit = opts.length ? { options: opts, cursor: 0 } : null;
     const defeat = wild ? '' : g.trainers.map((t) => t.defeat).filter(Boolean).join('\\p');
     c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain' };
@@ -698,7 +699,7 @@ export function createCampaign(host) {
       }
       case 'recruit': {
         v.header = word('recruit');
-        v.cells = c.recruit.options.map((o) => ({ species: o.species, name: name(o.species), level: o.level, on: false }));
+        v.cells = c.recruit.options.map((o) => ({ species: o.species, name: name(o.species), level: o.level, on: true }));     // every option is choosable (not grey); the ring marks the cursor
         v.chip = { label: word('skip'), ...CGEOM.chip };
         v.cursor = c.recruit.cursor; v.grid = CGEOM.grid;
         v.hits = gridHits(v.cells.length, true);

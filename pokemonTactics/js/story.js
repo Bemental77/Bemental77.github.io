@@ -3,7 +3,8 @@
 //   const story = loadStory(rom, pack, world, storyManifest);
 //   story.starters                  [{ species, level }] the three Pokemon Elm's lab script shows (each checked: a showmonpic command at its offset)
 //   story.rivalFor(starter)         the rival's trainer id for the starter the player chose (the ROM's three Cherrygrove trainerbattle commands)
-//   story.stages[i]                 { id, entry, name (the ROM's map-section name), trainers(starter) -> [{ id, trainer, intro, defeat }] }
+//   story.stages[i]                 { id, entry, name (the ROM's map-section name), trainers(starter) -> [{ id, trainer, rival, intro, defeat }] }
+//                                   (rival: true for the rival's battle -- his Pokemon never join the player)
 //   story.deploy                    how many units may be deployed (site choice)
 //   romText(rom, addr)              a ROM script string -> the battle_text.js shape ('\n' a new line, '\\p' a new page)
 //
@@ -69,12 +70,12 @@ export function loadStory(rom, pack, world, sm) {
   const rivalFor = (starter) => { const k = R.forStarter.indexOf(starter); if (k < 0) throw new StoryError('no rival for starter ' + starter, 'rival'); return { id: R.trainer[k], script: R.script[k] }; };
   const maps = world.maps();
   const memo = new Map();
-  const trainerOf = (tid, script, introAt) => {
-    const key = tid + ':' + script;
+  const trainerOf = (tid, script, introAt, rival = false) => {
+    const key = tid + ':' + script + ':' + (rival ? 'r' : '');
     if (!memo.has(key)) {
       const trainer = readTrainer(rom, pack, tid);
       if (!trainer) throw new StoryError('trainer ' + tid + ' is not in the ROM', 'no-trainer');
-      memo.set(key, { id: tid, trainer, ...trainerLines(rom, tid, script, introAt) });
+      memo.set(key, { id: tid, trainer, rival: rival === true, ...trainerLines(rom, tid, script, introAt) });
     }
     return memo.get(key);
   };
@@ -86,7 +87,7 @@ export function loadStory(rom, pack, world, sm) {
       name: sectionName(rom, sm.sectionNames, mi.regionSection),
       /** The stage's trainers for a run that chose `starter` (trainer id 0 in the manifest = the rival for that starter). */
       trainers: (starter) => entry.trainers.map((t) => {
-        if (t.id === 0) { const r = rivalFor(starter); return trainerOf(r.id, r.script, t.introAt || R.introAt); }
+        if (t.id === 0) { const r = rivalFor(starter); return trainerOf(r.id, r.script, t.introAt || R.introAt, true); }
         return trainerOf(t.id, t.script, t.introAt || 0);
       }),
     };

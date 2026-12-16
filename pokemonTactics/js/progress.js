@@ -55,18 +55,30 @@ export function gainExp(pack, member, exp) {
   return { member: m, levels, evolved, learned };
 }
 
+/** The three starters and every species they evolve into (the ROM's evolution table, followed to the end): HGSS gives exactly ONE of them, the one
+ *  chosen in Elm's lab, so none of them is ever offered as a recruit. */
+export function starterFamilies(pack, starters) {
+  const fam = (starters || []).map((s) => (typeof s === 'number' ? s : s.species));
+  for (let i = 0; i < fam.length; i++) for (const e of (pack.species[fam[i]] || {}).evolutions || []) if (pack.species[e.target] && !fam.includes(e.target)) fam.push(e.target);
+  return new Set(fam);
+}
+
 /** The recruits a cleared stage offers: each defeated trainer's party member once (species + ROM level), in party order, duplicates of the same
- *  species and level kept once. */
-export function recruitOptions(trainers) {
+ *  species and level kept once. The RIVAL's Pokemon never join (his stolen starter stays his, as in HGSS), and no species in `barred` (the starter
+ *  families: starterFamilies) is offered. */
+export function recruitOptions(trainers, barred = new Set()) {
   const out = [], seen = new Set();
-  for (const t of trainers) for (const p of t.trainer.party) { const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
+  for (const t of trainers) {
+    if (t.rival) continue;
+    for (const p of t.trainer.party) { if (barred.has(p.species)) continue; const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
+  }
   return out;
 }
 
-/** The recruits a won wild battle offers: each wild Pokemon once (species + level), in order. */
-export function wildRecruitOptions(foes) {
+/** The recruits a won wild battle offers: each wild Pokemon once (species + level), in order, none in `barred`. */
+export function wildRecruitOptions(foes, barred = new Set()) {
   const out = [], seen = new Set();
-  for (const p of foes) { const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
+  for (const p of foes) { if (barred.has(p.species)) continue; const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
   return out;
 }
 

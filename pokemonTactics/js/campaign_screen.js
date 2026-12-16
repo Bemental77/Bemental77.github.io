@@ -45,8 +45,10 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
     });
   }
   function cell(f, x, y, w, hh, c, sel, tick) {
-    // a party-menu panel (the ROM's): the cursor's is 'sel'; in DEPLOY a member left out is 'grey'
-    ui.panel(f, x, y, w, hh, sel ? 'sel' : c.on === false ? 'grey' : 'normal', true);
+    // a party-menu panel (the ROM's): the FILL is the state (in DEPLOY a member left out is 'grey'), the ROM selection RING is the cursor -- so a
+    // left-out member under the cursor still reads as left out
+    ui.panel(f, x, y, w, hh, c.on === false ? 'grey' : 'normal', true);
+    if (sel) h.ring(f, x, y, w, hh);
     if (c.item) {                                       // (items track) an item cell (the stage's drops and spoils): the ROM item icon, name, where from
       const ic = items && items.icon(c.item); if (ic) f.blit(ic.width, ic.height, ic.rgba, x + 4, y - 2);
       h.text(f, h.fitFont(c.name, w - 34, ['small', 'smallNarrow']), h.fitText('smallNarrow', c.name, w - 34), x + 32, y - 3);
@@ -206,7 +208,7 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
         bg(f, 0);
         header(f, v.header, 8, 224);
         for (const s of v.starters) {
-          if (s.on) ui.panel(f, s.x - 6, s.y - 6, s.w + 12, s.h + 12, 'sel', true); else ui.drawWindow(f, s.x, s.y, s.w, s.h);
+          if (s.on) { ui.panel(f, s.x - 6, s.y - 6, s.w + 12, s.h + 12, 'sel', true); h.ring(f, s.x - 6, s.y - 6, s.w + 12, s.h + 12); } else ui.drawWindow(f, s.x, s.y, s.w, s.h);
           let sp = null; try { sp = ui.sprite(s.species, 'foe', { frame: s.on ? ((v.tick >> 5) & 1) : 0 }); } catch (_e) { sp = null; }
           if (sp) f.blit(64, 64, sp.rgba, s.x, s.y - 4 + sp.yOffset - sp.elevation);
           h.textCentre(f, h.fitFont(s.name, s.w), s.name, s.x + s.w / 2, s.y + 54, s.on ? TEXT.red : TEXT.dark);

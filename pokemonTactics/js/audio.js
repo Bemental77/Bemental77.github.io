@@ -14,12 +14,18 @@
 //                          Elite Four / Leader -> 889; 50 rival -> 890; 68 / 80 Team Rocket -> 891; any other class -> 888. A stage with several
 //                          trainers plays the highest of those (champion > leader > rival > rocket > trainer): site choice, the ROM has one trainer a battle.
 //   the win                the ROM's victory handler rule (@0x0808B810): class 32 Leader -> 354 (MUS-VICTORY-GYM-LEADER), any other -> 899; a wild win
-//                          plays 899 too (INFERRED: music_map.js has no separate wild-victory song for this ROM)
-//   a lost stage           'defeat' (391, the ROM's only sad fanfare: music_map.js marks it a design choice)
+//                          plays 899 too (INFERRED: music_map.js has no separate wild-victory song for this ROM). It starts when the RESULT is on
+//                          screen (model.js's queued 'over' step), never when the last command is entered: the attack, drain and faint come first
+//   a lost stage           'defeat' (391, the ROM's only sad fanfare: music_map.js marks it a design choice), then 'result_lose' (the Arena's RESULT_PLAN)
+//   BAG / TRAINER / items  keep the song of the screen they open from (the world map's, the title's, the victory music)
 //   EXP screen             the level-up fanfare (947) when someone grew, the evolved fanfare (950) when someone evolved, then the victory music
 //   Pokemon Center         'pokecenter' (400) after the heal fanfare (946)
-//   cries                  a unit that faints (the Arena's 'faint' cry), a Pokemon that joins (a starter chosen, a recruit)
-//   menu sounds            the Arena's se_cursor / se_select / se_back (the ROM's SE) on menu moves, confirms and backs; none for moving the map cursor
+//   cries                  a unit that faints, on the first frame of its faint ANIMATION (the Arena's 'faint' cry + SE se_faint, as the Arena's onFaint),
+//                          a Pokemon that joins (a starter chosen, a recruit; not a roster read back by CONTINUE)
+//   hit sounds             the Arena's se_hit_normal / super / weak (the battle script's SE 13 / 14 / 12) at the start of a hit's HP drain
+//   VERSUS                 the lobby keeps the title song; a match plays 'battle_normal' (site choice: no trainer class), then this player's result
+//   menu sounds            the Arena's se_cursor / se_select / se_back (the ROM's SE) on menu moves, confirms and backs; none for moving the map cursor,
+//                          none for a press while the battle is playing out (boot.js: mode 'busy' before the press -- skipping a message is no choice)
 //
 // NOTHING ROM-DERIVED IS WRITTEN HERE: rules and code addresses only. songFor / buildSongPlan are pure (no DOM, no clock, no storage).
 
@@ -73,10 +79,13 @@ const T = (key, then = null) => ({ key, then });
 export function songFor(c, plan) {
   if (!c) return null;
   const battleClasses = () => (c.battle && c.battle.kind !== 'wild' && Number.isInteger(c.battle.stage) && c.run ? plan.stageClasses(c.battle.stage, c.run.starter) : []);
-  const overOf = (m) => (m && m.sim && m.sim.over ? m.sim.over : null);
+  // the PRESENTED end (model.js's queued 'over' step: m.scene 'result', m.result.winner), NOT sim.over -- that is set the moment the last command is
+  // applied, before its attack, HP drain, faint and "fainted!" line are shown, and the victory music must not run ahead of the picture
+  const overOf = (m) => (m && m.scene === 'result' && m.result ? m.result : null);
   switch (c.scene) {
     case 'title': case 'starter': return T('title', 'title');
-    case 'world': case 'party': case 'member': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
+    case 'world': case 'party': case 'member': case 'bag': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
+    case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'center': return T('heal', 'pokecenter');
     case 'deploy': {
       const p = c.pending;
@@ -86,37 +95,65 @@ export function songFor(c, plan) {
     }
     case 'battle': {
       const cls = battleClasses(), o = overOf(c.inner);
-      if (o) return o.winner === 0 ? T(victoryKey(cls)) : T('defeat');
+      if (o) return o.winner === 0 ? T(victoryKey(cls)) : T('defeat', 'result_lose');
       return T(battleKey(cls));
     }
-    case 'story': case 'recruit': return T(victoryKey(battleClasses()));
+    case 'story': case 'recruit': case 'loot': return T(victoryKey(battleClasses()));
     case 'gain': {
       const rows = (c.gain && c.gain.rows) || [], v = victoryKey(battleClasses());
       if (rows.some((r) => r.evolved)) return T('evolved', v);
       if (rows.some((r) => r.up)) return T('levelup', v);
       return T(v);
     }
-    case 'lost': return T('defeat');
+    case 'lost': return T('defeat', 'result_lose');
     case 'quick': {
       const o = overOf(c.inner);
-      if (o) return o.winner === 0 ? T(victoryKey(plan.quickClasses)) : T('defeat');
+      if (o) return o.winner === 0 ? T(victoryKey(plan.quickClasses)) : T('defeat', 'result_lose');
       return T(battleKey(plan.quickClasses));
     }
     default: return null;
   }
 }
 
-/** PURE: the cries a step from campaign model a to b asks for: [{ species, mode: 'normal' | 'faint' }]. */
+/** PURE: the cries a step from campaign model a to b asks for: [{ species, mode: 'normal' | 'faint' }].
+ *  A faint cry sounds when the FAINT ANIMATION starts (model.js's queued 'faint' step becomes the current step), not when the command that caused it is
+ *  applied (that is seconds earlier: the attack, the HP drain and its lines come first). A faint step lasts TIMING.faint ticks and A never skips it
+ *  (model.js skipAnim), so its first tick is always seen. A 'normal' cry: a Pokemon JOINS (the starter chosen, a recruit) -- not a roster read from a
+ *  save (CONTINUE). a / b may also be bare stage models (VERSUS): { inner }. */
 export function criesBetween(a, b) {
   const out = [];
   if (!a || !b) return out;
-  const ua = a.inner && a.inner.sim ? a.inner.sim.units : null, ub = b.inner && b.inner.sim ? b.inner.sim.units : null;
-  if (ua && ub && a.inner !== b.inner) {
-    for (const u of ub) { const p = ua.find((x) => x.id === u.id); if (p && p.alive && !u.alive) out.push({ species: u.species, mode: 'faint' }); }
-  }
+  const fs = faintStart(a.inner, b.inner);
+  if (fs) out.push({ species: fs.species, mode: 'faint' });
   const ra = a.run ? a.run.roster.length : 0, rb = b.run ? b.run.roster.length : 0;
-  if (b.run && rb > ra) out.push({ species: b.run.roster[rb - 1].species, mode: 'normal' });
+  if (b.run && rb > ra && (a.scene === 'starter' || a.scene === 'recruit')) out.push({ species: b.run.roster[rb - 1].species, mode: 'normal' });
   return out;
+}
+/** The unit whose faint animation starts between stage models ma and mb, or null. */
+export function faintStart(ma, mb) {
+  const ca = ma && ma.cur, cb = mb && mb.cur;
+  if (!cb || cb.k !== 'faint' || !mb.sim || (ca && ca.k === 'faint' && ca.unit === cb.unit)) return null;
+  return mb.sim.units.find((x) => x.id === cb.unit) || null;
+}
+/** PURE: the battle script's effectiveness sound (the Arena's: SE 13 / 14 / 12 = se_hit_normal / super / weak, sound_system.js HIT_KEY) at the START of
+ *  a hit's HP drain (model.js's queued 'drain' step, which carries the move's effectiveness `eff`), or null. An item's or Leftovers' drain has no eff. */
+export function hitSoundBetween(ma, mb) {
+  const ca = ma && ma.cur, cb = mb && mb.cur;
+  if (!cb || cb.k !== 'drain' || !Number.isInteger(cb.eff) || cb.eff === 0 || !(cb.to < cb.from)) return null;
+  if (ca && ca.k === 'drain' && ca.unit === cb.unit && ca.from === cb.from && ca.to === cb.to) return null;
+  return cb.eff > 0x1000 ? 'se_hit_super' : cb.eff < 0x1000 ? 'se_hit_weak' : 'se_hit_normal';
+}
+/** PURE: what VERSUS plays (its lobby keeps the title song; a match plays the trainer battle song, then the result for THIS player). vstate = versus.js
+ *  state(), vview = its view(). The battle song is a site choice: a link battle has no trainer class, so the ROM rule's "any other class" song. */
+export function versusSongFor(vstate, vview) {
+  if (!vstate) return null;
+  if (vstate.scene !== 'battle' || !vview || !vview.inner) return T('title', 'title');
+  const me = vstate.role === 'host' ? 0 : 1;
+  const r = vview.inner.result, ended = vstate.ended;
+  const won = r ? r.winner === me : ended ? ended.winner === me : null;
+  if (won === true) return T('victory');
+  if (won === false) return T('defeat', 'result_lose');
+  return T('battle_normal');
 }
 
 /** The menu sound for one press: which ROM SE the Arena's menus play for it, or null. inMenu: a menu is on screen (not the map cursor). */
@@ -149,24 +186,49 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     resolveSong: (st, key) => { const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { key, requested: key, index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : mm.resolveSong(st, 'town'); return mm.resolveSong(st, key); },
   });
   const sys = soundMod.createSoundSystem({ page: 'tactics', effects: true, bar: false, input: () => input, storage, enableDomNav, ownNav: true, loadMap: async () => wrapMap(mapMod || await import('../../pokemonarena/js/music_map.js')), onPanelOpen, onPanelClose });
-  const A = { want: null, plan: null, cries: 0, sfx: 0 };
+  const A = { want: null, plan: null, cries: 0, sfx: 0, log: [] };
+  const note = (rec) => { A.log.push(rec); if (A.log.length > 300) A.log.shift(); };
+  function want(s) {
+    const d = sys.director.state();
+    // a song that asks to follow itself (the title does not loop in the ROM: 'title' > 'title') is asked again each time it ends -- the director drops
+    // the 'then' when it hands over, and without this the title went silent after its second play
+    if (s && s.then === s.key && d.want && d.want.key === s.key && !d.want.then) sys.director.set(s.key, s.then);
+    const sig = s ? s.key + '>' + (s.then || '') : '';
+    if (sig === A.want) return;
+    // a fanfare (level up / evolved) whose 'then' IS the song now asked for: let it finish (the next screen asking for the victory music must not cut it)
+    if (s && !s.then && d.want && d.want.then === s.key && d.cur && d.cur.jingle) { A.want = sig; note({ op: 'keep', key: s.key, jingle: d.cur.key }); return; }
+    A.want = sig;
+    note({ op: 'want', key: s ? s.key : null, then: s ? s.then : null });
+    if (s) sys.director.set(s.key, s.then || undefined); else sys.director.stop();
+  }
+  const sfx = (key) => { sys.sfx(key); A.sfx++; note({ op: 'sfx', key }); };
+  const cry = (species, mode) => { try { sys.playCry(species, mode); A.cries++; note({ op: 'cry', species, mode }); } catch (_e) { /* a cry must never break the game */ } };
   return {
     sys,
     setRom({ bytes, pack, plan }) { sys.setRom({ bytes, pack }); A.plan = plan; },
     /** every frame: ask for the scene's song when it changes (a jingle's 'then' follows by itself) */
     update(c) {
       if (!A.plan) return;
-      const s = songFor(c, A.plan), sig = s ? s.key + '>' + (s.then || '') : '';
-      if (sig === A.want) return;
-      A.want = sig;
-      if (s) sys.director.set(s.key, s.then || undefined); else sys.director.stop();
+      want(songFor(c, A.plan));
     },
+    /** every frame while VERSUS owns the picture */
+    updateVersus(vstate, vview) { if (A.plan) want(versusSongFor(vstate, vview)); },
     /** after a step of the model: cries + the menu sound */
     step(before, after, action, inMenu) {
-      for (const cr of criesBetween(before, after)) { try { sys.playCry(cr.species, cr.mode); A.cries++; } catch (_e) { /* a cry must never break the game */ } }
-      if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) { sys.sfx(se); A.sfx++; } }
+      const h = hitSoundBetween(before && before.inner, after && after.inner);
+      if (h) sfx(h);
+      for (const cr of criesBetween(before, after)) { cry(cr.species, cr.mode); if (cr.mode === 'faint') sfx('se_faint'); }     // the Arena's faint: the cry and SE se_faint
+      if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) sfx(se); }
+    },
+    /** VERSUS: after a press / tick of the match or the lobby (b / a = boot.js snapshots: { inner, sig }) -- hit sounds, faint cries, menu sounds */
+    stepVersus(b, a, action, inMenu) {
+      const h = hitSoundBetween(b && b.inner, a && a.inner);
+      if (h) sfx(h);
+      const f = faintStart(b && b.inner, a && a.inner);
+      if (f) { cry(f.species, 'faint'); sfx('se_faint'); }
+      if (action) { const se = menuSound(action, !!(b && a && b.sig !== a.sig), inMenu); if (se) sfx(se); }
     },
     openPanel: (done) => sys.openPanel(done),
-    state: () => ({ want: A.want, cries: A.cries, sfx: A.sfx, sys: sys.state() }),
+    state: () => ({ want: A.want, cries: A.cries, sfx: A.sfx, log: A.log.slice(), sys: sys.state() }),
   };
 }

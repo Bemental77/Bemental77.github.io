@@ -17,7 +17,7 @@ const rom = readRom();
 const rd = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const manifest = rd(tfile('stage.manifest.json')), storyManifest = rd(tfile('story.manifest.json')), textManifest = rd(path.join(root, 'pokemonarena', 'text_manifest.json'));
 const { buildCampaignGame } = await tmod('campaign_game.js');
-const { expAt, expGain, gainExp, evolutionAt, newMember, encodeSave, decodeSave, recruitOptions, SAVE_SCHEMA } = await tmod('progress.js');
+const { expAt, expGain, gainExp, evolutionAt, newMember, encodeSave, decodeSave, recruitOptions, wildRecruitOptions, starterFamilies, SAVE_SCHEMA } = await tmod('progress.js');
 const { levelUpMoves } = await tmod('units.js');
 const { step } = await tmod('sim.js');
 const { createFoeAi } = await tmod('foe_ai.js');
@@ -157,6 +157,64 @@ for (const [i, st] of story.stages.entries()) {
   c.ok(Object.values(wins).every((n) => n >= 1), 'stage 1 is winnable with every starter (the scripted player wins at least one of six seeds)', J(wins));
 }
 
+/* ------------------------------------------------------------------------------------------------ 4b. recruits: no rival Pokemon, no starter family */
+{
+  const BARRED = starterFamilies(pack, story.starters);
+  // the families from the ROM's evolution table: each starter and everything it evolves into
+  const fam = (sp) => { const out = [sp]; for (let i = 0; i < out.length; i++) for (const e of pack.species[out[i]].evolutions || []) if (pack.species[e.target] && !out.includes(e.target)) out.push(e.target); return out; };
+  c.ok(story.starters.every((s) => fam(s.species).length >= 3 && fam(s.species).every((x) => BARRED.has(x))), 'the barred set holds each starter and its ROM evolutions (>= 3 species each)', J([...BARRED]));
+  c.eq(BARRED.size, new Set(story.starters.flatMap((s) => fam(s.species))).size, 'and nothing else');
+  for (const s of story.starters) {
+    const t0 = story.stages[0].trainers(s.species);
+    c.ok(t0.length === 1 && t0[0].rival === true, 'Cherrygrove (' + s.species + '): its one trainer is tagged as the rival');
+    c.ok(t0[0].trainer.party.some((p) => BARRED.has(p.species)), 'the rival (' + s.species + ') carries a starter-family Pokemon (what used to be offered)', J(t0[0].trainer.party));
+    c.eq(recruitOptions(t0, BARRED), [], 'Cherrygrove offers no recruit for starter ' + s.species);
+    c.eq(recruitOptions(t0), [], 'and the rival is excluded even without the barred set');
+  }
+  let offers = 0, starterOffers = [];
+  for (const s of story.starters) story.stages.forEach((st, i) => { for (const o of recruitOptions(st.trainers(s.species), BARRED)) { offers++; if (BARRED.has(o.species)) starterOffers.push([i, s.species, o.species]); } });
+  c.eq(starterOffers, [], 'no stage, for any starter, offers a starter-family species');
+  c.ok(offers > 0, 'the later stages still offer recruits (' + offers + ' offers over 3 starters)');
+  c.eq(wildRecruitOptions([{ species: story.starters[1].species, level: 5 }, { species: 19, level: 3 }], BARRED).map((o) => o.species), [19], 'a wild battle never offers a starter-family species');
+}
+
+/* ------------------------------------------------------------------------------------------------ 4c. what is SELECTED reads at a glance (owner: "it's
+   difficult to tell what is selected with the blue choice decisions"): the cursor is the ROM's own selected-button RING (the party menu's CANCEL in
+   palette bank 2, its red read from the ROM at run time), and a chip under the cursor also carries the ROM {CURSOR} arrow; the fill is the STATE */
+{
+  const src = G.kit.ui.partyArt().cancel.selected, RED = [src[80], src[81], src[82]];
+  c.ok(RED[0] > 200 && RED[1] < 80 && RED[2] < 80, 'the ROM selected-button ring colour is red', J(RED));
+  const reds = (rgba, x, y, w, h) => { let n = 0; for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { const o = (yy * 240 + xx) * 4; if (rgba[o] === RED[0] && rgba[o + 1] === RED[1] && rgba[o + 2] === RED[2]) n++; } return n; };
+  const GR = C.CGEOM.grid, CH = C.CGEOM.chip, at = (i) => ({ x: GR.x + (i % GR.cols) * (GR.w + 4), y: GR.y + ((i / GR.cols) | 0) * GR.pitch, w: GR.w, h: GR.h });
+  let w = C.init({ seed: 3 }); w = C.press(w, 'a').model; w = C.press(C.press(w, 'a').model, 'a').model;
+  w.run.roster = [newMember(pack, story.starters[0].species, 8), newMember(pack, 16, 5), newMember(pack, 19, 5), newMember(pack, 163, 5), newMember(pack, 263, 5)];
+  const dp = JSON.parse(JSON.stringify(w)); Object.assign(dp, { scene: 'deploy', pending: { kind: 'story', stage: 1, node: 1 }, deploy: [0, 1, 2, 3], cur: 4 });
+  let f = G.render(dp).rgba;
+  c.ok(reds(f, at(4).x, at(4).y, GR.w, GR.h) >= 2 * (GR.w + GR.h), 'DEPLOY: the cursor cell carries the ROM red ring', reds(f, at(4).x, at(4).y, GR.w, GR.h));
+  c.eq([0, 1, 2, 3].map((i) => reds(f, at(i).x, at(i).y, GR.w, GR.h)), [0, 0, 0, 0], 'DEPLOY: no other cell is ringed');
+  const greyOf = (rgba, i) => { const o = ((at(i).y + 10) * 240 + at(i).x + 60) * 4; return [rgba[o], rgba[o + 1], rgba[o + 2]].join(','); };
+  const dp2 = JSON.parse(JSON.stringify(dp)); dp2.cur = 0; const f2 = G.render(dp2).rgba;
+  c.eq(greyOf(f, 4), greyOf(f2, 4), 'DEPLOY: a left-out member keeps its grey fill under the cursor (the cursor no longer hides in / out)');
+  c.ok(greyOf(f2, 0) !== greyOf(f2, 4), 'DEPLOY: in and out members have different fills');
+  const begin = JSON.parse(JSON.stringify(dp)); begin.cur = 5; const fb = G.render(begin).rgba;
+  c.ok(reds(fb, CH.x, CH.y, CH.w, CH.h) > 0 && reds(f, CH.x, CH.y, CH.w, CH.h) === 0, 'DEPLOY: BEGIN under the cursor is ringed, and not otherwise');
+  const rc = JSON.parse(JSON.stringify(w)); Object.assign(rc, { scene: 'recruit', battle: null, recruit: { options: [{ species: 16, level: 4 }, { species: 19, level: 3 }], cursor: 1 } });
+  const fr = G.render(rc).rgba;
+  c.ok(reds(fr, at(1).x, at(1).y, GR.w, GR.h) > 0 && reds(fr, at(0).x, at(0).y, GR.w, GR.h) === 0 && reds(fr, CH.x, CH.y, CH.w, CH.h) === 0, 'RECRUIT: only the option under the cursor is ringed');
+  c.eq(greyOf(fr, 0), greyOf(f2, 0), 'RECRUIT: an option not under the cursor is drawn choosable (the normal fill), not grey');
+  // the forecast's FIGHT / BACK: the chip under the cursor is ringed and carries the ROM arrow
+  const Q = G.quick.tactics; let qm = Q.begin(7); const qp = makePlayer(G.quick);
+  for (let i = 0; i < 20000 && !(qm.mode === 'forecast' && !(qm.queue && qm.queue.length) && !qm.cur); i++) { const k = qp.next(qm); if (k === null) break; qm = k === 'tick' ? Q.tick(qm).model : Q.press(qm, k).model; }
+  c.eq(qm.mode, 'forecast', 'the quick battle reaches a forecast');
+  if (qm.mode === 'forecast') {
+    for (const mm of [qm, Q.press(qm, 'right').model]) {
+      const v = Q.view(mm), fr2 = G.quick.screen.render(v).rgba, chips = v.forecast.chips;
+      const on = chips.findIndex((x) => x.on), off = 1 - on;
+      c.ok(on >= 0 && reds(fr2, chips[on].x, chips[on].y, chips[on].w, chips[on].h) > 0 && reds(fr2, chips[off].x, chips[off].y, chips[off].w, chips[off].h) === 0, 'FORECAST: the selected chip (' + chips[on].label + ') is ringed, the other is not');
+    }
+  }
+}
+
 /* ------------------------------------------------------------------------------------------------ 5. a Node journey through the campaign */
 /** Tap a world-map node (its box centre) and tick until the marker arrives there. */
 function walkTo(m, id) {
@@ -192,12 +250,23 @@ if (won) {
   c.eq(m.scene, 'gain', 'then the EXP screen');
   c.ok(m.gain.rows[0].exp > 0, 'the KO-er gained EXP', J(m.gain.rows));
   snap('n2_gain');
-  m = C.press(m, 'a').model;
-  c.eq(m.scene, 'recruit', 'then the recruit screen');
-  c.eq(m.recruit.options.map((o) => o.species), recruitOptions(story.stages[0].trainers(m.run.starter)).map((o) => o.species), 'the recruits are the defeated party');
-  snap('n3_recruit');
-  m = C.press(m, 'a').model;
-  c.eq([m.scene, m.run.roster.length, m.run.cleared, m.run.at], ['world', 2, 1, 'cherrygrove'], 'the world map: the recruit joined, stage 1 cleared, the marker at Cherrygrove');
+  // stage 1 is the RIVAL: his stolen starter never joins (HGSS gives one starter, and a trainer's Pokemon are his), so there is no recruit screen
+  c.eq(m.recruit, null, 'the rival stage offers no recruit (the owner recruited "an additional Totodile" here before the fix)');
+  for (let i = 0; i < 4 && m.scene !== 'world'; i++) m = C.press(m, 'a').model;      // the EXP screen (and the stage's items, if any)
+  c.eq([m.scene, m.run.roster.length, m.run.cleared, m.run.at], ['world', 1, 1, 'cherrygrove'], 'the world map: no rival Pokemon joined, stage 1 cleared, the marker at Cherrygrove');
+  // a REPLAY of Cherrygrove (its row stays in the menu once cleared) must not offer the rival's starter either: the roster stays one
+  {
+    let r = m; r = C.press(r, 'a').model;
+    const rows = C.menuRows(r, r.wsel); for (let i = 0; i < 12 && !(rows[r.wmenu.cursor].id === 'stage' && rows[r.wmenu.cursor].stage === 0); i++) r = C.press(r, 'down').model;
+    r = C.press(r, 'a').model; for (let g = 0; g < 20 && r.cur !== r.run.roster.length; g++) r = C.press(r, 'right').model; r = C.press(r, 'a').model;
+    const p = makePlayer(C.stage(r).game);
+    for (let i = 0; i < 300000 && r.scene === 'battle'; i++) { const k = p.next(r.inner); if (k === null) break; r = k === 'tick' ? C.tick(r).model : C.press(r, k).model; }
+    if (r.scene !== 'lost') {
+      c.eq(r.recruit, null, 'a replayed Cherrygrove win offers no recruit');
+      for (let i = 0; i < 40 && r.scene !== 'world'; i++) r = C.press(r, 'a').model;
+      c.eq([r.scene, r.run.roster.length], ['world', 1], 'after a replayed Cherrygrove win the roster is unchanged (no duplicate starter)');
+    } else c.ok(true, 'the replay was lost (no recruit possible either way)');
+  }
   const rec = C.saveRecord(m);
   c.ok(rec && rec.key === 'campaign' && rec.record.battle === null, 'the save on the world map is the run, no battle');
   const saved = decodeSave(pack, encodeSave(rec.record.run, null, 1), story.stages.length, SW);
@@ -293,8 +362,8 @@ async function browserJourney(page) {
   await page.eval(`${H}.tick(1)`); await shot('b07_defeat');
   for (let i = 0; i < 20 && (await page.eval(`${H}.campaign().scene`)) === 'story'; i++) await key('a');
   await page.eval(`${H}.tick(1)`); await shot('b08_gain');
-  await key('a'); await page.eval(`${H}.tick(1)`); await shot('b09_recruit');
-  await key('a');
+  for (let i = 0; i < 4 && (await page.eval(`${H}.campaign().scene`)) !== 'world'; i++) { c.ok((await page.eval(`${H}.campaign().scene`)) !== 'recruit', 'browser: the rival stage shows no recruit screen'); await key('a'); }
+  c.eq(await page.eval(`${H}.campaign().run.roster.length`), 1, 'browser: the rival\'s starter did not join (roster 1)');
   cv = await page.eval(`${H}.cview()`);
   c.eq([cv.scene, await page.eval(`${H}.campaign().run.at`)], ['world', 'cherrygrove'], 'browser: back on the world map at Cherrygrove');
   const saved = await page.eval(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);

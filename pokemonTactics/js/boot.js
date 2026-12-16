@@ -202,11 +202,32 @@ async function main() {
     }
     writeSave();
     if (audio && before) { try { const sc = camp.scene, inStage = sc === 'battle' || sc === 'quick', mode = inStage && model ? T.view(model).mode : null;
-      audio.step(before, camp, lastAction, inStage ? ['action', 'moves', 'mapmenu', 'status'].includes(mode) : !(sc === 'world' && !camp.wmenu)); } catch (e) { loopFault('sound', e); } }
+      // a press while the stage is still playing out (an attack, a message, a banner: mode 'busy' BEFORE the press) is no menu choice: no menu sound
+      const bs = lastAction && (before.scene === 'battle' || before.scene === 'quick') ? C.stage(before) : null, wasBusy = !!(bs && bs.game.tactics.view(bs.model).mode === 'busy');
+      audio.step(before, camp, wasBusy ? null : lastAction, inStage ? ['action', 'moves', 'mapmenu', 'status'].includes(mode) || !!(model && model.scene === 'result') : !(sc === 'world' && !camp.wmenu)); } catch (e) { loopFault('sound', e); } }
     lastAction = null;
   }
-  const press = (a) => { if (vsOn()) { vs.press(a); return; } if (!camp) return; lastAction = a; run(G.press(camp, a)); };
-  const pointer = (ev) => { if (vsOn()) { vs.pointer(ev); return; } if (!camp) return; lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
+  // VERSUS sound: the same rules as the campaign's (audio.js) on the match's stage model and the lobby's state -- hit sounds, faint cries, menu sounds
+  const MENU_MODES = ['action', 'moves', 'mapmenu', 'status'];
+  const vsSnap = (full) => {
+    const V = vs && vs.V(); if (!V) return null;
+    if (!full) return { inner: V.model() };
+    const st = V.state(), vw = V.view();
+    return { inner: V.model(), scene: st.scene, mode: vw.mode, sig: JSON.stringify([st, vw.mode, vw.cursor, vw.menu && vw.menu.cursor, vw.overlay && vw.overlay.menu && vw.overlay.menu.cursor, vw.inner && vw.inner.cursor, vw.inner && vw.inner.menu, vw.inner && vw.inner.result && vw.inner.result.menu.cursor]),
+      menu: st.scene !== 'battle' || MENU_MODES.includes(vw.mode) || !!(vw.overlay && vw.overlay.menu) || !!(vw.inner && vw.inner.result) };
+  };
+  function vsRun(f, action) {
+    const b = audio ? vsSnap(!!action) : null;
+    f();
+    if (!audio || !b) return;
+    try {
+      const a = vsSnap(!!action); if (!a) return;
+      const busy = b.scene === 'battle' && b.mode === 'busy';            // a press while the match plays out is no menu choice
+      audio.stepVersus(b, a, busy ? null : action, !!a.menu);
+    } catch (e) { loopFault('sound', e); }
+  }
+  const press = (a) => { if (vsOn()) { vsRun(() => vs.press(a), a); return; } if (!camp) return; lastAction = a; run(G.press(camp, a)); };
+  const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
   const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
   // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
   function openSound() { if (!audio || dialogOpen) return; audio.openPanel(() => focusCanvas()); }
@@ -217,7 +238,7 @@ async function main() {
   function draw() {
     const f = vsOn() ? vs.render() : G.render(camp);
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
-    if (audio && !vsOn()) { try { audio.update(camp); } catch (e) { loopFault('sound', e); } }
+    if (audio) { try { if (vsOn()) { const V = vs.V(); if (V) audio.updateVersus(V.state(), V.view()); } else audio.update(camp); } catch (e) { loopFault('sound', e); } }
     if (!vsOn()) speak(C.view(camp));
     // VERSUS: the hint under the picture follows the lobby / match (the battle keys only in a match)
     const vk = vsOn() && vs.V() ? (vs.V().state().scene === 'battle' ? 'battle' : 'lobby') : 'game';
@@ -308,7 +329,7 @@ async function main() {
       requestAnimationFrame(loop);
       try {
         const dt = Math.min(250, now - last); last = now;
-        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vs.tick(); else run(G.tick(camp)); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vsRun(() => vs.tick(), null); else run(G.tick(camp)); } if (n >= 8) acc = 0; }
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
     };
@@ -328,7 +349,7 @@ async function main() {
       cview: () => C.view(camp),
       press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
-      tick: (n = 1) => { for (let i = 0; i < n; i++) { if (vsOn()) vs.tick(); else run(G.tick(camp)); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
+      tick: (n = 1) => { for (let i = 0; i < n; i++) { if (vsOn()) vsRun(() => vs.tick(), null); else run(G.tick(camp)); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
       type: (input) => { typeText(input); return G.entry(); },
       entry: () => G.entry(),
       me: () => camp.me,

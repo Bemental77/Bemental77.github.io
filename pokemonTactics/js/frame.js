@@ -49,7 +49,8 @@ export class Frame {
  * The helpers `h` (hub_screen.js's, copied). `say(s)` is called with every string drawn (the screen records them for the rule audit); it returns nothing.
  *   text / textRight / textCentre (f, font, s, x, y, fg?, shadow?)   width(font, s)   fitFont(s, maxPx, fonts?)   fitText(font, s, maxPx)
  *   drawMessage(f, lines)   the ROM battle message box across the bottom 48 px, up to two lines
- *   chip(f, r, label, on)   a ROM party-menu panel with a centred label
+ *   chip(f, r, label, on)   a ROM party-menu panel with a centred label (on: + the ROM selection ring and {CURSOR} arrow)
+ *   ring(f, x, y, w, h)     the ROM's selected-button ring (the bank-2 CANCEL's red outline) around any rect
  */
 export function makeHelpers(ui, say = () => {}) {
   const TEXT = ui.TEXT, A = ui.assets, R = ui.R;
@@ -66,6 +67,29 @@ export function makeHelpers(ui, say = () => {}) {
     f.rect(R.msg.x, R.msg.y, R.msg.w, R.msg.h, TEXT.white);
     (lines || []).forEach((ln, i) => { if (ln) text(f, fitFont(ln, R.msg.w - 4), ln, R.msg.x + 2, R.msg.y + 1 + i * 16); });
   }
-  const chip = (f, r, label, on) => { ui.panel(f, r.x, r.y, r.w, r.h, on ? 'sel' : 'normal', true); textCentre(f, fitFont(label, r.w - 6), label, r.x + r.w / 2, r.y, TEXT.dark, TEXT.shadow); };
-  return Object.freeze({ text, textRight, textCentre, width, fitFont, fitText, drawMessage, chip, msgPx: R.msg.w - 4, SCREEN_W, SCREEN_H });
+  // THE SELECTION RING: the ROM's own SELECTED button -- the party menu's CANCEL in palette bank 2 (ui.partyArt().cancel.selected, 56x16; its box is
+  // x 3..55, y 0..15 of that cut): a 2-px ring in palette index 13 (red in bank 2). Only the ring pixels are kept, 9-sliced (4-px corners) onto any
+  // rect's own border, so a choice under the cursor reads as the ROM marks it -- not only as a lighter fill.
+  const SEL = (() => {
+    const src = ui.partyArt().cancel.selected, SW = 56, X0 = 3;
+    const at = (x, y) => (y * SW + x) * 4, k = at(20, 0), red = [src[k], src[k + 1], src[k + 2]];
+    const isRed = (x, y) => { const o = at(X0 + x, y); return !!src[o + 3] && src[o] === red[0] && src[o + 1] === red[1] && src[o + 2] === red[2]; };
+    return { isRed, red, BW: 53, BH: 16 };
+  })();
+  const ring = (f, x, y, w, hh) => {
+    const C = 4;
+    for (let yy = 0; yy < hh; yy++) for (let xx = 0; xx < w; xx++) {
+      const sx = xx < C ? xx : xx >= w - C ? SEL.BW - (w - xx) : C + ((xx - C) % (SEL.BW - 2 * C));
+      const sy = yy < C ? yy : yy >= hh - C ? SEL.BH - (hh - yy) : C + ((yy - C) % (SEL.BH - 2 * C));
+      if (SEL.isRed(sx, sy)) f.rect(x + xx, y + yy, 1, 1, SEL.red);
+    }
+  };
+  // a chip under the cursor: the 'sel' panel, the ROM ring AND the ROM {CURSOR} arrow (the one every list menu uses)
+  const chip = (f, r, label, on) => {
+    ui.panel(f, r.x, r.y, r.w, r.h, on ? 'sel' : 'normal', true);
+    if (on) { ring(f, r.x, r.y, r.w, r.h); text(f, 'normal', '{CURSOR}', r.x + 3, r.y); }
+    const lw = on ? r.w - 16 : r.w - 6;
+    textCentre(f, fitFont(label, lw), label, r.x + (on ? 5 : 0) + r.w / 2, r.y, TEXT.dark, TEXT.shadow);
+  };
+  return Object.freeze({ text, textRight, textCentre, width, fitFont, fitText, drawMessage, chip, ring, msgPx: R.msg.w - 4, SCREEN_W, SCREEN_H });
 }

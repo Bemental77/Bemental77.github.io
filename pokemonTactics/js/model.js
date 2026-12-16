@@ -209,11 +209,11 @@ export function createTactics(env) {
         m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) })));
         if (!e.hit) { m.queue.push(...msgSteps(env.msg('miss', { subj: subjOf(a) }))); continue; }
         if (e.status) continue;                                                 // a stat move: its 'stat' events say what happened
-        m.queue.push({ k: 'drain', unit: e.target, from: units[e.target].hp, to: e.hp, t: 0 });
+        const ef = env.eff(e.move, d);
+        m.queue.push({ k: 'drain', unit: e.target, from: units[e.target].hp, to: e.hp, t: 0, eff: ef });     // (sound) eff: the hit sound at the drain's start (audio.js)
         units[e.target] = { ...units[e.target], hp: e.hp };
         const after = [];
         if (e.crit) after.push(...msgSteps(env.msg('crit', {})));
-        const ef = env.eff(e.move, d);
         if (ef > 0x1000) after.push(...msgSteps(env.msg('super', {})));
         else if (ef > 0 && ef < 0x1000) after.push(...msgSteps(env.msg('resist', {})));
         else if (ef === 0) after.push(...msgSteps(env.msg('immune', { other: otherOf(d) })));
