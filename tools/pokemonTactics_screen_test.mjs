@@ -32,9 +32,14 @@ const T = g.tactics;
 function moment(m, v) {
   if (v.scene === 'title') return 'title';
   if (v.scene === 'result') return 'result-' + (v.result.winner === 0 ? 'win' : 'lose');
+  if (v.clear) return v.clear.t >= 24 ? 'clear-' + (v.clear.winner === 0 ? 'win' : 'lose') : null;       // (tfix-4) the VICTORY banner over the map
   if (v.banner) return 'banner-' + (v.banner.side === 0 ? 'player' : 'enemy');
+  if (m.cur && m.cur.k === 'sendout') return m.cur.t >= 6 ? 'sendout' : null;                             // (tfix-4) units coming out of their balls
+  // (tfix-4) a typed message is hashed once its letters are all out (its first frames are the letters arriving)
+  if (v.msg && v.msgFull && v.msg.join('') !== v.msgFull.join('')) return v.msg.join('').length >= 4 && !frames['typing'] ? 'typing' : null;
   if (v.units.some((u) => u.emote)) return 'bump-emote';
-  if (m.cur && m.cur.k === 'faint') return 'faint';
+  if (v.units.some((u) => u.pop && u.pop.dy >= 4)) return v.units.some((u) => u.pop && u.pop.kind === 'miss') ? 'miss-pop' : 'hit-pop';    // (tfix-4) the number / MISS
+  if (m.cur && m.cur.k === 'faint') return m.cur.t >= 8 && m.shown[m.cur.unit].sink > 4 ? 'faint' : null;
   if (m.cur && m.cur.k === 'drain') return m.cur.st && m.shown[m.cur.unit].hp < (m.cur.from + m.cur.to) / 2 ? 'drain' : null;
   if (v.msg && v.duel) return 'exchange-message';
   if (v.msg) return 'stage-message';
@@ -46,8 +51,8 @@ function moment(m, v) {
   if (v.mode === 'free') return 'free';
   return v.mode;          // action, moves, mapmenu, peek
 }
-const NAMES = ['title', 'stage-message', 'banner-player', 'free', 'peek', 'mapmenu', 'reach-on', 'walk', 'action', 'moves', 'target', 'forecast',
-  'bump-emote', 'exchange-message', 'drain', 'faint', 'banner-enemy', 'walk-enemy', 'result-win',
+const NAMES = ['title', 'stage-message', 'typing', 'sendout', 'banner-player', 'free', 'peek', 'mapmenu', 'reach-on', 'reach-off', 'walk', 'action', 'moves', 'target', 'forecast',
+  'bump-emote', 'hit-pop', 'exchange-message', 'drain', 'faint', 'banner-enemy', 'walk-enemy', 'clear-win', 'result-win',
   // (C2 map/HUD) taken on the turn-1 detour: the three STATUS pages of your unit, a foe's ability / AI page, the reach with the route arrow, a
   // 3-digit-HP unit window, and the unit window of a dual-type unit beside the terrain window
   'status-p1', 'status-p2', 'status-p3', 'status-foe-p2', 'reach-path', 'info-3digit', 'info-dual'];

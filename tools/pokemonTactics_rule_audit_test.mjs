@@ -192,7 +192,9 @@ romNames.add(g.trainer.name); romNames.add(g.trainer.className);
 const flat = composed.map((s) => s.replace(/\\p|\n/g, ' ').replace(/\s+/g, ' '));
 const fromText = (s) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length > 0 && flat.some((f) => f.indexOf(t) >= 0); };
 const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s) || /^\{(LV|PP|CURSOR)\}\d*$/.test(s);
-const unaccounted = said.filter((s) => !(romNames.has(s) || fromText(s) || isLedgerText(s) || token(s)));
+// (tfix-4) a message types itself in letter by letter (RULES.md 'Text'), so the start of a ledger line is drawn on its way to the whole line
+const typedLedger = (s) => { const t = s.trim(); return t.length > 0 && Object.values(WORDS).some((w) => typeof w === 'string' && w.length > t.length && w.startsWith(t)); };
+const unaccounted = said.filter((s) => !(romNames.has(s) || fromText(s) || isLedgerText(s) || typedLedger(s) || token(s)));
 for (const fake of ['SUPER ATTACK', 'Fire Blast!!', 'TURN X', 'Victory']) c.ok(!(romNames.has(fake) || fromText(fake) || isLedgerText(fake) || token(fake)), 'control: an invented string is NOT accounted for: ' + fake);
 c.ok(said.length > 30, 'the run drew a meaningful number of distinct strings', said.length);
 c.eq(unaccounted, [], 'every drawn string is a ROM name, a ROM battle-text line, a words.js ledger entry or a number / glyph token');

@@ -127,7 +127,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     room: (zone, node) => { const n = martNode(zone, node); return n ? { group: n.room[0], num: n.room[1] } : null; },
   };
   // [mart] end
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */ });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art });
   const slot = createEntrySlot();

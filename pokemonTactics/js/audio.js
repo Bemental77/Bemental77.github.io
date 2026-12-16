@@ -37,10 +37,36 @@
 // classes mapped onto the rule above (UV_CLASS: Leader 84 -> 32, Elite Four 87 -> 31, Champion 90 -> 38, rival 81 / 89 -> 50, Team Rocket 85 -> 68;
 // the Arena's music map then gives each soundtrack its own song for that key, music_map.js). Its cries are the SoulGold species of the same Pokemon
 // (rom_frlg.js sgSpecies; none for a Pokemon SoulGold does not have).
-// NOTHING ROM-DERIVED IS WRITTEN HERE: rules and code addresses only. songFor / buildSongPlan are pure (no DOM, no clock, no storage).
+//
+// THE BATTLE PRESENTATION'S SOUNDS (tfix-4). Every sound below is found BY ITS NAME in the ROM's own song-name tables (romSongNames: the SoulGold
+// build keeps the debug sound-test names: 269 SE names from song 1 at 0x4CC990, 210 music names from song 349 at 0x4CCDC4), so no song number is
+// written here; a name the ROM does not have is silent. They are SoulGold songs: keyed 'sgse:N|<fallback key>' / 'sgsong:N|<fallback key>', they play
+// with the SoulGold soundtrack, and the Ultra Violet soundtrack plays the fallback (or nothing).
+//   the trainers' talk     the ROM trainer's own ENCOUNTER music (trainer row +29: low 7 bits = the encounter-music id, bit 7 = female; the id
+//                          indexes the u16 song table at 0x447620): while the stage's intro is read and its Pokemon are sent out (model.js m.intro),
+//                          then the battle song from the first phase banner on. A wild stage has none (HGSS goes straight to the battle song).
+//   the enemy phase        the FireRed/LeafGreen arrangement of the same battle song (MUS-RG-VS-WILD / -TRAINER / -GYM-LEADER / -CHAMPION; a
+//                          villain -> MUS-VS-AQUA-MAGMA, the rival -> MUS-VS-RIVAL), from the enemy banner until the next player banner: FE's phase music
+//   the last foe           a trainer stage that started with 2+ foes and has one left: the leader's battle song ('battle_hard'; FE's boss music)
+//   the phase banner       SE-MUGSHOT, as the banner sweeps in
+//   the send-out           a trainer's / your Pokemon: se_ball_open and its cry as it appears; a wild Pokemon: its cry
+//   a step on the map      SE-BRIDGE-WALK each cell, SE-LEDGE over a ledge
+//   the map cursor         se_cursor each cell, when CLICK is ON (the map menu; default ON)
+//   a miss                 se_flee (the ROM's dodge whoosh) on the contact frame
+//   a stat change          SE-M-STAT-INCREASE / SE-M-STAT-DECREASE before its line
+//   an item used           se_use_item
+//   low HP                 se_lowhp once when one of your units' HP drain ends in the red (sound_system.js isLowHp), stopped when the exchange ends
+//   the stage's end        the victory music (or the defeat fanfare) starts on the VICTORY banner (model.js 'clear'), not on the EXP screen
+//   a recruit              se_ball_throw, then MUS-CAUGHT as a fanfare (played to its end); the spoils screen: the item fanfare ('item')
+//   a save                 se_save
+//   cries                  a STATUS card (the battle's), a member card, the recruit card (the option under the cursor), the starter at YES / NO
+// NOTHING ROM-DERIVED IS WRITTEN HERE: rules, names and code addresses only. songFor / buildSongPlan are pure (no DOM, no clock, no storage).
 
 import { WORLD_OFFSETS } from '../../pokemonarena/js/world_rom.js';
+import { decodeText } from '../../pokemonarena/js/charset.js';
+import { TRAINER_TABLE } from '../../pokemonarena/js/trainer_figures.js';
 import { readTrainer } from './trainers_rom.js';
+import { word } from './words.js';
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -66,7 +92,9 @@ export function battleKey(classIds) {
 export const victoryKey = (classIds) => (classIds && classIds.includes(32) ? 'victory_gym' : 'victory');
 const songKey = (n) => (n > 0 ? 'song:' + n : 'town');
 /** The fanfares the ROM's script waits on (sFanfares @0x08F3C594 lists each with its length): once started they play to the end, whatever screen comes next. */
-export const FANFARES = new Set(['levelup', 'evolved', 'heal']);
+export const FANFARES = new Set(['levelup', 'evolved', 'heal', 'item']);
+/** a fanfare key: one of FANFARES, or a ROM fanfare by song number ('sgfan:N|fallback': the caught fanfare) */
+export const isFanfare = (key) => FANFARES.has(key) || /^sgfan:/.test(String(key)) || /^jingle:\d+$/.test(String(key));   // (integrated v1) tfix-4's sgfan: + the v1 jingle:n keys
 /** FireRed trainer classes (Ultra Violet's) -> the SoulGold class of the same role, for battleKey / victoryKey (site mapping; RULES.md "Zones"). */
 export const UV_CLASS = Object.freeze({ 81: 50, 84: 32, 85: 68, 87: 31, 89: 50, 90: 38 });
 const uvKey = (n, fallback) => (n > 0 ? 'uvsong:' + n + '|' + (fallback || 'town') : fallback || 'town');
@@ -92,7 +120,15 @@ export function buildSongPlan({ rom, G, manifest = null }) {
       return classMemo.get(k);
     };
     const cry = uv ? (sp) => (Z.pack.species[sp] && Z.pack.species[sp].sgSpecies) || 0 : null;
-    return { nodes, fieldSong, stageMap, stageClasses, cry, ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
+    // the encounter song of the stage's first trainer (SoulGold zones only: the second ROM's trainers are not in this table)
+    const encMemo = new Map();
+    const stageEnc = (i, starter) => {
+      if (uv) return 0;
+      const k = i + ':' + starter;
+      if (!encMemo.has(k)) { let n = 0; try { const t = story.stages[i].trainers(starter)[0]; n = t ? encounterSong(rom, t.id) : 0; } catch (_e) { n = 0; } encMemo.set(k, n); }
+      return encMemo.get(k);
+    };
+    return { nodes, fieldSong, stageMap, stageClasses, stageEnc, cry, starters: story.starters.map((x) => x.species), ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
   };
   let quickClasses = [];
   try { const qm = manifest; const tid = qm && qm.stages ? qm.stages[0].trainer : null; const t = Number.isInteger(tid) ? readTrainer(rom, pack, tid) : null; if (t) quickClasses = [t.classId]; } catch (_e) { quickClasses = []; }
@@ -100,8 +136,37 @@ export function buildSongPlan({ rom, G, manifest = null }) {
   if (G.regions) for (const id of Object.keys(G.regions)) if (G.regions[id].rom !== 'uv') zones[id] = zonePlan(G.regions[id].story, G.regions[id].region);
   const fb = zones.kanto || null;           // the SoulGold songs of Kanto's places (the hidden stand-in zone): the second ROM's zone's fallback
   if (G.regions) for (const id of Object.keys(G.regions)) if (G.regions[id].rom === 'uv') zones[id] = zonePlan(G.regions[id].story, G.regions[id].region, G.regions[id], fb);
-  return { ...zonePlan(G.story, G.region), quickClasses, zones };
+  let names = new Map();
+  try { names = romSongNames(rom); } catch (_e) { names = new Map(); }
+  return { ...zonePlan(G.story, G.region), quickClasses, zones, names: Object.fromEntries(names) };
 }
+
+/** The ROM's song-name tables (see the header): name -> song index. Empty when the tables are not where they should be. */
+export const SONG_NAMES = Object.freeze({ se: Object.freeze({ at: 0x4cc990, count: 269, first: 1 }), mus: Object.freeze({ at: 0x4ccdc4, count: 210, first: 349 }) });
+export function romSongNames(rom) {
+  const out = new Map();
+  for (const t of [SONG_NAMES.se, SONG_NAMES.mus]) {
+    for (let i = 0; i < t.count; i++) {
+      const p = ptrOf(rom, t.at + 4 * i);
+      if (p < 0) continue;
+      let e = p; while (e < rom.length && rom[e] !== 0xff && e - p < 40) e++;
+      let nm = ''; try { nm = decodeText(rom.subarray(p, e)); } catch (_e) { nm = ''; }
+      if (/^(SE|MUS)-[A-Z0-9-]+$/.test(nm) && !out.has(nm)) out.set(nm, t.first + i);
+    }
+  }
+  return out;
+}
+/** The trainer's ROM encounter music (see the header): the song index, or 0. */
+export const ENCOUNTER_TABLE = 0x447620, ENCOUNTER_COUNT = 64;
+export function encounterSong(rom, tid) {
+  if (!Number.isInteger(tid) || tid < 1 || tid >= TRAINER_TABLE.count) return 0;
+  const id = rom[TRAINER_TABLE.offset + tid * TRAINER_TABLE.stride + 29] & 0x7f;
+  return id < ENCOUNTER_COUNT ? u16(rom, ENCOUNTER_TABLE + 2 * id) : 0;
+}
+/** The battle key -> the ROM name of its enemy-phase arrangement. */
+export const PHASE_TWIN = Object.freeze({ battle_easy: 'MUS-RG-VS-WILD', battle_normal: 'MUS-RG-VS-TRAINER', battle_hard: 'MUS-RG-VS-GYM-LEADER', battle_final: 'MUS-RG-VS-CHAMPION', battle_villain: 'MUS-VS-AQUA-MAGMA', battle_rival: 'MUS-VS-RIVAL' });
+/** The SE names the presentation plays (the key the Ultra Violet soundtrack plays instead, or null). */
+export const SE_NAMES = Object.freeze({ phase: ['SE-MUGSHOT', null], walk: ['SE-BRIDGE-WALK', null], ledge: ['SE-LEDGE', null], statUp: ['SE-M-STAT-INCREASE', null], statDown: ['SE-M-STAT-DECREASE', null], caught: ['MUS-CAUGHT', null] });
 
 const T = (key, then = null) => ({ key, then });
 
@@ -112,7 +177,9 @@ export function songFor(c, plan0) {
   const battleClasses = () => (c.battle && c.battle.kind !== 'wild' && Number.isInteger(c.battle.stage) && c.run ? plan.stageClasses(c.battle.stage, c.run.starter) : []);
   // the PRESENTED end (model.js's queued 'over' step: m.scene 'result', m.result.winner), NOT sim.over -- that is set the moment the last command is
   // applied, before its attack, HP drain, faint and "fainted!" line are shown, and the victory music must not run ahead of the picture
-  const overOf = (m) => (m && m.scene === 'result' && m.result ? m.result : null);
+  // (tfix-4) ... or the VICTORY / defeat banner (the 'clear' step) that comes before it: the music of the end starts with the banner
+  const endStep = (m) => (m && m.cur && (m.cur.k === 'clear' || m.cur.k === 'over') ? m.cur : m && !m.cur && m.queue && m.queue[0] && (m.queue[0].k === 'clear' || m.queue[0].k === 'over') ? m.queue[0] : null);
+  const overOf = (m) => (m && m.scene === 'result' && m.result ? m.result : endStep(m) ? { winner: endStep(m).winner } : null);
   switch (c.scene) {
     case 'title': case 'zone': case 'fmode' /* [trackA:fainting] */: case 'starter': return T('title', 'title');
     case 'world': case 'party': case 'member': case 'bag': case 'pc' /* [catch] */: return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
@@ -133,11 +200,14 @@ export function songFor(c, plan0) {
     case 'battle': {
       const cls = battleClasses(), o = overOf(c.inner);
       if (o) return o.winner === 0 ? T(victoryKey(cls)) : T('defeat', 'result_lose');
-      return T(battleKey(cls));
+      return T(stageBattleSong(c.inner, battleKey(cls), plan, c.battle && c.battle.kind !== 'wild' && c.run && Number.isInteger(c.battle.stage) && plan.stageEnc ? plan.stageEnc(c.battle.stage, c.run.starter) : 0, !!(c.battle && c.battle.kind === 'wild')));
     }
-    case 'story': case 'recruit': case 'loot': case 'caught' /* [catch] */: return T(victoryKey(battleClasses()));
+    case 'story': case 'recruit': case 'caught' /* [catch] */: return T(victoryKey(battleClasses()));
+    case 'loot': return T('item', victoryKey(battleClasses()));            // the spoils: the ROM's item fanfare, then the victory music
     case 'gain': {
-      const rows = (c.gain && c.gain.rows) || [], v = victoryKey(battleClasses());
+      // (tfix-4) the EXP bars fill under the victory music; the level-up fanfare plays when the level-up pages come up (FE / HGSS: on the level up)
+      const rows = (c.gain && c.gain.rows) || [], v = victoryKey(battleClasses()), filling = !!(c.gain && c.gain.phase === 'fill');
+      if (filling) return T(v);
       // [tr3-f:F89] the EXP screen only levels: the level-up fanfare (the evolved fanfare belongs to the PROMOTION screen below, when one is taken)
       if (rows.some((r) => r.up || r.levelled)) return T('levelup', v);
       return T(v);
@@ -156,10 +226,82 @@ export function songFor(c, plan0) {
     case 'quick': {
       const o = overOf(c.inner);
       if (o) return o.winner === 0 ? T(victoryKey(plan.quickClasses)) : T('defeat', 'result_lose');
-      return T(battleKey(plan.quickClasses));
+      return T(stageBattleSong(c.inner, battleKey(plan.quickClasses), plan, 0, false));
     }
     default: return null;
   }
+}
+
+/**
+ * PURE: the song of a stage in play (stage model m, its battle key): the trainer's encounter music while the intro is read (enc: its song, 0 = none),
+ * the last-foe song, the enemy-phase arrangement, else the battle key itself.
+ */
+export function stageBattleSong(m, key, plan, enc = 0, wild = false) {
+  if (!m) return key;
+  if (m.intro && enc > 0) return 'sgsong:' + enc + '|' + key;
+  const foes = m.sim ? m.sim.units.filter((u) => u.side === 1) : [];
+  const left = foes.filter((u) => u.alive).length;
+  if (!wild && foes.length >= 2 && left === 1 && key !== 'battle_hard' && key !== 'battle_final') return 'battle_hard';
+  if (m.shownPhase === 1 && plan && plan.names) { const n = plan.names[PHASE_TWIN[key]]; if (n) return 'sgsong:' + n + '|' + key; }
+  return key;
+}
+
+/** PURE: the presentation's sounds a step from stage model ma to mb asks for (see the header): [{ se: music_map key } | { sg: ROM name } |
+ *  { cry: species, mode } | { low: true } | { lowStop: true }]. me = the player's side (0 in the campaign). tick: the CLICK setting. */
+export function cuesBetween(ma, mb, me = 0, action = null) {
+  const out = [];
+  if (!mb || !mb.shown) return out;
+  const ca = ma && ma.cur, cb = mb.cur;
+  const sameStep = !!(ca && cb && ca.k === cb.k && (ca.unit === cb.unit) && (ca.sid === cb.sid));
+  if (cb && cb.k === 'banner' && !(ca && ca.k === 'banner' && ca.side === cb.side && ca.turn === cb.turn)) out.push({ sg: 'SE-MUGSHOT' });
+  if (cb && cb.k === 'statfx' && !(ca && ca.k === 'statfx' && ca.unit === cb.unit && ca.stat === cb.stat)) out.push({ sg: cb.delta < 0 ? 'SE-M-STAT-DECREASE' : 'SE-M-STAT-INCREASE' });
+  if (cb && cb.k === 'useItem' && !(ca && ca.k === 'useItem' && ca.unit === cb.unit)) out.push({ se: 'se_use_item' });
+  if (mb.hitAt && !(ma && ma.hitAt && ma.hitAt.sid === mb.hitAt.sid) && !mb.hitAt.hit && !mb.hitAt.smove) out.push({ se: 'se_flee' });
+  // the send-out: a unit that appears during a 'sendout' step
+  if (cb && cb.k === 'sendout' && ma && ma.shown) {
+    for (const id of cb.units) {
+      const a = ma.shown[id], b = mb.shown[id];
+      if (b && b.visible && !(a && a.visible)) { const u = mb.sim.units.find((x) => x.id === id); if (cb.ball) out.push({ se: 'se_ball_open' }); if (u) out.push({ cry: u.species, mode: 'normal' }); }
+    }
+  }
+  // a step on the map: each new cell of a walk (a ledge: two cells at once)
+  if (cb && cb.k === 'walk' && ma && ma.shown && mb.shown[cb.unit]) {
+    // a footstep as the unit ARRIVES on each cell (its position lands on the 16-px grid again)
+    const a = ma.shown[cb.unit], b = mb.shown[cb.unit], CELLPX = 16;
+    if (a && sameStep && b.x % CELLPX === 0 && b.y % CELLPX === 0 && (a.x !== b.x || a.y !== b.y)) out.push(Math.abs(a.oy | 0) > 0 ? { sg: 'SE-LEDGE' } : { sg: 'SE-BRIDGE-WALK' });
+  }
+  // low HP: one of your units' HP drain has just ended in the red
+  if (ca && ca.k === 'drain' && !(cb && cb.k === 'drain' && cb.unit === ca.unit && cb.from === ca.from)) {
+    const u = mb.sim && mb.sim.units.find((x) => x.id === ca.unit);
+    if (u && u.side === me && ca.to > 0 && ca.to < ca.from && lowHp(ca.to, u.maxHp)) out.push({ low: true });
+  }
+  if (cb && cb.k === 'endDuel' && !(ca && ca.k === 'endDuel')) out.push({ lowStop: true });
+  // the map cursor: a cell moved in the free map (CLICK, the map menu)
+  if (action && /^(up|down|left|right)$/.test(action) && ma && ma.mode === 'free' && mb.mode === 'free' && ma.cursor !== mb.cursor && (!mb.gx || mb.gx.tick !== false)) out.push({ se: 'se_cursor' });
+  // a STATUS card opens: its Pokemon's cry
+  if (mb.mode === 'status' && mb.status && !(ma && ma.mode === 'status' && ma.status && ma.status.unit === mb.status.unit)) { const u = mb.sim.units.find((x) => x.id === mb.status.unit); if (u) out.push({ cry: u.species, mode: 'normal' }); }
+  return out;
+}
+/** sound_system.js isLowHp's rule (the red zone: 0 < hp <= max / 5), repeated here so this file stays pure (audio test: the two agree) */
+export const lowHp = (hp, max) => Number.isFinite(hp) && Number.isFinite(max) && hp > 0 && max > 1 && hp <= Math.trunc(max / 5);
+
+/** PURE: the campaign's own presentation sounds a step from a to b (cards that open, a recruit, a save): same shape as cuesBetween. */
+export function campaignCues(a, b, plan = null) {
+  const out = [];
+  if (!a || !b) return out;
+  if (b.scene === 'member' && b.member && b.run && !(a.scene === 'member' && a.member && a.member.i === b.member.i)) { const m = b.run.roster[b.member.i]; if (m) out.push({ cry: m.species, mode: 'normal' }); }
+  if (b.scene === 'recruit' && b.recruit && b.recruit.options && !(a.scene === 'recruit' && a.recruit && a.recruit.cursor === b.recruit.cursor)) { const o = b.recruit.options[b.recruit.cursor]; if (o) out.push({ cry: o.species, mode: 'normal' }); }
+  if (b.scene === 'starter' && b.confirm && !(a.scene === 'starter' && a.confirm) && plan) {
+    const z = plan.zones && plan.zones[b.zone] ? plan.zones[b.zone] : plan, st = z.starters ? z.starters[b.cur] : null;
+    if (Number.isInteger(st)) out.push({ cry: z.cry ? z.cry(st) : st, mode: 'normal' });
+  }
+  // the EXP screen: SE-EXP as the bars start to fill, SE-EXP-MAX each time a bar fills up (a level)
+  if (b.scene === 'gain' && b.gain && b.gain.phase === 'fill' && !(a.scene === 'gain')) out.push({ se: 'se_exp' });
+  if (b.scene === 'gain' && a.scene === 'gain' && a.gain && b.gain && a.gain.lvNow && b.gain.lvNow && b.gain.lvNow.some((lv, i) => lv > (a.gain.lvNow[i] | 0))) out.push({ se: 'se_exp_max' });
+  const ra = a.run ? a.run.roster.length : 0, rb = b.run ? b.run.roster.length : 0;
+  if (b.run && rb > ra && a.scene === 'recruit') out.push({ se: 'se_ball_throw' }, { fan: 'MUS-CAUGHT' });
+  if (b.wmsg && !a.wmsg && b.wmsg[0] === word('saved')) out.push({ se: 'se_save' });
+  return out;
 }
 
 /** PURE: the cries a step from campaign model a to b asks for: [{ species, mode: 'normal' | 'faint' }].
@@ -213,7 +355,7 @@ export function catchSoundBetween(ma, mb) {
  *  and fanfare are silent (that soundtrack's numbering is not decoded). */
 export const ROM_SE = Object.freeze({ se_ball_wobble: 23, se_ball_click: 254 });
 export const CAUGHT_FANFARE = 531;
-export const isFanfareKey = (k) => FANFARES.has(k) || /^jingle:\d+$/.test(String(k));
+export const isFanfareKey = isFanfare;                                     // (integrated v1) one test for both key kinds
 // [catch] end
 /** PURE: what VERSUS plays (its lobby keeps the title song; a match plays the trainer battle song, then the result for THIS player). vstate = versus.js
  *  state(), vview = its view(). The battle song is a site choice: a link battle has no trainer class, so the ROM rule's "any other class" song. */
@@ -252,9 +394,17 @@ export function tacticsStorage(ls) {
  * 'song:N' keys are answered by a wrapped music map (createSoundSystem's own loadMap option; nothing in the Arena is changed).
  */
 export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDomNav, onPanelOpen, onPanelClose }) {
+  // 'sgse:N|fb' / 'sgsong:N|fb' / 'sgfan:N|fb': SoulGold song N (an effect / a looping song / a fanfare) with the SoulGold soundtrack, else key fb
+  const sgOf = (st, key, mm) => {
+    const g = /^sg(se|song|fan):(\d+)(?:\|(.*))?$/.exec(key);
+    if (!g) return undefined;
+    if (st === 'soulgold') return { index: +g[2], loops: g[1] === 'song', jingle: g[1] === 'fan', label: 'SoulGold song ' + g[2], confidence: 'high' };
+    return g[3] ? mm.songFor(st, g[3]) : null;
+  };
   const wrapMap = (mm) => ({
     ...mm,
     songFor: (st, key) => {
+      const sg = sgOf(st, key, wrapped || mm); if (sg !== undefined) return sg;
       const u = /^uvsong:(\d+)\|(.*)$/.exec(key);
       if (u) return st === 'ultraviolet' ? { index: +u[1], loops: true, jingle: false, label: 'Ultra Violet map music ' + u[1], confidence: 'high' } : wrapped.songFor(st, u[2]);
       const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : null;
@@ -262,6 +412,8 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
       return mm.songFor(st, key);
     },
     resolveSong: (st, key) => {
+      const g = /^sg(se|song|fan):(\d+)(?:\|(.*))?$/.exec(key);
+      if (g) return st === 'soulgold' ? { key, requested: key, index: +g[2], loops: g[1] === 'song', jingle: g[1] === 'fan', label: 'SoulGold song ' + g[2], confidence: 'high' } : mm.resolveSong(st, g[3] || 'town');
       const u = /^uvsong:(\d+)\|(.*)$/.exec(key);
       if (u) return st === 'ultraviolet' ? { key, requested: key, index: +u[1], loops: true, jingle: false, label: 'Ultra Violet map music ' + u[1], confidence: 'high' } : wrapped.resolveSong(st, u[2]);
       const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { key, requested: key, index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : mm.resolveSong(st, 'town');
@@ -271,10 +423,12 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
   });
   let wrapped = null;
   const sys = soundMod.createSoundSystem({ page: 'tactics', effects: true, bar: false, input: () => input, storage, enableDomNav, ownNav: true, loadMap: async () => (wrapped = wrapMap(mapMod || await import('../../pokemonarena/js/music_map.js'))), onPanelOpen, onPanelClose });
-  const A = { want: null, plan: null, cries: 0, sfx: 0, log: [] };
-  const note = (rec) => { A.log.push(rec); if (A.log.length > 300) A.log.shift(); };
+  const A = { want: null, plan: null, cries: 0, sfx: 0, log: [], low: null, lows: 0, deferred: null };
+  const note = (rec) => { A.log.push(rec); if (A.log.length > 5000) A.log.shift(); };   // (a whole battle: footsteps and move-animation cues fill 300 in one stage)
   function want(s) {
     const d = sys.director.state();
+    // a queued fanfare that has now started: give it back its own 'then'
+    if (A.deferred && d.want && d.want.key === A.deferred.key && !d.want.then) { sys.director.set(A.deferred.key, A.deferred.then); A.deferred = null; }
     // a song that asks to follow itself (the title does not loop in the ROM: 'title' > 'title') is asked again each time it ends -- the director drops
     // the 'then' when it hands over, and without this the title went silent after its second play
     if (s && s.then === s.key && d.want && d.want.key === s.key && !d.want.then) sys.director.set(s.key, s.then);
@@ -286,9 +440,17 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     // is never cut by ANY next screen: the EXP screen of a stage with no recruit goes straight to the world map, and its level-up fanfare was cut ~1 s in.
     // The fanfare plays to its end, then hands over to the new screen's song (the director: same index playing = no restart; 'then' starts on onEnded).
     // (a next song with a 'then' of its own other than itself -- only the defeat fanfare has one, and no screen leads there from a fanfare -- is not deferred)
-    if (s && (!s.then || s.then === s.key) && d.want && isFanfareKey(d.want.key) && s.key !== d.want.key && d.cur && d.cur.jingle && d.cur.key === d.want.key) {
+    if (s && (!s.then || s.then === s.key) && d.want && isFanfare(d.want.key) && s.key !== d.want.key && d.cur && d.cur.jingle && d.cur.key === d.want.key) {
       A.want = sig;
       note({ op: 'keep', key: s.key, then: s.then || null, jingle: d.cur.key });
+      sys.director.set(d.want.key, s.key);
+      return;
+    }
+    // ...and a fanfare asked for while another fanfare the ROM waits on plays (the spoils' item fanfare right after the level-up fanfare): it waits
+    // its turn -- the playing one hands over to it, and it then hands over to its own 'then'
+    if (s && isFanfare(s.key) && s.then && d.want && isFanfare(d.want.key) && s.key !== d.want.key && d.cur && d.cur.jingle && d.cur.key === d.want.key) {
+      A.want = sig; A.deferred = { key: s.key, then: s.then };
+      note({ op: 'queue', key: s.key, then: s.then, jingle: d.cur.key });
       sys.director.set(d.want.key, s.key);
       return;
     }
@@ -312,6 +474,27 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     }
   }
   const cry = (species, mode) => { try { sys.playCry(species, mode); A.cries++; note({ op: 'cry', species, mode }); } catch (_e) { /* a cry must never break the game */ } };
+  /** a ROM-named SoulGold sound (romSongNames): silent when the name is not in the ROM or the soundtrack is not SoulGold's */
+  const named = (nm) => { const n = A.plan && A.plan.names ? A.plan.names[nm] : 0; note({ op: 'sg', name: nm, index: n || 0 }); if (!n) return null; A.sfx++; try { return sys.director.playSfx('sgse:' + n); } catch (_e) { return null; } };
+  const stopLow = () => { const h = A.low; A.low = null; if (h && typeof h === 'object' && typeof h.stop === 'function') { try { h.stop(); } catch (_e) { /* already silent */ } } };
+  /** play one cue (cuesBetween / campaignCues); cryOf maps a species to the SoulGold one (a zone on the second ROM) */
+  function cue(q, cryOf, after) {
+    if (q.se) sfx(q.se);
+    else if (q.sg) named(q.sg);
+    else if (q.cry) { const sp = cryOf ? cryOf(q.cry) : q.cry; if (sp) cry(sp, q.mode || 'normal'); }
+    else if (q.low) { if (!A.low) { A.lows++; note({ op: 'low' }); try { A.low = sys.director.playSfx('se_lowhp') || true; } catch (_e) { A.low = true; } } }
+    else if (q.lowStop) { if (A.low) { note({ op: 'lowStop' }); stopLow(); } }
+    else if (q.fan) {
+      // a ROM fanfare (the caught fanfare): it plays to its end, then the song of the screen it led to (want()'s fanfare rule keeps it)
+      const n = A.plan && A.plan.names ? A.plan.names[q.fan] : 0;
+      if (!n) return;
+      const nxt = A.plan ? songFor(after, A.plan) : null;
+      const key = 'sgfan:' + n + '|' + (nxt ? nxt.key : 'victory');
+      note({ op: 'fan', key });
+      sys.director.set(key, nxt ? nxt.key : undefined);
+      A.want = key + '>' + (nxt ? nxt.key : '');
+    }
+  }
   return {
     sys,
     setRom({ bytes, pack, plan }) { sys.setRom({ bytes, pack }); A.plan = plan; },
@@ -330,6 +513,12 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
       if (h) sfx(h);
       const cs = catchSoundBetween(before && before.inner, after && after.inner); if (cs) catchSfx(cs);   // [catch] [catch-fix] the ROM's own wobble / click / fanfare
       const z = after && after.run && A.plan && A.plan.zones ? A.plan.zones[after.run.region] : null;      // a zone on the second ROM: its SoulGold twin's cry
+      const cryOf = z && z.cry ? z.cry : null;
+      const ib = before && before.inner, ia = after && after.inner;
+      const inBattle = after && (after.scene === 'battle' || after.scene === 'quick');
+      if (inBattle && ib && ia) for (const q of cuesBetween(ib, ia, 0, action)) cue(q, cryOf, after);
+      if (A.low && !inBattle) stopLow();
+      for (const q of campaignCues(before, after, A.plan)) cue(q, cryOf, after);
       for (const cr of criesBetween(before, after)) { const sp = z && z.cry ? z.cry(cr.species) : cr.species; if (!sp) continue; cry(sp, cr.mode); if (cr.mode === 'faint') sfx('se_faint'); }     // the Arena's faint: the cry and SE se_faint
       if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) sfx(se); }
     },
@@ -337,11 +526,15 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     stepVersus(b, a, action, inMenu) {
       const h = hitSoundBetween(b && b.inner, a && a.inner);
       if (h) sfx(h);
+      if (b && a && b.inner && a.inner) for (const q of cuesBetween(b.inner, a.inner, a.me === undefined ? 0 : a.me, action)) if (!q.low) cue(q, null, null);
       const f = faintStart(b && b.inner, a && a.inner);
       if (f) { cry(f.species, 'faint'); sfx('se_faint'); }
       if (action) { const se = menuSound(action, !!(b && a && b.sig !== a.sig), inMenu); if (se) sfx(se); }
     },
     openPanel: (done) => sys.openPanel(done),
-    state: () => ({ want: A.want, cries: A.cries, sfx: A.sfx, log: A.log.slice(), sys: sys.state() }),
+    /** a sound named by the page (a move animation's own sound: anim.js; a ROM song-table index) */
+    effectIndex(index, pan) { note({ op: 'anim', index }); A.sfx++; try { sys.director.playEffectIndex(index, pan); } catch (_e) { /* ignore */ } },
+    cry: (species, mode) => cry(species, mode),
+    state: () => ({ want: A.want, cries: A.cries, sfx: A.sfx, lows: A.lows, low: !!A.low, log: A.log.slice(), sys: sys.state() }),
   };
 }

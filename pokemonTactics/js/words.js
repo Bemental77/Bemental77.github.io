@@ -19,7 +19,7 @@ export const WORDS = Object.freeze({
   enemyPhase: 'ENEMY PHASE',
   turn: 'TURN {n}',
   readyCount: 'READY {a}/{b}',           // your units that can still act this phase / your units (labelled: F28)
-  foesLeft: 'FOES {n}',                   // the turn tag: foes still standing
+  foesTag: 'FOES {n}',                    // the turn tag: foes still standing
   enemy: 'ENEMY',
   fight: 'FIGHT',
   wait: 'WAIT',
@@ -274,6 +274,16 @@ export const WORDS = Object.freeze({
   accuracy: 'ACC',
   noItems: 'NO ITEMS',
   bagEmpty: 'THE BAG IS EMPTY.',
+  // battle presentation (tfix-4): the map's hit marks, the end-of-stage banner, the loss summary, the animation setting
+  miss: 'MISS',                           // over a unit that dodged (Fire Emblem's / FFT's map mark)
+  victory: 'VICTORY',                     // the end-of-stage banner and the EXP screen's header (FE's map-clear banner)
+  foesLeft: 'FOES LEFT {n}',              // the loss summary (F80)
+  rivalName: 'RIVAL',                     // the rival's name when the ROM's own spelling of it cannot be read (the ROM writes it as a placeholder)
+  txAnimOn: 'ANIM ON',                    // the ROM move animations as a cut-in (FE's battle animations ON)
+  txAnimMap: 'ANIM MAP',                  // on the map only: the strike, the blink, the number, and the move's ROM sounds
+  txAnimOff: 'ANIM OFF',                  // on the map only, the move's ROM sounds off (the hit sound stays)
+  txTickOn: 'CLICK ON',                   // the map cursor's tick sound
+  txTickOff: 'CLICK OFF',
   // [genre:words] begin -- (continued)
   txTimeUp: 'TIME UP',
   txEndReady: '{n} READY. END TURN?',

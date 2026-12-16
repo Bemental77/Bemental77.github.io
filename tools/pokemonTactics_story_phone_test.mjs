@@ -37,7 +37,9 @@ if (process.env.TACTICS_BROWSER === '1') {
       await page.setViewport(390, 844, { mobile: true, dpr: 2 });
       const H = 'window.__tacticsHub', ev = (s) => page.eval(s);
       const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=7'); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); c.eq(st, 'ready', 'browser: the page boots', await ev(`${H}.error`)); await sleep(300); };
-      await boot(); await ev('localStorage.clear()'); await boot();
+      // ANIM MAP: the ROM move cut-ins (ANIM ON, the default) are the page's own presentation, played by the animator on its own clock -- Node has no
+      // animator, so the replay compares the battles with the strike played on the map (the same model steps in both)
+      await boot(); await ev("localStorage.clear(); localStorage.setItem('tactics.anim', 'map')"); await boot();
       await ev(`${H}.pause(true)`);
       // the recording's first two presses open the zone list and highlight KANTO (that fetches Ultra Violet: wait for it), then on as recorded
       const rec = d.rec;

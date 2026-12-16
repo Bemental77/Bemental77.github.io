@@ -60,7 +60,7 @@ async function main() {
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
-  let audio = null, lastAction = null;          // SOUND (audio.js: the Arena's sound system, the ROM's songs); null until it loads, and the game runs without it
+  let audio = null, anim = null, lastAction = null;          // SOUND (audio.js: the Arena's sound system, the ROM's songs); null until it loads, and the game runs without it
   const mbs = (n) => (n / 1048576).toFixed(1);
 
   /* ---- VERSUS (versus_boot.js, loaded on first use): while it is open it owns the picture and the input; leaving returns to the title ---- */
@@ -165,6 +165,7 @@ async function main() {
   const SAVE_KEY = 'tactics.suspend.v1', CAMP_KEY = 'tactics.campaign.v1', HELD_KEY = CAMP_KEY + '.held';
   const LAST_KEY = 'tactics.stats.last';                                        // the id of the last battle counted WON / LOST (counted once)
   const SPEED_KEY = 'tactics.speed';                                             // [genre:tempo]
+  const ANIM_KEY = 'tactics.anim', TICK_KEY = 'tactics.cursorSe';                 // (tfix-4) the battle-animation setting, the map cursor's sound
   const store = (() => { try { const s = window.localStorage; s.getItem(SAVE_KEY); return s; } catch (_e) { return null; } })();
   const lastWritten = { quick: null, campaign: null };
   const get = (k) => { try { return store ? store.getItem(k) : null; } catch (_e) { return null; } };
@@ -399,6 +400,9 @@ async function main() {
       if (e.type === 'continue' && e.mode === 'quick') lastWritten.quick = JSON.stringify(T.commands(model));
       if (e.type === 'saveTrainer') saveTrainer(e.draft);
       if (e.type === 'speed') put(SPEED_KEY, String(e.value));                    // [genre:tempo] the battle speed is kept
+      if (e.type === 'anim') put(ANIM_KEY, String(e.value));
+      if (e.type === 'tick') put(TICK_KEY, e.value === false ? '0' : '1');
+      if (e.type === 'start' && anim) anim.reset();
       if ((e.type === 'won' || e.type === 'lost') && (camp.battle || camp.reward)) bump(e.type === 'won', e.id || null);
     }
     const asked = (r.effects || []).some((e) => e.type === 'save');
@@ -429,14 +433,14 @@ async function main() {
       audio.stepVersus(b, a, busy ? null : action, !!a.menu);
     } catch (e) { loopFault('sound', e); }
   }
-  const press = (a) => { if (vsOn()) { vsRun(() => vs.press(a), a); return; } if (!camp) return; lastAction = a; run(G.press(camp, a)); };
+  const press = (a) => { if (vsOn()) { vsRun(() => vs.press(a), a); return; } if (!camp) return; if (anim && anim.active()) { if (a === 'a' || a === 'b' || a === 'start') anim.skip(); return; } lastAction = a; run(G.press(camp, a)); };
   /* (F97) A-SWALLOW: the screen a battle's end opens (its story lines, EXP, items, RECRUIT, the loss, or the map after a retreat) takes no A / START
    * from a real key, pad or click for SWALLOW_MS after it appears, so the A still being mashed for the battle's last message cannot skip a line,
    * pick a recruit or open a menu. (The test hook's press is not a real input and is never swallowed.) */
   const swallowed = (a) => { if ((a === 'a' || a === 'start') && !vsOn() && nowMs() < swallowUntil) { hook.swallowed = (hook.swallowed | 0) + 1; return true; } return false; };
   const realPress = (a) => { if (!swallowed(a)) press(a); };
   const realPointer = (ev) => { if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
-  const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
+  const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.active()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
   const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
   // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
   function openSound() { if (!audio || dialogOpen) return; audio.openPanel(() => focusCanvas()); }
@@ -445,7 +449,8 @@ async function main() {
   const img = new ImageData(SCREEN_W, SCREEN_H);
   let lastSpoken = '', renders = 0;
   function draw() {
-    const f = vsOn() ? vs.render() : G.render(camp);
+    const cut = !vsOn() && anim && anim.active() ? anim.render() : null;          // (tfix-4) the ROM move animation's cut-in
+    const f = cut || (vsOn() ? vs.render() : G.render(camp));
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
     if (audio) { try { if (vsOn()) { const V = vs.V(); if (V) audio.updateVersus(V.state(), V.view()); } else audio.update(camp); } catch (e) { loopFault('sound', e); } }
     if (!vsOn()) speak(C.view(camp));
@@ -624,6 +629,20 @@ async function main() {
   // [genre:tempo] begin -- the keys held down this frame (A, B and START never repeat, so a hold is read here, not counted from presses)
   const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start'), select: !!input.isDown('select'), dir: ['up', 'down', 'left', 'right'].find((d) => input.isDown(d)) || null /* (story) the overworld keeps walking */ } : null; } catch (_e) { return null; } };
   // [genre:tempo] end
+  // (tfix-4) ONE STAGE FRAME: the ROM move animation decides first (anim.js: a cut-in holds the stage still while it plays; when it ends the strike
+  // lands at once), then the stage ticks
+  function stageTick(held) {
+    if (anim && camp && (camp.scene === 'battle' || camp.scene === 'quick') && camp.inner) {
+      const st = C.stage(camp);
+      if (st) {
+        let r = null;
+        try { r = anim.frame(st.model, st.game.tactics, camp.anim || 'on'); } catch (e) { loopFault('anim', e); }
+        if (r) { camp = { ...camp, inner: r }; model = r; }
+        if (anim.active()) return;
+      }
+    }
+    run(G.tick(camp, held));
+  }
   function runLoop() {
     let last = performance.now(), acc = 0;
     const loop = (now) => {
@@ -633,7 +652,7 @@ async function main() {
         // the game PAUSES behind the Controls and SOUND panels (Fire Emblem / FFT / HGSS menus are modal: nothing plays out unseen -- a whole enemy
         // phase used to resolve behind them); the clock restarts from zero when they close, so no time jumps. A VERSUS match is live: it keeps running.
         const halted = dialogOpen && !vsOn();
-        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vsRun(() => vs.tick(), null); else run(G.tick(camp, heldNow() /* [genre:tempo] */)); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vsRun(() => vs.tick(), null); else stageTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
         else acc = 0;
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
@@ -654,7 +673,7 @@ async function main() {
       cview: () => C.view(camp),
       press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
-      tick: (n = 1, held = null) => { for (let i = 0; i < n; i++) { if (vsOn()) vsRun(() => vs.tick(), null); else run(G.tick(camp, held || heldNow() /* [genre:tempo] */)); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
+      tick: (n = 1, held = null) => { for (let i = 0; i < n; i++) { if (vsOn()) vsRun(() => vs.tick(), null); else stageTick(held || heldNow() /* [genre:tempo] */); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
       type: (input) => { typeText(input); return G.entry(); },
       entry: () => G.entry(),
       me: () => camp.me,
@@ -682,6 +701,7 @@ async function main() {
       dialogOpen: () => dialogOpen,
       openControls,
       audio: () => (audio ? audio.state() : null),
+      anim: () => (anim ? anim.state() : null),
     });
     Object.defineProperty(hook, 'renders', { get: () => renders, configurable: true });
   }
@@ -743,7 +763,7 @@ async function main() {
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       arrangeSaves();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, note: bootNote ? bootNote.map((k) => word(k)) : null });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) !== '0' /* (tfix-4) */, note: bootNote ? bootNote.map((k) => word(k)) : null });
       claim();
       model = null;
       makeHook(seed);
@@ -788,6 +808,23 @@ async function main() {
       audioMod0 = audioMod;
       audio = a; hook.sound = a.sys;
     } catch (e) { console.warn('[tactics] the sound could not start; the game plays silent:', e); hook.soundError = String(e && e.message ? e.message : e); }
+    startAnim(bytes);
+  }
+  // (tfix-4) THE ROM MOVE ANIMATIONS: the Arena's move animator on the SoulGold ROM (anim.js). Loaded after the game is up; until it is (or if it
+  // cannot load) the strikes play on the map only. ?anim=off turns the loading off (the cut-in tests turn it on).
+  async function startAnim(bytes) {
+    try {
+      const [mod, am] = await Promise.all([import('../../pokemonarena/js/move_anim.js'), import('./anim.js')]);
+      let coverage = null;
+      try { const r = await fetch('../pokemonarena/js/anim_coverage.json'); if (r.ok) coverage = await r.json(); } catch (_e) { coverage = null; }
+      const zoneOf = () => { const id = camp && camp.run && camp.run.region; return id && G.regions && G.regions[id] ? G.regions[id] : null; };
+      const a = am.createTacticsAnim({ ui: G.kit.ui,
+        sounds: { effect: (i, p) => { if (audio) audio.effectIndex(i, p); }, cry: (sp) => { if (audio) audio.cry(sp, 'normal'); } },
+        speciesOf: (sp) => { const z = zoneOf(); if (z && z.rom === 'uv') { const r = z.pack.species[sp]; return (r && r.sgSpecies) || 0; } return sp; },
+        nameOf: (sp) => { const z = zoneOf(), pk = z && z.pack ? z.pack : G.kit.pack, r = pk.species[sp]; return r ? r.label || r.name : ''; } });
+      a.setAnimator(await mod.createMoveAnimator({ rom: bytes, coverage }));
+      anim = a; hook.animReady = true;
+    } catch (e) { console.warn('[tactics] the move animations could not load; strikes play on the map:', e); hook.animError = String(e && e.message ? e.message : e).slice(0, 160); }
   }
 
   const loaded = await load(earlyLoad);

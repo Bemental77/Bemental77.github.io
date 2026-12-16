@@ -161,14 +161,15 @@ function journey(seed, starterIdx) {
   m = fight(begin(m));
   if (m.scene === 'lost') return null;
   while (m.scene === 'story') m = C.press(m, 'a').model;
-  m = C.press(m, 'a').model; if (m.scene === 'recruit') m = C.press(m, 'a').model;
+  for (let i = 0; i < 40 && m.scene === 'gain'; i++) m = C.press(m, 'a').model;      // (tfix-4) the EXP bars fill, the level-up pages, NEXT
+  if (m.scene === 'recruit') m = C.press(m, 'a').model;
   log.back = m;
   m = walkTo(m, 'route30'); log.r30 = m;
   m = menuTo(m, 'wild'); log.wildDeploy = m;
   m = fight(begin(m));
   if (m.scene !== 'gain' && m.scene !== 'story') return null;
   log.wildGain = m;
-  m = C.press(m, 'a').model; log.wildRecruit = m;
+  for (let i = 0; i < 40 && m.scene === 'gain'; i++) m = C.press(m, 'a').model; log.wildRecruit = m;
   if (m.scene === 'recruit') { c.eq(m.recruit.cursor, m.recruit.options.length, 'F97: RECRUIT opens on SKIP'); m = C.press(m, 'left').model; while (m.recruit.cursor > 0) m = C.press(m, 'left').model; m = C.press(m, 'a').model; }   // the cursor to the first wild Pokemon, then A
   log.afterWild = m;
   return log;
@@ -401,8 +402,8 @@ async function browserJourney(page) {
   cv = await ev(`${H}.cview()`);
   c.ok(cv.scene === 'gain' || cv.scene === 'story', 'browser: the wild battle is won', cv.scene);
   await shot('b07_wild_gain');
-  await sleep(350); await key('a');                                           // (F97) a real A in the first 300 ms of a result screen is swallowed
-  if ((await ev(`${H}.campaign().scene`)) === 'recruit') { await ev(`${H}.tick(1)`); await shot('b08_wild_recruit'); await sleep(350); await key('a'); }
+  for (let i = 0; i < 30 && ['story', 'gain'].includes(await ev(`${H}.campaign().scene`)); i++) { await sleep(350); await key('a'); }   // (tfix-4) A fills the EXP bars, then each level-up page; (F97) each after the 300-ms swallow
+  if ((await ev(`${H}.campaign().scene`)) === 'recruit') { await ev(`${H}.tick(1)`); await shot('b08_wild_recruit'); await sleep(350); await key('a'); }   // (F97) a real A in the first 300 ms of a result screen is swallowed
   c.eq([(await camp()).scene, (await camp()).run.at], ['world', 'route30'], 'browser: back on the map at Route 30 after the wild battle');
   await tapNode('cherrygrove');
   await menuRow('center');

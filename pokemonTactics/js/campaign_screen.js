@@ -120,6 +120,23 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (c.exp) h.text(f, 'smallNarrow', c.exp, x + 32, y + 7);
     // [tr3-f:F141] the mark (LV UP) in the ROM text palette's white on its dark shadow: it stands out on the teal panel (red on teal did not read)
     if (c.mark) h.textRight(f, 'smallNarrow', c.mark, x + w - 3, y + 7, TEXT.white, TEXT.dark);
+    if (c.bar !== undefined) { const b = expBar(c.bar); if (b) f.blit(b.width, b.height, b.rgba, x + w - 68, y + hh - 9); }      // the ROM EXP bar filling
+  }
+  /* (tfix-4) THE ROM EXP BAR (F84): the SoulGold player healthbox's own 64-px EXP bar, drawn by the Arena's battle UI at `px` pixels filled and cut
+   * out of its picture (battle_ui.js draws it at playerBoxTL + (expX, expY)); one cut a fill level, kept. */
+  const expBars = new Map();
+  function expBar(px) {
+    px = Math.max(0, Math.min(64, px | 0));
+    let b = expBars.get(px);
+    if (b) return b;
+    const U = ui0.render && ui0.LAYOUT ? ui0 : null;
+    if (!U) return null;
+    const L = U.LAYOUT, tl = L.playerBoxTL, x0 = tl[0] + L.player.expX, y0 = tl[1] + L.player.expY;
+    const r = U.render({ env: 0, player: { species: 1, level: 1, hp: 1, maxHp: 1, exp: { into: px, span: 64 }, name: ' ', visible: false, showBox: true }, box: null });
+    const o = new Uint8Array(64 * 8 * 4);
+    for (let y = 0; y < 8; y++) o.set(r.rgba.subarray(((y0 + y) * SCREEN_W + x0) * 4, ((y0 + y) * SCREEN_W + x0 + 64) * 4), y * 64 * 4);
+    b = { width: 64, height: 8, rgba: o }; expBars.set(px, b);
+    return b;
   }
   function grid(f, v) {
     const G = v.grid;
@@ -317,6 +334,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (it.name) { ui.drawWindow(f, 6, 106, 64, 14); const nf = h.fitFont(it.name, 62); h.textCentre(f, nf, h.fitText(nf, it.name, 62), 38, 105); }
   }
 
+  function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */
   function prepMap(f, v) {
     if (v.inner && v.inner.status) return;                       // a unit's STATUS screen fills the picture
@@ -538,6 +556,24 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.prepChips) for (const ch of v.prepChips) h.chip(f, ch, ch.label, ch.on);   // [track-b:prep] PREPARATIONS: MAP, ITEMS (the stage name is on the MAP)
         else header(f, v.header, 8, v.count ? 98 : 156);
         if (v.count) { ui.drawWindow(f, 114, 6, 52, 14); h.textCentre(f, 'smallNarrow', v.count, 140, 7); }
+        if (v.headRight) h.textRight(f, 'small', v.headRight, 8 + 156 - 4, 7);      // the EXP screen: the turns the stage took, in the VICTORY header
+        if (v.phase === 'lv') {                // a level-up page: the member, its stat window, the ROM line
+          const G = v.grid, k = v.cells.findIndex((c) => c.on !== false);
+          if (k >= 0) cell(f, G.x, G.y, G.w, G.h, v.cells[k], false, v.tick | 0);
+          if (v.lvPanel) {
+            const P = v.lvPanel, n = P.rows.length;
+            ui.drawWindow(f, P.x, P.y, P.w, n * P.pitch + 2);
+            P.rows.forEach((r, i) => {
+              const y = P.y + i * P.pitch - 2;
+              h.text(f, h.fitFont(r.label, 50, ['small', 'smallNarrow']), h.fitText('smallNarrow', r.label, 50), P.x + 2, y);
+              h.textRight(f, 'small', String(r.value), P.x + 76, y);
+              if (r.rise) h.textRight(f, 'small', '+' + r.rise, P.x + P.w - 3, y, TEXT.red);
+            });
+          }
+          if (v.chip) h.chip(f, v.chip, v.chip.label, true);
+          if (v.msg) h.drawMessage(f, v.msg);
+          break;
+        }
         grid(f, v);
         if (v.foes) {        // a wild battle (F69 / F103): what you are about to fight, each wild Pokemon's ROM icon, name and level, under the squad
           const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch, y = Math.max(gy + 2, SCREEN_H - 34), W = Math.floor(232 / Math.max(1, v.foes.length));
@@ -582,6 +618,15 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       }
       case 'story': case 'lost': {
         if (!v.inner) bg(f, 0);
+        if (v.fade) fadeFrame(f, v.fade);
+        if (v.summary) {                       // the loss summary (F80): the stage, the turn, the foes left
+          const S = v.summary; ui.drawWindow(f, S.x, S.y, S.w, S.h);
+          // one line a row; a row of several pieces (TURN n, FOES LEFT n) is spread across the window, each piece drawn on its own
+          S.lines.forEach((ln, i) => {
+            const parts = Array.isArray(ln) ? ln : [ln], cw = (S.w - 4) / parts.length;
+            parts.forEach((t, k) => { const ft = h.fitFont(t, cw); h.textCentre(f, ft, h.fitText(ft, t, cw), S.x + 2 + cw * k + cw / 2, S.y - 1 + i * 14); });
+          });
+        }
         if (v.msg) h.drawMessage(f, v.msg, v.msgOpts || null);          // (C2) a defeat line: the speaker's plate and the ROM "more" arrow
         if (v.menu) menu(f, v.menu);
         break;

@@ -230,6 +230,46 @@ taking a different action, not for re-rolling the same one.
 - The map menu's STATUS panel lists every unit in Speed order with its name, {LV}, HP (red at a quarter or less) and Speed.
 - Idle units face the camera. While the leader's challenge is read, the camera shows his side of the map.
 - After every hit the HP bar's final value stays on screen for a moment (A skips it); the two windows stay open from an attack into its counter.
+
+### The battle presentation (tfix-4; site choices on ROM pictures, sounds and lines)
+
+- **An attack, in order** (HGSS's order): the two windows open; the ROM line "X used Y!" types itself in with the ROM "!" over the attacker, who turns
+  to its target; then the **strike**: the attacker lunges toward the target and connects at 45 % of the step (`STRIKE_CONTACT`); on that frame the
+  target blinks (the GBA brightness increase, BLDY on the 5-bit colour, so the pixels stay GBA colours), its **damage number** rises over it in the
+  ROM font (white in the ROM's dark text colour; a critical or super-effective number in the ROM red), a critical or super-effective hit **shakes**
+  the picture, and the hit sound and the HP drain start. The attacker eases back to its tile under the drain. The lunge curve is sampled over the
+  step's own length, so it reaches exactly 4 px and returns to 0 px at every speed. A status move is a hop in place.
+- **A miss**: the target sidesteps, **MISS** rises over it, and the dodge sound plays on the contact frame; then the ROM's miss line.
+- **The ROM move animation** (ANIM, the battle map menu; stored as `tactics.anim`): **ON** (the default) plays the move's own ROM battle animation as
+  a **cut-in** (Fire Emblem's battle animations): the ROM battle background, both Pokemon drawn by the animation itself, the two ROM healthboxes and
+  "X used Y!" in the ROM message box, with the script's own sounds and cries (Growl plays the user's cry). It uses the Pokemon Arena's animator
+  (`pokemonarena/js/move_anim.js`, unchanged), and only for an animation its coverage marks playable; anything else, and every strike until the
+  animator has loaded, plays on the map. A, B or START ends a cut-in; the strike then lands at once. **MAP**: no cut-in, the move's ROM sounds
+  still play. **OFF**: no move sounds. Never in SKIP speed or VERSUS. A status condition taking hold plays its ROM status animation's sound.
+- **A faint**: the Pokemon slides down out of its place (cut at the line it stood on), at least `FAINT_FLOOR` (40) frames at any speed but SKIP.
+- **The stage's end** is held over the map before the result: a win shows the **VICTORY** banner with the ROM's own "You defeated X!" line under it
+  (the victory music starts with it), a loss fades the map toward black (BLDY) under the defeat fanfare. At least `CLEAR_FLOOR` (90) frames; A ends
+  it after its first quarter.
+- **Text** types itself in at the ROM's fast text speed (one letter a frame) times the battle speed (2 at 2x, 4 at 4x, the whole line in SKIP). The
+  first A shows the whole line, the next moves on.
+- **The send-out**: nobody stands on the map before it. The foes come out one after another, a trainer's out of the ROM Poke Ball (the ball drops onto
+  the cell and opens; the ball-open sound and the Pokemon's cry), a wild one simply appears with its cry; then your squad out of their balls. The camera
+  watches each side come out, centred on the middle of its units. RETRY
+  skips the trainers' lines (it starts at the send-out); START while a stage opens skips the whole opening, straight to the first phase banner.
+- **An item used** in battle: the camera goes to the unit and its HP window opens, so the HP it gets back is seen filling, under the
+  ROM item-use sound.
+- **Names**: a trainer whose ROM name is a placeholder (the rival's "???" / {FD}{06}) is named as the ROM's own rival dialogue names him (read at run
+  time, `romlines.js`), else RIVAL; the ROM's PKMN ligature in a class name ("{PK}{MN} Trainer") is spelled out "Pokemon" as the ROM's dialogue does.
+- **The EXP screen** says **VICTORY** and the turns the stage took. Each member's ROM EXP bar (the SoulGold healthbox's own, cut out of the Arena's
+  battle UI picture) fills from the EXP it had to the EXP it has, the level counting up as each bar fills (SE-EXP, then SE-EXP-MAX at a level); A
+  finishes the fill. Then a page per member that grew: the ROM's "X grew to Lv. N!" with a window of each stat's new value and its rise (FE's
+  level-up screen) under the level-up fanfare, then the ROM's "X forgot A..." / "X learned B!" for each move that changed. The evolution scene and
+  the choice of the move to forget are other tracks' (see the README).
+- **A lost stage**: the map goes to black and the ROM's white-out lines ("PLAYER is out of usable Pokemon!" / "PLAYER whited out!"), one page an A;
+  then the ROM's "You lost to X!" (wrapped to the width left of RETRY / BACK), a summary window (the stage, the turn it ended on, the foes still
+  standing) and RETRY / BACK.
+- **Cries**: a unit sent out, a fainting unit, a STATUS card, a member card, the recruit card under the cursor, the starter at its YES / NO prompt, a
+  Pokemon that joins.
 - The camera stops above the map's last row that holds an open cell (on this map, the black wall row under the door).
 - The few words that are not in the ROM (POKeMON TACTICS, PLAYER PHASE, TURN 1, FIGHT, WAIT, END TURN, RANGE 1-2, NO TARGET, the forecast's HP / DMG /
   HIT / CRIT, ...) are listed in `js/words.js` and drawn in the ROM font.
@@ -559,7 +599,9 @@ ends the text and never falls into the menu behind it). The game pauses behind t
 SPEED (title menu and map menu): 1x, 2x (the default), 4x, SKIP. It changes only how long the pictures take, never the game: the same seed and
 commands end in the same state at every speed. SKIP in the enemy phase: walks jump, messages go to one line, the duel shows its end. B held in the
 enemy phase plays it at 4x for as long as it is held (A, B and START never repeat in the input layer, so the page reads the held key each frame);
-one tap gives half a second. The enemy phase's turn box says HOLD B: FAST every other second.
+one tap gives half a second. The enemy phase's turn box says HOLD B: FAST every other second. A faint, the VICTORY banner, a strike and a damage number keep a floor of frames at every speed but SKIP (40, 90, 8
+and 32: `tempo.js`), so a faster speed never cuts them into a flicker; the letters of a message come in faster with the speed instead of the hold
+shrinking. The map menu also holds **ANIM** (ON / MAP / OFF, above) and **CLICK** (the map cursor's tick, ON by default; `tactics.cursorSe`).
 
 ### REWIND (the turnwheel)
 

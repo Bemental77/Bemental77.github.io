@@ -327,7 +327,15 @@ if (won) {
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR|UP|DOWN)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);   // [mart] (UP, DOWN: the scrolling node menu's ROM arrow glyphs)
   // [mart] the ROM's shop / field lines (mart.js SHOP_TEXT, FIELD_TEXT) with their buffers filled (a number, a name)
   const { romFill, SHOP_TEXT, FIELD_TEXT } = await tmod('mart.js');
-  const romLine = (s) => [...Object.values(SHOP_TEXT), ...Object.values(FIELD_TEXT)].some((at) => { const t = romFill(rom, at, ['\u0001', '\u0001', '\u0001'], { 0: '\u0001', 1: '\u0001' }).replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ').trim(); return t && new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\u0001/g, '.+') + '$').test(s.replace(/\s+/g, ' ').trim()); });
+  const romLineMart = (s) => [...Object.values(SHOP_TEXT), ...Object.values(FIELD_TEXT)].some((at) => { const t = romFill(rom, at, ['\u0001', '\u0001', '\u0001'], { 0: '\u0001', 1: '\u0001' }).replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ').trim(); return t && new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\u0001/g, '.+') + '$').test(s.replace(/\s+/g, ' ').trim()); });
+  // (tfix-4) the ROM's own battle lines the EXP screen and the loss screen print: the stat names (battle_text 'stat.*') and the level-up / learned /
+  // forgot / white-out lines (romlines.js), recognised by their ROM template (the placeholders filled with any ROM name or number)
+  for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) names.add(G.kit.text.compose('stat.' + k, {}));
+  const RL = G.kit.lines, esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tmpl = [RL.grew('\u0001', '\u0002'), RL.learned('\u0001', '\u0002'), RL.forgot('\u0001', '\u0002'), RL.whiteout('\u0001')].filter(Boolean)
+    .flatMap((t) => t.split(/\\p|\n/)).map((t) => new RegExp('^' + esc(t.trim()).replace(/\u0001|\u0002/g, '(.+)') + '$'));
+  const romLine0 = (s) => tmpl.some((re) => { const m = re.exec(s.trim()); return m && m.slice(1).every((x) => names.has(x) || /^\d+$/.test(x) || isLedgerText(x)); });
+  const romLine = (s) => romLineMart(s) || romLine0(s);   // (integrated v1) [mart]'s shop lines + tfix-4's EXP / loss lines
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || romLine(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the campaign screens drew is a ROM name, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
   for (const k of ['newGame', 'quick', 'choose', 'thisOne', 'yes', 'no', 'story', 'cleared', 'deploy', 'begin', 'expGain', 'lvUp', 'expKoN', 'expKoExp', 'expAssistN', 'expAssistExp', 'expPlus', 'canEvolve', 'recruit', 'skip', 'next']) {

@@ -75,10 +75,21 @@ export const STATUS_PAGES = 3;
 export const TURN_TAG = Object.freeze({ w: 84, h: 26 });
 /** The STATUS screen's page arrows (screen.js drawStatusScreen draws {LEFT}n/3{RIGHT} here): a tap at x >= x and y < y turns the page. */
 export const STATUS_TAB = Object.freeze({ x: 176, y: 24, mid: 204 });
-export const TIMING = Object.freeze({ walkPerCell: 8, bump: 12, emote: 18, msgHold: 80, hold: 48, faint: 30, banner: 72, blink: 16, idle: 16 });
+// strike: the attack motion on the map (out to the contact frame at STRIKE_CONTACT of it, back to the tile after it); flash: the struck unit's blink; pop: how
+// long a damage number / MISS tag stays up; shake: a critical or super-effective hit's screen shake; clear: the VICTORY / defeat banner; sendout: one
+// unit coming out of its ball; faint: the faint slide (tempo.js keeps it and clear from shrinking below a floor); cps: letters a frame (the ROM's FAST
+// text speed is one letter a frame; tempo.js multiplies it by the battle speed)
+export const TIMING = Object.freeze({ walkPerCell: 8, bump: 12, emote: 18, msgHold: 80, hold: 48, faint: 48, banner: 72, blink: 16, idle: 16, strike: 20, flash: 16, pop: 56, shake: 12, clear: 150, sendout: 16, cps: 1 });
+/** The fraction of a strike at which it connects (the hit sound, the drain, the blink and the number start on that frame). */
+export const STRIKE_CONTACT = 0.45;
+/** The strike's frame of contact for a strike of L frames. */
+export const contactFrame = (L) => Math.max(1, Math.round((L - 1) * STRIKE_CONTACT));
 /** [catch] the throw's frames: the flight, the drop into place, each wobble, the hold after the last one; a wild Pokemon's flight off the map. */
 export const CATCH_T = Object.freeze({ fly: 20, drop: 8, wobble: 24, settle: 20, flee: 30 });
 const EMOTE_EXCLAIM = 0;          // world_rom.js emotes[0] is the ROM's "!" icon
+export const FADE_MAX = 12;       // a lost stage's map fades to this BLDY coefficient (16 = black): the units stay just visible behind the result
+/** A ROM string's glyphs: a {TOKEN} is one glyph. */
+export function glyphs(s) { const out = []; const t = String(s); for (let i = 0; i < t.length; i++) { if (t[i] === '{') { const j = t.indexOf('}', i); if (j > i) { out.push(t.slice(i, j + 1)); i = j; continue; } } out.push(t[i]); } return out; }
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const DIR_OF = (dx, dy) => (dx > 0 ? 'right' : dx < 0 ? 'left' : dy < 0 ? 'up' : 'down');
@@ -213,8 +224,10 @@ export function createTactics(env) {
       const c = u.alive ? u.cell : (old ? old.cell : -1);
       const p = c >= 0 ? xy(c) : { x: 0, y: 0 };
       shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: 'down', step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
+      if (old && old.pop && u.alive) shown[u.id].pop = old.pop;            // a damage number still rising finishes its rise
     }
     m.shown = shown;
+    m.shake = 0;
   }
 
   /* ------------------------------------------------------------------------------------------------ init */
@@ -227,7 +240,7 @@ export function createTactics(env) {
     return RULE_FEATURES.slice();
   }
   // [rules:features] end
-  function newGame(m, seed, plain = false, feat = featFor(null)) {   // [rules:features] (feat)
+  function newGame(m, seed, plain = false, feat = featFor(null), skipIntro = false) {   // [rules:features] (feat)  (tfix-4: skipIntro)
     m.scene = 'map';
     m.seed = seed >>> 0;
     m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat, fog: env.fog || null, waves: env.waves || null /* [mapx:model] */,
@@ -243,17 +256,30 @@ export function createTactics(env) {
     m.cursor = first ? first.cell : 0;
     const c = xy(m.cursor);
     m.cam = centre(c.x, c.y, W, H); m.camGoal = m.cam;
-    // a campaign stage first reads each trainer's own ROM intro line, the camera on that trainer (env.intro: [{ cell: its anchor, text }])
-    for (const it of env.intro || []) {
-      const at = m.sim.units.find((u) => u.side === 1 && u.anchor === it.cell);
-      m.queue.push({ k: 'look', cell: at ? at.cell : it.cell });
-      m.queue.push(...msgSteps(it.text).map((st) => (it.who ? { ...st, who: it.who } : st)));
+    m.intro = true; m.shownPhase = null; m.sid = 0; m.fade = 0;
+    // a campaign stage first reads each trainer's own ROM intro line, the camera on that trainer (env.intro: [{ cell: its anchor, text }]). F166: a RETRY
+    // (skipIntro) has read them already: it goes straight to the send-out and the banner
+    if (!skipIntro) {
+      for (const it of env.intro || []) {
+        const at = m.sim.units.find((u) => u.side === 1 && u.anchor === it.cell);
+        m.queue.push({ k: 'look', cell: at ? at.cell : it.cell });
+        m.queue.push(...msgSteps(it.text).map((st) => (it.who ? { ...st, who: it.who } : st)));   // who: the speaker's ROM class + name (the name plate)
+      }
+      if (leader) m.queue.push({ k: 'look', cell: leader.cell });           // the camera pans to the foe while the challenge is read, back at the banner
+      if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })).map((st) => ({ ...st, who: env.foeWho || env.foeName })));     // (a wild battle has no trainer to challenge)
+      // FE's opening pan: a stage with no trainer line (a wild battle) still shows where the foes stand before the first banner, then the camera
+      // comes back to your lead unit (the banner clears the look)
+      else if (foes.length) { const fc = foes.reduce((a, u) => a + xy(u.cell).x, 0) / foes.length, fr = foes.reduce((a, u) => a + xy(u.cell).y, 0) / foes.length; m.queue.push({ k: 'look', cell: Math.round(fr) * W + Math.round(fc) }, { k: 'hold', t: 0 }); }
     }
-    if (leader) m.queue.push({ k: 'look', cell: leader.cell });           // the camera pans to the foe while the challenge is read, back at the banner
-    if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })).map((st) => ({ ...st, who: env.foeWho || env.foeName })));     // (a wild battle has no trainer to challenge)
-    // FE's opening pan: a stage with no trainer line (a wild battle) still shows where the foes stand before the first banner, then the camera
-    // comes back to your lead unit (the banner clears the look)
-    else if (foes.length) { const fc = foes.reduce((a, u) => a + xy(u.cell).x, 0) / foes.length, fr = foes.reduce((a, u) => a + xy(u.cell).y, 0) / foes.length; m.queue.push({ k: 'look', cell: Math.round(fr) * W + Math.round(fc) }, { k: 'hold', t: 0 }); }
+    // F164 / F92: THE SEND-OUT. Nobody stands on the map until sent out: the foes first (a trainer's come out of the ROM's Poke Ball with the ball-open
+    // sound and each one's cry; a wild one simply appears with its cry, as "A wild X appeared!"), then your squad out of their balls. VERSUS shows the
+    // squads as they stand (both machines open on the banner).
+    if (!VS) {
+      const fogged = X.hidden(m), foes0 = m.sim.units.filter((u) => u.side !== ME && u.alive && !fogged.has(u.id)), mine0 = m.sim.units.filter((u) => u.side === ME && u.alive);
+      for (const u of [...foes0, ...mine0]) m.shown[u.id].visible = false;    // (a foe in the fog of war is not sent out where you can see it)
+      if (foes0.length) m.queue.push({ k: 'look', cell: foes0[0].cell }, { k: 'sendout', units: foes0.map((u) => u.id), ball: !env.noChallenge, t: 0 });
+      if (mine0.length) m.queue.push({ k: 'look', cell: mine0[0].cell }, { k: 'sendout', units: mine0.map((u) => u.id), ball: true, t: 0 });
+    }
     m.queue.push({ k: 'banner', side: 0, turn: 1, t: 0 });
     G.onNewGame(m);                                                    // [genre:core] the objective banner, m.gx
     X.onNewGame(m);                                                    // [mapx:model] FOG OF WAR / REINFORCEMENTS TURN n
@@ -265,7 +291,7 @@ export function createTactics(env) {
     for (const cmd of save.commands) { m.sim = simStep(m.sim, cmd, combat).state; m.log.push(cmd); }
     G.restore(m, save);                                               // [genre:core] the danger toggle and the Turnwheel charges the save kept
     m.shown = null; syncShown(m);
-    m.queue = []; m.cur = null; m.aiPending = []; m.solo = null;
+    m.queue = []; m.cur = null; m.aiPending = []; m.solo = null; m.intro = false;
     if (!m.sim.over) {
       const r = m.sim.units.find((u) => u.side === ME && order.canAct(m.sim, u.id)) || m.sim.units.find((u) => u.side === ME && u.alive);
       if (r) { m.cursor = r.cell; const c = xy(r.cell); m.cam = centre(c.x, c.y, W, H); m.camGoal = m.cam; }
@@ -315,14 +341,21 @@ export function createTactics(env) {
         const key = [e.unit, e.target].sort().join('|');
         const keep = inDuel && key === pair;
         if (inDuel && !keep) m.queue.push({ k: 'endDuel' });
-        m.queue.push({ k: 'bump', unit: e.unit, target: e.target, t: 0 });          // (new windows come after the bump, so the ROM '!' over the attacker is not under them)
+        // HGSS's order (F160): the windows, "X used Y!" (the ROM '!' over the attacker while it is read), THEN the strike, and the hit sound + the HP drain
+        // on the strike's CONTACT frame. The strike ends at contact; the attacker's way back to its tile runs on under the drain (fxTick)
         if (!keep) m.queue.push({ k: 'duel', a: e.unit, d: e.target });
         inDuel = true; pair = key;
-        m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) })));
+        const used = msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) }));
+        if (used.length) { used[0].emote = e.unit; used[0].face = e.target; }
+        m.queue.push(...used);
+        const smove = e.t === 'smove' || !!e.status, hit = e.t === 'smove' ? true : !!e.hit;
+        const ef = d ? env.eff(e.move, d) : 0x1000;
+        const dmg = !smove && hit && units[e.target] ? Math.max(0, units[e.target].hp - e.hp) : 0;
+        m.sid = (m.sid | 0) + 1;
+        m.queue.push({ k: 'strike', sid: m.sid, unit: e.unit, target: e.target, move: e.move, hit, smove, eff: ef, crit: !!e.crit, dmg, t: 0 });
         if (e.t === 'smove') continue;
         if (!e.hit) { m.queue.push(...msgSteps(env.msg('miss', { subj: subjOf(a) }))); continue; }
         if (e.status) continue;                                                 // a stat move: its 'stat' events say what happened
-        const ef = env.eff(e.move, d);
         m.queue.push({ k: 'drain', unit: e.target, from: units[e.target].hp, to: e.hp, t: 0, eff: ef });     // (sound) eff: the hit sound at the drain's start (audio.js)
         units[e.target] = { ...units[e.target], hp: e.hp };
         const after = [];
@@ -340,6 +373,7 @@ export function createTactics(env) {
         const u = m.sim.units.find((x) => x.id === e.unit);
         // the ROM's own lines and words (battle_text.js), chosen as scene.js does: rose / fell with the ROM adverb for 2 and 3+ stages, and when the
         // stage did not move, "won't go any higher / lower" by the sign of the move's own stage change
+        m.queue.push({ k: 'statfx', unit: e.unit, stat: e.stat, delta: e.delta | 0 });     // (sound / animation) the ROM's stat-change sound before its line (audio.js, anim.js)
         const st = env.msg('stat.' + e.stat, {}), n = Math.abs(e.delta);
         const src = e.by ? m.sim.units.find((x) => x.id === e.by) : u;
         const mv = src && src.moves.find((x) => x.id === e.move), ch = mv && (e.by ? mv.foe : mv.self), want = Number.isInteger(e.want) ? e.want : ch && Number.isInteger(ch[e.stat]) ? ch[e.stat] : 0;
@@ -368,6 +402,8 @@ export function createTactics(env) {
       } else if (e.t === 'over') {
         m.queue.push({ k: 'endDuel' });
         inDuel = false;
+        // F83: the stage's end is a MOMENT before the result: the VICTORY banner (or the defeat fade) over the map, with its music, held CLEAR frames
+        if (!VS) m.queue.push({ k: 'clear', winner: e.winner, t: 0 });
         m.queue.push({ k: 'over', winner: e.winner });
       } else if (e.t === 'wait') m.queue.push({ k: 'endDuel' });
       else if (e.t === 'break') m.queue.push(...msgSteps(word('txBreakCue')));   // [rules:break] the cue: the primary target cannot counter
@@ -404,14 +440,19 @@ export function createTactics(env) {
       return;
     }
     if (e.t === 'use') {
+      // (tfix-4) the camera on the unit and its window up (as an upkeep event's), so the HP it gets back is seen filling
+      m.queue.push({ k: 'look', cell: u && u.cell >= 0 ? u.cell : -1 }, { k: 'solo', unit: e.unit });
+      m.queue.push({ k: 'useItem', unit: e.unit, item: e.item });              // (sound) the ROM's item-use SE (audio.js)
       m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(u), b3: itemName })));
       // [items3] begin -- rule feature 'items3': the item may go to an ally next to the user (e.target) and may heal nothing (a cure, an X item: their own events follow)
       const tid = e.target || e.unit, t = m.sim.units.find((x) => x.id === tid) || u;
-      if (!(e.hp > e.from)) return;
+      if (!(e.hp > e.from)) { m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 }); return; }
+      if (tid !== e.unit) m.queue.push({ k: 'look', cell: t && t.cell >= 0 ? t.cell : -1 }, { k: 'solo', unit: tid });   // (integrated v1) the ally that gets the HP, its window up
       m.queue.push({ k: 'drain', unit: tid, from: e.from, to: e.hp, t: 0 });
       units[tid] = { ...units[tid], hp: e.hp };
       m.queue.push(...msgSteps(env.msg('heal.move', { subj: subjOf(t) })));
       // [items3] end
+      m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 });   // (tfix-4)
       return;
     }
     // [items3] begin -- the rules-3 item events: Dire Hit (Focus Energy's ROM line), a PP item (the ROM's Leppa line), a revive, an escape item
@@ -485,10 +526,28 @@ export function createTactics(env) {
 
   /* ------------------------------------------------------------------------------------------------ one animation step per tick */
   const busy = (m) => !!(m.cur || m.queue.length);
+  /** The frame a typed message's last letter appears on. */
+  function typeEnd(a, TIMING) { const n = a.lines.reduce((k, ln) => k + glyphs(ln).length, 0); return Math.ceil(n / Math.max(1, TIMING.cps || 999)); }
+  /** Per frame, whatever step runs: the attacker's way back to its tile, the blink, the sidestep, the rising number, the shake, the ball. */
+  function fxTick(m) {
+    const S = m.shown;
+    if (!S) return;
+    for (const id of Object.keys(S)) {
+      const sh = S[id];
+      if (sh.ret > 0) { sh.ox = Math.round((sh.ox * (sh.ret - 1)) / sh.ret); sh.oy = Math.round((sh.oy * (sh.ret - 1)) / sh.ret); sh.ret--; }
+      if (sh.flash > 0) { sh.flash--; if (!sh.flash) sh.flashKind = null; }
+      if (sh.dodge) { const d = sh.dodge, k = d.t < d.n / 2 ? Math.min(3, d.t + 1) : Math.max(0, Math.round((3 * (d.n - d.t)) / Math.max(1, d.n / 2))); sh.ox = d.dx * k; sh.oy = d.dy * k; d.t++; if (d.t >= d.n) { sh.dodge = null; sh.ox = 0; sh.oy = 0; } }
+      if (sh.pop) { sh.pop.t++; if (sh.pop.t >= T(m).pop) sh.pop = null; }
+      if (sh.ball) { sh.ball.t++; if (sh.ball.t >= sh.ball.n) sh.ball = null; }
+    }
+    if (m.shake > 0) m.shake--;
+  }
   function runAnim(m) {
+    m.hitAt = null;
     if (!m.cur && m.queue.length) m.cur = m.queue.shift();
     const a = m.cur;
     if (!a) return;
+    if (a.k === 'banner') { m.intro = false; m.shownPhase = a.side; }      // the stage has opened; the phase on screen (audio.js: the phase music)
     const S = m.shown;
     const done = () => { m.cur = null; };
     if (G.anim(m, a)) { if (!busy(m)) syncShown(m); return; }        // [genre:tempo] SKIP in the enemy phase; the objective / TIME UP banners
@@ -524,22 +583,73 @@ export function createTactics(env) {
       case 'solo': m.solo = a.unit; done(); break;
       case 'st': if (a.st >= 0) S[a.unit].st = a.st; done(); break;
       case 'endDuel': m.duel = null; done(); break;
-      case 'bump': {
-        const sa = S[a.unit], sd = S[a.target];
+      case 'bump': done(); break;                                       // (a step of an older queue: the strike replaced it)
+      case 'strike': {
+        // THE STRIKE (F160 / F161 / F82 / F162): the attacker lunges out toward the target over the first STRIKE_CONTACT of the step and connects on
+        // contactFrame(L): the target blinks and its damage number rises (a miss: it sidesteps and MISS rises), a critical or super-effective hit shakes
+        // the picture; the step ENDS there, so the hit sound and the HP drain start on the contact frame. The way back to the tile runs on (fxTick).
+        // The curve is SAMPLED over the step's own length, so at every speed the lunge has an out, a contact and a way back (never cut off mid-air).
+        // a.cut: the ROM move animation already played as a cut-in (anim.js, cutDone): straight to the contact.
+        const sa = S[a.unit], sd = S[a.target], L = Math.max(2, TIMING.strike), C = contactFrame(L);
+        if (!sa || !sd) { done(); break; }
         const dx = Math.sign(sd.x - sa.x), dy = Math.sign(sd.y - sa.y);
-        if (a.t === 0) { sa.dir = Math.abs(sd.x - sa.x) >= Math.abs(sd.y - sa.y) ? DIR_OF(dx, 0) : DIR_OF(0, dy); }
-        const off = [0, 1, 2, 3, 4, 4, 4, 3, 2, 1, 0, 0][Math.min(11, a.t)];
-        const horiz = sa.dir === 'left' || sa.dir === 'right';
-        sa.ox = horiz ? dx * off : 0; sa.oy = horiz ? 0 : dy * off;
-        sa.emote = a.t < TIMING.emote ? { e: EMOTE_EXCLAIM, f: (a.t >> 3) & 1 } : null;
+        // frame 0: the attacker turns to its target and stands (the page may start the ROM cut-in on it: anim.js, T.strikeNow)
+        if (a.t === 0 && !a.cut) { sa.dir = Math.abs(sd.x - sa.x) >= Math.abs(sd.y - sa.y) ? (dx ? DIR_OF(dx, 0) : sa.dir) : DIR_OF(0, dy); sa.ox = 0; sa.oy = 0; m.focus = { x: sa.x, y: sa.y }; a.t = 1; break; }
+        const horiz = sa.dir === 'left' || sa.dir === 'right', p = Math.min(1, a.t / C);
+        if (a.cut) { sa.ox = 0; sa.oy = 0; }
+        else if (a.smove) { sa.ox = 0; sa.oy = -Math.round(3 * Math.sin(Math.PI * p)); }        // a status move: a hop in place (it reaches the target by its effect)
+        else { const off = Math.round(4 * (1 - (1 - p) * (1 - p))); sa.ox = horiz ? dx * off : 0; sa.oy = horiz ? 0 : dy * off; }
         m.focus = { x: sa.x, y: sa.y };
+        if (a.t >= C || a.cut) {
+          const back = Math.max(1, L - C);
+          if (!a.smove) {
+            sa.ret = back;
+            if (a.hit) {
+              sd.flash = TIMING.flash;
+              sd.pop = { text: String(a.dmg | 0), kind: a.crit ? 'crit' : a.eff > 0x1000 ? 'super' : a.eff < 0x1000 && a.eff > 0 ? 'weak' : a.eff === 0 ? 'immune' : 'dmg', t: 0 };
+              if (a.crit || a.eff > 0x1000) m.shake = TIMING.shake;
+            } else {
+              sd.dodge = { t: 0, n: TIMING.flash, dx: horiz ? 0 : 1, dy: horiz ? 1 : 0 };
+              sd.pop = { text: word('miss'), kind: 'miss', t: 0 };
+            }
+          } else { sa.oy = 0; }
+          m.hitAt = { unit: a.target, from: a.unit, sid: a.sid, hit: !!a.hit, smove: !!a.smove };      // (sound) audio.js: the contact frame
+          done(); break;
+        }
         a.t++;
-        if (a.t >= TIMING.emote) { sa.ox = 0; sa.oy = 0; sa.emote = null; done(); }
         break;
       }
-      case 'msg': {
+      case 'sendout': {
+        // the units of one side come out one after another, SENDOUT/2 frames apart: a ball opens (ball) or the wild Pokemon just appears, then a white
+        // flash fades off it (the ROM's send-out silhouette); its cry and the ball-open sound play on that frame (audio.js)
+        // a trainer's: the ROM ball drops onto the cell and opens (BALL frames), THEN the Pokemon comes out of it
+        const gap = Math.max(1, TIMING.sendout >> 1), B = a.ball ? Math.max(2, TIMING.sendout >> 1) : 0;
+        for (let i = 0; i < a.units.length; i++) {
+          const sh = S[a.units[i]]; if (!sh) continue;
+          const at = i * gap;
+          if (B && a.t === at) sh.ball = { t: 0, n: B };
+          if (a.t === at + B) { sh.visible = true; sh.flash = TIMING.sendout; sh.flashKind = 'out'; }
+        }
+        // the camera watches the side come out: centred on the middle of its units (not the cursor, which would send the foes out off screen)
+        if (a.t === 0) {
+          const ps = a.units.map((id) => S[id]).filter(Boolean).map((sh) => ({ x: Math.round(sh.x / CELL), y: Math.round(sh.y / CELL) }));
+          if (ps.length) { const mx = Math.round((Math.min(...ps.map((p) => p.x)) + Math.max(...ps.map((p) => p.x))) / 2), my = Math.round((Math.min(...ps.map((p) => p.y)) + Math.max(...ps.map((p) => p.y))) / 2); m.look = my * W + mx; }
+        }
         a.t++;
-        if (a.t >= TIMING.msgHold) done();
+        if (a.t >= (a.units.length - 1) * gap + B + TIMING.sendout) done();
+        break;
+      }
+      case 'statfx': done(); break;                                      // (sound / animation only: audio.js, anim.js)
+      case 'useItem': done(); break;                                     // (sound only)
+      case 'msg': {
+        // TYPED (F93): the lines appear letter by letter at the ROM's FAST text speed (a letter a frame at 1x, more at the faster speeds), then hold
+        if (a.t === 0 && a.emote && S[a.emote]) {
+          const sa = S[a.emote], sd = a.face && S[a.face];
+          if (sd) { const dx = Math.sign(sd.x - sa.x), dy = Math.sign(sd.y - sa.y); sa.dir = Math.abs(sd.x - sa.x) >= Math.abs(sd.y - sa.y) ? (dx ? DIR_OF(dx, 0) : sa.dir) : DIR_OF(0, dy); }
+        }
+        if (a.emote && S[a.emote]) { S[a.emote].emote = { e: EMOTE_EXCLAIM, f: (a.t >> 3) & 1 }; m.focus = { x: S[a.emote].x, y: S[a.emote].y }; }
+        a.t++;
+        if (a.t >= typeEnd(a, TIMING) + TIMING.msgHold) { if (a.emote && S[a.emote]) S[a.emote].emote = null; done(); }
         break;
       }
       case 'hold': {
@@ -557,11 +667,24 @@ export function createTactics(env) {
         break;
       }
       case 'faint': {
+        // F87: the ROM's faint (system animations faintFoe / faintPlayer): the Pokemon SLIDES DOWN out of its place, cut at the line it stood on, while its
+        // cry plays; FAINT_FLOOR frames at the least at any speed (tempo.js)
         const sh = S[a.unit];
-        if (a.t === 0) sh.st = FNT;                 // the ROM's FNT icon in the window (screen.js), as the ROM's party menu marks a fainted Pokemon
+        if (a.t === 0) { sh.st = FNT; sh.ox = 0; sh.oy = 0; sh.flash = 0; }           // the ROM's FNT icon in the window (screen.js), as the ROM's party menu marks a fainted Pokemon
         a.t++;
-        sh.visible = a.t < TIMING.faint ? ((a.t >> 2) & 1) === 0 : false;
-        if (a.t >= TIMING.faint) { sh.visible = false; done(); }
+        const hold = Math.max(1, TIMING.faint >> 3);                                 // a beat before it drops
+        sh.sink = Math.max(0, Math.min(32, Math.round(((a.t - hold) * 32) / Math.max(1, TIMING.faint - hold))));
+        if (a.t >= TIMING.faint) { sh.visible = false; sh.sink = 0; done(); }
+        break;
+      }
+      case 'clear': {
+        // F83 / F33 / F90: the stage's end, held over the map. A win: the VICTORY banner with the ROM's own "You defeated X!" line under it (the victory
+        // music starts on its first frame: audio.js). A loss: the map fades to black by the GBA's brightness decrease (screen.js BLDY) while the defeat
+        // fanfare plays. A skips it (after the first quarter, so a press meant for the last message does not eat it).
+        if (a.t === 0) { m.look = null; m.duel = null; m.solo = null; }
+        a.t++;
+        if (a.winner !== ME) m.fade = Math.min(FADE_MAX, Math.round((a.t * FADE_MAX) / Math.max(1, TIMING.clear >> 1)));
+        if (a.t >= TIMING.clear) done();
         break;
       }
       case 'banner': {
@@ -1019,17 +1142,25 @@ export function createTactics(env) {
   function endTurn(m) { m.menu = null; m.mode = 'free'; apply(m, { t: 'end' }); }
 
   /* ------------------------------------------------------------------------------------------------ input */
+  /** the stage's opening at once: every unit out, the camera back, the queue from the first banner on */
+  function skipIntro(m) {
+    for (const u of m.sim.units) if (u.alive && m.shown[u.id]) { m.shown[u.id].visible = true; m.shown[u.id].ball = null; m.shown[u.id].flash = 0; }
+    const k = m.queue.findIndex((x) => x.k === 'banner');
+    if (!(m.cur && m.cur.k === 'banner')) { m.cur = null; m.queue = k >= 0 ? m.queue.slice(k) : []; }
+    m.look = null;
+  }
   function skipAnim(m) {
     const a = m.cur || m.queue[0];
     if (!a) return false;
-    let took = true;
-    if (a.k === 'msg') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).msgHold; }
-    else if (a.k === 'banner' || a.k === 'gxObjective') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).banner; }   // [genre:core] (gxObjective)
-    else if (a.k === 'hold') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).hold; }
-    else took = false;
-    // the press that closes the LAST box locks A for a moment: a mashed A ends the text, never falls through into a menu (Pokemon's text boxes eat it)
-    if (took && !m.queue.length) m.lockUntil = (m.tick + LOCK_AFTER_TEXT) >>> 0;
-    return took;
+    // a typed message: the first press shows the whole line, the next moves on (as the ROM's text printer). The press that closes the LAST box locks
+    // A for a moment: a mashed A ends the text, never falls through into a menu (Pokemon's text boxes eat it)
+    const lockIfLast = () => { if (!m.queue.length) m.lockUntil = (m.tick + LOCK_AFTER_TEXT) >>> 0; };
+    if (a.k === 'msg') { if (!m.cur) m.cur = m.queue.shift(); const e = typeEnd(m.cur, T(m)), closing = m.cur.t >= e; m.cur.t = closing ? e + T(m).msgHold : e; if (closing) lockIfLast(); return true; }
+    if (a.k === 'clear') { if (m.cur === a && a.t >= (T(m).clear >> 2)) { a.t = T(m).clear; if (a.winner !== ME) m.fade = FADE_MAX; } return true; }
+    if (a.k === 'sendout') { if (!m.cur) m.cur = m.queue.shift(); const g = Math.max(1, T(m).sendout >> 1), B = m.cur.ball ? Math.max(2, T(m).sendout >> 1) : 0; for (const id of m.cur.units) if (m.shown[id]) { m.shown[id].visible = true; m.shown[id].ball = null; } m.cur.t = (m.cur.units.length - 1) * g + B + T(m).sendout; return true; }
+    if (a.k === 'banner' || a.k === 'gxObjective') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).banner; lockIfLast(); return true; }   // [genre:core] (gxObjective)
+    if (a.k === 'hold') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).hold; lockIfLast(); return true; }
+    return false;
   }
   const locked = (m) => !!(m.lockUntil && m.tick < m.lockUntil);
   function press(m0, action) {
@@ -1059,7 +1190,9 @@ export function createTactics(env) {
       return out();
     }
     // the map
-    G.pressEarly(m, action);                                          // [genre:tempo] B held in the enemy phase: 4x
+    G.pressEarly(m, action);                                          // [genre:tempo] B held in the enemy phase: 4x; START held: end the turn
+    // F166: START while the stage opens (the trainers' lines, the send-out) skips the whole opening, straight to the first phase banner
+    if (busy(m) && action === 'start' && m.intro) { skipIntro(m); return out(); }
     if (busy(m)) { if (action === 'a' || action === 'b') skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
     if ((action === 'a' || action === 'start') && locked(m)) return out();
@@ -1344,7 +1477,8 @@ export function createTactics(env) {
     m.tick = (m.tick + 1) >>> 0;
     if (m.scene === 'map' || m.scene === 'result') {
       m.focus = null;
-      if (busy(m)) runAnim(m);
+      fxTick(m);
+      if (busy(m)) runAnim(m); else m.hitAt = null;
       if (m.duel && m.shown[m.duel.a] && m.shown[m.duel.d]) { const A = m.shown[m.duel.a], D = m.shown[m.duel.d]; m.focus = { x: (A.x + D.x) >> 1, y: (A.y + D.y) >> 1, centre: true }; }
       else if (m.scene === 'map') enemyStep(m);
       if (m.scene === 'map') G.tick(m, fx, held);                     // [genre:core] the held keys, the danger cache, TIME UP
@@ -1406,15 +1540,23 @@ export function createTactics(env) {
       const sh = m.shown[u.id];
       const ready = u.alive && u.side === s.phase && !u.acted && !s.over;
       const idleStep = ready && !sh.walking ? (((m.tick / TIMING.idle) | 0) & 1) : sh.step;
-      return { id: u.id, side: rel(u.side), species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id),
+      const out = { id: u.id, side: rel(u.side), species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id),
         item: u.side !== ME && u.alive && u.item > 0 ? u.item : 0, st: sh.st | 0,          // (items track) a foe that carries an item: the ROM item icon over it (a drop)
         hp: sh.hp, maxHp: u.maxHp, stg: u.alive ? stageMark(u) : 0 };                     // the side-coloured HP gauge under every unit, and its stage arrow
+      // the hit blink (every other 2 frames white), the send-out silhouette (white fading off), the faint slide, the ball, the rising number / MISS
+      if (sh.flash > 0) out.flash = sh.flashKind === 'out' ? Math.round((16 * sh.flash) / Math.max(1, T(m).sendout)) : ((sh.flash >> 1) & 1) ? 16 : 0;
+      if (sh.sink) out.sink = sh.sink;
+      if (sh.ball) out.ball = { frame: sh.ball.t < (sh.ball.n >> 1) ? 0 : 1, t: sh.ball.t, n: sh.ball.n };
+      if (sh.pop) { const P = T(m).pop; out.pop = { text: sh.pop.text, kind: sh.pop.kind, dy: Math.min(10, Math.round((sh.pop.t * 14) / Math.max(1, P))) }; }
+      return out;
     });
     // aiming: every unit the chosen aim does NOT hit (and is not the attacker) is drawn dimmed, so the one(s) the cursor frames stand out
     if (idle0 && (m.mode === 'target' || m.mode === 'forecast') && m.target && m.sel) {
       const au = unitById(s, m.sel.unit), hitIds = targetsOf(s, au.id, m.target.move, au.cell, m.target.cells[m.target.i]);
       for (const vu of v.units) if (vu.id !== au.id && hitIds.indexOf(vu.id) < 0) vu.dim = true;
     }
+    if (m.shake > 0) v.shake = { dx: ((m.shake >> 1) & 1) ? 2 : -2, dy: (m.shake & 1) ? 1 : 0 };
+    if (m.fade) v.fade = m.fade;
     const idle = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
     v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'balls' /* [catch] */ && m.mode !== 'itemTarget' && m.mode !== 'itemMove' /* [items3] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1), unit: !!unitAt(s, m.cursor) } : null;
     // the range overlay: LAYERS of cells, each TINTED by the GBA's alpha blend toward one ROM colour (screen.js TINT): your reach blue, the attack
@@ -1564,7 +1706,7 @@ export function createTactics(env) {
     // one unit's own window while the start of a phase is read about it (poison, sleep, confusion ...)
     if (m.solo && !m.duel) { const u = unitById(s, m.solo); if (u && m.shown[u.id]) v.solo = unitInfo(m, u, m.shown[u.id].hp); }
     const a = m.cur || null;
-    if (m.scene === 'map' && !s.over && !v.status && !(a && a.k === 'banner') && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !v.catchCast /* [catch] */ && !(a && a.k === 'msg')) {
+    if (m.scene === 'map' && !s.over && !v.status && !(a && (a.k === 'banner' || a.k === 'clear' || a.k === 'sendout')) && !m.intro /* (tfix-4) */ && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !v.catchCast /* [catch] */ && !(a && a.k === 'msg')) {
       const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length, foes = s.units.filter((u) => u.side !== ME && u.alive).length;
       // THE TURN TAG goes to the corner that covers nothing you are looking at (FE's corner windows): the cursor's cell, the selected unit (its
       // 32x32 sprite), the unit window and an open menu. Order tried: top-right, bottom-right, top-left, bottom-left.
@@ -1579,17 +1721,25 @@ export function createTactics(env) {
       const order4 = [[false, true], [false, false], [true, true], [true, false]];
       const at = order4.find(([l, t]) => !keep.some((k) => hits(box(l, t), k))) || order4.find(([l, t]) => !(v.cursor && hits(box(l, t), keep[0]))) || order4[0];
       const peekLine = m.mode === 'peek' && idle ? word('foeRange') : null;      // a foe's reach on show: the tag says whose range it is
-      v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], w: T.w, foes: word('foesLeft', { n: foes }), peek: !!peekLine, lines: VS
+      v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], w: T.w, foes: word('foesTag', { n: foes }), peek: !!peekLine, lines: VS
         ? (s.phase === ME ? [word('vsYourTurn'), peekLine || word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
         : [word('turn', { n: s.turn }), peekLine || (s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy'))] };
     }
     if (a && a.k === 'msg') {
-      v.msg = a.lines.slice();
+      // the letters typed so far (F93); a {TOKEN} appears whole
+      let left = Math.max(0, Math.min(1e9, Math.floor(a.t * (T(m).cps || 999)))), typed = [];
+      for (const ln of a.lines) { const g = glyphs(ln); typed.push(g.slice(0, left).join('')); left = Math.max(0, left - g.length); }
+      v.msg = typed;
+      v.msgFull = a.lines.slice();
       // who is speaking (a trainer's ROM class + name, on a plate over the box), the ROM's "more" arrow while the box waits, and the box at the TOP
       // of the picture when the speaker stands where the bottom box would cover them
-      v.msgOpts = { more: true, tick: m.tick };
+      v.msgOpts = { more: a.t >= typeEnd(a, T(m)) /* (integrated v1) once the line is typed */, tick: m.tick };
       if (a.who) v.msgOpts.who = a.who;
       if (m.look !== null && m.look !== undefined && m.look >= 0) { const g = m.camGoal || m.cam, p = xy(m.look); if (p.y * CELL - g.y + CELL > 112 - 4) v.msgOpts.top = true; }   // (the camera's GOAL: no flip while it glides)
+    }
+    if (a && a.k === 'clear') {
+      v.clear = { winner: rel(a.winner), t: a.t };
+      if (a.winner === ME) v.clear.lines = [word('victory'), ...(msgSteps(env.msg('result.win', { foeName: env.foeName }))[0] || { lines: [] }).lines];
     }
     if (a && a.k === 'banner') v.banner = { lines: [VS ? (a.side === ME ? word('vsYourTurn') : word('vsTurnOf', { n: FOE_NO })) : word(a.side === ME ? 'playerPhase' : 'enemyPhase'), word('turn', { n: a.turn })], side: rel(a.side) };
     if (m.scene === 'result' && m.result) {
@@ -1602,9 +1752,9 @@ export function createTactics(env) {
   }
 
   /** A game already on the map (the campaign skips this stage's own title): a new game on `seed`, or `save` ({ seed, commands }) resumed. */
-  function begin(seed, save = null) {
+  function begin(seed, save = null, opts = null) {
     const m = init(seed);
-    if (save && Number.isInteger(save.seed) && Array.isArray(save.commands) && save.commands.length) resume(m, save); else { newGame(m, seed); if (save) G.restore(m, save); /* [genre:core] */ }
+    if (save && Number.isInteger(save.seed) && Array.isArray(save.commands) && save.commands.length) resume(m, save); else { newGame(m, seed, false, featFor(null), !!(opts && opts.skipIntro)); if (save) G.restore(m, save); /* [genre:core] */ }
     m.games = 1;
     return m;
   }
@@ -1628,11 +1778,17 @@ export function createTactics(env) {
     },
     me: ME,
     cellAt, GEOM,
+    /** The ROM move animation of the current strike played as a cut-in (anim.js): the strike goes straight to its contact frame. */
+    cutDone: (m0, sid) => { const m = clone(m0); if (m.cur && m.cur.k === 'strike' && m.cur.sid === sid) m.cur.cut = 1; return m; },
+    /** The current strike that has not started yet (anim.js asks whether to play its ROM move animation): { sid, move, unit, target, hit, smove } or null. */
+    strikeNow: (m) => (m && m.cur && m.cur.k === 'strike' && m.cur.t <= 1 && !m.cur.cut ? { sid: m.cur.sid, move: m.cur.move, unit: m.cur.unit, target: m.cur.target, hit: m.cur.hit, smove: m.cur.smove } : null),
     genreSave: (m) => G.saveOf(m),                                   // [genre:core] what a campaign save keeps of m.gx
     setSpeed: (m0, sp) => { const m = clone(m0); if (!m.gx) G.fresh(m); m.gx.speed = sp; return m; },   // [genre:tempo]
+    /** (tfix-4) the presentation settings kept by the page: anim 'on' | 'map' | 'off', tick (the map cursor's sound) true / false */
+    setPrefs: (m0, p) => { const m = clone(m0); if (!m.gx) G.fresh(m); if (p && p.anim) m.gx.anim = p.anim; if (p && typeof p.tick === 'boolean') m.gx.tick = p.tick; return m; },
     // [track-b:prep] begin -- PREPARATIONS' map (campaign.js): the stage exactly as FIGHT will begin it on `seed` (the same units on the same cells), on
     // the map with nothing queued (no intro, no banner): the cursor, the unit window and the STATUS screen of any unit, read-only
-    preview: (seed) => { const m = init(seed); newGame(m, seed); m.queue = []; m.cur = null; m.games = 1; return m; },
+    preview: (seed) => { const m = init(seed); newGame(m, seed); m.queue = []; m.cur = null; m.games = 1; m.shown = null; syncShown(m); return m; },   // (tfix-4) everyone shown: the send-out is FIGHT's
     // [track-b:prep] end
   };
 }
