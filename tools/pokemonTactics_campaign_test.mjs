@@ -412,7 +412,9 @@ async function browserJourney(page) {
   await page.eval(`${H}.tick(1)`); await shot('b07_defeat');
   for (let i = 0; i < 20 && (await page.eval(`${H}.campaign().scene`)) === 'story'; i++) await key('a');
   await page.eval(`${H}.tick(1)`); await shot('b08_gain');
-  for (let i = 0; i < 4 && (await page.eval(`${H}.campaign().scene`)) !== 'world'; i++) { c.ok((await page.eval(`${H}.campaign().scene`)) !== 'recruit', 'browser: the rival stage shows no recruit screen'); await key('a'); }
+  await sleep(350); // past boot.js SWALLOW_MS (F97): A is swallowed for 300 ms when a result scene appears
+  // tfix-4's gain screen: fill, level-up pages, done, then loot -> up to 10 presses
+  for (let i = 0; i < 10 && (await page.eval(`${H}.campaign().scene`)) !== 'world'; i++) { c.ok((await page.eval(`${H}.campaign().scene`)) !== 'recruit', 'browser: the rival stage shows no recruit screen'); await key('a'); }
   c.eq(await page.eval(`${H}.campaign().run.roster.length`), 1, 'browser: the rival\'s starter did not join (roster 1)');
   cv = await page.eval(`${H}.cview()`);
   c.eq([cv.scene, await page.eval(`${H}.campaign().run.at`)], ['world', 'cherrygrove'], 'browser: back on the world map at Cherrygrove');

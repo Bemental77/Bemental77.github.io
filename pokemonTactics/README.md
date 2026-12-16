@@ -247,3 +247,9 @@ node tools/pokemonTactics_mapx_test.mjs        # reinforcements (arrival, telegr
 
 - No `coi-serviceworker.js`: the game needs no SharedArrayBuffer. (The Arena hub page does not load it either.)
 - No Sound button or volume bar: M1 has no sound.
+
+## v1
+
+v1 (commit 73448c98, pushed to prod 2026-12-16) is the first live release with catching: THROW a Poké Ball at a wild foe unit
+(`js/catch.js`), the Kanto (Ultra Violet) and Johto (SoulGold) story chapters, and the playtest blocker fixes covered by
+`tools/pokemonTactics_v1fix_test.mjs`. The remaining story keeps going after v1.

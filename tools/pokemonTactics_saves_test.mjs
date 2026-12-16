@@ -368,9 +368,14 @@ async function browserPart(page) {
   c.eq(note, [word('badRun'), word('setAside')], 'F101: the title says THE SAVED RUN COULD NOT BE LOADED. / IT WAS KEPT ASIDE');
   await page.eval(`${H}.press('a')`);
   c.eq(await page.eval(`${H}.cview().msg || null`), null, 'F101: A dismisses the note');
-  // a run: NEW GAME -> JOHTO -> a starter -> YES; SAVE from the node menu
-  await page.eval(`(() => { const h = ${H}; h.press('a'); if (h.campaign().scene === 'zone') h.press('a'); if (h.campaign().scene === 'fmode') h.press('a'); h.press('a'); h.press('a'); })()`);
-  c.eq(await page.eval(`${H}.campaign().scene`), 'world', 'browser: a new run is on the map');
+  // a run on the world map: v1's NEW GAME opens the story (a chapter card, then the overworld), so store a run at Route 30 (a stage node, not a
+  // walkable chapter) and CONTINUE to the map; SAVE from the node menu
+  { const idx = story.stages.findIndex((s) => s.id === 'route30'), node = G.region.nodes[G.C.nodeOfStage(idx)].id;
+    const run = { starter: 158, roster: [{ ...newMember(pack, 158, 10) }], cleared: idx, at: node, bag: {} };
+    await page.eval(`localStorage.setItem('tactics.campaign.v1', ${J(encodeSave(run, null, 1))}); true`);
+    await boot(page, URL0);
+    await page.eval(`(() => { const h = ${H}; if (h.cview().msg) h.press('a'); h.press('a'); })()`); }
+  c.eq(await page.eval(`${H}.campaign().scene`), 'world', 'browser: a stored run CONTINUEs to the map');
   await page.eval(`(() => { const h = ${H}; h.press('a'); for (let i = 0; i < 12 && h.cview().menu.rows[h.cview().menu.cursor].id !== 'save'; i++) h.press('down'); h.press('a'); })()`);
   c.eq(await page.eval(`${H}.cview().msg`), [word('saved')], 'F102: SAVE says SAVED once the write succeeded');
   c.ok((await page.eval(`${H}.persisted`)) !== undefined || (await page.eval(`!(navigator.storage && navigator.storage.persist)`)), 'F171: the page asked navigator.storage.persist() after the first save', await page.eval(`String(${H}.persisted)`));
@@ -407,7 +412,7 @@ async function browserPart(page) {
   // F97: the A that ends a battle (here: RETREAT -> YES) is not also taken by the screen after it; a later A is. The test hook's press is never swallowed.
   await page.eval(`${H}.press('a')`);                                       // CONTINUE
   c.eq(await page.eval(`${H}.campaign().scene`), 'world', 'F97: CONTINUE -> the map');
-  const nd = G.region.nodes.find((x) => (x.stages || []).some((s) => s === 0 || s === story.stages[0].id));   // (v2 merge) stage 0's node (New Bark: the friend's battle)
+  const nd = G.region.nodes[G.C.nodeOfStage(story.stages.findIndex((s) => s.id === 'route30'))];   // the stored run's next stage (Route 30: a stage node)
   await page.eval(`${H}.pointer({ kind: 'click', x: ${nd.cx}, y: ${nd.cy} })`);
   for (let i = 0; i < 60 && (await page.eval(`!!${H}.campaign().walk`)); i++) await page.eval(`${H}.tick(10)`);
   const res = await page.eval(`(() => {
@@ -416,7 +421,8 @@ async function browserPart(page) {
     h.press('a'); out.s1 = h.campaign().scene;                              // the stage row -> DEPLOY (the cursor on BEGIN)
     h.press('a'); out.s2 = h.campaign().scene;                              // BEGIN -> the battle
     for (let i = 0; i < 400 && (h.busy() || h.model().mode !== 'free'); i++) h.tick(1);
-    h.press('start'); const rows = h.view().menu.rows; let k = 0; while (h.view().menu.rows[h.view().menu.cursor].id !== 'gxRetreat' && k++ < 12) h.press('down');
+    for (let i = 0; i < 60 && !h.view().menu; i++) { h.press('start'); if (!h.view().menu) h.tick(10); }   // the phase banner can take START: retry
+    const rows = h.view().menu.rows; let k = 0; while (h.view().menu.rows[h.view().menu.cursor].id !== 'gxRetreat' && k++ < 12) h.press('down');
     h.press('a'); h.press('up'); h.press('a'); out.s3 = h.campaign().scene; // RETREAT -> YES: back on the map
     const n0 = h.swallowed | 0; h.realPress('a'); out.sw = (h.swallowed | 0) - n0; out.menu = !!h.campaign().wmenu;
     return out;

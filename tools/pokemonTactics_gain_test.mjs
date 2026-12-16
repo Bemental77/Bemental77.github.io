@@ -219,7 +219,7 @@ if (process.env.TACTICS_BROWSER === '1' && found) {
       await sleep(400);
       // (v2 merge) the stage found here may end with a member's level-up pages (the fill, then "X grew to Lv. N!" and its moves): the same chip
       // steps through them first (A finishes a fill, then each page), so it is tapped until the screen leaves the EXP screen
-      for (let i = 0; i < 12 && (await ev(`${H}.campaign().scene`)) === 'gain'; i++) {
+      for (let i = 0; i < 20 && (await ev(`${H}.campaign().scene`)) === 'gain'; i++) {
         const cv = await ev(`${H}.cview()`); const k = cv.chip || chp;
         await page.tap(r.x + ((k.x + k.w / 2) / 240) * r.w, r.y + ((k.y + k.h / 2) / 160) * r.h); await sleep(400);
       }

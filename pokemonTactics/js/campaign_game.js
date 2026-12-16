@@ -52,6 +52,19 @@ import { prizeOf, startMoney } from './money.js';
 
 //   THE STORY: beatFiles[id] (story.beats.<id>.json, boot.js fetches them) gives zone `id` its story mode (story_mode.js) when an engine table for
 //   its `engine` is here: opsTables (default { frlg: OPS_FRLG, emer: OPS_EMER }: FireRed's and Emerald's command sets). G.regions[id].storyMode.
+/** [B2] FireRed-engine item id -> the battle kit's item id with the same ROM name (case, accents and spacing ignored), 0 when the kit has none. */
+const itemKey = (n) => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+export function frlgToKit(rom, K) {
+  let map = null;
+  return (it) => {
+    if (!map) {
+      map = new Map();
+      if (K) for (let k = 1; k < 2000; k++) { const inf = K.info(k); if (inf && inf.name && !map.has(itemKey(inf.name))) map.set(itemKey(inf.name), k); }
+    }
+    if (!(it > 0 && it < FRLG.items.count)) return 0;
+    return map.get(itemKey(romName(rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen))) || 0;
+  };
+}
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null, beatFiles = null, opsTables = null }) {
   const OPS = { frlg: OPS_FRLG, emer: OPS_EMER, ...(opsTables || {}) };
   const kit = kit0 || buildKit({ rom, textManifest });
@@ -96,6 +109,11 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         regions[id].storyMode = createStoryMode({ id, rom: zk.rom, ops: OPS[bf.engine], world: zk.world, beatFile: bf, manifest: rm,
           sectionName: (sec) => sectionName(zk.rom, rm.sectionNames, sec), rivalName: () => rivalName,
           speciesName: (sp) => (P.species[sp] ? P.species[sp].label || P.species[sp].name : ''), itemName: (it) => (zk.zoneRom === 'uv' ? (it > 0 && it < FRLG.items.count ? romName(zk.rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen) : '') : P.items && P.items[it] ? P.items[it].name : ''),
+          // [B2] the run's BAG is numbered by the battle kit (kit.items), a FireRed-engine script by its own ROM: a gift reaches the bag as the kit item
+          // with the same ROM name (Oak's five POKe BALLS are Poke Balls, not kit id 4 = Master Ball); an item the kit does not have (TEACHY TV, a key
+          // item) stays in the story state only
+          nodeOf: (nid) => rg.nodes.find((n) => n.id === nid) || null,   // (playtest M4) STORY at a town starts in that town
+          bagItem: zk.zoneRom === 'uv' ? frlgToKit(zk.rom, kit.items) : (it) => it,
           moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a),
           // [story:full-2] a field move: its HM (the machine table's entry for it, item tmItem0 + k) in the story bag, and the first roster member whose species
           // can learn it (the ROM's TM/HM table, pack species.teachable) -> that member's slot; 6: none
