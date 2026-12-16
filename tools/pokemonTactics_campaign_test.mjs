@@ -241,7 +241,7 @@ async function browserJourney(page) {
   await boot(BASE + '/pokemonTactics/?seed=' + journeySeed);
   await page.eval(`${H}.pause(true)`);
   let cv = await page.eval(`${H}.cview()`);
-  c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'controls'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, CONTROLS');
+  c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'controls'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, VERSUS, CONTROLS');
   await shot('b01_title');
   await key('a');
   cv = await page.eval(`${H}.cview()`);

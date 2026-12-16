@@ -22,6 +22,7 @@ import { hintFor } from '../../pokemonarena/js/hints.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
 import { fallbacks } from './words.js';
+import { roomFromQuery } from './versus_link.js';
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
 const STEP_MS = 1000 / GBA_FPS;
@@ -53,6 +54,26 @@ async function main() {
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null;
   const mbs = (n) => (n / 1048576).toFixed(1);
+
+  /* ---- VERSUS (versus_boot.js, loaded on first use): while it is open it owns the picture and the input; leaving returns to the title ---- */
+  let vs = null, vsSha = '';
+  const vsOn = () => !!(vs && vs.active());
+  async function openVersus(at) {
+    try {
+      if (!vs) { const m = await import('./versus_boot.js'); vs = m.createVersusHost({ G, win: window, romSha: vsSha, onExit: () => { hook.versus = false; } }); }
+      await vs.open(at || {});
+      hook.versus = true;
+    } catch (e) { loopFault('versus', e); }
+  }
+  const TEXT_KEYS = { Backspace: 'backspace', Enter: 'enter', Escape: 'escape', Delete: 'delete', ArrowLeft: 'left', ArrowRight: 'right', Home: 'home', End: 'end' };
+  window.addEventListener('keydown', (e) => {
+    if (!vsOn() || !vs.wantsText() || dialogOpen || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const k = e.key;
+    if (typeof k === 'string' && k.length === 1) vs.type({ text: k }); else if (TEXT_KEYS[k]) vs.type({ key: TEXT_KEYS[k] }); else return;
+    e.preventDefault(); e.stopPropagation();
+  }, true);
+  window.addEventListener('paste', (e) => { if (!vsOn() || !vs.wantsText()) return; const t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (t) { e.preventDefault(); const m = /[?&](?:room|np)=([A-Za-z0-9]{4,8})/.exec(t); vs.type({ text: m ? m[1] : t }); } });
+  /* ---- (end VERSUS) ---- */
 
   /* ---- errors: the Arena's one error experience ---- */
   function showError(info) {
@@ -135,6 +156,7 @@ async function main() {
     T = st ? st.game.tactics : game.tactics;
     for (const e of r.effects || []) {
       if (e.type === 'controls') openControls();
+      if (e.type === 'versus') openVersus();
       if (e.mode === 'quick' && (e.type === 'start' || e.type === 'badSave')) clearSave();
       if (e.mode === 'campaign' && e.type === 'badSave') { const raw = get(CAMP_KEY); if (raw) put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); lastWritten.campaign = null; }
       if (e.type === 'newRun') { drop(CAMP_KEY); lastWritten.campaign = null; }
@@ -142,16 +164,16 @@ async function main() {
     }
     writeSave();
   }
-  const press = (a) => { if (!camp) return; run(C.press(camp, a)); };
-  const pointer = (ev) => { if (!camp) return; run(C.pointer(camp, ev)); };
+  const press = (a) => { if (vsOn()) { vs.press(a); return; } if (!camp) return; run(C.press(camp, a)); };
+  const pointer = (ev) => { if (vsOn()) { vs.pointer(ev); return; } if (!camp) return; run(C.pointer(camp, ev)); };
 
   /* ---- drawing ---- */
   const img = new ImageData(SCREEN_W, SCREEN_H);
   let lastSpoken = '', renders = 0;
   function draw() {
-    const f = G.render(camp);
+    const f = vsOn() ? vs.render() : G.render(camp);
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
-    speak(C.view(camp));
+    if (!vsOn()) speak(C.view(camp));
   }
   // a plain-text mirror of the picture for screen readers (the canvas itself has only a static label)
   function speak(v) {
@@ -217,7 +239,7 @@ async function main() {
       requestAnimationFrame(loop);
       try {
         const dt = Math.min(250, now - last); last = now;
-        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; run(C.tick(camp)); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vs.tick(); else run(C.tick(camp)); } if (n >= 8) acc = 0; }
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
     };
@@ -237,7 +259,8 @@ async function main() {
       cview: () => C.view(camp),
       press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
-      tick: (n = 1) => { for (let i = 0; i < n; i++) run(C.tick(camp)); draw(); return C.view(camp).mode || camp.scene; },
+      tick: (n = 1) => { for (let i = 0; i < n; i++) { if (vsOn()) vs.tick(); else run(C.tick(camp)); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
+      versusHost: () => vs,
       pause: (v) => { hook.paused = !!v; },
       busy: () => T.busy(model),
       hash: () => (model ? T.hash(model) : ''),
@@ -306,6 +329,9 @@ async function main() {
     if (verify) window.requestAnimationFrame(() => window.setTimeout(() => verify().then(() => { hook.rom.verified = true; }, recalledCopyFailed), 0));
     focusCanvas();
     runLoop();
+    vsSha = sha256;
+    const at = roomFromQuery(location.search);
+    if (at) openVersus(at);           // a friend's VERSUS link (or a reload of a match): straight into the room
   }
 
   const loaded = await load(earlyLoad);

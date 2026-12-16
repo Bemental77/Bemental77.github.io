@@ -71,11 +71,15 @@ export function createTactics(env) {
   const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
   const lowerFirst = (t) => (t ? t[0].toLowerCase() + t.slice(1) : t);
   const order = turnOrder('fe');
+  // VERSUS (versus.js): env.me = the side THIS machine plays (default 0: the single-player games); env.versus = true: no AI, the other side's commands
+  // come in through remote(). Every 'your side' test below reads ME; a single-player game is exactly as before (ME = 0).
+  const ME = env.me === 1 ? 1 : 0, VS = !!env.versus;
+  const rel = (side) => (side === ME ? 0 : 1);          // the side as the screen draws it: 0 = this player's, 1 = the other's
 
   /* ------------------------------------------------------------------------------------------------ helpers over a sim state */
   const nameOf = (u) => env.speciesName(u.species);
-  const subjOf = (u) => (u.side === 1 ? env.msg('pfx.foe.cap', {}) + nameOf(u) : nameOf(u));
-  const otherOf = (u) => (u.side === 1 ? lowerFirst(env.msg('pfx.foe.cap', {})) + nameOf(u) : nameOf(u));      // (scene.js monName(side, false))
+  const subjOf = (u) => (u.side !== ME ? env.msg('pfx.foe.cap', {}) + nameOf(u) : nameOf(u));
+  const otherOf = (u) => (u.side !== ME ? lowerFirst(env.msg('pfx.foe.cap', {})) + nameOf(u) : nameOf(u));      // (scene.js monName(side, false))
   function hasTargets(s, u, k, from) {
     const m = u.moves[k];
     if (!m || m.kind === 'off' || !(m.pp > 0)) return false;
@@ -128,8 +132,8 @@ export function createTactics(env) {
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
     m.mode = 'free'; m.sel = null; m.menu = null; m.target = null; m.peek = null; m.duel = null; m.result = null; m.look = null;
-    const first = m.sim.units.find((u) => u.side === 0 && u.alive);
-    const foes = m.sim.units.filter((u) => u.side === 1 && u.alive), lastT = Math.max(0, ...foes.map((u) => u.trainer | 0));
+    const first = m.sim.units.find((u) => u.side === ME && u.alive);
+    const foes = m.sim.units.filter((u) => u.side !== ME && u.alive), lastT = Math.max(0, ...foes.map((u) => u.trainer | 0));
     const leader = env.campaign ? foes.find((u) => (u.trainer | 0) === lastT) : foes[0];
     m.cursor = first ? first.cell : 0;
     const c = xy(m.cursor);
@@ -152,7 +156,7 @@ export function createTactics(env) {
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
     if (!m.sim.over) {
-      const r = m.sim.units.find((u) => u.side === 0 && order.canAct(m.sim, u.id)) || m.sim.units.find((u) => u.side === 0 && u.alive);
+      const r = m.sim.units.find((u) => u.side === ME && order.canAct(m.sim, u.id)) || m.sim.units.find((u) => u.side === ME && u.alive);
       if (r) { m.cursor = r.cell; const c = xy(r.cell); m.cam = centre(c.x, c.y, W, H); m.camGoal = m.cam; }
       m.queue.push({ k: 'banner', side: m.sim.phase, turn: m.sim.turn, t: 0 });
     }
@@ -327,8 +331,8 @@ export function createTactics(env) {
       }
       case 'banner': {
         if (a.t === 0) m.look = null;
-        if (a.t === 0 && a.side === 0) {
-          const first = m.sim.units.find((u) => u.side === 0 && u.alive);
+        if (a.t === 0 && a.side === ME) {
+          const first = m.sim.units.find((u) => u.side === ME && u.alive);
           if (first) m.cursor = first.cell;
         }
         a.t++;
@@ -347,7 +351,7 @@ export function createTactics(env) {
 
   /* ------------------------------------------------------------------------------------------------ the enemy phase */
   function enemyStep(m) {
-    if (!m.sim || m.sim.over || m.sim.phase !== 1 || busy(m)) return;
+    if (VS || !m.sim || m.sim.over || m.sim.phase !== 1 || busy(m)) return;
     if (!m.aiPending.length) m.aiPending = createFoeAi({ seed: m.seed }).nextCommands(m.sim, combat);
     const cmd = m.aiPending.shift();
     if (!cmd) return;
@@ -395,7 +399,7 @@ export function createTactics(env) {
   }
   function selectAt(m, cell) {
     const u = unitAt(m.sim, cell);
-    if (u && u.side === 0 && order.canAct(m.sim, u.id) && m.sim.phase === 0) {
+    if (u && u.side === ME && order.canAct(m.sim, u.id) && m.sim.phase === ME) {
       if (u.moved) { m.sel = { unit: u.id, stops: [u.cell], strike: strikeArea(m.sim, u, [u.cell]), moved: true }; m.mode = 'action'; m.menu = { cursor: 0 }; return 'select'; }
       const stops = reach(m.sim, u.id).stops;
       m.sel = { unit: u.id, stops, strike: strikeArea(m.sim, u, stops), moved: false };
@@ -451,15 +455,15 @@ export function createTactics(env) {
     const u = id ? unitById(m.sim, id) : null;
     if (u && u.alive) m.cursor = u.cell;
     m.sel = null;
-    if (m.sim && !m.sim.over && m.sim.phase === 0) { const nx = nextReady(m, id, 1); if (nx) m.cursor = nx.cell; }
+    if (m.sim && !m.sim.over && m.sim.phase === ME) { const nx = nextReady(m, id, 1); if (nx) m.cursor = nx.cell; }
   }
   /** Your units that can still act this phase, in unit order. */
-  function readyUnits(m) { return m.sim ? m.sim.units.filter((u) => u.side === 0 && order.canAct(m.sim, u.id)) : []; }
+  function readyUnits(m) { return m.sim ? m.sim.units.filter((u) => u.side === ME && order.canAct(m.sim, u.id)) : []; }
   /** The ready unit after (dir 1) or before (dir -1) unit id `from` (or the one under the cursor), wrapping; null when none can act. */
   function nextReady(m, from, dir) {
     const r = readyUnits(m);
     if (!r.length) return null;
-    const all = m.sim.units.filter((u) => u.side === 0);
+    const all = m.sim.units.filter((u) => u.side === ME);
     let at = all.findIndex((u) => u.id === from);
     if (at < 0) { const c = unitAt(m.sim, m.cursor); at = c ? all.findIndex((u) => u.id === c.id) : -1; }
     for (let k = 1; k <= all.length; k++) {
@@ -527,7 +531,7 @@ export function createTactics(env) {
     }
     // the map
     if (busy(m)) { if (action === 'a' || action === 'b') skipAnim(m); return out(); }
-    if (m.sim.over || m.sim.phase !== 0) return out();
+    if (m.sim.over || m.sim.phase !== ME) return out();
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
     switch (m.mode) {
       case 'free': case 'select': case 'peek':
@@ -542,7 +546,7 @@ export function createTactics(env) {
         if (action === 'l' || action === 'r' || action === 'select') {
           if (m.mode === 'select') back(m); else if (m.mode === 'peek') { m.peek = null; m.mode = 'free'; }
           const c = unitAt(m.sim, m.cursor);
-          const nx = nextReady(m, c && c.side === 0 ? c.id : null, action === 'l' ? -1 : 1);
+          const nx = nextReady(m, c && c.side === ME ? c.id : null, action === 'l' ? -1 : 1);
           if (nx) m.cursor = nx.cell;
           return out();
         }
@@ -610,7 +614,7 @@ export function createTactics(env) {
       return out();
     }
     if (busy(m)) { if (click) skipAnim(m); return out(); }
-    if (m.sim.over || m.sim.phase !== 0) return out();
+    if (m.sim.over || m.sim.phase !== ME) return out();
     switch (m.mode) {
       case 'free': case 'select': case 'peek': case 'target': {
         const c = cellAt(m, ev.x, ev.y);
@@ -624,7 +628,7 @@ export function createTactics(env) {
         if (m.mode === 'free') selectAt(m, c);
         else if (m.mode === 'select') {
           // a click off the reach: on another of your units that can still act, select it at once; anywhere else, cancel the selection
-          if (!confirmStop(m, c)) { const u = unitAt(m.sim, c); back(m); if (u && u.side === 0 && order.canAct(m.sim, u.id)) selectAt(m, c); }
+          if (!confirmStop(m, c)) { const u = unitAt(m.sim, c); back(m); if (u && u.side === ME && order.canAct(m.sim, u.id)) selectAt(m, c); }
         }
         else { m.peek = null; m.mode = 'free'; }
         return out();
@@ -676,7 +680,7 @@ export function createTactics(env) {
 
   /* ------------------------------------------------------------------------------------------------ the view */
   function unitInfo(m, u, hp) {
-    return { id: u.id, side: u.side, species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species) };
+    return { id: u.id, side: rel(u.side), species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species) };
   }
   function view(m) {
     const v = { scene: m.scene, tick: m.tick };
@@ -689,15 +693,15 @@ export function createTactics(env) {
     v.cam = { x: m.cam.x, y: m.cam.y };
     v.phase = s.phase; v.turn = s.turn;
     const blinkOn = ((m.tick / TIMING.blink) | 0) % 2 === 0;
-    const idle0 = !busy(m) && m.scene === 'map' && s.phase === 0 && !s.over;
+    const idle0 = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
     const topUnit = idle0 ? unitAt(s, m.cursor) : null;
     v.units = s.units.map((u) => {
       const sh = m.shown[u.id];
       const ready = u.alive && u.side === s.phase && !u.acted && !s.over;
       const idleStep = ready && !sh.walking ? (((m.tick / TIMING.idle) | 0) & 1) : sh.step;
-      return { id: u.id, side: u.side, species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id) };
+      return { id: u.id, side: rel(u.side), species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id) };
     });
-    const idle = !busy(m) && m.scene === 'map' && s.phase === 0 && !s.over;
+    const idle = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
     v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) } : null;
     // the range overlay: LAYERS of cells, each drawn at its own depth (screen.js SHADE) on the frames where it is on. The reach (or a foe's reach)
     // is steady; the attack ring around it blinks (where the unit could strike from some stop). Aiming: the cells a move can be aimed at blink, the
@@ -742,19 +746,19 @@ export function createTactics(env) {
     // the exchange: both units' HP while a fight is shown
     if (m.duel) {
       const a = unitById(s, m.duel.a), d = unitById(s, m.duel.d);
-      const L = a.side === 0 ? a : d, R = a.side === 0 ? d : a;
+      const L = a.side === ME ? a : d, R = a.side === ME ? d : a;
       v.duel = { left: unitInfo(m, L, m.shown[L.id].hp), right: unitInfo(m, R, m.shown[R.id].hp) };
     }
     const a = m.cur || null;
     if (m.scene === 'map' && !s.over && !(a && a.k === 'banner') && !v.duel && !v.forecast && !v.moves && !(a && a.k === 'msg')) {
-      const mine = s.units.filter((u) => u.side === 0 && u.alive), rdy = readyUnits(m).length;
+      const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length;
       const up = (v.info && v.info.place === 'top') || (v.cursor && v.cursor.y - m.cam.y < 40) || (v.menu && v.menu.y < 40 && v.menu.x > 120);
-      v.turnTag = { side: s.phase, place: up ? 'bottom' : 'top', lines: [word('turn', { n: s.turn }), s.phase === 0 ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };
+      v.turnTag = { side: rel(s.phase), place: up ? 'bottom' : 'top', lines: [word('turn', { n: s.turn }), s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };
     }
     if (a && a.k === 'msg') v.msg = a.lines.slice();
-    if (a && a.k === 'banner') v.banner = { lines: [word(a.side === 0 ? 'playerPhase' : 'enemyPhase'), word('turn', { n: a.turn })], side: a.side };
+    if (a && a.k === 'banner') v.banner = { lines: [word(a.side === ME ? 'playerPhase' : 'enemyPhase'), word('turn', { n: a.turn })], side: rel(a.side) };
     if (m.scene === 'result' && m.result) {
-      v.result = { winner: m.result.winner, lines: msgSteps(env.msg(m.result.winner === 0 ? 'result.win' : 'result.lose', { foeName: env.foeName }))[0].lines, menu: { rows: resultRows(), cursor: m.result.cursor, ...GEOM.resultMenu } };
+      v.result = { winner: m.result.winner, lines: msgSteps(env.msg(m.result.winner === ME ? 'result.win' : 'result.lose', { foeName: env.foeName }))[0].lines, menu: { rows: resultRows(), cursor: m.result.cursor, ...GEOM.resultMenu } };
     }
     v.mode = busy(m) ? 'busy' : m.mode;
     return v;
@@ -775,7 +779,17 @@ export function createTactics(env) {
     /** sim.hash of the live state ('' before a game). */
     hash: (m) => (m.sim ? simHash(m.sim) : ''),
     /** Is something being shown (a walk, a message, the banner, the enemy phase's own moves)? */
-    busy: (m) => busy(m) || !!(m.sim && !m.sim.over && m.sim.phase === 1),
+    busy: (m) => busy(m) || !!(m.sim && !m.sim.over && m.sim.phase !== ME),
+    /** VERSUS: the other player's command, received over the link: stepped through sim.js (throws SimError when it is illegal here) and shown
+     *  like a foe's. -> { model, effects }. */
+    remote(m0, cmd) {
+      const m = clone(m0);
+      const u = cmd && cmd.unit ? unitById(m.sim, cmd.unit) : null;
+      if (u && u.cell >= 0) m.cursor = u.cell;
+      apply(m, cmd);
+      return { model: m, effects: [] };
+    },
+    me: ME,
     cellAt, GEOM,
   };
 }

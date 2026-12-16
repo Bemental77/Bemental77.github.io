@@ -69,7 +69,7 @@ export function createCampaign(host) {
   function titleRows(c) {
     const rows = [];
     if (c.saved || c.quickSave) rows.push({ id: 'continue', label: word('continue') });
-    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'controls', label: word('controls') });
+    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'versus', label: word('versus') }, { id: 'controls', label: word('controls') });     // VERSUS: versus.js (boot.js hands the picture to it)
     return rows;
   }
   function init({ seed = 1, saved = null, quick = null } = {}) {
@@ -151,6 +151,7 @@ export function createCampaign(host) {
         if (action !== 'a' && action !== 'start') return out();
         const id = rows[c.cur].id;
         if (id === 'controls') { fx.push({ type: 'controls' }); return out(); }
+        if (id === 'versus') { fx.push({ type: 'versus' }); return out(); }
         if (id === 'new') { c.scene = 'starter'; c.cur = 1; c.confirm = null; c.run = null; return out(); }
         if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed); if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
         if (id === 'continue') {

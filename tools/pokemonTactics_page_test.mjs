@@ -89,16 +89,16 @@ async function desktopArm(page) {
   const visible = await page.eval(`[...document.querySelectorAll('#top button, #top a')].filter((e) => e.offsetParent !== null).map((e) => e.id || e.className)`);
   c.eq(visible.sort(), ['controlsBtn', 'fullBtn', 'homeLink'].sort(), 'the header carries Home, Fullscreen and Controls only', J(visible));
 
-  // the title is the campaign's (NEW GAME, QUICK BATTLE, CONTROLS): the Controls panel from its CONTROLS row: down, down, A -> open; B (Escape) closes
-  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'controls'], 'the title offers NEW GAME, QUICK BATTLE, CONTROLS');
-  await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a);
+  // the title is the campaign's (NEW GAME, QUICK BATTLE, VERSUS, CONTROLS): the Controls panel from its CONTROLS row: down x3, A -> open; B (Escape) closes
+  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'controls'], 'the title offers NEW GAME, QUICK BATTLE, VERSUS, CONTROLS');
+  await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a);
   await page.waitFor(`${H}.dialogOpen()`, { timeoutMs: 10000 }).catch(() => false);
   c.ok(await page.eval(`${H}.dialogOpen() && !document.getElementById('controlsDialog').hidden`), 'the title CONTROLS row opens the Controls panel');
   await shot(page, 'd02_controls');
   await page.press('Escape', 'Escape', 27); await sleep(250);
   c.ok(!(await page.eval(`${H}.dialogOpen()`)), 'Escape closes the Controls panel');
   await page.eval(`document.getElementById('hub').focus()`);
-  await page.press(...KEY.up); await sleep(80);
+  await page.press(...KEY.up); await sleep(80); await page.press(...KEY.up); await sleep(80);
   c.eq((await page.eval(`${H}.cview()`)).title.menu.cursor, 1, 'the cursor is on QUICK BATTLE');
   await page.press(...KEY.a); await sleep(80);
   c.eq(await page.eval(`${H}.stageId()`), 'violet-gym', 'QUICK BATTLE starts the one-stage Violet Gym battle');
