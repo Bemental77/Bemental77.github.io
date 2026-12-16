@@ -90,15 +90,19 @@ async function desktopArm(page) {
   const visible = await page.eval(`[...document.querySelectorAll('#top button, #top a')].filter((e) => e.offsetParent !== null).map((e) => e.id || e.className)`);
   c.eq(visible.sort(), ['controlsBtn', 'fullBtn', 'homeLink'].sort(), 'the header carries Home, Fullscreen and Controls only', J(visible));
 
-  // the title is the campaign's (NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS, SOUND): the Controls panel from its CONTROLS row: down x4, A -> open; B (Escape) closes
-  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'controls', 'gxSpeed', 'sound'], 'the title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS, SPEED, SOUND');
-  await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a);
+  // the title is the campaign's (NEW GAME, QUICK BATTLE, VERSUS, TRAINER, OPTIONS): the Controls panel from OPTIONS > CONTROLS: down x4, A, A -> open; B (Escape) closes
+  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'options'], 'the title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, OPTIONS (CONTROLS, SPEED, SOUND are in OPTIONS)');
+  // OPTIONS (down x4, A) -> CONTROLS (its first row, A)
+  await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a); await sleep(80);
+  c.eq(await page.eval(`${H}.campaign().scene`), 'options', 'the title OPTIONS row opens OPTIONS');
+  await page.press(...KEY.a);
   await page.waitFor(`${H}.dialogOpen()`, { timeoutMs: 10000 }).catch(() => false);
-  c.ok(await page.eval(`${H}.dialogOpen() && !document.getElementById('controlsDialog').hidden`), 'the title CONTROLS row opens the Controls panel');
+  c.ok(await page.eval(`${H}.dialogOpen() && !document.getElementById('controlsDialog').hidden`), 'OPTIONS > CONTROLS opens the Controls panel');
   await shot(page, 'd02_controls');
   await page.press('Escape', 'Escape', 27); await sleep(250);
   c.ok(!(await page.eval(`${H}.dialogOpen()`)), 'Escape closes the Controls panel');
   await page.eval(`document.getElementById('hub').focus()`);
+  await page.press(...KEY.b); await sleep(80);                                   // B: OPTIONS -> the title, the cursor on OPTIONS
   await page.press(...KEY.up); await sleep(80); await page.press(...KEY.up); await sleep(80); await page.press(...KEY.up); await sleep(80);
   c.eq((await page.eval(`${H}.cview()`)).title.menu.cursor, 1, 'the cursor is on QUICK BATTLE');
   await page.press(...KEY.a); await sleep(80);
@@ -214,13 +218,15 @@ async function mobileArm(page) {
   c.eq(st2, 'ready', 'mobile save: the page boots again after the reload');
   await sleep(300);
   const tv = await page.eval(`${H}.view()`);
-  c.eq(tv.title && tv.title.menu.rows[0].id, 'continue', 'mobile save: the title offers CONTINUE first', J(tv.title && tv.title.menu.rows.map((r) => r.id)));
+  // (F95) a suspended quick battle is its own row, RESUME QUICK BATTLE (CONTINUE is the campaign's only)
+  const qr = tv.title ? tv.title.menu.rows.findIndex((r) => r.id === 'quick') : -1;
+  c.eq(tv.title && tv.title.menu.rows[qr] && tv.title.menu.rows[qr].label, 'RESUME QUICK BATTLE', 'mobile save: the title offers RESUME QUICK BATTLE', J(tv.title && tv.title.menu.rows.map((r) => r.id)));
   await shot(page, 'm05_continue');
   const tm = tv.title.menu;
-  await tapLogical(page, tm.x + 8, tm.y + 6);
+  await tapLogical(page, tm.x + 8, tm.y + qr * tm.pitch + 6);
   await sleep(300);
   const after = await page.eval(`({ hash: ${H}.hash(), n: ${H}.commands().length, scene: ${H}.model().scene })`);
-  c.eq(after.scene, 'map', 'mobile save: tapping CONTINUE goes back to the map');
+  c.eq(after.scene, 'map', 'mobile save: tapping RESUME QUICK BATTLE goes back to the map');
   c.eq(after.n, before.n, 'mobile save: the resumed game has the same commands');
   c.eq(after.hash, before.hash, 'mobile save: the resumed game state hash equals the state before the reload');
   await page.eval(`${H}.pause(false)`); await sleep(800); await shot(page, 'm06_resumed');

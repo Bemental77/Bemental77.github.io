@@ -67,7 +67,7 @@ export function createGenre(env, api) {
     rows.push({ id: 'gxDanger', label: word(g.danger ? 'txDangerOn' : 'txDangerOff'), disabled: false });     // (touch has no SELECT: the same toggle)
     rows.push({ id: 'gxRewind', label: word('txRewind', { n: g.wheel.charges }), disabled: !(g.wheel.charges > 0 && TW.depth(g.wheel) > 0) });
     rows.push({ id: 'gxSpeed', label: speedLabel(g.speed), disabled: false });
-    if (env.campaign) rows.push({ id: 'gxRetreat', label: word('txRetreat'), disabled: false });
+    rows.push({ id: 'gxRetreat', label: word('txRetreat'), disabled: false });     // the campaign: back to the map; the quick battle: back to the title, its suspend erased (F95)
     rows.push(base.find((r) => r.id === 'back'));
     return rows;
   }

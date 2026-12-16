@@ -320,7 +320,38 @@ export function frlgRegionPicture(uv, R) {
     const c = (v ? (bank < R.banks ? bank : 0) * 16 + v : 0) * 4, o = (py * W + px) * 4;
     out[o] = pal[c]; out[o + 1] = pal[c + 1]; out[o + 2] = pal[c + 2]; out[o + 3] = 255;
   }
-  return { width: W, height: H, rgba: out };
+  return { width: W, height: H, rgba: fillFrame(out, W, H) };
+}
+/** SITE CHOICE (RULES.md "Zones", F63): the FRLG town map draws its map inside a black backdrop and a white rule (the game puts its own frame and
+ *  name boxes there); this game's world map is the whole 240x160 picture, so each edge band is filled with the map's own edge tiles repeated
+ *  (clamp to edge, in whole 8-px tiles: every pixel stays a ROM pixel of this picture). A band is a run of edge columns / rows with at most two
+ *  colours (the black and the white of the frame); the map's columns and rows have more. The tile repeated is the edge tile of that tile row
+ *  (column), or the first plain one (at most 3 colours: sea, land) within 4 tiles inward, so a button drawn at the map's edge is never repeated. */
+export function fillFrame(rgba, W = 240, H = 160) {
+  const key = (x, y) => { const o = (y * W + x) * 4; return (rgba[o] << 16) | (rgba[o + 1] << 8) | rgba[o + 2]; };
+  const colours = (n, at, cap = 3) => { const s = new Set(); for (let i = 0; i < n && s.size <= cap; i++) s.add(at(i)); return s.size; };
+  const bandCol = (x) => colours(H, (y) => key(x, y), 2) <= 2, bandRow = (y) => colours(W, (x) => key(x, y), 2) <= 2;
+  let x0 = 0, x1 = W - 1, y0 = 0, y1 = H - 1;
+  while (x0 < W / 2 && bandCol(x0)) x0++;
+  while (x1 > W / 2 && bandCol(x1)) x1--;
+  while (y0 < H / 2 && bandRow(y0)) y0++;
+  while (y1 > H / 2 && bandRow(y1)) y1--;
+  if (x0 === 0 && x1 === W - 1 && y0 === 0 && y1 === H - 1) return rgba;
+  const L = x0 + ((8 - (x0 & 7)) & 7), R = ((x1 + 1) & ~7) - 8, T = y0 + ((8 - (y0 & 7)) & 7), B = ((y1 + 1) & ~7) - 8;   // whole tiles inside the map
+  const plain = (tx, ty) => colours(64, (i) => key(tx + (i & 7), ty + (i >> 3))) <= 3;
+  const pick = (edge, step, isPlain) => { for (let k = 0; k < 5; k++) if (isPlain(edge + k * step)) return edge + k * step; return edge; };
+  const ty0 = (y) => (y < T ? T : y >= B + 8 ? B : y & ~7), tx0 = (x) => (x < L ? L : x >= R + 8 ? R : x & ~7);
+  const out = new Uint8Array(rgba);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const inX = x >= L && x < R + 8, inY = y >= T && y < B + 8;
+    if (inX && inY) continue;
+    let X, Y;
+    if (!inX) { const ty = ty0(y); X = (x < L ? pick(L, 8, (tx) => plain(tx, ty)) : pick(R, -8, (tx) => plain(tx, ty))) + (x & 7); Y = ty + (y & 7); }
+    else { const tx = tx0(x); Y = (y < T ? pick(T, 8, (ty) => plain(tx, ty)) : pick(B, -8, (ty) => plain(tx, ty))) + (y & 7); X = tx + (x & 7); }
+    const o = (y * W + x) * 4, q = (Y * W + X) * 4;
+    out[o] = rgba[q]; out[o + 1] = rgba[q + 1]; out[o + 2] = rgba[q + 2]; out[o + 3] = 255;
+  }
+  return out;
 }
 /** The box of each map section on the region map: the bounding cells of the section in the ROM's section grid (S.grid: S.layers layers of S.w x S.h
  *  bytes, FireRed's sRegionMapSections: layer 0 the towns and routes, layer 1 the dungeons drawn over them; S.none = no section), drawn at

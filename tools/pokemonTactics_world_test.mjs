@@ -19,7 +19,7 @@ const manifest = rd(tfile('stage.manifest.json')), storyManifest = rd(tfile('sto
 const { buildCampaignGame } = await tmod('campaign_game.js');
 const W = await tmod('world.js');
 const { encodeSave, decodeSave, newMember, expGain, SAVE_SCHEMA } = await tmod('progress.js');
-const { WORDS, isLedgerText } = await tmod('words.js');
+const { WORDS, isLedgerText, word } = await tmod('words.js');
 const { classifyGrid, stepTo } = await tmod('terrain.js');
 const { spawnCells } = await tmod('reach.js');
 const { loadFieldStage } = await tmod('field.js');
@@ -168,7 +168,7 @@ function journey(seed, starterIdx) {
   if (m.scene !== 'gain' && m.scene !== 'story') return null;
   log.wildGain = m;
   m = C.press(m, 'a').model; log.wildRecruit = m;
-  if (m.scene === 'recruit') m = C.press(m, 'a').model;
+  if (m.scene === 'recruit') { c.eq(m.recruit.cursor, m.recruit.options.length, 'F97: RECRUIT opens on SKIP'); m = C.press(m, 'left').model; while (m.recruit.cursor > 0) m = C.press(m, 'left').model; m = C.press(m, 'a').model; }   // the cursor to the first wild Pokemon, then A
   log.afterWild = m;
   return log;
 }
@@ -228,7 +228,8 @@ if (J1) {
   c.eq(m.run.roster.map((x) => x.species), [order0[1], order0[0], ...order0.slice(2)], 'A on another member swaps the two (Fire Emblem preparations)');
   m = C.press(m, 'b').model; c.eq([m.scene, !!m.wmenu], ['world', true], 'B leaves the party back to the town menu');
   // SAVE + the save record
-  m = menuTo(m, 'save'); c.eq(m.wmsg, [WORDS.saved], 'SAVE shows SAVED');
+  m = menuTo(m, 'save'); c.eq(m.wmsg, [WORDS.saving], 'SAVE says SAVING... until the page has written it (F102)');
+  c.eq(C.saveResult(m, true).wmsg, [WORDS.saved], 'SAVE shows SAVED once the write succeeded'); c.eq(C.saveResult(m, false).wmsg, [WORDS.notSaved, WORDS.noStorage], 'a refused write: NOT SAVED + why (F102)'); m = C.saveResult(m, true);
   const rec = C.saveRecord(m);
   c.ok(rec && rec.key === 'campaign' && rec.record.run.at === 'cherrygrove' && rec.record.battle === null, 'the save record holds the run at Cherrygrove');
   const back = decodeSave(pack, encodeSave(rec.record.run, null, 3), story.stages.length, SW);
@@ -245,8 +246,12 @@ if (J1) {
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mvv of pack.moves) if (mvv && mvv.name) names.add(mvv.name);
   for (const s of story.stages) names.add(s.name); for (const n of NODES) names.add(n.name);
   for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) names.add(G.kit.text.compose('stat.' + k, {}));
+  // (saves track) the summary's ROM ability name + short text and ROM nature names; a stage row's title: its last ROM trainer (class + name) + the words.js +N
+  for (const a of pack.abilities || []) if (a) { names.add(a.name); names.add(String(a.short || '').replace(/\n/g, ' ')); }
+  for (const n of pack.natures || []) if (n) names.add(n.name);
+  for (const st of story.stages) for (const s0 of story.starters) { const ts = st.trainers(s0.species), t = ts[ts.length - 1]; if (!t) continue; const nm = [t.trainer.className, t.trainer.name].filter(Boolean).join(' '); names.add(nm); names.add(nm + ' ' + word('plusN', { n: ts.length - 1 })); }
   const lines = story.stages.flatMap((st) => ST.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
-  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
+  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR|UP|DOWN)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the world screens drew is a ROM name, a ROM stat word, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
   for (const k of ['wild', 'wildBattle', 'center', 'party', 'save', 'swap', 'healed', 'hpOf']) { const s = WORDS[k].replace(/\{[a-z]\}/g, '1'); c.eq(G.kit.ui.safeText(s), s, 'world ledger word is in the ROM font: ' + k); }
@@ -393,8 +398,8 @@ async function browserJourney(page) {
   cv = await ev(`${H}.cview()`);
   c.ok(cv.scene === 'gain' || cv.scene === 'story', 'browser: the wild battle is won', cv.scene);
   await shot('b07_wild_gain');
-  await key('a');
-  if ((await ev(`${H}.campaign().scene`)) === 'recruit') { await ev(`${H}.tick(1)`); await shot('b08_wild_recruit'); await key('a'); }
+  await sleep(350); await key('a');                                           // (F97) a real A in the first 300 ms of a result screen is swallowed
+  if ((await ev(`${H}.campaign().scene`)) === 'recruit') { await ev(`${H}.tick(1)`); await shot('b08_wild_recruit'); await sleep(350); await key('a'); }
   c.eq([(await camp()).scene, (await camp()).run.at], ['world', 'route30'], 'browser: back on the map at Route 30 after the wild battle');
   await tapNode('cherrygrove');
   await menuRow('center');

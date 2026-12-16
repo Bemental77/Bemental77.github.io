@@ -139,7 +139,7 @@ const UW = WF.loadFrlgWorld(uv, G.kit.world);
 const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findIndex((n) => n.id === id);
 {
   c.eq(G.order, ['johto', 'kanto-uv', 'kanto'], 'with Ultra Violet in, the zones in order: Johto, Kanto (Ultra Violet), the hidden SoulGold Kanto');
-  c.eq(G.zones(), [{ id: 'johto', ready: true }, { id: 'kanto-uv', ready: true }], 'the zone list: JOHTO and KANTO, both ready');
+  c.eq(G.zones(), [{ id: 'johto', ready: true, pct: 100 }, { id: 'kanto-uv', ready: true, pct: 100 }], 'the zone list: JOHTO and KANTO, both ready');
   c.eq(G.regionErrors, {}, 'no zone failed to load');
   c.eq(K.pack.zoneRom, 'uv', 'the Kanto zone has its own pack: Ultra Violet\'s');
   // Oak's starter event: the lab script's setvar 0x4002 commands
@@ -297,7 +297,7 @@ async function browserJourney(page) {
   c.eq([(await ev(`${H}.cview()`)).scene, run.region, run.at, run.starter], ['world', 'kanto-uv', 'pallet', 4], 'browser: the Kanto run opens on the Ultra Violet world at Pallet Town');
   await ev(`${H}.tick(1)`); await shot('b03_world');
   const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-  c.eq(saved && [saved.v, saved.run.region], [5, 'kanto-uv'], 'browser: the autosave carries run.region kanto-uv');
+  c.eq(saved && [saved.v, saved.run.region], [6, 'kanto-uv'], 'browser: the autosave (schema 6) carries run.region kanto-uv');
   await key('a'); await key('a');
   c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: Pallet Town -> stage 1 -> deploy');
   for (let i = 0; i < 8 && (await ev(`${H}.campaign().cur`)) !== (await ev(`${H}.campaign().run.roster.length`)); i++) await key('right');

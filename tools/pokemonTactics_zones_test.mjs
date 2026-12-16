@@ -41,7 +41,7 @@ c.eq([storyManifest.schema, storyManifest.order], [2, ['johto', 'kanto-uv', 'kan
 c.eq(S.regionIds(storyManifest), ['johto', 'kanto-uv', 'kanto'], 'regionIds reads the zone order');
 c.eq(G.order, ['johto', 'kanto'], 'the SoulGold zones load from the ROM (the Ultra Violet zone waits for its ROM)');
 c.eq(G.regionErrors, {}, 'no zone failed to load');
-c.eq([G.zones(), G.romsWanted()], [[{ id: 'johto', ready: true }, { id: 'kanto-uv', ready: false }], ['uv']], 'the zone list: JOHTO and KANTO (waiting for Ultra Violet); the hidden SoulGold Kanto is not listed');
+c.eq([G.zones(), G.romsWanted()], [[{ id: 'johto', ready: true, pct: 100 }, { id: 'kanto-uv', ready: false, pct: null }], ['uv']], 'the zone list: JOHTO and KANTO (waiting for Ultra Violet); the hidden SoulGold Kanto is not listed (pct: how much of its ROM has arrived, null before its download starts: F105)');
 c.eq([storyManifest.regions.kanto.hidden, G.regions.kanto.hidden], [true, true], 'the SoulGold stand-in Kanto is flagged hidden (kept for saves)');
 let old = null;
 try { old = JSON.parse(execFileSync('git', ['show', 'fa7806ff:pokemonTactics/story.manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_e) { old = null; }
@@ -86,7 +86,7 @@ if (old) {
   c.eq([G3.order, Object.keys(G3.regionErrors)], [['johto'], ['kanto']], 'a zone that does not load from the ROM is left out of the picker (never shown disabled)');
   c.eq(G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene, 'zone', 'the picker still lists KANTO (Ultra Violet) while its ROM may come');
   G3.failRom('uv');
-  c.eq([G3.zones(), G3.romsWanted(), G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene], [[{ id: 'johto', ready: true }], [], 'fmode'], 'Ultra Violet unavailable: its zone is hidden, and with one zone left the picker is skipped');   // [trackA:fainting] (then FAINTED POKeMON)
+  c.eq([G3.zones(), G3.romsWanted(), G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene], [[{ id: 'johto', ready: true, pct: 100 }], [], 'fmode'], 'Ultra Violet unavailable: its zone is hidden, and with one zone left the picker is skipped');   // [trackA:fainting] (then FAINTED POKeMON)
 }
 
 /* ------------------------------------------------------------------------------------------------ 2. the hidden SoulGold Kanto (kept for saves) */
@@ -190,7 +190,7 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
 
 /* ------------------------------------------------------------------------------------------------ 3. the save: schema 4, run.region */
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [5, [1, 2, 3, 4, 5]], 'the campaign save is schema 5 (run.region from 4, run.story from 5); schemas 1-4 are still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [6, [1, 2, 3, 4, 5, 6]], 'the campaign save is schema 6 (run.region from 4, run.story from 5, stage ids + the saves track from 6); schemas 1-5 are still read');
   const SW = G.saveWorld, NJ = G.regions.johto.story.stages.length, NK = K.story.stages.length;
   c.eq(Object.keys(SW.regions), ['johto', 'kanto'], 'the save checks know every zone');
   const runJ = { starter: 155, roster: [{ species: 155, level: 7, exp: 300, held: 0, hp: 9 }], cleared: 2, at: 'route30', bag: { 17: 2 } };
@@ -204,7 +204,7 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runJ, region: 'johto', at: 'pewter' }, null, 1), NJ, SW), null, 'a Johto run standing on a Kanto node is refused');
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runK, region: 'hoenn' }, null, 1), NJ, SW), null, 'a save in an unknown zone is refused');
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runK, cleared: NK + 1 }, null, 1), NJ, SW), null, 'a Kanto run past Kanto\'s story length is refused');
-  c.eq(P.decodeSave(pack, JSON.stringify({ v: 6, kind: 'tactics.campaign', run: runK, battle: null }), NJ, SW), null, 'a newer schema (6) is not read');
+  c.eq(P.decodeSave(pack, JSON.stringify({ v: P.SAVE_SCHEMA + 1, kind: 'tactics.campaign', run: runK, battle: null }), NJ, SW), null, 'a newer schema (' + (P.SAVE_SCHEMA + 1) + ') is not read');
   const kb = { kind: 'story', stage: 2, node: 'pewter', deploy: [0], roster: [runK.roster[0]], seed: 3, commands: [], bag: {} };
   const db = P.decodeSave(pack, P.encodeSave(runK, kb, 1), NJ, SW);
   c.eq(db && db.battle, kb, 'a Kanto story battle in progress round-trips');
@@ -221,7 +221,7 @@ let firstKanto = null;
   let v = C.view(m);
   c.eq([m.scene, v.header, v.zones.map((z) => z.id), v.zones.map((z) => z.label)], ['zone', WORDS.chooseZone, ['johto', 'kanto-uv'], [WORDS.zoneJohto, WORDS.zoneKanto]], 'NEW GAME opens CHOOSE A STARTING ZONE: JOHTO, KANTO (site words)');
   c.ok(!opened.effects.some((e) => e.type === 'zoneList'), 'opening the zone list on JOHTO asks for no ROM (a player who picks Johto never downloads Ultra Violet)');
-  c.eq(v.zones.map((z) => [z.sub, z.ready]), [[G.regions.johto.region.nodes[G.regions.johto.region.start].name, true], [WORDS.zoneLoading, false]], 'JOHTO shows its start town\'s ROM name; KANTO shows LOADING... until Ultra Violet arrives');
+  c.eq(v.zones.map((z) => [z.sub, z.ready]), [[G.regions.johto.region.nodes[G.regions.johto.region.start].name, true], [WORDS.zoneTap, false]], 'JOHTO shows its start town\'s ROM name; KANTO shows CHOOSE TO LOAD until its download starts (F105)');
   snap(m, 'zone-johto');
   const dn = C.press(m, 'down'); m = dn.model; v = C.view(m);
   c.eq([v.preview, v.zones[1].on], [null, true], 'down moves to KANTO; nothing to preview while its ROM is on the way');
@@ -245,7 +245,7 @@ let firstKanto = null;
     c.eq(C.press(C.press(C.init({ seed: 1, held: { region: 'kanto-uv', ready: true } }), 'down').model, 'a').effects.map((e) => e.type), ['swapRun'], 'A on an enabled KANTO RUN asks the page to swap the runs (effect swapRun)');
     c.eq(heldRow({ region: 'johto' }).filter((r) => r.id === 'held').map((r) => r.label), [WORDS.zoneJohto + ' ' + WORDS.heldRun], 'a held Johto run reads JOHTO RUN');
     c.eq(heldRow(null).some((r) => r.id === 'held'), false, 'no held run: no row');
-    for (let n = 1; n <= 8; n++) { const g = titleGeom(n); c.ok(g.y >= 58 && g.y + n * g.pitch <= 152 && g.pitch >= 11, 'the title menu of ' + n + ' rows fits between the title window and the picture\'s bottom (y ' + g.y + ', pitch ' + g.pitch + ')'); }
+    for (let n = 1; n <= 7; n++) { const g = titleGeom(n); c.ok(g.y >= 52 && g.y + n * g.pitch <= 154 && g.pitch >= 14, 'the title menu of ' + n + ' rows fits between the title window and the picture\'s bottom (y ' + g.y + ', pitch ' + g.pitch + ')'); }
   }
   // a SoulGold Kanto run saved before Ultra Violet came: CONTINUE plays it on (the hidden zone)
   const legacy = P.decodeSave(pack, P.encodeSave({ starter: K.story.starters[1].species, roster: [{ species: K.story.starters[1].species, level: 5, exp: 0, held: 0 }], cleared: 0, at: 'pallet', bag: {}, region: 'kanto' }, null, 1), G.story.stages.length, G.saveWorld);

@@ -21,7 +21,7 @@ const { expAt, expGain, gainExp, evolutionAt, newMember, encodeSave, decodeSave,
 const { levelUpMoves } = await tmod('units.js');
 const { step } = await tmod('sim.js');
 const { createFoeAi } = await tmod('foe_ai.js');
-const { WORDS, isLedgerText } = await tmod('words.js');
+const { WORDS, isLedgerText, word } = await tmod('words.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 const SMJ = (await tmod('story.js')).regionManifest(storyManifest, 'johto');       // (zones) the Johto zone as a schema-1 manifest
 const { story, C } = G, pack = G.kit.pack, SW = G.saveWorld;
@@ -200,14 +200,17 @@ for (const [i, st] of story.stages.entries()) {
   c.eq([0, 1, 2, 3].map((i) => reds(f, at(i).x, at(i).y, GR.w, GR.h)), [0, 0, 0, 0], 'DEPLOY: no other cell is ringed');
   const greyOf = (rgba, i) => { const o = ((at(i).y + 10) * 240 + at(i).x + 60) * 4; return [rgba[o], rgba[o + 1], rgba[o + 2]].join(','); };
   const dp2 = JSON.parse(JSON.stringify(dp)); dp2.cur = 0; const f2 = G.render(dp2).rgba;
-  c.eq(greyOf(f, 4), greyOf(f2, 4), 'DEPLOY: a left-out member keeps its grey fill under the cursor (the cursor no longer hides in / out)');
-  c.ok(greyOf(f2, 0) !== greyOf(f2, 4), 'DEPLOY: in and out members have different fills');
+  // ONE SELECTION RULE (F30): the cursor's cell is the only one with the 'sel' fill; IN / OUT is a WORD on the cell, never a fill
+  c.ok(greyOf(f, 4) !== greyOf(f2, 4), 'DEPLOY: the cell under the cursor has its own fill (the highlight), whatever its state', [greyOf(f, 4), greyOf(f2, 4)]);
+  c.eq(greyOf(f2, 1), greyOf(f2, 4), 'DEPLOY: an IN member and an OUT member away from the cursor share one fill (the state is not a colour)');
+  const dv = C.view(dp2).cells;
+  c.eq(dv.map((x) => x.tag), [0, 1, 2, 3, 4].map((i) => word(i < 4 ? 'deployIn' : 'deployOut')), 'DEPLOY: each cell says IN or OUT in words');
   const begin = JSON.parse(JSON.stringify(dp)); begin.cur = 5; const fb = G.render(begin).rgba;
   c.ok(reds(fb, CH.x, CH.y, CH.w, CH.h) > 0 && reds(f, CH.x, CH.y, CH.w, CH.h) === 0, 'DEPLOY: BEGIN under the cursor is ringed, and not otherwise');
   const rc = JSON.parse(JSON.stringify(w)); Object.assign(rc, { scene: 'recruit', battle: null, recruit: { options: [{ species: 16, level: 4 }, { species: 19, level: 3 }], cursor: 1 } });
   const fr = G.render(rc).rgba;
   c.ok(reds(fr, at(1).x, at(1).y, GR.w, GR.h) > 0 && reds(fr, at(0).x, at(0).y, GR.w, GR.h) === 0 && reds(fr, CH.x, CH.y, CH.w, CH.h) === 0, 'RECRUIT: only the option under the cursor is ringed');
-  c.eq(greyOf(fr, 0), greyOf(f2, 0), 'RECRUIT: an option not under the cursor is drawn choosable (the normal fill), not grey');
+  c.eq(greyOf(fr, 0), greyOf(f2, 1), 'RECRUIT: an option not under the cursor has the normal fill (the same as any cell away from the cursor)');
   // the EXP screen and the items screen have no grid cursor: NEXT is the only thing A presses, so it is drawn selected (it used to look unselected)
   const gn = JSON.parse(JSON.stringify(w)); Object.assign(gn, { scene: 'gain', battle: null, gain: { rows: [{ species: story.starters[0].species, level: 9, exp: 40, up: true }] } });
   const fg = G.render(gn).rgba;
@@ -309,9 +312,11 @@ if (won) {
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mv of pack.moves) if (mv && mv.name) names.add(mv.name);
   for (const it of pack.items) if (it && it.name) names.add(it.name);          // (items track) ROM item names (the stage's drops and spoils)
   for (const st of story.stages) names.add(st.name);
+  // a stage's menu title (F64): its last trainer's ROM class + ROM name, and the words.js +N for the others
+  for (const st of story.stages) for (const s0 of story.starters) { const ts = st.trainers(s0.species), t = ts[ts.length - 1]; if (!t) continue; const nm = [t.trainer.className, t.trainer.name].filter(Boolean).join(' '); names.add(nm); names.add(nm + ' ' + word('plusN', { n: ts.length - 1 })); }
   for (const id of G.order) for (const n of G.regions[id].region.nodes) names.add(n.name);     // (zones) every zone's ROM node names (the zone picker shows each start town)
   const lines = story.stages.flatMap((st) => story.starters.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
-  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
+  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR|UP|DOWN)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the campaign screens drew is a ROM name, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
   for (const k of ['newGame', 'quick', 'choose', 'thisOne', 'yes', 'no', 'story', 'cleared', 'deploy', 'begin', 'expGain', 'lvUp', 'evolved', 'recruit', 'skip', 'next']) {
@@ -337,7 +342,7 @@ async function browserJourney(page) {
   await boot(BASE + '/pokemonTactics/?seed=' + journeySeed);
   await page.eval(`${H}.pause(true)`);
   let cv = await page.eval(`${H}.cview()`);
-  c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'controls', 'gxSpeed', 'sound'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS');
+  c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'options'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, OPTIONS');
   await shot('b01_title');
   await key('a');
   cv = await page.eval(`${H}.cview()`);

@@ -20,10 +20,8 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
 | `js/rom_frlg.js` | THE SECOND ROM (Pokemon Ultra Violet, FireRed's layouts) for the Kanto zone: the pinned fetch + check + Cache Storage, its pack in the Arena engine's shape (species, moves, learnsets, type chart, numbered as Ultra Violet numbers them; abilities / items bridged to SoulGold's by name), FireRed trainers and script text, party icons and battle pictures |
 | `js/world_frlg.js` | Ultra Violet's overworld in world_rom.js's shape (maps, tilesets, 2-layer metatiles, people, Centers, connections) + FireRed's region map picture and section grid |
-| `js/progress.js` | EXP, level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 5 = the story state; schemas 1-4 migrated on load, `decodeSave` never throws) |
-
-| `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 2, schema 1 migrated on load, `decodeSave` never throws) |
-| `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title, starter, WORLD MAP, node menu, Pokemon Center, party + member card, deploy, story text, EXP, recruit, wild battles), its ROM-drawn screens, and the wiring |
+| `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 6: schema 5's story state + stages by id + manifest sums, play time, the BOX, the result screens as `after`; schemas 1-5 migrated on load, `decodeSave` never throws) |
+| `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title + OPTIONS + CONTINUE's summary, the erase question, starter, WORLD MAP, scrolling node menu + stage preview + NEXT, Pokemon Center, BOX, party + the INFO / MOVES summary, deploy, story text, EXP, recruit, wild battles, the other-tab screen), its ROM-drawn screens, and the wiring |
 | `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
 | `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
 | `js/boot.js` | page glue: ROM load + error screen, the 59.7275 Hz clock, input, fullscreen, Controls panel, live region, the test hook `window.__tacticsHub` |
@@ -109,7 +107,7 @@ shows hold no player-name buffer (no 0xFD byte in any of them, checked against t
 
 ## Sound
 
-The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, the MP2K engine playing the ROM's own song table, the cries, the SOUND panel, the O mute key, the "tap for sound" prompt) is mounted unchanged by `js/audio.js`, which only decides which ROM song each scene plays. Sound starts at the first tap, click or key. SOUND on the title and in the world map menu opens the panel (master / music / effects volume, mute, soundtrack); the settings live in `localStorage['tactics.audio']` (the Arena keeps its own `arena.audio`).
+The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, the MP2K engine playing the ROM's own song table, the cries, the SOUND panel, the O mute key, the "tap for sound" prompt) is mounted unchanged by `js/audio.js`, which only decides which ROM song each scene plays. Sound starts at the first tap, click or key. SOUND in the title's OPTIONS and in the world map menu opens the panel (master / music / effects volume, mute, soundtrack); the settings live in `localStorage['tactics.audio']` (the Arena keeps its own `arena.audio`).
 
 | Scene | Song (SoulGold song-table index, read from the ROM at run time) | Rule |
 |---|---|---|
@@ -175,6 +173,8 @@ TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_t
 The genre track (RULES.md "Genre track"), one at a time:
 
 ```bash
+node tools/pokemonTactics_saves_test.mjs       # the saves track: one run per zone (the erase question), schema 5 (stage ids, sums, 4->5), the result screens survive a reload, play time + CONTINUE summary, title rows, node menu, summary pages, BOX, one selection rule + contrast, versus equal squads + seat token
+TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_saves_test.mjs      # + the page: .bad backups x3, the in-picture notes, a refused write, persist(), EXPORT / IMPORT, two tabs (one owns the save), the A-swallow
 node tools/pokemonTactics_danger_test.mjs      # danger cells = the union of every foe's reach + strike; SELECT / DANGER row; kept in the save
 node tools/pokemonTactics_tempo_test.mjs       # SPEED 1x / 2x / 4x / SKIP change frames only (same end state); SKIP enemy phase <= 25 % of 1x
 node tools/pokemonTactics_retreat_test.mjs     # RETREAT, TIME UP at turn 31, Sprout 2F no longer deadlocks, the END TURN prompt and START held
