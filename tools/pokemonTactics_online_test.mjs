@@ -39,7 +39,7 @@ const JF = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const { buildCampaignGame } = await tmod('campaign_game.js');
 const { encodeSave, newMember } = await tmod('progress.js');
 const G = buildCampaignGame({ rom, manifest: JF(tfile('stage.manifest.json')), storyManifest: JF(tfile('story.manifest.json')), textManifest: JF(path.join(root, 'pokemonarena', 'text_manifest.json')) });
-const campaignSave = encodeSave({ starter: 155, roster: [newMember(G.kit.pack, 155, 14), newMember(G.kit.pack, 16, 9), newMember(G.kit.pack, 19, 8)], cleared: 2 }, null, 1);
+const campaignSave = encodeSave({ starter: 155, roster: [newMember(G.kit.pack, 155, 14), newMember(G.kit.pack, 16, 9), newMember(G.kit.pack, 19, 8)], cleared: 2, at: 'violet', bag: {} }, null, 1);   // (schema 3: the world node + the bag)
 const ARENA_PROFILE = { id: 'p-test', app: 'pokemonarena', trainerName: 'GUEST', teams: [{ id: 't1', name: 'MY TEAM', ruleset: 'arena-gen3-standard', monIds: ['m1', 'm2'] }],
   box: [{ id: 'm1', species: 6, level: 50, moves: [{ id: 53, ppUps: 0 }, { id: 17, ppUps: 0 }] }, { id: 'm2', species: 9, level: 50, moves: [{ id: 57, ppUps: 0 }, { id: 55, ppUps: 0 }] }] };
 
@@ -92,7 +92,8 @@ const DRIVER = `(async () => {
         return toward(m.cursor, ub(plan.unit).cell, W) || 'a';
       }
       case 'select': return toward(m.cursor, plan.stop, W) || 'a';
-      case 'action': { if (v.menu.rows[0].disabled) plan.k = null; const w2 = plan.k === null ? 1 : 0; return v.menu.cursor === w2 ? 'a' : (v.menu.cursor < w2 ? 'down' : 'up'); }
+      case 'action': { const rowOf = (id) => v.menu.rows.findIndex((r) => r.id === id); if (v.menu.rows[rowOf('fight')].disabled) plan.k = null; const w2 = plan.k === null ? rowOf('wait') : rowOf('fight'); return v.menu.cursor === w2 ? 'a' : (v.menu.cursor < w2 ? 'down' : 'up'); }   // rows by id (FIGHT / STATUS / WAIT)
+      case 'status': return 'b';
       case 'moves': return v.moves.cursor === plan.k ? 'a' : (v.moves.cursor < plan.k ? 'down' : 'up');
       case 'target': return m.cursor === plan.tc ? 'a' : 'right';
       case 'forecast': return v.forecast.chips[0].on ? 'a' : 'left';
@@ -163,7 +164,7 @@ try {
     c.eq(await host.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 120000 }), 'ready', 'host: the page boots to ready');
     await host.eval(`document.getElementById('hub').focus()`);
     const rows = (await host.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id);
-    c.eq(rows, ['continue', 'new', 'quick', 'versus', 'controls', 'sound'], 'host: the title offers VERSUS (between QUICK BATTLE and CONTROLS)');
+    c.eq(rows, ['continue', 'new', 'quick', 'versus', 'trainer', 'controls', 'sound'], 'host: the title offers VERSUS (between QUICK BATTLE and CONTROLS)');
     await shot(host, 'h01_title');
     for (let i = 0; i < rows.indexOf('versus'); i++) { await host.press(...KEY.down); await sleep(60); }
     await host.press(...KEY.a);
