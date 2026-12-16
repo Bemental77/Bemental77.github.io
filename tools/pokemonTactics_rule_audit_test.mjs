@@ -93,17 +93,26 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   '.world.nodes[].maps[][]', '.world.nodes[].wild', '.world.nodes[].wild[]', '.world.nodes[].field', '.world.nodes[].field.map', '.world.nodes[].field.map.group',
   '.world.nodes[].field.map.num', '.world.nodes[].field.rect', '.world.nodes[].field.rect.x', '.world.nodes[].field.rect.y', '.world.nodes[].field.rect.w',
   '.world.nodes[].field.rect.h', '.world.nodes[].field.player', '.world.nodes[].field.player[]', '.world.nodes[].field.foe', '.world.nodes[].field.foe[]',
-  '.world.nodes[].center', '.world.nodes[].stages', '.world.nodes[].stages[]'];
+  '.world.nodes[].center', '.world.nodes[].stages', '.world.nodes[].stages[]',
+  // (zones, schema 2) the zone ids and their order; per zone (the paths below are read with '.regions.<id>' taken out): a site starter flag, a stage's
+  // entry cell and level band (site choices, RULES.md "Zones"), a stitched world picture (its kind, root map and maps: numbers only)
+  '.order', '.order[]', '.regions', '.starters.source', '.stages[].entryCell', '.stages[].entryCell[]', '.stages[].levels', '.stages[].levels[]',
+  '.world.picture', '.world.picture.kind', '.world.picture.root', '.world.picture.root[]', '.world.picture.maps', '.world.picture.maps[][]'];
+const zoneIds = storyM.schema === 2 ? Object.keys(storyM.regions) : [];
+const unzone = (p) => { const m = /^\.regions\.([a-z0-9-]+)(\..*)?$/.exec(p); return m && zoneIds.includes(m[1]) ? (m[2] || '.regions') : p; };
 const sSeen = new Set(), sStrings = [];
 (function walk(o, p) {
-  if (Array.isArray(o)) { if (!o.length || typeof o[0] !== 'object') sSeen.add(p + '[]'); for (const x of o) walk(x, p + '[]'); return; }
-  if (o && typeof o === 'object') { for (const k of Object.keys(o)) { sSeen.add(p + '.' + k); walk(o[k], p + '.' + k); } return; }
-  if (typeof o === 'string') sStrings.push([p, o]);
+  if (Array.isArray(o)) { if (!o.length || typeof o[0] !== 'object') sSeen.add(unzone(p) + '[]'); for (const x of o) walk(x, p + '[]'); return; }
+  if (o && typeof o === 'object') { for (const k of Object.keys(o)) { sSeen.add(unzone(p + '.' + k)); walk(o[k], p + '.' + k); } return; }
+  if (typeof o === 'string') sStrings.push([unzone(p), o]);
 })(storyM, '');
 c.eq([...sSeen].filter((k) => SKEYS.indexOf(k) < 0), [], 'story.manifest.json carries only whitelisted keys');
-const SIDS = ['.stages[].id', '.world.start', '.world.nodes[].id', '.world.nodes[].stages[]'];
-c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (p === '.world.nodes[].kind' && ['town', 'route', 'dungeon'].includes(v)))), [], 'story.manifest.json strings are only ids (stage / node ids, a node kind): no names, no story text, no parties');
-c.ok(sStrings.filter(([p]) => p === '.world.nodes[].stages[]' || p === '.world.start').every(([p, v]) => (p === '.world.start' ? storyM.world.nodes : storyM.stages).some((x) => x.id === v)), 'every id the world names is a stage / node id of the manifest');
+const SIDS = ['.stages[].id', '.world.start', '.world.nodes[].id', '.world.nodes[].stages[]', '.order[]'];
+const SENUM = { '.world.nodes[].kind': ['town', 'route', 'dungeon'], '.starters.source': ['site'], '.world.picture.kind': ['stitched'] };
+c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (SENUM[p] && SENUM[p].includes(v)))), [], 'story.manifest.json strings are only ids (zone / stage / node ids, a node kind, the site-starter and stitched-picture flags): no names, no story text, no parties');
+const zonesM = storyM.schema === 2 ? storyM.order.map((id) => storyM.regions[id]) : [storyM];
+c.ok(zonesM.every((Z) => Z.world.nodes.every((n) => (n.stages || []).every((id) => Z.stages.some((x) => x.id === id))) && Z.world.nodes.some((n) => n.id === Z.world.start)), 'every id a zone\'s world names is a stage / node id of that zone');
+c.ok(storyM.schema !== 2 || (storyM.order.every((id) => !!storyM.regions[id]) && Object.keys(storyM.regions).every((id) => storyM.order.includes(id))), 'the zone order names every zone exactly');
 
 /* ---- DRAWING ---- */
 const src = (n) => fs.readFileSync(tfile('js', n), 'utf8');

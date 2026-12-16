@@ -43,6 +43,11 @@ export const WORDS = Object.freeze({
   newGame: 'NEW GAME',
   quick: 'QUICK BATTLE',
   choose: 'CHOOSE A POK{E}MON',
+  // the zones (RULES.md "Zones"): the ROM has no region name as a label, so the zone names are the site's; the start town under each is the ROM's
+  chooseZone: 'CHOOSE A STARTING ZONE',
+  zoneJohto: 'JOHTO',
+  zoneKanto: 'KANTO',
+  zone: 'ZONE',
   thisOne: 'THIS POK{E}MON?',
   yes: 'YES',
   no: 'NO',

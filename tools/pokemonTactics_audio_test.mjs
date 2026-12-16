@@ -58,7 +58,8 @@ function fight(m) {
 function journey(seed, starterIdx) {
   songs.length = 0; cries.length = 0;
   let m = rec(C.init({ seed }));
-  m = rec(C.press(m, 'a').model); while (m.cur !== starterIdx) m = C.press(m, 'right').model;
+  m = rec(C.press(m, 'a').model); if (m.scene === 'zone') m = rec(C.press(m, 'a').model);     // (zones) JOHTO
+  while (m.cur !== starterIdx) m = C.press(m, 'right').model;
   const pre = m; m = rec(C.press(C.press(m, 'a').model, 'a').model, pre);
   m = rec(walkTo(m, 'cherrygrove'));
   m = rec(C.press(m, 'a').model);
@@ -93,7 +94,7 @@ if (JR) {
 }
 // center, lost, quick
 {
-  let m = C.init({ seed: 2 }); m = C.press(m, 'a').model; m = C.press(C.press(m, 'a').model, 'a').model; m = walkTo(m, 'cherrygrove'); m = C.press(m, 'b').model; m = menuTo(m, 'center');
+  let m = C.init({ seed: 2 }); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; m = C.press(C.press(m, 'a').model, 'a').model; m = walkTo(m, 'cherrygrove'); m = C.press(m, 'b').model; m = menuTo(m, 'center');
   c.eq(A.songFor(m, plan), { key: 'heal', then: 'pokecenter' }, 'the Pokemon Center: the ROM heal fanfare, then MUS-POKE-CENTER');
   const q = C.press(C.press(C.press(C.init({ seed: 4 }), 'down').model, 'a').model, 'a').model;
   c.eq([q.scene, A.songFor(q, plan)], ['quick', { key: 'battle_hard', then: null }], 'the quick battle (Falkner) plays the ROM leader theme');
@@ -104,7 +105,7 @@ if (JR) {
 c.eq([A.menuSound('down', true, true), A.menuSound('down', true, false), A.menuSound('a', true, false), A.menuSound('b', true, true), A.menuSound('a', false, true)], ['se_cursor', null, 'se_select', 'se_back', null], 'menu sounds: cursor only in a menu, select on A, back on B, nothing when nothing changed');
 c.eq(WORDS.sound, 'SOUND', 'the SOUND row is a ledger word');
 { const t = C.view(C.init({ seed: 1 })); const rows = t.title.menu.rows.map((r) => r.id); c.eq(rows[rows.length - 1], 'sound', 'the title has a SOUND row (last, after CONTROLS)'); }
-{ let m = C.init({ seed: 1 }); m = C.press(m, 'a').model; m = C.press(C.press(m, 'a').model, 'a').model; m = C.press(m, 'a').model; c.ok(C.menuRows(m, m.wsel).some((r) => r.id === 'sound'), 'the world map menu has a SOUND row');
+{ let m = C.init({ seed: 1 }); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; m = C.press(C.press(m, 'a').model, 'a').model; m = C.press(m, 'a').model; c.ok(C.menuRows(m, m.wsel).some((r) => r.id === 'sound'), 'the world map menu has a SOUND row');
   const r = C.menuRows(m, m.wsel); while (r[m.wmenu.cursor].id !== 'sound') m = C.press(m, 'down').model; const out = C.press(m, 'a'); c.ok(out.effects.some((e) => e.type === 'sound'), 'SOUND asks the page to open the sound panel'); }
 { const mem = new Map(); const ls = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
   const st = A.tacticsStorage(ls); st.setItem('arena.audio', '{"v":1}'); c.eq([...mem.keys()], ['tactics.audio'], 'the sound settings are stored under tactics.audio (the Arena keeps arena.audio)'); c.eq(st.getItem('arena.audio'), '{"v":1}', 'and read back from there'); }

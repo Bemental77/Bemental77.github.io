@@ -125,6 +125,8 @@ node tools/pokemonTactics_campaign_test.mjs    # the campaign: ROM story, progre
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_campaign_test.mjs   # + phone journey: new game, starter, stage 1, reload, CONTINUE, mid-stage reload
 node tools/pokemonTactics_world_test.mjs       # the world map: region picture, nodes, roads, unlock order, ROM wild tables, wild battle + recruit, Center, party, save v2 + migration
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_world_test.mjs      # + phone journey: world map, Cherrygrove, a wild battle on Route 30, Center, reload, CONTINUE
+node tools/pokemonTactics_zones_test.mjs       # the zones: schema-2 manifest (Johto deep-equal + 9 frames vs the pre-zones code), save v4, CHOOSE A STARTING ZONE, Kanto from the ROM (zones.golden.json)
+TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_zones_test.mjs      # + phone journey: NEW GAME -> KANTO -> starter -> Kanto world -> first Kanto battle -> reload CONTINUE; NEW GAME -> JOHTO as before
 node tools/pokemonTactics_trainer_test.mjs     # the trainer: ROM looks / figures, the Arena profile read and written back (name + card only), TRAINER screen, marker, battle intro
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_trainer_test.mjs    # + cross-app proof: a trainer made on the Arena page shows in Tactics; a change in Tactics shows in the Arena hub
 ```

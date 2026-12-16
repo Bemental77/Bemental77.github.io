@@ -26,6 +26,8 @@ const { lookCode } = await mod('center_look.js');
 const { trainerFront } = await mod('speciesgfx.js');
 const { bitmapToRGBA } = await mod('gfxcodec.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
+/** (zones) title -> NEW GAME -> (CHOOSE A STARTING ZONE: JOHTO, the first row) -> the starter under the cursor -> YES */
+const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; return G.C.press(G.C.press(m, 'a').model, 'a').model; };
 const { C } = G, L = G.looks;
 const shots = outDir('trainer');
 const { writePNG, scaleRGBA } = await import('./arena_png.mjs');
@@ -130,7 +132,7 @@ c.ok(made.ok, 'the Arena\'s trainer_store.js makes a trainer', J(made));
   c.eq([m.scene, C.titleRows(m)[m.cur].id], ['title', 'trainer'], 'B goes back to the title, on TRAINER');
   // the world map: TRAINER in a town, the marker is the trainer's ROM walker
   m = C.press(m, 'up').model; while (C.titleRows(m)[m.cur].id !== 'new') m = C.press(m, 'up').model;
-  m = C.press(C.press(C.press(m, 'a').model, 'a').model, 'a').model;
+  m = newJohto(m);
   v = C.view(m);
   c.eq([v.scene, v.marker.look && v.marker.look.gfx], ['world', want.look], 'the world-map marker is the trainer\'s look');
   {

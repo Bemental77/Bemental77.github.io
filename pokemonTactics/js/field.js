@@ -82,9 +82,16 @@ export function loadCampaignStage(world, entry) {
     if (!obj) throw new StageError('stage ' + entry.id + ': map has no object with localId ' + t.object, 'no-object');
     return cellOf(obj.x, obj.y, 'object of trainer ' + t.id);
   });
-  const warp = m.events.warps[entry.entryWarp];
-  if (!warp) throw new StageError('stage ' + entry.id + ': map has no warp ' + entry.entryWarp, 'no-warp');
-  return { id: entry.id, map: { group: entry.map.group, num: entry.map.num }, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, raw, anchors: { 0: cellOf(warp.x, warp.y, 'entry warp'), 1: trainerAnchors[trainerAnchors.length - 1] }, trainerAnchors };
+  // SITE CHOICE (RULES.md "Zones"): a route with no ROM warp (Kanto's Route 1, 3, 4) names the player's anchor as a map cell, `entryCell: [x, y]`,
+  // the side the player walks in from (as a wild battle's `player` cell); every other stage's anchor is its ROM entry warp
+  let p0;
+  if (Array.isArray(entry.entryCell)) p0 = cellOf(entry.entryCell[0], entry.entryCell[1], 'entry cell');
+  else {
+    const warp = m.events.warps[entry.entryWarp];
+    if (!warp) throw new StageError('stage ' + entry.id + ': map has no warp ' + entry.entryWarp, 'no-warp');
+    p0 = cellOf(warp.x, warp.y, 'entry warp');
+  }
+  return { id: entry.id, map: { group: entry.map.group, num: entry.map.num }, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, raw, anchors: { 0: p0, 1: trainerAnchors[trainerAnchors.length - 1] }, trainerAnchors };
 }
 
 /** A WILD battle's field (story.manifest.json world node `field`): the same RawGrid cut from the ROM map, the player's anchor at map cell

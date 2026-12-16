@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "note": "FNV-1a 32 of the 240x160 RGBA of each named moment (tools/pokemonTactics_zones_test.mjs). Hashes only: no pixels. johtoBefore: the Johto moments rendered by the code before the zones (fa7806ff); --update never rewrites them.",
+  "johtoBefore": {
+    "title": "88378ca4",
+    "starter": "3fb59be5",
+    "starter-right": "adf951b1",
+    "starter-confirm": "2eba0c7f",
+    "world": "7673d5c0",
+    "walking": "560fe557",
+    "cherrygrove-menu": "560fe557",
+    "deploy": "dfab9b07",
+    "battle": "ce5e63f1"
+  },
+  "frames": {
+    "title": "88378ca4",
+    "zone-johto": "55c731e0",
+    "zone-kanto": "cb1e183b",
+    "kanto-starter": "0cc4d34b",
+    "kanto-world": "3f503be8",
+    "kanto-forest-menu": "74734b9f",
+    "johto-world": "c3051b11"
+  }
+}

@@ -155,10 +155,35 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 | Party | the roster with HP; A on a member shows its card (the ROM front sprite, level, HP, the five stats under the ROM's own stat words, the moves with PP); SWAP then another member swaps the two (the order is the deploy screen's default) | **site choice** |
 | Mart | not in world v1 (deferred: no items in battle yet) | -- |
 
-**The save** (now **schema 3** = these world fields + the items fields below; see Items) (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
+**The save** (schema 3 = these world fields + the items fields below; see Items) (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
 `{ kind: 'story', stage, node, ... }` or `{ kind: 'wild', stage: -1, node, foes: [{ species, level }], ... }`. A schema-1 save is **migrated on
 load**: you stand on the node of the last stage you cleared (New Bark when none), a battle in progress becomes a story battle on its stage's node, and
 everyone is at full HP; it is written back as schema 2. CONTINUE returns to the world map at the saved node (or into the battle in progress).
+
+## Zones: choose a starting zone (Johto, Kanto)
+
+NEW GAME asks **CHOOSE A STARTING ZONE** in the picture (keys or a tap), then shows that zone's starters. The zones are the ROM's own regions; the
+story manifest (schema 2) holds one block per zone, and the Johto block is the pre-zones manifest moved unchanged, so a Johto run plays exactly as
+before (the zones test checks Johto's story, world and nine screens against the code before the zones). A zone that does not load from the ROM is
+left out of the list (never shown disabled); with one zone the list is skipped.
+
+| What | Rule | Source |
+|---|---|---|
+| Which zones | Johto and Kanto. Hoenn, Sevii and later regions are not offered: the ROM holds only leftover maps of them (no routes, leaders, starters or map) | ROM |
+| Zone names | JOHTO and KANTO are site words (words.js): the ROM has no region name as a label. Under each, the zone's start town is the ROM's section name; beside the list, the zone's world picture (half size) and its starters' ROM icons | **site choice** |
+| Kanto starters | Bulbasaur, Charmander, Squirtle at level 5. The ROM has no Kanto starter event (Oak's lab here is postgame talk), so the manifest flags them `"source": "site"`; the species and everything about them are the ROM's | **site choice** |
+| Kanto stage order | the FireRed / LeafGreen walkthrough: Pallet Town -> Route 1 -> Viridian City -> Route 2 -> Viridian Forest (two Bug Catchers, one stage each) -> Pewter Gym (Camper Jerry, then Brock) -> Route 3 -> Mt. Moon -> Route 4 -> Cerulean Gym (the swimmers, then Misty). Route 1, Route 2 and Mt. Moon hold no story stage (FRLG's Route 1 has no trainers; this ROM's Route 1 trainers and Cerulean's Swimmer Parker are left out to keep the early stages small). Every trainer, line and map is the ROM's (the trainerbattle commands) | ROM (ids) + **site choice** (the order, which trainers) |
+| Kanto levels | this ROM's Kanto is the postgame (its trainers are level 54-69). A Kanto stage carries a level band (`levels: [lo, hi]`): the stage's ROM levels (lowest..highest) are mapped linearly onto lo..hi, rounded (one level only: hi). Species, party order, item, ability, nature, IVs and EVs stay the ROM's; the moves are re-derived (the last four ROM level-up moves at the new level: a level-60 move set is not one a level-8 Pokemon knows). Bands: Viridian Forest 3, Pewter 4 / 4, Route 3 6-7, Route 4 8-9, Cerulean 9-10 / 11-12 | **site choice** over ROM data |
+| Kanto player anchor | a route with no ROM warp in its rectangle (Routes 3 and 4) starts you at a map cell this site picked (`entryCell`), on the side you walk in from | **site choice** |
+| Kanto world picture | the ROM holds ONE region-map picture (Johto's; every Kanto section box is 0,0,1,1). Kanto's world picture is the ROM's own overworld maps (Pallet, Routes 1-5, 22, Viridian, Pewter, Cerulean), each drawn by the Arena's map renderer and placed by the ROM's map connections from Pallet, shrunk to fit 240x138 below the header (each picture pixel the mean colour of the map pixels under it; black where no map lies) | ROM maps + **site choice** (the stitching) |
+| Kanto nodes and roads | a node's box is its first map's place on that picture; a node with no map on the picture (Viridian Forest, Mt. Moon) is an 8x8 box at the mean place of the warps into it (or into its gates). Names, roads (ROM connections + warps, the forest through its two gates) and Centers (Viridian, Pewter, Cerulean) are the ROM's | ROM + **site choice** (the dungeon boxes) |
+| Kanto wild Pokemon | this ROM has no Kanto wild table. A Kanto route borrows a named Johto ROM land table, rate and levels unchanged: Route 1 <- Route 29, Route 2 and Viridian Forest <- Route 30, Route 3 <- Route 46, Mt. Moon <- Dark Cave, Route 4 <- Route 32. The battle is fought on the Kanto map (a rectangle and two cells this site picked, as Johto's) | ROM tables + **site choice** (which table) |
+| Kanto music | each node plays its own map's ROM header music (Pallet, Pewter, Route 1 ... have their own songs in this ROM) | ROM |
+| Kanto rival | none: this ROM's Blue is a gym leader and no Kanto rival record exists | -- |
+
+**The save** is now **schema 4**: `run.region` names the zone (`'johto'`, `'kanto'`); `run.at` and a battle in progress are checked against THAT
+zone's nodes and story length. A schema-1/2/3 save is migrated to Johto (the only zone there was). One save slot holds one run: a NEW GAME in any zone
+replaces it.
 
 ## Items and drops (items track)
 

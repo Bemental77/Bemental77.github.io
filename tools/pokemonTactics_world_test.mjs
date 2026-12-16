@@ -24,6 +24,9 @@ const { classifyGrid, stepTo } = await tmod('terrain.js');
 const { spawnCells } = await tmod('reach.js');
 const { loadFieldStage } = await tmod('field.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
+/** (zones) title -> NEW GAME -> (CHOOSE A STARTING ZONE: JOHTO, the first row) -> the starter under the cursor -> YES */
+const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; return G.C.press(G.C.press(m, 'a').model, 'a').model; };
+const SMJ = (await tmod('story.js')).regionManifest(storyManifest, 'johto');       // (zones) the Johto zone as a schema-1 manifest
 const { C, story, region } = G, pack = G.kit.pack, SW = G.saveWorld, NODES = region.nodes;
 const idx = (id) => NODES.findIndex((n) => n.id === id);
 const shots = outDir('world');
@@ -34,7 +37,7 @@ const snap = (m, n) => writePNG(path.join(shots, n + '.png'), 480, 320, scaleRGB
 {
   const pic = region.picture;
   c.eq([pic.width, pic.height, pic.rgba.length], [240, 160, 240 * 160 * 4], 'the region map is one 240x160 picture');
-  const R = storyManifest.world.regionMap, pal = [];
+  const R = SMJ.world.regionMap, pal = [];
   for (let i = 0; i < R.colors; i++) { const v = rom[R.palette + 2 * i] | (rom[R.palette + 2 * i + 1] << 8); pal.push(v); }
   c.ok(pal.every((v) => (v & 0x8000) === 0), 'the region palette is 32 BGR555 colours with bit 15 clear (GBA-valid)');
   const allowed = new Set(pal.map((v) => { const e = (x) => (x << 3) | (x >> 2); return e(v & 31) + ',' + e((v >> 5) & 31) + ',' + e((v >> 10) & 31); }));
@@ -48,11 +51,11 @@ const snap = (m, n) => writePNG(path.join(shots, n + '.png'), 480, 320, scaleRGB
 
 /* ------------------------------------------------------------------------------------------------ 2. nodes and roads */
 {
-  c.eq(NODES.map((n) => n.id), storyManifest.world.nodes.map((n) => n.id), 'one node per manifest node, in order');
+  c.eq(NODES.map((n) => n.id), SMJ.world.nodes.map((n) => n.id), 'one node per manifest node, in order');
   for (const n of NODES) {
     c.ok(n.name.length > 0, 'node ' + n.id + ': the ROM section name decodes (section ' + n.section + ')');
     c.ok(n.box.x >= 0 && n.box.y >= 0 && n.box.x + n.box.w <= 240 && n.box.y + n.box.h <= 160, 'node ' + n.id + ': its ROM box is on the visible map');
-    const ms = rom.subarray(storyManifest.world.sections.offset + n.section * 8, storyManifest.world.sections.offset + n.section * 8 + 4);
+    const ms = rom.subarray(SMJ.world.sections.offset + n.section * 8, SMJ.world.sections.offset + n.section * 8 + 4);
     c.eq([n.box.x, n.box.y, n.box.w, n.box.h], [(ms[0] + 1) * 8, (ms[1] + 1) * 8, ms[2] * 8, ms[3] * 8], 'node ' + n.id + ': the box is gRegionMapEntries[section] as measured');
     const mi = G.kit.world.maps().find((x) => x.group === n.maps[0][0] && x.num === n.maps[0][1]);
     c.eq(mi.regionSection, n.section, 'node ' + n.id + ': the section is its first map\'s ROM regionSection');
@@ -96,7 +99,7 @@ const snap = (m, n) => writePNG(path.join(shots, n + '.png'), 480, 320, scaleRGB
 
 /* ------------------------------------------------------------------------------------------------ 4. the ROM wild tables and the draw */
 {
-  const Wm = storyManifest.world.wild;
+  const Wm = SMJ.world.wild;
   for (const n of NODES.filter((x) => x.wild)) {
     const t = n.wild;
     c.eq(t.slots.length, 12, 'node ' + n.id + ': 12 land slots');
@@ -149,7 +152,8 @@ function fight(m) {
 function journey(seed, starterIdx) {
   const log = {};
   let m = C.init({ seed });
-  m = C.press(m, 'a').model; while (m.cur !== starterIdx) m = C.press(m, 'right').model; m = C.press(C.press(m, 'a').model, 'a').model;
+  m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model;     // (zones) NEW GAME -> JOHTO
+  while (m.cur !== starterIdx) m = C.press(m, 'right').model; m = C.press(C.press(m, 'a').model, 'a').model;
   log.world0 = m;
   m = walkTo(m, 'cherrygrove'); log.arrived = m;
   m = C.press(m, 'a').model; log.deploy = m;
@@ -252,7 +256,7 @@ if (J1) {
 {
   let found = null, quiet = null;
   for (let seed = 1; seed <= 60 && (!found || !quiet); seed++) {
-    let m = C.init({ seed }); m = C.press(C.press(C.press(m, 'a').model, 'a').model, 'a').model;
+    let m = C.init({ seed }); m = newJohto(m);
     m = C.press(m, 'left').model; const r = C.press(m, 'a'); m = r.model;
     const fx = [];
     for (let i = 0; i < 100 && m.walk; i++) { const t = C.tick(m); m = t.model; fx.push(...t.effects); }
@@ -302,7 +306,7 @@ if (J1) {
   };
   for (const [k, s] of Object.entries(bad)) c.eq(decodeSave(pack, s, N, SW), null, 'a bad schema-2 save is refused: ' + k);
   // a wild battle mid-way, saved and resumed: the same sim hash
-  let m = C.init({ seed: 11 }); m = C.press(C.press(C.press(m, 'a').model, 'a').model, 'a').model;
+  let m = C.init({ seed: 11 }); m = newJohto(m);
   m = { ...m, run: { ...m.run, cleared: 1 } };
   m = walkTo(m, 'route30'); m = menuTo(m, 'wild'); m = begin(m);
   const p = makePlayer(C.stage(m).game);
@@ -353,6 +357,7 @@ async function browserJourney(page) {
   await boot(BASE + '/pokemonTactics/?seed=' + jSeed);
   await ev(`${H}.pause(true)`);
   await key('a');
+  if ((await ev(`${H}.campaign().scene`)) === 'zone') await key('a');      // (zones) CHOOSE A STARTING ZONE: JOHTO
   for (let i = 0; i < 3 && (await ev(`${H}.campaign().cur`)) !== jStarter; i++) await key('right');
   await key('a'); await key('a');
   let cv = await ev(`${H}.cview()`);
@@ -398,7 +403,7 @@ async function browserJourney(page) {
   await ev(`${H}.tick(1)`); await shot('b09_center');
   await key('a'); await key('b');
   const saved = await ev(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
-  c.ok(saved && saved.v === 2 && saved.run.at === 'cherrygrove' && saved.battle === null && saved.run.roster.every((m) => m.hp === undefined), 'browser: autosaved (schema 2, at Cherrygrove, healed)', J(saved && saved.run));
+  c.ok(saved && saved.v === SAVE_SCHEMA && saved.run.region === 'johto' && saved.run.at === 'cherrygrove' && saved.battle === null && saved.run.roster.every((m) => m.hp === undefined), 'browser: autosaved (schema ' + SAVE_SCHEMA + ', Johto, at Cherrygrove, healed)', J(saved && saved.run));
   await ev(`${H}.pause(false)`);
   await boot(BASE + '/pokemonTactics/?seed=' + (jSeed + 5));
   await ev(`${H}.pause(true)`);
@@ -416,7 +421,7 @@ async function browserJourney(page) {
   c.eq([(await ev(`${H}.cview()`)).scene, (await camp()).run.at], ['world', 'route30'], 'browser: a schema-1 save is migrated and CONTINUE lands at the node of its last cleared stage');
   await sleep(100);
   const after = await ev(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
-  c.eq(after && after.v, 2, 'browser: the migrated save is written back as schema 2');
+  c.eq(after && [after.v, after.run.region], [SAVE_SCHEMA, 'johto'], 'browser: the migrated save is written back as the current schema (' + SAVE_SCHEMA + '), in Johto');
   const errs = page.errors.concat(page.console.filter((m) => m.type === 'error').map((m) => 'console.error: ' + m.text));
   c.eq(errs, [], 'browser: no page errors');
 }

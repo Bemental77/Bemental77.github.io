@@ -30,6 +30,9 @@
 // the Arena's text entry, then C.setName), LOOK / COLOURS / HAIR / FIGURE (left / right through the ROM's lists), SAVE (effect saveTrainer with the
 // draft: the host writes it through trainer_store.js and answers C.saved(c, result)), BACK.
 //
+// THE ZONES: NEW GAME -> CHOOSE A STARTING ZONE (scene 'zone', only with more than one zone: host.order) -> that zone's starters; the run carries
+// run.region and every scene reads the zone of its run (see use() below).
+//
 // PURE as model.js is: no DOM, no clock, no storage, no randomness of its own (a stage's seed is derived from the run's seed with model.js nextSeed).
 
 import { word } from './words.js';
@@ -58,20 +61,31 @@ export const CGEOM = Object.freeze({
   prof: Object.freeze({ x: 102, y: 24, w: 134, pitch: 16 }),
   bagList: Object.freeze({ x: 8, y: 28, w: 152, h: 78, pitch: 13, rows: 6 }),         // (items track) the BAG screen's list, its detail window
   bagSide: Object.freeze({ x: 172, y: 28, w: 60, h: 78 }),
+  zone: Object.freeze({ x: 6, y: 30, w: 100, pitch: 30 }),                    // CHOOSE A STARTING ZONE: the list; the preview is drawn right of it
 });
+/** The words.js key of each zone's name (site words: the ROM has no zone name as a label; RULES.md "Zones"). */
+export const ZONE_WORD = Object.freeze({ johto: 'zoneJohto', kanto: 'zoneKanto' });
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
 export function createCampaign(host) {
-  const { story, pack, region } = host;
-  const N = story.stages.length, DEPLOY = story.deploy || 4;
-  const NODES = region.nodes;
+  const { pack } = host;
+  /* THE ZONES (story manifest schema 2): host.regions[id] = { story, region, stageGame, wildGame }, host.order = their ids (the zones that load). A host
+   * with no regions is the one region 'johto' (host.story, host.region, ...). The run carries its zone (run.region); every function below reads the
+   * zone of the model it is handed: use(c) points story / region / NODES / N at it (the model decides, so the functions stay pure). */
+  const REG = host.regions || { johto: { id: 'johto', story: host.story, region: host.region, stageGame: host.stageGame, wildGame: host.wildGame } };
+  const ORDER = (host.order || Object.keys(REG)).filter((id) => REG[id]);
+  let RID, story, region, N, DEPLOY, NODES;
+  function useId(id) { const r = REG[id] ? id : ORDER[0]; RID = r; story = REG[r].story; region = REG[r].region; N = story.stages.length; DEPLOY = story.deploy || 4; NODES = region.nodes; }
+  const zoneOf = (c) => (c && c.run && c.run.region) || (c && c.zone) || ORDER[0];
+  const use = (c) => useId(zoneOf(c));
+  useId(ORDER[0]);
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
   function stageGameOf(b, starter) {
-    const key = (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null);
+    const key = RID + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null);
     let g = memo.get(key);
     if (!g) {
-      g = b.kind === 'wild' ? host.wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}) : host.stageGame(b.stage, starter, b.roster, b.bag || {});
+      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {});
       memo.set(key, g); if (memo.size > 3) memo.delete(memo.keys().next().value);
     }
     return g;
@@ -108,7 +122,7 @@ export function createCampaign(host) {
   function init({ seed = 1, saved = null, quick = null } = {}) {
     return { v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
-      wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null };
+      zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null };
   }
 
   /* ---- the world map ---- */
@@ -388,7 +402,11 @@ export function createCampaign(host) {
         if (id === 'trainer') { openProfile(c, 'title'); return out(); }
         if (id === 'versus') { fx.push({ type: 'versus' }); return out(); }
         if (id === 'sound') { fx.push({ type: 'sound' }); return out(); }
-        if (id === 'new') { c.scene = 'starter'; c.cur = 1; c.confirm = null; c.run = null; return out(); }
+        if (id === 'new') {
+          c.confirm = null; c.run = null;
+          if (ORDER.length > 1) { c.scene = 'zone'; c.cur = 0; c.zone = null; return out(); }       // CHOOSE A STARTING ZONE (only with more than one zone)
+          c.zone = ORDER[0]; useId(c.zone); c.scene = 'starter'; c.cur = 1; return out();
+        }
         if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed); if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
         if (id === 'continue') {
           const useQuick = c.quickSave && (!c.saved || (c.quickSave.at || 0) > (c.saved.at || 0));
@@ -399,6 +417,8 @@ export function createCampaign(host) {
           }
           try {
             c.run = clone(c.saved.run);
+            if (!c.run.region || !REG[c.run.region]) c.run.region = ORDER[0];
+            use(c);
             if (!c.run.at) c.run.at = NODES[region.start].id;
             if (c.saved.battle) { const b = c.saved.battle; resumeBattle(c, b); c.seed = b.seed; }
             else toWorld(c);
@@ -408,20 +428,28 @@ export function createCampaign(host) {
         }
         return out();
       }
+      case 'zone': {
+        if (ud) { c.cur = (c.cur + ORDER.length + ud) % ORDER.length; return out(); }
+        if (action === 'b') { c.scene = 'title'; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'new')); c.zone = null; return out(); }
+        if (action !== 'a' && action !== 'start') return out();
+        c.zone = ORDER[c.cur]; useId(c.zone); c.scene = 'starter'; c.cur = Math.min(1, story.starters.length - 1); c.confirm = null;
+        fx.push({ type: 'zone', region: c.zone });
+        return out();
+      }
       case 'starter': {
         if (c.confirm) {
           if (ud) { c.confirm.cur = 1 - c.confirm.cur; return out(); }
           if (action === 'b' || (action === 'a' && c.confirm.cur === 1)) { c.confirm = null; return out(); }
           if (action === 'a') {
             const st = story.starters[c.cur];
-            c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id, bag: {} };
-            c.saved = null; c.confirm = null; toWorld(c); fx.push({ type: 'newRun', starter: st.species });
+            c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID };
+            c.saved = null; c.confirm = null; toWorld(c); fx.push({ type: 'newRun', starter: st.species, region: RID });
           }
           return out();
         }
-        if (lr) { c.cur = (c.cur + 3 + lr) % 3; return out(); }
+        if (lr) { const k = story.starters.length; c.cur = (c.cur + k + lr) % k; return out(); }
         if (action === 'a') { c.confirm = { cur: 0 }; return out(); }
-        if (action === 'b') { c.scene = 'title'; c.cur = 0; return out(); }
+        if (action === 'b') { if (ORDER.length > 1) { c.scene = 'zone'; c.cur = Math.max(0, ORDER.indexOf(RID)); } else { c.scene = 'title'; c.cur = 0; } return out(); }
         return out();
       }
       case 'world': worldPress(c, action, fx); return out();
@@ -581,12 +609,22 @@ export function createCampaign(host) {
     return { x: Math.round(a.cx + dx * t), y: Math.round(a.cy + dy * t), dir, step: [1, 0, 2, 0][(c.tick >> 3) & 3] };
   }
   function view(c) {
-    const v = { scene: c.scene, tick: c.tick };
+    use(c);
+    const v = { scene: c.scene, tick: c.tick, region: RID };
     switch (c.scene) {
       case 'title': {
         const rows = titleRows(c), g = CGEOM.titleMenu;
         v.title = { text: word('title'), sub: word('story'), menu: { rows, cursor: c.cur, ...g } };
         v.hits = rows.map((_, i) => ({ i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+        return v;
+      }
+      case 'zone': {
+        const Z = CGEOM.zone;
+        v.header = word('chooseZone');
+        v.zones = ORDER.map((id, i) => { const rg = REG[id].region; return { id, label: word(ZONE_WORD[id] || 'zone'), sub: rg.nodes[rg.start].name, y: Z.y + i * Z.pitch, on: i === c.cur }; });
+        v.zoneGeom = Z;
+        v.preview = ORDER[c.cur];
+        v.hits = v.zones.map((z, i) => ({ i, x: Z.x, y: z.y, w: Z.w, h: Z.pitch }));
         return v;
       }
       case 'starter': {
@@ -754,5 +792,8 @@ export function createCampaign(host) {
   }
   function stage(c) { const g = innerGame(c); return g && c.inner ? { game: g, model: c.inner } : null; }
 
-  return { init, press, pointer, tick, view, saveRecord, stage, titleRows, menuRows, CGEOM, region, nodeOfStage: (i) => nodeOfStage(region, i), setMe, setName, saved, PROF_ROWS };
+  const zoned = (f) => (c, ...a) => { use(c); return f(c, ...a); };
+  return { init, press: zoned(press), pointer: zoned(pointer), tick: zoned(tick), view, saveRecord: zoned(saveRecord), stage: zoned(stage), titleRows, menuRows: zoned(menuRows), CGEOM,
+    region: REG[ORDER[0]].region, regions: REG, order: ORDER.slice(), zoneOf,
+    nodeOfStage: (i, id = ORDER[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORDER[0]].region, i), setMe, setName, saved, PROF_ROWS };
 }

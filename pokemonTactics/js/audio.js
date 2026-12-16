@@ -53,29 +53,36 @@ const songKey = (n) => (n > 0 ? 'song:' + n : 'town');
 /** Everything songFor needs, read once from the ROM. */
 export function buildSongPlan({ rom, G, manifest = null }) {
   const pack = G.kit.pack;
-  const nodes = G.region.nodes.map((n) => songKey(mapMusic(rom, n.maps[0][0], n.maps[0][1])));
-  const fieldSong = G.region.nodes.map((n) => (n.field ? songKey(mapMusic(rom, n.field.map.group, n.field.map.num)) : null));
-  const stageMap = G.story.stages.map((s) => songKey(mapMusic(rom, s.entry.map.group, s.entry.map.num)));
-  const classMemo = new Map();
-  const stageClasses = (i, starter) => {
-    const k = i + ':' + starter;
-    if (!classMemo.has(k)) classMemo.set(k, G.story.stages[i].trainers(starter).map((t) => (t.trainer ? t.trainer.classId : t.classId)).filter((x) => Number.isInteger(x)));
-    return classMemo.get(k);
+  // (zones) one plan per zone: each zone's nodes play their own ROM map music (Kanto's Pallet / Pewter / Route 1 ... songs are its maps' header music)
+  const zonePlan = (story, region) => {
+    const nodes = region.nodes.map((n) => songKey(mapMusic(rom, n.maps[0][0], n.maps[0][1])));
+    const fieldSong = region.nodes.map((n) => (n.field ? songKey(mapMusic(rom, n.field.map.group, n.field.map.num)) : null));
+    const stageMap = story.stages.map((s) => songKey(mapMusic(rom, s.entry.map.group, s.entry.map.num)));
+    const classMemo = new Map();
+    const stageClasses = (i, starter) => {
+      const k = i + ':' + starter;
+      if (!classMemo.has(k)) classMemo.set(k, story.stages[i].trainers(starter).map((t) => (t.trainer ? t.trainer.classId : t.classId)).filter((x) => Number.isInteger(x)));
+      return classMemo.get(k);
+    };
+    return { nodes, fieldSong, stageMap, stageClasses, nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
   };
   let quickClasses = [];
   try { const qm = manifest; const tid = qm && qm.stages ? qm.stages[0].trainer : null; const t = Number.isInteger(tid) ? readTrainer(rom, pack, tid) : null; if (t) quickClasses = [t.classId]; } catch (_e) { quickClasses = []; }
-  return { nodes, fieldSong, stageMap, stageClasses, quickClasses, nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < G.region.nodes.length ? id : Math.max(0, G.region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
+  const zones = {};
+  if (G.regions) for (const id of Object.keys(G.regions)) zones[id] = zonePlan(G.regions[id].story, G.regions[id].region);
+  return { ...zonePlan(G.story, G.region), quickClasses, zones };
 }
 
 const T = (key, then = null) => ({ key, then });
 
 /** PURE: what should be playing for campaign model c. */
-export function songFor(c, plan) {
+export function songFor(c, plan0) {
   if (!c) return null;
+  const plan = c.run && plan0.zones && plan0.zones[c.run.region] ? { ...plan0, ...plan0.zones[c.run.region] } : plan0;
   const battleClasses = () => (c.battle && c.battle.kind !== 'wild' && Number.isInteger(c.battle.stage) && c.run ? plan.stageClasses(c.battle.stage, c.run.starter) : []);
   const overOf = (m) => (m && m.sim && m.sim.over ? m.sim.over : null);
   switch (c.scene) {
-    case 'title': case 'starter': return T('title', 'title');
+    case 'title': case 'zone': case 'starter': return T('title', 'title');
     case 'world': case 'party': case 'member': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'center': return T('heal', 'pokecenter');
     case 'deploy': {

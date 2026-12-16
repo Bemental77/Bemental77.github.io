@@ -25,7 +25,17 @@ import { createTextEntryScreen } from '../../pokemonarena/js/textentry_screen.js
 
 export const WORLD_SHADE = Object.freeze({ locked: 8 });     // BLDY EVY of a node the story has not reached yet
 
-export function createCampaignScreen({ ui, titleScreen, world = null, region = null, items = null }) {
+export function createCampaignScreen({ ui, titleScreen, world = null, region = null, regions = null, items = null }) {
+  /** (zones) the world picture of the view's zone: regions[v.region].region (campaign_game.js), else the one region */
+  const regionOfView = (v) => (regions && v && regions[v.region] ? regions[v.region].region : region);
+  const previews = new Map();
+  /** a zone's world picture at half size (every other pixel: ROM colours), the CHOOSE A STARTING ZONE preview */
+  function preview(id) {
+    if (previews.has(id)) return previews.get(id);
+    const rg = regions && regions[id] ? regions[id].region : region, src = rg.picture.rgba, W = 120, H = 80, o = new Uint8Array(W * H * 4);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = ((y * 2) * SCREEN_W + x * 2) * 4, b = (y * W + x) * 4; o[b] = src[a]; o[b + 1] = src[a + 1]; o[b + 2] = src[a + 2]; o[b + 3] = 255; }
+    const p = { width: W, height: H, rgba: o }; previews.set(id, p); return p;
+  }
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
   const TEXT = ui.TEXT;
@@ -106,7 +116,7 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
     f.blit(s.width, s.height, o, dx, dy);
   }
   function worldMap(f, v) {
-    f.rgba.set(region.picture.rgba);
+    f.rgba.set(regionOfView(v).picture.rgba);
     for (const n of v.nodes) if (!n.open) shade(f, n.box, WORLD_SHADE.locked);
     const em = world.emotes[0];
     for (const n of v.nodes) if (n.next && n.open) f.blit(16, 16, em.frames[(v.tick >> 4) % em.frames.length], Math.round(n.cx - 8), n.box.y - 17 - ((v.tick >> 3) & 1));
@@ -202,6 +212,25 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
     let f = new Frame();
     if (v.inner && stageScreen) { const r = stageScreen.render(v.inner); f.rgba.set(r.rgba); }
     switch (v.scene) {
+      case 'zone': {                                                        // CHOOSE A STARTING ZONE: the zones, the highlighted one's world picture + starters
+        bg(f, 0);
+        header(f, v.header, 8, 224);
+        const Z = v.zoneGeom;
+        for (const z of v.zones) {
+          ui.panel(f, Z.x, z.y, Z.w, Z.pitch - 4, z.on ? 'sel' : 'normal', true);
+          h.text(f, h.fitFont(z.label, Z.w - 14), z.label, Z.x + 12, z.y - 3, z.on ? TEXT.red : TEXT.dark);
+          const sf = h.fitFont(z.sub, Z.w - 14, ['small', 'smallNarrow']);
+          h.text(f, sf, h.fitText(sf, z.sub, Z.w - 14), Z.x + 12, z.y + 9);
+          if (z.on) h.text(f, 'normal', '{CURSOR}', Z.x + 2, z.y - 3);
+        }
+        const p = preview(v.preview), px = Z.x + Z.w + 8, py = Z.y - 2;
+        ui.drawWindow(f, px, py, p.width, p.height);
+        f.blit(p.width, p.height, p.rgba, px, py);
+        const st = regions && regions[v.preview] ? regions[v.preview].story.starters : [];
+        ui.drawWindow(f, px, py + p.height + 8, p.width, 24);
+        st.forEach((s, i) => ui.drawIcon(f, s.species, px + 8 + i * 40, py + p.height + 8, { bob: ((v.tick >> 4) & 1) === 1 && i === ((v.tick >> 6) % st.length), clip: [py + p.height + 6, py + p.height + 34], centerIn: [py + p.height + 6, py + p.height + 34] }));
+        break;
+      }
       case 'starter': {
         bg(f, 0);
         header(f, v.header, 8, 224);
