@@ -155,8 +155,8 @@ const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findInde
   function U_line(sp) { let x = sp; for (let i = 0; i < 3; i++) { const pre = K.pack.species.findIndex((q, k) => k !== x && q && q.evolutions.some((e) => e.target === x)); if (pre < 0) break; x = pre; } return x; }
   c.eq(K.story.stages.find((s) => s.id === 'cerulean-rival').trainers(1)[0].trainer.party.map((p) => p.level), [17, 16, 15, 18], 'the Cerulean rival: his ROM party levels (Pidgeotto 17, Abra 16, Rattata 15, the starter 18)');
   // the walkthrough
-  c.eq(K.story.stages.map((s) => s.id), ['lab-rival', 'route22-rival', 'forest-east', 'forest-north', 'pewter-liam', 'pewter-brock', 'route3-west', 'route3-east', 'mtmoon-1f', 'mtmoon-b2f', 'cerulean-rival', 'nugget-bridge', 'cerulean-gym', 'cerulean-misty'], 'the stages follow the FireRed walkthrough: Oak\'s lab, Route 22, Viridian Forest, Pewter Gym (Brock), Route 3, Mt. Moon, Cerulean (the rival), Nugget Bridge, Cerulean Gym (Misty)');
-  c.eq(K.story.stages.map((s, i) => KN[W.nodeOfStage(K.region, i)].id), ['pallet', 'route22', 'viridian-forest', 'viridian-forest', 'pewter', 'pewter', 'route3', 'route3', 'mt-moon', 'mt-moon', 'cerulean', 'route24', 'cerulean', 'cerulean'], 'each stage sits on its walkthrough node');
+  c.eq(K.story.stages.map((s) => s.id), ['lab-rival', 'forest-east', 'forest-north', 'pewter-liam', 'pewter-brock', 'route22-rival', 'route3-west', 'route3-east', 'mtmoon-1f', 'mtmoon-b2f', 'cerulean-rival', 'nugget-bridge', 'cerulean-gym', 'cerulean-misty'], 'the stages follow the FireRed walkthrough: Oak\'s lab, Viridian Forest, Pewter Gym (Brock), Route 22 (the rival, after Brock: RULES.md), Route 3, Mt. Moon, Cerulean (the rival), Nugget Bridge, Cerulean Gym (Misty)');
+  c.eq(K.story.stages.map((s, i) => KN[W.nodeOfStage(K.region, i)].id), ['pallet', 'viridian-forest', 'viridian-forest', 'pewter', 'pewter', 'route22', 'route3', 'route3', 'mt-moon', 'mt-moon', 'cerulean', 'route24', 'cerulean', 'cerulean'], 'each stage sits on its walkthrough node');
   const brockSt = K.story.stages.find((s) => s.id === 'pewter-brock').trainers(1)[0];
   c.eq(brockSt.trainer.party.map((p) => p.level), [12, 14], 'Brock\'s stage plays his ROM levels (12 / 14): no level band, no scaling');
   c.ok(/BROCK/.test(brockSt.intro), 'Brock\'s stage opens with his ROM line');
@@ -245,7 +245,8 @@ let firstUv = null;
     for (let i = 0; i < 30 && m.scene !== 'world'; i++) m = C.press(m, 'a').model;
     c.eq([m.scene, m.run.cleared, m.run.region], ['world', 1, 'kanto-uv'], 'won: back on the Kanto map, 1 cleared');
     c.ok(m.run.roster.every((x) => !!K.pack.species[x.species]), 'the roster holds Ultra Violet species only');
-    c.eq(KN.filter((n) => W.isOpen(n, 1)).map((n) => n.id), ['pallet', 'route1', 'viridian', 'route22'], 'Route 1, Viridian City and Route 22 open');
+    c.eq(KN.filter((n) => W.isOpen(n, 1)).map((n) => n.id), ['pallet', 'route1', 'viridian', 'route22', 'route2', 'viridian-forest'], 'Route 1, Viridian City, Route 22, Route 2 and Viridian Forest open');
+    c.eq(KN.filter((n) => W.pendingAt(K.region, KN.indexOf(n), 1) >= 0).map((n) => n.id), ['viridian-forest'], 'the next story stage waits in Viridian Forest (the Route 22 rival comes after Brock)');
   }
 }
 
@@ -276,10 +277,12 @@ async function browserJourney(page) {
   await key('a');
   let cv = await ev(`${H}.cview()`);
   c.eq([cv.scene, cv.zones && cv.zones.map((z) => z.id)], ['zone', ['johto', 'kanto-uv']], 'browser: NEW GAME opens the zone list with JOHTO and KANTO');
-  const st = await page.waitFor(`${H}.uv && ${H}.uv.state !== 'loading' && ${H}.uv.state`, { timeoutMs: 180000 });
-  c.eq(st, 'ready', 'browser: opening the zone list fetched and verified Ultra Violet', J(await ev(`${H}.uv`)));
-  c.eq(await ev(`${H}.uv.sha256`), F.UV_PIN.sha256, 'browser: the fetched Ultra Violet has the pinned SHA-256');
+  await sleep(300);
+  c.eq(await ev(`${H}.uv || null`), null, 'browser: the zone list open on JOHTO fetches nothing');
   await key('down');
+  const st = await page.waitFor(`${H}.uv && ${H}.uv.state !== 'loading' && ${H}.uv.state`, { timeoutMs: 180000 });
+  c.eq(st, 'ready', 'browser: highlighting KANTO fetched and verified Ultra Violet', J(await ev(`${H}.uv`)));
+  c.eq(await ev(`${H}.uv.sha256`), F.UV_PIN.sha256, 'browser: the fetched Ultra Violet has the pinned SHA-256');
   await ev(`${H}.tick(1)`); await shot('b01_zone_kanto');
   cv = await ev(`${H}.cview()`);
   c.eq([cv.preview, cv.zones[1].ready], ['kanto-uv', true], 'browser: KANTO is ready and previewed');
@@ -313,6 +316,48 @@ async function browserJourney(page) {
   await ev(`${H}.tick(8)`); await shot('b06_continue');
   const said = await ev(`${H}.said()`);
   c.ok(said.some((s) => /TERRY/.test(s)), 'browser: the rival\'s ROM line was drawn in the picture');
+
+  // Ultra Violet unavailable with a Kanto run stored: the run is HELD (never overwritten by a NEW GAME) and comes back when Ultra Violet does
+  const CK = 'tactics.campaign.v1', HK = 'tactics.campaign.v1.held';
+  const kantoRec = await ev(`localStorage.getItem('${CK}')`);
+  c.eq(JSON.parse(kantoRec || 'null') && JSON.parse(kantoRec).run.region, 'kanto-uv', 'browser: a Kanto run is stored');
+  await page.send('Network.enable'); await page.send('Network.setBlockedURLs', { urls: ['*pokemonUltraViolet*'] });
+  await ev(`caches.delete('tactics-uv-v1')`);
+  await boot(BASE + '/pokemonTactics/?seed=1');
+  await ev(`${H}.pause(true)`);
+  c.eq([await ev(`${H}.uv && ${H}.uv.state`), await ev(`${H}.uvSaveBlocked || false`)], ['failed', true], 'browser: Ultra Violet blocked -> it failed and the Kanto run is blocked');
+  c.eq([await ev(`localStorage.getItem('${CK}')`), await ev(`localStorage.getItem('${HK}')`)], [null, kantoRec], 'browser: the Kanto run moved, byte for byte, to the held slot');
+  let rows = (await ev(`${H}.cview()`)).title.menu.rows;
+  c.eq(rows.filter((r) => r.id === 'held').map((r) => [r.label, !!r.disabled]), [['KANTO RUN', true]], 'browser: the title shows the held run as a greyed KANTO RUN row');
+  c.ok(!rows.some((r) => r.id === 'continue'), 'browser: no CONTINUE (nothing playable is stored)');
+  const note = await ev(`(() => { const n = document.getElementById('note'); return n.hidden ? null : n.textContent; })()`);
+  c.ok(!!note && /Kanto run/.test(note) && /Ultra Violet/.test(note), 'browser: the page note says the Kanto run is kept and needs Ultra Violet', note);
+  await ev(`${H}.tick(1)`); await shot('b07_title_kanto_held');
+  c.eq(rows.slice(0, 2).map((r) => r.id), ['new', 'held'], 'browser: the cursor starts on NEW GAME, the greyed KANTO RUN under it');
+  await key('a');
+  cv = await ev(`${H}.cview()`);
+  c.eq([cv.scene, (await camp()).zone], ['starter', 'johto'], 'browser: Kanto hidden, so NEW GAME goes straight to the Johto starters (one zone: no zone list)');
+  await key('a'); await key('a');
+  const jr = JSON.parse(await ev(`localStorage.getItem('${CK}')`) || 'null');
+  c.eq([(await camp()).scene, jr && jr.run.region], ['world', 'johto'], 'browser: a new Johto run is played and saved');
+  c.eq(await ev(`localStorage.getItem('${HK}')`), kantoRec, 'browser: the held Kanto run is untouched by the new game');
+  // Ultra Violet back: CONTINUE is the Johto run, KANTO RUN swaps the two
+  await page.send('Network.setBlockedURLs', { urls: [] });
+  await boot(BASE + '/pokemonTactics/?seed=1');
+  await ev(`${H}.pause(true)`);
+  c.eq(await ev(`${H}.uv && ${H}.uv.state`), 'ready', 'browser: unblocked, the held Kanto run fetched Ultra Violet at boot');
+  c.ok(/Ultra Violet verified/.test(await ev(`document.getElementById('romStatus').textContent`)), 'browser: the ROM status line names Ultra Violet when it arrived during the boot');
+  rows = (await ev(`${H}.cview()`)).title.menu.rows;
+  c.eq(rows.slice(0, 3).map((r) => [r.id, r.label, !!r.disabled]), [['continue', 'CONTINUE', false], ['new', 'NEW GAME', false], ['held', 'KANTO RUN', false]], 'browser: the title offers CONTINUE (Johto), NEW GAME and an enabled KANTO RUN');
+  await ev(`${H}.tick(1)`); await shot('b08_title_two_runs');
+  await key('down'); await key('down'); await key('a');
+  c.eq([JSON.parse(await ev(`localStorage.getItem('${CK}')`)).run.region, JSON.parse(await ev(`localStorage.getItem('${HK}')`)).run.region], ['kanto-uv', 'johto'], 'browser: KANTO RUN swapped the slots (Johto is now held)');
+  rows = (await ev(`${H}.cview()`)).title.menu.rows;
+  c.eq(rows.slice(0, 3).map((r) => [r.id, r.label]), [['continue', 'CONTINUE'], ['new', 'NEW GAME'], ['held', 'JOHTO RUN']], 'browser: after the swap the title offers CONTINUE (Kanto) and JOHTO RUN');
+  c.eq((await camp()).cur, 0, 'browser: after the swap the cursor is on CONTINUE');
+  await key('a');
+  const ks = await camp();
+  c.eq([ks.scene, ks.run.region, ks.battle && ks.battle.stage], ['battle', 'kanto-uv', 0], 'browser: CONTINUE resumes the Kanto lab battle after the swap');
 }
 if (process.env.TACTICS_BROWSER === '1') {
   const { withBrowser } = await import('./headless_cdp.mjs');

@@ -210,11 +210,14 @@ let firstKanto = null;
   const opened = C.press(m, 'a'); m = opened.model;
   let v = C.view(m);
   c.eq([m.scene, v.header, v.zones.map((z) => z.id), v.zones.map((z) => z.label)], ['zone', WORDS.chooseZone, ['johto', 'kanto-uv'], [WORDS.zoneJohto, WORDS.zoneKanto]], 'NEW GAME opens CHOOSE A STARTING ZONE: JOHTO, KANTO (site words)');
-  c.ok(opened.effects.some((e) => e.type === 'zoneList'), 'opening the zone list asks for the zones\' ROMs (effect zoneList: the page fetches Ultra Violet)');
+  c.ok(!opened.effects.some((e) => e.type === 'zoneList'), 'opening the zone list on JOHTO asks for no ROM (a player who picks Johto never downloads Ultra Violet)');
   c.eq(v.zones.map((z) => [z.sub, z.ready]), [[G.regions.johto.region.nodes[G.regions.johto.region.start].name, true], [WORDS.zoneLoading, false]], 'JOHTO shows its start town\'s ROM name; KANTO shows LOADING... until Ultra Violet arrives');
   snap(m, 'zone-johto');
-  m = C.press(m, 'down').model; v = C.view(m);
+  const dn = C.press(m, 'down'); m = dn.model; v = C.view(m);
   c.eq([v.preview, v.zones[1].on], [null, true], 'down moves to KANTO; nothing to preview while its ROM is on the way');
+  c.eq(dn.effects.map((e) => e.type), ['zoneList'], 'highlighting KANTO (still loading) asks for its ROM (effect zoneList: the page fetches Ultra Violet)');
+  c.eq(C.press(m, 'up').effects.map((e) => e.type), [], 'highlighting JOHTO again asks for nothing');
+  { const kr = v.hits && v.hits[1]; if (kr) c.eq(C.pointer(C.press(C.init({ seed: 1 }), 'a').model, { kind: 'move', x: kr.x + 4, y: kr.y + 4 }).effects.map((e) => e.type), ['zoneList'], 'hovering the KANTO row (pointer) asks for its ROM too'); else c.ok(false, 'the zone list has a hit row for KANTO'); }
   snap(m, 'zone-kanto-loading');
   c.eq(C.press(m, 'b').model.scene, 'title', 'B on the zone list goes back to the title');
   const mk = C.press(m, 'a');
@@ -222,6 +225,18 @@ let firstKanto = null;
   const jr = C.view(C.press(C.init({ seed: 1 }), 'a').model).hits[0];
   const tj = C.pointer(C.press(C.init({ seed: 1 }), 'a').model, { kind: 'click', x: jr.x + 4, y: jr.y + 4 }).model;
   c.eq([tj.scene, tj.zone, C.view(tj).starters.map((s) => s.species)], ['starter', 'johto', G.regions.johto.story.starters.map((s) => s.species)], 'a tap on the JOHTO row picks Johto and its starters');
+  // the run KEPT ASIDE (boot.js tactics.campaign.v1.held): a title row under NEW GAME, greyed while its ROM is missing, else A asks the page to swap
+  {
+    const { titleGeom } = await tmod('campaign.js');
+    const heldRow = (h) => C.view(C.init({ seed: 1, held: h })).title.menu.rows;
+    const r0 = heldRow({ region: 'kanto-uv', ready: false });
+    c.eq(r0.map((r) => [r.id, r.label, !!r.disabled]).slice(0, 2), [['new', WORDS.newGame, false], ['held', WORDS.zoneKanto + ' ' + WORDS.heldRun, true]], 'a held Kanto run whose ROM is missing: a greyed KANTO RUN row under NEW GAME');
+    c.eq(C.press(C.press(C.init({ seed: 1, held: { region: 'kanto-uv', ready: false } }), 'down').model, 'a').effects, [], 'A on the greyed KANTO RUN does nothing');
+    c.eq(C.press(C.press(C.init({ seed: 1, held: { region: 'kanto-uv', ready: true } }), 'down').model, 'a').effects.map((e) => e.type), ['swapRun'], 'A on an enabled KANTO RUN asks the page to swap the runs (effect swapRun)');
+    c.eq(heldRow({ region: 'johto' }).filter((r) => r.id === 'held').map((r) => r.label), [WORDS.zoneJohto + ' ' + WORDS.heldRun], 'a held Johto run reads JOHTO RUN');
+    c.eq(heldRow(null).some((r) => r.id === 'held'), false, 'no held run: no row');
+    for (let n = 1; n <= 8; n++) { const g = titleGeom(n); c.ok(g.y >= 58 && g.y + n * g.pitch <= 152 && g.pitch >= 11, 'the title menu of ' + n + ' rows fits between the title window and the picture\'s bottom (y ' + g.y + ', pitch ' + g.pitch + ')'); }
+  }
   // a SoulGold Kanto run saved before Ultra Violet came: CONTINUE plays it on (the hidden zone)
   const legacy = P.decodeSave(pack, P.encodeSave({ starter: K.story.starters[1].species, roster: [{ species: K.story.starters[1].species, level: 5, exp: 0, held: 0 }], cleared: 0, at: 'pallet', bag: {}, region: 'kanto' }, null, 1), G.story.stages.length, G.saveWorld);
   m = C.press(C.init({ seed: 1, saved: legacy }), 'a').model;
@@ -282,7 +297,7 @@ const johto = {};
 }
 if (process.argv.includes('--update')) {
   const prev = fs.existsSync(GOLDEN) ? rd(GOLDEN) : {};
-  fs.writeFileSync(GOLDEN, JSON.stringify({ schema: 1, note: 'FNV-1a 32 of the 240x160 RGBA of each named moment (tools/pokemonTactics_zones_test.mjs). Hashes only: no pixels. johtoBefore: the Johto moments rendered by the code before the zones (fa7806ff); --update never rewrites them.', johtoBefore: prev.johtoBefore || johto, frames }, null, 2) + '\n');
+  fs.writeFileSync(GOLDEN, JSON.stringify({ schema: 1, note: 'FNV-1a 32 of the 240x160 RGBA of each named moment (tools/pokemonTactics_zones_test.mjs). Hashes only: no pixels. johtoBefore: the Johto moments rendered by the code before the zones (fa7806ff); --update never rewrites them.', johtoBefore: prev.johtoBefore || johto, ...(prev.johtoIntended ? { johtoIntended: prev.johtoIntended } : {}), frames }, null, 2) + '\n');
   console.log('golden written: ' + GOLDEN);
 }
 const golden = fs.existsSync(GOLDEN) ? rd(GOLDEN) : null;
@@ -290,8 +305,13 @@ c.ok(!!golden, 'zones.golden.json exists (run with --update once, after looking)
 if (golden) {
   for (const [n, h] of Object.entries(frames)) c.eq(h, golden.frames[n], 'frame equals golden: ' + n);
   c.eq(Object.keys(golden.johtoBefore || {}).length, 9, 'the golden holds the nine Johto moments of the code before the zones');
-  for (const [n, h] of Object.entries(golden.johtoBefore || {})) c.eq(johto[n], h, 'Johto unchanged: ' + n + ' is the frame the code before the zones drew');
-  c.eq(frames.title, golden.johtoBefore && golden.johtoBefore.title, 'the title is unchanged');
+  // johtoIntended: a Johto moment changed ON PURPOSE since, each with its reason (hand-written after looking; --update keeps it, never writes it)
+  const intended = golden.johtoIntended || {};
+  for (const [n, h] of Object.entries(golden.johtoBefore || {})) {
+    if (intended[n]) c.eq(johto[n], intended[n].hash, 'Johto ' + n + ' is the frame changed on purpose: ' + intended[n].why);
+    else c.eq(johto[n], h, 'Johto unchanged: ' + n + ' is the frame the code before the zones drew');
+  }
+  c.eq(frames.title, intended.title ? intended.title.hash : golden.johtoBefore && golden.johtoBefore.title, 'the title is the code before the zones\' (or its intended change)');
 }
 
 /* ------------------------------------------------------------------------------------------------ 6. the browser journey */

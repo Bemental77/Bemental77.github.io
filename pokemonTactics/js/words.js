@@ -49,6 +49,7 @@ export const WORDS = Object.freeze({
   zoneKanto: 'KANTO',
   zone: 'ZONE',
   zoneLoading: 'LOADING...',              // a zone on the second ROM (Kanto: Ultra Violet) while that ROM downloads
+  heldRun: 'RUN',                         // the title row of the run kept aside (zone word + this: KANTO RUN); the stored runs swap places
   playerDefault: 'PLAYER',                // the player's name in a FireRed line ({FD}{01}) when no Arena trainer is signed in
   thisOne: 'THIS POK{E}MON?',
   yes: 'YES',

@@ -122,15 +122,6 @@
           ]
         },
         {
-          "id": "route22-rival",
-          "map": { "group": 3, "num": 41 },
-          "rect": { "x": 14, "y": 2, "w": 28, "h": 17 },
-          "entryCell": [39, 16],
-          "trainers": [
-            { "id": 0, "rival": "route22", "object": 1 }
-          ]
-        },
-        {
           "id": "forest-east",
           "map": { "group": 1, "num": 0 },
           "rect": { "x": 34, "y": 25, "w": 18, "h": 26 },
@@ -166,6 +157,15 @@
           "entryWarp": 1,
           "trainers": [
             { "id": 414, "object": 1, "script": 1484192 }
+          ]
+        },
+        {
+          "id": "route22-rival",
+          "map": { "group": 3, "num": 41 },
+          "rect": { "x": 14, "y": 2, "w": 28, "h": 17 },
+          "entryCell": [39, 16],
+          "trainers": [
+            { "id": 0, "rival": "route22", "object": 1 }
           ]
         },
         {
@@ -264,11 +264,11 @@
           { "id": "viridian", "kind": "town", "need": 1, "maps": [[3, 1]], "center": 1 },
           { "id": "route22", "kind": "route", "need": 1, "maps": [[3, 41]], "stages": ["route22-rival"], "wild": [3, 41],
             "field": { "map": { "group": 3, "num": 41 }, "rect": { "x": 14, "y": 2, "w": 28, "h": 17 }, "player": [39, 16], "foe": [20, 10] } },
-          { "id": "route2", "kind": "route", "need": 2, "maps": [[3, 20]], "gridBox": [4, 7, 1, 1], "wild": [3, 20],
+          { "id": "route2", "kind": "route", "need": 1, "maps": [[3, 20]], "gridBox": [4, 7, 1, 1], "wild": [3, 20],
             "field": { "map": { "group": 3, "num": 20 }, "rect": { "x": 2, "y": 52, "w": 12, "h": 26 }, "player": [7, 76], "foe": [9, 57] } },
-          { "id": "viridian-forest", "kind": "dungeon", "need": 2, "maps": [[1, 0], [15, 0], [15, 3]], "stages": ["forest-east", "forest-north"], "wild": [1, 0],
+          { "id": "viridian-forest", "kind": "dungeon", "need": 1, "maps": [[1, 0], [15, 0], [15, 3]], "stages": ["forest-east", "forest-north"], "wild": [1, 0],
             "field": { "map": { "group": 1, "num": 0 }, "rect": { "x": 34, "y": 25, "w": 18, "h": 26 }, "player": [43, 49], "foe": [48, 35] } },
-          { "id": "pewter", "kind": "town", "need": 4, "maps": [[3, 2], [6, 2]], "center": 1, "stages": ["pewter-liam", "pewter-brock"] },
+          { "id": "pewter", "kind": "town", "need": 3, "maps": [[3, 2], [6, 2]], "center": 1, "stages": ["pewter-liam", "pewter-brock"] },
           { "id": "route3", "kind": "route", "need": 6, "maps": [[3, 21]], "stages": ["route3-west", "route3-east"], "wild": [3, 21],
             "field": { "map": { "group": 3, "num": 21 }, "rect": { "x": 0, "y": 2, "w": 28, "h": 15 }, "player": [1, 10], "foe": [14, 9] } },
           { "id": "route4", "kind": "route", "need": 8, "maps": [[3, 22]], "wild": [3, 22],

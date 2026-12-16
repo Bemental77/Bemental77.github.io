@@ -12,8 +12,14 @@
     "deploy": "dfab9b07",
     "battle": "ce5e63f1"
   },
+  "johtoIntended": {
+    "title": {
+      "hash": "51f7b3d0",
+      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture"
+    }
+  },
   "frames": {
-    "title": "88378ca4",
+    "title": "51f7b3d0",
     "zone-johto": "6e8cdbf0",
     "zone-kanto-loading": "32c0d130",
     "kanto-world": "b8a9cef5",

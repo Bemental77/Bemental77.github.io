@@ -51,7 +51,7 @@ export const CAMPAIGN_VERSION = 2;
 export const WALK_T = 10;                    // ticks the marker takes along one road (site choice)
 export const WILD_MAX = 4;                   // site choice: a wild battle has as many wild Pokemon as you may deploy, at most this many
 export const CGEOM = Object.freeze({
-  titleMenu: Object.freeze({ x: 76, y: 70, w: 88, pitch: 16 }),
+  titleMenu: Object.freeze({ x: 76, y: 70, w: 88, pitch: 16, top: 58, bottom: 152 }),      // y / pitch shrink so every row, and the window's border, fits under the title (titleGeom)
   starter: Object.freeze({ y: 36, w: 60, h: 70, xs: Object.freeze([14, 90, 166]) }),
   yesNo: Object.freeze({ x: 180, y: 118, w: 44, pitch: 16 }),
   wmenu: Object.freeze({ x: 6, y: 26, w: 124, pitch: 16 }),
@@ -66,6 +66,13 @@ export const CGEOM = Object.freeze({
 /** The words.js key of each zone's name (site words: the ROM has no zone name as a label; RULES.md "Zones"). */
 export const ZONE_WORD = Object.freeze({ johto: 'zoneJohto', kanto: 'zoneKanto', 'kanto-uv': 'zoneKanto' });
 const clone = (v) => JSON.parse(JSON.stringify(v));
+/** The title menu for n rows: at y 70, pitch 16 while that fits above the picture's bottom; else moved up (not above the title window) and then
+ *  tightened, so the last row (SOUND) is never cut. */
+export function titleGeom(n) {
+  const g = CGEOM.titleMenu, room = g.bottom - g.top;
+  const pitch = n * g.pitch <= room ? g.pitch : Math.floor(room / Math.max(1, n));
+  return { x: g.x, y: Math.max(g.top, Math.min(g.y, g.bottom - n * pitch)), w: g.w, pitch };
+}
 
 export function createCampaign(host) {
   let pack = host.pack, STATS = host.stats;      // (zones) the zone's own: REG[id].pack / .stats when it has them (a zone on the second ROM)
@@ -121,13 +128,17 @@ export function createCampaign(host) {
   function titleRows(c) {
     const rows = [];
     if (c.saved || c.quickSave) rows.push({ id: 'continue', label: word('continue') });
-    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'versus', label: word('versus') });     // VERSUS: versus.js (boot.js hands the picture to it)
+    rows.push({ id: 'new', label: word('newGame') });
+    // the run kept aside: KANTO RUN (boot.js: effect swapRun); greyed while its zone's ROM is not here (the run is kept, it cannot be played yet)
+    if (c.held) rows.push({ id: 'held', label: word(ZONE_WORD[c.held.region] || 'zone') + ' ' + word('heldRun'), disabled: !c.held.ready });
+    rows.push({ id: 'quick', label: word('quick') }, { id: 'versus', label: word('versus') });     // VERSUS: versus.js (boot.js hands the picture to it)
     if (host.looks) rows.push({ id: 'trainer', label: word('trainer') });
     rows.push({ id: 'controls', label: word('controls') }, { id: 'sound', label: word('sound') });
     return rows;
   }
-  function init({ seed = 1, saved = null, quick = null } = {}) {
+  function init({ seed = 1, saved = null, quick = null, held = null } = {}) {
     return { v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+      held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null };
   }
@@ -409,9 +420,12 @@ export function createCampaign(host) {
         if (id === 'trainer') { openProfile(c, 'title'); return out(); }
         if (id === 'versus') { fx.push({ type: 'versus' }); return out(); }
         if (id === 'sound') { fx.push({ type: 'sound' }); return out(); }
+        if (id === 'held') { if (c.held.ready) fx.push({ type: 'swapRun' }); return out(); }          // boot.js swaps the two stored runs and starts the title again
         if (id === 'new') {
           c.confirm = null; c.run = null;
-          if (LIST().length > 1) { c.scene = 'zone'; c.cur = 0; c.zone = null; fx.push({ type: 'zoneList' }); return out(); }    // CHOOSE A STARTING ZONE (only with more than one zone)
+          // CHOOSE A STARTING ZONE (only with more than one zone); a zone whose ROM has not arrived is asked for (effect zoneList) only once its row
+          // is highlighted, so a player who picks Johto never downloads Ultra Violet
+          if (LIST().length > 1) { c.scene = 'zone'; c.cur = 0; c.zone = null; if (!LIST()[0].ready) fx.push({ type: 'zoneList' }); return out(); }
           c.zone = ORD()[0]; useId(c.zone); c.scene = 'starter'; c.cur = 1; return out();
         }
         if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed); if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
@@ -438,7 +452,7 @@ export function createCampaign(host) {
       case 'zone': {
         const L = LIST();
         c.cur = Math.min(c.cur, L.length - 1);
-        if (ud) { c.cur = (c.cur + L.length + ud) % L.length; return out(); }
+        if (ud) { c.cur = (c.cur + L.length + ud) % L.length; if (!L[c.cur].ready) fx.push({ type: 'zoneList' }); return out(); }
         if (action === 'b') { c.scene = 'title'; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'new')); c.zone = null; return out(); }
         if (action !== 'a' && action !== 'start') return out();
         if (!L[c.cur].ready) { fx.push({ type: 'zoneList' }); return out(); }           // its ROM is still on the way: nothing to start yet
@@ -590,7 +604,7 @@ export function createCampaign(host) {
     else if (c.scene === 'member') { /* the SWAP chip */ }
     else if (c.scene === 'bag') { if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i; }
     else c.cur = hit.i;
-    if (!click) return { model: c, effects: [] };
+    if (!click) return { model: c, effects: c.scene === 'zone' && LIST()[c.cur] && !LIST()[c.cur].ready ? [{ type: 'zoneList' }] : [] };
     return press(c, 'a');
   }
 
@@ -627,7 +641,7 @@ export function createCampaign(host) {
     const v = { scene: c.scene, tick: c.tick, region: RID };
     switch (c.scene) {
       case 'title': {
-        const rows = titleRows(c), g = CGEOM.titleMenu;
+        const rows = titleRows(c), g = titleGeom(rows.length);
         v.title = { text: word('title'), sub: word('story'), menu: { rows, cursor: c.cur, ...g } };
         v.hits = rows.map((_, i) => ({ i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
         return v;
