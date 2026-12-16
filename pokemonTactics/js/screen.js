@@ -46,7 +46,7 @@ function lutOf(evy) { let t = LUTS.get(evy); if (!t) { t = new Uint8Array(256); 
 export function createScreen({ ui, world, art, stage, items = null }) {
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
-  const gs = createGenreScreen({ ui, h });                  // [genre:screen]
+  const gs = createGenreScreen({ ui, h, items, statusIcon: (st) => statusIcon(st), overview: (step) => overviewPicture(step) });   // [genre:screen]
   const TEXT = ui.TEXT, COL = ui.COL;
   const map = world.map(stage.map.group, stage.map.num);
   const ox = stage.rect.x * CELL, oy = stage.rect.y * CELL;
@@ -109,6 +109,22 @@ export function createScreen({ ui, world, art, stage, items = null }) {
   }
   function drawStatus(f, st, x, y) { const c = st ? statusIcon(st) : null; if (c) f.blit(c.w, c.h, c.rgba, x, y); return c ? c.w : 0; }
 
+  /* ---- the MAP overview's picture: the stage's own ROM map (under + over), every `step`-th pixel (so every colour is still the ROM's) ---- */
+  const overviews = new Map();
+  function overviewPicture(step) {
+    let o = overviews.get(step);
+    if (o) return o;
+    const w = stage.rect.w, hh = stage.rect.h, vw = w * CELL, vh = hh * CELL;
+    const pic = world.renderView(map, ox, oy, vw, vh);
+    const W2 = Math.ceil(vw / step), H2 = Math.ceil(vh / step), rgba = new Uint8Array(W2 * H2 * 4);
+    for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) {
+      const si = ((y * step) * vw + x * step) * 4, di = (y * W2 + x) * 4, top = pic.over[si + 3] ? pic.over : pic.under;
+      rgba[di] = top[si]; rgba[di + 1] = top[si + 1]; rgba[di + 2] = top[si + 2]; rgba[di + 3] = 255;
+    }
+    o = { width: W2, height: H2, rgba }; overviews.set(step, o);
+    return o;
+  }
+
   /* ---- pieces ---- */
   function shadeCell(f, sx, sy, evy) {
     const t = lutOf(evy);
@@ -145,6 +161,11 @@ export function createScreen({ ui, world, art, stage, items = null }) {
       h.text(f, h.fitFont(row.label, menu.w - 14), row.label, menu.x + 12, y + 1, row.disabled ? COL.line : TEXT.dark);
       if (i === menu.cursor) h.text(f, 'normal', '{CURSOR}', menu.x + 2, y + 1, TEXT.dark);
     });
+    if (menu.why) {                                          // why a row is greyed, beside it (NO TARGET + the reach of the unit's moves; REWIND's reason)
+      const w = menu.why;
+      ui.drawWindow(f, w.x, w.y, w.w, w.h);
+      w.lines.slice(0, 2).forEach((l, i) => h.text(f, h.fitFont(l, w.w - 2, ['small', 'smallNarrow']), l, w.x + 1, w.y - 3 + i * 12, i === 0 ? TEXT.red : TEXT.dark));
+    }
   }
 
   /* ---- the stage ---- */
@@ -204,7 +225,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
   function drawMoves(f, mv) {
     ui.drawWindow(f, mv.x, mv.y, mv.w, mv.h);
     mv.rows.forEach((r, i) => {
-      const y = mv.y + i * mv.pitch;
+      const y = mv.y + i * mv.pitch + ((mv.pitch - 11) >> 1);      // the row's text centred in its (taller, touch-sized) pitch
       const font = h.fitFont(r.label, mv.w - 44, ['small', 'smallNarrow']);
       h.text(f, font, h.fitText(font, r.label, mv.w - 44), mv.x + 10, y - 3, r.disabled ? COL.line : TEXT.dark);
       h.textRight(f, 'smallNarrow', r.pp + '/' + r.maxPp, mv.x + mv.w - 1, y - 3, r.disabled ? COL.line : TEXT.dark);
@@ -223,7 +244,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
   function drawItems(f, it) {
     ui.drawWindow(f, it.x, it.y, it.w, it.h);
     it.rows.slice(0, 4).forEach((r, i) => {
-      const y = it.y + i * it.pitch;
+      const y = it.y + i * it.pitch + ((it.pitch - 11) >> 1);
       const font = h.fitFont(r.label, it.w - 40, ['small', 'smallNarrow']);
       h.text(f, font, h.fitText(font, r.label, it.w - 40), it.x + 10, y - 3, r.disabled ? COL.line : TEXT.dark);
       h.textRight(f, 'smallNarrow', r.countText, it.x + it.w - 1, y - 3, r.disabled ? COL.line : TEXT.dark);
@@ -258,16 +279,30 @@ export function createScreen({ ui, world, art, stage, items = null }) {
         [u.hit === null || u.hit === undefined ? word('none') : String(u.hit), 'hit'],
         [u.crit === null || u.crit === undefined ? word('none') : String(u.crit), 'crit'],
       ];
+      const eff = fc.effect && !!fc.effect.right === right ? fc.effect.rows.length : 0;     // the rows a stat move's EFFECT takes on this side
       rows.forEach(([val], i) => {
+        if ((eff && i === 1) || (eff > 1 && i === 3)) return;
         const y = fc.y + 14 + i * 12;
         if (!right && i === 1 && inflictIcon) { f.blit(inflictIcon.w, inflictIcon.h, inflictIcon.rgba, x0, y + 1); return; }
         if (right) h.textRight(f, 'small', val, x0, y - 3); else h.text(f, 'small', val, x0, y - 3);
       });
     };
     side(fc.left, fc.x + 40, false);
-    side(fc.right, fc.x + fc.w - 40, true);
-    fc.labels.forEach((lb, i) => h.textCentre(f, 'small', lb, mid, fc.y + 14 + i * 12 - 3, TEXT.dark));
+    if (fc.right) side(fc.right, fc.x + fc.w - 40, true);
+    // a stat move: the stage change in the receiving side's EFFECT row (the ROM's stat word, then +n / -n; a second stat in the row below HIT)
+    if (fc.effect) {
+      const right = fc.effect.right && fc.right, x0 = right ? fc.x + fc.w - 40 : fc.x + 40;
+      fc.effect.rows.forEach((r, j) => {
+        const y = fc.y + 14 + (j === 0 ? 1 : 3) * 12 - 3, lw = h.width('smallNarrow', r.label), tw = h.width('small', r.text);
+        const bx = right ? x0 - tw - 3 - lw : x0;
+        h.text(f, 'smallNarrow', r.label, bx, y);
+        h.text(f, 'small', r.text, bx + lw + 3, y, r.text.charAt(0) === '-' ? TEXT.red : TEXT.dark);
+      });
+    }
+    fc.labels.forEach((lb, i) => { if (lb) h.textCentre(f, 'small', lb, mid, fc.y + 14 + i * 12 - 3, TEXT.dark); });
     for (const c of fc.chips) h.chip(f, c, c.label, c.on);
+    // more than one move reaches this unit: which of them is shown ("1/3"), between FIGHT and BACK (L / R, or a tap on it or on the name, changes it)
+    if (fc.choice) { const b = fc.choice; ui.drawWindow(f, b.x + 2, b.y + 2, b.w - 4, b.h - 4); h.textCentre(f, h.fitFont(b.text, b.w - 2, ['small', 'smallNarrow']), b.text, b.x + b.w / 2, b.y + 1, TEXT.dark); }
     gs.forecastMark(f, fc);                                   // [genre:screen] the terrain's +AVO beside HIT
   }
   function drawDuel(f, d) {

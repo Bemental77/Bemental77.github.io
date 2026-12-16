@@ -14,7 +14,7 @@ import { word } from './words.js';
 const CELL = 16;
 export const DANGER_EVY = 4;
 
-export function createGenreScreen({ ui, h }) {
+export function createGenreScreen({ ui, h, items = null, statusIcon = null, overview = null }) {
   const TEXT = ui.TEXT, COL = ui.COL;
   const halves = new Map();
   /** The ROM menu icon (32x32, frame 0) at half size: every other pixel of the ROM picture, so every colour is still the ROM's. */
@@ -88,8 +88,57 @@ export function createGenreScreen({ ui, h }) {
       h.textRight(f, 'small', String(r.spe), x + 106, yy - 3);
     });
   }
+  /** The ROM menu icon at a quarter (every fourth ROM pixel): an 8x8 mark per unit on the 8 px MAP overview. */
+  const quarters = new Map();
+  function quarterIcon(species) {
+    let o = quarters.get(species);
+    if (o) return o;
+    const f = new Frame(); f.rgba.fill(0);
+    ui.drawIcon(f, species, 0, 0, {});
+    const rgba = new Uint8Array(8 * 8 * 4);
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const s0 = ((y * 4 + 2) * f.width + x * 4 + 2) * 4, d = (y * 8 + x) * 4; rgba[d] = f.rgba[s0]; rgba[d + 1] = f.rgba[s0 + 1]; rgba[d + 2] = f.rgba[s0 + 2]; rgba[d + 3] = f.rgba[s0 + 3]; }
+    o = { width: 8, height: 8, rgba }; quarters.set(species, o);
+    return o;
+  }
+  const frame1 = (f, x, y, w, hh, col) => { f.rect(x, y, w, 1, col); f.rect(x, y + hh - 1, w, 1, col); f.rect(x, y, 1, hh, col); f.rect(x + w - 1, y, 1, hh, col); };
+  /** The MAP overview: the stage's ROM map at 8 (or 4) px a cell, each unit its ROM icon at half (quarter) size over a 1 px frame in its side's ROM text
+   *  colour, the picture's own view as a frame, the cursor blinking. */
+  function drawOverview(f, o) {
+    f.rect(0, 0, 240, 160, TEXT.dark);
+    const step = 16 / o.cell, pic = overview ? overview(step) : null;
+    if (pic) f.blit(pic.width, Math.min(pic.height, o.h), pic.rgba, o.x, o.y);       // (rows past the last open row are the map's own border: cut, as the camera cuts them)
+    for (const u of o.units) {
+      const cx = o.x + (u.cell % o.w0) * o.cell, cy = o.y + ((u.cell / o.w0) | 0) * o.cell;
+      if (o.cell >= 8) { const ic = halfIcon(u.species); f.blit(16, 16, ic.rgba, cx - 4, cy - 6); }
+      else { const ic = quarterIcon(u.species); f.blit(8, 8, ic.rgba, cx - 2, cy - 3); }
+      frame1(f, cx, cy, o.cell, o.cell, u.side === 0 ? (u.done ? COL.line : TEXT.dark) : TEXT.red);
+    }
+    frame1(f, o.x + Math.round(o.cam.x / step), o.y + Math.round(o.cam.y / step), Math.round(240 / step), Math.round(160 / step), TEXT.orange);   // what the picture shows
+    if (o.on) frame1(f, o.x + (o.cursor % o.w0) * o.cell - 1, o.y + ((o.cursor / o.w0) | 0) * o.cell - 1, o.cell + 2, o.cell + 2, TEXT.white);
+  }
+  /** The UNITS list (Fire Emblem's Unit menu): every unit alive, yours first -- its icon, name, level, HP, status, held item; an acted unit greyed. */
+  function drawUnits(f, U) {
+    ui.drawWindow(f, U.x, U.y, U.w, U.h);
+    h.text(f, 'normal', U.head[0], U.x + 2, U.y - 3);
+    h.text(f, 'small', U.head[1], U.x + 120, U.y - 1, TEXT.dark);
+    h.text(f, 'small', U.head[2], U.x + 170, U.y - 1, TEXT.red);
+    U.rows.forEach((r, i) => {
+      const y = U.y + U.top + i * U.pitch;
+      const ic = halfIcon(r.species); f.blit(16, 16, ic.rgba, U.x + 10, y - 3);
+      if (i === U.cursor) h.text(f, 'small', '{CURSOR}', U.x, y - 3, TEXT.dark);
+      const col = r.side === 1 ? TEXT.red : r.done ? COL.line : TEXT.dark;
+      h.text(f, h.fitFont(r.name, 70, ['small', 'smallNarrow']), h.fitText('smallNarrow', r.name, 70), U.x + 28, y - 3, col);
+      h.text(f, 'small', '{LV}' + r.level, U.x + 100, y - 3, col);
+      h.textRight(f, 'small', r.hp + '/' + r.maxHp, U.x + 172, y - 3, col);
+      const st = r.st && statusIcon ? statusIcon(r.st) : null;
+      if (st) f.blit(st.w, st.h, st.rgba, U.x + 176, y);
+      const it = r.item && items ? items.mini(r.item) : null;
+      if (it) f.blit(it.width, it.height, it.rgba, U.x + 204, y - 2);
+    });
+  }
   function over(f, v) {
     const G = v.gx; if (!G) return;
+    if (G.overview) { drawOverview(f, G.overview); return; }
     if (G.strip && G.strip.length && !v.duel && !v.banner && !G.banner) {
       ui.drawWindow(f, 6, 4, G.strip.length * 18 - 2, 16);
       G.strip.forEach((s, i) => { const ic = halfIcon(s.species); f.blit(16, 16, ic.rgba, 6 + i * 18, 4); });
@@ -113,6 +162,7 @@ export function createGenreScreen({ ui, h }) {
     }
     if (G.confirm) { h.drawMessage(f, G.confirm.lines); menu(f, G.confirm.menu); }
     if (G.panel) panel(f, G.panel);
+    if (G.units) drawUnits(f, G.units);
   }
   function forecastMark(f, fc) {
     for (const [u, right] of [[fc.left, false], [fc.right, true]]) {

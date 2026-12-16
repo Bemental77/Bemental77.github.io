@@ -85,12 +85,12 @@ const { reach, movOf } = await tmod('reach.js');
   let m = settle(T, T.begin(3));
   m = T.press(m, 'start').model;
   const row = () => T.view(m).menu.rows.find((r) => r.id === 'gxDanger');
-  c.eq(row() && row().label, 'DANGER OFF', 'the map menu has DANGER OFF');
+  c.eq(row() && row().label, 'SHOW DANGER', 'the map menu has SHOW DANGER (what choosing it does)');
   m.menu.cursor = T.view(m).menu.rows.findIndex((r) => r.id === 'gxDanger');
   const r = T.press(m, 'a'); m = r.model;
   c.ok(m.mode === 'free' && T.view(m).gx.danger && T.view(m).gx.danger.cells.length > 0 && r.effects.some((e) => e.type === 'danger' && e.on), 'A on it: the menu closes onto the danger zone (effect danger on)');
   m = T.press(m, 'start').model;
-  c.eq(row().label, 'DANGER ON', '... and the row now reads DANGER ON');
+  c.eq(row().label, 'HIDE DANGER', '... and the row now reads HIDE DANGER');
 }
 gold.write();
 c.finish();

@@ -2,10 +2,10 @@
   "schema": 1,
   "note": "FNV-1a 32 of the 240x160 RGBA of each named tactics-genre frame (tools/pokemonTactics_*_test.mjs --update). Hashes only: no pixels.",
   "frames": {
-    "campaign-mapmenu": "2315c3cc",
+    "campaign-mapmenu": "48a79737",
     "danger-route30": "46eb5be5",
     "end-ready": "f2be97f9",
-    "forecast-terrain": "e3f20f4a",
+    "forecast-terrain": "c1bddba0",
     "initiative-strip": "d1570ca2",
     "objective-banner": "2888b347",
     "retreat-ask": "cdb2ec02",

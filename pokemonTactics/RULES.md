@@ -22,20 +22,33 @@ mean for a player. Names, numbers and lines that the ROM holds are not copied he
 1. **Player phase.** Choose any of your units that has not acted. Its reach (the cells it can stop on) is darkened, and the cells it could attack
    from one of those stops blink darker around it. Pick a cell; the unit walks there.
 2. **Action.** FIGHT (pick a move, pick a target, read the forecast, confirm) or WAIT. B goes back one step. B after moving puts the unit back where it
-   started, until it has acted.
-3. When all your units have acted (or you choose END TURN from the map menu: A on an empty cell, or Start), the **enemy phase** runs. The leader's
+   started, until it has acted. The menu opens on FIGHT when a foe is in reach, else on WAIT after a walk, else on STATUS; a greyed row is skipped by
+   the cursor, and choosing it (a tap) is refused with the ROM's error sound and a box beside the menu saying why (FIGHT: NO TARGET and the reach of
+   the unit's moves; REWIND: NO MOVE YET or NONE LEFT). The move list opens on the move this unit used last, else on its damaging move with the most
+   expected damage (average damage times hit chance) on any foe in reach.
+3. When all your units have acted (or you choose END TURN from the map menu: Start, or A twice on an empty cell -- the first A or tap there only
+   moves the cursor), the **enemy phase** runs. The leader's
    units act one at a time.
 4. The turn number goes up when the phase returns to you.
 
-A on a foe shows its range: where it can stop (darkened) and the cells it could attack from there (blinking).
+A on a foe shows its range: where it can stop (darkened) and the cells it could attack from there (blinking). R (or INFO, or a long press on a unit)
+shows the STATUS of the unit under the cursor; L puts the cursor on the next ready unit.
+
+**Every move has a forecast (site choice; FE GBA / FFT).** While you aim, the forecast is shown live with the move's name; A (or a tap on the foe)
+opens it with FIGHT / BACK, and FIGHT fires. A damaging move shows HP, damage, hit and crit for both sides; a status move its hit chance (terrain
+AVO included) and the ROM icon of what it gives; a move that lowers a foe's stat its hit chance (terrain AVO included: the exact `hitPct` the sim
+rolls) and, on the foe's side, the stat in the ROM's own word with the stage change (Defense -1; NONE at the limit); a move that raises the user's
+own stat shows the change on the user and cannot miss. When more than one of the unit's moves reaches that foe, the box between FIGHT and BACK says
+which (2/3); L / R, UP / DOWN or a tap on it (or on the move's name) shows the next. A tapped foe's forecast opens on the move with the most
+expected damage, and B from it goes straight back to the chosen unit.
 
 **Attacking where it stands / attacking a foe directly (site choice, Fire Emblem's).** A unit's own cell is always one of its stops (`reach.js`), so
 it can act without moving: choose the unit, then choose its own cell again (A, or a second tap) for the action menu. And with a unit chosen that
-has not moved yet, choosing a FOE (a tap on it, or A with the cursor on it) attacks it: the unit takes the stop that reaches the foe that costs
-least (its own cell first, then the path cost, then the lower cell number), walks there if that is not its own cell, and the forecast opens with
-the first move in its move list that hits that foe (a damaging move aimed at it, then a damaging move whose spread catches it, then the same two
-for status moves; a move that only lowers stats is never chosen this way, so nothing fires without a forecast). B steps back through the target,
-the moves, the action menu and the walk, as the menu path does. When nothing reaches the foe, the old behaviour stays (a tap cancels the
+has not moved yet, choosing a FOE (a tap on it, or A with the cursor on it) attacks it: the unit takes the cheapest stop from which a damaging
+move reaches the foe (else any move that hits it; its own cell first, then the path cost, then the lower cell number), walks there if that is not
+its own cell, and the forecast opens with its damaging move with the most expected damage on that foe (else the first move that hits it); nothing
+fires without the forecast's FIGHT. B goes back to the chosen unit in one step (the
+walk undone). When nothing reaches the foe, the old behaviour stays (a tap cancels the
 selection; A does nothing). No new command: the sim sees the usual `move` + `fight` (`model.js` directAttack), so replays and saves are untouched.
 
 **Win** when every foe unit has fainted. **Lose** when every one of yours has. (In M1 both sides cannot empty at once: a unit never takes damage from
@@ -327,12 +340,26 @@ effect, no upkeep), so its command log replays exactly; it keeps those rules unt
 be replayed at all costs only that battle: CONTINUE puts you on the map where it was fought, with the run as it was before the battle. VERSUS sends the
 rules version in its hello (`sim`), so builds of other rules refuse each other, and a match saved by another version is not replayed.
 
+### The map menu, the view and the pointer
+
+The map menu (Start, or A twice on an empty cell) holds END TURN, UNITS (every unit alive, yours first, with HP, status, held item; an acted unit
+greyed; A or a tap: the map there; INFO or R: its STATUS), STATUS, MAP (the whole stage at 8 px a cell from the stage's own ROM map, each unit its
+ROM icon, the picture's view framed; A or a tap: the map there), SHOW DANGER / HIDE DANGER, REWIND, SPEED, (campaign) RETREAT, BACK. It opens on
+BACK.
+
+A finger or mouse button pressed on the picture is latched where it went down: the cell is read through the view of that moment and the view
+holds still until it is let go. A hovering mouse moves the cursor and never scrolls the view. A drag past the click slop, or the mouse wheel,
+scrolls the view; the view then stays where it was put until a key moves the cursor. A tap within 4 px of a cell's edge goes to the neighbouring
+cell when that one is a choice and the one under the finger is not. A tap off a menu, or off every target, steps back once (as B). Move and item
+rows are 16 px tall and the whole row is a target. For a quarter of a second after the last text box closes, A and Start are ignored (a mashed A
+ends the text and never falls into the menu behind it). The game pauses behind the Controls and SOUND panels (not in VERSUS, which is live).
+
 ### Battle speed
 
 SPEED (title menu and map menu): 1x, 2x (the default), 4x, SKIP. It changes only how long the pictures take, never the game: the same seed and
 commands end in the same state at every speed. SKIP in the enemy phase: walks jump, messages go to one line, the duel shows its end. B held in the
 enemy phase plays it at 4x for as long as it is held (A, B and START never repeat in the input layer, so the page reads the held key each frame);
-one tap gives half a second.
+one tap gives half a second. The enemy phase's turn box says HOLD B: FAST every other second.
 
 ### REWIND (the turnwheel)
 
@@ -342,7 +369,8 @@ touch, a tap on the scrubber rewinds and a tap left or right of it steps. 3 rewi
 
 ### END TURN with units still ready; danger zone; initiative
 
-END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first); holding START DOWN for half a second (30 frames) on the map menu or on that question ends the turn without it. Separate START taps
-never end the turn. SELECT shows every cell any foe
+END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first); START pressed ON that question and held half a second (30
+frames) answers YES. A START held from before the question, or held on the map menu (a thumb resting on MENU), never ends the turn, nor does
+Start + Select held (the controller reset). Separate START taps never end the turn. SELECT shows every cell any foe
 could hit next phase (darkened, outlined in red); the setting is kept in the save. In the enemy phase a strip at the top shows the foes still to act,
 in the order they will act; the one that acts next is underlined in red.

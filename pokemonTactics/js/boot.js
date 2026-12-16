@@ -27,7 +27,7 @@ import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
-import { fallbacks, word } from './words.js';   // [genre:danger] (word)
+import { fallbacks, HINTS } from './words.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
 
@@ -105,17 +105,45 @@ async function main() {
   }
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', fit);
-  hook.fullscreen = createFullscreen({ doc: document, win: window, buttons: [$('fullBtn'), $('fullExit')], onChange: () => fit(), storage: session, key: FULL_KEY });
-  document.addEventListener('fullscreenchange', () => setTimeout(fit, 120)); document.addEventListener('webkitfullscreenchange', () => setTimeout(fit, 120));
   const focusCanvas = () => { try { if (!canvas.hidden) canvas.focus({ preventScroll: true }); } catch (_e) { /* ignore */ } };
+  // the game keeps the keyboard after a fullscreen switch: the button gives the focus back to the picture (Enter / Space are A, and on a focused
+  // button they pressed it again and LEFT fullscreen instead of choosing)
+  hook.fullscreen = createFullscreen({ doc: document, win: window, buttons: [$('fullBtn'), $('fullExit')], onChange: () => { fit(); focusCanvas(); }, storage: session, key: FULL_KEY });
+  for (const b of [$('fullBtn'), $('fullExit')]) if (b) b.addEventListener('click', () => setTimeout(focusCanvas, 0));
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 120)); document.addEventListener('webkitfullscreenchange', () => setTimeout(fit, 120));
 
   /* ---- the Controls panel (the Arena's shared dialog) ---- */
+  // its rows are named for what each control does IN THIS GAME (the shared panel's own names are the Arena's: Previous tab, Filter, Toggle info ...)
+  const ARENA_LABELS = inputMod.ACTION_LABELS || {};
+  function relabelControls() {
+    if (!els.dialog) return;
+    const from = new Map();
+    for (const [a, t] of Object.entries(HINTS.ctl)) if (ARENA_LABELS[a]) from.set(ARENA_LABELS[a], t);
+    const w = document.createTreeWalker(els.dialog, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) { const t = n.nodeValue.trim(); if (from.has(t)) n.nodeValue = n.nodeValue.replace(t, from.get(t)); }
+  }
+  let relabelObs = null;
   const ctlDlg = input ? createControlsDialog({
     input, enableDomNav: nav.enableDomNav, el: els.dialog,
-    onOpen: () => { dialogOpen = true; },
-    onClose: () => { dialogOpen = false; setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); },
+    onOpen: () => { dialogOpen = true; relabelControls(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
+    onClose: () => { dialogOpen = false; if (relabelObs) relabelObs.disconnect(); setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); },
   }) : null;
-  async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); }
+  async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); }
+  // VIBRATION (Android Chrome has navigator.vibrate; iOS Safari does not, and there the row is not shown): a short buzz when a choice is refused,
+  // the same moment the ROM's error sound plays. A toggle in the Controls panel, kept in tactics.vibrate (on by default where it exists).
+  const VIB_KEY = 'tactics.vibrate';
+  const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+  const vibrateOn = () => { try { return canVibrate && window.localStorage.getItem(VIB_KEY) !== '0'; } catch (_e) { return canVibrate; } };
+  const vibrate = (ms) => { if (vibrateOn()) { try { navigator.vibrate(ms); hook.vibrated = (hook.vibrated | 0) + 1; } catch (_e) { /* refused */ } } };
+  function addVibrateRow() {
+    if (!canVibrate || !els.dialog || els.dialog.querySelector('#vibrateRow')) return;
+    const host = els.dialog.querySelector('#controlsHost') || els.dialog;
+    const row = document.createElement('label'); row.id = 'vibrateRow'; row.className = 'row';
+    const box = document.createElement('input'); box.type = 'checkbox'; box.id = 'vibrateBox'; box.checked = vibrateOn();
+    box.addEventListener('change', () => { try { window.localStorage.setItem(VIB_KEY, box.checked ? '1' : '0'); } catch (_e) { /* storage refused */ } });
+    row.append(box, document.createTextNode(' Vibrate when a choice is refused'));
+    host.parentNode.insertBefore(row, host.nextSibling);
+  }
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
 
   /* ---- the saves (localStorage, keys under 'tactics.'):
@@ -221,6 +249,8 @@ async function main() {
   function run(r) {
     const before = camp;
     camp = r.model;
+    // a refused choice (a greyed row, A where nothing can be done): the ROM's error buzz (SE_FAILURE, the Arena's se_error) and a short vibration
+    if ((r.effects || []).some((e) => e && e.type === 'blocked')) { hook.refused = (hook.refused | 0) + 1; if (audio && audio.sys) { try { audio.sys.sfx('se_error'); } catch (e) { loopFault('sound', e); } } vibrate(40); }
     const st = C.stage(camp);
     model = st ? st.model : null;
     T = st ? st.game.tactics : game.tactics;
@@ -332,12 +362,16 @@ async function main() {
       // the Arena's device hint (hints.js hintFor, as its watchHints paints it), plus what this game adds: END TURN and a foe's range, in the
       // words of the device the player last used (input.glyph follows rebinding)
       const keysEl = els.keys, first = keysEl.textContent;
+      // (words.js HINTS: what each control does in THIS game, in the glyphs of the device in use; an empty cell opens the MAP MENU -- it never ended
+      // the turn, as this line used to say -- and the stats key is named)
       const tail = (src) => {
-        const g = (a) => { try { return input.glyph(a, src) || ''; } catch (_e) { return ''; } };
+        const g = (a) => { try { return input.glyph(a, src) || a.toUpperCase(); } catch (_e) { return a.toUpperCase(); } };
+        const fill = (t) => t.replace(/\{(A|B|X|L|R|START|SELECT)\}/g, (_x, k) => g(k.toLowerCase()));
         if (hintMode === 'lobby') return src === 'keyboard' || src === 'gamepad' ? 'UP to the page name, then LEFT / RIGHT (or ' + g('l') + ' / ' + g('r') + '): squad page \u00b7 ' + g('start') + ': READY' : 'tap the page name: next squad page';
-        if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return g('a') + ' on an empty cell or ' + g('start') + ': END TURN or FORFEIT' + ' \u00b7 ' + g('a') + ' on a foe: its range (your unit chosen: attack it)' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
-        if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range (your unit chosen: attack it)' + ' \u00b7 ' + word('txDangerHint').replace('SELECT', g('select') || 'SELECT') /* [genre:danger] */ + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
-        if (src === 'mouse' || src === 'touch') return 'an empty cell: END TURN \u00b7 a foe: its range \u00b7 your unit, then a foe: attack it (where it stands if it reaches)';
+        if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return fill(HINTS.battle);
+        if (src === 'keyboard' || src === 'gamepad') return fill(HINTS.keys);
+        if (src === 'touch') return HINTS.touch;
+        if (src === 'mouse') return HINTS.mouse;
         return '';
       };
       const paint = (src) => { const t = hintFor(input, src, { menu: false, pad: () => touchPad }), x = t ? tail(src) : ''; keysEl.textContent = t ? t + (x ? ' \u00b7 ' + x : '') : first; keysEl.dataset.hintSource = t ? src : ''; };
@@ -347,22 +381,107 @@ async function main() {
     }
     const toLocal = input.mapClientToLogical(canvas, SCREEN_W, SCREEN_H);
     input.registerPointerTarget(canvas, { toLocal });
-    for (const b of document.querySelectorAll('[data-btn]')) input.bindPad(b, b.dataset.btn);
+    const ARMS = ['up', 'down', 'left', 'right'];
+    for (const b of document.querySelectorAll('[data-btn]')) if (!ARMS.includes(b.dataset.btn)) input.bindPad(b, b.dataset.btn);
+    wireDpad();
     input.on('action', (e) => {
       if (!e.pressed || e.native || dialogOpen) return;
       press(e.action);
     });
+    // THE PICTURE'S POINTER (model.js pointer): the press is latched where it went down (the cell is read through the camera of that moment and the
+    // camera holds still until it is let go); past the click slop it is a DRAG that pans the view (the cursor stays); held still LONG_MS on a unit:
+    // its STATUS; the wheel pans too. A hovering mouse only points (no scrolling). VERSUS gets the moves and clicks it always had.
+    const LONG_MS = 500, SLOP = 10;
+    let gest = null, eatClick = false;
+    const inStage = () => !!(camp && (camp.scene === 'battle' || camp.scene === 'quick'));
     input.on('pointer', (e) => {
-      if (dialogOpen || e.el !== canvas || !e.inside) return;
-      if (e.kind === 'move' || (e.kind === 'down' && e.source === 'touch')) pointer({ kind: 'move', x: e.x, y: e.y });
-      else if (e.kind === 'click') pointer({ kind: 'click', x: e.x, y: e.y });
+      if (dialogOpen || e.el !== canvas) return;
+      if (vsOn()) {
+        if (!e.inside) return;
+        if (e.kind === 'move' || (e.kind === 'down' && e.source === 'touch')) pointer({ kind: 'move', x: e.x, y: e.y });
+        else if (e.kind === 'click') pointer({ kind: 'click', x: e.x, y: e.y });
+        return;
+      }
+      if (e.kind === 'down') {
+        if (!e.inside) return;
+        if (gest) clearTimeout(gest.timer);
+        eatClick = false;
+        const g = gest = { id: e.pointerId, cx: e.cssX, cy: e.cssY, x0: e.x, y0: e.y, lx: e.x, ly: e.y, drag: false, long: false, timer: 0 };
+        g.timer = setTimeout(() => { if (gest === g && !g.drag && inStage()) { g.long = true; pointer({ kind: 'long', x: g.x0, y: g.y0 }); vibrate(15); } }, LONG_MS);
+        pointer(inStage() ? { kind: 'down', x: e.x, y: e.y } : { kind: 'move', x: e.x, y: e.y });
+        return;
+      }
+      if (e.kind === 'move') {
+        if (gest && e.pointerId === gest.id) {
+          if (!gest.drag && Math.hypot(e.cssX - gest.cx, e.cssY - gest.cy) > SLOP && inStage()) { gest.drag = true; clearTimeout(gest.timer); }
+          if (gest.drag) pointer({ kind: 'pan', dx: e.x - gest.lx, dy: e.y - gest.ly, x: e.x, y: e.y });   // (x / y: campaign.js passes on only events with a point)
+          gest.lx = e.x; gest.ly = e.y;
+          return;
+        }
+        if (e.source === 'mouse' && e.inside) pointer({ kind: 'move', x: e.x, y: e.y });
+        return;
+      }
+      if (e.kind === 'up' || e.kind === 'cancel') {
+        if (!gest || e.pointerId !== gest.id) return;
+        clearTimeout(gest.timer);
+        const g = gest; gest = null;
+        eatClick = g.drag || g.long;                                 // a drag or a long press is not also a tap (the input layer may still send its click)
+        if ((g.drag || g.long || e.kind === 'cancel') && inStage()) pointer({ kind: 'release', x: g.lx, y: g.ly });
+        return;
+      }
+      if (e.kind === 'click') { if (eatClick) { eatClick = false; return; } if (e.inside) pointer({ kind: 'click', x: e.x, y: e.y }); return; }
+      if (e.kind === 'wheel' && inStage() && e.steps) pointer({ kind: 'pan', dx: 0, dy: -e.steps * 16, x: Number.isFinite(e.x) ? e.x : 120, y: Number.isFinite(e.y) ? e.y : 80 });
     });
+  }
+
+  /* ---- THE D-PAD ROLLS (a real GBA / DS pad, and Delta's skins, which map the pad as ONE region): the four arms are one control. The direction is
+   *      the angle of the touch from the pad's centre, read on every move, with a dead zone in the middle (inside it the held direction is kept),
+   *      so a thumb slides LEFT -> UP without lifting. Page-local: the shared input layer's bindPad captures each arm on its own (README "Not done").
+   *      Presses go through the input layer (input.press / release), so repeats, isDown, hints and the source switch are exactly the pad's. ---- */
+  function wireDpad() {
+    const arm = { up: $('bUp'), down: $('bDown'), left: $('bLeft'), right: $('bRight') };
+    if (!arm.up || !arm.down || !arm.left || !arm.right) return;
+    const held = new Map();                           // pointerId -> { dir, token, src }
+    const centre = () => { const L = arm.left.getBoundingClientRect(), R = arm.right.getBoundingClientRect(), U = arm.up.getBoundingClientRect(), D = arm.down.getBoundingClientRect(); return { x: (L.left + R.right) / 2, y: (U.top + D.bottom) / 2, r: Math.min(U.height, L.width) * 0.3 }; };
+    const mark = () => { const on = new Set([...held.values()].map((h) => h.dir)); for (const [d, el] of Object.entries(arm)) el.classList.toggle('down', on.has(d)); };
+    const dirAt = (x, y, cur) => {
+      const c = centre(), dx = x - c.x, dy = y - c.y;
+      if (Math.hypot(dx, dy) < c.r) return cur;                    // the dead zone: keep what is held (or, from a fresh press, the arm under the finger)
+      return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    };
+    const set = (id, dir) => {
+      const h = held.get(id);
+      if (!h || h.dir === dir) return;
+      if (h.dir) input.release(h.dir, { source: h.src, token: h.token });
+      h.dir = dir;
+      if (dir) input.press(dir, { source: h.src, token: h.token });
+      mark();
+    };
+    const end = (e) => { const h = held.get(e.pointerId); if (!h) return; if (h.dir) input.release(h.dir, { source: h.src, token: h.token }); held.delete(e.pointerId); mark(); };
+    for (const [d0, el] of Object.entries(arm)) {
+      el.style.touchAction = 'none'; el.style.userSelect = 'none'; el.style.webkitUserSelect = 'none'; el.style.webkitTouchCallout = 'none';
+      el.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        try { el.setPointerCapture(e.pointerId); } catch (_e) { /* synthetic */ }
+        if (held.has(e.pointerId)) return;
+        held.set(e.pointerId, { dir: null, token: 'dpad:' + e.pointerId, src: e.pointerType === 'touch' ? 'touch' : 'mouse' });
+        set(e.pointerId, dirAt(e.clientX, e.clientY, d0));
+      });
+      el.addEventListener('pointermove', (e) => { const h = held.get(e.pointerId); if (h) set(e.pointerId, dirAt(e.clientX, e.clientY, h.dir)); });
+      for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(t, end);
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+      el.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); });
+      el.addEventListener('touchstart', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    }
+    window.addEventListener('blur', () => { for (const id of [...held.keys()]) end({ pointerId: id }); });
+    hook.dpad = { held: () => [...held.values()].map((h) => h.dir) };
   }
 
   /* ---- the clock: a fixed 59.7275 Hz step whatever the display rate; nothing that throws in a frame stops it ---- */
   function loopFault(where, e) { const msg = where + ': ' + String(e && e.message ? e.message : e); if (hook.loopError !== msg) { hook.loopError = msg; console.error('[tactics] a frame failed (' + where + ')', e); } }
   // [genre:tempo] begin -- the keys held down this frame (A, B and START never repeat, so a hold is read here, not counted from presses)
-  const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start') } : null; } catch (_e) { return null; } };
+  const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start'), select: !!input.isDown('select') } : null; } catch (_e) { return null; } };
   // [genre:tempo] end
   function runLoop() {
     let last = performance.now(), acc = 0;
@@ -370,7 +489,11 @@ async function main() {
       requestAnimationFrame(loop);
       try {
         const dt = Math.min(250, now - last); last = now;
-        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vsRun(() => vs.tick(), null); else run(G.tick(camp, heldNow() /* [genre:tempo] */)); } if (n >= 8) acc = 0; }
+        // the game PAUSES behind the Controls and SOUND panels (Fire Emblem / FFT / HGSS menus are modal: nothing plays out unseen -- a whole enemy
+        // phase used to resolve behind them); the clock restarts from zero when they close, so no time jumps. A VERSUS match is live: it keeps running.
+        const halted = dialogOpen && !vsOn();
+        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vsRun(() => vs.tick(), null); else run(G.tick(camp, heldNow() /* [genre:tempo] */)); } if (n >= 8) acc = 0; }
+        else acc = 0;
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
     };

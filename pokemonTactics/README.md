@@ -73,11 +73,16 @@ given phone is not measured.
 | F1: a pressed button glows well past its own edge | Apple: a press state "they can see even when their finger is covering the control"; buttons fire on touch-down (Apple sample: `minimumPressDuration = 0`) | https://developer.apple.com/design/human-interface-guidelines/game-controls |
 | Portrait is the main case | Hoober: of two-handed users, 90 % held the phone upright | https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php |
 
-Not done, and why: haptics (iOS Safari has no `navigator.vibrate`, and Delta makes it a setting, so it needs a toggle); action labels in place of
-L / R (Apple advises against controller letters, but the game's own text says L / R); a single sliding d-pad region with extended edges (Delta's one
-`up|down|left|right` mapping and `extendedEdges`): the four arms are separate buttons bound by the Arena's shared `input.js` `bindPad`, which
-captures the pointer per button, so a thumb sliding from one arm to another keeps the first direction; that needs a change to the shared input
-layer. Small landscape phones in the normal layout still get a small picture (568x320: 192x128; 667x375: 291x194), because the two 164 px pad
+Done in the controls pass (2026-12-16): **the d-pad rolls** -- page-local in `boot.js` wireDpad, not the shared layer: the four arms are one control,
+the direction is the angle of the touch from the pad's centre (a dead zone in the middle keeps the held one), read on every move, so a thumb slides
+LEFT -> UP without lifting; presses go through `input.press` / `release` with a per-pointer token, so repeats, `isDown` and the hints are the pad's.
+**Haptics**: a 40 ms vibration when a choice is refused (with the ROM's error sound), a toggle in the Controls panel ("Vibrate when a choice is
+refused", `tactics.vibrate`, on by default), shown only where `navigator.vibrate` exists (not iOS Safari). The Controls panel's rows are renamed for
+this game (`words.js` HINTS.ctl: INFO is "Unit stats (INFO)", L "Next ready unit", MENU "Map menu" -- the shared panel names them for the Arena), the
+fullscreen button hands the keyboard back to the picture, and the hint line names the stats key, the long press and the drag. L / R keep their
+letters (the game's own text says L / R); their buttons read "L ▶" (next ready unit) and "R STATS".
+
+Not done, and why: small landscape phones in the normal layout still get a small picture (568x320: 192x128; 667x375: 291x194), because the two 164 px pad
 columns take the width; fullscreen does not help there either, since the picture is width-limited.
 
 ## The trainer (shared with the Pokemon Arena account)
@@ -148,7 +153,8 @@ The genre track (RULES.md "Genre track"), one at a time:
 ```bash
 node tools/pokemonTactics_danger_test.mjs      # danger cells = the union of every foe's reach + strike; SELECT / DANGER row; kept in the save
 node tools/pokemonTactics_tempo_test.mjs       # SPEED 1x / 2x / 4x / SKIP change frames only (same end state); SKIP enemy phase <= 25 % of 1x
-node tools/pokemonTactics_retreat_test.mjs     # RETREAT, TIME UP at turn 31, Sprout 2F no longer deadlocks, the END TURN prompt and START held
+node tools/pokemonTactics_retreat_test.mjs     # RETREAT, TIME UP at turn 31, Sprout 2F no longer deadlocks, the END TURN prompt and START held (only a press made on the prompt; MENU held never ends the turn)
+node tools/pokemonTactics_input_test.mjs       # the controls pass at model level: the press latch, every move's forecast, L / R in it, refusals, lockout, snap, pan, UNITS / MAP
 node tools/pokemonTactics_terrain_test.mjs     # terrain DEF / AVO: the forecast is exactly what resolve does over 200 seeds per class
 node tools/pokemonTactics_objective_test.mjs   # ROUT / DEFEAT / SURVIVE / HOLD THE MARK / SEIZE: a win and a loss each; banner; STATUS
 node tools/pokemonTactics_ai_test.mjs          # AI tags: HOLD never moves, ZONE wakes on entry, BOSS stays home, stranded foes walk, focus fire

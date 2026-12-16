@@ -101,8 +101,8 @@
 
   <main id="play">
     <div id="dpad" class="cluster" aria-label="Directional pad">
-      <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: end turn" type="button">MENU</button>
-      <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: previous ready unit" type="button">L &#9664;</button>
+      <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: the map menu (end turn, units, map)" type="button">MENU</button>
+      <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: next ready unit" type="button">L &#9654;</button>
       <button class="pbtn" data-btn="up" id="bUp" aria-label="Up" type="button">&#9650;</button>
       <button class="pbtn" data-btn="left" id="bLeft" aria-label="Left" type="button">&#9664;</button>
       <button class="pbtn" data-btn="right" id="bRight" aria-label="Right" type="button">&#9654;</button>
@@ -110,7 +110,7 @@
     </div>
 
     <div id="screenWrap">
-      <canvas id="hub" width="240" height="160" tabindex="0" hidden data-input-target aria-label="Pokemon Tactics, 240 by 160 pixels. Arrow keys or W A S D move the cursor, M or Enter chooses, N or Backspace goes back. Click or tap a cell or a row to choose it. A on an empty cell, or Start, opens the map menu with END TURN. A on a foe shows where it can move and attack."></canvas>
+      <canvas id="hub" width="240" height="160" tabindex="0" hidden data-input-target aria-label="Pokemon Tactics, 240 by 160 pixels. Arrow keys or W A S D move the cursor, M or Enter chooses, N or Backspace goes back, C shows a unit's stats. Click or tap a cell or a row to choose it; drag to look around; hold a unit to see its stats. A twice on an empty cell, or Start, opens the map menu with END TURN. A on a foe shows where it can move and attack."></canvas>
       <div id="boot" role="status">
         <p id="bootText">Starting...</p>
         <progress id="bar" max="1" value="0"></progress>
@@ -128,7 +128,7 @@
 
     <div id="ab" class="cluster" aria-label="Action buttons">
       <button class="pbtn mini" data-btn="x" id="bX" aria-label="INFO: the unit's status" type="button">INFO</button>
-      <button class="pbtn mini" data-btn="r" id="bR" aria-label="R: next ready unit" type="button">&#9654; R</button>
+      <button class="pbtn mini" data-btn="r" id="bR" aria-label="R: the stats of the unit under the cursor" type="button">R STATS</button>
       <div class="abrow">
         <button class="pbtn" data-btn="b" id="bB" aria-label="B (back)" type="button">B</button>
         <button class="pbtn" data-btn="a" id="bA" aria-label="A (confirm)" type="button">A</button>
@@ -138,7 +138,7 @@
 
   <p id="note" class="warn" hidden role="status"></p>
   <p id="romStatus" class="dim" role="status"></p>
-  <p id="keys" class="dim">Arrows or WASD move the cursor &middot; M = A (choose) &middot; N = B (back) &middot; Z / X and Enter / Backspace work too &middot; click or tap works too &middot; A on an empty cell or Start: END TURN &middot; A on a foe: its range (your unit chosen: attack it) &middot; I (Select): all foes' reach &middot; Q / E: next ready unit</p>
+  <p id="keys" class="dim">Arrows or WASD move the cursor &middot; M = A (choose) &middot; N = B (back) &middot; C = a unit's stats &middot; Z / X and Enter / Backspace work too &middot; click or tap works too &middot; A twice on an empty cell or P (Start): map menu &middot; A on a foe: its range (your unit chosen: attack it) &middot; I (Select): all foes' reach &middot; Q (L): next ready unit &middot; E (R): stats</p>
   <div id="live" class="sr" role="status" aria-live="polite"></div>
 
   <div id="controlsDialog" role="dialog" aria-modal="true" aria-labelledby="ctlTitle" hidden>

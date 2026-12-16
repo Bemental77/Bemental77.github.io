@@ -61,7 +61,7 @@ function route30(speed) {
   for (let i = 0; i < 4000 && T.busy(m); i++) m = T.tick(m).model;
   m = T.press(m, 'start').model;
   const rows = T.view(m).menu.rows.map((r) => r.id);
-  c.eq(J(rows), J(['end', 'gxStatus', 'gxDanger', 'gxRewind', 'gxSpeed', 'back']), 'the quick battle map menu: END TURN / STATUS / DANGER / REWIND / SPEED / BACK');
+  c.eq(J(rows), J(['end', 'gxUnits', 'gxStatus', 'gxMap', 'gxDanger', 'gxRewind', 'gxSpeed', 'back']), 'the quick battle map menu: END TURN / UNITS / STATUS / MAP / DANGER / REWIND / SPEED / BACK');
   m.menu.cursor = rows.indexOf('gxSpeed');
   let r = T.press(m, 'right'); m = r.model;
   c.ok(m.gx.speed === '2x' && r.effects.some((e) => e.type === 'speed' && e.value === '2x'), 'RIGHT on SPEED: 1x -> 2x (effect speed)');
