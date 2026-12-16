@@ -37,7 +37,7 @@
 
 import { word } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, recruitOptions, wildRecruitOptions, starterFamilies, MAX_ROSTER } from './progress.js';
+import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, MAX_ROSTER } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip } from './bag.js';
@@ -62,6 +62,7 @@ export const CGEOM = Object.freeze({
   swap: Object.freeze({ x: 172, y: 136, w: 62, h: 18 }),
   grid: Object.freeze({ x: 4, y: 28, w: 114, h: 20, pitch: 21, cols: 2, rows: 6 }),
   chip: Object.freeze({ x: 172, y: 6, w: 62, h: 18 }),
+  split: Object.freeze({ x: 4, y: 76, w: 232, pitch: 14 }),                                  // the EXP screen's KO / ASSIST breakdown (under a 2-row grid)
   prof: Object.freeze({ x: 102, y: 24, w: 134, pitch: 16 }),
   bagList: Object.freeze({ x: 8, y: 28, w: 152, h: 78, pitch: 13, rows: 6 }),         // (items track) the BAG screen's list, its detail window
   bagSide: Object.freeze({ x: 172, y: 28, w: 60, h: 78 }),
@@ -243,20 +244,14 @@ export function createCampaign(host) {
   }
   const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined });
   function stageSeed(c) { c.seed = nextSeed(c.seed); return c.seed; }
-  /** The stage is won: EXP for each knock-out (to the unit that dealt it), level-ups and evolutions, the HP each member carries away (a fainted one:
+  /** The stage is won: EXP for each knock-out (shared by the units that fought the foe, a kill bonus to the KO-er), level-ups and evolutions, the HP each member carries away (a fainted one:
    *  1), the defeat lines, the recruits. */
   function cleared(c) {
     const b = c.battle, g = stageGameOf(b, c.run.starter), wild = b.kind === 'wild';
     const rp = g.replay(b.seed, g.tactics.commands(c.inner)), rep = rp, ev = rp.events || [];
-    const exp = b.roster.map(() => 0);
-    let lastHit = null;
-    for (const e of ev) {
-      if (e.t === 'hit') lastHit = e;
-      if (e.t === 'faint' && lastHit && lastHit.target === e.unit && e.unit[0] === 'F' && lastHit.unit[0] === 'P') {
-        const foe = g.units.find((u) => u.id === e.unit), k = Number(lastHit.unit.slice(1));
-        if (foe && k >= 0 && k < exp.length) exp[k] += expGain(pack, foe.species, foe.level, wild);
-      }
-    }
+    // EXP (RULES.md "EXP"): each fainted foe's ROM EXP split among the units that fought it, the KO-er taking a kill bonus of half (progress.js expSplit)
+    const split = expSplit(ev, (id) => { const foe = g.units.find((u) => u.id === id); return foe ? expGain(pack, foe.species, foe.level, wild) : 0; }, b.roster.length);
+    const exp = split.map((x) => x.exp);
     const endHp = b.roster.map((_, k) => { const u = rep.state && rep.state.units.find((x) => x.id === 'P' + k); return u ? (u.alive && u.hp > 0 ? u.hp : 1) : null; });
     const rows = [];
     b.deploy.forEach((ri, k) => {
@@ -266,7 +261,7 @@ export function createCampaign(host) {
       delete m.hp;
       if (endHp[k] !== null && endHp[k] < STATS(m).maxHp) m.hp = endHp[k];
       c.run.roster[ri] = m;
-      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], up: r.levels.length > 0, evolved: r.evolved.length > 0, learned: r.learned });
+      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], ko: split[k].ko, koN: split[k].koN, assist: split[k].assist, assistN: split[k].assistN, up: r.levels.length > 0, evolved: r.evolved.length > 0, learned: r.learned });
     });
     c.gain = { rows };
     // (items track) the stage's items: the bag as the battle left it (medicines spent), each deployed member's held item as it ended (a berry eaten is
@@ -772,6 +767,11 @@ export function createCampaign(host) {
         v.cells = c.gain.rows.map((r) => ({ species: r.species, name: name(r.species), level: r.level, exp: word('expGain', { n: r.exp }), mark: r.evolved ? word('evolved') : r.up ? word('lvUp') : '' }));
         v.grid = CGEOM.grid; v.cursor = -1;
         v.chip = { label: word('next'), ...CGEOM.chip };
+        // the breakdown under the grid: per member, the EXP of the foes it knocked out (KO) and its shares of the foes it fought (ASSIST)
+        if (c.gain.rows.some((r) => r.ko !== undefined)) {
+          const part = (n, k) => (k > 0 ? word('expPart', { n, k }) : '-');
+          v.split = { head: [word('expKo'), word('expAssist')], rows: c.gain.rows.map((r) => ({ name: name(r.species), ko: part(r.ko | 0, r.koN | 0), assist: part(r.assist | 0, r.assistN | 0) })), ...CGEOM.split };
+        }
         return v;
       }
       case 'bag': return bagView(c, v);

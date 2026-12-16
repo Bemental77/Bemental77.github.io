@@ -20,7 +20,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
 | `js/rom_frlg.js` | THE SECOND ROM (Pokemon Ultra Violet, FireRed's layouts) for the Kanto zone: the pinned fetch + check + Cache Storage, its pack in the Arena engine's shape (species, moves, learnsets, type chart, numbered as Ultra Violet numbers them; abilities / items bridged to SoulGold's by name), FireRed trainers and script text, party icons and battle pictures |
 | `js/world_frlg.js` | Ultra Violet's overworld in world_rom.js's shape (maps, tilesets, 2-layer metatiles, people, Centers, connections) + FireRed's region map picture and section grid |
-| `js/progress.js` | EXP, level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 2, schema 1 migrated on load, `decodeSave` never throws) |
+| `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 2, schema 1 migrated on load, `decodeSave` never throws) |
 | `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title, starter, WORLD MAP, node menu, Pokemon Center, party + member card, deploy, story text, EXP, recruit, wild battles), its ROM-drawn screens, and the wiring |
 | `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
 | `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
@@ -134,6 +134,9 @@ node tools/pokemonTactics_zones_test.mjs       # the zones: schema-2 manifest (J
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_zones_test.mjs      # + phone journey: the zone list; a stored SoulGold-Kanto run CONTINUEs; NEW GAME -> JOHTO as before
 node tools/pokemonTactics_uv_test.mjs          # Kanto from Ultra Violet: the FireRed-layout adapter (rom_frlg.js / world_frlg.js), Oak's starters, the rival per starter, the walkthrough stages, wild tables, music, saves (uv.golden.json)
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_uv_test.mjs         # + phone journey: NEW GAME -> KANTO (fetches Ultra Violet) -> Oak's starter -> world -> the lab rival battle -> reload CONTINUE
+
+node tools/pokemonTactics_inplace_test.mjs     # the knock-out EXP split (exact numbers + real replays + a 4-member campaign EXP screen) and attacking where a unit stands / tapping a foe to attack it
+TACTICS_PORT=11640 TACTICS_CDP=12840 TACTICS_BROWSER=1 node tools/pokemonTactics_inplace_test.mjs   # + phone journey: real taps, unit -> foe -> forecast -> FIGHT, the unit never moves
 
 node tools/pokemonTactics_status_test.mjs      # the status layer on the ROM: move data, burn / frostbite damage, a status move by keys (forecast, ROM lines, icons), upkeep, sleep skip, berry, AI, replay
 node tools/pokemonTactics_trainer_test.mjs     # the trainer: ROM looks / figures, the Arena profile read and written back (name + card only), TRAINER screen, marker, battle intro

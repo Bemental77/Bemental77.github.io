@@ -60,6 +60,9 @@ export const WORDS = Object.freeze({
   deploy: 'DEPLOY {a}/{b}',
   begin: 'BEGIN',
   expGain: '+{n} EXP',
+  expKo: 'KO',                            // the EXP screen's breakdown: EXP from the foes this member knocked out
+  expAssist: 'ASSIST',                    // ... and its shares of the foes it fought that another unit knocked out
+  expPart: '{n} ({k})',                   // EXP (foes)
   lvUp: 'LV UP',
   evolved: 'EVOLVED',
   recruit: 'RECRUIT ONE',

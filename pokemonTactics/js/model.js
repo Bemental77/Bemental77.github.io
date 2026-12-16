@@ -526,6 +526,29 @@ export function createTactics(env) {
     m.mode = 'action'; m.menu = { cursor: canFight(m.sim, unitById(m.sim, u.id)) ? 0 : actionRows(m).findIndex((r) => r.id === 'wait') };   // FIGHT, else WAIT
     return true;
   }
+  /** FE direct attack: a foe tapped (or A on it) while a unit is selected and not yet moved -> the cheapest stop that reaches it (the unit's own cell
+   *  first, then path cost, then the lower cell), the move there, and the forecast of the first damaging (else status) move, in moves-menu order,
+   *  that hits that foe from it. B steps back through target, moves, action and the move itself, as the menu path does. false: nothing reaches it. */
+  function directAttack(m, cell) {
+    const foe = unitAt(m.sim, cell);
+    if (!foe || foe.side === ME || !m.sel || m.sel.moved) return false;
+    const u = unitById(m.sim, m.sel.unit), r = reach(m.sim, u.id);
+    const stops = m.sel.stops.slice().sort((a, b) => (a === u.cell ? -1 : b === u.cell ? 1 : r.cost[a] - r.cost[b] || a - b));
+    // passes: a damaging move aimed AT the foe, a damaging move whose spread catches it, then the same two for status moves
+    for (const [kind, direct] of [['damage', true], ['damage', false], ['status', true], ['status', false]]) for (const stop of stops) for (let k = 0; k < u.moves.length; k++) {
+      const mv = u.moves[k];
+      if (!mv || mv.kind !== kind || !(mv.pp > 0)) continue;
+      const hits = shapeCells(m.sim, u.id, k, stop).filter((c) => targetsOf(m.sim, u.id, k, stop, c).indexOf(foe.id) >= 0);
+      const tc = hits.indexOf(foe.cell) >= 0 ? foe.cell : direct ? undefined : hits[0];
+      if (tc === undefined) continue;
+      confirmStop(m, stop);
+      if (!chooseMove(m, k)) return true;
+      m.target.i = Math.max(0, m.target.cells.indexOf(tc));
+      confirmTarget(m, m.target.cells[m.target.i]);
+      return true;
+    }
+    return false;
+  }
   /** The unit STATUS screen (Fire Emblem / Final Fantasy Tactics): full stats, stages, MOV and moves of any unit; A or B (or a tap) returns. */
   function openStatus(m, id) { m.status = { unit: id, back: m.mode, menu: m.menu }; m.mode = 'status'; }
   function closeStatus(m) { const st = m.status; m.status = null; m.mode = st ? st.back : 'free'; m.menu = st ? st.menu : null; }
@@ -658,7 +681,7 @@ export function createTactics(env) {
         if (dirs[action]) { moveCursor(m, ...dirs[action]); return out(); }
         if (action === 'a') {
           if (m.mode === 'free') selectAt(m, m.cursor);
-          else if (m.mode === 'select') confirmStop(m, m.cursor);
+          else if (m.mode === 'select') { if (!confirmStop(m, m.cursor)) directAttack(m, m.cursor); }
           else { const pu = m.peek && unitById(m.sim, m.peek.unit); if (pu && pu.cell === m.cursor) openStatus(m, pu.id); else { m.peek = null; m.mode = 'free'; } }
           return out();
         }
@@ -758,7 +781,7 @@ export function createTactics(env) {
         if (m.mode === 'free') selectAt(m, c);
         else if (m.mode === 'select') {
           // a click off the reach: on another of your units that can still act, select it at once; anywhere else, cancel the selection
-          if (!confirmStop(m, c)) { const u = unitAt(m.sim, c); back(m); if (u && u.side === ME && order.canAct(m.sim, u.id)) selectAt(m, c); }
+          if (!confirmStop(m, c) && !directAttack(m, c)) { const u = unitAt(m.sim, c); back(m); if (u && u.side === ME && order.canAct(m.sim, u.id)) selectAt(m, c); }
         }
         else { const pu = m.peek && unitById(m.sim, m.peek.unit); if (pu && pu.cell === c) openStatus(m, pu.id); else { m.peek = null; m.mode = 'free'; } }
         return out();
