@@ -45,7 +45,8 @@ async function logicalToPage(page, lx, ly) {
 async function tapLogical(page, lx, ly) { const p = await logicalToPage(page, lx, ly); await page.tap(p.x, p.y); await sleep(60); }
 
 // the DOM inventory: every element under <body> must sit inside one of the Arena's allowed chrome containers
-const ALLOWED = ['top', 'fullExit', 'dpad', 'screenWrap', 'ab', 'note', 'romStatus', 'keys', 'live', 'controlsDialog'];
+// + the Arena's sound system (audio.js mounts it unchanged): its 'tap for sound' prompt, its toast and its SOUND panel (the same chrome the Arena's pages carry)
+const ALLOWED = ['top', 'fullExit', 'dpad', 'screenWrap', 'ab', 'note', 'romStatus', 'keys', 'live', 'controlsDialog', 'soundPrompt', 'soundToast', 'soundDialog'];
 const INVENTORY = `(() => {
   const allowed = ${J(ALLOWED)}, out = { strays: [], canvases: document.querySelectorAll('canvas').length, imgs: document.querySelectorAll('img, picture, video, iframe, object, embed').length, svgs: [], bgImages: [] };
   for (const el of document.body.querySelectorAll('*')) {
@@ -90,7 +91,7 @@ async function desktopArm(page) {
   c.eq(visible.sort(), ['controlsBtn', 'fullBtn', 'homeLink'].sort(), 'the header carries Home, Fullscreen and Controls only', J(visible));
 
   // the title is the campaign's (NEW GAME, QUICK BATTLE, CONTROLS): the Controls panel from its CONTROLS row: down, down, A -> open; B (Escape) closes
-  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'controls'], 'the title offers NEW GAME, QUICK BATTLE, CONTROLS');
+  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'controls', 'sound'], 'the title offers NEW GAME, QUICK BATTLE, CONTROLS, SOUND');
   await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a);
   await page.waitFor(`${H}.dialogOpen()`, { timeoutMs: 10000 }).catch(() => false);
   c.ok(await page.eval(`${H}.dialogOpen() && !document.getElementById('controlsDialog').hidden`), 'the title CONTROLS row opens the Controls panel');

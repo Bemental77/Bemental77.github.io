@@ -83,7 +83,7 @@ export function createCampaign(host) {
   function titleRows(c) {
     const rows = [];
     if (c.saved || c.quickSave) rows.push({ id: 'continue', label: word('continue') });
-    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'controls', label: word('controls') });
+    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'controls', label: word('controls') }, { id: 'sound', label: word('sound') });
     return rows;
   }
   function init({ seed = 1, saved = null, quick = null } = {}) {
@@ -104,7 +104,7 @@ export function createCampaign(host) {
     for (const s of n.stages) if (s <= c.run.cleared) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') });
-    rows.push({ id: 'party', label: word('party') }, { id: 'save', label: word('save') }, { id: 'title', label: word('toTitle') });
+    rows.push({ id: 'party', label: word('party') }, { id: 'save', label: word('save') }, { id: 'sound', label: word('sound') }, { id: 'title', label: word('toTitle') });
     return rows;
   }
   function openMenu(c) {
@@ -154,6 +154,7 @@ export function createCampaign(host) {
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); }
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'save') { c.wmenu = null; c.wmsg = [word('saved')]; fx.push({ type: 'save' }); }
+      else if (r.id === 'sound') { fx.push({ type: 'sound' }); }
       else if (r.id === 'title') { c.scene = 'title'; c.cur = 0; c.wmenu = null; c.saved = { run: clone(c.run), battle: null, at: 0 }; }
       return;
     }
@@ -243,6 +244,7 @@ export function createCampaign(host) {
         if (action !== 'a' && action !== 'start') return out();
         const id = rows[c.cur].id;
         if (id === 'controls') { fx.push({ type: 'controls' }); return out(); }
+        if (id === 'sound') { fx.push({ type: 'sound' }); return out(); }
         if (id === 'new') { c.scene = 'starter'; c.cur = 1; c.confirm = null; c.run = null; return out(); }
         if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed); if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
         if (id === 'continue') {

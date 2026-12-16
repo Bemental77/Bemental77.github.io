@@ -67,6 +67,8 @@ export const WORDS = Object.freeze({
   swap: 'SWAP',
   healed: 'YOUR POK{E}MON ARE HEALED',
   hpOf: 'HP {a}/{b}',
+  // sound (audio.js): the title's and the world map's row that opens the Arena's SOUND panel
+  sound: 'SOUND',
 });
 
 const used = new Set();

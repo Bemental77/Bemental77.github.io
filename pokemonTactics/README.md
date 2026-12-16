@@ -71,6 +71,23 @@ Not done, and why: haptics (iOS Safari has no `navigator.vibrate`, and Delta mak
 L / R (Apple advises against controller letters, but the game's own text says L / R); the map menu still opens with its cursor on END TURN (a
 `model.js` change, outside this pad).
 
+## Sound
+
+The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, the MP2K engine playing the ROM's own song table, the cries, the SOUND panel, the O mute key, the "tap for sound" prompt) is mounted unchanged by `js/audio.js`, which only decides which ROM song each scene plays. Sound starts at the first tap, click or key. SOUND on the title and in the world map menu opens the panel (master / music / effects volume, mute, soundtrack); the settings live in `localStorage['tactics.audio']` (the Arena keeps its own `arena.audio`).
+
+| Scene | Song (SoulGold song-table index, read from the ROM at run time) | Rule |
+|---|---|---|
+| Title, starter | 413 MUS-TITLE | music_map.js `title` |
+| World map, party | the node's map music: u16 at +16 of its first map's ROM header (New Bark 811, Route 29 818, Cherrygrove 812, Routes 30/31 819, Violet 813, Sprout Tower 844) | pokeemerald MapHeader.music |
+| Preparations | the battle map's header music (Violet Gym 837) | same |
+| Battle | GetBattleBGM by trainer class: wild 887, rival (50) 890, Leader / Elite Four (32 / 31) 889, Champion (38) 895, Rocket (68 / 80) 891, others 888 | ROM code @0x081EFBEC |
+| Win | Leader 354, others (and a wild win, INFERRED) 899 | victory handler @0x0808B810 |
+| EXP | level-up fanfare 947 / evolved 950, then the victory music | sFanfares |
+| Lost | 391 (the ROM's only sad fanfare; a design choice) | music_map.js `defeat` |
+| Pokemon Center | heal fanfare 946, then 400 MUS-POKE-CENTER | sFanfares, name table |
+
+Cries: a unit that faints, a Pokemon that joins (starter, recruit). Menu sounds: the ROM's cursor / select / back SE in menus (not for the map cursor). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only).
+
 ## Tests
 
 Run from the repo root, one at a time:
