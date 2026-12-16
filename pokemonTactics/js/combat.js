@@ -31,6 +31,7 @@ import { typeEffectiveness } from '../../pokemonarena/js/tables.js';
 // [track-b:support] begin
 import { supportOf } from './support.js';
 // [track-b:support] end
+import { fhFx } from './facing.js';   // [fh:combat] FFT facing (side / back) and height (high ground) on HIT, DMG and the crit stage
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 
@@ -75,8 +76,8 @@ export function createCombat(pack, host = null) {
     return acc >= 100 ? 100 : Math.max(1, acc);
   }
   // the crit stage: the move's own, plus the attacker's held item (Scope Lens, Leek, Lucky Punch: the engine's critBoost hook)
-  function critOddsOf(mv, b) {
-    let st = mv.critStage | 0;
+  function critOddsOf(mv, b, extra = 0) {   // [fh:combat] (extra: a back attack's +1)
+    let st = (mv.critStage | 0) + (extra | 0);
     if (b) { const u = b.s.sides[0].team[0], f = b.itFn(u, 'critBoost'); if (f) st += f(b, { user: u, target: b.s.sides[1].team[0], mv, id: mv.id }) | 0; }
     return E.critOdds[Math.max(0, Math.min(3, st))];
   }
@@ -86,7 +87,8 @@ export function createCombat(pack, host = null) {
   const fxOf0 = (state, att, def) => (state && state.terrain && !state.plain ? terrainFx(state, def, att, typesOf) : null);
   // [track-b:support] begin -- a ranked pair within range (support.js): the attacker's support HIT and the defender's support AVO ride on the terrain's
   // AVO (avo = terrain AVO + defender's support AVO - attacker's support HIT); tavo keeps the terrain's own part for the forecast's terrain mark
-  const fxOf = (state, att, def) => {
+  const fxOf = (state, att, def) => fhFx(state, att, def, fxOf1(state, att, def));   // [fh:combat] the facing / height bonus on top (facing.js; none without 'fh')
+  const fxOf1 = (state, att, def) => {
     const t = fxOf0(state, att, def);
     if (!state || state.plain) return t;
     const sa = supportOf(state, att), sd = supportOf(state, def);
@@ -101,7 +103,8 @@ export function createCombat(pack, host = null) {
     const mv = moveOf(moveId), b = prepared(att, def);
     const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
     const fx = fxOf(state, att, def);
-    const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) }, fx, sure(mv));   // [genre:terrain] (applyFx)
+    const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b, fx && fx.crit) }, fx, sure(mv));   // [genre:terrain] (applyFx) [fh:combat] (crit)
+    if (fx && fx.fh) return { ...r, terrain: { def: fx.tdef, avo: sure(mv) ? 0 : fx.tavo }, ...(fx.sup ? { support: { ...fx.sup } } : {}), fh: { ...fx.fh } };   // [fh:combat] the terrain's own part, and the facing / height part
     return fx && fx.sup ? { ...r, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } } : r;   // [track-b:support]
   }
 
@@ -110,7 +113,7 @@ export function createCombat(pack, host = null) {
     const mv = moveOf(moveId), hitPct = fx && !sure(mv) ? Math.max(0, Math.min(100, hitPctOf(mv, att, def) - fx.avo)) : hitPctOf(mv, att, def);   // [genre:terrain]
     if (hitPct < 100 && !(rand(100) < hitPct)) return { hit: false, crit: false, roll: -1, damage: 0 };
     const b = prepared(att, def);
-    const crit = rand(critOddsOf(mv, b)) === 0;
+    const crit = rand(critOddsOf(mv, b, fx && fx.crit)) === 0;   // [fh:combat] (a back attack's crit stage)
     const roll = rand(16);
     return { hit: true, crit, roll, damage: fxDamage(b.previewDamage(0, moveId, { roll, crit }), fx) };   // [genre:terrain] (fxDamage)
   }

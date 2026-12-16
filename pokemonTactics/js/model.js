@@ -39,6 +39,7 @@ import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';   // [rule
 import { supportOf } from './support.js';   // [track-b:support]
 // [genre:core] end
 import { createMapx } from './mapx_view.js';   // [mapx:model] fog of war, reinforcements (Track C)
+import { createFacingView } from './facing_view.js';   // [fh:model] FFT facing + height: the facing select at WAIT, the sprite's direction, the marks
 
 export const MODEL_VERSION = 1;
 
@@ -97,6 +98,7 @@ export function createTactics(env) {
   const T = (m) => G.T(m);                                  // [genre:tempo] the accessor: TIMING scaled by the battle speed (tempo.js)
   // [genre:core] end
   const X = createMapx(env, { ME, VS, xy, CELL });          // [mapx:model]
+  const F = createFacingView(env, { ME, W, CELL, GEOM, VIEW_H, apply: (m, c) => apply(m, c), afterAct: (m) => afterAct(m), actionRows: (m) => actionRows(m), screenOf: (m, c) => screenOf(m, c) });   // [fh:model]
 
   /* ------------------------------------------------------------------------------------------------ helpers over a sim state */
   const nameOf = (u) => env.speciesName(u.species);
@@ -140,7 +142,7 @@ export function createTactics(env) {
       const old = m.shown && m.shown[u.id];
       const c = u.alive ? u.cell : (old ? old.cell : -1);
       const p = c >= 0 ? xy(c) : { x: 0, y: 0 };
-      shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: 'down', step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
+      shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: F.dir(m.sim, u) /* [fh:model] its face ('down' without facing) */, step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
     }
     m.shown = shown;
   }
@@ -571,7 +573,7 @@ export function createTactics(env) {
   function closeStatus(m) { const st = m.status; m.status = null; m.mode = st ? st.back : 'free'; m.menu = st ? st.menu : null; }
   function chooseAction(m, id) {
     const u = unitById(m.sim, m.sel.unit);
-    if (id === 'wait') { apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
+    if (id === 'wait') { if (F.wait(m, u)) return; /* [fh:model] FFT's facing select */ apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
     if (id === 'status') { openStatus(m, u.id); return; }
     if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) return; m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
     if (id === 'fight') {
@@ -693,6 +695,7 @@ export function createTactics(env) {
     if (m.sim.over || m.sim.phase !== ME) return out();
     if (G.press(m, action, fx)) return out();                         // [genre:core] the danger toggle, SPEED, REWIND, the prompts, the STATUS panel
     if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m); return out(); }
+    if (F.press(m, action)) return out();                             // [fh:model] the facing select
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
     switch (m.mode) {
       case 'free': case 'select': case 'peek':
@@ -786,6 +789,7 @@ export function createTactics(env) {
     if (m.sim.over || m.sim.phase !== ME) return out();
     if (G.pointer(m, ev, fx)) return out();                           // [genre:core]
     if (m.mode === 'status') { if (click) closeStatus(m); return out(); }
+    if (F.pointer(m, ev, cellAt)) return out();                       // [fh:model] the facing select
     switch (m.mode) {
       case 'free': case 'select': case 'peek': case 'target': {
         const c = cellAt(m, ev.x, ev.y);
@@ -881,7 +885,7 @@ export function createTactics(env) {
         item: u.side !== ME && u.alive && u.item > 0 ? u.item : 0, st: sh.st | 0 };          // (items track) a foe that carries an item: the ROM item icon over it (a drop)
     });
     const idle = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
-    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) } : null;
+    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'face' /* [fh:model] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) } : null;
     // the range overlay: LAYERS of cells, each drawn at its own depth (screen.js SHADE) on the frames where it is on. The reach (or a foe's reach)
     // is steady; the attack ring around it blinks (where the unit could strike from some stop). Aiming: the cells a move can be aimed at blink, the
     // cells of every unit the chosen aim would hit stay dark. `on` is the blinking layer's state.
@@ -923,7 +927,7 @@ export function createTactics(env) {
       const sAcc = stat && !fails ? combat.accuracy(u, d, mk.id, s) : 0, sTerr = stat && !fails ? Math.max(0, combat.accuracy(u, d, mk.id) - sAcc) : 0;
       const f = stat ? { min: 0, max: 0, hitPct: sAcc, critOdds: 0, terrain: sTerr ? { def: 0, avo: sTerr } : null } : combat.forecast(u, d, u.moves[k].id, s);   // [genre:terrain]
       const cid = !stat && (u.moves[k].target === 1 || u.moves[k].target === 6) ? counterOf(s, u, d) : null;
-      const cf = cid !== null ? combat.forecast(d, u, cid, s) : null;         // [genre:terrain]
+      const cf = cid !== null ? combat.forecast(d, F.turned(s, u, tc), cid, s) : null;         // [genre:terrain] [fh:model] (the attacker turned to its target)
       const g = forecastGeom(m);
       v.forecast = {
         ...g, move: env.moveName(u.moves[k].id), count: tids.length, times: tids.length > 1 ? word('times', { n: tids.length }) : null, labels: [word('hp'), word('dmg'), word('hit'), word('crit')],
@@ -937,6 +941,7 @@ export function createTactics(env) {
       // [track-b:support] begin -- each side's support bonus now (support.js: HIT and AVO from ranked partners within range), drawn beside its HP
       v.forecast.left.sup = supportOf(s, u).hit; v.forecast.right.sup = supportOf(s, d).hit;
       // [track-b:support] end
+      F.forecast(m, v.forecast, stat ? null : f, cf);                 // [fh:model] BACK+20 / SIDE+10 / HI+10%
     }
     // the exchange: both units' HP while a fight is shown
     if (m.duel) {
@@ -971,6 +976,7 @@ export function createTactics(env) {
     v.mode = busy(m) ? 'busy' : m.mode;
     G.view(m, v);                                                     // [genre:core] v.gx: danger, terrain window, strip, banners, prompts, panel
     X.view(m, v);                                                     // [mapx:model] v.mx: the fog, the wave marks, its banners; hidden foes left out
+    F.view(m, v);                                                     // [fh:model] v.fh: the facing select; the terrain window's height
     return v;
   }
 

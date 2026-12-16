@@ -72,7 +72,7 @@ export function createVersus(host) {
   };
   const HEAD = () => pageOf().mons.length + 2;          // the squad header's cursor stop (LEFT / RIGHT change the page there)
   const CMD_T = new Set(['move', 'cancel', 'fight', 'wait', 'end']);
-  const CMD_K = new Set(['t', 'unit', 'to', 'move', 'target']);
+  const CMD_K = new Set(['t', 'unit', 'to', 'move', 'target', 'face' /* [fh:versus] WAIT's facing (sim.js) */]);
   const smallInt = (v) => Number.isInteger(v) && v >= 0 && v < 65536;
   /** A command from the peer has the shape of a sim.js command (the sim then judges whether it is legal). */
   function cmdShape(c) {
@@ -80,6 +80,7 @@ export function createVersus(host) {
     for (const k of Object.keys(c)) if (!CMD_K.has(k)) return false;
     if (c.unit !== undefined && !(typeof c.unit === 'string' && c.unit.length <= 8)) return false;
     for (const k of ['to', 'move', 'target']) if (c[k] !== undefined && !smallInt(c[k])) return false;
+    if (c.face !== undefined && !(c.t === 'wait' && Number.isInteger(c.face) && c.face >= 0 && c.face < 4)) return false;   // [fh:versus]
     return true;
   }
   const sameJson = (x, y) => JSON.stringify(x) === JSON.stringify(y);

@@ -4,6 +4,7 @@
 
 import { DIRS, neighbor, stepTo, canStand } from './terrain.js';
 import { seenSet, isHidden } from './fog.js';   // [mapx:fog]
+import { fhOn, reachFh, pathFh, cellRange } from './facing.js';   // [fh:reach] climbing costs movement; a move's reach depends on the height difference
 
 /** MOV = 4, +1 if base Speed >= 100, -1 if base Speed <= 50, +1 for Flying types (plan section 2; a site choice). */
 export function movOf(unit) {
@@ -42,6 +43,7 @@ export function reach(state, unitId) {
   for (const o of state.units) if (o.alive && o.cell >= 0 && o.id !== u.id && !isHidden(state, o, seen)) occ[o.cell] = o;
   // [mapx:fog] end
   const budget = movOf(u);
+  if (fhOn(state)) return reachFh(state, u, occ, budget);   // [fh:reach]
   cost[u.cell] = 0;
   for (;;) {
     let cur = -1;
@@ -66,6 +68,7 @@ export function reach(state, unitId) {
 /** start .. cell inclusive (ledge cells are jumped and never appear); [] when not reached. */
 export function pathTo(r, cell) {
   if (!(cell >= 0 && cell < r.cost.length) || r.cost[cell] < 0) return [];
+  if (r.fh) return pathFh(r, cell);                         // [fh:reach] the walk along the (cell, height) chain
   const out = [];
   for (let c = cell; c >= 0; c = r.prev[c]) out.push(c);
   return out.reverse();
@@ -82,12 +85,13 @@ export function shapeCells(state, unitId, moveIndex, fromCell) {
   if (m.target !== 1 && m.target !== 6) return [];
   const { w, h } = state.terrain;
   const lo = 1, hi = m.contact ? 1 : 2;
+  const fh = fhOn(state), hh = fh && !m.contact ? 3 : hi;   // [fh:reach] (3: a ranged move from higher ground; cellRange decides per cell)
   const out = [];
   const fx = fromCell % w, fy = (fromCell / w) | 0;
-  for (let y = Math.max(0, fy - hi); y <= Math.min(h - 1, fy + hi); y++) {
-    for (let x = Math.max(0, fx - hi); x <= Math.min(w - 1, fx + hi); x++) {
+  for (let y = Math.max(0, fy - hh); y <= Math.min(h - 1, fy + hh); y++) {
+    for (let x = Math.max(0, fx - hh); x <= Math.min(w - 1, fx + hh); x++) {
       const d = Math.abs(x - fx) + Math.abs(y - fy);
-      if (d >= lo && d <= hi) out.push(y * w + x);
+      if (d >= lo && d <= (fh ? cellRange(state, u, m, fromCell, y * w + x) : hi)) out.push(y * w + x);   // [fh:reach]
     }
   }
   return out;

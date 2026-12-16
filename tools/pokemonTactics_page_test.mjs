@@ -192,6 +192,7 @@ async function mobileArm(page) {
       await tapLogical(page, v.menu.x + 8, v.menu.y + i * (v.menu.pitch || 16) + 6); taps++; units++;
       continue;
     }
+    if (v.mode === 'face') { const ch = v.fh.chips.find((x) => x.id === 'wait'); await tapLogical(page, ch.x + 8, ch.y + 8); taps++; continue; }   // [fh] FFT's facing select: its WAIT chip
     await sleep(40);
   }
   const m = await page.eval(`${H}.model()`);

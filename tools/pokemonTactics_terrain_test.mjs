@@ -78,6 +78,7 @@ for (const [cls, eD, eA] of [['grass', 0, 0], ['sand', 0, 0], ['water', 0, 0], [
   const k = me.moves.findIndex((mv) => mv.kind === 'damage' && (mv.target === 1 || mv.target === 6));
   const next = [foe.cell - 1, foe.cell + 1, foe.cell - W, foe.cell + W].find((x) => x >= 0 && sim.terrain.cls[x] !== 'wall' && sim.terrain.cls[x] !== 'ledge' && !sim.units.some((u) => u.alive && u.cell === x));
   sim.terrain.cls[foe.cell] = 'grass';
+  foe.face = (await tmod('facing.js')).faceToward(W, foe.cell, next);   // [fh] the foe looks at the attacker: a FRONT attack, where the terrain AVO counts (facing.js: from the back it does not)
   me.cell = next; me.moved = true;
   q.sel = { unit: me.id, stops: [next], strike: [], moved: true }; q.target = { move: k, cells: [foe.cell], i: 0 }; q.mode = 'forecast'; q.menu = { cursor: 0 }; q.cursor = foe.cell;
   q = T2.tick(q).model;

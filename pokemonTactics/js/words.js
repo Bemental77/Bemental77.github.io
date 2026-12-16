@@ -223,6 +223,18 @@ export const WORDS = Object.freeze({
   supUp: 'RANK UP',
   supPts: '{a}/{b}',
   supMark: 'SUP+{n}',
+  // [fh:words] begin -- FFT facing + height (facing.js)
+  fhFaceDown: 'FACE DOWN',
+  fhFaceUp: 'FACE UP',
+  fhFaceLeft: 'FACE LEFT',
+  fhFaceRight: 'FACE RIGHT',
+  fhFaceHint: 'TAP OR ARROWS TO TURN',
+  fhBack: 'BACK+{n}',
+  fhSide: 'SIDE+{n}',
+  fhHigh: 'HI+{n}%',
+  fhHeight: '{n}h',
+  fhAny: '-h',
+  // [fh:words] end
   noSupports: 'NO SUPPORTS YET',
   rankC: 'C',
   rankB: 'B',

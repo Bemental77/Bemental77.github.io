@@ -89,6 +89,27 @@ function endTurn(V) { tickUntilIdle(V); const fx = [...V.press('start'), ...V.pr
   Gs.net({ k: 'msg', msg: M('cmd', { n: 1, c: { t: 'wait', unit: 'F0', junk: 'x'.repeat(50) }, h: '' }) });
   c.ok(Gs.state().error && /shape/.test(Gs.state().error.why), 'a command with fields sim.js does not have is OUT OF SYNC (shape)', J(Gs.state().error));
 }
+/* ---- [fh] FFT facing: a WAIT with its face crosses the link; a face out of 0..3 (or on another command) is a shape error ---- */
+{
+  const { H, Gs } = connect();
+  tickUntilIdle(H); tickUntilIdle(Gs);
+  const m0 = H.model(), u = m0.sim.units.find((x) => x.side === 0 && x.alive);
+  m0.cursor = u.cell;
+  let fx = [...H.press('a'), ...H.press('a')];
+  const wi = H.view().inner.menu.rows.findIndex((r) => r.id === 'wait'); H.model().menu.cursor = wi;
+  fx.push(...H.press('a'));
+  c.eq(H.model().mode, 'face', '[fh] versus: WAIT opens the facing select');
+  fx.push(...H.press('left'), ...H.press('a'));
+  pump(H, Gs, fx);
+  const a = H.state().match, b = Gs.state().match;
+  c.ok(J(a.cmds[a.cmds.length - 1]) === J({ t: 'wait', unit: u.id, face: 2 }) && J(a.hashes) === J(b.hashes) && !H.state().error && !Gs.state().error, '[fh] versus: { t: wait, face: 2 } reaches the peer, the same hashes, no error', J([a.cmds, b.cmds, Gs.state().error]));
+  c.eq(Gs.model().sim.units.find((x) => x.id === u.id).face, 2, '[fh] versus: the peer\'s unit faces left too');
+  for (const bad of [{ t: 'wait', unit: 'P1', face: 4 }, { t: 'move', unit: 'P1', to: 3, face: 1 }]) {
+    const p = connect(); tickUntilIdle(p.H); tickUntilIdle(p.Gs);
+    p.Gs.net({ k: 'msg', msg: M('cmd', { n: 0, c: bad, h: '' }) });
+    c.ok(p.Gs.state().error && /shape/.test(p.Gs.state().error.why), '[fh] versus: ' + J(bad) + ' is OUT OF SYNC (shape)', J(p.Gs.state().error));
+  }
+}
 
 /* ---- FINDING 2 + 3: the commitment ---- */
 {

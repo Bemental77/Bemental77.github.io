@@ -55,6 +55,7 @@ for (const [stageId, seed] of [['route30', 1], ['route31', 2]]) {
   const u = cc.inner.sim.units.find((x) => x.side === 0);
   cc.inner.cursor = u.cell; cc = G.press(cc, 'a').model; cc = G.press(cc, 'a').model;
   cc.inner.menu.cursor = G.C.view(cc).inner.menu.rows.findIndex((r) => r.id === 'wait'); cc = G.press(cc, 'a').model;
+  if (cc.inner.mode === 'face') cc = G.press(cc, 'a').model;   // [fh] FFT's facing select: WAIT as it stands
   const rec = G.C.saveRecord(cc).record;
   c.eq(rec.battle.genre.gr, RULES_VERSION, 'a new battle saves gr = ' + RULES_VERSION);
   let c2 = G.C.init({ seed: 1, saved: { ...rec, at: 0 } }); c2 = G.press(c2, 'a').model;

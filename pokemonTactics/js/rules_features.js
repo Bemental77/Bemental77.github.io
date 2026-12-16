@@ -7,9 +7,10 @@
 //
 //   'break'  Engage's BREAK (sim.js breaks); 'curve' the early-stage difficulty curve (curve.js); 'sup' FE supports (support.js)
 //   'mapx'   map systems (Track C): REINFORCEMENTS (waves.js, state.reserve) and FOG OF WAR (fog.js, state.fog + the ambush stop)
+//   'fh'     FFT FACING + HEIGHT (facing.js): unit.face, side / back HIT, high-ground HIT / DMG, height-dependent reach, climbing cost  [fh:rules]
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['break', 'curve', 'mapx', 'sup']);   // (integrated A+B+C) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['break', 'curve', 'fh' /* [fh:rules] */, 'mapx', 'sup']);   // (integrated A+B+C) the ONE list; sim.js RULE_FEATURES is this
 
 export function hasFeature(list, id) { return Array.isArray(list) && list.includes(id); }
 export function sameFeatures(a, b) {

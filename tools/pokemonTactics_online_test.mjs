@@ -97,6 +97,7 @@ const DRIVER = `(async () => {
       case 'moves': return v.moves.cursor === plan.k ? 'a' : (v.moves.cursor < plan.k ? 'down' : 'up');
       case 'target': return m.cursor === plan.tc ? 'a' : 'right';
       case 'forecast': return v.forecast.chips[0].on ? 'a' : 'left';
+      case 'face': return 'a';   // [fh] FFT's facing select: WAIT facing as it stands
       default: return 'b';
     }
   }

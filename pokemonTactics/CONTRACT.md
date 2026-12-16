@@ -559,3 +559,25 @@ when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes wi
   `already-moved`. Win rule: side 0 wins a rout only when `alive[1] === 0 && pending(state) === 0`.
 - Code of each track sits in fenced blocks (`// [mapx:...] begin/end` or a trailing `/* [mapx:...] */`) and new modules (`fog.js`, `waves.js`,
   `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js`).
+## Track D: facing + height (rule feature `fh`, 2026-12-16)
+
+`fh` is one name in `rules_features.js RULES_FEATURES` (now `['break', 'curve', 'fh', 'mapx', 'sup']`); every rule asks `facing.js fhOn(state)`
+(= `state.feat` holds `fh` and the state is not `plain`). Code sits in `// [fh:...]` fences and in new modules (`facing.js`, `facing_view.js`,
+`facing_screen.js`). RULES.md "Track D" has the numbers.
+
+- **State.** `unit.face` = 0..3 (DIRS order: down, up, left, right), on every unit (and every reinforcement) of an `fh` state; `unit.ff` = the face
+  before the unit's walk (for `cancel`). Absent without `fh`, so every older state hashes as before.
+- **Commands.** `{ t: 'wait', unit, face? }`: `face` an integer 0..3 turns the unit (else SimError `bad-command`); absent keeps its face; ignored
+  without `fh`. The wait event carries `face` when it was given. `move` sets the face from the walk's last step (`facing.js pathFace`), `cancel`
+  restores it, `fight` turns the attacker toward `cmd.target` (not for a target on its own cell), a counter turns the counter-striker toward its
+  attacker. No draw is added or removed anywhere.
+- **reach.js.** Under `fh`: `reach` is `facing.js reachFh` (Dijkstra over (cell, carried height), queue order (cost, cell, carried), climb cost
+  `HEIGHT.climb` per level); the result carries `fh: { best, sp }` and `pathTo` follows it. `shapeCells` asks `cellRange` per cell (ranged 1-3 / 1-1,
+  contact blocked across a 2-level gap). Without `fh` both are the old code, unchanged.
+- **combat.js.** `fxOf` = `fhFx(state, att, def, terrain+support fx)`: SIDE `avo -= 10`, BACK `avo -= 20 + terrain AVO`, `crit = 1`; attacker
+  higher `avo -= 10`, `def -= 10` (damage x1.1). `forecast` returns `terrain` = the terrain's own part and `fh: { rel, hit, crit, high, dmg }` when
+  facing or height changed the numbers; `critOddsOf` takes the extra stage. `resolve` reads the same fx: forecast and resolve agree exactly.
+- **foe_ai.js.** `nextCommands` adds `face: nearestFoeFace(...)` to each WAIT under `fh`; `counterExp` forecasts the counter on the unit turned to
+  its target. `createFoeAi` returns the same object it calls (`nextCommands0` is the old body).
+- **model.js.** Mode `'face'` (`m.fh = { unit, dir }`) between WAIT and the command; `view.fh = { back, on, lines, win, chips }`; the forecast's
+  `left/right.fhMark` / `.hiMark`; `view.gx.terrain.hgt`. `syncShown` sets each sprite's `dir` from its face.

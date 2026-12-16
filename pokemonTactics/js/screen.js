@@ -35,6 +35,7 @@ import { word } from './words.js';
 import { createGenreScreen } from './genre_screen.js';
 // [genre:screen] end
 import { createMapxScreen } from './mapx_screen.js';   // [mapx:screen]
+import { createFacingScreen } from './facing_screen.js';   // [fh:screen] the facing select, the forecast's BACK / SIDE / HIGH marks, the height
 
 export const CELL = 16;
 /** BLDY EVY (0..16, the GBA brightness-decrease coefficient) per overlay layer and for an acted unit. */
@@ -50,6 +51,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
   const gs = createGenreScreen({ ui, h });                  // [genre:screen]
   const TEXT = ui.TEXT, COL = ui.COL;
   const xs = createMapxScreen({ ui, h, emotes: world.emotes });   // [mapx:screen]
+  const fs = createFacingScreen({ ui, h });                 // [fh:screen]
   const map = world.map(stage.map.group, stage.map.num);
   const ox = stage.rect.x * CELL, oy = stage.rect.y * CELL;
   const buf = { under: new Uint8Array(SCREEN_W * SCREEN_H * 4), over: new Uint8Array(SCREEN_W * SCREEN_H * 4) };
@@ -163,6 +165,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
       }
     }
     gs.under(f, v, shadeCell);                                // [genre:screen] the danger zone, the seize / defend mark
+    fs.under(f, v, shadeCell);                                // [fh:screen] the facing select: the exposed back cell
     // the units, top to bottom (a 32x32 follower stands with its feet on its cell's bottom edge, centred on the cell); the unit under the cursor
     // is drawn last, so one standing just north of another is never hidden while you look at it
     const list = v.units.filter((u) => u.visible).slice().sort((a, b) => (a.top ? 1 : 0) - (b.top ? 1 : 0) || a.y - b.y || (a.id < b.id ? -1 : 1));
@@ -272,6 +275,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     fc.labels.forEach((lb, i) => h.textCentre(f, 'small', lb, mid, fc.y + 14 + i * 12 - 3, TEXT.dark));
     for (const c of fc.chips) h.chip(f, c, c.label, c.on);
     gs.forecastMark(f, fc);                                   // [genre:screen] the terrain's +AVO beside HIT
+    fs.forecast(f, fc);                                       // [fh:screen] BACK+20 / SIDE+10 (CRIT row), HI+10% (DMG row)
     // [track-b:support] begin -- a side's support bonus (support.js) beside its HP: SUP+n (n is its HIT and its AVO bonus)
     for (const [u, right] of [[fc.left, false], [fc.right, true]]) {
       if (!u || !(u.sup > 0)) continue;
@@ -363,6 +367,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     if (view.status) { drawStatusScreen(f, view.status); gs.statusAi(f, view); }   // [genre:screen] (statusAi)
     gs.over(f, view);                                         // [genre:screen] strip, terrain window, banners, rewind, prompts, panel
     xs.over(f, view);                                         // [mapx:screen] REINFORCEMENTS! / AMBUSH! / FOG OF WAR
+    fs.over(f, view);                                         // [fh:screen] the facing select's window and chips; the terrain window's height
     if (view.msg) h.drawMessage(f, view.msg);
     if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
     return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };

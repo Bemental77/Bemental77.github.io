@@ -12,6 +12,7 @@ import { ST, statusBlock } from './status.js';
 // [rules:break] begin
 import { featOn } from './sim.js';
 // [rules:break] end
+import { fhOn, faceToward, nearestFoeFace } from './facing.js';   // [fh:ai]
 
 export const FOE_SIDE = 1;
 
@@ -34,7 +35,7 @@ function counterExp(state, p, u, stop, combat) {
     const pm = p.moves[j];
     if (pm.kind !== 'damage' || !(pm.pp > 0)) continue;
     if (!strikes(state, p.id, j, p.cell, stop)) continue;
-    const e = expOf(combat.forecast(p, { ...u, cell: stop }, pm.id, state));   // [genre:terrain] (u as it would stand at stop)
+    const e = expOf(combat.forecast(p, { ...u, cell: stop, ...(fhOn(state) ? { face: faceToward(state.terrain.w, stop, p.cell) } : {}) }, pm.id, state));   // [genre:terrain] (u as it would stand at stop) [fh:ai] (turned to its target)
     if (e > best) best = e;
   }
   return best;
@@ -133,10 +134,21 @@ function approach(state, u) {
 
 export function createFoeAi({ seed = 0, tags = null } = {}) {   // [genre:ai] tags: env.aiTags (ai_tags.js)
   const rng = createRng(seed);
-  return {
+  const api = {   // [fh:ai] (named, so nextCommands can call nextCommands0)
     rng,
     /** Commands for the first foe unit (by slot) that can act; [{t:'end'}] when none can; [] outside the foe phase. */
+    // [fh:ai] begin -- with facing on, a WAIT turns the foe toward the nearest unit of yours (seen from where it ends its walk), so its back is not left open
     nextCommands(state, combat) {
+      const out = api.nextCommands0(state, combat);
+      if (!fhOn(state)) return out;
+      return out.map((c, i) => {
+        if (c.t !== 'wait') return c;
+        const u = unitById(state, c.unit), mv = out.slice(0, i).reverse().find((x) => x.t === 'move' && x.unit === c.unit);
+        return { ...c, face: nearestFoeFace(state, u, mv ? mv.to : u.cell) };
+      });
+    },
+    // [fh:ai] end
+    nextCommands0(state, combat) {
       if (state.over || state.phase !== FOE_SIDE) return [];
       const ready = state.units.filter((x) => x.side === FOE_SIDE && x.alive && !x.acted).sort((a, b) => a.slot - b.slot);
       if (!ready.length) return [{ t: 'end' }];
@@ -180,4 +192,5 @@ export function createFoeAi({ seed = 0, tags = null } = {}) {   // [genre:ai] ta
       return out;
     },
   };
+  return api;   // [fh:ai]
 }

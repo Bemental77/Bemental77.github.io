@@ -464,3 +464,49 @@ deployed members, so a saved battle replays with the ranks it began with. VERSUS
 - A battle's save records `genre.ft`, the rule features it plays (one list for every track: `break`, `curve`, `mapx`, `sup`). A save with no
   `ft` (made before these features) resumes **without fog and without waves** (its old unit list). The versus hello and the saved match carry
   `feat` (the feature key); peers whose features differ refuse each other (as different `sim` versions do).
+
+## Track D: FACING and HEIGHT, Final Fantasy Tactics' (site choices adapted from FFT; rule feature `fh`, `facing.js`)
+
+What FFT does, from the research this track was given: a unit's evasion counts fully only against attacks from its FRONT; from the side part of it
+is gone and from the BACK none of it works (a War of the Lions walkthrough: class evade is "effective only against attacks from the FRONT", shield
+evade works "from the front and side" but "NOT from the back"; a forum post disagrees about the shield from behind, so the exact FFT table is
+unresolved). FFT's own height numbers were NOT verified by that research, so every number below is this site's, chosen for Pokemon accuracy.
+
+### Facing
+- Every unit has a face: down, up, left or right. Its ROM overworld sprite looks that way on the map.
+- A battle starts with every unit looking at the nearest unit of the other side. A walk leaves it facing along its last step (a cancelled walk puts
+  the face back). An attack turns the attacker toward its target before it strikes. A unit that counters turns toward its attacker. An item does not
+  turn it.
+- **WAIT opens the facing select** (FFT's): the unit turns with the arrows or with a tap on any cell (it looks toward the tap), the ROM cursor sits on
+  the cell it faces and the cell behind it blinks dark (where a back attack would come from). A, the WAIT chip, or a tap on the unit itself ends its
+  turn facing that way; B or the BACK chip returns to the action menu. The foes' AI ends each WAIT facing the nearest unit of yours.
+- Where the attacker stands, seen from the defender: FRONT when it is more ahead than aside, BACK when more behind than aside, else SIDE (an exact
+  diagonal is the side).
+
+| From the | HIT | Defender's terrain AVO | Critical-hit stage |
+|---|---|---|---|
+| front | - | counts | - |
+| side | +10 | counts | - |
+| back | +20 | does not count | +1 |
+
+A move that cannot miss still cannot miss (HIT stays 100); its back attack still gets the crit stage. The forecast marks the bonus beside the
+attacker's CRIT (`BACK+20`, `SIDE+10`). The attacker turns to its target before it strikes, so a counter from straight ahead comes at its
+front; from an exact diagonal (a range-2 move) its turned face leaves the counter at its side, and the counter gets `SIDE+10` (the forecast shows it).
+Combined with BREAK: a super-effective hit from behind leaves the target unable to counter and still looking away, so a second unit gets the back too.
+
+### Height
+The ROM's own elevation of each metatile (0..15) is the height; 0 and 15 are the ROM's "any level" (stairs, ramps) and never count as higher or
+lower. Water is height 1, low ground.
+- **High ground.** An attacker standing higher than its target: +10 HIT and +10 % damage (floored, at least 1), marked `HI+10%` beside the attacker's
+  DMG. (A defender standing higher already gets DEF 10 / AVO 10: "Terrain bonuses".)
+- **Reach.** A ranged (non-contact) move from higher ground reaches 1 tile farther (1-3); aimed at a cell 2 or more levels above the user it reaches
+  only 1. A contact move cannot reach a cell 2 or more levels above or below the user, unless the user is a Flying type.
+- **Climbing.** Each level climbed costs 1 more movement: the unit carries the last real height it stood on across "any level" cells, so stairs
+  from 3 up to 4 cost the steps plus 1. Going down costs nothing extra. Flying units climb for free; a unit coming out of water climbs for free.
+- The terrain window shows the cell's height (`3h`, `-h` for "any level").
+- The enemy AI scores every stop with the same forecast (so it prefers a back, a side and high ground), walks with the same climbing costs and aims
+  with the same reach.
+
+### Saves and versus
+`fh` is one name in the rule feature list (CONTRACT.md "Rule features"). A battle saved without it resumes with no faces, no height bonus, no climb
+cost and the old reach, byte-identical. A VERSUS peer without `fh` is refused (its feature key differs).

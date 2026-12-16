@@ -40,7 +40,7 @@ const { reach, movOf } = await tmod('reach.js');
   let cut = 0;
   for (const u of s.units.filter((x) => x.side === 1)) {
     const d = dangerOf(s, u.id), stops = reach(s, u.id).stops;
-    const range = Math.max(0, ...u.moves.filter((m) => m.kind === 'damage' && m.pp > 0).map((m) => (m.contact || m.target === 11 ? 1 : 2)));
+    const range = Math.max(0, ...u.moves.filter((m) => m.kind === 'damage' && m.pp > 0).map((m) => (m.contact || m.target === 11 ? 1 : (s.feat || []).includes('fh') ? 3 : 2)));   // [fh] a ranged move reaches 3 from higher ground
     const man = (a, b) => Math.abs((a % W) - (b % W)) + Math.abs(((a / W) | 0) - ((b / W) | 0));
     c.ok(d.every((x) => stops.includes(x) || stops.some((st) => man(st, x) <= range)), 'sprout2 ' + u.id + ': every danger cell is a stop or within ' + range + ' of one');
     c.ok(d.every((x) => t.cls[x] !== 'wall' && t.cls[x] !== 'ledge'), 'sprout2 ' + u.id + ': no wall or ledge cell is in it');

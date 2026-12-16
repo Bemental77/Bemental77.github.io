@@ -32,6 +32,10 @@
     "deploy": {
       "hash": "ca0bd8ce",
       "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then PREPARATIONS (track B): MAP and ITEMS chips beside BEGIN take the place of the stage-name header (the stage name moves to the MAP screen)"
+    },
+    "battle": {
+      "hash": "7cc1fa66",
+      "why": "[fh] FFT facing (track D, rule feature fh): each unit's ROM overworld sprite looks the way it faces -- at the start of a battle, toward the nearest unit of the other side (facing.js fillFaces) -- instead of always down; with the sprite direction forced down the frame is the code before the zones' exactly (checked 2026-12-16)"
     }
   },
   "frames": {

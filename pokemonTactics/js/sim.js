@@ -32,6 +32,10 @@ import { initReserve, arrive, pending } from './waves.js';
 import { ambushCut } from './fog.js';
 export { RULES_FEATURES } from './rules_features.js';
 // [mapx:sim] end
+// [fh:sim] begin -- FFT facing and height (facing.js), rule feature 'fh': a unit's face (0..3, DIRS) is set by its walk, its attack, its counter and
+// the WAIT command's optional `face`; the bonuses are combat.js's (facing.js fhFx), the reach and climbing reach.js's
+import { fhOn, fillFaces, faceToward, pathFace } from './facing.js';
+// [fh:sim] end
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
@@ -99,6 +103,7 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
     if (plain) for (const mv of u.moves || []) if (mv.kind === 'status' || mv.drain !== undefined || mv.recoil !== undefined) { mv.kind = 'off'; delete mv.inflict; delete mv.conf; delete mv.drain; delete mv.recoil; }
   });
   // [mapx:sim] end
+  fillFaces(st);                                             // [fh:sim] every unit (and reinforcement) starts looking at the nearest foe
   return st;
 }
 
@@ -240,6 +245,7 @@ function fight(s, u, cmd, combat, events) {
   const pm = p.moves.find((x) => x.id === pick && x.kind === 'damage' && x.pp > 0);
   pm.pp -= 1;
   const back = strike(s, p, u, pick, true, combat, events);
+  if (fhOn(s) && p.alive) p.face = faceToward(s.terrain.w, p.cell, u.cell);   // [fh:sim] it turned to strike back (its own face plays no part in its own hit)
   if (p.alive && back > 0 && p.item > 0 && combat.itemAfter) itemHook(s, p, combat.itemAfter(p, back), 'after', events);
 }
 
@@ -268,9 +274,11 @@ export function step(state, command, combat) {
       // [mapx:sim] begin -- fog: a walk into a foe the player could not see stops on the cell before it (the ambush); that move cannot be cancelled
       delete u.amb;
       const amb = s.fog ? ambushCut(s, u, pathTo(r, cmd.to)) : null;
+      if (amb && fhOn(s)) { u.ff = u.face; u.face = pathFace(s.terrain.w, amb.path, u.face); }   // [fh:sim]
       if (amb) { u.from = from; u.cell = amb.to; u.elev = s.terrain.e[amb.to]; u.moved = true; u.amb = 1; events.push({ t: 'move', unit: u.id, from, to: amb.to, path: amb.path, ambush: amb.foe }); break; }
       // [mapx:sim] end
       u.from = from; u.cell = cmd.to; u.elev = s.terrain.e[cmd.to]; u.moved = true;
+      if (fhOn(s)) { u.ff = u.face; u.face = pathFace(s.terrain.w, pathTo(r, cmd.to), u.face); }   // [fh:sim] the walk's last step
       events.push({ t: 'move', unit: u.id, from, to: cmd.to, path: pathTo(r, cmd.to) });
       break;
     }
@@ -280,12 +288,14 @@ export function step(state, command, combat) {
       if (!u.moved) throw new SimError('not-moved', u.id);
       if (u.amb) throw new SimError('already-moved', u.id + ' (ambushed)');   // [mapx:sim]
       u.cell = u.from; u.elev = s.terrain.e[u.cell]; u.moved = false; u.from = -1;
+      if (fhOn(s) && Number.isInteger(u.ff)) { u.face = u.ff; delete u.ff; }   // [fh:sim] back where it stood, as it stood
       events.push({ t: 'cancel', unit: u.id, to: u.cell });
       break;
     }
     case 'fight': {
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
+      if (fhOn(s) && cmd.target !== u.cell) { const f = faceToward(s.terrain.w, u.cell, cmd.target); if (f >= 0) u.face = f; delete u.ff; }   // [fh:sim] it turns to its target
       fight(s, u, cmd, combat, events);
       u.acted = true;
       break;
@@ -300,8 +310,15 @@ export function step(state, command, combat) {
     case 'wait': {
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
+      // [fh:sim] begin -- FFT's facing at WAIT: { face: 0..3 } (DIRS order) turns the unit; absent keeps its face
+      if (cmd.face !== undefined && fhOn(s)) {
+        if (!Number.isInteger(cmd.face) || cmd.face < 0 || cmd.face > 3) throw new SimError('bad-command', 'face ' + String(cmd.face));
+        u.face = cmd.face;
+      }
+      if (fhOn(s)) delete u.ff;
+      // [fh:sim] end
       u.acted = true;
-      events.push({ t: 'wait', unit: u.id });
+      events.push(cmd.face !== undefined && fhOn(s) ? { t: 'wait', unit: u.id, face: u.face } : { t: 'wait', unit: u.id });   // [fh:sim] (face)
       break;
     }
     case 'end': {
@@ -331,6 +348,7 @@ export function step(state, command, combat) {
     for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
     arrive(s, events);                                       // [mapx:sim] the reinforcements due this enemy phase
+    fillFaces(s);                                            // [fh:sim] (an arrival that had no face)
     upkeepLoop(s, order, combat, events);
   }
   return { state: s, events };
@@ -356,6 +374,7 @@ function upkeepLoop(s, order, combat, events) {
     for (const x of s.units) if (x.side === s.phase) { x.moved = false; x.acted = false; x.from = -1; }
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
     arrive(s, events);                                       // [mapx:sim]
+    fillFaces(s);                                            // [fh:sim]
   }
 }
 
