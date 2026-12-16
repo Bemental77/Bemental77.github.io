@@ -27,7 +27,7 @@ const { trainerFront } = await mod('speciesgfx.js');
 const { bitmapToRGBA } = await mod('gfxcodec.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 /** (zones) title -> NEW GAME -> (CHOOSE A STARTING ZONE: JOHTO, the first row) -> the starter under the cursor -> YES */
-const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; return G.C.press(G.C.press(m, 'a').model, 'a').model; };
+const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; if (m.scene === 'fmode') m = G.C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */ return G.C.press(G.C.press(m, 'a').model, 'a').model; };
 const { C } = G, L = G.looks;
 const shots = outDir('trainer');
 const { writePNG, scaleRGBA } = await import('./arena_png.mjs');

@@ -112,7 +112,7 @@ export function songFor(c, plan0) {
   // applied, before its attack, HP drain, faint and "fainted!" line are shown, and the victory music must not run ahead of the picture
   const overOf = (m) => (m && m.scene === 'result' && m.result ? m.result : null);
   switch (c.scene) {
-    case 'title': case 'zone': case 'starter': return T('title', 'title');
+    case 'title': case 'zone': case 'fmode' /* [trackA:fainting] */: case 'starter': return T('title', 'title');
     case 'world': case 'party': case 'member': case 'bag': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'center': return T('heal', 'pokecenter');

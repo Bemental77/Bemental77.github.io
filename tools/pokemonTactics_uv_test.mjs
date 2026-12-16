@@ -217,8 +217,10 @@ let firstUv = null;
   c.eq([v.zones.map((z) => [z.id, z.ready, z.sub]), v.preview], [[['johto', true, G.regions.johto.region.nodes[G.regions.johto.region.start].name], ['kanto-uv', true, KN[K.region.start].name]], 'kanto-uv'], 'the zone list: KANTO is ready, its start town is the ROM\'s PALLET TOWN, its region map is previewed');
   snap(m, 'u01_zone_kanto');
   m = C.press(m, 'a').model;
+  c.eq(m.scene, 'fmode', 'A on KANTO: the fainting-mode picker');   // [trackA:fainting]
+  m = C.press(m, 'a').model;
   v = C.view(m);
-  c.eq([m.scene, m.zone, v.starters.map((s) => s.species)], ['starter', 'kanto-uv', [1, 4, 7]], 'A on KANTO: Oak\'s three starters');
+  c.eq([m.scene, m.zone, v.starters.map((s) => s.species)], ['starter', 'kanto-uv', [1, 4, 7]], '... CASUAL: Oak\'s three starters');
   c.eq(v.starters.map((s) => s.name), [1, 4, 7].map((s) => K.pack.species[s].label), 'the starters are named as Ultra Violet names them');
   snap(m, 'u02_starter');
   m = C.press(C.press(m, 'a').model, 'a').model;
@@ -286,9 +288,9 @@ async function browserJourney(page) {
   await ev(`${H}.tick(1)`); await shot('b01_zone_kanto');
   cv = await ev(`${H}.cview()`);
   c.eq([cv.preview, cv.zones[1].ready], ['kanto-uv', true], 'browser: KANTO is ready and previewed');
-  await key('a');
+  await key('a'); await key('a');   // [trackA:fainting] KANTO, then CASUAL
   cv = await ev(`${H}.cview()`);
-  c.eq([cv.scene, (await camp()).zone, cv.starters.map((s) => s.species)], ['starter', 'kanto-uv', [1, 4, 7]], 'browser: KANTO -> Oak\'s starters');
+  c.eq([cv.scene, (await camp()).zone, cv.starters.map((s) => s.species)], ['starter', 'kanto-uv', [1, 4, 7]], 'browser: KANTO -> CASUAL -> Oak\'s starters');
   await ev(`${H}.tick(1)`); await shot('b02_starter');
   await key('a'); await key('a');
   const run = (await camp()).run;
@@ -336,7 +338,8 @@ async function browserJourney(page) {
   c.eq(rows.slice(0, 2).map((r) => r.id), ['new', 'held'], 'browser: the cursor starts on NEW GAME, the greyed KANTO RUN under it');
   await key('a');
   cv = await ev(`${H}.cview()`);
-  c.eq([cv.scene, (await camp()).zone], ['starter', 'johto'], 'browser: Kanto hidden, so NEW GAME goes straight to the Johto starters (one zone: no zone list)');
+  c.eq([cv.scene, (await camp()).zone], ['fmode', 'johto'], 'browser: Kanto hidden, so NEW GAME goes straight to Johto (one zone: no zone list): the fainting-mode picker');   // [trackA:fainting]
+  await key('a');
   await key('a'); await key('a');
   const jr = JSON.parse(await ev(`localStorage.getItem('${CK}')`) || 'null');
   c.eq([(await camp()).scene, jr && jr.run.region], ['world', 'johto'], 'browser: a new Johto run is played and saved');

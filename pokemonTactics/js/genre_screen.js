@@ -115,6 +115,8 @@ export function createGenreScreen({ ui, h }) {
     if (G.panel) panel(f, G.panel);
   }
   function forecastMark(f, fc) {
+    // [rules:break] BREAK in red on the defender's side, in the free cell right of its HIT / CRIT values (under its icon)
+    if (fc.brk) h.textRight(f, 'small', fc.brk, fc.x + fc.w - 3, fc.y + 14 + 3 * 12 - 3, TEXT.red);
     for (const [u, right] of [[fc.left, false], [fc.right, true]]) {
       if (!u || !u.terr || u.hit === null || u.hit === undefined) continue;
       const s = word('txMinus', { n: u.terr }), y = fc.y + 14 + 2 * 12 - 3;

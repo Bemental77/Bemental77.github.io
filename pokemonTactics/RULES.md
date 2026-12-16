@@ -336,3 +336,45 @@ END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first
 never end the turn. SELECT shows every cell any foe
 could hit next phase (darkened, outlined in red); the setting is kept in the save. In the enemy phase a strip at the top shows the foes still to act,
 in the order they will act; the one that acts next is underlined in red.
+
+## Track A: BREAK, fainting modes, the difficulty curve (2026-12-16; rules version 3, features `break` and `curve`: CONTRACT.md "Rule features")
+
+### Break (feature `break`; site choice after Fire Emblem Engage)
+| Rule | Value | Source |
+|---|---|---|
+| When | an attack whose hit on its PRIMARY target deals damage (at least 1 HP) with a move that is super effective on that target | ROM type chart (`typeEffectiveness`, the species' own types) + **site choice** (Engage) |
+| Effect | the primary target does not counter that combat (a miss, a neutral or resisted hit, or 0 damage: the counter as before) | **site choice** |
+| Spread moves | only the primary target can be broken (it is the only one that counters) | as the counter rule |
+| Forecast | `BREAK` (words.js `txBreak`) in red on the defender's side when the chosen move would break on a hit; its counter numbers stay (they happen on a miss) | **site word** |
+| Cue | after the hit and the ROM's own super-effective line (battle_text.js 'super'): `BREAK! NO COUNTER.` (`txBreakCue`) | **site words** |
+| Foe AI | the counter a breaking attack walks into counts only for its miss chance | **site choice** |
+| Old saves | a battle saved by the version-2 build plays without it (its state has no features) | |
+
+### Fainting modes: CLASSIC / CASUAL (fainting.js; site choice after Fire Emblem)
+NEW GAME -> (CHOOSE A STARTING ZONE) -> FAINTED POKeMON: CLASSIC / CASUAL -> the starters. The cursor opens on CASUAL.
+| Rule | Value | Source |
+|---|---|---|
+| CLASSIC | a member whose unit is down at the END of a WON story stage leaves the roster for good; the ROM's faint line ("X fainted!") and `IT HAS LEFT THE TEAM FOR GOOD.` are read before the trainers' defeat lines; its held item goes to the bag; its EXP row is not shown; a recruit can take its place (the offer comes after) | ROM line + **site choice** |
+| CASUAL | as before: a fainted member is back after the stage with 1 HP | |
+| Wild battles | never cost a member, in either mode | **site choice** |
+| A lost / retreated stage | changes nothing in either mode (the roster comes back as it went in) | as before |
+| Old runs | a run saved before the picker (no `run.faint`) is CASUAL | |
+
+### Difficulty curve (feature `curve`, curve.js; site choices)
+Measured with the scripted player (tools/pokemonTactics_play.mjs) through the whole Johto campaign. Before the curve (prod `0d956da1`, no healing,
+the campaign test): every run cleared 1/6 (Route 30 lost on all 8 tries); one Cyndaquil run also lost Cherrygrove. Each stage was then measured alone
+(tools: the scripted player on the stage, 3 starters x 4 seeds, the roster a run actually has there), and with the curve the whole campaign was played
+by tools/pokemonTactics_difficulty_test.mjs with a Center visit before each try (up to 4 tries a stage): seed 1 cleared 5/6, 5/6, 3/6 (Chikorita,
+Cyndaquil, Totodile), seed 2 cleared 5/6 for all three. Every run lost the Violet Gym; the Totodile run on seed 1 ran out of time on Sprout Tower 2F
+(the scripted player does not seek out foes that hold their zone).
+What a run has: ONE Pokemon at Route 30 (the rival's party is all starter family: no recruit from Cherrygrove), recruits at their trainers' levels.
+Fire Emblem's early chapters (the research in the track brief) are won by a careful player with every unit alive: few enemies per player unit, enemies a
+level or two below the lord. The ROM itself makes the player fight Route 30's trainers one at a time.
+| Stage | ROM | Curve | Why (measured) |
+|---|---|---|---|
+| Cherrygrove (the rival) | the rival's starter L5 vs yours L5, type advantage to the rival | `levels [4,4]` | Cyndaquil lost 4/4 seeds to Totodile L5; 12/12 at L4 |
+| Route 30 | 4 foes (foeCap 4), L2-5 | `foeCap 3`, `levels [4,4]`, the second trainer `hold` | a lone starter: 11/12 (Cyndaquil 3/4), 13-18 turns: winnable, not trivial |
+| Sprout Tower 2F | L5-7 | `levels [5,6]` | 9/12 -> 11/12 for a three-Pokemon roster (L8/5/6) |
+| Sprout Tower 3F | L8-10 (Li L10) | `levels [7,9]` (Li L9) | 2/12 -> 9/12 for the roster a run has there (L10/5/6/6); `foeCap` cannot be used (it would cut the boss) |
+| Route 31, Violet Gym | ROM | unchanged | the gym is the act's test: 0/12 for the L13/6/6/6/9 roster (a player levels up first: stages can be replayed for EXP, wild battles) |
+

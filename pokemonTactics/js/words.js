@@ -194,6 +194,18 @@ export const WORDS = Object.freeze({
   txAiGuard: 'AI GUARD',
   txAiBoss: 'AI BOSS',
   // [genre:words] end
+  // [trackA:words] begin -- BREAK (sim.js feature 'break'), the CLASSIC / CASUAL fainting modes (fainting.js)
+  txBreak: 'BREAK',
+  txBreakCue: 'BREAK! NO COUNTER.',
+  fmHeader: 'FAINTED POK{E}MON',
+  fmClassic: 'CLASSIC',
+  fmCasual: 'CASUAL',
+  fmClassicHint1: 'A POK{E}MON THAT FAINTS IN A STORY',   // (the two lines of the message box, each a whole entry: the rule audit)
+  fmClassicHint2: 'BATTLE LEAVES THE TEAM FOR GOOD.',
+  fmCasualHint1: 'A POK{E}MON THAT FAINTS COMES BACK',
+  fmCasualHint2: 'AFTER THE BATTLE.',
+  fmGone: 'IT HAS LEFT THE TEAM FOR GOOD.',
+  // [trackA:words] end
 });
 
 const used = new Set();

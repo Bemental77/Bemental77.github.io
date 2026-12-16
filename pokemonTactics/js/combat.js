@@ -25,6 +25,9 @@ import { heldOf } from './items.js';
 // [genre:terrain] begin
 import { terrainFx, applyFx, fxDamage } from './terrain_fx.js';
 // [genre:terrain] end
+// [rules:break] begin
+import { typeEffectiveness } from '../../pokemonarena/js/tables.js';
+// [rules:break] end
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 
@@ -182,5 +185,14 @@ export function createCombat(pack, host = null) {
     return Math.max(1, d);
   }
 
-  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */ };
+  // [rules:break] begin -- the ROM type chart's multiplier of moveId on def (UQ4.12, 0x1000 = 1x; game.js env.eff's rule): sim.js breaks() reads it
+  function typeMult(att, def, moveId) {
+    const mv = pack.moves[moveId], sp = pack.species[def.species];
+    if (!mv || !sp) return 0x1000;
+    let m = 0x1000;
+    for (const d of [...new Set(sp.types)]) m = Math.floor((m * typeEffectiveness(pack, mv.type, d)) / 0x1000);
+    return m;
+  }
+  // [rules:break] end
+  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */ };
 }

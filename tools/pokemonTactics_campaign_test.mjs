@@ -62,7 +62,7 @@ for (const [i, st] of story.stages.entries()) {
   for (const s of story.starters) {
     const tr = st.trainers(s.species);
     if (s !== story.starters[0] && st.entry.trainers.every((t) => t.id !== 0)) continue;
-    const g = G.stageGame(i, s.species, [newMember(pack, s.species, s.level)]);
+    const g = G.stageGame(i, s.species, [newMember(pack, s.species, s.level)], null, false, []);   // [curve] the manifest's own stage (no rules features); the curve's: pokemonTactics_difficulty_test.mjs
     // [genre:stage] the army is every trainer's whole party, capped by the manifest's foeCap, plus its extraWild wild Pokemon (genre_stage.js)
     const whole = tr.reduce((n, t) => n + t.trainer.party.length, 0), want = Math.min(whole, st.entry.foeCap || whole) + (st.entry.extraWild | 0);
     c.ok(g.units.filter((u) => u.side === 1).length === want, 'stage ' + st.id + ': the foe army is every trainer\'s whole party (foeCap ' + (st.entry.foeCap || '-') + ', +' + (st.entry.extraWild | 0) + ' wild)', g.units.filter((u) => u.side === 1).length + ' vs ' + want);
@@ -190,7 +190,7 @@ for (const [i, st] of story.stages.entries()) {
   c.ok(RED[0] > 200 && RED[1] < 80 && RED[2] < 80, 'the ROM selected-button ring colour is red', J(RED));
   const reds = (rgba, x, y, w, h) => { let n = 0; for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { const o = (yy * 240 + xx) * 4; if (rgba[o] === RED[0] && rgba[o + 1] === RED[1] && rgba[o + 2] === RED[2]) n++; } return n; };
   const GR = C.CGEOM.grid, CH = C.CGEOM.chip, at = (i) => ({ x: GR.x + (i % GR.cols) * (GR.w + 4), y: GR.y + ((i / GR.cols) | 0) * GR.pitch, w: GR.w, h: GR.h });
-  let w = C.init({ seed: 3 }); w = C.press(w, 'a').model; if (w.scene === 'zone') w = C.press(w, 'a').model; /* NEW GAME -> ZONE: JOHTO */ w = C.press(C.press(w, 'a').model, 'a').model;
+  let w = C.init({ seed: 3 }); w = C.press(w, 'a').model; if (w.scene === 'zone') w = C.press(w, 'a').model; if (w.scene === 'fmode') w = C.press(w, 'a').model;   /* [trackA:fainting] CASUAL */ /* NEW GAME -> ZONE: JOHTO */ w = C.press(C.press(w, 'a').model, 'a').model;
   w.run.roster = [newMember(pack, story.starters[0].species, 8), newMember(pack, 16, 5), newMember(pack, 19, 5), newMember(pack, 163, 5), newMember(pack, 263, 5)];
   const dp = JSON.parse(JSON.stringify(w)); Object.assign(dp, { scene: 'deploy', pending: { kind: 'story', stage: 1, node: 1 }, deploy: [0, 1, 2, 3], cur: 4 });
   let f = G.render(dp).rgba;
@@ -235,7 +235,7 @@ function playJourney(seed, starterIdx) {
   let m = C.init({ seed });
   const P = (a) => { m = C.press(m, a).model; };
   P('a');                                                    // NEW GAME
-  if (m.scene === 'zone') P('a');                            // (zones) CHOOSE A STARTING ZONE: JOHTO (the first row)
+  if (m.scene === 'zone') P('a'); if (m.scene === 'fmode') P('a');   /* [trackA:fainting] CASUAL */                            // (zones) CHOOSE A STARTING ZONE: JOHTO (the first row)
   while (m.cur !== starterIdx) P('right');
   P('a'); P('a');                                            // choose, YES
   m = walkTo(m, 'cherrygrove'); P('a');                      // the world map: walk to Cherrygrove (its menu opens on stage 1) -> deploy
@@ -342,7 +342,11 @@ async function browserJourney(page) {
   c.eq([cv.scene, cv.zones && cv.zones.map((z) => z.id)], ['zone', ['johto', 'kanto-uv']], 'browser: NEW GAME opens CHOOSE A STARTING ZONE (Johto, Kanto from Ultra Violet)');
   await key('a');                                            // JOHTO
   cv = await page.eval(`${H}.cview()`);
-  c.eq(cv.scene, 'starter', 'browser: JOHTO opens the starter choice');
+  c.eq(cv.scene, 'fmode', 'browser: JOHTO opens FAINTED POKeMON (CLASSIC / CASUAL)');   // [trackA:fainting]
+  await page.eval(`${H}.tick(1)`); await shot('b01b_fmode');
+  await key('a');                                            // CASUAL
+  cv = await page.eval(`${H}.cview()`);
+  c.eq(cv.scene, 'starter', 'browser: CASUAL opens the starter choice');
   await page.eval(`${H}.tick(1)`); await shot('b02_starter');
   for (let i = 0; i < 3 && (await page.eval(`${H}.campaign().cur`)) !== journeyStarter; i++) await key('right');
   await key('a'); await page.eval(`${H}.tick(1)`); await shot('b03_confirm'); await key('a');

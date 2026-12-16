@@ -484,3 +484,42 @@ Extra exports beyond the signatures above (all pure):
 - **combat.js**: `createCombat(pack, { pocketOf })`; the units' `item` is written into the engine mon (`it`) when it works on the grid (`items.js heldOf`),
   so the forecast and the hit include it; the crit stage includes the item's `critBoost`; the item hooks run on `Battle.scratch()` copies.
 - **items.js / bag.js / drops.js**: see their headers. **progress.js**: `SAVE_SCHEMA = 2`, `migrateSave`, `validBag`.
+
+## Rule features (track A, 2026-12-16): how rules change from here on
+
+`RULES_VERSION` is **3** and stays 3. Version 3 = the version-2 rules **plus a named feature set**. A rule change is a new NAME in
+`sim.js RULE_FEATURES` (with its own `// [rules:<name>]` fenced code), never a new number, so parallel tracks combine by taking the union of
+their names (the integrator's whole job for versioning: one `RULE_FEATURES` array holding every track's names).
+
+```js
+export const RULES_VERSION = 3;                       // the versus hello's `sim`; a build of 2 refuses a build of 3 and is refused
+export const GENRE_RULES = 2;                         // a save whose genre.gr >= 2 plays the genre rules (below: plain, as before)
+export const RULE_FEATURES = ['break', 'curve'];      // what this build plays a NEW battle under (track A)
+export const featKey = (list) => sorted names joined by ','      // the versus hello's `feat`, the saved match's `feat`
+export const featOn = (state, name) -> boolean        // the ONLY way a rule asks whether it is on
+createState({ ..., feat })                            // state.feat = the sorted names; ABSENT when empty (a version-2 state hashes as before)
+replay({ ..., feat })
+```
+
+- **Where the feature set comes from** (model.js `featFor`): VERSUS = `RULE_FEATURES` (the hello guarantees both peers have the same); a campaign stage
+  = the stage game's `env.feat` (campaign.js: a new battle `RULE_FEATURES`, a resumed battle WITH commands its save's `genre.ft`, none = `[]`);
+  a resumed quick battle its save's `genre.ft` (none = `[]`); a new quick battle `RULE_FEATURES`.
+- **Saves**: `genre.gr` = 3 (1 when plain), `genre.ft` = the state's features. A version-2 save (`gr` 2, no `ft`) resumes with NO features,
+  byte-identical (tools/pokemonTactics_compat_test.mjs). `game.replay(seed, commands, feat)` takes the battle's own features
+  (campaign.js `cleared` passes `c.inner.sim.feat`).
+- **Versus**: the hello carries `sim: RULES_VERSION` and `feat: featKey(RULE_FEATURES)`; a peer whose `sim` or `feat` differs (or has no `feat`)
+  is refused. The saved match carries `feat` too; one with another key is not replayed.
+- **A feature may also change the STAGE, not only the sim** (`curve`): the stage game is built for the battle's feature set
+  (`stageGame(i, starter, members, bag, plain, feat)`; campaign.js keys its stage-game memo by `b.feat`), so a battle saved before the feature
+  rebuilds the stage it was played on.
+
+Track A's names:
+- `break` -- Engage's BREAK (sim.js `breaks`, `[rules:break]`): after the attacker's hits, if the PRIMARY target took damage (> 0) from a move the ROM type chart makes
+  super effective on it (`combat.typeMult(att, def, moveId) > 0x1000`, UQ4.12), it does not counter: event `{ t: 'break', unit: primary, by, move }`
+  instead of the counter. No draw is added or removed (the counter's draws simply do not happen). `combat.typeMult` is optional (absent = never).
+  foe_ai.js weights a breaking move's counter cost by its miss chance.
+- `curve` -- curve.js: the Johto campaign's early-stage tuning (foe cap, levels, AI tags of named stages), applied by campaign_game.js
+  `stageGame` only when the battle's features hold `curve`.
+
+Not a battle rule, so not a feature: the CLASSIC / CASUAL fainting mode (fainting.js) is a property of the RUN (`run.faint`, absent = casual)
+and acts only after a stage is won (campaign.js `cleared`), after the replay.

@@ -12,7 +12,15 @@ import { check as objectiveCheck } from './objective.js';
 /** The battle rules version: 2 = the tactics-genre rules (terrain DEF/AVO, objectives) and the status layer (status.js: conditions, secondary effects, drain / recoil, status moves). The versus handshake and its saved match carry it, so two builds
  *  with different combat rules refuse each other instead of drifting OUT OF SYNC. A state with `plain: 1` plays the rules of version 1 (no terrain
  *  bonuses, no status layer): a battle saved before version 2 replays under the rules it was played with. */
-export const RULES_VERSION = 2;
+// [rules:features] begin -- RULES_VERSION 3 = the version-2 rules plus a NAMED FEATURE SET (CONTRACT.md "Rule features"). A state carries the
+// features it is played under (state.feat, sorted; absent = none, so every version-2 state hashes as before); a save carries them (genre.ft), the versus
+// hello carries their key, and a new feature is a new name in RULE_FEATURES, never a renumbering.
+export const RULES_VERSION = 3;
+export const GENRE_RULES = 2;                               // a save whose genre.gr is at least this plays the genre rules (below: plain)
+export const RULE_FEATURES = Object.freeze(['break', 'curve']);   // what this build plays a NEW battle under: 'break' (Engage's BREAK, below), 'curve' (curve.js: the campaign's early-stage tuning)
+export const featKey = (list) => (Array.isArray(list) ? list.slice().sort().join(',') : '');
+export const featOn = (s, f) => !!(s && Array.isArray(s.feat) && s.feat.indexOf(f) >= 0);
+// [rules:features] end
 // [genre:objective] end
 import { statusDefaults, afterHit, useStatus, upkeep } from './status.js';
 
@@ -34,7 +42,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false }) {   // [genre:objective] (plain)
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, feat = null }) {   // [genre:objective] (plain) [rules:features] (feat)
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -71,6 +79,7 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
     for (const u of us) for (const mv of u.moves || []) if (mv.kind === 'status' || mv.drain !== undefined || mv.recoil !== undefined) { mv.kind = 'off'; delete mv.inflict; delete mv.conf; delete mv.drain; delete mv.recoil; }
   }
   // [genre:objective] end
+  if (!plain && Array.isArray(feat) && feat.length) st.feat = feat.slice().sort();   // [rules:features]
   return st;
 }
 
@@ -197,6 +206,10 @@ function fight(s, u, cmd, combat, events) {
   if (m.target !== 1 && m.target !== 6) return;
   const p = unitById(s, tids[0]);
   if (!p || !p.alive || p.side === u.side || !u.alive) return;
+  // [rules:break] begin -- Engage's BREAK: a super-effective hit that dealt damage to the primary target cancels its counter for this combat
+  const ph = events.find((e) => e.t === 'hit' && e.target === p.id && e.unit === u.id && !e.counter);   // this command's hit on the primary
+  if (breaks(s, u, p, m.id, ph ? ph.damage : 0, combat)) { events.push({ t: 'break', unit: p.id, by: u.id, move: m.id }); return; }
+  // [rules:break] end
   const ids = [];
   for (let j = 0; j < p.moves.length; j++) {
     const pm = p.moves[j];
@@ -210,6 +223,14 @@ function fight(s, u, cmd, combat, events) {
   const back = strike(s, p, u, pick, true, combat, events);
   if (p.alive && back > 0 && p.item > 0 && combat.itemAfter) itemHook(s, p, combat.itemAfter(p, back), 'after', events);
 }
+
+// [rules:break] begin
+/** Does att's hit with moveId (dealt = the damage it did) BREAK def (feature 'break'): super effective by the ROM type chart (combat.typeMult, UQ4.12,
+ *  above 0x1000) and at least 1 HP dealt. A combat with no typeMult (the CORE fake) never breaks. */
+export function breaks(s, att, def, moveId, dealt, combat) {
+  return featOn(s, 'break') && dealt > 0 && !!combat.typeMult && combat.typeMult(att, def, moveId) > 0x1000;
+}
+// [rules:break] end
 
 export function step(state, command, combat) {
   const s = clone(state);
@@ -329,8 +350,8 @@ export function fnv1a(str) {
 export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
-export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false }, combat) {
-  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain });   // [genre:objective] (objective)
+export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, feat = null }, combat) {
+  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, feat });   // [rules:features] (feat)   // [genre:objective] (objective)
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);

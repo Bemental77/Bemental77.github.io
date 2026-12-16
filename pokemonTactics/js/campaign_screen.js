@@ -248,6 +248,19 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         st.forEach((s, i) => pui.drawIcon(f, s.species, px + 8 + i * 40, py + PH + 8, { bob: ((v.tick >> 4) & 1) === 1 && i === ((v.tick >> 6) % st.length), clip: [py + PH + 6, py + PH + 34], centerIn: [py + PH + 6, py + PH + 34] }));
         break;
       }
+      // [trackA:fainting] begin -- CLASSIC / CASUAL: the two rows (the ROM's selection panel, the ROM cursor), the highlighted one's rule in the message box
+      case 'fmode': {
+        bg(f, 0);
+        header(f, v.header, 8, 224);
+        for (const r of v.fmodes) {
+          ui.panel(f, r.x, r.y, r.w, r.h, r.on ? 'sel' : 'normal', true);
+          h.text(f, 'normal', r.label, r.x + 14, r.y + Math.round(r.h / 2) - 9, r.on ? TEXT.red : TEXT.dark);
+          if (r.on) h.text(f, 'normal', '{CURSOR}', r.x + 3, r.y + Math.round(r.h / 2) - 9);
+        }
+        if (v.msg) h.drawMessage(f, v.msg);
+        break;
+      }
+      // [trackA:fainting] end
       case 'starter': {
         bg(f, 0);
         header(f, v.header, 8, 224);

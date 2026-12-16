@@ -1,0 +1,80 @@
+// tools/pokemonTactics_difficulty_test.mjs -- THE EARLY-STAGE DIFFICULTY CURVE (curve.js, rules feature 'curve'; RULES.md "Difficulty curve").
+// 1. The curve's stage compositions, on (a new battle) and off (a battle saved before the curve: the manifest's own stage).
+// 2. The measurement the curve was tuned on: the whole Johto campaign through the real campaign state machine with the scripted player, each starter,
+//    up to TRIES tries a stage, a Center visit before each try (the roster at full HP: what the CENTER row does, campaign.js) -- "a reasonable player"
+//    (the scripted player never heals by itself). Prints every battle; passes when every starter clears the first three stages (the early chapters),
+//    and no early stage after the prologue duel is won by every starter on every first try in fewer than 6 turns (not trivial).
+//   node tools/pokemonTactics_difficulty_test.mjs [seeds=1] [tries=4]
+import { makeCounter, tmod, J } from './pokemonTactics_lib.mjs';
+import { G, pack, campaignStage } from './pokemonTactics_genre_lib.mjs';
+import { makePlayer } from './pokemonTactics_play.mjs';
+
+const c = makeCounter('pokemonTactics difficulty');
+const { CURVE } = await tmod('curve.js');
+const { RULE_FEATURES } = await tmod('sim.js');
+const { newMember } = await tmod('progress.js');
+const { C, story } = G;
+const seeds = (process.argv[2] || '1').split(',').map(Number), TRIES = +(process.argv[3] || 4), CAP = 400000, EARLY = 3;
+
+/* 1. compositions */
+c.ok(RULE_FEATURES.includes('curve'), 'this build plays the curve (RULE_FEATURES ' + J(RULE_FEATURES) + ')');
+const idxOf = (id) => story.stages.findIndex((s) => s.id === id);
+const roster = [152, 155, 158].map((sp) => ({ ...newMember(pack, sp, 9), held: 0 }));
+const foesOf = (g) => g.units.filter((u) => u.side === 1);
+for (const id of Object.keys(CURVE.johto)) {
+  const i = idxOf(id), p = CURVE.johto[id];
+  const on = G.stageGame(i, 155, roster, {}, false, RULE_FEATURES), off = G.stageGame(i, 155, roster, {}, false, []);
+  const fo = foesOf(on), ff = foesOf(off);
+  if (p.foeCap) c.eq(fo.length, Math.min(p.foeCap, ff.length), id + ': foeCap ' + p.foeCap + ' (without the curve: ' + ff.length + ' foes)');
+  if (p.levels) c.ok(fo.every((u) => u.level >= p.levels[0] && u.level <= p.levels[1]) && Math.max(...fo.map((u) => u.level)) === p.levels[1], id + ': foe levels inside ' + J(p.levels) + ' (' + J(fo.map((u) => u.level)) + '; without: ' + J(ff.map((u) => u.level)) + ')');
+  if (p.ai) c.ok(p.ai.every((t, k) => !t || on.env.aiTags.trainers[k] === t), id + ': AI tags ' + J(on.env.aiTags.trainers) + ' (without: ' + J(off.env.aiTags.trainers) + ')');
+  c.ok(J(on.env.objective) === J(off.env.objective) || (on.env.objective && off.env.objective && on.env.objective.kind === off.env.objective.kind), id + ': the objective is the stage\'s own (' + J(on.env.objective && on.env.objective.kind) + ')');
+}
+c.eq(foesOf(campaignStage('route30', { seed: 1 }).inner.sim).length, 3, 'a new campaign battle on Route 30 is the curve\'s (3 foes)');
+
+/* 2. the measurement */
+function walkTo(m, id) { const n = G.region.nodes.find((x) => x.id === id); m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model; for (let i = 0; i < 600 && m.scene === 'world' && m.walk; i++) m = C.tick(m).model; return m; }
+const firstTry = {};                                      // stage id -> [turns of each first-try win]
+const cleared = [];
+for (const seed of seeds) for (let starter = 0; starter < 3; starter++) {
+  let m = C.init({ seed });
+  const P = (a) => { const r = C.press(m, a); m = r.model; return r; };
+  P('a'); if (m.scene === 'zone') P('a'); if (m.scene === 'fmode') P('a');
+  while (m.cur !== starter) P('right');
+  P('a'); P('a');
+  const out = [];
+  let gaveUp = false;
+  while (m.run.cleared < story.stages.length && !gaveUp) {
+    const idx = m.run.cleared, node = G.region.nodes[C.nodeOfStage(idx)].id;
+    let tries = 0, won = false;
+    while (!won && tries < TRIES) {
+      tries++;
+      for (let i = 0; i < 200 && m.scene !== 'world'; i++) P('a');
+      for (const mb of m.run.roster) delete mb.hp;             // the Center (campaign.js 'center': the same line)
+      if (m.run.at !== node) m = walkTo(m, node); else P('a');
+      if (m.scene === 'world' && m.wmenu) { const rows = C.menuRows(m, m.wsel); m.wmenu.cursor = Math.max(0, rows.findIndex((r) => r.stage === idx)); P('a'); }
+      for (let g = 0; g < 20 && m.scene === 'deploy' && m.cur !== m.run.roster.length; g++) P('right');
+      if (m.scene === 'deploy') P('a');
+      if (m.scene !== 'battle') { c.ok(false, 'seed ' + seed + ' starter ' + starter + ': BEGIN did not start ' + story.stages[idx].id); gaveUp = true; break; }
+      const team = m.run.roster.map((x) => 'L' + x.level).join('/');
+      const p = makePlayer(C.stage(m).game);
+      let how = null, turn = 0;
+      for (let s = 0; s < CAP && m.scene === 'battle'; s++) { const k = p.next(m.inner); const r = k === 'tick' || k === null ? C.tick(m) : C.press(m, k); m = r.model; if (m.inner && m.inner.sim) turn = m.inner.sim.turn; for (const e of r.effects) if (e.type === 'won' || e.type === 'lost' || e.type === 'retreated') how = e.type + (e.why ? ':' + e.why : ''); }
+      out.push(story.stages[idx].id + ' ' + how + ' t' + turn + ' (' + team + ')');
+      won = how === 'won';
+      if (won && tries === 1) (firstTry[story.stages[idx].id] = firstTry[story.stages[idx].id] || []).push(turn);
+      for (let i = 0; i < 200 && m.scene !== 'world'; i++) P('a');
+    }
+    if (!won) gaveUp = true;
+  }
+  cleared.push(m.run.cleared);
+  console.log('seed ' + seed + ' starter ' + story.starters[starter].species + ': cleared ' + m.run.cleared + '/' + story.stages.length + '\n  ' + out.join('\n  '));
+  c.ok(m.run.cleared >= EARLY, 'seed ' + seed + ' starter ' + story.starters[starter].species + ': the first ' + EARLY + ' stages are cleared (' + m.run.cleared + '/' + story.stages.length + ')');
+}
+for (const id of story.stages.slice(1, EARLY).map((s) => s.id)) {   // (Cherrygrove is the prologue duel: one Pokemon each)
+  const t = firstTry[id] || [];
+  const runs = seeds.length * 3;
+  c.ok(!(t.length === runs && t.every((x) => x < 6)), id + ': not trivial (first-try wins ' + t.length + '/' + runs + ', turns ' + J(t) + ')');
+}
+console.log('cleared per run: ' + J(cleared));
+c.finish();

@@ -27,7 +27,7 @@
 // }
 
 import { reach, pathTo, shapeCells, targetsOf, strikes, unitById, unitAt, movOf } from './reach.js';
-import { createState, step as simStep, hash as simHash } from './sim.js';
+import { createState, step as simStep, hash as simHash, featOn } from './sim.js';   // [rules:break] (featOn)
 import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
 import { follow, centre, glide, CELL, VIEW_W, VIEW_H } from './camera.js';
@@ -35,7 +35,7 @@ import { word } from './words.js';
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
 import { createGenre } from './genre.js';
-import { RULES_VERSION } from './sim.js';
+import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES)
 // [genre:core] end
 
 export const MODEL_VERSION = 1;
@@ -143,10 +143,19 @@ export function createTactics(env) {
   }
 
   /* ------------------------------------------------------------------------------------------------ init */
-  function newGame(m, seed, plain = false) {
+  // [rules:features] begin -- the rules features a battle is played under: VERSUS always this build's (the hello refuses other builds); a campaign
+  // stage the ones its stage game was built for (env.feat); a resumed save its own (genre.ft; none = a save from before the features); else this build's
+  function featFor(save) {
+    if (VS) return RULE_FEATURES.slice();
+    if (Array.isArray(env.feat)) return env.feat.slice();
+    if (save) return (save.genre && Array.isArray(save.genre.ft)) ? save.genre.ft.slice() : [];
+    return RULE_FEATURES.slice();
+  }
+  // [rules:features] end
+  function newGame(m, seed, plain = false, feat = featFor(null)) {   // [rules:features] (feat)
     m.scene = 'map';
     m.seed = seed >>> 0;
-    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain) });   // [genre:objective] (objective, plain: a pre-version-2 save)
+    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat });   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
@@ -171,7 +180,7 @@ export function createTactics(env) {
   }
   /** Resume a suspended game: the same seed and the same sim commands, replayed (sim.js is deterministic), shown from the current phase's banner. */
   function resume(m, save) {
-    newGame(m, save.seed, !VS && !(save.genre && save.genre.gr >= RULES_VERSION));   // [genre:core] a save from before the genre rules replays under its own (sim.js plain)
+    newGame(m, save.seed, !VS && !(save.genre && save.genre.gr >= GENRE_RULES), featFor(save));   // [rules:features] (GENRE_RULES: 2 and up play the genre rules; featFor)   // [genre:core] a save from before the genre rules replays under its own (sim.js plain)
     for (const cmd of save.commands) { m.sim = simStep(m.sim, cmd, combat).state; m.log.push(cmd); }
     G.restore(m, save);                                               // [genre:core] the danger toggle and the Turnwheel charges the save kept
     m.shown = null; syncShown(m);
@@ -274,6 +283,7 @@ export function createTactics(env) {
         inDuel = false;
         m.queue.push({ k: 'over', winner: e.winner });
       } else if (e.t === 'wait') m.queue.push({ k: 'endDuel' });
+      else if (e.t === 'break') m.queue.push(...msgSteps(word('txBreakCue')));   // [rules:break] the cue: the primary target cannot counter
     }
     if (solo) m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 });
     if (inDuel) m.queue.push({ k: 'endDuel' });
@@ -889,6 +899,8 @@ export function createTactics(env) {
         left: { ...unitInfo(m, u, u.hp), dmg: stat ? null : [f.min, f.max], hit: f.hitPct, crit: stat ? null : Math.floor(100 / f.critOdds), terr: f.terrain ? f.terrain.avo : 0 },   // [genre:terrain] (terr)
         inflict: stat && mk.inflict ? mk.inflict : 0,
         right: { ...unitInfo(m, d, d.hp), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0 },   // [genre:terrain] (terr)
+        // [rules:break] a hit that lands BREAKS the defender (sim.js breaks): its counter is shown, marked BREAK (it comes only on a miss)
+        brk: cid !== null && f.max > 0 && featOn(s, 'break') && combat.typeMult && combat.typeMult(u, d, u.moves[k].id) > 0x1000 ? word('txBreak') : null,
         chips: forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })),
       };
     }

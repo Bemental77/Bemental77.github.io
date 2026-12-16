@@ -44,7 +44,10 @@ import { bagAdd, bagList, equip, unequip } from './bag.js';
 import { wildHeld, dropDraw } from './drops.js';
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
-import { RULES_VERSION } from './sim.js';
+import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES)
+// [trackA:fainting] begin
+import { FAINT_MODES, DEFAULT_MODE, fallenOf, leave } from './fainting.js';
+// [trackA:fainting] end
 // [genre:campaign] end
 
 /* (items track) THE STAGE-CLEAR REWARD, a site rule (RULES.md "Items"): every foe knocked out also yields its species' ROM wild held item at the ROM's
@@ -66,6 +69,7 @@ export const CGEOM = Object.freeze({
   bagList: Object.freeze({ x: 8, y: 28, w: 152, h: 78, pitch: 13, rows: 6 }),         // (items track) the BAG screen's list, its detail window
   bagSide: Object.freeze({ x: 172, y: 28, w: 60, h: 78 }),
   zone: Object.freeze({ x: 6, y: 30, w: 100, pitch: 30 }),                    // CHOOSE A STARTING ZONE: the list; the preview is drawn right of it
+  fmode: Object.freeze({ x: 20, y: 30, w: 200, pitch: 34 }),                  // [trackA:fainting] CLASSIC / CASUAL: the two rows (the hint in the message box)
 });
 /** The words.js key of each zone's name (site words: the ROM has no zone name as a label; RULES.md "Zones"). */
 export const ZONE_WORD = Object.freeze({ johto: 'zoneJohto', kanto: 'zoneKanto', 'kanto-uv': 'zoneKanto' });
@@ -100,10 +104,10 @@ export function createCampaign(host) {
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
   function stageGameOf(b, starter) {
-    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0);   // [genre:campaign] (plain)
+    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0) + '|' + (b.feat || []).join(',');   // [genre:campaign] (plain) [rules:features] (feat)
     let g = memo.get(key);
     if (!g) {
-      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain);   // [genre:campaign] (plain)
+      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain, b.feat || []) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain, b.feat || []);   // [rules:features] (b.feat)   // [genre:campaign] (plain)
       memo.set(key, g); if (memo.size > 3) memo.delete(memo.keys().next().value);
     }
     return g;
@@ -225,7 +229,7 @@ export function createCampaign(host) {
   /* ---- the stage ---- */
   function startBattle(c, p, deploy, seed) {
     const roster = deploy.map((i) => clone(c.run.roster[i]));
-    c.battle = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}) };
+    c.battle = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}), feat: RULE_FEATURES.slice() /* [rules:features] a new battle: this build's */ };
     if (p.kind === 'wild') c.battle.foes = clone(p.foes);
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed);
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
@@ -236,18 +240,22 @@ export function createCampaign(host) {
   function resumeBattle(c, b) {
     c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
-    if (!(b.genre && b.genre.gr >= RULES_VERSION) && Array.isArray(b.commands) && b.commands.length) c.battle.plain = 1;   // [genre:campaign] saved before the genre rules: the old stage
+    if (!(b.genre && b.genre.gr >= GENRE_RULES) && Array.isArray(b.commands) && b.commands.length) c.battle.plain = 1;   // [genre:campaign] saved before the genre rules: the old stage
+    // [rules:features] a battle with commands keeps the features it was played under (none: saved before them); one not begun takes this build's
+    c.battle.feat = Array.isArray(b.commands) && b.commands.length ? (b.genre && Array.isArray(b.genre.ft) ? b.genre.ft.slice() : []) : RULE_FEATURES.slice();
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands, genre: b.genre || null /* [genre:core] */ });
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
     c.scene = 'battle'; c.lost = null;
   }
   const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined });
   function stageSeed(c) { c.seed = nextSeed(c.seed); return c.seed; }
+  // [trackA:fainting] the picker opens on CASUAL (what every run before it played)
+  function toFaintMode(c) { c.scene = 'fmode'; c.cur = FAINT_MODES.indexOf(c.faint || DEFAULT_MODE); c.confirm = null; }
   /** The stage is won: EXP for each knock-out (to the unit that dealt it), level-ups and evolutions, the HP each member carries away (a fainted one:
    *  1), the defeat lines, the recruits. */
   function cleared(c) {
     const b = c.battle, g = stageGameOf(b, c.run.starter), wild = b.kind === 'wild';
-    const rp = g.replay(b.seed, g.tactics.commands(c.inner)), rep = rp, ev = rp.events || [];
+    const rp = g.replay(b.seed, g.tactics.commands(c.inner), (c.inner.sim && c.inner.sim.feat) || [] /* [rules:features] */), rep = rp, ev = rp.events || [];
     const exp = b.roster.map(() => 0);
     let lastHit = null;
     for (const e of ev) {
@@ -280,9 +288,22 @@ export function createCampaign(host) {
       if (id > 0 && pack.items[id]) { c.run.bag = bagAdd(c.run.bag, id, 1); got.push({ id, src: 'spoils' }); }
     });
     c.loot = got.length ? { items: got } : null;
+    // [trackA:fainting] begin -- CLASSIC: a member whose unit is down at the end of a won story stage leaves for good (its held item to the bag); its
+    // EXP row is dropped; the ROM's faint line + the site's line are read first. Before the recruit offer, so a recruit can take its place.
+    const fallen = fallenOf(c.run, b, end), fallenText = [];
+    if (fallen.length) {
+      const fallenSp = new Set(fallen.map((ri) => c.run.roster[ri].species));
+      for (const ri of fallen) fallenText.push(host.msg('fainted', { subj: name(c.run.roster[ri].species) }) + '\n' + word('fmGone'));
+      const lv = leave(c.run, fallen);
+      c.run.roster = lv.roster;
+      for (const it of lv.items) c.run.bag = bagAdd(c.run.bag, it, 1);
+      c.gain.rows = c.gain.rows.filter((r, k) => fallen.indexOf(b.deploy[k]) < 0);
+      c.fallen = { species: [...fallenSp] };
+    } else c.fallen = null;
+    // [trackA:fainting] end
     const opts = c.run.roster.length < MAX_ROSTER ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
     c.recruit = opts.length ? { options: opts, cursor: 0 } : null;
-    const defeat = wild ? '' : g.trainers.map((t) => t.defeat).filter(Boolean).join('\\p');
+    const defeat = [...fallenText /* [trackA:fainting] */, ...(wild ? [] : g.trainers.map((t) => t.defeat).filter(Boolean))].join('\\p');
     c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain' };
     if (!c.pages.lines.length) { c.pages = null; c.scene = 'gain'; } else c.scene = 'story';
     if (!wild) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);
@@ -435,7 +456,7 @@ export function createCampaign(host) {
           // CHOOSE A STARTING ZONE (only with more than one zone); a zone whose ROM has not arrived is asked for (effect zoneList) only once its row
           // is highlighted, so a player who picks Johto never downloads Ultra Violet
           if (LIST().length > 1) { c.scene = 'zone'; c.cur = 0; c.zone = null; if (!LIST()[0].ready) fx.push({ type: 'zoneList' }); return out(); }
-          c.zone = ORD()[0]; useId(c.zone); c.scene = 'starter'; c.cur = 1; return out();
+          c.zone = ORD()[0]; useId(c.zone); toFaintMode(c); return out();   // [trackA:fainting] (was: straight to the starters)
         }
         if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.setSpeed(host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed), speedOf(c.speed)) /* [genre:tempo] */; if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
         if (id === 'continue') {
@@ -470,7 +491,7 @@ export function createCampaign(host) {
         if (action === 'b') { c.scene = 'title'; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'new')); c.zone = null; return out(); }
         if (action !== 'a' && action !== 'start') return out();
         if (!L[c.cur].ready) { fx.push({ type: 'zoneList' }); return out(); }           // its ROM is still on the way: nothing to start yet
-        c.zone = L[c.cur].id; useId(c.zone); c.scene = 'starter'; c.cur = Math.min(1, story.starters.length - 1); c.confirm = null;
+        c.zone = L[c.cur].id; useId(c.zone); toFaintMode(c); c.confirm = null;   // [trackA:fainting] the mode picker, then the starters
         fx.push({ type: 'zone', region: c.zone });
         return out();
       }
@@ -480,16 +501,26 @@ export function createCampaign(host) {
           if (action === 'b' || (action === 'a' && c.confirm.cur === 1)) { c.confirm = null; return out(); }
           if (action === 'a') {
             const st = story.starters[c.cur];
-            c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID };
+            c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, faint: c.faint || DEFAULT_MODE /* [trackA:fainting] */ };
             c.saved = null; c.confirm = null; toWorld(c); fx.push({ type: 'newRun', starter: st.species, region: RID });
           }
           return out();
         }
         if (lr) { const k = story.starters.length; c.cur = (c.cur + k + lr) % k; return out(); }
         if (action === 'a') { c.confirm = { cur: 0 }; return out(); }
-        if (action === 'b') { const L = LIST(); if (L.length > 1) { c.scene = 'zone'; c.cur = Math.max(0, L.findIndex((z) => z.id === RID)); } else { c.scene = 'title'; c.cur = 0; } return out(); }
+        if (action === 'b') { c.scene = 'fmode'; c.cur = Math.max(0, FAINT_MODES.indexOf(c.faint || DEFAULT_MODE)); return out(); }   // [trackA:fainting] back to the mode picker
         return out();
       }
+      // [trackA:fainting] begin -- CLASSIC / CASUAL (fainting.js): up / down, A picks, B goes back to the zones (or the title)
+      case 'fmode': {
+        if (ud) { c.cur = (c.cur + FAINT_MODES.length + ud) % FAINT_MODES.length; return out(); }
+        if (action === 'b') { const L = LIST(); if (L.length > 1) { c.scene = 'zone'; c.cur = Math.max(0, L.findIndex((z) => z.id === RID)); } else { c.scene = 'title'; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'new')); } return out(); }
+        if (action !== 'a' && action !== 'start') return out();
+        c.faint = FAINT_MODES[c.cur] || DEFAULT_MODE; c.scene = 'starter'; c.cur = Math.min(1, story.starters.length - 1); c.confirm = null;
+        fx.push({ type: 'faintMode', mode: c.faint });
+        return out();
+      }
+      // [trackA:fainting] end
       case 'world': worldPress(c, action, fx); return out();
       case 'profile': profilePress(c, action, fx); return out();
       case 'center': { if (action === 'a' || action === 'b' || action === 'start') { toWorld(c); openMenu(c); } return out(); }   // back on the menu at the stage that waits here
@@ -675,6 +706,16 @@ export function createCampaign(host) {
         v.hits = v.zones.map((z, i) => ({ i, x: Z.x, y: z.y, w: Z.w, h: Z.pitch }));
         return v;
       }
+      // [trackA:fainting] begin
+      case 'fmode': {
+        const F = CGEOM.fmode, cur = Math.max(0, Math.min(FAINT_MODES.length - 1, c.cur));
+        v.header = word('fmHeader');
+        v.fmodes = FAINT_MODES.map((id, i) => ({ id, label: word(id === 'classic' ? 'fmClassic' : 'fmCasual'), x: F.x, y: F.y + i * F.pitch, w: F.w, h: F.pitch - 6, on: i === cur }));
+        v.msg = FAINT_MODES[cur] === 'classic' ? [word('fmClassicHint1'), word('fmClassicHint2')] : [word('fmCasualHint1'), word('fmCasualHint2')];
+        v.hits = v.fmodes.map((r, i) => ({ i, x: r.x, y: r.y, w: r.w, h: r.h }));
+        return v;
+      }
+      // [trackA:fainting] end
       case 'starter': {
         const S = CGEOM.starter;
         v.header = word('choose');

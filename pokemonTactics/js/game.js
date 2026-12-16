@@ -19,7 +19,7 @@ import { WILD_IV } from './world.js';
 import { createCombat } from './combat.js';
 import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
-import { replay } from './sim.js';
+import { replay, RULE_FEATURES } from './sim.js';   // [rules:features] (RULE_FEATURES)
 import { createItemKit } from './items.js';
 // [genre:stage] begin
 import { applyStage } from './genre_stage.js';
@@ -90,7 +90,7 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
   return {
     kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen,
     /** sim.replay of this stage: the same seed and commands give the same hash in Node and in the browser. */
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands }, combat),
+    replay: (seed, commands, feat = RULE_FEATURES) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands, feat }, combat),   // [rules:features] (feat: a resumed save's own)
   };
 }
 
@@ -99,7 +99,7 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
  * The trainers' ROM intro lines are read at the start (the camera on each trainer in turn); the leader (the last trainer) is the one named in the
  * ROM's challenge and result lines.
  */
-export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false }) {   // [genre:stage] plain: a battle saved before the genre rules
+export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false, feat = RULE_FEATURES }) {   // [rules:features] feat: the battle's rules features   // [genre:stage] plain: a battle saved before the genre rules
   const { pack, world, ui, art, combat } = kit;
   const stage = loadCampaignStage(world, entry);
   // [genre:stage] begin -- the manifest's objective, AI tags, turn limit, foe cap and extra wild Pokemon (genre_stage.js)
@@ -109,12 +109,12 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   // [genre:stage] end
   const lead = trainers[trainers.length - 1].trainer;
   const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: t.intro })).filter((x) => x.text);
-  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */ });
+  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */, feat: plain ? [] : feat.slice() /* [rules:features] */ });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
     kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag,
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective, plain: env.plain /* [genre:objective] */ }, combat),
+    replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective, plain: env.plain /* [genre:objective] */, feat /* [rules:features] */ }, combat),
   };
 }
 
@@ -123,7 +123,7 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
  * IVs WILD_IV, nature 0, no item, the last four ROM level-up moves) and the deployed members. No trainer: no challenge line and no defeat line; the
  * ROM's result lines name the first wild Pokemon.
  */
-export function buildWildStage(kit, { field, foes, members, bag = null, plain = false }) {   // [genre:stage] plain: a battle saved before the genre rules
+export function buildWildStage(kit, { field, foes, members, bag = null, plain = false, feat = RULE_FEATURES }) {   // [rules:features] (feat)   // [genre:stage] plain: a battle saved before the genre rules
   const { pack, world, ui, art, combat } = kit;
   const stage = loadFieldStage(world, field);
   const six = (v) => ({ hp: v, atk: v, def: v, spa: v, spd: v, spe: v });
@@ -132,11 +132,11 @@ export function buildWildStage(kit, { field, foes, members, bag = null, plain = 
   // (items track) a wild Pokemon may carry its species' ROM held item (common 50 % / rare 5 %), rolled by sim.createState on the stage seed
   for (const u of foeUnits) { const sp = pack.species[u.species]; u.wild = { common: sp && sp.heldItems ? sp.heldItems.common | 0 : 0, rare: sp && sp.heldItems ? sp.heldItems.rare | 0 : 0 }; }
   const units = [...memberUnits(pack, members), ...foeUnits];
-  const env = envFor(kit, stage, units, (pack.species[foes[0].species].label || pack.species[foes[0].species].name), { intro: [], campaign: true, noChallenge: true, bag: bag ? { ...bag } : null, plain: !!plain /* [genre:stage] */ });
+  const env = envFor(kit, stage, units, (pack.species[foes[0].species].label || pack.species[foes[0].species].name), { intro: [], campaign: true, noChallenge: true, bag: bag ? { ...bag } : null, plain: !!plain /* [genre:stage] */, feat: plain ? [] : feat.slice() /* [rules:features] */ });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
     kit, entry: { id: field.id }, stage, trainers: [], wild: foes.map((f) => ({ ...f })), units, combat, env, tactics, screen, bag: env.bag,
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, plain: env.plain /* [genre:stage] */ }, combat),
+    replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, plain: env.plain /* [genre:stage] */, feat /* [rules:features] */ }, combat),
   };
 }
