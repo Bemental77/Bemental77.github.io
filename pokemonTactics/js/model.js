@@ -42,6 +42,7 @@ import { createMapx } from './mapx_view.js';   // [mapx:model] fog of war, reinf
 // [catch] begin
 import { forecast as catchForecast, inThrowRange, isWild } from './catch.js';
 // [catch] end
+import { itemTargets, gridEffect } from './item_use.js';          // [items3] the ITEM action under the rule feature 'items3'
 
 export const MODEL_VERSION = 1;
 
@@ -278,7 +279,7 @@ export function createTactics(env) {
         else if (e.delta < 0) line = env.msg('stat.down', { subj: subjOf(u), b1: st, b2: n >= 3 ? env.msg('adv.severely', {}) : n === 2 ? env.msg('adv.harshly', {}) : '' });
         else line = env.msg(want < 0 ? 'stat.min' : 'stat.max', { subj: subjOf(u), b1: st });
         m.queue.push(...msgSteps(line));
-      } else if (e.t === 'item' || e.t === 'use' || e.t === 'drop') {
+      } else if (e.t === 'item' || e.t === 'use' || e.t === 'drop' || e.t === 'focus' || e.t === 'pp' || e.t === 'revive' || e.t === 'escape') {   // [items3] (focus, pp, revive, escape)
         enqueueItem(m, e, units);                                               // (items track)
       } else if (e.t === 'throw' || e.t === 'flee') {                           // [catch]
         if (solo) { m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 }); solo = false; }
@@ -335,11 +336,21 @@ export function createTactics(env) {
     }
     if (e.t === 'use') {
       m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(u), b3: itemName })));
-      m.queue.push({ k: 'drain', unit: e.unit, from: e.from, to: e.hp, t: 0 });
-      units[e.unit] = { ...units[e.unit], hp: e.hp };
-      m.queue.push(...msgSteps(env.msg('heal.move', { subj: subjOf(u) })));
+      // [items3] begin -- rule feature 'items3': the item may go to an ally next to the user (e.target) and may heal nothing (a cure, an X item: their own events follow)
+      const tid = e.target || e.unit, t = m.sim.units.find((x) => x.id === tid) || u;
+      if (!(e.hp > e.from)) return;
+      m.queue.push({ k: 'drain', unit: tid, from: e.from, to: e.hp, t: 0 });
+      units[tid] = { ...units[tid], hp: e.hp };
+      m.queue.push(...msgSteps(env.msg('heal.move', { subj: subjOf(t) })));
+      // [items3] end
       return;
     }
+    // [items3] begin -- the rules-3 item events: Dire Hit (Focus Energy's ROM line), a PP item (the ROM's Leppa line), a revive, an escape item
+    if (e.t === 'focus') { m.queue.push(...msgSteps(env.msg('vol.focus', { subj: subjOf(u) }))); return; }
+    if (e.t === 'pp') { const t = m.sim.units.find((x) => x.id === e.unit); m.queue.push(...msgSteps(env.msg('item.leppa', { subj: subjOf(t), b1: env.moveName(t.moves[e.move].id), item: itemName }))); return; }
+    if (e.t === 'revive') { const by = m.sim.units.find((x) => x.id === e.by); m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(by), b3: itemName })), ...msgSteps(env.msg('revive', { b1: nameOf(u) }))); m.queue.push({ k: 'look', cell: e.cell }, { k: 'appear', unit: e.unit, cell: e.cell, hp: e.hp }); units[e.unit] = { ...units[e.unit], hp: e.hp }; return; }
+    if (e.t === 'escape') { m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(u), b3: itemName }))); return; }
+    // [items3] end
     if (e.hp !== e.from) { m.queue.push({ k: 'drain', unit: e.unit, from: e.from, to: e.hp, t: 0 }); units[e.unit] = { ...units[e.unit], hp: e.hp }; }
     let line;
     if (e.kind === 'sash') line = env.msg('sash', { subj: subjOf(u), item: itemName });
@@ -458,6 +469,7 @@ export function createTactics(env) {
         break;
       }
       case 'look': m.look = a.cell; done(); break;
+      case 'appear': { const p = xy(a.cell); S[a.unit] = { ...S[a.unit], cell: a.cell, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, hp: a.hp, visible: true, st: 0 }; done(); break; }   // [items3] a revived unit stands up next to its reviver
       case 'drain': {
         const sh = S[a.unit];
         if (!a.st) a.st = hpBarInit(m.sim.units.find((u) => u.id === a.unit).maxHp, a.from, a.to);
@@ -600,10 +612,46 @@ export function createTactics(env) {
   // [catch] end
   /** (items track) The bag's in-battle medicines (an HP medicine the ROM gives an HP amount), each greyed while the unit's HP is full. */
   function itemRows(m) {
+    if (featOn(m.sim, 'items3')) return itemRows3(m);                                   // [items3]
     const u = unitById(m.sim, m.sel.unit), bag = m.sim.bag || {};
     return Object.keys(bag).map(Number).filter((id) => (bag[id] | 0) > 0 && combat.medicine && combat.medicine(id) > 0).sort((a, b) => a - b)
       .map((id) => ({ id, label: env.itemName(id), count: bag[id] | 0, disabled: u.hp >= u.maxHp }));
   }
+  // [items3] begin -- rule feature 'items3': every bag item with an effect on the grid (item_use.js), greyed when no one in reach can use it; then WHO (the user, an
+  // ally next to it, a fainted ally for a revive) and, for an Ether, WHICH MOVE
+  function itemRows3(m) {
+    const u = unitById(m.sim, m.sel.unit), bag = m.sim.bag || {};
+    return Object.keys(bag).map(Number).filter((id) => (bag[id] | 0) > 0 && gridEffect(combat, id)).sort((a, b) => a - b)
+      .map((id) => ({ id, label: env.itemName(id), count: bag[id] | 0, disabled: !itemTargets(m.sim, u, id, combat).length }));
+  }
+  function itemTargetRows(m) {
+    return m.itemSel.targets.map((id) => { const t = unitById(m.sim, id); return { id, label: nameOf(t), count: 0, countText: word('hpOf', { a: t.alive ? t.hp : 0, b: t.maxHp }), disabled: false }; });
+  }
+  function itemMoveRows(m) {
+    const t = unitById(m.sim, m.itemSel.target);
+    return t.moves.map((mv, k) => ({ id: k, label: env.moveName(mv.id), count: 0, countText: word('count', { a: mv.pp, b: mv.maxPp }), disabled: !(mv.pp < mv.maxPp) }));
+  }
+  function pickItem3(m, r) {
+    const u = unitById(m.sim, m.sel.unit), targets = itemTargets(m.sim, u, r.id, combat), e = gridEffect(combat, r.id);
+    if (!targets.length) return;
+    m.itemSel = { item: r.id, targets, target: null, ppOne: !!(e && e.pp && e.ppOne) };
+    if (targets.length === 1 && targets[0] === u.id && !m.itemSel.ppOne) { useItem3m(m, u.id, undefined); return; }
+    if (targets.length === 1 && m.itemSel.ppOne) { m.itemSel.target = targets[0]; m.mode = 'itemMove'; m.menu = { cursor: Math.max(0, itemMoveRows(m).findIndex((x) => !x.disabled)) }; return; }
+    m.mode = 'itemTarget'; m.menu = { cursor: 0 };
+  }
+  function pickItemTarget(m, r) {
+    if (!r || r.disabled) return;
+    if (m.itemSel.ppOne) { m.itemSel.target = r.id; m.mode = 'itemMove'; m.menu = { cursor: Math.max(0, itemMoveRows(m).findIndex((x) => !x.disabled)) }; return; }
+    useItem3m(m, r.id, undefined);
+  }
+  function useItem3m(m, target, move) {
+    const it = m.itemSel.item; m.itemSel = null;
+    const cmd = { t: 'item', unit: m.sel.unit, item: it };
+    if (target !== m.sel.unit) cmd.target = target;
+    if (Number.isInteger(move)) cmd.move = move;
+    apply(m, cmd); afterAct(m);
+  }
+  // [items3] end
   // VERSUS adds FORFEIT (versus.js asks to confirm it: the row only raises a { type: 'forfeit' } effect)
   const mapMenuRows = (m) => G.mapRows(m, [{ id: 'end', label: word('endTurn'), disabled: false }, ...(VS ? [{ id: 'forfeit', label: word('vsForfeit'), disabled: false }] : []), { id: 'back', label: word('back'), disabled: false }]);   // [genre:menu] (G.mapRows)
   function mapMenuPick(m, id, fx) { if (G.mapPick(m, id, fx)) return; /* [genre:menu] */ if (id === 'end') endTurn(m); else if (id === 'forfeit') { back(m); fx.push({ type: 'forfeit' }); } else back(m); }
@@ -720,7 +768,7 @@ export function createTactics(env) {
     apply(m, { t: 'fight', unit: u.id, move: m.target.move, target: m.target.cells[m.target.i] });
     afterAct(m);
   }
-  function useRow(m, r) { if (!r || r.disabled) return; apply(m, { t: 'item', unit: m.sel.unit, item: r.id }); afterAct(m); }
+  function useRow(m, r) { if (!r || r.disabled) return; if (featOn(m.sim, 'items3')) { pickItem3(m, r); return; } /* [items3] */ apply(m, { t: 'item', unit: m.sel.unit, item: r.id }); afterAct(m); }
   function afterAct(m) {
     const id = m.sel && m.sel.unit;
     m.mode = 'free'; m.menu = null; m.target = null;
@@ -763,6 +811,8 @@ export function createTactics(env) {
       case 'items': m.mode = 'action'; m.menu = { cursor: actionRows(m).findIndex((r) => r.id === 'item') }; return true;
       case 'balls': m.mode = 'action'; m.menu = { cursor: actionRows(m).findIndex((r) => r.id === 'throw') }; return true;   // [catch]
       case 'throwTarget': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'balls'; m.menu = { cursor: m.target.back | 0 }; m.target = null; return true; }   // [catch]
+      case 'itemTarget': { const it = m.itemSel ? m.itemSel.item : 0; m.itemSel = null; m.mode = 'items'; m.menu = { cursor: Math.max(0, itemRows(m).findIndex((r) => r.id === it)) }; return true; }   // [items3]
+      case 'itemMove': { if (m.itemSel.targets.length > 1) { m.mode = 'itemTarget'; m.menu = { cursor: Math.max(0, m.itemSel.targets.indexOf(m.itemSel.target)) }; m.itemSel.target = null; } else { const it = m.itemSel.item; m.itemSel = null; m.mode = 'items'; m.menu = { cursor: Math.max(0, itemRows(m).findIndex((r) => r.id === it)) }; } return true; }   // [items3]
       case 'target': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'moves'; m.menu = { cursor: m.target.move }; m.target = null; return true; }
       case 'forecast': m.mode = 'target'; m.cursor = m.target.cells[m.target.i]; m.menu = null; return true;
       default: return false;
@@ -876,6 +926,13 @@ export function createTactics(env) {
         return out();
       }
       // [catch] end
+      case 'itemTarget': case 'itemMove': {                                     // [items3] who gets it; which move an Ether restores
+        const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m);
+        if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
+        if (action === 'a') { const r = rows[m.menu.cursor]; if (m.mode === 'itemTarget') pickItemTarget(m, r); else if (r && !r.disabled) useItem3m(m, m.itemSel.target, r.id); return out(); }
+        if (action === 'b') back(m);
+        return out();
+      }
       case 'target': {
         const n = m.target.cells.length;
         if (action === 'right' || action === 'down') { m.target.i = (m.target.i + 1) % n; m.cursor = m.target.cells[m.target.i]; return out(); }
@@ -970,6 +1027,11 @@ export function createTactics(env) {
         return out();
       }
       // [catch] end
+      case 'itemTarget': case 'itemMove': {                                     // [items3]
+        const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m);
+        menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'itemTarget') pickItemTarget(m, r); else if (!r.disabled) useItem3m(m, m.itemSel.target, r.id); });
+        return out();
+      }
       case 'forecast': {
         const chips = forecastChips(forecastGeom(m));
         const hit = chips.findIndex((c) => ev.x >= c.x && ev.x < c.x + c.w && ev.y >= c.y && ev.y < c.y + c.h);
@@ -1031,7 +1093,7 @@ export function createTactics(env) {
         item: u.side !== ME && u.alive && u.item > 0 ? u.item : 0, st: sh.st | 0 };          // (items track) a foe that carries an item: the ROM item icon over it (a drop)
     });
     const idle = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
-    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'balls' /* [catch] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) } : null;
+    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'balls' /* [catch] */ && m.mode !== 'itemTarget' && m.mode !== 'itemMove' /* [items3] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) } : null;
     // the range overlay: LAYERS of cells, each drawn at its own depth (screen.js SHADE) on the frames where it is on. The reach (or a foe's reach)
     // is steady; the attack ring around it blinks (where the unit could strike from some stop). Aiming: the cells a move can be aimed at blink, the
     // cells of every unit the chosen aim would hit stay dark. `on` is the blinking layer's state.
@@ -1075,6 +1137,10 @@ export function createTactics(env) {
     if (idle && m.mode === 'throwTarget' && m.target) { const cc = catchCast(m); if (cc) v.catchCast = cc; }
     if (m.ball) v.ball = { ...m.ball };
     // [catch] end
+    if (idle && (m.mode === 'itemTarget' || m.mode === 'itemMove') && m.itemSel) {     // [items3] the same window: the targets (HP) or the moves (PP)
+      const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m), it = m.itemSel.item;
+      v.items = { ...movesGeom(m), rows, cursor: m.menu.cursor, item: it, desc: env.items ? env.items.info(it).desc : '' };
+    }
     if (idle && m.mode === 'forecast') {
       const u = unitById(s, m.sel.unit), k = m.target.move, tc = m.target.cells[m.target.i];
       const tids = targetsOf(s, u.id, k, u.cell, tc), d = unitById(s, tids[0]), mk = u.moves[k];

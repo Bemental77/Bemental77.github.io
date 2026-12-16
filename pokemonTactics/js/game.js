@@ -39,7 +39,7 @@ const mapTypeOf = (world, stage) => { try { return world.map(stage.map.group, st
 export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
   const p = pack || loadPack(rom, { verify: 'header', dexText: false });
   const items = createItemKit(rom, p);           // (items track) ROM item names, descriptions, pockets, icons
-  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id), ballOf: (id) => ballIdOf(rom, id) /* [catch] */ }),
+  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id), ballOf: (id) => ballIdOf(rom, id) /* [catch] */, effectOf: (id) => { const i = items.info(id); return i ? i.effect : null; } /* [items3] */ }),
     balls: createBallArt(rom), catchText: catchLines(rom) /* [catch] SoulGold's in every zone */ };
 }
 
@@ -52,7 +52,7 @@ export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
 export function buildUvKit(kit, uv) {
   const pack = loadFrlgPack(uv, kit.pack);
   return { ...kit, rom: uv, sgRom: kit.rom, pack, world: loadFrlgWorld(uv, kit.world), ui: createFrlgUi(uv, kit.ui, pack), zoneRom: 'uv',
-    combat: createCombat(pack, { pocketOf: (id) => kit.items.pocketOf(id), ballOf: (id) => ballIdOf(kit.rom, id) /* [catch] the bag is SoulGold's */ }) };
+    combat: createCombat(pack, { pocketOf: (id) => kit.items.pocketOf(id), ballOf: (id) => ballIdOf(kit.rom, id) /* [catch] the bag is SoulGold's */, effectOf: (id) => { const i = kit.items.info(id); return i ? i.effect : null; } /* [items3] */ }) };
 }
 /** A ROM line with the player's name where FireRed's script names the player ({FD}{01}, rom_frlg.js frlgText's '{PLAYER}'). */
 export const fillPlayer = (s, name) => (typeof s === 'string' ? s.split('{PLAYER}').join(name) : s);

@@ -35,12 +35,14 @@ import { initReserve, arrive, pending } from './waves.js';
 import { ambushCut } from './fog.js';
 export { RULES_FEATURES } from './rules_features.js';
 // [mapx:sim] end
+import { useItem3 } from './item_use.js';                    // [items3] the ITEM action under the rule feature 'items3' (item_use.js)
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
 export const ERROR_CODES = Object.freeze(['over', 'not-your-phase', 'no-unit', 'fainted', 'already-acted', 'already-moved', 'not-moved',
   'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command', 'no-item', 'item-off', 'full-hp',
-  'not-wild', 'out-of-range', 'barred' /* [catch] */]);
+  'not-wild', 'out-of-range', 'barred' /* [catch] */,
+  'no-effect' /* [items3] */]);
 
 export class SimError extends Error {
   constructor(code, msg) { super(msg ? code + ': ' + msg : code); this.name = 'SimError'; this.code = code; }
@@ -309,7 +311,7 @@ export function step(state, command, combat) {
     case 'item': {                                           // (items track) a bag medicine, the unit's action
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
-      useItem(s, u, cmd, combat, events);
+      if (featOn(s, 'items3')) useItem3(s, u, cmd, combat, events, (c, m) => { throw new SimError(c, m); }); else useItem(s, u, cmd, combat, events);   // [items3]
       u.acted = true;
       break;
     }

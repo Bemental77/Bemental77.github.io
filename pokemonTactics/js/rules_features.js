@@ -6,10 +6,11 @@
 //   sameFeatures(a, b)              do two builds play the same features (order ignored)? VERSUS peers that differ refuse each other.
 //
 //   'break'  Engage's BREAK (sim.js breaks); 'catch' catching (catch.js: THROW a Poke Ball at a wild Pokemon, the wild flight; RECRUIT ONE retired); 'curve' the early-stage difficulty curve (curve.js); 'sup' FE supports (support.js)
+//   'items3' the wider ITEM action (item_use.js: an adjacent ally, cures, Revive, X items, Dire Hit, PP items, escape items; a loss keeps the bag)
 //   'mapx'   map systems (Track C): REINFORCEMENTS (waves.js, state.reserve) and FOG OF WAR (fog.js, state.fog + the ambush stop)
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['break', 'catch', 'curve', 'mapx', 'sup']);   // [catch] ('catch')   // (integrated A+B+C) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['break', 'catch', 'curve', 'items3', 'mapx', 'sup']);   // [catch] ('catch')   // [items3] (MART: the wider ITEM action, item_use.js)   // (integrated A+B+C) the ONE list; sim.js RULE_FEATURES is this
 
 export function hasFeature(list, id) { return Array.isArray(list) && list.includes(id); }
 export function sameFeatures(a, b) {

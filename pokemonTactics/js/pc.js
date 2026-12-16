@@ -2,7 +2,7 @@
 // Pokedex's seen / caught lists, and the PC's withdraw / deposit / swap at a Pokemon Center. Pure ES module: every function returns new objects and
 // never changes its input; no DOM, no clock, no storage. NOTHING ROM-DERIVED IS WRITTEN HERE.
 //
-// The run's pinned shape (save schema 5; progress.js owns the schema, its migration and its validation):
+// The run's pinned shape (save schema 6; progress.js owns the schema, its migration and its validation):
 //   run.box   Member[]  at most BOX_MAX (the ROM PC's 14 boxes x 30)
 //   run.dex   { seen: int[], caught: int[] }   sorted, unique ROM species
 //   member.nick?  a nickname of at most NICK_MAX characters

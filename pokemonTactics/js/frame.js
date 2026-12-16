@@ -9,7 +9,12 @@
 // Pure ES module (browser + Node): no DOM, no timers. Every pixel drawn through these helpers comes from the ROM through `ui` (battle_ui.js
 // createBattleUi): the fonts, the window ring, the message box, the party-menu chips. The only colours named are ui.TEXT (the ROM text palette).
 
+import { drawGlyphs } from '../../pokemonarena/js/uiassets.js';   // [mart] the money sign's glyph
+
 export const SCREEN_W = 240, SCREEN_H = 160;
+/** [mart] The ROM font's money sign: Generation III character 0xB7, the "$" of the ROM's shop and prize strings (mart.js romFill writes it as "$";
+ *  the Arena's text encoder has no ASCII for it, so text() draws it as its own glyph). */
+export const GLYPH_DOLLAR = 0xb7;
 
 // (every coordinate is taken as a WHOLE pixel: a half pixel -- the centre of an odd-width chip -- would otherwise address the buffer two channels off and smear the colours)
 export class Frame {
@@ -56,11 +61,23 @@ export function makeHelpers(ui, say = () => {}) {
   const TEXT = ui.TEXT, A = ui.assets, R = ui.R;
   const textbox = A.get('textbox.message');
   const boxRGBA = A.rgba(textbox, { transparent0: false });
-  const text = (f, font, s, x, y, fg, sh) => { say(String(s)); f.blitRoles(A.drawText(font, ui.safeText(String(s))), x, y, fg || TEXT.dark, sh === undefined ? TEXT.shadow : sh); };
-  const width = (font, s) => ui.measure(font, String(s));
+  // [mart] begin -- a string holding "$" is drawn piecewise: the pieces in the ROM font, the money sign as glyph 0xB7 of the same font
+  const dollar = (font) => { const F = A.font(font); return { bm: drawGlyphs(F, [GLYPH_DOLLAR]), adv: F.width(GLYPH_DOLLAR) + F.info.letterSpacing }; };
+  const width = (font, s) => { s = String(s); return s.indexOf('$') < 0 ? ui.measure(font, s) : s.split('$').reduce((a, p, i) => a + (i ? dollar(font).adv : 0) + (p ? ui.measure(font, p) : 0), 0); };
+  const text = (f, font, s, x, y, fg, sh) => {
+    s = String(s); say(s);
+    const draw = (p, X) => f.blitRoles(A.drawText(font, ui.safeText(p)), X, y, fg || TEXT.dark, sh === undefined ? TEXT.shadow : sh);
+    if (s.indexOf('$') < 0) { draw(s, x); return; }
+    let X = x;
+    s.split('$').forEach((p, i) => {
+      if (i) { const d = dollar(font); f.blitRoles(d.bm, X, y, fg || TEXT.dark, sh === undefined ? TEXT.shadow : sh); X += d.adv; }
+      if (p) { draw(p, X); X += ui.measure(font, p); }
+    });
+  };
+  // [mart] end
   const textRight = (f, font, s, rx, y, fg, sh) => text(f, font, s, rx - width(font, s), y, fg, sh);
   const textCentre = (f, font, s, cx, y, fg, sh) => text(f, font, s, cx - Math.floor(width(font, s) / 2), y, fg, sh);
-  const fitFont = (s, maxPx, fonts = ['normal', 'narrow', 'smallNarrow']) => ui.fitFont(String(s), maxPx, fonts);
+  const fitFont = (s, maxPx, fonts = ['normal', 'narrow', 'smallNarrow']) => (String(s).indexOf('$') < 0 ? ui.fitFont(String(s), maxPx, fonts) : fonts.find((fo) => width(fo, s) <= maxPx) || fonts[fonts.length - 1]);   // [mart] ("$")
   const fitText = (font, s, maxPx) => { let t = ui.safeText(String(s)); while (t.length > 0 && width(font, t) > maxPx) t = t.slice(0, -1); return t; };
   function drawMessage(f, lines) {
     f.blit(240, 48, boxRGBA, 0, 112);

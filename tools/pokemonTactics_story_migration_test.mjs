@@ -11,7 +11,7 @@ const G = await buildStoryGame();
 if (!G) { console.log('SKIP: no Ultra Violet ROM'); c.finish(); process.exit(0); }
 const P = await tmod('progress.js');
 const R = G.regions[ZONE], M = R.storyMode, pack = R.pack, N = G.story.stages.length;
-c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [5, [1, 2, 3, 4, 5]], 'the save schema is 5; schemas 1-5 are read');
+c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [6, [1, 2, 3, 4, 5, 6]], 'the save schema is 6 (5 = the story, [mart] 6 = money, box, dex, Repel, the last Center); schemas 1-6 are read');
 // 1. every older schema loads (Johto: the first zone, as each schema was written)
 const jrun = { starter: G.story.starters[0].species, roster: [P.newMember(G.kit.pack, G.story.starters[0].species, 5)], cleared: 0 };
 const fixtures = {
@@ -23,7 +23,7 @@ const fixtures = {
 for (const [k, f] of Object.entries(fixtures)) {
   const s = P.decodeSave(G.kit.pack, JSON.stringify(f), N, G.saveWorld);
   c.ok(!!s, k + ': the save loads');
-  if (s) c.eq([s.migrated, J(s.run.story), s.run.region], [true, '{}', 'johto'], k + ': migrated to schema 5 with no story yet');
+  if (s) c.eq([s.migrated, J(s.run.story), s.run.region], [true, '{}', 'johto'], k + ': migrated (through schema 5, then [mart] 6) with no story yet');
 }
 // 2. packing: the model's story state <-> the saved shape
 const S0 = M.settle({ cleared: 5, starter: 7, seed: 3 });
@@ -37,10 +37,10 @@ c.eq([back.vars, back.flags, back.seen, back.done, back.chapterId, back.at], [S0
 // 3. schema 5 round trip through encodeSave / decodeSave (the model keeps the open shape; the save the packed one)
 const krun = { starter: 7, roster: [P.newMember(pack, 7, 20)], cleared: 5, at: 'pewter', bag: {}, region: ZONE, story: { [ZONE]: S0 } };
 const text = P.encodeSave(krun, null, 9);
-c.eq(JSON.parse(text).v, 5, 'encodeSave writes schema 5');
+c.eq(JSON.parse(text).v, P.SAVE_SCHEMA, 'encodeSave writes the current schema (' + P.SAVE_SCHEMA + ')');   // [mart] (was 5)
 c.ok(typeof JSON.parse(text).run.story[ZONE].flags === 'string', 'the saved story is packed');
 const d5 = P.decodeSave(pack, text, R.story.stages.length, G.saveWorld);
-c.ok(!!d5 && !d5.migrated, 'a schema-5 save loads as it is');
+c.ok(!!d5 && !d5.migrated, 'a current-schema save loads as it is');
 c.eq(d5 && [d5.run.story[ZONE].vars, d5.run.story[ZONE].flags, d5.run.story[ZONE].seen], [S0.vars, S0.flags, S0.seen], 'its story comes back whole');
 // 4. a story that does not read: dropped, never the save
 for (const [name, bad] of Object.entries({ 'flags not base64': { ...packed, flags: '!!' }, 'var out of range': { ...packed, vars: { 4055: 70000 } }, 'seen not a list': { ...packed, seen: 3 }, 'not an object': 7 })) {

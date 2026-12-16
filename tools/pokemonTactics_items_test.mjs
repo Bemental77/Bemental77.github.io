@@ -215,7 +215,7 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   const run = { starter: 152, roster: [{ ...newMember(pack, 152, 6), held: ID['Oran Berry'] }], cleared: 1, at: 'route30', bag: { [ID.Potion]: 3 } };
   const battle = { kind: 'story', stage: 1, node: 'route30', deploy: [0], roster: [run.roster[0]], seed: 77, bag: { [ID.Potion]: 3 }, commands: [{ t: 'end' }] };
   const back = decodeSave(pack, encodeSave(run, battle, 5), N);
-  c.eq(SAVE_SCHEMA, 5, 'the campaign save is schema 5 (world map + items + the zone, run.region + the story, run.story)');
+  c.eq(SAVE_SCHEMA, 6, 'the campaign save is schema 6 (world map + items + the zone, run.region + the story, run.story; [mart] money, box, dex, Repel, the last Center)');   // [mart] (was 5)
   c.eq(back && [back.run, back.battle], [run, battle], 'schema 3 round trip: the bag and the held items come back');
   const v1 = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { starter: 152, roster: [{ species: 152, level: 6, exp: 300 }], cleared: 1 }, battle: { stage: 1, deploy: [0], roster: [{ species: 152, level: 6, exp: 300 }], seed: 5, commands: [] }, at: 3 });
   const mig = decodeSave(pack, v1, N, G.saveWorld);
@@ -276,7 +276,9 @@ if (gym) {
   c.eq([m.run.roster[0].held, m.run.bag[ID['Oran Berry']] | 0, m.bagUi.mode], [ID['Oran Berry'], 0, 'list'], 'A on member 1: it holds the Oran Berry, the bag no longer has it');
   const potionRow = bagList(m.run.bag, K).findIndex((r) => r.id === ID.Potion);
   m.bagUi.cur = potionRow; m = C.press(m, 'a').model;
-  c.eq([m.bagUi.mode, C.view(m).msg], ['list', [WORDS.noEffect]], 'A on a Potion: it cannot be held (NO EFFECT), nothing changes');
+  c.eq([m.bagUi.mode, m.bagUi.use, m.run.bag[ID.Potion]], ['member', true, 1], 'A on a Potion: [mart] a field medicine -- choose who it heals (it cannot be held), nothing spent yet');   // [mart] (was: NO EFFECT)
+  m = C.press(m, 'b').model;
+  c.eq(m.bagUi.mode, 'list', 'B: back to the list');                                  // [mart]
   m = C.press(m, 'b').model;
   c.eq(m.scene, 'world', 'B leaves the BAG');
   // save -> reload -> still held, and the next stage starts with the member holding it
@@ -340,7 +342,7 @@ function take(name, rgba) { frames[name] = fnv(rgba); png(name, rgba); }
   take('action-item', G.render(b).rgba);
   while (C.view(b).inner.menu.rows[C.view(b).inner.menu.cursor].id !== 'item') b = C.press(b, 'down').model;
   b = C.press(b, 'a').model; take('items-menu', G.render(b).rgba);
-  c.eq(C.view(b).inner.items && C.view(b).inner.items.rows.map((r) => r.id), [ID.Potion], 'the ITEM list: the bag\'s HP medicines');
+  c.eq(C.view(b).inner.items && C.view(b).inner.items.rows.map((r) => r.id), Object.keys(b.inner.sim.bag).map(Number).filter((id) => combat.itemEffect(id) && (combat.itemEffect(id).hp || combat.itemEffect(id).cure)).sort((x, y) => x - y), 'the ITEM list: [mart] under items3 every bag item with a grid effect (the Potion and the berries\' ROM HP effects)');   // [mart] (was: the HP medicines only)
   b = C.press(b, 'a').model;
   let sawUse = null;
   for (let i = 0; i < 600 && T().busy(b.inner); i++) { const v = C.view(b); if (!sawUse && v.inner.msg && /Potion/.test(v.inner.msg.join(' '))) { sawUse = v; take('item-used-message', G.render(b).rgba); } b = C.tick(b).model; }

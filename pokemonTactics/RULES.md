@@ -198,7 +198,7 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 | Running | B on a wild battle's deploy screen runs away (back on the map) | **site choice** |
 | HP between battles | **changed from story v1**: after a won battle each member keeps the HP it ended with (a fainted one keeps 1 HP), and a level-up does not heal. The **Pokemon Center** restores everyone (the town's own ROM Center map, its nurse and people, is drawn behind the message). Losing a battle changes nothing (except, with the rule feature `catch`, its catches and the bag: "Catching") | **site choice** |
 | Party | the roster with HP; A on a member shows its card (the ROM front sprite, level, HP, the five stats under the ROM's own stat words, the moves with PP); SWAP then another member swaps the two (the order is the deploy screen's default) | **site choice** |
-| Mart | not in world v1 (deferred: no items in battle yet) | -- |
+| Mart | <!-- [mart] --> a town with a POKé MART in the ROM has a **MART** row on its menu (Johto: Cherrygrove, Violet; Kanto (Ultra Violet): Viridian, Pewter, Cerulean). BUY / SELL / QUIT with the ROM's own shop: its stock, prices, lines and windows; see "Money, Marts, items" | ROM + **site choice** |
 
 **The save** (schema 3 = these world fields + the items fields below; see Items) (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
 `{ kind: 'story', stage, node, ... }` or `{ kind: 'wild', stage: -1, node, foes: [{ species, level }], ... }`. A schema-1 save is **migrated on
@@ -256,7 +256,7 @@ offsets and rules only.
 | Drops | a foe that carries an item shows the ROM item icon (half size) over its sprite. Knocked out, it DROPS the item into the stage's loot (`state.loot`) whoever knocked it out; an item it used up first (an eaten berry) is gone | **site choice** (Fire Emblem) |
 | Wild Pokemon | a wild unit's held item is its species' ROM held items, common at 50 %, rare at 5 % (both slots the same item: always), rolled when the stage begins on the stage seed's own draw (`drops.js`; the sim's rng is not advanced), so the marker is known before any fight | ROM data + Gen III rule |
 | Spoils | a won stage also gives, for every foe knocked out, its species' ROM wild held item at the same 50 % / 5 % rates (seeded by the battle) | **site choice** over ROM data |
-| The stage's end | the loot and the spoils go into the BAG; the bag as the battle left it (medicines spent) and each deployed member's held item as it ended (a berry eaten is gone) are kept. A lost stage changes nothing (with the rule feature `catch`: its catches and the bag as it left it are kept, "Catching") | **site choice** |
+| The stage's end | the loot and the spoils go into the BAG; the bag as the battle left it (medicines spent) and each deployed member's held item as it ended (a berry eaten is gone) are kept. A lost stage changes nothing (with the rule feature `catch`: its catches and the bag as it left it are kept, "Catching"; under the rule feature `items3` the bag stays as the battle left it: "Money, Marts, items") | **site choice** |
 | The ITEM action | in a campaign stage, a unit may spend its action on an HP medicine from the bag (Potion 20, Super Potion 60, Hyper Potion 120, Max Potion all: the ROM's holdEffectParam, checked against the ROM descriptions), on itself (Fire Emblem's Vulnerary). Greyed at full HP | ROM amounts + **site choice** |
 | The BAG | from the story map (the BAG chip, or R / Select / X): the ROM pockets in the order Medicine, Berries, Battle items, Items, Balls, TMs, Mega stones, Key items; A on an item that works held -> choose who holds it (what that member held goes back to the bag); TAKE -> a member's held item back to the bag | **site choice** |
 | Messages | the ROM's own battle lines: "... restored its health using its ...!" (a berry), "... restored a little HP using its ...!" (Leftovers, Shell Bell), "... hung on using its ...!" (Focus Sash), "... was hurt by the ...!" (Life Orb), "... used ...!" + "...'s HP was restored." (a medicine), "... obtained ...." (a drop) | ROM |
@@ -296,6 +296,54 @@ without `catch`, still ends with one).
 - **The PC** is a row at every town with a Pokemon Center (the ROM's "Move Pokemon"): the box (up to 420), withdraw, deposit, and a swap when the party is
   full. The run keeps a dex (`run.dex`: seen and caught species): every foe of a battle is seen when it starts.
 - **VERSUS** has no bag: no THROW, no ITEM. The feature list is in the hello, so a build without `catch` and a build with it refuse each other.
+
+## Money, Marts, items (MART track; rule feature `items3`)
+
+<!-- [mart] begin -->
+Every list, price, line and picture here is read from the ROMs at run time (`js/money.js`, `js/mart.js`, `js/mart_screen.js`, `js/item_use.js`,
+`js/items.js effectOf`); the code holds offsets, ids and rules only. **Items are SoulGold's everywhere**: an Ultra Violet mart's list is mapped to the
+SoulGold item of the same name (`pack.bridge.itemIds`), and its prices are SoulGold's.
+
+| Rule | What | Source |
+|---|---|---|
+| Starting money | a new run starts with the zone ROM's own starting money (the Thumb literal the new-game code loads: SoulGold 3000, Ultra Violet 3000) | ROM |
+| Prize money | a won **trainer** stage pays, for each ROM trainer on it, 4 x the level of that trainer's last party Pokemon x its trainer class's money byte (summed over the stage's trainers) (SoulGold: the class table's money byte, 0 read as 5; Ultra Violet: `gTrainerMoneyTable`, an unlisted class the table's last entry), the ROM's own formula. Paid on the **first** clear only (a replay of a cleared stage pays nothing); shown as the ROM line "You got $N for winning!" after the defeat lines | ROM formula + **site choice** (first clear) |
+| No other money | a wild battle pays nothing; a lost battle does **not** halve your money | **site choice** |
+| Cap | money is 0..999999 (the series' cap) | series rule |
+| The stock | the ROM mart script's own list (opcode `0x86`): a town's main clerk sells the ROM's badge-tier list for the badges you hold (Johto: Falkner = the Violet gym stage; Kanto: Brock, Misty), and a specialty clerk his own list. Cherrygrove's clerk sells only Potion and Antidote until the first stage is cleared (the ROM's early list, **inferred** from the script's flag test); TMs and key items are never sold | ROM + **site choice** (badges = stages) |
+| BUY | a quantity 1..99 at the ROM price, refused with the ROM's lines when you cannot pay ("You don't have enough money.") or the bag cannot hold it ("You can't carry any more items."). Buying 10 or more Poke Balls in one go adds a **Premier Ball** (the series' rule, with the ROM's line) | ROM lines + series rule |
+| SELL | any bag item that has a price, for floor(price / 2) each (the series' half price, **inferred**, not read from this ROM's code) | series rule |
+| Field items (the BAG) | **Escape Rope** on a route / dungeon node: back to the last Pokemon Center you used (`run.center`; the zone's start before any), no encounter roll. **Repel**: the next param / 50 node arrivals (Repel 2, Super 4, Max 5; refused while one is active) skip a wild battle whose every Pokemon is at or below your lead's level, then the ROM line "...'s effect wore off..." **Rare Candy**: +1 level (its evolution is offered as after a battle). **HP medicine** on a member's carried HP. Anything else says the ROM's "It won't have any effect." | ROM lines + **site choice** |
+
+**The ITEM action (rule feature `items3`).** A battle played under the feature `items3` (every new battle: CONTRACT.md "Rule features") widens the ITEM
+action. A unit spends its action on one bag item, on **itself or an ally next to it** (a fainted ally for a revive). Each item does what its ROM
+effect bytes say (`items.js effectOf`, the 44-byte record's effect pointer):
+
+| Item | On the grid | Source |
+|---|---|---|
+| HP medicines | the ROM amount (Potion 20 ... Max Potion all; Full Restore all + every status); greyed at full HP | ROM |
+| Status cures | the ROM cure bits (Antidote poison, Paralyze Heal, Awake, Burn Heal, Ice Heal, Full Heal, the confusion bit); "no effect" on a unit without that status | ROM |
+| Revive / Max Revive | a fainted ally stands up on a free cell next to the user with half / all HP, its stages and status cleared, done for the turn | ROM amounts + **site choice** (the cell) |
+| X items | +the ROM stages to the ROM stat, at most +6 | ROM |
+| Dire Hit | the unit's crit odds as Focus Energy (+2 stages, **inferred**: the ROM byte only marks "focus"); Guard Spec. has no grid rule (not offered) | ROM + **site choice** |
+| PP items | Ether / Max Ether one chosen move (10 / all), Elixir / Max Elixir every move | ROM |
+| Poke Doll, Fluffy Tail, Poke Toy | when every foe on the stage (and every reinforcement still to come) is wild: the battle ends, "You got away safely!", back on the map where it was fought (the result `{ winner: -1, fled: true }`) | ROM effect + **site choice** |
+| Balls | not offered by the ITEM action: a ball is thrown with THROW ("Catching") | -- |
+
+Errors the sim refuses with: `no-item` (none in the bag; a VERSUS battle has no bag), `item-off` (no grid effect), `no-effect` (nothing it would do),
+`bad-target` (not you or an adjacent ally, a living target for a revive, no free cell, no move chosen for an Ether).
+
+**A loss keeps the bag.** Under `items3` a stage that is lost, retreated from or fled from keeps the bag **as the battle left it** (what was used is
+spent); without the feature (an old battle) losing changes nothing, as before.
+
+**The save, schema 6**: as schema 5 (the story) plus `run.money` (0..999999), `run.box` (the PC: at most 420), `member.nick` (at most 10 characters), `run.dex =
+{ seen, caught }` (sorted, unique, known species), `run.repel` (0..5) and `run.center` (a node id). A schema-5 save (and an older one, through 5) is MIGRATED on load: the zone ROM's
+starting money, an empty box, the dex = the roster's species, no Repel, the zone's start as the last Center.
+
+Inferred, not read from code: Cherrygrove's early-list condition, the half-price sell, Dire Hit's +2, the Premier Ball rule (series rule, ROM line), the HP byte 252 = a quarter of max HP (Sitrus Berry; 255 = all, 254 = half).
+
+A town with a PC and a MART has ten menu rows: the menu shows eight and scrolls with the cursor (the ROM's {UP} / {DOWN} arrows mark the rest).
+<!-- [mart] end -->
 
 ## Versus (two players, one link)
 

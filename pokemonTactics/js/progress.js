@@ -8,7 +8,8 @@
 //   gainExp(pack, member, exp)              -> { member, levels: [new levels], evolved: [{ from, to, level }], learned: [move ids] }
 //   newMember(pack, species, level)         a member at the start of its level
 //   evolutionAt(pack, species, level)       the ROM evolution a member at `level` takes (plain level-up evolution, method 1, no condition) or null
-//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 4 = the world map (run.at,
+//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 6 = schema 5 + [mart] run.money,
+//         run.box (the PC), member.nick, run.dex { seen, caught }, run.repel, run.center (migrateCatch, 5 -> 6; world.startMoney: the zone ROM's own); schema 4 = the world map (run.at,
 //         member hp, story/wild battles) + items (run.bag, battle.bag, each member's held item) + the zone (run.region: 'johto', 'kanto', ...);
 //         schemas 1, 2 and 3 are MIGRATED on load (an empty bag, nothing held; the zone 'johto', the only one before the zones), never refused;
 //         schema 5 = THE STORY: run.story = { [zone]: { v: 1, vars: { hexKey: u16 }, flags: base64 bitset, seen: [beat ids], chapter, log: [[scriptAddr,
@@ -24,9 +25,15 @@
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 5;
-export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5]);
+export const SAVE_SCHEMA = 6;                               // [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center (5 = the story)
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6]);
 export const STORY_FLAGS = 0x1000;          // the flag ids a story bitset holds (FireRed / Emerald: 0x000-0x8FF used; room to spare)
+// [mart] begin -- schema 6's limits: the bag's money cap (the series' 999999), the ROM PC's size (14 boxes x 30), a nickname's length (the ROM's 10)
+export const MONEY_CAP = 999999;
+export const BOX_MAX = 420;
+export const NICK_MAX = 10;
+export const REPEL_MAX = 5;
+// [mart] end
 export const DEFAULT_REGION = 'johto';
 export const MAX_ROSTER = 12;
 
@@ -157,8 +164,40 @@ const okItem = (pack, id) => isInt(id, 1, 65535) && !!(pack.items && pack.items[
 function okMember(pack, m) {
   return m && typeof m === 'object' && isInt(m.species, 1, 65535) && !!pack.species[m.species] && isInt(m.level, 1, 100) && isInt(m.exp, 0, 0x7fffffff)
     && (m.hp === undefined || isInt(m.hp, 1, 9999))
-    && (m.held === undefined || m.held === 0 || okItem(pack, m.held));
+    && (m.held === undefined || m.held === 0 || okItem(pack, m.held))
+    && (m.nick === undefined || (typeof m.nick === 'string' && m.nick.length >= 1 && m.nick.length <= NICK_MAX));   // [mart] schema 6
 }
+// [mart] begin -- schema 6: a dex list is sorted, unique ROM species; a box is at most BOX_MAX members
+const okSpeciesList = (pack, a) => Array.isArray(a) && a.every((x, i) => isInt(x, 1, 65535) && !!pack.species[x] && (i === 0 || x > a[i - 1]));
+export function validDex(pack, d) { return !!d && typeof d === 'object' && !Array.isArray(d) && okSpeciesList(pack, d.seen) && okSpeciesList(pack, d.caught); }
+function okCatchFields(pack, run, world) {
+  if (run.money !== undefined && !isInt(run.money, 0, MONEY_CAP)) return false;
+  if (run.box !== undefined && !(Array.isArray(run.box) && run.box.length <= BOX_MAX && run.box.every((m) => okMember(pack, m)))) return false;
+  if (run.dex !== undefined && !validDex(pack, run.dex)) return false;
+  if (run.repel !== undefined && !isInt(run.repel, 0, REPEL_MAX)) return false;
+  if (run.center !== undefined && (typeof run.center !== 'string' || (world && !world.ids.includes(run.center)))) return false;
+  return true;
+}
+/** The species a dex list holds, sorted and unique. */
+export const dexList = (xs) => [...new Set((xs || []).filter((x) => Number.isInteger(x) && x > 0))].sort((a, b) => a - b);
+/** A schema-5 record in the schema-6 shape: money = the zone ROM's starting money (world.startMoney; 0 when no world says), an empty PC box, the dex =
+ *  the starter and the roster's species (seen and caught), no Repel steps, the last Center = the zone's start node. Pure. `zw(run)` -> the zone's world. */
+export function migrateCatch(s, zw = () => null) {
+  if (!s || typeof s !== 'object' || s.v !== 5) return s;
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = 6;
+  const r = out.run;
+  if (r && typeof r === 'object') {
+    const W = zw(r);
+    if (r.money === undefined) r.money = W && Number.isInteger(W.startMoney) ? W.startMoney : 0;
+    if (r.box === undefined) r.box = [];
+    if (r.dex === undefined) { const sp = dexList([r.starter, ...(Array.isArray(r.roster) ? r.roster.map((m) => m && m.species) : [])]); r.dex = { seen: sp, caught: sp.slice() }; }
+    if (r.repel === undefined) r.repel = 0;
+    if (r.center === undefined && W && typeof W.start === 'string') r.center = W.start;
+  }
+  return out;
+}
+// [mart] end
 /** A bag: { [itemId]: count 1..999 }, every id a ROM item. */
 export function validBag(pack, bag) {
   if (!bag || typeof bag !== 'object' || Array.isArray(bag)) return false;
@@ -183,6 +222,7 @@ export function validRun(pack, run, storyLen0, world0 = null) {
   if (!isInt(run.cleared, 0, storyLen)) return false;
   if (world && !world.ids.includes(run.at)) return false;
   if (run.bag !== undefined && !validBag(pack, run.bag)) return false;          // (no bag yet: an empty one)
+  if (!okCatchFields(pack, run, world)) return false;                          // [mart] schema 6
   return true;
 }
 function validBattle(pack, run, b, storyLen0, world0) {
@@ -255,7 +295,7 @@ export function unpackStory(P) {
 export function migrateStory(s) {
   if (!s || typeof s !== 'object' || s.v !== 4) return s;
   const out = JSON.parse(JSON.stringify(s));
-  out.v = SAVE_SCHEMA;
+  out.v = 5;                                                                    // ([mart] then migrateCatch: 6)
   if (out.run && typeof out.run === 'object' && (out.run.story === undefined || typeof out.run.story !== 'object' || out.run.story === null)) out.run.story = {};
   return out;
 }
@@ -288,7 +328,7 @@ export function migrateItems(s) {
 export function migrateRegion(s) {
   if (!s || typeof s !== 'object' || s.v !== 3) return s;
   const out = JSON.parse(JSON.stringify(s));
-  out.v = 4;
+  out.v = 4;                                                                    // (then migrateStory: 5, then [mart] migrateCatch: 6)
   if (out.run && typeof out.run === 'object' && out.run.region === undefined) out.run.region = DEFAULT_REGION;
   return out;
 }
@@ -303,6 +343,7 @@ export function decodeSave(pack, text, storyLen, world) {
   if (s && s.v === 2) { s = migrateItems(s); migrated = true; }
   if (s && s.v === 3) { s = migrateRegion(s); migrated = true; }
   if (s && s.v === 4) { s = migrateStory(s); migrated = true; }
+  if (s && s.v === 5) { try { s = migrateCatch(s, (run) => { const z = zoneWorld(run, storyLen, world); return z.ok ? z.W : null; }); } catch (_e) { return null; } migrated = true; }   // [mart]
   if (!s || s.v !== SAVE_SCHEMA) return null;
   // the story: each zone's state unpacked; one that does not read is dropped (settled again on Continue), never the save. A run saved with no story
   // key (a zone with no story file) loads without one, as it was saved.

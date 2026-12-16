@@ -34,8 +34,8 @@
       "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then PREPARATIONS (track B): MAP and ITEMS chips beside BEGIN take the place of the stage-name header (the stage name moves to the MAP screen)"
     },
     "cherrygrove-menu": {
-      "hash": "7500ca68",
-      "why": "catch track (rule feature catch): a town with a Pokemon Center has the PC row (the ROM's \"Move Pokémon\") after POKEMON CENTER; the nine rows are laid out by campaign.js wmenuGeom and still fit in the picture"
+      "hash": "d99a4476",
+      "why": "catch + mart integrated: Cherrygrove's menu gains the PC row (the ROM's \"Move Pokémon\", catch track) after POKEMON CENTER and the POKe MART row ([mart]): ten rows, so the window shows eight at the normal pitch and scrolls, a {DOWN} mark at its foot (campaign.js WMENU_ROWS; looked at: rows 1 Cherrygrove City .. SAVE, the arrow; scrolled to the end: Move Pokémon .. TITLE with the {UP} mark)"
     }
   },
   "frames": {
