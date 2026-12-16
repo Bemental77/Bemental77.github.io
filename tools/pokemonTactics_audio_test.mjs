@@ -90,7 +90,7 @@ if (JR) {
   c.ok(has('deploy ' + plan.fieldSong[idx('route30')]) && !has('deploy ' + plan.nodes[idx('newbark')]), 'the Route 30 wild battle\'s preparations play Route 30\'s map music, not another node\'s', JR.songs.join(' | '));
   c.ok(has('battle battle_easy'), 'the wild battle plays the ROM wild theme (' + songIndex('battle_easy') + ')');
   c.ok(JR.songs.some((s) => s === 'world ' + plan.nodes[idx('route30')]) || JR.songs.some((s) => s.startsWith('deploy ' + plan.fieldSong[idx('route30')])), 'Route 30 plays its ROM map music (' + songIndex(plan.nodes[idx('route30')]) + ')');
-  c.ok(JR.songs.some((s) => /^gain (levelup>|evolved>|victory)/.test(s)) || JR.songs.some((s) => s.startsWith('story victory')), 'the EXP screen plays a ROM fanfare then the victory music', JR.songs.join(' | '));
+  c.ok(JR.songs.some((s) => /^gain (levelup>|victory)/.test(s)) || JR.songs.some((s) => s.startsWith('story victory')), 'the EXP screen plays a ROM fanfare then the victory music', JR.songs.join(' | '));
   c.ok(JR.cries.some((x) => x.mode === 'normal'), 'choosing the starter (or a recruit) plays its cry', J(JR.cries.slice(0, 4)));
   c.ok(JR.cries.some((x) => x.mode === 'faint'), 'a unit that faints plays its faint cry', J(JR.cries.length));
   // THE ORDER (owner: "it places a battle win before the fight outcome is shown"): the win / loss music never plays while the battle is still being
@@ -183,9 +183,9 @@ if (JR) {
   ended(I('levelup')); await settle(); au.update(wNode); await settle();
   // (the stand-in director here answers music_map keys only, not 'song:N' -- the page's wrapped map does -- so the hand-over is read off what it WANTS)
   c.eq([director.state().want, played], [{ key: plan.nodes[idx('newbark')] }, [I('victory'), I('levelup')]], 'the world map\'s song is asked for when the fanfare ENDS (and the victory music is skipped)', J(played));
-  // the evolved fanfare the same way
-  played.length = 0; au.update(b); await settle(); au.update({ ...b, scene: 'gain', gain: { rows: [{ up: true, evolved: true }] } }); await settle(); au.update(wNode); await settle();
-  c.eq((director.state().cur || {}).index, I('evolved'), 'EXP screen -> world map does NOT cut the evolved fanfare', J(played));
+  // the evolved fanfare the same way ([tr3-f:F89] it plays on the PROMOTION screen when the evolution completes -- the EXP screen never evolves)
+  played.length = 0; au.update(b); await settle(); au.update({ ...b, scene: 'promote', promo: { q: [{ ri: 0, opts: [] }], from: 'gain', phase: 'done', cur: 0, t: 0, pick: null } }); await settle(); au.update(wNode); await settle();
+  c.eq((director.state().cur || {}).index, I('evolved'), 'PROMOTION screen -> world map does NOT cut the evolved fanfare', J(played));
   ended(I('evolved')); await settle(); au.update(wNode); await settle();
   c.eq([director.state().want, played], [{ key: plan.nodes[idx('newbark')] }, [I('victory'), I('evolved')]], 'and the map song follows it', J(played));
   // the Pokemon Center: leaving before the heal fanfare is over lets it finish, then the map song

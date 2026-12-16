@@ -60,11 +60,13 @@ export const WORDS = Object.freeze({
   deploy: 'DEPLOY {a}/{b}',
   begin: 'BEGIN',
   expGain: '+{n} EXP',
-  expKo: 'KO',                            // the EXP screen's breakdown: EXP from the foes this member knocked out
-  expAssist: 'ASSIST',                    // ... and its shares of the foes it fought that another unit knocked out
-  expPart: '{n} ({k})',                   // EXP (foes)
+  // [tr3-f:F141] the EXP screen's breakdown: four labelled columns (the counts of foes, the EXP each brought); [tr3-f:F89] no EVOLVED word: the EXP screen never evolves
+  expKoN: 'KOs',                          // foes this member knocked out
+  expKoExp: 'KO EXP',                     // the EXP those knock-outs gave it
+  expAssistN: 'ASSISTS',                  // foes it fought that another unit knocked out
+  expAssistExp: 'ASSIST EXP',             // its shares of their EXP
+  expPlus: '+{n}',
   lvUp: 'LV UP',
-  evolved: 'EVOLVED',
   recruit: 'RECRUIT ONE',
   skip: 'SKIP',
   next: 'NEXT',
