@@ -27,6 +27,8 @@ import { FW } from './world_frlg.js';
 // [track-b:promote] begin
 import { frameAt } from './promote.js';
 // [track-b:promote] end
+import { createArtKit } from '../../pokemonarena/js/editor_art.js';
+import { hpBarColor, hpFillPixels } from '../../pokemonarena/js/battle_ui.js';
 
 export const WORLD_SHADE = Object.freeze({ locked: 8 });     // BLDY EVY of a node the story has not reached yet
 
@@ -196,26 +198,54 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     }
     f.rgba.set(pic);
   }
+  // (C2) the ROM art kit (type badges) and the ROM HP / EXP bar pieces for the member card, decoded once from SoulGold (the battle screens' art)
+  let artKit = null;
+  const art = () => { if (!artKit) { try { artKit = createArtKit(ui0.rom); } catch (_e) { artKit = false; } } return artKit || null; };
+  const barCache = new Map();
+  function romBar(kind, px, tiles) {
+    const k = kind + ':' + px + ':' + tiles; let b = barCache.get(k);
+    if (!b) { const bm = ui0.assets.renderBar(kind, px, tiles); b = { w: bm.width, h: bm.height, rgba: ui0.assets.rgba(bm, { transparent0: false }) }; barCache.set(k, b); }
+    return b;
+  }
+  // THE MEMBER CARD (the HGSS summary in one page): the name as the title and the ROM type badges beside it; the ROM front sprite; the level; HP as
+  // the ROM bar + numbers; the five stats in two columns; the four moves one per line with type badge and PP; EXP with the ROM EXP bar and NEXT
   function memberCard(f, v) {
-    const m = v.member;
+    const m = v.member, A = art();
     bg(f, 0);
-    header(f, v.header, 8, 156);
+    header(f, m.name || v.header, 8, 156);
+    if (A && m.types) m.types.slice(0, 2).forEach((t, i) => { const b = A.typeBadge(t); f.blit(b.width, b.height, b.rgba, 172 + i * 34, 5); });
     ui.drawWindow(f, 10, 30, 64, 64);
     let sp = null; try { sp = ui.sprite(m.species, 'foe', { frame: (v.tick >> 5) & 1 }); } catch (_e) { sp = null; }
     if (sp) f.blit(64, 64, sp.rgba, 10, 30 + sp.yOffset - sp.elevation);
     ui.drawWindow(f, 10, 100, 64, 22);
-    h.text(f, h.fitFont(m.name, 62), h.fitText(h.fitFont(m.name, 62), m.name, 62), 11, 98);
-    h.text(f, 'small', '{LV}' + m.level, 11, 110);
-    ui.drawWindow(f, 88, 30, 142, 82);
-    const rows = [{ label: m.hpLabel, value: m.hp + '/' + m.maxHp }, ...m.stats.map((s) => ({ label: s.label, value: String(s.value) }))];
-    rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, 80, ['small', 'smallNarrow']), r.label, 90, 28 + i * 13); h.textRight(f, 'small', r.value, 228, 28 + i * 13); });
-    ui.drawWindow(f, 6, 130, 158, 26);
-    m.moves.slice(0, 4).forEach((mv, k) => {
-      const x = 8 + (k % 2) * 78, y = 127 + (k >> 1) * 13;
-      const nf = h.fitFont(mv.name, 50, ['smallNarrow']);
-      h.text(f, nf, h.fitText(nf, mv.name, 50), x, y);
-      h.textRight(f, 'smallNarrow', mv.pp + '/' + mv.maxPp, x + 76, y);
+    h.text(f, 'small', '{LV}' + m.level, 11, 98);
+    // HP: the ROM label + bar, the numbers right
+    ui.drawWindow(f, 88, 30, 142, 46);
+    const lab = ui0.assets.get('healthbox.hpLabel'), labRGBA = ui0.assets.rgba(lab, { transparent0: true });
+    f.blit(lab.width, lab.height, labRGBA, 90, 32);
+    const hb = romBar(hpBarColor(m.hp, m.maxHp), hpFillPixels(m.hp, m.maxHp), 6); f.blit(hb.w, hb.h, hb.rgba, 90 + lab.width, 32);
+    h.textRight(f, 'small', m.hp + '/' + m.maxHp, 228, 27);
+    m.stats.forEach((s, i) => {
+      const x = 90 + (i % 2) * 72, y = 39 + ((i / 2) | 0) * 11;
+      h.text(f, h.fitFont(s.label, 44, ['smallNarrow']), s.label, x, y);
+      h.textRight(f, 'small', String(s.value), x + 66, y);
     });
+    // the moves, one per line: ROM type badge (half: its left 18 px, the icon), name, PP
+    ui.drawWindow(f, 88, 88, 142, 40);
+    m.moves.slice(0, 4).forEach((mv, k) => {
+      const y = 85 + k * 10;
+      const nf = h.fitFont(mv.name, 92, ['small', 'smallNarrow']);
+      h.text(f, nf, h.fitText(nf, mv.name, 92), 90, y);
+      h.textRight(f, 'smallNarrow', mv.pp + '/' + mv.maxPp, 228, y);
+    });
+    // EXP: the points, the ROM EXP bar (this level's share), NEXT n
+    if (m.expBar) {
+      ui.drawWindow(f, 10, 140, 150, 12);
+      h.text(f, 'smallNarrow', m.expBar.label, 11, 137, ui.COL.line);
+      const px = m.expBar.span > 0 ? Math.min(64, Math.floor((m.expBar.into * 64) / m.expBar.span)) : 64;
+      const eb = romBar('exp', px, 8); f.blit(eb.w, eb.h, eb.rgba, 32, 142);
+      h.textRight(f, 'smallNarrow', m.expBar.next, 159, 137);
+    }
     h.chip(f, v.chip, v.chip.label, true);
   }
 
@@ -462,7 +492,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       }
       case 'story': case 'lost': {
         if (!v.inner) bg(f, 0);
-        if (v.msg) h.drawMessage(f, v.msg);
+        if (v.msg) h.drawMessage(f, v.msg, v.msgOpts || null);          // (C2) a defeat line: the speaker's plate and the ROM "more" arrow
         if (v.menu) menu(f, v.menu);
         break;
       }

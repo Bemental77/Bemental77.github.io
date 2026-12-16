@@ -285,9 +285,13 @@ export function createGenre(env, api) {
     const fx = cellFx(s, c, u, typesOf);
     const sx = (c % W) * 16 - m.cam.x, sy = ((c / W) | 0) * 16 - m.cam.y, G = GX.terrainWin;
     // the unit window (120 wide) and its type badges (34 apart, on its inner side) span x0..x1 (screen.js drawInfo); the turn box sits on the right
+    // RING: the ROM window frame (battle_ui.js drawWindow) is painted 6 px OUTSIDE every window's interior, so two windows clash when their RINGS
+    // touch, not their interiors (the old test let the terrain window's frame cover the first type badge: "FIRE" read "FI")
+    const RING = 6;
     const nb = v.info && v.info.types ? v.info.types.length : 0, fo = v.info && v.info.side === 1;
-    const x0 = fo ? 240 - 8 - 120 - 8 - nb * 34 + 2 : 8, x1 = fo ? 232 : 8 + 120 + 8 + nb * 34 - 2;
-    const clash = (l, t) => { const tx = l ? 8 : 240 - 8 - G.w; return (v.info && ((v.info.place === 'top') === t) && tx < x1 && tx + G.w > x0) || (!l && v.turnTag && ((v.turnTag.place === 'top') === t)); };
+    const x0 = (fo ? 240 - 8 - 120 - 8 - nb * 34 + 2 : 8) - RING, x1 = (fo ? 232 : 8 + 120 + 8 + nb * 34 - 2) + RING;
+    const tagAt = (l, t) => !!v.turnTag && ((v.turnTag.place === 'top') === t) && !!v.turnTag.left === l;     // the turn tag may sit on either side (model.js)
+    const clash = (l, t) => { const tx = l ? 8 : 240 - 8 - G.w; return (v.info && ((v.info.place === 'top') === t) && tx - RING < x1 && tx + G.w + RING > x0) || tagAt(l, t); };
     const L = sx >= 120, T0 = sy >= 80;                                  // first choice: the corner away from the cursor
     const at = [[L, T0], [L, !T0], [!L, T0], [!L, !T0]].find(([l, t]) => !clash(l, t) && !(l === !L && t === !T0 && Math.abs(sx + 8 - (l ? 40 : 200)) < 40));
     if (!at) return null;
@@ -305,7 +309,7 @@ export function createGenre(env, api) {
     if (ob && (ob.kind === 'seize' || ob.kind === 'defend')) out.mark = { cell: ob.cell, on: ((m.tick >> 4) & 1) === 0 };
     if (idle && m.mode === 'free' && !v.status && !s.plain) { const t = terrainWin(m, v); if (t) out.terrain = t; }
     const hid = hiddenIds(s);                                                                  // [mapx:genre] fog: the foes you cannot see are in no list
-    if (!VS && s.phase !== ME && !s.over) out.strip = nextActors(s, 1 - ME).filter((id) => !hid.has(id)).map((id) => { const u = s.units.find((x) => x.id === id); return { id, species: u.species }; });
+    if (!VS && s.phase !== ME && !s.over) out.strip = nextActors(s, 1 - ME).filter((id) => !hid.has(id)).map((id) => { const u = s.units.find((x) => x.id === id); return { id, species: u.species, name: env.speciesName(u.species) }; });
     const a = m.cur;
     if (a && (a.k === 'gxObjective' || a.k === 'gxTimeUp')) {
       const o = objectiveWords(s);
@@ -325,7 +329,7 @@ export function createGenre(env, api) {
     if (m.mode === 'gxPanel') {
       const o = objectiveWords(s), al = s.units.filter((u) => u.side === ME && u.alive).length, fo = s.units.filter((u) => u.side !== ME && u.alive && !hid.has(u.id)).length;   // [mapx:genre] (hid)
       out.panel = { ...GX.panel, line: o.line, boss: o.boss, turn: turnWord(s, s.turn), ally: word('txAlly', { n: al }), foe: word('txFoe', { n: fo }),
-        speed: bySpeed(s).filter((r) => !hid.has(r.id)).map((r) => {   /* [mapx:genre] (hid) */ const u = s.units.find((x) => x.id === r.id); return { species: u.species, name: env.speciesName(u.species), side: r.side === ME ? 0 : 1, spe: r.spe }; }), speLabel: env.msg('stat.spe', {}),
+        speed: bySpeed(s).filter((r) => !hid.has(r.id)).map((r) => {   /* [mapx:genre] (hid) */ const u = s.units.find((x) => x.id === r.id); return { species: u.species, name: env.speciesName(u.species), side: r.side === ME ? 0 : 1, spe: r.spe, level: u.level, hp: u.hp, maxHp: u.maxHp }; }), speLabel: env.msg('stat.spe', {}),
         mx: [s.fog ? word('mxFog') : '', nextWave(s) ? word('mxWaveAt', { n: nextWave(s).turn }) : ''].filter(Boolean) /* [mapx:genre] the fog and the next wave */ };
       delete v.turnTag; v.cursor = null; delete v.info;
     }

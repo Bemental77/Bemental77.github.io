@@ -140,10 +140,10 @@ if (poisoned) {
   const vu = v.units.find((u) => u.id === 'F0');
   c.eq(vu.st, ST.PSN, 'the map view carries the unit\'s status');
   const f = shot('map-icon', v);
-  // every opaque pixel of the ROM PSN icon is on the frame at the unit's feet (screen.js: centred on the cell, 4 px above its lower edge)
+  // every opaque pixel of the ROM PSN icon is on the frame at the unit's sprite top-left (screen.js drawMap: x - 8, y - 16; its feet hold the HP gauge)
   const icons = g.ui.assets.get('icon.status'), rgba = g.ui.assets.rgba(icons, { transparent0: true });
   let w = 0; for (let y = 0; y < 8; y++) for (let x = 0; x < 32; x++) if (rgba[((0 * 8 + y) * icons.width + x) * 4 + 3]) w = Math.max(w, x + 1);
-  const ox = vu.x - v.cam.x + ((16 - w) >> 1), oy = vu.y - v.cam.y + 16 - 4;
+  const ox = vu.x - v.cam.x - 8, oy = vu.y - v.cam.y - 16;
   let same = 0, total = 0;
   const top = v.units.filter((u) => u.visible && u.st && u.id !== 'F0').every((u) => Math.abs(u.x - vu.x) > 32 || Math.abs(u.y - vu.y) > 16);
   for (let y = 0; y < 8; y++) for (let x = 0; x < w; x++) {
@@ -152,7 +152,7 @@ if (poisoned) {
     total++; const di = (fy * 240 + fx) * 4;
     if (f.rgba[di] === rgba[si] && f.rgba[di + 1] === rgba[si + 1] && f.rgba[di + 2] === rgba[si + 2]) same++;
   }
-  c.ok(total > 40 && (same === total || (!top && same > total * 0.8)), 'the map shows the ROM PSN icon pixel for pixel under the poisoned unit', same + '/' + total);
+  c.ok(total > 40 && (same === total || (!top && same > total * 0.8)), 'the map shows the ROM PSN icon pixel for pixel on the poisoned unit', same + '/' + total);
   // end the player phase from the map menu: the foe phase starts with the poison
   const hp0 = F0.hp;
   m = endTurnByMenu(m);
