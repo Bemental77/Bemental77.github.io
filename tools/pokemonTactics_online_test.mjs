@@ -290,7 +290,7 @@ try {
     await host.eval(`${H}.tick(4)`); await guest.eval(`${H}.tick(4)`);
     await shot(host, 'h11_rematch'); await shot(guest, 'g05_rematch');
     // FORFEIT (the host's map menu: START, DOWN to FORFEIT, A, UP to YES, A): both see the result; then TITLE leaves VERSUS and forgets the match
-    await host.eval(`(() => { const hub = ${H}; for (let i = 0; i < 200 && hub.versusHost().V().tactics().busy(hub.versusHost().V().model()); i++) hub.tick(1); for (const k of ['start', 'down', 'a', 'up', 'a']) hub.press(k); return true; })()`);
+    await host.eval(`(() => { const hub = ${H}; for (let i = 0; i < 200 && hub.versusHost().V().tactics().busy(hub.versusHost().V().model()); i++) hub.tick(1); for (const k of ['start', 'up', 'a', 'up', 'a']) hub.press(k); return true; })()`);
     const fg = await guest.waitFor(`${VH}.state().ended && ${VH}.state()`, { timeoutMs: 20000 }).catch(() => null);
     c.ok(!!(await host.eval(`${VH}.state().ended`)) && fg && fg.ended.winner === 1, 'FORFEIT: the guest wins on both pages', J(fg && fg.ended));
     await shot(host, 'h12_forfeit'); await shot(guest, 'g06_forfeit');

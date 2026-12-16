@@ -49,7 +49,7 @@ function connect() {
 }
 const tickUntilIdle = (V, n = 400) => { for (let i = 0; i < n && V.tactics().busy(V.model()) && !V.model().sim.over; i++) V.tick(); };
 /** END TURN through the map menu (START opens it) on the side whose phase it is; returns the effects. */
-function endTurn(V) { tickUntilIdle(V); const fx = [...V.press('start'), ...V.press('a')]; return fx; }
+function endTurn(V) { tickUntilIdle(V); const fx = [...V.press('start'), ...V.press('down'), ...V.press('a')]; return fx; }   // the menu opens on BACK; down wraps to END TURN
 
 /* ---- an honest match ---- */
 {
@@ -144,7 +144,7 @@ function endTurn(V) { tickUntilIdle(V); const fx = [...V.press('start'), ...V.pr
 {
   const { H, Gs } = connect();
   tickUntilIdle(H);
-  H.press('start'); H.press('down');
+  H.press('start'); H.press('up');   // BACK -> FORFEIT
   c.eq(H.view().inner.menu && H.view().inner.menu.rows.map((r) => r.id), ['end', 'forfeit', 'back'], 'the map menu in VERSUS has FORFEIT');
   H.press('a');
   c.eq(H.state().confirm, 1, 'FORFEIT asks first (cursor on NO)');
