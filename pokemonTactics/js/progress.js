@@ -103,14 +103,14 @@ export function evolutionAt(pack, species, level) {
 }
 export function newMember(pack, species, level) { return { species, level, exp: expAt(pack, species, level), held: 0 }; }
 
-export function gainExp(pack, member, exp) {
+export function gainExp(pack, member, exp, opts = null) {   // [track-b:promote] opts.hold: no evolution here (campaign.js offers it: promote.js)
   const m = { ...member, exp: member.exp + Math.max(0, exp | 0) };
   const levels = [], evolved = [], learned = [];
   const before = new Set(levelUpMoves(pack, m.species, m.level));
   while (m.level < 100 && m.exp >= expAt(pack, m.species, m.level + 1)) {
     m.level++; levels.push(m.level);
     const to = evolutionAt(pack, m.species, m.level);
-    if (to !== null) { evolved.push({ from: m.species, to, level: m.level }); m.species = to; }
+    if (to !== null && !(opts && opts.hold)) { evolved.push({ from: m.species, to, level: m.level }); m.species = to; }
   }
   for (const id of levelUpMoves(pack, m.species, m.level)) if (!before.has(id)) learned.push(id);
   return { member: m, levels, evolved, learned };

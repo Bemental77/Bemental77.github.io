@@ -21,8 +21,13 @@
 // Pure ES module: no DOM, no clock, no storage. NOTHING ROM-DERIVED IS WRITTEN HERE.
 
 import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildUvKit, fillPlayer } from './game.js';
-import { loadStory, regionIds, regionManifest } from './story.js';
+import { loadStory, regionIds, regionManifest, scaleTrainers } from './story.js';
+// [curve] begin
+import { curveEntry, curveTrainers } from './curve.js';
+import { RULE_FEATURES } from './sim.js';   // (a stage game built with no feature set: a new battle's)
+// [curve] end
 import { loadRegion } from './world.js';
+import { romLines } from './promote.js';   // [track-b:promote] the ROM's evolution lines
 import { memberUnits } from './units.js';
 import { createCampaign } from './campaign.js';
 import { createCampaignScreen } from './campaign_screen.js';
@@ -32,6 +37,7 @@ import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 // [genre:stage] begin
 import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
+import { waveWild } from './mapx_stage.js';   // [mapx:stage]
 // [mart] begin
 import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode } from './mart.js';
 import { prizeOf, startMoney } from './money.js';
@@ -64,8 +70,10 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
       regions[id] = {
         id, story: st, region: rg, kit: zk, pack: zk.pack, ui: zk.ui, world: zk.world, rom: romOf(id), hidden: hiddenOf(id), stats: statsOf(zk),
         // [genre:stage] plain: a battle saved before the genre rules (sim.js RULES_VERSION): the old unit list (no foe cap, no extra wild Pokemon) and the old rules
-        stageGame: (i, starter, members, bag = null, plain = false) => buildCampaignStage(zk, { entry: st.stages[i].entry, trainers: named(st.stages[i].trainers(starter)), members, bag, extra: plain ? [] : extraFoes(st.stages[i].entry, rg, i), plain }),
-        wildGame: (nodeIdx, foes, members, bag = null, plain = false) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain }),
+        // [curve] feat: the rules features the battle is played under (sim.js RULE_FEATURES; a saved battle: its own) -- 'curve' patches the entry (curve.js)
+        // [mapx:stage] fog + waves only when the battle's features hold 'mapx' (a battle saved before it: none)
+        stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) } }); },
+        wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, feat }),
       };
       delete regionErrors[id];
     } catch (e) { if (!order.length && id === all[0]) throw e; regionErrors[id] = String((e && e.message) || e); }
@@ -94,7 +102,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     room: (zone, node) => { const n = martNode(zone, node); return n ? { group: n.room[0], num: n.room[1] } : null; },
   };
   // [mart] end
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */ });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items });
   const slot = createEntrySlot();

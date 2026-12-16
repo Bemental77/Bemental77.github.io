@@ -107,7 +107,10 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   '.world.nodes[].gridBox[]',
   // [genre:stage] the tactics-genre fields (genre_stage.js): an objective (a kind word + numbers), a turn limit, a foe cap, extra wild count, a trainer's AI tag word
   '.stages[].objective', '.stages[].objective.kind', '.stages[].objective.trainer', '.stages[].objective.turns', '.stages[].objective.cell', '.stages[].objective.cell[]',
-  '.stages[].turnLimit', '.stages[].foeCap', '.stages[].extraWild', '.stages[].trainers[].ai'];
+  '.stages[].turnLimit', '.stages[].foeCap', '.stages[].extraWild', '.stages[].trainers[].ai',
+  // [mapx:stage] Track C (mapx_stage.js): fog sight (a number), reinforcement waves (turn, ROM warp index or map cell, a wild count or a trainer index)
+  '.stages[].fog', '.stages[].fog.sight', '.stages[].reinforce', '.stages[].reinforce[]', '.stages[].reinforce[].turn', '.stages[].reinforce[].warp', '.stages[].reinforce[].at',
+  '.stages[].reinforce[].at[]', '.stages[].reinforce[].wild', '.stages[].reinforce[].trainer'];
 const zoneIds = storyM.schema === 2 ? Object.keys(storyM.regions) : [];
 const unzone0 = (p) => { const m = /^\.regions\.([a-z0-9-]+)(\..*)?$/.exec(p); return m && zoneIds.includes(m[1]) ? (m[2] || '.regions') : p; };
 const unzone = (p) => unzone0(p).replace(/^\.rivals\.[a-z0-9-]+/, '.rivals.<id>');

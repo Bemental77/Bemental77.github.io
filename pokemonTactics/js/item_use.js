@@ -1,6 +1,6 @@
 // pokemonTactics/js/item_use.js -- THE ITEM ACTION UNDER RULES VERSION 3 (the MART track): a bag item used in battle, on the user or on an ally next
 // to it (Fire Emblem's Vulnerary, Final Fantasy Tactics' Item). CORE: pure, deterministic, JSON in and out; sim.js calls it from ONE line of its
-// `item` case when state.rv >= 3 (rules 1 and 2 keep sim.js's own HP-only, on-yourself useItem, so old saves replay unchanged).
+// `item` case when the state plays the rule feature 'items3' (featOn; a state without it keeps sim.js's own HP-only, on-yourself useItem, so old saves replay unchanged).
 //
 //   useItem3(s, u, cmd, combat, events, fail)   s: the (cloned) sim state, u: the acting unit, cmd = { t: 'item', unit, item, target?, move?, cell? },
 //                                               combat.itemEffect(id) -> effect (items.js effectOf shape) or null; fail(code, msg) throws the SimError.
@@ -37,7 +37,7 @@ export function reviveCell(s, u, t, want = -1) {
   for (const c of ring) if (free(c)) return c;
   return -1;
 }
-const allWild = (s) => s.units.filter((x) => x.side !== 0).every((x) => !!x.wild);
+const allWild = (s) => s.units.filter((x) => x.side !== 0).every((x) => !!x.wild) && (s.reserve || []).every((r) => !r.unit || r.unit.side === 0 || !!r.unit.wild);   // (the reinforcements still to come count too: waves.js)
 const hasCure = (e, t) => (e.cure && (t.st | 0) > 0 && (e.cure & (1 << t.st)) !== 0) || (e.conf && (t.conf | 0) > 0);
 const ppGain = (e, mv) => (mv && mv.maxPp > mv.pp ? (e.pp === 'full' ? mv.maxPp - mv.pp : Math.min(e.pp | 0, mv.maxPp - mv.pp)) : 0);
 

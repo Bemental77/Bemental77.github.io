@@ -401,7 +401,7 @@ async function main() {
       busy: () => T.busy(model),
       hash: () => (model ? T.hash(model) : ''),
       commands: () => (model ? T.commands(model) : []),
-      replayHash: () => { const st = C.stage(camp); return st && model.sim ? st.game.replay(model.seed, T.commands(model)).hash : ''; },
+      replayHash: () => { const st = C.stage(camp); return st && model.sim ? st.game.replay(model.seed, T.commands(model), model.sim.feat || [] /* [rules:features] */).hash : ''; },
       frameHash: () => fnv(G.render(camp).rgba),
       stageId: () => { const st = C.stage(camp); return st ? st.game.entry.id : null; },
       saves: () => ({ campaign: get(CAMP_KEY), quick: get(SAVE_KEY) }),

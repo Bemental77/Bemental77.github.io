@@ -197,6 +197,45 @@ export const WORDS = Object.freeze({
   txAiGuard: 'AI GUARD',
   txAiBoss: 'AI BOSS',
   // [genre:words] end
+  // [trackA:words] begin -- BREAK (sim.js feature 'break'), the CLASSIC / CASUAL fainting modes (fainting.js)
+  txBreak: 'BREAK',
+  txBreakCue: 'BREAK! NO COUNTER.',
+  fmHeader: 'FAINTED POK{E}MON',
+  fmClassic: 'CLASSIC',
+  fmCasual: 'CASUAL',
+  fmClassicHint1: 'A POK{E}MON THAT FAINTS IN A STORY',   // (the two lines of the message box, each a whole entry: the rule audit)
+  fmClassicHint2: 'BATTLE LEAVES THE TEAM FOR GOOD.',
+  fmCasualHint1: 'A POK{E}MON THAT FAINTS COMES BACK',
+  fmCasualHint2: 'AFTER THE BATTLE.',
+  fmGone: 'IT HAS LEFT THE TEAM FOR GOOD.',
+  // [trackA:words] end
+  // [track-b:words] begin -- PREPARATIONS, PROMOTION, SUPPORTS (RULES.md)
+  prepMap: 'MAP',
+  prepItems: 'ITEMS',
+  formation: 'FORMATION',
+  swapWith: 'SWAP WITH?',
+  promotion: 'PROMOTION',
+  chooseForm: 'CHOOSE A FORM',
+  cancel: 'CANCEL',
+  canEvolve: 'EVOLVE',
+  supports: 'SUPPORTS',
+  support: 'SUPPORT',
+  supUp: 'RANK UP',
+  supPts: '{a}/{b}',
+  supMark: 'SUP+{n}',
+  noSupports: 'NO SUPPORTS YET',
+  rankC: 'C',
+  rankB: 'B',
+  rankA: 'A',
+  // [track-b:words] end
+  // [mapx:words] begin -- Track C: fog of war and reinforcements
+  mxFog: 'FOG OF WAR',
+  mxWaveAt: 'REINFORCEMENTS TURN {n}',
+  mxWave: 'REINFORCEMENTS!',
+  mxWaveSoon: 'REINFORCEMENTS INCOMING',
+  mxAmbush: 'AMBUSH!',
+  mxFogHint: 'FOES HIDE OUTSIDE YOUR SIGHT',
+  // [mapx:words] end
   // [mart] begin -- the POKe MART row of a town's menu (the shop's own words are the ROM's: mart.js SHOP_TEXT)
   mart: 'POK{E} MART',
   // [mart] end
