@@ -26,7 +26,7 @@ const { spawnCells } = await tmod('reach.js');
 const { loadFieldStage } = await tmod('field.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 /** (zones) title -> NEW GAME -> (CHOOSE A STARTING ZONE: JOHTO, the first row) -> the starter under the cursor -> YES */
-const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; return G.C.press(G.C.press(m, 'a').model, 'a').model; };
+const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; if (m.scene === 'fmode') m = G.C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */ return G.C.press(G.C.press(m, 'a').model, 'a').model; };
 const SMJ = (await tmod('story.js')).regionManifest(storyManifest, 'johto');       // (zones) the Johto zone as a schema-1 manifest
 const { C, story, region } = G, pack = G.kit.pack, SW = G.saveWorld, NODES = region.nodes;
 const idx = (id) => NODES.findIndex((n) => n.id === id);
@@ -153,7 +153,7 @@ function fight(m) {
 function journey(seed, starterIdx) {
   const log = {};
   let m = C.init({ seed });
-  m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model;     // (zones) NEW GAME -> JOHTO
+  m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */     // (zones) NEW GAME -> JOHTO
   while (m.cur !== starterIdx) m = C.press(m, 'right').model; m = C.press(C.press(m, 'a').model, 'a').model;
   log.world0 = m;
   m = walkTo(m, 'cherrygrove'); log.arrived = m;
@@ -199,7 +199,7 @@ if (J1) {
     c.eq(J1.wildRecruit.recruit.options.map((o) => o.species), [...new Set(wd.pending.foes.map((f) => f.species + ':' + f.level))].map((k) => Number(k.split(':')[0])), 'the recruit choice is the wild Pokemon you beat');
     c.eq(J1.afterWild.run.roster.length, J1.wildRecruit.run.roster.length + 1, 'taking one adds it to the roster');
     c.eq(J1.afterWild.run.roster[J1.afterWild.run.roster.length - 1].species, J1.wildRecruit.recruit.options[0].species, 'the recruit is the chosen wild Pokemon');
-  } else c.ok(J1.wildGain.inner.sim.rv >= 3 && J1.wildRecruit.scene !== 'recruit', 'the wild win offers a recruit (rules 2) / none under rules 3, where catching replaces it', J1.wildRecruit.scene);   // [catch]
+  } else c.ok((J1.wildGain.inner.sim.feat || []).includes('catch') && J1.wildRecruit.scene !== 'recruit', "the wild win offers a recruit (no feature 'catch') / none with 'catch', where catching replaces it", J1.wildRecruit.scene);   // [catch]
   let m = J1.afterWild;
   if (m.run.roster.length < 2) m = { ...m, run: { ...m.run, roster: [...m.run.roster, newMember(pack, 16, 5)] } };   // [catch] rules 3 recruits nothing: a second member (as a catch would add) for the PARTY checks below
   c.eq([m.scene, m.run.at], ['world', 'route30'], 'after the wild battle: back on the map at Route 30');
@@ -361,6 +361,7 @@ async function browserJourney(page) {
   await ev(`${H}.pause(true)`);
   await key('a');
   if ((await ev(`${H}.campaign().scene`)) === 'zone') await key('a');      // (zones) CHOOSE A STARTING ZONE: JOHTO
+  if ((await ev(`${H}.campaign().scene`)) === 'fmode') await key('a');     // [trackA:fainting] FAINTED POKeMON: CASUAL
   for (let i = 0; i < 3 && (await ev(`${H}.campaign().cur`)) !== jStarter; i++) await key('right');
   await key('a'); await key('a');
   let cv = await ev(`${H}.cview()`);

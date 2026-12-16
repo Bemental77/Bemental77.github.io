@@ -8,7 +8,7 @@ import { G, quick, pack, campaignStage } from './pokemonTactics_genre_lib.mjs';
 import { makePlayer } from './pokemonTactics_play.mjs';
 
 const c = makeCounter('pokemonTactics compat');
-const { hash, RULES_VERSION } = await tmod('sim.js');
+const { hash, RULES_VERSION, RULE_FEATURES, featKey } = await tmod('sim.js');
 const { newMember } = await tmod('progress.js');
 const { createVersus } = await tmod('versus.js');
 
@@ -61,6 +61,29 @@ for (const [stageId, seed] of [['route30', 1], ['route31', 2]]) {
   c.ok(c2.scene === 'battle' && !c2.inner.sim.plain && hash(c2.inner.sim) === hash(cc.inner.sim), '... and resumes under the new rules, byte-identical');
 }
 
+// [rules:features] a battle saved by the version-2 build (genre.gr 2, no `ft`): it resumes under version 2 exactly -- no BREAK, the old Route 30
+// (4 foes, no curve) -- and stays so when saved again; a new battle takes this build's features (state.feat) and the curve's Route 30 (3 foes)
+{
+  const idx = G.story.stages.findIndex((s) => s.id === 'route30'), node = G.region.nodes[G.C.nodeOfStage(idx)].id;
+  const roster = [152, 155, 158].map((sp) => ({ ...newMember(pack, sp, 9), held: 0 }));
+  const v2 = G.stageGame(idx, 152, roster, {}, false, []), T = v2.tactics, p = makePlayer(v2);
+  let m = T.begin(7);
+  c.ok(!m.sim.feat, 'v2 stage game: the state has no features (hashes as version 2 did)');
+  for (let i = 0; i < 200000 && !m.sim.over && !(m.log.length >= 14 && m.sim.phase === 0 && m.scene === 'map' && !T.busy(m)); i++) { const k = p.next(m); m = (k === 'tick' || k === null ? T.tick(m) : T.press(m, k)).model; }
+  const gs = T.genreSave(m); delete gs.ft; gs.gr = 2;            // exactly what the version-2 build wrote
+  const battle = { kind: 'story', stage: idx, node, deploy: [0, 1, 2], roster, seed: 7, bag: {}, commands: T.commands(m), genre: gs };
+  let cc = G.C.init({ seed: 1, saved: { run: { starter: 152, roster, cleared: idx, at: node, bag: {} }, battle, at: 0 } });
+  const r = G.press(cc, 'a'); cc = r.model;
+  c.ok(cc.scene === 'battle' && !r.effects.some((e) => e.type === 'battleDropped'), 'a version-2 save (gr 2, no ft) resumes', J(r.effects.map((e) => e.type)));
+  c.ok(!cc.inner.sim.plain && !cc.inner.sim.feat && hash(cc.inner.sim) === hash(m.sim), '... under version 2 exactly: not plain, no features, byte-identical (' + battle.commands.length + ' commands)');
+  c.eq(cc.inner.sim.units.filter((u) => u.side === 1).length, 4, '... on the stage it began on (Route 30: 4 foes, before the curve)');
+  const rec = G.C.saveRecord(cc).record;
+  c.eq(J(rec.battle.genre.ft), '[]', '... and its next save keeps no features');
+  const fresh = campaignStage('route30', { seed: 3 });
+  c.eq(J(fresh.inner.sim.feat), J(RULE_FEATURES.slice().sort()), 'a new campaign battle plays this build\'s features ' + J(RULE_FEATURES));
+  c.eq(fresh.inner.sim.units.filter((u) => u.side === 1).length, 3, '... and the curve\'s Route 30 (3 foes)');
+}
+
 // a saved battle that cannot replay at all: that battle is dropped, the run is kept (it was the whole run before)
 {
   const o = oldBattle('route30', 1, 2);
@@ -107,6 +130,15 @@ for (const [stageId, seed] of [['route30', 1], ['route31', 2]]) {
   const old = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
   c.ok(!old.state().match, 'versus: a match saved by the old build (no rules) is not replayed');
   const cur = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, rules: RULES_VERSION, room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
-  c.ok(!!cur.state().match, 'versus (control): a match saved by this build is replayed');
+  c.ok(!cur.state().match, 'versus: a match saved with no feature key (the version-2 rules key) is not replayed');
+  const cur3 = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, rules: RULES_VERSION, feat: featKey(RULE_FEATURES), room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
+  c.ok(!!cur3.state().match, 'versus (control): a match saved by this build (rules + feature key) is replayed');
+  // [rules:features] the hello carries the feature key; a peer on the same version but other features (or none) is refused
+  c.eq(hello && hello.feat, featKey(RULE_FEATURES), 'versus: the hello carries feat = ' + featKey(RULE_FEATURES));
+  for (const [what, h] of [['rules 2 (the version-2 build)', { ...hello, sim: 2, feat: undefined }], ['other features', { ...hello, feat: 'break' }], ['no feature key', { ...hello, feat: undefined }]]) {
+    const Gx = mk(); Gx.press('down'); Gx.press('a'); Gx.press('a'); Gx.press('start'); Gx.net({ k: 'up' });
+    const fx = Gx.net({ k: 'msg', msg: M('hello', h) });
+    c.ok(Gx.state().scene === 'notice' && fx.some((e) => e.type === 'close'), 'versus: a hello of ' + what + ' is refused');
+  }
 }
 c.finish();

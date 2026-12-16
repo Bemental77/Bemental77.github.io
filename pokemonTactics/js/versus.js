@@ -42,7 +42,7 @@
 // Pure ES module apart from that state: no DOM, no clock, no storage, no network.
 
 import { word } from './words.js';
-import { RULES_VERSION } from './sim.js';   // [genre:versus] the handshake's `sim` is the combat RULES version (2: terrain; [catch] 3: catching -- a match has no bag, so no THROW and no ITEM), so a build of other rules refuses it and is refused
+import { RULES_VERSION, RULE_FEATURES, featKey } from './sim.js';   // [rules:features] the hello's `feat` = featKey(RULE_FEATURES): a peer on other features is refused   // [genre:versus] the handshake's `sim` is the combat RULES version (2: terrain), so a build of rules 1 refuses it and is refused   // [catch] 'catch' is in the key; a match has no bag, so no THROW and no ITEM
 import { VS_MAX, VS_VERSION, cleanMon, judgeTeam, mixSeed, sha256hex } from './versus_rules.js';
 import { buildVersusStage, versusMaps } from './versus_game.js';
 import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
@@ -96,7 +96,7 @@ export function createVersus(host) {
   /* ---- the address: a guest's link joins (after the squad), a reload resumes ---- */
   if (host.room) {
     S.room = String(host.room).toUpperCase(); S.role = host.role === 'host' ? 'host' : 'guest'; S.viaLink = true;
-    if (host.resume && host.resume.room === S.room && host.resume.role === S.role && host.resume.rules === RULES_VERSION /* [genre:versus] a match saved under other rules does not replay */) {
+    if (host.resume && host.resume.room === S.room && host.resume.role === S.role && host.resume.rules === RULES_VERSION /* [genre:versus] a match saved under other rules does not replay */ && (host.resume.feat || '') === featKey(RULE_FEATURES) /* [rules:features] */) {
       try { startMatch(host.resume.seed, host.resume.map, host.resume.teams, host.resume.cmds); S.team = host.resume.teams[meSide()]; S.scene = 'battle'; } catch (_e) { S.match = null; game = null; inner = null; }
     }
     if (!S.match) { S.scene = 'squad'; S.cur = 0; }
@@ -121,7 +121,7 @@ export function createVersus(host) {
   const cmdsOf = () => (inner ? T().commands(inner) : []);
   function record() {
     if (!S.match) return [];
-    return [{ type: 'record', rec: { v: 1, rules: RULES_VERSION /* [genre:versus] */, room: S.room, role: S.role, seed: S.match.seed, map: S.match.map, teams: S.match.teams, cmds: cmdsOf() } }];
+    return [{ type: 'record', rec: { v: 1, rules: RULES_VERSION /* [genre:versus] */, feat: featKey(RULE_FEATURES) /* [rules:features] */, room: S.room, role: S.role, seed: S.match.seed, map: S.match.map, teams: S.match.teams, cmds: cmdsOf() } }];
   }
   function desync(n, why) { if (!S.error) S.error = { kind: 'desync', n, why: why || '' }; }
   /** After a local press: every new command is sent with the hash after it. */
@@ -151,7 +151,7 @@ export function createVersus(host) {
 
   /* ---- net ---- */
   function helloMsg() {
-    const o = { sim: RULES_VERSION /* [genre:versus] */, rom: host.romSha || '', team: S.team, name: names()[meSide()], role: S.role };
+    const o = { sim: RULES_VERSION /* [genre:versus] */, feat: featKey(RULE_FEATURES) /* [rules:features] */, rom: host.romSha || '', team: S.team, name: names()[meSide()], role: S.role };
     if (S.role === 'host') {
       if (S.match) Object.assign(o, { inMatch: true, n: cmdsOf().length, h: T().hash(inner) });
       else {
@@ -175,7 +175,7 @@ export function createVersus(host) {
     try { if (JSON.stringify(m).length > 256 * 1024) return fx; } catch (_e) { return fx; }
     switch (m.k) {
       case 'hello': {
-        if (m.sim !== RULES_VERSION /* [genre:versus] */ || (host.romSha && m.rom && m.rom !== host.romSha)) return fail([word('refused')]);
+        if (m.sim !== RULES_VERSION /* [genre:versus] */ || (typeof m.feat === 'string' ? m.feat : '') !== featKey(RULE_FEATURES) /* [rules:features] */ || (host.romSha && m.rom && m.rom !== host.romSha)) return fail([word('refused')]);
         const j = judgeTeam(pack, m.team);
         if (!j.ok) { fx.push(msg('bad', { why: j.why })); return [...fx, ...fail([word('refused')])]; }
         if (m.map !== undefined && !mapOk(m.map)) return fail([word('refused')]);

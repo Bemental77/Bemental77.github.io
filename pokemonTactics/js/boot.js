@@ -362,7 +362,7 @@ async function main() {
   /* ---- the clock: a fixed 59.7275 Hz step whatever the display rate; nothing that throws in a frame stops it ---- */
   function loopFault(where, e) { const msg = where + ': ' + String(e && e.message ? e.message : e); if (hook.loopError !== msg) { hook.loopError = msg; console.error('[tactics] a frame failed (' + where + ')', e); } }
   // [genre:tempo] begin -- the keys held down this frame (A, B and START never repeat, so a hold is read here, not counted from presses)
-  const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start') } : null; } catch (_e) { return null; } };
+  const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start'), dir: ['up', 'down', 'left', 'right'].find((d) => input.isDown(d)) || null /* (story) the overworld keeps walking */ } : null; } catch (_e) { return null; } };
   // [genre:tempo] end
   function runLoop() {
     let last = performance.now(), acc = 0;
@@ -401,7 +401,7 @@ async function main() {
       busy: () => T.busy(model),
       hash: () => (model ? T.hash(model) : ''),
       commands: () => (model ? T.commands(model) : []),
-      replayHash: () => { const st = C.stage(camp); return st && model.sim ? st.game.replay(model.seed, T.commands(model)).hash : ''; },
+      replayHash: () => { const st = C.stage(camp); return st && model.sim ? st.game.replay(model.seed, T.commands(model), model.sim.feat || [] /* [rules:features] */).hash : ''; },
       frameHash: () => fnv(G.render(camp).rgba),
       stageId: () => { const st = C.stage(camp); return st ? st.game.entry.id : null; },
       saves: () => ({ campaign: get(CAMP_KEY), quick: get(SAVE_KEY) }),
@@ -461,7 +461,11 @@ async function main() {
   async function start({ bytes, sha256, cached, verify }) {
     try {
       const [manifest, storyManifest, textManifest] = await Promise.all([json(new URL('../stage.manifest.json', import.meta.url)), json(new URL('../story.manifest.json', import.meta.url)), json(new URL('../../pokemonarena/text_manifest.json', import.meta.url)).catch(() => null)]);
-      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest }); manifest0 = manifest; bytes0 = bytes;
+      // (story) each zone's beat file (story.manifest.json regions[z].beats, e.g. story.beats.kanto-uv.json): a zone without one plays as before (the world
+      // map only); ?story=0 loads none (tests)
+      const beatFiles = {};
+      if (!/[?&]story=0\b/.test(location.search)) await Promise.all(Object.entries(storyManifest.regions || {}).filter(([, r]) => r && typeof r.beats === 'string').map(([z, r]) => json(new URL('../' + r.beats, import.meta.url)).then((b) => { if (b) beatFiles[z] = b; }).catch(() => null)));
+      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest, beatFiles }); manifest0 = manifest; bytes0 = bytes;
       game = G.quick; C = G.C; T = game.tactics;
       { const zs = [savedZone(get(CAMP_KEY)), savedZone(get(HELD_KEY))]; if (zs.some((z) => z && G.romFor(z) === 'uv')) { els.bootText.textContent = 'Loading Pokemon Ultra Violet (your run is in Kanto)...'; await ensureUv((got, total) => { els.bar.value = got / total; els.bootText.textContent = 'Loading Ultra Violet  ' + mbs(got) + ' / ' + mbs(total) + ' MB'; }); } }
       const q = seedFromQuery(location.search);

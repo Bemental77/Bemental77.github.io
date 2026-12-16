@@ -12,14 +12,29 @@ import { check as objectiveCheck } from './objective.js';
 /** The battle rules version: 2 = the tactics-genre rules (terrain DEF/AVO, objectives) and the status layer (status.js: conditions, secondary effects, drain / recoil, status moves). The versus handshake and its saved match carry it, so two builds
  *  with different combat rules refuse each other instead of drifting OUT OF SYNC. A state with `plain: 1` plays the rules of version 1 (no terrain
  *  bonuses, no status layer): a battle saved before version 2 replays under the rules it was played with. */
-export const RULES_VERSION = 3;   // [catch] 3 = catching (THROW), the wider ITEM action, wild Pokemon fleeing (catch.js; CONTRACT.md section 8)
+// [rules:features] begin -- RULES_VERSION 3 = the version-2 rules plus a NAMED FEATURE SET (CONTRACT.md "Rule features"). A state carries the
+// features it is played under (state.feat, sorted; absent = none, so every version-2 state hashes as before); a save carries them (genre.ft), the versus
+// hello carries their key, and a new feature is a new name in RULE_FEATURES, never a renumbering.
+export const RULES_VERSION = 3;
+export const GENRE_RULES = 2;                               // a save whose genre.gr is at least this plays the genre rules (below: plain)
+import { RULES_FEATURES as RF_ALL } from './rules_features.js';
+export const RULE_FEATURES = RF_ALL;   // what this build plays a NEW battle under (rules_features.js, sorted): 'break' (Engage's BREAK, below), 'catch' (catch.js), 'curve' (curve.js), 'mapx' (fog.js, waves.js), 'sup' (support.js)
+export const featKey = (list) => (Array.isArray(list) ? list.slice().sort().join(',') : '');
+export const featOn = (s, f) => !!(s && Array.isArray(s.feat) && s.feat.indexOf(f) >= 0);
+// [rules:features] end
 // [genre:objective] end
-// [catch] begin
+// [track-b:rules] begin -- (integrated) track B's names for the one feature list above: 'sup' = supports (support.js: a ranked pair's HIT / AVO within 3 tiles)
+export const rulesTag = (features = RULE_FEATURES) => featKey([...features]);
+// [track-b:rules] end
+// [catch] begin -- the rule feature 'catch' (catch.js): THROW and the wild flight
 import { doThrow, fleeCheck } from './catch.js';
-/** [catch] The rules a save's genre.gr resumes under: gr >= 3 -> 3, gr = 2 -> 2, anything else (none, 1) -> 1 (campaign.js / model.js resume). */
-export function rulesOfGr(gr) { return Number.isInteger(gr) && gr >= 3 ? 3 : gr === 2 ? 2 : 1; }
 // [catch] end
 import { statusDefaults, afterHit, useStatus, upkeep } from './status.js';
+// [mapx:sim] begin -- Track C: reinforcements (waves.js) and fog of war (fog.js), rule feature 'mapx' (rules_features.js)
+import { initReserve, arrive, pending } from './waves.js';
+import { ambushCut } from './fog.js';
+export { RULES_FEATURES } from './rules_features.js';
+// [mapx:sim] end
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
@@ -40,7 +55,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, rules = null, dex = null, barred = null, dark = false }) {   // [genre:objective] (plain) [catch] (rules, dex, barred, dark)
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, feat = null, fog = null, waves = null, dex = null, barred = null, dark = false }) {   // [genre:objective] (plain) [rules:features] (feat) [mapx:sim] (fog, waves) [catch] (dex, barred, dark)
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -72,17 +87,27 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
   if (bag) st.bag = clone(bag);                              // (items track) the player's bag for this stage: the ITEM command spends from it
   // [genre:objective] begin -- the stage's objective (objective.js) lives in the state: replayed, hashed and saved with it; absent = rout
   if (objective && objective.kind && objective.kind !== 'rout') st.objective = clone(objective);
-  if (plain || rules === 1) {                                // [catch] (rules 1 = plain) a pre-version-2 save: no terrain bonuses (combat.js fxOf), and no status layer (status.js):
+  if (plain) {                                               // a pre-version-2 save: no terrain bonuses (combat.js fxOf), and no status layer (status.js):
     st.plain = 1;                                            // the moves are what version 1 made of them (a status move, a draining or a recoil move is 'off')
     for (const u of us) for (const mv of u.moves || []) if (mv.kind === 'status' || mv.drain !== undefined || mv.recoil !== undefined) { mv.kind = 'off'; delete mv.inflict; delete mv.conf; delete mv.drain; delete mv.recoil; }
   }
   // [genre:objective] end
-  // [catch] begin -- rules 3 (catching, the wider ITEM, fleeing): st.rv = 3. Rules 2 (the default) adds nothing, so a version-2 state is byte-identical
-  // to one built before version 3 (its hash, its replay). Only what a throw can read is kept: the caught species among the wild units (the Repeat
+  if (!plain && Array.isArray(feat) && feat.length) st.feat = feat.slice().sort();   // [rules:features]
+  // [mapx:sim] begin -- a fog stage's sight, and the reinforcement waves still to come (made ready as the starting foes were)
+  if (fog) st.fog = { sight: Math.max(1, fog.sight | 0 || 3) };
+  initReserve(st, waves, (u) => {
+    if (!u.stages) u.stages = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0, eva: 0 };
+    if (u.hp === undefined) u.hp = u.maxHp;
+    if (u.wild && !(u.item > 0)) u.item = wildHeld(u.wild, dropDraw(seed, u.slot));
+    statusDefaults(u);
+    if (plain) for (const mv of u.moves || []) if (mv.kind === 'status' || mv.drain !== undefined || mv.recoil !== undefined) { mv.kind = 'off'; delete mv.inflict; delete mv.conf; delete mv.drain; delete mv.recoil; }
+  });
+  // [mapx:sim] end
+  // [catch] begin -- the rule feature 'catch' (THROW, the wild flight): only what a throw can read is kept, and only when there is something to keep, so
+  // a state without the feature is byte-identical to one built before it (its hash, its replay): the caught species among the wild units (the Repeat
   // Ball), the barred species among them (the starter families), and a dark map (the Dusk Ball).
-  if (rules === 3 && !st.plain) {
-    st.rv = 3;
-    const wildSp = new Set(us.filter((u) => u.side === 1 && u.wild).map((u) => u.species));
+  if (featOn(st, 'catch')) {
+    const wildSp = new Set([...us, ...(st.reserve || []).map((r) => r.unit)].filter((u) => u && u.side === 1 && u.wild).map((u) => u.species));
     const pick = (list) => [...new Set((list || []).filter((sp) => Number.isInteger(sp) && wildSp.has(sp)))].sort((a, b) => a - b);
     const d = pick(dex), b = pick(barred);
     if (d.length) st.dex = d;
@@ -216,6 +241,10 @@ function fight(s, u, cmd, combat, events) {
   if (m.target !== 1 && m.target !== 6) return;
   const p = unitById(s, tids[0]);
   if (!p || !p.alive || p.side === u.side || !u.alive) return;
+  // [rules:break] begin -- Engage's BREAK: a super-effective hit that dealt damage to the primary target cancels its counter for this combat
+  const ph = events.find((e) => e.t === 'hit' && e.target === p.id && e.unit === u.id && !e.counter);   // this command's hit on the primary
+  if (breaks(s, u, p, m.id, ph ? ph.damage : 0, combat)) { events.push({ t: 'break', unit: p.id, by: u.id, move: m.id }); return; }
+  // [rules:break] end
   const ids = [];
   for (let j = 0; j < p.moves.length; j++) {
     const pm = p.moves[j];
@@ -229,6 +258,14 @@ function fight(s, u, cmd, combat, events) {
   const back = strike(s, p, u, pick, true, combat, events);
   if (p.alive && back > 0 && p.item > 0 && combat.itemAfter) itemHook(s, p, combat.itemAfter(p, back), 'after', events);
 }
+
+// [rules:break] begin
+/** Does att's hit with moveId (dealt = the damage it did) BREAK def (feature 'break'): super effective by the ROM type chart (combat.typeMult, UQ4.12,
+ *  above 0x1000) and at least 1 HP dealt. A combat with no typeMult (the CORE fake) never breaks. */
+export function breaks(s, att, def, moveId, dealt, combat) {
+  return featOn(s, 'break') && dealt > 0 && !!combat.typeMult && combat.typeMult(att, def, moveId) > 0x1000;
+}
+// [rules:break] end
 
 export function step(state, command, combat) {
   const s = clone(state);
@@ -244,6 +281,11 @@ export function step(state, command, combat) {
       const r = reach(s, u.id);
       if (r.stops.indexOf(cmd.to) < 0) throw new SimError('unreachable', u.id + ' -> ' + cmd.to);
       const from = u.cell;
+      // [mapx:sim] begin -- fog: a walk into a foe the player could not see stops on the cell before it (the ambush); that move cannot be cancelled
+      delete u.amb;
+      const amb = s.fog ? ambushCut(s, u, pathTo(r, cmd.to)) : null;
+      if (amb) { u.from = from; u.cell = amb.to; u.elev = s.terrain.e[amb.to]; u.moved = true; u.amb = 1; events.push({ t: 'move', unit: u.id, from, to: amb.to, path: amb.path, ambush: amb.foe }); break; }
+      // [mapx:sim] end
       u.from = from; u.cell = cmd.to; u.elev = s.terrain.e[cmd.to]; u.moved = true;
       events.push({ t: 'move', unit: u.id, from, to: cmd.to, path: pathTo(r, cmd.to) });
       break;
@@ -252,6 +294,7 @@ export function step(state, command, combat) {
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
       if (!u.moved) throw new SimError('not-moved', u.id);
+      if (u.amb) throw new SimError('already-moved', u.id + ' (ambushed)');   // [mapx:sim]
       u.cell = u.from; u.elev = s.terrain.e[u.cell]; u.moved = false; u.from = -1;
       events.push({ t: 'cancel', unit: u.id, to: u.cell });
       break;
@@ -270,9 +313,9 @@ export function step(state, command, combat) {
       u.acted = true;
       break;
     }
-    // [catch] begin -- THROW (rules 3 only): a Poke Ball from the bag at a wild Pokemon 1..2 cells away (catch.js); the unit's action
+    // [catch] begin -- THROW (the rule feature 'catch' only): a Poke Ball from the bag at a wild Pokemon 1..2 cells away (catch.js); the unit's action
     case 'throw': {
-      if (!(s.rv >= 3)) throw new SimError('bad-command', 'throw');
+      if (!featOn(s, 'catch')) throw new SimError('bad-command', 'throw');   // [catch] a battle played without the feature has no THROW
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
       doThrow(s, u, cmd, combat, (n) => rand(s, n), events, SimError);
@@ -305,7 +348,7 @@ export function step(state, command, combat) {
   const ob = alive[0] > 0 ? objectiveCheck(s, 'cmd') : null;
   if (ob) s.over = { winner: ob.winner };
   // [genre:objective] end
-  if (s.over) { /* decided by the objective */ } else if (alive[1] === 0) s.over = { winner: 0 };
+  if (s.over) { /* decided by the objective */ } else if (alive[1] === 0 && !pending(s) /* [mapx:sim] foes still to come */) s.over = { winner: 0 };
   else if (alive[0] === 0) s.over = { winner: 1 };
   if (s.over) { events.push({ t: 'over', winner: s.over.winner }); return { state: s, events }; }
   if (order.phaseOver(s)) {
@@ -313,6 +356,7 @@ export function step(state, command, combat) {
     s.phase = nx.phase; s.turn = nx.turn;
     for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
+    arrive(s, events);                                       // [mapx:sim] the reinforcements due this enemy phase
     upkeepLoop(s, order, combat, events);
   }
   return { state: s, events };
@@ -322,11 +366,11 @@ export function step(state, command, combat) {
  *  version 1 (state.plain) there is no status layer: the turn-start items only, as that version played. */
 function upkeepLoop(s, order, combat, events) {
   for (let guard = 0; guard < 8; guard++) {
-    if (s.rv >= 3 && s.phase === 1) fleeCheck(s, (n) => rand(s, n), events);   // [catch] a wild Pokemon at 1/4 HP or less, unpinned, flees (catch.js)
+    if (featOn(s, 'catch') && s.phase === 1) fleeCheck(s, (n) => rand(s, n), events);   // [catch] a wild Pokemon at 1/4 HP or less, unpinned, flees (catch.js)
     // (items track) the new phase's units' turn-start items (Leftovers, Black Sludge), in unit order, then status.js upkeep
     if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
     if (!s.plain) upkeep(s, s.phase, combat, (n) => rand(s, n), events);
-    const has = (side) => s.units.some((x) => x.alive && x.side === side);
+    const has = (side) => s.units.some((x) => x.alive && x.side === side) || (side === 1 && pending(s) > 0);   // [mapx:sim] (foes still to come)
     const w = !has(1) ? 0 : !has(0) ? 1 : -1;
     if (w >= 0) { s.over = { winner: w }; events.push({ t: 'over', winner: w }); return; }
     // [genre:objective] begin -- defend / survive decide when a phase passes (objective.js)
@@ -338,6 +382,7 @@ function upkeepLoop(s, order, combat, events) {
     s.phase = nx.phase; s.turn = nx.turn;
     for (const x of s.units) if (x.side === s.phase) { x.moved = false; x.acted = false; x.from = -1; }
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
+    arrive(s, events);                                       // [mapx:sim]
   }
 }
 
@@ -359,8 +404,8 @@ export function fnv1a(str) {
 export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
-export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, rules = null, dex = null, barred = null, dark = false }, combat) {   // [catch] (rules, dex, barred, dark)
-  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, rules, dex, barred, dark });   // [genre:objective] (objective) [catch]
+export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, feat = null, fog = null, waves = null, dex = null, barred = null, dark = false }, combat) {   // [mapx:sim] (fog, waves) [catch] (dex, barred, dark)
+  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, feat, fog, waves, dex, barred, dark });   // [rules:features] (feat)   // [genre:objective] (objective) [catch]
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);

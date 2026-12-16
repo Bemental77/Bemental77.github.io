@@ -30,8 +30,12 @@
       "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
     },
     "deploy": {
-      "hash": "ea5a386e",
-      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+      "hash": "ca0bd8ce",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then PREPARATIONS (track B): MAP and ITEMS chips beside BEGIN take the place of the stage-name header (the stage name moves to the MAP screen)"
+    },
+    "cherrygrove-menu": {
+      "hash": "7500ca68",
+      "why": "catch track (rule feature catch): a town with a Pokemon Center has the PC row (the ROM's \"Move Pokémon\") after POKEMON CENTER; the nine rows are laid out by campaign.js wmenuGeom and still fit in the picture"
     }
   },
   "frames": {

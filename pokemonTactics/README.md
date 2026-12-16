@@ -20,6 +20,8 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
 | `js/rom_frlg.js` | THE SECOND ROM (Pokemon Ultra Violet, FireRed's layouts) for the Kanto zone: the pinned fetch + check + Cache Storage, its pack in the Arena engine's shape (species, moves, learnsets, type chart, numbered as Ultra Violet numbers them; abilities / items bridged to SoulGold's by name), FireRed trainers and script text, party icons and battle pictures |
 | `js/world_frlg.js` | Ultra Violet's overworld in world_rom.js's shape (maps, tilesets, 2-layer metatiles, people, Centers, connections) + FireRed's region map picture and section grid |
+| `js/progress.js` | EXP, level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 5 = the story state; schemas 1-4 migrated on load, `decodeSave` never throws) |
+
 | `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 2, schema 1 migrated on load, `decodeSave` never throws) |
 | `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title, starter, WORLD MAP, node menu, Pokemon Center, party + member card, deploy, story text, EXP, recruit, wild battles), its ROM-drawn screens, and the wiring |
 | `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
@@ -35,6 +37,19 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
 | `js/genre.js` / `js/genre_screen.js` | the tactics-genre layer (RULES.md "Genre track"), hooked into model.js / screen.js by fenced `[genre:...]` blocks: map menu rows (STATUS, DANGER, REWIND, SPEED, RETREAT), the END TURN prompt, the turnwheel scrubber, TIME UP, the danger zone, terrain window, initiative strip, objective banner and STATUS panel |
 | `js/terrain_fx.js`, `objective.js`, `ai_tags.js`, `danger.js`, `turnwheel.js`, `initiative.js`, `tempo.js`, `genre_stage.js` | pure rules for it: terrain DEF / AVO, chapter objectives, foe AI tags, the danger cells, the rewind stack, the next actors / Speed order, the battle speeds, a stage's objective / extra wild Pokemon / foe cap from `story.manifest.json` |
+| `story.beats.kanto-uv.json` | THE STORY of the Kanto zone (schema 1, `js/story_contract.js` BeatFile): 8 chapters (Pallet Town .. Cerulean City), each a free-roam area of ROM maps or a run of world-map stages, ended by a ROM var / flag condition, with its beats = ROM triggers (coord / object / sign / map-script entries). Ids, map numbers and var / flag numbers only |
+| `js/story_contract.js` | the pinned interface between the story engine and an engine table / beat file (OpsTable, createVm, Beat, Chapter, Cond, BeatFile) + the conformance checks |
+| `js/script_ops_frlg.js` | FireRed's field-script command set (0x00-0xD5), movement codes, trainerbattle layouts, text codes, map-script table address: the engine table for Ultra Violet |
+| `js/script_vm.js` | the field-script interpreter: runs the ROM's own event scripts against a story state of ROM vars and flags (plain JSON), every visible effect through a host |
+| `js/town.js` | the overworld: the ROM maps walked (collision, ledges, connections, warps, doors), the ROM's people, coord / object / sign / map-script triggers, messages, choices, fades, skip, headless runs |
+| `js/scene_screen.js` / `js/scene.js` | the ROM message box's screens (the typewriter); the overworld drawn from the ROM (maps with their connected maps, people and their walk frames, emotes, fades, the Pokemon picture, the yes / no box) and the chapter card |
+| `js/beats.js` / `js/story_mode.js` / `js/chronicle.js` | the chapters and their gates; the story mode inside the campaign (NEW GAME into the overworld, battle hand-off to the stages, chapter cards, world-map STORY rows, settle / migration); the Chronicle (EVENTS replay, LOG) |
+| `story.lines.golden.json` / `story.scene.golden.json` | SHA-1 of each beat's decoded ROM lines; FNV-1a of each story scene picture (hashes only) |
+
+| `js/curve.js`, `js/fainting.js` | (track A) the early-stage difficulty curve (rules feature `curve`) and the CLASSIC / CASUAL fainting modes; BREAK is sim.js `breaks` (rules feature `break`); the feature scheme is CONTRACT.md "Rule features" |
+| `js/support.js`, `js/promote.js` | track B: SUPPORTS (pair points, ranks, the HIT / AVO bonus through the sim) and EVOLUTION AS PROMOTION (which ROM evolution is offered when, the ROM's evolution lines, the scene's timeline); PREPARATIONS' MAP lives in campaign.js (RULES.md "Track B") |
+| `prep.golden.json` | FNV-1a 32 hashes of the PREPARATIONS / PROMOTION / SUPPORTS frames (`tools/pokemonTactics_prep_test.mjs --update`) |
+| `js/fog.js`, `waves.js`, `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js` | Track C, the map systems (RULES.md "Track C"), hooked in by fenced `[mapx:...]` blocks: fog of war (sight, hidden foes, the ambush stop), reinforcement waves (arrival, the warning mark, the rout that waits for them), a stage's `fog` / `reinforce` from `story.manifest.json`, and the rule-feature list saves and versus check |
 | `genre.golden.json` | FNV-1a 32 hashes of the genre frames (the `tools/pokemonTactics_*_test.mjs` below, `--update`) |
 
 ## How it looks
@@ -115,6 +130,20 @@ Items and drops (held items, the BAG, a foe's drop, the spoils, the ITEM action)
 `node tools/pokemonTactics_items_test.mjs` (Node + the screen goldens in items.golden.json), `TACTICS_BROWSER=1` adds the browser journey.
 
 
+THE STORY (Kanto, Ultra Violet; RULES.md "The story"). Each needs `gba/gbaWasm/roms/pokemonUltraViolet.gba` (or `TACTICS_UV`):
+
+```bash
+node tools/pokemonTactics_story_decode_test.mjs      # the engine table and beat file against the contract; every beat script statically walked + run headless
+node tools/pokemonTactics_story_lines_test.mjs       # each beat's ROM lines vs story.lines.golden.json (SHA-1 only; TACTICS_UPDATE=1 rewrites)
+node tools/pokemonTactics_story_gate_test.mjs        # chapters in order on the ROM vars, stage gates, NOT YET, the world map's STORY "!"
+node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
+node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
+node tools/pokemonTactics_story_migration_test.mjs   # save schema 5: schemas 1-4 load, story packing, CONTINUE settles a run of k stages
+TACTICS_PORT=11300 TACTICS_CDP=12500 TACTICS_BROWSER=1 node tools/pokemonTactics_story_phone_test.mjs   # the opening replayed on the page at 390x844: same state + pictures as Node
+```
+
+Preparations, promotion, supports: `node tools/pokemonTactics_prep_test.mjs` (Node + prep.golden.json), `TACTICS_BROWSER=1` adds the page journey.
+
 Run from the repo root, one at a time:
 
 ```bash
@@ -156,7 +185,16 @@ node tools/pokemonTactics_turnwheel_test.mjs   # REWIND restores the byte-identi
 node tools/pokemonTactics_compat_test.mjs      # saves from before the genre rules resume under their own rules (plain); a broken battle costs only that battle; versus refuses other rules
 node tools/pokemonTactics_initiative_test.mjs  # the strip = the order foe_ai.js acts in; Speed order with stages
 node tools/pokemonTactics_genre_campaign_test.mjs   # the whole campaign scripted on 3 seeds: no battle hangs; every stage ends
+node tools/pokemonTactics_break_test.mjs        # (track A) BREAK: a super-effective damaging hit cancels the counter; the forecast mark and the cue; off for version-2 saves
+node tools/pokemonTactics_fainting_test.mjs     # (track A) CLASSIC / CASUAL: the picker after the zone; a fainted member leaves for good in CLASSIC
+node tools/pokemonTactics_difficulty_test.mjs [seeds] [tries]   # (track A) the curve's stages, and the whole campaign by the scripted player with a Center visit per try
 TACTICS_PORT=10440 TACTICS_CDP=11640 node tools/pokemonTactics_genre_page_test.mjs   # headless Chrome, desktop + phone: banner, danger, terrain, STATUS, REWIND, prompt
+```
+
+Track C, the map systems (RULES.md "Track C"):
+
+```bash
+node tools/pokemonTactics_mapx_test.mjs        # reinforcements (arrival, telegraph, rout waits) + fog of war (sight, hidden foes, ambush) on the sim and the campaign; ft saves (feature mapx); versus feat
 ```
 
 `tools/pokemonTactics_play.mjs` is the scripted player the screen, audit and page tests use. Scratch output goes to `TACTICS_OUT` (default

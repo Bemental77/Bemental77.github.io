@@ -1,13 +1,13 @@
-// tools/pokemonTactics_catch_test.mjs -- CATCHING (rules version 3: RULES.md "Catching", CONTRACT.md section 8).
+// tools/pokemonTactics_catch_test.mjs -- CATCHING (the rule feature 'catch': RULES.md "Catching", CONTRACT.md "Rule features").
 //
 //   CORE (fake combat, synthetic grids, no ROM): the Gen III catch formula against hand-computed integer cases, every ball's multiplier, PIN, the
-//     range / not-wild / barred errors, a replay reproducing the shakes, a caught foe ending the rout with no EXP, the wild flight (rules 3 only, and
-//     never while pinned), and THE VERSION TRAP: a rules-2 state (no `rules`, or rules 2) is byte-identical -- the same hash -- to what the sim.js of
-//     aa3e93df builds, and genre.golden.json is unchanged.
+//     range / not-wild / barred errors, a replay reproducing the shakes, a caught foe ending the rout with no EXP, the wild flight (feature 'catch' only,
+//     and never while pinned), and THE VERSION TRAP: a state without the feature is byte-identical -- the same hash -- to what the sim.js before it
+//     builds (aa3e93df with no features, a116f4f1 with prod's features), and genre.golden.json is unchanged but for the named frames the THROW row changes.
 //   ROM (SoulGold, and Ultra Violet for Kanto): the ball ids by name, the catch rates, the ball sprites and the ROM's catch lines; then the campaign:
 //     a wild battle on Route 29 with balls in the bag, THROW from the action menu, the catch on the board, the CAUGHT screen with a nickname typed
 //     into the text entry, the catch in PARTY; a full party sends a catch to the PC box, and the PC withdraws / deposits / swaps; a lost battle keeps
-//     its catches and its bag; a saved battle resumes under the rules it was played with (gr 3 -> 3, gr 2 -> 2, none -> 1); VERSUS has no THROW.
+//     its catches and its bag; a saved battle resumes under the features it was played with (genre.ft with 'catch' -> THROW; without -> RECRUIT ONE); VERSUS has no THROW.
 //   SHOTS: PNGs of the frames a person checks (TACTICS_OUT/catch, or CATCH_SHOTS).
 //
 // Usage: node tools/pokemonTactics_catch_test.mjs           (Node only; TEST-ONLY, pure ASCII)
@@ -44,7 +44,7 @@ const fake = {
 };
 /** A state on an open grid with units hand-placed at cells (x, y). */
 function place(units, at, extra = {}, W = 8, H = 8) {
-  const st = SIM.createState({ seed: extra.seed ?? 7, raw: open(W, H), anchors: { 0: 0, 1: W * H - 1 }, units, bag: extra.bag === undefined ? { 1: 9, 2: 9, 3: 9, 4: 1, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 15: 3, 20: 3, 23: 3 } : extra.bag, rules: extra.rules ?? 3, dex: extra.dex, barred: extra.barred, dark: extra.dark });
+  const st = SIM.createState({ seed: extra.seed ?? 7, raw: open(W, H), anchors: { 0: 0, 1: W * H - 1 }, units, bag: extra.bag === undefined ? { 1: 9, 2: 9, 3: 9, 4: 1, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 15: 3, 20: 3, 23: 3 } : extra.bag, feat: extra.feat === undefined ? ['catch'] : extra.feat, dex: extra.dex, barred: extra.barred, dark: extra.dark });
   for (const u of st.units) if (at[u.id]) { u.cell = at[u.id][1] * W + at[u.id][0]; u.elev = 3; }
   if (extra.water) for (const [x, y] of extra.water) st.terrain.cls[y * W + x] = 'water';
   return st;
@@ -96,7 +96,7 @@ c.eq(catchOdds({ rate: 200, maxHp: 30, hp: 30, mul: 40, capRate: true }), 85, 'F
 // ---- the command
 {
   const s0 = place([unit('P0'), unit('P1'), unit('F0'), unit('F1', { wild: false })], { P0: [1, 1], P1: [7, 7], F0: [3, 1], F1: [1, 3] });
-  c.eq(s0.rv, 3, 'rules 3: state.rv = 3');
+  c.eq(s0.feat, ['catch'], "the feature 'catch': state.feat holds it");
   c.eq(code(() => T(s0, { t: 'throw', unit: 'P0', item: 1, target: 'F1' })), 'not-wild', "a trainer's Pokemon: not-wild");
   c.eq(code(() => T(s0, { t: 'throw', unit: 'P1', item: 1, target: 'F0' })), 'out-of-range', 'distance 6: out-of-range');
   c.eq(code(() => T(s0, { t: 'throw', unit: 'P0', item: 50, target: 'F0' })), 'no-item', 'an item not in the bag: no-item');
@@ -109,8 +109,8 @@ c.eq(catchOdds({ rate: 200, maxHp: 30, hp: 30, mul: 40, capRate: true }), 85, 'F
   c.ok(r.state.units.find((u) => u.id === 'P0').acted, 'the throw is the unit\'s action');
   c.eq(code(() => T(r.state, { t: 'throw', unit: 'P0', item: 1, target: 'F0' })), 'already-acted', 'one action a turn');
   // replay reproduces the shakes (the draws are state.rng's)
-  const rp = SIM.replay({ seed: 7, raw: open(8, 8), anchors: { 0: 0, 1: 63 }, units: s0.units.map((u) => ({ ...u })), commands: [], rules: 3, bag: s0.bag }, fake);
-  c.eq(rp.state.rv, 3, 'replay builds a rules-3 state with rules: 3');
+  const rp = SIM.replay({ seed: 7, raw: open(8, 8), anchors: { 0: 0, 1: 63 }, units: s0.units.map((u) => ({ ...u })), commands: [], feat: ['catch'], bag: s0.bag }, fake);
+  c.ok(SIM.featOn(rp.state, 'catch'), "replay builds a state with the feature 'catch'");
   // the shakes: the same rng gives the same count, and the count is (independent LCG) the number of draws < Y before the first failure
   let rng = s0.rng, k = 0; const Y = shakeY(85);
   for (; k < 4; k++) { rng = (Math.imul(rng, 0x41C64E6D) + 0x6073) >>> 0; if (!(((rng >>> 16) % 65536) < Y)) break; }
@@ -148,61 +148,75 @@ c.eq(catchOdds({ rate: 200, maxHp: 30, hp: 30, mul: 40, capRate: true }), 85, 'F
 }
 // ---- the flight
 {
-  const mk = (rules, pinned) => place([unit('P0'), unit('F0', { hp: 20 }), unit('F1', { hp: 100 })], { P0: [1, 1], F0: pinned ? [2, 1] : [6, 6], F1: [0, 7] }, { rules });
+  const mk = (on, pinned) => place([unit('P0'), unit('F0', { hp: 20 }), unit('F1', { hp: 100 })], { P0: [1, 1], F0: pinned ? [2, 1] : [6, 6], F1: [0, 7] }, { feat: on ? ['catch'] : ['break', 'curve', 'mapx', 'sup'] });
   let fled = 0, pinFled = 0, r2fled = 0;
   for (let seed = 1; seed <= 40; seed++) {
-    for (const [rules, pinned] of [[3, false], [3, true], [2, false]]) {
-      const s = mk(rules, pinned); s.rng = seed;
+    for (const [on, pinned] of [[true, false], [true, true], [false, false]]) {
+      const s = mk(on, pinned); s.rng = seed;
       s.units[0].acted = true;
       const r = T(s, { t: 'end' });
       const n = r.events.filter((e) => e.t === 'flee').length;
-      if (rules === 3 && !pinned) fled += n; else if (rules === 3) pinFled += n; else r2fled += n;
-      if (rules === 3 && !pinned && n) c.ok(r.events.find((e) => e.t === 'flee').unit === 'F0', 'only the unit at 1/4 HP flees (F1 at full HP stays)');
+      if (on && !pinned) fled += n; else if (on) pinFled += n; else r2fled += n;
+      if (on && !pinned && n) c.ok(r.events.find((e) => e.t === 'flee').unit === 'F0', 'only the unit at 1/4 HP flees (F1 at full HP stays)');
     }
   }
-  c.ok(fled > 5 && fled < 35, 'rules 3: an unpinned wild Pokemon at 1/4 HP flees about half the time (' + fled + '/40)');
+  c.ok(fled > 5 && fled < 35, "feature 'catch': an unpinned wild Pokemon at 1/4 HP flees about half the time (" + fled + '/40)');
   c.eq(pinFled, 0, 'a player unit next to it stops the flight');
-  c.eq(r2fled, 0, 'rules 2: no flight');
-  const s = mk(3, false); s.rng = 3; s.units[0].acted = true;
-  let r = null; for (let seed = 1; seed < 80; seed++) { const s2 = mk(3, false); s2.rng = seed; s2.units[0].acted = true; const x = T(s2, { t: 'end' }); if (x.events.some((e) => e.t === 'flee')) { r = x; break; } }
+  c.eq(r2fled, 0, "without the feature: no flight");
+  const s = mk(true, false); s.rng = 3; s.units[0].acted = true;
+  let r = null; for (let seed = 1; seed < 80; seed++) { const s2 = mk(true, false); s2.rng = seed; s2.units[0].acted = true; const x = T(s2, { t: 'end' }); if (x.events.some((e) => e.t === 'flee')) { r = x; break; } }
   const f0 = r && r.state.units.find((u) => u.id === 'F0');
   c.ok(f0 && !f0.alive && f0.cell === -1 && f0.fled, 'a fled unit leaves the board (no faint, no EXP)');
   c.ok(r && !r.events.some((e) => e.t === 'faint'), 'a flight is not a faint');
 }
-// ---- rules 2 / versus: THROW is off; THE VERSION TRAP
+// ---- without the feature / versus: THROW is off; THE VERSION TRAP
 {
-  const s2 = place([unit('P0'), unit('F0')], { P0: [1, 1], F0: [2, 1] }, { rules: 2 });
-  c.ok(!('rv' in s2), 'rules 2: no rv field');
-  c.eq(code(() => T(s2, { t: 'throw', unit: 'P0', item: 1, target: 'F0' })), 'bad-command', 'rules 2: throw is bad-command');
+  const s2 = place([unit('P0'), unit('F0')], { P0: [1, 1], F0: [2, 1] }, { feat: ['break', 'curve', 'mapx', 'sup'], dex: [16], barred: [16], dark: true });
+  c.ok(!('dex' in s2) && !('barred' in s2) && !('dark' in s2) && !('caught' in s2), "without 'catch': no dex / barred / dark fields");
+  c.eq(code(() => T(s2, { t: 'throw', unit: 'P0', item: 1, target: 'F0' })), 'bad-command', "without 'catch': throw is bad-command");
   const sv = place([unit('P0'), unit('F0')], { P0: [1, 1], F0: [2, 1] }, { bag: null });
   c.eq(code(() => T(sv, { t: 'throw', unit: 'P0', item: 1, target: 'F0' })), 'no-item', 'no bag (a VERSUS state): throw is no-item');
   c.eq(code(() => T(sv, { t: 'item', unit: 'P0', item: 13 })), 'no-item', 'no bag (a VERSUS state): item is no-item');
-  c.eq([SIM.rulesOfGr(3), SIM.rulesOfGr(4), SIM.rulesOfGr(2), SIM.rulesOfGr(1), SIM.rulesOfGr(undefined), SIM.rulesOfGr(null), SIM.rulesOfGr('3')], [3, 3, 2, 1, 1, 1, 1], 'the gr mapping: >=3 -> 3, 2 -> 2, else 1');
-  c.eq(SIM.RULES_VERSION, 3, 'RULES_VERSION = 3');
+  c.eq(SIM.RULES_VERSION, 3, 'RULES_VERSION stays 3 (a feature is a name, never a renumbering)');
+  c.ok(SIM.RULE_FEATURES.includes('catch'), "this build plays new battles with 'catch' (rules_features.js)");
 }
-// the sim.js of aa3e93df (git show, into a scratch tree) builds the same bytes for a rules-2 state and replay
-{
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tactics-aa3e-'));
-  const files = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'drops.js', 'status.js', 'objective.js'];
+// THE VERSION TRAP: the sim.js before the feature (git show, into a scratch tree) builds the same bytes as this one for a state without 'catch':
+// aa3e93df (rules 2, no features: an old save) and a116f4f1 (origin/prod before this track: its features, no 'catch')
+async function oldSim(rev, files) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tactics-' + rev.slice(0, 4) + '-'));
   let ok = true;
-  for (const f of files) { try { fs.writeFileSync(path.join(dir, f), execFileSync('git', ['show', 'aa3e93df:pokemonTactics/js/' + f], { cwd: root })); } catch (_e) { ok = false; } }
-  c.ok(ok, 'aa3e93df CORE files read from git');
-  if (ok) {
-    const OLD = await import(pathToFileURL(path.join(dir, 'sim.js')).href);
+  for (const f of files) { try { fs.writeFileSync(path.join(dir, f), execFileSync('git', ['show', rev + ':pokemonTactics/js/' + f], { cwd: root })); } catch (_e) { ok = false; } }
+  c.ok(ok, rev + ' CORE files read from git');
+  return ok ? import(pathToFileURL(path.join(dir, 'sim.js')).href) : null;
+}
+{
+  const units = [unit('P0'), unit('P1'), unit('F0'), unit('F1', { wild: false })];
+  const args = { seed: 99, raw: open(9, 7), anchors: { 0: 0, 1: 62 }, units, bag: { 13: 2 }, dex: [16], barred: [16], dark: true };
+  const cmds = [{ t: 'wait', unit: 'P0' }, { t: 'wait', unit: 'P1' }];
+  const OLD = await oldSim('aa3e93df', ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'drops.js', 'status.js', 'objective.js']);
+  if (OLD) {
     c.eq(OLD.RULES_VERSION, 2, 'aa3e93df: RULES_VERSION 2');
-    const units = [unit('P0'), unit('P1'), unit('F0'), unit('F1', { wild: false })];
-    const args = { seed: 99, raw: open(9, 7), anchors: { 0: 0, 1: 62 }, units, bag: { 13: 2 } };
-    const cmds = [{ t: 'wait', unit: 'P0' }, { t: 'wait', unit: 'P1' }];
-    const a = OLD.replay({ ...args, commands: cmds }, fake), b = SIM.replay({ ...args, commands: cmds }, fake), b2 = SIM.replay({ ...args, commands: cmds, rules: 2 }, fake);
-    c.eq(b.hash, a.hash, 'a state with no rules replays byte-identical to aa3e93df (hash ' + a.hash + ')');
-    c.eq(b2.hash, a.hash, 'rules: 2 replays byte-identical to aa3e93df');
-    const p1 = OLD.replay({ ...args, commands: cmds, plain: true }, fake), p2 = SIM.replay({ ...args, commands: cmds, rules: 1 }, fake), p3 = SIM.replay({ ...args, commands: cmds, plain: true }, fake);
-    c.ok(p2.hash === p1.hash && p3.hash === p1.hash, 'rules: 1 and plain both replay byte-identical to aa3e93df plain');
-    const b3 = SIM.replay({ ...args, commands: cmds, rules: 3 }, fake);
-    c.ok(b3.hash !== a.hash && b3.state.rv === 3, 'rules 3 is a different state (rv 3)');
+    const a = OLD.replay({ ...args, commands: cmds }, fake), b = SIM.replay({ ...args, commands: cmds }, fake), b2 = SIM.replay({ ...args, commands: cmds, feat: [] }, fake);
+    c.eq(b.hash, a.hash, 'no features: replays byte-identical to aa3e93df (hash ' + a.hash + ')');
+    c.eq(b2.hash, a.hash, 'feat [] replays byte-identical to aa3e93df');
+    const p1 = OLD.replay({ ...args, commands: cmds, plain: true }, fake), p3 = SIM.replay({ ...args, commands: cmds, plain: true, feat: ['catch'] }, fake);
+    c.eq(p3.hash, p1.hash, "plain (rules 1) replays byte-identical to aa3e93df plain, 'catch' or not");
   }
-  const gold = execFileSync('git', ['show', 'aa3e93df:pokemonTactics/genre.golden.json'], { cwd: root }).toString();
-  c.eq(fs.readFileSync(tfile('genre.golden.json'), 'utf8').replace(/\r\n/g, '\n'), gold.replace(/\r\n/g, '\n'), 'genre.golden.json is unchanged from aa3e93df');
+  const PROD = await oldSim('a116f4f1', ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'drops.js', 'status.js', 'objective.js', 'fog.js', 'waves.js', 'rules_features.js']);
+  if (PROD) {
+    c.ok(!PROD.RULE_FEATURES.includes('catch'), "a116f4f1: no 'catch'");
+    const ft = PROD.RULE_FEATURES.slice();
+    const a = PROD.replay({ ...args, commands: cmds, feat: ft }, fake), b = SIM.replay({ ...args, commands: cmds, feat: ft }, fake);
+    c.eq(b.hash, a.hash, "prod's features without 'catch' replay byte-identical to a116f4f1 (hash " + a.hash + ')');
+    const b3 = SIM.replay({ ...args, commands: cmds, feat: [...ft, 'catch'] }, fake);
+    c.ok(b3.hash !== a.hash && SIM.featOn(b3.state, 'catch'), "with 'catch' it is a different state (feat holds it)");
+  }
+  // genre.golden.json: every frame as a116f4f1 drew it, except the ones the feature changes ON PURPOSE (each named with its reason)
+  const CATCH_CHANGED = { 'mapx-ambush-after': "the action menu of a battle with a bag has the THROW row after ITEM (greyed: no wild Pokemon in reach)" };
+  const gold = JSON.parse(execFileSync('git', ['show', 'a116f4f1:pokemonTactics/genre.golden.json'], { cwd: root }).toString()), now = JSON.parse(fs.readFileSync(tfile('genre.golden.json'), 'utf8'));
+  const same = (o) => Object.fromEntries(Object.entries(o.frames).filter(([k]) => !CATCH_CHANGED[k]));
+  c.eq(same(now), same(gold), 'genre.golden.json is unchanged from a116f4f1 (but for ' + Object.keys(CATCH_CHANGED).join(', ') + ')');
+  for (const [k, why] of Object.entries(CATCH_CHANGED)) c.ok(gold.frames[k] && now.frames[k] && now.frames[k] !== gold.frames[k], 'genre frame ' + k + ' changed on purpose: ' + why);
 }
 
 /* ============================================================================================ ROM */
@@ -319,7 +333,7 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
   const roster = [newMember(pack, 155, 12), newMember(pack, 158, 12), newMember(pack, 152, 12)];
   let cm = wildBattle({ roster, bag: { 4: 4, 1: 5, 28: 2 } });
   c.eq(cm.scene, 'battle', 'Route 29: a wild battle starts');
-  c.eq(cm.inner.sim.rv, 3, 'a new campaign battle is played under rules 3');
+  c.ok(SIM.featOn(cm.inner.sim, 'catch'), "a new campaign battle is played with the feature 'catch'");
   c.ok(cm.run.dex && cm.run.dex.seen.length >= 2, 'the run now has a dex; the battle\'s foes are seen');
   const foes = cm.inner.sim.units.filter((u) => u.side === 1).map((u) => u.species);
   c.ok(foes.every((sp) => cm.run.dex.seen.includes(sp)), 'every foe species is seen when the battle starts');
@@ -334,8 +348,8 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
   // the rewards: EXP, items, then CAUGHT
   let guard = 0;
   while (cm.scene !== 'caught' && cm.scene !== 'world' && guard++ < 20) cm = G.press(cm, 'a').model;
-  c.eq(cm.scene, 'caught', 'after the EXP screen: the CAUGHT screen (RECRUIT ONE is retired under rules 3)');
-  c.ok(!cm.recruit, 'no RECRUIT ONE under rules 3');
+  c.eq(cm.scene, 'caught', "after the EXP screen: the CAUGHT screen (RECRUIT ONE is retired under 'catch')");
+  c.ok(!cm.recruit, "no RECRUIT ONE under 'catch'");
   shot(G.render(cm), 'catch-caught-screen');
   const n = cm.caughtUi.list.length;
   c.ok(n >= 1 && cm.caughtUi.list.every((x) => x.to === 'party'), n + ' catch(es), each to the party');
@@ -425,11 +439,11 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
     cr = r.model;
     for (let i = 0; i < 200 && cr.scene === 'battle'; i++) cr = G.tick(cr).model;
     c.eq(cr.scene, 'world', 'RETREAT: back on the world map');
-    c.eq(cr.run.roster.length, n0 + 1, 'RETREAT keeps the catch (rules 3)');
+    c.eq(cr.run.roster.length, n0 + 1, "RETREAT keeps the catch ('catch')");
     c.eq(cr.run.bag[4] | 0, spent, 'RETREAT keeps the bag as the battle left it (the Master Ball stays spent)');
   }
 }
-// a saved battle resumes under the rules it was played with
+// a saved battle resumes under the features it was played with (genre.ft): with 'catch' -> THROW; without -> RECRUIT ONE; no gr -> rules 1
 {
   const roster = [newMember(pack, 155, 12), newMember(pack, 158, 12)];
   const resumeWith = (genre) => {
@@ -440,16 +454,20 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
     cm = G.press(cm, 'a').model;
     return cm;
   };
-  const g3 = resumeWith({ danger: false, rewinds: 3, gr: 3 }), g2 = resumeWith({ danger: false, rewinds: 3, gr: 2 }), g0 = resumeWith(null);
-  c.eq([g3.scene, g3.inner.sim.rv, !!g3.inner.sim.plain], ['battle', 3, false], 'campaign: a battle saved with gr 3 resumes under rules 3');
-  c.eq([g2.scene, g2.inner.sim.rv, !!g2.inner.sim.plain], ['battle', undefined, false], 'campaign: gr 2 resumes under rules 2 (not 1: the version trap)');
-  c.eq([g0.scene, g0.inner.sim.rv, !!g0.inner.sim.plain], ['battle', undefined, true], 'campaign: no gr resumes under rules 1 (plain)');
-  const sv = (cm) => C.saveRecord(cm).record.battle.genre.gr;
-  c.eq([sv(g3), sv(g2), sv(g0)], [3, 2, 1], 'the save writes back the gr it resumed under (genre.js saveOf)');
-  // model.js resume (the quick battle): the same mapping
+  const OLDF = SIM.RULE_FEATURES.filter((x) => x !== 'catch');
+  const gC = resumeWith({ danger: false, rewinds: 3, gr: 3, ft: SIM.RULE_FEATURES.slice() }), gP = resumeWith({ danger: false, rewinds: 3, gr: 3, ft: OLDF }),
+    g2 = resumeWith({ danger: false, rewinds: 3, gr: 2 }), g0 = resumeWith(null);
+  const on = (cm) => [cm.scene, SIM.featOn(cm.inner.sim, 'catch'), !!cm.inner.sim.plain];
+  c.eq(on(gC), ['battle', true, false], "campaign: a battle saved with 'catch' in genre.ft resumes with THROW");
+  c.eq(on(gP), ['battle', false, false], "campaign: a battle saved with prod's features (no 'catch') resumes without it (RECRUIT ONE at its end)");
+  c.eq(on(g2), ['battle', false, false], 'campaign: gr 2, no ft: the genre rules, no features (not plain: the version trap)');
+  c.eq(on(g0), ['battle', false, true], 'campaign: no gr resumes under rules 1 (plain)');
+  const sv = (cm) => C.saveRecord(cm).record.battle.genre.ft;
+  c.eq([sv(gC).includes('catch'), sv(gP).includes('catch'), sv(g2).length], [true, false, 0], 'the save writes back the features it resumed under (genre.js saveOf ft)');
+  // model.js resume (the quick battle): the same
   const Q = G.quick.tactics;
-  const q = (gr) => Q.begin(5, { seed: 5, commands: [{ t: 'end' }], genre: gr === null ? null : { danger: false, rewinds: 3, gr } }).sim;
-  c.eq([q(3).rv, q(2).rv, !!q(2).plain, !!q(null).plain], [3, undefined, false, true], 'model.js resume: gr 3 -> 3, gr 2 -> 2, none -> 1');
+  const q = (ft) => Q.begin(5, { seed: 5, commands: [{ t: 'end' }], genre: { danger: false, rewinds: 3, gr: 3, ft } }).sim;
+  c.eq([SIM.featOn(q(SIM.RULE_FEATURES.slice()), 'catch'), SIM.featOn(q(OLDF), 'catch')], [true, false], "model.js resume: genre.ft decides 'catch'");
 }
 // VERSUS: no bag, so no THROW row and the command is no-item
 {
@@ -460,11 +478,28 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
   try { vg = VG.buildVersusStage(G.kit, { stage: st, teams: [[{ species: 155, moves: [33] }], [{ species: 16, moves: [33] }]], names: ['A', 'B'], me: 0 }); } catch (e) { c.ok(false, 'buildVersusStage', e.message); }
   if (vg) {
     const m = vg.tactics.begin(9);
-    c.ok(m.sim.rv === 3 && !m.sim.bag, 'a VERSUS state: rules 3, no bag');
-    c.eq(vg.replay(9, []).hash, vg.tactics.hash(m), 'a VERSUS replay builds the same state as its model (rules 3)');
+    c.ok(SIM.featOn(m.sim, 'catch') && !m.sim.bag, "a VERSUS state: this build's features ('catch' among them), no bag");
+    c.eq(vg.replay(9, []).hash, vg.tactics.hash(m), 'a VERSUS replay builds the same state as its model');
     c.eq(code(() => SIM.step(m.sim, { t: 'throw', unit: 'P0', item: 1, target: 'F0' }, G.kit.combat)), 'no-item', 'VERSUS: throw raises no-item');
   }
   void team;
+}
+// VERSUS handshake: a build without 'catch' (prod a116f4f1's features) and a rules-2 build are refused, and the link closed (the mapx suite's harness)
+{
+  const { createVersus } = await tmod('versus.js');
+  const M = (k, o = {}) => ({ t: 'lstactics', v: 1, k, ...o });
+  let seq = 2000;
+  const mk = () => createVersus({ G, pages: [{ kind: 'rental', name: 'RENTAL', mons: [{ species: 6, moves: [] }] }], rng: () => (seq += 7919) >>> 0, romSha: 'x' });
+  const H = mk(); H.press('a'); H.press('a'); H.press('start'); H.press('a'); H.net({ k: 'room', code: 'ABCDE' });
+  const hello = (H.net({ k: 'up' }) || []).filter((e) => e.type === 'send').map((e) => e.msg).find((x) => x.k === 'hello');
+  c.ok(hello && String(hello.feat).split(',').includes('catch'), "versus: this build's hello carries 'catch' in feat", J(hello && hello.feat));
+  const guest = () => { const g = mk(); g.press('down'); g.press('a'); g.press('a'); g.press('start'); g.net({ k: 'up' }); return g; };
+  const ok = guest(), fxOk = ok.net({ k: 'msg', msg: M('hello', hello) });
+  c.ok(ok.state().scene !== 'notice' && fxOk.some((e) => e.type === 'send' && e.msg.k === 'seedb'), 'versus (control): the same build is answered');
+  for (const [patch, what] of [[{ feat: 'break,curve,mapx,sup' }, "a build without 'catch' (a116f4f1's features)"], [{ sim: 2 }, 'a rules-2 build (sim 2)']]) {
+    const g = guest(), fx = g.net({ k: 'msg', msg: M('hello', { ...hello, ...patch }) });
+    c.ok(g.state().scene === 'notice' && fx.some((e) => e.type === 'close') && !g.state().match, 'versus: ' + what + ' is refused and the link closed');
+  }
 }
 
 /* ============================================================================================ BROWSER (TACTICS_BROWSER=1): a phone, then a desktop */

@@ -85,7 +85,7 @@ console.log('  (replays where the split differs from KO-er-only: ' + shared + ' 
   let best = null;
   for (let seed = 1; seed <= 8 && !best; seed++) {
     let m = C.init({ seed }); const P = (a) => { m = C.press(m, a).model; };
-    P('a'); if (m.scene === 'zone') P('a'); P('a'); P('a');                  // NEW GAME (JOHTO), the first starter, YES
+    P('a'); if (m.scene === 'zone') P('a'); if (m.scene === 'fmode') P('a'); /* [integrate] CASUAL */ P('a'); P('a');                  // NEW GAME (JOHTO), the first starter, YES
     const st0 = m.run.roster[0];
     m.run.roster = [st0, ...G.story.starters.slice(1).map((x) => newMember(G.kit.pack, x.species, st0.level)), newMember(G.kit.pack, G.story.starters[0].species, st0.level)];
     const n = G.region.nodes.find((x) => x.id === 'cherrygrove');
@@ -222,7 +222,7 @@ if (process.env.TACTICS_BROWSER && found) {
         for (let i = 0; i < 200; i++) { const mm = await M(); if (mm.mode !== 'busy' && mm.mode !== 'forecast') break; await sleep(50); }
         const mm = await M(), u2 = mm.units.find((x) => x.id === tgt.u.id);
         const n1 = await page.eval(`${H}.model().sim.units.filter((u) => u.side === 1).map((u) => u.hp).join(',')`);
-        c.ok(u2.acted && u2.cell === tgt.u.cell, 'phone: a tap on FIGHT -> the unit attacked without moving (acted, same cell)', J({ u2, n0, n1 }));
+        c.ok(u2.acted && !u2.moved && (u2.cell === tgt.u.cell || !u2.alive /* [integrate] the counter may knock it out (cell -1) */), 'phone: a tap on FIGHT -> the unit attacked without moving (acted, not moved, same cell unless the counter knocked it out)', J({ u2, n0, n1 }));
         await page.screenshot(path.join(shots, 'p3_after_fight.png'));
       }
     });

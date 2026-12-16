@@ -25,6 +25,12 @@ import { heldOf } from './items.js';
 // [genre:terrain] begin
 import { terrainFx, applyFx, fxDamage } from './terrain_fx.js';
 // [genre:terrain] end
+// [rules:break] begin
+import { typeEffectiveness } from '../../pokemonarena/js/tables.js';
+// [rules:break] end
+// [track-b:support] begin
+import { supportOf } from './support.js';
+// [track-b:support] end
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 
@@ -77,13 +83,26 @@ export function createCombat(pack, host = null) {
 
   // [genre:terrain] begin -- with the sim state, the defender's cell (and the high ground) changes DMG and HIT (terrain_fx.js; RULES.md)
   const typesOf = (u) => { const sp = pack.species[u.species]; return sp ? [...new Set(sp.types)].map((t) => (pack.types[t] ? pack.types[t].name : '')) : []; };
-  const fxOf = (state, att, def) => (state && state.terrain && !state.plain ? terrainFx(state, def, att, typesOf) : null);
+  const fxOf0 = (state, att, def) => (state && state.terrain && !state.plain ? terrainFx(state, def, att, typesOf) : null);
+  // [track-b:support] begin -- a ranked pair within range (support.js): the attacker's support HIT and the defender's support AVO ride on the terrain's
+  // AVO (avo = terrain AVO + defender's support AVO - attacker's support HIT); tavo keeps the terrain's own part for the forecast's terrain mark
+  const fxOf = (state, att, def) => {
+    const t = fxOf0(state, att, def);
+    if (!state || state.plain) return t;
+    const sa = supportOf(state, att), sd = supportOf(state, def);
+    if (!sa.hit && !sd.avo) return t;
+    const base = t || { cls: 'ground', def: 0, avo: 0, key: 'txFlat' };
+    return { ...base, avo: base.avo + sd.avo - sa.hit, tavo: base.avo, sup: { hit: sa.hit, avo: sd.avo } };
+  };
+  // [track-b:support] end
   const sure = (mv) => mv.accuracy === 0 || mv.accuracy === undefined;
   // [genre:terrain] end
   function forecast(att, def, moveId, state = null) {
     const mv = moveOf(moveId), b = prepared(att, def);
     const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
-    return applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) }, fxOf(state, att, def), sure(mv));   // [genre:terrain] (applyFx)
+    const fx = fxOf(state, att, def);
+    const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) }, fx, sure(mv));   // [genre:terrain] (applyFx)
+    return fx && fx.sup ? { ...r, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } } : r;   // [track-b:support]
   }
 
   function resolve(att, def, moveId, rand, state = null) {
@@ -182,6 +201,15 @@ export function createCombat(pack, host = null) {
     return Math.max(1, d);
   }
 
+  // [rules:break] begin -- the ROM type chart's multiplier of moveId on def (UQ4.12, 0x1000 = 1x; game.js env.eff's rule): sim.js breaks() reads it
+  function typeMult(att, def, moveId) {
+    const mv = pack.moves[moveId], sp = pack.species[def.species];
+    if (!mv || !sp) return 0x1000;
+    let m = 0x1000;
+    for (const d of [...new Set(sp.types)]) m = Math.floor((m * typeEffectiveness(pack, mv.type, d)) / 0x1000);
+    return m;
+  }
+  // [rules:break] end
   // [catch] begin -- what a THROW reads (catch.js): the ball id of a bag item (the SoulGold item record's +6, pocket 3; host.ballOf reads the ROM) and
   // the target species' ROM catch rate (this zone's ROM: SoulGold +0x08, Ultra Violet +8), types and base Speed
   function ball(itemId) {
@@ -194,6 +222,5 @@ export function createCombat(pack, host = null) {
     return { rate: sp ? sp.catchRate | 0 : 0, types: sp ? typesOf(unit) : [], baseSpe: sp && sp.baseStats ? sp.baseStats.spe | 0 : 0 };
   }
   // [catch] end
-
-  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, ball, catchInfo /* [catch] */ };
+  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */, ball, catchInfo /* [catch] */ };
 }
