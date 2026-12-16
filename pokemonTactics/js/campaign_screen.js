@@ -1,16 +1,24 @@
 // pokemonTactics/js/campaign_screen.js -- DRAWS THE CAMPAIGN'S OWN SCREENS FROM THE ROM: campaign.js view -> 240x160 RGBA.
 //
-//   const cs = createCampaignScreen({ ui, art, titleScreen });     // titleScreen: the quick battle's screen.js (its title picture is reused)
+//   const cs = createCampaignScreen({ ui, titleScreen, world, region });   // titleScreen: the quick battle's screen.js (its title picture is reused);
+//                                                                         // world: world_rom.js; region: world.js loadRegion (the region map)
 //   cs.render(view, stageScreen)                                    // stageScreen: the live stage's screen.js (null when no stage is up)
 //
 // EVERY PIXEL IS THE ROM'S, as in screen.js: the battle backgrounds (ui.env), the front sprites of the starters (ui.sprite), the party icons
-// (ui.drawIcon), the party-menu panels (ui.panel), the window ring (ui.drawWindow), the message box and the fonts (frame.js helpers). A stage's map,
+// (ui.drawIcon), the party-menu panels (ui.panel), the window ring (ui.drawWindow), the message box and the fonts (frame.js helpers), THE WORLD MAP
+// (the ROM's region map picture, world.js; a locked node's box darkened by the GBA's BLDY blend as screen.js darkens a range; the ROM's "!" emote
+// over the node whose story battle waits; the cursor made of the ROM window ring's corners; the marker = the lead member's ROM follower sprite), the
+// Pokemon Center (the town's own ROM Center map, its people and its top layer, world.renderView / mapSprites). A stage's map,
 // units and windows are drawn by that stage's own screen.js. Words: ROM names (species, map sections) come in the view, the site's in words.js.
 // Pure ES module (browser + Node): no DOM, no timers.
 
 import { Frame, makeHelpers, SCREEN_W, SCREEN_H } from './frame.js';
+import { bldy } from './screen.js';
+import { GFX } from '../../pokemonarena/js/world_rom.js';
 
-export function createCampaignScreen({ ui, titleScreen }) {
+export const WORLD_SHADE = Object.freeze({ locked: 8 });     // BLDY EVY of a node the story has not reached yet
+
+export function createCampaignScreen({ ui, titleScreen, world = null, region = null }) {
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
   const TEXT = ui.TEXT;
@@ -46,6 +54,83 @@ export function createCampaignScreen({ ui, titleScreen }) {
     if (v.chip) h.chip(f, v.chip, v.chip.label, v.cursor === v.cells.length);
   }
 
+  /* ---- the world map pieces ---- */
+  const walkers = new Map();
+  function walker(species, dir, step) {
+    const k = species + ':' + dir + ':' + step;
+    let s = walkers.get(k);
+    if (!s) { s = world.ow.walker(GFX.MON | species, dir, step); walkers.set(k, s); }
+    return s;
+  }
+  const corners = (() => {
+    const f = new Frame(); f.rgba.fill(0);
+    ui.drawWindow(f, 6, 6, 16, 16);
+    const cut = (x, y) => { const o = new Uint8Array(6 * 6 * 4); for (let yy = 0; yy < 6; yy++) for (let xx = 0; xx < 6; xx++) { const s0 = ((y + yy) * SCREEN_W + x + xx) * 4, d = (yy * 6 + xx) * 4; o[d] = f.rgba[s0]; o[d + 1] = f.rgba[s0 + 1]; o[d + 2] = f.rgba[s0 + 2]; o[d + 3] = f.rgba[s0 + 3]; } return o; };
+    return { tl: cut(0, 0), tr: cut(22, 0), bl: cut(0, 22), br: cut(22, 22) };
+  })();
+  function shade(f, b, evy) {
+    for (let y = Math.max(0, b.y); y < Math.min(SCREEN_H, b.y + b.h); y++) for (let x = Math.max(0, b.x); x < Math.min(SCREEN_W, b.x + b.w); x++) {
+      const o = (y * SCREEN_W + x) * 4; f.rgba[o] = bldy(f.rgba[o], evy); f.rgba[o + 1] = bldy(f.rgba[o + 1], evy); f.rgba[o + 2] = bldy(f.rgba[o + 2], evy);
+    }
+  }
+  function blitFlip(f, s, dx, dy) {
+    if (!s.flipX) { f.blit(s.width, s.height, s.rgba, dx, dy); return; }
+    const o = new Uint8Array(s.rgba.length);
+    for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) { const a = (y * s.width + x) * 4, b = (y * s.width + (s.width - 1 - x)) * 4; o[b] = s.rgba[a]; o[b + 1] = s.rgba[a + 1]; o[b + 2] = s.rgba[a + 2]; o[b + 3] = s.rgba[a + 3]; }
+    f.blit(s.width, s.height, o, dx, dy);
+  }
+  function worldMap(f, v) {
+    f.rgba.set(region.picture.rgba);
+    for (const n of v.nodes) if (!n.open) shade(f, n.box, WORLD_SHADE.locked);
+    const em = world.emotes[0];
+    for (const n of v.nodes) if (n.next && n.open) f.blit(16, 16, em.frames[(v.tick >> 4) % em.frames.length], Math.round(n.cx - 8), n.box.y - 17 - ((v.tick >> 3) & 1));
+    if (v.cursorNode >= 0) {
+      const b = v.nodes[v.cursorNode].box, d = (v.tick >> 4) & 1;
+      f.blit(6, 6, corners.tl, b.x - 4 - d, b.y - 4 - d); f.blit(6, 6, corners.tr, b.x + b.w - 2 + d, b.y - 4 - d);
+      f.blit(6, 6, corners.bl, b.x - 4 - d, b.y + b.h - 2 + d); f.blit(6, 6, corners.br, b.x + b.w - 2 + d, b.y + b.h - 2 + d);
+    }
+    const mk = v.marker, s = walker(mk.species, mk.dir, mk.step);
+    blitFlip(f, s, mk.x - (s.width >> 1), mk.y - s.height + 6);
+    header(f, v.header, 8, 120);
+  }
+  const centerPics = new Map();
+  function centerRoom(f, c) {
+    const k = c.group + '.' + c.num;
+    let pic = centerPics.get(k);
+    if (!pic) {
+      const m = world.map(c.group, c.num);
+      const x0 = Math.floor((m.width * 16 - SCREEN_W) / 2), y0 = -24;           // the room under the header, the counter and the nurse in view
+      const vw = world.renderView(m, x0, y0, SCREEN_W, SCREEN_H), g = new Frame();
+      g.rgba.set(vw.under);
+      for (const sp of world.mapSprites(m).filter((x) => x.sprite).sort((a, b) => a.py - b.py)) blitFlip(g, sp.sprite, sp.px - x0, sp.py - y0);
+      g.blit(SCREEN_W, SCREEN_H, vw.over, 0, 0);
+      pic = g.rgba; centerPics.set(k, pic);
+    }
+    f.rgba.set(pic);
+  }
+  function memberCard(f, v) {
+    const m = v.member;
+    bg(f, 0);
+    header(f, v.header, 8, 156);
+    ui.drawWindow(f, 10, 30, 64, 64);
+    let sp = null; try { sp = ui.sprite(m.species, 'foe', { frame: (v.tick >> 5) & 1 }); } catch (_e) { sp = null; }
+    if (sp) f.blit(64, 64, sp.rgba, 10, 30 + sp.yOffset - sp.elevation);
+    ui.drawWindow(f, 10, 100, 64, 22);
+    h.text(f, h.fitFont(m.name, 62), h.fitText(h.fitFont(m.name, 62), m.name, 62), 11, 98);
+    h.text(f, 'small', '{LV}' + m.level, 11, 110);
+    ui.drawWindow(f, 88, 30, 142, 82);
+    const rows = [{ label: m.hpLabel, value: m.hp + '/' + m.maxHp }, ...m.stats.map((s) => ({ label: s.label, value: String(s.value) }))];
+    rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, 80, ['small', 'smallNarrow']), r.label, 90, 28 + i * 13); h.textRight(f, 'small', r.value, 228, 28 + i * 13); });
+    ui.drawWindow(f, 6, 130, 158, 26);
+    m.moves.slice(0, 4).forEach((mv, k) => {
+      const x = 8 + (k % 2) * 78, y = 127 + (k >> 1) * 13;
+      const nf = h.fitFont(mv.name, 50, ['smallNarrow']);
+      h.text(f, nf, h.fitText(nf, mv.name, 50), x, y);
+      h.textRight(f, 'smallNarrow', mv.pp + '/' + mv.maxPp, x + 76, y);
+    });
+    h.chip(f, v.chip, v.chip.label, true);
+  }
+
   function render(v, stageScreen) {
     if (v.scene === 'title') return titleScreen.render({ scene: 'title', tick: v.tick, title: v.title });
     if ((v.scene === 'battle' || v.scene === 'quick') && stageScreen) return stageScreen.render(v.inner);
@@ -65,26 +150,40 @@ export function createCampaignScreen({ ui, titleScreen }) {
         if (v.menu) menu(f, v.menu);
         break;
       }
-      case 'hub': {
-        bg(f, 0);
-        header(f, v.header, 8, 150);
-        const g = v.menu;
-        ui.drawWindow(f, g.x, g.y, g.w, v.rows.length * g.pitch);
-        v.rows.forEach((r, i) => {
-          const y = g.y + i * g.pitch + 1;
-          h.text(f, 'normal', r.no, g.x + 12, y);
-          h.text(f, h.fitFont(r.label, g.w - 64), r.label, g.x + 24, y);
-          if (r.clear) h.textRight(f, 'smallNarrow', r.clear, g.x + g.w - 1, y + 2, TEXT.red);
-          if (i === g.cursor) h.text(f, 'normal', '{CURSOR}', g.x + 2, y);
-        });
-        // the roster down the right side: the party icons
-        ui.drawWindow(f, 172, 34, 60, 112);
-        v.roster.slice(0, 12).forEach((m, i) => ui.drawIcon(f, m.species, 172 + (i % 2) * 29, 28 + ((i / 2) | 0) * 19, { bob: ((v.tick >> 4) + i) & 1 }));
+      case 'world': {
+        worldMap(f, v);
+        if (v.menu) {
+          const g = v.menu;
+          ui.drawWindow(f, g.x, g.y, g.w, v.menu.rows.length * g.pitch);
+          v.menu.rows.forEach((r, i) => {
+            const y = g.y + i * g.pitch + 1;
+            if (r.id === 'stage') {
+              h.text(f, 'normal', r.no, g.x + 12, y);
+              const lw = g.w - 24 - (r.clear ? 22 : 0), lf = h.fitFont(r.label, lw);
+              h.text(f, lf, h.fitText(lf, r.label, lw), g.x + 22, y);
+              if (r.clear) h.textRight(f, 'smallNarrow', r.clear, g.x + g.w - 1, y + 2, TEXT.red);
+            } else { const lf = h.fitFont(r.label, g.w - 14); h.text(f, lf, h.fitText(lf, r.label, g.w - 14), g.x + 12, y); }
+            if (i === g.cursor) h.text(f, 'normal', '{CURSOR}', g.x + 2, y);
+          });
+        }
+        if (v.msg) h.drawMessage(f, v.msg);
         break;
       }
-      case 'deploy': case 'recruit': case 'gain': {
+      case 'center': {
+        centerRoom(f, v.center);
+        header(f, v.header, 8, 156);
+        ui.drawWindow(f, 8, 88, 224, 18);
+        v.roster.slice(0, 12).forEach((m, i) => ui.drawIcon(f, m.species, 4 + i * 19, 81, { bob: ((v.tick >> 3) + i) & 1, clip: [86, 108], centerIn: [88, 106] }));
+        h.drawMessage(f, v.msg);
+        break;
+      }
+      case 'member': memberCard(f, v); break;
+      case 'deploy': case 'recruit': case 'gain': case 'party': {
         bg(f, 0);
-        header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
+        if (v.foes) {        // a wild battle: the header holds the wild Pokemon's party icons
+          ui.drawWindow(f, 8, 6, 98, 14);
+          v.foes.forEach((m, i) => ui.drawIcon(f, m.species, 6 + i * 25, 6, { bob: ((v.tick >> 4) + i) & 1, clip: [2, 22], centerIn: [4, 22] }));
+        } else header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
         if (v.count) { ui.drawWindow(f, 114, 6, 52, 14); h.textCentre(f, 'smallNarrow', v.count, 140, 7); }
         grid(f, v);
         break;

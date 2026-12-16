@@ -4,17 +4,17 @@
 //   Member = { species, level, exp }        one Pokemon of the player's roster (moves are NOT stored: a member knows the last four level-up moves of its
 //                                           level, the ROM learnset, so the newest four are learned automatically)
 //   expAt(pack, species, level)             the ROM growth-rate table: EXP needed for `level` (pack.exp[species.growthRate][level])
-//   expGain(pack, foeSpecies, foeLevel)     EXP for knocking out one foe: the Gen III trainer-battle formula, floor(floor(yield * L / 7) * 3 / 2)
+//   expGain(pack, foeSpecies, foeLevel, wild?)  EXP for knocking out one foe: the Gen III formula, floor(yield * L / 7), x3/2 (floored) for a trainer's
 //   gainExp(pack, member, exp)              -> { member, levels: [new levels], evolved: [{ from, to, level }], learned: [move ids] }
 //   newMember(pack, species, level)         a member at the start of its level
 //   evolutionAt(pack, species, level)       the ROM evolution a member at `level` takes (plain level-up evolution, method 1, no condition) or null
-//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen) -> the run or null (never throws), schema 1
+//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 2 (schema 1 migrated)
 //
 // Site choices (RULES.md): the KO-er takes all the EXP of its knock-out; nothing else gives EXP; a fainted unit is back after the stage.
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 1;
+export const SAVE_SCHEMA = 2;
 export const MAX_ROSTER = 12;
 
 export function expAt(pack, species, level) {
@@ -23,10 +23,11 @@ export function expAt(pack, species, level) {
   if (!row) return 0;
   return row[Math.max(1, Math.min(100, level))] | 0;
 }
-export function expGain(pack, foeSpecies, foeLevel) {
+export function expGain(pack, foeSpecies, foeLevel, wild = false) {
   const sp = pack.species[foeSpecies];
   if (!sp) return 0;
-  return Math.floor((Math.floor((sp.expYield * foeLevel) / 7) * 3) / 2);
+  const base = Math.floor((sp.expYield * foeLevel) / 7);
+  return wild ? base : Math.floor((base * 3) / 2);
 }
 export function evolutionAt(pack, species, level) {
   const sp = pack.species[species];
@@ -59,35 +60,70 @@ export function recruitOptions(trainers) {
   return out;
 }
 
+/** The recruits a won wild battle offers: each wild Pokemon once (species + level), in order. */
+export function wildRecruitOptions(foes) {
+  const out = [], seen = new Set();
+  for (const p of foes) { const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
+  return out;
+}
+
 /* ------------------------------------------------------------------------------------------------ the save */
-// { v: 1, kind: 'tactics.campaign', run: { starter, roster: Member[], cleared, stage }, battle: null | { stage, deploy: int[], seed, commands }, at }
+// schema 2: { v: 2, kind: 'tactics.campaign', run: { starter, roster: Member[], cleared, at: node id }, battle: null | Battle, at: time }
+//   Member  { species, level, exp, hp? }          hp: the HP the member carries on the world map (absent = full; a Center restores it)
+//   Battle  { kind: 'story', stage, node, deploy, roster, seed, commands }
+//         | { kind: 'wild', stage: -1, node, foes: [{ species, level }], deploy, roster, seed, commands }
+// schema 1 (story v1: no world map) is MIGRATED on load: run.at = the node of the last stage cleared (the start node when none), a battle becomes
+// kind 'story' at its stage's node, every member at full HP.
 const isInt = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
-function okMember(pack, m) { return m && typeof m === 'object' && isInt(m.species, 1, 65535) && !!pack.species[m.species] && isInt(m.level, 1, 100) && isInt(m.exp, 0, 0x7fffffff); }
-export function validRun(pack, run, storyLen) {
+function okMember(pack, m) {
+  return m && typeof m === 'object' && isInt(m.species, 1, 65535) && !!pack.species[m.species] && isInt(m.level, 1, 100) && isInt(m.exp, 0, 0x7fffffff)
+    && (m.hp === undefined || isInt(m.hp, 1, 9999));
+}
+/** world = { ids: node ids, start: the start node id, nodeOfStage(i) -> node id, wild(id) -> bool } (or null: a run with no world, the story-v1 checks only) */
+export function validRun(pack, run, storyLen, world = null) {
   if (!run || typeof run !== 'object') return false;
   if (!isInt(run.starter, 1, 65535) || !pack.species[run.starter]) return false;
   if (!Array.isArray(run.roster) || run.roster.length < 1 || run.roster.length > MAX_ROSTER || !run.roster.every((m) => okMember(pack, m))) return false;
   if (!isInt(run.cleared, 0, storyLen)) return false;
+  if (world && !world.ids.includes(run.at)) return false;
   return true;
 }
-function validBattle(run, b, storyLen) {
+function validBattle(pack, run, b, storyLen, world) {
   if (b === null || b === undefined) return true;
-  if (typeof b !== 'object' || !isInt(b.stage, 0, storyLen - 1) || b.stage > run.cleared) return false;
+  if (typeof b !== 'object') return false;
   if (!Array.isArray(b.deploy) || b.deploy.length < 1 || !b.deploy.every((i) => isInt(i, 0, run.roster.length - 1)) || new Set(b.deploy).size !== b.deploy.length) return false;
   if (!isInt(b.seed, 0, 0xffffffff) || !Array.isArray(b.commands) || !b.commands.every((c) => c && typeof c === 'object' && typeof c.t === 'string')) return false;
-  if (!Array.isArray(b.roster) || b.roster.length !== b.deploy.length) return false;
-  return true;
+  if (!Array.isArray(b.roster) || b.roster.length !== b.deploy.length || !b.roster.every((m) => okMember(pack, m))) return false;
+  if (world && !world.ids.includes(b.node)) return false;
+  if (b.kind === 'wild') {
+    if (b.stage !== -1 || (world && !world.wild(b.node))) return false;
+    return Array.isArray(b.foes) && b.foes.length >= 1 && b.foes.length <= 6 && b.foes.every((f) => f && isInt(f.species, 1, 65535) && !!pack.species[f.species] && isInt(f.level, 1, 100));
+  }
+  return b.kind === 'story' && isInt(b.stage, 0, storyLen - 1) && b.stage <= run.cleared;
 }
 export function encodeSave(run, battle = null, at = 0) {
   return JSON.stringify({ v: SAVE_SCHEMA, kind: 'tactics.campaign', run, battle, at });
 }
-/** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid schema-1 save. Never throws. */
-export function decodeSave(pack, text, storyLen) {
+/** A schema-1 record moved to schema 2 (see above), or null when it is not one. Pure: the input is not changed. */
+export function migrateSave(s, world) {
+  if (!s || typeof s !== 'object' || s.v !== 1 || s.kind !== 'tactics.campaign' || !s.run || typeof s.run !== 'object') return null;
+  const cleared = s.run.cleared;
+  const at = Number.isInteger(cleared) && cleared > 0 ? world.nodeOfStage(cleared - 1) : world.start;
+  const run = { ...s.run, at };
+  let battle = null;
+  if (s.battle && typeof s.battle === 'object') battle = { ...s.battle, kind: 'story', node: Number.isInteger(s.battle.stage) ? world.nodeOfStage(s.battle.stage) : at };
+  return { v: SAVE_SCHEMA, kind: s.kind, run, battle, at: s.at };
+}
+/** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 2, or schema 1
+ *  migrated). Never throws. `world` as validRun (required for schema 2). */
+export function decodeSave(pack, text, storyLen, world) {
   let s;
   try { s = JSON.parse(text); } catch (_e) { return null; }
-  if (!s || typeof s !== 'object' || s.v !== SAVE_SCHEMA || s.kind !== 'tactics.campaign') return null;
-  if (!validRun(pack, s.run, storyLen)) return null;
-  if (s.battle && !validBattle(s.run, s.battle, storyLen)) return null;
-  if (s.battle && !s.battle.roster.every((m) => okMember(pack, m))) return null;
-  return { run: s.run, battle: s.battle || null, at: Number.isFinite(s.at) ? s.at : 0 };
+  if (!s || typeof s !== 'object' || s.kind !== 'tactics.campaign') return null;
+  let migrated = false;
+  if (s.v === 1) { try { s = migrateSave(s, world); } catch (_e) { return null; } migrated = true; }
+  if (!s || s.v !== SAVE_SCHEMA) return null;
+  if (!validRun(pack, s.run, storyLen, world)) return null;
+  if (s.battle && !validBattle(pack, s.run, s.battle, storyLen, world)) return null;
+  return { run: s.run, battle: s.battle || null, at: Number.isFinite(s.at) ? s.at : 0, migrated };
 }

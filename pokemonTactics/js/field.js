@@ -86,3 +86,19 @@ export function loadCampaignStage(world, entry) {
   if (!warp) throw new StageError('stage ' + entry.id + ': map has no warp ' + entry.entryWarp, 'no-warp');
   return { id: entry.id, map: { group: entry.map.group, num: entry.map.num }, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, raw, anchors: { 0: cellOf(warp.x, warp.y, 'entry warp'), 1: trainerAnchors[trainerAnchors.length - 1] }, trainerAnchors };
 }
+
+/** A WILD battle's field (story.manifest.json world node `field`): the same RawGrid cut from the ROM map, the player's anchor at map cell
+ *  `player` and the wild Pokemon's at `foe` (both [x, y] map cells inside the rect, chosen by this site: no ROM event marks where a wild Pokemon
+ *  stands). -> { id, map, rect, raw, anchors: { 0, 1 }, trainerAnchors: [foe cell] } */
+export function loadFieldStage(world, entry) {
+  const m = mapOf(world, entry), r = entry.rect;
+  const raw = cutGrid(m, entry);
+  const cellOf = ([mx, my], what) => {
+    const x = mx - r.x, y = my - r.y;
+    if (!(Number.isInteger(x) && Number.isInteger(y)) || x < 0 || y < 0 || x >= r.w || y >= r.h) throw new StageError('field ' + entry.id + ': the ' + what + ' cell is outside the rect', 'anchor-outside');
+    const i = y * r.w + x;
+    return i;
+  };
+  const p = cellOf(entry.player, 'player'), f = cellOf(entry.foe, 'wild');
+  return { id: entry.id, map: { group: entry.map.group, num: entry.map.num }, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, raw, anchors: { 0: p, 1: f }, trainerAnchors: [f] };
+}

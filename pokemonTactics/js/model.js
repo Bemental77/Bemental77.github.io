@@ -141,7 +141,7 @@ export function createTactics(env) {
       m.queue.push(...msgSteps(it.text));
     }
     if (leader) m.queue.push({ k: 'look', cell: leader.cell });           // the camera pans to the foe while the challenge is read, back at the banner
-    m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })));
+    if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })));     // (a wild battle has no trainer to challenge)
     m.queue.push({ k: 'banner', side: 0, turn: 1, t: 0 });
     return m;
   }

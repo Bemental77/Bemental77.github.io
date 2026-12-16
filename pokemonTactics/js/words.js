@@ -58,6 +58,15 @@ export const WORDS = Object.freeze({
   skip: 'SKIP',
   next: 'NEXT',
   saved: 'SAVED',
+  // the world map
+  wild: 'WILD POK{E}MON',
+  wildBattle: 'WILD BATTLE',
+  center: 'POK{E}MON CENTER',
+  party: 'PARTY',
+  save: 'SAVE',
+  swap: 'SWAP',
+  healed: 'YOUR POK{E}MON ARE HEALED',
+  hpOf: 'HP {a}/{b}',
 });
 
 const used = new Set();
