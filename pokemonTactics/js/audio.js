@@ -49,7 +49,7 @@
 //   the phase banner       SE-MUGSHOT, as the banner sweeps in
 //   the send-out           a trainer's / your Pokemon: se_ball_open and its cry as it appears; a wild Pokemon: its cry
 //   a step on the map      SE-BRIDGE-WALK each cell, SE-LEDGE over a ledge
-//   the map cursor         se_cursor each cell, when CURSOR SE is ON (the map menu; default ON)
+//   the map cursor         se_cursor each cell, when CLICK is ON (the map menu; default ON)
 //   a miss                 se_flee (the ROM's dodge whoosh) on the contact frame
 //   a stat change          SE-M-STAT-INCREASE / SE-M-STAT-DECREASE before its line
 //   an item used           se_use_item
@@ -179,10 +179,12 @@ export function songFor(c, plan0) {
   const endStep = (m) => (m && m.cur && (m.cur.k === 'clear' || m.cur.k === 'over') ? m.cur : m && !m.cur && m.queue && m.queue[0] && (m.queue[0].k === 'clear' || m.queue[0].k === 'over') ? m.queue[0] : null);
   const overOf = (m) => (m && m.scene === 'result' && m.result ? m.result : endStep(m) ? { winner: endStep(m).winner } : null);
   switch (c.scene) {
-    case 'title': case 'zone': case 'starter': return T('title', 'title');
+    case 'title': case 'zone': case 'fmode' /* [trackA:fainting] */: case 'starter': return T('title', 'title');
     case 'world': case 'party': case 'member': case 'bag': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
+    case 'ow': case 'card': case 'chron': return c.ow && c.ow.music > 0 && (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');   // (story) the ROM map's own song
     case 'center': return T('heal', 'pokecenter');
+    case 'prepmap':                                            // [track-b:prep] PREPARATIONS' map: the deploy screen's song
     case 'deploy': {
       const p = c.pending;
       if (p && p.kind === 'wild') return T(plan.fieldSong[plan.nodeIndex(p.node)] || plan.nodes[plan.nodeIndex(p.node)]);
@@ -204,6 +206,16 @@ export function songFor(c, plan0) {
       if (rows.some((r) => r.up)) return T('levelup', v);
       return T(v);
     }
+    // [track-b] begin -- the rank-ups: the victory music goes on; PROMOTION: the ROM's evolution song while the forms flash, its 'evolved' fanfare when
+    // the evolution completes (then the victory music); a cancelled one: the evolution song stops for the victory music
+    case 'bond': return T(victoryKey(battleClasses()));
+    case 'promote': {
+      const P = c.promo, v = c.battle ? victoryKey(battleClasses()) : (c.run ? plan.nodes[plan.nodeIndex(c.run.at)] : 'town');
+      if (P && P.phase === 'anim') return T('evolution');
+      if (P && P.phase === 'done') return T('evolved', v);
+      return T(v);
+    }
+    // [track-b] end
     case 'lost': return T('defeat', 'result_lose');
     case 'quick': {
       const o = overOf(c.inner);
@@ -229,7 +241,7 @@ export function stageBattleSong(m, key, plan, enc = 0, wild = false) {
 }
 
 /** PURE: the presentation's sounds a step from stage model ma to mb asks for (see the header): [{ se: music_map key } | { sg: ROM name } |
- *  { cry: species, mode } | { low: true } | { lowStop: true }]. me = the player's side (0 in the campaign). tick: the CURSOR SE setting. */
+ *  { cry: species, mode } | { low: true } | { lowStop: true }]. me = the player's side (0 in the campaign). tick: the CLICK setting. */
 export function cuesBetween(ma, mb, me = 0, action = null) {
   const out = [];
   if (!mb || !mb.shown) return out;
@@ -258,7 +270,7 @@ export function cuesBetween(ma, mb, me = 0, action = null) {
     if (u && u.side === me && ca.to > 0 && ca.to < ca.from && lowHp(ca.to, u.maxHp)) out.push({ low: true });
   }
   if (cb && cb.k === 'endDuel' && !(ca && ca.k === 'endDuel')) out.push({ lowStop: true });
-  // the map cursor: a cell moved in the free map (CURSOR SE, the map menu)
+  // the map cursor: a cell moved in the free map (CLICK, the map menu)
   if (action && /^(up|down|left|right)$/.test(action) && ma && ma.mode === 'free' && mb.mode === 'free' && ma.cursor !== mb.cursor && (!mb.gx || mb.gx.tick !== false)) out.push({ se: 'se_cursor' });
   // a STATUS card opens: its Pokemon's cry
   if (mb.mode === 'status' && mb.status && !(ma && ma.mode === 'status' && ma.status && ma.status.unit === mb.status.unit)) { const u = mb.sim.units.find((x) => x.id === mb.status.unit); if (u) out.push({ cry: u.species, mode: 'normal' }); }
@@ -298,6 +310,10 @@ export function criesBetween(a, b) {
   if (fs) out.push({ species: fs.species, mode: 'faint' });
   const ra = a.run ? a.run.roster.length : 0, rb = b.run ? b.run.roster.length : 0;
   if (b.run && rb > ra && (a.scene === 'starter' || a.scene === 'recruit')) out.push({ species: b.run.roster[rb - 1].species, mode: 'normal' });
+  // [track-b:promote] the evolution scene: the old form's cry as it begins (the ROM's), the new form's when it completes
+  const pa = a.scene === 'promote' && a.promo ? a.promo : null, pb = b.scene === 'promote' && b.promo ? b.promo : null;
+  if (pb && pb.phase === 'anim' && pb.t <= 1 && !(pa && pa.phase === 'anim' && pa.q[0] && pb.q[0] && pa.q[0].ri === pb.q[0].ri)) out.push({ species: b.run.roster[pb.q[0].ri].species, mode: 'normal' });
+  if (pb && pb.phase === 'done' && !(pa && pa.phase === 'done')) out.push({ species: b.run.roster[pb.q[0].ri].species, mode: 'normal' });
   return out;
 }
 /** The unit whose faint animation starts between stage models ma and mb, or null. */
@@ -377,7 +393,7 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
   let wrapped = null;
   const sys = soundMod.createSoundSystem({ page: 'tactics', effects: true, bar: false, input: () => input, storage, enableDomNav, ownNav: true, loadMap: async () => (wrapped = wrapMap(mapMod || await import('../../pokemonarena/js/music_map.js'))), onPanelOpen, onPanelClose });
   const A = { want: null, plan: null, cries: 0, sfx: 0, log: [], low: null, lows: 0, deferred: null };
-  const note = (rec) => { A.log.push(rec); if (A.log.length > 300) A.log.shift(); };
+  const note = (rec) => { A.log.push(rec); if (A.log.length > 5000) A.log.shift(); };   // (a whole battle: footsteps and move-animation cues fill 300 in one stage)
   function want(s) {
     const d = sys.director.state();
     // a queued fanfare that has now started: give it back its own 'then'

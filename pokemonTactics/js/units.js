@@ -197,6 +197,7 @@ export function memberUnits(pack, members) {
     const rec = { species: mb.species, level: mb.level, nature: 0, abilitySlot: 0, heldItem: mb.held | 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(PLAYER_IV), gender: genderFor(sp) };
     const u = makeUnit(pack, 0, slot, rec);
     if (Number.isInteger(mb.hp)) u.hp = Math.max(1, Math.min(u.maxHp, mb.hp));       // the HP the member carries on the world map (absent = full)
+    if (Array.isArray(mb.bond) && mb.bond.length) u.bond = mb.bond.map(([l, r]) => ['P' + l, r]);   // [track-b:support] the ranks this battle began with (support.js)
     return u;
   });
 }

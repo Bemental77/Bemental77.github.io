@@ -1,0 +1,118 @@
+{
+ "schema": 1,
+ "note": "SHA-1 of each beat's decoded ROM lines; hashes only",
+ "beats": {
+  "mom": {
+   "n": 9,
+   "sha1": "a0b40b30b91cce600e33d9fafce52e93a7b7a2f3"
+  },
+  "oak-stops-you": {
+   "n": 8,
+   "sha1": "4f342fb5adac182fb8aaa1ba6a42adb4f2a661c6"
+  },
+  "lab-intro": {
+   "n": 12,
+   "sha1": "7ae6794bd40ccbd4f34fc1d7f5082b1b11086cb7"
+  },
+  "starter": {
+   "n": 39,
+   "sha1": "d40858c4cfa9951a103f1f44807cafc69d8bc623"
+  },
+  "lab-rival": {
+   "n": 45,
+   "sha1": "6f2b16f33027e18584a1cef5e0ffa282c20ac61b"
+  },
+  "route1-clerk": {
+   "n": 8,
+   "sha1": "e22f514cf99720a78d61e4f7ab8ee6145096a450"
+  },
+  "oaks-parcel": {
+   "n": 5,
+   "sha1": "b137f55245b8f84e39c81b6609a64a05fd38e096"
+  },
+  "pokedex": {
+   "n": 103,
+   "sha1": "4997a227be0ff3eee75e2f731a88b6364b4ed176"
+  },
+  "town-map": {
+   "n": 38,
+   "sha1": "3b23b9ac679add077759465bcc28ca3456218dd3"
+  },
+  "old-man": {
+   "n": 28,
+   "sha1": "c16b3709ae4f18a97877cb66814dd1b10646cfa2"
+  },
+  "forest-east": {
+   "n": 4,
+   "sha1": "bd2ba6a23e73198ee3821bbfa6d2e7d1d3094f98"
+  },
+  "forest-north": {
+   "n": 4,
+   "sha1": "67e27c70a04ff5fe129af4384af50374ac70dd3d"
+  },
+  "museum": {
+   "n": 7,
+   "sha1": "b207311f0c97fff3634473b779a3d5b7c4b6452a"
+  },
+  "pewter-guide": {
+   "n": 12,
+   "sha1": "38f2bac1bc268888679b78b688ac192fad175ee8"
+  },
+  "liam": {
+   "n": 5,
+   "sha1": "0a0f412b015b2d7173d43f41ee8b6b7fc3e973c3"
+  },
+  "brock": {
+   "n": 28,
+   "sha1": "9707ee24da01998574363321c7a373499a260f29"
+  },
+  "running-shoes": {
+   "n": 39,
+   "sha1": "fcdf7b7a8bed36c87a3dd7ceec59612c1573caa7"
+  },
+  "route3-west": {
+   "n": 6,
+   "sha1": "cb2525597417662c74ff8fed29693f8dacf421d4"
+  },
+  "route3-east": {
+   "n": 6,
+   "sha1": "38f971ec5b62e09178d564619b504c462cd8921d"
+  },
+  "mtmoon-1f": {
+   "n": 3,
+   "sha1": "eeb6be3f7395b5461a2931693b96d1fcdc8815fc"
+  },
+  "mtmoon-b2f": {
+   "n": 4,
+   "sha1": "4ba8fb94e90a17423c97938c42d37fe0fe1f51a0"
+  },
+  "cerulean-rival": {
+   "n": 75,
+   "sha1": "362cf3412c1515f010abe9bb37ffa952af384704"
+  },
+  "nugget-bridge": {
+   "n": 6,
+   "sha1": "b7412321f2b1fcf56608f11baa0109c55553ae37"
+  },
+  "nugget-recruiter": {
+   "n": 32,
+   "sha1": "42e6876053d8ddbee67e0461eb8441a7bc3bfaf9"
+  },
+  "bill": {
+   "n": 41,
+   "sha1": "d23847b99651eb68da7dc6aa05cc88c67cf352ac"
+  },
+  "cerulean-gym": {
+   "n": 5,
+   "sha1": "4e80550d2f5d81ccf0827e38eb383d2dcfaa6707"
+  },
+  "misty": {
+   "n": 19,
+   "sha1": "a5746112c140540e3b2201c6d81e70b8c416ee58"
+  },
+  "dig-grunt": {
+   "n": 6,
+   "sha1": "06038469f2755b263c0937eea7fbeea95fe8aac1"
+  }
+ }
+}

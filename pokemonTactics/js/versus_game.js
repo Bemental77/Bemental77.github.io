@@ -11,7 +11,7 @@ import { typeEffectiveness } from '../../pokemonarena/js/tables.js';
 import { loadStage, loadCampaignStage } from './field.js';
 import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
-import { replay } from './sim.js';
+import { replay, RULE_FEATURES } from './sim.js';   // [rules:features]
 import { versusUnits } from './versus_rules.js';
 import { word } from './words.js';
 
@@ -54,6 +54,6 @@ export function buildVersusStage(kit, { stage, teams, names, me }) {
   const screen = createScreen({ ui, world, art, stage });
   return {
     stage, units, env, tactics, screen,
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: env.stage.anchors, units, commands }, combat),
+    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: env.stage.anchors, units, commands, feat: RULE_FEATURES /* [rules:features] both peers play this build's features (the hello refuses others) */ }, combat),
   };
 }

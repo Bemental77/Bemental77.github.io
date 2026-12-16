@@ -25,7 +25,7 @@ const { spawnCells } = await tmod('reach.js');
 const { loadFieldStage } = await tmod('field.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 /** (zones) title -> NEW GAME -> (CHOOSE A STARTING ZONE: JOHTO, the first row) -> the starter under the cursor -> YES */
-const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; return G.C.press(G.C.press(m, 'a').model, 'a').model; };
+const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; if (m.scene === 'fmode') m = G.C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */ return G.C.press(G.C.press(m, 'a').model, 'a').model; };
 const SMJ = (await tmod('story.js')).regionManifest(storyManifest, 'johto');       // (zones) the Johto zone as a schema-1 manifest
 const { C, story, region } = G, pack = G.kit.pack, SW = G.saveWorld, NODES = region.nodes;
 const idx = (id) => NODES.findIndex((n) => n.id === id);
@@ -152,7 +152,7 @@ function fight(m) {
 function journey(seed, starterIdx) {
   const log = {};
   let m = C.init({ seed });
-  m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model;     // (zones) NEW GAME -> JOHTO
+  m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */     // (zones) NEW GAME -> JOHTO
   while (m.cur !== starterIdx) m = C.press(m, 'right').model; m = C.press(C.press(m, 'a').model, 'a').model;
   log.world0 = m;
   m = walkTo(m, 'cherrygrove'); log.arrived = m;
@@ -359,6 +359,7 @@ async function browserJourney(page) {
   await ev(`${H}.pause(true)`);
   await key('a');
   if ((await ev(`${H}.campaign().scene`)) === 'zone') await key('a');      // (zones) CHOOSE A STARTING ZONE: JOHTO
+  if ((await ev(`${H}.campaign().scene`)) === 'fmode') await key('a');     // [trackA:fainting] FAINTED POKeMON: CASUAL
   for (let i = 0; i < 3 && (await ev(`${H}.campaign().cur`)) !== jStarter; i++) await key('right');
   await key('a'); await key('a');
   let cv = await ev(`${H}.cview()`);
@@ -393,7 +394,7 @@ async function browserJourney(page) {
   cv = await ev(`${H}.cview()`);
   c.ok(cv.scene === 'gain' || cv.scene === 'story', 'browser: the wild battle is won', cv.scene);
   await shot('b07_wild_gain');
-  await key('a');
+  for (let i = 0; i < 30 && ['story', 'gain'].includes(await ev(`${H}.campaign().scene`)); i++) await key('a');   // (tfix-4) A fills the EXP bars, then each level-up page
   if ((await ev(`${H}.campaign().scene`)) === 'recruit') { await ev(`${H}.tick(1)`); await shot('b08_wild_recruit'); await key('a'); }
   c.eq([(await camp()).scene, (await camp()).run.at], ['world', 'route30'], 'browser: back on the map at Route 30 after the wild battle');
   await tapNode('cherrygrove');

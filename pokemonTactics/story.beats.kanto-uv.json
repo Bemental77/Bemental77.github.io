@@ -1,0 +1,918 @@
+{
+ "schema": 1,
+ "zone": "kanto-uv",
+ "rom": "uv",
+ "engine": "frlg",
+ "start": {
+  "map": {
+   "group": 4,
+   "num": 1
+  },
+  "x": 6,
+  "y": 6,
+  "dir": "up"
+ },
+ "chapters": [
+  {
+   "id": "pallet",
+   "title": {
+    "section": 88
+   },
+   "walk": true,
+   "node": "pallet",
+   "start": {
+    "map": {
+     "group": 4,
+     "num": 1
+    },
+    "x": 6,
+    "y": 6,
+    "dir": "up"
+   },
+   "area": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "until": {
+    "var": 16469,
+    "op": ">=",
+    "value": 4
+   },
+   "stages": [
+    "lab-rival"
+   ],
+   "requires": [],
+   "beats": [
+    {
+     "id": "mom",
+     "kind": "town",
+     "map": {
+      "group": 4,
+      "num": 0
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    },
+    {
+     "id": "oak-stops-you",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 0
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      }
+     ],
+     "requires": []
+    },
+    {
+     "id": "lab-intro",
+     "kind": "scene",
+     "map": {
+      "group": 4,
+      "num": 3
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16469,
+       "value": 1
+      }
+     },
+     "requires": [
+      "oak-stops-you"
+     ]
+    },
+    {
+     "id": "starter",
+     "kind": "scene",
+     "map": {
+      "group": 4,
+      "num": 3
+     },
+     "trigger": {
+      "object": 5
+     },
+     "alt": [
+      {
+       "object": 6
+      },
+      {
+       "object": 7
+      }
+     ],
+     "pick": {
+      "1": 5,
+      "7": 6,
+      "4": 7
+     },
+     "requires": [
+      "lab-intro"
+     ]
+    },
+    {
+     "id": "lab-rival",
+     "kind": "battle",
+     "map": {
+      "group": 4,
+      "num": 3
+     },
+     "trigger": {
+      "coord": 3
+     },
+     "alt": [
+      {
+       "coord": 4
+      },
+      {
+       "coord": 5
+      }
+     ],
+     "stage": "lab-rival",
+     "requires": [
+      "starter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parcel",
+   "title": {
+    "section": 89
+   },
+   "walk": true,
+   "node": "viridian",
+   "start": null,
+   "area": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "until": {
+    "var": 16471,
+    "op": ">=",
+    "value": 1
+   },
+   "requires": [
+    "pallet"
+   ],
+   "beats": [
+    {
+     "id": "route1-clerk",
+     "kind": "town",
+     "map": {
+      "group": 3,
+      "num": 19
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    },
+    {
+     "id": "oaks-parcel",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 3
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16471,
+       "value": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pokedex",
+   "title": {
+    "section": 88
+   },
+   "walk": true,
+   "node": "pallet",
+   "start": null,
+   "area": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "until": {
+    "var": 16469,
+    "op": ">=",
+    "value": 6
+   },
+   "requires": [
+    "parcel"
+   ],
+   "beats": [
+    {
+     "id": "pokedex",
+     "kind": "scene",
+     "map": {
+      "group": 4,
+      "num": 3
+     },
+     "trigger": {
+      "object": 4
+     }
+    },
+    {
+     "id": "town-map",
+     "kind": "town",
+     "map": {
+      "group": 4,
+      "num": 2
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "old-man",
+   "title": {
+    "section": 89
+   },
+   "walk": true,
+   "node": "viridian",
+   "start": null,
+   "area": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "until": {
+    "var": 16465,
+    "op": ">=",
+    "value": 2
+   },
+   "requires": [
+    "pokedex"
+   ],
+   "gates": [
+    "forest-east"
+   ],
+   "beats": [
+    {
+     "id": "old-man",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 1
+     },
+     "trigger": {
+      "coord": 2
+     },
+     "alt": [
+      {
+       "coord": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forest",
+   "title": {
+    "section": 126
+   },
+   "walk": false,
+   "node": "viridian-forest",
+   "start": null,
+   "area": [],
+   "until": {
+    "all": [
+     {
+      "flag": 1382,
+      "set": true
+     },
+     {
+      "flag": 1384,
+      "set": true
+     }
+    ]
+   },
+   "requires": [
+    "old-man"
+   ],
+   "stages": [
+    "forest-east",
+    "forest-north"
+   ],
+   "beats": [
+    {
+     "id": "forest-east",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 0
+     },
+     "trigger": {
+      "object": 3
+     },
+     "stage": "forest-east"
+    },
+    {
+     "id": "forest-north",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 0
+     },
+     "trigger": {
+      "object": 5
+     },
+     "stage": "forest-north"
+    }
+   ]
+  },
+  {
+   "id": "pewter",
+   "title": {
+    "section": 90
+   },
+   "walk": true,
+   "node": "pewter",
+   "start": {
+    "map": {
+     "group": 3,
+     "num": 2
+    },
+    "x": 21,
+    "y": 38,
+    "dir": "up"
+   },
+   "area": [
+    [
+     3,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "until": {
+    "var": 16492,
+    "op": ">=",
+    "value": 2
+   },
+   "requires": [
+    "forest"
+   ],
+   "stages": [
+    "pewter-liam",
+    "pewter-brock"
+   ],
+   "gates": [
+    "route3-west"
+   ],
+   "beats": [
+    {
+     "id": "museum",
+     "kind": "town",
+     "map": {
+      "group": 6,
+      "num": 0
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    },
+    {
+     "id": "pewter-guide",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 2
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "liam",
+     "kind": "battle",
+     "map": {
+      "group": 6,
+      "num": 2
+     },
+     "trigger": {
+      "object": 2
+     },
+     "stage": "pewter-liam"
+    },
+    {
+     "id": "brock",
+     "kind": "battle",
+     "map": {
+      "group": 6,
+      "num": 2
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "pewter-brock",
+     "requires": [
+      "liam"
+     ]
+    },
+    {
+     "id": "running-shoes",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 2
+     },
+     "trigger": {
+      "coord": 4
+     },
+     "alt": [
+      {
+       "coord": 5
+      },
+      {
+       "coord": 6
+      }
+     ],
+     "requires": [
+      "brock"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mt-moon",
+   "title": {
+    "section": 127
+   },
+   "walk": false,
+   "node": "mt-moon",
+   "start": null,
+   "area": [],
+   "until": {
+    "flag": 1631,
+    "set": true
+   },
+   "requires": [
+    "pewter"
+   ],
+   "stages": [
+    "route22-rival",
+    "route3-west",
+    "route3-east",
+    "mtmoon-1f",
+    "mtmoon-b2f"
+   ],
+   "beats": [
+    {
+     "id": "route3-west",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 21
+     },
+     "trigger": {
+      "object": 8
+     },
+     "stage": "route3-west"
+    },
+    {
+     "id": "route3-east",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 21
+     },
+     "trigger": {
+      "object": 4
+     },
+     "stage": "route3-east"
+    },
+    {
+     "id": "mtmoon-1f",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 1
+     },
+     "trigger": {
+      "object": 5
+     },
+     "stage": "mtmoon-1f"
+    },
+    {
+     "id": "mtmoon-b2f",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 3
+     },
+     "trigger": {
+      "object": 5
+     },
+     "stage": "mtmoon-b2f"
+    }
+   ]
+  },
+  {
+   "id": "cerulean",
+   "title": {
+    "section": 91
+   },
+   "walk": true,
+   "node": "cerulean",
+   "start": {
+    "map": {
+     "group": 3,
+     "num": 3
+    },
+    "x": 1,
+    "y": 18,
+    "dir": "right"
+   },
+   "area": [
+    [
+     3,
+     3
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     3,
+     43
+    ],
+    [
+     3,
+     44
+    ],
+    [
+     30,
+     0
+    ]
+   ],
+   "until": {
+    "flag": 2081,
+    "set": true
+   },
+   "requires": [
+    "mt-moon"
+   ],
+   "stages": [
+    "cerulean-rival",
+    "nugget-bridge",
+    "cerulean-gym",
+    "cerulean-misty"
+   ],
+   "beats": [
+    {
+     "id": "cerulean-rival",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 3
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "stage": "cerulean-rival"
+    },
+    {
+     "id": "nugget-bridge",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 43
+     },
+     "trigger": {
+      "object": 4
+     },
+     "stage": "nugget-bridge",
+     "requires": [
+      "cerulean-rival"
+     ]
+    },
+    {
+     "id": "nugget-recruiter",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 43
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "bill",
+     "kind": "town",
+     "map": {
+      "group": 30,
+      "num": 0
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    },
+    {
+     "id": "cerulean-gym",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 5
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "cerulean-gym"
+    },
+    {
+     "id": "misty",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 5
+     },
+     "trigger": {
+      "object": 3
+     },
+     "stage": "cerulean-misty",
+     "requires": [
+      "cerulean-gym"
+     ]
+    },
+    {
+     "id": "dig-grunt",
+     "kind": "town",
+     "map": {
+      "group": 3,
+      "num": 3
+     },
+     "trigger": {
+      "object": 12
+     },
+     "optional": true
+    }
+   ]
+  }
+ ]
+}

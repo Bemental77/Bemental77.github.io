@@ -24,7 +24,10 @@
 //   the ROM move animation: a cut-in with the animator's own picture and sounds (ON), sounds only (MAP), none (OFF); Growl plays a cry [F81/F163]
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeCounter, readRom, tmod, tfile, root, J, startServer, stopServer, reapLeaks, BASE, CDP0, sleep, fnv } from './pokemonTactics_lib.mjs';
+import { makeCounter, readRom, tmod, tfile, root, J, startServer, stopServer, reapLeaks, BASE, CDP0, sleep, fnv, outDir } from './pokemonTactics_lib.mjs';
+const { writePNG, scaleRGBA } = await import('./arena_png.mjs');
+const shots = outDir('present');   // contact sheets (PNG) for a person to look at; never committed
+const png = (rgba, n) => writePNG(path.join(shots, n + '.png'), 480, 320, scaleRGBA(240, 160, rgba, 2).rgba);
 import { G, quick, campaignStage, playCampaignStage } from './pokemonTactics_genre_lib.mjs';
 import { makePlayer } from './pokemonTactics_play.mjs';
 
@@ -229,17 +232,21 @@ for (const sp of ['1x', '4x']) {
 /* ---------------------------------------------------------------- 2. the campaign: EXP screen, loss, cards */
 {
   let cc = campaignStage('cherrygrove', { seed: 3, level: 4 });
+  // every member one EXP point short of its next level, so the win surely levels somebody up (the level-up page is tested, never skipped)
+  { const { expAt } = await tmod('progress.js'); for (const m of cc.run.roster) m.exp = expAt(G.kit.pack, m.species, m.level + 1) - 1; }
   cc = playCampaignStage(cc, { maxSteps: 600000 }).c;
   while (cc.scene === 'story') cc = G.press(cc, 'a').model;
   c.eq(cc.scene, 'gain', 'the Cherrygrove win reaches the EXP screen');
   if (cc.scene === 'gain') {
     const v0 = G.C.view(cc);
     c.eq([v0.header, v0.phase], [word('victory'), 'fill'], 'the EXP screen\'s header says VICTORY and its bars start filling');
+    png(G.render(cc).rgba, 'gain-start');
     const plan = A.buildSongPlan({ rom, G, manifest: JSON.parse(fs.readFileSync(tfile('stage.manifest.json'), 'utf8')) });
     c.eq(A.songFor(cc, plan).key, 'victory', 'the bars fill under the victory music');
     const cues = []; let prev = cc, bars = [];
-    for (let i = 0; i < 400 && cc.gain.phase === 'fill'; i++) { cc = G.tick(cc).model; cues.push(...A.campaignCues(prev, cc, plan)); bars.push(G.C.view(cc).cells.map((x) => x.bar)); prev = cc; }
+    for (let i = 0; i < 400 && cc.gain.phase === 'fill'; i++) { cc = G.tick(cc).model; cues.push(...A.campaignCues(prev, cc, plan)); bars.push(G.C.view(cc).cells.map((x) => x.bar)); if (i === 24) png(G.render(cc).rgba, 'gain-filling'); prev = cc; }
     const up = cc.gain.rows.some((r) => r.up);
+    c.ok(up, 'somebody levelled up (a member one EXP point short of its level)');
     c.ok(bars.length > 20 && bars.some((b, i) => i && J(b) !== J(bars[i - 1])), 'the ROM EXP bars move as they fill (' + bars.length + ' frames)');
     c.ok(!up || cues.some((q) => q.se === 'se_exp_max'), 'a bar that fills up plays SE-EXP-MAX (the level counts up on it)', J(cues));
     c.ok(A.campaignCues({ scene: 'story' }, { ...cc, gain: { ...cc.gain, phase: 'fill' } }).some((q) => q.se === 'se_exp'), 'the fill starts with SE-EXP');
@@ -248,7 +255,7 @@ for (const sp of ['1x', '4x']) {
       const v = G.C.view(cc);
       c.ok(/grew to Lv\. \d+!$/.test(v.msg.join(' ')) && v.lvPanel && v.lvPanel.rows.length === 6 && v.lvPanel.rows.every((r) => r.rise >= 0) && v.lvPanel.rows.some((r) => r.rise > 0), 'a level-up page: the ROM "grew to Lv." line and the six stats with their rise', J({ msg: v.msg, rows: v.lvPanel && v.lvPanel.rows }));
       c.eq(A.songFor(cc, plan).key, 'levelup', 'the level-up fanfare plays on the level-up page');
-      const fr = G.render(cc).rgba; c.ok(new Set(Array.from({ length: 400 }, (_, i) => fr[i * 384])).size > 4, 'the level-up page is drawn');
+      const fr = G.render(cc).rgba; png(fr, 'levelup-page'); c.ok(new Set(Array.from({ length: 400 }, (_, i) => fr[i * 384])).size > 4, 'the level-up page is drawn');
     }
     for (let i = 0; i < 40 && cc.scene === 'gain'; i++) cc = G.press(cc, 'a').model;
     c.ok(cc.scene !== 'gain', 'A steps through the EXP screen to the next screen (' + cc.scene + ')');
@@ -260,9 +267,10 @@ for (const sp of ['1x', '4x']) {
   c.eq(cc.scene, 'lost', 'a level-5 squad loses the Violet Gym');
   if (cc.scene === 'lost') {
     const v0 = G.C.view(cc);
+    png(G.render(cc).rgba, 'lost-whiteout');
     c.ok(v0.msg && /out of usable/.test(v0.msg.join(' ')) && !v0.menu, 'the loss opens on the ROM white-out line, no menu yet', J(v0.msg));
     let k = 0; while (G.C.view(cc).msg && !G.C.view(cc).menu && k++ < 6) cc = G.press(cc, 'a').model;
-    const v = G.C.view(cc);
+    const v = G.C.view(cc); png(G.render(cc).rgba, 'lost-retry');
     c.ok(v.menu && v.menu.rows.map((r) => r.id).join() === 'retry,back', 'then RETRY / BACK');
     const w = Math.max(...v.msg.map((ln) => G.kit.ui.measure('normal', ln)));
     c.ok(w <= v.msgW && v.msgW + 8 + 6 <= v.menu.x, 'the loss line wraps left of the RETRY / BACK window (' + w + ' px of ' + v.msgW + ', window at ' + v.menu.x + ')');
@@ -340,7 +348,7 @@ for (const sp of ['1x', '4x']) {
     for (let i = 0; i < 200000; i++) {
       const r = TA.frame(m, T, setting);
       if (r) { m = r; ended++; c.ok(m.cur && m.cur.k === 'strike' && m.cur.cut === 1, setting + ': when the cut-in ends the strike goes straight to its contact'); if (ended >= 2) break; }
-      if (TA.active()) { cutFrames++; if (cutFrames === 30) { cut0 = TA.render().rgba; map0 = quick.screen.render(T.view(m)).rgba; } continue; }
+      if (TA.active()) { cutFrames++; if (cutFrames === 30) { cut0 = TA.render().rgba; map0 = quick.screen.render(T.view(m)).rgba; if (setting === 'on') png(cut0, 'cutin-30'); } if (setting === 'on' && cutFrames === 12) png(TA.render().rgba, 'cutin-12'); continue; }
       const k = p.next(m); if (k === null) break; m = k === 'tick' ? T.tick(m).model : T.press(m, k).model;
       if (setting !== 'on' && TA.state().bgRuns >= 2 && !TA.active()) { for (let j = 0; j < 120; j++) { TA.frame(m, T, setting); } break; }
       if (setting === 'off' && i > 20000) break;

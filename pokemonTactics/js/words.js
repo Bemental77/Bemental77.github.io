@@ -196,8 +196,8 @@ export const WORDS = Object.freeze({
   txAnimOn: 'ANIM ON',                    // the ROM move animations as a cut-in (FE's battle animations ON)
   txAnimMap: 'ANIM MAP',                  // on the map only: the strike, the blink, the number, and the move's ROM sounds
   txAnimOff: 'ANIM OFF',                  // on the map only, the move's ROM sounds off (the hit sound stays)
-  txTickOn: 'CURSOR SE ON',               // the map cursor's tick sound
-  txTickOff: 'CURSOR SE OFF',
+  txTickOn: 'CLICK ON',                   // the map cursor's tick sound
+  txTickOff: 'CLICK OFF',
   // [genre:words] begin -- (continued)
   txTimeUp: 'TIME UP',
   txEndReady: '{n} READY. END TURN?',
@@ -207,6 +207,59 @@ export const WORDS = Object.freeze({
   txAiGuard: 'AI GUARD',
   txAiBoss: 'AI BOSS',
   // [genre:words] end
+  // [story:words] begin -- the story mode's own words (story_mode.js); every line a ROM character says is the ROM's
+  chapterNo: 'CHAPTER {n}',              // the chapter card's label over the ROM section name (FFT)
+  storyRow: 'STORY',                     // world-map menu: walk the chapter waiting at this node
+  storyLater: 'NOT YET',                 // a ROM trainer whose stage comes later in the campaign order
+  storyNoStage: 'NO BATTLE HERE',        // a ROM trainer with no campaign stage
+  ow_chronicle: 'CHRONICLE',
+  ow_party: 'PARTY',
+  ow_save: 'SAVE',
+  ow_world: 'WORLD MAP',
+  ow_title: 'TITLE',
+  chronEvents: 'EVENTS',
+  chronLog: 'LOG',
+  chronEmpty: 'NOTHING YET',
+  // [story:words] end
+  // [trackA:words] begin -- BREAK (sim.js feature 'break'), the CLASSIC / CASUAL fainting modes (fainting.js)
+  txBreak: 'BREAK',
+  txBreakCue: 'BREAK! NO COUNTER.',
+  fmHeader: 'FAINTED POK{E}MON',
+  fmClassic: 'CLASSIC',
+  fmCasual: 'CASUAL',
+  fmClassicHint1: 'A POK{E}MON THAT FAINTS IN A STORY',   // (the two lines of the message box, each a whole entry: the rule audit)
+  fmClassicHint2: 'BATTLE LEAVES THE TEAM FOR GOOD.',
+  fmCasualHint1: 'A POK{E}MON THAT FAINTS COMES BACK',
+  fmCasualHint2: 'AFTER THE BATTLE.',
+  fmGone: 'IT HAS LEFT THE TEAM FOR GOOD.',
+  // [trackA:words] end
+  // [track-b:words] begin -- PREPARATIONS, PROMOTION, SUPPORTS (RULES.md)
+  prepMap: 'MAP',
+  prepItems: 'ITEMS',
+  formation: 'FORMATION',
+  swapWith: 'SWAP WITH?',
+  promotion: 'PROMOTION',
+  chooseForm: 'CHOOSE A FORM',
+  cancel: 'CANCEL',
+  canEvolve: 'EVOLVE',
+  supports: 'SUPPORTS',
+  support: 'SUPPORT',
+  supUp: 'RANK UP',
+  supPts: '{a}/{b}',
+  supMark: 'SUP+{n}',
+  noSupports: 'NO SUPPORTS YET',
+  rankC: 'C',
+  rankB: 'B',
+  rankA: 'A',
+  // [track-b:words] end
+  // [mapx:words] begin -- Track C: fog of war and reinforcements
+  mxFog: 'FOG OF WAR',
+  mxWaveAt: 'REINFORCEMENTS TURN {n}',
+  mxWave: 'REINFORCEMENTS!',
+  mxWaveSoon: 'REINFORCEMENTS INCOMING',
+  mxAmbush: 'AMBUSH!',
+  mxFogHint: 'FOES HIDE OUTSIDE YOUR SIGHT',
+  // [mapx:words] end
 });
 
 const used = new Set();
