@@ -215,6 +215,32 @@ export function createScreen({ ui, world, art, stage }) {
     h.textCentre(f, 'small', t.lines[0], x + w / 2, y - 3);
     h.textCentre(f, 'small', t.lines[1], x + w / 2, y + 10, t.side === 0 ? TEXT.dark : TEXT.red);
   }
+  // the unit STATUS screen: the ROM front sprite, name, level, HP, types, the five stats with their stages, MOV, and every move with its type and PP
+  function drawStatus(f, st) {
+    ui.drawWindow(f, 8, 8, 224, 144);
+    let sp = null; try { sp = ui.sprite(st.species, 'foe', { frame: 0 }); } catch (_e) { sp = null; }
+    if (sp) f.blit(64, 64, sp.rgba, 10, 6 + sp.yOffset - sp.elevation);
+    h.text(f, 'normal', h.fitText('normal', st.name, 92), 80, 7);
+    h.textRight(f, 'small', '{LV}' + st.level, 226, 8);
+    hpRow(f, 80, 28, st.hp, st.maxHp);
+    h.textRight(f, 'smallNarrow', st.hp + '/' + st.maxHp, 226, 23);
+    st.types.forEach((t, i) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, 80 + i * 34, 38); });
+    h.textRight(f, 'small', word('mov', { n: st.mov }), 226, 36);
+    st.stats.forEach((r, i) => {
+      const x = 14 + (i % 2) * 110, y = 66 + ((i / 2) | 0) * 11;
+      h.text(f, 'smallNarrow', r.label, x, y);
+      h.textRight(f, 'small', String(r.value), x + 80, y);
+      if (r.stage) h.text(f, 'smallNarrow', (r.stage > 0 ? '+' : '') + r.stage, x + 84, y, r.stage > 0 ? TEXT.dark : TEXT.red);
+    });
+    st.extra.forEach((r, i) => { const x = 124, y = 88 + i * 11 - (st.extra.length > 1 ? 0 : 0); if (i === 0 && st.stats.length % 2) { h.text(f, 'smallNarrow', r.label + ' ' + (r.stage > 0 ? '+' : '') + r.stage, x, y, r.stage > 0 ? TEXT.dark : TEXT.red); } });
+    st.moves.forEach((mv, i) => {
+      const y = 101 + i * 12;
+      const b = art.typeBadge(mv.type); f.blit(b.width, b.height, b.rgba, 14, y + 2);
+      h.text(f, 'small', h.fitText('small', mv.name, 88), 50, y - 3, mv.off ? COL.line : TEXT.dark);
+      h.text(f, 'smallNarrow', mv.range, 142, y - 3, mv.off ? COL.line : TEXT.dark);
+      h.textRight(f, 'smallNarrow', mv.pp + '/' + mv.maxPp, 226, y - 3, mv.off ? COL.line : TEXT.dark);
+    });
+  }
   function drawTitle(f, t, tick) {
     f.rgba.set(ui.env(0).rgba);
     let sp = null; try { sp = ui.sprite(155, 'foe', { frame: (tick >> 5) & 1 }); } catch (_e) { sp = null; }
@@ -237,6 +263,7 @@ export function createScreen({ ui, world, art, stage }) {
     if (view.moves) drawMoves(f, view.moves);
     if (view.forecast) drawForecast(f, view.forecast);
     if (view.banner) drawBanner(f, view.banner);
+    if (view.status) drawStatus(f, view.status);
     if (view.msg) h.drawMessage(f, view.msg);
     if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
     return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };

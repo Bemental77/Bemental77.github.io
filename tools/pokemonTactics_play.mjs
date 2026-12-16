@@ -78,9 +78,10 @@ export function makePlayer(game) {
       }
       case 'select': return toward(m.cursor, plan.stop, W) || 'a';
       case 'action': {
-        const want = plan.k === null ? 1 : 0;
-        if (v.menu.rows[0].disabled && want === 0) { plan.k = null; }
-        const w2 = plan.k === null ? 1 : 0;
+        // rows are found by id (FIGHT / STATUS / WAIT), never by position
+        const rowOf = (id) => v.menu.rows.findIndex((r) => r.id === id);
+        if (v.menu.rows[rowOf('fight')].disabled && plan.k !== null) { plan.k = null; }
+        const w2 = plan.k === null ? rowOf('wait') : rowOf('fight');
         return v.menu.cursor === w2 ? 'a' : (v.menu.cursor < w2 ? 'down' : 'up');
       }
       case 'moves': return v.moves.cursor === plan.k ? 'a' : (v.moves.cursor < plan.k ? 'down' : 'up');

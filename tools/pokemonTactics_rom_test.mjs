@@ -186,7 +186,7 @@ const foes = U.foeUnits(pack, trainer);
   const names = (u) => u.moves.map((m) => pack.moves[m.id].name);
   t.eq(squad.map((u) => u.moves.map((m) => m.id)), [[45, 75, 77, 235], [43, 52, 108, 98], [43, 55, 99, 44]], 'F5 squad moves = last four level-up moves at L12 (ids)');
   t.eq(sha1s(squad.map(names)), 'bcb5cd978d98de2cd63497fd034db7a972b28cb2', 'F5b the squad move names (SHA-1)');
-  t.eq(squad.map((u) => u.moves.map((m) => m.kind)), [['off', 'damage', 'off', 'off'], ['off', 'damage', 'off', 'damage'], ['off', 'damage', 'damage', 'damage']], 'F6 squad move kinds (Chikorita: Razor Leaf only)');
+  t.eq(squad.map((u) => u.moves.map((m) => m.kind)), [['foeStat', 'damage', 'off', 'off'], ['foeStat', 'damage', 'foeStat', 'damage'], ['foeStat', 'damage', 'damage', 'damage']], 'F6 squad move kinds (Growl / Leer / Smokescreen are foeStat: they lower the target stat)');
   t.eq(foes.map((u) => u.moves.map((m) => m.kind)), [['damage', 'damage', 'damage'], ['damage', 'damage', 'selfStat'], ['damage', 'damage', 'damage']], 'F7 foe move kinds (Harden selfStat)');
   t.eq(foes[1].moves[2].self, { def: 1 }, 'F8 Harden self { def: 1 }');
   t.eq(squad[0].moves[1].target, 6, 'F9 Razor Leaf target code 6');

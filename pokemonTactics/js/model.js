@@ -25,7 +25,7 @@
 //   measure(font, s) -> px             // ROM font widths (message wrapping)
 // }
 
-import { reach, pathTo, shapeCells, targetsOf, strikes, unitById, unitAt } from './reach.js';
+import { reach, pathTo, shapeCells, targetsOf, strikes, unitById, unitAt, movOf } from './reach.js';
 import { createState, step as simStep, hash as simHash } from './sim.js';
 import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
@@ -203,6 +203,7 @@ export function createTactics(env) {
         inDuel = true; pair = key;
         m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) })));
         if (!e.hit) { m.queue.push(...msgSteps(env.msg('miss', { subj: subjOf(a) }))); continue; }
+        if (e.status) continue;                                                 // a stat move: its 'stat' events say what happened
         m.queue.push({ k: 'drain', unit: e.target, from: units[e.target].hp, to: e.hp, t: 0 });
         units[e.target] = { ...units[e.target], hp: e.hp };
         const after = [];
@@ -222,7 +223,8 @@ export function createTactics(env) {
         // the ROM's own lines and words (battle_text.js), chosen as scene.js does: rose / fell with the ROM adverb for 2 and 3+ stages, and when the
         // stage did not move, "won't go any higher / lower" by the sign of the move's own stage change
         const st = env.msg('stat.' + e.stat, {}), n = Math.abs(e.delta);
-        const mv = u.moves.find((x) => x.id === e.move), want = mv && mv.self && Number.isInteger(mv.self[e.stat]) ? mv.self[e.stat] : 0;
+        const src = e.by ? m.sim.units.find((x) => x.id === e.by) : u;
+        const mv = src && src.moves.find((x) => x.id === e.move), ch = mv && (e.by ? mv.foe : mv.self), want = ch && Number.isInteger(ch[e.stat]) ? ch[e.stat] : 0;
         let line;
         if (e.delta > 0) line = env.msg('stat.up', { subj: subjOf(u), b1: st, b2: n >= 3 ? env.msg('adv.drastically', {}) : n === 2 ? env.msg('adv.sharply', {}) : '' });
         else if (e.delta < 0) line = env.msg('stat.down', { subj: subjOf(u), b1: st, b2: n >= 3 ? env.msg('adv.severely', {}) : n === 2 ? env.msg('adv.harshly', {}) : '' });
@@ -359,7 +361,7 @@ export function createTactics(env) {
   /* ------------------------------------------------------------------------------------------------ menus */
   function actionRows(m) {
     const u = unitById(m.sim, m.sel.unit);
-    return [{ id: 'fight', label: word('fight'), disabled: !canFight(m.sim, u) }, { id: 'wait', label: word('wait'), disabled: false }];
+    return [{ id: 'fight', label: word('fight'), disabled: !canFight(m.sim, u) }, { id: 'status', label: word('status'), disabled: false }, { id: 'wait', label: word('wait'), disabled: false }];
   }
   const mapMenuRows = () => [{ id: 'end', label: word('endTurn'), disabled: false }, { id: 'back', label: word('back'), disabled: false }];
   const titleRows = (m) => [...(m && m.save ? [{ id: 'continue', label: word('continue'), disabled: false }] : []), { id: 'start', label: word('start'), disabled: false }, { id: 'controls', label: word('controls'), disabled: false }];
@@ -410,12 +412,16 @@ export function createTactics(env) {
     if (m.sel.stops.indexOf(cell) < 0) return false;
     const u = unitById(m.sim, m.sel.unit);
     if (cell !== u.cell) { apply(m, { t: 'move', unit: u.id, to: cell }); m.sel.moved = true; }
-    m.mode = 'action'; m.menu = { cursor: canFight(m.sim, unitById(m.sim, u.id)) ? 0 : 1 };
+    m.mode = 'action'; m.menu = { cursor: canFight(m.sim, unitById(m.sim, u.id)) ? 0 : 2 };   // FIGHT, else WAIT (row 2; STATUS is row 1)
     return true;
   }
+  /** The unit STATUS screen (Fire Emblem / Final Fantasy Tactics): full stats, stages, MOV and moves of any unit; A or B (or a tap) returns. */
+  function openStatus(m, id) { m.status = { unit: id, back: m.mode, menu: m.menu }; m.mode = 'status'; }
+  function closeStatus(m) { const st = m.status; m.status = null; m.mode = st ? st.back : 'free'; m.menu = st ? st.menu : null; }
   function chooseAction(m, id) {
     const u = unitById(m.sim, m.sel.unit);
     if (id === 'wait') { apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
+    if (id === 'status') { openStatus(m, u.id); return; }
     if (id === 'fight') {
       if (!canFight(m.sim, u)) return;
       const first = u.moves.findIndex((_, k) => hasTargets(m.sim, u, k, u.cell));
@@ -436,6 +442,7 @@ export function createTactics(env) {
     if (m.target.cells.indexOf(cell) < 0) return false;
     m.target.i = m.target.cells.indexOf(cell);
     m.cursor = cell;
+    if (unitById(m.sim, m.sel.unit).moves[m.target.move].kind === 'foeStat') { fight(m); return true; }   // nothing to forecast: no damage, no counter
     m.mode = 'forecast';
     m.menu = { cursor: 0 };
     return true;
@@ -528,6 +535,7 @@ export function createTactics(env) {
     // the map
     if (busy(m)) { if (action === 'a' || action === 'b') skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== 0) return out();
+    if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m); return out(); }
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
     switch (m.mode) {
       case 'free': case 'select': case 'peek':
@@ -535,11 +543,12 @@ export function createTactics(env) {
         if (action === 'a') {
           if (m.mode === 'free') selectAt(m, m.cursor);
           else if (m.mode === 'select') confirmStop(m, m.cursor);
-          else { m.peek = null; m.mode = 'free'; }
+          else { const pu = m.peek && unitById(m.sim, m.peek.unit); if (pu && pu.cell === m.cursor) openStatus(m, pu.id); else { m.peek = null; m.mode = 'free'; } }
           return out();
         }
         if (action === 'b') { back(m); return out(); }
-        if (action === 'l' || action === 'r' || action === 'select') {
+        if (action === 'x' || action === 'select') { const cu = unitAt(m.sim, m.cursor); if (cu) openStatus(m, cu.id); return out(); }
+        if (action === 'l' || action === 'r') {
           if (m.mode === 'select') back(m); else if (m.mode === 'peek') { m.peek = null; m.mode = 'free'; }
           const c = unitAt(m.sim, m.cursor);
           const nx = nextReady(m, c && c.side === 0 ? c.id : null, action === 'l' ? -1 : 1);
@@ -611,6 +620,7 @@ export function createTactics(env) {
     }
     if (busy(m)) { if (click) skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== 0) return out();
+    if (m.mode === 'status') { if (click) closeStatus(m); return out(); }
     switch (m.mode) {
       case 'free': case 'select': case 'peek': case 'target': {
         const c = cellAt(m, ev.x, ev.y);
@@ -626,7 +636,7 @@ export function createTactics(env) {
           // a click off the reach: on another of your units that can still act, select it at once; anywhere else, cancel the selection
           if (!confirmStop(m, c)) { const u = unitAt(m.sim, c); back(m); if (u && u.side === 0 && order.canAct(m.sim, u.id)) selectAt(m, c); }
         }
-        else { m.peek = null; m.mode = 'free'; }
+        else { const pu = m.peek && unitById(m.sim, m.peek.unit); if (pu && pu.cell === c) openStatus(m, pu.id); else { m.peek = null; m.mode = 'free'; } }
         return out();
       }
       case 'action': case 'mapmenu': {
@@ -722,7 +732,7 @@ export function createTactics(env) {
     if (idle && m.mode === 'moves') {
       const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor];
       const range = mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 });
-      const why = cur.disabled && mv.kind === 'damage' && mv.pp > 0 ? word('noTarget') : null;          // a greyed damaging move: nothing in range
+      const why = cur.disabled && (mv.kind === 'damage' || mv.kind === 'foeStat') && mv.pp > 0 ? word('noTarget') : null;          // a greyed damaging move: nothing in range
       v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range, why };
     }
     if (idle && m.mode === 'forecast') {
@@ -745,8 +755,16 @@ export function createTactics(env) {
       const L = a.side === 0 ? a : d, R = a.side === 0 ? d : a;
       v.duel = { left: unitInfo(m, L, m.shown[L.id].hp), right: unitInfo(m, R, m.shown[R.id].hp) };
     }
+    if (!busy(m) && m.mode === 'status' && m.status) {
+      const u = unitById(s, m.status.unit);
+      if (u) v.status = { ...unitInfo(m, u, u.hp), mov: movOf(u),
+        stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => ({ label: env.msg('stat.' + k, {}), value: u.stats[k], stage: (u.stages && u.stages[k]) | 0 })),
+        extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: env.msg('stat.' + k, {}), stage: u.stages[k] })),
+        moves: u.moves.map((mv) => ({ name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
+          range: mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 }) })) };
+    }
     const a = m.cur || null;
-    if (m.scene === 'map' && !s.over && !(a && a.k === 'banner') && !v.duel && !v.forecast && !v.moves && !(a && a.k === 'msg')) {
+    if (m.scene === 'map' && !s.over && !v.status && !(a && a.k === 'banner') && !v.duel && !v.forecast && !v.moves && !(a && a.k === 'msg')) {
       const mine = s.units.filter((u) => u.side === 0 && u.alive), rdy = readyUnits(m).length;
       const up = (v.info && v.info.place === 'top') || (v.cursor && v.cursor.y - m.cam.y < 40) || (v.menu && v.menu.y < 40 && v.menu.x > 120);
       v.turnTag = { side: s.phase, place: up ? 'bottom' : 'top', lines: [word('turn', { n: s.turn }), s.phase === 0 ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };

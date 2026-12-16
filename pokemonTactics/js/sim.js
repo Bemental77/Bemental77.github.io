@@ -97,6 +97,25 @@ function fight(s, u, cmd, combat, events) {
     }
     return;
   }
+  if (m.kind === 'foeStat') {
+    // the target's stages move after the move's accuracy (combat.forecast hitPct, with the accuracy/evasion stages); no damage, no counter
+    const foe = m.foe || {};
+    for (const tid of tids) {
+      const def = unitById(s, tid);
+      if (!def || !def.alive || def.side === u.side) continue;
+      const pct = combat.forecast(u, def, m.id).hitPct;
+      const hit = !(pct < 100) || rand(s, 100) < pct;
+      events.push({ t: 'hit', unit: u.id, target: def.id, move: m.id, counter: false, status: true, hit, crit: false, roll: -1, damage: 0, hp: def.hp, pp: m.pp });
+      if (!hit) continue;
+      for (const st of STAT_ORDER) {
+        if (!(st in foe)) continue;
+        const before = def.stages[st] | 0, after = clampStage(before + foe[st]);
+        def.stages[st] = after;
+        events.push({ t: 'stat', unit: def.id, by: u.id, move: m.id, stat: st, delta: after - before, stage: after, pp: m.pp });
+      }
+    }
+    return;
+  }
   for (const tid of tids) {
     const def = unitById(s, tid);
     if (!def || !def.alive) continue;

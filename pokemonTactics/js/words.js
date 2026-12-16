@@ -22,6 +22,8 @@ export const WORDS = Object.freeze({
   enemy: 'ENEMY',
   fight: 'FIGHT',
   wait: 'WAIT',
+  status: 'STATUS',
+  mov: 'MOV {n}',
   endTurn: 'END TURN',
   back: 'BACK',
   retry: 'RETRY',

@@ -59,10 +59,13 @@ export function moveMeta(pack, moveId) {
   const mv = pack.moves[moveId];
   if (!mv) throw new RangeError('unknown move ' + String(moveId));
   const ef = EFFECTS[mv.effect];
-  let kind = 'off', self = null;
+  let kind = 'off', self = null, foe = null;
   if (mv.category !== 2 && DAMAGE_TARGETS.includes(mv.target) && engineSupports(pack).moves.has(moveId)) kind = offReason(mv) ? 'off' : 'damage';
   else if (mv.target === 7 && ef && ef.kind === 'stats' && ef.self) { kind = 'selfStat'; self = { ...ef.self }; }
-  return { id: moveId, pp: mv.pp, maxPp: mv.pp, target: mv.target, contact: !!(mv.flags && mv.flags.contact), kind, self };
+  // a status move that only changes the TARGET's stat stages (Leer, Growl, Tail Whip, Sand Attack, Smokescreen, String Shot, Screech, Charm...): aimed like a
+  // non-contact move at a foe; its stage changes are applied by sim.js after the ROM accuracy check
+  else if (mv.category === 2 && (mv.target === 1 || mv.target === 6) && ef && ef.kind === 'stats' && ef.foe && !ef.self) { kind = 'foeStat'; foe = { ...ef.foe }; }
+  return { id: moveId, pp: mv.pp, maxPp: mv.pp, target: mv.target, contact: !!(mv.flags && mv.flags.contact), kind, self, foe };
 }
 
 const typeIdOf = (pack, name) => { const t = pack.types.find((x) => x && x.name === name); return t ? t.id : -1; };
