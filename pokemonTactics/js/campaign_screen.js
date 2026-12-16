@@ -67,7 +67,8 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
   function grid(f, v) {
     const G = v.grid;
     v.cells.forEach((c, i) => cell(f, G.x + (i % G.cols) * (G.w + 4), G.y + ((i / G.cols) | 0) * G.pitch, G.w, G.h, c, i === v.cursor, v.tick | 0));
-    if (v.chip) h.chip(f, v.chip, v.chip.label, v.cursor === v.cells.length);
+    // the chip is selected when the cursor is on it, or when there is no grid cursor at all (the EXP and items screens: NEXT is the only thing A presses)
+    if (v.chip) h.chip(f, v.chip, v.chip.label, v.cursor === v.cells.length || v.cursor < 0);
   }
 
   /* ---- the world map pieces ---- */

@@ -171,6 +171,35 @@ if (JR) {
   c.eq(played, [I('victory'), I('levelup'), I('victory')], 'the victory music follows the fanfare when it ends', J(played));
   played.length = 0; au.update({ ...b, scene: 'world', run: { starter: S0, at: 'newbark', roster: [] } }); await settle();
   c.eq(director.state().want && director.state().want.key, plan.nodes[idx('newbark')], 'leaving for the map still changes the song at once');
+  // a stage with NO recruit: the EXP screen goes straight to the world map (Cherrygrove, the first stage, every new game) -- the level-up fanfare used to be
+  // cut ~1 s in there (the verifier's page log: play 947, then play 812 with no 'ended 947' between)
+  const wNode = { ...b, scene: 'world', run: { starter: S0, at: 'newbark', roster: [] } };
+  played.length = 0; au.update(b); await settle(); au.update({ ...b, scene: 'gain', gain: { rows: [{ up: true }] } }); await settle();
+  au.update(wNode); await settle();
+  c.eq([(director.state().cur || {}).index, played.includes(I(plan.nodes[idx('newbark')]))], [I('levelup'), false], 'EXP screen -> world map does NOT cut the level-up fanfare', J(played));
+  for (let k = 0; k < 3; k++) { au.update(wNode); await settle(); }
+  c.eq(played.filter((x) => x === I('levelup')).length, 1, 'the fanfare is not restarted while the world map waits for it', J(played));
+  ended(I('levelup')); await settle(); au.update(wNode); await settle();
+  // (the stand-in director here answers music_map keys only, not 'song:N' -- the page's wrapped map does -- so the hand-over is read off what it WANTS)
+  c.eq([director.state().want, played], [{ key: plan.nodes[idx('newbark')] }, [I('victory'), I('levelup')]], 'the world map\'s song is asked for when the fanfare ENDS (and the victory music is skipped)', J(played));
+  // the evolved fanfare the same way
+  played.length = 0; au.update(b); await settle(); au.update({ ...b, scene: 'gain', gain: { rows: [{ up: true, evolved: true }] } }); await settle(); au.update(wNode); await settle();
+  c.eq((director.state().cur || {}).index, I('evolved'), 'EXP screen -> world map does NOT cut the evolved fanfare', J(played));
+  ended(I('evolved')); await settle(); au.update(wNode); await settle();
+  c.eq([director.state().want, played], [{ key: plan.nodes[idx('newbark')] }, [I('victory'), I('evolved')]], 'and the map song follows it', J(played));
+  // the Pokemon Center: leaving before the heal fanfare is over lets it finish, then the map song
+  played.length = 0; const cen = { ...wNode, scene: 'center' };
+  au.update(cen); await settle(); au.update(wNode); await settle();
+  c.eq((director.state().cur || {}).index, I('heal'), 'leaving the Pokemon Center does NOT cut the heal fanfare', J(played));
+  ended(I('heal')); await settle(); au.update(wNode); await settle();
+  c.eq([director.state().want, played], [{ key: plan.nodes[idx('newbark')] }, [I('heal')]], 'the heal fanfare, then the map song (the Center music is skipped)', J(played));
+  // a deferred song that follows itself (the title, asked again each time it ends) keeps doing so after the fanfare
+  played.length = 0; au.update(cen); await settle(); au.update(title); await settle(); ended(I('heal')); await settle(); au.update(title); await settle();
+  ended(I('title')); await settle(); au.update(title); await settle();
+  c.eq(played, [I('heal'), I('title'), I('title')], 'a song behind a fanfare keeps its own follow-up', J(played));
+  // the title (not a fanfare the ROM waits on) IS cut by the next screen
+  played.length = 0; au.update(wNode); await settle();
+  c.eq((director.state().want || {}).key, plan.nodes[idx('newbark')], 'leaving the title changes the song at once (only the ROM\'s waited-on fanfares are kept)');
   // VERSUS: the lobby keeps the title song, a match plays the trainer battle song, the result plays the song for THIS player
   c.eq(A.versusSongFor({ scene: 'squad', role: 'host' }, {}), { key: 'title', then: 'title' }, 'VERSUS lobby: the title song carries on');
   c.eq(A.versusSongFor({ scene: 'battle', role: 'host' }, { inner: {} }), { key: 'battle_normal', then: null }, 'VERSUS match: the trainer battle song');

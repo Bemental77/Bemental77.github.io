@@ -202,6 +202,10 @@ for (const [i, st] of story.stages.entries()) {
   const fr = G.render(rc).rgba;
   c.ok(reds(fr, at(1).x, at(1).y, GR.w, GR.h) > 0 && reds(fr, at(0).x, at(0).y, GR.w, GR.h) === 0 && reds(fr, CH.x, CH.y, CH.w, CH.h) === 0, 'RECRUIT: only the option under the cursor is ringed');
   c.eq(greyOf(fr, 0), greyOf(f2, 0), 'RECRUIT: an option not under the cursor is drawn choosable (the normal fill), not grey');
+  // the EXP screen and the items screen have no grid cursor: NEXT is the only thing A presses, so it is drawn selected (it used to look unselected)
+  const gn = JSON.parse(JSON.stringify(w)); Object.assign(gn, { scene: 'gain', battle: null, gain: { rows: [{ species: story.starters[0].species, level: 9, exp: 40, up: true }] } });
+  const fg = G.render(gn).rgba;
+  c.ok(reds(fg, CH.x, CH.y, CH.w, CH.h) > 0 && reds(fg, at(0).x, at(0).y, GR.w, GR.h) === 0, 'EXP screen: NEXT (the only choice) is ringed, the EXP row is not', reds(fg, CH.x, CH.y, CH.w, CH.h));
   // the forecast's FIGHT / BACK: the chip under the cursor is ringed and carries the ROM arrow
   const Q = G.quick.tactics; let qm = Q.begin(7); const qp = makePlayer(G.quick);
   for (let i = 0; i < 20000 && !(qm.mode === 'forecast' && !(qm.queue && qm.queue.length) && !qm.cur); i++) { const k = qp.next(qm); if (k === null) break; qm = k === 'tick' ? Q.tick(qm).model : Q.press(qm, k).model; }

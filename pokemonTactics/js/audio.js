@@ -19,6 +19,7 @@
 //   a lost stage           'defeat' (391, the ROM's only sad fanfare: music_map.js marks it a design choice), then 'result_lose' (the Arena's RESULT_PLAN)
 //   BAG / TRAINER / items  keep the song of the screen they open from (the world map's, the title's, the victory music)
 //   EXP screen             the level-up fanfare (947) when someone grew, the evolved fanfare (950) when someone evolved, then the victory music
+//                          (both, and the heal fanfare, play to their END whatever screen comes next -- then that screen's song)
 //   Pokemon Center         'pokecenter' (400) after the heal fanfare (946)
 //   cries                  a unit that faints, on the first frame of its faint ANIMATION (the Arena's 'faint' cry + SE se_faint, as the Arena's onFaint),
 //                          a Pokemon that joins (a starter chosen, a recruit; not a roster read back by CONTINUE)
@@ -55,6 +56,8 @@ export function battleKey(classIds) {
 /** The victory handler's rule: a Leader -> 'victory_gym', anyone else (and a wild win) -> 'victory'. */
 export const victoryKey = (classIds) => (classIds && classIds.includes(32) ? 'victory_gym' : 'victory');
 const songKey = (n) => (n > 0 ? 'song:' + n : 'town');
+/** The fanfares the ROM's script waits on (sFanfares @0x08F3C594 lists each with its length): once started they play to the end, whatever screen comes next. */
+export const FANFARES = new Set(['levelup', 'evolved', 'heal']);
 
 /** Everything songFor needs, read once from the ROM. */
 export function buildSongPlan({ rom, G, manifest = null }) {
@@ -197,6 +200,16 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     if (sig === A.want) return;
     // a fanfare (level up / evolved) whose 'then' IS the song now asked for: let it finish (the next screen asking for the victory music must not cut it)
     if (s && !s.then && d.want && d.want.then === s.key && d.cur && d.cur.jingle) { A.want = sig; note({ op: 'keep', key: s.key, jingle: d.cur.key }); return; }
+    // ...and a fanfare the ROM waits on (level up / evolved / heal: sFanfares carries each one's length, and the game holds its script until it is over)
+    // is never cut by ANY next screen: the EXP screen of a stage with no recruit goes straight to the world map, and its level-up fanfare was cut ~1 s in.
+    // The fanfare plays to its end, then hands over to the new screen's song (the director: same index playing = no restart; 'then' starts on onEnded).
+    // (a next song with a 'then' of its own other than itself -- only the defeat fanfare has one, and no screen leads there from a fanfare -- is not deferred)
+    if (s && (!s.then || s.then === s.key) && d.want && FANFARES.has(d.want.key) && s.key !== d.want.key && d.cur && d.cur.jingle && d.cur.key === d.want.key) {
+      A.want = sig;
+      note({ op: 'keep', key: s.key, then: s.then || null, jingle: d.cur.key });
+      sys.director.set(d.want.key, s.key);
+      return;
+    }
     A.want = sig;
     note({ op: 'want', key: s ? s.key : null, then: s ? s.then : null });
     if (s) sys.director.set(s.key, s.then || undefined); else sys.director.stop();
