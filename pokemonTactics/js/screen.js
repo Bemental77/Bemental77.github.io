@@ -11,6 +11,8 @@
 //     palettes, with their own walk frames (world.ow.walker: one stand and one walk picture per direction, east = west mirrored, as the ROM's anim
 //     lists say). The party icons (battle_ui.js drawIcon: the ROM's 2-frame 32x32 menu icons) are used in the windows;
 //   * the "!" over an attacker: the ROM's emote icon (world.emotes);
+//   * a unit's major status: the ROM's own status icons (uiassets 'icon.status', the party menu's PSN / PAR / SLP / FRZ / BRN / FRB strip), in the
+//     unit windows and on the map under the unit;
 //   * windows, letters, cursor glyph, message box, HP label and HP bar, type badges, party-menu chips: the ROM's (battle_ui.js / uiassets.js / editor_art.js);
 //   * THE CURSOR on the map: the four corners of the ROM's window ring (drawWindow), cut out and laid on the cell's corners;
 //   * THE RANGE OVERLAY: the cell's own decoded metatile, DARKENED BY THE GBA'S OWN BRIGHTNESS-DECREASE BLEND (BLDY): each 8-bit channel is taken
@@ -77,6 +79,32 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     return b;
   }
 
+  // the ROM's status icons: one 32x8 strip per status, stacked (battle_ui.js STATUS_ICON order); engine ST code -> row
+  const stIcons = ui.assets.get('icon.status'), stIconsRGBA = ui.assets.rgba(stIcons, { transparent0: true });
+  const ST_ROW = { 1: 2, 2: 0, 3: 4, 4: 3, 5: 1, 6: 0, 7: 7, 8: 6 };     // 8: FNT (model.js, a fainted unit's window)
+  const stCut = new Map();
+  /** The icon's own pixels for ST code `st` (cut out once; the strip's empty right part is trimmed by its opaque columns). */
+  function statusIcon(st) {
+    let c = stCut.get(st);
+    if (c === undefined) {
+      const row = ST_ROW[st];
+      if (row === undefined) { stCut.set(st, null); return null; }
+      const W0 = stIcons.width, full = new Uint8Array(32 * 8 * 4);
+      let wmax = 0;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 32; x++) {
+        const si = ((row * 8 + y) * W0 + x) * 4, di = (y * 32 + x) * 4;
+        for (let k = 0; k < 4; k++) full[di + k] = stIconsRGBA[si + k];
+        if (full[di + 3]) wmax = Math.max(wmax, x + 1);
+      }
+      const w = Math.max(1, wmax), rgba = new Uint8Array(w * 8 * 4);
+      for (let y = 0; y < 8; y++) rgba.set(full.subarray(y * 32 * 4, y * 32 * 4 + w * 4), y * w * 4);
+      c = { w, h: 8, rgba };
+      stCut.set(st, c);
+    }
+    return c;
+  }
+  function drawStatus(f, st, x, y) { const c = st ? statusIcon(st) : null; if (c) f.blit(c.w, c.h, c.rgba, x, y); return c ? c.w : 0; }
+
   /* ---- pieces ---- */
   function shadeCell(f, sx, sy, evy) {
     const t = lutOf(evy);
@@ -102,6 +130,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     h.text(f, nf, h.fitText(nf, u.name, nameMax), nx, y - 3);
     const end = hpRow(f, nx, y + 15, u.hp, u.maxHp);
     if (!compact) h.textRight(f, 'smallNarrow', u.hp + '/' + u.maxHp, x + w - 1, y + 10);
+    if (u.st) drawStatus(f, u.st, nx, y + 7);          // the ROM status icon between the name and the HP bar (as the ROM's party menu shows it)
     return end;
   }
   function drawMenu(f, menu) {
@@ -141,6 +170,12 @@ export function createScreen({ ui, world, art, stage, items = null }) {
       if (!u.item) continue;
       const ic = items.mini(u.item); if (!ic) continue;
       f.blit(ic.width, ic.height, ic.rgba, u.x - cx + 10, u.y - cy - 14);
+    }
+    // a unit with a status carries its ROM icon at its feet (FFT shows status over the unit; the cell's lower edge keeps the face clear)
+    for (const u of list) {
+      if (!u.st) continue;
+      const c = statusIcon(u.st); if (!c) continue;
+      f.blit(c.w, c.h, c.rgba, u.x - cx + ((CELL - c.w) >> 1), u.y - cy + CELL - 4);
     }
     for (const u of list) {
       if (!u.emote) continue;
@@ -206,6 +241,8 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     h.textCentre(f, mf, fc.move, mid, fc.y);
     // a move that hits more than one unit says how many (each takes a full hit)
     if (fc.times) h.text(f, 'small', fc.times, Math.round(mid + h.width(mf, fc.move) / 2 + 3), fc.y + 1, TEXT.red);
+    // a status move: the ROM icon of the status it gives stands in the attacker's DMG row (a status move deals none)
+    const inflictIcon = fc.inflict ? statusIcon(fc.inflict) : null;
     const side = (u, x0, right) => {
       ui.drawIcon(f, u.species, right ? fc.x + fc.w - 30 : fc.x - 2, fc.y - 7, {});
       const nf = h.fitFont(u.name, 60, ['small', 'smallNarrow']);
@@ -216,7 +253,11 @@ export function createScreen({ ui, world, art, stage, items = null }) {
         [u.hit === null || u.hit === undefined ? word('none') : String(u.hit), 'hit'],
         [u.crit === null || u.crit === undefined ? word('none') : String(u.crit), 'crit'],
       ];
-      rows.forEach(([val], i) => { const y = fc.y + 14 + i * 12; if (right) h.textRight(f, 'small', val, x0, y - 3); else h.text(f, 'small', val, x0, y - 3); });
+      rows.forEach(([val], i) => {
+        const y = fc.y + 14 + i * 12;
+        if (!right && i === 1 && inflictIcon) { f.blit(inflictIcon.w, inflictIcon.h, inflictIcon.rgba, x0, y + 1); return; }
+        if (right) h.textRight(f, 'small', val, x0, y - 3); else h.text(f, 'small', val, x0, y - 3);
+      });
     };
     side(fc.left, fc.x + 40, false);
     side(fc.right, fc.x + fc.w - 40, true);
@@ -227,6 +268,10 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     const w = 100;
     unitWindow(f, 10, 8, w, d.left, 0, true);
     unitWindow(f, SCREEN_W - 10 - w, 8, w, d.right, 0, true);
+  }
+  function drawSolo(f, u) {
+    const w = 100;
+    unitWindow(f, u.side === 0 ? 10 : SCREEN_W - 10 - w, 8, w, u, 0, true);
   }
   function drawBanner(f, b) {
     const g = { x: 60, y: 52, w: 120, h: 34 };
@@ -242,7 +287,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     h.textCentre(f, 'small', t.lines[1], x + w / 2, y + 10, t.side === 0 ? TEXT.dark : TEXT.red);
   }
   // the unit STATUS screen: the ROM front sprite, name, level, HP, types, the five stats with their stages, MOV, and every move with its type and PP
-  function drawStatus(f, st) {
+  function drawStatusScreen(f, st) {
     ui.drawWindow(f, 8, 8, 224, 144);
     let sp = null; try { sp = ui.sprite(st.species, 'foe', { frame: 0 }); } catch (_e) { sp = null; }
     if (sp) f.blit(64, 64, sp.rgba, 10, 6 + sp.yOffset - sp.elevation);
@@ -251,6 +296,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     hpRow(f, 80, 28, st.hp, st.maxHp);
     h.textRight(f, 'smallNarrow', st.hp + '/' + st.maxHp, 226, 23);
     st.types.forEach((t, i) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, 80 + i * 34, 38); });
+    if (st.st) drawStatus(f, st.st, 80 + st.types.length * 34 + 2, 40);          // the unit's status condition (the ROM icon), next to its types
     h.textRight(f, 'small', word('mov', { n: st.mov }), 226, 36);
     if (st.held) {                                                           // (items track) the HELD row: the ROM item icon + the ROM item name
       h.text(f, 'smallNarrow', word('item'), 80, 50);
@@ -291,12 +337,13 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     if (view.turnTag) drawTurnTag(f, view.turnTag);
     if (view.info) drawInfo(f, view.info);
     if (view.duel) drawDuel(f, view.duel);
+    if (view.solo) drawSolo(f, view.solo);
     if (view.menu) drawMenu(f, view.menu);
     if (view.moves) drawMoves(f, view.moves);
     if (view.items) drawItems(f, view.items);
     if (view.forecast) drawForecast(f, view.forecast);
     if (view.banner) drawBanner(f, view.banner);
-    if (view.status) drawStatus(f, view.status);
+    if (view.status) drawStatusScreen(f, view.status);
     if (view.msg) h.drawMessage(f, view.msg);
     if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
     return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };

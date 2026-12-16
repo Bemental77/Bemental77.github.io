@@ -121,7 +121,7 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
       await p.waitFor(`${H} && ${H}.state === 'ready'`, { timeoutMs: 90000 });
       await p.waitFor(`${H}.audio && ${H}.audio()`, { timeoutMs: 30000 }).catch(() => null);
       c.ok(await p.eval(`!!(${H}.audio && ${H}.audio())`), 'the page mounted the Arena sound system', await p.eval(`${H}.soundError || ''`));
-      const r = await p.eval(`(() => { const b = document.getElementById('hub').getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height * 0.9 }; })()`);
+      const r = await p.eval(`(() => { const b = document.getElementById('hub').getBoundingClientRect(); return { x: b.x + b.width * 0.06, y: b.y + b.height * 0.06 }; })()`);   // an empty corner of the title (no menu row: the first tap only starts the audio)
       await p.tap(r.x, r.y); await sleep(400);
       const ctxState = async () => p.eval(`${H}.sound.mixer.getAudioState().ctx`);
       const cs = await ctxState();

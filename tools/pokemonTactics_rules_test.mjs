@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const SRC = path.join(ROOT, 'pokemonTactics', 'js');
-const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js'];   // (drops.js: the wild held-item rule sim.js rolls, items track)
+const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js', 'status.js'];   // (drops.js: items track; status.js: the status layer)
 const argv = process.argv.slice(2);
 const NO_MUTANTS = argv.includes('--no-mutants');
 const ONLY = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
@@ -52,7 +52,8 @@ function grid(rows) {
 const open = (w, h) => grid(Array.from({ length: h }, () => '.'.repeat(w)));
 
 // Move ids used with the fake Combat. forecast numbers are fixed per id.
-const MV = { TACKLE: 1, GUN: 2, LEAF: 3, QUAKE: 4, HARDEN: 5, GROWL: 6, BIG: 7, SURE: 8, MISS: 9, BITE: 10 };
+const MV = { TACKLE: 1, GUN: 2, LEAF: 3, QUAKE: 4, HARDEN: 5, GROWL: 6, BIG: 7, SURE: 8, MISS: 9, BITE: 10,
+  STING: 11, FANG: 12, SAP: 13, RAM: 14, POWDER: 15, WAVE: 16, LEER: 17, RAY: 18, STING30: 19 };
 const FC = {
   1: { min: 8, max: 10, critMin: 12, critMax: 15, hitPct: 100, critOdds: 24 },
   2: { min: 5, max: 7, critMin: 8, critMax: 10, hitPct: 90, critOdds: 24 },
@@ -64,6 +65,15 @@ const FC = {
   8: { min: 3, max: 3, critMin: 4, critMax: 4, hitPct: 100, critOdds: 1 },
   9: { min: 9, max: 9, critMin: 9, critMax: 9, hitPct: 0, critOdds: 24 },
   10: { min: 8, max: 10, critMin: 12, critMax: 15, hitPct: 100, critOdds: 24 },
+  11: { min: 6, max: 6, critMin: 6, critMax: 6, hitPct: 100, critOdds: 24 },
+  12: { min: 6, max: 6, critMin: 6, critMax: 6, hitPct: 100, critOdds: 24 },
+  13: { min: 6, max: 6, critMin: 6, critMax: 6, hitPct: 100, critOdds: 24 },
+  14: { min: 10, max: 10, critMin: 10, critMax: 10, hitPct: 100, critOdds: 24 },
+  15: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 75, critOdds: 24 },
+  16: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 90, critOdds: 24 },
+  17: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: 24 },
+  18: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: 24 },
+  19: { min: 6, max: 6, critMin: 6, critMax: 6, hitPct: 100, critOdds: 24 },
 };
 const META = {
   1: { target: 1, contact: true, kind: 'damage' },
@@ -76,10 +86,21 @@ const META = {
   8: { target: 1, contact: false, kind: 'damage' },
   9: { target: 1, contact: true, kind: 'damage' },
   10: { target: 1, contact: true, kind: 'damage' },
+  11: { target: 1, contact: true, kind: 'damage', fx: [{ k: 'status', s: 2, chance: 0 }] },          // always poisons
+  12: { target: 1, contact: true, kind: 'damage', fx: [{ k: 'flinch', chance: 0 }] },               // always flinches
+  13: { target: 1, contact: false, kind: 'damage', drain: 50 },
+  14: { target: 1, contact: true, kind: 'damage', recoil: 25 },
+  15: { target: 1, contact: false, kind: 'status', inflict: 1 },                                     // sleep, 75%
+  16: { target: 1, contact: false, kind: 'status', inflict: 5 },                                     // paralysis, 90%
+  17: { target: 6, contact: false, kind: 'status', foe: { def: -1 } },
+  18: { target: 1, contact: false, kind: 'status', conf: true },
+  19: { target: 1, contact: true, kind: 'damage', fx: [{ k: 'status', s: 2, chance: 30 }, { k: 'stat', self: { atk: 1 }, chance: 0 }] },
 };
 function mv(id, over = {}) {
   const m = META[id];
-  return { id, pp: 10, maxPp: 10, target: m.target, contact: m.contact, kind: m.kind, self: m.self ? { ...m.self } : null, ...over };
+  const extra = {};
+  for (const k of ['fx', 'drain', 'recoil', 'inflict', 'conf', 'foe']) if (m[k] !== undefined) extra[k] = JSON.parse(JSON.stringify(m[k]));
+  return { id, pp: 10, maxPp: 10, target: m.target, contact: m.contact, kind: m.kind, self: m.self ? { ...m.self } : null, ...extra, ...over };
 }
 function unit(id, opts = {}) {
   const side = id[0] === 'P' ? 0 : 1;
@@ -103,7 +124,7 @@ function lcg(seed) {   // the engine generator, written independently of sim.js
 
 /** The CORE fake (CONTRACT.md section 6): fixed forecasts; resolve draws accuracy (only under 100), crit, roll. */
 function fakeCombat() {
-  const log = { draws: [], resolves: [], forecasts: 0, picks: [] };
+  const log = { draws: [], resolves: [], forecasts: 0, picks: [], selfHits: [] };
   return {
     log,
     forecast(att, def, moveId) { log.forecasts++; return { ...FC[moveId] }; },
@@ -118,6 +139,8 @@ function fakeCombat() {
       const hi = crit ? f.critMax : f.max, lo = crit ? f.critMin : f.min;
       return { hit: true, crit, roll, damage: hi - Math.floor(roll * (hi - lo) / 15) };
     },
+    accuracy(att, def, moveId) { return FC[moveId].hitPct; },
+    selfHit(u, roll) { log.selfHits.push(roll); return 7; },
     pickCounter(def, att, ids) {
       log.picks.push([def.id, att.id, ids.slice()]);
       if (!ids.length) return null;
@@ -717,6 +740,214 @@ function buildChecks(M) {
     const cmds = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
     return eq(cmds, [{ t: 'move', unit: 'F0', to: 8 }, { t: 'fight', unit: 'F0', move: 1, target: 13 }]) || J(cmds);
   });
+
+  // ---------------------------------------------------------------- status.js (secondary effects, status moves, upkeep, berries)
+  const D = (st, id) => S.rand.bind(null, st);
+  const drawsOf = (seed, ns) => { const ref = lcg(seed); return ns.map((n) => ref(n)); };
+  const endPhase = (st, cb) => S.step(st, { t: 'end' }, cb);
+  const SEEDS = Array.from({ length: 24 }, (_, i) => Math.imul(i + 1, 0x9E3779B1) >>> 0);   // spread seeds (neighbouring small seeds give correlated first draws)
+  add('sec-status', () => {
+    // STING (poison, chance 0 = always): the hit draws crit and roll, the secondary draws nothing; the target is poisoned
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.STING] }), unit('P1'), unit('F0', { moves: [MV.GROWL] }), unit('F1')], { P0: 12, P1: 0, F0: 13, F1: 24 }, 5);
+    const r = fight(st, 'P0', 0, 13, cb);
+    const a = eq(cb.log.draws, [24, 16]) && U(r.state, 'F0').st === 2 && r.events.some((e) => e.t === 'status' && e.unit === 'F0' && e.st === 2 && e.by === 'P0');
+    // STING30: chance 30 draws rand(100) after the roll; the self +1 Attack always happens (chance 0) and draws nothing
+    const out = [];
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const cb2 = fakeCombat();
+      const s2 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.STING30] }), unit('P1'), unit('F0', { moves: [MV.GROWL] }), unit('F1')], { P0: 12, P1: 0, F0: 13, F1: 24 }, seed);
+      const r2 = fight(s2, 'P0', 0, 13, cb2);
+      const d = drawsOf(seed, [24, 16, 100]);
+      const want = d[2] < 30 ? 2 : 0;
+      if (!eq(cb2.log.draws, [24, 16]) || U(r2.state, 'F0').st !== want || U(r2.state, 'P0').stages.atk !== 1 || r2.state.rng !== lcg(seed).state() && false) return 'seed ' + seed + ' ' + J(r2.events);
+      const ref = lcg(seed); ref(24); ref(16); ref(100);
+      if (r2.state.rng !== ref.state()) return 'rng seed ' + seed;
+      out.push(want);
+    }
+    return (a && out.includes(2) && out.includes(0)) || J({ a, ev: r.events, out });
+  });
+  add('sec-immune-already', () => {
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.STING] }), unit('P1', { moves: [MV.STING] }), unit('F0', { moves: [MV.GROWL] }), unit('F1', { moves: [MV.GROWL] })], { P0: 12, P1: 6, F0: 13, F1: 7 });
+    U(st, 'F0').immune = [2, 6];
+    U(st, 'F1').st = 3;
+    const r = fight(st, 'P0', 0, 13, cb), r2 = fight(r.state, 'P1', 0, 7, cb);
+    return (U(r2.state, 'F0').st === 0 && U(r2.state, 'F1').st === 3 && !r2.events.some((e) => e.t === 'status') && !r.events.some((e) => e.t === 'status')) || J({ a: r.events, b: r2.events });
+  });
+  add('status-move', () => {
+    // POWDER (sleep, 75%): accuracy rand(100), then on a hit the sleep counter 1 + rand(3); no counter answers it
+    const res = [];
+    for (const seed of SEEDS) {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.POWDER] }), unit('P1'), unit('F0', { moves: [MV.GUN] }), unit('F1')], { P0: 12, P1: 0, F0: 14, F1: 24 }, seed);
+      const r = fight(st, 'P0', 0, 14, cb);
+      const ref = lcg(seed), hit = ref(100) < 75, sc = hit ? 1 + ref(3) : 0;
+      const f = U(r.state, 'F0');
+      if (r.state.rng !== ref.state() || f.st !== (hit ? 1 : 0) || f.sc !== sc || r.events.some((e) => e.t === 'hit') || U(r.state, 'P0').moves[0].pp !== 9) return 'seed ' + seed + ' ' + J(r.events);
+      if (r.events[0].t !== 'smove' || (hit ? !r.events.some((e) => e.t === 'status' && e.st === 1) : !r.events.some((e) => e.t === 'miss'))) return 'events ' + J(r.events);
+      res.push(hit);
+    }
+    return (res.includes(true) && res.includes(false)) || J(res);
+  });
+  add('status-move-fails', () => {
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.WAVE] }), unit('P1', { moves: [MV.RAY] }), unit('F0'), unit('F1')], { P0: 12, P1: 6, F0: 13, F1: 7 });
+    U(st, 'F0').immune = [5]; U(st, 'F1').conf = 2;
+    const r = fight(st, 'P0', 0, 13, cb), r2 = fight(r.state, 'P1', 0, 7, cb);
+    const ok = cb.log.draws.length === 0 && r.state.rng === st.rng && eq(r.events.filter((e) => e.t === 'fail'), [{ t: 'fail', unit: 'F0', why: 'immune', st: 5 }])
+      && eq(r2.events.filter((e) => e.t === 'fail'), [{ t: 'fail', unit: 'F1', why: 'already', st: -1 }]);
+    return ok || J({ a: r.events, b: r2.events });
+  });
+  add('status-move-stats', () => {
+    // LEER (code 6, foe def -1, 100%): the primary and the foes around it, no draw, no counter
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.LEER] }), unit('F0', { moves: [MV.GUN] }), unit('F1', { moves: [MV.GUN] })], { P0: 12, F0: 14, F1: 19 });
+    const r = fight(st, 'P0', 0, 14, cb);
+    const stat = r.events.filter((e) => e.t === 'stat').map((e) => [e.unit, e.stat, e.delta, e.by]);
+    return (eq(stat, [['F0', 'def', -1, 'P0'], ['F1', 'def', -1, 'P0']]) && cb.log.draws.length === 0 && !r.events.some((e) => e.t === 'hit')) || J(r.events);
+  });
+  add('flinch', () => {
+    // FANG always flinches the foe it hits (F0 loses its next phase); F0's counter FANG never flinches P0
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.FANG] }), unit('F0', { moves: [MV.FANG] })], { P0: 12, F0: 13 });
+    const r = fight(st, 'P0', 0, 13, cb);
+    const counter = r.events.some((e) => e.t === 'hit' && e.counter);
+    const ph = r.events.filter((e) => e.t === 'phase').map((e) => [e.side, e.turn]);
+    const cant = r.events.filter((e) => e.t === 'cant').map((e) => [e.unit, e.why]);
+    return (counter && U(r.state, 'P0').flinch === 0 && U(r.state, 'F0').flinch === 0 && eq(cant, [['F0', 'flinch']]) && eq(ph, [[1, 1], [0, 2]]) && r.state.phase === 0) || J(r.events);
+  });
+  add('upkeep-sleep', () => {
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.GROWL] })], { P0: 0, F0: 24 });
+    U(st, 'F0').st = 1; U(st, 'F0').sc = 2;
+    const a = endPhase(st, cb), b = endPhase(a.state, cb), c = endPhase(b.state, cb);
+    const k = (r) => r.events.filter((e) => e.t === 'cant' || e.t === 'wake').map((e) => e.t + ':' + (e.why || ''));
+    const ok = eq(k(a), ['cant:slp']) && U(a.state, 'F0').sc === 1 && a.state.phase === 0 && eq(k(b), ['cant:slp']) && U(b.state, 'F0').sc === 0
+      && eq(k(c), ['wake:']) && U(c.state, 'F0').st === 0 && c.state.phase === 1 && !U(c.state, 'F0').acted && cb.log.draws.length === 0;
+    return ok || J({ a: a.events, b: b.events, c: c.events });
+  });
+  add('upkeep-residual', () => {
+    const cb = fakeCombat();
+    const mk = (st0, sc, hp) => { const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.GROWL], hp, maxHp: 100 }), unit('F1', { moves: [MV.GROWL] })], { P0: 0, F0: 24, F1: 20 }); U(st, 'F0').st = st0; U(st, 'F0').sc = sc; return st; };
+    const hurt = (r) => r.events.filter((e) => e.t === 'hurt').map((e) => [e.unit, e.st, e.damage, e.hp]);
+    const psn = endPhase(mk(2, 0, 100), cb), tox = endPhase(mk(6, 1, 100), cb), brn = endPhase(mk(3, 0, 100), cb), fbt = endPhase(mk(7, 0, 100), cb);
+    const tox2 = endPhase(endPhase(tox.state, cb).state, cb);
+    const ko = endPhase(mk(2, 0, 5), cb);
+    const ok = eq(hurt(psn), [['F0', 2, 12, 88]]) && eq(hurt(tox), [['F0', 6, 6, 94]]) && U(tox.state, 'F0').sc === 2 && eq(hurt(tox2), [['F0', 6, 12, 82]])
+      && eq(hurt(brn), [['F0', 3, 6, 94]]) && eq(hurt(fbt), [['F0', 7, 6, 94]])
+      && eq(hurt(ko), [['F0', 2, 5, 0]]) && ko.events.some((e) => e.t === 'faint' && e.unit === 'F0') && !U(ko.state, 'F0').alive && U(ko.state, 'F0').cell === -1;
+    // the last foe fainting from poison ends the stage at once, the player winning
+    const st1 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.GROWL], hp: 3, maxHp: 100 })], { P0: 0, F0: 24 });
+    U(st1, 'F0').st = 2;
+    const over = endPhase(st1, cb);
+    return (ok && eq(over.state.over, { winner: 0 }) && over.events[over.events.length - 1].t === 'over') || J({ psn: psn.events, tox: tox.events, tox2: tox2.events, ko: ko.events, over: over.events });
+  });
+  add('upkeep-para-conf', () => {
+    const res = [];
+    for (const seed of SEEDS) {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.GROWL] }), unit('F1', { moves: [MV.GROWL] })], { P0: 0, F0: 24, F1: 20 }, seed);
+      const withPara = (seed & 1) === 1;                   // (half the runs without the paralysis draw first: consecutive draws of this LCG are correlated)
+      if (withPara) U(st, 'F0').st = 5;
+      U(st, 'F1').conf = 3;
+      const r = endPhase(st, cb);
+      const ref = lcg(seed), para = withPara ? ref(4) === 0 : false, selfHit = ref(100) < 33, roll = selfHit ? ref(16) : -1;
+      const f0 = U(r.state, 'F0'), f1 = U(r.state, 'F1');
+      if (r.state.rng !== ref.state() || f0.acted !== para || f1.conf !== 2 || f1.acted !== selfHit || (selfHit ? f1.hp !== 93 || !eq(cb.log.selfHits, [roll]) : f1.hp !== 100)) return 'seed ' + seed + ' ' + J(r.events);
+      res.push([para, selfHit]);
+    }
+    // confusion ends when its counter reaches 0 (no draw that phase)
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.GROWL] })], { P0: 0, F0: 24 });
+    U(st, 'F0').conf = 1;
+    const e = endPhase(st, cb);
+    return (res.some((x) => x[0]) && res.some((x) => !x[0]) && res.some((x) => x[1]) && res.some((x) => !x[1]) && e.events.some((x) => x.t === 'confend') && e.state.rng === st.rng) || J(res);
+  });
+  add('upkeep-freeze', () => {
+    const res = [];
+    for (const seed of SEEDS) {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.GROWL] })], { P0: 0, F0: 24 }, seed);
+      U(st, 'F0').st = 4;
+      const r = endPhase(st, cb);
+      const thaw = lcg(seed)(5) === 0;
+      if (U(r.state, 'F0').st !== (thaw ? 0 : 4) || r.events.some((e) => e.t === 'thaw') !== thaw) return 'seed ' + seed + ' ' + J(r.events);
+      res.push(thaw);
+    }
+    return (res.includes(true) && res.includes(false)) || J(res);
+  });
+  add('all-asleep-passes', () => {
+    // every foe unable to act: the foe phase passes straight back to the player (turn 2)
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.GROWL] })], { P0: 0, F0: 24 });
+    U(st, 'F0').st = 1; U(st, 'F0').sc = 3;
+    const r = endPhase(st, cb);
+    return (r.state.phase === 0 && r.state.turn === 2 && eq(r.events.filter((e) => e.t === 'phase').map((e) => [e.side, e.turn]), [[1, 1], [0, 2]])) || J(r.events);
+  });
+  add('drain-recoil', () => {
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.SAP], hp: 50, maxHp: 100 }), unit('P1', { moves: [MV.RAM] }), unit('F0', { moves: [MV.GROWL] }), unit('F1', { moves: [MV.GROWL] })], { P0: 12, P1: 6, F0: 14, F1: 7 });
+    const r = fight(st, 'P0', 0, 14, cb), r2 = fight(r.state, 'P1', 0, 7, cb);
+    const heal = r.events.filter((e) => e.t === 'heal'), rec = r2.events.filter((e) => e.t === 'recoil');
+    return (eq(heal, [{ t: 'heal', unit: 'P0', why: 'drain', from: 'F0', amount: 3, hp: 53 }]) && eq(rec, [{ t: 'recoil', unit: 'P1', damage: 2, hp: 98 }]) && U(r2.state, 'P1').hp === 98) || J({ a: r.events, b: r2.events });
+  });
+  add('berries', () => {
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.TACKLE] }), unit('P1', { moves: [MV.STING] }), unit('F0', { moves: [MV.GROWL], hp: 20, maxHp: 30 }), unit('F1', { moves: [MV.GROWL] })], { P0: 12, P1: 6, F0: 13, F1: 7 });
+    U(st, 'F0').berry = { heal: 10 }; U(st, 'F0').item = 99;
+    U(st, 'F1').berry = { cures: [2, 6] }; U(st, 'F1').item = 98;
+    const r = fight(st, 'P0', 0, 13, cb);
+    const hit = r.events.find((e) => e.t === 'hit'), heal = r.events.find((e) => e.t === 'heal');
+    const r2 = fight(r.state, 'P1', 0, 7, cb);
+    const cure = r2.events.find((e) => e.t === 'cure');
+    const ok = heal && heal.item === 99 && heal.amount === 10 && U(r.state, 'F0').hp === hit.hp + 10 && U(r.state, 'F0').berry === null && U(r.state, 'F0').item === 0
+      && cure && cure.st === 2 && cure.item === 98 && U(r2.state, 'F1').st === 0 && U(r2.state, 'F1').berry === null;
+    // a berry above half HP is kept
+    const st2 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.SAP] }), unit('F0', { moves: [MV.GROWL], hp: 30, maxHp: 30 })], { P0: 12, F0: 13 });
+    U(st2, 'F0').berry = { heal: 10 };
+    const r3 = fight(st2, 'P0', 0, 13, cb);
+    return (ok && !r3.events.some((e) => e.t === 'heal' && e.unit === 'F0') && U(r3.state, 'F0').berry !== null) || J({ a: r.events, b: r2.events, c: r3.events });
+  });
+  add('ai-status', () => {
+    const cb = fakeCombat();
+    // no damaging move: F0 paralyses the adjacent P0 (WAVE), and once P0 is paralysed it has nothing worth doing (approach + wait)
+    const st = foeTurn(stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.GROWL, MV.WAVE], baseSpe: 40 })], { P0: 13, F0: 12 }), cb);
+    const a = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
+    const st2 = JSON.parse(JSON.stringify(st)); U(st2, 'P0').st = 5;
+    const b = A.createFoeAi({ seed: 1 }).nextCommands(st2, cb);
+    // a KO beats a status; on a healthy target the status (100 * 35 * 90 / 100 = 3150) beats a 900 hit
+    const st3 = foeTurn(stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL], hp: 9 }), unit('F0', { moves: [MV.TACKLE, MV.WAVE], baseSpe: 40 })], { P0: 13, F0: 12 }), cb);
+    const c = A.createFoeAi({ seed: 1 }).nextCommands(st3, cb);
+    const st4 = foeTurn(stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.TACKLE, MV.WAVE], baseSpe: 40 })], { P0: 13, F0: 12 }), cb);
+    const d = A.createFoeAi({ seed: 1 }).nextCommands(st4, cb);
+    const sc = A.scoreStatus(st4, U(st4, 'F0'), 1, 12, 13, cb);
+    const ok = a.length && a[a.length - 1].t === 'fight' && a[a.length - 1].move === 1 && a[a.length - 1].target === 13 && b[b.length - 1].t === 'wait'
+      && c[c.length - 1].t === 'fight' && c[c.length - 1].move === 0 && d[d.length - 1].t === 'fight' && d[d.length - 1].move === 1 && eq(sc, { score: 3150 });
+    return ok || J({ a, b, c, d, sc });
+  });
+  add('status-replay', () => {
+    const raw = open(7, 5);
+    const pp = (id) => mv(id, { pp: 40, maxPp: 40 });
+    const mk = () => [unit('P0', { moves: [pp(MV.POWDER), pp(MV.STING30)] }), unit('P1', { moves: [pp(MV.SAP)] }), unit('F0', { moves: [pp(MV.FANG), pp(MV.WAVE)] }), unit('F1', { moves: [pp(MV.RAY), pp(MV.TACKLE)] })];
+    const cb = fakeCombat();
+    const ai = A.createFoeAi({ seed: 3 });
+    let st = S.createState({ seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk() });
+    const commands = [];
+    const run = (c) => { st = S.step(st, c, cb).state; commands.push(c); };
+    for (let guard = 0; guard < 3000 && !st.over; guard++) {
+      if (st.phase === 1) { const cs = ai.nextCommands(st, cb); for (const c of cs) { if (st.over) break; run(c); } continue; }
+      const u = st.units.find((x) => x.side === 0 && x.alive && !x.acted);
+      if (!u) { run({ t: 'end' }); continue; }
+      let did = false;
+      for (let k = 0; k < u.moves.length && !did; k++) for (const tc of R.shapeCells(st, u.id, k, u.cell)) if (R.targetsOf(st, u.id, k, u.cell, tc).length) { run({ t: 'fight', unit: u.id, move: (k + st.turn) % u.moves.length === k ? k : k, target: tc }); did = true; break; }
+      if (!did) { const r = R.reach(st, u.id); const foe = st.units.find((x) => x.side === 1 && x.alive); let best = u.cell; const d = (c) => Math.abs((c % 7) - (foe.cell % 7)) + Math.abs(((c / 7) | 0) - ((foe.cell / 7) | 0)); for (const c of r.stops) if (d(c) < d(best)) best = c; if (best !== u.cell) run({ t: 'move', unit: u.id, to: best }); run({ t: 'wait', unit: u.id }); }
+    }
+    const r1 = S.replay({ seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk(), commands }, fakeCombat());
+    const r2 = S.replay({ seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk(), commands }, fakeCombat());
+    const kinds = new Set(r1.events.map((e) => e.t));
+    return (st.over && r1.hash === r2.hash && r1.hash === S.hash(st) && eq(r1.events, r2.events) && kinds.has('status') && kinds.has('smove')) || J({ over: st.over, n: commands.length, kinds: [...kinds] });
+  });
   return C;
 }
 
@@ -804,6 +1035,26 @@ export const MUTANTS = [
   ['A12 approach measures the players\' walk (forward steps from the players), not the foe\'s', 'foe_ai.js', 'if (s) rev[s.to].push([a, s.cost]);', 'if (s) rev[a].push([s.to, s.cost]);', 'ai-approach-ledge'],
   ['S26 spawns may stack vertically', 'sim.js', 'u.cell = free === undefined ? got[0] : free;', 'u.cell = got[0];', 'create-state'],
   ['A11 the AI acts outside its phase', 'foe_ai.js', 'if (state.over || state.phase !== FOE_SIDE) return [];', 'if (state.over) return [];', 'ai-end'],
+  ['X01 sleep lasts one turn longer', 'status.js', 'SE.sleepMin + R(SE.sleepSpan)', 'SE.sleepMin + 1 + R(SE.sleepSpan)', 'status-move'],
+  ['X02 poison takes 1/16', 'status.js', 'psnDiv: 8,', 'psnDiv: 16,', 'upkeep-residual'],
+  ['X03 the toxic counter does not grow', 'status.js', 'u.sc = Math.min(15, u.sc + 1);', 'u.sc = Math.min(15, u.sc);', 'upkeep-residual'],
+  ['X04 a counter hit flinches', 'status.js', 'if (!counter && def.side !== att.side) def.flinch = 1;', 'if (def.side !== att.side) def.flinch = 1;', 'flinch'],
+  ['X05 the ROM chance is ignored', 'status.js', 'if (chance < 100 && R(100) >= chance) continue;', 'if (chance < 100 && R(100) >= 100) continue;', 'sec-status'],
+  ['X06 type immunity is ignored', 'status.js', "if (t.immune && t.immune.indexOf(st) >= 0) return 'immune';", '', 'status-move-fails'],
+  ['X07 drain heals the whole damage', 'status.js', 'Math.floor(dealt * m.drain / 100)', 'Math.floor(dealt * m.drain / 50)', 'drain-recoil'],
+  ['X08 no recoil', 'status.js', 'if (att.alive && m.recoil && dealt > 0) lose(', 'if (false) lose(', 'drain-recoil'],
+  ['X09 the berry waits for a quarter HP', 'status.js', 'u.hp * 2 > u.maxHp) return;', 'u.hp * 4 > u.maxHp) return;', 'berries'],
+  ['X10 paralysis stops 3 in 4', 'status.js', 'R(SE.paraFullChance) === 0', 'R(SE.paraFullChance) !== 0', 'upkeep-para-conf'],
+  ['X11 confusion hits itself half the time', 'status.js', 'R(100) < SE.confSelfHitPct', 'R(100) < 50', 'upkeep-para-conf'],
+  ['X12 sleep loses one turn fewer', 'status.js', 'if (u.sc > 0) { u.sc -= 1;', 'if (u.sc > 1) { u.sc -= 1;', 'upkeep-sleep'],
+  ['X13 freeze thaws 2 in 5', 'status.js', 'R(SE.thawChance) === 0', 'R(SE.thawChance) < 2', 'upkeep-freeze'],
+  ['X14 a side that cannot act keeps the phase', 'sim.js', 'if (!order.phaseOver(s)) return;', 'return;', 'all-asleep-passes'],
+  ['X15 a residual faint does not end the stage', 'sim.js', 'if (w >= 0) { s.over', 'if (false) { s.over', 'upkeep-residual'],
+  ['X16 status moves are played as hits', 'sim.js', "if (m.kind === 'status') {", 'if (false) {', 'status-move'],
+  ['X17 cure berries do nothing', 'status.js', 'if (u.st && b.cures && b.cures.indexOf(u.st) >= 0) {', 'if (false) {', 'berries'],
+  ['X18 stat-drop moves do nothing', 'status.js', 'else if (m.foe) stages(d, m.foe, m.id, u.id, events);', '', 'status-move-stats'],
+  ['A13 the AI never uses status moves', 'foe_ai.js', "if (sm.kind !== 'status' || sm.pp <= 0) continue;", 'continue;', 'ai-status'],
+  ['A14 the AI statuses a target that has one', 'foe_ai.js', 'if (!statusBlock(t, m.inflict)) w =', 'if (true) w =', 'ai-status'],
 ];
 
 function copyCore(dir, edit) {

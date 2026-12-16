@@ -73,7 +73,7 @@ export function shapeCells(state, unitId, moveIndex, fromCell) {
   const m = u && u.moves[moveIndex];
   if (!m || m.kind === 'off') return [];
   if (m.kind === 'selfStat') return [fromCell];
-  if (m.kind !== 'damage' && m.kind !== 'foeStat') return [];
+  if (m.kind !== 'damage' && m.kind !== 'foeStat' && m.kind !== 'status') return [];     // (foeStat / status moves are aimed as a damaging one of their target code)
   if (m.target === 11) return [fromCell];
   if (m.target !== 1 && m.target !== 6) return [];
   const { w, h } = state.terrain;
@@ -105,7 +105,7 @@ export function targetsOf(state, unitId, moveIndex, fromCell, targetCell) {
   const m = u && u.moves[moveIndex];
   if (!m || m.kind === 'off') return [];
   if (m.kind === 'selfStat') return [unitId];
-  if (m.kind !== 'damage' && m.kind !== 'foeStat') return [];
+  if (m.kind !== 'damage' && m.kind !== 'foeStat' && m.kind !== 'status') return [];     // (foeStat / status moves are aimed as a damaging one of their target code)
   const { w, h } = state.terrain;
   const foeAt = (cell) => { const o = unitAt(state, cell); return o && o.id !== unitId && o.side !== u.side ? o : null; };
   if (m.target === 1) { const p = foeAt(targetCell); return p ? [p.id] : []; }
