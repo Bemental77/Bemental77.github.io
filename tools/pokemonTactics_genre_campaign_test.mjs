@@ -21,7 +21,7 @@ for (const seed of seeds) {
   let m = C.init({ seed });
   const P = (a) => { const r = C.press(m, a); m = r.model; return r; };
   P('a');                                                          // NEW GAME
-  if (m.scene === 'zone') P('a');                                  // (zones) CHOOSE A STARTING ZONE: JOHTO (the first row)
+  if (m.scene === 'zone') P('a'); if (m.scene === 'fmode') P('a');   /* [trackA:fainting] CASUAL */                                  // (zones) CHOOSE A STARTING ZONE: JOHTO (the first row)
   const starter = (seed - 1) % 3;
   while (m.cur !== starter) P('right');
   P('a'); P('a');                                                  // choose, YES

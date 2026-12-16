@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const SRC = path.join(ROOT, 'pokemonTactics', 'js');
-const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js', 'status.js', 'objective.js', 'ai_tags.js', 'danger.js'];   // (drops.js: items track; status.js: the status layer)   // [genre] objective.js (sim.js's objective check), ai_tags.js + danger.js (foe_ai.js's tags)
+const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js', 'status.js', 'objective.js', 'ai_tags.js', 'danger.js', 'fog.js', 'waves.js', 'rules_features.js'];   // [mapx] fog.js + waves.js + rules_features.js (sim.js / reach.js / danger.js import them)   // (drops.js: items track; status.js: the status layer)   // [genre] objective.js (sim.js's objective check), ai_tags.js + danger.js (foe_ai.js's tags)
 const argv = process.argv.slice(2);
 const NO_MUTANTS = argv.includes('--no-mutants');
 const ONLY = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
@@ -1010,7 +1010,7 @@ export const MUTANTS = [
   ['S08 the counter costs no PP', 'sim.js', '  pm.pp -= 1;\n  const back = strike(s, p, u, pick, true, combat, events);', '  const back = strike(s, p, u, pick, true, combat, events);', 'counter-pp'],
   ['S09 the counter comes from the last target', 'sim.js', 'const p = unitById(s, tids[0]);', 'const p = unitById(s, tids[tids.length - 1]);', 'counter-primary-only'],
   ['S10 a fainted primary still counters', 'sim.js', 'if (!p || !p.alive || p.side === u.side || !u.alive) return;', 'if (!p || p.side === u.side || !u.alive) return;', 'no-counter-when-fainted'],
-  ['S11 player victory awards the foe', 'sim.js', 'if (alive[1] === 0) s.over = { winner: 0 };', 'if (alive[1] === 0) s.over = { winner: 1 };', 'win-lose'],
+  ['S11 player victory awards the foe', 'sim.js', 'if (alive[1] === 0 && !pending(s) /* [mapx:sim] foes still to come */) s.over = { winner: 0 };', 'if (alive[1] === 0 && !pending(s) /* [mapx:sim] foes still to come */) s.over = { winner: 1 };', 'win-lose'],
   ['S12 commands run after the stage is over', 'sim.js', "if (s.over) throw new SimError('over');", '', 'win-lose'],
   ['S13 the new phase side is not reset', 'sim.js', 'for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }', 'for (const u of s.units) if (u.side !== s.phase) { u.moved = false; u.acted = false; u.from = -1; }', 'phase-cycle'],
   ['S14 stat stages are not clamped', 'sim.js', 'function clampStage(v) { return v < -6 ? -6 : v > 6 ? 6 : v; }', 'function clampStage(v) { return v; }', 'selfstat'],

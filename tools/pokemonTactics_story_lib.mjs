@@ -56,6 +56,7 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
     d.press('a');
     for (let i = 0; i < 4 && d.view().zones && d.view().zones[d.c.cur].id !== zone; i++) d.press('down');
     d.press('a');
+    if (d.c.scene === 'fmode') d.press('a');   // the CLASSIC / CASUAL picker comes before the story (merge with prod): the default, CASUAL
     d.card();
   };
   d.card = () => { for (let i = 0; i < 200 && d.c.scene === 'card'; i++) { d.tick(); d.press('a'); } };
@@ -232,7 +233,7 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
       if (d.c.scene === 'lost') { if (tries === maxRetries) return 'lost'; d.press('a'); continue; }
       break;
     }
-    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit'].includes(d.c.scene); i++) d.press('a');
+    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'promote', 'bond'].includes(d.c.scene); i++) d.press('a');   // (+ prod's PROMOTION and SUPPORTS reward scenes)
     if (d.fx.slice(fx0).some((e) => e.type === 'retreated')) return 'retreated';      // TIME UP (turn 31) or RETREAT: the stage was not won
     return d.c.scene === 'ow' || d.c.scene === 'card' || d.c.scene === 'world' ? 'won' : 'stuck:' + d.c.scene;
   };

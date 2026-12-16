@@ -43,12 +43,16 @@ c.ok(story.starters.every((s) => pack.species[s.species] && pack.species[s.speci
   c.eq(found.map((f) => f.dest), R.script, 'and each jumps to its trainerbattle command (the manifest offsets)');
   R.script.forEach((o, k) => c.eq([rom[o], u16(o + 3)], [0x5c, R.trainer[k]], 'trainerbattle at ' + o + ' fights trainer ' + R.trainer[k]));
 }
+// (save schema 6) Johto's stage 0 is the friend's battle at New Bark; the rival is Cherrygrove's stage, CG; every later stage is one further on
+const CG = story.stages.findIndex((st) => st.id === 'cherrygrove');
+c.eq([story.stages[0].id, CG], ['newbark-friend', 1], 'Johto: stage 0 is the friend\'s battle at New Bark, the rival\'s Cherrygrove is stage ' + (CG + 1));
+const wonFriend = (m) => ({ ...m, run: { ...m.run, cleared: Math.max(m.run.cleared, CG) } });   // the classic journeys below begin with the friend's stage won (it is fought in pokemonTactics_story_johto_test)
 // each starter -> the rival's party is ONE Pokemon: the starter that is strong against the player's (the original game's rule; the ROM types decide it)
 const typeOf = (sp) => pack.species[sp].types;
 const { typeEffectiveness } = await import('../pokemonarena/js/tables.js');
 for (const s of story.starters) {
-  const tid = story.rivalFor(s.species), t = story.stages[0].trainers(s.species)[0];
-  c.eq(t.id, tid, 'starter ' + s.species + ': stage 1 fights the rival trainer ' + tid);
+  const tid = story.rivalFor(s.species), t = story.stages[CG].trainers(s.species)[0];
+  c.eq(t.id, tid, 'starter ' + s.species + ': Cherrygrove\'s stage fights the rival trainer ' + tid);
   c.eq(t.trainer.party.length, 1, 'starter ' + s.species + ': the rival has one Pokemon');
   const rs = t.trainer.party[0].species;
   c.ok(story.starters.some((x) => x.species === rs) && rs !== s.species, 'starter ' + s.species + ': the rival holds another of the three starters (' + rs + ')');
@@ -62,10 +66,12 @@ for (const [i, st] of story.stages.entries()) {
   for (const s of story.starters) {
     const tr = st.trainers(s.species);
     if (s !== story.starters[0] && st.entry.trainers.every((t) => t.id !== 0)) continue;
-    const g = G.stageGame(i, s.species, [newMember(pack, s.species, s.level)]);
+    const g = G.stageGame(i, s.species, [newMember(pack, s.species, s.level)], null, false, ['mapx']);   // [curve] the manifest's own stage (no curve; 'mapx' on: its waves); the curve's: pokemonTactics_difficulty_test.mjs
     // [genre:stage] the army is every trainer's whole party, capped by the manifest's foeCap, plus its extraWild wild Pokemon (genre_stage.js)
     const whole = tr.reduce((n, t) => n + t.trainer.party.length, 0), want = Math.min(whole, st.entry.foeCap || whole) + (st.entry.extraWild | 0);
-    c.ok(g.units.filter((u) => u.side === 1).length === want, 'stage ' + st.id + ': the foe army is every trainer\'s whole party (foeCap ' + (st.entry.foeCap || '-') + ', +' + (st.entry.extraWild | 0) + ' wild)', g.units.filter((u) => u.side === 1).length + ' vs ' + want);
+    // [mapx:stage] a wave trainer's party is not on the map at the start (it comes in a reinforcement wave); a wild wave adds its count
+    const onMap = g.units.filter((u) => u.side === 1).length, inWaves = (g.env.waves || []).reduce((n, w) => n + w.units.length, 0), wildW = (st.entry.reinforce || []).reduce((n, w) => n + (w.wild | 0), 0);
+    c.ok(onMap + inWaves === want + wildW, 'stage ' + st.id + ': the foe army is every trainer\'s whole party (foeCap ' + (st.entry.foeCap || '-') + ', +' + (st.entry.extraWild | 0) + ' wild, ' + inWaves + ' in waves)', onMap + '+' + inWaves + ' vs ' + want + '+' + wildW);
     c.ok(g.units.filter((u) => u.extra).every((u) => u.wild && u.trainer === tr.length), 'stage ' + st.id + ': the extra wild Pokemon are their own group and carry a wild record');
     const placed = g.tactics.begin(1).sim.units;
     c.ok(placed.every((u) => u.cell >= 0) && new Set(placed.map((u) => u.cell)).size === placed.length, 'stage ' + st.id + ': every unit starts on its own cell');
@@ -81,7 +87,7 @@ for (const r of table) console.log('  ' + r.stage + ' ' + r.id + ' map ' + r.map
 {
   const sp = story.starters[1].species, row = pack.exp[pack.species[sp].growthRate];
   for (const L of [1, 5, 14, 50, 100]) c.eq(expAt(pack, sp, L), row[L], 'expAt = the ROM growth table, L' + L);
-  for (const [fs2, fl] of [[story.starters[0].species, 5], [story.stages[5].trainers(sp)[2].trainer.party[2].species, 12]]) {
+  for (const [fs2, fl] of [[story.starters[0].species, 5], [story.stages[CG + 5].trainers(sp)[2].trainer.party[2].species, 12]]) {
     const y = pack.species[fs2].expYield;
     c.eq(expGain(pack, fs2, fl), Math.floor((Math.floor((y * fl) / 7) * 3) / 2), 'expGain = floor(floor(yield*L/7)*3/2) with the ROM yield, species ' + fs2 + ' L' + fl);
   }
@@ -104,8 +110,8 @@ for (const r of table) console.log('  ' + r.stage + ' ' + r.id + ' map ' + r.map
 
 /* ------------------------------------------------------------------------------------------------ 3. the save */
 {
-  const run = { starter: 152, roster: [newMember(pack, 152, 7), newMember(pack, 16, 6)], cleared: 2, at: 'route30' };
-  const battle = { kind: 'story', stage: 2, node: 'route31', deploy: [1, 0], roster: [run.roster[1], run.roster[0]], seed: 1234, commands: [{ t: 'end' }] };
+  const run = { starter: 152, roster: [newMember(pack, 152, 7), newMember(pack, 16, 6)], cleared: 3, at: 'route30' };
+  const battle = { kind: 'story', stage: 3, node: 'route31', deploy: [1, 0], roster: [run.roster[1], run.roster[0]], seed: 1234, commands: [{ t: 'end' }] };
   const N = story.stages.length;
   const back = decodeSave(pack, encodeSave(run, battle, 99), N, SW);
   c.eq(back && [back.run, back.battle, back.at], [run, battle, 99], 'save round trip: run + battle in progress');
@@ -122,7 +128,7 @@ for (const r of table) console.log('  ' + r.stage + ' ' + r.id + ' map ' + r.map
     'empty roster': JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { ...run, roster: [] }, battle: null }),
     'cleared past the story': JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { ...run, cleared: N + 1 }, battle: null }),
     'deploy out of range': JSON.stringify({ v: 1, kind: 'tactics.campaign', run, battle: { ...battle, deploy: [5] , roster: [run.roster[0]] } }),
-    'battle ahead of progress': JSON.stringify({ v: 1, kind: 'tactics.campaign', run, battle: { ...battle, stage: 4 } }),
+    'battle ahead of progress': JSON.stringify({ v: 1, kind: 'tactics.campaign', run, battle: { ...battle, stage: 5 } }),
     'commands not a list': JSON.stringify({ v: 1, kind: 'tactics.campaign', run, battle: { ...battle, commands: 'x' } }),
   };
   for (const [k, s] of Object.entries(corrupt)) c.eq(decodeSave(pack, s, N, SW), null, 'a corrupt save is refused, never thrown on: ' + k);
@@ -156,7 +162,7 @@ for (const [i, st] of story.stages.entries()) {
 }
 {
   const wins = {};
-  for (const s of story.starters) { const g = G.stageGame(0, s.species, [newMember(pack, s.species, s.level)]); wins[s.species] = 0; for (let seed = 1; seed <= 6; seed++) if ((auto(g, seed).over || {}).winner === 0) wins[s.species]++; }
+  for (const s of story.starters) { const g = G.stageGame(CG, s.species, [newMember(pack, s.species, s.level)]); wins[s.species] = 0; for (let seed = 1; seed <= 6; seed++) if ((auto(g, seed).over || {}).winner === 0) wins[s.species]++; }
   console.log('stage 1 auto-battles won of 6 per starter: ' + J(wins));
   c.ok(Object.values(wins).every((n) => n >= 1), 'stage 1 is winnable with every starter (the scripted player wins at least one of six seeds)', J(wins));
 }
@@ -169,7 +175,7 @@ for (const [i, st] of story.stages.entries()) {
   c.ok(story.starters.every((s) => fam(s.species).length >= 3 && fam(s.species).every((x) => BARRED.has(x))), 'the barred set holds each starter and its ROM evolutions (>= 3 species each)', J([...BARRED]));
   c.eq(BARRED.size, new Set(story.starters.flatMap((s) => fam(s.species))).size, 'and nothing else');
   for (const s of story.starters) {
-    const t0 = story.stages[0].trainers(s.species);
+    const t0 = story.stages[CG].trainers(s.species);
     c.ok(t0.length === 1 && t0[0].rival === true, 'Cherrygrove (' + s.species + '): its one trainer is tagged as the rival');
     c.ok(t0[0].trainer.party.some((p) => BARRED.has(p.species)), 'the rival (' + s.species + ') carries a starter-family Pokemon (what used to be offered)', J(t0[0].trainer.party));
     c.eq(recruitOptions(t0, BARRED), [], 'Cherrygrove offers no recruit for starter ' + s.species);
@@ -190,7 +196,7 @@ for (const [i, st] of story.stages.entries()) {
   c.ok(RED[0] > 200 && RED[1] < 80 && RED[2] < 80, 'the ROM selected-button ring colour is red', J(RED));
   const reds = (rgba, x, y, w, h) => { let n = 0; for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { const o = (yy * 240 + xx) * 4; if (rgba[o] === RED[0] && rgba[o + 1] === RED[1] && rgba[o + 2] === RED[2]) n++; } return n; };
   const GR = C.CGEOM.grid, CH = C.CGEOM.chip, at = (i) => ({ x: GR.x + (i % GR.cols) * (GR.w + 4), y: GR.y + ((i / GR.cols) | 0) * GR.pitch, w: GR.w, h: GR.h });
-  let w = C.init({ seed: 3 }); w = C.press(w, 'a').model; if (w.scene === 'zone') w = C.press(w, 'a').model; /* NEW GAME -> ZONE: JOHTO */ w = C.press(C.press(w, 'a').model, 'a').model;
+  let w = C.init({ seed: 3 }); w = C.press(w, 'a').model; if (w.scene === 'zone') w = C.press(w, 'a').model; if (w.scene === 'fmode') w = C.press(w, 'a').model;   /* [trackA:fainting] CASUAL */ /* NEW GAME -> ZONE: JOHTO */ w = C.press(C.press(w, 'a').model, 'a').model;
   w.run.roster = [newMember(pack, story.starters[0].species, 8), newMember(pack, 16, 5), newMember(pack, 19, 5), newMember(pack, 163, 5), newMember(pack, 263, 5)];
   const dp = JSON.parse(JSON.stringify(w)); Object.assign(dp, { scene: 'deploy', pending: { kind: 'story', stage: 1, node: 1 }, deploy: [0, 1, 2, 3], cur: 4 });
   let f = G.render(dp).rgba;
@@ -235,9 +241,10 @@ function playJourney(seed, starterIdx) {
   let m = C.init({ seed });
   const P = (a) => { m = C.press(m, a).model; };
   P('a');                                                    // NEW GAME
-  if (m.scene === 'zone') P('a');                            // (zones) CHOOSE A STARTING ZONE: JOHTO (the first row)
+  if (m.scene === 'zone') P('a'); if (m.scene === 'fmode') P('a');   /* [trackA:fainting] CASUAL */                            // (zones) CHOOSE A STARTING ZONE: JOHTO (the first row)
   while (m.cur !== starterIdx) P('right');
   P('a'); P('a');                                            // choose, YES
+  m = wonFriend(m);
   m = walkTo(m, 'cherrygrove'); P('a');                      // the world map: walk to Cherrygrove (its menu opens on stage 1) -> deploy
   for (let g = 0; g < 20 && m.cur !== m.run.roster.length; g++) P('right');
   P('a');                                                    // BEGIN
@@ -246,7 +253,7 @@ function playJourney(seed, starterIdx) {
   return m;
 }
 let journeySeed = null, journeyStarter = null, won = null;
-for (let seed = 1; seed <= 12 && !won; seed++) for (let k = 0; k < 3 && !won; k++) { const m = playJourney(seed, k); if (m.scene !== 'lost' && m.run.cleared === 1) { won = m; journeySeed = seed; journeyStarter = k; } }
+for (let seed = 1; seed <= 12 && !won; seed++) for (let k = 0; k < 3 && !won; k++) { const m = playJourney(seed, k); if (m.scene !== 'lost' && m.run.cleared === CG + 1) { won = m; journeySeed = seed; journeyStarter = k; } }
 c.ok(!!won, 'a Node journey clears stage 1 (seed ' + journeySeed + ', starter #' + journeyStarter + ')');
 if (won) {
   let m = won;
@@ -262,11 +269,11 @@ if (won) {
   // stage 1 is the RIVAL: his stolen starter never joins (HGSS gives one starter, and a trainer's Pokemon are his), so there is no recruit screen
   c.eq(m.recruit, null, 'the rival stage offers no recruit (the owner recruited "an additional Totodile" here before the fix)');
   for (let i = 0; i < 4 && m.scene !== 'world'; i++) m = C.press(m, 'a').model;      // the EXP screen (and the stage's items, if any)
-  c.eq([m.scene, m.run.roster.length, m.run.cleared, m.run.at], ['world', 1, 1, 'cherrygrove'], 'the world map: no rival Pokemon joined, stage 1 cleared, the marker at Cherrygrove');
+  c.eq([m.scene, m.run.roster.length, m.run.cleared, m.run.at], ['world', 1, CG + 1, 'cherrygrove'], 'the world map: no rival Pokemon joined, Cherrygrove cleared, the marker at Cherrygrove');
   // a REPLAY of Cherrygrove (its row stays in the menu once cleared) must not offer the rival's starter either: the roster stays one
   {
     let r = m; r = C.press(r, 'a').model;
-    const rows = C.menuRows(r, r.wsel); for (let i = 0; i < 12 && !(rows[r.wmenu.cursor].id === 'stage' && rows[r.wmenu.cursor].stage === 0); i++) r = C.press(r, 'down').model;
+    const rows = C.menuRows(r, r.wsel); for (let i = 0; i < 12 && !(rows[r.wmenu.cursor].id === 'stage' && rows[r.wmenu.cursor].stage === CG); i++) r = C.press(r, 'down').model;
     r = C.press(r, 'a').model; for (let g = 0; g < 20 && r.cur !== r.run.roster.length; g++) r = C.press(r, 'right').model; r = C.press(r, 'a').model;
     const p = makePlayer(C.stage(r).game);
     for (let i = 0; i < 300000 && r.scene === 'battle'; i++) { const k = p.next(r.inner); if (k === null) break; r = k === 'tick' ? C.tick(r).model : C.press(r, k).model; }
@@ -284,9 +291,9 @@ if (won) {
   m2 = C.press(m2, 'a').model;
   c.eq([m2.scene, m2.run.at], ['world', 'cherrygrove'], 'CONTINUE lands on the world map at Cherrygrove');
   // mid-stage: walk to Route 30, begin stage 2, play a few commands, save, a new session resumes the SAME state
-  m2 = walkTo(m2, story.stages[1].id); c.eq(m2.wmenu && C.menuRows(m2, m2.wsel)[m2.wmenu.cursor].stage, 1, 'arriving at Route 30 opens its menu on stage 2');
+  m2 = walkTo(m2, story.stages[CG + 1].id); c.eq(m2.wmenu && C.menuRows(m2, m2.wsel)[m2.wmenu.cursor].stage, CG + 1, 'arriving at Route 30 opens its menu on its stage');
   m2 = C.press(m2, 'a').model; for (let g = 0; g < 20 && m2.cur !== m2.run.roster.length; g++) m2 = C.press(m2, 'right').model; m2 = C.press(m2, 'a').model;
-  c.eq([m2.scene, C.stage(m2).game.entry.id], ['battle', story.stages[1].id], 'BEGIN starts stage 2');
+  c.eq([m2.scene, C.stage(m2).game.entry.id], ['battle', story.stages[CG + 1].id], 'BEGIN starts Route 30\'s stage');
   const p2 = makePlayer(C.stage(m2).game);
   for (let i = 0; i < 20000 && C.stage(m2).game.tactics.commands(m2.inner).length < 6; i++) { const k = p2.next(m2.inner); if (k === null) break; m2 = k === 'tick' ? C.tick(m2).model : C.press(m2, k).model; }
   const r2 = C.saveRecord(m2);
@@ -344,7 +351,11 @@ async function browserJourney(page) {
   c.eq([cv.scene, cv.zones && cv.zones.map((z) => z.id)], ['zone', ['johto', 'kanto-uv']], 'browser: NEW GAME opens CHOOSE A STARTING ZONE (Johto, Kanto from Ultra Violet)');
   await key('a');                                            // JOHTO
   cv = await page.eval(`${H}.cview()`);
-  c.eq(cv.scene, 'starter', 'browser: JOHTO opens the starter choice');
+  c.eq(cv.scene, 'fmode', 'browser: JOHTO opens FAINTED POKeMON (CLASSIC / CASUAL)');   // [trackA:fainting]
+  await page.eval(`${H}.tick(1)`); await shot('b01b_fmode');
+  await key('a');                                            // CASUAL
+  cv = await page.eval(`${H}.cview()`);
+  c.eq(cv.scene, 'starter', 'browser: CASUAL opens the starter choice');
   await page.eval(`${H}.tick(1)`); await shot('b02_starter');
   for (let i = 0; i < 3 && (await page.eval(`${H}.campaign().cur`)) !== journeyStarter; i++) await key('right');
   await key('a'); await page.eval(`${H}.tick(1)`); await shot('b03_confirm'); await key('a');
@@ -352,12 +363,13 @@ async function browserJourney(page) {
   c.eq(cv.scene, 'world', 'browser: YES -> the world map');
   c.eq(await page.eval(`${H}.campaign().run.starter`), story.starters[journeyStarter].species, 'browser: the chosen starter is the run\'s');
   await page.eval(`${H}.tick(1)`); await shot('b04_world');
+  await page.eval(`(() => { const r = ${H}.campaign().run; r.cleared = Math.max(r.cleared, ${CG}); return 1; })()`);   // the friend's stage won (see wonFriend)
   await walk('cherrygrove');
   await key('a'); await page.eval(`${H}.tick(1)`); await shot('b05_deploy');
   for (let g = 0; g < 20 && (await page.eval(`${H}.campaign().cur`)) !== (await page.eval(`${H}.campaign().run.roster.length`)); g++) await key('right');
   await key('a');
-  c.eq(await page.eval(`${H}.stageId()`), story.stages[0].id, 'browser: BEGIN starts stage 1');
-  const g = G.stageGame(0, story.starters[journeyStarter].species, [newMember(pack, story.starters[journeyStarter].species, story.starters[journeyStarter].level)]);
+  c.eq(await page.eval(`${H}.stageId()`), story.stages[CG].id, 'browser: BEGIN starts Cherrygrove\'s stage');
+  const g = G.stageGame(CG, story.starters[journeyStarter].species, [newMember(pack, story.starters[journeyStarter].species, story.starters[journeyStarter].level)]);
   const p = makePlayer(g);
   let presses = 0;
   for (let guard = 0; guard < 8000; guard++) {
@@ -381,7 +393,7 @@ async function browserJourney(page) {
   cv = await page.eval(`${H}.cview()`);
   c.eq([cv.scene, await page.eval(`${H}.campaign().run.at`)], ['world', 'cherrygrove'], 'browser: back on the world map at Cherrygrove');
   const saved = await page.eval(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
-  c.ok(saved && saved.v === SAVE_SCHEMA && saved.run && saved.run.cleared === 1 && saved.run.at === 'cherrygrove' && saved.battle === null, 'browser: the stage was autosaved (schema ' + SAVE_SCHEMA + ', 1 cleared, at Cherrygrove)', J(saved && { v: saved.v, cleared: saved.run && saved.run.cleared }));
+  c.ok(saved && saved.v === SAVE_SCHEMA && saved.run && saved.run.cleared === CG + 1 && saved.run.at === 'cherrygrove' && saved.battle === null, 'browser: the stage was autosaved (schema ' + SAVE_SCHEMA + ', 1 cleared, at Cherrygrove)', J(saved && { v: saved.v, cleared: saved.run && saved.run.cleared }));
   await page.eval(`${H}.pause(false)`);
   // reload: CONTINUE lands on stage 2
   await boot(BASE + '/pokemonTactics/?story=0&seed=' + (journeySeed + 1));
@@ -398,9 +410,9 @@ async function browserJourney(page) {
   await key('a');
   for (let g = 0; g < 20 && (await page.eval(`${H}.campaign().cur`)) !== (await page.eval(`${H}.campaign().run.roster.length`)); g++) await key('right');
   await key('a');
-  c.eq(await page.eval(`${H}.stageId()`), story.stages[1].id, 'browser: stage 2 begins');
+  c.eq(await page.eval(`${H}.stageId()`), story.stages[CG + 1].id, 'browser: Route 30\'s stage begins');
   const run = await page.eval(`${H}.campaign().run`), bt = await page.eval(`${H}.campaign().battle`);
-  const g2 = G.stageGame(1, run.starter, bt.roster, bt.bag), p2 = makePlayer(g2);          // (the stage's bag is part of the stage: items track)
+  const g2 = G.stageGame(CG + 1, run.starter, bt.roster, bt.bag), p2 = makePlayer(g2);          // (the stage's bag is part of the stage: items track)
   for (let guard = 0; guard < 4000 && (await page.eval(`${H}.commands().length`)) < 5; guard++) {
     const m = await page.eval(`${H}.model()`), k = p2.next(m);
     if (k === null) break;
@@ -416,7 +428,7 @@ async function browserJourney(page) {
   await page.eval(`${H}.pause(true)`);
   await key('a');
   const after = await page.eval(`({ hash: ${H}.hash(), n: ${H}.commands().length, scene: ${H}.campaign().scene, stage: ${H}.stageId() })`);
-  c.eq([after.scene, after.stage, after.n, after.hash], ['battle', story.stages[1].id, before.n, before.hash], 'browser reload mid-stage: CONTINUE resumes stage 2 with the same commands and the same sim hash');
+  c.eq([after.scene, after.stage, after.n, after.hash], ['battle', story.stages[CG + 1].id, before.n, before.hash], 'browser reload mid-stage: CONTINUE resumes Route 30\'s stage with the same commands and the same sim hash');
   await page.eval(`${H}.tick(80)`); await shot('b13_resumed');
   // a corrupt save: refused, moved aside, no CONTINUE, no page error
   await page.eval(`localStorage.setItem('tactics.campaign.v1', '{"v":1,"kind":"tactics.campaign","run":{"starter":152,"roster":[],"cleared":0}}'); localStorage.removeItem('tactics.suspend.v1')`);

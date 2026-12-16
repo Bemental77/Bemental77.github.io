@@ -109,7 +109,12 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   '.stages[].objective', '.stages[].objective.kind', '.stages[].objective.trainer', '.stages[].objective.turns', '.stages[].objective.cell', '.stages[].objective.cell[]',
   '.stages[].turnLimit', '.stages[].foeCap', '.stages[].extraWild', '.stages[].trainers[].ai',
   // [story] a zone's beat file (its file name: story.beats.<zone>.json; the beats are ids, map numbers and ROM var / flag numbers, checked below)
-  '.beats'];
+  '.beats',
+  // [story] the other ROM trainer ids that are the same stage's trainer (the Johto friend: 867 or 866 by the player's gender) -- numbers only
+  '.stages[].trainers[].also', '.stages[].trainers[].also[]',
+  // [mapx:stage] Track C (mapx_stage.js): fog sight (a number), reinforcement waves (turn, ROM warp index or map cell, a wild count or a trainer index)
+  '.stages[].fog', '.stages[].fog.sight', '.stages[].reinforce', '.stages[].reinforce[]', '.stages[].reinforce[].turn', '.stages[].reinforce[].warp', '.stages[].reinforce[].at',
+  '.stages[].reinforce[].at[]', '.stages[].reinforce[].wild', '.stages[].reinforce[].trainer'];
 const zoneIds = storyM.schema === 2 ? Object.keys(storyM.regions) : [];
 const unzone0 = (p) => { const m = /^\.regions\.([a-z0-9-]+)(\..*)?$/.exec(p); return m && zoneIds.includes(m[1]) ? (m[2] || '.regions') : p; };
 const unzone = (p) => unzone0(p).replace(/^\.rivals\.[a-z0-9-]+/, '.rivals.<id>');

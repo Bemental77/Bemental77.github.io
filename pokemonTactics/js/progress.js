@@ -17,7 +17,11 @@
 //         settle: the ROM's own scripts run headless); schema 6 = Kanto's stage order with the Route 22 rival before the forest, Johto's
 //         friend battle as stage 0 (REORDER_6, migrateOrder: a schema-5 run renumbered)
 //
-// Site choices (RULES.md): the KO-er takes all the EXP of its knock-out; nothing else gives EXP; a fainted unit is back after the stage.
+//   expSplit(events, poolOf, n)             THE KNOCK-OUT SPLIT (RULES.md "EXP"): each fainted foe's ROM EXP shared among every player unit that fought it,
+//                                           the KO-er taking a kill bonus of half -> per player unit { exp, ko, koN, assist, assistN }
+//
+// Site choices (RULES.md): a foe's EXP is paid only when it faints, to the units that fought it (the ROM's own getexp split, widened to the grid) with
+// a kill bonus for the KO-er (Fire Emblem); nothing else gives EXP; a fainted unit is back after the stage.
 
 import { levelUpMoves } from './units.js';
 
@@ -50,6 +54,55 @@ export function expGain(pack, foeSpecies, foeLevel, wild = false) {
   const base = Math.floor((sp.expYield * foeLevel) / 7);
   return wild ? base : Math.floor((base * 3) / 2);
 }
+/**
+ * THE KNOCK-OUT SPLIT. `events` = the battle's replay events; poolOf(foeId) = that foe's ROM EXP (expGain); n = the player units P0..P(n-1).
+ * For each foe that faints:
+ *   participants = the player units that FOUGHT it: any event between the two (a hit, a counter, a miss, a status move, a status or stat change it
+ *                  caused; or a hit the foe aimed at them), whatever the result;
+ *   the KO-er    = the player unit whose hit is the event right before the faint, or (a faint from poison / burn) the one that gave the status;
+ *   the pool P   = poolOf(foe): the KO-er takes floor(P / 2) (the kill bonus), the rest is split equally among all participants (the KO-er counted),
+ *                  the remainder to the KO-er (no KO-er: to the lowest-numbered participant). So the foe pays exactly P, once, and only when it faints;
+ *                  a lone KO-er gets all of P, as before.
+ * -> per player unit { exp, ko, koN, assist, assistN }: ko = everything from the foes it knocked out (bonus + its share + remainder), assist = its
+ *    shares of the others; koN / assistN = how many foes.
+ */
+export function expSplit(events, poolOf, n) {
+  const out = Array.from({ length: n }, () => ({ exp: 0, ko: 0, koN: 0, assist: 0, assistN: 0 }));
+  const pIdx = (id) => (typeof id === 'string' && id[0] === 'P' ? Number(id.slice(1)) : -1);
+  const isFoe = (id) => typeof id === 'string' && id[0] === 'F';
+  const fought = new Map(), statusBy = new Map();
+  const note = (foe, pid) => { const k = pIdx(pid); if (!isFoe(foe) || !(k >= 0 && k < n)) return; let s = fought.get(foe); if (!s) fought.set(foe, (s = new Set())); s.add(k); };
+  let prev = null;
+  for (const e of events || []) {
+    if (e.t === 'faint' && isFoe(e.unit)) {
+      const F = e.unit;
+      let koer = -1;
+      if (prev && prev.t === 'hit' && prev.target === F) koer = pIdx(prev.unit);
+      else if (prev && prev.t === 'hurt' && prev.unit === F && statusBy.has(F)) koer = pIdx(statusBy.get(F));
+      if (!(koer >= 0 && koer < n)) koer = -1;
+      const parts = [...(fought.get(F) || [])];
+      if (koer >= 0 && parts.indexOf(koer) < 0) parts.push(koer);
+      parts.sort((a, b) => a - b);
+      const P = Math.max(0, poolOf(F) | 0);
+      if (parts.length && P > 0) {
+        const bonus = koer >= 0 ? Math.floor(P / 2) : 0, rest = P - bonus, each = Math.floor(rest / parts.length), rem = rest - each * parts.length;
+        const lead = koer >= 0 ? koer : parts[0];
+        for (const k of parts) {
+          const v = each + (k === lead ? rem : 0) + (k === koer ? bonus : 0);
+          out[k].exp += v;
+          if (k === koer) { out[k].ko += v; out[k].koN++; } else { out[k].assist += v; out[k].assistN++; }
+        }
+      }
+      fought.delete(F); statusBy.delete(F);
+    } else if (e.t !== 'faint') {
+      if (e.target !== undefined) { note(e.target, e.unit); note(e.unit, e.target); }
+      if (e.by !== undefined && e.by !== null) note(e.unit, e.by);
+      if ((e.t === 'status') && isFoe(e.unit) && pIdx(e.by) >= 0) statusBy.set(e.unit, e.by);
+    }
+    prev = e;
+  }
+  return out;
+}
 export function evolutionAt(pack, species, level) {
   const sp = pack.species[species];
   if (!sp) return null;
@@ -60,14 +113,14 @@ export function evolutionAt(pack, species, level) {
 }
 export function newMember(pack, species, level) { return { species, level, exp: expAt(pack, species, level), held: 0 }; }
 
-export function gainExp(pack, member, exp) {
+export function gainExp(pack, member, exp, opts = null) {   // [track-b:promote] opts.hold: no evolution here (campaign.js offers it: promote.js)
   const m = { ...member, exp: member.exp + Math.max(0, exp | 0) };
   const levels = [], evolved = [], learned = [];
   const before = new Set(levelUpMoves(pack, m.species, m.level));
   while (m.level < 100 && m.exp >= expAt(pack, m.species, m.level + 1)) {
     m.level++; levels.push(m.level);
     const to = evolutionAt(pack, m.species, m.level);
-    if (to !== null) { evolved.push({ from: m.species, to, level: m.level }); m.species = to; }
+    if (to !== null && !(opts && opts.hold)) { evolved.push({ from: m.species, to, level: m.level }); m.species = to; }
   }
   for (const id of levelUpMoves(pack, m.species, m.level)) if (!before.has(id)) learned.push(id);
   return { member: m, levels, evolved, learned };
@@ -242,10 +295,12 @@ export function migrateOrder(s) {
 export function migrateSave(s, world) {
   if (!s || typeof s !== 'object' || s.v !== 1 || s.kind !== 'tactics.campaign' || !s.run || typeof s.run !== 'object') return null;
   const cleared = s.run.cleared;
-  const at = Number.isInteger(cleared) && cleared > 0 ? world.nodeOfStage(cleared - 1) : world.start;
+  // a schema-1 run is Johto's and counts in the schema-1..5 order: its stage i is stage i + shift now (schema 6: the friend's battle is stage 0)
+  const sh = REORDER_6.johto.shift | 0;
+  const at = Number.isInteger(cleared) && cleared > 0 ? world.nodeOfStage(cleared - 1 + sh) : world.start;
   const run = { ...s.run, at };
   let battle = null;
-  if (s.battle && typeof s.battle === 'object') battle = { ...s.battle, kind: 'story', node: Number.isInteger(s.battle.stage) ? world.nodeOfStage(s.battle.stage) : at };
+  if (s.battle && typeof s.battle === 'object') battle = { ...s.battle, kind: 'story', node: Number.isInteger(s.battle.stage) ? world.nodeOfStage(s.battle.stage + sh) : at };
   return migrateItems({ v: 2, kind: s.kind, run, battle, at: s.at });
 }
 /** A schema-2 (world map, no items) record in the schema-3 shape: an empty bag (run and battle), nothing held. Pure. */

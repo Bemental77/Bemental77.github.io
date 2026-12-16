@@ -168,7 +168,7 @@ const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findInde
       c.ok(tr.length === st.entry.trainers.length && tr.every((t) => !!t.trainer && t.trainer.rom === 'uv' && t.trainer.party.length >= 1), 'stage ' + st.id + ' (starter ' + s + '): every trainer is a ROM trainer of Ultra Violet');
     }
     const g = K.stageGame(i, 4, [{ species: 4, level: 5, exp: 0, held: 0 }], {});
-    const foes = g.units.filter((u) => u.side === 1);
+    const foes = [...g.units.filter((u) => u.side === 1), ...(g.env.waves || []).flatMap((w) => w.units)].sort((a, b) => a.slot - b.slot);   // [mapx] a wave trainer's party comes later (reinforcements)
     c.eq(foes.map((u) => [u.species, u.level]), st.trainers(4).flatMap((t) => t.trainer.party.map((p) => [p.species, p.level])), 'stage ' + st.id + ': the foes are the ROM parties, ROM species and levels, in order');
     c.ok(g.units.every((u) => !!K.pack.species[u.species] && u.moves.every((mv) => mv.id >= 1 && mv.id < F.FRLG.moves.count)), 'stage ' + st.id + ': every unit is an Ultra Violet species knowing Ultra Violet moves');
     c.ok(st.name.length > 0 && st.name === st.name.toUpperCase(), 'stage ' + st.id + ': its ROM section name decodes (' + st.name + ')');
@@ -217,8 +217,10 @@ let firstUv = null;
   c.eq([v.zones.map((z) => [z.id, z.ready, z.sub]), v.preview], [[['johto', true, G.regions.johto.region.nodes[G.regions.johto.region.start].name], ['kanto-uv', true, KN[K.region.start].name]], 'kanto-uv'], 'the zone list: KANTO is ready, its start town is the ROM\'s PALLET TOWN, its region map is previewed');
   snap(m, 'u01_zone_kanto');
   m = C.press(m, 'a').model;
+  c.eq(m.scene, 'fmode', 'A on KANTO: the fainting-mode picker');   // [trackA:fainting]
+  m = C.press(m, 'a').model;
   v = C.view(m);
-  c.eq([m.scene, m.zone, v.starters.map((s) => s.species)], ['starter', 'kanto-uv', [1, 4, 7]], 'A on KANTO: Oak\'s three starters');
+  c.eq([m.scene, m.zone, v.starters.map((s) => s.species)], ['starter', 'kanto-uv', [1, 4, 7]], '... CASUAL: Oak\'s three starters');
   c.eq(v.starters.map((s) => s.name), [1, 4, 7].map((s) => K.pack.species[s].label), 'the starters are named as Ultra Violet names them');
   snap(m, 'u02_starter');
   m = C.press(C.press(m, 'a').model, 'a').model;
@@ -286,16 +288,16 @@ async function browserJourney(page) {
   await ev(`${H}.tick(1)`); await shot('b01_zone_kanto');
   cv = await ev(`${H}.cview()`);
   c.eq([cv.preview, cv.zones[1].ready], ['kanto-uv', true], 'browser: KANTO is ready and previewed');
-  await key('a');
+  await key('a'); await key('a');   // [trackA:fainting] KANTO, then CASUAL
   cv = await ev(`${H}.cview()`);
-  c.eq([cv.scene, (await camp()).zone, cv.starters.map((s) => s.species)], ['starter', 'kanto-uv', [1, 4, 7]], 'browser: KANTO -> Oak\'s starters');
+  c.eq([cv.scene, (await camp()).zone, cv.starters.map((s) => s.species)], ['starter', 'kanto-uv', [1, 4, 7]], 'browser: KANTO -> CASUAL -> Oak\'s starters');
   await ev(`${H}.tick(1)`); await shot('b02_starter');
   await key('a'); await key('a');
   const run = (await camp()).run;
   c.eq([(await ev(`${H}.cview()`)).scene, run.region, run.at, run.starter], ['world', 'kanto-uv', 'pallet', 4], 'browser: the Kanto run opens on the Ultra Violet world at Pallet Town');
   await ev(`${H}.tick(1)`); await shot('b03_world');
   const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-  c.eq(saved && [saved.v, saved.run.region], [5, 'kanto-uv'], 'browser: the autosave carries run.region kanto-uv');
+  c.eq(saved && [saved.v, saved.run.region], [6, 'kanto-uv'], 'browser: the autosave carries run.region kanto-uv (schema 6)');
   await key('a'); await key('a');
   c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: Pallet Town -> stage 1 -> deploy');
   for (let i = 0; i < 8 && (await ev(`${H}.campaign().cur`)) !== (await ev(`${H}.campaign().run.roster.length`)); i++) await key('right');
@@ -336,7 +338,8 @@ async function browserJourney(page) {
   c.eq(rows.slice(0, 2).map((r) => r.id), ['new', 'held'], 'browser: the cursor starts on NEW GAME, the greyed KANTO RUN under it');
   await key('a');
   cv = await ev(`${H}.cview()`);
-  c.eq([cv.scene, (await camp()).zone], ['starter', 'johto'], 'browser: Kanto hidden, so NEW GAME goes straight to the Johto starters (one zone: no zone list)');
+  c.eq([cv.scene, (await camp()).zone], ['fmode', 'johto'], 'browser: Kanto hidden, so NEW GAME goes straight to Johto (one zone: no zone list): the fainting-mode picker');   // [trackA:fainting]
+  await key('a');
   await key('a'); await key('a');
   const jr = JSON.parse(await ev(`localStorage.getItem('${CK}')`) || 'null');
   c.eq([(await camp()).scene, jr && jr.run.region], ['world', 'johto'], 'browser: a new Johto run is played and saved');

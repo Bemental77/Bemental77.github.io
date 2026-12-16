@@ -274,7 +274,7 @@ try {
     c.eq(await guest.eval(`window.__tacticsHub.versusHost().V().replayHash()`), gs.match.hash, 'guest: live hash = replay hash');
     // Node: the same squads, map, seed and commands
     const { createVersus } = await tmod('versus.js');
-    const nv = createVersus({ G, pages: [], rng: () => 1, room: room, role: 'host', resume: { v: 1, rules: (await tmod('sim.js')).RULES_VERSION, room, role: 'host', seed: hs.match.seed, map: hs.match.map, teams: hs.match.teams, cmds: hs.match.cmds } });
+    const nv = createVersus({ G, pages: [], rng: () => 1, room: room, role: 'host', resume: { v: 1, rules: (await tmod('sim.js')).RULES_VERSION, feat: (await tmod('sim.js')).featKey((await tmod('sim.js')).RULE_FEATURES) /* [rules:features] */, room, role: 'host', seed: hs.match.seed, map: hs.match.map, teams: hs.match.teams, cmds: hs.match.cmds } });
     c.eq(nv.state().match && nv.state().match.hash, hs.match.hash, 'Node: the same commands replay to the same hash');
     c.eq(nv.state().match.hashes, hs.match.hashes, 'Node: the same hash after every command');
     await host.eval(`${H}.tick(4)`); await guest.eval(`${H}.tick(4)`);

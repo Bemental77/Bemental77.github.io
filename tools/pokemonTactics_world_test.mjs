@@ -25,7 +25,7 @@ const { spawnCells } = await tmod('reach.js');
 const { loadFieldStage } = await tmod('field.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 /** (zones) title -> NEW GAME -> (CHOOSE A STARTING ZONE: JOHTO, the first row) -> the starter under the cursor -> YES */
-const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; return G.C.press(G.C.press(m, 'a').model, 'a').model; };
+const newJohto = (m) => { m = G.C.press(m, 'a').model; if (m.scene === 'zone') m = G.C.press(m, 'a').model; if (m.scene === 'fmode') m = G.C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */ return G.C.press(G.C.press(m, 'a').model, 'a').model; };
 const SMJ = (await tmod('story.js')).regionManifest(storyManifest, 'johto');       // (zones) the Johto zone as a schema-1 manifest
 const { C, story, region } = G, pack = G.kit.pack, SW = G.saveWorld, NODES = region.nodes;
 const idx = (id) => NODES.findIndex((n) => n.id === id);
@@ -152,9 +152,17 @@ function fight(m) {
 function journey(seed, starterIdx) {
   const log = {};
   let m = C.init({ seed });
-  m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model;     // (zones) NEW GAME -> JOHTO
+  m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */     // (zones) NEW GAME -> JOHTO
   while (m.cur !== starterIdx) m = C.press(m, 'right').model; m = C.press(C.press(m, 'a').model, 'a').model;
   log.world0 = m;
+  // (save schema 6) stage 0 is the friend's battle, waiting here at New Bark: A opens New Bark's menu on it
+  m = C.press(m, 'a').model; if (m.wmenu) m = C.press(m, 'a').model; log.friendDeploy = m;   // A: New Bark's menu, A: its stage row
+  if (m.scene !== 'deploy') return null;
+  m = fight(begin(m));
+  if (m.scene === 'lost') return null;
+  while (m.scene === 'story') m = C.press(m, 'a').model;
+  for (let i = 0; i < 4 && m.scene !== 'world'; i++) m = C.press(m, 'a').model;
+  log.friendBack = m;
   m = walkTo(m, 'cherrygrove'); log.arrived = m;
   m = C.press(m, 'a').model; log.deploy = m;
   m = fight(begin(m));
@@ -174,14 +182,17 @@ function journey(seed, starterIdx) {
 }
 let J1 = null, jSeed = 0, jStarter = 0;
 for (let seed = 1; seed <= 30 && !J1; seed++) for (let k = 0; k < 3 && !J1; k++) { const r = journey(seed, k); if (r) { J1 = r; jSeed = seed; jStarter = k; } }
-c.ok(!!J1, 'a Node journey: Cherrygrove won, then a wild battle on Route 30 won (seed ' + jSeed + ', starter #' + jStarter + ')');
+c.ok(!!J1, 'a Node journey: the friend at New Bark won, Cherrygrove won, then a wild battle on Route 30 won (seed ' + jSeed + ', starter #' + jStarter + ')');
 if (J1) {
   snap(J1.world0, 'n1_world'); snap(J1.arrived, 'n2_cherrygrove_menu'); snap(J1.deploy, 'n3_deploy'); snap(J1.back, 'n4_back');
   c.eq([J1.world0.scene, J1.world0.run.at], ['world', 'newbark'], 'a new run starts on the world map at New Bark');
-  c.eq([J1.arrived.run.at, J1.arrived.wmenu && C.menuRows(J1.arrived, J1.arrived.wsel)[J1.arrived.wmenu.cursor].stage], ['cherrygrove', 0], 'walking to Cherrygrove (past Route 29 without stopping) opens its menu on stage 1');
-  c.eq([J1.deploy.scene, J1.deploy.pending.kind, J1.deploy.pending.stage], ['deploy', 'story', 0], 'its first row is the preparations (deploy) screen of stage 1');
-  c.eq([J1.back.scene, J1.back.run.at, J1.back.run.cleared], ['world', 'cherrygrove', 1], 'after the stage: back on the world map at Cherrygrove, 1 cleared');
-  c.ok(W.isOpen(NODES[idx('route30')], J1.back.run.cleared), 'clearing stage 1 opens Route 30');
+  c.eq([J1.friendDeploy.scene, J1.friendDeploy.pending && J1.friendDeploy.pending.stage, story.stages[0].id], ['deploy', 0, 'newbark-friend'], 'a new run: A at New Bark opens the deploy screen of stage 1, the friend\'s battle');
+  c.eq([J1.friendBack.scene, J1.friendBack.run.at, J1.friendBack.run.cleared], ['world', 'newbark', 1], 'the friend beaten: back on the map at New Bark, 1 cleared');
+  c.ok(!W.isOpen(NODES[idx('route30')], 1), 'Route 30 stays shut until the rival is beaten too');
+  c.eq([J1.arrived.run.at, J1.arrived.wmenu && C.menuRows(J1.arrived, J1.arrived.wsel)[J1.arrived.wmenu.cursor].stage], ['cherrygrove', 1], 'walking to Cherrygrove (past Route 29 without stopping) opens its menu on stage 2');
+  c.eq([J1.deploy.scene, J1.deploy.pending.kind, J1.deploy.pending.stage], ['deploy', 'story', 1], 'its first row is the preparations (deploy) screen of stage 2');
+  c.eq([J1.back.scene, J1.back.run.at, J1.back.run.cleared], ['world', 'cherrygrove', 2], 'after the stage: back on the world map at Cherrygrove, 2 cleared');
+  c.ok(W.isOpen(NODES[idx('route30')], J1.back.run.cleared), 'clearing stage 2 (the rival) opens Route 30');
   const wd = J1.wildDeploy;
   snap(wd, 'n5_wild_deploy');
   c.eq([wd.scene, wd.pending.kind, wd.pending.node], ['deploy', 'wild', idx('route30')], 'WILD on Route 30 opens the deploy screen of a wild battle');
@@ -192,7 +203,7 @@ if (J1) {
   c.eq(g.units.filter((u) => u.side === 1).map((u) => [u.species, u.level]), wd.pending.foes.map((f) => [f.species, f.level]), 'the wild battle fields those wild Pokemon');
   snap(J1.wildGain, 'n6_wild_gain');
   c.ok(J1.wildGain.gain.rows.some((r) => r.exp > 0), 'a wild knock-out gave EXP', J(J1.wildGain.gain.rows));
-  c.eq(J1.wildGain.run.cleared, 1, 'a wild battle does not advance the story');
+  c.eq(J1.wildGain.run.cleared, 2, 'a wild battle does not advance the story');
   if (J1.wildRecruit.scene === 'recruit') {
     snap(J1.wildRecruit, 'n7_wild_recruit');
     c.eq(J1.wildRecruit.recruit.options.map((o) => o.species), [...new Set(wd.pending.foes.map((f) => f.species + ':' + f.level))].map((k) => Number(k.split(':')[0])), 'the recruit choice is the wild Pokemon you beat');
@@ -281,15 +292,15 @@ if (J1) {
   const v1 = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: r1, battle: null, at: 7 });
   const m1 = decodeSave(pack, v1, N, SW);
   c.ok(m1 && m1.migrated, 'a schema-1 save is migrated, not refused');
-  c.eq(m1 && m1.run.at, NODES[W.nodeOfStage(region, 2)].id, 'migration puts the run at the node of the last stage cleared (stage 3: Route 31)');
-  c.eq(m1 && [m1.run.roster, m1.run.cleared, m1.at], [r1.roster, 3, 7], 'migration keeps the roster, the progress and the time');
+  c.eq(m1 && m1.run.at, NODES[W.nodeOfStage(region, 3)].id, 'migration puts the run at the node of the last stage cleared (old stage 3, Route 31: stage 4 since schema 6)');
+  c.eq(m1 && [m1.run.roster, m1.run.cleared, m1.at], [r1.roster, 4, 7], 'migration keeps the roster, the progress (3 old stages = 4: the friend\'s battle is stage 1 since schema 6) and the time');
   const v1b = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { ...r1, cleared: 0 }, battle: null });
   c.eq(decodeSave(pack, v1b, N, SW).run.at, 'newbark', 'a schema-1 save with nothing cleared starts at New Bark');
   const bat1 = { stage: 2, deploy: [0], roster: [r1.roster[0]], seed: 5, commands: [{ t: 'end' }] };
   const mb = decodeSave(pack, JSON.stringify({ v: 1, kind: 'tactics.campaign', run: r1, battle: bat1 }), N, SW);
-  c.eq(mb && [mb.battle.kind, mb.battle.node, mb.battle.stage, mb.battle.commands], ['story', 'route31', 2, bat1.commands], 'a schema-1 battle in progress becomes a story battle on its stage\'s node');
+  c.eq(mb && [mb.battle.kind, mb.battle.node, mb.battle.stage, mb.battle.commands], ['story', 'route31', 3, bat1.commands], 'a schema-1 battle in progress becomes a story battle on its stage\'s node (old stage 2 = Route 31\'s, 3 since schema 6)');
   const res = C.press(C.init({ seed: 4, saved: mb }), 'a').model;
-  c.eq([res.scene, C.stage(res).game.entry.id], ['battle', story.stages[2].id], 'the migrated battle resumes');
+  c.eq([res.scene, C.stage(res).game.entry.id], ['battle', story.stages[3].id], 'the migrated battle resumes');
   const run = { ...r1, at: 'route30', roster: [{ ...r1.roster[0], hp: 7 }, r1.roster[1]] };
   const wb = { kind: 'wild', stage: -1, node: 'route30', foes: [{ species: 13, level: 3 }], deploy: [1, 0], roster: [run.roster[1], run.roster[0]], seed: 9, commands: [] };
   const rt = decodeSave(pack, encodeSave(run, wb, 1), N, SW);
@@ -307,7 +318,7 @@ if (J1) {
   for (const [k, s] of Object.entries(bad)) c.eq(decodeSave(pack, s, N, SW), null, 'a bad schema-2 save is refused: ' + k);
   // a wild battle mid-way, saved and resumed: the same sim hash
   let m = C.init({ seed: 11 }); m = newJohto(m);
-  m = { ...m, run: { ...m.run, cleared: 1 } };
+  m = { ...m, run: { ...m.run, cleared: 2 } };   // the friend and the rival beaten: Route 30 open
   m = walkTo(m, 'route30'); m = menuTo(m, 'wild'); m = begin(m);
   const p = makePlayer(C.stage(m).game);
   for (let i = 0; i < 20000 && C.stage(m).game.tactics.commands(m.inner).length < 4; i++) { const k = p.next(m.inner); if (k === null) break; m = k === 'tick' ? C.tick(m).model : C.press(m, k).model; }
@@ -358,25 +369,36 @@ async function browserJourney(page) {
   await ev(`${H}.pause(true)`);
   await key('a');
   if ((await ev(`${H}.campaign().scene`)) === 'zone') await key('a');      // (zones) CHOOSE A STARTING ZONE: JOHTO
+  if ((await ev(`${H}.campaign().scene`)) === 'fmode') await key('a');     // [trackA:fainting] FAINTED POKeMON: CASUAL
   for (let i = 0; i < 3 && (await ev(`${H}.campaign().cur`)) !== jStarter; i++) await key('right');
   await key('a'); await key('a');
   let cv = await ev(`${H}.cview()`);
   c.eq([cv.scene, (await camp()).run.at], ['world', 'newbark'], 'browser: the new run opens on the world map at New Bark');
   await ev(`${H}.tick(1)`); await shot('b01_world');
+  // (save schema 6) the friend's battle waits at New Bark: A (New Bark's menu), A (its stage row) -> its deploy screen -> BEGIN -> won
+  await key('a'); if ((await ev(`${H}.cview()`)).scene === 'world') await key('a');
+  c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: A at New Bark -> the friend\'s stage, deploy screen');
+  for (let i = 0; i < 8 && (await ev(`${H}.campaign().cur`)) !== (await ev(`${H}.campaign().run.roster.length`)); i++) await key('right');
+  await key('a');
+  c.eq(await ev(`${H}.stageId()`), story.stages[0].id, 'browser: BEGIN starts stage 1, the friend\'s battle (' + story.stages[0].id + ')');
+  await ev(`${H}.tick(60)`); await shot('b01b_friend_battle');
+  await fightIn();
+  for (let i = 0; i < 30 && ['story', 'gain', 'recruit'].includes(await ev(`${H}.campaign().scene`)); i++) await key('a');
+  c.eq([(await ev(`${H}.cview()`)).scene, (await camp()).run.at, (await camp()).run.cleared], ['world', 'newbark', 1], 'browser: the friend beaten, back on the map at New Bark, 1 cleared');
   await tapNode('cherrygrove');
   cv = await ev(`${H}.cview()`);
   c.eq([cv.scene, (await camp()).run.at, !!cv.menu], ['world', 'cherrygrove', true], 'browser: a tap on Cherrygrove walks there and opens its menu');
   await ev(`${H}.tick(1)`); await shot('b02_cherrygrove_menu');
   await key('a');
-  c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: stage 1 -> the deploy screen');
+  c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: stage 2 (the rival) -> the deploy screen');
   await shot('b03_deploy');
   for (let i = 0; i < 8 && (await ev(`${H}.campaign().cur`)) !== (await ev(`${H}.campaign().run.roster.length`)); i++) await key('right');
   await key('a');
-  c.eq(await ev(`${H}.stageId()`), story.stages[0].id, 'browser: BEGIN starts stage 1');
+  c.eq(await ev(`${H}.stageId()`), story.stages[1].id, 'browser: BEGIN starts stage 2');
   await fightIn();
   for (let i = 0; i < 30 && ['story', 'gain', 'recruit'].includes(await ev(`${H}.campaign().scene`)); i++) await key('a');
   cv = await ev(`${H}.cview()`);
-  c.eq([cv.scene, (await camp()).run.at, (await camp()).run.cleared], ['world', 'cherrygrove', 1], 'browser: stage 1 won, back on the world map at Cherrygrove');
+  c.eq([cv.scene, (await camp()).run.at, (await camp()).run.cleared], ['world', 'cherrygrove', 2], 'browser: stage 2 won, back on the world map at Cherrygrove');
   await ev(`${H}.tick(1)`); await shot('b04_back_on_map');
   await tapNode('route30');
   c.eq((await camp()).run.at, 'route30', 'browser: walked to Route 30');

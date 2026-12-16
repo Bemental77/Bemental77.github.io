@@ -9,6 +9,9 @@ import { DIRS, stepTo } from './terrain.js';
 import { stance, filterStops, better, idle, homeStop, stranded, strandStop } from './ai_tags.js';
 // [genre:ai] end
 import { ST, statusBlock } from './status.js';
+// [rules:break] begin
+import { featOn } from './sim.js';
+// [rules:break] end
 
 export const FOE_SIDE = 1;
 
@@ -42,7 +45,7 @@ export function scoreCandidate(state, u, k, stop, tc, combat) {
   const m = u.moves[k];
   const tids = targetsOf(state, u.id, k, stop, tc);
   if (!tids.length) return null;
-  let exp = 0, ko = 0, primaryExp = 0;
+  let exp = 0, ko = 0, primaryExp = 0, primaryHit = 0, primaryMax = 0;
   for (let i = 0; i < tids.length; i++) {
     const t = unitById(state, tids[i]);
     const f = combat.forecast({ ...u, cell: stop }, t, m.id, state);          // [genre:terrain] (u as it would stand at stop)
@@ -52,12 +55,15 @@ export function scoreCandidate(state, u, k, stop, tc, combat) {
       exp += e;
       if (f.max >= t.hp) ko += 50 * f.hitPct;
     }
-    if (i === 0) primaryExp = e;
+    if (i === 0) { primaryExp = e; primaryHit = f.hitPct; primaryMax = f.max; }
   }
   let counter = 0;
   if (m.target === 1 || m.target === 6) {
     const p = unitById(state, tids[0]);
     if (primaryExp < p.hp * 100) counter = counterExp(state, p, u, stop, combat);
+    // [rules:break] begin -- a hit that would BREAK the target (sim.js breaks) takes its counter away whenever it lands
+    if (counter > 0 && primaryMax > 0 && featOn(state, 'break') && combat.typeMult && p.side !== u.side && combat.typeMult(u, p, m.id) > 0x1000) counter = Math.floor(counter * (100 - Math.min(100, primaryHit)) / 100);
+    // [rules:break] end
   }
   return { score: exp + ko - counter, exp, ko, counter };
 }

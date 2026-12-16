@@ -50,7 +50,9 @@ if (old) {
   const { schema, version, deploy, sectionNames, ...johtoOld } = old;
   // [genre] the tactics-genre track adds its own stage fields to Johto (genre_stage.js: objective, turnLimit, foeCap, extraWild, a trainer's ai): without
   // them the block is the old manifest's content, moved unchanged; with them it is exactly the genre track's own manifest (68ba9345)
-  const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild'];
+  const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild', 'fog', 'reinforce'];   // [mapx] Track C's stage fields (mapx_stage.js) aside too
+  const MAPX_KEYS = ['fog', 'reinforce'];
+  const unMapx = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of MAPX_KEYS) delete o[k]; return o; }) });
   // [story] the story track adds to Johto: its beat file's name (`beats`, story.beats.johto.json) and (schema 6) the friend's battle as stage 0,
   // `newbark-friend`, on New Bark's node, every later unlock count + 1; everything else is as it was
   const FRIEND = 'newbark-friend';
@@ -61,7 +63,7 @@ if (old) {
   c.eq(unGenre(storyManifest.regions.johto), johtoOld, 'the Johto block is the old manifest\'s content, moved unchanged (deep-equal, the genre track\'s stage fields aside)');
   let genreM = null;
   try { genreM = JSON.parse(execFileSync('git', ['show', '68ba9345:pokemonTactics/story.manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_e) { genreM = null; }
-  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(unStory(storyManifest.regions.johto), johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly (its story beat file\'s name aside)'); c.eq(storyManifest.regions.johto.beats, 'story.beats.johto.json', 'Johto names its story beat file'); }
+  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(unMapx(unStory(storyManifest.regions.johto)), johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly (its story beat file\'s name, the friend\'s stage and Track C\'s fog / reinforce aside)'); c.eq(storyManifest.regions.johto.beats, 'story.beats.johto.json', 'Johto names its story beat file'); }
   c.eq([storyManifest.version, storyManifest.deploy, storyManifest.sectionNames], [version, deploy, sectionNames], 'the shared keys (version, deploy, section names) are unchanged');
   // the Johto story and world, loaded from the OLD schema-1 manifest and from the NEW schema-2 manifest: deep-equal
   const s1 = S.loadStory(rom, pack, world, old), s2j = G.regions.johto.story, s2 = { ...s2j, stages: s2j.stages.filter((st) => st.id !== FRIEND) };
@@ -77,20 +79,21 @@ if (old) {
   const G1 = buildCampaignGame({ rom, manifest, storyManifest: old, textManifest, kit: G.kit });
   c.eq(G1.order, ['johto'], 'a schema-1 manifest is still read: one zone, Johto');
   let m1 = G1.C.press(G1.C.init({ seed: 1 }), 'a').model;
-  c.eq(m1.scene, 'starter', 'with one zone the picker is skipped: NEW GAME opens the starter choice as before');
+  c.eq(m1.scene, 'fmode', 'with one zone the picker is skipped: NEW GAME opens the fainting-mode picker (track A), then the starters');   // [trackA:fainting]
+  c.eq(G1.C.press(m1, 'a').model.scene, 'starter', '... A (CASUAL) -> the starter choice as before');
 } else c.ok(false, 'git show fa7806ff:pokemonTactics/story.manifest.json (the manifest before the zones) is readable');
 {
   let e = null; try { S.loadStory(rom, pack, world, storyManifest, 'hoenn'); } catch (x) { e = x; }
   c.eq(e && [e.name, e.code], ['StoryError', 'region'], 'an unknown zone id throws StoryError(region)');
   const one = { ...storyManifest, order: ['johto'], regions: { johto: storyManifest.regions.johto } };
   const G2 = buildCampaignGame({ rom, manifest, storyManifest: one, textManifest, kit: G.kit });
-  c.eq([G2.order, G2.C.press(G2.C.init({ seed: 1 }), 'a').model.scene], [['johto'], 'starter'], 'a schema-2 manifest with order ["johto"] skips the picker');
+  c.eq([G2.order, G2.C.press(G2.C.init({ seed: 1 }), 'a').model.scene], [['johto'], 'fmode'], 'a schema-2 manifest with order ["johto"] skips the picker (straight to the fainting-mode picker)');   // [trackA:fainting]
   const broken = JSON.parse(JSON.stringify(storyManifest)); broken.regions.kanto.stages[0].trainers[0].script += 1;
   const G3 = buildCampaignGame({ rom, manifest, storyManifest: broken, textManifest, kit: G.kit });
   c.eq([G3.order, Object.keys(G3.regionErrors)], [['johto'], ['kanto']], 'a zone that does not load from the ROM is left out of the picker (never shown disabled)');
   c.eq(G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene, 'zone', 'the picker still lists KANTO (Ultra Violet) while its ROM may come');
   G3.failRom('uv');
-  c.eq([G3.zones(), G3.romsWanted(), G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene], [[{ id: 'johto', ready: true }], [], 'starter'], 'Ultra Violet unavailable: its zone is hidden, and with one zone left the picker is skipped');
+  c.eq([G3.zones(), G3.romsWanted(), G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene], [[{ id: 'johto', ready: true }], [], 'fmode'], 'Ultra Violet unavailable: its zone is hidden, and with one zone left the picker is skipped');   // [trackA:fainting] (then FAINTED POKeMON)
 }
 
 /* ------------------------------------------------------------------------------------------------ 2. the hidden SoulGold Kanto (kept for saves) */
@@ -237,7 +240,7 @@ let firstKanto = null;
   const mk = C.press(m, 'a');
   c.eq([mk.model.scene, mk.effects.map((e) => e.type)], ['zone', ['zoneList']], 'A on a KANTO still loading stays on the list (and asks for the ROM again)');
   const jr = C.view(C.press(C.init({ seed: 1 }), 'a').model).hits[0];
-  const tj = C.pointer(C.press(C.init({ seed: 1 }), 'a').model, { kind: 'click', x: jr.x + 4, y: jr.y + 4 }).model;
+  const tj = C.press(C.pointer(C.press(C.init({ seed: 1 }), 'a').model, { kind: 'click', x: jr.x + 4, y: jr.y + 4 }).model, 'a').model;   // [trackA:fainting] (A: CASUAL)
   c.eq([tj.scene, tj.zone, C.view(tj).starters.map((s) => s.species)], ['starter', 'johto', G.regions.johto.story.starters.map((s) => s.species)], 'a tap on the JOHTO row picks Johto and its starters');
   // the run KEPT ASIDE (boot.js tactics.campaign.v1.held): a title row under NEW GAME, greyed while its ROM is missing, else A asks the page to swap
   {
@@ -290,6 +293,7 @@ let firstKanto = null;
   if (m.scene !== 'lost') { for (let i = 0; i < 30 && m.scene !== 'world'; i++) m = C.press(m, 'a').model; c.eq([m.scene, m.run.cleared, m.run.region], ['world', 1, 'kanto'], 'won: back on the Kanto map, 1 cleared'); }
   // Johto unchanged: NEW GAME -> JOHTO -> the Johto world as before
   let j = C.press(C.press(C.init({ seed: 1 }), 'a').model, 'a').model;
+  if (j.scene === 'fmode') j = C.press(j, 'a').model;   // [trackA:fainting] CASUAL
   j = C.press(C.press(j, 'a').model, 'a').model;
   c.eq([j.scene, j.run.region, j.run.at], ['world', 'johto', 'newbark'], 'NEW GAME -> JOHTO -> a starter starts at New Bark Town as before');
   snap(j, 'johto-world');
@@ -302,7 +306,7 @@ let firstKanto = null;
 const johto = {};
 {
   const H = (m, n) => { johto[n] = fnv(G.render(m).rgba); };
-  let m = C.init({ seed: 1 }); H(m, 'title'); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; H(m, 'starter');
+  let m = C.init({ seed: 1 }); H(m, 'title'); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */ H(m, 'starter');
   m = C.press(m, 'right').model; H(m, 'starter-right'); m = C.press(m, 'a').model; H(m, 'starter-confirm'); m = C.press(m, 'a').model;
   // schema 6: Johto's stage 0 is the friend's battle at New Bark (the story track, RULES.md); with it won, the road to Cherrygrove is the one before
   // (the unlock counts moved + 1 with it), so these moments are the code before the zones' (the friend's own stage: pokemonTactics_story_johto_test)
@@ -368,8 +372,8 @@ async function browserJourney(page) {
   await ev(`localStorage.clear()`);
   await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
-  await key('a'); await ev(`${H}.tick(1)`); await key('a');
-  c.eq([(await camp()).scene, (await camp()).zone], ['starter', 'johto'], 'browser: NEW GAME -> JOHTO opens the Johto starters');
+  await key('a'); await ev(`${H}.tick(1)`); await key('a'); await key('a');   // [trackA:fainting] (the fainting-mode picker: CASUAL)
+  c.eq([(await camp()).scene, (await camp()).zone], ['starter', 'johto'], 'browser: NEW GAME -> JOHTO -> CASUAL opens the Johto starters');
   await key('a'); await key('a');
   const jr = (await camp()).run;
   c.eq([(await camp()).scene, jr.region, jr.at], ['world', 'johto', 'newbark'], 'browser: the Johto run starts at New Bark Town as before');

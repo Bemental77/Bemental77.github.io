@@ -484,3 +484,78 @@ Extra exports beyond the signatures above (all pure):
 - **combat.js**: `createCombat(pack, { pocketOf })`; the units' `item` is written into the engine mon (`it`) when it works on the grid (`items.js heldOf`),
   so the forecast and the hit include it; the crit stage includes the item's `critBoost`; the item hooks run on `Battle.scratch()` copies.
 - **items.js / bag.js / drops.js**: see their headers. **progress.js**: `SAVE_SCHEMA = 2`, `migrateSave`, `validBag`.
+
+## Rule features (track A, 2026-12-16): how rules change from here on
+
+`RULES_VERSION` is **3** and stays 3. Version 3 = the version-2 rules **plus a named feature set**. A rule change is a new NAME in
+`sim.js RULE_FEATURES` (with its own `// [rules:<name>]` fenced code), never a new number, so parallel tracks combine by taking the union of
+their names (the integrator's whole job for versioning: one `RULE_FEATURES` array holding every track's names).
+
+```js
+export const RULES_VERSION = 3;                       // the versus hello's `sim`; a build of 2 refuses a build of 3 and is refused
+export const GENRE_RULES = 2;                         // a save whose genre.gr >= 2 plays the genre rules (below: plain, as before)
+export const RULE_FEATURES = ['break', 'curve'];      // what this build plays a NEW battle under (track A)
+export const featKey = (list) => sorted names joined by ','      // the versus hello's `feat`, the saved match's `feat`
+export const featOn = (state, name) -> boolean        // the ONLY way a rule asks whether it is on
+createState({ ..., feat })                            // state.feat = the sorted names; ABSENT when empty (a version-2 state hashes as before)
+replay({ ..., feat })
+```
+
+- **Where the feature set comes from** (model.js `featFor`): VERSUS = `RULE_FEATURES` (the hello guarantees both peers have the same); a campaign stage
+  = the stage game's `env.feat` (campaign.js: a new battle `RULE_FEATURES`, a resumed battle WITH commands its save's `genre.ft`, none = `[]`);
+  a resumed quick battle its save's `genre.ft` (none = `[]`); a new quick battle `RULE_FEATURES`.
+- **Saves**: `genre.gr` = 3 (1 when plain), `genre.ft` = the state's features. A version-2 save (`gr` 2, no `ft`) resumes with NO features,
+  byte-identical (tools/pokemonTactics_compat_test.mjs). `game.replay(seed, commands, feat)` takes the battle's own features
+  (campaign.js `cleared` passes `c.inner.sim.feat`).
+- **Versus**: the hello carries `sim: RULES_VERSION` and `feat: featKey(RULE_FEATURES)`; a peer whose `sim` or `feat` differs (or has no `feat`)
+  is refused. The saved match carries `feat` too; one with another key is not replayed.
+- **A feature may also change the STAGE, not only the sim** (`curve`): the stage game is built for the battle's feature set
+  (`stageGame(i, starter, members, bag, plain, feat)`; campaign.js keys its stage-game memo by `b.feat`), so a battle saved before the feature
+  rebuilds the stage it was played on.
+
+Track A's names:
+- `break` -- Engage's BREAK (sim.js `breaks`, `[rules:break]`): after the attacker's hits, if the PRIMARY target took damage (> 0) from a move the ROM type chart makes
+  super effective on it (`combat.typeMult(att, def, moveId) > 0x1000`, UQ4.12), it does not counter: event `{ t: 'break', unit: primary, by, move }`
+  instead of the counter. No draw is added or removed (the counter's draws simply do not happen). `combat.typeMult` is optional (absent = never).
+  foe_ai.js weights a breaking move's counter cost by its miss chance.
+- `curve` -- curve.js: the Johto campaign's early-stage tuning (foe cap, levels, AI tags of named stages), applied by campaign_game.js
+  `stageGame` only when the battle's features hold `curve`.
+
+Not a battle rule, so not a feature: the CLASSIC / CASUAL fainting mode (fainting.js) is a property of the RUN (`run.faint`, absent = casual)
+and acts only after a stage is won (campaign.js `cleared`), after the replay.
+## Track B (preparations, promotion, supports) and the rules versioning scheme
+
+**Rules versioning (integrated).** Track B's flag `'sup'` is one name in the single `RULE_FEATURES` list above ("Rule features"); `RULES_FEATURES`
+and `rulesTag()` remain as aliases (`RULE_FEATURES`, `featKey`). A campaign battle's features come from its save's `genre.ft`; a resumed battle
+whose features lack `'sup'` resumes with no support bonds. The versus hello and saved match carry the one `feat` key. Supports are INERT on a state
+with no `bond` on any unit (the exact old numbers and hashes).
+
+**sim / combat (supports).** `Unit.bond?: [[partnerId, rank 1..3], ...]` (units.js `memberUnits` copies `member.bond = [[slot, rank]]`).
+`support.js supportOf(state, unit)` -> `{ hit, avo, n }`. `combat.js` adds it through the same AVO path as the terrain: `avo = terrain AVO + defender's
+support AVO - attacker's support HIT` (forecast, resolve and accuracy agree; no new draws); `forecast(...)` returns `terrain: { def, avo }` = the
+terrain's own part and `support: { hit, avo }` when a bonus applies. Under `state.plain` there is none.
+
+**model.js** `tactics.preview(seed)`: the stage as `begin(seed)` starts it, on the map, nothing queued (PREPARATIONS' MAP). The forecast view's
+`left.sup` / `right.sup` = each side's support HIT now.
+
+**progress.js** `gainExp(pack, member, exp, { hold: true })`: levels and learned moves, no evolution (the campaign offers it). **promote.js**:
+`optionsAt(pack, member, bag?)`, `optionsFor(pack, member, itemId)`, `evoItems`, `romLines(rom)` (the ROM's evolution lines, found by anchor at run
+time), `frameAt(t)`, `EVO_T` / `EVO_END`.
+
+**campaign.js** scenes: `prepmap` (c.prep = { b, hold, seed }; c.inner = the preview), `promote` (c.promo = { q: [{ ri, opts }], from: 'gain'|'bag',
+phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups: [{ a, b, rank }] }). After the EXP screen: loot -> bond -> promote
+-> recruit -> the world map. Effects: `prepMap`, `formation`, `evolving`, `evolved`, `evoStop`, `evoCancel`. The deploy view of a story battle has
+`prepChips` (MAP = cursor n + 1, ITEMS = n + 2; BEGIN stays n at CGEOM.chip). The member view has `supChip` and, with X, `supPage`.
+## Track C (map systems) under the integrated rules versioning
+
+(Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
+['break', 'curve', 'mapx', 'sup']` (sim.js `RULE_FEATURES` is that list; `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+`gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
+when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
+- Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
+  `state.fog = { sight }`, `state.reserve = [{ turn, cell, unit }]`, `unit.eye` (fog stages), `unit.amb` (an ambushed move, cleared by the unit's next
+  move). Events: `{ t:'arrive', unit, cell }` (right after the enemy-phase `phase` event), `{ t:'move', ..., ambush: foeId }` (the walk cut short).
+  `createState` / `replay` take `fog` and `waves` (`[{ turn, cell, units }]`, mapx_stage.js applyMapx). SimError: `cancel` after an ambush is
+  `already-moved`. Win rule: side 0 wins a rout only when `alive[1] === 0 && pending(state) === 0`.
+- Code of each track sits in fenced blocks (`// [mapx:...] begin/end` or a trailing `/* [mapx:...] */`) and new modules (`fog.js`, `waves.js`,
+  `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js`).

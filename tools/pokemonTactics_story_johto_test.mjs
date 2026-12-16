@@ -211,6 +211,9 @@ for (let k = 0; k < R.story.stages.length; k++) {
         const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=7'); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); c.eq(st, 'ready', 'browser: the page boots', await ev(`${H}.error`)); await sleep(300); };
         await boot(); await ev('localStorage.clear()'); await boot();
         await ev(`${H}.pause(true)`);
+        // the page's loop ran frames on the title before the pause; the recording starts at C.init's tick 0. c.tick is the animation clock only
+        // (the icon bob, the marker hop: campaign.js view), so it is set to the recording's start for the frame hashes to compare
+        await ev(`(${H}.campaign().tick = 0)`);
         c.eq(d.rec.slice(0, 2), [['p', 'a'], ['p', 'a']], 'the recording opens with NEW GAME, then JOHTO (the first zone)');
         let at = 0;
         for (const k of checks) {
