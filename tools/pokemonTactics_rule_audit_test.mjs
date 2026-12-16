@@ -147,6 +147,7 @@ const said = [...new Set(g.screen.said())];
 const romNames = new Set();
 for (const sp of g.pack.species) if (sp && sp.name) romNames.add(sp.name);
 for (const mv of g.pack.moves) if (mv && mv.name) romNames.add(mv.name);
+for (const it of g.pack.items) if (it && it.name) romNames.add(it.name);          // (a held berry's lines name the ROM item)
 romNames.add(g.trainer.name); romNames.add(g.trainer.className);
 const flat = composed.map((s) => s.replace(/\\p|\n/g, ' ').replace(/\s+/g, ' '));
 const fromText = (s) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length > 0 && flat.some((f) => f.indexOf(t) >= 0); };

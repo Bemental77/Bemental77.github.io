@@ -13,15 +13,15 @@
     "reach-off": "fce7780b",
     "walk": "69daccbe",
     "action": "5d176f07",
-    "moves": "a266e865",
-    "target": "07957c40",
-    "forecast": "52f31117",
+    "moves": "ec9fb5c8",
+    "target": "271d5169",
+    "forecast": "3f74c4d0",
     "bump-emote": "13d11eb1",
     "exchange-message": "61a08d58",
     "drain": "9847ad76",
-    "faint": "f96fb770",
+    "faint": "065dbd8c",
     "banner-enemy": "19785c7e",
     "walk-enemy": "e23ed043",
-    "result-win": "7bca1730"
+    "result-win": "15d227c7"
   }
 }

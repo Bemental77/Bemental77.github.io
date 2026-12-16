@@ -5,6 +5,7 @@
 
 import { reach, shapeCells, targetsOf, strikes, unitById } from './reach.js';
 import { DIRS, stepTo } from './terrain.js';
+import { ST, statusBlock } from './status.js';
 
 export const FOE_SIDE = 1;
 
@@ -56,6 +57,28 @@ export function scoreCandidate(state, u, k, stop, tc, combat) {
     if (primaryExp < p.hp * 100) counter = counterExp(state, p, u, stop, combat);
   }
   return { score: exp + ko - counter, exp, ko, counter };
+}
+
+/** What a status move is worth on its targets, in the same hundredths of HP as damage (site choice, RULES.md "Status"): a status the target can take
+ *  is worth W percent of its current HP times the hit chance (sleep and freeze 50, paralysis and toxic 35, burn 30 or 40 on a target whose Attack
+ *  is above its Sp. Atk, poison 25), confusion 30, each stage of a drop 6 while the stat is above -2. Nothing on a target that already has it. */
+export const STATUS_W = Object.freeze({ [ST.SLP]: 50, [ST.FRZ]: 50, [ST.PAR]: 35, [ST.TOX]: 35, [ST.BRN]: 30, [ST.PSN]: 25, [ST.FBT]: 30 });
+export function scoreStatus(state, u, k, stop, tc, combat) {
+  const m = u.moves[k];
+  const tids = targetsOf(state, u.id, k, stop, tc);
+  if (!tids.length) return null;
+  let score = 0;
+  for (const id of tids) {
+    const t = unitById(state, id);
+    if (t.side === u.side) continue;
+    const hit = combat.accuracy ? combat.accuracy(u, t, m.id) : 100;
+    let w = 0;
+    if (m.inflict) { if (!statusBlock(t, m.inflict)) w = m.inflict === ST.BRN && t.stats.atk > t.stats.spa ? 40 : STATUS_W[m.inflict] | 0; }
+    else if (m.conf) { if (!(t.conf > 0)) w = 30; }
+    else if (m.foe) for (const st of Object.keys(m.foe)) if ((t.stages[st] | 0) > -2) w += 6 * Math.abs(m.foe[st]);
+    score += Math.floor(t.hp * w * hit / 100);
+  }
+  return score > 0 ? { score } : null;
 }
 
 function approach(state, u) {
@@ -117,6 +140,17 @@ export function createFoeAi({ seed = 0 } = {}) {
             const sc = scoreCandidate(state, u, k, stop, tc, combat);
             if (!sc) continue;
             if (!best || sc.score > best.score) best = { score: sc.score, stop, k, tc };
+          }
+        }
+      }
+      // then the status moves: one replaces the best attack only when it is worth strictly more (ties keep the attack)
+      for (const stop of stops) {
+        for (let k = 0; k < u.moves.length; k++) {
+          const sm = u.moves[k];
+          if (sm.kind !== 'status' || sm.pp <= 0) continue;
+          for (const tc of shapeCells(state, u.id, k, stop)) {
+            const sc = scoreStatus(state, u, k, stop, tc, combat);
+            if (sc && (!best || sc.score > best.score)) best = { score: sc.score, stop, k, tc };
           }
         }
       }

@@ -48,17 +48,14 @@ its own move, and a counter only follows when its target is still standing. The 
 - **Damage, type matchups, STAB and stat stages** come from the Arena's battle engine (`previewDamage` over the ROM's own tables), one hit at a time.
 - **Accuracy and critical-hit chance (site choice).** They use the move's own accuracy (with the accuracy / evasion stages) and the move's own
   critical-hit stage only. Abilities, items and weather do not change them in M1.
-- **Secondary effects are ignored in M1 (site choice).** A damaging move only does its damage: a burn or poison chance, a flinch, an accuracy drop or
-  a stat rise that the ROM attaches to it does not happen.
-- **Held items do nothing after a hit in M1 (site choice).** A foe's ROM item stays on its record, but a berry is never eaten. (Not checked: whether
-  the engine's damage preview reads any held item; whatever it does inside one hit is what you get.)
+- **Secondary effects, drain, recoil, status moves and berries** work: see "Status" below.
 - **Range (site choice).** A contact move hits an adjacent cell (range 1). A non-contact move hits range 1-2. A move that in the ROM hits "all
   adjacent Pokemon" (target code 11) hits every unit next to the user, **your own included**. A move that in the ROM hits "both foes" (code 6)
   hits the target and every foe next to it. Each target takes the full damage of one hit (no spread penalty).
 - **Moves that are off in M1 (site choice), shown greyed:**
-  - status moves other than raising your own stats (stat-lowering, status-causing, healing and the rest);
-  - damaging moves that are more than one plain hit: the user faints, a charge turn, a semi-invulnerable turn, a recharge or rampage turn, recoil,
-    draining, a crash on a miss, two or more strikes, a delayed or a switching hit (`units.js` `offReason`). They wait for M2.
+  - status moves other than raising your own stats, lowering a foe's stats, giving a major status or confusing (healing, screens, weather and the rest);
+  - damaging moves that are more than one plain hit: the user faints, a charge turn, a semi-invulnerable turn, a recharge or rampage turn, a crash
+    on a miss, two or more strikes, a delayed or a switching hit (`units.js` `offReason`). They wait for M2.
 
   A greyed damaging move that is only out of range says NO TARGET in the move panel. Moves that raise the user's own stats work and use the ROM's
   stage changes.
@@ -71,17 +68,37 @@ its own move, and a counter only follows when its target is still standing. The 
   hit stays dark on the map while you aim.
 - A unit at 0 HP faints and leaves the map.
 
+## Status (`status.js`)
+
+| | | Source |
+|---|---|---|
+| Which moves | a damaging move's secondary effects (status, confusion, flinch, Tri Attack, stat changes) at the ROM's own chance; drain and recoil at the engine's percent; a status move aimed at foes (target code 1 or 6) that gives a major status (sleep, poison, toxic, burn, paralysis), confuses, or lowers stats | ROM move table through the engine (`engine_data.js` ADDITIONAL / EFFECTS / MOVE_ARGS) |
+| Status numbers | sleep 1-3 turns, freeze thaws 1 in 5, paralysis stops 1 in 4, poison 1/8, toxic n/16 growing, burn and frostbite 1/16, confusion 2-5 turns hitting itself 33 in 100 with a 40-power typeless hit; burn halves physical and frostbite special damage | the engine's values (`engine_data.js` E), copied into `status.js` |
+| Who is immune | Fire to burn; Ice to freeze and frostbite; Poison and Steel to poison; Electric to paralysis; a unit with a status cannot take another | engine `setStatus` (abilities, weather and terrain are not modelled) |
+| WHEN (site choice) | the ROM checks status at each move attempt; here a phase is that attempt. At the start of a side's phase, each of its units in order: poison / burn / frostbite take HP, then sleep, freeze, flinch, confusion and paralysis decide whether it may act this phase. A unit that may not is marked done (greyed) and the cursor skips it. A side none of whose units may act passes straight on | **site choice** |
+| Flinch (site choice) | a flinch costs the target its next phase; a counter hit never flinches | **site choice** |
+| Status moves (site choice) | aimed like a damaging move of the same target code; accuracy per target; no damage, so no counter | **site choice** |
+| Berries | a foe's ROM held berry: Oran-type (its ROM amount) and Sitrus (1/4) at half HP or less, the status cures, Persim and Lum; eaten once | ROM item hold effects (`engine_items.js` HOLD) |
+| After a battle (site choice) | status and confusion end with the battle; only HP is carried | **site choice** |
+
+How it is shown: the ROM's battle lines (battle_text.js) for every status event; at a phase start the camera goes to the unit and its own window
+opens; the ROM's status icons (the party menu's PSN / PAR / SLP / FRZ / BRN / FRB strip, FNT while a unit faints) in the windows and at the unit's
+feet on the map; the forecast of a status move shows its hit chance and the ROM icon of the status it gives.
+
 ## The enemy (site choices)
 
 Each foe unit in turn takes the best (stop, move, target) by expected damage: (lowest + highest damage) / 2 x hit chance, plus a bonus for a likely
-knock-out, minus the counter it would take. Ties go to the lower cell, then the lower move, then the lower target cell. A foe that can reach nobody
+knock-out, minus the counter it would take. Then its status moves: one replaces the best attack only when worth strictly more. A status is worth a
+share of the target's current HP times the hit chance (sleep and freeze 50 percent, paralysis and toxic 35, burn 30 or 40 on a physical attacker,
+poison 25, confusion 30, 6 per stage of a drop while the stat is above -2), and nothing on a target that already has it or is immune. Ties go to the lower cell, then the lower move, then the lower target cell. A foe that can reach nobody
 walks toward the nearest of your units, nearest by its OWN walk (a ledge it cannot climb back is not a way to you), and waits. The enemy draws no random
 numbers of its own. Only the battle rolls are random.
 
 ## Randomness and replays
 
-All randomness is the battle engine's generator on one seed: accuracy, then (on a hit) the critical hit, then the damage roll, per target, then the
-counter. The same seed and the same commands always give the same game in Node and in the browser (`sim.hash`, checked by the page test).
+All randomness is the battle engine's generator on one seed: accuracy, then (on a hit) the critical hit, then the damage roll, then each secondary
+effect's chance (and a sleep length or confusion length when one starts), per target, then the counter; at a phase start, the thaw, confusion
+(and its self-hit roll) and paralysis draws in unit order. The same seed and the same commands always give the same game in Node and in the browser (`sim.hash`, checked by the page test).
 
 ## How it is shown (site choices unless marked ROM)
 

@@ -186,7 +186,7 @@ const foes = U.foeUnits(pack, trainer);
   const names = (u) => u.moves.map((m) => pack.moves[m.id].name);
   t.eq(squad.map((u) => u.moves.map((m) => m.id)), [[45, 75, 77, 235], [43, 52, 108, 98], [43, 55, 99, 44]], 'F5 squad moves = last four level-up moves at L12 (ids)');
   t.eq(sha1s(squad.map(names)), 'bcb5cd978d98de2cd63497fd034db7a972b28cb2', 'F5b the squad move names (SHA-1)');
-  t.eq(squad.map((u) => u.moves.map((m) => m.kind)), [['off', 'damage', 'off', 'off'], ['off', 'damage', 'off', 'damage'], ['off', 'damage', 'damage', 'damage']], 'F6 squad move kinds (Chikorita: Razor Leaf only)');
+  t.eq(squad.map((u) => u.moves.map((m) => m.kind)), [['status', 'damage', 'status', 'off'], ['status', 'damage', 'status', 'damage'], ['status', 'damage', 'damage', 'damage']], 'F6 squad move kinds (Growl / Leer / Poison Powder / Smokescreen are status moves; Synthesis off)');
   t.eq(foes.map((u) => u.moves.map((m) => m.kind)), [['damage', 'damage', 'damage'], ['damage', 'damage', 'selfStat'], ['damage', 'damage', 'damage']], 'F7 foe move kinds (Harden selfStat)');
   t.eq(foes[1].moves[2].self, { def: 1 }, 'F8 Harden self { def: 1 }');
   t.eq(squad[0].moves[1].target, 6, 'F9 Razor Leaf target code 6');
@@ -206,9 +206,20 @@ const foes = U.foeUnits(pack, trainer);
   t.eq(bare[0].moves.map((m) => m.id), U.levelUpMoves(pack, 16, 11), 'F21 no ROM moves -> levelUpMoves');
   t.eq(U.tacticsRuleset().level.battle, null, 'F22 tacticsRuleset level.battle null');
   // moves whose mechanics are more than one plain hit are 'off' in M1 (units.js offReason): self-KO 153 120, semi-invulnerable 19 91, charge 76,
-  // recharge 63, recoil 38, drain 202, two strikes 24, 2-5 strikes 31; plain hits 33 52 89 (code 11) 57 (code 11) stay 'damage'
+  // recharge 63, two strikes 24, 2-5 strikes 31; plain hits 33 52 89 (code 11) 57 (code 11) stay 'damage'. Recoil (38) and drain (202) run now (status.js).
   const kinds = (ids) => ids.map((id) => U.moveMeta(pack, id).kind);
-  t.eq(kinds([153, 120, 19, 91, 76, 63, 38, 202, 24, 31]), Array(10).fill('off'), 'F25 special-mechanic moves are off', J([153, 120, 19, 91, 76, 63, 38, 202, 24, 31].map((id) => U.offReason(pack.moves[id]))));
+  t.eq(kinds([153, 120, 19, 91, 76, 63, 24, 31]), Array(8).fill('off'), 'F25 special-mechanic moves are off', J([153, 120, 19, 91, 76, 63, 24, 31].map((id) => U.offReason(pack.moves[id]))));
+  // the status layer's move data, read from the ROM through the engine's tables (ids only here; the ROM names are checked by hash below)
+  const mm = (id) => U.moveMeta(pack, id);
+  t.eq([mm(38).kind, mm(38).recoil, mm(36).recoil, mm(202).kind, mm(202).drain, mm(71).drain], ['damage', 33, 25, 'damage', 50, 50], 'F27 recoil and drain percents (Double-Edge 33, Take Down 25, Giga Drain / Absorb 50)');
+  t.eq([mm(52).fx, mm(44).fx, mm(40).fx], [[{ k: 'status', s: 3, chance: 10 }], [{ k: 'flinch', chance: 30 }], [{ k: 'status', s: 2, chance: 30 }]], 'F28 secondary effects at their ROM chances (Ember burn 10, Bite flinch 30, Poison Sting poison 30)');
+  t.eq([mm(77).inflict, mm(79).inflict, mm(86).inflict, mm(92).inflict, mm(261).inflict, mm(48).conf, mm(109).conf, mm(45).foe, mm(43).foe, mm(81).foe],
+    [2, 1, 5, 6, 3, true, true, { atk: -1 }, { def: -1 }, { spe: -2 }], 'F29 status moves (Poison Powder, Sleep Powder, Thunder Wave, Toxic, Will-O-Wisp, Supersonic, Confuse Ray, Growl, Leer, String Shot)');
+  t.eq([mm(45).target, mm(86).target, mm(45).kind, mm(86).kind, mm(235).kind], [6, 1, 'status', 'status', 'off'], 'F30 status move targets and kinds (self-heal Synthesis stays off)');
+  t.eq([U.berryOf(pack, 520), U.berryOf(pack, 523), U.berryOf(pack, 514), U.berryOf(pack, 522), U.berryOf(pack, 521), U.berryOf(pack, 0)],
+    [{ heal: 10 }, { quarter: true }, { cures: [5] }, { cures: [1, 2, 3, 4, 5, 6, 7], conf: true }, { conf: true }, null], 'F31 berries by the ROM hold effect (Oran 10, Sitrus 1/4, Cheri, Lum, Persim)');
+  t.eq([U.statusBlocks(pack, 155), U.statusBlocks(pack, 16), U.statusBlocks(pack, 81), U.statusBlocks(pack, 23)], [[3], [], [2, 6, 5], [2, 6]], 'F32 type status immunities (Fire burn; Electric/Steel paralysis + poison; Poison poison)');
+  t.eq(sha1s([38, 36, 202, 71, 52, 44, 40, 77, 79, 86, 92, 261, 48, 109, 45, 43, 81].map((id) => pack.moves[id].name)), '90199b5f24607c0dff0f1abb8efa63195788126f', 'F33 the ids above are the moves the comments name (SHA-1 of the ROM names)');
   t.eq(kinds([33, 52, 89, 57]), ['damage', 'damage', 'damage', 'damage'], 'F26 plain hits stay damage');
   t.eq(checkRuleset(U.tacticsRuleset()), [], 'F23 checkRuleset(tacticsRuleset) = []');
   t.ok(Object.isFrozen(resolveRuleset('arena-gen3-standard')) ? resolveRuleset('arena-gen3-standard').level.battle === 50 : resolveRuleset('arena-gen3-standard').level.battle === 50, 'F24 the Arena ruleset is untouched (level.battle 50)');

@@ -22,6 +22,7 @@
 //   moveType(id) -> typeId,  speciesTypes(id) -> typeId[],  eff(moveId, unit) -> UQ4.12 multiplier (0x1000 = 1x)
 //   msg(key, roles) -> string          // pokemonarena/js/battle_text.js compose: the ROM's battle messages
 //   foeName                            // "<class> <name>" of the stage's trainer, from the ROM
+//   itemName(id)                       // ROM item names (a berry's lines)
 //   measure(font, s) -> px             // ROM font widths (message wrapping)
 // }
 
@@ -58,6 +59,15 @@ const EMOTE_EXCLAIM = 0;          // world_rom.js emotes[0] is the ROM's "!" ico
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const DIR_OF = (dx, dy) => (dx > 0 ? 'right' : dx < 0 ? 'left' : dy < 0 ? 'up' : 'down');
 
+// status.js events -> the ROM's battle_text.js keys (engine ST codes: 1 sleep, 2 poison, 3 burn, 4 freeze, 5 paralysis, 6 toxic, 7 frostbite)
+const ST_KEY = Object.freeze({ 1: 'slp', 2: 'psn', 3: 'brn', 4: 'frz', 5: 'par', 6: 'tox', 7: 'frb' });
+const HURT_KEY = Object.freeze({ 2: 'psn', 3: 'brn', 6: 'psn', 7: 'frb' });
+const CURE_KEY = Object.freeze({ 1: 'slp', 2: 'psn', 3: 'brn', 4: 'frz', 5: 'par', 6: 'psn', 7: 'frb' });
+const ALREADY_KEY = Object.freeze({ 1: 'slp', 2: 'psn', 3: 'brn', 5: 'par', 6: 'psn', [-1]: 'conf' });
+const FNT = 8;                                    // (not an engine status: the ROM icon strip's FNT row, shown for a fainted unit)
+const STATUS_EVENTS = new Set(['status', 'confuse', 'fail', 'miss', 'heal', 'recoil', 'cure', 'hurt', 'cant', 'wake', 'thaw', 'confend', 'confhit']);
+const UPKEEP_EVENTS = new Set(['hurt', 'cant', 'wake', 'thaw', 'confend', 'confhit']);
+
 export function nextSeed(seed) { return (Math.imul(seed >>> 0, 0x41C64E6D) + 0x6073) >>> 0; }
 
 export function createTactics(env) {
@@ -89,7 +99,7 @@ export function createTactics(env) {
     const inStops = new Set(stops), seen = new Set();
     for (const stop of stops) {
       u.moves.forEach((mv, k) => {
-        if (mv.kind !== 'damage' || !(mv.pp > 0)) return;
+        if ((mv.kind !== 'damage' && mv.kind !== 'status') || !(mv.pp > 0)) return;
         const p = xy(stop);
         const cells = mv.target === 11 ? [[0, 1], [0, -1], [-1, 0], [1, 0]].filter(([dx, dy]) => inside(p.x + dx, p.y + dy)).map(([dx, dy]) => (p.y + dy) * W + p.x + dx) : shapeCells(s, u.id, k, stop);
         for (const c of cells) if (!inStops.has(c) && env.stage.raw.c[c] === 0) seen.add(c);
@@ -114,7 +124,7 @@ export function createTactics(env) {
       const old = m.shown && m.shown[u.id];
       const c = u.alive ? u.cell : (old ? old.cell : -1);
       const p = c >= 0 ? xy(c) : { x: 0, y: 0 };
-      shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: 'down', step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false };
+      shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: 'down', step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
     }
     m.shown = shown;
   }
@@ -127,7 +137,7 @@ export function createTactics(env) {
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
-    m.mode = 'free'; m.sel = null; m.menu = null; m.target = null; m.peek = null; m.duel = null; m.result = null; m.look = null;
+    m.mode = 'free'; m.sel = null; m.menu = null; m.target = null; m.peek = null; m.duel = null; m.solo = null; m.result = null; m.look = null;
     const first = m.sim.units.find((u) => u.side === 0 && u.alive);
     const foes = m.sim.units.filter((u) => u.side === 1 && u.alive), lastT = Math.max(0, ...foes.map((u) => u.trainer | 0));
     const leader = env.campaign ? foes.find((u) => (u.trainer | 0) === lastT) : foes[0];
@@ -150,7 +160,7 @@ export function createTactics(env) {
     newGame(m, save.seed);
     for (const cmd of save.commands) { m.sim = simStep(m.sim, cmd, combat).state; m.log.push(cmd); }
     m.shown = null; syncShown(m);
-    m.queue = []; m.cur = null; m.aiPending = [];
+    m.queue = []; m.cur = null; m.aiPending = []; m.solo = null;
     if (!m.sim.over) {
       const r = m.sim.units.find((u) => u.side === 0 && order.canAct(m.sim, u.id)) || m.sim.units.find((u) => u.side === 0 && u.alive);
       if (r) { m.cursor = r.cell; const c = xy(r.cell); m.cam = centre(c.x, c.y, W, H); m.camGoal = m.cam; }
@@ -188,12 +198,13 @@ export function createTactics(env) {
   function enqueueEvents(m, before, events) {
     const units = {};
     for (const u of before.units) units[u.id] = u;
-    let inDuel = false, pair = '';
+    let inDuel = false, pair = '', solo = false;
     for (const e of events) {
       if (e.t === 'move') m.queue.push({ k: 'walk', unit: e.unit, path: e.path, t: 0 });
       else if (e.t === 'cancel') m.queue.push({ k: 'snap', unit: e.unit, to: e.to });
-      else if (e.t === 'hit') {
+      else if (e.t === 'hit' || e.t === 'use') {
         const a = m.sim.units.find((u) => u.id === e.unit), d = m.sim.units.find((u) => u.id === e.target);
+        if (solo) { m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 }); solo = false; }
         // the two windows stay open from an attack into its counter (the same two units); a different pair closes and reopens them
         const key = [e.unit, e.target].sort().join('|');
         const keep = inDuel && key === pair;
@@ -202,6 +213,7 @@ export function createTactics(env) {
         if (!keep) m.queue.push({ k: 'duel', a: e.unit, d: e.target });
         inDuel = true; pair = key;
         m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) })));
+        if (e.t === 'use') continue;
         if (!e.hit) { m.queue.push(...msgSteps(env.msg('miss', { subj: subjOf(a) }))); continue; }
         m.queue.push({ k: 'drain', unit: e.target, from: units[e.target].hp, to: e.hp, t: 0 });
         units[e.target] = { ...units[e.target], hp: e.hp };
@@ -222,13 +234,19 @@ export function createTactics(env) {
         // the ROM's own lines and words (battle_text.js), chosen as scene.js does: rose / fell with the ROM adverb for 2 and 3+ stages, and when the
         // stage did not move, "won't go any higher / lower" by the sign of the move's own stage change
         const st = env.msg('stat.' + e.stat, {}), n = Math.abs(e.delta);
-        const mv = u.moves.find((x) => x.id === e.move), want = mv && mv.self && Number.isInteger(mv.self[e.stat]) ? mv.self[e.stat] : 0;
+        const mv = u.moves.find((x) => x.id === e.move), want = Number.isInteger(e.want) ? e.want : mv && mv.self && Number.isInteger(mv.self[e.stat]) ? mv.self[e.stat] : 0;
         let line;
         if (e.delta > 0) line = env.msg('stat.up', { subj: subjOf(u), b1: st, b2: n >= 3 ? env.msg('adv.drastically', {}) : n === 2 ? env.msg('adv.sharply', {}) : '' });
         else if (e.delta < 0) line = env.msg('stat.down', { subj: subjOf(u), b1: st, b2: n >= 3 ? env.msg('adv.severely', {}) : n === 2 ? env.msg('adv.harshly', {}) : '' });
         else line = env.msg(want < 0 ? 'stat.min' : 'stat.max', { subj: subjOf(u), b1: st });
         m.queue.push(...msgSteps(line));
+      } else if (STATUS_EVENTS.has(e.t)) {
+        const u = m.sim.units.find((x) => x.id === e.unit);
+        // the start of a phase (upkeep): no exchange is open, so the camera goes to the unit and its own window opens while its lines are read
+        if (UPKEEP_EVENTS.has(e.t) && !inDuel && solo !== e.unit) { m.queue.push({ k: 'look', cell: u.cell >= 0 ? u.cell : (m.shown[u.id] ? m.shown[u.id].cell : -1) }, { k: 'solo', unit: e.unit }); solo = e.unit; }
+        statusSteps(m, e, u, units);
       } else if (e.t === 'phase') {
+        if (solo) { m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 }); solo = false; }
         m.queue.push({ k: 'endDuel' });
         inDuel = false;
         m.queue.push({ k: 'banner', side: e.side, turn: e.turn, t: 0 });
@@ -238,7 +256,42 @@ export function createTactics(env) {
         m.queue.push({ k: 'over', winner: e.winner });
       } else if (e.t === 'wait') m.queue.push({ k: 'endDuel' });
     }
+    if (solo) m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 });
     if (inDuel) m.queue.push({ k: 'endDuel' });
+  }
+
+  /** The ROM lines (battle_text.js) and the HP bar for one status.js event. `units` holds the HP each unit is shown at so far. */
+  function statusSteps(m, e, u, units) {
+    const bar = (to) => { m.queue.push({ k: 'drain', unit: e.unit, from: units[e.unit].hp, to, t: 0 }); units[e.unit] = { ...units[e.unit], hp: to }; };
+    const say = (key, roles) => m.queue.push(...msgSteps(env.msg(key, roles)));
+    const subj = subjOf(u);
+    switch (e.t) {
+      case 'status': m.queue.push({ k: 'st', unit: e.unit, st: e.st }); say('st.' + ST_KEY[e.st], { subj }); break;
+      case 'confuse': say('conf.start', { subj }); break;
+      case 'fail':
+        if (e.why === 'immune') say('immune', { other: otherOf(u) });
+        else if (ALREADY_KEY[e.st]) say('already.' + ALREADY_KEY[e.st], { subj });
+        else say('failed', {});
+        break;
+      case 'miss': { const a = m.sim.units.find((x) => x.id === e.unit); say('miss', { subj: subjOf(a) }); break; }
+      case 'heal':
+        bar(e.hp);
+        if (e.why === 'berry') say('heal.berry', { subj, item: env.itemName(e.item) });
+        else { const from = m.sim.units.find((x) => x.id === e.from); say('drained', { subj: from ? subjOf(from) : subj }); }
+        break;
+      case 'recoil': bar(e.hp); say('recoil', { subj }); break;
+      case 'cure':
+        m.queue.push({ k: 'st', unit: e.unit, st: e.st >= 0 ? 0 : -1 });
+        say(e.st < 0 ? 'cure.conf' : 'cure.' + CURE_KEY[e.st], { subj, item: env.itemName(e.item) });
+        break;
+      case 'hurt': bar(e.hp); say('hurt.' + HURT_KEY[e.st], { subj }); break;
+      case 'cant': say('cant.' + e.why, { subj }); break;
+      case 'wake': m.queue.push({ k: 'st', unit: e.unit, st: 0 }); say('clr.wake', { subj }); break;
+      case 'thaw': m.queue.push({ k: 'st', unit: e.unit, st: 0 }); say('clr.thaw', { subj }); break;
+      case 'confend': say('conf.end', { subj }); break;
+      case 'confhit': say('confhit', {}); bar(e.hp); break;
+      default: break;
+    }
   }
 
   /** Step one command through sim.js and queue what it shows. -> the events. */
@@ -286,6 +339,8 @@ export function createTactics(env) {
         done(); break;
       }
       case 'duel': m.duel = { a: a.a, d: a.d }; done(); break;
+      case 'solo': m.solo = a.unit; done(); break;
+      case 'st': if (a.st >= 0) S[a.unit].st = a.st; done(); break;
       case 'endDuel': m.duel = null; done(); break;
       case 'bump': {
         const sa = S[a.unit], sd = S[a.target];
@@ -320,6 +375,7 @@ export function createTactics(env) {
       }
       case 'faint': {
         const sh = S[a.unit];
+        if (a.t === 0) sh.st = FNT;                 // the ROM's FNT icon in the window (screen.js), as the ROM's party menu marks a fainted Pokemon
         a.t++;
         sh.visible = a.t < TIMING.faint ? ((a.t >> 2) & 1) === 0 : false;
         if (a.t >= TIMING.faint) { sh.visible = false; done(); }
@@ -676,7 +732,8 @@ export function createTactics(env) {
 
   /* ------------------------------------------------------------------------------------------------ the view */
   function unitInfo(m, u, hp) {
-    return { id: u.id, side: u.side, species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species) };
+    const sh = m.shown && m.shown[u.id];
+    return { id: u.id, side: u.side, species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species), st: sh ? sh.st | 0 : u.st | 0 };
   }
   function view(m) {
     const v = { scene: m.scene, tick: m.tick };
@@ -695,7 +752,7 @@ export function createTactics(env) {
       const sh = m.shown[u.id];
       const ready = u.alive && u.side === s.phase && !u.acted && !s.over;
       const idleStep = ready && !sh.walking ? (((m.tick / TIMING.idle) | 0) & 1) : sh.step;
-      return { id: u.id, side: u.side, species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id) };
+      return { id: u.id, side: u.side, species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id), st: sh.st | 0 };
     });
     const idle = !busy(m) && m.scene === 'map' && s.phase === 0 && !s.over;
     v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) } : null;
@@ -722,19 +779,24 @@ export function createTactics(env) {
     if (idle && m.mode === 'moves') {
       const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor];
       const range = mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 });
-      const why = cur.disabled && mv.kind === 'damage' && mv.pp > 0 ? word('noTarget') : null;          // a greyed damaging move: nothing in range
+      const why = cur.disabled && (mv.kind === 'damage' || mv.kind === 'status') && mv.pp > 0 ? word('noTarget') : null;          // a greyed damaging move: nothing in range
       v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range, why };
     }
     if (idle && m.mode === 'forecast') {
       const u = unitById(s, m.sel.unit), k = m.target.move, tc = m.target.cells[m.target.i];
-      const tids = targetsOf(s, u.id, k, u.cell, tc), d = unitById(s, tids[0]);
-      const f = combat.forecast(u, d, u.moves[k].id);
-      const cid = (u.moves[k].target === 1 || u.moves[k].target === 6) ? counterOf(s, u, d) : null;
+      const tids = targetsOf(s, u.id, k, u.cell, tc), d = unitById(s, tids[0]), mk = u.moves[k];
+      // a status move: no damage and no counter; HIT is its accuracy (0 when it would fail: the target already has it, or its type blocks it), and the
+      // forecast shows the ROM status icon of what it gives
+      const stat = mk.kind === 'status';
+      const fails = stat && (mk.inflict ? (d.st | 0) !== 0 || (d.immune || []).indexOf(mk.inflict) >= 0 : mk.conf ? d.conf > 0 : false);
+      const f = stat ? { min: 0, max: 0, hitPct: fails ? 0 : combat.accuracy(u, d, mk.id), critOdds: 0 } : combat.forecast(u, d, u.moves[k].id);
+      const cid = !stat && (u.moves[k].target === 1 || u.moves[k].target === 6) ? counterOf(s, u, d) : null;
       const cf = cid !== null ? combat.forecast(d, u, cid) : null;
       const g = forecastGeom(m);
       v.forecast = {
         ...g, move: env.moveName(u.moves[k].id), count: tids.length, times: tids.length > 1 ? word('times', { n: tids.length }) : null, labels: [word('hp'), word('dmg'), word('hit'), word('crit')],
-        left: { ...unitInfo(m, u, u.hp), dmg: [f.min, f.max], hit: f.hitPct, crit: Math.floor(100 / f.critOdds) },
+        left: { ...unitInfo(m, u, u.hp), dmg: stat ? null : [f.min, f.max], hit: f.hitPct, crit: stat ? null : Math.floor(100 / f.critOdds) },
+        inflict: stat && mk.inflict ? mk.inflict : 0,
         right: { ...unitInfo(m, d, d.hp), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null },
         chips: forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })),
       };
@@ -745,8 +807,10 @@ export function createTactics(env) {
       const L = a.side === 0 ? a : d, R = a.side === 0 ? d : a;
       v.duel = { left: unitInfo(m, L, m.shown[L.id].hp), right: unitInfo(m, R, m.shown[R.id].hp) };
     }
+    // one unit's own window while the start of a phase is read about it (poison, sleep, confusion ...)
+    if (m.solo && !m.duel) { const u = unitById(s, m.solo); if (u && m.shown[u.id]) v.solo = unitInfo(m, u, m.shown[u.id].hp); }
     const a = m.cur || null;
-    if (m.scene === 'map' && !s.over && !(a && a.k === 'banner') && !v.duel && !v.forecast && !v.moves && !(a && a.k === 'msg')) {
+    if (m.scene === 'map' && !s.over && !(a && a.k === 'banner') && !v.duel && !v.solo && !v.forecast && !v.moves && !(a && a.k === 'msg')) {
       const mine = s.units.filter((u) => u.side === 0 && u.alive), rdy = readyUnits(m).length;
       const up = (v.info && v.info.place === 'top') || (v.cursor && v.cursor.y - m.cam.y < 40) || (v.menu && v.menu.y < 40 && v.menu.x > 120);
       v.turnTag = { side: s.phase, place: up ? 'bottom' : 'top', lines: [word('turn', { n: s.turn }), s.phase === 0 ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };

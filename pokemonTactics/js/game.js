@@ -35,6 +35,7 @@ function envFor(kit, stage, units, foeName, extra = {}) {
     units, combat: kit.combat,
     speciesName: (id) => pack.species[id].name,
     moveName: (id) => pack.moves[id].name,
+    itemName: (id) => (pack.items[id] ? pack.items[id].name : ''),
     moveType: (id) => pack.moves[id].type,
     speciesTypes: (id) => uniq(pack.species[id].types),
     eff: (moveId, unit) => {
