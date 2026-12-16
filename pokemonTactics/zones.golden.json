@@ -32,6 +32,10 @@
     "deploy": {
       "hash": "ca0bd8ce",
       "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then PREPARATIONS (track B): MAP and ITEMS chips beside BEGIN take the place of the stage-name header (the stage name moves to the MAP screen)"
+    },
+    "cherrygrove-menu": {
+      "hash": "b3483d8d",
+      "why": "[mart] Cherrygrove has a ROM POKe MART: its menu gains the POKe MART row (nine rows), so the window shows eight and scrolls, a {DOWN} mark at its foot (campaign.js WMENU_ROWS)"
     }
   },
   "frames": {

@@ -246,7 +246,7 @@ if (J1) {
   for (const s of story.stages) names.add(s.name); for (const n of NODES) names.add(n.name);
   for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) names.add(G.kit.text.compose('stat.' + k, {}));
   const lines = story.stages.flatMap((st) => ST.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
-  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
+  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR|UP|DOWN)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);   // [mart] (UP, DOWN: the scrolling node menu's ROM arrow glyphs)
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the world screens drew is a ROM name, a ROM stat word, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
   for (const k of ['wild', 'wildBattle', 'center', 'party', 'save', 'swap', 'healed', 'hpOf']) { const s = WORDS[k].replace(/\{[a-z]\}/g, '1'); c.eq(G.kit.ui.safeText(s), s, 'world ledger word is in the ROM font: ' + k); }

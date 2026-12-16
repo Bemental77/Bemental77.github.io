@@ -343,6 +343,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
             } else { const lf = h.fitFont(r.label, g.w - 14); h.text(f, lf, h.fitText(lf, r.label, g.w - 14), g.x + 12, y); }
             if (i === g.cursor) h.text(f, 'normal', '{CURSOR}', g.x + 2, y);
           });
+          if (g.less) h.textRight(f, 'small', '{UP}', g.x + g.w - 1, g.y - 4);                                 // [mart] the menu scrolls (nine rows in a MART town)
+          if (g.more) h.textRight(f, 'small', '{DOWN}', g.x + g.w - 1, g.y + g.rows.length * g.pitch - 10);   // [mart]
         }
         if (v.msg) h.drawMessage(f, v.msg);
         break;

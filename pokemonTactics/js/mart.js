@@ -182,7 +182,7 @@ export function sell(run, id, n, kit) {
 // st = { mode: 'menu' | 'buy' | 'sell' | 'qty' | 'confirm' | 'msg', cur, top, menu, list: [ids], pick, n, side: 'buy' | 'sell', msg: { pages, i, then } }
 export const MGEOM = Object.freeze({
   list: Object.freeze({ x: 116, y: 8, w: 114, pitch: 16, rows: 9 }),
-  menu: Object.freeze({ x: 8, y: 8, w: 64, pitch: 16 }),
+  menu: Object.freeze({ x: 8, y: 32, w: 64, pitch: 16 }),
   money: Object.freeze({ x: 8, y: 8, w: 92, h: 14 }),
   icon: Object.freeze({ x: 6, y: 72 }),
   desc: Object.freeze({ x: 4, y: 102, w: 104 }),

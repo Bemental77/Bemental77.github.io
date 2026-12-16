@@ -311,8 +311,11 @@ if (won) {
   for (const st of story.stages) names.add(st.name);
   for (const id of G.order) for (const n of G.regions[id].region.nodes) names.add(n.name);     // (zones) every zone's ROM node names (the zone picker shows each start town)
   const lines = story.stages.flatMap((st) => story.starters.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
-  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
-  const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
+  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR|UP|DOWN)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);   // [mart] (UP, DOWN: the scrolling node menu's ROM arrow glyphs)
+  // [mart] the ROM's shop / field lines (mart.js SHOP_TEXT, FIELD_TEXT) with their buffers filled (a number, a name)
+  const { romFill, SHOP_TEXT, FIELD_TEXT } = await tmod('mart.js');
+  const romLine = (s) => [...Object.values(SHOP_TEXT), ...Object.values(FIELD_TEXT)].some((at) => { const t = romFill(rom, at, ['\u0001', '\u0001', '\u0001'], { 0: '\u0001', 1: '\u0001' }).replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ').trim(); return t && new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\u0001/g, '.+') + '$').test(s.replace(/\s+/g, ' ').trim()); });
+  const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || romLine(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the campaign screens drew is a ROM name, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
   for (const k of ['newGame', 'quick', 'choose', 'thisOne', 'yes', 'no', 'story', 'cleared', 'deploy', 'begin', 'expGain', 'lvUp', 'evolved', 'recruit', 'skip', 'next']) {
     const s = WORDS[k].replace(/\{[a-z]\}/g, '1'); c.eq(G.kit.ui.safeText(s), s, 'campaign ledger word is in the ROM font: ' + k);

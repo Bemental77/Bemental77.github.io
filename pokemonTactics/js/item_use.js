@@ -54,6 +54,15 @@ function worksOn(s, u, e, t, move) {
   if (e.pp) return e.ppOne ? (Number.isInteger(move) ? ppGain(e, t.moves[move]) > 0 : t.moves.some((mv) => ppGain(e, mv) > 0)) : t.moves.some((mv) => ppGain(e, mv) > 0);
   return false;
 }
+/** [mart] The HP an effect's HP byte restores on a unit / member of max HP `max`: 255 all, 254 half, 252 a quarter (the expansion's
+ *  ITEM6_HEAL_HP_FULL / _HALF / _QUARTER: their meaning is INFERRED from the engine family, checked against Sitrus Berry's description), else the byte. */
+export function hpGain(e, max) {
+  const v = e ? e.hp | 0 : 0;
+  if (v === 255) return max;
+  if (v === 254) return Math.max(1, Math.floor(max / 2));
+  if (v === 252) return Math.max(1, Math.floor(max / 4));
+  return v;
+}
 /** The effect an item has on the grid (null: none -- item-off). */
 export function gridEffect(combat, id) {
   const e = combat && combat.itemEffect ? combat.itemEffect(id) : null;
@@ -102,7 +111,7 @@ export function useItem3(s, u, cmd, combat, events, fail) {
   }
   events.push({ t: 'use', unit: u.id, item: id, target: t.id, from: t.hp, hp: t.hp });
   const use = events[events.length - 1];
-  if (e.hp && t.hp < t.maxHp) { t.hp = Math.min(t.maxHp, t.hp + (e.hp >= 255 ? t.maxHp : e.hp)); use.hp = t.hp; }
+  if (e.hp && t.hp < t.maxHp) { t.hp = Math.min(t.maxHp, t.hp + hpGain(e, t.maxHp)); use.hp = t.hp; }
   if (e.cure && (t.st | 0) > 0 && (e.cure & (1 << t.st)) !== 0) { const st = t.st; t.st = 0; t.sc = 0; events.push({ t: 'cure', unit: t.id, st, item: id, bag: true }); }
   if (e.conf && (t.conf | 0) > 0) { t.conf = 0; events.push({ t: 'cure', unit: t.id, st: -1, item: id, bag: true }); }
   if (e.stages) for (const k of Object.keys(e.stages)) {

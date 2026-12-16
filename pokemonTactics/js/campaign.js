@@ -48,6 +48,7 @@ import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptio
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip, bagTake } from './bag.js';   // [mart] (bagTake)
+import { hpGain } from './item_use.js';   // [mart]
 import { wildHeld, dropDraw } from './drops.js';
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
@@ -183,6 +184,7 @@ export function createCampaign(host) {
     c.wmenu = openMenu ? { cursor: 0 } : null;
   }
   /** The rows of node i's menu: its story stages up to the next one (the next one first when it waits here), WILD, CENTER, PARTY, SAVE, TITLE. */
+  const WMENU_ROWS = 8;                                                     // [mart] the node menu's visible rows (26 + 8 x 16 px fits the 160-px picture)
   function menuRows(c, i) {
     const n = NODES[i], rows = [];
     for (const s of n.stages) if (s <= c.run.cleared) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
@@ -669,7 +671,7 @@ export function createCampaign(host) {
     } else if (k === 'hp') {
       const max = STATS(m).maxHp;
       if (!Number.isInteger(m.hp) || m.hp >= max) return none();
-      const to = Math.min(max, m.hp + (inf.effect.hp >= 255 ? max : inf.effect.hp)), got = to - m.hp;
+      const to = Math.min(max, m.hp + hpGain(inf.effect, max)), got = to - m.hp;
       if (to >= max) delete m.hp; else m.hp = to;
       c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
       say(SHOP.field('hpRestored', [name(m.species), got]));
@@ -1046,9 +1048,11 @@ export function createCampaign(host) {
         v.walking = !!c.walk;
         v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
         if (c.wmenu) {
-          const rows = menuRows(c, at), g = CGEOM.wmenu;
-          v.menu = { rows, cursor: c.wmenu.cursor, ...g };
-          v.hits = rows.map((_, i) => ({ kind: 'row', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
+          const all = menuRows(c, at), g = CGEOM.wmenu;
+          // [mart] at most WMENU_ROWS rows in the picture (a town with a MART has nine): the window scrolls with the cursor, {UP} / {DOWN} mark the rest
+          const top = Math.max(0, Math.min(c.wmenu.cursor - WMENU_ROWS + 1, all.length - WMENU_ROWS)), rows = all.slice(top, top + WMENU_ROWS);
+          v.menu = { rows, cursor: c.wmenu.cursor - top, top, less: top > 0, more: top + WMENU_ROWS < all.length, ...g };
+          v.hits = rows.map((_, i) => ({ kind: 'row', i: top + i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
         }
         if (c.wmsg) v.msg = c.wmsg.slice();
         return v;

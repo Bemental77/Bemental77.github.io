@@ -559,3 +559,38 @@ when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes wi
   `already-moved`. Win rule: side 0 wins a rout only when `alive[1] === 0 && pending(state) === 0`.
 - Code of each track sits in fenced blocks (`// [mapx:...] begin/end` or a trailing `/* [mapx:...] */`) and new modules (`fog.js`, `waves.js`,
   `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js`).
+
+## MART track (money, POKe MART, field items, the ITEM action under the rule feature `items3`), 2026-12-16
+<!-- [mart] begin -->
+**Rule feature `items3`** (one name in `rules_features.js RULES_FEATURES`; `featOn(state, 'items3')` is the only test). sim.js case `'item'`:
+`featOn(s, 'items3') ? item_use.js useItem3(s, u, cmd, combat, events, fail) : useItem(...)` (a state without it plays the old HP-only, on-yourself item).
+
+```js
+// command (items3): { t: 'item', unit, item, target?, move?, cell? }   target: the user (absent) or an adjacent ally (a fainted one for a revive);
+//                    move: the move slot an Ether restores; cell: optional revive cell (else the first free neighbour in DIRS order)
+ERROR_CODES += 'no-effect'                            // (with 'no-item', 'item-off', 'bad-target')
+combat.itemEffect(itemId) -> null | { use, hp, cure, conf, revive: 0|'half'|'full', stages: {stat: n}, focus, mist, pp: n|'full', ppOne, escape, ball, levelUp }
+                                                      // game.js host.effectOf = items.js info(id).effect (items.js effectOf: the ROM effect bytes)
+item_use.js: gridEffect(combat, id), itemTargets(s, u, id, combat) -> unit ids, reviveCell(s, u, t, want), useItem3(...)
+events: { t: 'use', unit, item, target, from, hp } { t: 'cure', unit, st, item, bag: true } { t: 'stat', ..., item, want } { t: 'focus', unit, item }
+        { t: 'pp', unit, item, move, from, pp } { t: 'revive', unit, by, item, cell, hp } { t: 'escape', unit, item } then { t: 'over', winner: -1 }
+state: unit.focus (Dire Hit: crit stages, combat.js critOddsOf(mv, b, att)); s.over = { winner: -1, fled: true } after an escape item
+```
+
+**model.js** modes `itemTarget` (who: rows of unit ids with HP) and `itemMove` (an Ether's move: rows with PP), both in the items window; the
+`revive` event queues `look` + `appear` (the unit shown again on its cell).
+
+**money.js** `startMoney(rom, 'sg'|'uv')`, `classMoney`, `trainerPrize`, `prizeOf(rom, zoneRom, trainers)`, `sellPrice`, `addMoney`, `MONEY_MAX`.
+**mart.js** `MART_ROM` (zones, nodes, rooms, clerk script offsets), `stockOf(ctx, zone, node, progress)`, `buy` / `sell` (pure: `{ run, ok, why, bonus }`),
+`openMart(stock, greet)`, `martPress(st, run, action, kit, text)` -> `{ st, run, fx, close }`, `martView(...)`, `romFill(rom, at, vals, codes)`
+(a ROM string with its `{FD0n}` buffers filled), `SHOP_TEXT` / `FIELD_TEXT` (SoulGold string offsets), `FIELD_USE` (field-use function pointers).
+**mart_screen.js** `createMartScreen({ ui, h, items, TEXT }).draw(f, view, world)`; `SHOP_GFX`, `shopFrame(rom)`.
+
+**campaign.js** host `shop` = `{ text, field, stock, prize, startMoney, greet, bye, room }` (campaign_game.js builds it); scene `'mart'`
+(`c.shop = { node, st }`; view `v.mart` = martView + `msgLines`, `v.room`); a town node's menu row `'mart'`; `run.center` set at a Center; Repel in
+`arrive()`; field items in the BAG (`B.use` member pick, `B.say` a ROM line); `c.prize` paid in `cleared()` on the first clear; `keepBag(c)` on a loss,
+retreat or flee under `items3`. Effects: `martBuy`, `martSell`, `martBye`, `escapeRope`, `repel`, `repelOff`, `rareCandy`, `fieldHeal`, `fled` (the prize is a ROM page after the defeat lines, `c.prize`).
+
+**progress.js** `SAVE_SCHEMA` 5 (`run.money`, `run.box`, `member.nick`, `run.dex`, `run.repel`, `run.center`), `migrateCatch(save, zoneWorld)` v4 -> v5;
+`saveWorld(...).startMoney`.
+<!-- [mart] end -->
