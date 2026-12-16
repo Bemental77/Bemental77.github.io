@@ -7,21 +7,21 @@
     "stage-message": "2a6d8367",
     "banner-player": "875f5a58",
     "free": "5da52b0a",
-    "peek": "e63e0e1a",
-    "mapmenu": "361bc303",
+    "peek": "4c4dea82",
+    "mapmenu": "5611b436",
     "reach-on": "bb963333",
     "reach-off": "fce7780b",
     "walk": "69daccbe",
     "action": "7a36f5cb",
-    "moves": "d8d9d3c4",
-    "target": "07957c40",
-    "forecast": "52f31117",
+    "moves": "a250392b",
+    "target": "94836023",
+    "forecast": "e1806c6c",
     "bump-emote": "13d11eb1",
     "exchange-message": "61a08d58",
     "drain": "9847ad76",
-    "faint": "f96fb770",
+    "faint": "c41b9472",
     "banner-enemy": "19785c7e",
     "walk-enemy": "e23ed043",
-    "result-win": "7bca1730"
+    "result-win": "ba5bb7e9"
   }
 }

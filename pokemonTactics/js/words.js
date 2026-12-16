@@ -67,6 +67,17 @@ export const WORDS = Object.freeze({
   swap: 'SWAP',
   healed: 'YOUR POK{E}MON ARE HEALED',
   hpOf: 'HP {a}/{b}',
+  // items + drops (the BAG, a unit's HELD item, the ITEM action, the stage's drops and spoils)
+  item: 'ITEM',
+  bag: 'BAG',
+  take: 'TAKE',
+  hold: 'HOLD',
+  noEffect: 'NO EFFECT',
+  noneHeld: 'NO ITEM HELD',
+  takeHint: 'TAKE A HELD ITEM BACK',
+  obtained: 'OBTAINED',
+  dropped: 'DROP',
+  spoils: 'SPOILS',
 });
 
 const used = new Set();

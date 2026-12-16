@@ -155,7 +155,29 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 | Party | the roster with HP; A on a member shows its card (the ROM front sprite, level, HP, the five stats under the ROM's own stat words, the moves with PP); SWAP then another member swaps the two (the order is the deploy screen's default) | **site choice** |
 | Mart | not in world v1 (deferred: no items in battle yet) | -- |
 
-**The save, schema 2** (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
+**The save** (now **schema 3** = these world fields + the items fields below; see Items) (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
 `{ kind: 'story', stage, node, ... }` or `{ kind: 'wild', stage: -1, node, foes: [{ species, level }], ... }`. A schema-1 save is **migrated on
 load**: you stand on the node of the last stage you cleared (New Bark when none), a battle in progress becomes a story battle on its stage's node, and
 everyone is at full HP; it is written back as schema 2. CONTINUE returns to the world map at the saved node (or into the battle in progress).
+
+## Items and drops (items track)
+
+Fire Emblem's drops and convoy, Final Fantasy Tactics' equip, with the ROM's own items. Every item's name, description, bag pocket and icon is read from
+the ROM at run time (`js/items.js`: the 44-byte item record, pocket = byte `+0x1e` bits 3-7, icon picture `+0x24` / palette `+0x28`); the code holds ids,
+offsets and rules only.
+
+| Rule | What | Source |
+|---|---|---|
+| One held item | every unit holds at most one item (`unit.item`; a roster member's `held`). A ROM trainer's Pokemon holds the item the ROM party gives it | ROM + series rule |
+| What works on the grid | a held item works when its hold effect is one the grid can play with the Arena engine's own hook (`items.js GRID_HOLD`): damage modifiers in the forecast and the hit (type items, Plates, Muscle Band, Wise Glasses, Expert Belt, Light Ball, Thick Club, Eviolite, Life Orb), crit items (Scope Lens, Razor Claw, Leek, Lucky Punch), berries after a hit (Oran, Sitrus, the pinch and stat berries), Leftovers / Black Sludge at the start of the holder's phase, Focus Sash, Life Orb's recoil, Shell Bell. Anything else (a choice lock, a status cure with no status on the grid, weather, switching) is shown greyed in the BAG with NO EFFECT and cannot be equipped | **site choice** over the engine's hooks |
+| Drops | a foe that carries an item shows the ROM item icon (half size) over its sprite. Knocked out, it DROPS the item into the stage's loot (`state.loot`) whoever knocked it out; an item it used up first (an eaten berry) is gone | **site choice** (Fire Emblem) |
+| Wild Pokemon | a wild unit's held item is its species' ROM held items, common at 50 %, rare at 5 % (both slots the same item: always), rolled when the stage begins on the stage seed's own draw (`drops.js`; the sim's rng is not advanced), so the marker is known before any fight | ROM data + Gen III rule |
+| Spoils | a won stage also gives, for every foe knocked out, its species' ROM wild held item at the same 50 % / 5 % rates (seeded by the battle) | **site choice** over ROM data |
+| The stage's end | the loot and the spoils go into the BAG; the bag as the battle left it (medicines spent) and each deployed member's held item as it ended (a berry eaten is gone) are kept. A lost stage changes nothing | **site choice** |
+| The ITEM action | in a campaign stage, a unit may spend its action on an HP medicine from the bag (Potion 20, Super Potion 60, Hyper Potion 120, Max Potion all: the ROM's holdEffectParam, checked against the ROM descriptions), on itself (Fire Emblem's Vulnerary). Greyed at full HP | ROM amounts + **site choice** |
+| The BAG | from the story map (the BAG chip, or R / Select / X): the ROM pockets in the order Medicine, Berries, Battle items, Items, Balls, TMs, Mega stones, Key items; A on an item that works held -> choose who holds it (what that member held goes back to the bag); TAKE -> a member's held item back to the bag | **site choice** |
+| Messages | the ROM's own battle lines: "... restored its health using its ...!" (a berry), "... restored a little HP using its ...!" (Leftovers, Shell Bell), "... hung on using its ...!" (Focus Sash), "... was hurt by the ...!" (Life Orb), "... used ...!" + "...'s HP was restored." (a medicine), "... obtained ...." (a drop) | ROM |
+
+**The save, schema 2**: as schema 1 plus `run.bag = { [itemId]: count 1..999 }`, `run.roster[i].held` and, for a battle in progress, `battle.bag`
+(the bag the stage began with, so the replay is exact). A schema-1 save is MIGRATED on load (an empty bag, nothing held), not refused. A bag with an id
+that is not a ROM item, a count outside 1..999, or a held item that is not a ROM item fails the save's checks.

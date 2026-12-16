@@ -29,6 +29,12 @@ import { word } from './words.js';
 import { nextSeed } from './model.js';
 import { newMember, gainExp, expGain, recruitOptions, wildRecruitOptions, MAX_ROSTER } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
+import { bagAdd, bagList, equip, unequip } from './bag.js';
+import { wildHeld, dropDraw } from './drops.js';
+
+/* (items track) THE STAGE-CLEAR REWARD, a site rule (RULES.md "Items"): every foe knocked out also yields its species' ROM wild held item at the ROM's
+ * wild rates (common 50 %, rare 5 %: drops.js wildHeld), drawn from the battle seed's own draw (SPOILS_SALT keeps it apart from a wild unit's roll). */
+export const SPOILS_SALT = 0x5f0115;
 
 export const CAMPAIGN_VERSION = 2;
 export const WALK_T = 10;                    // ticks the marker takes along one road (site choice)
@@ -41,6 +47,8 @@ export const CGEOM = Object.freeze({
   swap: Object.freeze({ x: 172, y: 136, w: 62, h: 18 }),
   grid: Object.freeze({ x: 4, y: 28, w: 114, h: 20, pitch: 21, cols: 2, rows: 6 }),
   chip: Object.freeze({ x: 172, y: 6, w: 62, h: 18 }),
+  bagList: Object.freeze({ x: 8, y: 28, w: 152, h: 78, pitch: 13, rows: 6 }),         // (items track) the BAG screen's list, its detail window
+  bagSide: Object.freeze({ x: 172, y: 28, w: 60, h: 78 }),
 });
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
@@ -51,10 +59,10 @@ export function createCampaign(host) {
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
   function stageGameOf(b, starter) {
-    const key = (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster);
+    const key = (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null);
     let g = memo.get(key);
     if (!g) {
-      g = b.kind === 'wild' ? host.wildGame(idxOf(b.node), b.foes, b.roster) : host.stageGame(b.stage, starter, b.roster);
+      g = b.kind === 'wild' ? host.wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}) : host.stageGame(b.stage, starter, b.roster, b.bag || {});
       memo.set(key, g); if (memo.size > 3) memo.delete(memo.keys().next().value);
     }
     return g;
@@ -89,7 +97,7 @@ export function createCampaign(host) {
   function init({ seed = 1, saved = null, quick = null } = {}) {
     return { v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
-      wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null };
+      wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, bagUi: null, loot: null };
   }
 
   /* ---- the world map ---- */
@@ -104,7 +112,7 @@ export function createCampaign(host) {
     for (const s of n.stages) if (s <= c.run.cleared) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') });
-    rows.push({ id: 'party', label: word('party') }, { id: 'save', label: word('save') }, { id: 'title', label: word('toTitle') });
+    rows.push({ id: 'party', label: word('party') }, { id: 'bag', label: word('bag') }, { id: 'save', label: word('save') }, { id: 'title', label: word('toTitle') });
     return rows;
   }
   function openMenu(c) {
@@ -153,10 +161,12 @@ export function createCampaign(host) {
       else if (r.id === 'wild') encounter(c, here(c), fx);
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); }
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
+      else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
       else if (r.id === 'save') { c.wmenu = null; c.wmsg = [word('saved')]; fx.push({ type: 'save' }); }
       else if (r.id === 'title') { c.scene = 'title'; c.cur = 0; c.wmenu = null; c.saved = { run: clone(c.run), battle: null, at: 0 }; }
       return;
     }
+    if (action === 'x' || action === 'select' || action === 'r') { openBag(c); return; }      // (items track) the BAG from the world map
     if (action === 'up' || action === 'down' || action === 'left' || action === 'right') { c.wsel = nodeToward(region, c.wsel, action, c.run.cleared); return; }
     if (action === 'a' || action === 'start') { goTo(c, c.wsel, fx); return; }
     if (action === 'b') { c.wsel = here(c); return; }
@@ -165,7 +175,7 @@ export function createCampaign(host) {
   /* ---- the stage ---- */
   function startBattle(c, p, deploy, seed) {
     const roster = deploy.map((i) => clone(c.run.roster[i]));
-    c.battle = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0 };
+    c.battle = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}) };
     if (p.kind === 'wild') c.battle.foes = clone(p.foes);
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed);
     c.scene = 'battle'; c.lost = null; c.pending = null;
@@ -173,7 +183,7 @@ export function createCampaign(host) {
   /** A saved battle: the same stage (or wild field and wild Pokemon), the same deployed members as they were when it began, the same seed, every
    *  command replayed. */
   function resumeBattle(c, b) {
-    c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0 };
+    c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands });
     c.scene = 'battle'; c.lost = null;
@@ -184,7 +194,7 @@ export function createCampaign(host) {
    *  1), the defeat lines, the recruits. */
   function cleared(c) {
     const b = c.battle, g = stageGameOf(b, c.run.starter), wild = b.kind === 'wild';
-    const rep = g.replay(b.seed, g.tactics.commands(c.inner)), ev = rep.events || [];
+    const rp = g.replay(b.seed, g.tactics.commands(c.inner)), rep = rp, ev = rp.events || [];
     const exp = b.roster.map(() => 0);
     let lastHit = null;
     for (const e of ev) {
@@ -206,6 +216,17 @@ export function createCampaign(host) {
       rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], up: r.levels.length > 0, evolved: r.evolved.length > 0, learned: r.learned });
     });
     c.gain = { rows };
+    // (items track) the stage's items: the bag as the battle left it (medicines spent), each deployed member's held item as it ended (a berry eaten is
+    // gone), the foes' drops (the loot), and the spoils (each knocked-out foe's species' ROM wild held item at the ROM rates, seeded by the battle)
+    const end = rp.state, got = [];
+    c.run.bag = clone(end.bag || b.bag || {});
+    b.deploy.forEach((ri, k) => { const u = end.units.find((x) => x.id === 'P' + k); if (u) c.run.roster[ri].held = u.item | 0; });
+    for (const l of end.loot || []) { c.run.bag = bagAdd(c.run.bag, l.item, 1); got.push({ id: l.item, src: 'drop' }); }
+    end.units.filter((u) => u.side === 1 && !u.alive).forEach((u, k) => {
+      const sp = pack.species[u.species], id = sp ? wildHeld(sp.heldItems, dropDraw((b.seed ^ SPOILS_SALT) >>> 0, u.slot)) : 0;
+      if (id > 0 && pack.items[id]) { c.run.bag = bagAdd(c.run.bag, id, 1); got.push({ id, src: 'spoils' }); }
+    });
+    c.loot = got.length ? { items: got } : null;
     const opts = c.run.roster.length < MAX_ROSTER ? (wild ? wildRecruitOptions(b.foes) : recruitOptions(g.trainers)) : [];
     c.recruit = opts.length ? { options: opts, cursor: 0 } : null;
     const defeat = wild ? '' : g.trainers.map((t) => t.defeat).filter(Boolean).join('\\p');
@@ -216,7 +237,7 @@ export function createCampaign(host) {
   }
   function finishStage(c) {
     const at = c.battle ? c.battle.node : c.run.at;
-    c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null;
+    c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null; c.loot = null;
     c.run.at = at;
     toWorld(c);
   }
@@ -229,6 +250,59 @@ export function createCampaign(host) {
     startBattle(c, c.pending, c.deploy, stageSeed(c));
     c.games++;
   }
+
+  /* ---- (items track) the BAG: the run's items (ROM icons, names, descriptions) and EQUIP / TAKE onto the roster (Fire Emblem's preparations) ---- */
+  const kit = host.items;
+  function bagRows(c) { return bagList(c.run.bag || {}, kit); }
+  function openBag(c) { if (!c.run.bag) c.run.bag = {}; c.scene = 'bag'; c.bagUi = { cur: 0, top: 0, mode: 'list', pick: 0, mcur: 0, note: null }; }
+  function bagPress(c, action, fx, out) {
+    const B = c.bagUi, rows = bagRows(c), n = rows.length, total = n + 1;              // the last cell is TAKE (a held item back into the bag)
+    const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
+    B.note = null;
+    if (B.mode === 'list') {
+      if (ud) { B.cur = Math.max(0, Math.min(total - 1, B.cur + ud)); }
+      else if (lr) { B.cur = lr > 0 ? n : Math.min(B.cur, Math.max(0, n - 1)); }
+      else if (action === 'b') { c.bagUi = null; toWorld(c, true); return out(); }
+      else if (action === 'a') {
+        if (B.cur === n) { B.mode = 'member'; B.pick = 0; B.mcur = 0; }
+        else if (rows[B.cur] && kit.info(rows[B.cur].id).hold) { B.mode = 'member'; B.pick = rows[B.cur].id; B.mcur = 0; }
+        else B.note = 'noEffect';
+      }
+      B.cur = Math.max(0, Math.min(total - 1, B.cur));
+      const L = CGEOM.bagList;
+      if (B.cur < n) { if (B.cur < B.top) B.top = B.cur; if (B.cur >= B.top + L.rows) B.top = B.cur - L.rows + 1; }
+      return out();
+    }
+    const G = CGEOM.grid, m = c.run.roster.length;
+    if (ud) { B.mcur = Math.max(0, Math.min(m - 1, B.mcur + ud * G.cols)); return out(); }
+    if (lr) { B.mcur = Math.max(0, Math.min(m - 1, B.mcur + lr)); return out(); }
+    if (action === 'b') { B.mode = 'list'; return out(); }
+    if (action === 'a') {
+      const r = B.pick ? equip(c.run, B.mcur, B.pick, kit) : unequip(c.run, B.mcur);
+      if (r.ok) { c.run = r.run; fx.push({ type: B.pick ? 'equip' : 'unequip', member: B.mcur, item: B.pick || 0 }); B.mode = 'list'; const k = bagRows(c).length; B.cur = Math.min(B.cur, k); B.top = Math.max(0, Math.min(B.top, k - 1)); }
+      else B.note = r.why === 'nothing-held' ? 'noneHeld' : 'noEffect';
+    }
+    return out();
+  }
+  function bagView(c, v) {
+    const B = c.bagUi, rows = bagRows(c), L = CGEOM.bagList;
+    v.header = B.mode === 'member' ? (B.pick ? kit.info(B.pick).name : word('take')) : word('bag');
+    if (B.mode === 'list') {
+      v.list = { ...L, top: B.top, cursor: B.cur, rows: rows.slice(B.top, B.top + L.rows).map((r) => { const inf = kit.info(r.id); return { id: r.id, name: inf.name, count: word('times', { n: r.count }), grey: !inf.hold && !inf.heal }; }) };
+      v.chip = { label: word('take'), ...CGEOM.chip, on: B.cur === rows.length };
+      const cur = rows[B.cur];
+      v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !kit.info(cur.id).hold && !kit.info(cur.id).heal, tag: cur ? (kit.info(cur.id).hold ? word('hold') : kit.info(cur.id).heal ? word('item') : word('noEffect')) : '' };
+      v.msg = cur ? descLines(kit.info(cur.id).desc) : [word('takeHint')];
+      v.hits = v.list.rows.map((_, i) => ({ i: B.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch })).concat([{ i: rows.length, ...CGEOM.chip }]);
+    } else {
+      v.cells = c.run.roster.map((mb) => ({ species: mb.species, name: name(mb.species), level: mb.level, exp: mb.held ? kit.info(mb.held).name : word('none'), held: mb.held | 0 }));
+      v.grid = CGEOM.grid; v.cursor = B.mcur;
+      v.hits = gridHits(v.cells.length, false);
+    }
+    if (B.note) v.msg = [word(B.note)];
+    return v;
+  }
+  function descLines(text) { return pagesOf(String(text || '').replace(/\n/g, ' '))[0] || []; }
 
   /* ---- input ---- */
   function deployCount(c) { return c.run ? c.run.roster.length : 0; }
@@ -269,7 +343,7 @@ export function createCampaign(host) {
           if (action === 'b' || (action === 'a' && c.confirm.cur === 1)) { c.confirm = null; return out(); }
           if (action === 'a') {
             const st = story.starters[c.cur];
-            c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id };
+            c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id, bag: {} };
             c.saved = null; c.confirm = null; toWorld(c); fx.push({ type: 'newRun', starter: st.species });
           }
           return out();
@@ -321,9 +395,17 @@ export function createCampaign(host) {
         return out();
       }
       case 'gain': {
-        if (action === 'a' || action === 'b' || action === 'start') { if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = 0; } else { finishStage(c); fx.push({ type: 'stageClear' }); } }
+        if (action === 'a' || action === 'b' || action === 'start') {
+          if (c.loot) c.scene = 'loot';
+          else if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = 0; } else { finishStage(c); fx.push({ type: 'stageClear' }); }
+        }
         return out();
       }
+      case 'loot': {                                                    // (items track) what the stage gave: drops and spoils, into the bag
+        if (action === 'a' || action === 'b' || action === 'start') { c.loot = null; if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = 0; } else { finishStage(c); fx.push({ type: 'stageClear' }); } }
+        return out();
+      }
+      case 'bag': return bagPress(c, action, fx, out);
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
         if (ud) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + ud * G.cols)); return out(); }
@@ -350,7 +432,7 @@ export function createCampaign(host) {
   }
   function innerGame(c) {
     if (c.scene === 'quick') return host.quick;
-    if ((c.scene === 'battle' || c.scene === 'lost' || c.scene === 'story' || c.scene === 'gain' || c.scene === 'recruit') && c.battle) return stageGameOf(c.battle, c.run.starter);
+    if ((c.scene === 'battle' || c.scene === 'lost' || c.scene === 'story' || c.scene === 'gain' || c.scene === 'loot' || c.scene === 'recruit') && c.battle) return stageGameOf(c.battle, c.run.starter);
     return null;
   }
   function inner(c, fx, f) {
@@ -373,7 +455,7 @@ export function createCampaign(host) {
     if (!ev || !Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return { model: c0, effects: [] };
     if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); return inner(c, [], (T, m) => T.pointer(m, ev)); }
     const v = view(c0), click = ev.kind === 'click';
-    if (c0.scene === 'story' || c0.scene === 'gain' || c0.scene === 'center') return click ? press(c0, 'a') : { model: c0, effects: [] };
+    if (c0.scene === 'story' || c0.scene === 'gain' || c0.scene === 'center' || c0.scene === 'loot') return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'world' && (c0.wmsg || c0.walk)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     const under = (v.hits || []).filter((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
     // a node's tap area reaches 4 px past its box, so neighbours overlap: the first row hit wins, else the node whose box centre is nearest the tap
@@ -390,6 +472,7 @@ export function createCampaign(host) {
     else if (c.scene === 'world') { if (hit.kind === 'row') c.wmenu.cursor = hit.i; else if (hit.kind === 'node') { if (c.wmenu) return click ? press(c0, 'b') : { model: c0, effects: [] }; c.wsel = hit.i; } }
     else if (c.scene === 'party') c.party.cur = hit.i;
     else if (c.scene === 'member') { /* the SWAP chip */ }
+    else if (c.scene === 'bag') { if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i; }
     else c.cur = hit.i;
     if (!click) return { model: c, effects: [] };
     return press(c, 'a');
@@ -470,7 +553,7 @@ export function createCampaign(host) {
       }
       case 'party': {
         v.header = word('party');
-        v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), on: i !== c.party.hold }); });
+        v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), on: i !== c.party.hold, held: m.held | 0 }); });
         v.chip = { label: word('back'), ...CGEOM.chip };
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
         v.hits = gridHits(v.cells.length, true);
@@ -501,6 +584,14 @@ export function createCampaign(host) {
       case 'gain': {
         v.header = c.battle && c.battle.kind === 'wild' ? word('wildBattle') : word('story');
         v.cells = c.gain.rows.map((r) => ({ species: r.species, name: name(r.species), level: r.level, exp: word('expGain', { n: r.exp }), mark: r.evolved ? word('evolved') : r.up ? word('lvUp') : '' }));
+        v.grid = CGEOM.grid; v.cursor = -1;
+        v.chip = { label: word('next'), ...CGEOM.chip };
+        return v;
+      }
+      case 'bag': return bagView(c, v);
+      case 'loot': {
+        v.header = word('obtained');
+        v.cells = c.loot.items.map((it) => { const inf = kit.info(it.id); return { item: it.id, name: inf.name, exp: it.src === 'drop' ? word('dropped') : word('spoils') }; });
         v.grid = CGEOM.grid; v.cursor = -1;
         v.chip = { label: word('next'), ...CGEOM.chip };
         return v;
@@ -553,10 +644,10 @@ export function createCampaign(host) {
     if (c.scene === 'battle' && c.inner && c.inner.sim && c.inner.sim.over) return null;          // the stage just ended: the save waits for the map
     if (c.scene === 'battle' && c.battle && c.inner && c.inner.sim && !c.inner.sim.over) {
       const b = c.battle;
-      battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
+      battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
       if (b.kind === 'wild') battle.foes = clone(b.foes);
     }
-    if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center'].includes(c.scene)) return null;     // mid-reward: the save waits for the map
+    if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'bag'].includes(c.scene)) return null;     // mid-reward: the save waits for the map
     return { key: 'campaign', record: { run: clone(c.run), battle } };
   }
   function stage(c) { const g = innerGame(c); return g && c.inner ? { game: g, model: c.inner } : null; }

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "note": "FNV-1a 32 of the 240x160 RGBA of each items screen (tools/pokemonTactics_items_test.mjs). Hashes only: no pixels.",
+  "frames": {
+    "hub-bag-chip": "7c3d6fa5",
+    "bag-list": "f0a59660",
+    "bag-list-scrolled": "629fdfe5",
+    "bag-no-effect": "2ded4d7d",
+    "bag-member": "71f4992f",
+    "bag-take-chip": "dfe89b6f",
+    "bag-take-member": "463299f0",
+    "loot": "7c343ec1",
+    "map-marker": "b2c4fce0",
+    "status-foe-held": "aacb9fd1",
+    "status-held": "6b323e1d",
+    "action-item": "07b8625f",
+    "items-menu": "a063c47d",
+    "item-used-message": "855111ce"
+  }
+}

@@ -16,11 +16,13 @@ import { createBattle, E } from '../../pokemonarena/js/engine.js';
 import { applyAccStage } from '../../pokemonarena/js/engine_calc.js';
 import { resolveRuleset } from '../../pokemonarena/js/rules.js';
 import { moveValue } from '../../pokemonarena/js/ai.js';
+import { itemReason } from '../../pokemonarena/js/engine_support.js';
+import { heldOf } from './items.js';
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 
 /** The Combat implementation for one pack. */
-export function createCombat(pack) {
+export function createCombat(pack, host = null) {
   const ruleset = JSON.parse(JSON.stringify(resolveRuleset('arena-gen3-standard')));
   ruleset.id = 'tactics-m1';
   ruleset.level.battle = null;
@@ -32,8 +34,11 @@ export function createCombat(pack) {
     if (!b) { b = createBattle({ pack, ruleset, teams: [[att.rec], [def.rec]], validate: false }); cache.set(key, b); }
     return b;
   }
+  // (items track) the item a unit holds works in the engine only when it works on the grid (items.js GRID_HOLD); anything else is carried, not used
+  const gridItem = (id) => (Number.isInteger(id) && id > 0 && pack.items[id] && heldOf(pack.items[id].holdEffect) && itemReason(pack, id) === null ? id : 0);
   function write(mon, unit) {
     mon.hp = unit.hp;
+    mon.it = gridItem(unit.item !== undefined ? unit.item : unit.rec && unit.rec.heldItem);
     const sg = {};
     for (const k of STAGE_KEYS) sg[k] = unit.stages && Number.isInteger(unit.stages[k]) ? unit.stages[k] : 0;
     mon.sg = sg;
@@ -55,20 +60,25 @@ export function createCombat(pack) {
     const acc = applyAccStage(mv.accuracy, ((att.stages && att.stages.acc) || 0) - ((def.stages && def.stages.eva) || 0));
     return acc >= 100 ? 100 : Math.max(1, acc);
   }
-  const critOddsOf = (mv) => E.critOdds[Math.max(0, Math.min(3, mv.critStage | 0))];
+  // the crit stage: the move's own, plus the attacker's held item (Scope Lens, Leek, Lucky Punch: the engine's critBoost hook)
+  function critOddsOf(mv, b) {
+    let st = mv.critStage | 0;
+    if (b) { const u = b.s.sides[0].team[0], f = b.itFn(u, 'critBoost'); if (f) st += f(b, { user: u, target: b.s.sides[1].team[0], mv, id: mv.id }) | 0; }
+    return E.critOdds[Math.max(0, Math.min(3, st))];
+  }
 
   function forecast(att, def, moveId) {
     const mv = moveOf(moveId), b = prepared(att, def);
     const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
-    return { min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv) };
+    return { min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) };
   }
 
   function resolve(att, def, moveId, rand) {
     const mv = moveOf(moveId), hitPct = hitPctOf(mv, att, def);
     if (hitPct < 100 && !(rand(100) < hitPct)) return { hit: false, crit: false, roll: -1, damage: 0 };
-    const crit = rand(critOddsOf(mv)) === 0;
-    const roll = rand(16);
     const b = prepared(att, def);
+    const crit = rand(critOddsOf(mv, b)) === 0;
+    const roll = rand(16);
     return { hit: true, crit, roll, damage: b.previewDamage(0, moveId, { roll, crit }) };
   }
 
@@ -90,5 +100,57 @@ export function createCombat(pack) {
     return best;
   }
 
-  return { forecast, resolve, pickCounter, ruleset };
+  /* ---- (items track) the held-item hooks the grid runs: the Arena engine's own item code on a SCRATCH copy of a battle (Battle.scratch: its own
+   *  state, an RNG that throws), so nothing random is drawn and no cached battle changes. Each returns what happened, or null when nothing did. ---- */
+  function solo(unit) {
+    const b = battleFor(unit, unit).scratch();
+    const me = b.s.sides[0].team[0], other = b.s.sides[1].team[0];
+    write(me, unit); other.hp = 0;                       // (the other side is out: no Unnerve, nothing to hit)
+    return { b, me };
+  }
+  const STAGE_KEYS2 = STAGE_KEYS;
+  function outcome(unit, b, me, it0) {
+    const consumed = it0 > 0 && !me.it;
+    const stages = {}; let moved = false;
+    for (const k of STAGE_KEYS2) { const was = (unit.stages && unit.stages[k]) | 0; if ((me.sg[k] | 0) !== was) { stages[k] = me.sg[k] | 0; moved = true; } }
+    if (me.hp === unit.hp && !consumed && !moved) return null;
+    return { hp: Math.max(0, me.hp), consumed, stages: moved ? stages : null };
+  }
+  /** After the holder took damage (and is still standing): a berry at its HP threshold (onHp). */
+  function itemOnHp(unit) {
+    const { b, me } = solo(unit), it0 = me.it, f = b.itFn(me, 'onHp');
+    if (!f || me.hp <= 0) return null;
+    f(b, me, unit.hp);
+    return outcome(unit, b, me, it0);
+  }
+  /** At the start of the holder's own phase: Leftovers, Black Sludge (residual). */
+  function itemTurn(unit) {
+    const { b, me } = solo(unit), it0 = me.it, f = b.itFn(me, 'residual');
+    if (!f || me.hp <= 0) return null;
+    f(b, me);
+    return outcome(unit, b, me, it0);
+  }
+  /** A hit that would knock the holder out from full HP: Focus Sash leaves it at 1. -> true when the sash holds (and is used up). */
+  function itemSash(unit, damage) {
+    if (!(damage >= unit.hp) || unit.hp !== unit.maxHp) return false;
+    const { b, me } = solo(unit), f = b.itFn(me, 'sash');
+    return !!(f && f(b, me, {}));
+  }
+  /** After the holder's own attack dealt `total` damage: Life Orb's recoil, Shell Bell's heal (afterAttack). */
+  function itemAfter(unit, total) {
+    const { b, me } = solo(unit), it0 = me.it, f = b.itFn(me, 'afterAttack');
+    if (!f || me.hp <= 0 || !(total > 0)) return null;
+    const mv = unit.moves && unit.moves[0] ? pack.moves[unit.moves[0].id] : null;
+    f(b, { user: me, total, id: mv ? mv.id : 0, mv, cat: mv ? mv.category : 0 });
+    return outcome(unit, b, me, it0);
+  }
+  /** The HP an in-battle medicine restores (its ROM holdEffectParam; 255 = all), or 0 when the item is not an HP medicine. */
+  function medicine(itemId) {
+    const it = Number.isInteger(itemId) ? pack.items[itemId] : null;
+    if (!it || it.holdEffect !== 0 || !(it.holdEffectParam > 0) || medicinePocket(itemId) !== 1) return 0;
+    return it.holdEffectParam;
+  }
+  const medicinePocket = (id) => (host && host.pocketOf ? host.pocketOf(id) : -1);
+
+  return { forecast, resolve, pickCounter, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine };
 }

@@ -20,8 +20,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const quick = buildGame({ rom, manifest, kit });
   const story = loadStory(rom, kit.pack, kit.world, storyManifest);
   const region = loadRegion(rom, kit.world, storyManifest, story);
-  const stageGame = (i, starter, members) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members });
-  const wildGame = (nodeIdx, foes, members) => buildWildStage(kit, { field: region.nodes[nodeIdx].field, foes, members });
+  const stageGame = (i, starter, members, bag = null) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members, bag });
+  const wildGame = (nodeIdx, foes, members, bag = null) => buildWildStage(kit, { field: region.nodes[nodeIdx].field, foes, members, bag });
   const statsMemo = new Map();
   const stats = (m) => {
     const k = m.species + ':' + m.level;
@@ -29,8 +29,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     if (!u) { const x = memberUnits(kit.pack, [{ species: m.species, level: m.level, exp: 0 }])[0]; u = { maxHp: x.maxHp, stats: x.stats, moves: x.moves.map((mv) => ({ id: mv.id, pp: mv.pp, maxPp: mv.maxPp })) }; statsMemo.set(k, u); }
     return u;
   };
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, stats, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r) });
-  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region });
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, stats, items: kit.items, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r) });
+  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, items: kit.items });
   const render = (c) => { const s = C.stage(c); return screen.render(C.view(c), s ? s.game.screen : null); };
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };
