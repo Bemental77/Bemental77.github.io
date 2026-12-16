@@ -15,17 +15,17 @@ import { kindOf, label as objLabel, LIMITED, TURN_LIMIT } from './objective.js';
 import { cellFx } from './terrain_fx.js';
 import { nextActors, bySpeed } from './initiative.js';
 import { tagOf } from './ai_tags.js';
-import { canonicalJSON } from './sim.js';
+import { canonicalJSON, RULES_VERSION } from './sim.js';
 
 export const GX = Object.freeze({
   terrainWin: Object.freeze({ w: 64, h: 24 }),          // (the spec's 56 px did not hold "DEF 10  AVO 15" in the ROM font: measured, 64)
   confirm: Object.freeze({ x: 172, y: 118, w: 52, pitch: 16 }),
   panel: Object.freeze({ x: 8, y: 8, w: 224, h: 144 }),
-  rewind: Object.freeze({ x: 64, y: 10, w: 112, h: 16 }),
+  rewind: Object.freeze({ x: 32, y: 8, w: 176, h: 30 }),
   objBanner: Object.freeze({ x: 24, y: 52, w: 192, h: 34 }),
   strip: Object.freeze({ x: 4, y: 2, pitch: 18 }),
 });
-const HOLD_START = 30;                     // frames START is held to end the turn without the prompt
+const HOLD_START = 30;                     // frames START is held DOWN (the input layer's isDown: A, B and START never repeat) to end the turn unasked
 
 export function createGenre(env, api) {
   const { ME, VS } = api;
@@ -35,7 +35,7 @@ export function createGenre(env, api) {
   const typesOf = env.combat && env.combat.typesOf ? env.combat.typesOf : () => [];
 
   function fresh(m) {
-    m.gx = { speed: speedOf(env.speed || DEFAULT_SPEED), danger: false, dk: null, dc: null, wheel: TW.fresh(), confirm: null, rw: null, fastUntil: 0, timeUp: 0, log: null, hold: null };
+    m.gx = { speed: speedOf(env.speed || DEFAULT_SPEED), danger: false, dk: null, dc: null, wheel: TW.fresh(), confirm: null, rw: null, fastUntil: 0, timeUp: 0, log: null, hold: 0 };
   }
   const gx = (m) => { if (!m.gx) fresh(m); return m.gx; };
   /** The timing table at this moment: the setting, or 4x while B is held in the enemy phase (SKIP stays SKIP). */
@@ -73,7 +73,7 @@ export function createGenre(env, api) {
     const g = gx(m);
     if (id === 'end' && !VS) {
       const n = api.readyUnits(m).length;
-      if (n > 0 && !holdingStart(m)) { g.confirm = { what: 'end', n, cur: 1 }; m.mode = 'gxConfirm'; m.menu = null; return true; }
+      if (n > 0) { g.confirm = { what: 'end', n, cur: 1 }; m.mode = 'gxConfirm'; m.menu = null; return true; }
       return false;
     }
     if (id === 'gxStatus') { m.mode = 'gxPanel'; m.menu = null; return true; }
@@ -99,17 +99,10 @@ export function createGenre(env, api) {
   }
   function cancelRewind(m) { const g = gx(m); m.sim = JSON.parse(g.rw.base); g.rw = null; api.syncShown(m, true); m.mode = 'mapmenu'; m.menu = { cursor: api.mapRows(m).findIndex((r) => r.id === 'gxRewind') }; }
 
-  /* ---- START held: a run of START presses (a held key repeats) of HOLD_START frames ends the turn without the prompt ---- */
-  function noteStart(m) {
-    const g = gx(m);
-    if (g.hold && m.tick - g.hold.last <= 36) { g.hold.last = m.tick; g.hold.n++; } else g.hold = { t0: m.tick, last: m.tick, n: 1 };
-  }
-  const holdingStart = (m) => { const h = gx(m).hold; return !!(h && h.n >= 4 && h.last - h.t0 >= HOLD_START && m.tick - h.last <= 2); };
-
-  /** Input before model.js's own (true = taken). `early` runs before the busy / phase checks (B held in the enemy phase). */
+  /** Input before model.js's own (true = taken). `early` runs before the busy / phase checks: a B tap in the enemy phase gives FAST_HOLD frames of 4x
+   *  (HOLDING B is read from the held keys each frame, in tick). */
   function pressEarly(m, action) {
     if (action === 'b' && m.sim && m.sim.phase !== ME && !VS) gx(m).fastUntil = m.tick + FAST_HOLD;
-    if (action === 'start') noteStart(m); else gx(m).hold = null;          // any other button between two STARTs: not a held key
     return false;
   }
   function press(m, action, fx) {
@@ -117,7 +110,6 @@ export function createGenre(env, api) {
     if (m.mode === 'gxPanel') { if (action === 'a' || action === 'b' || action === 'start' || action === 'x') { m.mode = 'mapmenu'; m.menu = { cursor: api.mapRows(m).findIndex((r) => r.id === 'gxStatus') }; } return true; }
     if (m.mode === 'gxConfirm') {
       const C = g.confirm;
-      if (action === 'start' && C.what === 'end' && holdingStart(m)) { g.confirm = null; api.endTurn(m); return true; }
       if (action === 'up' || action === 'down') { C.cur = 1 - C.cur; return true; }
       if (action === 'b' || (action === 'a' && C.cur === 1)) { g.confirm = null; m.mode = 'mapmenu'; m.menu = { cursor: api.mapRows(m).findIndex((r) => r.id === (C.what === 'end' ? 'end' : 'gxRetreat')) }; return true; }
       if (action === 'a') { g.confirm = null; if (C.what === 'end') api.endTurn(m); else { m.mode = 'free'; m.menu = null; fx.push({ type: 'retreat', why: 'menu' }); } }
@@ -132,7 +124,6 @@ export function createGenre(env, api) {
       return true;
     }
     if (action === 'select' && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek')) { g.danger = !g.danger; g.dk = null; refreshDanger(m); fx.push({ type: 'danger', on: g.danger }); return true; }
-    if (m.mode === 'mapmenu' && action === 'start' && holdingStart(m) && !VS) { api.endTurn(m); return true; }
     if (m.mode === 'mapmenu' && (action === 'left' || action === 'right')) {
       const rows = api.mapRows(m), r = rows[m.menu.cursor];
       if (r && r.id === 'gxSpeed') { g.speed = nextSpeed(g.speed, action === 'left' ? -1 : 1); fx.push({ type: 'speed', value: g.speed }); return true; }
@@ -142,7 +133,12 @@ export function createGenre(env, api) {
   function pointer(m, ev, fx) {
     const g = gx(m), click = ev.kind === 'click';
     if (m.mode === 'gxPanel') { if (click) press(m, 'b', fx); return true; }
-    if (m.mode === 'gxRewind') { if (click) press(m, ev.x < 80 ? 'left' : ev.x >= 160 ? 'right' : 'a', fx); return true; }
+    if (m.mode === 'gxRewind') {                   // a tap ON the scrubber rewinds; a tap to its left / right steps (a stray tap spends nothing)
+      if (!click) return true;
+      const R = GX.rewind, on = ev.x >= R.x && ev.x < R.x + R.w && ev.y >= R.y && ev.y < R.y + R.h;
+      press(m, on ? 'a' : ev.x < 120 ? 'left' : 'right', fx);
+      return true;
+    }
     if (m.mode === 'gxConfirm') {
       const Y = GX.confirm, i = ev.x >= Y.x - 6 && ev.x < Y.x + Y.w + 6 && ev.y >= Y.y && ev.y < Y.y + 2 * Y.pitch ? Math.floor((ev.y - Y.y) / Y.pitch) : -1;
       if (i < 0) return true;
@@ -158,7 +154,10 @@ export function createGenre(env, api) {
     if (VS || !m.sim || m.sim.phase !== ME || m.sim.over) return;
     const g = gx(m);
     if (cmd.t === 'cancel') { g.wheel = TW.pop(g.wheel); return; }
-    if (cmd.t === 'move' || cmd.t === 'fight' || cmd.t === 'wait' || cmd.t === 'item') g.wheel = TW.push(g.wheel, m.sim, m.log.length);
+    // one entry per UNIT ACTION (Fire Emblem's Turnwheel): at its first command only (a move, or an act where it stands), so one step back undoes
+    // the whole move + act
+    const u = m.sim.units.find((x) => x.id === cmd.unit);
+    if ((cmd.t === 'move' || cmd.t === 'fight' || cmd.t === 'wait' || cmd.t === 'item') && u && !u.moved && !u.acted) g.wheel = TW.push(g.wheel, m.sim, m.log.length, u.id);
   }
   function afterEvents(m, events) {
     const g = gx(m);
@@ -186,10 +185,18 @@ export function createGenre(env, api) {
     }
   }
 
-  /** Per frame: the danger cache, TIME UP (a campaign stage past its turn limit ends as a retreat). */
-  function tick(m, fx) {
+  /** Per frame: the held keys (B held in the enemy phase: 4x while it is down; START held HOLD_START frames on the map menu or the END TURN prompt:
+   *  the turn ends unasked), the danger cache, TIME UP (a campaign stage past its turn limit ends as a retreat).
+   *  held: { b, start } from the input layer's isDown (boot.js), or null. */
+  function tick(m, fx, held) {
     const g = gx(m);
     if (m.scene !== 'map' || !m.sim) return;
+    const hb = !!(held && held.b), hs = !!(held && held.start);
+    if (hb && m.sim.phase !== ME && !VS) g.fastUntil = Math.max(g.fastUntil, m.tick + 2);
+    g.hold = hs ? (g.hold | 0) + 1 : 0;
+    if (g.hold === HOLD_START && !VS && !api.busy(m) && m.sim.phase === ME && !m.sim.over && (m.mode === 'mapmenu' || (m.mode === 'gxConfirm' && g.confirm && g.confirm.what === 'end'))) {
+      g.confirm = null; api.endTurn(m);
+    }
     refreshDanger(m);
     if (limit && !g.timeUp && !api.busy(m) && m.sim.phase === ME && !m.sim.over && m.sim.turn > limit && LIMITED.includes(kindOf(m.sim.objective))) {
       g.timeUp = 1; m.mode = 'free'; m.menu = null; m.sel = null; m.target = null; m.peek = null;
@@ -207,7 +214,7 @@ export function createGenre(env, api) {
     if (Number.isInteger(s.rewinds)) g.wheel = TW.fresh(s.rewinds);
     refreshDanger(m);
   }
-  const saveOf = (m) => (m && m.gx ? { danger: !!m.gx.danger, rewinds: m.gx.wheel.charges } : null);
+  const saveOf = (m) => (m && m.gx ? { danger: !!m.gx.danger, rewinds: m.gx.wheel.charges, gr: m.sim && m.sim.plain ? 1 : RULES_VERSION } : null);   // gr: the rules it is played under (model.js resume)
 
   /* ---- the view ---- */
   /** The turn count shown: of a survive / defend objective's own turns, else of the stage's limit (none: the plain TURN n). */
@@ -240,7 +247,7 @@ export function createGenre(env, api) {
     }
     const ob = s.objective;
     if (ob && (ob.kind === 'seize' || ob.kind === 'defend')) out.mark = { cell: ob.cell, on: ((m.tick >> 4) & 1) === 0 };
-    if (idle && m.mode === 'free' && !v.status) { const t = terrainWin(m, v); if (t) out.terrain = t; }
+    if (idle && m.mode === 'free' && !v.status && !s.plain) { const t = terrainWin(m, v); if (t) out.terrain = t; }
     if (!VS && s.phase !== ME && !s.over) out.strip = nextActors(s, 1 - ME).map((id) => { const u = s.units.find((x) => x.id === id); return { id, species: u.species }; });
     const a = m.cur;
     if (a && (a.k === 'gxObjective' || a.k === 'gxTimeUp')) {
@@ -253,7 +260,11 @@ export function createGenre(env, api) {
       out.confirm = { lines: [g.confirm.what === 'end' ? word('txEndReady', { n: g.confirm.n }) : word('txRetreatAsk')], menu: { rows: [{ id: 'yes', label: word('yes') }, { id: 'no', label: word('no') }], cursor: g.confirm.cur, ...GX.confirm } };
       delete v.turnTag; v.cursor = null;
     }
-    if (m.mode === 'gxRewind' && g.rw) { out.rewind = { ...GX.rewind, line: word('txRewindAt', { a: g.rw.k, b: TW.depth(g.wheel) }), charges: g.wheel.charges }; v.cursor = null; delete v.info; delete v.turnTag; }
+    if (m.mode === 'gxRewind' && g.rw) {
+      const t = TW.target(g.wheel, g.rw.k), u = t.unit ? s.units.find((x) => x.id === t.unit) : null;   // the unit whose action this step undoes
+      out.rewind = { ...GX.rewind, line: word('txRewindAt', { a: g.rw.k, b: TW.depth(g.wheel) }), name: u ? env.speciesName(u.species) : '', hint: word('txRewindHint'), uses: word('txRewindUses', { n: g.wheel.charges }), species: u ? u.species : null, charges: g.wheel.charges };
+      v.cursor = null; delete v.info; delete v.turnTag;
+    }
     if (m.mode === 'gxPanel') {
       const o = objectiveWords(s), al = s.units.filter((u) => u.side === ME && u.alive).length, fo = s.units.filter((u) => u.side !== ME && u.alive).length;
       out.panel = { ...GX.panel, line: o.line, boss: o.boss, turn: turnWord(s, s.turn), ally: word('txAlly', { n: al }), foe: word('txFoe', { n: fo }),

@@ -218,7 +218,7 @@ that is not a ROM item, a count outside 1..999, or a held item that is not a ROM
 
 ### Terrain bonuses
 
-A defender standing on a cell gets these against every attack (shown in the terrain window by the cursor and as `+n` beside HIT in the forecast):
+A defender standing on a cell gets these against every attack (shown in the terrain window by the cursor and, in red, as `-n` beside the attacker's HIT in the forecast: the defender's terrain took n off):
 
 | Cell (ROM behaviour class) | DEF | AVO | Type extra |
 |---|---|---|---|
@@ -249,21 +249,32 @@ Pokemon from the route's ROM land table; Route 30 fields 4 foes. VERSUS and the 
 
 A campaign ROUT, DEFEAT or SEIZE stage has a limit of 30 turns. When turn 31 starts, TIME UP is shown and the stage is left as a retreat. RETREAT on
 the map menu (campaign only) asks first (NO is the default) and leaves the stage. A retreat costs nothing and gains nothing: the roster comes back as it
-went in, the stage stays uncleared, and the battle is removed from the save.
+went in (EXP earned in that battle included: a retreat is like a loss's BACK), the stage stays uncleared, and the battle is removed from the save.
+
+### Saves from before these rules (rules version 2)
+
+These rules are combat rules version 2 (`sim.js RULES_VERSION`). A battle save records the version it is played under (`battle.genre.gr`, quick save
+`genre.gr`). A battle saved before them (no `gr`) resumes under the rules it began with: the old unit list (no foe cap, no extra wild Pokemon), no
+objective and no terrain bonus (`state.plain = 1`), so its command log replays exactly; it keeps those rules until it ends. A saved battle that cannot
+be replayed at all costs only that battle: CONTINUE puts you on the map where it was fought, with the run as it was before the battle. VERSUS sends the
+rules version in its hello (`sim`), so builds of other rules refuse each other, and a match saved by another version is not replayed.
 
 ### Battle speed
 
 SPEED (title menu and map menu): 1x, 2x (the default), 4x, SKIP. It changes only how long the pictures take, never the game: the same seed and
 commands end in the same state at every speed. SKIP in the enemy phase: walks jump, messages go to one line, the duel shows its end. B held in the
-enemy phase plays it at 4x.
+enemy phase plays it at 4x for as long as it is held (A, B and START never repeat in the input layer, so the page reads the held key each frame);
+one tap gives half a second.
 
 ### REWIND (the turnwheel)
 
-REWIND on the map menu scrubs back through your own actions this phase (LEFT further back, RIGHT forward, A rewind, B keep). 3 rewinds per stage,
-kept in the save; actions in the enemy phase and earlier turns cannot be rewound. VERSUS has no REWIND.
+REWIND on the map menu scrubs back through your own unit actions this phase, one step per unit (its move and its act together, as Fire Emblem's
+Turnwheel): LEFT further back, RIGHT forward, A rewind, B keep; the scrubber names the unit whose action that step undoes and the rewinds left. On
+touch, a tap on the scrubber rewinds and a tap left or right of it steps. 3 rewinds per stage, kept in the save; actions in the enemy phase and earlier turns cannot be rewound. VERSUS has no REWIND.
 
 ### END TURN with units still ready; danger zone; initiative
 
-END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first); holding START skips the question. SELECT shows every cell any foe
+END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first); holding START DOWN for half a second (30 frames) on the map menu or on that question ends the turn without it. Separate START taps
+never end the turn. SELECT shows every cell any foe
 could hit next phase (darkened, outlined in red); the setting is kept in the save. In the enemy phase a strip at the top shows the foes still to act,
-in the order they will act.
+in the order they will act; the one that acts next is underlined in red.

@@ -5,7 +5,7 @@
 //                               the union in the ROM text palette's red) and the seize / defend mark (a blinking 1 px frame in the ROM's orange)
 //   gs.over(f, v)               over everything: the initiative strip, the terrain window, the objective / TIME UP banner, the rewind scrubber,
 //                               the prompts, the STATUS panel
-//   gs.forecastMark(f, fc)      the "+15" beside a HIT that has terrain in it         gs.statusAi(f, v)   the foe's AI tag on its STATUS screen
+//   gs.forecastMark(f, fc)      the "-15" beside a HIT the defender's terrain cut         gs.statusAi(f, v)   the foe's AI tag on its STATUS screen
 // Every colour is ui.TEXT's (the ROM text palette); every picture is the ROM's (windows, fonts, menu icons at half size: every other ROM pixel).
 
 import { Frame } from './frame.js';
@@ -93,6 +93,7 @@ export function createGenreScreen({ ui, h }) {
     if (G.strip && G.strip.length && !v.duel && !v.banner && !G.banner) {
       ui.drawWindow(f, 6, 4, G.strip.length * 18 - 2, 16);
       G.strip.forEach((s, i) => { const ic = halfIcon(s.species); f.blit(16, 16, ic.rgba, 6 + i * 18, 4); });
+      f.rect(6, 21, 16, 2, TEXT.red);                                    // the foe that acts next (initiative.js: the AI's next unit)
     }
     if (G.terrain) {
       const t = G.terrain;
@@ -105,7 +106,10 @@ export function createGenreScreen({ ui, h }) {
     if (G.rewind) {
       const r = G.rewind;
       ui.drawWindow(f, r.x, r.y, r.w, r.h);
-      h.textCentre(f, 'normal', r.line, r.x + r.w / 2, r.y + 1);
+      h.text(f, 'normal', r.line, r.x + 2, r.y - 1);                   // REWIND a/b, the unit whose action it undoes, the rewinds left
+      if (r.name) h.text(f, h.fitFont(r.name, 66, ['small', 'smallNarrow']), h.fitText('smallNarrow', r.name, 66), r.x + 74, r.y, TEXT.dark);
+      h.textRight(f, 'small', r.uses, r.x + r.w - 2, r.y, TEXT.red);
+      h.text(f, 'smallNarrow', r.hint, r.x + 2, r.y + 13, COL.line);
     }
     if (G.confirm) { h.drawMessage(f, G.confirm.lines); menu(f, G.confirm.menu); }
     if (G.panel) panel(f, G.panel);
@@ -113,7 +117,7 @@ export function createGenreScreen({ ui, h }) {
   function forecastMark(f, fc) {
     for (const [u, right] of [[fc.left, false], [fc.right, true]]) {
       if (!u || !u.terr || u.hit === null || u.hit === undefined) continue;
-      const s = word('txPlus', { n: u.terr }), y = fc.y + 14 + 2 * 12 - 3;
+      const s = word('txMinus', { n: u.terr }), y = fc.y + 14 + 2 * 12 - 3;
       if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - 40 - h.width('small', String(u.hit)) - 3, y + 1, TEXT.red);
       else h.text(f, 'smallNarrow', s, fc.x + 40 + h.width('small', String(u.hit)) + 3, y + 1, TEXT.red);
     }

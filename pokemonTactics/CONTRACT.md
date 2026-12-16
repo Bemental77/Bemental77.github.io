@@ -253,10 +253,11 @@ Stage = {
 
 ```js
 export const SIM_VERSION = 1;
-export function createState({ seed, raw, anchors, units, order = 'fe', objective = null }) -> State   // (genre) objective: see below
+export const RULES_VERSION = 2;              // (genre) the combat rules: 2 = terrain bonuses + objectives. The versus hello's `sim` is this number
+export function createState({ seed, raw, anchors, units, order = 'fe', objective = null, plain = false }) -> State   // (genre) objective: see below; plain: rules 1 (state.plain = 1, no terrain bonus)
 export function step(state, command, combat) -> { state, events }   // pure: never mutates its input; throws SimError on an illegal command
 export function hash(state) -> string        // 8 hex: FNV-1a 32 over canonicalJSON(state)
-export function replay({ seed, raw, anchors, units, commands, objective }, combat) -> { state, events, hash }
+export function replay({ seed, raw, anchors, units, commands, objective, plain }, combat) -> { state, events, hash }
 export function rand(state, n) -> int        // advances state.rng (used only through step)
 export class SimError extends Error { code }  // codes below
 ```
@@ -295,7 +296,9 @@ Event =
   min / max / critMin / critMax by (100 - DEF) % (at least 1), AVO is taken off hitPct (0-100; not for a move that cannot miss). No new draws: the
   accuracy draw is still `rand(100)` exactly when hitPct < 100, so the forecast and the result agree.
 - `step` checks the objective (objective.js `check`) after each command (before the rout check, only while side 0 has units) and after a phase change.
-- REWIND (turnwheel.js) is UI only: it restores a `canonicalJSON` snapshot taken before the command and cuts the model's command log to its length then;
+- A save's `genre.gr` is the rules version it is played under; a save with none resumes `plain` (model.js resume; a campaign story battle also gets
+  the old unit list: game.js buildCampaignStage `plain`). A campaign battle that throws on replay is dropped (effect `battleDropped`), the run kept.
+- REWIND (turnwheel.js) is UI only: it restores a `canonicalJSON` snapshot taken before the FIRST command of a unit action and cuts the model's command log to its length then;
   `replay` of the cut log rebuilds the same state. foe_ai.js reads AI tags (ai_tags.js) but draws no random numbers.
 
 **createState**

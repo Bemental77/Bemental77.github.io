@@ -29,7 +29,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const quick = buildGame({ rom, manifest, kit });
   const story = loadStory(rom, kit.pack, kit.world, storyManifest);
   const region = loadRegion(rom, kit.world, storyManifest, story);
-  const stageGame = (i, starter, members, bag = null) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members, bag, extra: extraFoes(story.stages[i].entry, region, i) /* [genre:stage] */ });
+  const stageGame = (i, starter, members, bag = null, plain = false) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members, bag, extra: plain ? [] : extraFoes(story.stages[i].entry, region, i), plain /* [genre:stage] */ });
   const wildGame = (nodeIdx, foes, members, bag = null) => buildWildStage(kit, { field: region.nodes[nodeIdx].field, foes, members, bag });
   const statsMemo = new Map();
   const stats = (m) => {
@@ -60,7 +60,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const press = (c, a) => (slot.isOpen() ? viaEntry(c, () => slot.press(a)) : opened(C.press(c, a)));
   const pointer = (c, ev) => (slot.isOpen() ? viaEntry(c, () => slot.pointer(ev)) : opened(C.pointer(c, ev)));
   const type = (c, input) => (slot.isOpen() ? viaEntry(c, () => slot.type(input)) : { model: c, effects: [] });
-  const tick = (c) => C.tick(c);
+  const tick = (c, held = null) => C.tick(c, held);   // [genre:core] the held keys (boot.js)
   const render = (c) => { const s = C.stage(c); return screen.render(C.view(c), s ? s.game.screen : null, slot.view()); };
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };

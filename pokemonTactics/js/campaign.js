@@ -41,6 +41,7 @@ import { bagAdd, bagList, equip, unequip } from './bag.js';
 import { wildHeld, dropDraw } from './drops.js';
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
+import { RULES_VERSION } from './sim.js';
 // [genre:campaign] end
 
 /* (items track) THE STAGE-CLEAR REWARD, a site rule (RULES.md "Items"): every foe knocked out also yields its species' ROM wild held item at the ROM's
@@ -71,10 +72,10 @@ export function createCampaign(host) {
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
   function stageGameOf(b, starter) {
-    const key = (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null);
+    const key = (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0);   // [genre:campaign] (plain)
     let g = memo.get(key);
     if (!g) {
-      g = b.kind === 'wild' ? host.wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}) : host.stageGame(b.stage, starter, b.roster, b.bag || {});
+      g = b.kind === 'wild' ? host.wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}) : host.stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain);   // [genre:campaign] (plain)
       memo.set(key, g); if (memo.size > 3) memo.delete(memo.keys().next().value);
     }
     return g;
@@ -203,6 +204,7 @@ export function createCampaign(host) {
   function resumeBattle(c, b) {
     c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
+    if (!(b.genre && b.genre.gr >= RULES_VERSION) && Array.isArray(b.commands) && b.commands.length) c.battle.plain = 1;   // [genre:campaign] saved before the genre rules: the old stage
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands, genre: b.genre || null /* [genre:core] */ });
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
     c.scene = 'battle'; c.lost = null;
@@ -407,7 +409,12 @@ export function createCampaign(host) {
           try {
             c.run = clone(c.saved.run);
             if (!c.run.at) c.run.at = NODES[region.start].id;
-            if (c.saved.battle) { const b = c.saved.battle; resumeBattle(c, b); c.seed = b.seed; }
+            if (c.saved.battle) {
+              const b = c.saved.battle;
+              // [genre:campaign] begin -- a saved battle that no longer replays costs that battle, never the run: back on the map where it was fought
+              try { resumeBattle(c, b); c.seed = b.seed; } catch (_e) { c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node || c.run.at; toWorld(c); fx.push({ type: 'battleDropped', stage: b.stage, kind: b.kind }); }
+              // [genre:campaign] end
+            }
             else toWorld(c);
             c.games++; fx.push({ type: 'continue', mode: 'campaign' });
           } catch (_e) { c.saved = null; c.run = null; c.battle = null; c.inner = null; c.scene = 'title'; c.cur = 0; fx.push({ type: 'badSave', mode: 'campaign' }); }
@@ -520,7 +527,7 @@ export function createCampaign(host) {
     c.inner = r.model;
     for (const e of r.effects || []) {
       if (c.scene === 'quick' && e.type === 'title') { c.scene = 'title'; c.inner = null; c.cur = 0; fx.push(e); continue; }
-      // [genre:campaign] begin -- SPEED set in a battle is the setting; RETREAT / TIME UP leave the stage as a loss's BACK does (HP and EXP kept)
+      // [genre:campaign] begin -- SPEED set in a battle is the setting; RETREAT / TIME UP leave the stage as a loss's BACK does (the roster comes back as it went in: RULES.md)
       if (e.type === 'speed') c.speed = speedOf(e.value);
       if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { const b = c.battle; fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); return { model: c, effects: fx }; }
       // [genre:campaign] end
@@ -563,8 +570,8 @@ export function createCampaign(host) {
     return press(c, 'a');
   }
 
-  function tick(c0) {
-    if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); c.tick = (c.tick + 1) >>> 0; return inner(c, [], (T, m) => T.tick(m)); }
+  function tick(c0, held = null) {                                   // [genre:campaign] held: the keys down this frame, for the battle (model.js tick)
+    if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); c.tick = (c.tick + 1) >>> 0; return inner(c, [], (T, m) => T.tick(m, held)); }
     const c = clone(c0), fx = []; c.tick = (c.tick + 1) >>> 0;
     if (c.scene === 'world' && c.walk) {
       c.walk.t++;

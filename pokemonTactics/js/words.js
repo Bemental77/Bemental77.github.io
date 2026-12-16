@@ -157,7 +157,7 @@ export const WORDS = Object.freeze({
   txFlat: 'FLAT',
   txDef: 'DEF {n}',
   txAvo: 'AVO {n}',
-  txPlus: '+{n}',
+  txMinus: '-{n}',
   txRout: 'DEFEAT ALL FOES',
   // [genre:words] end
   // [genre:words] begin -- (continued)
@@ -172,6 +172,8 @@ export const WORDS = Object.freeze({
   txSpeedSkip: 'SPEED SKIP',
   txRewind: 'REWIND {n}',
   txRewindAt: 'REWIND {a}/{b}',
+  txRewindHint: 'LEFT/RIGHT: STEP   A: OK   B: BACK',
+  txRewindUses: '{n} USES',
   txRetreat: 'RETREAT',
   txRetreatAsk: 'RETREAT?',
   // [genre:words] end

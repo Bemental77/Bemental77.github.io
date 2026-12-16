@@ -77,7 +77,8 @@ async function journey(page, tag, phone) {
   const h1 = await hub('hash()');
   await pickRow('gxRewind');
   const rw = await page.eval(`${H}.view().gx.rewind`);
-  c.ok(rw && rw.line === 'REWIND 1/2', tag + ': REWIND opens on 1 of 2 actions back', J(rw));
+  c.ok(rw && rw.line === 'REWIND 1/1' && rw.name && /A: OK/.test(rw.hint), tag + ': REWIND opens on 1 of 1 unit action back (the move + WAIT together), naming the unit', J(rw));
+  { const p = await page.eval(`${H}.model().sim.units.find((x) => x.id === ${J(u.id)})`); c.ok(p.cell === u.cell && !p.moved && !p.acted, tag + ': the preview shows that unit back where it stood', J({ cell: p.cell, was: u.cell })); }
   await hub('pause(false)'); await sleep(250); await hub('pause(true)');
   await shot('rewind');
   await press('b');

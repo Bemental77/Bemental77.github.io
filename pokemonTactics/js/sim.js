@@ -9,6 +9,10 @@ import { turnOrder } from './turn.js';
 import { wildHeld, dropDraw } from './drops.js';
 // [genre:objective] begin
 import { check as objectiveCheck } from './objective.js';
+/** The battle rules version: 2 = the tactics-genre rules (terrain DEF/AVO, objectives). The versus handshake and its saved match carry it, so two builds
+ *  with different combat rules refuse each other instead of drifting OUT OF SYNC. A state with `plain: 1` plays the rules of version 1 (no terrain
+ *  bonuses): a battle saved before version 2 replays under the rules it was played with. */
+export const RULES_VERSION = 2;
 // [genre:objective] end
 
 export const SIM_VERSION = 1;
@@ -29,7 +33,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null }) {
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false }) {   // [genre:objective] (plain)
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -60,6 +64,7 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
   if (bag) st.bag = clone(bag);                              // (items track) the player's bag for this stage: the ITEM command spends from it
   // [genre:objective] begin -- the stage's objective (objective.js) lives in the state: replayed, hashed and saved with it; absent = rout
   if (objective && objective.kind && objective.kind !== 'rout') st.objective = clone(objective);
+  if (plain) st.plain = 1;                                   // a pre-version-2 save: no terrain bonuses (combat.js fxOf)
   // [genre:objective] end
   return st;
 }
@@ -298,8 +303,8 @@ export function fnv1a(str) {
 export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
-export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null }, combat) {
-  let state = createState({ seed, raw, anchors, units, order, bag, objective });   // [genre:objective] (objective)
+export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false }, combat) {
+  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain });   // [genre:objective] (objective)
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);

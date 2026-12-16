@@ -32,26 +32,29 @@ const s1 = canonicalJSON(m.sim);
 const u1 = m.sim.units.find((u) => u.id === mine[1].id);
 const to1 = stopsOf(m, u1).find((x) => x !== u1.cell);
 m = moveWait(m, u1, to1);
-c.eq(m.gx.wheel.stack.length, 4, 'two units moved and waited: 4 actions on the stack');
+c.eq(m.gx.wheel.stack.length, 2, 'two units moved and waited: 2 unit actions on the stack (one per move + act, as Fire Emblem\'s Turnwheel)');
 m = openMenu(m);
 const rw = rowsOf(m).find((r) => r.id === 'gxRewind');
 c.ok(rw && rw.label === 'REWIND 3' && !rw.disabled, 'the map menu has REWIND 3');
 m = pick(m, 'gxRewind');
 c.eq(m.mode, 'gxRewind', 'REWIND opens the scrubber');
-c.eq(T.view(m).gx.rewind.line, 'REWIND 1/4', '... one action back of four');
-c.eq(m.sim.units.find((u) => u.id === u1.id).acted, false, 'the board shows the state before the last WAIT (live preview)');
+c.eq(T.view(m).gx.rewind.line, 'REWIND 1/2', '... one unit action back of two');
+c.eq(canonicalJSON(m.sim), s1, 'one back: exactly the state after the first unit\'s WAIT, the second unit back where it stood (byte-identical)');
+{ const p = m.sim.units.find((u) => u.id === u1.id); c.ok(p.cell === u1.cell && !p.moved && !p.acted, 'step 1 already shows a change: the last unit\'s whole MOVE + WAIT is undone (live preview)', J({ cell: p.cell, was: u1.cell })); }
+{ const rv = T.view(m).gx.rewind; c.ok(rv.name === quick.env.speciesName(u1.species) && /A: OK/.test(rv.hint) && rv.uses === '3 USES', 'the scrubber names the unit whose action it undoes, the keys and the rewinds left', J(rv)); }
 m = T.press(m, 'left').model;
-c.eq(T.view(m).gx.rewind.line, 'REWIND 2/4', 'LEFT scrubs further back');
-c.eq(canonicalJSON(m.sim), s1, 'two back: exactly the state after the first unit\'s WAIT (byte-identical)');
+c.eq(T.view(m).gx.rewind.line, 'REWIND 2/2', 'LEFT scrubs further back');
+c.eq(canonicalJSON(m.sim), s0, 'two back: the state at the start of the phase');
 const fr = quick.screen.render(T.view(m)); gold.check(c, 'rewind-scrub', frameHash(fr)); console.log('png', png(fr, 'rewind_scrub'));
-m = T.press(m, 'left').model; m = T.press(m, 'left').model; m = T.press(m, 'left').model;
-c.eq(T.view(m).gx.rewind.line, 'REWIND 4/4', 'it stops at the depth of the stack');
-c.eq(canonicalJSON(m.sim), s0, 'four back: the state at the start of the phase');
+m = T.press(m, 'left').model; m = T.press(m, 'left').model;
+c.eq(T.view(m).gx.rewind.line, 'REWIND 2/2', 'it stops at the depth of the stack');
 m = T.press(m, 'right').model; m = T.press(m, 'left').model;
 // B cancels: the state comes back as it was
 const cancel = T.press(m, 'b').model;
 c.ok(cancel.mode === 'mapmenu' && cancel.sim.units.find((u) => u.id === u1.id).acted === true, 'B: no rewind, the board as it was');
-// A commits four back
+// a stray tap in the middle of the picture (not on the scrubber) spends nothing; a tap on the scrubber would
+{ const t = T.pointer(m, { kind: 'click', x: 120, y: 100 }).model; c.ok(t.mode === 'gxRewind' && t.gx.wheel.charges === 3, 'a tap off the scrubber does not rewind', J({ mode: t.mode, ch: t.gx.wheel.charges })); }
+// A commits two back
 m = T.press(m, 'a').model;
 c.eq(canonicalJSON(m.sim), s0, 'A: the state is restored byte-identical');
 c.eq(m.log.length, log0, '... the command log is cut back to match');
@@ -77,8 +80,9 @@ c.eq(J(replay({ seed: 5, raw: quick.stage.raw, anchors: quick.stage.anchors, uni
     const first = canonicalJSON(a.sim);
     a = settle(T, a);
     if (a.sim.phase === 0 && !a.sim.over) {
-      a = openMenu(a); a = pick(a, 'gxRewind'); a = T.press(a, 'a').model;        // one back: before the FIGHT
-      a.cursor = a.sim.units.find((u) => u.id === uid).cell; a = T.press(a, 'a').model;   // A on the moved unit: its action menu
+      a = openMenu(a); a = pick(a, 'gxRewind'); a = T.press(a, 'a').model;        // one back: before the unit's MOVE + FIGHT
+      c.ok(!a.sim.units.find((u) => u.id === uid).moved, 'one rewind undoes the whole move + fight');
+      a.cursor = a.sim.units.find((u) => u.id === uid).cell; a = T.press(a, 'a').model; a.cursor = plan.stop; a = settle(T, T.press(a, 'a').model);   // the same move
       a = T.press(a, 'a').model; a.menu.cursor = plan.k; a = T.press(a, 'a').model;
       while (a.mode === 'target' && a.cursor !== plan.tc) a = T.press(a, 'right').model;
       a = T.press(a, 'a').model; a = T.press(a, 'a').model;

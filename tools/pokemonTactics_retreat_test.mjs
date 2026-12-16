@@ -96,12 +96,31 @@ for (const seed of [2, 3]) {
   m0.cursor = 0; m0 = T.press(m0, 'start').model; m0.menu.cursor = T.view(m0).menu.rows.findIndex((x) => x.id === 'end');
   const r0 = T.press(m0, 'a').model;
   c.ok(r0.mode !== 'gxConfirm' && r0.sim.phase === 1, '0 ready units: END TURN does not ask');
-  // START held: a run of START presses (the key repeats) for 30+ frames ends the turn without the question
+  // START HELD DOWN (the input layer: A, B and START never repeat, so a hold is one press + the key down each frame, model tick's `held`):
+  // 30 frames end the turn without the question
   let mh = settle(T, T.begin(6));
   mh = T.press(mh, 'start').model;
-  for (let f = 0; f < 34; f++) { mh = T.tick(mh).model; if (f % 3 === 0 && mh.sim.phase === 0) mh = T.press(mh, 'start').model; }
-  c.ok(mh.sim.phase === 1 || mh.log.some((x) => x.t === 'end'), 'START held 30 frames: the turn ends with no prompt', mh.mode);
-  // separate START taps with other buttons between them are not a hold: the question is still asked
+  for (let f = 0; f < 34; f++) mh = T.tick(mh, { start: true }).model;
+  c.ok(mh.sim.phase === 1 || mh.log.some((x) => x.t === 'end'), 'START held down 30 frames: the turn ends with no prompt', mh.mode);
+  // held 29 frames only: nothing
+  let m29 = settle(T, T.begin(6));
+  m29 = T.press(m29, 'start').model;
+  for (let f = 0; f < 29; f++) m29 = T.tick(m29, { start: true }).model;
+  m29 = T.tick(m29, null).model;
+  c.ok(m29.sim.phase === 0 && m29.mode === 'mapmenu', 'START held 29 frames: still the map menu, the turn goes on', m29.mode);
+  // QUICK START TAPS (the reviewer's 5 taps 150 ms apart: press, 9 frames down, released) never end the turn: the question is asked
+  let mq = settle(T, T.begin(6));
+  for (let k = 0; k < 5; k++) { mq = T.press(mq, 'start').model; for (let f = 0; f < 9; f++) mq = T.tick(mq, { start: f < 3 }).model; }
+  c.ok(mq.sim.phase === 0 && !mq.log.some((x) => x.t === 'end'), 'five quick START taps: no turn ends', J({ mode: mq.mode, phase: mq.sim.phase }));
+  if (mq.mode !== 'mapmenu') mq = T.press(mq, 'start').model;
+  mq.menu.cursor = T.view(mq).menu.rows.findIndex((x) => x.id === 'end'); mq = T.press(mq, 'a').model;
+  c.eq(mq.mode, 'gxConfirm', 'after the taps, END TURN still asks');
+  // START held on the prompt itself: also ends it
+  let mp = settle(T, T.begin(6));
+  mp = T.press(mp, 'start').model; mp.menu.cursor = T.view(mp).menu.rows.findIndex((x) => x.id === 'end'); mp = T.press(mp, 'a').model;
+  for (let f = 0; f < 31; f++) mp = T.tick(mp, { start: true }).model;
+  c.ok(mp.sim.phase === 1 || mp.log.some((x) => x.t === 'end'), 'START held down on the END TURN prompt: the turn ends', mp.mode);
+  // separate START taps with other buttons between them: the question is still asked
   let mt = settle(T, T.begin(6));
   for (let k = 0; k < 6; k++) { mt = T.press(mt, 'start').model; for (let f = 0; f < 8; f++) mt = T.tick(mt).model; mt = T.press(mt, 'b').model; }
   mt = T.press(mt, 'start').model; mt.menu.cursor = T.view(mt).menu.rows.findIndex((x) => x.id === 'end'); mt = T.press(mt, 'a').model;

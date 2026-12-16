@@ -142,6 +142,7 @@ node tools/pokemonTactics_terrain_test.mjs     # terrain DEF / AVO: the forecast
 node tools/pokemonTactics_objective_test.mjs   # ROUT / DEFEAT / SURVIVE / HOLD THE MARK / SEIZE: a win and a loss each; banner; STATUS
 node tools/pokemonTactics_ai_test.mjs          # AI tags: HOLD never moves, ZONE wakes on entry, BOSS stays home, stranded foes walk, focus fire
 node tools/pokemonTactics_turnwheel_test.mjs   # REWIND restores the byte-identical state and cuts the log; charges saved; none in VERSUS
+node tools/pokemonTactics_compat_test.mjs      # saves from before the genre rules resume under their own rules (plain); a broken battle costs only that battle; versus refuses other rules
 node tools/pokemonTactics_initiative_test.mjs  # the strip = the order foe_ai.js acts in; Speed order with stages
 node tools/pokemonTactics_genre_campaign_test.mjs   # the whole campaign scripted on 3 seeds: no battle hangs; every stage ends
 TACTICS_PORT=10440 TACTICS_CDP=11640 node tools/pokemonTactics_genre_page_test.mjs   # headless Chrome, desktop + phone: banner, danger, terrain, STATUS, REWIND, prompt

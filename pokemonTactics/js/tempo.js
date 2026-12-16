@@ -6,7 +6,8 @@
 //   nextSpeed(speed, dir)            the next / previous setting (left / right on the SPEED row)
 //   speedWord(speed)                 the words.js key of a setting (tx1x tx2x tx4x txSkip)
 //   SKIP_HOLD                        frames a SKIP result is still held (20)
-//   FAST_HOLD                        frames one B press keeps the enemy phase at 4x (a held key repeats, so holding B keeps it there)
+//   FAST_HOLD                        frames one B TAP keeps the enemy phase at 4x; HOLDING B (the input layer's isDown, read each frame) keeps it there
+//                                    while it is down (A, B and START never repeat: pokemonarena/js/input.js)
 // Pure ES module.
 
 export const SPEEDS = Object.freeze(['1x', '2x', '4x', 'skip']);

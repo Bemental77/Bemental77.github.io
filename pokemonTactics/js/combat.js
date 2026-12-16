@@ -72,7 +72,7 @@ export function createCombat(pack, host = null) {
 
   // [genre:terrain] begin -- with the sim state, the defender's cell (and the high ground) changes DMG and HIT (terrain_fx.js; RULES.md)
   const typesOf = (u) => { const sp = pack.species[u.species]; return sp ? [...new Set(sp.types)].map((t) => (pack.types[t] ? pack.types[t].name : '')) : []; };
-  const fxOf = (state, att, def) => (state && state.terrain ? terrainFx(state, def, att, typesOf) : null);
+  const fxOf = (state, att, def) => (state && state.terrain && !state.plain ? terrainFx(state, def, att, typesOf) : null);
   const sure = (mv) => mv.accuracy === 0 || mv.accuracy === undefined;
   // [genre:terrain] end
   function forecast(att, def, moveId, state = null) {

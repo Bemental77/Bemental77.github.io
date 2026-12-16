@@ -75,7 +75,15 @@ function route30(speed) {
   c.eq(m.sim.phase, 1, 'the enemy phase begins');
   const slow = T.view(m);
   m = T.press(m, 'b').model;
-  c.ok(m.gx.fastUntil > m.tick, 'B in the enemy phase holds it at 4x for a moment');
+  c.ok(m.gx.fastUntil > m.tick, 'B tapped in the enemy phase: 4x for a moment');
+  // B HELD DOWN (no repeats: one press, then the key down each frame) keeps 4x for as long as it is down, far past one tap's FAST_HOLD
+  {
+    let mh = m, all = true;
+    for (let f = 0; f < 120 && mh.sim.phase === 1; f++) { mh = T.tick(mh, { b: true }).model; if (!(mh.gx.fastUntil > mh.tick) || T.view(mh) === null) all = false; }
+    c.ok(all, 'B held down 120 frames in the enemy phase: 4x every frame (not just 30)');
+    let mr = m; for (let f = 0; f < 40 && mr.sim.phase === 1; f++) mr = T.tick(mr, null).model;
+    c.ok(mr.sim.phase !== 1 || !(mr.gx.fastUntil > mr.tick), 'B released: back to the setting once the tap\'s moment is over');
+  }
   c.ok(!!slow, 'view ok');
   let c1 = G.C.init({ seed: 1, speed: '1x' });
   const ti = G.C.titleRows(c1).findIndex((x) => x.id === 'gxSpeed');

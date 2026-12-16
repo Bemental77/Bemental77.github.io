@@ -34,6 +34,7 @@ import { word } from './words.js';
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
 import { createGenre } from './genre.js';
+import { RULES_VERSION } from './sim.js';
 // [genre:core] end
 
 export const MODEL_VERSION = 1;
@@ -132,10 +133,10 @@ export function createTactics(env) {
   }
 
   /* ------------------------------------------------------------------------------------------------ init */
-  function newGame(m, seed) {
+  function newGame(m, seed, plain = false) {
     m.scene = 'map';
     m.seed = seed >>> 0;
-    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null });   // [genre:objective] (objective)
+    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain) });   // [genre:objective] (objective, plain: a pre-version-2 save)
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
@@ -160,7 +161,7 @@ export function createTactics(env) {
   }
   /** Resume a suspended game: the same seed and the same sim commands, replayed (sim.js is deterministic), shown from the current phase's banner. */
   function resume(m, save) {
-    newGame(m, save.seed);
+    newGame(m, save.seed, !VS && !(save.genre && save.genre.gr >= RULES_VERSION));   // [genre:core] a save from before the genre rules replays under its own (sim.js plain)
     for (const cmd of save.commands) { m.sim = simStep(m.sim, cmd, combat).state; m.log.push(cmd); }
     G.restore(m, save);                                               // [genre:core] the danger toggle and the Turnwheel charges the save kept
     m.shown = null; syncShown(m);
@@ -736,7 +737,7 @@ export function createTactics(env) {
   }
 
   /* ------------------------------------------------------------------------------------------------ the clock */
-  function tick(m0) {
+  function tick(m0, held = null) {                                    // [genre:core] held: { b, start } down this frame (boot.js; input.isDown)
     const m = clone(m0), fx = [];
     m.tick = (m.tick + 1) >>> 0;
     if (m.scene === 'map' || m.scene === 'result') {
@@ -744,7 +745,7 @@ export function createTactics(env) {
       if (busy(m)) runAnim(m);
       if (m.duel && m.shown[m.duel.a] && m.shown[m.duel.d]) { const A = m.shown[m.duel.a], D = m.shown[m.duel.d]; m.focus = { x: (A.x + D.x) >> 1, y: (A.y + D.y) >> 1, centre: true }; }
       else if (m.scene === 'map') enemyStep(m);
-      if (m.scene === 'map') G.tick(m, fx);                           // [genre:core] the danger cache, TIME UP
+      if (m.scene === 'map') G.tick(m, fx, held);                     // [genre:core] the held keys, the danger cache, TIME UP
       if (!m.focus && m.look !== null && m.look !== undefined && m.look >= 0) { const p = xy(m.look); m.focus = { x: p.x * CELL, y: p.y * CELL, centre: true }; }
       // the camera: the walking / acting unit while something is shown, else the cursor
       let goal;
