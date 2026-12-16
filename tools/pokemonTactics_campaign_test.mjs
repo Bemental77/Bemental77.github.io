@@ -187,7 +187,7 @@ for (const [i, st] of story.stages.entries()) {
   c.ok(RED[0] > 200 && RED[1] < 80 && RED[2] < 80, 'the ROM selected-button ring colour is red', J(RED));
   const reds = (rgba, x, y, w, h) => { let n = 0; for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { const o = (yy * 240 + xx) * 4; if (rgba[o] === RED[0] && rgba[o + 1] === RED[1] && rgba[o + 2] === RED[2]) n++; } return n; };
   const GR = C.CGEOM.grid, CH = C.CGEOM.chip, at = (i) => ({ x: GR.x + (i % GR.cols) * (GR.w + 4), y: GR.y + ((i / GR.cols) | 0) * GR.pitch, w: GR.w, h: GR.h });
-  let w = C.init({ seed: 3 }); w = C.press(w, 'a').model; w = C.press(C.press(w, 'a').model, 'a').model;
+  let w = C.init({ seed: 3 }); w = C.press(w, 'a').model; if (w.scene === 'zone') w = C.press(w, 'a').model; /* NEW GAME -> ZONE: JOHTO */ w = C.press(C.press(w, 'a').model, 'a').model;
   w.run.roster = [newMember(pack, story.starters[0].species, 8), newMember(pack, 16, 5), newMember(pack, 19, 5), newMember(pack, 163, 5), newMember(pack, 263, 5)];
   const dp = JSON.parse(JSON.stringify(w)); Object.assign(dp, { scene: 'deploy', pending: { kind: 'story', stage: 1, node: 1 }, deploy: [0, 1, 2, 3], cur: 4 });
   let f = G.render(dp).rgba;

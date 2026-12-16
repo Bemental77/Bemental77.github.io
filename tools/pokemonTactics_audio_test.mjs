@@ -137,8 +137,8 @@ if (JR) {
     const t = C.init({ seed: 9, saved: { run: JSON.parse(JSON.stringify(won.run)), battle: null, at: 0 } });
     const after = C.press(t, 'a').model;
     c.eq([after.scene, A.criesBetween(t, after)], ['world', []], 'CONTINUE plays no cry');
-    let s0 = C.press(C.init({ seed: 9 }), 'a').model; const s1 = C.press(C.press(s0, 'a').model, 'a').model;
-    c.eq(A.criesBetween(C.press(s0, 'a').model, s1).map((x) => x.mode), ['normal'], 'choosing the starter still plays its cry');
+    let s0 = C.press(C.init({ seed: 9 }), 'a').model; if (s0.scene === 'zone') s0 = C.press(s0, 'a').model;  /* NEW GAME -> CHOOSE A STARTING ZONE -> JOHTO */ const s1 = C.press(C.press(s0, 'a').model, 'a').model;
+    c.eq(A.criesBetween(C.press(s0, 'a').model, s1).map((x) => x.mode), ['normal'], 'choosing the starter still plays its cry (' + s0.scene + ')');
   }
 }
 // the director behind the music (the Arena's music_director.js, real) on a stand-in engine: what the player HEARS when a song ends

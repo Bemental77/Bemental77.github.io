@@ -3,9 +3,9 @@
   "note": "FNV-1a 32 of the 240x160 RGBA of each named moment of the Kanto (Ultra Violet) zone (tools/pokemonTactics_uv_test.mjs). Hashes only: no pixels.",
   "frames": {
     "u01_zone_kanto": "e977a6de",
-    "u02_starter": "b1489ac2",
+    "u02_starter": "efb90116",
     "u03_world": "4de98c41",
-    "u04_deploy": "4bafe5d6",
+    "u04_deploy": "a34ac1e4",
     "u05_battle_intro": "582d3ee9",
     "u06_battle": "22448b0e"
   }

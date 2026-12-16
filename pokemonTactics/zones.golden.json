@@ -16,6 +16,22 @@
     "title": {
       "hash": "51f7b3d0",
       "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture"
+    },
+    "starter": {
+      "hash": "0e8648fd",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    },
+    "starter-right": {
+      "hash": "cbea07c9",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    },
+    "starter-confirm": {
+      "hash": "1506dff7",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    },
+    "deploy": {
+      "hash": "ea5a386e",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
     }
   },
   "frames": {
