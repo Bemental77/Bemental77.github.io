@@ -89,7 +89,8 @@ async function main() {
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
 
   /* ---- the saves (localStorage, keys under 'tactics.'):
-   *   tactics.campaign.v1  the campaign (progress.js schema 1): the run (starter, roster, stages cleared) and the battle in progress (its stage, the
+   *   tactics.campaign.v1  the campaign (progress.js schema 2; a schema-1 save is migrated on load): the run (starter, roster with carried HP, stages
+   *                        cleared, the world-map node it stands on) and the battle in progress (story stage or wild field + wild Pokemon, the
    *                        deployed members as they began it, the seed and every sim command so far), written after every change, so a reload in the
    *                        middle of a stage on a phone resumes in the middle of that stage; a stage's result is saved when the story map comes back
    *   tactics.suspend.v1   the quick battle's suspend save (the seed + every sim command, sim.js replays them exactly), as before
@@ -106,7 +107,7 @@ async function main() {
   function readCampaign() {
     const raw = get(CAMP_KEY);
     if (!raw) return null;
-    const s = decodeSave(game.pack, raw, G.story.stages.length);
+    const s = decodeSave(game.pack, raw, G.story.stages.length, G.saveWorld);
     if (!s) { put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); hook.badSave = true; }
     return s;
   }
@@ -158,7 +159,9 @@ async function main() {
     let s = '';
     if (v.inner) { const w = v.inner; v = { ...w, msg: v.msg || w.msg, menu: v.menu || w.menu }; }
     if (v.starters) s = v.header + '. ' + v.starters.filter((x) => x.on).map((x) => x.name).join('') + '.' + (v.msg ? ' ' + v.msg.join(' ') + ' ' + v.menu.rows[v.menu.cursor].label + '.' : '');
-    else if (v.rows && v.scene === 'hub') s = v.header + '. ' + v.rows[v.menu.cursor].no + ' ' + v.rows[v.menu.cursor].label + (v.rows[v.menu.cursor].clear ? ' ' + v.rows[v.menu.cursor].clear : '') + '.';
+    else if (v.scene === 'world') { const r = v.menu && v.menu.rows[v.menu.cursor]; s = 'World map. ' + v.header + '.' + (v.msg ? ' ' + v.msg.join(' ') + '.' : r ? ' ' + (r.no ? r.no + ' ' : '') + r.label + (r.clear ? ' ' + r.clear : '') + '.' : ''); }
+    else if (v.scene === 'center') s = v.header + '. ' + v.msg.join(' ') + '.';
+    else if (v.member) s = v.member.name + ', level ' + v.member.level + ', HP ' + v.member.hp + ' of ' + v.member.maxHp + '. ' + v.member.moves.map((m) => m.name).join(', ') + '.';
     else if (v.cells) { const k = v.cursor; s = v.header + '. ' + (k >= 0 && k < v.cells.length ? v.cells[k].name + ' level ' + v.cells[k].level + (v.cells[k].exp ? ' ' + v.cells[k].exp : '') : v.chip ? v.chip.label : '') + '.'; }
     else if (v.scene === 'title') s = 'Pokemon Tactics. ' + v.title.menu.rows[v.title.menu.cursor].label + '.';
     else if (v.result) s = v.result.lines.join(' ') + ' ' + v.result.menu.rows[v.result.menu.cursor].label + '.';

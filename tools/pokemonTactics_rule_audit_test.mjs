@@ -84,7 +84,16 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   '.starters.species', '.starters.species[]', '.starters.showAt', '.starters.showAt[]', '.rival', '.rival.script', '.rival.script[]', '.rival.trainer', '.rival.trainer[]',
   '.rival.forStarter', '.rival.forStarter[]', '.rival.introAt', '.stages', '.stages[].id', '.stages[].map', '.stages[].map.group', '.stages[].map.num', '.stages[].rect',
   '.stages[].rect.x', '.stages[].rect.y', '.stages[].rect.w', '.stages[].rect.h', '.stages[].entryWarp', '.stages[].trainers', '.stages[].trainers[].id',
-  '.stages[].trainers[].object', '.stages[].trainers[].coord', '.stages[].trainers[].script', '.stages[].trainers[].introAt'];
+  '.stages[].trainers[].object', '.stages[].trainers[].coord', '.stages[].trainers[].script', '.stages[].trainers[].introAt',
+  // the world map (world.js): ROM offsets / strides of the region map, its section table and the wild table; each node's id, kind, unlock count,
+  // ROM maps (group, num), story stage ids, wild-table map, Center flag and its wild battle's field (a rect + two map cells). Numbers only, + ids.
+  '.world', '.world.regionMap', '.world.regionMap.tiles', '.world.regionMap.tilemap', '.world.regionMap.palette', '.world.regionMap.colors', '.world.regionMap.palBase',
+  '.world.regionMap.mapTiles', '.world.sections', '.world.sections.offset', '.world.sections.stride', '.world.wild', '.world.wild.offset', '.world.wild.stride',
+  '.world.wild.max', '.world.wild.landSlots', '.world.start', '.world.nodes', '.world.nodes[].id', '.world.nodes[].kind', '.world.nodes[].need', '.world.nodes[].maps',
+  '.world.nodes[].maps[][]', '.world.nodes[].wild', '.world.nodes[].wild[]', '.world.nodes[].field', '.world.nodes[].field.map', '.world.nodes[].field.map.group',
+  '.world.nodes[].field.map.num', '.world.nodes[].field.rect', '.world.nodes[].field.rect.x', '.world.nodes[].field.rect.y', '.world.nodes[].field.rect.w',
+  '.world.nodes[].field.rect.h', '.world.nodes[].field.player', '.world.nodes[].field.player[]', '.world.nodes[].field.foe', '.world.nodes[].field.foe[]',
+  '.world.nodes[].center', '.world.nodes[].stages', '.world.nodes[].stages[]'];
 const sSeen = new Set(), sStrings = [];
 (function walk(o, p) {
   if (Array.isArray(o)) { if (!o.length || typeof o[0] !== 'object') sSeen.add(p + '[]'); for (const x of o) walk(x, p + '[]'); return; }
@@ -92,11 +101,13 @@ const sSeen = new Set(), sStrings = [];
   if (typeof o === 'string') sStrings.push([p, o]);
 })(storyM, '');
 c.eq([...sSeen].filter((k) => SKEYS.indexOf(k) < 0), [], 'story.manifest.json carries only whitelisted keys');
-c.eq(sStrings.filter(([p]) => p !== '.stages[].id'), [], 'story.manifest.json strings are only the stage ids (no names, no story text, no parties)');
+const SIDS = ['.stages[].id', '.world.start', '.world.nodes[].id', '.world.nodes[].stages[]'];
+c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (p === '.world.nodes[].kind' && ['town', 'route', 'dungeon'].includes(v)))), [], 'story.manifest.json strings are only ids (stage / node ids, a node kind): no names, no story text, no parties');
+c.ok(sStrings.filter(([p]) => p === '.world.nodes[].stages[]' || p === '.world.start').every(([p, v]) => (p === '.world.start' ? storyM.world.nodes : storyM.stages).some((x) => x.id === v)), 'every id the world names is a stage / node id of the manifest');
 
 /* ---- DRAWING ---- */
 const src = (n) => fs.readFileSync(tfile('js', n), 'utf8');
-for (const n of ['screen.js', 'frame.js', 'model.js', 'game.js', 'words.js', 'camera.js', 'campaign.js', 'campaign_screen.js', 'campaign_game.js', 'story.js', 'progress.js']) {
+for (const n of ['screen.js', 'frame.js', 'model.js', 'game.js', 'words.js', 'camera.js', 'campaign.js', 'campaign_screen.js', 'campaign_game.js', 'story.js', 'progress.js', 'world.js', 'field.js', 'units.js']) {
   const s = src(n);
   c.ok(!/getContext|fillRect|strokeRect|fillText|drawImage|createImageData|new ImageData|OffscreenCanvas|document\.|\bfetch\(/.test(s), 'no canvas API, DOM or fetch in ' + n);
 }

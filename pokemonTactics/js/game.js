@@ -12,9 +12,10 @@ import { loadWorld } from '../../pokemonarena/js/world_rom.js';
 import { createBattleUi } from '../../pokemonarena/js/battle_ui.js';
 import { createArtKit } from '../../pokemonarena/js/editor_art.js';
 import { loadBattleText } from '../../pokemonarena/js/battle_text.js';
-import { loadStage, loadCampaignStage } from './field.js';
+import { loadStage, loadCampaignStage, loadFieldStage } from './field.js';
 import { readTrainer } from './trainers_rom.js';
 import { squadUnits, foeUnits, memberUnits, armyUnits } from './units.js';
+import { WILD_IV } from './world.js';
 import { createCombat } from './combat.js';
 import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
@@ -84,6 +85,26 @@ export function buildCampaignStage(kit, { entry, trainers, members }) {
   const screen = createScreen({ ui, world, art, stage });
   return {
     kit, entry, stage, trainers, units, combat, env, tactics, screen,
+    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands }, combat),
+  };
+}
+
+/**
+ * One WILD battle on the world map: a route node's field (world.js node.field), the wild Pokemon drawn from the ROM's land table (species + level;
+ * IVs WILD_IV, nature 0, no item, the last four ROM level-up moves) and the deployed members. No trainer: no challenge line and no defeat line; the
+ * ROM's result lines name the first wild Pokemon.
+ */
+export function buildWildStage(kit, { field, foes, members }) {
+  const { pack, world, ui, art, combat } = kit;
+  const stage = loadFieldStage(world, field);
+  const six = (v) => ({ hp: v, atk: v, def: v, spa: v, spd: v, spe: v });
+  const wild = { party: foes.map((f) => ({ species: f.species, level: f.level, nature: 0, abilitySlot: 0, heldItem: 0, ev: six(0), iv: six(WILD_IV), moves: [] })) };
+  const units = [...memberUnits(pack, members), ...armyUnits(pack, [wild], stage.trainerAnchors)];
+  const env = envFor(kit, stage, units, pack.species[foes[0].species].name, { intro: [], campaign: true, noChallenge: true });
+  const tactics = createTactics(env);
+  const screen = createScreen({ ui, world, art, stage });
+  return {
+    kit, entry: { id: field.id }, stage, trainers: [], wild: foes.map((f) => ({ ...f })), units, combat, env, tactics, screen,
     replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands }, combat),
   };
 }

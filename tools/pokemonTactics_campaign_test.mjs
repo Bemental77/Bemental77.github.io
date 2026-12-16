@@ -23,7 +23,7 @@ const { step } = await tmod('sim.js');
 const { createFoeAi } = await tmod('foe_ai.js');
 const { WORDS, isLedgerText } = await tmod('words.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
-const { story, C } = G, pack = G.kit.pack;
+const { story, C } = G, pack = G.kit.pack, SW = G.saveWorld;
 const u16 = (o) => rom[o] | (rom[o + 1] << 8);
 const u32 = (o) => (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0;
 
@@ -100,18 +100,18 @@ for (const r of table) console.log('  ' + r.stage + ' ' + r.id + ' map ' + r.map
 
 /* ------------------------------------------------------------------------------------------------ 3. the save */
 {
-  const run = { starter: 152, roster: [newMember(pack, 152, 7), newMember(pack, 16, 6)], cleared: 2 };
-  const battle = { stage: 2, deploy: [1, 0], roster: [run.roster[1], run.roster[0]], seed: 1234, commands: [{ t: 'end' }] };
+  const run = { starter: 152, roster: [newMember(pack, 152, 7), newMember(pack, 16, 6)], cleared: 2, at: 'route30' };
+  const battle = { kind: 'story', stage: 2, node: 'route31', deploy: [1, 0], roster: [run.roster[1], run.roster[0]], seed: 1234, commands: [{ t: 'end' }] };
   const N = story.stages.length;
-  const back = decodeSave(pack, encodeSave(run, battle, 99), N);
+  const back = decodeSave(pack, encodeSave(run, battle, 99), N, SW);
   c.eq(back && [back.run, back.battle, back.at], [run, battle, 99], 'save round trip: run + battle in progress');
-  c.eq(decodeSave(pack, encodeSave(run, null, 5), N).battle, null, 'save round trip: no battle');
+  c.eq(decodeSave(pack, encodeSave(run, null, 5), N, SW).battle, null, 'save round trip: no battle');
   const enc = encodeSave(run, battle, 1);
   const corrupt = {
     'not JSON': enc.slice(0, enc.length - 7),
     'empty': '',
     'null': 'null',
-    'other schema': enc.replace('"v":' + SAVE_SCHEMA, '"v":2'),
+    'other schema': enc.replace('"v":' + SAVE_SCHEMA, '"v":3'),
     'other kind': enc.replace('tactics.campaign', 'tactics.other'),
     'unknown species': enc.replace('"starter":152', '"starter":99999'),
     'level 0': JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { ...run, roster: [{ species: 152, level: 0, exp: 0 }] }, battle: null }),
@@ -121,7 +121,7 @@ for (const r of table) console.log('  ' + r.stage + ' ' + r.id + ' map ' + r.map
     'battle ahead of progress': JSON.stringify({ v: 1, kind: 'tactics.campaign', run, battle: { ...battle, stage: 4 } }),
     'commands not a list': JSON.stringify({ v: 1, kind: 'tactics.campaign', run, battle: { ...battle, commands: 'x' } }),
   };
-  for (const [k, s] of Object.entries(corrupt)) c.eq(decodeSave(pack, s, N), null, 'a corrupt save is refused, never thrown on: ' + k);
+  for (const [k, s] of Object.entries(corrupt)) c.eq(decodeSave(pack, s, N, SW), null, 'a corrupt save is refused, never thrown on: ' + k);
 }
 
 /* ------------------------------------------------------------------------------------------------ 4. every stage: both armies can fight */
@@ -158,14 +158,21 @@ for (const [i, st] of story.stages.entries()) {
 }
 
 /* ------------------------------------------------------------------------------------------------ 5. a Node journey through the campaign */
+/** Tap a world-map node (its box centre) and tick until the marker arrives there. */
+function walkTo(m, id) {
+  const n = G.region.nodes.find((x) => x.id === id);
+  m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model;
+  for (let i = 0; i < 400 && m.scene === 'world' && m.walk; i++) m = C.tick(m).model;
+  return m;
+}
 function playJourney(seed, starterIdx) {
   let m = C.init({ seed });
   const P = (a) => { m = C.press(m, a).model; };
   P('a');                                                    // NEW GAME
   while (m.cur !== starterIdx) P('right');
   P('a'); P('a');                                            // choose, YES
-  P('a');                                                    // stage 1 -> deploy
-  while (m.cur !== m.run.roster.length) P('right');
+  m = walkTo(m, 'cherrygrove'); P('a');                      // the world map: walk to Cherrygrove (its menu opens on stage 1) -> deploy
+  for (let g = 0; g < 20 && m.cur !== m.run.roster.length; g++) P('right');
   P('a');                                                    // BEGIN
   const st = C.stage(m), p = makePlayer(st.game);
   for (let i = 0; i < 300000 && m.scene === 'battle'; i++) { const k = p.next(m.inner); if (k === null) break; m = k === 'tick' ? C.tick(m).model : C.press(m, k).model; }
@@ -190,22 +197,23 @@ if (won) {
   c.eq(m.recruit.options.map((o) => o.species), recruitOptions(story.stages[0].trainers(m.run.starter)).map((o) => o.species), 'the recruits are the defeated party');
   snap('n3_recruit');
   m = C.press(m, 'a').model;
-  c.eq([m.scene, m.run.roster.length, m.run.cleared, m.cur], ['hub', 2, 1, 1], 'the story map: the recruit joined, stage 1 cleared, the cursor on stage 2');
+  c.eq([m.scene, m.run.roster.length, m.run.cleared, m.run.at], ['world', 2, 1, 'cherrygrove'], 'the world map: the recruit joined, stage 1 cleared, the marker at Cherrygrove');
   const rec = C.saveRecord(m);
-  c.ok(rec && rec.key === 'campaign' && rec.record.battle === null, 'the save at the story map is the run, no battle');
-  const saved = decodeSave(pack, encodeSave(rec.record.run, null, 1), story.stages.length);
+  c.ok(rec && rec.key === 'campaign' && rec.record.battle === null, 'the save on the world map is the run, no battle');
+  const saved = decodeSave(pack, encodeSave(rec.record.run, null, 1), story.stages.length, SW);
   let m2 = C.init({ seed: 99, saved });
   c.eq(C.titleRows(m2)[0].id, 'continue', 'a new session offers CONTINUE first');
   m2 = C.press(m2, 'a').model;
-  c.eq([m2.scene, m2.cur, C.view(m2).rows[m2.cur].id], ['hub', 1, story.stages[1].id], 'CONTINUE lands on the story map at stage 2');
-  // mid-stage: begin stage 2, play a few commands, save, a new session resumes the SAME state
-  m2 = C.press(m2, 'a').model; while (m2.cur !== m2.run.roster.length) m2 = C.press(m2, 'right').model; m2 = C.press(m2, 'a').model;
+  c.eq([m2.scene, m2.run.at], ['world', 'cherrygrove'], 'CONTINUE lands on the world map at Cherrygrove');
+  // mid-stage: walk to Route 30, begin stage 2, play a few commands, save, a new session resumes the SAME state
+  m2 = walkTo(m2, story.stages[1].id); c.eq(m2.wmenu && C.menuRows(m2, m2.wsel)[m2.wmenu.cursor].stage, 1, 'arriving at Route 30 opens its menu on stage 2');
+  m2 = C.press(m2, 'a').model; for (let g = 0; g < 20 && m2.cur !== m2.run.roster.length; g++) m2 = C.press(m2, 'right').model; m2 = C.press(m2, 'a').model;
   c.eq([m2.scene, C.stage(m2).game.entry.id], ['battle', story.stages[1].id], 'BEGIN starts stage 2');
   const p2 = makePlayer(C.stage(m2).game);
   for (let i = 0; i < 20000 && C.stage(m2).game.tactics.commands(m2.inner).length < 6; i++) { const k = p2.next(m2.inner); if (k === null) break; m2 = k === 'tick' ? C.tick(m2).model : C.press(m2, k).model; }
   const r2 = C.saveRecord(m2);
   c.ok(r2 && r2.record.battle && r2.record.battle.commands.length >= 6, 'the save mid-stage holds the battle and its commands', r2 && r2.record.battle && r2.record.battle.commands.length);
-  const back = decodeSave(pack, encodeSave(r2.record.run, r2.record.battle, 2), story.stages.length);
+  const back = decodeSave(pack, encodeSave(r2.record.run, r2.record.battle, 2), story.stages.length, SW);
   let m3 = C.press(C.init({ seed: 5, saved: back }), 'a').model;
   c.eq(m3.scene, 'battle', 'CONTINUE resumes the battle');
   c.eq(C.stage(m3).game.tactics.hash(m3.inner), C.stage(m2).game.tactics.hash(m2.inner), 'the resumed battle has the same sim hash as before the save');
@@ -215,10 +223,12 @@ if (won) {
   let mm = C.init({ seed: 3 });
   const drawAll = (x) => { G.render(x); return x; };
   drawAll(mm); mm = drawAll(C.press(mm, 'a').model); mm = drawAll(C.press(mm, 'a').model); mm = drawAll(C.press(mm, 'a').model); mm = drawAll(C.press(mm, 'a').model);
-  drawAll(won); let w2 = won; while (w2.scene !== 'hub') { w2 = drawAll(C.press(w2, 'a').model); }
+  drawAll(won); let w2 = won; while (w2.scene !== 'world') { w2 = drawAll(C.press(w2, 'a').model); }
+  w2 = drawAll(C.press(w2, 'a').model);                      // the node menu
   const said = [...new Set(G.said(w2))];
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mv of pack.moves) if (mv && mv.name) names.add(mv.name);
   for (const st of story.stages) names.add(st.name);
+  for (const n of G.region.nodes) names.add(n.name);
   const lines = story.stages.flatMap((st) => story.starters.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
@@ -235,6 +245,11 @@ async function browserJourney(page) {
   const shots = outDir('campaign');
   const shot = (n) => page.screenshot(path.join(shots, n + '.png'));
   const key = async (k) => { await page.press(...KEY[k]); await sleep(30); };
+  const walk = async (id) => {        // tap the node on the picture, then let the marker walk there
+    const n = G.region.nodes.find((x) => x.id === id);
+    await page.eval(`${H}.pointer({ kind: 'click', x: ${n.cx}, y: ${n.cy} })`);
+    for (let i = 0; i < 60 && (await page.eval(`!!${H}.campaign().walk`)); i++) await page.eval(`${H}.tick(10)`);
+  };
   const boot = async (url) => { await page.navigate(url); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 120000 }); c.eq(st, 'ready', 'browser: the page boots to ready (' + url.replace(BASE, '') + ')', await page.eval(`${H}.error`)); await sleep(300); };
   await boot(BASE + '/pokemonTactics/?seed=' + journeySeed);
   await page.eval(`localStorage.clear()`);
@@ -250,11 +265,12 @@ async function browserJourney(page) {
   for (let i = 0; i < 3 && (await page.eval(`${H}.campaign().cur`)) !== journeyStarter; i++) await key('right');
   await key('a'); await page.eval(`${H}.tick(1)`); await shot('b03_confirm'); await key('a');
   cv = await page.eval(`${H}.cview()`);
-  c.eq(cv.scene, 'hub', 'browser: YES -> the story map');
+  c.eq(cv.scene, 'world', 'browser: YES -> the world map');
   c.eq(await page.eval(`${H}.campaign().run.starter`), story.starters[journeyStarter].species, 'browser: the chosen starter is the run\'s');
-  await page.eval(`${H}.tick(1)`); await shot('b04_hub');
+  await page.eval(`${H}.tick(1)`); await shot('b04_world');
+  await walk('cherrygrove');
   await key('a'); await page.eval(`${H}.tick(1)`); await shot('b05_deploy');
-  while ((await page.eval(`${H}.campaign().cur`)) !== (await page.eval(`${H}.campaign().run.roster.length`))) await key('right');
+  for (let g = 0; g < 20 && (await page.eval(`${H}.campaign().cur`)) !== (await page.eval(`${H}.campaign().run.roster.length`)); g++) await key('right');
   await key('a');
   c.eq(await page.eval(`${H}.stageId()`), story.stages[0].id, 'browser: BEGIN starts stage 1');
   const g = G.stageGame(0, story.starters[journeyStarter].species, [newMember(pack, story.starters[journeyStarter].species, story.starters[journeyStarter].level)]);
@@ -279,9 +295,9 @@ async function browserJourney(page) {
   await key('a'); await page.eval(`${H}.tick(1)`); await shot('b09_recruit');
   await key('a');
   cv = await page.eval(`${H}.cview()`);
-  c.eq([cv.scene, cv.menu.cursor], ['hub', 1], 'browser: back on the story map, the cursor on stage 2');
+  c.eq([cv.scene, await page.eval(`${H}.campaign().run.at`)], ['world', 'cherrygrove'], 'browser: back on the world map at Cherrygrove');
   const saved = await page.eval(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
-  c.ok(saved && saved.v === 1 && saved.run && saved.run.cleared === 1 && saved.battle === null, 'browser: the stage was autosaved (schema 1, 1 cleared)', J(saved && { v: saved.v, cleared: saved.run && saved.run.cleared }));
+  c.ok(saved && saved.v === 2 && saved.run && saved.run.cleared === 1 && saved.run.at === 'cherrygrove' && saved.battle === null, 'browser: the stage was autosaved (schema 2, 1 cleared, at Cherrygrove)', J(saved && { v: saved.v, cleared: saved.run && saved.run.cleared }));
   await page.eval(`${H}.pause(false)`);
   // reload: CONTINUE lands on stage 2
   await boot(BASE + '/pokemonTactics/?seed=' + (journeySeed + 1));
@@ -291,11 +307,12 @@ async function browserJourney(page) {
   await page.eval(`${H}.tick(1)`); await shot('b10_continue');
   await key('a');
   cv = await page.eval(`${H}.cview()`);
-  c.eq([cv.scene, cv.rows && cv.rows[cv.menu.cursor].id], ['hub', story.stages[1].id], 'browser reload: CONTINUE lands on stage 2');
-  await page.eval(`${H}.tick(1)`); await shot('b11_hub_stage2');
+  c.eq([cv.scene, await page.eval(`${H}.campaign().run.at`)], ['world', 'cherrygrove'], 'browser reload: CONTINUE lands on the world map at Cherrygrove');
+  await page.eval(`${H}.tick(1)`); await shot('b11_world_continue');
   // stage 2, a few commands, reload in the middle: the same battle comes back
+  await walk('route30');
   await key('a');
-  while ((await page.eval(`${H}.campaign().cur`)) !== (await page.eval(`${H}.campaign().run.roster.length`))) await key('right');
+  for (let g = 0; g < 20 && (await page.eval(`${H}.campaign().cur`)) !== (await page.eval(`${H}.campaign().run.roster.length`)); g++) await key('right');
   await key('a');
   c.eq(await page.eval(`${H}.stageId()`), story.stages[1].id, 'browser: stage 2 begins');
   const run = await page.eval(`${H}.campaign().run`), bt = await page.eval(`${H}.campaign().battle`);

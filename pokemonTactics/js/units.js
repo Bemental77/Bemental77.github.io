@@ -113,7 +113,7 @@ export function foeUnits(pack, trainer) {
   });
 }
 
-/** The campaign's deployed roster: ids P0.., each member at its own level, the player's record rule (as squadUnits). */
+/** The campaign's deployed roster: ids P0.., each member at its own level, the player's record rule (as squadUnits), at its carried HP (member.hp). */
 export function memberUnits(pack, members) {
   return members.map((mb, slot) => {
     const sp = pack.species[mb.species];
@@ -121,7 +121,9 @@ export function memberUnits(pack, members) {
     const moves = levelUpMoves(pack, mb.species, mb.level);
     if (!moves.length) throw new RangeError('species ' + mb.species + ' knows no move at L' + mb.level);
     const rec = { species: mb.species, level: mb.level, nature: 0, abilitySlot: 0, heldItem: 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(PLAYER_IV), gender: genderFor(sp) };
-    return makeUnit(pack, 0, slot, rec);
+    const u = makeUnit(pack, 0, slot, rec);
+    if (Number.isInteger(mb.hp)) u.hp = Math.max(1, Math.min(u.maxHp, mb.hp));       // the HP the member carries on the world map (absent = full)
+    return u;
   });
 }
 
