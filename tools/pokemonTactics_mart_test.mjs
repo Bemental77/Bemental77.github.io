@@ -1,5 +1,5 @@
 // tools/pokemonTactics_mart_test.mjs -- THE MART TRACK of pokemonTactics: money, the POKe MARTs, the field items, the wider ITEM action (rule feature
-// 'items3'), save schema 6 (5 = the story).
+// 'items3'), save schema 7 (progress.js SAVE_SCHEMA).
 //
 //   node tools/pokemonTactics_mart_test.mjs                    the Node checks + the screen goldens (pokemonTactics/mart.golden.json)
 //   node tools/pokemonTactics_mart_test.mjs --update           rewrite the goldens (FNV-1a 32 of the RGBA: no pixels are written into the repo)
@@ -225,7 +225,7 @@ const tryStep = (s, cmd) => { try { return step(s, cmd, combat); } catch (e) { i
   c.eq([!!gridEffect(combat, ID['Full Restore']), gridEffect(combat, ID.Repel), gridEffect(combat, ID['Rare Candy'])], [true, null, null], 'on the grid: Full Restore yes; Repel, Rare Candy no');
 }
 
-/* ------------------------------------------------------------------------------------------------ 5. the save, schema 6 (5 = the story) */
+/* ------------------------------------------------------------------------------------------------ 5. the save, schema 7 (progress.js SAVE_SCHEMA) */
 const N = G.story.stages.length, W = G.saveWorld;
 {
   c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5), P.SAVE_SCHEMAS_READ.includes(6)], [7, true, true, true], 'SAVE_SCHEMA 7 (integrated v1: the story shipped schema 5, the MART fields are 6, the saves track 7); schemas 4, 5 and 6 still read');
@@ -270,6 +270,9 @@ function openRow(m, id) {
   c.eq(openRow(atNode({ ...base, at: 'newbark' }), 'mart').rows.some((r) => r.id === 'mart'), false, 'New Bark (no ROM mart): no MART row');
   {                                                                              // the twelve-row menu scrolls (seven shown) (integration: the catch track's PC row, the saves track's BOX row)
     let w = atNode(base); if (!w.wmenu) w = C.press(w, 'a').model;
+    // (playtest M2) a town menu with no story battle waiting opens on its CENTER row, at the top, not on BACK at the bottom; down to BACK for the scroll check
+    c.eq(C.view(w).menu.rows[C.view(w).menu.cursor].id, 'center', 'M2: Cherrygrove\'s node menu (no stage waiting) opens on CENTER');
+    for (let i = 0; i < 16 && C.view(w).menu.rows[C.view(w).menu.cursor].id !== 'back'; i++) w = C.press(w, 'down').model;
     const v0 = C.view(w).menu; w = C.press(w, 'up').model; const v1 = C.view(w).menu;
     c.eq([o.rows.length, v0.rows.length, v0.down, v0.up, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.up], [12, 7, false, true, 5, 5, 'title', true], 'the node menu (integrated v1: + the saves track\'s BOX row): twelve rows (BOX + PC + MART), seven shown (CGEOM.wmenu.max, the window scrolled to the cursor with {UP} at its top); UP reads TITLE');
     shot(w, 'menu-scrolled');
@@ -494,7 +497,7 @@ async function browserJourney(page) {
   c.eq((await camp()).scene, 'world', 'browser: B leaves the shop');
   await sleep(400);
   const saved = await page.eval(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
-  c.eq(saved && [saved.v, saved.run.money, saved.run.bag[ID['Poké Ball']]], [6, 2700, 3], 'browser: the autosave holds schema 6 (integrated: the story is 5), $2700 and the Poke Balls');
+  c.eq(saved && [saved.v, saved.run.money, saved.run.bag[ID['Poké Ball']]], [P.SAVE_SCHEMA, 2700, 3], 'browser: the autosave holds schema ' + P.SAVE_SCHEMA + ' (the current save schema), $2700 and the Poke Balls');
   await page.eval(`${H}.pause(false)`);
   await boot(BASE + '/pokemonTactics/?seed=4');
   await page.eval(`${H}.pause(true)`);

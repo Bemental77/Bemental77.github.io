@@ -161,13 +161,13 @@ export function createTown(env) {
       },
       battle(t) { ow.pending = { battle: t }; ow.events.push({ type: 'battle', tb: t }); },
       warp(g, n, warpId, x, y) { ow.pending = { warp: { group: g, num: n, warpId, x, y } }; },
-      givemon(species, level, item) { const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
-      item(op, id, n) { return hooks.item ? hooks.item(op, id, n) : (op === 'check' ? 0 : 1); },
+      givemon(species, level, item) { if (dry) return 0; const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
+      item(op, id, n) { if (dry && op !== 'check') return 1; return hooks.item ? hooks.item(op, id, n) : (op === 'check' ? 0 : 1); },
       special(id) {
         const meaning = typeof id === 'string' ? id : ops.specials ? ops.specials[id] : undefined;      // a string: a native routine's meaning (ops.natives)
         if (meaning === undefined) { if (!ow.unknown.includes(id)) { ow.unknown.push(id); ow.events.push({ type: 'special', id, meaning: null }); } return 0; }
         if (meaning === 'heal') ow.events.push({ type: 'heal' });
-        const r = hooks.special ? hooks.special(meaning, id) : 0;
+        const r = dry ? 0 : hooks.special ? hooks.special(meaning, id) : 0;
         return r && typeof r === 'object' ? r : r | 0;                       // an object: a wait (the starter choice the native screen was)
       },
       monpic(species, x, y) { ow.monpic = species ? { species, x, y } : null; },
@@ -402,6 +402,9 @@ export function createTown(env) {
         if (action === 'up' || action === 'down') { C.cur = (C.cur + n + (action === 'up' ? -1 : 1)) % n; return ow.events; }
         if (action === 'a' || (action === 'b' && !C.noB)) {
           const ans = C.kind === 'yesno' ? (action === 'a' && C.cur === 0 ? 1 : 0) : (action === 'b' ? 127 : C.cur);
+          // the chapter's maps hold the scene too (playtest B1: Oak's "Would you rather catch your first POKeMON?" YES runs a script warp to maps off the
+          // chapter, where a run soft-locks): an answer whose branch warps off the area is refused like a step off it, the choice stays open
+          if (C.kind === 'yesno' && ow.area && leavesArea(ow, S, ans)) { C.cur = ans ? 1 : 0; ow.events.push({ type: 'bump', why: 'area' }); return ow.events; }
           ow.choice = null; vmOf(ow, S).resume(ans); advance(ow, S);
         }
         return ow.events;
@@ -418,6 +421,31 @@ export function createTown(env) {
     if (action === 'start') { ow.events.push({ type: 'menu' }); return ow.events; }
     if (action === 'select') { ow.events.push({ type: 'chronicle' }); return ow.events; }
     return ow.events;
+  }
+  /** Does answering the open choice `ans` run the script into a warp off the chapter's area? A dry run on a copy (no hook is called: no item, no
+   *  Pokemon, no native screen), every wait done at once, up to a warp, a battle, another choice or the end. */
+  let dry = false;
+  function leavesArea(ow, S, ans) {
+    let o2, S2;
+    try { o2 = structuredClone({ ...ow, events: [] }); S2 = structuredClone(S); } catch (_e) { return false; }
+    dry = true;
+    try {
+      o2.choice = null; vmOf(o2, S2).resume(ans); advance(o2, S2);
+      for (let n = 0; n < 2000 && running(o2); n++) {
+        if (o2.pending && o2.pending.warp) break;
+        const w = o2.vm.wait;
+        if (w && (w.kind === 'choice' || w.kind === 'battle')) break;
+        if (w) {
+          if (w.kind === 'move') instantMoves(o2);
+          if (w.kind === 'fade') o2.fade.level = o2.fade.target;
+          o2.delay = 0; if (o2.door) o2.door.t = 0;
+          if (o2.msg) { const sc = screensOf(o2); o2.msg.sc = sc.length - 1; o2.msg.ch = screenLen(sc[sc.length - 1]); }
+          vmOf(o2, S2).resume();
+        }
+        advance(o2, S2);
+      }
+      return !!(o2.pending && o2.pending.warp && !inArea(ow.area, o2.pending.warp));
+    } catch (_e) { return false; } finally { dry = false; }
   }
   /** START in a scene: the script runs on with every wait done at once -- every setvar, setflag, givemon and additem still happens -- up to a
    *  choice (the player answers it), a battle (the hand-off), a warp or the end. */

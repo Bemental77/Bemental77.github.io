@@ -84,10 +84,12 @@ const DRIVER = `(async () => {
     const s = m.sim, W = s.terrain.w, ub = (id) => R.unitById(s, id);
     switch (v.mode) {
       case 'free': {
-        if (!plan || plan.turn !== s.turn || !ub(plan.unit).alive || ub(plan.unit).acted) {
-          const u = s.units.filter((x) => x.side === me && x.alive && !x.acted).sort((a, b) => a.slot - b.slot)[0];
+        if (!plan || plan.turn !== s.turn || !ub(plan.unit).alive || (ub(plan.unit).acted && !((ub(plan.unit).canto | 0) > 0 && plan.stop === ub(plan.unit).cell))) {
+          // a unit that acted but still holds Canto MOV keeps the phase open (turn.js canAct): after a rejoin the replayed
+          // model is in 'free', not the Canto 'select' afterAct opened, so select it and WAIT on its own cell
+          const u = s.units.filter((x) => x.side === me && x.alive && (!x.acted || (x.canto | 0) > 0)).sort((a, b) => a.slot - b.slot)[0];
           if (!u) return 'tick';
-          plan = { ...planFor(V.combat(), s, u.id), turn: s.turn };
+          plan = u.acted ? { unit: u.id, stop: u.cell, k: null, tc: null, turn: s.turn } : { ...planFor(V.combat(), s, u.id), turn: s.turn };
         }
         return toward(m.cursor, ub(plan.unit).cell, W) || 'a';
       }

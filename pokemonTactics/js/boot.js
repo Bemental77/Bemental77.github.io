@@ -27,7 +27,7 @@ import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
-import { fallbacks, HINTS } from './words.js';
+import { fallbacks, HINTS, word } from './words.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
 

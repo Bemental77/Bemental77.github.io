@@ -512,8 +512,8 @@ if (process.env.TACTICS_BROWSER) {
   try {
     await withBrowser({ port: CDP0, width: 390, height: 844, mobile: true, lock: false }, async (page) => {
       await page.setViewport(390, 844, { mobile: true, dpr: 2 });
-      // a stored run at Cherrygrove: Totodile, Diglett and Noctowl (Sky Attack), as a player who got there has it
-      const idx = G.story.stages.findIndex((s) => s.id === 'cherrygrove'), node = G.region.nodes[G.C.nodeOfStage(idx)].id;
+      // a stored run at Route 30 (v1: Cherrygrove is a walkable story chapter now, so CONTINUE opens its overworld, not a stage): Totodile, Diglett and Noctowl (Sky Attack), as a player who got there has it
+      const idx = G.story.stages.findIndex((s) => s.id === 'route30'), node = G.region.nodes[G.C.nodeOfStage(idx)].id;
       const run = { starter: 158, roster: [{ ...newMember(pack, 158, 10) }, { ...newMember(pack, 50, 12) }, { ...newMember(pack, 164, 10) }], cleared: idx, at: node, bag: {} };
       await page.navigate(BASE + '/pokemonTactics/?seed=3');
       await page.waitFor(`${H} && ${H}.state === 'ready'`, { timeoutMs: 90000 });
@@ -527,6 +527,9 @@ if (process.env.TACTICS_BROWSER) {
       const V = () => page.eval(`${H}.view()`);
       const tapCell = async (m, cell) => tapL((cell % m.W) * 16 - m.cam.x + 8, ((cell / m.W) | 0) * 16 - m.cam.y + 8);
       const tapRow = async (menu, id) => { const i = menu.rows.findIndex((r) => r.id === id); await tapL(menu.x + 14, menu.y + i * (menu.pitch || 16) + 6); };
+      const confirmEnd = async () => { const v2 = await V(); if (v2.gx && v2.gx.confirm) await tapL(v2.gx.confirm.menu.x + 10, v2.gx.confirm.menu.y + 6); };
+      // end the player phase through the page's own menu; the phase banner can swallow START, so retry until the menu with END is up
+      const endTurn = async () => { for (let r = 0; r < 30; r++) { const m0 = await MM(); if (m0.scene !== 'map' || m0.phase !== 0) return; await page.eval(`${H}.press('start')`); await sleep(120); const v = await V(); if (v.menu && v.menu.rows.some((x) => x.id === 'end')) { await tapRow(v.menu, 'end'); await sleep(150); await confirmEnd(); return; } if (v.menu || m0.mode !== 'free') await page.eval(`${H}.press('b')`); await sleep(200); } };
       const idle = async () => { for (let i = 0; i < 600; i++) { const v = await V(); const m = await MM(); if (m.scene === 'map' && v.mode !== 'busy' && m.phase === 0) return; if (v.msg || v.banner) await tapL(120, 80); else await sleep(50); } };
       // CONTINUE -> the world map -> the node -> the stage -> BEGIN (the campaign's own keys; the battle below is all taps)
       for (const k of ['a', 'a', 'a', 'start']) { await page.eval(`${H}.press('${k}')`); await sleep(300); }
@@ -552,8 +555,7 @@ if (process.env.TACTICS_BROWSER) {
         c.eq(m.units.find((u) => u.id === carU.id).held, digU.id, 'phone: a tap on Diglett -> rescued');
         await page.screenshot(path.join(SHOTS, 'p2_carrying.png'));
         // end the turn (the page's own menu), then DROP next turn
-        await page.eval(`${H}.press('start')`); v = await V();
-        await tapRow(v.menu, 'end'); v = await V(); if (v.gx && v.gx.confirm) await tapL(v.gx.confirm.menu.x + 10, v.gx.confirm.menu.y + 6);
+        await endTurn();
         await idle(); m = await MM();
         const n2 = m.units.find((u) => u.id === carU.id);
         if (n2.alive) {
@@ -577,9 +579,10 @@ if (process.env.TACTICS_BROWSER) {
         if (m.scene !== 'map') { why = 'scene ' + m.scene; break; }
         const me = m.units.find((u) => u.id === nocU.id);
         if (!me || !me.alive) { why = 'Noctowl down'; break; }
-        if (me.acted) { await page.eval(`${H}.press('start')`); const v = await V(); await tapRow(v.menu, 'end'); const v2 = await V(); if (v2.gx && v2.gx.confirm) await tapL(v2.gx.confirm.menu.x + 10, v2.gx.confirm.menu.y + 6); continue; }
-        await tapCell(m, me.cell);
-        const stops = await page.eval(`${H}.model().sel ? ${H}.model().sel.stops : []`);
+        if (me.acted) { await endTurn(); continue; }
+        // the phase banner swallows taps: retry until Noctowl is selected (catch_test's retry)
+        let stops = [];
+        for (let r = 0; r < 30; r++) { await tapCell(await MM(), me.cell); await sleep(120); const st = await page.eval(`(() => { const m = ${H}.model(); return m.mode === 'select' && m.sel && m.sel.unit === ${J(me.id)} ? m.sel.stops : null; })()`); if (st) { stops = st; break; } const mm = await MM(); if (mm.mode !== 'free') await page.eval(`${H}.press('b')`); await sleep(200); }
         const foes = m.units.filter((u) => u.side === 1 && u.alive && u.cell >= 0);
         const d = (a, b) => Math.abs(a % m.W - b % m.W) + Math.abs(((a / m.W) | 0) - ((b / m.W) | 0));
         const occ = new Set(m.units.filter((u) => u.alive && u.cell >= 0 && u.id !== me.id).map((u) => u.cell));
@@ -591,7 +594,7 @@ if (process.env.TACTICS_BROWSER) {
         if (best.k === 1) { tgt = best.f; break; }
         const v = await V(); if (v.menu) await tapRow(v.menu, 'wait'); { await sleep(120); const mf = await MM(); if (mf.mode === 'face') { const vf = await V(); const ch = vf.fh && vf.fh.chips.find((x) => x.id === 'wait'); if (ch) await tapL(ch.x + 8, ch.y + 8); } }   // [fh] FFT's facing select: its WAIT chip
         await idle();
-        m = await MM(); if (m.units.filter((u) => u.side === 0 && u.alive && !u.acted && u.cell >= 0).length) { await page.eval(`${H}.press('start')`); const v1 = await V(); await tapRow(v1.menu, 'end'); const v2 = await V(); if (v2.gx && v2.gx.confirm) await tapL(v2.gx.confirm.menu.x + 10, v2.gx.confirm.menu.y + 6); }
+        m = await MM(); if (m.units.filter((u) => u.side === 0 && u.alive && !u.acted && u.cell >= 0).length) await endTurn();
       }
       if (!tgt) console.log('  (phone charge) ' + why);
       c.ok(!!tgt, 'phone: a foe comes beside Noctowl');
@@ -608,7 +611,7 @@ if (process.env.TACTICS_BROWSER) {
         m = await MM(); v = await V();
         c.ok(!!m.units.find((u) => u.id === nocU.id).chg && !!(v.cx && v.cx.zones), 'phone: the charge is declared and telegraphed');
         await page.screenshot(path.join(SHOTS, 'p6_telegraph.png'));
-        await page.eval(`${H}.press('start')`); v = await V(); await tapRow(v.menu, 'end'); v = await V(); if (v.gx && v.gx.confirm) await tapL(v.gx.confirm.menu.x + 10, v.gx.confirm.menu.y + 6);
+        await endTurn();
         let released = false;
         for (let i = 0; i < 2000 && !released; i++) { const mm = await MM(); if (mm.phase === 0 && !mm.units.find((u) => u.id === nocU.id).chg) released = true; else { const vv = await V(); if (vv.msg || vv.banner) await tapL(120, 80); else await sleep(30); } }
         c.ok(released, 'phone: at the next player phase the charge is released');

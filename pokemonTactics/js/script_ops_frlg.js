@@ -109,6 +109,7 @@ export const OPS_FRLG = Object.freeze({
   len, args, movement, trainerbattle,
   terminal: (name) => TERMINAL.has(name),
   stdScripts: 0x160450, stdCount: 10,
+  stdStrings: 0x3e06b8, stdStringCount: 40,   // bufferstdstring's pointer table (the one its handler loads, literal at 0x6bf10): +24 ITEMS POCKET, +25 KEY ITEMS POCKET, +26 POKe BALLS POCKET
   cmdTable: 0x15f9b4, cmdTableCount: 214,
   newGame: 0x1a6481,
   trainerFlag: (id) => 0x500 + id,

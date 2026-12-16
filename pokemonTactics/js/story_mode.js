@@ -23,7 +23,13 @@ const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
 export const OW_MENU = Object.freeze(['chronicle', 'party', 'save', 'world', 'title']);
 export const CARD_MIN = 30;          // ticks a chapter card stands before A dismisses it (site choice)
 
-export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', moveName = () => '', textAt = () => '' }) {
+/** bufferstdstring's text: the ROM offset its std string table (ops.stdStrings, an engine pointer table) holds for index v, or 0 (no table / out of range). */
+export function stdAddr(rom, ops, v) {
+  if (!ops || !ops.stdStrings || !(v >= 0 && v < (ops.stdStringCount | 0))) return 0;
+  const o = ops.stdStrings + 4 * v, a = ((rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0) - 0x08000000;
+  return a > 0 && a < rom.length ? a : 0;
+}
+export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null }) {
   const B = loadBeats(beatFile);
   const stageIds = manifest.stages.map((s) => s.id);
   const stageIdx = (sid) => stageIds.indexOf(sid);
@@ -54,14 +60,16 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         if ((b.lead || b.nick !== undefined) && cur && cur.c.run) { const m = cur.c.run.roster[b.lead ? 0 : b.nick | 0]; return m ? speciesName(m.species) : ''; }
         if (b.move) return moveName(b.move);
         if (b.text > 0) return textAt(b.text);
+        // bufferstdstring (playtest M8: "put the POTION in the ." printed a blank pocket): the ROM's std string table, by the engine's own pointer
+        if (b.std !== undefined) { const a = stdAddr(rom, ops, b.std); return a > 0 ? textAt(a) : ''; }
         return '';
       },
       item: (op, item, n) => {
         if (!cur) return op === 'check' ? 0 : 1;
         const S = cur.S; S.items = S.items || {};
         const k = String(item), have = S.items[k] | 0;
-        if (op === 'add') { if (!cur.replay) { S.items[k] = have + (n | 0); if (cur0.giveItem) cur0.giveItem(item | 0, n | 0); } return 1; }   // [catch-fix] giveItem: the run's bag
-        if (op === 'remove') { if (!cur.replay) { S.items[k] = Math.max(0, have - (n | 0)); if (!S.items[k]) delete S.items[k]; if (cur0.takeItem) cur0.takeItem(item | 0, n | 0); } return 1; }
+        if (op === 'add') { if (!cur.replay) { S.items[k] = have + (n | 0); if (cur0.giveItem) cur0.giveItem(bagItem(item | 0), n | 0); } return 1; }   // [catch-fix] giveItem: the run's bag
+        if (op === 'remove') { if (!cur.replay) { S.items[k] = Math.max(0, have - (n | 0)); if (!S.items[k]) delete S.items[k]; if (cur0.takeItem) cur0.takeItem(bagItem(item | 0), n | 0); } return 1; }
         if (op === 'check') return have >= (n | 0) ? 1 : 0;
         return 1;                                                   // room in the bag: always
       },
@@ -187,11 +195,26 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     const a = B.active(S);
     return new Set(a && a.node ? [a.node] : []);
   }
-  function enterNode(c, nodeId, api, fx) {
+  /** (playtest M4) STORY picked at a world-map town: the player starts in that town (one step below its POKeMON CENTER door, the door the game
+   *  puts you at when you leave it; else below its first warp), not where the chapter's last scene ended (Oak's lab, a route away) */
+  function nodeSpot(a, nodeId) {
+    const n = nodeOf(nodeId);
+    if (!n || !n.maps || !n.maps.length) return null;
+    const mp = { group: n.maps[0][0], num: n.maps[0][1] };
+    if (!inArea(a.area, mp)) return null;
+    let m = null; try { m = world.map(mp.group, mp.num); } catch (_e) { m = null; }
+    const ws = (m && m.events && m.events.warps) || [];
+    const w = (n.center && ws.find((q) => q.destGroup === n.center.group && q.destNum === n.center.num)) || ws[0];
+    if (!w || !m.inside(w.x, w.y + 1) || m.collision[(w.y + 1) * m.width + w.x]) return null;
+    return { map: mp, x: w.x, y: w.y + 1, dir: 'down' };
+  }
+  function enterNode(c, nodeId, api, fx, { atNode = false } = {}) {
     const S = SOf(c); bind(c, api, fx);
     const a = B.active(S);
     if (!a || !a.walk) return false;
-    const at = S.at && inArea(a.area, S.at.map) ? S.at : a.start || S.at || beatFile.start;
+    // only for a chapter with no start of its own (a chapter's designed start, e.g. Violet's gate with its EXP. SHARE scene, is never bypassed)
+    const here = atNode && !a.start && S.at && inArea(a.area, S.at.map) && !(nodeOf(nodeId) || { maps: [] }).maps.some((q) => q[0] === S.at.map.group && q[1] === S.at.map.num) ? nodeSpot(a, nodeId) : null;
+    const at = here || (S.at && inArea(a.area, S.at.map) ? S.at : a.start || S.at || beatFile.start);
     enterAt(c, at, a);
     c.scene = 'ow';
     if (!(S.carded || []).includes(a.id)) card(c, a, 'ow');            // a chapter's first steps open on its card
