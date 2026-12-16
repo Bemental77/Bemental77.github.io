@@ -222,7 +222,7 @@ if (process.env.TACTICS_BROWSER && found) {
         for (let i = 0; i < 200; i++) { const mm = await M(); if (mm.mode !== 'busy' && mm.mode !== 'forecast') break; await sleep(50); }
         const mm = await M(), u2 = mm.units.find((x) => x.id === tgt.u.id);
         const n1 = await page.eval(`${H}.model().sim.units.filter((u) => u.side === 1).map((u) => u.hp).join(',')`);
-        c.ok(u2.acted && u2.cell === tgt.u.cell, 'phone: a tap on FIGHT -> the unit attacked without moving (acted, same cell)', J({ u2, n0, n1 }));
+        c.ok(u2.acted && !u2.moved && (u2.cell === tgt.u.cell || !u2.alive /* [integrate] the counter may knock it out (cell -1) */), 'phone: a tap on FIGHT -> the unit attacked without moving (acted, not moved, same cell unless the counter knocked it out)', J({ u2, n0, n1 }));
         await page.screenshot(path.join(shots, 'p3_after_fight.png'));
       }
     });
