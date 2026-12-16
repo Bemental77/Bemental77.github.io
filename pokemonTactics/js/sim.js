@@ -7,6 +7,7 @@ import { classifyGrid } from './terrain.js';
 import { reach, pathTo, shapeCells, targetsOf, spawnCells, strikes, unitById } from './reach.js';
 import { turnOrder } from './turn.js';
 import { wildHeld, dropDraw } from './drops.js';
+import { statusDefaults, afterHit, useStatus, upkeep } from './status.js';
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
@@ -52,6 +53,7 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
     if (u.hp === undefined) u.hp = u.maxHp;
     // (items track) a WILD unit's held item: the ROM species' common / rare slots by the Gen III rule, on the stage seed's own draw (drops.js)
     if (u.wild && !(u.item > 0)) u.item = wildHeld(u.wild, dropDraw(seed, u.slot));
+    statusDefaults(u);                                      // status.js: st, sc, conf, flinch, immune, item, berry
   }
   const st = { v: SIM_VERSION, seed: seed >>> 0, rng: seed >>> 0, turn: 1, phase: 0, over: null, order, terrain, units: us };
   if (bag) st.bag = clone(bag);                              // (items track) the player's bag for this stage: the ITEM command spends from it
@@ -68,8 +70,9 @@ function needUnit(s, id) {
 
 function clampStage(v) { return v < -6 ? -6 : v > 6 ? 6 : v; }
 
-/** One hit of att's move `moveId` on def; emits hit (+ faint). */
+/** One hit of att's move `moveId` on def; emits hit (+ faint), then (status.js afterHit) the berry, the secondary effects, drain and recoil. */
 function strike(s, att, def, moveId, counter, combat, events) {
+  if (!att.alive) return 0;                                  // (recoil can faint the user before a spread move's later targets)
   const r = combat.resolve(att, def, moveId, (n) => rand(s, n));
   let dealt = r.hit ? Math.min(Math.max(0, r.damage | 0), def.hp) : 0;
   let sash = false;
@@ -81,9 +84,11 @@ function strike(s, att, def, moveId, counter, combat, events) {
   if (sash) { events.push({ t: 'item', unit: def.id, item: def.item, kind: 'sash', from: def.hp + dealt, hp: def.hp, consumed: true }); def.item = 0; }
   if (def.hp <= 0) {
     def.hp = 0; def.alive = false; def.cell = -1;
+    def.st = 0; def.sc = 0; def.conf = 0; def.flinch = 0;
     events.push({ t: 'faint', unit: def.id });
     dropOf(s, def, att, events);
   } else if (dealt > 0) itemHook(s, def, combat.itemOnHp ? combat.itemOnHp(def) : null, 'hp', events);
+  if (r.hit && m) afterHit(att, def, m, dealt, counter, (n) => rand(s, n), events);   // status.js: the cure berry, secondary effects, drain, recoil
   return dealt;
 }
 
@@ -142,6 +147,10 @@ function fight(s, u, cmd, combat, events) {
       u.stages[st] = after;
       events.push({ t: 'stat', unit: u.id, move: m.id, stat: st, delta: after - before, stage: after, pp: m.pp });
     }
+    return;
+  }
+  if (m.kind === 'status') {                                 // status.js: no damage, no counter
+    useStatus(u, m, tids.map((id) => unitById(s, id)), combat, (n) => rand(s, n), events);
     return;
   }
   if (m.kind === 'foeStat') {
@@ -257,13 +266,26 @@ export function step(state, command, combat) {
     s.phase = nx.phase; s.turn = nx.turn;
     for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
-    // (items track) the new phase's units' turn-start items (Leftovers, Black Sludge), in unit order
-    if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
-    const alive2 = [0, 0];
-    for (const u of s.units) if (u.alive) alive2[u.side]++;
-    if (alive2[1] === 0 || alive2[0] === 0) { s.over = { winner: alive2[1] === 0 ? 0 : 1 }; events.push({ t: 'over', winner: s.over.winner }); }
+    upkeepLoop(s, order, combat, events);
   }
   return { state: s, events };
+}
+
+/** status.js upkeep for the side whose phase just began; a side none of whose units may act passes straight on (bounded). */
+function upkeepLoop(s, order, combat, events) {
+  for (let guard = 0; guard < 8; guard++) {
+    // (items track) the new phase's units' turn-start items (Leftovers, Black Sludge), in unit order, then status.js upkeep
+    if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
+    upkeep(s, s.phase, combat, (n) => rand(s, n), events);
+    const has = (side) => s.units.some((x) => x.alive && x.side === side);
+    const w = !has(1) ? 0 : !has(0) ? 1 : -1;
+    if (w >= 0) { s.over = { winner: w }; events.push({ t: 'over', winner: w }); return; }
+    if (!order.phaseOver(s)) return;
+    const nx = order.advance(s);
+    s.phase = nx.phase; s.turn = nx.turn;
+    for (const x of s.units) if (x.side === s.phase) { x.moved = false; x.acted = false; x.from = -1; }
+    events.push({ t: 'phase', side: s.phase, turn: s.turn });
+  }
 }
 
 /** JSON.stringify with object keys sorted recursively; arrays keep their order. */

@@ -4,6 +4,9 @@
 //     forecast(att, def, moveId)          -> { min, max, critMin, critMax, hitPct, critOdds }   pure: no RNG, no state change
 //     resolve(att, def, moveId, rand)     -> { hit, crit, roll, damage }   draws: accuracy rand(100) only when hitPct < 100; on a hit crit rand(critOdds), then roll rand(16)
 //     pickCounter(def, att, moveIds)      -> moveId | null                 best ai.moveValue frac*acc, ties to the lowest index in moveIds
+//     accuracy(att, def, moveId)          -> hitPct                        the staged accuracy of a status move (status.js useStatus)
+//     selfHit(unit, roll)                 -> damage                        confusion's 40-power typeless physical hit on itself (engine.js canMove)
+// A unit's major status (unit.st, engine ST codes) is written into the battle too, so burn halves physical and frostbite special damage (engine_exec.js).
 //
 // How: one cached 1v1 createBattle({ pack, ruleset, teams: [[att.rec], [def.rec]], validate: false }) per attacker/defender pair (keyed by ids AND records, so a
 // new stage with the same ids never reuses a stale battle). Before each preview the units' current hp and stages are written into b.s.sides[k].team[0]
@@ -14,6 +17,7 @@
 
 import { createBattle, E } from '../../pokemonarena/js/engine.js';
 import { applyAccStage } from '../../pokemonarena/js/engine_calc.js';
+import { STAT_STAGE_RATIOS } from '../../pokemonarena/js/engine_data.js';
 import { resolveRuleset } from '../../pokemonarena/js/rules.js';
 import { moveValue } from '../../pokemonarena/js/ai.js';
 import { itemReason } from '../../pokemonarena/js/engine_support.js';
@@ -42,6 +46,7 @@ export function createCombat(pack, host = null) {
     const sg = {};
     for (const k of STAGE_KEYS) sg[k] = unit.stages && Number.isInteger(unit.stages[k]) ? unit.stages[k] : 0;
     mon.sg = sg;
+    mon.s = Number.isInteger(unit.st) ? unit.st : 0;
   }
   function prepared(att, def) {
     const b = battleFor(att, def);
@@ -84,7 +89,7 @@ export function createCombat(pack, host = null) {
 
   const abName = (id) => (pack.abilities[id] ? pack.abilities[id].name : '');
   function view(unit, mon, withFrac) {
-    const v = { level: unit.level, stats: { hp: unit.maxHp, ...unit.stats }, ty: mon.ty.slice(), stages: { ...unit.stages }, status: 0, ab: abName(mon.ab) };
+    const v = { level: unit.level, stats: { hp: unit.maxHp, ...unit.stats }, ty: mon.ty.slice(), stages: { ...unit.stages }, status: unit.st | 0, ab: abName(mon.ab) };
     if (withFrac) v.hpFrac = unit.maxHp > 0 ? unit.hp / unit.maxHp : 0;
     return v;
   }
@@ -152,5 +157,17 @@ export function createCombat(pack, host = null) {
   }
   const medicinePocket = (id) => (host && host.pocketOf ? host.pocketOf(id) : -1);
 
-  return { forecast, resolve, pickCounter, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine };
+  function accuracy(att, def, moveId) { return hitPctOf(moveOf(moveId), att, def); }
+  /** engine.js canMove's confusion hit: floor(floor(floor(2L/5+2) * 40 * A / D) / 50) + 2 with the unit's own staged Attack and Defense, then the roll
+   *  (100 - roll) percent; burn halves it as it halves any physical hit. */
+  function selfHit(u, roll) {
+    const sr = (v, k) => { const r = STAT_STAGE_RATIOS[6 + Math.max(-6, Math.min(6, (u.stages && u.stages[k]) | 0))]; return Math.floor((v * r[0]) / r[1]); };
+    const A = Math.max(1, sr(u.stats.atk, 'atk')), D = Math.max(1, sr(u.stats.def, 'def'));
+    let d = Math.floor(Math.floor(Math.floor((2 * u.level) / 5 + 2) * 40 * A / D) / 50) + 2;
+    d = Math.floor((d * (100 - (roll | 0))) / 100);
+    if (u.st === 3) d = Math.floor(d / 2);
+    return Math.max(1, d);
+  }
+
+  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine };
 }

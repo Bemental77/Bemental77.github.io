@@ -239,7 +239,7 @@ async function main() {
     else if (v.result) s = v.result.lines.join(' ') + ' ' + v.result.menu.rows[v.result.menu.cursor].label + '.';
     else if (v.banner) s = v.banner.lines.join(', ') + '.';
     else if (v.msg) s = v.msg.join(' ');
-    else if (v.forecast) s = v.forecast.left.name + ' uses ' + v.forecast.move + ' on ' + v.forecast.right.name + '. Damage ' + v.forecast.left.dmg.join(' to ') + ', hit ' + v.forecast.left.hit + ' percent.';
+    else if (v.forecast) s = v.forecast.left.name + ' uses ' + v.forecast.move + ' on ' + v.forecast.right.name + (v.forecast.left.dmg ? '. Damage ' + v.forecast.left.dmg.join(' to ') : '. No damage' + (v.forecast.inflict ? ', a status move' : '')) + ', hit ' + v.forecast.left.hit + ' percent.';
     else if (v.moves) s = v.moves.rows[v.moves.cursor].label + ', PP ' + v.moves.pp + ' of ' + v.moves.maxPp + '.';
     else if (v.menu) s = v.menu.rows[v.menu.cursor].label + '.';
     else if (v.info) s = v.info.name + ', level ' + v.info.level + ', HP ' + v.info.hp + ' of ' + v.info.maxHp + '.';
