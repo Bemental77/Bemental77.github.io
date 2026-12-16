@@ -152,7 +152,7 @@ const UW = WF.loadFrlgWorld(uv, G.kit.world);
 const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findIndex((n) => n.id === id);
 {
   c.eq(G.order, ['johto', 'kanto-uv', 'kanto'], 'with Ultra Violet in, the zones in order: Johto, Kanto (Ultra Violet), the hidden SoulGold Kanto');
-  c.eq(G.zones(), [{ id: 'johto', ready: true }, { id: 'kanto-uv', ready: true }], 'the zone list: JOHTO and KANTO, both ready');
+  c.eq(G.zones(), [{ id: 'johto', ready: true, pct: 100 }, { id: 'kanto-uv', ready: true, pct: 100 }], 'the zone list: JOHTO and KANTO, both ready');
   c.eq(G.regionErrors, {}, 'no zone failed to load');
   c.eq(K.pack.zoneRom, 'uv', 'the Kanto zone has its own pack: Ultra Violet\'s');
   // Oak's starter event: the lab script's setvar 0x4002 commands

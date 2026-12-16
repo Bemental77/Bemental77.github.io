@@ -61,7 +61,7 @@ function route30(speed) {
   for (let i = 0; i < 4000 && T.busy(m); i++) m = T.tick(m).model;
   m = T.press(m, 'start').model;
   const rows = T.view(m).menu.rows.map((r) => r.id);
-  c.eq(J(rows), J(['end', 'gxUnits', 'gxStatus', 'gxMap', 'gxDanger', 'gxRewind', 'gxSpeed', 'back']), 'the quick battle map menu: END TURN / UNITS / STATUS / MAP / DANGER / REWIND / SPEED / BACK');
+  c.eq(J(rows), J(['end', 'gxUnits', 'gxStatus', 'gxMap', 'gxDanger', 'gxRewind', 'gxSpeed', 'gxRetreat', 'back']), 'the quick battle map menu: END TURN / UNITS / STATUS / MAP / DANGER / REWIND / SPEED / RETREAT (F95) / BACK');
   m.menu.cursor = rows.indexOf('gxSpeed');
   let r = T.press(m, 'right'); m = r.model;
   c.ok(m.gx.speed === '2x' && r.effects.some((e) => e.type === 'speed' && e.value === '2x'), 'RIGHT on SPEED: 1x -> 2x (effect speed)');
@@ -86,11 +86,12 @@ function route30(speed) {
   }
   c.ok(!!slow, 'view ok');
   let c1 = G.C.init({ seed: 1, speed: '1x' });
-  const ti = G.C.titleRows(c1).findIndex((x) => x.id === 'gxSpeed');
-  c.ok(ti >= 0, 'the campaign title has a SPEED row');
-  c1.cur = ti;
+  c1.cur = G.C.titleRows(c1).findIndex((x) => x.id === 'options'); c1 = G.press(c1, 'a').model;      // (saves track) SPEED is in the title's OPTIONS
+  const ti = G.C.optionRows(c1).findIndex((x) => x.id === 'gxSpeed');
+  c.ok(c1.scene === 'options' && ti >= 0, 'the campaign title\'s OPTIONS has a SPEED row');
+  c1.opt = ti;
   r = G.press(c1, 'a'); c1 = r.model;
-  c.ok(c1.speed === '2x' && r.effects.some((e) => e.type === 'speed' && e.value === '2x'), 'title SPEED: A cycles it and reports it (the page keeps tactics.speed)');
-  c.eq(G.C.titleRows(c1)[ti].label, 'SPEED 2x', 'the row reads SPEED 2x');
+  c.ok(c1.speed === '2x' && r.effects.some((e) => e.type === 'speed' && e.value === '2x'), 'OPTIONS SPEED: A cycles it and reports it (the page keeps tactics.speed)');
+  c.eq(G.C.optionRows(c1)[ti].label, 'SPEED 2x', 'the row reads SPEED 2x');
 }
 c.finish();

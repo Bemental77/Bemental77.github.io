@@ -156,14 +156,30 @@ async function main() {
    *                        here at boot, so a NEW GAME cannot write over it; it comes back by itself when the first slot is empty and its ROM is here,
    *                        and while it is held the title shows it as a row (KANTO RUN / JOHTO RUN): greyed while its ROM is missing, else A swaps
    *                        the two slots (campaign effect swapRun)
-   * A save that does not parse or fails the schema check is never loaded: it is moved aside to <key>.bad and the title offers no CONTINUE for it. */
+   * A save that does not parse or fails the schema check is never loaded: it is KEPT ASIDE (<key>.bad, then .bad.2 and .bad.3: the last three, newest
+ * first, so a second refusal never destroys the first) and the title says so in the picture. A run a NEW GAME replaced (confirmed) is kept aside
+ * the same way (<key>.old, .old.2, .old.3). OPTIONS > EXPORT SAVE writes every tactics.* save (these backups included) to a file; IMPORT SAVE reads
+ * one back (the runs it replaces are kept aside first). The page asks the browser to keep its storage (navigator.storage.persist) after the first
+ * save. ONE TAB OWNS THE SAVE: a tab that opens (or plays here again) tells the others (BroadcastChannel 'tactics.owner', and the storage event of a
+ * save another tab wrote), and they stop writing and say so in the picture (campaign scene 'away'). */
   const SAVE_KEY = 'tactics.suspend.v1', CAMP_KEY = 'tactics.campaign.v1', HELD_KEY = CAMP_KEY + '.held';
+  const LAST_KEY = 'tactics.stats.last';                                        // the id of the last battle counted WON / LOST (counted once)
   const SPEED_KEY = 'tactics.speed';                                             // [genre:tempo]
   const store = (() => { try { const s = window.localStorage; s.getItem(SAVE_KEY); return s; } catch (_e) { return null; } })();
   const lastWritten = { quick: null, campaign: null };
   const get = (k) => { try { return store ? store.getItem(k) : null; } catch (_e) { return null; } };
-  const put = (k, v) => { try { if (store) store.setItem(k, v); return true; } catch (_e) { return false; } };
+  const put = (k, v) => { try { if (!store) return false; store.setItem(k, v); return true; } catch (_e) { return false; } };
   const drop = (k) => { try { if (store) store.removeItem(k); } catch (_e) { /* storage refused */ } };
+  /** Keep a stored run aside (kind 'bad': it failed its checks; 'old': a NEW GAME replaced it): the newest three of each, never overwritten (F173). */
+  function setAside(kind, raw) {
+    if (!raw) return false;
+    const k1 = CAMP_KEY + '.' + kind, k2 = k1 + '.2', k3 = k1 + '.3';
+    const a = get(k1), b = get(k2);
+    if (a === raw) return true;
+    if (b !== null) put(k3, b);
+    if (a !== null) put(k2, a);
+    return put(k1, raw);
+  }
   function readSave() {
     try { const s = JSON.parse(get(SAVE_KEY) || 'null'); return s && s.v === 1 && Number.isInteger(s.seed) && Array.isArray(s.commands) && s.commands.length ? s : null; } catch (_e) { return null; }
   }
@@ -184,7 +200,12 @@ async function main() {
     if (h2 && !playable(h2)) hook.uvSaveBlocked = true;
   }
   /** the held run the title shows ({ region, ready }: ready = it can be swapped in now, its zone's ROM is here), or null (none) */
-  function readHeld() { const h = get(HELD_KEY), z = h ? savedZone(h) : null; return z ? { region: z, ready: playable(h) } : null; }
+  function readHeld() {
+    const h = get(HELD_KEY), z = h ? savedZone(h) : null;
+    if (!z) return null;
+    let run = null; try { const o = JSON.parse(h); run = o && o.run && typeof o.run === 'object' ? o.run : null; } catch (_e) { run = null; }    // the title's summary of it
+    return { region: z, ready: playable(h), run };
+  }
   function swapRuns() {
     const a = get(CAMP_KEY), h = get(HELD_KEY);
     if (!h || !playable(h)) return;
@@ -201,24 +222,112 @@ async function main() {
     if (!playable(raw)) { hook.uvSaveBlocked = true; return null; }
     const z = savedZone(raw);
     const s = decodeSave(G.packFor(z), raw, G.story.stages.length, G.saveWorld);
-    if (!s) { put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); hook.badSave = true; }
+    if (!s) { if (setAside('bad', raw)) drop(CAMP_KEY); hook.badSave = true; bootNote = ['badRun', 'setAside']; }
     return s;
   }
+  let bootNote = null;
   function clearSave() { lastWritten.quick = null; drop(SAVE_KEY); }
-  function writeSave() {
-    if (!store || !C || !camp) return;
+  // the play time (run.time) ticks every frame: it is written with the next change, or every 10 s on its own, never once a frame
+  const TIME_WRITE = 600;
+  let lastTime = 0, saveFailed = false, persistAsked = false;
+  /** -> true (written, or nothing new to write), false (the browser refused the write: F102) */
+  function writeSave(force = false) {
+    if (!C || !camp) return true;
+    if (ownerLost) return true;                                    // another tab owns the save (F96)
     const r = C.saveRecord(camp);
-    if (!r) return;
+    if (!r) return true;
+    if (!store) return false;
     if (r.key === 'quick') {
-      if (!r.record) { if (lastWritten.quick !== '') { clearSave(); lastWritten.quick = ''; } return; }
+      if (!r.record) { if (lastWritten.quick !== '') { clearSave(); lastWritten.quick = ''; } return true; }
       const sig = JSON.stringify(r.record.commands);
-      if (sig === lastWritten.quick) return;
-      if (put(SAVE_KEY, JSON.stringify({ ...r.record, at: Date.now() }))) { lastWritten.quick = sig; hook.saved = r.record.commands.length; }
-      return;
+      if (sig === lastWritten.quick && !force) return true;
+      if (put(SAVE_KEY, JSON.stringify({ ...r.record, at: Date.now() }))) { lastWritten.quick = sig; hook.saved = r.record.commands.length; return wrote(true, force); }
+      return wrote(false, force);
     }
-    const sig = JSON.stringify(r.record);
-    if (sig === lastWritten.campaign) return;
-    if (put(CAMP_KEY, encodeSave(r.record.run, r.record.battle, Date.now()))) { lastWritten.campaign = sig; hook.campaignSaved = (hook.campaignSaved | 0) + 1; }
+    const t = r.record.run.time | 0, sig = JSON.stringify({ ...r.record, run: { ...r.record.run, time: 0 } });
+    if (sig === lastWritten.campaign && !force && t - lastTime < TIME_WRITE) return true;
+    if (put(CAMP_KEY, encodeSave(r.record.run, r.record.battle, Date.now(), r.record.after || null))) { lastWritten.campaign = sig; lastTime = t; hook.campaignSaved = (hook.campaignSaved | 0) + 1; return wrote(true, force); }
+    return wrote(false, force);
+  }
+  /** a write's outcome: the first refusal is said in the picture (unless SAVE asked: its own NOT SAVED says it) and under it; the first success
+   *  asks the browser to keep the storage (F171) */
+  function wrote(ok, asked = false) {
+    if (!ok && !saveFailed) {
+      saveFailed = true; hook.saveFailed = true;
+      if (!asked) camp = C.notice(camp, [word('notSavedNote'), word('noStorage')]);
+      if (els.note) { els.note.textContent = 'Progress cannot be saved in this browser right now (its storage is full or blocked). Free some space or leave private browsing, then SAVE again.'; els.note.hidden = false; }
+    }
+    if (ok && saveFailed) { saveFailed = false; hook.saveFailed = false; if (els.note && /cannot be saved/.test(els.note.textContent)) els.note.hidden = true; }
+    if (ok && !persistAsked) {
+      persistAsked = true;
+      try { if (navigator.storage && typeof navigator.storage.persist === 'function') navigator.storage.persist().then((v) => { hook.persisted = !!v; }, () => { hook.persisted = false; }); } catch (_e) { /* not offered */ }
+    }
+    return ok;
+  }
+
+  /* ---- ONE TAB OWNS THE SAVE (F96) ---- */
+  const TAB = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  let ownerLost = false, ownerChan = null;
+  try { ownerChan = typeof BroadcastChannel === 'function' ? new BroadcastChannel('tactics.owner') : null; } catch (_e) { ownerChan = null; }
+  const claim = () => { try { if (ownerChan) ownerChan.postMessage({ t: 'claim', tab: TAB, at: Date.now() }); } catch (_e) { /* closed */ } };
+  function lose(why) {
+    if (ownerLost || !camp || !C) return;
+    ownerLost = true; hook.away = why;
+    camp = C.away(camp);
+  }
+  if (ownerChan) ownerChan.onmessage = (e) => { const d = e && e.data; if (d && d.t === 'claim' && d.tab !== TAB) lose('claim'); };
+  window.addEventListener('storage', (e) => {
+    if (!e || (e.key !== CAMP_KEY && e.key !== SAVE_KEY && e.key !== HELD_KEY)) return;
+    lose('storage');
+  });
+  /** A: PLAY HERE -- this tab takes the save back: it reads what the other tab stored and starts again at the title, and tells the others. */
+  function reclaim() {
+    ownerLost = false; hook.away = null;
+    lastWritten.campaign = null; lastWritten.quick = null;
+    arrangeSaves();
+    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: camp.speed });
+    applyMe();
+    claim();
+    hook.reclaimed = (hook.reclaimed | 0) + 1;
+  }
+
+  /* ---- EXPORT / IMPORT the saves (F171): every tactics.* save in one JSON file ---- */
+  const BACKUP_KEYS = () => { const out = []; try { for (let i = 0; i < store.length; i++) { const k = store.key(i); if (/^tactics\.(campaign\.v1|suspend\.v1|stats\.v1|teams\.v1|versus\.v1)/.test(k)) out.push(k); } } catch (_e) { /* none */ } return out.sort(); };
+  function exportText() { const keys = {}; for (const k of BACKUP_KEYS()) keys[k] = get(k); return JSON.stringify({ kind: 'tactics.backup', v: 1, at: Date.now(), keys }, null, 1); }
+  function exportSave() {
+    const text = exportText();
+    try {
+      const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'pokemon-tactics-save-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+      hook.exported = text.length; camp = C.notice(camp, [word('exported'), '']);
+    } catch (e) { loopFault('export', e); }
+    return text;
+  }
+  /** a backup file's text -> the saves it holds are written (the runs they replace are kept aside first); -> true, or false (not a Tactics save) */
+  function importText(text) {
+    let o = null; try { o = JSON.parse(text); } catch (_e) { o = null; }
+    const keys = o && o.kind === 'tactics.backup' && o.v === 1 && o.keys && typeof o.keys === 'object' ? o.keys : null;
+    const ok = keys && Object.keys(keys).length && Object.entries(keys).every(([k, v]) => /^tactics\./.test(k) && (v === null || typeof v === 'string'))
+      && [CAMP_KEY, HELD_KEY].every((k) => keys[k] == null || (() => { try { const s = JSON.parse(keys[k]); return s && s.kind === 'tactics.campaign'; } catch (_e) { return false; } })());
+    if (!ok) { camp = C.notice(camp, [word('importBad'), '']); hook.imported = false; return false; }
+    setAside('old', get(CAMP_KEY)); setAside('old', get(HELD_KEY));
+    for (const [k, v] of Object.entries(keys)) { if (v === null) drop(k); else put(k, v); }
+    if (keys[CAMP_KEY] == null) drop(CAMP_KEY);
+    if (keys[HELD_KEY] == null) drop(HELD_KEY);
+    lastWritten.campaign = null; lastWritten.quick = null;
+    arrangeSaves();
+    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: camp.speed, note: [word('imported'), word('oldKept')] });
+    applyMe(); claim();
+    hook.imported = true;
+    return true;
+  }
+  function importSave() {
+    try {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json'; inp.style.display = 'none';
+      inp.addEventListener('change', () => { const f0 = inp.files && inp.files[0]; inp.remove(); if (!f0) return; f0.text().then(importText, (e) => loopFault('import', e)); });
+      document.body.appendChild(inp); inp.click();
+    } catch (e) { loopFault('import', e); }
   }
 
   /* ---- the model: the campaign (campaign.js) around the stage games (model.js) ---- */
@@ -244,13 +353,26 @@ async function main() {
     camp = C.saved(camp, r);
     applyMe();
   }
-  function bump(won) { put(STATS_KEY, JSON.stringify(bumpStats(parseStats(get(STATS_KEY)), acct && acct.row() ? acct.row().id : null, won))); applyMe(); }
+  /** WON / LOST, once per battle (its id: a reload that replays a battle's end never counts it again: F167) */
+  function bump(won, id) {
+    if (id && get(LAST_KEY) === id) return;
+    put(STATS_KEY, JSON.stringify(bumpStats(parseStats(get(STATS_KEY)), acct && acct.row() ? acct.row().id : null, won)));
+    if (id) put(LAST_KEY, id);
+    applyMe();
+  }
 
+  /* (F97) the scenes whose arrival starts the A-swallow (below): a battle's end, and each result screen as it appears (mashing A through EXP / items
+   *  never lands on the next one's choice) */
+  const RESULT_SCENES = new Set(['gain', 'loot', 'bond', 'promote', 'recruit']);
+  const SWALLOW_MS = 300;
+  let swallowUntil = 0;
+  const nowMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
   function run(r) {
     const before = camp;
     camp = r.model;
     // a refused choice (a greyed row, A where nothing can be done): the ROM's error buzz (SE_FAILURE, the Arena's se_error) and a short vibration
     if ((r.effects || []).some((e) => e && e.type === 'blocked')) { hook.refused = (hook.refused | 0) + 1; if (audio && audio.sys) { try { audio.sys.sfx('se_error'); } catch (e) { loopFault('sound', e); } } vibrate(40); }
+    if (before && camp && camp.scene !== before.scene && (before.scene === 'battle' || before.scene === 'quick' || RESULT_SCENES.has(camp.scene))) swallowUntil = nowMs() + SWALLOW_MS;
     const st = C.stage(camp);
     model = st ? st.model : null;
     T = st ? st.game.tactics : game.tactics;
@@ -261,14 +383,27 @@ async function main() {
       if (e.type === 'versus') openVersus();
       if (e.type === 'sound') openSound();
       if (e.mode === 'quick' && (e.type === 'start' || e.type === 'badSave')) clearSave();
-      if (e.mode === 'campaign' && e.type === 'badSave') { const raw = get(CAMP_KEY); if (raw) put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); lastWritten.campaign = null; }
-      if (e.type === 'newRun') { drop(CAMP_KEY); lastWritten.campaign = null; }
+      if (e.mode === 'campaign' && e.type === 'badSave') { const raw = get(CAMP_KEY); if (!raw || setAside('bad', raw)) drop(CAMP_KEY); lastWritten.campaign = null; }
+      if (e.type === 'newRun') {
+        // ONE RUN PER ZONE: a run of another zone moves to the held slot (the held one it displaces, and a replaced run, are kept aside)
+        const a = get(CAMP_KEY), h = get(HELD_KEY);
+        const keep = e.keep !== undefined ? e.keep : !!(a && savedZone(a) !== e.region);     // (the story mode's newRun carries no keep: the zones decide)
+        if (keep && a) { if (h) setAside('old', h); put(HELD_KEY, a); }
+        else { if (a) setAside('old', a); if (!a && h && savedZone(h) === e.region) { setAside('old', h); drop(HELD_KEY); } }
+        drop(CAMP_KEY); lastWritten.campaign = null;
+      }
+      if (e.type === 'quickQuit') clearSave();
+      if (e.type === 'reclaim') reclaim();
+      if (e.type === 'exportSave') exportSave();
+      if (e.type === 'importSave') importSave();
       if (e.type === 'continue' && e.mode === 'quick') lastWritten.quick = JSON.stringify(T.commands(model));
       if (e.type === 'saveTrainer') saveTrainer(e.draft);
       if (e.type === 'speed') put(SPEED_KEY, String(e.value));                    // [genre:tempo] the battle speed is kept
-      if ((e.type === 'won' || e.type === 'lost') && camp.battle) bump(e.type === 'won');
+      if ((e.type === 'won' || e.type === 'lost') && (camp.battle || camp.reward)) bump(e.type === 'won', e.id || null);
     }
-    writeSave();
+    const asked = (r.effects || []).some((e) => e.type === 'save');
+    const ok = writeSave(asked);
+    if (asked) camp = C.saveResult(camp, ok);
     if (audio && before) { try { const sc = camp.scene, inStage = sc === 'battle' || sc === 'quick', mode = inStage && model ? T.view(model).mode : null;
       // a press while the stage is still playing out (an attack, a message, a banner: mode 'busy' BEFORE the press) is no menu choice: no menu sound
       const bs = lastAction && (before.scene === 'battle' || before.scene === 'quick') ? C.stage(before) : null, wasBusy = !!(bs && bs.game.tactics.view(bs.model).mode === 'busy');
@@ -295,6 +430,12 @@ async function main() {
     } catch (e) { loopFault('sound', e); }
   }
   const press = (a) => { if (vsOn()) { vsRun(() => vs.press(a), a); return; } if (!camp) return; lastAction = a; run(G.press(camp, a)); };
+  /* (F97) A-SWALLOW: the screen a battle's end opens (its story lines, EXP, items, RECRUIT, the loss, or the map after a retreat) takes no A / START
+   * from a real key, pad or click for SWALLOW_MS after it appears, so the A still being mashed for the battle's last message cannot skip a line,
+   * pick a recruit or open a menu. (The test hook's press is not a real input and is never swallowed.) */
+  const swallowed = (a) => { if ((a === 'a' || a === 'start') && !vsOn() && nowMs() < swallowUntil) { hook.swallowed = (hook.swallowed | 0) + 1; return true; } return false; };
+  const realPress = (a) => { if (!swallowed(a)) press(a); };
+  const realPointer = (ev) => { if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
   const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
   const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
   // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
@@ -351,7 +492,7 @@ async function main() {
   /* ---- input ---- */
   function wireInput() {
     if (!input) {
-      window.addEventListener('keydown', (e) => { if (dialogOpen || e.ctrlKey || e.metaKey || e.altKey) return; const a = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'a', m: 'a', n: 'b', z: 'a', x: 'b', Backspace: 'b', Escape: 'b' }[e.key]; if (a) { e.preventDefault(); press(a); } });
+      window.addEventListener('keydown', (e) => { if (dialogOpen || e.ctrlKey || e.metaKey || e.altKey) return; const a = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'a', m: 'a', n: 'b', z: 'a', x: 'b', Backspace: 'b', Escape: 'b' }[e.key]; if (a) { e.preventDefault(); realPress(a); } });
       return;
     }
     hook.input = input;
@@ -386,7 +527,7 @@ async function main() {
     wireDpad();
     input.on('action', (e) => {
       if (!e.pressed || e.native || dialogOpen) return;
-      press(e.action);
+      realPress(e.action);
     });
     // THE PICTURE'S POINTER (model.js pointer): the press is latched where it went down (the cell is read through the camera of that moment and the
     // camera holds still until it is let go); past the click slop it is a DRAG that pans the view (the cursor stays); held still LONG_MS on a unit:
@@ -399,7 +540,7 @@ async function main() {
       if (vsOn()) {
         if (!e.inside) return;
         if (e.kind === 'move' || (e.kind === 'down' && e.source === 'touch')) pointer({ kind: 'move', x: e.x, y: e.y });
-        else if (e.kind === 'click') pointer({ kind: 'click', x: e.x, y: e.y });
+        else if (e.kind === 'click') realPointer({ kind: 'click', x: e.x, y: e.y });
         return;
       }
       if (e.kind === 'down') {
@@ -429,7 +570,7 @@ async function main() {
         if ((g.drag || g.long || e.kind === 'cancel') && inStage()) pointer({ kind: 'release', x: g.lx, y: g.ly });
         return;
       }
-      if (e.kind === 'click') { if (eatClick) { eatClick = false; return; } if (e.inside) pointer({ kind: 'click', x: e.x, y: e.y }); return; }
+      if (e.kind === 'click') { if (eatClick) { eatClick = false; return; } if (e.inside) realPointer({ kind: 'click', x: e.x, y: e.y }); return; }   // (saves track) a real tap swallowed just after a battle ends
       if (e.kind === 'wheel' && inStage() && e.steps) pointer({ kind: 'pan', dx: 0, dy: -e.steps * 16, x: Number.isFinite(e.x) ? e.x : 120, y: Number.isFinite(e.y) ? e.y : 80 });
     });
   }
@@ -528,6 +669,13 @@ async function main() {
       frameHash: () => fnv(G.render(camp).rgba),
       stageId: () => { const st = C.stage(camp); return st ? st.game.entry.id : null; },
       saves: () => ({ campaign: get(CAMP_KEY), quick: get(SAVE_KEY) }),
+      // the saves track: real-input press / click (the A-swallow applies), the backup file's text, an import, the other-tab claim
+      realPress: (a) => { realPress(a); return C.view(camp).mode || camp.scene; },
+      realPointer: (ev) => { realPointer(ev); return C.view(camp).mode || camp.scene; },
+      exportText: () => exportText(),
+      importText: (t) => importText(t),
+      backups: () => { const o = {}; for (const k of BACKUP_KEYS()) if (/\.(bad|old)(\.\d)?$/.test(k)) o[k] = get(k); return o; },
+      tab: () => TAB,
       canvasHash: () => fnv(ctx.getImageData(0, 0, SCREEN_W, SCREEN_H).data),
       words: () => fallbacks(),
       said: () => G.said(camp),
@@ -570,7 +718,8 @@ async function main() {
     if (uvLoad) return uvLoad;
     if (!G || !G.romsWanted().includes('uv')) return Promise.resolve(true);
     hook.uv = { state: 'loading' };
-    uvLoad = import('./rom_frlg.js').then((F) => F.loadUvRom({ onProgress: (got, total) => { hook.uv.got = got; hook.uv.total = total; if (onProgress) onProgress(got, total); } }))
+    if (G.romProgress) G.romProgress('uv', 0, 1);
+    uvLoad = import('./rom_frlg.js').then((F) => F.loadUvRom({ onProgress: (got, total) => { hook.uv.got = got; hook.uv.total = total; if (G.romProgress) G.romProgress('uv', got, total); if (onProgress) onProgress(got, total); } }))
       .then((r) => {
         const ids = G.addRom('uv', r.bytes);
         hook.uv = { state: 'ready', sha256: r.sha256, cached: !!r.cached, zones: ids, errors: { ...G.regionErrors } };
@@ -594,7 +743,8 @@ async function main() {
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       arrangeSaves();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */ });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, note: bootNote ? bootNote.map((k) => word(k)) : null });
+      claim();
       model = null;
       makeHook(seed);
       openAcct();

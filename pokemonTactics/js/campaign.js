@@ -49,7 +49,7 @@
 
 import { word } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, MAX_ROSTER, expAt } from './progress.js';
+import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip, bagTake } from './bag.js';   // [mart] (bagTake)
@@ -62,6 +62,7 @@ import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   
 // [trackA:fainting] begin
 import { FAINT_MODES, DEFAULT_MODE, fallenOf, leave } from './fainting.js';
 // [trackA:fainting] end
+import { extraFoes } from './genre_stage.js';
 // [genre:campaign] end
 // [track-b] begin -- PREPARATIONS (the deploy screen's MAP / ITEMS, scene 'prepmap'), PROMOTION (scene 'promote'), SUPPORTS (scene 'bond', the member card)
 import { pairKey, rankOf, bondsFor, pointsOf, addPoints, remapSwap, cleanSup, SUPPORT, RANK_WORD } from './support.js';
@@ -83,11 +84,17 @@ export const CAMPAIGN_VERSION = 2;
 export const WALK_T = 10;                    // ticks the marker takes along one road (site choice)
 export const WILD_MAX = 4;                   // site choice: a wild battle has as many wild Pokemon as you may deploy, at most this many
 export const CGEOM = Object.freeze({
-  titleMenu: Object.freeze({ x: 76, y: 70, w: 88, pitch: 16, top: 58, bottom: 152 }),      // y / pitch shrink so every row, and the window's border, fits under the title (titleGeom)
-  starter: Object.freeze({ y: 36, w: 60, h: 70, xs: Object.freeze([14, 90, 166]) }),
-  yesNo: Object.freeze({ x: 180, y: 118, w: 44, pitch: 16 }),
-  wmenu: Object.freeze({ x: 6, y: 26, w: 124, pitch: 16 }),
-  swap: Object.freeze({ x: 172, y: 136, w: 62, h: 18 }),
+  // the title menu: left, under the title window; pitch 16, never below 14 (the font is 13 tall: rows never crowd); at most TITLE_MAX rows (titleGeom)
+  titleMenu: Object.freeze({ x: 8, y: 54, w: 100, pitch: 16, top: 52, bottom: 154, min: 14 }),
+  summary: Object.freeze({ x: 116, y: 54, w: 116, h: 74 }),                                  // CONTINUE's run summary, beside the menu
+  starter: Object.freeze({ y: 28, w: 60, h: 64, xs: Object.freeze([14, 90, 166]), nameH: 14, typeY: 112 }),
+  yesNo: Object.freeze({ x: 180, y: 78, w: 44, pitch: 16 }),                                  // above the message box's right end (HGSS), never a sliver beside it (F142)
+  ask: Object.freeze({ x: 172, y: 74, w: 56, pitch: 16 }),                                   // a NO / YES window over the message box (erase, recruit, release)
+  wmenu: Object.freeze({ x: 6, y: 26, w: 124, pitch: 16, max: 7 }),                         // a node's menu: 7 rows on screen, the rest scroll
+  wprev: Object.freeze({ x: 134, y: 26, w: 100, h: 40 }),                                    // the stage under the cursor: objective, foes, levels
+  detail: Object.freeze({ x: 4, w: 232, h: 50 }),                                            // RECRUIT: the candidate's types, stats, moves (under the grid)
+  card: Object.freeze({ tabs: Object.freeze({ x: 180, y: 6, w: 54, h: 18 }), moves: Object.freeze({ x: 6, y: 28, w: 228, pitch: 18 }) }),
+  swap: Object.freeze({ x: 56, y: 6, w: 58, h: 18 }),                                       // the summary's SWAP chip (the top row: header | SWAP | SUPPORT | page tab)
   grid: Object.freeze({ x: 4, y: 28, w: 114, h: 20, pitch: 21, cols: 2, rows: 6 }),
   chip: Object.freeze({ x: 172, y: 6, w: 62, h: 18 }),
   split: Object.freeze({ x: 4, y: 76, w: 232, pitch: 14, name: 62, cols: Object.freeze([80, 114, 154, 202]) }),   // the EXP screen's KO / ASSIST breakdown (under a 2-row grid); [tr3-f:F141] name width, column centres
@@ -100,7 +107,7 @@ export const CGEOM = Object.freeze({
   prepMap: Object.freeze({ x: 8, y: 6, w: 50, h: 18 }),
   prepItems: Object.freeze({ x: 62, y: 6, w: 48, h: 18 }),
   prepBack: Object.freeze({ x: 172, y: 28, w: 62, h: 18 }),
-  supChip: Object.freeze({ x: 172, y: 116, w: 62, h: 18 }),
+  supChip: Object.freeze({ x: 118, y: 6, w: 58, h: 18 }),          // the summary's top row, never over the stats or the move text
   // [track-b] end
 });
 /** The words.js key of each zone's name (site words: the ROM has no zone name as a label; RULES.md "Zones"). */
@@ -108,13 +115,17 @@ export const CGEOM = Object.freeze({
 export function wmenuGeom(n) { const g = CGEOM.wmenu, room = 160 - 6 - g.y; return n * g.pitch <= room ? g : { ...g, pitch: Math.max(12, Math.floor(room / Math.max(1, n))) }; }
 export const ZONE_WORD = Object.freeze({ johto: 'zoneJohto', kanto: 'zoneKanto', 'kanto-uv': 'zoneKanto' });
 const clone = (v) => JSON.parse(JSON.stringify(v));
-/** The title menu for n rows: at y 70, pitch 16 while that fits above the picture's bottom; else moved up (not above the title window) and then
- *  tightened, so the last row (SOUND) is never cut. */
+/** The most rows a title menu has (CONTINUE, NEW GAME, the held run, QUICK BATTLE, VERSUS, TRAINER, OPTIONS): CONTROLS / SPEED / SOUND / the save
+ *  file live under OPTIONS, so the menu always fits at a pitch of at least 14 (the font's height) with its border on the picture. */
+export const TITLE_MAX = 7;
+/** The title menu for n rows: at y 54, pitch 16 while that fits above the picture's bottom; else tightened, never under CGEOM.titleMenu.min. */
 export function titleGeom(n) {
   const g = CGEOM.titleMenu, room = g.bottom - g.top;
-  const pitch = n * g.pitch <= room ? g.pitch : Math.floor(room / Math.max(1, n));
+  const pitch = Math.max(g.min, n * g.pitch <= room ? g.pitch : Math.floor(room / Math.max(1, n)));
   return { x: g.x, y: Math.max(g.top, Math.min(g.y, g.bottom - n * pitch)), w: g.w, pitch };
 }
+/** A play time (frames at 59.7275 Hz) as hours and minutes. */
+export function playClock(frames) { const min = Math.floor((frames | 0) / 59.7275 / 60); return { h: Math.floor(min / 60), m: min % 60 }; }
 
 export function createCampaign(host) {
   let pack = host.pack, STATS = host.stats;
@@ -139,11 +150,7 @@ export function createCampaign(host) {
   function storyApi(c) {
     return {
       word: wordOf,
-      createRun(species, level, S) {
-        c.run = { starter: species, roster: [newMember(pack, species, level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, story: { [RID]: S } };
-        if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [species], caught: [species] }, repel: 0, center: NODES[region.start].id });   // [mart] (integrated) a story run starts with the zone's money too
-        c.saved = null;
-      },
+      createRun(species, level, S) { beginRun(c, species, level, { story: { [RID]: S } }); },   // (saves track) one run per zone; the CLASSIC / CASUAL choice kept; [mart] (integrated) a story run starts with the zone's money too (beginRun)
       // [catch-fix] a ROM script's additem / removeitem (a gift: Oak's Poke Balls, a Potion) reaches the run's BAG too, not only the story state's own count
       giveItem(item, n) { if (SHOP && c.run && kit.info(item)) c.run.bag = bagAdd(c.run.bag, item, n | 0); },
       takeItem(item, n) { if (SHOP && c.run) { const b = bagTake(c.run.bag, item, Math.min(n | 0, (c.run.bag || {})[item] | 0)); if (b) c.run.bag = b; } },
@@ -154,7 +161,9 @@ export function createCampaign(host) {
     };
   }
   let ME = '';
-  const use = (c) => { useId(zoneOf(c)); ME = (c && c.me && c.me.name) || ''; if (host.setPlayer) host.setPlayer(ME); };
+  let c0Starter = 0;      // the run's starter (the rival's party, so a stage's title, depends on it): set by use()
+  const use = (c) => { useId(zoneOf(c)); ME = (c && c.me && c.me.name) || ''; c0Starter = (c && c.run && c.run.starter) || 0; if (host.setPlayer) host.setPlayer(ME); };
+  const extraWild = (entry, s) => extraFoes(entry, region, s);
   useId(ORD()[0]);
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
@@ -189,28 +198,80 @@ export function createCampaign(host) {
   }
 
   /* ---- init ---- */
+  /* THE TITLE (saves track): CONTINUE is the campaign's only; the quick battle's suspend is its own row (RESUME QUICK BATTLE in place of QUICK
+   * BATTLE), so a suspended quick battle never hides the story run; CONTROLS / SPEED / SOUND / the save file are under OPTIONS. */
   function titleRows(c) {
     const rows = [];
-    if (c.saved || c.quickSave) rows.push({ id: 'continue', label: word('continue') });
+    if (c.saved) rows.push({ id: 'continue', label: word('continue') });
     rows.push({ id: 'new', label: word('newGame') });
     // the run kept aside: KANTO RUN (boot.js: effect swapRun); greyed while its zone's ROM is not here (the run is kept, it cannot be played yet)
     if (c.held) rows.push({ id: 'held', label: word(ZONE_WORD[c.held.region] || 'zone') + ' ' + word('heldRun'), disabled: !c.held.ready });
-    rows.push({ id: 'quick', label: word('quick') }, { id: 'versus', label: word('versus') });     // VERSUS: versus.js (boot.js hands the picture to it)
+    rows.push({ id: 'quick', label: word(c.quickSave ? 'resumeQuick' : 'quick') }, { id: 'versus', label: word('versus') });     // VERSUS: versus.js (boot.js hands the picture to it)
     if (host.looks) rows.push({ id: 'trainer', label: word('trainer') });
-    rows.push({ id: 'controls', label: word('controls') }, { id: 'gxSpeed', label: c.speed === 'skip' ? word('txSpeedSkip') : word('txSpeedRow', { n: { '1x': 1, '2x': 2, '4x': 4 }[speedOf(c.speed)] }) } /* [genre:tempo] */, { id: 'sound', label: word('sound') });
+    rows.push({ id: 'options', label: word('options') });
     return rows;
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null } = {}) {
-    return { speed: speedOf(speed) /* [genre:tempo] */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
-      held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false } : null,
+  const speedRow = (c) => ({ id: 'gxSpeed', label: c.speed === 'skip' ? word('txSpeedSkip') : word('txSpeedRow', { n: { '1x': 1, '2x': 2, '4x': 4 }[speedOf(c.speed)] }) });   // [genre:tempo]
+  /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
+  function optionRows(c) {
+    return [{ id: 'controls', label: word('controls') }, speedRow(c), { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+  }
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, note = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+      held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
-      caughtUi: null, pcUi: null /* [catch] */ };
+      caughtUi: null, pcUi: null /* [catch] */, note: Array.isArray(note) && note.length ? note.slice(0, 2) : null, ask: null, reward: null, box: null, opt: 0 };
+    return c;
+  }
+  /* ---- (saves track) a NEW GAME never erases a run without asking: ONE RUN PER ZONE. The run in the zone you start is the one replaced; a run in
+   * another zone is kept aside (the held slot, a title row of its own). What a new run in zone z would erase: its zone's run, or (both slots full
+   * with other zones) the held one. -> the erased run's zone, or null (nothing is erased). ---- */
+  const savedZoneOf = (c) => (c.saved && c.saved.run ? c.saved.run.region || ORD()[0] : null);
+  function erasedBy(c, z) {
+    const a = savedZoneOf(c), h = c.held ? c.held.region : null;
+    if (a === z) return a;
+    if (a && h) return h;
+    if (!a && h === z) return h;
+    return null;
+  }
+  function askErase(c, z, then) {
+    const e = erasedBy(c, z);
+    if (!e) return false;
+    c.ask = { what: 'erase', zone: z, then, cur: 0, lines: [word(e === 'johto' ? 'eraseJohto' : 'eraseKanto'), word('eraseOk')] };     // default NO
+    return true;
+  }
+  /** A new run in zone RID (the starter chosen): ONE RUN PER ZONE -- a stored run of another zone is KEPT (c.held; boot.js moves it to the held slot),
+   *  a stored run of this zone (the erase question already answered YES) is replaced. Carries the CLASSIC / CASUAL choice and a zeroed play clock.
+   *  -> keep (the newRun effect's: boot.js keeps the other zone's run). */
+  function beginRun(c, species, level, extra = {}) {
+    const a0 = savedZoneOf(c), h0 = c.held ? c.held.region : null, keep = !!a0 && a0 !== RID;
+    if (keep) c.held = { region: a0, ready: true, run: clone(c.saved.run) };
+    else if (!a0 && h0 === RID) c.held = null;
+    c.run = { starter: species, roster: [newMember(pack, species, level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, faint: c.faint || DEFAULT_MODE /* [trackA:fainting] */, time: 0, ...extra };
+    if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [species], caught: [species] }, repel: 0, center: NODES[region.start].id });   // [mart] schema 6's fields (a story run too)
+    c.saved = null;
+    return keep;
+  }
+  /** (story) Back into the zone's overworld at its active chapter: a run saved before the story has its ROM state settled from its stages won first. */
+  function enterStory(c, fx) {
+    if (!SM() || !c.run) return;
+    if (!c.run.story || !c.run.story[RID]) { c.run.story = { ...(c.run.story || {}), [RID]: SM().settle(c.run) }; fx.push({ type: 'storySettled', cleared: c.run.cleared }); }
+    SM().enterNode(c, (SM().B.active(c.run.story[RID]) || {}).node, storyApi(c), fx);
+  }
+  /** The summary of a stored run beside CONTINUE (or a held run's row): zone, place, story count, play time, the party. */
+  function summaryOf(run, zid) {
+    if (!run || typeof run !== 'object' || !Array.isArray(run.roster)) return null;
+    const R = REG[zid], rg = R ? R.region : null, node = rg ? rg.nodes.find((n) => n.id === run.at) : null, len = R ? R.story.stages.length : 0;
+    const t = playClock(run.time | 0), pk = R ? R.pack || host.pack : null;
+    return { zone: word(ZONE_WORD[zid] || 'zone'), place: node ? node.name : '', story: len ? word('storyCount', { a: Math.min(run.cleared | 0, len), b: len }) : '',
+      time: word(t.m < 10 ? 'playTime0' : 'playTime', { a: t.h, b: t.m }), party: run.roster.slice(0, 6).filter((m) => m && pk && pk.species[m.species]).map((m) => m.species), region: zid };
   }
 
   /* ---- the world map ---- */
   const here = (c) => idxOf(c.run.at);
-  function toWorld(c, openMenu = false) {
+  /** Back on the map; withMenu: true = the node's menu as it opens (openMenu), a row id = the menu with the cursor back on that row (PARTY, BAG, ...). */
+  function toWorld(c, withMenu = false) {
     if (c.ow && SM()) {                                               // the story: back into the overworld (a handed-off battle's result, PARTY)
       c.party = null; c.member = null; c.wmenu = null; c.pending = null; c.bagUi = null; c.wmsg = null;
       if (c.owBattle) { const res = c.owResult || 'refuse'; c.owResult = null; SM().battleDone(c, res, storyApi(c), FX); }
@@ -218,25 +279,60 @@ export function createCampaign(host) {
       return;
     }
     c.scene = 'world'; c.wsel = here(c); c.walk = null; c.wmsg = null; c.party = null; c.member = null; c.pending = null;
-    c.wmenu = openMenu ? { cursor: 0 } : null;
+    c.wmenu = null;
+    if (withMenu === true) openMenu(c);
+    else if (typeof withMenu === 'string') { const rows = menuRows(c, here(c)); c.wmenu = { cursor: Math.max(0, rows.findIndex((r) => r.id === withMenu)), top: 0 }; scrollMenu(c, rows.length); }
+    if (c.pendingNote) { c.wmsg = c.pendingNote; c.pendingNote = null; }
   }
   /** The rows of node i's menu: its story stages up to the next one (the next one first when it waits here), WILD, CENTER, PARTY, SAVE, TITLE. */
-  const WMENU_ROWS = 8;                                                     // [mart] the node menu's visible rows (26 + 8 x 16 px fits the 160-px picture)
   function menuRows(c, i) {
     const n = NODES[i], rows = [];
     if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word('storyRow') });
-    for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
+    for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: stageTitle(s), place: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
-    if (n.center) rows.push({ id: 'center', label: word('center') });
+    if (n.center) rows.push({ id: 'center', label: word('center') }, { id: 'box', label: word('box') });     // (saves track) the BOX
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
     if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
-    rows.push({ id: 'party', label: word('party') }, { id: 'bag', label: word('bag') }, { id: 'save', label: word('save') }, { id: 'sound', label: word('sound') }, { id: 'title', label: word('toTitle') });
+    rows.push({ id: 'party', label: word('party') }, { id: 'bag', label: word('bag') }, { id: 'save', label: word('save') }, { id: 'sound', label: word('sound') }, { id: 'title', label: word('toTitle') }, { id: 'back', label: word('back') });
     return rows;
+  }
+  /** A stage's own title in a node's menu (F64: three Cerulean stages must not all read CERULEAN CITY): its last ROM trainer (the leader, the
+   *  rival, the one the stage builds to), class and name as the ROM spells them, and how many more trainers it holds. */
+  function stageTitle(s) {
+    const st = story.stages[s];
+    let ts = [];
+    try { ts = st.trainers(c0Starter || story.starters[0].species); } catch (_e) { ts = []; }
+    const t = ts[ts.length - 1];
+    if (!t) return st.name;
+    const nm = [t.trainer.className, t.trainer.name].filter(Boolean).join(' ');
+    return ts.length > 1 ? nm + ' ' + word('plusN', { n: ts.length - 1 }) : nm;
+  }
+  /** The stage under a menu cursor: where, the objective, how many foes, their levels (the stage's ROM trainers + its wild extras). */
+  function stagePreview(c, s) {
+    const st = story.stages[s], e = st.entry || {};
+    let ts = []; try { ts = st.trainers(c.run.starter); } catch (_e) { ts = []; }
+    let mons = []; for (const t of ts) for (const p of t.trainer.party) mons.push(p.level);
+    if (Number.isInteger(e.foeCap) && e.foeCap > 0) mons = mons.slice(0, e.foeCap);
+    let extra = []; try { extra = extraWild(e, s); } catch (_e) { extra = []; }
+    for (const x of extra) mons.push(x.level);
+    const lo = Math.min(...mons), hi = Math.max(...mons), ob = e.objective || null, k = ob && ob.kind;
+    const goal = k === 'boss' ? word('txBoss') : k === 'seize' ? word('txSeize') : k === 'defend' ? word('txDefend', { n: ob.turns | 0 }) : k === 'survive' ? word('txSurvive', { n: ob.turns | 0 }) : word('txRout');
+    const boss = k === 'boss' && ts[ob.trainer | 0] ? ts[ob.trainer | 0].trainer.name : '';
+    return { place: st.name, goal, boss, foes: word('foeCount', { n: mons.length }), levels: mons.length ? (lo === hi ? '{LV}' + lo : '{LV}' + lo + '-' + hi) : '' };
   }
   function openMenu(c) {
     const rows = menuRows(c, here(c)), p = rows.findIndex((r) => r.id === 'stage' && r.stage === c.run.cleared);
-    c.wmenu = { cursor: p >= 0 ? p : 0 };
+    // the cursor starts on the story battle waiting here; with none, on BACK, so a mashed A never starts a battle (F97)
+    const cur = p >= 0 ? p : rows.findIndex((r) => r.id === 'back');
+    c.wmenu = { cursor: cur, top: 0 };
+    scrollMenu(c, rows.length);
+  }
+  function scrollMenu(c, n) {
+    const R = CGEOM.wmenu.max, M = c.wmenu;
+    M.top = Math.max(0, Math.min(M.top | 0, n - R));
+    if (M.cursor < M.top) M.top = M.cursor;
+    if (M.cursor >= M.top + R) M.top = M.cursor - R + 1;
   }
   function encounter(c, i, fx) {
     const n = NODES[i];
@@ -285,7 +381,7 @@ export function createCampaign(host) {
     if (c.walk) { if (action === 'a' || action === 'b' || action === 'start') { c.walk.seg = c.walk.path.length - 1; arrive(c, fx); } return; }
     if (c.wmenu) {
       const rows = menuRows(c, here(c));
-      if (ud) { c.wmenu.cursor = (c.wmenu.cursor + rows.length + ud) % rows.length; return; }
+      if (ud) { c.wmenu.cursor = (c.wmenu.cursor + rows.length + ud) % rows.length; scrollMenu(c, rows.length); return; }
       if (action === 'b') { c.wmenu = null; return; }
       if (action !== 'a' && action !== 'start') return;
       const r = rows[c.wmenu.cursor];
@@ -293,14 +389,17 @@ export function createCampaign(host) {
       else if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); if (SHOP) c.run.center = NODES[here(c)].id; /* [mart] the Escape Rope's way back */ }
+      else if (r.id === 'box') { c.wmenu = null; openBox(c); }
       else if (r.id === 'mart') { c.wmenu = null; openShop(c); fx.push({ type: 'mart', node: NODES[here(c)].id }); }   // [mart]
       else if (r.id === 'trainer') openProfile(c, 'world');
       else if (r.id === 'pc') { c.wmenu = null; openPc(c); }                                   // [catch]
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
-      else if (r.id === 'save') { c.wmenu = null; c.wmsg = [word('saved')]; fx.push({ type: 'save' }); }
+      // SAVE: the host writes now and answers C.saveResult (SAVED, or NOT SAVED and why): the message never claims a save that did not happen
+      else if (r.id === 'save') { c.wmenu = null; c.wmsg = [word('saving')]; fx.push({ type: 'save' }); }
       else if (r.id === 'sound') { fx.push({ type: 'sound' }); }
       else if (r.id === 'title') { c.scene = 'title'; c.cur = 0; c.wmenu = null; c.saved = { run: clone(c.run), battle: null, at: 0 }; }
+      else if (r.id === 'back') { c.wmenu = null; }
       return;
     }
     if (action === 'x' || action === 'select' || action === 'r') { openBag(c); return; }      // (items track) the BAG from the world map
@@ -355,6 +454,7 @@ export function createCampaign(host) {
     const roster = deploy.map((i) => clone(c.run.roster[i]));
     if (RULE_FEATURES.includes('sup')) bondsFor(c.run.sup, deploy).forEach((bd, k) => { if (bd.length) roster[k].bond = bd; });   // [track-b:support] [rules:features]
     const b = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}), feat: RULE_FEATURES.slice() /* [rules:features] a new battle: this build's */ };
+    if (p.kind !== 'wild') { b.stageId = story.stages[p.stage].id; b.sum = sumOf(JSON.stringify(story.stages[p.stage].entry)); }   // (schema 6) the stage by id + its checksum
     if (p.kind === 'wild') b.foes = clone(p.foes);
     if (RULE_FEATURES.includes('catch')) b.dex = dexOf(c.run).caught;   // [catch] the dex as it is now (the Repeat Ball)
     return b;
@@ -372,6 +472,7 @@ export function createCampaign(host) {
   function resumeBattle(c, b) {
     c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
+    else { c.battle.stageId = story.stages[b.stage].id; c.battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
     if (!(b.genre && b.genre.gr >= GENRE_RULES) && Array.isArray(b.commands) && b.commands.length) c.battle.plain = 1;   // [genre:campaign] saved before the genre rules: the old stage
     // [rules:features] a battle with commands keeps the features it was played under (none: saved before them); one not begun takes this build's
     c.battle.feat = Array.isArray(b.commands) && b.commands.length ? (b.genre && Array.isArray(b.genre.ft) ? b.genre.ft.slice() : []) : RULE_FEATURES.slice();
@@ -456,8 +557,10 @@ export function createCampaign(host) {
     // after the CLASSIC removals, so no index above moves); a battle played without the feature still recruits
     const r3 = featOn(end, 'catch');
     c.caughtUi = r3 ? keepCatches(c, end) : null;
-    const opts = !r3 && c.run.roster.length < MAX_ROSTER ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
-    c.recruit = opts.length ? { options: opts, cursor: 0 } : null;
+    // RECRUIT ONE (no 'catch'): offered also with a full party (the pick then goes to the BOX, and the screen says so); none once the BOX is full as well
+    const room = c.run.roster.length < MAX_ROSTER || (c.run.box || []).length < MAX_BOX;
+    const opts = !r3 && room ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
+    c.recruit = opts.length ? { options: opts, cursor: opts.length } : null;        // the cursor starts on SKIP: a mashed A never recruits (F97)
     const defeat = [...fallenText /* [trackA:fainting] */, ...(wild ? [] : g.trainers.map((t) => t.defeat).filter(Boolean))].join('\\p');
     // (C2) who speaks each page: the trainer's ROM class + name (the message's name plate); a fallen member's line (CLASSIC) has no plate
     const who = [...(fallenText.length ? pagesOf(fallenText.join('\\p')).map(() => null) : []), ...(wild ? [] : g.trainers.filter((t) => t.defeat).flatMap((t) => pagesOf(t.defeat).map(() => (t.trainer ? [t.trainer.className, t.trainer.name] : null))))];
@@ -471,8 +574,12 @@ export function createCampaign(host) {
       if (c.pages) c.pages.lines.push(...pl); else { c.pages = { lines: pl, i: 0, then: 'gain' }; c.scene = 'story'; }
     }
     // [mart] end
-    if (!wild) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);
+    if (!wild) { c.run.cleared = Math.max(c.run.cleared, b.stage + 1); c.run.last = story.stages[c.run.cleared - 1].id; }
     if (!wild && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle); if (c.owBattle) c.owResult = 'won'; }
+    // the stage is over: the run stands on its node and carries every reward NOW; the screens still to show are c.reward's (the save keeps them,
+    // so a reload resumes on these screens, never back in the battle: F167)
+    c.run.at = b.node;
+    c.reward = { kind: b.kind, stage: b.stage, node: b.node, ow: c.owBattle ? 1 : 0 };
     c.cur = 0;
   }
   // [catch] begin
@@ -590,11 +697,13 @@ export function createCampaign(host) {
   }
   // [catch] end
   function finishStage(c) {
-    const at = c.battle ? c.battle.node : c.run.at;
-    c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null; c.loot = null; c.promo = null; c.bond = null; c.prize = 0;   // [track-b] [mart] (prize)
+    const at = c.battle ? c.battle.node : c.reward ? c.reward.node : c.run.at;
+    const owLost = !!(c.reward && c.reward.ow && !c.ow);              // (saves track) an overworld battle's results resumed after a reload: no overworld yet
+    c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null; c.loot = null; c.promo = null; c.bond = null; c.reward = null; c.prize = 0;   // [track-b] [mart] (prize)
     c.caughtUi = null;   // [catch]
     c.run.at = at;
     toWorld(c);
+    if (owLost && SM()) enterStory(c, FX || []);                       // back into the story's overworld, as CONTINUE does
   }
   /* ---- [track-b] the rewards after the EXP screen, in order: the items, the support rank-ups, the promotions, the recruit; then the world map ---- */
   function nextReward(c, fx) {
@@ -603,7 +712,7 @@ export function createCampaign(host) {
     if (c.promo && c.promo.q.length) { openPromo(c, fx); return; }
     c.promo = null;
     if (c.caughtUi && c.caughtUi.list.length && c.scene !== 'caught') { c.scene = 'caught'; c.caughtUi.i = 0; c.caughtUi.cur = 1; /* [catch-fix] NO first */ return; }   // [catch] the catches (each may be given a nickname)
-    if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = 0; return; }
+    if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = c.recruit.options.length; return; }   // the cursor starts on SKIP: a mashed A never recruits (F97)
     finishStage(c); fx.push({ type: 'stageClear' });
   }
   /* ---- [track-b:promote] the PROMOTION scene: a branch choice when there is more than one form, the ROM's evolution scene, CANCEL with B ---- */
@@ -682,7 +791,7 @@ export function createCampaign(host) {
   function toDeploy(c, p) {
     c.pending = p; c.scene = 'deploy'; c.wmenu = null;
     c.deploy = c.run.roster.map((_, i) => i).slice(0, Math.min(DEPLOY, c.run.roster.length));
-    c.cur = 0;
+    c.cur = c.run.roster.length;        // the cursor starts on BEGIN: a mashed A starts the battle with the default squad, it never benches the lead (F97)
   }
   function beginSelected(c) {
     startBattle(c, c.pending, c.deploy, stageSeed(c));
@@ -698,7 +807,7 @@ export function createCampaign(host) {
   }
   function closeProfile(c) {
     const from = c.prof.from; c.prof = null;
-    if (from === 'world' && c.run) toWorld(c, true);
+    if (from === 'world' && c.run) toWorld(c, 'trainer');
     else { c.scene = 'title'; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'trainer')); }
   }
   function profilePress(c, action, fx) {
@@ -757,7 +866,7 @@ export function createCampaign(host) {
     if (B.mode === 'list') {
       if (ud) { B.cur = Math.max(0, Math.min(total - 1, B.cur + ud)); }
       else if (lr) { B.cur = lr > 0 ? n : Math.min(B.cur, Math.max(0, n - 1)); }
-      else if (action === 'b') { const from = B.from; c.bagUi = null; if (from === 'deploy') { c.scene = 'deploy'; return out(); } toWorld(c, true); return out(); }   // [track-b:prep]
+      else if (action === 'b') { const from = B.from; c.bagUi = null; if (from === 'deploy') { c.scene = 'deploy'; return out(); } toWorld(c, 'bag'); return out(); }   // [track-b:prep]
       else if (action === 'a') {
         if (B.cur === n) { B.mode = 'member'; B.pick = 0; B.mcur = 0; }
         else if (rows[B.cur] && (kit.info(rows[B.cur].id).hold || evoItem(c, rows[B.cur].id) /* [track-b:promote] */)) { B.mode = 'member'; B.pick = rows[B.cur].id; B.mcur = 0; }
@@ -793,7 +902,8 @@ export function createCampaign(host) {
       v.chip = { label: word('take'), ...CGEOM.chip, on: B.cur === rows.length };
       const cur = rows[B.cur];
       v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !kit.info(cur.id).hold && !kit.info(cur.id).heal && !fieldKind(cur.id), tag: cur ? (kit.info(cur.id).hold ? word('hold') : kit.info(cur.id).heal || fieldKind(cur.id) ? word('item') : word('noEffect')) : '' };   // [mart] (fieldKind)
-      v.msg = cur ? descLines(kit.info(cur.id).desc) : [word('takeHint')];
+      v.msg = cur ? descLines(kit.info(cur.id).desc) : rows.length ? [word('takeHint')] : [word('bagEmpty'), word('takeHint')];
+      if (!rows.length) v.list.empty = word('noItems');          // (F37) an empty bag says so in its list
       v.hits = v.list.rows.map((_, i) => ({ i: B.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch })).concat([{ i: rows.length, ...CGEOM.chip }]);
     } else {
       v.cells = c.run.roster.map((mb) => ({ species: mb.species, name: name(mb.species), level: mb.level, exp: B.use ? word('hpOf', { a: hpOf(mb).hp, b: hpOf(mb).max }) /* [mart] */ : mb.held ? kit.info(mb.held).name : word('none'), held: mb.held | 0 }));
@@ -864,40 +974,123 @@ export function createCampaign(host) {
   // [mart] end
   function descLines(text) { return pagesOf(String(text || '').replace(/\n/g, ' '))[0] || []; }
 
+  /* ---- (saves track) helpers: the zone pick, a NO / YES question, a battle that was already over when it was saved, the result screens resumed ---- */
+  function pickZone(c, id, fx) {
+    c.zone = id; useId(c.zone); toFaintMode(c); c.confirm = null;   // [trackA:fainting] the mode picker, then the starters
+    fx.push({ type: 'zone', region: c.zone });
+  }
+  /** c.ask = { what, cur (0 = NO, the default; 1 = YES), lines, ... }: a question over the message box. */
+  function askPress(c, action, fx) {
+    const A = c.ask;
+    if (action === 'up' || action === 'down') { A.cur = 1 - A.cur; return; }
+    if (action === 'b' || ((action === 'a' || action === 'start') && A.cur === 0)) { c.ask = null; return; }
+    if (action !== 'a' && action !== 'start') return;
+    c.ask = null;
+    if (A.what === 'erase') { if (A.then === 'zone') pickZone(c, A.zone, fx); else { c.zone = A.zone; useId(c.zone); toFaintMode(c); } return; }
+    if (A.what === 'release') { const bx = c.run.box || []; if (bx[A.i]) { fx.push({ type: 'release', species: bx[A.i].species }); bx.splice(A.i, 1); c.run.box = bx; c.box.cur = Math.max(0, Math.min(c.box.cur, boxCells(c).length)); } }
+  }
+  /** The id of a battle (its kind, stage, node and seed): the page counts a battle WON / LOST once per id, however often its end is replayed. */
+  const battleId = (b) => [b.kind, b.stage, b.node, b.seed >>> 0].join(':');
+  /** A battle whose last command was saved (the reload came during its final animations): its end is played at once (F167). */
+  function settleOver(c, fx) {
+    if (!c.inner || !c.inner.sim || !c.inner.sim.over) return;
+    battleOver(c, c.inner.sim.over.winner, fx);
+  }
+  /** A battle's end (its result screen, or settleOver after a reload): won -> cleared; [mart] a Poke Doll / Fluffy Tail escape -> back on the map;
+   *  else lost. [catch] the catches and the bag are kept on a loss or an escape. WON / LOST carry the battle's id (counted once per id). */
+  function battleOver(c, w, fx) {
+    if (w === 0) { cleared(c); fx.push({ type: 'won', stage: c.battle.stage, kind: c.battle.kind, id: battleId(c.battle) }); }
+    // [mart] begin -- a Poke Doll / Fluffy Tail (item_use.js escape): away safely, back on the map where it was fought, the bag as it was left
+    else if (w === -1 && c.inner && c.inner.sim && c.inner.sim.over && c.inner.sim.over.fled) {
+      keepBag(c); const kept = keepOnLoss(c); /* [catch] the catches are kept */ const b = c.battle; fx.push({ type: 'fled', stage: b.stage, kind: b.kind });
+      if (kept) fx.push({ type: 'caughtKept', n: kept.list.length });   // [catch]
+      c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c);
+      if (SHOP) c.wmsg = pagesOf(SHOP.field('gotAway'))[0] || null;
+      keptScreen(c, kept, 'world', fx);   // [catch-fix]
+    }
+    // [mart] end
+    else { keepBag(c); /* [mart] */ const kept = keepOnLoss(c); /* [catch] the catches and the bag are kept */ c.scene = 'lost'; c.lost = { cur: 0 }; fx.push({ type: 'lost', stage: c.battle.stage, kind: c.battle.kind, id: battleId(c.battle) }); if (kept) fx.push({ type: 'caughtKept', n: kept.list.length }); keptScreen(c, kept, 'lost', fx); /* [catch-fix] */ }
+  }
+  /** The result screens of a stage won before a reload (the save's after record): the rewards are already in the run. */
+  function resumeAfter(c, a, fx) {
+    c.battle = null; c.inner = null; c.lost = null;
+    c.reward = { kind: a.kind, stage: a.stage, node: a.node, ow: a.ow ? 1 : 0 };
+    c.pages = a.pages ? clone(a.pages) : null; c.gain = clone(a.gain); c.loot = a.loot ? clone(a.loot) : null; c.recruit = a.recruit ? clone(a.recruit) : null;
+    c.bond = a.bond ? clone(a.bond) : null;                                                                  // [track-b] the support rank-ups still to show
+    c.promo = a.promo ? { q: clone(a.promo.q), from: 'gain', phase: 'idle', cur: 0, t: 0, pick: null } : null;   // [track-b] the evolutions still to offer
+    c.run.at = a.node; c.scene = a.scene; c.cur = 0;
+    if (c.scene === 'story' && !c.pages) c.scene = 'gain';
+    if (c.scene !== 'story' && c.scene !== 'gain') nextReward(c, fx);     // the first of the rewards still pending (loot, rank-ups, evolutions, recruit)
+  }
+  /* ---- (saves track) the BOX: a Center's PC. Members kept out of the party (up to MAX_BOX), deposited / withdrawn / released ---- */
+  const BOX_PAGE = 12;
+  function openBox(c) { if (!c.run.box) c.run.box = []; c.scene = 'box'; c.box = { side: 'party', cur: 0, page: 0, note: null }; }
+  function boxCells(c) { const B = c.box; return B.side === 'party' ? c.run.roster : (c.run.box || []).slice(B.page * BOX_PAGE, B.page * BOX_PAGE + BOX_PAGE); }
+  function boxPress(c, action, fx) {
+    const B = c.box, G = CGEOM.grid, cells = boxCells(c), n = cells.length, total = n + 1;      // the last cell is the chip (the other side)
+    const pages = Math.max(1, Math.ceil((c.run.box || []).length / BOX_PAGE));
+    B.note = null;
+    if (action === 'up' || action === 'down') { B.cur = Math.max(0, Math.min(total - 1, B.cur + (action === 'up' ? -1 : 1) * G.cols)); return; }
+    if (action === 'left' || action === 'right') { B.cur = Math.max(0, Math.min(total - 1, B.cur + (action === 'left' ? -1 : 1))); return; }
+    if ((action === 'l' || action === 'r') && B.side === 'box') { B.page = (B.page + pages + (action === 'l' ? -1 : 1)) % pages; B.cur = Math.min(B.cur, boxCells(c).length); return; }
+    if (action === 'b') { c.box = null; toWorld(c, 'box'); return; }
+    if ((action === 'select' || action === 'x') && B.side === 'box' && B.cur < n) {
+      const i = B.page * BOX_PAGE + B.cur, m = c.run.box[i];
+      c.ask = { what: 'release', i, cur: 0, lines: [name(m.species) + ' {LV}' + m.level, word('releaseAsk')] };
+      return;
+    }
+    if (action !== 'a' && action !== 'start') return;
+    if (B.cur === n) { B.side = B.side === 'party' ? 'box' : 'party'; B.cur = 0; B.page = 0; return; }
+    if (B.side === 'party') {
+      if (c.run.roster.length <= 1) { B.note = 'lastOne'; return; }
+      if ((c.run.box || []).length >= MAX_BOX) { B.note = 'boxFull'; return; }
+      const [m] = c.run.roster.splice(B.cur, 1); c.run.box = [...(c.run.box || []), m]; fx.push({ type: 'deposit', species: m.species });
+      B.cur = Math.min(B.cur, c.run.roster.length);
+    } else {
+      if (c.run.roster.length >= MAX_ROSTER) { B.note = 'partyFull'; return; }
+      const i = B.page * BOX_PAGE + B.cur, [m] = c.run.box.splice(i, 1); c.run.roster.push(m); fx.push({ type: 'withdraw', species: m.species });
+      if (B.page * BOX_PAGE >= c.run.box.length && B.page > 0) B.page--;
+      B.cur = Math.min(B.cur, boxCells(c).length);
+    }
+  }
+
   /* ---- input ---- */
   function deployCount(c) { return c.run ? c.run.roster.length : 0; }
   function press(c0, action) {
     const c = clone(c0), fx = []; FX = fx;
     const out = () => ({ model: c, effects: fx });
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
+    if (c.ask) { askPress(c, action, fx); return out(); }
     switch (c.scene) {
       case 'title': {
         const rows = titleRows(c);
+        if (c.note) { if (action === 'a' || action === 'b' || action === 'start') c.note = null; return out(); }    // a message over the title (a save set aside, an import)
         if (ud) { c.cur = (c.cur + rows.length + ud) % rows.length; return out(); }
-        if (lr && rows[c.cur].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
         if (action !== 'a' && action !== 'start') return out();
         const id = rows[c.cur].id;
-        if (id === 'controls') { fx.push({ type: 'controls' }); return out(); }
         if (id === 'trainer') { openProfile(c, 'title'); return out(); }
         if (id === 'versus') { fx.push({ type: 'versus' }); return out(); }
-        if (id === 'sound') { fx.push({ type: 'sound' }); return out(); }
-        if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
+        if (id === 'options') { c.scene = 'options'; c.opt = 0; return out(); }
         if (id === 'held') { if (c.held.ready) fx.push({ type: 'swapRun' }); return out(); }          // boot.js swaps the two stored runs and starts the title again
         if (id === 'new') {
           c.confirm = null; c.run = null;
           // CHOOSE A STARTING ZONE (only with more than one zone); a zone whose ROM has not arrived is asked for (effect zoneList) only once its row
           // is highlighted, so a player who picks Johto never downloads Ultra Violet
           if (LIST().length > 1) { c.scene = 'zone'; c.cur = 0; c.zone = null; if (!LIST()[0].ready) fx.push({ type: 'zoneList' }); return out(); }
+          // one zone: its run (if any) would be replaced -- ask first (default NO)
+          if (askErase(c, ORD()[0], 'starter')) return out();
           c.zone = ORD()[0]; useId(c.zone); toFaintMode(c); return out();   // [trackA:fainting] (was: straight to the starters)
         }
-        if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.setSpeed(host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed), speedOf(c.speed)) /* [genre:tempo] */; if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
-        if (id === 'continue') {
-          const useQuick = c.quickSave && (!c.saved || (c.quickSave.at || 0) > (c.saved.at || 0));
-          if (useQuick) {
+        if (id === 'quick') {
+          // RESUME QUICK BATTLE: the quick battle's suspend (its own row; the campaign's CONTINUE is never hidden by it)
+          if (c.quickSave) {
             try { c.inner = host.quick.tactics.setSpeed(host.quick.tactics.begin(c.quickSave.seed, c.quickSave), speedOf(c.speed)) /* [genre:tempo] */; c.scene = 'quick'; c.seed = c.quickSave.seed >>> 0; c.quickSave = null; c.games++; fx.push({ type: 'continue', mode: 'quick' }); }
-            catch (_e) { c.quickSave = null; c.cur = 0; c.scene = 'title'; c.inner = null; fx.push({ type: 'badSave', mode: 'quick' }); }
+            catch (_e) { c.quickSave = null; c.cur = 0; c.scene = 'title'; c.inner = null; c.note = [word('badQuick'), word('setAside')]; fx.push({ type: 'badSave', mode: 'quick' }); }
             return out();
           }
+          c.scene = 'quick'; c.inner = host.quick.tactics.setSpeed(host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed), speedOf(c.speed)) /* [genre:tempo] */; if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out();
+        }
+        if (id === 'continue') {
           try {
             c.run = clone(c.saved.run);
             if (c.run.sup !== undefined) c.run.sup = cleanSup(c.run.sup, Array.isArray(c.run.roster) ? c.run.roster.length : 0);   // [track-b:support]
@@ -907,20 +1100,30 @@ export function createCampaign(host) {
             if (c.saved.battle) {
               const b = c.saved.battle;
               // [genre:campaign] begin -- a saved battle that no longer replays costs that battle, never the run: back on the map where it was fought
-              try { resumeBattle(c, b); c.seed = b.seed; } catch (_e) { c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node || c.run.at; toWorld(c); fx.push({ type: 'battleDropped', stage: b.stage, kind: b.kind }); }
+              try { resumeBattle(c, b); c.seed = b.seed; settleOver(c, fx); } catch (_e) { c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node || c.run.at; toWorld(c); c.wmsg = [word('battleSetAside')]; fx.push({ type: 'battleDropped', stage: b.stage, kind: b.kind }); }
               // [genre:campaign] end
-            }
-            else {
-              toWorld(c);
-              if (SM()) {                                             // (story) a run saved before the story: its ROM state settled from its stages won
-                if (!c.run.story || !c.run.story[RID]) { c.run.story = { ...(c.run.story || {}), [RID]: SM().settle(c.run) }; fx.push({ type: 'storySettled', cleared: c.run.cleared }); }
-                SM().enterNode(c, (SM().B.active(c.run.story[RID]) || {}).node, storyApi(c), fx);
-              }
-            }
+            } else if (c.saved.after) resumeAfter(c, c.saved.after, fx);           // the stage was won before the reload: back on its result screens (F167)
+            else { toWorld(c); if (SM()) enterStory(c, fx); }                    // (story) back into the overworld
+            if (c.saved.dropped && c.scene === 'world') { c.wmsg = [word('stageChanged'), word('battleSetAside')]; fx.push({ type: 'battleDropped', why: c.saved.dropped }); }
             c.games++; fx.push({ type: 'continue', mode: 'campaign' });
-          } catch (_e) { c.saved = null; c.run = null; c.battle = null; c.inner = null; c.scene = 'title'; c.cur = 0; fx.push({ type: 'badSave', mode: 'campaign' }); }
+          } catch (_e) { c.saved = null; c.run = null; c.battle = null; c.inner = null; c.scene = 'title'; c.cur = 0; c.note = [word('badRun'), word('setAside')]; fx.push({ type: 'badSave', mode: 'campaign' }); }
           return out();
         }
+        return out();
+      }
+      case 'options': {
+        const rows = optionRows(c);
+        if (ud) { c.opt = (c.opt + rows.length + ud) % rows.length; return out(); }
+        if (lr && rows[c.opt].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
+        if (action === 'b') { c.scene = 'title'; c.cur = titleRows(c).findIndex((r) => r.id === 'options'); return out(); }
+        if (action !== 'a' && action !== 'start') return out();
+        const id = rows[c.opt].id;
+        if (id === 'controls') fx.push({ type: 'controls' });
+        else if (id === 'sound') fx.push({ type: 'sound' });
+        else if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); }   // [genre:tempo]
+        else if (id === 'export') fx.push({ type: 'exportSave' });
+        else if (id === 'import') fx.push({ type: 'importSave' });
+        else if (id === 'back') { c.scene = 'title'; c.cur = titleRows(c).findIndex((r) => r.id === 'options'); }
         return out();
       }
       case 'zone': {
@@ -930,8 +1133,8 @@ export function createCampaign(host) {
         if (action === 'b') { c.scene = 'title'; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'new')); c.zone = null; return out(); }
         if (action !== 'a' && action !== 'start') return out();
         if (!L[c.cur].ready) { fx.push({ type: 'zoneList' }); return out(); }           // its ROM is still on the way: nothing to start yet
-        c.zone = L[c.cur].id; useId(c.zone); toFaintMode(c); c.confirm = null;   // [trackA:fainting] the mode picker, then the starters
-        fx.push({ type: 'zone', region: c.zone });
+        if (askErase(c, L[c.cur].id, 'zone')) return out();                               // that zone's run would be replaced: ask first (default NO)
+        pickZone(c, L[c.cur].id, fx);
         return out();
       }
       case 'starter': {
@@ -940,9 +1143,8 @@ export function createCampaign(host) {
           if (action === 'b' || (action === 'a' && c.confirm.cur === 1)) { c.confirm = null; return out(); }
           if (action === 'a') {
             const st = story.starters[c.cur];
-            c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, faint: c.faint || DEFAULT_MODE /* [trackA:fainting] */ };
-            if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [st.species], caught: [st.species] }, repel: 0, center: NODES[region.start].id });   // [mart] schema 6
-            c.saved = null; c.confirm = null; toWorld(c); fx.push({ type: 'newRun', starter: st.species, region: RID });
+            const keep = beginRun(c, st.species, st.level);          // [mart] schema 6's fields: beginRun
+            c.confirm = null; toWorld(c); fx.push({ type: 'newRun', starter: st.species, region: RID, keep });
           }
           return out();
         }
@@ -970,25 +1172,32 @@ export function createCampaign(host) {
         const n = c.run.roster.length, G = CGEOM.grid, P = c.party, total = n + 1;    // the last cell is BACK
         if (ud) { P.cur = Math.max(0, Math.min(total - 1, P.cur + ud * G.cols)); return out(); }
         if (lr) { P.cur = Math.max(0, Math.min(total - 1, P.cur + lr)); return out(); }
-        if (action === 'b') { if (P.hold >= 0) P.hold = -1; else toWorld(c, true); return out(); }
+        if (action === 'b') { if (P.hold >= 0) P.hold = -1; else toWorld(c, 'party'); return out(); }
         if (action !== 'a' && action !== 'start') return out();
-        if (P.cur === n) { toWorld(c, true); return out(); }
+        if (P.cur === n) { toWorld(c, 'party'); return out(); }
         if (P.hold >= 0) {
           if (P.hold !== P.cur) { const r = c.run.roster, t = r[P.hold]; r[P.hold] = r[P.cur]; r[P.cur] = t; if (c.run.sup) c.run.sup = remapSwap(c.run.sup, P.hold, P.cur) /* [track-b:support] */; fx.push({ type: 'swap' }); }
           P.hold = -1; return out();
         }
-        c.scene = 'member'; c.member = { i: P.cur }; return out();
+        c.scene = 'member'; c.member = { i: P.cur, page: 0, mv: 0 }; return out();
       }
+      // THE SUMMARY (HGSS's pages): LEFT / RIGHT turn the page (INFO: types, item, ability, nature, EXP and to the next level, the stats; MOVES: one
+      // move per row, type, PP, power, accuracy, the ROM description of the move under the cursor); UP / DOWN: the next member (on MOVES: the move
+      // cursor); L / R: the next member on any page; A on INFO: SWAP; B: back
       case 'member': {
-        const n = c.run.roster.length;
-        if (lr) { c.member.i = (c.member.i + n + lr) % n; c.party.cur = c.member.i; return out(); }
-        // [track-b:support] X / SELECT (or the SUPPORT chip): the member's supports; B or X again: back to the card
-        if (action === 'x' || action === 'select') { c.member.sup = !c.member.sup; return out(); }
-        if (c.member.sup && (action === 'b' || action === 'a' || action === 'start')) { c.member.sup = false; return out(); }
+        const n = c.run.roster.length, M = c.member;
+        const next = (d) => { M.i = (M.i + n + d) % n; c.party.cur = M.i; M.mv = 0; };
+        // [track-b:support] X / SELECT (or the SUPPORT chip): the member's supports; B, A or X again: back to the card (any direction: the next member)
+        if (action === 'x' || action === 'select') { M.sup = !M.sup; return out(); }
+        if (M.sup) { if (action === 'b' || action === 'a' || action === 'start') M.sup = false; else if (lr || ud || action === 'l' || action === 'r') next(lr || ud || (action === 'l' ? -1 : 1)); return out(); }
+        if (lr) { M.page = ((M.page | 0) + 2 + lr) % 2; return out(); }
+        if (action === 'l' || action === 'r') { next(action === 'l' ? -1 : 1); return out(); }
+        if (ud) { if ((M.page | 0) === 1) { const k = STATS(c.run.roster[M.i]).moves.length; M.mv = Math.max(0, Math.min(k - 1, (M.mv | 0) + ud)); } else next(ud); return out(); }
         if (action === 'b') { c.scene = 'party'; return out(); }
-        if (action === 'a' || action === 'start') { c.party.hold = c.member.i; c.party.cur = c.member.i; c.scene = 'party'; return out(); }
+        if ((action === 'a' || action === 'start') && (M.page | 0) === 0) { c.party.hold = M.i; c.party.cur = M.i; c.scene = 'party'; return out(); }
         return out();
       }
+      case 'box': boxPress(c, action, fx); return out();
       case 'deploy': {
         const n = deployCount(c), G = CGEOM.grid, total = n + 1;           // the last cell is BEGIN
         // [track-b:prep] begin -- PREPARATIONS (a story battle): MAP (n + 1) and ITEMS (n + 2) are chips beside BEGIN (n), in the order MAP ITEMS BEGIN on
@@ -1045,8 +1254,15 @@ export function createCampaign(host) {
         if (lr) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + lr)); return out(); }
         if (action === 'a') {
           const k = c.recruit.cursor;
-          if (k < n) { const o = c.recruit.options[k]; c.run.roster.push(newMember(pack, o.species, o.level)); fx.push({ type: 'recruit', species: o.species }); }
+          let boxed = false;
+          if (k < n) {
+            const o = c.recruit.options[k], m = newMember(pack, o.species, o.level);
+            // a full party: the recruit goes to the BOX (a Center's PC), and the map says so
+            if (c.run.roster.length < MAX_ROSTER) c.run.roster.push(m); else { c.run.box = [...(c.run.box || []), m]; boxed = true; }
+            fx.push({ type: 'recruit', species: o.species, box: boxed });
+          }
           finishStage(c); fx.push({ type: 'stageClear' });
+          if (boxed) c.wmsg = [word('partyFull'), word('sentToBox')];
         }
         return out();
       }
@@ -1060,6 +1276,7 @@ export function createCampaign(host) {
         return out();
       }
       case 'battle': case 'quick': return inner(c, fx, (T, m) => T.press(m, action));
+      case 'away': { if (action === 'a' || action === 'start') fx.push({ type: 'reclaim' }); return out(); }
       default: return out();
     }
   }
@@ -1077,22 +1294,14 @@ export function createCampaign(host) {
       if (c.scene === 'quick' && e.type === 'title') { c.scene = 'title'; c.inner = null; c.cur = 0; fx.push(e); continue; }
       // [genre:campaign] begin -- SPEED set in a battle is the setting; RETREAT / TIME UP leave the stage as a loss's BACK does (the roster comes back as it went in: RULES.md)
       if (e.type === 'speed') c.speed = speedOf(e.value);
+      // the quick battle's RETREAT (its map menu, confirmed): the battle is given up and its suspend dropped (boot.js: effect quickQuit), back on the title
+      if (e.type === 'retreat' && c.scene === 'quick') { fx.push(e, { type: 'quickQuit' }); c.scene = 'title'; c.inner = null; c.quickSave = null; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'quick')); return { model: c, effects: fx }; }
       if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { const b = c.battle; keepBag(c); /* [mart] */ const kept = keepOnLoss(c); /* [catch] */ fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); keptScreen(c, kept, 'world', fx); return { model: c, effects: fx }; }
       // [genre:campaign] end
       fx.push(e);
     }
     if (c.scene === 'battle' && c.inner.scene === 'result' && c.inner.result) {
-      if (c.inner.result.winner === 0) { cleared(c); fx.push({ type: 'won', stage: c.battle.stage, kind: c.battle.kind }); }
-      // [mart] begin -- a Poke Doll / Fluffy Tail (item_use.js escape): away safely, back on the map where it was fought, the bag as it was left
-      else if (c.inner.result.winner === -1 && c.inner.sim && c.inner.sim.over && c.inner.sim.over.fled) {
-        keepBag(c); const kept = keepOnLoss(c); /* [catch] the catches are kept */ const b = c.battle; fx.push({ type: 'fled', stage: b.stage, kind: b.kind });
-        if (kept) fx.push({ type: 'caughtKept', n: kept.list.length });   // [catch]
-        c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c);
-        if (SHOP) c.wmsg = pagesOf(SHOP.field('gotAway'))[0] || null;
-        keptScreen(c, kept, 'world', fx);   // [catch-fix]
-      }
-      // [mart] end
-      else { keepBag(c); /* [mart] */ const kept = keepOnLoss(c); /* [catch] the catches and the bag are kept */ c.scene = 'lost'; c.lost = { cur: 0 }; fx.push({ type: 'lost', stage: c.battle.stage, kind: c.battle.kind }); if (kept) fx.push({ type: 'caughtKept', n: kept.list.length }); keptScreen(c, kept, 'lost', fx); /* [catch-fix] */ }
+      battleOver(c, c.inner.result.winner, fx);
     }
     return { model: c, effects: fx };
   }
@@ -1122,6 +1331,7 @@ export function createCampaign(host) {
     if (c0.scene === 'profile' && (c0.prof.msg || c0.prof.busy)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'mart' && c0.shop.st.mode === 'msg') return click ? press(c0, 'a') : { model: c0, effects: [] };     // [mart] a ROM line: a tap reads on
     if (c0.scene === 'bag' && c0.bagUi && c0.bagUi.say) return click ? press(c0, 'a') : { model: c0, effects: [] };       // [mart] a field item's ROM line
+    if ((c0.scene === 'title' && c0.note) || c0.scene === 'away') return click ? press(c0, 'a') : { model: c0, effects: [] };
     const under = (v.hits || []).filter((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
     // a node's tap area reaches 4 px past its box, so neighbours overlap: the first row hit wins, else the node whose box centre is nearest the tap
     // (a tap inside a node's own box goes to the smallest such box first, so a dungeon pin on top of a route stays tappable)
@@ -1135,7 +1345,10 @@ export function createCampaign(host) {
       return { model: c0, effects: [] };
     }
     const c = clone(c0);
-    if (c.scene === 'starter' && c.confirm) { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.confirm.cur = hit.i; }
+    if (c.ask) { if (hit.kind !== 'ask') return { model: c0, effects: [] }; c.ask.cur = hit.i; }
+    else if (c.scene === 'starter' && c.confirm) { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.confirm.cur = hit.i; }
+    else if (c.scene === 'options') c.opt = hit.i;
+    else if (c.scene === 'box') c.box.cur = hit.i;
     else if (c.scene === 'recruit') c.recruit.cursor = hit.i;
     else if (c.scene === 'caught') { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.caughtUi.cur = hit.i; }   // [catch]
     else if (c.scene === 'pc') { if (c.pcUi.ask) { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.pcUi.ask.cur = hit.i; } else if (hit.kind === 'yn') return { model: c0, effects: [] }; else c.pcUi.cur = hit.i; }   // [catch] [catch-fix] the move's YES / NO
@@ -1143,7 +1356,11 @@ export function createCampaign(host) {
     else if (c.scene === 'world') { if (hit.kind === 'row') c.wmenu.cursor = hit.i; else if (hit.kind === 'node') { if (c.wmenu) return click ? press(c0, 'b') : { model: c0, effects: [] }; c.wsel = hit.i; } }
     else if (c.scene === 'party') c.party.cur = hit.i;
     else if (c.scene === 'profile') { c.prof.row = hit.i; if (click && hit.arrow) return press(c, hit.arrow); }
-    else if (c.scene === 'member') { if (hit.i === 1) return click ? press(c, 'x') : { model: c, effects: [] }; /* [track-b:support] the SUPPORT chip; i 0: the SWAP chip */ }
+    else if (c.scene === 'member') {
+      if (hit.kind === 'tab') return click ? press(c0, 'right') : { model: c0, effects: [] };          // the page tab: the other page
+      if (hit.kind === 'mv') { c.member.mv = hit.i; return { model: c, effects: [] }; }                // a move row: its description
+      if (hit.i === 1) return click ? press(c, 'x') : { model: c, effects: [] };                     // [track-b:support] the SUPPORT chip; i 0: the SWAP chip
+    }
     else if (c.scene === 'promote') c.promo.cur = hit.i;          // [track-b:promote] the branch choice
     else if (c.scene === 'bag') { if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i; }
     else if (c.scene === 'fmode' && hit.i !== c.cur) { c.cur = hit.i; return { model: c, effects: [] }; }   // [fix:fmode] a first tap on the other mode shows its rule in the message box; a tap on the shown one picks it
@@ -1157,9 +1374,12 @@ export function createCampaign(host) {
     return press(c, 'a');
   }
 
+  /** THE PLAY TIME (F155): every frame of a run outside the title counts (the TRAINER card's / CONTINUE's TIME). */
+  const counts = (c) => !!c.run && !['title', 'options', 'zone', 'fmode', 'starter', 'away'].includes(c.scene);
   function tick(c0, held = null) {                                   // [genre:campaign] held: the keys down this frame, for the battle (model.js tick)
-    if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); c.tick = (c.tick + 1) >>> 0; return inner(c, [], (T, m) => T.tick(m, held)); }
+    if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); c.tick = (c.tick + 1) >>> 0; if (counts(c)) c.run.time = Math.min(0x7fffffff, (c.run.time | 0) + 1); return inner(c, [], (T, m) => T.tick(m, held)); }
     const c = clone(c0), fx = []; c.tick = (c.tick + 1) >>> 0; FX = fx;
+    if (counts(c)) c.run.time = Math.min(0x7fffffff, (c.run.time | 0) + 1);
     if ((c.scene === 'ow' || c.scene === 'card') && SM()) SM().tick(c, held, storyApi(c), fx);
     // [track-b] begin -- the evolution scene runs on ticks; the map peek's cursor pulses
     if (c.scene === 'promote' && c.promo && c.promo.phase === 'anim') { c.promo.t++; if (c.promo.t >= EVO_END) promoApply(c, fx); }
@@ -1190,24 +1410,69 @@ export function createCampaign(host) {
     const dir = Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
     return { x: Math.round(a.cx + dx * t), y: Math.round(a.cy + dy * t), dir, step: [1, 0, 2, 0][(c.tick >> 3) & 3] };
   }
+  const uniqT = (sp) => [...new Set((pack.species[sp] && pack.species[sp].types) || [])];
+  const statWords = () => ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => ({ key: k, label: host.msg('stat.' + k, {}) }));
+  /** A member (or a candidate: species + level) as the summary and RECRUIT show it: types, stats, moves; the ROM's ability, nature and EXP. */
+  function summaryCard(m) {
+    const st = STATS(m), sp = pack.species[m.species], h = hpOf(m);
+    const ab = sp && sp.abilities && pack.abilities ? pack.abilities[sp.abilities[0]] : null;          // ability slot 0 (the site's record rule)
+    const nat = pack.natures && pack.natures[0] ? pack.natures[0] : null;                                // nature 0 (the site's record rule)
+    const nextAt = m.level < 100 ? expAt(pack, m.species, m.level + 1) : 0;
+    return {
+      species: m.species, name: name(m.species), level: m.level, hp: h.hp, maxHp: h.max, types: uniqT(m.species),
+      held: m.held ? { id: m.held, name: host.items ? host.items.info(m.held).name : String(m.held) } : null,
+      ability: ab ? { name: ab.name, desc: String(ab.short || '').replace(/\n/g, ' ') } : null, nature: nat ? nat.name : '',
+      exp: m.exp | 0, toNext: m.level < 100 ? Math.max(0, nextAt - (m.exp | 0)) : 0,
+      stats: statWords().map((s) => ({ ...s, value: st.stats[s.key] })),
+      moves: st.moves.map((mv) => { const md = pack.moves[mv.id]; return { id: mv.id, name: md.label || md.name, type: md.type, cat: md.category | 0, pp: mv.pp, maxPp: mv.maxPp, power: md.power | 0, acc: md.accuracy | 0 }; }),
+    };
+  }
+  const askView = (c, v) => {
+    const A = c.ask, g = CGEOM.ask;
+    v.ask = { lines: A.lines.slice(), menu: { rows: [{ id: 'no', label: word('no') }, { id: 'yes', label: word('yes') }], cursor: A.cur, ...g } };
+    v.hits = [0, 1].map((i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+    return v;
+  };
   function view(c) {
     use(c);
+    const v = view0(c);
+    if (c.ask) askView(c, v);
+    return v;
+  }
+  function view0(c) {
     const v = { scene: c.scene, tick: c.tick, region: RID };
     switch (c.scene) {
       case 'title': {
-        const rows = titleRows(c), g = titleGeom(rows.length);
+        const rows = titleRows(c), g = titleGeom(rows.length), cur = rows[c.cur] ? rows[c.cur].id : '';
         v.title = { text: word('title'), sub: word('story'), menu: { rows, cursor: c.cur, ...g } };
+        // CONTINUE's summary (F155): the run you would continue, beside the menu; on the held run's row, that run
+        if (cur === 'continue' && c.saved) v.title.summary = { ...summaryOf(c.saved.run, c.saved.run.region || ORD()[0]), ...CGEOM.summary };
+        else if (cur === 'held' && c.held && c.held.run) v.title.summary = { ...summaryOf(c.held.run, c.held.region), ...CGEOM.summary };
+        if (v.title.summary && !v.title.summary.zone) delete v.title.summary;
         v.hits = rows.map((_, i) => ({ i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+        if (c.note) { v.msg = c.note.slice(); v.hits = []; }
+        return v;
+      }
+      case 'options': {
+        const rows = optionRows(c), g = titleGeom(rows.length);
+        v.title = { text: word('title'), sub: word('options'), menu: { rows, cursor: c.opt, ...g } };
+        v.hits = rows.map((_, i) => ({ i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+        return v;
+      }
+      case 'away': {                                       // (F96) another tab of the game took over: this one stops writing until A plays here again
+        v.msg = [word('otherTab'), word('playHere')];
         return v;
       }
       case 'zone': {
         const Z = CGEOM.zone;
         v.header = word('chooseZone');
         const L = LIST(), cur = Math.min(c.cur, L.length - 1);
-        v.zones = L.map((z, i) => { const rg = z.ready ? REG[z.id].region : null; return { id: z.id, ready: z.ready, label: word(ZONE_WORD[z.id] || 'zone'), sub: rg ? rg.nodes[rg.start].name : word('zoneLoading'), y: Z.y + i * Z.pitch, on: i === cur }; });
+        // a zone still waiting for its ROM: CHOOSE TO LOAD until its download starts (highlighting the row starts it), then LOADING n% (F37 / F105)
+        const waiting = (z) => (Number.isInteger(z.pct) ? word('zonePct', { n: z.pct }) : word('zoneTap'));
+        v.zones = L.map((z, i) => { const rg = z.ready ? REG[z.id].region : null; return { id: z.id, ready: z.ready, label: word(ZONE_WORD[z.id] || 'zone'), sub: rg ? rg.nodes[rg.start].name : waiting(z), y: Z.y + i * Z.pitch, on: i === cur }; });
         v.zoneGeom = Z;
         v.preview = L[cur] && L[cur].ready ? L[cur].id : null;
-        v.loading = word('zoneLoading');
+        v.loading = L[cur] && !L[cur].ready ? waiting(L[cur]) : word('zoneLoading');
         v.hits = v.zones.map((z, i) => ({ i, x: Z.x, y: z.y, w: Z.w, h: Z.pitch }));
         return v;
       }
@@ -1224,8 +1489,8 @@ export function createCampaign(host) {
       case 'starter': {
         const S = CGEOM.starter;
         v.header = word('choose');
-        v.starters = story.starters.map((s, i) => ({ species: s.species, name: name(s.species), level: s.level, x: S.xs[i], y: S.y, w: S.w, h: S.h, on: i === c.cur }));
-        v.hits = v.starters.map((s, i) => ({ i, x: s.x - 6, y: s.y - 6, w: s.w + 12, h: s.h + 12 }));
+        v.starters = story.starters.map((s, i) => ({ species: s.species, name: name(s.species), level: s.level, lv: '{LV}' + s.level, types: uniqT(s.species), x: S.xs[i], y: S.y, w: S.w, h: S.h, on: i === c.cur }));
+        v.hits = v.starters.map((s, i) => ({ i, x: s.x - 6, y: s.y - 6, w: s.w + 12, h: s.h + S.nameH + 16 }));
         if (c.confirm) {
           const Y = CGEOM.yesNo;
           v.msg = [word('thisOne'), name(story.starters[c.cur].species)];
@@ -1244,12 +1509,14 @@ export function createCampaign(host) {
         if (c.me && Number.isInteger(c.me.gfx)) v.marker.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
         v.walking = !!c.walk;
         v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
+        // the objective (F38 / F63): NEXT: the place and the stage the story waits on
+        if (!c.wmenu && !c.walk && cl < N) { const k = nodeOfStage(region, cl); v.next = { label: word('nextGoal'), place: NODES[k] ? NODES[k].name : '', title: stageTitle(cl), node: k }; }
         if (c.wmenu) {
-          const all = menuRows(c, at), g = CGEOM.wmenu;
-          // [mart] at most WMENU_ROWS rows in the picture (a town with a PC and a MART has ten): the window scrolls with the cursor, {UP} / {DOWN} mark the rest
-          const top = Math.max(0, Math.min(c.wmenu.cursor - WMENU_ROWS + 1, all.length - WMENU_ROWS)), rows = all.slice(top, top + WMENU_ROWS);
-          v.menu = { rows, cursor: c.wmenu.cursor - top, top, less: top > 0, more: top + WMENU_ROWS < all.length, ...g };
-          v.hits = rows.map((_, i) => ({ kind: 'row', i: top + i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
+          const rows = menuRows(c, at), g = CGEOM.wmenu, top = Math.max(0, Math.min(c.wmenu.top | 0, Math.max(0, rows.length - g.max))), shown = rows.slice(top, top + g.max);
+          v.menu = { rows: shown, cursor: c.wmenu.cursor - top, top, total: rows.length, up: top > 0, down: top + g.max < rows.length, ...g };
+          v.hits = shown.map((_, k) => ({ kind: 'row', i: top + k, x: g.x, y: g.y + k * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
+          const r = rows[c.wmenu.cursor];
+          if (r && r.id === 'stage') v.preview = { ...stagePreview(c, r.stage), ...CGEOM.wprev };
         }
         if (c.wmsg) v.msg = c.wmsg.slice();
         return v;
@@ -1287,25 +1554,31 @@ export function createCampaign(host) {
         return v;
       }
       case 'party': {
-        v.header = word('party');
-        v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), on: i !== c.party.hold, held: m.held | 0 }); });
+        // ONE SELECTION RULE (F30): the cursor's panel is the only highlighted one; a member picked for SWAP is marked with a word, and the header asks
+        v.header = c.party.hold >= 0 ? word('moveWhere') : word('party');
+        v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), held: m.held | 0, ...(i === c.party.hold ? { tag: word('swap') } : {}) }); });
         v.chip = { label: word('back'), ...CGEOM.chip };
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
         v.hits = gridHits(v.cells.length, true);
         return v;
       }
       case 'member': {
-        const m = c.run.roster[c.member.i], st = STATS(m), h = hpOf(m);
-        v.header = word('party');
-        v.member = { species: m.species, name: name(m.species), level: m.level, hp: h.hp, maxHp: h.max, hpLabel: word('hp'), exp: m.exp,
-          stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => ({ key: k, label: host.msg('stat.' + k, {}), value: st.stats[k] })),
-          moves: st.moves.map((mv) => ({ id: mv.id, name: pack.moves[mv.id].label || pack.moves[mv.id].name, pp: mv.pp, maxPp: mv.maxPp })) };
-        // (C2) the card's title is the Pokemon (the header word moves under its level), its ROM types, and EXP to the next level (the ROM growth table)
-        { const sp = pack.species[m.species], lo = expAt(pack, m.species, m.level), hi = m.level < 100 ? expAt(pack, m.species, m.level + 1) : null;
-          v.member.types = sp ? [...new Set(sp.types)] : [];
-          if (Number.isInteger(lo)) v.member.expBar = { label: word('exp'), into: Math.max(0, (m.exp | 0) - lo), span: Number.isInteger(hi) ? hi - lo : 0, next: word('toNext', { n: Number.isInteger(hi) ? Math.max(0, hi - (m.exp | 0)) : 0 }) }; }
-        v.chip = { label: word('swap'), ...CGEOM.swap };
-        v.hits = [{ i: 0, ...CGEOM.swap }];
+        const m = c.run.roster[c.member.i], M = c.member, page = M.page | 0, card = summaryCard(m);
+        v.header = word(page === 0 ? 'pageInfo' : 'pageMoves');
+        v.page = page;
+        v.member = { ...card, hpLabel: word('hp'),
+          labels: { type: word('typeLabel'), item: word('item'), ability: word('ability'), nature: word('nature'), exp: word('expPoints'), next: word('toNext'), pow: word('power'), acc: word('accuracy'), none: word('none') } };
+        v.tab = { label: word(page === 0 ? 'pageMoves' : 'pageInfo'), ...CGEOM.card.tabs };
+        if (page === 1) {
+          const mv = card.moves[Math.min(M.mv | 0, card.moves.length - 1)];
+          v.mv = Math.min(M.mv | 0, card.moves.length - 1);
+          v.msg = mv ? descLines(pack.moves[mv.id].desc) : [];
+          const g = CGEOM.card.moves;
+          v.hits = card.moves.map((_, i) => ({ kind: 'mv', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat([{ kind: 'tab', i: 0, ...CGEOM.card.tabs }]);
+        } else {
+          v.chip = { label: word('swap'), ...CGEOM.swap };
+          v.hits = [{ i: 0, ...CGEOM.swap }, { kind: 'tab', i: 0, ...CGEOM.card.tabs }];
+        }
         // [track-b:support] the SUPPORT chip, and the member's supports page (X): every partner with points, its rank and the points to the next
         v.supChip = { label: word('support'), ...CGEOM.supChip };
         v.hits.push({ i: 1, ...CGEOM.supChip });
@@ -1362,6 +1635,17 @@ export function createCampaign(host) {
         }
         return v;
       }
+      case 'box': {
+        const B = c.box, bx = c.run.box || [], pages = Math.max(1, Math.ceil(bx.length / BOX_PAGE));
+        v.header = B.side === 'party' ? word('party') : word('boxPage', { a: B.page + 1, b: pages });
+        v.count = B.side === 'party' ? word('count', { a: c.run.roster.length, b: MAX_ROSTER }) : word('count', { a: bx.length, b: MAX_BOX });
+        v.cells = boxCells(c).map((m) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), held: m.held | 0 }); });
+        v.chip = { label: word(B.side === 'party' ? 'box' : 'party'), ...CGEOM.chip };
+        v.cursor = B.cur; v.grid = CGEOM.grid;
+        v.hits = gridHits(v.cells.length, true);
+        v.msg = B.note ? [word(B.note)] : B.side === 'party' ? [word('depositHint')] : [word('withdrawHint'), word('releaseHint')];
+        return v;
+      }
       case 'bond': {
         v.header = word('supports');
         v.cells = c.bond.ups.map((u) => { const a = c.run.roster[u.a], b = c.run.roster[u.b]; return { species: a.species, name: name(a.species), level: a.level, exp: name(b.species), mark: word(RANK_WORD[u.rank]), partner: b.species }; });
@@ -1374,9 +1658,11 @@ export function createCampaign(host) {
         const p = c.pending;
         v.header = p.kind === 'wild' ? word('wildBattle') : story.stages[p.stage].name;
         v.kind = p.kind;
-        if (p.kind === 'wild') v.foes = p.foes.map((f) => ({ species: f.species, name: name(f.species), level: f.level }));
+        // a wild battle names what you are about to fight (F69 / F103): each wild Pokemon's ROM name and level
+        if (p.kind === 'wild') v.foes = p.foes.map((f) => ({ species: f.species, name: name(f.species), level: f.level, lv: '{LV}' + f.level }));
         v.count = word('deploy', { a: c.deploy.length, b: Math.min(DEPLOY, c.run.roster.length) });
-        v.cells = c.run.roster.map((m, i) => memberView(m, { on: c.deploy.indexOf(i) >= 0, held: m.held | 0 /* [track-b:prep] */ }));
+        // IN / OUT are words (F30): the cursor's panel is the only highlight
+        v.cells = c.run.roster.map((m, i) => { const on = c.deploy.indexOf(i) >= 0; return memberView(m, { tag: word(on ? 'deployIn' : 'deployOut'), out: !on, held: m.held | 0 /* [track-b:prep] */ }); });
         v.chip = { label: word('begin'), ...CGEOM.chip };
         v.cursor = c.cur; v.grid = CGEOM.grid;
         v.hits = gridHits(v.cells.length, true);
@@ -1389,7 +1675,8 @@ export function createCampaign(host) {
         return v;
       }
       case 'gain': {
-        v.header = c.battle && c.battle.kind === 'wild' ? word('wildBattle') : word('story');
+        const rk = c.reward || c.battle;
+        v.header = rk && rk.kind === 'wild' ? word('wildBattle') : word('story');
         // [tr3-f:F89] begin -- the EXP screen only LEVELS: a row that grew says LV UP (and the level-up fanfare plays, audio.js songFor 'gain'). An
         // evolution is never taken here (gainExp { hold }): it is OFFERED on the PROMOTION screen next, which alone shows the evolution scene and plays the
         // evolved fanfare -- so the row says LV UP, and NEXT reads EVOLVE when A leads to that offer.
@@ -1439,10 +1726,15 @@ export function createCampaign(host) {
       }
       case 'recruit': {
         v.header = word('recruit');
-        v.cells = c.recruit.options.map((o) => ({ species: o.species, name: name(o.species), level: o.level, on: true }));     // every option is choosable (not grey); the ring marks the cursor
+        v.cells = c.recruit.options.map((o) => ({ species: o.species, name: name(o.species), level: o.level }));
         v.chip = { label: word('skip'), ...CGEOM.chip };
         v.cursor = c.recruit.cursor; v.grid = CGEOM.grid;
         v.hits = gridHits(v.cells.length, true);
+        // the candidate under the cursor (F42): its types, stats and moves, under the grid; a full party: it goes to the BOX
+        const o = c.recruit.options[c.recruit.cursor], G = CGEOM.grid, D = CGEOM.detail;
+        const y = G.y + Math.ceil(v.cells.length / G.cols) * G.pitch + 4;
+        if (o && y + D.h <= 160) { const card = summaryCard(newMember(pack, o.species, o.level)); v.detail = { ...D, y, types: card.types, stats: card.stats, hp: card.maxHp, hpLabel: word('hp'), moves: card.moves.map((mv) => mv.name) }; }
+        if (c.run.roster.length >= MAX_ROSTER) v.full = [word('partyFull'), word('toBox')];
         return v;
       }
       case 'story': {
@@ -1476,8 +1768,13 @@ export function createCampaign(host) {
   }
 
   /** What boot.js stores now (or null: nothing to store). The campaign: the run + the battle in progress (the seed and every sim command, so a reload
-   *  mid-stage resumes mid-stage). The quick battle: model.js's suspend record (as before). */
+   *  mid-stage resumes mid-stage). A battle that just ended keeps its LAST command too (a reload during its final animations plays its end at once),
+   *  and the result screens are saved with the rewards already in the run (after: what is still to show), so a reload never goes back into a
+   *  finished battle and a win is never counted twice (F167). A lost battle saves the run as it went in (the loss changes nothing).
+   *  The quick battle: model.js's suspend record (as before). */
+  const AFTER = ['story', 'gain', 'loot', 'bond', 'promote', 'recruit'];   // the result screens a save resumes on (progress.js validAfter)
   function saveRecord(c) {
+    if (c.scene === 'away') return null;                                   // another tab owns the save (F96): this one writes nothing
     if (c.scene === 'quick') {
       if (!c.inner || c.inner.scene !== 'map' || !c.inner.sim) return null;
       if (c.inner.sim.over) return { key: 'quick', record: null };
@@ -1485,23 +1782,50 @@ export function createCampaign(host) {
       return cmds.length ? { key: 'quick', record: { v: 1, seed: c.inner.seed >>> 0, commands: cmds, genre: host.quick.tactics.genreSave(c.inner) /* [genre:core] */ } } : null;
     }
     if (!c.run) return null;
+    const run = clone(c.run);
+    if (run.cleared > 0 && story.stages[run.cleared - 1]) run.last = story.stages[run.cleared - 1].id; else delete run.last;     // (schema 5) by id
     let battle = null;
-    if (c.scene === 'battle' && c.inner && c.inner.sim && c.inner.sim.over) return null;          // the stage just ended: the save waits for the map
-    if (c.scene === 'battle' && c.battle && c.inner && c.inner.sim && !c.inner.sim.over) {
+    if (c.scene === 'battle' && c.battle && c.inner && c.inner.sim) {
       const b = c.battle;
       battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
+      if (b.kind !== 'wild') { battle.stageId = story.stages[b.stage].id; battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
       const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
       if (b.kind === 'wild') battle.foes = clone(b.foes);
       if (Array.isArray(b.dex)) battle.dex = b.dex.slice();                  // [catch] the dex the battle began with (the Repeat Ball replays the same)
     }
-    if (c.scene === 'ow' && SM() && SM().owIdle(c)) return { key: 'campaign', record: { run: clone(c.run), battle: null } };   // (story) the overworld, nothing running
-    if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'profile', 'bag', 'pc' /* [catch] */, 'mart' /* [mart] */].includes(c.scene)) return null;     // mid-reward: the save waits for the map
-    return { key: 'campaign', record: { run: clone(c.run), battle } };
+    if (c.scene === 'ow' && SM() && SM().owIdle(c)) return { key: 'campaign', record: { run, battle: null } };   // (story) the overworld, nothing running
+    if (AFTER.includes(c.scene) && c.reward && c.gain) {
+      const R = c.reward, q = c.promo && c.promo.q ? clone(c.promo.q) : [];
+      if (c.scene === 'promote' && c.promo.phase === 'done') q.shift();          // that evolution is already in the run
+      const P = q.length ? { q } : null;
+      return { key: 'campaign', record: { run, battle: null, after: { scene: c.scene, kind: R.kind, stage: R.stage, node: R.node, ow: R.ow ? 1 : 0, pages: c.pages ? clone(c.pages) : null, gain: { rows: clone(c.gain.rows) }, loot: c.loot ? clone(c.loot) : null, recruit: c.recruit ? clone(c.recruit) : null,
+        bond: c.bond ? clone(c.bond) : null, promo: P /* [track-b] the support rank-ups and the evolutions still to offer */ } } };
+    }
+    if (c.scene === 'lost' && c.battle) { run.at = c.battle.node; return { key: 'campaign', record: { run, battle: null } }; }
+    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'mart' /* [mart] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
+    return { key: 'campaign', record: { run, battle } };
   }
+  /** The host wrote (or failed to write) the save the SAVE row asked for: SAVED, or NOT SAVED and why (F102). */
+  function saveResult(c0, ok) {
+    const c = clone(c0);
+    if (c.scene === 'world' && c.wmsg && c.wmsg[0] === word('saving')) c.wmsg = ok ? [word('saved')] : [word('notSaved'), word('noStorage')];
+    return c;
+  }
+  /** A message over the title or the map (a save that could not be written or was set aside, an import): two lines. */
+  function notice(c0, lines) {
+    const c = clone(c0), L = (lines || []).slice(0, 2);
+    if (c.scene === 'title') c.note = L;
+    else if (c.scene === 'world' && !c.walk) c.wmsg = L;
+    else c.pendingNote = L;
+    return c;
+  }
+  /** (F96) another tab took the game over: this one shows THIS GAME IS OPEN IN ANOTHER TAB and saves nothing until A (effect reclaim). */
+  function away(c0) { const c = clone(c0); if (c.scene !== 'away') { c.awayFrom = c.scene; c.scene = 'away'; } return c; }
   function stage(c) { const g = innerGame(c); return g && c.inner ? { game: g, model: c.inner } : null; }
 
   const zoned = (f) => (c, ...a) => { use(c); return f(c, ...a); };
-  return { init, press: zoned(press), pointer: zoned(pointer), tick: zoned(tick), view, saveRecord: zoned(saveRecord), stage: zoned(stage), titleRows, menuRows: zoned(menuRows), CGEOM,
+  return { init, press: zoned(press), pointer: zoned(pointer), tick: zoned(tick), view, saveRecord: zoned(saveRecord), stage: zoned(stage), titleRows, optionRows, menuRows: zoned(menuRows), CGEOM,
+    saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
     nodeOfStage: (i, id = ORD()[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORD()[0]].region, i), setMe, setName, saved, PROF_ROWS,
     setNick: zoned(setNickOf) /* [catch] */ };

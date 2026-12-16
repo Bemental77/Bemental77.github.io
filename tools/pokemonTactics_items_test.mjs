@@ -217,7 +217,7 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   const run = { starter: 152, roster: [{ ...newMember(pack, 152, 6), held: ID['Oran Berry'] }], cleared: 1, at: 'route30', bag: { [ID.Potion]: 3 } };
   const battle = { kind: 'story', stage: 1, node: 'route30', deploy: [0], roster: [run.roster[0]], seed: 77, bag: { [ID.Potion]: 3 }, commands: [{ t: 'end' }] };
   const back = decodeSave(pack, encodeSave(run, battle, 5), N);
-  c.eq(SAVE_SCHEMA, 6, 'the campaign save is schema 6 (world map + items + the zone, run.region + the story, run.story; [mart] money, box, dex, Repel, the last Center)');   // (integrated: story 5, mart 6)
+  c.eq(SAVE_SCHEMA, 7, 'the campaign save is schema 7 (world map + items + the zone, run.region + the story, run.story; [mart] 6: money, box, dex, Repel, the last Center; 7: the saves track: stage ids, play time, the result screens)');   // (integrated v1: story 5, mart 6, saves 7)
   c.eq(back && [back.run, back.battle], [run, battle], 'schema 3 round trip: the bag and the held items come back');
   const v1 = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { starter: 152, roster: [{ species: 152, level: 6, exp: 300 }], cleared: 1 }, battle: { stage: 1, deploy: [0], roster: [{ species: 152, level: 6, exp: 300 }], seed: 5, commands: [] }, at: 3 });
   const mig = decodeSave(pack, v1, N, G.saveWorld);
@@ -288,7 +288,10 @@ if (gym) {
   const back = decodeSave(pack, encodeSave(rec.record.run, rec.record.battle, 9), N);
   let m2 = C.press(C.init({ seed: 3, saved: back }), 'a').model;
   c.eq([m2.scene, m2.run.roster[0].held], ['world', ID['Oran Berry']], 'reload: CONTINUE, member 1 still holds the Oran Berry');
-  if (!m2.wmenu) m2 = C.press(m2, 'a').model; m2 = C.press(m2, 'a').model; while (m2.cur !== m2.run.roster.length) m2 = C.press(m2, 'right').model; m2 = C.press(m2, 'a').model;
+  if (!m2.wmenu) m2 = C.press(m2, 'a').model;
+  // (F97) with no story battle waiting here the menu opens on BACK: the cursor up to the cleared Gym (a replay), then A -> DEPLOY
+  for (let i = 0; i < 12 && C.menuRows(m2, m2.wsel)[m2.wmenu.cursor].id !== 'stage'; i++) m2 = C.press(m2, 'up').model;
+  m2 = C.press(m2, 'a').model; c.eq(m2.scene, 'deploy', 'the replay opens DEPLOY'); for (let i = 0; i < 20 && m2.cur !== m2.run.roster.length; i++) m2 = C.press(m2, 'right').model; m2 = C.press(m2, 'a').model;
   const P0 = C.stage(m2).model.sim.units.find((u) => u.id === 'P0');
   c.eq(P0.item, ID['Oran Berry'], 'the next stage: P0 holds the Oran Berry in the sim');
   c.eq(C.stage(m2).model.sim.bag, { [ID.Potion]: 1 }, 'and the stage\'s bag is the run\'s bag');

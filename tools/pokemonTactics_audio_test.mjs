@@ -213,7 +213,12 @@ if (JR) {
 /* ---------------------------------------------------------------- 3. menus, the SOUND rows, the settings key */
 c.eq([A.menuSound('down', true, true), A.menuSound('down', true, false), A.menuSound('a', true, false), A.menuSound('b', true, true), A.menuSound('a', false, true)], ['se_cursor', null, 'se_select', 'se_back', null], 'menu sounds: cursor only in a menu, select on A, back on B, nothing when nothing changed');
 c.eq(WORDS.sound, 'SOUND', 'the SOUND row is a ledger word');
-{ const t = C.view(C.init({ seed: 1 })); const rows = t.title.menu.rows.map((r) => r.id); c.eq(rows[rows.length - 1], 'sound', 'the title has a SOUND row (last, after CONTROLS)'); }
+{ const t = C.view(C.init({ seed: 1 })); const rows = t.title.menu.rows.map((r) => r.id); c.eq(rows[rows.length - 1], 'options', 'the title ends with OPTIONS (F98: the title keeps 7 rows at most)');
+  let o = C.init({ seed: 1 }); while (C.titleRows(o)[o.cur].id !== 'options') o = C.press(o, 'down').model; o = C.press(o, 'a').model;
+  c.eq(o.scene, 'options', 'OPTIONS opens its own menu');
+  c.ok(C.optionRows(o).some((r) => r.id === 'sound'), 'OPTIONS has the SOUND row (the title\'s SOUND moved there)');
+  while (C.optionRows(o)[o.opt].id !== 'sound') o = C.press(o, 'down').model;
+  c.ok(C.press(o, 'a').effects.some((e) => e.type === 'sound'), 'OPTIONS > SOUND opens the sound panel'); }
 { let m = C.init({ seed: 1 }); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */ m = C.press(C.press(m, 'a').model, 'a').model; m = C.press(m, 'a').model; c.ok(C.menuRows(m, m.wsel).some((r) => r.id === 'sound'), 'the world map menu has a SOUND row');
   const r = C.menuRows(m, m.wsel); while (r[m.wmenu.cursor].id !== 'sound') m = C.press(m, 'down').model; const out = C.press(m, 'a'); c.ok(out.effects.some((e) => e.type === 'sound'), 'SOUND asks the page to open the sound panel'); }
 { const mem = new Map(); const ls = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };

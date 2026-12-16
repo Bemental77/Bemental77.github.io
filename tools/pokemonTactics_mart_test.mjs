@@ -228,7 +228,7 @@ const tryStep = (s, cmd) => { try { return step(s, cmd, combat); } catch (e) { i
 /* ------------------------------------------------------------------------------------------------ 5. the save, schema 6 (5 = the story) */
 const N = G.story.stages.length, W = G.saveWorld;
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5)], [6, true, true], 'SAVE_SCHEMA 6 (integrated: the story shipped schema 5, so the MART fields are 6); schemas 4 and 5 still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5), P.SAVE_SCHEMAS_READ.includes(6)], [7, true, true, true], 'SAVE_SCHEMA 7 (integrated v1: the story shipped schema 5, the MART fields are 6, the saves track 7); schemas 4, 5 and 6 still read');
   const run4 = { starter: 155, roster: [P.newMember(pack, 155, 9), P.newMember(pack, 16, 4)], cleared: 1, at: 'cherrygrove', bag: {}, region: 'johto' };
   const back = P.decodeSave(pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: run4, battle: null, at: 0 }), N, W);
   c.eq(back && [back.migrated, back.run.money, back.run.box, back.run.dex, back.run.repel, back.run.center], [true, 3000, [], { seen: [16, 155], caught: [16, 155] }, 0, 'newbark'],
@@ -236,7 +236,7 @@ const N = G.story.stages.length, W = G.saveWorld;
   const ok5 = { ...run4, money: 500, box: [], dex: { seen: [16, 155], caught: [155] }, repel: 2, center: 'cherrygrove' };
   c.ok(!!P.decodeSave(pack, P.encodeSave(ok5), N, W), 'a valid schema-6 run decodes');
   { const b5 = P.decodeSave(pack, JSON.stringify({ v: 5, kind: 'tactics.campaign', run: { ...run4, story: {} }, battle: null, at: 0 }), N, W);
-    c.eq(b5 && [b5.migrated, b5.run.money, b5.run.box, b5.run.repel, b5.run.center, J(b5.run.story)], [true, 3000, [], 0, 'newbark', '{}'], 'a schema-5 (story) save migrates to 6: the story kept, the [mart] fields added'); }
+    c.eq(b5 && [b5.migrated, b5.run.money, b5.run.box, b5.run.repel, b5.run.center, J(b5.run.story)], [true, 3000, [], 0, 'newbark', '{}'], 'a schema-5 (story) save migrates (through 6): the story kept, the [mart] fields added'); }
   const bad = { money: -1, money2: 1000000, box: 'x', nick: 'ABCDEFGHIJK', dexUnsorted: { seen: [155, 16], caught: [] }, repel: 6, center: 'nowhere' };
   for (const [k, v] of Object.entries(bad)) {
     const r = { ...ok5 };
@@ -268,10 +268,10 @@ function openRow(m, id) {
   let o = openRow(atNode(base), 'mart');
   c.ok(o.rows.some((r) => r.id === 'mart' && r.label === WORDS.mart), 'Cherrygrove\'s menu has the POKe MART row');
   c.eq(openRow(atNode({ ...base, at: 'newbark' }), 'mart').rows.some((r) => r.id === 'mart'), false, 'New Bark (no ROM mart): no MART row');
-  {                                                                              // the ten-row menu scrolls (eight shown) (integration: the catch track's PC row too)
+  {                                                                              // the twelve-row menu scrolls (seven shown) (integration: the catch track's PC row, the saves track's BOX row)
     let w = atNode(base); if (!w.wmenu) w = C.press(w, 'a').model;
     const v0 = C.view(w).menu; w = C.press(w, 'up').model; const v1 = C.view(w).menu;
-    c.eq([o.rows.length, v0.rows.length, v0.more, v0.less, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.less], [10, 8, true, false, 2, 7, 'title', true], 'the node menu: ten rows (PC + MART), eight shown; UP from the first row wraps to TITLE and the window scrolls');
+    c.eq([o.rows.length, v0.rows.length, v0.down, v0.up, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.up], [12, 7, false, true, 5, 5, 'title', true], 'the node menu (integrated v1: + the saves track\'s BOX row): twelve rows (BOX + PC + MART), seven shown (CGEOM.wmenu.max, the window scrolled to the cursor with {UP} at its top); UP reads TITLE');
     shot(w, 'menu-scrolled');
   }
   m = o.m;

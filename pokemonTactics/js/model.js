@@ -1553,7 +1553,7 @@ export function createTactics(env) {
           extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: statLabel(k), stage: u.stages[k] })),
           ability: ab ? { label: word('ability'), name: ab.name, desc: ab.desc } : null,
           nature: na ? { label: word('nature'), name: na.name, up: na.up !== na.down ? statLabel(na.up) : null, down: na.up !== na.down ? statLabel(na.down) : null } : null,
-          exp: exp ? { label: word('exp'), pts: exp.pts, next: word('toNext', { n: exp.next }), into: exp.into, span: exp.span } : null,
+          exp: exp ? { label: word('exp'), pts: exp.pts, next: word('toNextN', { n: exp.next }), into: exp.into, span: exp.span } : null,
           moves: u.moves.map((mv, k) => { const mf = moveFacts(mv.id); return { name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
             range: rangeWord(s, mv), cat: mf.cat, pow: mf.power > 1 ? String(mf.power) : word('none'), acc: mf.acc > 0 ? String(mf.acc) : word('none'), desc: mf.desc,
             why: mv.kind === 'off' ? word('offMove') : !(mv.pp > 0) ? word('noPp') : null }; }),
