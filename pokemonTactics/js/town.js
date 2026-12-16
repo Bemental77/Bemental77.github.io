@@ -109,7 +109,7 @@ export function createTown(env) {
     ow.map = { group: map.group, num: map.num };
     ow.player.x = x; ow.player.y = y; ow.player.walk = null; ow.player.mv = null; ow.player.hidden = false; if (dir) ow.player.dir = dir;
     const mm = mapOf(ow.map);
-    ow.player.z = mm.inside(x, y) ? mm.elevation[y * mm.width + x] : 0;
+    ow.player.z = 0;                 // the game spawns the player from a template at elevation 0 (pokeemerald / pokefirered InitPlayerAvatar): the first step sets it
     ow.cam = { x: 0, y: 0, mv: null, walk: null };
     ow.tiles = {}; ow.monpic = null; ow.msg = null; ow.choice = null; ow.door = null;
     clearTemps(S);
@@ -164,10 +164,11 @@ export function createTown(env) {
       givemon(species, level, item) { const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
       item(op, id, n) { return hooks.item ? hooks.item(op, id, n) : (op === 'check' ? 0 : 1); },
       special(id) {
-        const meaning = ops.specials ? ops.specials[id] : undefined;
+        const meaning = typeof id === 'string' ? id : ops.specials ? ops.specials[id] : undefined;      // a string: a native routine's meaning (ops.natives)
         if (meaning === undefined) { if (!ow.unknown.includes(id)) { ow.unknown.push(id); ow.events.push({ type: 'special', id, meaning: null }); } return 0; }
         if (meaning === 'heal') ow.events.push({ type: 'heal' });
-        return hooks.special ? hooks.special(meaning, id) | 0 : 0;
+        const r = hooks.special ? hooks.special(meaning, id) : 0;
+        return r && typeof r === 'object' ? r : r | 0;                       // an object: a wait (the starter choice the native screen was)
       },
       monpic(species, x, y) { ow.monpic = species ? { species, x, y } : null; },
       door(op, x, y) { ow.door = { op, x, y, t: silent ? 0 : 16 }; },
@@ -267,16 +268,19 @@ export function createTown(env) {
   }
   function stepDone(ow, S) {
     const p = ow.player, m = mapOf(ow.map);
-    if (m.inside(p.x, p.y)) { const e = m.elevation[p.y * m.width + p.x]; if (e !== 0 && e !== 15) p.z = e; }
-    const w = warpAt(ow, p.x, p.y);
-    if (w && !ow.justWarped) { warpTo(ow, S, w); return; }
-    ow.justWarped = false;
+    // ObjectEventUpdateElevation: the cell's elevation, 0 included, unless this cell or the one left is 15 (a bridge keeps the height it had)
+    if (m.inside(p.x, p.y)) { const e = m.elevation[p.y * m.width + p.x], [dx, dy] = DXY[p.dir], px = p.x - dx, py = p.y - dy, pe = m.inside(px, py) ? m.elevation[py * m.width + px] : 0; if (e !== 15 && pe !== 15) p.z = e; }
+    // the game's order (TryStartStepBasedScript): a coord event on the tile first, then the warp on it (SoulGold's Route 31 gate puts its Violet City
+    // set-up script on the warp tile itself)
     const ce = (m.events.coords || []).map((c, i) => ({ ...c, i })).filter((c) => c.x === p.x && c.y === p.y && (c.elevation === 0 || c.elevation === p.z || p.z === 0));
     for (const c of ce) {
       const s = addrOf(c.script);
       if (!(s > 0)) continue;
-      if (c.trigger === 0 || varRaw(S, c.trigger) === (c.index & 0xffff)) { start(ow, S, s, { coord: c.i }); return; }
+      if (c.trigger === 0 || varRaw(S, c.trigger) === (c.index & 0xffff)) { ow.justWarped = false; start(ow, S, s, { coord: c.i }); return; }
     }
+    const w = warpAt(ow, p.x, p.y);
+    if (w && !ow.justWarped) { warpTo(ow, S, w); return; }
+    ow.justWarped = false;
   }
   function interact(ow, S) {
     const p = ow.player, [dx, dy] = DXY[p.dir], m = mapOf(ow.map);
@@ -310,12 +314,17 @@ export function createTown(env) {
     if (w) {
       if (w.kind === 'delay') ow.delay = w.frames;
       else if (w.kind === 'sound') ow.delay = w.frames;
-      else if (w.kind === 'choice') ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB };
+      else if (w.kind === 'choice') ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}) };
       else if (w.kind === 'stop') { ow.events.push({ type: 'stop', pc: w.pc, op: w.op }); vm.resume(); end(ow); }
       else if (w.kind === 'warp') { vm.resume(); end(ow); }
     } else end(ow);
   }
-  function end(ow) { ow.msg = null; ow.choice = null; ow.monpic = null; ow.trig = null; ow.ff = false; ow.events.push({ type: 'scriptEnd' }); }
+  function end(ow) {
+    ow.msg = null; ow.choice = null; ow.monpic = null; ow.trig = null; ow.ff = false; ow.events.push({ type: 'scriptEnd' });
+    // a script that ends with the screen faded out went to a screen this site does not draw (SoulGold's clock setting, special 0xA5): the game comes
+    // back from such a screen by reloading the map, which fades in -- so the picture fades back in (a warp in flight keeps its own fade)
+    if (ow.fade.target === FADE_STEPS && !(ow.pending && ow.pending.warp)) ow.fade.target = 0;
+  }
   const running = (ow) => !ow.vm.done || !!ow.vm.wait;
   const screensOf = (ow) => (ow.msg ? textScreens(rom, ops, ow.msg.addr, namesFor(ow)) : null);
   function namesFor(ow) {

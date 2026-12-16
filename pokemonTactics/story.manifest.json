@@ -6,6 +6,7 @@
   "order": ["johto", "kanto-uv", "kanto"],
   "regions": {
     "johto": {
+      "beats": "story.beats.johto.json",
       "starters": {
         "level": 5,
         "species": [152, 155, 158],

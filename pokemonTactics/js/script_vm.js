@@ -62,7 +62,12 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
     const w = R.wait;
     R.wait = null;
     if (!w) return;
-    if (w.kind === 'choice') result(value | 0);
+    if (w.kind === 'choice') {
+      result(value | 0);
+      // a choice made on a screen the engine draws itself (SoulGold's starter case: ops.natives): the chosen value goes into the vars the ROM's script
+      // reads next (w.sets: [[var, 'value' | 'index']]), and w.give gives the chosen Pokemon at that level (the native screen's own givemon)
+      if (Array.isArray(w.values)) { const i = value | 0, v = w.values[i]; if (v !== undefined) { for (const [k, what] of w.sets || []) vs(k, what === 'index' ? i : v); if (w.give) host.givemon(v, w.give, 0); } }
+    }
     if (w.kind === 'battle' && w.tb) {
       const t = w.tb, r = value && value.result;
       if (r === 'won') { flagSet(st, ops.trainerFlag(t.trainer)); R.pc = t.cont > 0 ? t.cont : (t.type === 9 || t.type === 3 ? t.next : -1); if (R.pc < 0) finish(); }   // types 3 (no intro: a scripted battle) and 9 return to the script (pokefirered battle_setup.c: the script's return address)
@@ -107,7 +112,12 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'setorcopyvar': vs(a[0], vg(a[1])); return null;
       case 'compare_var_to_value': R.cmp = cmp3(varRaw(st, a[0]), a[1]); return null;
       case 'compare_var_to_var': R.cmp = cmp3(varRaw(st, a[0]), varRaw(st, a[1])); return null;
-      case 'callnative': { const n = ops.callnative ? ops.callnative(a[0]) : undefined; if (Number.isInteger(n)) R.pc += n; return null; }
+      case 'callnative': {
+        const n = ops.callnative ? ops.callnative(a[0]) : undefined; if (Number.isInteger(n)) R.pc += n;
+        const nat = ops.natives ? ops.natives[a[0]] : undefined;              // a native routine the story needs (a named meaning, the host's special)
+        if (nat) { const r = host.special(nat, R); if (r && typeof r === 'object' && r.kind) return wait(r); }
+        return null;
+      }
       case 'special': { const r = host.special(a[0], R); if (r && typeof r === 'object' && r.kind) return wait(r); return null; }
       case 'specialvar': { const r = host.special(a[1], R); vs(a[0], typeof r === 'number' ? r : 0); return null; }
       case 'waitstate': return null;
@@ -164,7 +174,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'checktrainerflag': R.cmp = flagGet(st, ops.trainerFlag(vg(a[0]))) ? 1 : 0; return null;
       case 'settrainerflag': flagSet(st, ops.trainerFlag(vg(a[0])), true); return null;
       case 'cleartrainerflag': flagSet(st, ops.trainerFlag(vg(a[0])), false); return null;
-      case 'message': case 'messageautoscroll': { const t = a[0] > 0 ? a[0] : (R.regs[0] > 0 ? R.regs[0] : -1); host.message(t, R.bufs.slice(), R.color, R.sign); return null; }
+      case 'message': case 'messageautoscroll': case 'messageinstant': case 'pokenavcall': { const t = a[0] > 0 ? a[0] : (R.regs[0] > 0 ? R.regs[0] : -1); host.message(t, R.bufs.slice(), R.color, R.sign); return null; }
       case 'waitmessage': return wait({ kind: 'text' });
       case 'closemessage': host.closeMessage(); return null;
       case 'lockall': host.lock(true); return null;

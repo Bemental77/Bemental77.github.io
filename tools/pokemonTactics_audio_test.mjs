@@ -241,14 +241,27 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
       await p.waitFor(`${H}.sound.director.state().cur`, { timeoutMs: 30000 }).catch(() => null);
       c.eq(await want(), 'title>title', 'the title asks for MUS-TITLE');
       c.eq(await dir(), songIndex('title'), 'the engine plays ROM song ' + songIndex('title') + ' on the title');
-      // NEW GAME -> starter -> world
+      // NEW GAME -> Johto's story: the chapter card, then the bedroom, with the bedroom map's ROM music (the starter, and its cry, come in Elm's lab:
+      // tools/pokemonTactics_story_johto_test.mjs plays to it in the page)
       const goRow = async (id) => { for (let i = 0; i < 8; i++) { const v = await p.eval(`${H}.cview().title.menu`); if (v.rows[v.cursor].id === id) break; await p.eval(`${H}.press('down')`); } };
-      await goRow('new'); for (let i = 0; i < 6 && (await p.eval(`${H}.campaign().scene`)) !== 'world'; i++) { await p.eval(`${H}.press('a')`); await sleep(120); } await sleep(300);
-      c.eq(await p.eval(`${H}.campaign().scene`), 'world', 'NEW GAME -> starter -> the world map');
-      await p.waitFor(`(${H}.sound.director.state().cur || {}).index === ${songIndex(plan.nodes[idx('newbark')])}`, { timeoutMs: 20000 }).catch(() => null);
-      c.eq(await dir(), songIndex(plan.nodes[idx('newbark')]), 'the world map plays New Bark\'s ROM map music in the page');
-      c.ok((await p.eval(`${H}.audio().cries`)) >= 1, 'choosing the starter played its cry in the page');
+      await goRow('new'); for (let i = 0; i < 8 && (await p.eval(`${H}.campaign().scene`)) !== 'ow'; i++) { await p.eval(`${H}.press('a')`); await sleep(120); } await sleep(300);
+      c.eq(await p.eval(`${H}.campaign().scene`), 'ow', 'NEW GAME -> Johto\'s story: the overworld (the bedroom)');
+      const owKey = await p.eval(`${H}.audio().want`);
+      const owSong = songIndex(String(owKey).split('>')[0]);
+      await p.waitFor(`(${H}.sound.director.state().cur || {}).index === ${owSong}`, { timeoutMs: 20000 }).catch(() => null);
+      c.ok(owSong !== null && owSong !== songIndex('title') && (await dir()) === owSong, 'the bedroom plays its ROM map music in the page', owKey);
       c.ok((await p.eval(`${H}.audio().sfx`)) >= 1, 'menu presses played ROM menu sounds');
+      // the world map: a Johto run of one stage won (schema 4, before the story) CONTINUEs there, settled
+      const run1 = { v: 4, kind: 'tactics.campaign', run: { starter: 155, roster: [(await tmod('progress.js')).newMember(G.regions.johto.pack, 155, 9)], cleared: 1, at: 'newbark', bag: {}, region: 'johto' }, battle: null, at: 1 };
+      await p.eval(`localStorage.setItem('tactics.campaign.v1', ${J(JSON.stringify(run1))})`);
+      await p.navigate(BASE + '/pokemonTactics/?seed=7');
+      await p.waitFor(`${H} && ${H}.state === 'ready' && ${H}.audio && ${H}.audio()`, { timeoutMs: 90000 });
+      await p.tap(r.x, r.y); await sleep(300);
+      await goRow('continue'); for (let i = 0; i < 6 && (await p.eval(`${H}.campaign().scene`)) !== 'world'; i++) { await p.eval(`${H}.press('a')`); await sleep(120); } await sleep(300);
+      c.eq(await p.eval(`${H}.campaign().scene`), 'world', 'CONTINUE (Johto, one stage won) -> the world map');
+      const nodeSong = songIndex(plan.nodes[await p.eval(`${H}.campaign().wsel`)]);
+      await p.waitFor(`(${H}.sound.director.state().cur || {}).index === ${nodeSong}`, { timeoutMs: 20000 }).catch(() => null);
+      c.eq(await dir(), nodeSong, 'the world map plays the node\'s ROM map music in the page');
       // the SOUND row opens the panel; change the music volume; reload; it persists under tactics.audio
       await p.eval(`${H}.press('a')`); for (let i = 0; i < 20; i++) { const ok = await p.eval(`(() => { const c = ${H}.campaign(); return c.wmenu && ${H}.cview().menu.rows[c.wmenu.cursor].id === 'sound'; })()`); if (ok) break; await p.eval(`${H}.press('down')`); }
       await p.eval(`${H}.press('a')`); await sleep(400);

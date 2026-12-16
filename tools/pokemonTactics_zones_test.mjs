@@ -53,7 +53,9 @@ if (old) {
   const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild', 'fog', 'reinforce'];   // [mapx] Track C's stage fields (mapx_stage.js) aside too
   const MAPX_KEYS = ['fog', 'reinforce'];
   const unMapx = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of MAPX_KEYS) delete o[k]; return o; }) });
-  const unGenre = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) });
+  // [story] the story track adds one key to Johto: its beat file's name (`beats`, story.beats.johto.json); everything else is as it was
+  const unStory = ({ beats: _b, ...blk }) => blk;
+  const unGenre = (blk) => ({ ...unStory(blk), stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) });
   // (rules version 3, F71) Sprout Tower 2F was unwinnable: its two trainers stand on floors the ROM does not join. It now starts at the west
   // ladder (ROM warp 0) with the west sage only (RULES.md "Objectives"); that is the one non-genre change to the old Johto block
   const v3Patch = (blk) => ({ ...blk, stages: blk.stages.map((st) => (st.id === 'sprout2' ? { ...st, entryWarp: 0, trainers: st.trainers.slice(0, 1) } : st)) });
@@ -66,10 +68,11 @@ if (old) {
     // sage GUARD), Violet Gym's first trainer CHARGE (F74); every other stage is the genre track's own exactly
     const CHANGED = ['cherrygrove', 'sprout2', 'violet-gym'];
     const keep = (blk) => ({ ...blk, stages: blk.stages.filter((st) => !CHANGED.includes(st.id)) });
-    c.eq(keep(unMapx(storyManifest.regions.johto)), keep(johtoGenre), 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly, the three rules-version-3 stages aside');
+    c.eq(keep(unStory(unMapx(storyManifest.regions.johto))), keep(johtoGenre), 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly, the three rules-version-3 stages aside');
     const by = (id) => unMapx(storyManifest.regions.johto).stages.find((st) => st.id === id);
     c.eq([by('cherrygrove').objective, by('cherrygrove').trainers[0].ai, by('sprout2').objective, by('sprout2').extraWild, by('sprout2').trainers.map((t) => [t.id, t.ai]), by('violet-gym').trainers.map((t) => t.ai || null)],
       [{ kind: 'survive', turns: 3 }, 'charge', { kind: 'seize', cell: [10, 16] }, 2, [[491, 'guard']], ['charge', null, 'boss']], 'the rules-version-3 stage changes are exactly the documented ones');
+    c.eq(storyManifest.regions.johto.beats, 'story.beats.johto.json', 'Johto names its story beat file');   // [story]
   }
   c.eq([storyManifest.version, storyManifest.deploy, storyManifest.sectionNames], [version, deploy, sectionNames], 'the shared keys (version, deploy, section names) are unchanged');
   // the Johto story and world, loaded from the OLD schema-1 manifest and from the NEW schema-2 manifest: deep-equal
@@ -351,9 +354,9 @@ async function browserJourney(page) {
   const camp = () => ev(`${H}.campaign()`);
   const canvasRect = () => ev(`(() => { const c = document.getElementById('hub'), b = c.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; })()`);
   const tapAt = async (x, y) => { const r = await canvasRect(); await page.tap(r.x + (x / 240) * r.w, r.y + (y / 160) * r.h); await sleep(80); };
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   await key('a');
   let cv = await ev(`${H}.cview()`);
@@ -364,7 +367,7 @@ async function browserJourney(page) {
   // a stored SoulGold Kanto run (the hidden zone) still CONTINUEs after a reload
   const legacy = P.encodeSave({ starter: 4, roster: [{ species: 4, level: 5, exp: 0, held: 0 }], cleared: 0, at: 'pallet', bag: {}, region: 'kanto' }, null, 1);
   await ev(`localStorage.setItem('tactics.campaign.v1', ${JSON.stringify(legacy)})`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   c.eq((await ev(`${H}.cview()`)).title.menu.rows.map((r) => r.id)[0], 'continue', 'browser: a stored SoulGold Kanto run offers CONTINUE');
   await key('a');
@@ -373,7 +376,7 @@ async function browserJourney(page) {
   await ev(`${H}.tick(1)`); await shot('b04_kanto_world');
   // Johto unchanged: a fresh profile, NEW GAME -> JOHTO -> the starter -> New Bark Town
   await ev(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   await key('a'); await ev(`${H}.tick(1)`); await key('a'); await key('a');   // [trackA:fainting] (the fainting-mode picker: CASUAL)
   c.eq([(await camp()).scene, (await camp()).zone], ['starter', 'johto'], 'browser: NEW GAME -> JOHTO -> CASUAL opens the Johto starters');

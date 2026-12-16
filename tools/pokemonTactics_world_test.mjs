@@ -352,9 +352,9 @@ async function browserJourney(page) {
     for (let i = 0; i < 10 && v.menu.rows[v.menu.cursor].id !== id; i++) { await key('down'); v = await ev(`${H}.cview()`); }
     await key('a');
   };
-  await boot(BASE + '/pokemonTactics/?seed=' + jSeed);
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + jSeed);
   await ev(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=' + jSeed);
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + jSeed);
   await ev(`${H}.pause(true)`);
   await key('a');
   if ((await ev(`${H}.campaign().scene`)) === 'zone') await key('a');      // (zones) CHOOSE A STARTING ZONE: JOHTO
@@ -406,7 +406,7 @@ async function browserJourney(page) {
   const saved = await ev(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
   c.ok(saved && saved.v === SAVE_SCHEMA && saved.run.region === 'johto' && saved.run.at === 'cherrygrove' && saved.battle === null && saved.run.roster.every((m) => m.hp === undefined), 'browser: autosaved (schema ' + SAVE_SCHEMA + ', Johto, at Cherrygrove, healed)', J(saved && saved.run));
   await ev(`${H}.pause(false)`);
-  await boot(BASE + '/pokemonTactics/?seed=' + (jSeed + 5));
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + (jSeed + 5));
   await ev(`${H}.pause(true)`);
   cv = await ev(`${H}.cview()`);
   c.eq(cv.title.menu.rows[0].id, 'continue', 'browser reload: CONTINUE is offered first');

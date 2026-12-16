@@ -23,7 +23,8 @@
 //                          (both, and the heal fanfare, play to their END whatever screen comes next -- then that screen's song)
 //   Pokemon Center         'pokecenter' (400) after the heal fanfare (946)
 //   cries                  a unit that faints, on the first frame of its faint ANIMATION (the Arena's 'faint' cry + SE se_faint, as the Arena's onFaint),
-//                          a Pokemon that joins (a starter chosen, a recruit; not a roster read back by CONTINUE)
+//                          a Pokemon that joins (a starter chosen, a recruit; not a roster read back by CONTINUE), and the story's ROM scripts'
+//                          playmoncry (the overworld's 'owAudio' effect: the starter popping out of its ball in Elm's lab)
 //   hit sounds             the Arena's se_hit_normal / super / weak (the battle script's SE 13 / 14 / 12) at the start of a hit's HP drain
 //   VERSUS                 the lobby keeps the title song; a match plays 'battle_normal' (site choice: no trainer class), then this player's result
 //   menu sounds            the Arena's se_cursor / se_select / se_back (the ROM's SE) on menu moves, confirms and backs; none for moving the map cursor,
@@ -116,7 +117,11 @@ export function songFor(c, plan0) {
     case 'title': case 'zone': case 'fmode' /* [trackA:fainting] */: case 'starter': return T('title', 'title');
     case 'world': case 'party': case 'member': case 'bag': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
-    case 'ow': case 'card': case 'chron': return c.ow && c.ow.music > 0 && (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');   // (story) the ROM map's own song
+    case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
+      if (!(c.ow && c.ow.music > 0)) return T('town');
+      const z = c.run ? c.run.region : c.zone;
+      return z === 'johto' ? T(songKey(c.ow.music)) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');
+    }
     case 'center': return T('heal', 'pokecenter');
     case 'prepmap':                                            // [track-b:prep] PREPARATIONS' map: the deploy screen's song
     case 'deploy': {
@@ -279,7 +284,9 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     /** every frame while VERSUS owns the picture */
     updateVersus(vstate, vview) { if (A.plan) want(versusSongFor(vstate, vview)); },
     /** after a step of the model: cries + the menu sound */
-    step(before, after, action, inMenu) {
+    step(before, after, action, inMenu, effects = null) {
+      // the overworld's ROM script asked for a cry (playmoncry: the species in that ROM's numbering; a zone on the second ROM: its SoulGold twin's)
+      for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'cry' && e.id > 0) { const zz = A.plan && A.plan.zones ? A.plan.zones[e.region] : null; const sp = zz && zz.cry ? zz.cry(e.id) : e.id; if (sp) cry(sp, 'normal'); }
       const h = hitSoundBetween(before && before.inner, after && after.inner);
       if (h) sfx(h);
       const z = after && after.run && A.plan && A.plan.zones ? A.plan.zones[after.run.region] : null;      // a zone on the second ROM: its SoulGold twin's cry
