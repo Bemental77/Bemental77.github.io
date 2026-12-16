@@ -2,9 +2,11 @@
 // person would: given the game's model (model.js, plain JSON), next() says which ONE button to press next ('up' 'down' 'left' 'right' 'a' 'b'), or 'tick'
 // when the game is showing something (an animation, a message, the enemy phase) and only time is needed, or null when the stage is over.
 //
-// THE PLAN for a unit is greedy and deterministic: among every cell it can stop on, every damaging move with PP and every cell that move can be aimed at,
-// the one with the most expected damage on foes (a knock-out counts 1000 more); ties to the lower stop, then move, then cell. With no target in reach it
-// walks to the stop nearest a foe and waits. The plan is carried out with the cursor, the menus, the target cycle and the forecast's A, exactly as by keys.
+// THE PLAN for a unit is greedy and deterministic and uses THE ENEMY AI'S OWN SCORES (foe_ai.js scoreCandidate / scoreStatus, side-agnostic): among every
+// cell it can stop on, every damaging move with PP and every cell that move can be aimed at, the best score (expected damage + knock-out bonus - the
+// counter it walks into; an aim that only hits allies is skipped), then the status moves, which replace it only when worth strictly more; ties to the lower
+// stop, then move, then cell. With no target in reach it walks to the stop nearest a foe and waits. (Before the status layer it scored damage only; the
+// AI now lowers stats and inflicts status, so a damage-only player was no longer a fair witness of what a person can win.) The plan is carried out with the cursor, the menus, the target cycle and the forecast's A, exactly as by keys.
 //
 //   import { makePlayer } from './pokemonTactics_play.mjs';
 //   const p = makePlayer(game);            // game = pokemonTactics/js/game.js buildGame(...)
@@ -35,6 +37,7 @@ function walkCost(s, u, foes) {
   }
   return dist;
 }
+const { scoreCandidate, scoreStatus } = await tm('foe_ai.js');
 
 export function planFor(game, s, uid) {
   const u = unitById(s, uid), W = s.terrain.w, combat = game.combat;
@@ -45,16 +48,19 @@ export function planFor(game, s, uid) {
       const mv = u.moves[k];
       if (mv.kind !== 'damage' || !(mv.pp > 0)) continue;
       for (const tc of shapeCells(s, uid, k, stop)) {
-        const tids = targetsOf(s, uid, k, stop, tc);
-        if (!tids.length) continue;
-        let score = 0;
-        for (const tid of tids) {
-          const d = unitById(s, tid), f = combat.forecast(u, d, mv.id);
-          const exp = ((f.min + f.max) * f.hitPct) / 2;
-          score += d.side === u.side ? -exp : exp + (f.min >= d.hp ? 100000 : 0);
-        }
-        if (score <= 0) continue;
-        if (!best || score > best.score) best = { score, stop, k, tc };
+        const sc = scoreCandidate(s, u, k, stop, tc, combat);
+        if (!sc || (sc.exp <= 0 && sc.ko === 0)) continue;
+        if (!best || sc.score > best.score) best = { score: sc.score, stop, k, tc };
+      }
+    }
+  }
+  for (const stop of stops) {
+    for (let k = 0; k < u.moves.length; k++) {
+      const mv = u.moves[k];
+      if (mv.kind !== 'status' || !(mv.pp > 0)) continue;
+      for (const tc of shapeCells(s, uid, k, stop)) {
+        const sc = scoreStatus(s, u, k, stop, tc, combat);
+        if (sc && (!best || sc.score > best.score)) best = { score: sc.score, stop, k, tc };
       }
     }
   }

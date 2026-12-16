@@ -28,7 +28,8 @@ export function createVersusScreen({ ui }) {
     });
   }
   function cell(f, x, y, w, hh, c, sel, tick) {
-    ui.panel(f, x, y, w, hh, sel ? 'sel' : c.on ? 'normal' : 'grey', true);
+    ui.panel(f, x, y, w, hh, c.on ? 'normal' : 'grey', true);           // the fill is the state (picked / not), the ROM ring is the cursor
+    if (sel) h.ring(f, x, y, w, hh);
     ui.drawIcon(f, c.species, x + 1, y, { bob: sel && ((tick >> 4) & 1) === 1, clip: [y, y + hh], centerIn: [y, y + hh] });
     const lv = '{LV}' + c.level, lvw = h.width('small', lv);
     h.textRight(f, 'small', lv, x + w - 3, y - 3);

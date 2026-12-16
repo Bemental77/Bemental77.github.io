@@ -37,6 +37,7 @@ for (const [stageId, seed] of [['route30', 1], ['route31', 2]]) {
   const r = G.press(cc, 'a'); cc = r.model;
   c.ok(!r.effects.some((e) => e.type === 'badSave' || e.type === 'battleDropped') && cc.scene === 'battle' && !!cc.run, stageId + ': CONTINUE resumes the battle, the run kept', J(r.effects.map((e) => e.type)));
   c.eq(cc.inner.sim.plain, 1, stageId + ': ... under the old rules (plain)');
+  c.ok(cc.inner.sim.units.every((u) => u.moves.every((mv) => mv.kind !== 'status' && mv.drain === undefined && mv.recoil === undefined)) && cc.inner.sim.units.every((u) => !u.st), stageId + ': ... with no status layer (version 1 had none: status, draining and recoil moves are off, no unit has a condition)');
   c.eq(hash(cc.inner.sim), hash(o.m.sim), stageId + ': ... byte-identical to the battle as it was saved');
   c.ok(!cc.inner.sim.objective, stageId + ': ... with no objective (a rout, as it began)');
   // saved again, it stays an old-rules battle
@@ -77,8 +78,14 @@ for (const [stageId, seed] of [['route30', 1], ['route31', 2]]) {
   const T = quick.tactics, p = makePlayer(quick);
   let m = T.begin(4);
   for (let i = 0; i < 200000 && !m.sim.over && !(m.log.length >= 30 && m.sim.phase === 0 && m.scene === 'map' && !T.busy(m)); i++) { const k = p.next(m); m = (k === 'tick' || k === null ? T.tick(m) : T.press(m, k)).model; }
-  const old = T.begin(4, { seed: 4, commands: T.commands(m) });
+  // a battle PLAYED under the old rules: its first command (the opening move) resumed with no genre part, then played on (state.plain stays in the state)
+  let mo = T.begin(4);
+  for (let i = 0; i < 200000 && !mo.sim.over && mo.log.length < 1; i++) { const k = p.next(mo); mo = (k === 'tick' || k === null ? T.tick(mo) : T.press(mo, k)).model; }
+  mo = T.begin(4, { seed: 4, commands: T.commands(mo) });
+  for (let i = 0; i < 200000 && !mo.sim.over && !(mo.log.length >= 30 && mo.sim.phase === 0 && mo.scene === 'map' && !T.busy(mo)); i++) { const k = p.next(mo); mo = (k === 'tick' || k === null ? T.tick(mo) : T.press(mo, k)).model; }
+  const old = T.begin(4, { seed: 4, commands: T.commands(mo) });
   c.eq(old.sim.plain, 1, 'a quick save with no genre part resumes under the old rules');
+  c.ok(mo.log.length >= 30 && hash(old.sim) === hash(mo.sim), '... byte-identical to the old-rules battle as it was saved (' + mo.log.length + ' commands)');
   const now = T.begin(4, { seed: 4, commands: T.commands(m), genre: T.genreSave(m) });
   c.ok(!now.sim.plain && hash(now.sim) === hash(m.sim), 'a quick save of the new build resumes byte-identical under the new rules');
 }

@@ -1,7 +1,11 @@
 // pokemonTactics/js/units.js -- Unit records and MoveMeta from the pack (CONTRACT.md §4).
 //
 //   levelUpMoves(pack, species, level) -> int[]          the last four distinct level-up moves at or below `level` (tower_sets.js levelUpMoves, copied)
-//   moveMeta(pack, moveId) -> MoveMeta                   { id, pp, maxPp, target, contact, kind: 'damage'|'selfStat'|'off', self }
+//   moveMeta(pack, moveId) -> MoveMeta                   { id, pp, maxPp, target, contact, kind: 'damage'|'selfStat'|'status'|'off', self, ... }
+//     damage: + fx (the ROM's secondary effects Tactics runs: [{ k: 'status'|'confuse'|'flinch'|'tri'|'stat', s?, foe?, self?, chance }]),
+//             drain / recoil (percent of the damage dealt, the engine's MOVE_ARGS) when the move has them
+//     status: a category-2 move aimed at foes (target 1 or 6) that inflicts a major status (inflict: engine ST code), confuses (conf: true)
+//             or lowers the foe's stats (foe: { stat: delta })
 //   squadUnits(pack, { species: int[], level }) -> Unit[]   the player's squad, ids P0.. (nature 0, ability slot 0, no item, EV 0, IV 31: site choices)
 //   foeUnits(pack, trainer) -> Unit[]                    a trainers_rom.js Trainer's party, ids F0.. (ROM moves as given; none -> levelUpMoves)
 //   tacticsRuleset() -> ruleset                          the Arena's standard ruleset with level.battle = null (each Pokemon fights at its own level)
@@ -12,7 +16,8 @@
 
 import { resolveRuleset, battleStats, engineSupports } from '../../pokemonarena/js/rules.js';
 import { learnableMoves } from '../../pokemonarena/js/tables.js';
-import { EFFECTS, ADDITIONAL } from '../../pokemonarena/js/engine_data.js';
+import { EFFECTS, ADDITIONAL, compileData, T } from '../../pokemonarena/js/engine_data.js';
+import { ST } from './status.js';
 
 export const SURF_MOVE = 57;
 export const PLAYER_IV = 31;          // site choice (CONTRACT.md §4): the Arena's famous sets use 31
@@ -22,7 +27,7 @@ const DAMAGE_TARGETS = [1, 6, 11];
 /** Damaging moves whose ROM mechanics are more than one previewDamage hit with no effect on the user (a charge turn, a semi-invulnerable turn,
  *  recoil, draining, a crash, a self-KO, a recharge or rampage turn, several strikes, a delayed or switching hit). M1 resolves a move as ONE
  *  previewDamage hit, so these would be played wrong; they are 'off' (greyed) until M2 runs them. Site choice (RULES.md). */
-export const OFF_EFFECT_KINDS = Object.freeze(['semiinvuln', 'solarbeam', 'twoturn', 'recoil', 'drain', 'crash', 'mindblown', 'skydrop', 'futuresight', 'uturn',
+export const OFF_EFFECT_KINDS = Object.freeze(['semiinvuln', 'solarbeam', 'twoturn', 'crash', 'mindblown', 'skydrop', 'futuresight', 'uturn',
   'finalgambit', 'triplekick', 'popbomb']);
 /** Why a damaging move is 'off' in M1, or null. Engine facts used: bytes[5] bit 0 = 2-5 hits, bit 1 = the user faints (engine_exec.js hitsOf,
  *  the Explosion rule); ADDITIONAL k 'recharge' / 'rampage'. */
@@ -60,12 +65,75 @@ export function moveMeta(pack, moveId) {
   if (!mv) throw new RangeError('unknown move ' + String(moveId));
   const ef = EFFECTS[mv.effect];
   let kind = 'off', self = null, foe = null;
-  if (mv.category !== 2 && DAMAGE_TARGETS.includes(mv.target) && engineSupports(pack).moves.has(moveId)) kind = offReason(mv) ? 'off' : 'damage';
-  else if (mv.target === 7 && ef && ef.kind === 'stats' && ef.self) { kind = 'selfStat'; self = { ...ef.self }; }
-  // a status move that only changes the TARGET's stat stages (Leer, Growl, Tail Whip, Sand Attack, Smokescreen, String Shot, Screech, Charm...): aimed like a
-  // non-contact move at a foe; its stage changes are applied by sim.js after the ROM accuracy check
+  const extra = {};
+  const supported = engineSupports(pack).moves.has(moveId);
+  if (mv.category !== 2 && DAMAGE_TARGETS.includes(mv.target) && supported) {
+    kind = offReason(mv) ? 'off' : 'damage';
+    if (kind === 'damage') {
+      const args = compileData(pack).args;
+      if (ef && ef.kind === 'drain' && Number.isInteger(args.drain[moveId])) extra.drain = args.drain[moveId];
+      if (ef && ef.kind === 'recoil' && Number.isInteger(args.recoil[moveId])) extra.recoil = args.recoil[moveId];
+      if ((ef && (ef.kind === 'drain' || ef.kind === 'recoil')) && extra.drain === undefined && extra.recoil === undefined) kind = 'off';   // no percent: not run
+      const fx = secondariesOf(mv);
+      if (fx.length) extra.fx = fx;
+    }
+  } else if (mv.target === 7 && ef && ef.kind === 'stats' && ef.self) { kind = 'selfStat'; self = { ...ef.self }; }
+  // a status move that only changes the TARGET's stat stages (Leer, Growl, Tail Whip, Sand Attack, Smokescreen, String Shot, Screech, Charm...): kind
+  // 'foeStat', aimed like a non-contact move at a foe; sim.js applies the stages after the ROM accuracy check
   else if (mv.category === 2 && (mv.target === 1 || mv.target === 6) && ef && ef.kind === 'stats' && ef.foe && !ef.self) { kind = 'foeStat'; foe = { ...ef.foe }; }
-  return { id: moveId, pp: mv.pp, maxPp: mv.pp, target: mv.target, contact: !!(mv.flags && mv.flags.contact), kind, self, foe };
+  else if (mv.category === 2 && (mv.target === 1 || mv.target === 6) && supported && ef) {
+    const args = compileData(pack).args;
+    if (ef.kind === 'status' && STATUS_OK.includes(args.statusType[moveId])) { kind = 'status'; extra.inflict = args.statusType[moveId]; }
+    else if (ef.kind === 'confuse') { kind = 'status'; extra.conf = true; }
+  }
+  return { id: moveId, pp: mv.pp, maxPp: mv.pp, target: mv.target, contact: !!(mv.flags && mv.flags.contact), kind, self, foe, ...extra };
+}
+
+const STATUS_OK = [ST.SLP, ST.PSN, ST.BRN, ST.PAR, ST.TOX];
+/** The ROM secondary effects of a damaging move that Tactics runs (engine_data.js ADDITIONAL kinds status / confuse / flinch / tri / stat), in table
+ *  order, each with its ROM chance (0 = always). Other kinds are left out (they do nothing in Tactics). */
+export function secondariesOf(mv) {
+  const out = [];
+  for (const a of mv.additional || []) {
+    const ad = ADDITIONAL[a.effect];
+    if (!ad) continue;
+    const chance = a.chance | 0;
+    if (ad.k === 'status') out.push({ k: 'status', s: ad.s, chance });
+    else if (ad.k === 'confuse' || ad.k === 'flinch' || ad.k === 'tri') out.push({ k: ad.k, chance });
+    else if (ad.k === 'stat' && (ad.foe || ad.self)) out.push(ad.self ? { k: 'stat', self: { ...ad.self }, chance } : { k: 'stat', foe: { ...ad.foe }, chance });
+  }
+  return out;
+}
+
+/** The engine ST codes a species' types block (engine_exec.js setStatus: Fire burn; Ice freeze and frostbite; Poison and Steel poison; Electric paralysis). */
+export function statusBlocks(pack, species) {
+  const ty = pack.species[species].types, out = [];
+  if (ty.includes(T.FIRE)) out.push(ST.BRN);
+  if (ty.includes(T.ICE)) out.push(ST.FRZ, ST.FBT);
+  if (ty.includes(T.POISON) || ty.includes(T.STEEL)) out.push(ST.PSN, ST.TOX);
+  if (ty.includes(T.ELECTRIC)) out.push(ST.PAR);
+  return out;
+}
+
+/** What a held item does in Tactics: the ROM's berries by hold-effect id (engine_items.js HOLD): Oran-type heal of `param` HP and Sitrus 1/4 at half
+ *  HP or less, the status cures, Persim (confusion) and Lum (all). null for any other item. */
+/** status.js runs only the CURE side of a berry (Persim, Lum, Cheri...); an HP berry (Oran, Sitrus) is the items track's, run through the Arena engine
+ *  (combat.itemOnHp), so it is never eaten twice. */
+export function cureBerry(b) { return b && (b.cures || b.conf) ? b : null; }
+export function berryOf(pack, itemId) {
+  const it = itemId ? pack.items[itemId] : null;
+  if (!it) return null;
+  const he = it.holdEffect, p = it.holdEffectParam | 0;
+  if (he === 1) return { heal: p || 10 };
+  if (he === 82) return { quarter: true };
+  if (he === 2) return { cures: [ST.PAR] };
+  if (he === 3) return { cures: [ST.SLP] };
+  if (he === 4) return { cures: [ST.PSN, ST.TOX] };
+  if (he === 5) return { cures: [ST.BRN] };
+  if (he === 6) return { cures: [ST.FRZ, ST.FBT] };
+  if (he === 8) return { conf: true };
+  if (he === 9) return { cures: [ST.SLP, ST.PSN, ST.BRN, ST.FRZ, ST.PAR, ST.TOX, ST.FBT], conf: true };
+  return null;
 }
 
 const typeIdOf = (pack, name) => { const t = pack.types.find((x) => x && x.name === name); return t ? t.id : -1; };
@@ -86,6 +154,8 @@ function makeUnit(pack, side, slot, rec) {
     stats: { atk: st.atk, def: st.def, spa: st.spa, spd: st.spd, spe: st.spe },
     stages: STAGES0(),
     moves: rec.moves.map((m) => moveMeta(pack, m.id)),
+    immune: statusBlocks(pack, rec.species),
+    item: rec.heldItem | 0, berry: cureBerry(berryOf(pack, rec.heldItem | 0)),
     rec,
     item: rec.heldItem | 0,             // (items track) the item the unit CARRIES now (0 = none): what it holds in battle and what a foe drops (items.js)
     cell: -1, elev: 0,

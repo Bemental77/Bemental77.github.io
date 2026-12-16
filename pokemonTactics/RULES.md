@@ -48,17 +48,14 @@ its own move, and a counter only follows when its target is still standing. The 
 - **Damage, type matchups, STAB and stat stages** come from the Arena's battle engine (`previewDamage` over the ROM's own tables), one hit at a time.
 - **Accuracy and critical-hit chance (site choice).** They use the move's own accuracy (with the accuracy / evasion stages) and the move's own
   critical-hit stage only. Abilities, items and weather do not change them in M1.
-- **Secondary effects are ignored in M1 (site choice).** A damaging move only does its damage: a burn or poison chance, a flinch, an accuracy drop or
-  a stat rise that the ROM attaches to it does not happen.
-- **Held items do nothing after a hit in M1 (site choice).** A foe's ROM item stays on its record, but a berry is never eaten. (Not checked: whether
-  the engine's damage preview reads any held item; whatever it does inside one hit is what you get.)
+- **Secondary effects, drain, recoil, status moves and berries** work: see "Status" below.
 - **Range (site choice).** A contact move hits an adjacent cell (range 1). A non-contact move hits range 1-2. A move that in the ROM hits "all
   adjacent Pokemon" (target code 11) hits every unit next to the user, **your own included**. A move that in the ROM hits "both foes" (code 6)
   hits the target and every foe next to it. Each target takes the full damage of one hit (no spread penalty).
 - **Moves that are off in M1 (site choice), shown greyed:**
-  - status moves other than raising your own stats (stat-lowering, status-causing, healing and the rest);
-  - damaging moves that are more than one plain hit: the user faints, a charge turn, a semi-invulnerable turn, a recharge or rampage turn, recoil,
-    draining, a crash on a miss, two or more strikes, a delayed or a switching hit (`units.js` `offReason`). They wait for M2.
+  - status moves other than raising your own stats, lowering a foe's stats, giving a major status or confusing (healing, screens, weather and the rest);
+  - damaging moves that are more than one plain hit: the user faints, a charge turn, a semi-invulnerable turn, a recharge or rampage turn, a crash
+    on a miss, two or more strikes, a delayed or a switching hit (`units.js` `offReason`). They wait for M2.
 
   A greyed damaging move that is only out of range says NO TARGET in the move panel. Moves that raise the user's own stats work and use the ROM's
   stage changes.
@@ -71,10 +68,29 @@ its own move, and a counter only follows when its target is still standing. The 
   hit stays dark on the map while you aim.
 - A unit at 0 HP faints and leaves the map.
 
+## Status (`status.js`)
+
+| | | Source |
+|---|---|---|
+| Which moves | a damaging move's secondary effects (status, confusion, flinch, Tri Attack, stat changes) at the ROM's own chance; drain and recoil at the engine's percent; a status move aimed at foes (target code 1 or 6) that gives a major status (sleep, poison, toxic, burn, paralysis), confuses, or lowers stats | ROM move table through the engine (`engine_data.js` ADDITIONAL / EFFECTS / MOVE_ARGS) |
+| Status numbers | sleep 1-3 turns, freeze thaws 1 in 5, paralysis stops 1 in 4, poison 1/8, toxic n/16 growing, burn and frostbite 1/16, confusion 2-5 turns hitting itself 33 in 100 with a 40-power typeless hit; burn halves physical and frostbite special damage | the engine's values (`engine_data.js` E), copied into `status.js` |
+| Who is immune | Fire to burn; Ice to freeze and frostbite; Poison and Steel to poison; Electric to paralysis; a unit with a status cannot take another | engine `setStatus` (abilities, weather and terrain are not modelled) |
+| WHEN (site choice) | the ROM checks status at each move attempt; here a phase is that attempt. At the start of a side's phase, each of its units in order: poison / burn / frostbite take HP, then sleep, freeze, flinch, confusion and paralysis decide whether it may act this phase. A unit that may not is marked done (greyed) and the cursor skips it. A side none of whose units may act passes straight on | **site choice** |
+| Flinch (site choice) | a flinch costs the target its next phase; a counter hit never flinches | **site choice** |
+| Status moves (site choice) | aimed like a damaging move of the same target code; accuracy per target; no damage, so no counter | **site choice** |
+| Berries | a foe's ROM held berry: Oran-type (its ROM amount) and Sitrus (1/4) at half HP or less, the status cures, Persim and Lum; eaten once | ROM item hold effects (`engine_items.js` HOLD) |
+| After a battle (site choice) | status and confusion end with the battle; only HP is carried | **site choice** |
+
+How it is shown: the ROM's battle lines (battle_text.js) for every status event; at a phase start the camera goes to the unit and its own window
+opens; the ROM's status icons (the party menu's PSN / PAR / SLP / FRZ / BRN / FRB strip, FNT while a unit faints) in the windows and at the unit's
+feet on the map; the forecast of a status move shows its hit chance and the ROM icon of the status it gives.
+
 ## The enemy (site choices)
 
 Each foe unit in turn takes the best (stop, move, target) by expected damage: (lowest + highest damage) / 2 x hit chance, plus a bonus for a likely
-knock-out, minus the counter it would take. Ties go to the lower cell, then the lower move, then the lower target cell. A foe that can reach nobody
+knock-out, minus the counter it would take. Then its status moves: one replaces the best attack only when worth strictly more. A status is worth a
+share of the target's current HP times the hit chance (sleep and freeze 50 percent, paralysis and toxic 35, burn 30 or 40 on a physical attacker,
+poison 25, confusion 30, 6 per stage of a drop while the stat is above -2), and nothing on a target that already has it or is immune. Ties go to the lower cell, then the lower move, then the lower target cell. A foe that can reach nobody
 walks toward the nearest of your units, nearest by its OWN walk (a ledge it cannot climb back is not a way to you), and waits. The enemy draws no random
 numbers of its own. Only the battle rolls are random.
 
@@ -94,8 +110,9 @@ The tags choose among the same (stop, move, target) candidates; they draw no ran
 
 ## Randomness and replays
 
-All randomness is the battle engine's generator on one seed: accuracy, then (on a hit) the critical hit, then the damage roll, per target, then the
-counter. The same seed and the same commands always give the same game in Node and in the browser (`sim.hash`, checked by the page test).
+All randomness is the battle engine's generator on one seed: accuracy, then (on a hit) the critical hit, then the damage roll, then each secondary
+effect's chance (and a sleep length or confusion length when one starts), per target, then the counter; at a phase start, the thaw, confusion
+(and its self-hit roll) and paralysis draws in unit order. The same seed and the same commands always give the same game in Node and in the browser (`sim.hash`, checked by the page test).
 
 REWIND (the turnwheel) restores the whole state, the generator included, so an attack rewound and made again rolls exactly the same: rewinding is for
 taking a different action, not for re-rolling the same one.
@@ -137,7 +154,8 @@ when a save exists (the newer of the campaign save and the quick battle's suspen
 | Level-up | the ROM growth-rate table of the species (`pack.exp`); several levels at once if the EXP allows | ROM |
 | Moves | a member always knows the last four level-up moves of its level (the ROM learnset): the newest four are learned automatically | ROM + **site choice** |
 | Evolution | on reaching the level of a ROM level-up evolution with no extra condition (method 1), the member evolves into the ROM target | ROM |
-| Recruits | after a cleared stage, choose one of the defeated trainers' Pokemon (each species + level once) to join at its ROM level, or SKIP; at most 12 in the roster. Recruits use your squad's record rule (IV 31, nature 0, EV 0) | **site choice** |
+| Recruits | after a cleared stage, choose one of the defeated trainers' Pokemon (each species + level once) to join at its ROM level, or SKIP; at most 12 in the roster. Recruits use your squad's record rule (IV 31, nature 0, EV 0). The rival's Pokemon never join, and no starter-family species (the three starters and their ROM evolutions) is ever offered, since HGSS gives exactly one starter. | **site choice** |
+| Recruits | after a cleared stage, choose one of the defeated trainers' Pokemon (each species + level once) to join at its ROM level, or SKIP; at most 12 in the roster. Recruits use your squad's record rule (IV 31, nature 0, EV 0). | **site choice** |
 | Fainting | casual: every unit is back after the stage (world v1: with the HP it ended on, a fainted one at 1 HP; a Center heals, below). Losing a stage: RETRY (a new seed) or BACK to the story map; nothing is lost | **site choice** |
 | Replaying | a cleared stage can be fought again from the story map (for EXP) | **site choice** |
 
@@ -166,16 +184,54 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 | A node's menu (A on the node you stand on) | its story stages (replay a cleared one for EXP), WILD POKeMON (routes: fight a wild battle on purpose), POKeMON CENTER (towns with a ROM Center), PARTY, SAVE, TITLE | **site choice** |
 | Wild battles | as many wild Pokemon as you may deploy (at most 4), each drawn from the map's ROM land table (time-of-day block 0) with the engine's land-slot odds 20/20/10/10/10/10/5/5/4/4/1/1 (**inferred** from the engine source, not read from this ROM's code), at a level in its slot's ROM range; IVs 15, nature 0, no item, the last four ROM level-up moves. The field is the route's ROM map cut to a rectangle, you and the wild Pokemon each starting around a map cell this site picked | ROM tables + **site choice** |
 | Wild EXP | floor(yield x L / 7), the Gen III wild formula (no trainer bonus) | ROM tables |
-| Wild recruit | after a won wild battle, one of the wild Pokemon you beat may join (or SKIP); at most 12 | **site choice** |
+| Wild recruit | after a won wild battle, one of the wild Pokemon you beat may join (or SKIP); at most 12. No starter-family species (the three starters and their ROM evolutions) is ever offered, since HGSS gives exactly one starter | **site choice** |
 | Running | B on a wild battle's deploy screen runs away (back on the map) | **site choice** |
 | HP between battles | **changed from story v1**: after a won battle each member keeps the HP it ended with (a fainted one keeps 1 HP), and a level-up does not heal. The **Pokemon Center** restores everyone (the town's own ROM Center map, its nurse and people, is drawn behind the message). Losing a battle changes nothing | **site choice** |
 | Party | the roster with HP; A on a member shows its card (the ROM front sprite, level, HP, the five stats under the ROM's own stat words, the moves with PP); SWAP then another member swaps the two (the order is the deploy screen's default) | **site choice** |
 | Mart | not in world v1 (deferred: no items in battle yet) | -- |
 
-**The save** (now **schema 3** = these world fields + the items fields below; see Items) (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
+**The save** (schema 3 = these world fields + the items fields below; see Items) (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
 `{ kind: 'story', stage, node, ... }` or `{ kind: 'wild', stage: -1, node, foes: [{ species, level }], ... }`. A schema-1 save is **migrated on
 load**: you stand on the node of the last stage you cleared (New Bark when none), a battle in progress becomes a story battle on its stage's node, and
 everyone is at full HP; it is written back as schema 2. CONTINUE returns to the world map at the saved node (or into the battle in progress).
+
+## Zones: choose a starting zone (Johto, Kanto)
+
+NEW GAME asks **CHOOSE A STARTING ZONE** in the picture (keys or a tap), then shows that zone's starters. The story manifest (schema 2) holds one block
+per zone, and the Johto block is the pre-zones manifest moved unchanged, so a Johto run plays exactly as before (the zones test checks Johto's story,
+world and nine screens against the code before the zones). A zone that does not load is left out of the list (never shown disabled); with one zone
+the list is skipped.
+
+**One zone is one ROM.** Johto is SoulGold's. **Kanto is Pokemon Ultra Violet's** (a FireRed US 1.0 hack, the Arena's second soundtrack ROM, pinned in
+`pokemonarena/js/music_map.js` ROM_PROFILES.ultraviolet: 16 MiB, header ULTRA VIOLET / PUVV, SHA-256 467fe116...). Its species, moves, learnsets,
+trainers, lines, Pokemon pictures, maps, tilesets, region map and wild tables are read from Ultra Violet at run time through FireRed's layouts
+(`js/rom_frlg.js`, `js/world_frlg.js`); nothing of it is committed but ids and offsets.
+
+| What | Rule | Source |
+|---|---|---|
+| Which zones | Johto (SoulGold) and Kanto (Ultra Violet). Hoenn, Sevii and later regions are not offered | ROM |
+| Loading Kanto | Ultra Violet is fetched from this site like SoulGold (`/gba/gbaWasm/roms/pokemonUltraViolet.gba`; length, header and SHA-256 checked; kept in Cache Storage `tactics-uv-v1` and checked again when read) only when it is needed: when the KANTO row of CHOOSE A STARTING ZONE is highlighted (by the pad or a hover; opening the list on JOHTO fetches nothing), or at boot when a stored run is in Kanto. Until it arrives the KANTO row says LOADING... and cannot be chosen. If it cannot be had (missing, wrong file), the Kanto row is HIDDEN and everything else plays on. A stored Kanto run is then MOVED TO THE HELD SLOT (`tactics.campaign.v1.held`), so a NEW GAME cannot write over it: the title shows it as a greyed KANTO RUN row and the page's note says it is kept and needs Ultra Violet. When Ultra Violet is here again the held run comes back by itself if no other run was started; if one was, the title's KANTO RUN row swaps the two runs (the other one is then held, and shown as its own row) | ROM + **site choice** |
+| Zone names | JOHTO and KANTO are site words (words.js): neither ROM has a region name as a label. Under each, the zone's start town is that ROM's section name (SoulGold spells it New Bark Town, Ultra Violet PALLET TOWN); beside the list, the zone's world picture (half size) and its starters' ROM icons | **site choice** |
+| Kanto names | a Kanto Pokemon or move is named as Ultra Violet names it (BULBASAUR, TACKLE). The battle engine (the Arena's, unchanged) knows moves, abilities and items by SoulGold's names, so a Kanto Pokemon's ability and held item are SoulGold's of the same name; a move keeps its id (moves 1-354 are the same in both ROMs) and SoulGold's mechanics record, with Ultra Violet's type, power, accuracy, PP, priority and effect chance, and the Generation III physical / special split by type. CACOPHONY (no SoulGold ability of that name) is no ability. The window art, fonts, battle messages and items are SoulGold's in every zone | ROM + **site choice** (the bridge) |
+| Kanto starters | Bulbasaur, Charmander, Squirtle at level 5: the three species Oak's lab script sets (`setvar 0x4002` at each `setvarAt`, checked at load) | ROM |
+| Kanto rival | TERRY (the rival trainer's ROM name; FireRed's {RIVAL} buffer is filled with it), a different trainer per starter at each meeting: Oak's lab, Route 22, Cerulean City. His starter is the one that beats yours; the parties and lines are the ROM's (`rivals` in the manifest: three trainer ids, their trainerbattle offsets, the intro message) | ROM |
+| The player's name | FireRed's {PLAYER} buffer in a line is the Arena trainer's name (signed in), else the site word PLAYER | **site choice** |
+| Kanto stages | the FireRed walkthrough: Oak's lab (the rival) -> Viridian Forest (Rick + Doug; Sammy + Charlie) -> Pewter Gym (Camper Liam, then Brock) -> Route 22 (the rival, back west from Pewter) -> Route 3 (Colton, Ben, Janice; Sally, James, Calvin) -> Mt. Moon (Kent, Josh, Marcos; two Rocket grunts + Super Nerd Miguel) -> Cerulean City (the rival) -> Nugget Bridge (Timmy, Reli, Ethan) -> Cerulean Gym (Luis, Diana, then Misty). Every trainer, party, level and line is the ROM's: NO level band and no scaling (Brock is Geodude 12 / Onix 14, Misty Staryu 18 / Starmie 21). The Route 22 rival comes AFTER Brock: a story here is one fixed order (no side stages), and right after the level 5 lab battle his level 9 party (Pidgey 9 + the counter-starter 9) was a wall a review run lost to, so he waits until after Pewter (Route 22's wild Pokemon are open from the start) | ROM + **site choice** (which trainers share a stage, Route 22's place) |
+| Kanto player anchor | a route with no ROM warp in its rectangle starts you at a map cell this site picked (`entryCell`), on the side you walk in from | **site choice** |
+| Kanto world picture | Ultra Violet's own region map: its LZ77 tiles and 30x20 tilemap with the palette the town-map code loads (code ref 0x0C02EC). A node's box is its map section's box in FireRed's section grid (towns and routes in layer 0, Viridian Forest and Mt. Moon in the dungeon layer), drawn 4 cells right and 4 down (measured by overlay: each town's dot sits in its box). Route 2's three cells surround the forest's cell, so Route 2's box is its south cell (`gridBox`) | ROM + **site choice** (Route 2's box) |
+| Kanto roads, unlocks, Centers | the roads are Ultra Violet's map connections and warps (the forest through its two gates); Viridian, Pewter and Cerulean have their ROM Centers. A new run is in Pallet Town until the lab battle is won; then Route 1, Viridian, Route 22, Route 2 and Viridian Forest open together, Pewter once the forest is cleared, and each later node when the stage before it is cleared | ROM + **site choice** (the unlock counts) |
+| Kanto wild Pokemon | each route's own Ultra Violet land table (Route 1 Pidgey / Rattata 2-5, Route 22, Route 2, Viridian Forest, Route 3, Mt. Moon, Route 4, Route 24), fought on that route's map (a rectangle and two cells this site picked) | ROM + **site choice** (the field) |
+| Kanto music | each place plays its Ultra Violet map header's music when the SOUND panel's soundtrack is Ultra Violet; with the SoulGold soundtrack (the Arena's sound system plays one ROM's songs at a time) it plays SoulGold's song of the same Kanto place (HGSS Kanto music, from the hidden zone below), else the town theme. Battles: FireRed's trainer classes mapped to the rule's roles (Leader 84, Elite Four 87, Champion 90, the rival 81 / 89, Team Rocket 85), each soundtrack its own song for that role. Cries: the SoulGold Pokemon of the same species (none for a Pokemon SoulGold lacks) | ROM + **site choice** (the fallback, the class roles) |
+| The SoulGold Kanto | the first Kanto (SoulGold's postgame maps with site starters, borrowed Johto wild tables and scaled lv 54-69 trainers) is kept as a HIDDEN zone (`"hidden": true`, id `kanto`): never listed, still loaded, so a run saved in it CONTINUEs. Its rules are the section's history below | **site choice** (kept for saves) |
+
+The hidden SoulGold Kanto (`kanto`, kept only for saves made before Ultra Violet): starters by site choice; its stage order Viridian Forest -> Pewter ->
+Route 3 -> Route 4 -> Cerulean with level bands (the ROM levels mapped linearly onto the band, each foe stepped back to the form of its ROM line a
+Pokemon of that level can be, moves re-derived); its world picture stitched from SoulGold's Kanto overworld maps (SoulGold has one region map, Johto's);
+its wild tables borrowed from Johto routes; its music SoulGold's map headers.
+
+**The save** is **schema 4**: `run.region` names the zone (`'johto'`, `'kanto-uv'`, or the hidden `'kanto'`); `run.at` and a battle in progress are
+checked against THAT zone's nodes and story length, and the roster against THAT zone's ROM (a Kanto save is checked against Ultra Violet's species). A
+schema-1/2/3 save is migrated to Johto (the only zone there was). One save slot holds one run: a NEW GAME in any zone replaces it.
 
 ## Items and drops (items track)
 
@@ -253,9 +309,11 @@ went in (EXP earned in that battle included: a retreat is like a loss's BACK), t
 
 ### Saves from before these rules (rules version 2)
 
-These rules are combat rules version 2 (`sim.js RULES_VERSION`). A battle save records the version it is played under (`battle.genre.gr`, quick save
+These rules, together with the status layer ("Status": conditions, secondary effects, drain / recoil, status moves), are combat rules version 2
+(`sim.js RULES_VERSION`). A battle save records the version it is played under (`battle.genre.gr`, quick save
 `genre.gr`). A battle saved before them (no `gr`) resumes under the rules it began with: the old unit list (no foe cap, no extra wild Pokemon), no
-objective and no terrain bonus (`state.plain = 1`), so its command log replays exactly; it keeps those rules until it ends. A saved battle that cannot
+objective, no terrain bonus and no status layer (`state.plain = 1`: status, draining and recoil moves are greyed as version 1 had them, no secondary
+effect, no upkeep), so its command log replays exactly; it keeps those rules until it ends. A saved battle that cannot
 be replayed at all costs only that battle: CONTINUE puts you on the map where it was fought, with the run as it was before the battle. VERSUS sends the
 rules version in its hello (`sim`), so builds of other rules refuse each other, and a match saved by another version is not replayed.
 

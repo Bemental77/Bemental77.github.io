@@ -1,6 +1,6 @@
 // pokemonTactics/js/danger.js -- THE DANGER ZONE (Fire Emblem's "all enemies' range"): every cell a side's living units could strike this phase.
 //
-//   dangerOf(sim, unitId) -> cells[] ascending   one unit: its move stops (reach.js, as if it had not moved) and every cell one of its damaging moves
+//   dangerOf(sim, unitId) -> cells[] ascending   one unit: its move stops (reach.js, as if it had not moved) and every cell one of its damaging or status moves
 //                                                 with PP can strike from one of them (reach.js shapeCells; code 11 the four cells around the stop).
 //                                                 Walls and ledges are never in it (no unit can stand there).
 //   dangerCells(sim, side = 1) -> cells[]        the union over that side's living units (the OR of dangerOf)
@@ -20,7 +20,7 @@ export function dangerOf(sim, unitId) {
   const seen = new Set(stops);
   for (const stop of stops) {
     u.moves.forEach((mv, k) => {
-      if (mv.kind !== 'damage' || !(mv.pp > 0)) return;
+      if ((mv.kind !== 'damage' && mv.kind !== 'status') || !(mv.pp > 0)) return;   // (a status move -- sleep, poison, paralysis -- threatens a cell too)
       const cells = mv.target === 11 ? DIRS.map((d) => neighbor(t.w, t.h, stop, d)) : shapeCells(sim, u.id, k, stop);
       for (const c of cells) if (open(t, c)) seen.add(c);
     });

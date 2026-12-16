@@ -253,8 +253,8 @@ Stage = {
 
 ```js
 export const SIM_VERSION = 1;
-export const RULES_VERSION = 2;              // (genre) the combat rules: 2 = terrain bonuses + objectives. The versus hello's `sim` is this number
-export function createState({ seed, raw, anchors, units, order = 'fe', objective = null, plain = false }) -> State   // (genre) objective: see below; plain: rules 1 (state.plain = 1, no terrain bonus)
+export const RULES_VERSION = 2;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js). The versus hello's `sim` is this number
+export function createState({ seed, raw, anchors, units, order = 'fe', objective = null, plain = false }) -> State   // (genre) objective: see below; plain: rules 1 (state.plain = 1, no terrain bonus, no status layer: status / drain / recoil moves 'off', no afterHit, no upkeep)
 export function step(state, command, combat) -> { state, events }   // pure: never mutates its input; throws SimError on an illegal command
 export function hash(state) -> string        // 8 hex: FNV-1a 32 over canonicalJSON(state)
 export function replay({ seed, raw, anchors, units, commands, objective, plain }, combat) -> { state, events, hash }

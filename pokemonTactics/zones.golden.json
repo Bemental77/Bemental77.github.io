@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "note": "FNV-1a 32 of the 240x160 RGBA of each named moment (tools/pokemonTactics_zones_test.mjs). Hashes only: no pixels. johtoBefore: the Johto moments rendered by the code before the zones (fa7806ff); --update never rewrites them.",
+  "johtoBefore": {
+    "title": "88378ca4",
+    "starter": "3fb59be5",
+    "starter-right": "adf951b1",
+    "starter-confirm": "2eba0c7f",
+    "world": "7673d5c0",
+    "walking": "ea27f8ad",
+    "cherrygrove-menu": "560fe557",
+    "deploy": "dfab9b07",
+    "battle": "ce5e63f1"
+  },
+  "johtoIntended": {
+    "title": {
+      "hash": "4a1b0622",
+      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture; and (genre track 68ba9345) the SPEED row between CONTROLS and SOUND: seven rows at pitch 13, the window's border still inside the picture"
+    },
+    "starter": {
+      "hash": "0e8648fd",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    },
+    "starter-right": {
+      "hash": "cbea07c9",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    },
+    "starter-confirm": {
+      "hash": "1506dff7",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    },
+    "deploy": {
+      "hash": "ea5a386e",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    }
+  },
+  "frames": {
+    "title": "4a1b0622",
+    "zone-johto": "6e8cdbf0",
+    "zone-kanto-loading": "32c0d130",
+    "kanto-world": "b8a9cef5",
+    "kanto-forest-menu": "19c2c820",
+    "johto-world": "c3051b11"
+  }
+}

@@ -8,16 +8,17 @@
 //   gainExp(pack, member, exp)              -> { member, levels: [new levels], evolved: [{ from, to, level }], learned: [move ids] }
 //   newMember(pack, species, level)         a member at the start of its level
 //   evolutionAt(pack, species, level)       the ROM evolution a member at `level` takes (plain level-up evolution, method 1, no condition) or null
-//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 3 = the world map (run.at,
-//         member hp, story/wild battles) + items (run.bag, battle.bag, each member's held item); schema 1 and the world map's schema 2 are MIGRATED
-//         on load (an empty bag, nothing held), never refused
+//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 4 = the world map (run.at,
+//         member hp, story/wild battles) + items (run.bag, battle.bag, each member's held item) + the zone (run.region: 'johto', 'kanto', ...);
+//         schemas 1, 2 and 3 are MIGRATED on load (an empty bag, nothing held; the zone 'johto', the only one before the zones), never refused
 //
 // Site choices (RULES.md): the KO-er takes all the EXP of its knock-out; nothing else gives EXP; a fainted unit is back after the stage.
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 3;
-export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3]);
+export const SAVE_SCHEMA = 4;
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4]);
+export const DEFAULT_REGION = 'johto';
 export const MAX_ROSTER = 12;
 
 export function expAt(pack, species, level) {
@@ -55,23 +56,36 @@ export function gainExp(pack, member, exp) {
   return { member: m, levels, evolved, learned };
 }
 
+/** The three starters and every species they evolve into (the ROM's evolution table, followed to the end): HGSS gives exactly ONE of them, the one
+ *  chosen in Elm's lab, so none of them is ever offered as a recruit. */
+export function starterFamilies(pack, starters) {
+  const fam = (starters || []).map((s) => (typeof s === 'number' ? s : s.species));
+  for (let i = 0; i < fam.length; i++) for (const e of (pack.species[fam[i]] || {}).evolutions || []) if (pack.species[e.target] && !fam.includes(e.target)) fam.push(e.target);
+  return new Set(fam);
+}
+
 /** The recruits a cleared stage offers: each defeated trainer's party member once (species + ROM level), in party order, duplicates of the same
- *  species and level kept once. */
-export function recruitOptions(trainers) {
+ *  species and level kept once. The RIVAL's Pokemon never join (his stolen starter stays his, as in HGSS), and no species in `barred` (the starter
+ *  families: starterFamilies) is offered. */
+export function recruitOptions(trainers, barred = new Set()) {
   const out = [], seen = new Set();
-  for (const t of trainers) for (const p of t.trainer.party) { const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
+  for (const t of trainers) {
+    if (t.rival) continue;
+    for (const p of t.trainer.party) { if (barred.has(p.species)) continue; const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
+  }
   return out;
 }
 
-/** The recruits a won wild battle offers: each wild Pokemon once (species + level), in order. */
-export function wildRecruitOptions(foes) {
+/** The recruits a won wild battle offers: each wild Pokemon once (species + level), in order, none in `barred`. */
+export function wildRecruitOptions(foes, barred = new Set()) {
   const out = [], seen = new Set();
-  for (const p of foes) { const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
+  for (const p of foes) { if (barred.has(p.species)) continue; const k = p.species + ':' + p.level; if (!seen.has(k)) { seen.add(k); out.push({ species: p.species, level: p.level }); } }
   return out;
 }
 
 /* ------------------------------------------------------------------------------------------------ the save */
-// schema 3: { v: 3, kind: 'tactics.campaign', run: { starter, roster: Member[], cleared, at: node id, bag }, battle: null | Battle, at: time }
+// schema 4: { v: 4, kind: 'tactics.campaign', run: { starter, roster: Member[], cleared, at: node id, bag, region: zone id }, battle: null | Battle, at: time }
+// schema 3 (no zones) is MIGRATED on load: run.region = 'johto'. Below: schema 3's shape, which schema 4 keeps.
 //   Member  { species, level, exp, hp?, held? }   hp: the HP the member carries on the world map (absent = full; a Center restores it);
 //                                                 held: the ROM item it holds (0 / absent = nothing)
 //   Battle  { kind: 'story', stage, node, deploy, roster, seed, commands, bag }
@@ -92,9 +106,20 @@ export function validBag(pack, bag) {
   if (!bag || typeof bag !== 'object' || Array.isArray(bag)) return false;
   return Object.entries(bag).every(([k, n]) => /^[0-9]+$/.test(k) && okItem(pack, Number(k)) && isInt(n, 1, 999));
 }
-/** world = { ids: node ids, start: the start node id, nodeOfStage(i) -> node id, wild(id) -> bool } (or null: a run with no world, the story-v1 checks only) */
-export function validRun(pack, run, storyLen, world = null) {
+/** world = { ids: node ids, start: the start node id, nodeOfStage(i) -> node id, wild(id) -> bool } (or null: a run with no world, the story-v1 checks only).
+ *  (zones) world.regions = { [id]: the same + storyLen }: the run's zone must be one of them, and run.at / the battle are checked against THAT zone. */
+function zoneWorld(run, storyLen, world) {
+  if (!world || !world.regions) return { ok: true, len: storyLen, W: world };
+  const id = run && run.region === undefined ? (Array.isArray(world.order) && world.order.length ? world.order[0] : DEFAULT_REGION) : run && run.region;    // no zone named: the first
+  const W = typeof id === 'string' && Object.prototype.hasOwnProperty.call(world.regions, id) ? world.regions[id] : null;
+  return W ? { ok: true, len: W.storyLen, W } : { ok: false };
+}
+export function validRun(pack, run, storyLen0, world0 = null) {
   if (!run || typeof run !== 'object') return false;
+  const z = zoneWorld(run, storyLen0, world0);
+  if (!z.ok) return false;
+  const storyLen = z.len, world = z.W;
+  if (run.region !== undefined && typeof run.region !== 'string') return false;
   if (!isInt(run.starter, 1, 65535) || !pack.species[run.starter]) return false;
   if (!Array.isArray(run.roster) || run.roster.length < 1 || run.roster.length > MAX_ROSTER || !run.roster.every((m) => okMember(pack, m))) return false;
   if (!isInt(run.cleared, 0, storyLen)) return false;
@@ -102,8 +127,11 @@ export function validRun(pack, run, storyLen, world = null) {
   if (run.bag !== undefined && !validBag(pack, run.bag)) return false;          // (no bag yet: an empty one)
   return true;
 }
-function validBattle(pack, run, b, storyLen, world) {
+function validBattle(pack, run, b, storyLen0, world0) {
   if (b === null || b === undefined) return true;
+  const z = zoneWorld(run, storyLen0, world0);
+  if (!z.ok) return false;
+  const storyLen = z.len, world = z.W;
   if (typeof b !== 'object') return false;
   if (!Array.isArray(b.deploy) || b.deploy.length < 1 || !b.deploy.every((i) => isInt(i, 0, run.roster.length - 1)) || new Set(b.deploy).size !== b.deploy.length) return false;
   if (!isInt(b.seed, 0, 0xffffffff) || !Array.isArray(b.commands) || !b.commands.every((c) => c && typeof c === 'object' && typeof c.t === 'string')) return false;
@@ -132,7 +160,7 @@ export function migrateSave(s, world) {
 export function migrateItems(s) {
   if (!s || typeof s !== 'object' || s.v !== 2) return s;
   const out = JSON.parse(JSON.stringify(s));
-  out.v = SAVE_SCHEMA;
+  out.v = 3;
   if (out.run && typeof out.run === 'object') {
     if (out.run.bag === undefined) out.run.bag = {};
     if (Array.isArray(out.run.roster)) out.run.roster = out.run.roster.map((m) => (m && typeof m === 'object' ? { ...m, held: m.held | 0 } : m));
@@ -141,6 +169,14 @@ export function migrateItems(s) {
     if (out.battle.bag === undefined) out.battle.bag = {};
     if (Array.isArray(out.battle.roster)) out.battle.roster = out.battle.roster.map((m) => (m && typeof m === 'object' ? { ...m, held: m.held | 0 } : m));
   }
+  return out;
+}
+/** A schema-3 record (before the zones) in the schema-4 shape: the run is in Johto (run.region 'johto'), the only zone there was. Pure. */
+export function migrateRegion(s) {
+  if (!s || typeof s !== 'object' || s.v !== 3) return s;
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = SAVE_SCHEMA;
+  if (out.run && typeof out.run === 'object' && out.run.region === undefined) out.run.region = DEFAULT_REGION;
   return out;
 }
 /** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 2, or schema 1
@@ -152,6 +188,7 @@ export function decodeSave(pack, text, storyLen, world) {
   let migrated = false;
   if (s.v === 1) { try { s = migrateSave(s, world); } catch (_e) { return null; } migrated = true; }
   if (s && s.v === 2) { s = migrateItems(s); migrated = true; }
+  if (s && s.v === 3) { s = migrateRegion(s); migrated = true; }
   if (!s || s.v !== SAVE_SCHEMA) return null;
   if (s.battle && typeof s.battle === 'object' && s.battle.bag !== undefined && !validBag(pack, s.battle.bag)) return null;
   if (!validRun(pack, s.run, storyLen, world)) return null;

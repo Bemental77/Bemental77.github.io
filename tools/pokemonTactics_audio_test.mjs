@@ -48,17 +48,20 @@ for (const k of ['title', 'pokecenter', 'heal', 'levelup', 'evolved', 'victory',
 function walkTo(m, id) { const n = NODES[idx(id)]; m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model; for (let i = 0; i < 400 && m.scene === 'world' && m.walk; i++) m = C.tick(m).model; return m; }
 function menuTo(m, id) { if (!m.wmenu) m = C.press(m, 'a').model; const rows = C.menuRows(m, m.wsel); for (let i = 0; i < 12 && rows[m.wmenu.cursor].id !== id; i++) m = C.press(m, 'down').model; return C.press(m, 'a').model; }
 function begin(m) { while (m.cur !== m.run.roster.length) m = C.press(m, 'right').model; return C.press(m, 'a').model; }
-const songs = [], cries = [];
+const songs = [], cries = [], frames = [];
 const rec = (m, prev) => { const s = A.songFor(m, plan); const k = m.scene + ' ' + (s ? s.key + (s.then ? '>' + s.then : '') : '-'); if (songs[songs.length - 1] !== k) songs.push(k); if (prev) for (const x of A.criesBetween(prev, m)) cries.push(x); return m; };
-function fight(m) {
+/** One frame of a battle, for the ORDER checks: the song, the stage's own scene and current animation step, the cries and hit sound this step asked for. */
+const frame = (prev, m) => { const s = A.songFor(m, plan), cur = m.inner && m.inner.cur; frames.push({ scene: m.scene, inner: m.inner ? m.inner.scene : null, cur: cur ? cur.k : null, song: s ? s.key : null, cries: A.criesBetween(prev, m), hit: A.hitSoundBetween(prev.inner, m.inner) }); };
+function fight(m, scene = 'battle') {
   const p = makePlayer(C.stage(m).game);
-  for (let i = 0; i < 300000 && m.scene === 'battle'; i++) { const k = p.next(m.inner); if (k === null) break; const n = k === 'tick' ? C.tick(m).model : C.press(m, k).model; rec(n, m); m = n; }
+  for (let i = 0; i < 300000 && m.scene === scene && !(m.inner && m.inner.scene === 'result'); i++) { const k = p.next(m.inner); if (k === null) break; const n = k === 'tick' ? C.tick(m).model : C.press(m, k).model; rec(n, m); frame(m, n); m = n; }
   return m;
 }
 function journey(seed, starterIdx) {
-  songs.length = 0; cries.length = 0;
+  songs.length = 0; cries.length = 0; frames.length = 0;
   let m = rec(C.init({ seed }));
-  m = rec(C.press(m, 'a').model); while (m.cur !== starterIdx) m = C.press(m, 'right').model;
+  m = rec(C.press(m, 'a').model); if (m.scene === 'zone') m = rec(C.press(m, 'a').model);     // (zones) JOHTO
+  while (m.cur !== starterIdx) m = C.press(m, 'right').model;
   const pre = m; m = rec(C.press(C.press(m, 'a').model, 'a').model, pre);
   m = rec(walkTo(m, 'cherrygrove'));
   m = rec(C.press(m, 'a').model);
@@ -71,7 +74,7 @@ function journey(seed, starterIdx) {
   m = rec(menuTo(m, 'wild'));
   m = fight(rec(begin(m)));
   if (m.scene !== 'gain' && m.scene !== 'story') return null;
-  return { songs: songs.slice(), cries: cries.slice(), end: m };
+  return { songs: songs.slice(), cries: cries.slice(), frames: frames.slice(), end: m };
 }
 let JR = null, why = '';
 for (let seed = 1; seed <= 30 && !JR; seed++) for (let k = 0; k < 3 && !JR; k++) { const r = journey(seed, k); if (r) { JR = r; why = 'seed ' + seed + ' starter #' + k; } }
@@ -90,21 +93,127 @@ if (JR) {
   c.ok(JR.songs.some((s) => /^gain (levelup>|evolved>|victory)/.test(s)) || JR.songs.some((s) => s.startsWith('story victory')), 'the EXP screen plays a ROM fanfare then the victory music', JR.songs.join(' | '));
   c.ok(JR.cries.some((x) => x.mode === 'normal'), 'choosing the starter (or a recruit) plays its cry', J(JR.cries.slice(0, 4)));
   c.ok(JR.cries.some((x) => x.mode === 'faint'), 'a unit that faints plays its faint cry', J(JR.cries.length));
+  // THE ORDER (owner: "it places a battle win before the fight outcome is shown"): the win / loss music never plays while the battle is still being
+  // shown -- it waits for the stage's own result (the last attack, its HP drain, the faint and the "fainted!" line all come first)
+  const early = JR.frames.filter((f) => (f.scene === 'battle' || f.scene === 'quick') && f.inner !== 'result' && /^(victory|defeat)/.test(f.song || ''));
+  c.eq(early.length, 0, 'no frame plays the victory / defeat music while the battle is still on screen', J(early.slice(0, 3)));
+  const faintCries = JR.frames.filter((f) => f.cries.some((x) => x.mode === 'faint'));
+  c.ok(faintCries.length >= 2 && faintCries.every((f) => f.cur === 'faint'), 'every faint cry sounds on the first frame of the faint ANIMATION (' + faintCries.length + ' faints), not when the command is entered', J(faintCries.slice(0, 3)));
+  const hits = JR.frames.filter((f) => f.hit);
+  c.ok(hits.length >= 3 && hits.every((f) => f.cur === 'drain'), 'a landed hit plays the battle script\'s effectiveness SE at the start of its HP drain (' + hits.length + ' hits)', J(hits.slice(0, 3)));
+  c.ok(hits.every((f) => ['se_hit_normal', 'se_hit_super', 'se_hit_weak'].includes(f.hit)), 'the hit sounds are the Arena\'s ROM SE keys', J([...new Set(hits.map((f) => f.hit))]));
+}
+// the QUICK battle: the gym-victory music waits for the result banner too (it used to start on the final A press, ~7.6 s early)
+{
+  let q = C.press(C.press(C.press(C.init({ seed: 4 }), 'down').model, 'a').model, 'a').model;
+  frames.length = 0;
+  for (let i = 0; i < 4000 && q.scene === 'quick' && !(q.inner && q.inner.sim); i++) q = C.press(q, 'a').model;
+  if (q.scene === 'quick') q = fight(q, 'quick');
+  const res = q.inner && q.inner.scene === 'result' ? q.inner.result : null;
+  c.ok(!!res, 'the quick battle (seed 4) is played to its result', q.scene + ' ' + (q.inner && q.inner.scene));
+  const early = frames.filter((f) => f.inner !== 'result' && /^(victory|defeat)/.test(f.song || ''));
+  c.eq(early.length, 0, 'quick battle: no victory / defeat music before the result is on screen', J(early.slice(0, 3)));
+  if (res) c.eq(A.songFor(q, plan), res.winner === 0 ? { key: 'victory_gym', then: null } : { key: 'defeat', then: 'result_lose' }, 'quick battle: the result screen plays the ' + (res.winner === 0 ? 'gym-leader victory' : 'defeat fanfare then the result music'));
 }
 // center, lost, quick
 {
-  let m = C.init({ seed: 2 }); m = C.press(m, 'a').model; m = C.press(C.press(m, 'a').model, 'a').model; m = walkTo(m, 'cherrygrove'); m = C.press(m, 'b').model; m = menuTo(m, 'center');
+  let m = C.init({ seed: 2 }); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; m = C.press(C.press(m, 'a').model, 'a').model; m = walkTo(m, 'cherrygrove'); m = C.press(m, 'b').model; m = menuTo(m, 'center');
   c.eq(A.songFor(m, plan), { key: 'heal', then: 'pokecenter' }, 'the Pokemon Center: the ROM heal fanfare, then MUS-POKE-CENTER');
   const q = C.press(C.press(C.press(C.init({ seed: 4 }), 'down').model, 'a').model, 'a').model;
   c.eq([q.scene, A.songFor(q, plan)], ['quick', { key: 'battle_hard', then: null }], 'the quick battle (Falkner) plays the ROM leader theme');
-  c.eq(A.songFor({ ...q, scene: 'lost' }, plan), { key: 'defeat', then: null }, 'a lost stage plays the defeat fanfare');
+  c.eq(A.songFor({ ...q, scene: 'lost' }, plan), { key: 'defeat', then: 'result_lose' }, 'a lost stage plays the defeat fanfare, then the result music (the Arena\'s RESULT_PLAN.lose) -- it used to go silent');
+  // BAG, TRAINER (from the world map) and the stage's items keep the music going (they used to stop it, and it restarted from the top on return)
+  const w = { ...m, scene: 'world', wmenu: null };
+  c.eq(A.songFor({ ...w, scene: 'bag' }, plan), A.songFor(w, plan), 'the BAG keeps the world map\'s song');
+  c.eq(A.songFor({ ...w, scene: 'profile', prof: { from: 'world' } }, plan), A.songFor(w, plan), 'the TRAINER screen from the world map keeps its song');
+  c.eq(A.songFor({ ...w, scene: 'profile', prof: { from: 'title' }, run: null }, plan), { key: 'title', then: 'title' }, 'the TRAINER screen from the title keeps the title song');
+  c.eq(A.songFor({ ...w, scene: 'loot', battle: { kind: 'wild', stage: -1 } }, plan), { key: 'victory', then: null }, 'the stage\'s items screen keeps the victory music');
+  for (const sc of ['title', 'starter', 'world', 'party', 'member', 'bag', 'profile', 'center', 'deploy', 'story', 'gain', 'loot', 'recruit', 'lost']) c.ok(!!A.songFor({ ...w, scene: sc, prof: { from: 'world' }, gain: { rows: [] }, pending: null, battle: { kind: 'wild', stage: -1 } }, plan), 'scene ' + sc + ' has a song');
+}
+// CONTINUE after a reload: the saved roster appears, but nobody JOINED -- no cry (there used to be one)
+{
+  const won = JR && JR.end;
+  if (won) {
+    const t = C.init({ seed: 9, saved: { run: JSON.parse(JSON.stringify(won.run)), battle: null, at: 0 } });
+    const after = C.press(t, 'a').model;
+    c.eq([after.scene, A.criesBetween(t, after)], ['world', []], 'CONTINUE plays no cry');
+    let s0 = C.press(C.init({ seed: 9 }), 'a').model; if (s0.scene === 'zone') s0 = C.press(s0, 'a').model;  /* NEW GAME -> CHOOSE A STARTING ZONE -> JOHTO */ const s1 = C.press(C.press(s0, 'a').model, 'a').model;
+    c.eq(A.criesBetween(C.press(s0, 'a').model, s1).map((x) => x.mode), ['normal'], 'choosing the starter still plays its cry (' + s0.scene + ')');
+  }
+}
+// the director behind the music (the Arena's music_director.js, real) on a stand-in engine: what the player HEARS when a song ends
+{
+  const { createDirector } = await import(new URL('file:///' + path.join(root, 'pokemonarena', 'js', 'music_director.js').replace(/\\/g, '/')).href);
+  let ended = null; const played = [], sfx = [], crs = [];
+  const mixer = { canPlay: () => true, ctx: () => ({}), destination: () => ({}), on: () => () => {}, soundtrack: () => 'soulgold', duck() {} };
+  const director = createDirector({ mixer, songFor: MM.songFor, resolve: (st, k) => { const r = MM.resolveSong(st, k); return r ? { key: r.key, song: r } : null; }, soundtrack: () => 'soulgold',
+    loadMusic: async () => ({ createMusic: async (o) => { ended = o.onEnded; return { play: (i) => played.push(i), stop() {}, pause() {}, resume() {}, dispose() {} }; } }), romFor: async () => new Uint8Array(1) });
+  const soundMod = { createSoundSystem: () => ({ director, sfx: (k) => { sfx.push(k); return true; }, playCry: (sp, md) => crs.push([sp, md]), setRom() {}, state: () => ({}), openPanel() {} }) };
+  const au = A.createTacticsAudio({ soundMod, mapMod: MM, input: null, storage: null });
+  au.setRom({ bytes: rom, pack: G.kit.pack, plan });
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+  const I = (k) => songIndex(k);
+  const title = C.init({ seed: 1 });
+  au.update(title); await settle();
+  ended(I('title')); await settle(); au.update(title); await settle();
+  ended(I('title')); await settle(); au.update(title); await settle();
+  c.eq([played.filter((x) => x === I('title')).length, (director.state().cur || {}).index], [3, I('title')], 'the title song is asked again EVERY time it ends (it went silent after its second play)', J(played));
+  played.length = 0;
+  const lost = { ...title, scene: 'lost' };
+  au.update(lost); await settle(); ended(I('defeat')); await settle(); au.update(lost); await settle();
+  c.eq(played, [I('defeat'), I('result_lose')], 'a lost stage: the defeat fanfare, then the result music (it went silent)', J(played));
+  played.length = 0;
+  const b = { ...title, scene: 'story', run: { starter: S0 }, battle: { kind: 'wild', stage: -1 } };
+  au.update(b); await settle();
+  au.update({ ...b, scene: 'gain', gain: { rows: [{ up: true }] } }); await settle();
+  au.update({ ...b, scene: 'loot' }); await settle();                                   // A on the EXP screen while the level-up fanfare plays
+  c.eq((director.state().cur || {}).index, I('levelup'), 'the next screen does NOT cut the level-up fanfare (it used to restart the victory music after 10 ticks)', J(played));
+  ended(I('levelup')); await settle(); au.update({ ...b, scene: 'loot' }); await settle();
+  c.eq(played, [I('victory'), I('levelup'), I('victory')], 'the victory music follows the fanfare when it ends', J(played));
+  played.length = 0; au.update({ ...b, scene: 'world', run: { starter: S0, at: 'newbark', roster: [] } }); await settle();
+  c.eq(director.state().want && director.state().want.key, plan.nodes[idx('newbark')], 'leaving for the map still changes the song at once');
+  // a stage with NO recruit: the EXP screen goes straight to the world map (Cherrygrove, the first stage, every new game) -- the level-up fanfare used to be
+  // cut ~1 s in there (the verifier's page log: play 947, then play 812 with no 'ended 947' between)
+  const wNode = { ...b, scene: 'world', run: { starter: S0, at: 'newbark', roster: [] } };
+  played.length = 0; au.update(b); await settle(); au.update({ ...b, scene: 'gain', gain: { rows: [{ up: true }] } }); await settle();
+  au.update(wNode); await settle();
+  c.eq([(director.state().cur || {}).index, played.includes(I(plan.nodes[idx('newbark')]))], [I('levelup'), false], 'EXP screen -> world map does NOT cut the level-up fanfare', J(played));
+  for (let k = 0; k < 3; k++) { au.update(wNode); await settle(); }
+  c.eq(played.filter((x) => x === I('levelup')).length, 1, 'the fanfare is not restarted while the world map waits for it', J(played));
+  ended(I('levelup')); await settle(); au.update(wNode); await settle();
+  // (the stand-in director here answers music_map keys only, not 'song:N' -- the page's wrapped map does -- so the hand-over is read off what it WANTS)
+  c.eq([director.state().want, played], [{ key: plan.nodes[idx('newbark')] }, [I('victory'), I('levelup')]], 'the world map\'s song is asked for when the fanfare ENDS (and the victory music is skipped)', J(played));
+  // the evolved fanfare the same way
+  played.length = 0; au.update(b); await settle(); au.update({ ...b, scene: 'gain', gain: { rows: [{ up: true, evolved: true }] } }); await settle(); au.update(wNode); await settle();
+  c.eq((director.state().cur || {}).index, I('evolved'), 'EXP screen -> world map does NOT cut the evolved fanfare', J(played));
+  ended(I('evolved')); await settle(); au.update(wNode); await settle();
+  c.eq([director.state().want, played], [{ key: plan.nodes[idx('newbark')] }, [I('victory'), I('evolved')]], 'and the map song follows it', J(played));
+  // the Pokemon Center: leaving before the heal fanfare is over lets it finish, then the map song
+  played.length = 0; const cen = { ...wNode, scene: 'center' };
+  au.update(cen); await settle(); au.update(wNode); await settle();
+  c.eq((director.state().cur || {}).index, I('heal'), 'leaving the Pokemon Center does NOT cut the heal fanfare', J(played));
+  ended(I('heal')); await settle(); au.update(wNode); await settle();
+  c.eq([director.state().want, played], [{ key: plan.nodes[idx('newbark')] }, [I('heal')]], 'the heal fanfare, then the map song (the Center music is skipped)', J(played));
+  // a deferred song that follows itself (the title, asked again each time it ends) keeps doing so after the fanfare
+  played.length = 0; au.update(cen); await settle(); au.update(title); await settle(); ended(I('heal')); await settle(); au.update(title); await settle();
+  ended(I('title')); await settle(); au.update(title); await settle();
+  c.eq(played, [I('heal'), I('title'), I('title')], 'a song behind a fanfare keeps its own follow-up', J(played));
+  // the title (not a fanfare the ROM waits on) IS cut by the next screen
+  played.length = 0; au.update(wNode); await settle();
+  c.eq((director.state().want || {}).key, plan.nodes[idx('newbark')], 'leaving the title changes the song at once (only the ROM\'s waited-on fanfares are kept)');
+  // VERSUS: the lobby keeps the title song, a match plays the trainer battle song, the result plays the song for THIS player
+  c.eq(A.versusSongFor({ scene: 'squad', role: 'host' }, {}), { key: 'title', then: 'title' }, 'VERSUS lobby: the title song carries on');
+  c.eq(A.versusSongFor({ scene: 'battle', role: 'host' }, { inner: {} }), { key: 'battle_normal', then: null }, 'VERSUS match: the trainer battle song');
+  c.eq([A.versusSongFor({ scene: 'battle', role: 'host' }, { inner: { result: { winner: 0 } } }), A.versusSongFor({ scene: 'battle', role: 'guest' }, { inner: { result: { winner: 0 } } })],
+    [{ key: 'victory', then: null }, { key: 'defeat', then: 'result_lose' }], 'VERSUS result: victory for the winner, defeat for the loser');
+  c.eq(A.versusSongFor({ scene: 'battle', role: 'guest', ended: { winner: 1, loser: 0 } }, { inner: {} }), { key: 'victory', then: null }, 'VERSUS forfeit: the side left standing hears the victory');
 }
 
 /* ---------------------------------------------------------------- 3. menus, the SOUND rows, the settings key */
 c.eq([A.menuSound('down', true, true), A.menuSound('down', true, false), A.menuSound('a', true, false), A.menuSound('b', true, true), A.menuSound('a', false, true)], ['se_cursor', null, 'se_select', 'se_back', null], 'menu sounds: cursor only in a menu, select on A, back on B, nothing when nothing changed');
 c.eq(WORDS.sound, 'SOUND', 'the SOUND row is a ledger word');
 { const t = C.view(C.init({ seed: 1 })); const rows = t.title.menu.rows.map((r) => r.id); c.eq(rows[rows.length - 1], 'sound', 'the title has a SOUND row (last, after CONTROLS)'); }
-{ let m = C.init({ seed: 1 }); m = C.press(m, 'a').model; m = C.press(C.press(m, 'a').model, 'a').model; m = C.press(m, 'a').model; c.ok(C.menuRows(m, m.wsel).some((r) => r.id === 'sound'), 'the world map menu has a SOUND row');
+{ let m = C.init({ seed: 1 }); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; m = C.press(C.press(m, 'a').model, 'a').model; m = C.press(m, 'a').model; c.ok(C.menuRows(m, m.wsel).some((r) => r.id === 'sound'), 'the world map menu has a SOUND row');
   const r = C.menuRows(m, m.wsel); while (r[m.wmenu.cursor].id !== 'sound') m = C.press(m, 'down').model; const out = C.press(m, 'a'); c.ok(out.effects.some((e) => e.type === 'sound'), 'SOUND asks the page to open the sound panel'); }
 { const mem = new Map(); const ls = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
   const st = A.tacticsStorage(ls); st.setItem('arena.audio', '{"v":1}'); c.eq([...mem.keys()], ['tactics.audio'], 'the sound settings are stored under tactics.audio (the Arena keeps arena.audio)'); c.eq(st.getItem('arena.audio'), '{"v":1}', 'and read back from there'); }
@@ -153,6 +262,54 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
       const after = await p.eval(`JSON.stringify(${H}.sound.mixer.getAudioState().settings)`);
       c.ok(/"music":0\.3/.test(after), 'after a reload the music volume is still 0.3', after.slice(0, 200));
       c.eq(await p.eval(`localStorage.getItem('arena.audio')`), null, 'the Arena\'s own arena.audio is untouched');
+      // THE ORDER IN THE PAGE (the owner's phone): a quick battle played by the scripted player with the clock paused, one tick at a time. Each sound
+      // the page asks for is logged by audio.js with the animation step on screen at that moment.
+      await p.navigate(BASE + '/pokemonTactics/?seed=4');
+      await p.waitFor(`${H} && ${H}.state === 'ready' && ${H}.audio && ${H}.audio()`, { timeoutMs: 90000 });
+      await p.tap(r.x, r.y); await sleep(300);
+      await p.eval(`${H}.pause(true)`);
+      await goRow('quick');
+      for (let i = 0; i < 12 && !(await p.eval(`${H}.campaign().scene === 'quick' && !!${H}.model().sim`)); i++) await p.eval(`${H}.press('a')`);
+      c.ok(await p.eval(`${H}.campaign().scene === 'quick' && !!${H}.model().sim`), 'browser: the quick battle is on the map');
+      const OBS = `(() => { const h = ${H}, a = h.audio(), m = h.model(); return { n: a.log.length, cur: m.cur ? m.cur.k : null, scene: m.scene }; })()`;
+      const grab = async (from, why) => p.eval(`(() => { const h = ${H}, m = h.model(); return h.audio().log.slice(${from}).map((e) => ({ ...e, cur: m.cur ? m.cur.k : null, scene: m.scene, why: ${J(why)} })); })()`);
+      const got = [], busyPress = [];
+      const player = makePlayer(G.quick);
+      let probedBusy = 0;
+      for (let i = 0; i < 20000; i++) {
+        const m = await p.eval(`${H}.model()`);
+        if (m.scene === 'result') break;
+        const k = player.next(m);
+        if (k === null) break;
+        if (k === 'tick') {
+          // tick one at a time in the page until the game wants input again, logging every new sound with the step on screen at that tick
+          const part = await p.eval(`(() => { const h = ${H}, out = []; for (let t = 0; t < 900; t++) { const n0 = h.audio().log.length; h.tick(1); const m = h.model(), L = h.audio().log;
+            for (let j = n0; j < L.length; j++) out.push({ ...L[j], cur: m.cur ? m.cur.k : null, scene: m.scene, why: 'tick' }); if (m.scene === 'result' || !h.busy()) break; } return out; })()`);
+          got.push(...part); continue;
+        }
+        const o = await p.eval(OBS);
+        await p.eval(`${H}.press(${J(k)})`);
+        got.push(...(await grab(o.n, 'press')));
+        // twice in the match: A pressed while the attack plays out (a message on screen) -- no menu sound
+        if (probedBusy < 2 && (await p.eval(`${H}.busy()`))) {
+          for (let t = 0; t < 40 && !(await p.eval(`(${H}.model().cur || {}).k === 'msg'`)) && (await p.eval(`${H}.busy()`)); t++) { const o1 = await p.eval(OBS); await p.eval(`${H}.tick(1)`); got.push(...(await grab(o1.n, 'tick'))); }
+          if (await p.eval(`(${H}.model().cur || {}).k === 'msg'`)) { probedBusy++; const o2 = await p.eval(OBS); await p.eval(`${H}.press('a')`); busyPress.push(...(await grab(o2.n, 'busy-press'))); }
+        }
+      }
+      const endM = await p.eval(`${H}.model()`);
+      c.eq(endM.scene, 'result', 'browser: the quick battle reached its result screen');
+      const cries = got.filter((e) => e.op === 'cry' && e.mode === 'faint'), hitsB = got.filter((e) => e.op === 'sfx' && /^se_hit_/.test(e.key));
+      c.ok(cries.length >= 1 && cries.every((e) => e.cur === 'faint'), 'browser: every faint cry sounded on the faint animation (' + cries.length + ')', J(cries.slice(0, 4)));
+      c.ok(hitsB.length >= 2 && hitsB.every((e) => e.cur === 'drain'), 'browser: every hit SE sounded at the start of an HP drain (' + hitsB.length + ')', J(hitsB.slice(0, 4)));
+      const res = got.filter((e) => e.op === 'want' && /^(victory|defeat)/.test(e.key || ''));
+      c.ok(res.length === 1 && res[0].scene === 'result', 'browser: the victory / defeat music is asked for once, on the result screen (not on the final press)', J(res));
+      c.eq(busyPress.filter((e) => e.op === 'sfx' && e.key === 'se_select'), [], 'browser: A pressed while the attack plays out (' + probedBusy + ' times) plays no menu select sound', J(busyPress));
+      c.ok(probedBusy >= 1, 'browser: the busy-press probe ran', probedBusy);
+      if (endM.result && endM.result.winner === 0) {
+        await p.waitFor(`(${H}.sound.director.state().cur || {}).index === ${songIndex('victory_gym')}`, { timeoutMs: 20000 }).catch(() => null);
+        c.eq(await dir(), songIndex('victory_gym'), 'browser: the engine plays the gym-leader victory (' + songIndex('victory_gym') + ') on the result screen');
+      }
+      console.log('browser sound log (quick battle): ' + got.filter((e) => e.op !== 'sfx' || /hit|faint/.test(e.key)).map((e) => e.op + ':' + (e.key || e.mode || '') + '@' + (e.cur || e.scene)).join(' '));
       c.eq(p.errors, [], 'no uncaught errors in the page');
     });
   } finally { stopServer(srv); await reapLeaks(); }
