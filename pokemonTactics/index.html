@@ -10,6 +10,15 @@
   <!-- The page chrome is the Arena's (pokemonarena/INAPP.md: the only DOM is what a browser forces); its stylesheets are shared, unchanged. -->
   <link rel="stylesheet" href="/pokemonarena/arena.css" />
   <link rel="stylesheet" href="/pokemonarena/input.css" />
+  <style>
+    /* Tactics' extra pad buttons (the Arena's shared CSS is unchanged): shoulder L / R above A/B, INFO / MENU below. 48 px tall, thumb-sized. */
+    #ab .abrow.mini { gap: 10px; }
+    #ab .abrow.mini .pbtn.mini { width: 66px; height: 44px; border-radius: 12px; font-size: 14px; letter-spacing: 0.5px; margin-top: 0; }
+    #ab .abrow:not(.mini) #bB { margin-top: 24px; }
+    #ab { gap: 10px; }
+    @media (max-height: 700px) { #ab .abrow.mini .pbtn.mini { height: 40px; width: 60px; } #ab { gap: 6px; } }
+    body[data-full="1"][data-layout="landscape"] #ab .abrow.mini .pbtn.mini { width: 54px; height: 36px; font-size: 12px; }
+  </style>
   <!-- The game library's origin: ONE constant for the whole site (see lib/asset_base.js). The ROM URL is built from it in pokemonarena/js/romfetch.js. -->
   <script src="/lib/asset_base.js"></script>
 </head>
@@ -51,9 +60,17 @@
     </div>
 
     <div id="ab" class="cluster" aria-label="Action buttons">
+      <div class="abrow mini">
+        <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: previous ready unit" type="button">&#9664; L</button>
+        <button class="pbtn mini" data-btn="r" id="bR" aria-label="R: next ready unit" type="button">R &#9654;</button>
+      </div>
       <div class="abrow">
         <button class="pbtn" data-btn="b" id="bB" aria-label="B (back)" type="button">B</button>
         <button class="pbtn" data-btn="a" id="bA" aria-label="A (confirm)" type="button">A</button>
+      </div>
+      <div class="abrow mini">
+        <button class="pbtn mini" data-btn="x" id="bX" aria-label="INFO: the unit's status" type="button">INFO</button>
+        <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: end turn" type="button">MENU</button>
       </div>
     </div>
   </main>
