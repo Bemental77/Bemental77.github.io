@@ -161,7 +161,7 @@ export function createGenre(env, api) {
     // one entry per UNIT ACTION (Fire Emblem's Turnwheel): at its first command only (a move, or an act where it stands), so one step back undoes
     // the whole move + act
     const u = m.sim.units.find((x) => x.id === cmd.unit);
-    if ((cmd.t === 'move' || cmd.t === 'fight' || cmd.t === 'wait' || cmd.t === 'item') && u && !u.moved && !u.acted) g.wheel = TW.push(g.wheel, m.sim, m.log.length, u.id);
+    if ((cmd.t === 'move' || cmd.t === 'fight' || cmd.t === 'wait' || cmd.t === 'item' || cmd.t === 'rescue' || cmd.t === 'drop' /* [cx:genre] */) && u && !u.moved && !u.acted) g.wheel = TW.push(g.wheel, m.sim, m.log.length, u.id);
   }
   function afterEvents(m, events) {
     const g = gx(m);

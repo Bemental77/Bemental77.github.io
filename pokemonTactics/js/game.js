@@ -58,6 +58,7 @@ function envFor(kit, stage, units, foeName, extra = {}) {
     // (zones) a zone on the second ROM names its Pokemon and moves as that ROM does (label); `name` is the engine's key (SoulGold's spelling)
     speciesName: (id) => pack.species[id].label || pack.species[id].name,
     moveName: (id) => pack.moves[id].label || pack.moves[id].name,
+    moveKey: (id) => pack.moves[id].name,                                 // [cx:env] the engine's key (charge.js' ROM first-turn line is chosen by it)
     itemName: (id) => (pack.items[id] ? pack.items[id].name : ''),
     moveType: (id) => pack.moves[id].type,
     speciesTypes: (id) => uniq(pack.species[id].types),

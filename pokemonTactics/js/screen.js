@@ -36,6 +36,7 @@ import { createGenreScreen } from './genre_screen.js';
 // [genre:screen] end
 import { createMapxScreen } from './mapx_screen.js';   // [mapx:screen]
 import { createFacingScreen } from './facing_screen.js';   // [fh:screen] the facing select, the forecast's BACK / SIDE / HIGH marks, the height
+import { createCxScreen } from './cx_screen.js';       // [cx:screen] charge time and rescue
 
 export const CELL = 16;
 /** BLDY EVY (0..16, the GBA brightness-decrease coefficient) per overlay layer and for an acted unit. */
@@ -52,6 +53,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
   const TEXT = ui.TEXT, COL = ui.COL;
   const xs = createMapxScreen({ ui, h, emotes: world.emotes });   // [mapx:screen]
   const fs = createFacingScreen({ ui, h });                 // [fh:screen]
+  const cs = createCxScreen({ ui, h, halfIcon: gs.halfIcon });   // [cx:screen]
   const map = world.map(stage.map.group, stage.map.num);
   const ox = stage.rect.x * CELL, oy = stage.rect.y * CELL;
   const buf = { under: new Uint8Array(SCREEN_W * SCREEN_H * 4), over: new Uint8Array(SCREEN_W * SCREEN_H * 4) };
@@ -166,6 +168,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     }
     gs.under(f, v, shadeCell);                                // [genre:screen] the danger zone, the seize / defend mark
     fs.under(f, v, shadeCell);                                // [fh:screen] the facing select: the exposed back cell
+    cs.under(f, v, shadeCell);                                // [cx:screen] the charge areas, a dug-in unit's cell, the RESCUE / DROP cells
     // the units, top to bottom (a 32x32 follower stands with its feet on its cell's bottom edge, centred on the cell); the unit under the cursor
     // is drawn last, so one standing just north of another is never hidden while you look at it
     const list = v.units.filter((u) => u.visible).slice().sort((a, b) => (a.top ? 1 : 0) - (b.top ? 1 : 0) || a.y - b.y || (a.id < b.id ? -1 : 1));
@@ -176,6 +179,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     }
     f.blit(SCREEN_W, SCREEN_H, buf.over, 0, 0);
     xs.map(f, v, shadeCell);                                  // [mapx:screen] the fog, the reinforcement marks
+    cs.map(f, v);                                             // [cx:screen] the carried icons, the DROP ghost, the danger xN
     // (items track) a foe carrying an item: the ROM item icon at half size over its sprite's top-right (Fire Emblem's drop marker)
     if (items) for (const u of list) {
       if (!u.item) continue;
@@ -371,6 +375,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     gs.over(f, view);                                         // [genre:screen] strip, terrain window, banners, rewind, prompts, panel
     xs.over(f, view);                                         // [mapx:screen] REINFORCEMENTS! / AMBUSH! / FOG OF WAR
     fs.over(f, view);                                         // [fh:screen] the facing select's window and chips; the terrain window's height
+    cs.over(f, view);                                         // [cx:screen] the CHARGE strip, the forecast's reach line, CARRYING
     if (view.msg) h.drawMessage(f, view.msg);
     if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
     return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };

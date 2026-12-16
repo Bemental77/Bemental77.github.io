@@ -40,6 +40,7 @@ import { supportOf } from './support.js';   // [track-b:support]
 // [genre:core] end
 import { createMapx } from './mapx_view.js';   // [mapx:model] fog of war, reinforcements (Track C)
 import { createFacingView } from './facing_view.js';   // [fh:model] FFT facing + height: the facing select at WAIT, the sprite's direction, the marks
+import { createCx } from './cx_view.js';       // [cx:model] charge time and rescue (rule features 'charge', 'rescue')
 
 export const MODEL_VERSION = 1;
 
@@ -104,6 +105,7 @@ export function createTactics(env) {
   const nameOf = (u) => env.speciesName(u.species);
   const subjOf = (u) => (u.side !== ME ? env.msg('pfx.foe.cap', {}) + nameOf(u) : nameOf(u));
   const otherOf = (u) => (u.side !== ME ? lowerFirst(env.msg('pfx.foe.cap', {})) + nameOf(u) : nameOf(u));      // (scene.js monName(side, false))
+  const CXV = createCx(env, { ME, VS, xy, CELL, msgSteps: (t) => msgSteps(t), subjOf: (u) => subjOf(u), apply: (m, c) => apply(m, c), afterAct: (m) => afterAct(m), actionRows: (m) => actionRows(m), hidden: (m) => X.hidden(m) });   // [cx:model]
   function hasTargets(s, u, k, from) {
     const m = u.moves[k];
     if (!m || m.kind === 'off' || !(m.pp > 0)) return false;
@@ -128,8 +130,10 @@ export function createTactics(env) {
   /** The FE counter the defender would answer with, as sim.js decides it (CONTRACT.md §8), or null. */
   function counterOf(s, att, def) {
     if (!def || !def.alive || def.side === att.side) return null;
+    const cxOn = featOn(s, 'charge');                                    // [cx:model] (sim.js): a charging / semi-invulnerable unit never counters,
+    if (cxOn && (def.chg || def.sinv)) return null;                      // and a two-turn or recharge move is no counter
     const ids = [];
-    def.moves.forEach((pm, j) => { if (pm.kind === 'damage' && pm.pp > 0 && strikes(s, def.id, j, def.cell, att.cell)) ids.push(pm.id); });
+    def.moves.forEach((pm, j) => { if (pm.kind === 'damage' && pm.pp > 0 && !(cxOn && (pm.chg || pm.rch)) && strikes(s, def.id, j, def.cell, att.cell)) ids.push(pm.id); });
     if (!ids.length) return null;
     const pick = combat.pickCounter(def, att, ids);
     return pick === null || pick === undefined ? null : pick;
@@ -145,6 +149,7 @@ export function createTactics(env) {
       shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: F.dir(m.sim, u) /* [fh:model] its face ('down' without facing) */, step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
     }
     m.shown = shown;
+    CXV.shown(m);                                                      // [cx:model] a carried unit is off the map
   }
 
   /* ------------------------------------------------------------------------------------------------ init */
@@ -160,7 +165,7 @@ export function createTactics(env) {
   function newGame(m, seed, plain = false, feat = featFor(null)) {   // [rules:features] (feat)
     m.scene = 'map';
     m.seed = seed >>> 0;
-    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat, fog: env.fog || null, waves: env.waves || null /* [mapx:model] */ });   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
+    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat, fog: env.fog || null, waves: env.waves || null /* [mapx:model] */ }, combat /* [cx:model] the ROM's charge moves */);   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
@@ -231,6 +236,7 @@ export function createTactics(env) {
     let inDuel = false, pair = '', solo = false;
     for (const e of events) {
       if (X.events(m, e)) continue;                                            // [mapx:model] an arrival, an ambushed walk
+      if (CXV.events(m, e)) { if (e.t === 'charge' || e.t === 'release' || e.t === 'rescue') { inDuel = false; pair = ''; } continue; }   // [cx:model]
       if (e.t === 'move') m.queue.push({ k: 'walk', unit: e.unit, path: e.path, t: 0 });
       else if (e.t === 'cancel') m.queue.push({ k: 'snap', unit: e.unit, to: e.to });
       else if (e.t === 'hit' || e.t === 'smove') {
@@ -245,7 +251,7 @@ export function createTactics(env) {
         inDuel = true; pair = key;
         m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) })));
         if (e.t === 'smove') continue;
-        if (!e.hit) { m.queue.push(...msgSteps(env.msg('miss', { subj: subjOf(a) }))); continue; }
+        if (!e.hit) { m.queue.push(...msgSteps(e.avoid ? env.msg('avoid', { subj: subjOf(d) }) : env.msg('miss', { subj: subjOf(a) }))); continue; }   // [cx:model] (avoid: a semi-invulnerable target)
         if (e.status) continue;                                                 // a stat move: its 'stat' events say what happened
         const ef = env.eff(e.move, d);
         m.queue.push({ k: 'drain', unit: e.target, from: units[e.target].hp, to: e.hp, t: 0, eff: ef });     // (sound) eff: the hit sound at the drain's start (audio.js)
@@ -378,6 +384,7 @@ export function createTactics(env) {
     if (G.anim(m, a)) { if (!busy(m)) syncShown(m); return; }        // [genre:tempo] SKIP in the enemy phase; the objective / TIME UP banners
     const TIMING = T(m);                                              // [genre:tempo] every TIMING read below is the scaled one
     if (X.anim(m, a, TIMING)) { if (!busy(m)) syncShown(m); return; }  // [mapx:model]
+    if (CXV.anim(m, a)) { if (!busy(m)) syncShown(m); return; }         // [cx:model]
     switch (a.k) {
       case 'walk': {
         const sh = S[a.unit], seg = Math.floor(a.t / TIMING.walkPerCell), path = a.path;
@@ -450,7 +457,7 @@ export function createTactics(env) {
       case 'banner': {
         if (a.t === 0) m.look = null;
         if (a.t === 0 && a.side === ME) {
-          const first = m.sim.units.find((u) => u.side === ME && u.alive);
+          const first = m.sim.units.find((u) => u.side === ME && u.alive && u.cell >= 0 /* [cx:model] not a carried one */);
           if (first) m.cursor = first.cell;
         }
         a.t++;
@@ -483,7 +490,7 @@ export function createTactics(env) {
     const u = unitById(m.sim, m.sel.unit);
     const rows = [{ id: 'fight', label: word('fight'), disabled: !canFight(m.sim, u) }, { id: 'status', label: word('status'), disabled: false }, { id: 'wait', label: word('wait'), disabled: false }];
     if (m.sim.bag) rows.splice(2, 0, { id: 'item', label: word('item'), disabled: !itemRows(m).some((r) => !r.disabled) });   // (items track) ITEM: a bag medicine
-    return rows;
+    return CXV.rows(m, u, rows);                                      // [cx:model] RESCUE / DROP
   }
   /** (items track) The bag's in-battle medicines (an HP medicine the ROM gives an HP amount), each greyed while the unit's HP is full. */
   function itemRows(m) {
@@ -554,9 +561,9 @@ export function createTactics(env) {
     const u = unitById(m.sim, m.sel.unit), r = reach(m.sim, u.id);
     const stops = m.sel.stops.slice().sort((a, b) => (a === u.cell ? -1 : b === u.cell ? 1 : r.cost[a] - r.cost[b] || a - b));
     // passes: a damaging move aimed AT the foe, a damaging move whose spread catches it, then the same two for status moves
-    for (const [kind, direct] of [['damage', true], ['damage', false], ['status', true], ['status', false]]) for (const stop of stops) for (let k = 0; k < u.moves.length; k++) {
+    for (const later of [false, true]) for (const [kind, direct] of [['damage', true], ['damage', false], ['status', true], ['status', false]]) for (const stop of stops) for (let k = 0; k < u.moves.length; k++) {   // [cx:model] (later: a charge / recharge move only when nothing else reaches)
       const mv = u.moves[k];
-      if (!mv || mv.kind !== kind || !(mv.pp > 0)) continue;
+      if (!mv || mv.kind !== kind || !(mv.pp > 0) || !!(mv.chg || mv.rch) !== later) continue;
       const hits = shapeCells(m.sim, u.id, k, stop).filter((c) => targetsOf(m.sim, u.id, k, stop, c).indexOf(foe.id) >= 0);
       const tc = hits.indexOf(foe.cell) >= 0 ? foe.cell : direct ? undefined : hits[0];
       if (tc === undefined) continue;
@@ -572,6 +579,7 @@ export function createTactics(env) {
   function openStatus(m, id) { m.status = { unit: id, back: m.mode, menu: m.menu }; m.mode = 'status'; }
   function closeStatus(m) { const st = m.status; m.status = null; m.mode = st ? st.back : 'free'; m.menu = st ? st.menu : null; }
   function chooseAction(m, id) {
+    if (CXV.choose(m, id)) return;                                    // [cx:model]
     const u = unitById(m.sim, m.sel.unit);
     if (id === 'wait') { if (F.wait(m, u)) return; /* [fh:model] FFT's facing select */ apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
     if (id === 'status') { openStatus(m, u.id); return; }
@@ -649,6 +657,7 @@ export function createTactics(env) {
       case 'items': m.mode = 'action'; m.menu = { cursor: actionRows(m).findIndex((r) => r.id === 'item') }; return true;
       case 'target': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'moves'; m.menu = { cursor: m.target.move }; m.target = null; return true; }
       case 'forecast': m.mode = 'target'; m.cursor = m.target.cells[m.target.i]; m.menu = null; return true;
+      case 'cxPick': return CXV.back(m);                              // [cx:model]
       default: return false;
     }
   }
@@ -697,6 +706,7 @@ export function createTactics(env) {
     if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m); return out(); }
     if (F.press(m, action)) return out();                             // [fh:model] the facing select
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    if (CXV.press(m, action)) return out();                           // [cx:model] the RESCUE / DROP cell pick
     switch (m.mode) {
       case 'free': case 'select': case 'peek':
         if (dirs[action]) { moveCursor(m, ...dirs[action]); return out(); }
@@ -790,6 +800,7 @@ export function createTactics(env) {
     if (G.pointer(m, ev, fx)) return out();                           // [genre:core]
     if (m.mode === 'status') { if (click) closeStatus(m); return out(); }
     if (F.pointer(m, ev, cellAt)) return out();                       // [fh:model] the facing select
+    if (CXV.pointer(m, ev, cellAt(m, ev.x, ev.y))) return out();      // [cx:model]
     switch (m.mode) {
       case 'free': case 'select': case 'peek': case 'target': {
         const c = cellAt(m, ev.x, ev.y);
@@ -926,7 +937,7 @@ export function createTactics(env) {
       // [genre:terrain] the defender's terrain AVO comes off a status move's HIT as off any other (terr: what it took off)
       const sAcc = stat && !fails ? combat.accuracy(u, d, mk.id, s) : 0, sTerr = stat && !fails ? Math.max(0, combat.accuracy(u, d, mk.id) - sAcc) : 0;
       const f = stat ? { min: 0, max: 0, hitPct: sAcc, critOdds: 0, terrain: sTerr ? { def: 0, avo: sTerr } : null } : combat.forecast(u, d, u.moves[k].id, s);   // [genre:terrain]
-      const cid = !stat && (u.moves[k].target === 1 || u.moves[k].target === 6) ? counterOf(s, u, d) : null;
+      const cid = !stat && (u.moves[k].target === 1 || u.moves[k].target === 6) && !(mk.chg && featOn(s, 'charge')) /* [cx:model] a declared charge draws no counter */ ? counterOf(s, u, d) : null;
       const cf = cid !== null ? combat.forecast(d, F.turned(s, u, tc), cid, s) : null;         // [genre:terrain] [fh:model] (the attacker turned to its target)
       const g = forecastGeom(m);
       v.forecast = {
@@ -977,6 +988,7 @@ export function createTactics(env) {
     G.view(m, v);                                                     // [genre:core] v.gx: danger, terrain window, strip, banners, prompts, panel
     X.view(m, v);                                                     // [mapx:model] v.mx: the fog, the wave marks, its banners; hidden foes left out
     F.view(m, v);                                                     // [fh:model] v.fh: the facing select; the terrain window's height
+    CXV.view(m, v);                                                   // [cx:model] v.cx: charge areas, the charge strip, carried units, the pick
     return v;
   }
 
@@ -990,6 +1002,8 @@ export function createTactics(env) {
 
   return {
     init, begin, press, pointer, tick, view,
+    /** [cx:model] (tests) the shown units rebuilt from m.sim after a test placed units by hand. */
+    resync: (m0) => { const m = clone(m0); m.shown = null; syncShown(m); return m; },
     /** The sim commands played so far (for sim.replay). */
     commands: (m) => (m.log || []).slice(),
     /** sim.hash of the live state ('' before a game). */

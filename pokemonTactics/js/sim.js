@@ -36,11 +36,16 @@ export { RULES_FEATURES } from './rules_features.js';
 // the WAIT command's optional `face`; the bonuses are combat.js's (facing.js fhFx), the reach and climbing reach.js's
 import { fhOn, fillFaces, faceToward, pathFace } from './facing.js';
 // [fh:sim] end
+// [cx:sim] begin -- rule features 'charge' (charge_sim.js: FFT charge time for the ROM's two-turn moves, semi-invulnerable Fly / Dig / Dive / Bounce,
+// recharge) and 'rescue' (rescue.js: Fire Emblem's RESCUE / DROP). New commands: { t: 'rescue', unit, to: the ally's cell } and { t: 'drop', unit, to: the cell }.
+import * as CX from './charge_sim.js';
+import * as RX from './rescue.js';
+// [cx:sim] end
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
 export const ERROR_CODES = Object.freeze(['over', 'not-your-phase', 'no-unit', 'fainted', 'already-acted', 'already-moved', 'not-moved',
-  'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command', 'no-item', 'item-off', 'full-hp']);
+  'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command', 'no-item', 'item-off', 'full-hp', 'carried' /* [cx:sim] a carried unit cannot act */]);
 
 export class SimError extends Error {
   constructor(code, msg) { super(msg ? code + ': ' + msg : code); this.name = 'SimError'; this.code = code; }
@@ -55,7 +60,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, feat = null, fog = null, waves = null }) {   // [genre:objective] (plain) [rules:features] (feat) [mapx:sim] (fog, waves)
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, feat = null, fog = null, waves = null }, combat = null) {   // [cx:sim] (combat: the ROM's charge moves, feature 'charge')   // [genre:objective] (plain) [rules:features] (feat) [mapx:sim] (fog, waves)
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -93,6 +98,7 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
   }
   // [genre:objective] end
   if (!plain && Array.isArray(feat) && feat.length) st.feat = feat.slice().sort();   // [rules:features]
+  if (featOn(st, 'charge')) CX.upgradeMoves(us, combat);     // [cx:sim] the two-turn / recharge moves play (charge_sim.js)
   // [mapx:sim] begin -- a fog stage's sight, and the reinforcement waves still to come (made ready as the starting foes were)
   if (fog) st.fog = { sight: Math.max(1, fog.sight | 0 || 3) };
   initReserve(st, waves, (u) => {
@@ -101,6 +107,7 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
     if (u.wild && !(u.item > 0)) u.item = wildHeld(u.wild, dropDraw(seed, u.slot));
     statusDefaults(u);
     if (plain) for (const mv of u.moves || []) if (mv.kind === 'status' || mv.drain !== undefined || mv.recoil !== undefined) { mv.kind = 'off'; delete mv.inflict; delete mv.conf; delete mv.drain; delete mv.recoil; }
+    if (featOn(st, 'charge')) CX.upgradeMoves([u], combat);   // [cx:sim]
   });
   // [mapx:sim] end
   fillFaces(st);                                             // [fh:sim] every unit (and reinforcement) starts looking at the nearest foe
@@ -112,6 +119,7 @@ function needUnit(s, id) {
   if (!u) throw new SimError('no-unit', String(id));
   if (!u.alive) throw new SimError('fainted', u.id);
   if (u.side !== s.phase) throw new SimError('not-your-phase', u.id);
+  if (u.by) throw new SimError('carried', u.id);             // [cx:sim] a carried unit is off the map until it is dropped
   return u;
 }
 
@@ -120,7 +128,13 @@ function clampStage(v) { return v < -6 ? -6 : v > 6 ? 6 : v; }
 /** One hit of att's move `moveId` on def; emits hit (+ faint), then (status.js afterHit) the berry, the secondary effects, drain and recoil. */
 function strike(s, att, def, moveId, counter, combat, events) {
   if (!att.alive) return 0;                                  // (recoil can faint the user before a spread move's later targets)
-  const r = combat.resolve(att, def, moveId, (n) => rand(s, n), s);          // [genre:terrain] the state: the defender's terrain
+  // [cx:sim] begin -- a semi-invulnerable defender (feature 'charge'): a move that cannot reach it misses with no draw (the ROM's AccuracyCalcHelper);
+  // one that can deals its factor (Gust on Fly, Earthquake on Dig, Surf on Dive: x2)
+  const sx = featOn(s, 'charge') && def.sinv ? CX.reach(s, att, def, moveId, combat) : 1;
+  if (!sx) { const m0 = att.moves.find((x) => x.id === moveId); events.push({ t: 'hit', unit: att.id, target: def.id, move: moveId, counter, hit: false, crit: false, roll: -1, damage: 0, hp: def.hp, pp: m0 ? m0.pp : 0, avoid: def.sinv }); return 0; }
+  // [cx:sim] end
+  const r0 = combat.resolve(att, def, moveId, (n) => rand(s, n), s);          // [genre:terrain] the state: the defender's terrain
+  const r = sx > 1 && r0.hit ? { ...r0, damage: (r0.damage | 0) * sx } : r0;   // [cx:sim]
   let dealt = r.hit ? Math.min(Math.max(0, r.damage | 0), def.hp) : 0;
   let sash = false;
   if (dealt > 0 && dealt >= def.hp && def.item > 0 && combat.itemSash && combat.itemSash(def, dealt)) { dealt = def.hp - 1; sash = true; }   // (items track) Focus Sash
@@ -130,9 +144,12 @@ function strike(s, att, def, moveId, counter, combat, events) {
     damage: dealt, hp: def.hp, pp: m ? m.pp : 0 });
   if (sash) { events.push({ t: 'item', unit: def.id, item: def.item, kind: 'sash', from: def.hp + dealt, hp: def.hp, consumed: true }); def.item = 0; }
   if (def.hp <= 0) {
+    const at0 = def.cell;                                    // [cx:sim]
     def.hp = 0; def.alive = false; def.cell = -1;
     def.st = 0; def.sc = 0; def.conf = 0; def.flinch = 0;
+    delete def.chg; delete def.sinv; delete def.rch;         // [cx:sim] a fainted unit's charge is gone
     events.push({ t: 'faint', unit: def.id });
+    if (def.held) RX.carrierDown(s, def, at0, events);       // [cx:sim] the unit it carried is set down where it fell (Fire Emblem)
     dropOf(s, def, att, events);
   } else if (dealt > 0) itemHook(s, def, combat.itemOnHp ? combat.itemOnHp(def) : null, 'hp', events);
   if (r.hit && m && !s.plain) afterHit(att, def, m, dealt, counter, (n) => rand(s, n), events);   // status.js: the cure berry, secondary effects, drain, recoil (none under the rules of version 1)
@@ -184,6 +201,7 @@ function fight(s, u, cmd, combat, events) {
   if (shapeCells(s, u.id, k, u.cell).indexOf(cmd.target) < 0) throw new SimError('bad-target', u.id + ' -> ' + cmd.target);
   const tids = targetsOf(s, u.id, k, u.cell, cmd.target);
   if (!tids.length) throw new SimError('no-targets', u.id + ' -> ' + cmd.target);
+  if (m.chg && featOn(s, 'charge')) { CX.declare(s, u, k, cmd.target, events); return; }   // [cx:sim] FFT charge time: aimed now, released next turn
   m.pp -= 1;                                                 // once per use, however many targets
   if (m.kind === 'selfStat') {
     const self = m.self || {};
@@ -197,6 +215,13 @@ function fight(s, u, cmd, combat, events) {
     return;
   }
   if (m.kind === 'status') {                                 // status.js: no damage, no counter
+    // [cx:sim] begin -- a semi-invulnerable target the move cannot reach: missed with no draw
+    if (featOn(s, 'charge')) {
+      const out = tids.filter((id) => { const d = unitById(s, id); return d && d.sinv && !CX.reach(s, u, d, m.id, combat); });
+      for (const id of out) { const d = unitById(s, id); events.push({ t: 'hit', unit: u.id, target: d.id, move: m.id, counter: false, status: true, hit: false, crit: false, roll: -1, damage: 0, hp: d.hp, pp: m.pp, avoid: d.sinv }); }
+      if (out.length) { const keep = tids.filter((id) => out.indexOf(id) < 0); if (!keep.length) return; tids.length = 0; tids.push(...keep); }
+    }
+    // [cx:sim] end
     useStatus(u, m, tids.map((id) => unitById(s, id)), combat.accuracy ? { ...combat, accuracy: (a, d, id) => combat.accuracy(a, d, id, s) } : combat /* [genre:terrain] AVO */, (n) => rand(s, n), events);
     return;
   }
@@ -206,6 +231,7 @@ function fight(s, u, cmd, combat, events) {
     for (const tid of tids) {
       const def = unitById(s, tid);
       if (!def || !def.alive || def.side === u.side) continue;
+      if (featOn(s, 'charge') && def.sinv && !CX.reach(s, u, def, m.id, combat)) { events.push({ t: 'hit', unit: u.id, target: def.id, move: m.id, counter: false, status: true, hit: false, crit: false, roll: -1, damage: 0, hp: def.hp, pp: m.pp, avoid: def.sinv }); continue; }   // [cx:sim]
       const pct = combat.forecast(u, def, m.id, s).hitPct;                    // [genre:terrain]
       const hit = !(pct < 100) || rand(s, 100) < pct;
       events.push({ t: 'hit', unit: u.id, target: def.id, move: m.id, counter: false, status: true, hit, crit: false, roll: -1, damage: 0, hp: def.hp, pp: m.pp });
@@ -226,10 +252,13 @@ function fight(s, u, cmd, combat, events) {
     total += strike(s, u, def, m.id, false, combat, events);
   }
   if (u.alive && total > 0 && u.item > 0 && combat.itemAfter) itemHook(s, u, combat.itemAfter(u, total), 'after', events);   // (items track) Life Orb, Shell Bell
+  // [cx:sim] a recharge move that HIT (the ROM sets MOVE_EFFECT_RECHARGE with the hit): the user spends its next turn
+  if (m.rch && featOn(s, 'charge') && u.alive && events.some((e) => e.t === 'hit' && e.unit === u.id && !e.counter && e.hit)) u.rch = 1;
   // FE counter: codes 1 and 6 only, from the primary target only, once, and never countered itself.
   if (m.target !== 1 && m.target !== 6) return;
   const p = unitById(s, tids[0]);
   if (!p || !p.alive || p.side === u.side || !u.alive) return;
+  if (p.chg || p.sinv) return;                               // [cx:sim] a unit charging a move (or in the air / underground / underwater) does not counter
   // [rules:break] begin -- Engage's BREAK: a super-effective hit that dealt damage to the primary target cancels its counter for this combat
   const ph = events.find((e) => e.t === 'hit' && e.target === p.id && e.unit === u.id && !e.counter);   // this command's hit on the primary
   if (breaks(s, u, p, m.id, ph ? ph.damage : 0, combat)) { events.push({ t: 'break', unit: p.id, by: u.id, move: m.id }); return; }
@@ -237,7 +266,7 @@ function fight(s, u, cmd, combat, events) {
   const ids = [];
   for (let j = 0; j < p.moves.length; j++) {
     const pm = p.moves[j];
-    if (pm.kind === 'damage' && pm.pp > 0 && strikes(s, p.id, j, p.cell, u.cell)) ids.push(pm.id);
+    if (pm.kind === 'damage' && pm.pp > 0 && !((pm.chg || pm.rch) && featOn(s, 'charge')) /* [cx:sim] a two-turn or recharge move is no counter */ && strikes(s, p.id, j, p.cell, u.cell)) ids.push(pm.id);
   }
   if (!ids.length) return;
   const pick = combat.pickCounter(p, u, ids);
@@ -321,6 +350,17 @@ export function step(state, command, combat) {
       events.push(cmd.face !== undefined && fhOn(s) ? { t: 'wait', unit: u.id, face: u.face } : { t: 'wait', unit: u.id });   // [fh:sim] (face)
       break;
     }
+    // [cx:sim] begin -- Fire Emblem's RESCUE (pick up an adjacent lighter ally) and DROP (set it down on a free cell beside you): the unit's action
+    case 'rescue': case 'drop': {
+      if (!featOn(s, 'rescue')) throw new SimError('bad-command', String(cmd.t));
+      const u = needUnit(s, cmd.unit);
+      if (u.acted) throw new SimError('already-acted', u.id);
+      const ok = cmd.t === 'rescue' ? RX.rescue(s, u, cmd.to, combat && combat.weightOf, events) : RX.drop(s, u, cmd.to, events);
+      if (!ok) throw new SimError('bad-target', u.id + ' ' + cmd.t + ' ' + cmd.to);
+      u.acted = true;
+      break;
+    }
+    // [cx:sim] end
     case 'end': {
       for (const u of s.units) {
         if (!order.canAct(s, u.id)) continue;
@@ -346,6 +386,7 @@ export function step(state, command, combat) {
     const nx = order.advance(s);
     s.phase = nx.phase; s.turn = nx.turn;
     for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }
+    for (const u of s.units) if (u.side === s.phase && u.by) u.acted = true;   // [cx:sim] a carried unit waits to be dropped
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
     arrive(s, events);                                       // [mapx:sim] the reinforcements due this enemy phase
     fillFaces(s);                                            // [fh:sim] (an arrival that had no face)
@@ -361,6 +402,8 @@ function upkeepLoop(s, order, combat, events) {
     // (items track) the new phase's units' turn-start items (Leftovers, Black Sludge), in unit order, then status.js upkeep
     if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
     if (!s.plain) upkeep(s, s.phase, combat, (n) => rand(s, n), events);
+    if (featOn(s, 'charge')) releaseCharges(s, s.phase, combat, events);   // [cx:sim] FFT charge time: the side's charges strike now (charge_sim.js)
+    if (s.over) return;                                                   // [cx:sim] (a release decided the battle)
     const has = (side) => s.units.some((x) => x.alive && x.side === side) || (side === 1 && pending(s) > 0);   // [mapx:sim] (foes still to come)
     const w = !has(1) ? 0 : !has(0) ? 1 : -1;
     if (w >= 0) { s.over = { winner: w }; events.push({ t: 'over', winner: w }); return; }
@@ -372,11 +415,39 @@ function upkeepLoop(s, order, combat, events) {
     const nx = order.advance(s);
     s.phase = nx.phase; s.turn = nx.turn;
     for (const x of s.units) if (x.side === s.phase) { x.moved = false; x.acted = false; x.from = -1; }
+    for (const x of s.units) if (x.side === s.phase && x.by) x.acted = true;   // [cx:sim]
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
     arrive(s, events);                                       // [mapx:sim]
     fillFaces(s);                                            // [fh:sim]
   }
 }
+
+// [cx:sim] begin -- the start of `side`'s phase, after its upkeep: recharge turns are spent, then each charging unit (by slot) strikes the area it
+// aimed at (or loses the charge when the upkeep stopped it). The battle may end here (a wipe, a boss): s.over is set and the 'over' event pushed.
+function releaseCharges(s, side, combat, events) {
+  for (const u of s.units.filter((x) => x.side === side && x.alive).sort((a, b) => a.slot - b.slot)) {
+    if (!u.alive || s.over) continue;
+    if (u.held) { const o = unitById(s, u.held); if (!o || !o.alive) { delete u.held; if (o) delete o.by; } }   // [rescue] a carried unit that fainted (poison) is gone
+    if (u.rch) { delete u.rch; if (!u.acted) { u.acted = true; u.moved = true; events.push({ t: 'recharge', unit: u.id }); } continue; }
+    if (!u.chg) continue;
+    const c = u.chg, m = u.moves[c.k];
+    delete u.chg; delete u.sinv;
+    if (u.acted || !m) { events.push({ t: 'chargeLost', unit: u.id, move: c.id }); continue; }
+    u.acted = true; u.moved = true;
+    const tids = targetsOf(s, u.id, c.k, u.cell, c.cell).filter((id) => { const d = unitById(s, id); return d && d.alive; });
+    events.push({ t: 'release', unit: u.id, move: c.id, cell: c.cell, ...(tids.length ? {} : { none: true }) });
+    let total = 0;
+    for (const tid of tids) total += strike(s, u, unitById(s, tid), c.id, false, combat, events);
+    if (u.alive && total > 0 && u.item > 0 && combat.itemAfter) itemHook(s, u, combat.itemAfter(u, total), 'after', events);
+    const alive = [0, 0];
+    for (const x of s.units) if (x.alive) alive[x.side]++;
+    const ob = alive[0] > 0 ? objectiveCheck(s, 'cmd') : null;
+    const w = ob ? ob.winner : alive[1] === 0 && !pending(s) ? 0 : alive[0] === 0 ? 1 : -1;
+    if (w !== -1) { s.over = { winner: w }; events.push({ t: 'over', winner: w }); return; }
+  }
+}
+export const chargesOf = (s, side = null) => CX.pending(s, side);
+// [cx:sim] end
 
 /** JSON.stringify with object keys sorted recursively; arrays keep their order. */
 export function canonicalJSON(v) {
@@ -397,7 +468,7 @@ export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
 export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, feat = null, fog = null, waves = null }, combat) {   // [mapx:sim] (fog, waves)
-  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, feat, fog, waves });   // [rules:features] (feat)   // [genre:objective] (objective)
+  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, feat, fog, waves }, combat);   // [cx:sim] (combat)   // [rules:features] (feat)   // [genre:objective] (objective)
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);

@@ -18,6 +18,7 @@ import { resolveRuleset, battleStats, engineSupports } from '../../pokemonarena/
 import { learnableMoves } from '../../pokemonarena/js/tables.js';
 import { EFFECTS, ADDITIONAL, compileData, T } from '../../pokemonarena/js/engine_data.js';
 import { ST } from './status.js';
+import { chargeSpec } from './charge.js';   // [cx:charge]
 
 export const SURF_MOVE = 57;
 export const PLAYER_IV = 31;          // site choice (CONTRACT.md §4): the Arena's famous sets use 31
@@ -29,6 +30,16 @@ const DAMAGE_TARGETS = [1, 6, 11];
  *  previewDamage hit, so these would be played wrong; they are 'off' (greyed) until M2 runs them. Site choice (RULES.md). */
 export const OFF_EFFECT_KINDS = Object.freeze(['semiinvuln', 'solarbeam', 'twoturn', 'crash', 'mindblown', 'skydrop', 'futuresight', 'uturn',
   'finalgambit', 'triplekick', 'popbomb']);
+// [cx:charge] begin -- under rule feature 'charge' these 'off' reasons play as FFT charge time (charge.js): the move is a 'damage' move with chg / rch
+export const CHARGE_OFF = Object.freeze(['semiinvuln', 'solarbeam', 'twoturn', 'recharge']);
+/** The MoveMeta a two-turn or recharge move has under rule feature 'charge' ({ ...damage meta, chg | rch, cself? }), or null (not one, or not run). */
+export function chargeMoveMeta(pack, moveId) {
+  const spec = chargeSpec(pack, moveId);
+  if (!spec) return null;
+  const m = moveMeta(pack, moveId, { charge: true });
+  return m.kind === 'damage' ? { ...m, ...spec } : null;
+}
+// [cx:charge] end
 /** Why a damaging move is 'off' in M1, or null. Engine facts used: bytes[5] bit 0 = 2-5 hits, bit 1 = the user faints (engine_exec.js hitsOf,
  *  the Explosion rule); ADDITIONAL k 'recharge' / 'rampage'. */
 export function offReason(mv) {
@@ -60,7 +71,7 @@ export function levelUpMoves(pack, species, level) {
 }
 
 /** What Tactics knows about one move (CONTRACT.md §4 `kind` rule). */
-export function moveMeta(pack, moveId) {
+export function moveMeta(pack, moveId, opts = null) {   // [cx:charge] opts.charge: the two-turn / recharge kinds play (rule feature 'charge')
   const mv = pack.moves[moveId];
   if (!mv) throw new RangeError('unknown move ' + String(moveId));
   const ef = EFFECTS[mv.effect];
@@ -68,7 +79,7 @@ export function moveMeta(pack, moveId) {
   const extra = {};
   const supported = engineSupports(pack).moves.has(moveId);
   if (mv.category !== 2 && DAMAGE_TARGETS.includes(mv.target) && supported) {
-    kind = offReason(mv) ? 'off' : 'damage';
+    { const off = offReason(mv); kind = off && !(opts && opts.charge && CHARGE_OFF.includes(off)) ? 'off' : 'damage'; }   // [cx:charge]
     if (kind === 'damage') {
       const args = compileData(pack).args;
       if (ef && ef.kind === 'drain' && Number.isInteger(args.drain[moveId])) extra.drain = args.drain[moveId];

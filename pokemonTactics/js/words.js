@@ -262,6 +262,17 @@ export const WORDS = Object.freeze({
   mxAmbush: 'AMBUSH!',
   mxFogHint: 'FOES HIDE OUTSIDE YOUR SIGHT',
   // [mapx:words] end
+  // [cx:words] begin -- charge time and rescue (rule features 'charge', 'rescue'); move and species names beside them are the ROM's
+  cxRescue: 'RESCUE',
+  cxDrop: 'DROP',
+  cxCanHit: 'CAN HIT',
+  cxNoReach: 'OUT OF REACH',
+  cxTimes: 'x{n}',
+  cxNextTurn: 'STRIKES NEXT TURN',
+  cxRecharge: 'THEN RECHARGES',
+  cxCharge: 'CHARGE',
+  cxCarrying: 'CARRYING',
+  // [cx:words] end
 });
 
 const used = new Set();
