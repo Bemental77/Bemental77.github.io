@@ -20,11 +20,13 @@ import { createCombat } from './combat.js';
 import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
 import { replay } from './sim.js';
+import { createItemKit } from './items.js';
 
 /** The ROM pieces every stage shares (decoded once). */
 export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
   const p = pack || loadPack(rom, { verify: 'header', dexText: false });
-  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), combat: createCombat(p) };
+  const items = createItemKit(rom, p);           // (items track) ROM item names, descriptions, pockets, icons
+  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id) }) };
 }
 
 function envFor(kit, stage, units, foeName, extra = {}) {
@@ -44,6 +46,8 @@ function envFor(kit, stage, units, foeName, extra = {}) {
       return m;
     },
     msg: (key, roles) => text.compose(key, roles),
+    itemName: (id) => (pack.items[id] ? pack.items[id].name : ''),       // (items track) ROM item names
+    items: kit.items,
     foeName,
     measure: (font, s) => ui.measure(font, s),
     msgPx: ui.R.msg.w - 4,
@@ -61,7 +65,7 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
   const units = [...squadUnits(pack, stage.squad), ...foeUnits(pack, trainer)];
   const env = envFor(kit, stage, units, trainer.className + ' ' + trainer.name);
   const tactics = createTactics(env);
-  const screen = createScreen({ ui, world, art, stage });
+  const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
     kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen,
     /** sim.replay of this stage: the same seed and commands give the same hash in Node and in the browser. */
@@ -74,18 +78,18 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
  * The trainers' ROM intro lines are read at the start (the camera on each trainer in turn); the leader (the last trainer) is the one named in the
  * ROM's challenge and result lines.
  */
-export function buildCampaignStage(kit, { entry, trainers, members }) {
+export function buildCampaignStage(kit, { entry, trainers, members, bag = null }) {
   const { pack, world, ui, art, combat } = kit;
   const stage = loadCampaignStage(world, entry);
   const units = [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)];
   const lead = trainers[trainers.length - 1].trainer;
   const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: t.intro })).filter((x) => x.text);
-  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true });
+  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null });
   const tactics = createTactics(env);
-  const screen = createScreen({ ui, world, art, stage });
+  const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
-    kit, entry, stage, trainers, units, combat, env, tactics, screen,
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands }, combat),
+    kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag,
+    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands }, combat),
   };
 }
 
@@ -94,17 +98,20 @@ export function buildCampaignStage(kit, { entry, trainers, members }) {
  * IVs WILD_IV, nature 0, no item, the last four ROM level-up moves) and the deployed members. No trainer: no challenge line and no defeat line; the
  * ROM's result lines name the first wild Pokemon.
  */
-export function buildWildStage(kit, { field, foes, members }) {
+export function buildWildStage(kit, { field, foes, members, bag = null }) {
   const { pack, world, ui, art, combat } = kit;
   const stage = loadFieldStage(world, field);
   const six = (v) => ({ hp: v, atk: v, def: v, spa: v, spd: v, spe: v });
   const wild = { party: foes.map((f) => ({ species: f.species, level: f.level, nature: 0, abilitySlot: 0, heldItem: 0, ev: six(0), iv: six(WILD_IV), moves: [] })) };
-  const units = [...memberUnits(pack, members), ...armyUnits(pack, [wild], stage.trainerAnchors)];
-  const env = envFor(kit, stage, units, pack.species[foes[0].species].name, { intro: [], campaign: true, noChallenge: true });
+  const foeUnits = armyUnits(pack, [wild], stage.trainerAnchors);
+  // (items track) a wild Pokemon may carry its species' ROM held item (common 50 % / rare 5 %), rolled by sim.createState on the stage seed
+  for (const u of foeUnits) { const sp = pack.species[u.species]; u.wild = { common: sp && sp.heldItems ? sp.heldItems.common | 0 : 0, rare: sp && sp.heldItems ? sp.heldItems.rare | 0 : 0 }; }
+  const units = [...memberUnits(pack, members), ...foeUnits];
+  const env = envFor(kit, stage, units, pack.species[foes[0].species].name, { intro: [], campaign: true, noChallenge: true, bag: bag ? { ...bag } : null });
   const tactics = createTactics(env);
-  const screen = createScreen({ ui, world, art, stage });
+  const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
-    kit, entry: { id: field.id }, stage, trainers: [], wild: foes.map((f) => ({ ...f })), units, combat, env, tactics, screen,
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands }, combat),
+    kit, entry: { id: field.id }, stage, trainers: [], wild: foes.map((f) => ({ ...f })), units, combat, env, tactics, screen, bag: env.bag,
+    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands }, combat),
   };
 }

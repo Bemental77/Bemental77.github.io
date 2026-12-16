@@ -8,13 +8,16 @@
 //   gainExp(pack, member, exp)              -> { member, levels: [new levels], evolved: [{ from, to, level }], learned: [move ids] }
 //   newMember(pack, species, level)         a member at the start of its level
 //   evolutionAt(pack, species, level)       the ROM evolution a member at `level` takes (plain level-up evolution, method 1, no condition) or null
-//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 2 (schema 1 migrated)
+//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 3 = the world map (run.at,
+//         member hp, story/wild battles) + items (run.bag, battle.bag, each member's held item); schema 1 and the world map's schema 2 are MIGRATED
+//         on load (an empty bag, nothing held), never refused
 //
 // Site choices (RULES.md): the KO-er takes all the EXP of its knock-out; nothing else gives EXP; a fainted unit is back after the stage.
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 2;
+export const SAVE_SCHEMA = 3;
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3]);
 export const MAX_ROSTER = 12;
 
 export function expAt(pack, species, level) {
@@ -37,7 +40,7 @@ export function evolutionAt(pack, species, level) {
   }
   return null;
 }
-export function newMember(pack, species, level) { return { species, level, exp: expAt(pack, species, level) }; }
+export function newMember(pack, species, level) { return { species, level, exp: expAt(pack, species, level), held: 0 }; }
 
 export function gainExp(pack, member, exp) {
   const m = { ...member, exp: member.exp + Math.max(0, exp | 0) };
@@ -68,16 +71,26 @@ export function wildRecruitOptions(foes) {
 }
 
 /* ------------------------------------------------------------------------------------------------ the save */
-// schema 2: { v: 2, kind: 'tactics.campaign', run: { starter, roster: Member[], cleared, at: node id }, battle: null | Battle, at: time }
-//   Member  { species, level, exp, hp? }          hp: the HP the member carries on the world map (absent = full; a Center restores it)
-//   Battle  { kind: 'story', stage, node, deploy, roster, seed, commands }
-//         | { kind: 'wild', stage: -1, node, foes: [{ species, level }], deploy, roster, seed, commands }
+// schema 3: { v: 3, kind: 'tactics.campaign', run: { starter, roster: Member[], cleared, at: node id, bag }, battle: null | Battle, at: time }
+//   Member  { species, level, exp, hp?, held? }   hp: the HP the member carries on the world map (absent = full; a Center restores it);
+//                                                 held: the ROM item it holds (0 / absent = nothing)
+//   Battle  { kind: 'story', stage, node, deploy, roster, seed, commands, bag }
+//         | { kind: 'wild', stage: -1, node, foes: [{ species, level }], deploy, roster, seed, commands, bag }
+//   bag     { [itemId]: count 1..999 }
 // schema 1 (story v1: no world map) is MIGRATED on load: run.at = the node of the last stage cleared (the start node when none), a battle becomes
-// kind 'story' at its stage's node, every member at full HP.
+// kind 'story' at its stage's node, every member at full HP; then as schema 2.
+// schema 2 (the world map, no items) is MIGRATED on load: an empty bag (run and battle), nothing held.
 const isInt = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+const okItem = (pack, id) => isInt(id, 1, 65535) && !!(pack.items && pack.items[id]);
 function okMember(pack, m) {
   return m && typeof m === 'object' && isInt(m.species, 1, 65535) && !!pack.species[m.species] && isInt(m.level, 1, 100) && isInt(m.exp, 0, 0x7fffffff)
-    && (m.hp === undefined || isInt(m.hp, 1, 9999));
+    && (m.hp === undefined || isInt(m.hp, 1, 9999))
+    && (m.held === undefined || m.held === 0 || okItem(pack, m.held));
+}
+/** A bag: { [itemId]: count 1..999 }, every id a ROM item. */
+export function validBag(pack, bag) {
+  if (!bag || typeof bag !== 'object' || Array.isArray(bag)) return false;
+  return Object.entries(bag).every(([k, n]) => /^[0-9]+$/.test(k) && okItem(pack, Number(k)) && isInt(n, 1, 999));
 }
 /** world = { ids: node ids, start: the start node id, nodeOfStage(i) -> node id, wild(id) -> bool } (or null: a run with no world, the story-v1 checks only) */
 export function validRun(pack, run, storyLen, world = null) {
@@ -86,6 +99,7 @@ export function validRun(pack, run, storyLen, world = null) {
   if (!Array.isArray(run.roster) || run.roster.length < 1 || run.roster.length > MAX_ROSTER || !run.roster.every((m) => okMember(pack, m))) return false;
   if (!isInt(run.cleared, 0, storyLen)) return false;
   if (world && !world.ids.includes(run.at)) return false;
+  if (run.bag !== undefined && !validBag(pack, run.bag)) return false;          // (no bag yet: an empty one)
   return true;
 }
 function validBattle(pack, run, b, storyLen, world) {
@@ -104,7 +118,7 @@ function validBattle(pack, run, b, storyLen, world) {
 export function encodeSave(run, battle = null, at = 0) {
   return JSON.stringify({ v: SAVE_SCHEMA, kind: 'tactics.campaign', run, battle, at });
 }
-/** A schema-1 record moved to schema 2 (see above), or null when it is not one. Pure: the input is not changed. */
+/** A schema-1 record moved to schema 3 (via the schema-2 world shape, see above), or null when it is not one. Pure: the input is not changed. */
 export function migrateSave(s, world) {
   if (!s || typeof s !== 'object' || s.v !== 1 || s.kind !== 'tactics.campaign' || !s.run || typeof s.run !== 'object') return null;
   const cleared = s.run.cleared;
@@ -112,17 +126,34 @@ export function migrateSave(s, world) {
   const run = { ...s.run, at };
   let battle = null;
   if (s.battle && typeof s.battle === 'object') battle = { ...s.battle, kind: 'story', node: Number.isInteger(s.battle.stage) ? world.nodeOfStage(s.battle.stage) : at };
-  return { v: SAVE_SCHEMA, kind: s.kind, run, battle, at: s.at };
+  return migrateItems({ v: 2, kind: s.kind, run, battle, at: s.at });
+}
+/** A schema-2 (world map, no items) record in the schema-3 shape: an empty bag (run and battle), nothing held. Pure. */
+export function migrateItems(s) {
+  if (!s || typeof s !== 'object' || s.v !== 2) return s;
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = SAVE_SCHEMA;
+  if (out.run && typeof out.run === 'object') {
+    if (out.run.bag === undefined) out.run.bag = {};
+    if (Array.isArray(out.run.roster)) out.run.roster = out.run.roster.map((m) => (m && typeof m === 'object' ? { ...m, held: m.held | 0 } : m));
+  }
+  if (out.battle && typeof out.battle === 'object') {
+    if (out.battle.bag === undefined) out.battle.bag = {};
+    if (Array.isArray(out.battle.roster)) out.battle.roster = out.battle.roster.map((m) => (m && typeof m === 'object' ? { ...m, held: m.held | 0 } : m));
+  }
+  return out;
 }
 /** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 2, or schema 1
  *  migrated). Never throws. `world` as validRun (required for schema 2). */
 export function decodeSave(pack, text, storyLen, world) {
   let s;
   try { s = JSON.parse(text); } catch (_e) { return null; }
-  if (!s || typeof s !== 'object' || s.kind !== 'tactics.campaign') return null;
+  if (!s || typeof s !== 'object' || s.kind !== 'tactics.campaign' || !SAVE_SCHEMAS_READ.includes(s.v)) return null;
   let migrated = false;
   if (s.v === 1) { try { s = migrateSave(s, world); } catch (_e) { return null; } migrated = true; }
+  if (s && s.v === 2) { s = migrateItems(s); migrated = true; }
   if (!s || s.v !== SAVE_SCHEMA) return null;
+  if (s.battle && typeof s.battle === 'object' && s.battle.bag !== undefined && !validBag(pack, s.battle.bag)) return null;
   if (!validRun(pack, s.run, storyLen, world)) return null;
   if (s.battle && !validBattle(pack, s.run, s.battle, storyLen, world)) return null;
   return { run: s.run, battle: s.battle || null, at: Number.isFinite(s.at) ? s.at : 0, migrated };

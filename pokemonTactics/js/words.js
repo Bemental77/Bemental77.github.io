@@ -83,6 +83,17 @@ export const WORDS = Object.freeze({
   notKept: 'THIS BROWSER KEEPS NO SAVES',
   readOnly: 'MADE BY A NEWER VERSION',
   badName: 'THAT NAME CANNOT BE USED',
+  // items + drops (the BAG, a unit's HELD item, the ITEM action, the stage's drops and spoils)
+  item: 'ITEM',
+  bag: 'BAG',
+  take: 'TAKE',
+  hold: 'HOLD',
+  noEffect: 'NO EFFECT',
+  noneHeld: 'NO ITEM HELD',
+  takeHint: 'TAKE A HELD ITEM BACK',
+  obtained: 'OBTAINED',
+  dropped: 'DROP',
+  spoils: 'SPOILS',
 });
 
 const used = new Set();

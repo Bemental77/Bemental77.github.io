@@ -38,7 +38,7 @@ export function bldy(c8, evy) { const c5 = c8 >> 3, o = c5 - ((c5 * evy) >> 4); 
 const LUTS = new Map();
 function lutOf(evy) { let t = LUTS.get(evy); if (!t) { t = new Uint8Array(256); for (let v = 0; v < 256; v++) t[v] = bldy(v, evy); LUTS.set(evy, t); } return t; }
 
-export function createScreen({ ui, world, art, stage }) {
+export function createScreen({ ui, world, art, stage, items = null }) {
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
   const TEXT = ui.TEXT, COL = ui.COL;
@@ -136,6 +136,12 @@ export function createScreen({ ui, world, art, stage }) {
       f.blit(s.width, s.height, rgba, u.x - cx - (s.width - CELL) / 2, u.y - cy + CELL - s.height);
     }
     f.blit(SCREEN_W, SCREEN_H, buf.over, 0, 0);
+    // (items track) a foe carrying an item: the ROM item icon at half size over its sprite's top-right (Fire Emblem's drop marker)
+    if (items) for (const u of list) {
+      if (!u.item) continue;
+      const ic = items.mini(u.item); if (!ic) continue;
+      f.blit(ic.width, ic.height, ic.rgba, u.x - cx + 10, u.y - cy - 14);
+    }
     for (const u of list) {
       if (!u.emote) continue;
       const em = emotes[u.emote.e]; if (!em) continue;
@@ -172,6 +178,26 @@ export function createScreen({ ui, world, art, stage }) {
     h.textRight(f, 'small', mv.pp + '/' + mv.maxPp, ix + iw - 2, mv.y - 1);
     h.text(f, h.fitFont(mv.range, iw - 4, ['small', 'smallNarrow']), mv.range, ix + 2, mv.y + 21);
     if (mv.why) h.text(f, h.fitFont(mv.why, iw - 4, ['small', 'smallNarrow']), mv.why, ix + 2, mv.y + 33, COL.line);
+  }
+  // (items track) the ITEM list: the bag's medicines with their counts, and the chosen one's ROM icon and ROM description beside them
+  function drawItems(f, it) {
+    ui.drawWindow(f, it.x, it.y, it.w, it.h);
+    it.rows.slice(0, 4).forEach((r, i) => {
+      const y = it.y + i * it.pitch;
+      const font = h.fitFont(r.label, it.w - 40, ['small', 'smallNarrow']);
+      h.text(f, font, h.fitText(font, r.label, it.w - 40), it.x + 10, y - 3, r.disabled ? COL.line : TEXT.dark);
+      h.textRight(f, 'smallNarrow', r.countText, it.x + it.w - 1, y - 3, r.disabled ? COL.line : TEXT.dark);
+      if (i === it.cursor) h.text(f, 'small', '{CURSOR}', it.x + 1, y - 3, TEXT.dark);
+    });
+    const ix = it.x + 142 - 8, iw = 90;
+    ui.drawWindow(f, ix, it.y, iw, it.h);
+    const ic = items && it.item ? items.icon(it.item) : null;
+    if (ic) f.blit(ic.width, ic.height, ic.rgba, ix, it.y - 2);
+    const words = String(it.desc || '').replace(/\s+/g, ' ').trim().split(' ');
+    const lines = []; let ln = '';
+    for (const w of words) { const t = ln ? ln + ' ' + w : w; if (!ln || h.width('smallNarrow', t) <= iw - 28) ln = t; else { lines.push(ln); ln = w; } }
+    if (ln) lines.push(ln);
+    lines.slice(0, 4).forEach((l, i) => h.text(f, 'smallNarrow', l, ix + 26, it.y - 3 + i * 10));
   }
   function drawForecast(f, fc) {
     ui.drawWindow(f, fc.x, fc.y, fc.w, fc.h);
@@ -226,6 +252,12 @@ export function createScreen({ ui, world, art, stage }) {
     h.textRight(f, 'smallNarrow', st.hp + '/' + st.maxHp, 226, 23);
     st.types.forEach((t, i) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, 80 + i * 34, 38); });
     h.textRight(f, 'small', word('mov', { n: st.mov }), 226, 36);
+    if (st.held) {                                                           // (items track) the HELD row: the ROM item icon + the ROM item name
+      h.text(f, 'smallNarrow', word('item'), 80, 50);
+      const ic = items && st.held.id ? items.mini(st.held.id) : null;
+      if (ic) f.blit(ic.width, ic.height, ic.rgba, 104, 54);
+      h.text(f, h.fitFont(st.held.name, 104, ['small', 'smallNarrow']), st.held.name, 118, 50, st.held.id ? TEXT.dark : COL.line);
+    }
     st.stats.forEach((r, i) => {
       const x = 14 + (i % 2) * 110, y = 66 + ((i / 2) | 0) * 11;
       h.text(f, 'smallNarrow', r.label, x, y);
@@ -261,6 +293,7 @@ export function createScreen({ ui, world, art, stage }) {
     if (view.duel) drawDuel(f, view.duel);
     if (view.menu) drawMenu(f, view.menu);
     if (view.moves) drawMoves(f, view.moves);
+    if (view.items) drawItems(f, view.items);
     if (view.forecast) drawForecast(f, view.forecast);
     if (view.banner) drawBanner(f, view.banner);
     if (view.status) drawStatus(f, view.status);
