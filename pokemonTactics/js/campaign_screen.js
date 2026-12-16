@@ -526,7 +526,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.chip) h.chip(f, v.chip, v.chip.label, false);                 // (items track) BAG
         break;
       }
-      case 'bag': {                                                         // (items track) the BAG: ROM item icons, names, counts; the ROM description below
+      case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
         bg(f, 0);
         header(f, v.header, 8, 150);
         if (v.list) {
@@ -534,7 +534,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           ui.drawWindow(f, L.x, L.y, L.w, L.h);
           L.rows.forEach((r, i) => {
             const y = L.y + i * L.pitch, on = L.top + i === L.cursor;
-            const ic = items && items.mini(r.id); if (ic) f.blit(ic.width, ic.height, ic.rgba, L.x + 10, y);
+            const ic = items && r.id ? items.mini(r.id) : null; if (ic) f.blit(ic.width, ic.height, ic.rgba, L.x + 10, y);   // [t5] (a move row: no icon)
             const nf = h.fitFont(r.name, L.w - 60, ['small', 'smallNarrow']);
             h.text(f, nf, h.fitText(nf, r.name, L.w - 60), L.x + 24, y - 3, r.grey ? ui.COL.line : TEXT.dark);
             h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, r.grey ? ui.COL.line : TEXT.dark);
@@ -545,6 +545,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           ui.drawWindow(f, S.x, S.y, S.w, S.h);
           const big = items && S.item ? items.icon(S.item) : null;
           if (big) f.blit(big.width, big.height, big.rgba, S.x + (S.w - 24) / 2, S.y + 4);
+          else if (S.species) ui.drawIcon(f, S.species, S.x + (S.w - 32) / 2, S.y, { bob: (v.tick >> 4) & 1 });   // [t5] the member (learn / remind)
           if (S.tag) h.textCentre(f, h.fitFont(S.tag, S.w - 2, ['small', 'smallNarrow']), S.tag, S.x + S.w / 2, S.y + 34, S.grey ? ui.COL.line : TEXT.dark);
           if (v.chip) h.chip(f, v.chip, v.chip.label, v.chip.on);
         } else grid(f, v);

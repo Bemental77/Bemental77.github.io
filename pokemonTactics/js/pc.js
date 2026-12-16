@@ -14,7 +14,7 @@
 //   setNick(run, where, nick)             -> run with that member's nickname (where = { to, index }; '' removes it)
 //   withdraw(run, k) / deposit(run, k) / swap(run, rosterK, boxK)   -> { run, ok, why }
 
-import { newMember, MAX_ROSTER } from './progress.js';
+import { newMember, rollMember, MAX_ROSTER } from './progress.js';   // [t5] (rollMember: rule feature 'genes')
 
 export const BOX_MAX = 420;
 export const NICK_MAX = 10;
@@ -32,18 +32,18 @@ export function seeAll(run, species) {
   r.dex = d;
   return r;
 }
-export function memberOfCatch(pack, c, maxHpOf) {
-  const m = newMember(pack, c.species, c.level);
+export function memberOfCatch(pack, c, maxHpOf, seed = null) {   // [t5] seed (an integer): the catch rolls its genes (rule feature 'genes': progress.js rollMember)
+  const m = Number.isInteger(seed) ? rollMember(pack, c.species, c.level, seed) : newMember(pack, c.species, c.level);
   const max = maxHpOf ? maxHpOf(m) : c.maxHp;
   if (Number.isInteger(c.hp) && c.hp >= 1 && c.hp < c.maxHp) m.hp = Math.max(1, Math.min(max, c.hp));       // a Heal Ball's catch comes with full HP (catch.js)
   if (Number.isInteger(c.held) && c.held > 0 && pack.items && pack.items[c.held]) m.held = c.held;
   return m;
 }
-export function placeCatches(run, caught, pack, maxHpOf = null) {
+export function placeCatches(run, caught, pack, maxHpOf = null, seed = null) {   // [t5] seed: genes rolled per catch (seed + its index)
   const r = clone(run), placed = [], d = dexOf(r);
   if (!Array.isArray(r.box)) r.box = [];
-  for (const c of caught || []) {
-    const m = memberOfCatch(pack, c, maxHpOf);
+  for (const [i, c] of (caught || []).entries()) {
+    const m = memberOfCatch(pack, c, maxHpOf, Number.isInteger(seed) ? (seed + i * 0x9e3779b1) >>> 0 : null);
     d.seen = sortedUnique([...d.seen, c.species]);
     d.caught = sortedUnique([...d.caught, c.species]);
     if (r.roster.length < MAX_ROSTER) { r.roster.push(m); placed.push({ species: c.species, level: c.level, to: 'party', index: r.roster.length - 1 }); }

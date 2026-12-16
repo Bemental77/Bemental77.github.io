@@ -83,7 +83,7 @@ c.ok(made.ok, 'the Arena\'s trainer_store.js makes a trainer', J(made));
   P('a');
   let v = C.view(m);
   c.eq([v.scene, v.draft.name, v.rows.map((r) => r.id)], ['profile', 'ARENAMADE', ['name', 'look', 'paint', 'hair', 'front', 'save', 'back']], 'TRAINER opens the profile screen on the Arena trainer');
-  c.eq(v.stats, ['STORY 0/' + G.story.stages.length, 'WON 3', 'LOST 1'], 'the profile shows the Tactics record (story progress, battles won and lost)');
+  c.eq(v.stats, ['STORY 0/' + G.story.stages.length, 'BADGES 0', 'WON 3 LOST 1'], 'the profile shows the Tactics record (story progress, [t5] badges, battles won and lost)');
   snap(m, 'n01_profile');
   // the front figure is the ROM's, pixel for pixel
   {

@@ -107,6 +107,68 @@ export function expSplit(events, poolOf, n) {
   }
   return out;
 }
+/**
+ * [t5] (rule feature 'sexp') THE STAGE'S EXP: the knock-out split above (expSplit) plus
+ *   - ACTION EXP (Fire Emblem: every action pays): a unit's first action of a phase that strikes at a foe (hit or miss; a counter is not an action), or
+ *     uses an item on an ally, pays a tenth of that foe's pool (an ally helped: a tenth of the average pool of the stage's foes), at least 1; once per
+ *     unit per phase;
+ *   - LEVEL SCALING (the Gen V formula): each payment x ((2 Lf + 10) / (Lf + Lu + 10))^2.5, Lf the foe's level, Lu the unit's;
+ *   - a unit DOWN when the stage ends gets nothing, and is left out of each split (its share goes to the others);
+ *   - EXP. SHARE (hold effect 25): a deployed holder that did not fight a fainted foe still takes a half share of it (holders split half the pool, the
+ *     fighters the other half); LUCKY EGG (hold effect 39): x1.5 on everything the holder gets.
+ * info = { n, poolOf(foeId), foeLevel(foeId), levelOf(k), down: Set, share: Set, egg: Set, avgPool, avgLevel }
+ * -> per player unit { exp, ko, koN, assist, assistN, act, actN, share }.
+ */
+export function stageExp(events, info) {
+  const n = info.n, down = info.down || new Set(), shareS = info.share || new Set(), egg = info.egg || new Set();
+  const zero = () => ({ exp: 0, ko: 0, koN: 0, assist: 0, assistN: 0, act: 0, actN: 0, share: 0 });
+  const out = Array.from({ length: n }, zero);
+  const pIdx = (id) => (typeof id === 'string' && id[0] === 'P' ? Number(id.slice(1)) : -1);
+  const isFoe = (id) => typeof id === 'string' && id[0] === 'F';
+  const scale = (v, lf, k) => { const lu = info.levelOf(k) | 0; return Math.floor(v * Math.pow((2 * lf + 10) / (lf + lu + 10), 2.5)); };
+  const live = (k) => k >= 0 && k < n && !down.has(k);
+  const fought = new Map(), statusBy = new Map(), acted = new Set();
+  const note = (foe, pid) => { const k = pIdx(pid); if (!isFoe(foe) || !(k >= 0 && k < n)) return; let s = fought.get(foe); if (!s) fought.set(foe, (s = new Set())); s.add(k); };
+  const actPay = (k, pool, lf) => { if (!live(k) || acted.has(k)) return; acted.add(k); const v = Math.max(1, scale(Math.floor(pool / 10), lf, k)); out[k].act += v; out[k].actN++; out[k].exp += v; };
+  let prev = null;
+  for (const e of events || []) {
+    if (e.t === 'phase') acted.clear();
+    if (e.t === 'faint' && isFoe(e.unit)) {
+      const F = e.unit;
+      let koer = -1;
+      if (prev && prev.t === 'hit' && prev.target === F) koer = pIdx(prev.unit);
+      else if (prev && prev.t === 'hurt' && prev.unit === F && statusBy.has(F)) koer = pIdx(statusBy.get(F));
+      if (!live(koer)) koer = -1;
+      const parts = [...(fought.get(F) || [])].filter(live);
+      if (koer >= 0 && parts.indexOf(koer) < 0) parts.push(koer);
+      parts.sort((a, b) => a - b);
+      const P0 = Math.max(0, info.poolOf(F) | 0), lf = info.foeLevel(F) | 0;
+      const holders = [...shareS].filter((k) => live(k) && parts.indexOf(k) < 0).sort((a, b) => a - b);
+      const sharePool = holders.length && parts.length ? Math.floor(P0 / 2) : 0, P = P0 - sharePool;
+      if (parts.length && P > 0) {
+        const bonus = koer >= 0 ? Math.floor(P / 2) : 0, rest = P - bonus, each = Math.floor(rest / parts.length), rem = rest - each * parts.length;
+        const lead = koer >= 0 ? koer : parts[0];
+        for (const k of parts) {
+          const v = scale(each + (k === lead ? rem : 0) + (k === koer ? bonus : 0), lf, k);
+          out[k].exp += v;
+          if (k === koer) { out[k].ko += v; out[k].koN++; } else { out[k].assist += v; out[k].assistN++; }
+        }
+      }
+      if (sharePool > 0) { const each = Math.floor(sharePool / holders.length); for (const k of holders) { const v = scale(each, lf, k); out[k].exp += v; out[k].share += v; } }
+      fought.delete(F); statusBy.delete(F);
+    } else if (e.t !== 'faint') {
+      if (e.target !== undefined) { note(e.target, e.unit); note(e.unit, e.target); }
+      if (e.by !== undefined && e.by !== null) note(e.unit, e.by);
+      if (e.t === 'status' && isFoe(e.unit) && pIdx(e.by) >= 0) statusBy.set(e.unit, e.by);
+      if (e.t === 'hit' && isFoe(e.target) && pIdx(e.unit) >= 0 && !e.counter) actPay(pIdx(e.unit), info.poolOf(e.target) | 0, info.foeLevel(e.target) | 0);
+      if (e.t === 'use' && e.target !== undefined && pIdx(e.unit) >= 0 && pIdx(e.target) >= 0 && e.target !== e.unit) actPay(pIdx(e.unit), info.avgPool | 0, info.avgLevel | 0);
+    }
+    prev = e;
+  }
+  for (const k of egg) if (k >= 0 && k < n && out[k].exp > 0) out[k].exp += Math.floor(out[k].exp / 2);
+  for (const k of down) if (k >= 0 && k < n) out[k] = zero();
+  return out;
+}
 export function evolutionAt(pack, species, level) {
   const sp = pack.species[species];
   if (!sp) return null;
@@ -117,17 +179,98 @@ export function evolutionAt(pack, species, level) {
 }
 export function newMember(pack, species, level) { return { species, level, exp: expAt(pack, species, level), held: 0 }; }
 
-export function gainExp(pack, member, exp, opts = null) {   // [track-b:promote] opts.hold: no evolution here (campaign.js offers it: promote.js)
+// [t5] begin -- A MEMBER WITH ITS OWN GENES AND MOVES (ported from tfix-5; rule features 'genes' and 'carry': rules_features.js). All OPTIONAL member
+// fields, so schema 7 holds them unchanged (okMember checks each when present; a member without them plays exactly as before):
+//   iv {hp..spe} 0..31, ev {..} 0..EV_MAX (EV_TOTAL in all), nature 0..24, gender 'M' | 'F' | '-', ability 0..2 (the ROM ability slot),
+//   moves [1..4 ROM move ids] + pp [the same length] (its own list: learned, asked, forgotten, reminded), st / sc (a status carried between battles).
+/** EV caps: 252 a stat, 510 in all (the pokeemerald-expansion defaults; INFERRED, the ROM's code was not read for them). */
+export const EV_MAX = 252, EV_TOTAL = 510;
+const STATK = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+const lcg = (x) => (Math.imul(x >>> 0, 0x41c64e6d) + 0x6073) >>> 0;
+function draws(seed) { let x = seed >>> 0; return (k) => { x = lcg(x); return ((x >>> 16) * k) >>> 16; }; }
+const maxPpOf = (pack, id) => (pack.moves[id] ? pack.moves[id].pp | 0 : 0);
+/** A new member of species at level with rolled IVs (0..31 each), nature (0..24), gender (the ROM gender ratio: female when a 0..255 draw is under it;
+ *  255 genderless, 254 always female, 0 always male) and ability slot (0 or 1 when the species has a second ROM ability), its own list of the last four
+ *  ROM level-up moves at full PP. A deterministic draw on `seed` (the sim's LCG). */
+export function rollMember(pack, species, level, seed) {
+  const sp = pack.species[species], R = draws((seed ^ 0x5eed) >>> 0);
+  const m = newMember(pack, species, level);
+  const iv = {}; for (const k of STATK) iv[k] = R(32);
+  m.iv = iv; m.nature = R(25);
+  const gr = sp ? sp.genderRatio : 0, g = R(256);
+  m.gender = gr === 255 ? '-' : gr === 254 ? 'F' : gr === 0 ? 'M' : g < gr ? 'F' : 'M';
+  const ab = (sp && sp.abilities) || [];
+  m.ability = ab[1] && ab[1] !== ab[0] ? R(2) : 0;
+  const mv = levelUpMoves(pack, species, level);
+  m.moves = mv.slice(); m.pp = mv.map((id) => maxPpOf(pack, id));
+  return m;
+}
+/** The moves a member knows: its own list, or the last four of its ROM level-up learnset (a member without one). */
+export function movesOf(pack, m) { return Array.isArray(m.moves) && m.moves.length ? m.moves.slice() : levelUpMoves(pack, m.species, m.level); }
+/** One foe's ROM EV yield added to a member, capped (EV_MAX a stat, EV_TOTAL in all). Pure. */
+export function addEvs(m, y) {
+  if (!y) return m;
+  const ev = { ...(m.ev || {}) }; let tot = STATK.reduce((a, k) => a + (ev[k] | 0), 0);
+  for (const k of STATK) { const add = Math.min(y[k] | 0, EV_MAX - (ev[k] | 0), EV_TOTAL - tot); if (add > 0) { ev[k] = (ev[k] | 0) + add; tot += add; } }
+  return { ...m, ev };
+}
+/** The ROM level-up moves a species learns AT exactly `lv` (pack.species[].levelUp is a list of [move, level] pairs). */
+export function learnAt(pack, species, lv) {
+  const out = [];
+  for (const e of (pack.species[species] && pack.species[species].levelUp) || []) if (Array.isArray(e) && e[1] === lv && pack.moves[e[0]] && !out.includes(e[0])) out.push(e[0]);
+  return out;
+}
+/** Teach move `id` to a member (the learn prompt, the Move Reminder): into a free slot, or in place of slot `forget`. Pure; a member without its own
+ *  list gets one first (its four ROM moves at full PP). */
+export function teach(pack, m, id, forget = -1) {
+  const out = { ...m, moves: movesOf(pack, m) };
+  out.pp = Array.isArray(m.pp) && m.pp.length === out.moves.length ? m.pp.slice() : out.moves.map((x) => maxPpOf(pack, x));
+  if (out.moves.includes(id) || !pack.moves[id]) return out;
+  if (out.moves.length < 4) { out.moves.push(id); out.pp.push(maxPpOf(pack, id)); }
+  else if (forget >= 0 && forget < 4) { out.moves[forget] = id; out.pp[forget] = maxPpOf(pack, id); }
+  return out;
+}
+/** The Move Reminder's list: every ROM level-up move of the species at or below the member's level that it does not know now (learnset order, no
+ *  duplicates). (tfix-5's version read levelUp entries as objects and so was always empty; they are [move, level] pairs.) */
+export function reminderMoves(pack, m) {
+  const know = new Set(movesOf(pack, m)), out = [];
+  for (const e of (pack.species[m.species] && pack.species[m.species].levelUp) || []) {
+    if (!Array.isArray(e)) continue;
+    const [id, lv] = e;
+    if (lv <= m.level && !know.has(id) && !out.includes(id) && pack.moves[id]) out.push(id);
+  }
+  return out;
+}
+// [t5] end
+
+/**
+ * Level-ups from exp: -> { member, levels, evolved, learned, ask }.
+ *   opts.hold: no evolution here (campaign.js offers it: promote.js) [track-b:promote];
+ *   [t5] opts.everstone: no evolution at all (rule feature 'held': an Everstone holder);
+ *   [t5] opts.statsOf(member) -> { maxHp }: a member's HP on the map rises by what its max HP rose (a level-up heals that much, as in the games);
+ *   [t5] a member with its OWN move list learns each new ROM level-up move into a free slot; with four already the move is ASKED (ask: [move ids]:
+ *        the campaign's learn prompt, the ROM's lines); a member without a list knows the newest four, as before.
+ */
+export function gainExp(pack, member, exp, opts = null) {
   const m = { ...member, exp: member.exp + Math.max(0, exp | 0) };
-  const levels = [], evolved = [], learned = [];
+  const levels = [], evolved = [], learned = [], ask = [];
   const before = new Set(levelUpMoves(pack, m.species, m.level));
+  const own = Array.isArray(m.moves) && m.moves.length > 0;                        // [t5]
+  const statsOf = opts && typeof opts.statsOf === 'function' ? opts.statsOf : null;
+  const hp0 = statsOf && Number.isInteger(m.hp) ? statsOf(member).maxHp : 0;
+  if (own) { m.moves = m.moves.slice(); m.pp = Array.isArray(m.pp) && m.pp.length === m.moves.length ? m.pp.slice() : m.moves.map((id) => maxPpOf(pack, id)); }
   while (m.level < 100 && m.exp >= expAt(pack, m.species, m.level + 1)) {
     m.level++; levels.push(m.level);
-    const to = evolutionAt(pack, m.species, m.level);
+    const to = opts && opts.everstone ? null : evolutionAt(pack, m.species, m.level);
     if (to !== null && !(opts && opts.hold)) { evolved.push({ from: m.species, to, level: m.level }); m.species = to; }
+    if (own) for (const id of learnAt(pack, m.species, m.level)) {
+      if (m.moves.includes(id) || ask.includes(id)) continue;
+      if (m.moves.length < 4) { m.moves.push(id); m.pp.push(maxPpOf(pack, id)); learned.push(id); } else ask.push(id);
+    }
   }
-  for (const id of levelUpMoves(pack, m.species, m.level)) if (!before.has(id)) learned.push(id);
-  return { member: m, levels, evolved, learned };
+  if (!own) for (const id of levelUpMoves(pack, m.species, m.level)) if (!before.has(id)) learned.push(id);
+  if (statsOf && Number.isInteger(m.hp) && levels.length) { const top = statsOf(m).maxHp; m.hp = Math.max(1, m.hp + Math.max(0, top - hp0)); if (m.hp >= top) delete m.hp; }
+  return { member: m, levels, evolved, learned, ask };
 }
 
 /** The three starters and every species they evolve into (the ROM's evolution table, followed to the end): HGSS gives exactly ONE of them, the one
@@ -174,7 +317,18 @@ function okMember(pack, m) {
   return m && typeof m === 'object' && isInt(m.species, 1, 65535) && !!pack.species[m.species] && isInt(m.level, 1, 100) && isInt(m.exp, 0, 0x7fffffff)
     && (m.hp === undefined || isInt(m.hp, 1, 9999))
     && (m.held === undefined || m.held === 0 || okItem(pack, m.held))
-    && (m.nick === undefined || (typeof m.nick === 'string' && m.nick.length >= 1 && m.nick.length <= NICK_MAX));   // [mart] schema 6
+    && (m.nick === undefined || (typeof m.nick === 'string' && m.nick.length >= 1 && m.nick.length <= NICK_MAX))   // [mart] schema 6
+    && okGenes(pack, m);                                                                                            // [t5]
+}
+// [t5] the optional gene / move / status fields (each checked only when present)
+const okStat6 = (o, hi) => !!o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).every((k) => STATK.includes(k)) && STATK.every((k) => o[k] === undefined || isInt(o[k], 0, hi));
+function okGenes(pack, m) {
+  return (m.iv === undefined || okStat6(m.iv, 31)) && (m.ev === undefined || (okStat6(m.ev, EV_MAX) && STATK.reduce((a, k) => a + (m.ev[k] | 0), 0) <= EV_TOTAL))
+    && (m.nature === undefined || isInt(m.nature, 0, 24)) && (m.gender === undefined || m.gender === 'M' || m.gender === 'F' || m.gender === '-')
+    && (m.ability === undefined || isInt(m.ability, 0, 2))
+    && (m.moves === undefined || (Array.isArray(m.moves) && m.moves.length >= 1 && m.moves.length <= 4 && new Set(m.moves).size === m.moves.length && m.moves.every((id) => isInt(id, 1, 65535) && !!pack.moves[id])))
+    && (m.pp === undefined || (Array.isArray(m.moves) && Array.isArray(m.pp) && m.pp.length === m.moves.length && m.pp.every((v, k) => isInt(v, 0, Math.max(64, maxPpOf(pack, m.moves[k]))))))
+    && (m.st === undefined || isInt(m.st, 0, 7)) && (m.sc === undefined || isInt(m.sc, 0, 15));
 }
 // [mart] begin -- schema 6: a dex list is sorted, unique ROM species; a box is at most BOX_MAX members
 const okSpeciesList = (pack, a) => Array.isArray(a) && a.every((x, i) => isInt(x, 1, 65535) && !!pack.species[x] && (i === 0 || x > a[i - 1]));
@@ -256,7 +410,7 @@ export function encodeSave(run, battle = null, at = 0, after = null) {
   const r = run && run.story && typeof run.story === 'object' ? { ...run, story: Object.fromEntries(Object.entries(run.story).map(([z, S]) => [z, packStory(S)])) } : run;
   return JSON.stringify(after ? { v: SAVE_SCHEMA, kind: 'tactics.campaign', run: r, battle, at, after } : { v: SAVE_SCHEMA, kind: 'tactics.campaign', run: r, battle, at });
 }
-const AFTER_SCENES = ['story', 'gain', 'loot', 'bond', 'promote', 'recruit'];
+const AFTER_SCENES = ['story', 'gain', 'loot', 'bond', 'promote', 'learn' /* [t5] */, 'recruit'];
 const isStr = (x, max = 400) => typeof x === 'string' && x.length <= max;
 /** (schema 7) the finished stage's result screens still to show: { scene, kind, stage, node, pages, gain, loot, recruit } (every field range-checked). */
 export function validAfter(pack, a, world, roster = null) {
@@ -274,6 +428,8 @@ export function validAfter(pack, a, world, roster = null) {
   if (a.bond !== undefined && a.bond !== null && !(a.bond && Array.isArray(a.bond.ups) && a.bond.ups.length <= 64 && a.bond.ups.every((u) => u && ri(u.a) && ri(u.b) && isInt(u.rank, 1, 9)))) return false;
   if (a.promo !== undefined && a.promo !== null && !(a.promo && Array.isArray(a.promo.q) && a.promo.q.length >= 1 && a.promo.q.length <= 6 && a.promo.q.every((e) => e && ri(e.ri) && Array.isArray(e.opts) && e.opts.length >= 1 && e.opts.length <= 8
     && e.opts.every((o) => o && isInt(o.target, 1, 65535) && !!pack.species[o.target] && typeof o.how === 'string' && (o.item === undefined || okItem(pack, o.item)) && (o.held === undefined || okItem(pack, o.held)))))) return false;
+  // [t5] the level-up moves still to ask about (roster slot + ROM move ids): the learn prompt
+  if (a.learn !== undefined && a.learn !== null && !(a.learn && Array.isArray(a.learn.q) && a.learn.q.length >= 1 && a.learn.q.length <= 64 && a.learn.q.every((e) => e && ri(e.ri) && isInt(e.move, 1, 65535) && !!pack.moves[e.move]))) return false;
   return true;
 }
 

@@ -8,6 +8,12 @@
 //   L.forgot(name, move)             "<name> forgot <move>..."                (battle message table, 0x443761)
 //   L.caught(name)                   "Gotcha! <name> was caught!"             (battle message table, 0x441d14)
 //   L.whiteout(player)               "<player> is out of usable Pokemon! / <player> whited out!"   (field text, 0x31b26e)
+//   [t5] THE LEARN PROMPT (a fifth level-up move: RULES.md "Moves"), the battle message table's own lines:
+//   L.wantLearn(name, move)          "<name> wants to learn the move <move>."  (0x4437d3)
+//   L.fourMoves(name)                "However, <name> already knows four moves."  (0x4437ab)
+//   L.replaceAsk(move)               "Should another move be forgotten and replaced with <move>?"  (0x443773)
+//   L.notLearn(name, move)           "<name> did not learn <move>."           (0x443717)
+//   L.whichForget()                  "Which move should be forgotten?"         (0x3bf4dc)
 //   L.rival                          the rival's name as the ROM's own dialogue spells it ("<name>: ..." at 0x378451), or null
 //   L.report()                       { key: 'pinned' | 'found' | 'missing' }
 //
@@ -27,6 +33,12 @@ export const LINES = Object.freeze({
   forgot: Object.freeze({ at: 0x443761, has: 'forgot', roles: Object.freeze({ 0: 0, 1: 1 }) }),
   caught: Object.freeze({ at: 0x441d14, has: 'was caught!', roles: Object.freeze({ 0x39: 0 }) }),
   whiteout: Object.freeze({ at: 0x31b26e, has: 'whited out!', roles: Object.freeze({ 1: 0 }) }),
+  // [t5] the learn prompt
+  wantLearn: Object.freeze({ at: 0x4437d3, has: 'wants to learn the move', roles: Object.freeze({ 0: 0, 1: 1 }) }),
+  fourMoves: Object.freeze({ at: 0x4437ab, has: 'already knows four moves', roles: Object.freeze({ 0: 0 }) }),
+  replaceAsk: Object.freeze({ at: 0x443773, has: 'Should another move be forgotten', roles: Object.freeze({ 1: 0 }) }),
+  notLearn: Object.freeze({ at: 0x443717, has: 'did not learn', roles: Object.freeze({ 0: 0, 1: 1 }) }),
+  whichForget: Object.freeze({ at: 0x3bf4dc, has: 'Which move should be forgotten?', roles: Object.freeze({}) }),
 });
 /** The rival speaks in the ROM's own scripts as "<name>: ..." (the SoulGold hack's rival dialogue); pinned at RIVAL_AT, checked to be letters + ':'. */
 export const RIVAL_AT = 0x378451;
@@ -91,6 +103,11 @@ export function romLines(rom) {
     forgot: (name, move) => compose('forgot', [name, move]),
     caught: (name) => compose('caught', [name]),
     whiteout: (player) => compose('whiteout', [player]),
+    wantLearn: (name, move) => compose('wantLearn', [name, move]),   // [t5]
+    fourMoves: (name) => compose('fourMoves', [name]),
+    replaceAsk: (move) => compose('replaceAsk', [move]),
+    notLearn: (name, move) => compose('notLearn', [name, move]),
+    whichForget: () => compose('whichForget', []),
     rival,
     report: () => ({ ...report, rival: rival ? 'pinned' : 'missing' }),
   };

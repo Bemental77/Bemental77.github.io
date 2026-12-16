@@ -46,7 +46,7 @@ import { extraFoes } from './genre_stage.js';
 import { waveWild } from './mapx_stage.js';   // [mapx:stage]
 import { pcLines } from './catch_art.js';   // [catch]
 // [mart] begin
-import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode } from './mart.js';
+import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode, badgesOf } from './mart.js';   // [t5] (badgesOf)
 import { prizeOf, startMoney } from './money.js';
 // [mart] end
 
@@ -76,9 +76,12 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const statsOf = (zk) => {
     const memo = new Map();
     return (m) => {
-      const k = m.species + ':' + m.level;
+      // [t5] a member's own genes and moves change its stats: they are part of the key and of the member the stats are read from
+      const own = { species: m.species, level: m.level, exp: 0 };
+      for (const f of ['iv', 'ev', 'nature', 'ability', 'abilitySlot', 'gender', 'moves']) if (m[f] !== undefined) own[f] = m[f];
+      const k = JSON.stringify(own);
       let u = memo.get(k);
-      if (!u) { const x = memberUnits(zk.pack, [{ species: m.species, level: m.level, exp: 0 }])[0]; u = { maxHp: x.maxHp, stats: x.stats, moves: x.moves.map((mv) => ({ id: mv.id, pp: mv.pp, maxPp: mv.maxPp })) }; memo.set(k, u); }
+      if (!u) { const x = memberUnits(zk.pack, [own])[0]; u = { maxHp: x.maxHp, stats: x.stats, moves: x.moves.map((mv) => ({ id: mv.id, pp: mv.pp, maxPp: mv.maxPp })) }; memo.set(k, u); }
       return u;
     };
   };
@@ -143,6 +146,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     greet: (zone) => { const M = MART_ROM[zone], r = M ? (M.rom === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) : null; return r ? romFill(r, M.greet) : ''; },
     bye: (zone) => { const M = MART_ROM[zone], r = M ? (M.rom === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) : null; return r ? romFill(r, M.bye) : ''; },
     room: (zone, node) => { const n = martNode(zone, node); return n ? { group: n.room[0], num: n.room[1] } : null; },
+    badges: (zone, progress) => badgesOf(zone, progress),   // [t5] (F19 / F59) the TRAINER card's BADGES: the zone's cleared gym-leader stages (mart.js)
   };
   // [mart] end
   const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,

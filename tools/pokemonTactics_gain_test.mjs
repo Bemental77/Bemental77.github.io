@@ -27,7 +27,8 @@ import { G, pack, playCampaignStage } from './pokemonTactics_genre_lib.mjs';
 const c = makeCounter('pokemonTactics EXP screen (F89 + F141)');
 const A = await tmod('audio.js');
 const PR = await tmod('promote.js');
-const { newMember, expAt, encodeSave, decodeSave, expSplit, expGain } = await tmod('progress.js');
+const { newMember, expAt, encodeSave, decodeSave, expSplit, expGain, stageExp } = await tmod('progress.js');   // [t5] (stageExp)
+const { featOn } = await tmod('sim.js');   // [t5]
 const { WORDS } = await tmod('words.js');
 const { C, story } = G;
 const SHOTS = process.env.TACTICS_SHOTS || outDir('gain');
@@ -172,7 +173,17 @@ if (found) {
   {
     const st = C.stage(found.gain), b = found.gain.battle;
     const rp = st.game.replay(b.seed, st.game.tactics.commands(found.gain.inner), (found.gain.inner.sim && found.gain.inner.sim.feat) || []);
-    const sp2 = expSplit(rp.events || [], (id) => { const f = st.game.units.find((u) => u.id === id); return f ? expGain(pack, f.species, f.level, false) : 0; }, b.roster.length);
+    const poolOf = (id) => { const f = st.game.units.find((u) => u.id === id); return f ? expGain(pack, f.species, f.level, false) : 0; };
+    // [t5] a battle played under 'sexp' pays the stage's EXP (progress.js stageExp: + action EXP, level scaling, nothing for a unit down); its ASSIST
+    // column holds the action EXP too
+    let sp2;
+    if (featOn(rp.state, 'sexp')) {
+      const foes = st.game.units.filter((u) => u.side === 1), lvOf = (id) => { const f = st.game.units.find((u) => u.id === id); return f ? f.level : 1; };
+      const down = new Set(b.roster.map((_, k) => k).filter((k) => { const u = rp.state.units.find((x) => x.id === 'P' + k); return !u || !u.alive; }));
+      sp2 = stageExp(rp.events || [], { n: b.roster.length, poolOf, foeLevel: lvOf, levelOf: (k) => b.roster[k].level, down, share: new Set(), egg: new Set(),
+        avgPool: foes.length ? Math.floor(foes.reduce((a, u) => a + poolOf(u.id), 0) / foes.length) : 0, avgLevel: foes.length ? Math.round(foes.reduce((a, u) => a + u.level, 0) / foes.length) : 1 })
+        .map((x) => ({ ...x, assist: x.assist + x.act + x.share, assistN: x.assistN + x.actN }));
+    } else sp2 = expSplit(rp.events || [], poolOf, b.roster.length);
     c.eq(sp2.map((x) => [x.exp, x.ko, x.koN, x.assist, x.assistN]), found.gain.gain.rows.map((r) => [r.exp, r.ko, r.koN, r.assist, r.assistN]), 'the replayed commands give the same KO / ASSIST split as the screen shows');
   }
   // the save the page will load gives the same model as the run given directly

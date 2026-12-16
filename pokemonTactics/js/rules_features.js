@@ -14,9 +14,17 @@
 //   'fh'     FFT FACING + HEIGHT (facing.js): unit.face, side / back HIT, high-ground HIT / DMG, height-dependent reach, climbing cost  [fh:rules]
 //   'charge' FFT charge time for the ROM's two-turn moves (charge.js, charge_sim.js: state unit.chg / sinv / rch); 'rescue' Fire Emblem's RESCUE / DROP
 //            (rescue.js: state unit.held / by, commands 'rescue' / 'drop')   [cx:features]
+//   [t5] (the tfix-5 audit fixes, ported onto v1; RULES.md "Struggle, carried PP / status, genes, stage EXP, held items")
+//   'struggle' a unit whose every usable move has 0 PP gets the ROM's Struggle (sim.js struggleSync), 1/4 max-HP recoil (F22)
+//   'held'     three more held items on the grid: BrightPowder (combat.js hitPctOf), King's Rock and White Herb (sim.js); off the grid Exp. Share,
+//              Lucky Egg (campaign.js stageExp) and Everstone (no promotion offered) (F120)
+//   'carry'    a won battle's PP and status stay with each member (campaign.js cleared; a Center / HOME restores them), its moves become its own (F22)
+//   'genes'    a Pokemon that joins from the battle gets rolled IVs / nature / gender / ability (progress.js rollMember); the foes beaten give their
+//              ROM EV yield (progress.js addEvs) (F20, F121)
+//   'sexp'     the stage's EXP: action EXP once per unit per phase, the Gen V level scaling, nothing for a unit down at the end (progress.js stageExp)
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['act', 'break', 'catch', 'charge', 'curve', 'fh' /* [fh:rules] */, 'items3', 'mapx', 'rescue', 'sup']);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'break', 'carry' /* [t5] */, 'catch', 'charge', 'curve', 'fh' /* [fh:rules] */, 'genes' /* [t5] */, 'held' /* [t5] */, 'items3', 'mapx', 'rescue', 'sexp' /* [t5] */, 'struggle' /* [t5] */, 'sup']);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
 
 /** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
 export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }

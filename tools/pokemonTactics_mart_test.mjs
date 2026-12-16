@@ -268,13 +268,13 @@ function openRow(m, id) {
   let o = openRow(atNode(base), 'mart');
   c.ok(o.rows.some((r) => r.id === 'mart' && r.label === WORDS.mart), 'Cherrygrove\'s menu has the POKe MART row');
   c.eq(openRow(atNode({ ...base, at: 'newbark' }), 'mart').rows.some((r) => r.id === 'mart'), false, 'New Bark (no ROM mart): no MART row');
-  {                                                                              // the twelve-row menu scrolls (seven shown) (integration: the catch track's PC row, the saves track's BOX row)
+  {                                                                              // the thirteen-row menu scrolls (seven shown) ([t5] + MOVE REMINDER) (integration: the catch track's PC row, the saves track's BOX row)
     let w = atNode(base); if (!w.wmenu) w = C.press(w, 'a').model;
     // (playtest M2) a town menu with no story battle waiting opens on its CENTER row, at the top, not on BACK at the bottom; down to BACK for the scroll check
     c.eq(C.view(w).menu.rows[C.view(w).menu.cursor].id, 'center', 'M2: Cherrygrove\'s node menu (no stage waiting) opens on CENTER');
     for (let i = 0; i < 16 && C.view(w).menu.rows[C.view(w).menu.cursor].id !== 'back'; i++) w = C.press(w, 'down').model;
     const v0 = C.view(w).menu; w = C.press(w, 'up').model; const v1 = C.view(w).menu;
-    c.eq([o.rows.length, v0.rows.length, v0.down, v0.up, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.up], [12, 7, false, true, 5, 5, 'title', true], 'the node menu (integrated v1: + the saves track\'s BOX row): twelve rows (BOX + PC + MART), seven shown (CGEOM.wmenu.max, the window scrolled to the cursor with {UP} at its top); UP reads TITLE');
+    c.eq([o.rows.length, v0.rows.length, v0.down, v0.up, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.up], [13, 7, false, true, 6, 5, 'title', true], 'the node menu (integrated v1: + the saves track\'s BOX row; [t5] + MOVE REMINDER): thirteen rows (BOX + PC + MART + REMINDER), seven shown (CGEOM.wmenu.max, the window scrolled to the cursor with {UP} at its top); UP reads TITLE');
     shot(w, 'menu-scrolled');
   }
   m = o.m;
