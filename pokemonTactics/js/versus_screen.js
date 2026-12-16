@@ -54,6 +54,7 @@ export function createVersusScreen({ ui }) {
       if (!v.overlay) return r;
       const f = new Frame(); f.rgba.set(r.rgba);
       h.drawMessage(f, v.overlay.lines);
+      if (v.overlay.menu) menu(f, v.overlay.menu);      // FORFEIT? YES / NO, or a forfeit's REMATCH / TITLE
       return full(f.rgba);
     }
     const f = new Frame();
@@ -69,6 +70,7 @@ export function createVersusScreen({ ui }) {
         const G = v.grid;
         const head = v.pages > 1 ? '{LEFT}' + v.header + '{RIGHT}' : v.header;
         header(f, head, 8, 100);
+        if (v.headOn) h.text(f, 'normal', '{CURSOR}', 1, 5);   // the header is a cursor stop: LEFT / RIGHT change the page
         v.cells.forEach((c, i) => cell(f, G.x + (i % G.cols) * (G.w + 4), G.y + ((i / G.cols) | 0) * G.pitch, G.w, G.h, c, i === v.cursor, v.tick | 0));
         h.chip(f, v.save, v.save.label, v.save.on);
         h.chip(f, v.ready, v.ready.label, v.ready.on);

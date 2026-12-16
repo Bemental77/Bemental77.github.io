@@ -74,6 +74,7 @@ export function createTactics(env) {
   // VERSUS (versus.js): env.me = the side THIS machine plays (default 0: the single-player games); env.versus = true: no AI, the other side's commands
   // come in through remote(). Every 'your side' test below reads ME; a single-player game is exactly as before (ME = 0).
   const ME = env.me === 1 ? 1 : 0, VS = !!env.versus;
+  const FOE_NO = 2 - ME;                                  // VERSUS: the other player's number (PLAYER 1 = the host = side 0)
   const rel = (side) => (side === ME ? 0 : 1);          // the side as the screen draws it: 0 = this player's, 1 = the other's
 
   /* ------------------------------------------------------------------------------------------------ helpers over a sim state */
@@ -365,7 +366,9 @@ export function createTactics(env) {
     const u = unitById(m.sim, m.sel.unit);
     return [{ id: 'fight', label: word('fight'), disabled: !canFight(m.sim, u) }, { id: 'wait', label: word('wait'), disabled: false }];
   }
-  const mapMenuRows = () => [{ id: 'end', label: word('endTurn'), disabled: false }, { id: 'back', label: word('back'), disabled: false }];
+  // VERSUS adds FORFEIT (versus.js asks to confirm it: the row only raises a { type: 'forfeit' } effect)
+  const mapMenuRows = () => [{ id: 'end', label: word('endTurn'), disabled: false }, ...(VS ? [{ id: 'forfeit', label: word('vsForfeit'), disabled: false }] : []), { id: 'back', label: word('back'), disabled: false }];
+  function mapMenuPick(m, id, fx) { if (id === 'end') endTurn(m); else if (id === 'forfeit') { back(m); fx.push({ type: 'forfeit' }); } else back(m); }
   const titleRows = (m) => [...(m && m.save ? [{ id: 'continue', label: word('continue'), disabled: false }] : []), { id: 'start', label: word('start'), disabled: false }, { id: 'controls', label: word('controls'), disabled: false }];
   const resultRows = () => [{ id: 'retry', label: word('retry'), disabled: false }, { id: 'title', label: word('toTitle'), disabled: false }];
   function moveRows(m) {
@@ -558,7 +561,7 @@ export function createTactics(env) {
         if (action === 'a') {
           const r = rows[m.menu.cursor];
           if (r.disabled) return out();
-          if (m.mode === 'action') chooseAction(m, r.id); else if (r.id === 'end') endTurn(m); else back(m);
+          if (m.mode === 'action') chooseAction(m, r.id); else mapMenuPick(m, r.id, fx);
           return out();
         }
         if (action === 'b') back(m);
@@ -636,7 +639,7 @@ export function createTactics(env) {
       case 'action': case 'mapmenu': {
         const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows();
         const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m);
-        menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'action') chooseAction(m, r.id); else if (r.id === 'end') endTurn(m); else back(m); });
+        menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'action') chooseAction(m, r.id); else mapMenuPick(m, r.id, fx); });
         return out();
       }
       case 'moves': {
@@ -753,10 +756,12 @@ export function createTactics(env) {
     if (m.scene === 'map' && !s.over && !(a && a.k === 'banner') && !v.duel && !v.forecast && !v.moves && !(a && a.k === 'msg')) {
       const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length;
       const up = (v.info && v.info.place === 'top') || (v.cursor && v.cursor.y - m.cam.y < 40) || (v.menu && v.menu.y < 40 && v.menu.x > 120);
-      v.turnTag = { side: rel(s.phase), place: up ? 'bottom' : 'top', lines: [word('turn', { n: s.turn }), s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };
+      v.turnTag = { side: rel(s.phase), place: up ? 'bottom' : 'top', lines: VS
+        ? (s.phase === ME ? [word('vsYourTurn'), word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
+        : [word('turn', { n: s.turn }), s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };
     }
     if (a && a.k === 'msg') v.msg = a.lines.slice();
-    if (a && a.k === 'banner') v.banner = { lines: [word(a.side === ME ? 'playerPhase' : 'enemyPhase'), word('turn', { n: a.turn })], side: rel(a.side) };
+    if (a && a.k === 'banner') v.banner = { lines: [VS ? (a.side === ME ? word('vsYourTurn') : word('vsTurnOf', { n: FOE_NO })) : word(a.side === ME ? 'playerPhase' : 'enemyPhase'), word('turn', { n: a.turn })], side: rel(a.side) };
     if (m.scene === 'result' && m.result) {
       v.result = { winner: m.result.winner, lines: msgSteps(env.msg(m.result.winner === ME ? 'result.win' : 'result.lose', { foeName: env.foeName }))[0].lines, menu: { rows: resultRows(), cursor: m.result.cursor, ...GEOM.resultMenu } };
     }

@@ -19,6 +19,10 @@ import { word } from './words.js';
 export function versusMaps(G) {
   const out = [{ id: G.quick.entry.id, name: word('stageName'), load: () => G.quick.stage }];
   for (const s of G.story.stages) out.push({ id: s.id, name: s.name, load: () => loadCampaignStage(G.kit.world, s.entry) });
+  // two stages can share a ROM map name (Sprout Tower): those rows carry their order, 'SPROUT TOWER 1' / 'SPROUT TOWER 2' (the ROM name and a number)
+  const count = {}, seen = {};
+  for (const m of out) count[m.name] = (count[m.name] || 0) + 1;
+  for (const m of out) if (count[m.name] > 1) { seen[m.name] = (seen[m.name] || 0) + 1; m.name = m.name + ' ' + seen[m.name]; }
   return out;
 }
 export { loadStage };

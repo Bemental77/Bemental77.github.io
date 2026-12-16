@@ -57,6 +57,7 @@ async function main() {
 
   /* ---- VERSUS (versus_boot.js, loaded on first use): while it is open it owns the picture and the input; leaving returns to the title ---- */
   let vs = null, vsSha = '';
+  let hintMode = 'game', repaintHint = null;     // the hint under the picture: 'game' | VERSUS 'lobby' | VERSUS 'battle' (draw() repaints it on a change)
   const vsOn = () => !!(vs && vs.active());
   async function openVersus(at) {
     try {
@@ -174,6 +175,9 @@ async function main() {
     const f = vsOn() ? vs.render() : G.render(camp);
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
     if (!vsOn()) speak(C.view(camp));
+    // VERSUS: the hint under the picture follows the lobby / match (the battle keys only in a match)
+    const vk = vsOn() && vs.V() ? (vs.V().state().scene === 'battle' ? 'battle' : 'lobby') : 'game';
+    if (vk !== hintMode) { hintMode = vk; if (repaintHint) repaintHint(); }
   }
   // a plain-text mirror of the picture for screen readers (the canvas itself has only a static label)
   function speak(v) {
@@ -209,12 +213,15 @@ async function main() {
       const keysEl = els.keys, first = keysEl.textContent;
       const tail = (src) => {
         const g = (a) => { try { return input.glyph(a, src) || ''; } catch (_e) { return ''; } };
+        if (hintMode === 'lobby') return src === 'keyboard' || src === 'gamepad' ? 'UP to the page name, then LEFT / RIGHT (or ' + g('l') + ' / ' + g('r') + '): squad page \u00b7 ' + g('start') + ': READY' : 'tap the page name: next squad page';
+        if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return g('a') + ' on an empty cell or ' + g('start') + ': END TURN or FORFEIT' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
         if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
         if (src === 'mouse' || src === 'touch') return 'an empty cell: END TURN \u00b7 a foe: its range';
         return '';
       };
       const paint = (src) => { const t = hintFor(input, src, { menu: false, pad: () => touchPad }), x = t ? tail(src) : ''; keysEl.textContent = t ? t + (x ? ' \u00b7 ' + x : '') : first; keysEl.dataset.hintSource = t ? src : ''; };
       input.on('source', (e) => paint(e.source));
+      repaintHint = () => { if (input.sourceKnown) paint(input.lastSource); };
       input.on('bindings', () => { if (input.sourceKnown) paint(input.lastSource); });
     }
     const toLocal = input.mapClientToLogical(canvas, SCREEN_W, SCREEN_H);

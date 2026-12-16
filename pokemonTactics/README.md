@@ -54,6 +54,7 @@ node tools/pokemonTactics_rom_test.mjs          # the ROM side: stage, trainer, 
 node tools/pokemonTactics_screen_test.mjs       # key frames of a whole scripted game vs screen.golden.json (--update to rewrite)
 node tools/pokemonTactics_rule_audit_test.mjs   # the asset rule: files, manifest keys, drawing, every drawn string accounted for
 TACTICS_PORT=8400 TACTICS_CDP=9600 node tools/pokemonTactics_page_test.mjs   # headless Chrome (muted, throwaway profile): keyboard win, tap turn, error screens
+node tools/pokemonTactics_versus_test.mjs      # VERSUS protocol + lobby in Node: a modified peer refused, forfeit, rematch, squad header
 node tools/pokemonTactics_campaign_test.mjs    # the campaign: ROM story, progression math, save + corruption, stage sanity, a Node journey
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_campaign_test.mjs   # + phone journey: new game, starter, stage 1, reload, CONTINUE, mid-stage reload
 ```

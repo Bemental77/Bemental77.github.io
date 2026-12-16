@@ -280,7 +280,21 @@ try {
     await shot(host, 'h10_result'); await shot(guest, 'g04_result');
     const hv = await host.eval(`${VH}.view()`), gv = await guest.eval(`${VH}.view()`);
     c.ok(hv.inner.result && gv.inner.result, 'both: the result screen');
-    // TITLE leaves VERSUS and forgets the match
+    c.eq(hv.inner.result.menu.rows.map((r) => r.id), ['rematch', 'title'], 'both: the result menu has REMATCH and TITLE');
+    // REMATCH on both: a new match in the same room, the same squads, a new seed
+    const seed0 = hs.match.seed;
+    await host.eval(`${H}.press('a')`); await sleep(300); await guest.eval(`${H}.press('a')`);
+    const re = await host.waitFor(`${VH}.state().match && ${VH}.state().match.seed !== ${seed0} && ${VH}.state()`, { timeoutMs: 20000 }).catch(() => null);
+    const rg = await guest.waitFor(`${VH}.state().match && ${VH}.state().match.seed !== ${seed0} && ${VH}.state()`, { timeoutMs: 20000 }).catch(() => null);
+    c.ok(re && rg && re.match.seed === rg.match.seed && J(re.match.teams) === J(hs.match.teams) && re.match.hash === rg.match.hash, 'REMATCH: both start a new match over the link (same squads, a new seed, the same hash)', J([re && re.match, rg && rg.match]));
+    await host.eval(`${H}.tick(4)`); await guest.eval(`${H}.tick(4)`);
+    await shot(host, 'h11_rematch'); await shot(guest, 'g05_rematch');
+    // FORFEIT (the host's map menu: START, DOWN to FORFEIT, A, UP to YES, A): both see the result; then TITLE leaves VERSUS and forgets the match
+    await host.eval(`(() => { const hub = ${H}; for (let i = 0; i < 200 && hub.versusHost().V().tactics().busy(hub.versusHost().V().model()); i++) hub.tick(1); for (const k of ['start', 'down', 'a', 'up', 'a']) hub.press(k); return true; })()`);
+    const fg = await guest.waitFor(`${VH}.state().ended && ${VH}.state()`, { timeoutMs: 20000 }).catch(() => null);
+    c.ok(!!(await host.eval(`${VH}.state().ended`)) && fg && fg.ended.winner === 1, 'FORFEIT: the guest wins on both pages', J(fg && fg.ended));
+    await shot(host, 'h12_forfeit'); await shot(guest, 'g06_forfeit');
+    await host.eval(`${H}.press('down')`); await guest.eval(`${H}.press('down')`);
     await host.eval(`${H}.press('a')`); await guest.eval(`${H}.press('a')`);
     c.ok(!(await host.eval(`${H}.versus`)) && (await host.eval(`localStorage.getItem('tactics.versus.v1')`)) === null, 'host: TITLE leaves VERSUS and clears the match record');
     c.eq((await host.eval(`${H}.cview()`)).scene, 'title', 'host: back on the title');
