@@ -17,11 +17,15 @@ import { check as objectiveCheck } from './objective.js';
 // hello carries their key, and a new feature is a new name in RULE_FEATURES, never a renumbering.
 export const RULES_VERSION = 3;
 export const GENRE_RULES = 2;                               // a save whose genre.gr is at least this plays the genre rules (below: plain)
-export const RULE_FEATURES = Object.freeze(['break', 'curve']);   // what this build plays a NEW battle under: 'break' (Engage's BREAK, below), 'curve' (curve.js: the campaign's early-stage tuning)
+export const RULE_FEATURES = Object.freeze(['break', 'curve', 'sup']);   // what this build plays a NEW battle under (sorted): 'break' (Engage's BREAK, below), 'curve' (curve.js: the campaign's early-stage tuning), 'sup' (support.js: FE supports)
 export const featKey = (list) => (Array.isArray(list) ? list.slice().sort().join(',') : '');
 export const featOn = (s, f) => !!(s && Array.isArray(s.feat) && s.feat.indexOf(f) >= 0);
 // [rules:features] end
 // [genre:objective] end
+// [track-b:rules] begin -- (integrated) track B's names for the one feature list above: 'sup' = supports (support.js: a ranked pair's HIT / AVO within 3 tiles)
+export const RULES_FEATURES = RULE_FEATURES;
+export const rulesTag = (features = RULE_FEATURES) => featKey([...features]);
+// [track-b:rules] end
 import { statusDefaults, afterHit, useStatus, upkeep } from './status.js';
 
 export const SIM_VERSION = 1;

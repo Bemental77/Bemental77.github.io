@@ -36,6 +36,7 @@ import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
 import { createGenre } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES)
+import { supportOf } from './support.js';   // [track-b:support]
 // [genre:core] end
 
 export const MODEL_VERSION = 1;
@@ -903,6 +904,9 @@ export function createTactics(env) {
         brk: cid !== null && f.max > 0 && featOn(s, 'break') && combat.typeMult && combat.typeMult(u, d, u.moves[k].id) > 0x1000 ? word('txBreak') : null,
         chips: forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })),
       };
+      // [track-b:support] begin -- each side's support bonus now (support.js: HIT and AVO from ranked partners within range), drawn beside its HP
+      v.forecast.left.sup = supportOf(s, u).hit; v.forecast.right.sup = supportOf(s, d).hit;
+      // [track-b:support] end
     }
     // the exchange: both units' HP while a fight is shown
     if (m.duel) {
@@ -968,5 +972,9 @@ export function createTactics(env) {
     cellAt, GEOM,
     genreSave: (m) => G.saveOf(m),                                   // [genre:core] what a campaign save keeps of m.gx
     setSpeed: (m0, sp) => { const m = clone(m0); if (!m.gx) G.fresh(m); m.gx.speed = sp; return m; },   // [genre:tempo]
+    // [track-b:prep] begin -- PREPARATIONS' map (campaign.js): the stage exactly as FIGHT will begin it on `seed` (the same units on the same cells), on
+    // the map with nothing queued (no intro, no banner): the cursor, the unit window and the STATUS screen of any unit, read-only
+    preview: (seed) => { const m = init(seed); newGame(m, seed); m.queue = []; m.cur = null; m.games = 1; return m; },
+    // [track-b:prep] end
   };
 }

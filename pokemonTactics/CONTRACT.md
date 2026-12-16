@@ -523,3 +523,26 @@ Track A's names:
 
 Not a battle rule, so not a feature: the CLASSIC / CASUAL fainting mode (fainting.js) is a property of the RUN (`run.faint`, absent = casual)
 and acts only after a stage is won (campaign.js `cleared`), after the replay.
+## Track B (preparations, promotion, supports) and the rules versioning scheme
+
+**Rules versioning (integrated).** Track B's flag `'sup'` is one name in the single `RULE_FEATURES` list above ("Rule features"); `RULES_FEATURES`
+and `rulesTag()` remain as aliases (`RULE_FEATURES`, `featKey`). A campaign battle's features come from its save's `genre.ft`; a resumed battle
+whose features lack `'sup'` resumes with no support bonds. The versus hello and saved match carry the one `feat` key. Supports are INERT on a state
+with no `bond` on any unit (the exact old numbers and hashes).
+
+**sim / combat (supports).** `Unit.bond?: [[partnerId, rank 1..3], ...]` (units.js `memberUnits` copies `member.bond = [[slot, rank]]`).
+`support.js supportOf(state, unit)` -> `{ hit, avo, n }`. `combat.js` adds it through the same AVO path as the terrain: `avo = terrain AVO + defender's
+support AVO - attacker's support HIT` (forecast, resolve and accuracy agree; no new draws); `forecast(...)` returns `terrain: { def, avo }` = the
+terrain's own part and `support: { hit, avo }` when a bonus applies. Under `state.plain` there is none.
+
+**model.js** `tactics.preview(seed)`: the stage as `begin(seed)` starts it, on the map, nothing queued (PREPARATIONS' MAP). The forecast view's
+`left.sup` / `right.sup` = each side's support HIT now.
+
+**progress.js** `gainExp(pack, member, exp, { hold: true })`: levels and learned moves, no evolution (the campaign offers it). **promote.js**:
+`optionsAt(pack, member, bag?)`, `optionsFor(pack, member, itemId)`, `evoItems`, `romLines(rom)` (the ROM's evolution lines, found by anchor at run
+time), `frameAt(t)`, `EVO_T` / `EVO_END`.
+
+**campaign.js** scenes: `prepmap` (c.prep = { b, hold, seed }; c.inner = the preview), `promote` (c.promo = { q: [{ ri, opts }], from: 'gain'|'bag',
+phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups: [{ a, b, rank }] }). After the EXP screen: loot -> bond -> promote
+-> recruit -> the world map. Effects: `prepMap`, `formation`, `evolving`, `evolved`, `evoStop`, `evoCancel`. The deploy view of a story battle has
+`prepChips` (MAP = cursor n + 1, ITEMS = n + 2; BEGIN stays n at CGEOM.chip). The member view has `supChip` and, with X, `supPage`.

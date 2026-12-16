@@ -116,6 +116,7 @@ export function songFor(c, plan0) {
     case 'world': case 'party': case 'member': case 'bag': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'center': return T('heal', 'pokecenter');
+    case 'prepmap':                                            // [track-b:prep] PREPARATIONS' map: the deploy screen's song
     case 'deploy': {
       const p = c.pending;
       if (p && p.kind === 'wild') return T(plan.fieldSong[plan.nodeIndex(p.node)] || plan.nodes[plan.nodeIndex(p.node)]);
@@ -134,6 +135,16 @@ export function songFor(c, plan0) {
       if (rows.some((r) => r.up)) return T('levelup', v);
       return T(v);
     }
+    // [track-b] begin -- the rank-ups: the victory music goes on; PROMOTION: the ROM's evolution song while the forms flash, its 'evolved' fanfare when
+    // the evolution completes (then the victory music); a cancelled one: the evolution song stops for the victory music
+    case 'bond': return T(victoryKey(battleClasses()));
+    case 'promote': {
+      const P = c.promo, v = c.battle ? victoryKey(battleClasses()) : (c.run ? plan.nodes[plan.nodeIndex(c.run.at)] : 'town');
+      if (P && P.phase === 'anim') return T('evolution');
+      if (P && P.phase === 'done') return T('evolved', v);
+      return T(v);
+    }
+    // [track-b] end
     case 'lost': return T('defeat', 'result_lose');
     case 'quick': {
       const o = overOf(c.inner);
@@ -156,6 +167,10 @@ export function criesBetween(a, b) {
   if (fs) out.push({ species: fs.species, mode: 'faint' });
   const ra = a.run ? a.run.roster.length : 0, rb = b.run ? b.run.roster.length : 0;
   if (b.run && rb > ra && (a.scene === 'starter' || a.scene === 'recruit')) out.push({ species: b.run.roster[rb - 1].species, mode: 'normal' });
+  // [track-b:promote] the evolution scene: the old form's cry as it begins (the ROM's), the new form's when it completes
+  const pa = a.scene === 'promote' && a.promo ? a.promo : null, pb = b.scene === 'promote' && b.promo ? b.promo : null;
+  if (pb && pb.phase === 'anim' && pb.t <= 1 && !(pa && pa.phase === 'anim' && pa.q[0] && pb.q[0] && pa.q[0].ri === pb.q[0].ri)) out.push({ species: b.run.roster[pb.q[0].ri].species, mode: 'normal' });
+  if (pb && pb.phase === 'done' && !(pa && pa.phase === 'done')) out.push({ species: b.run.roster[pb.q[0].ri].species, mode: 'normal' });
   return out;
 }
 /** The unit whose faint animation starts between stage models ma and mb, or null. */
