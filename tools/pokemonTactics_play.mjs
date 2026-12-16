@@ -1,0 +1,107 @@
+// tools/pokemonTactics_play.mjs -- A SCRIPTED PLAYER for the pokemonTactics tests (TEST-ONLY). It plays the player's side by pressing the same buttons a
+// person would: given the game's model (model.js, plain JSON), next() says which ONE button to press next ('up' 'down' 'left' 'right' 'a' 'b'), or 'tick'
+// when the game is showing something (an animation, a message, the enemy phase) and only time is needed, or null when the stage is over.
+//
+// THE PLAN for a unit is greedy and deterministic: among every cell it can stop on, every damaging move with PP and every cell that move can be aimed at,
+// the one with the most expected damage on foes (a knock-out counts 1000 more); ties to the lower stop, then move, then cell. With no target in reach it
+// walks to the stop nearest a foe and waits. The plan is carried out with the cursor, the menus, the target cycle and the forecast's A, exactly as by keys.
+//
+//   import { makePlayer } from './pokemonTactics_play.mjs';
+//   const p = makePlayer(game);            // game = pokemonTactics/js/game.js buildGame(...)
+//   const key = p.next(model);             // one button, 'tick', or null
+//   p.log                                  // the plans it made: [{ unit, stop, k, tc }]
+
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const tm = (n) => import(pathToFileURL(path.join(root, 'pokemonTactics', 'js', n)).href);
+const { reach, shapeCells, targetsOf, unitById } = await tm('reach.js');
+
+export function planFor(game, s, uid) {
+  const u = unitById(s, uid), W = s.terrain.w, combat = game.combat;
+  const stops = u.moved ? [u.cell] : reach(s, uid).stops;
+  let best = null;
+  for (const stop of stops) {
+    for (let k = 0; k < u.moves.length; k++) {
+      const mv = u.moves[k];
+      if (mv.kind !== 'damage' || !(mv.pp > 0)) continue;
+      for (const tc of shapeCells(s, uid, k, stop)) {
+        const tids = targetsOf(s, uid, k, stop, tc);
+        if (!tids.length) continue;
+        let score = 0;
+        for (const tid of tids) {
+          const d = unitById(s, tid), f = combat.forecast(u, d, mv.id);
+          const exp = ((f.min + f.max) * f.hitPct) / 2;
+          score += d.side === u.side ? -exp : exp + (f.min >= d.hp ? 100000 : 0);
+        }
+        if (score <= 0) continue;
+        if (!best || score > best.score) best = { score, stop, k, tc };
+      }
+    }
+  }
+  if (best) return { unit: uid, stop: best.stop, k: best.k, tc: best.tc };
+  const foes = s.units.filter((o) => o.alive && o.side !== u.side);
+  let stop = u.cell, bd = Infinity;
+  for (const c of stops) {
+    let d = Infinity;
+    for (const f of foes) d = Math.min(d, Math.abs((c % W) - (f.cell % W)) + Math.abs(((c / W) | 0) - ((f.cell / W) | 0)));
+    if (d < bd) { bd = d; stop = c; }
+  }
+  return { unit: uid, stop, k: null, tc: null };
+}
+
+export function makePlayer(game) {
+  const T = game.tactics;
+  let plan = null;
+  const log = [];
+  function toward(cur, goal, W) {
+    const cx = cur % W, cy = (cur / W) | 0, gx = goal % W, gy = (goal / W) | 0;
+    if (cx < gx) return 'right'; if (cx > gx) return 'left'; if (cy < gy) return 'down'; if (cy > gy) return 'up';
+    return null;
+  }
+  function next(m) {
+    const v = T.view(m);
+    if (v.scene === 'title') return v.title.menu.cursor === 0 ? 'a' : 'up';
+    if (v.scene === 'result') return null;
+    if (v.mode === 'busy' || m.sim.phase !== 0) return 'tick';
+    const s = m.sim, W = s.terrain.w;
+    switch (v.mode) {
+      case 'free': {
+        if (!plan || plan.turn !== s.turn || !unitById(s, plan.unit).alive || unitById(s, plan.unit).acted) {
+          const u = s.units.filter((x) => x.side === 0 && x.alive && !x.acted).sort((a, b) => a.slot - b.slot)[0];
+          if (!u) return 'tick';
+          plan = { ...planFor(game, s, u.id), turn: s.turn }; log.push(plan);
+        }
+        const u = unitById(s, plan.unit);
+        return toward(m.cursor, u.cell, W) || 'a';
+      }
+      case 'select': return toward(m.cursor, plan.stop, W) || 'a';
+      case 'action': {
+        const want = plan.k === null ? 1 : 0;
+        if (v.menu.rows[0].disabled && want === 0) { plan.k = null; }
+        const w2 = plan.k === null ? 1 : 0;
+        return v.menu.cursor === w2 ? 'a' : (v.menu.cursor < w2 ? 'down' : 'up');
+      }
+      case 'moves': return v.moves.cursor === plan.k ? 'a' : (v.moves.cursor < plan.k ? 'down' : 'up');
+      case 'target': return m.cursor === plan.tc ? 'a' : 'right';
+      case 'forecast': return v.forecast.chips[0].on ? 'a' : 'left';
+      default: return 'b';
+    }
+  }
+  return { next, log, plan: () => plan };
+}
+
+/** Play a whole stage in Node through the model (no browser). -> { model, presses, ticks, winner } */
+export function playStage(game, seed, { maxSteps = 200000, onPress = null } = {}) {
+  const T = game.tactics, p = makePlayer(game);
+  let m = T.init(seed), presses = 0, ticks = 0;
+  for (let i = 0; i < maxSteps; i++) {
+    const k = p.next(m);
+    if (k === null) break;
+    if (k === 'tick') { m = T.tick(m).model; ticks++; continue; }
+    m = T.press(m, k).model; presses++;
+    if (onPress) onPress(k, m);
+  }
+  return { model: m, presses, ticks, winner: m.result ? m.result.winner : null, player: p };
+}

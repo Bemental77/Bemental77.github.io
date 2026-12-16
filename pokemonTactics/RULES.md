@@ -1,0 +1,103 @@
+# Pokemon Tactics: the rules
+
+Pokemon Tactics is a Fire Emblem style tactics game played on a map of Pokemon SoulGold v1.1.1. Each side moves all of its units, then the other
+side moves. This file lists every rule. It marks which rules come from the ROM and which are **site choices**, the numbers this site picked because the
+game has no tactics mode to copy. The exact algorithms (the order of draws, tie-breaks, hashes) are pinned in `CONTRACT.md`. This file says what they
+mean for a player. Names, numbers and lines that the ROM holds are not copied here: the game decodes them at run time.
+
+## The stage (M1)
+
+| | | Source |
+|---|---|---|
+| Map | the Violet City gym (map 3.5), the gym's floor | ROM (`world_rom.js` map, collision, behaviours, elevation) |
+| Opponent | the gym leader (trainer 19) and his party: species, levels, moves, ability, nature, IVs | ROM (`trainers_rom.js`) |
+| Your squad | species 152, 155 and 158 at a fixed level | **site choice** (`stage.manifest.json` squad) |
+| Your moves | the last four level-up moves at that level | ROM learnsets, Arena rule (`tower_sets.js` levelUpMoves, copied) |
+| IVs / EVs / nature | IV 31, EV 0, nature 0 | **site choice** (the Arena's famous sets use IV 31) |
+| Where units start | the entrance warp (you) and the leader's own object (him), spread out by a breadth-first search that skips a cell with a unit directly above or below it (a unit one cell south would hide the one north of it) | ROM positions + **site choice** (the spread) |
+| Stage name on the title | written by this site for now (`words.js` `stageName`), **temporary**: the ROM's map-section name table is not decoded yet (plan M3) | **site word** |
+
+## A turn
+
+1. **Player phase.** Choose any of your units that has not acted. Its reach (the cells it can stop on) is darkened, and the cells it could attack
+   from one of those stops blink darker around it. Pick a cell; the unit walks there.
+2. **Action.** FIGHT (pick a move, pick a target, read the forecast, confirm) or WAIT. B goes back one step. B after moving puts the unit back where it
+   started, until it has acted.
+3. When all your units have acted (or you choose END TURN from the map menu: A on an empty cell, or Start), the **enemy phase** runs. The leader's
+   units act one at a time.
+4. The turn number goes up when the phase returns to you.
+
+A on a foe shows its range: where it can stop (darkened) and the cells it could attack from there (blinking).
+
+**Win** when every foe unit has fainted. **Lose** when every one of yours has. (In M1 both sides cannot empty at once: a unit never takes damage from
+its own move, and a counter only follows when its target is still standing. The sim checks your win first anyway.)
+
+## Moving: MOV and terrain (site choices)
+
+- **MOV** = 4, +1 if the species' base Speed is 100 or more, -1 if it is 50 or less, +1 if it is Flying type.
+- Each step costs: floor 1, tall grass 2, sand 2, water 1. Walls cannot be entered.
+- Water can only be entered by Flying types, Water types and Pokemon that can learn the ROM's water-crossing move (move 57).
+- A ledge can be jumped in its own direction only. The jump costs the landing cell's cost + 1.
+- Height: a unit can step between cells of the same height, or onto or off a cell that the ROM marks as any height (elevation 0 or 15). Flying types
+  ignore height. This is the ROM's own rule for walking.
+- You can walk through your own units but not stop on them. You cannot walk through foes.
+- Which cells are grass, sand, water, walls, ledges and heights is read from the ROM's collision and behaviour bits for the map.
+
+## Fighting
+
+- **Damage, type matchups, STAB and stat stages** come from the Arena's battle engine (`previewDamage` over the ROM's own tables), one hit at a time.
+- **Accuracy and critical-hit chance (site choice).** They use the move's own accuracy (with the accuracy / evasion stages) and the move's own
+  critical-hit stage only. Abilities, items and weather do not change them in M1.
+- **Secondary effects are ignored in M1 (site choice).** A damaging move only does its damage: a burn or poison chance, a flinch, an accuracy drop or
+  a stat rise that the ROM attaches to it does not happen.
+- **Held items do nothing after a hit in M1 (site choice).** A foe's ROM item stays on its record, but a berry is never eaten. (Not checked: whether
+  the engine's damage preview reads any held item; whatever it does inside one hit is what you get.)
+- **Range (site choice).** A contact move hits an adjacent cell (range 1). A non-contact move hits range 1-2. A move that in the ROM hits "all
+  adjacent Pokemon" (target code 11) hits every unit next to the user, **your own included**. A move that in the ROM hits "both foes" (code 6)
+  hits the target and every foe next to it. Each target takes the full damage of one hit (no spread penalty).
+- **Moves that are off in M1 (site choice), shown greyed:**
+  - status moves other than raising your own stats (stat-lowering, status-causing, healing and the rest);
+  - damaging moves that are more than one plain hit: the user faints, a charge turn, a semi-invulnerable turn, a recharge or rampage turn, recoil,
+    draining, a crash on a miss, two or more strikes, a delayed or a switching hit (`units.js` `offReason`). They wait for M2.
+
+  A greyed damaging move that is only out of range says NO TARGET in the move panel. Moves that raise the user's own stats work and use the ROM's
+  stage changes.
+- **PP.** Each use costs 1 PP, however many units it hits. A move with no PP cannot be used.
+- **Counter (Fire Emblem rule, site choice).** After a single-target or both-foes attack, the unit attacked strikes back once if it is still standing
+  and has a damaging move that reaches the attacker from where it stands. It picks its best such move. A counter cannot be countered, and costs 1 PP.
+  All-adjacent moves (code 11) get no counter.
+- **The forecast** shows HP, the damage range (lowest roll to highest roll, no critical hit), the hit chance and the critical-hit chance for your
+  attack and for the counter, before you confirm. A move that will hit more than one unit shows x2, x3 ... next to its name, and every unit it will
+  hit stays dark on the map while you aim.
+- A unit at 0 HP faints and leaves the map.
+
+## The enemy (site choices)
+
+Each foe unit in turn takes the best (stop, move, target) by expected damage: (lowest + highest damage) / 2 x hit chance, plus a bonus for a likely
+knock-out, minus the counter it would take. Ties go to the lower cell, then the lower move, then the lower target cell. A foe that can reach nobody
+walks toward the nearest of your units, nearest by its OWN walk (a ledge it cannot climb back is not a way to you), and waits. The enemy draws no random
+numbers of its own. Only the battle rolls are random.
+
+## Randomness and replays
+
+All randomness is the battle engine's generator on one seed: accuracy, then (on a hit) the critical hit, then the damage roll, per target, then the
+counter. The same seed and the same commands always give the same game in Node and in the browser (`sim.hash`, checked by the page test).
+
+## How it is shown (site choices unless marked ROM)
+
+- **Everything on the screen is decoded from the ROM at runtime (ROM)**: the map's metatiles and their animations, the units (each Pokemon's
+  **overworld follower sprite**, 32x32, with its ROM walk frames), the party icons in the windows, the ROM's window frame, fonts, HP bar, type badges,
+  the "!" emote, the battle background and front sprite on the title, and every battle message (the ROM's own lines, filled with ROM names and ROM
+  words: the stat names and the adverbs are the ROM's too).
+- **The ranges** are shown by darkening the map's own pixels the way the GBA's brightness-decrease blend (BLDY) does: each colour is taken back to the
+  ROM's 5-bit value and lowered by the hardware's rule, so every pixel is a colour the GBA itself would show for that ROM pixel (the screen test checks
+  every pixel of every key frame). Reach: EVY 8 of 16, steady. The attack ring around a reach and the cells a move can be aimed at: EVY 12, blinking.
+  The cells a chosen aim hits: EVY 12, steady. A foe's range: its stops EVY 8 steady, its attack ring blinking. Units that have acted: EVY 6. No
+  colour is painted on. **Pending the owner's ruling**: plan §6.3's default is to blink the cell's own metatile with no darkening.
+- The cursor is the four corners of the ROM's window frame. The unit under the cursor is drawn on top of the others.
+- Your units' window opens on the left, a foe's on the right.
+- Idle units face the camera. While the leader's challenge is read, the camera shows his side of the map.
+- After every hit the HP bar's final value stays on screen for a moment (A skips it); the two windows stay open from an attack into its counter.
+- The camera stops above the map's last row that holds an open cell (on this map, the black wall row under the door).
+- The few words that are not in the ROM (POKeMON TACTICS, PLAYER PHASE, TURN 1, FIGHT, WAIT, END TURN, RANGE 1-2, NO TARGET, the forecast's HP / DMG /
+  HIT / CRIT, ...) are listed in `js/words.js` and drawn in the ROM font.

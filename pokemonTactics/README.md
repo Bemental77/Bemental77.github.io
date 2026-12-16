@@ -1,0 +1,61 @@
+# Pokemon Tactics
+
+A Fire Emblem style tactics game built on Pokemon SoulGold v1.1.1, a sibling of Pokemon Arena (`/pokemonarena/`). Served at `/pokemonTactics/`
+(`/pokemonTactics.html` redirects there and keeps the query string).
+
+**Every visible pixel is decoded at runtime from the ROM the site already serves** (`/gba/gbaWasm/roms/Pokemon SoulGold (v1.1.1).gba`, verified
+by length, header and SHA-256 before anything is drawn), through the Arena's decoders, imported unchanged from `/pokemonarena/js/`. Nothing
+ROM-derived is committed here: the stage manifest holds ids, offsets, sizes and SHA-1 checks. The screen test's golden holds FNV hashes, never pixels.
+Every player feature is drawn inside the 240x160 picture. The only DOM is the Arena's allowed chrome (`pokemonarena/INAPP.md`).
+
+The rules, with every site choice marked, are in `RULES.md`. The module contracts are in `CONTRACT.md`.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | the page: the Arena's skeleton (header Home / Fullscreen / Controls, touch pad, status and hint lines, live region, Controls panel, ROM error screen) and one canvas |
+| `stage.manifest.json` | the stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
+| `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
+| `js/boot.js` | page glue: ROM load + error screen, the 59.7275 Hz clock, input, fullscreen, Controls panel, live region, the test hook `window.__tacticsHub` |
+| `js/game.js` | builds one stage from the ROM: pack, world, ROM art, battle text, units, combat, the model and the renderer (the same in Node and Chrome) |
+| `js/model.js` | the state machine: `press` / `pointer` / `tick` / `view`, pure (a model in, a new model + effects out). Holds the sim state, the animation queue, the cursor, menus, camera |
+| `js/screen.js` | the renderer: `render(view)` -> a 240x160 RGBA frame, drawn only from ROM assets |
+| `js/frame.js` | the frame buffer and text helpers (the Arena hub's Frame, copied) |
+| `js/camera.js` | camera follow / centre / glide in 16 px cells |
+| `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
+| `js/sim.js`, `reach.js`, `terrain.js`, `turn.js`, `foe_ai.js` | the rules: deterministic, seeded, hashable (see `CONTRACT.md`) |
+| `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
+
+## How it looks
+
+- Units are each Pokemon's **overworld follower sprite** (`world.ow.walker(GFX.MON | species)`, 32x32, with its ROM walk frames). Their **party icons**
+  are used in the windows (unit window, forecast, exchange).
+- Reach and attack range dim the map's own pixels in those cells, blinking (the GBA's brightness blend). No colour is painted on.
+- Windows, fonts, HP bars, type badges, the "!" emote, messages: the ROM's own (via `battle_ui.js`, `editor_art.js`, `battle_text.js`).
+
+## Controls
+
+Arrows / WASD move the cursor. M (or Z, Enter, Space) is A. N (or X, Backspace, Escape) is B. P is Start (the map menu). Click or tap a cell or a
+menu row to choose it. A click or tap also skips a message. Keys and controller buttons can be changed in the Controls panel. Bindings are stored
+under `tactics.bindings`.
+
+## Tests
+
+Run from the repo root, one at a time:
+
+```bash
+node tools/pokemonTactics_rules_test.mjs        # the rules (sim / reach / terrain / AI) with mutants
+node tools/pokemonTactics_rom_test.mjs          # the ROM side: stage, trainer, units, combat against the ROM
+node tools/pokemonTactics_screen_test.mjs       # key frames of a whole scripted game vs screen.golden.json (--update to rewrite)
+node tools/pokemonTactics_rule_audit_test.mjs   # the asset rule: files, manifest keys, drawing, every drawn string accounted for
+TACTICS_PORT=8400 TACTICS_CDP=9600 node tools/pokemonTactics_page_test.mjs   # headless Chrome (muted, throwaway profile): keyboard win, tap turn, error screens
+```
+
+`tools/pokemonTactics_play.mjs` is the scripted player the screen, audit and page tests use. Scratch output goes to `TACTICS_OUT` (default
+`<tmp>/tactics-out`).
+
+## Differences from the Arena page
+
+- No `coi-serviceworker.js`: the game needs no SharedArrayBuffer. (The Arena hub page does not load it either.)
+- No Sound button or volume bar: M1 has no sound.

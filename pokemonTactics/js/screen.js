@@ -1,0 +1,245 @@
+// pokemonTactics/js/screen.js -- DRAWS THE GAME FROM THE ROM: view (model.js) -> 240x160 RGBA.
+//
+//   const screen = createScreen({ ui, world, art, stage });     // ui = battle_ui.js createBattleUi(rom), world = world_rom.js loadWorld(rom),
+//                                                                // art = editor_art.js createArtKit(rom), stage = field.js loadStage(...)
+//   const f = screen.render(view);                               // { width: 240, height: 160, rgba: Uint8Array }
+//   screen.draw(view, into);                                     // the same into a caller's Uint8ClampedArray(240*160*4) (an ImageData's data)
+//
+// EVERY PIXEL IS THE ROM'S (pokemonarena/INAPP.md rule 1; plan.md §1 rule 3):
+//   * the stage: the ROM's own map (world_rom.js renderView through a clamped camera: what lies under the Pokemon and what lies over them);
+//   * the units: the ROM's OVERWORLD FOLLOWER sprites (graphics id 0x4000 | species: the 32x32 walkers the hack draws behind the player), in their own
+//     palettes, with their own walk frames (world.ow.walker: one stand and one walk picture per direction, east = west mirrored, as the ROM's anim
+//     lists say). The party icons (battle_ui.js drawIcon: the ROM's 2-frame 32x32 menu icons) are used in the windows;
+//   * the "!" over an attacker: the ROM's emote icon (world.emotes);
+//   * windows, letters, cursor glyph, message box, HP label and HP bar, type badges, party-menu chips: the ROM's (battle_ui.js / uiassets.js / editor_art.js);
+//   * THE CURSOR on the map: the four corners of the ROM's window ring (drawWindow), cut out and laid on the cell's corners;
+//   * THE RANGE OVERLAY: the cell's own decoded metatile, DARKENED BY THE GBA'S OWN BRIGHTNESS-DECREASE BLEND (BLDY): each 8-bit channel is taken
+//     back to the ROM's 5-bit value (gfxcodec.js expands c5 as (c5<<3)|(c5>>2), so c8>>3 is exact), lowered as the hardware does,
+//     c5 - ((c5 * EVY) >> 4), and expanded again. So every pixel drawn is a colour the GBA itself would show for that ROM pixel under BLDY; no colour
+//     is added and none is invented (the screen test checks every pixel is a 15-bit GBA colour). Layers (model.js view.overlay.layers): the reach
+//     (steady), the attack ring around it (blinking), the aim cells (blinking) and the cells a chosen aim hits (steady). An acted unit is drawn the
+//     same way (its own pixels under BLDY). Whether the range may be darkened at all, or must only blink, is an OWNER decision (plan.md §6.3).
+// No pixel art, no colour table and no picture is written here: the only colours named are ui.TEXT (the ROM's text palette) for letters.
+// WORDS: ROM strings (species, moves, the trainer, battle messages) come in the view; the words the ROM lacks come from words.js (the view carries them
+// already filled in). Every string drawn passes `said` so the rule audit can check them.
+//
+// Pure ES module (browser + Node): no DOM, no timers. It keeps decoded pictures (the map view buffers, sprites) between frames.
+
+import { Frame, makeHelpers, SCREEN_W, SCREEN_H } from './frame.js';
+import { GFX } from '../../pokemonarena/js/world_rom.js';
+import { hpBarColor, hpFillPixels } from '../../pokemonarena/js/battle_ui.js';
+import { word } from './words.js';
+
+export const CELL = 16;
+/** BLDY EVY (0..16, the GBA brightness-decrease coefficient) per overlay layer and for an acted unit. */
+export const SHADE = Object.freeze({ reach: 8, peek: 8, strike: 12, attack: 12, dim: 6 });
+/** The GBA's brightness decrease on one 8-bit channel of a ROM colour: 5-bit, I - (I * EVY) >> 4, expanded as gfxcodec.js does. */
+export function bldy(c8, evy) { const c5 = c8 >> 3, o = c5 - ((c5 * evy) >> 4); return (o << 3) | (o >> 2); }
+const LUTS = new Map();
+function lutOf(evy) { let t = LUTS.get(evy); if (!t) { t = new Uint8Array(256); for (let v = 0; v < 256; v++) t[v] = bldy(v, evy); LUTS.set(evy, t); } return t; }
+
+export function createScreen({ ui, world, art, stage }) {
+  const saidSet = new Set();
+  const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
+  const TEXT = ui.TEXT, COL = ui.COL;
+  const map = world.map(stage.map.group, stage.map.num);
+  const ox = stage.rect.x * CELL, oy = stage.rect.y * CELL;
+  const buf = { under: new Uint8Array(SCREEN_W * SCREEN_H * 4), over: new Uint8Array(SCREEN_W * SCREEN_H * 4) };
+  let bufAt = null;
+
+  /* ---- decoded pictures, kept ---- */
+  const sprites = new Map();
+  function walker(species, dir, step) {
+    const k = species + ':' + dir + ':' + step;
+    let s = sprites.get(k);
+    if (!s) { s = world.ow.walker(GFX.MON | species, dir, step); sprites.set(k, s); }
+    return s;
+  }
+  const dimmed = new Map();
+  function dimOf(key, rgba) {
+    let d = dimmed.get(key);
+    if (!d) { const t = lutOf(SHADE.dim); d = new Uint8Array(rgba.length); for (let i = 0; i < rgba.length; i += 4) { d[i] = t[rgba[i]]; d[i + 1] = t[rgba[i + 1]]; d[i + 2] = t[rgba[i + 2]]; d[i + 3] = rgba[i + 3]; } dimmed.set(key, d); }
+    return d;
+  }
+  const emotes = world.emotes;
+  // the cursor: the ROM window ring's four 6x6 corners (drawWindow around a 16x16 interior, cut out of a scratch frame)
+  const corners = (() => {
+    const f = new Frame(); f.rgba.fill(0);
+    ui.drawWindow(f, 6, 6, 16, 16);
+    const cut = (x, y) => { const o = new Uint8Array(6 * 6 * 4); for (let yy = 0; yy < 6; yy++) for (let xx = 0; xx < 6; xx++) { const s = ((y + yy) * SCREEN_W + x + xx) * 4, d = (yy * 6 + xx) * 4; o[d] = f.rgba[s]; o[d + 1] = f.rgba[s + 1]; o[d + 2] = f.rgba[s + 2]; o[d + 3] = f.rgba[s + 3]; } return o; };
+    return { tl: cut(0, 0), tr: cut(22, 0), bl: cut(0, 22), br: cut(22, 22) };
+  })();
+  const hpLabel = ui.assets.get('healthbox.hpLabel'), hpLabelRGBA = ui.assets.rgba(hpLabel, { transparent0: true });
+  const bars = new Map();
+  function bar(kind, px) {
+    const k = kind + ':' + px; let b = bars.get(k);
+    if (!b) { const bm = ui.assets.renderBar(kind, px, 6); b = { w: bm.width, h: bm.height, rgba: ui.assets.rgba(bm, { transparent0: false }) }; bars.set(k, b); }
+    return b;
+  }
+
+  /* ---- pieces ---- */
+  function shadeCell(f, sx, sy, evy) {
+    const t = lutOf(evy);
+    const x0 = Math.max(0, sx), y0 = Math.max(0, sy), x1 = Math.min(SCREEN_W, sx + CELL), y1 = Math.min(SCREEN_H, sy + CELL);
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * SCREEN_W + x) * 4; f.rgba[i] = t[f.rgba[i]]; f.rgba[i + 1] = t[f.rgba[i + 1]]; f.rgba[i + 2] = t[f.rgba[i + 2]]; }
+  }
+  function hpRow(f, x, y, hp, maxHp) {
+    f.blit(hpLabel.width, hpLabel.height, hpLabelRGBA, x, y);
+    const b = bar(hpBarColor(hp, maxHp), hpFillPixels(hp, maxHp));
+    f.blit(b.w, b.h, b.rgba, x + hpLabel.width, y);
+    return x + hpLabel.width + b.w;
+  }
+  /** A unit window: the party icon, the name, the level, the HP bar and the numbers. */
+  /** A unit window: the party icon, the name, the level (or, compact, the HP numbers in its place), the HP bar. */
+  function unitWindow(f, x, y, w, u, bob, compact = false) {
+    ui.drawWindow(f, x, y, w, 26);
+    ui.drawIcon(f, u.species, x - 4, y - 7, { bob: !!bob });
+    const nx = x + 26;
+    const right = compact ? u.hp + '/' + u.maxHp : '{LV}' + u.level;
+    h.textRight(f, compact ? 'smallNarrow' : 'small', right, x + w - 1, y - 3);
+    const nameMax = w - 26 - h.width('small', right) - 3;
+    const nf = h.width('small', u.name) <= nameMax ? 'small' : 'smallNarrow';
+    h.text(f, nf, h.fitText(nf, u.name, nameMax), nx, y - 3);
+    const end = hpRow(f, nx, y + 15, u.hp, u.maxHp);
+    if (!compact) h.textRight(f, 'smallNarrow', u.hp + '/' + u.maxHp, x + w - 1, y + 10);
+    return end;
+  }
+  function drawMenu(f, menu) {
+    const n = menu.rows.length, p = menu.pitch || 16;
+    ui.drawWindow(f, menu.x, menu.y, menu.w, n * p);
+    menu.rows.forEach((row, i) => {
+      const y = menu.y + i * p;
+      h.text(f, h.fitFont(row.label, menu.w - 14), row.label, menu.x + 12, y + 1, row.disabled ? COL.line : TEXT.dark);
+      if (i === menu.cursor) h.text(f, 'normal', '{CURSOR}', menu.x + 2, y + 1, TEXT.dark);
+    });
+  }
+
+  /* ---- the stage ---- */
+  function drawMap(f, v) {
+    const cx = v.cam.x, cy = v.cam.y;
+    if (!bufAt || bufAt.x !== cx || bufAt.y !== cy) { world.renderView(map, ox + cx, oy + cy, SCREEN_W, SCREEN_H, buf); bufAt = { x: cx, y: cy }; }
+    f.rgba.set(buf.under);
+    const W = v.map.w;
+    if (v.overlay && v.overlay.layers) {
+      for (const L of v.overlay.layers) {
+        if (!L.on) continue;
+        const evy = SHADE[L.shade] || SHADE.reach;
+        for (const c of L.cells) shadeCell(f, (c % W) * CELL - cx, ((c / W) | 0) * CELL - cy, evy);
+      }
+    }
+    // the units, top to bottom (a 32x32 follower stands with its feet on its cell's bottom edge, centred on the cell); the unit under the cursor
+    // is drawn last, so one standing just north of another is never hidden while you look at it
+    const list = v.units.filter((u) => u.visible).slice().sort((a, b) => (a.top ? 1 : 0) - (b.top ? 1 : 0) || a.y - b.y || (a.id < b.id ? -1 : 1));
+    for (const u of list) {
+      const s = walker(u.species, u.dir, u.step);
+      const rgba = u.dim ? dimOf(u.species + ':' + u.dir + ':' + u.step, s.rgba) : s.rgba;
+      f.blit(s.width, s.height, rgba, u.x - cx - (s.width - CELL) / 2, u.y - cy + CELL - s.height);
+    }
+    f.blit(SCREEN_W, SCREEN_H, buf.over, 0, 0);
+    for (const u of list) {
+      if (!u.emote) continue;
+      const em = emotes[u.emote.e]; if (!em) continue;
+      f.blit(16, 16, em.frames[u.emote.f % em.frames.length], u.x - cx, u.y - cy - 26);
+    }
+    if (v.cursor) {
+      const x = v.cursor.x - cx, y = v.cursor.y - cy, d = v.cursor.pulse ? 1 : 0;
+      f.blit(6, 6, corners.tl, x - 3 - d, y - 3 - d); f.blit(6, 6, corners.tr, x + 13 + d, y - 3 - d);
+      f.blit(6, 6, corners.bl, x - 3 - d, y + 13 + d); f.blit(6, 6, corners.br, x + 13 + d, y + 13 + d);
+    }
+  }
+
+  function drawInfo(f, info) {
+    // your units' window opens on the left, a foe's on the right (the side is the only thing that tells two of the same species apart)
+    const w = 120, foe = info.side === 1, x = foe ? SCREEN_W - 8 - w : 8, y = info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
+    unitWindow(f, x, y, w, info, info.bob);
+    // the Pokemon's types: the ROM's type badges, beside the window (on its inner side)
+    info.types.forEach((t, i) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, foe ? x - 8 - (i + 1) * 34 + 2 : x + w + 8 + i * 34, y + 5); });
+  }
+  function drawMoves(f, mv) {
+    ui.drawWindow(f, mv.x, mv.y, mv.w, mv.h);
+    mv.rows.forEach((r, i) => {
+      const y = mv.y + i * mv.pitch;
+      const font = h.fitFont(r.label, mv.w - 44, ['small', 'smallNarrow']);
+      h.text(f, font, h.fitText(font, r.label, mv.w - 44), mv.x + 10, y - 3, r.disabled ? COL.line : TEXT.dark);
+      h.textRight(f, 'smallNarrow', r.pp + '/' + r.maxPp, mv.x + mv.w - 1, y - 3, r.disabled ? COL.line : TEXT.dark);
+      if (i === mv.cursor) h.text(f, 'small', '{CURSOR}', mv.x + 1, y - 3, TEXT.dark);
+    });
+    const ix = mv.x + 142 - 8, iw = 90;
+    ui.drawWindow(f, ix, mv.y, iw, mv.h);
+    const b = art.typeBadge(mv.type);
+    f.blit(b.width, b.height, b.rgba, ix + 2, mv.y + 2);
+    h.text(f, 'small', '{PP}', ix + 38, mv.y - 1);
+    h.textRight(f, 'small', mv.pp + '/' + mv.maxPp, ix + iw - 2, mv.y - 1);
+    h.text(f, h.fitFont(mv.range, iw - 4, ['small', 'smallNarrow']), mv.range, ix + 2, mv.y + 21);
+    if (mv.why) h.text(f, h.fitFont(mv.why, iw - 4, ['small', 'smallNarrow']), mv.why, ix + 2, mv.y + 33, COL.line);
+  }
+  function drawForecast(f, fc) {
+    ui.drawWindow(f, fc.x, fc.y, fc.w, fc.h);
+    const mid = fc.x + fc.w / 2;
+    const mf = h.fitFont(fc.move, 90, ['normal', 'narrow', 'smallNarrow']);
+    h.textCentre(f, mf, fc.move, mid, fc.y);
+    // a move that hits more than one unit says how many (each takes a full hit)
+    if (fc.times) h.text(f, 'small', fc.times, Math.round(mid + h.width(mf, fc.move) / 2 + 3), fc.y + 1, TEXT.red);
+    const side = (u, x0, right) => {
+      ui.drawIcon(f, u.species, right ? fc.x + fc.w - 30 : fc.x - 2, fc.y - 7, {});
+      const nf = h.fitFont(u.name, 60, ['small', 'smallNarrow']);
+      if (right) h.textRight(f, nf, h.fitText(nf, u.name, 60), fc.x + fc.w - 30, fc.y - 2); else h.text(f, nf, h.fitText(nf, u.name, 60), fc.x + 30, fc.y - 2);
+      const rows = [
+        [String(u.hp), 'hp'],
+        [u.dmg ? (u.dmg[0] === u.dmg[1] ? String(u.dmg[0]) : u.dmg[0] + '-' + u.dmg[1]) : word('none'), 'dmg'],
+        [u.hit === null || u.hit === undefined ? word('none') : String(u.hit), 'hit'],
+        [u.crit === null || u.crit === undefined ? word('none') : String(u.crit), 'crit'],
+      ];
+      rows.forEach(([val], i) => { const y = fc.y + 14 + i * 12; if (right) h.textRight(f, 'small', val, x0, y - 3); else h.text(f, 'small', val, x0, y - 3); });
+    };
+    side(fc.left, fc.x + 40, false);
+    side(fc.right, fc.x + fc.w - 40, true);
+    fc.labels.forEach((lb, i) => h.textCentre(f, 'small', lb, mid, fc.y + 14 + i * 12 - 3, TEXT.dark));
+    for (const c of fc.chips) h.chip(f, c, c.label, c.on);
+  }
+  function drawDuel(f, d) {
+    const w = 100;
+    unitWindow(f, 10, 8, w, d.left, 0, true);
+    unitWindow(f, SCREEN_W - 10 - w, 8, w, d.right, 0, true);
+  }
+  function drawBanner(f, b) {
+    const g = { x: 60, y: 52, w: 120, h: 34 };
+    ui.drawWindow(f, g.x, g.y, g.w, g.h);
+    h.textCentre(f, 'normal', b.lines[0], g.x + g.w / 2, g.y + 1, b.side === 0 ? TEXT.dark : TEXT.red);
+    h.textCentre(f, 'normal', b.lines[1], g.x + g.w / 2, g.y + 17);
+  }
+  function drawTitle(f, t, tick) {
+    f.rgba.set(ui.env(0).rgba);
+    let sp = null; try { sp = ui.sprite(155, 'foe', { frame: (tick >> 5) & 1 }); } catch (_e) { sp = null; }
+    if (sp) f.blit(64, 64, sp.rgba, 196 - 32, 96 + sp.yOffset - sp.elevation - 32);
+    const g = { x: 40, y: 14, w: 160, h: 32 };
+    ui.drawWindow(f, g.x, g.y, g.w, g.h);
+    h.textCentre(f, 'normal', t.text, g.x + g.w / 2, g.y + 1);
+    h.textCentre(f, 'small', t.sub, g.x + g.w / 2, g.y + 15);
+    drawMenu(f, t.menu);
+  }
+
+  function render(view) {
+    const f = new Frame();
+    if (view.scene === 'title') { drawTitle(f, view.title, view.tick | 0); return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba }; }
+    drawMap(f, view);
+    if (view.info) drawInfo(f, view.info);
+    if (view.duel) drawDuel(f, view.duel);
+    if (view.menu) drawMenu(f, view.menu);
+    if (view.moves) drawMoves(f, view.moves);
+    if (view.forecast) drawForecast(f, view.forecast);
+    if (view.banner) drawBanner(f, view.banner);
+    if (view.msg) h.drawMessage(f, view.msg);
+    if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
+    return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };
+  }
+
+  return {
+    render,
+    /** render() into a caller's buffer (an ImageData's data). */
+    draw(view, into) { const r = render(view); into.set(r.rgba); return into; },
+    /** Every string drawn since the last call (and forget them). */
+    said() { const out = [...saidSet]; saidSet.clear(); return out; },
+    helpers: h,
+  };
+}

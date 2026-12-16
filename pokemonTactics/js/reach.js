@@ -1,0 +1,148 @@
+// pokemonTactics/js/reach.js -- MOV, Dijkstra reach and path, attack shapes, target lists, spawn BFS.
+// CORE module (CONTRACT.md section 5). Pure; imports only terrain.js. Every loop runs in DIRS order and every tie goes to the
+// lower cell index (CONTRACT.md section 1).
+
+import { DIRS, neighbor, stepTo, canStand } from './terrain.js';
+
+/** MOV = 4, +1 if base Speed >= 100, -1 if base Speed <= 50, +1 for Flying types (plan section 2; a site choice). */
+export function movOf(unit) {
+  let m = 4;
+  if (unit.baseSpe >= 100) m += 1;
+  if (unit.baseSpe <= 50) m -= 1;
+  if (unit.traits && unit.traits.flying) m += 1;
+  return m;
+}
+
+export function unitById(state, id) {
+  for (const u of state.units) if (u.id === id) return u;
+  return null;
+}
+
+/** The living unit standing on `cell`, or null. */
+export function unitAt(state, cell) {
+  if (cell < 0) return null;
+  for (const u of state.units) if (u.alive && u.cell === cell) return u;
+  return null;
+}
+
+function manhattan(w, a, b) { return Math.abs((a % w) - (b % w)) + Math.abs(((a / w) | 0) - ((b / w) | 0)); }
+
+/** Dijkstra from the unit's cell with budget movOf(unit). Queue order (cost, cell). Enemies block; allies are passable but are
+ *  not stops. Returns { cost[] (-1 = not reached), prev[] (-1), stops[] ascending, start included }. */
+export function reach(state, unitId) {
+  const u = unitById(state, unitId);
+  const t = state.terrain;
+  const n = t.w * t.h;
+  const cost = new Array(n).fill(-1), prev = new Array(n).fill(-1), done = new Array(n).fill(false);
+  if (!u || !u.alive || u.cell < 0) return { cost, prev, stops: [] };
+  const occ = new Array(n).fill(null);
+  for (const o of state.units) if (o.alive && o.cell >= 0 && o.id !== u.id) occ[o.cell] = o;
+  const budget = movOf(u);
+  cost[u.cell] = 0;
+  for (;;) {
+    let cur = -1;
+    for (let i = 0; i < n; i++) if (cost[i] >= 0 && !done[i] && (cur < 0 || cost[i] < cost[cur])) cur = i;   // (cost, cell) order
+    if (cur < 0) break;
+    done[cur] = true;
+    for (const dir of DIRS) {
+      const s = stepTo(t, u, cur, dir);
+      if (!s) continue;
+      const nc = cost[cur] + s.cost;
+      if (nc > budget) continue;
+      const o = occ[s.to];
+      if (o && o.side !== u.side) continue;              // an enemy cannot be entered or passed
+      if (cost[s.to] < 0 || nc < cost[s.to]) { cost[s.to] = nc; prev[s.to] = cur; }
+    }
+  }
+  const stops = [];
+  for (let i = 0; i < n; i++) if (cost[i] >= 0 && !occ[i]) stops.push(i);
+  return { cost, prev, stops };
+}
+
+/** start .. cell inclusive (ledge cells are jumped and never appear); [] when not reached. */
+export function pathTo(r, cell) {
+  if (!(cell >= 0 && cell < r.cost.length) || r.cost[cell] < 0) return [];
+  const out = [];
+  for (let c = cell; c >= 0; c = r.prev[c]) out.push(c);
+  return out.reverse();
+}
+
+/** Cells a target may be chosen on for unit.moves[moveIndex] used from fromCell, ascending. */
+export function shapeCells(state, unitId, moveIndex, fromCell) {
+  const u = unitById(state, unitId);
+  const m = u && u.moves[moveIndex];
+  if (!m || m.kind === 'off') return [];
+  if (m.kind === 'selfStat') return [fromCell];
+  if (m.kind !== 'damage') return [];
+  if (m.target === 11) return [fromCell];
+  if (m.target !== 1 && m.target !== 6) return [];
+  const { w, h } = state.terrain;
+  const lo = 1, hi = m.contact ? 1 : 2;
+  const out = [];
+  const fx = fromCell % w, fy = (fromCell / w) | 0;
+  for (let y = Math.max(0, fy - hi); y <= Math.min(h - 1, fy + hi); y++) {
+    for (let x = Math.max(0, fx - hi); x <= Math.min(w - 1, fx + hi); x++) {
+      const d = Math.abs(x - fx) + Math.abs(y - fy);
+      if (d >= lo && d <= hi) out.push(y * w + x);
+    }
+  }
+  return out;
+}
+
+/** Can unit.moves[moveIndex], used from fromCell, strike `cell`? For code 11 (hits everyone adjacent) that is adjacency;
+ *  otherwise membership of shapeCells. Used by the counter rule and the AI's counter estimate. */
+export function strikes(state, unitId, moveIndex, fromCell, cell) {
+  const u = unitById(state, unitId);
+  const m = u && u.moves[moveIndex];
+  if (!m || m.kind !== 'damage') return false;
+  if (m.target === 11) return manhattan(state.terrain.w, fromCell, cell) === 1;
+  return shapeCells(state, unitId, moveIndex, fromCell).indexOf(cell) >= 0;
+}
+
+/** Unit ids hit, in the pinned hit order. The user itself is never in the list except for selfStat. */
+export function targetsOf(state, unitId, moveIndex, fromCell, targetCell) {
+  const u = unitById(state, unitId);
+  const m = u && u.moves[moveIndex];
+  if (!m || m.kind === 'off') return [];
+  if (m.kind === 'selfStat') return [unitId];
+  if (m.kind !== 'damage') return [];
+  const { w, h } = state.terrain;
+  const foeAt = (cell) => { const o = unitAt(state, cell); return o && o.id !== unitId && o.side !== u.side ? o : null; };
+  if (m.target === 1) { const p = foeAt(targetCell); return p ? [p.id] : []; }
+  if (m.target === 6) {
+    const p = foeAt(targetCell);
+    if (!p) return [];
+    const out = [p.id];
+    for (const dir of DIRS) { const o = foeAt(neighbor(w, h, targetCell, dir)); if (o) out.push(o.id); }
+    return out;
+  }
+  if (m.target === 11) {
+    const out = [];
+    for (const dir of DIRS) { const o = unitAt(state, neighbor(w, h, fromCell, dir)); if (o && o.id !== unitId) out.push(o.id); }
+    return out;
+  }
+  return [];
+}
+
+/** BFS from anchor in DIRS order through cells standable for unitLike (elevation ignored). The anchor comes first if
+ *  standable; cells in `taken` are walked through but not returned. Returns the first `count` cells. */
+export function spawnCells(terrain, unitLike, anchor, count, taken) {
+  const tk = new Set(taken || []);
+  const n = terrain.w * terrain.h;
+  const out = [];
+  if (!(anchor >= 0 && anchor < n) || count <= 0) return out;
+  const seen = new Array(n).fill(false);
+  const q = [anchor];
+  seen[anchor] = true;
+  for (let qi = 0; qi < q.length && out.length < count; qi++) {
+    const c = q[qi];
+    if (canStand(terrain, unitLike, c) && !tk.has(c)) out.push(c);
+    for (const dir of DIRS) {
+      const nb = neighbor(terrain.w, terrain.h, c, dir);
+      if (nb < 0 || seen[nb] || !canStand(terrain, unitLike, nb)) continue;
+      seen[nb] = true;
+      q.push(nb);
+    }
+  }
+  return out;
+}

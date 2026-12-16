@@ -1,0 +1,130 @@
+// pokemonTactics/js/foe_ai.js -- greedy enemy-phase AI (CONTRACT.md section 9).
+// CORE module. Pure: reads a sim State and the injected Combat (forecast only), returns the commands for ONE foe unit.
+// Scores are integers in hundredths of HP. Every tie goes to the lower stop cell, then the lower move index, then the lower
+// target cell (the loops run in that order and only a strictly better score replaces the best).
+
+import { reach, shapeCells, targetsOf, strikes, unitById } from './reach.js';
+import { DIRS, stepTo } from './terrain.js';
+
+export const FOE_SIDE = 1;
+
+/** xorshift32 -> fn(n) in [0, n); copied from ai.js createRng. Created per AI; M1 draws nothing from it. */
+export function createRng(seed) {
+  let s = seed >>> 0;
+  s = Math.imul(s ^ (s >>> 16), 0x7feb352d) >>> 0; s = Math.imul(s ^ (s >>> 15), 0x846ca68b) >>> 0; s = (s ^ (s >>> 16)) >>> 0;
+  s = s || 0x9e3779b9;
+  const fn = (n) => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return n > 0 ? s % n : 0; };
+  fn.state = () => s;
+  return fn;
+}
+
+const expOf = (f) => Math.floor((f.min + f.max) * f.hitPct / 2);
+
+/** Expected counter damage on `u` standing at `stop`, from primary `p` (best exp of p's usable damage moves that strike stop). */
+function counterExp(state, p, u, stop, combat) {
+  let best = 0;
+  for (let j = 0; j < p.moves.length; j++) {
+    const pm = p.moves[j];
+    if (pm.kind !== 'damage' || !(pm.pp > 0)) continue;
+    if (!strikes(state, p.id, j, p.cell, stop)) continue;
+    const e = expOf(combat.forecast(p, u, pm.id));
+    if (e > best) best = e;
+  }
+  return best;
+}
+
+/** Score one candidate; null when it hits nobody. */
+export function scoreCandidate(state, u, k, stop, tc, combat) {
+  const m = u.moves[k];
+  const tids = targetsOf(state, u.id, k, stop, tc);
+  if (!tids.length) return null;
+  let exp = 0, ko = 0, primaryExp = 0;
+  for (let i = 0; i < tids.length; i++) {
+    const t = unitById(state, tids[i]);
+    const f = combat.forecast(u, t, m.id);
+    const e = expOf(f);
+    if (t.side === u.side) exp -= e;
+    else {
+      exp += e;
+      if (f.max >= t.hp) ko += 50 * f.hitPct;
+    }
+    if (i === 0) primaryExp = e;
+  }
+  let counter = 0;
+  if (m.target === 1 || m.target === 6) {
+    const p = unitById(state, tids[0]);
+    if (primaryExp < p.hp * 100) counter = counterExp(state, p, u, stop, combat);
+  }
+  return { score: exp + ko - counter, exp, ko, counter };
+}
+
+function approach(state, u) {
+  const t = state.terrain;
+  const n = t.w * t.h;
+  // dist[c] = what it costs THIS foe to walk from c to a player unit's cell, by its own forward steps (stepTo from c). Steps are not symmetric (a
+  // ledge is one-way), so the search runs over the REVERSED step graph: an edge a -> b of cost k is stored at b as (a, k), and the multi-source
+  // Dijkstra from the player cells relaxes a from b. (Searching outward with stepTo from the players measured the players' walk toward the foe,
+  // which jumps ledges the foe can never climb back: the foe walked into the dead end below a ledge and stayed there.)
+  const rev = Array.from({ length: n }, () => []);
+  for (let a = 0; a < n; a++) {
+    for (const dir of DIRS) {
+      const s = stepTo(t, u, a, dir);
+      if (s) rev[s.to].push([a, s.cost]);
+    }
+  }
+  const dist = new Array(n).fill(-1), done = new Array(n).fill(false);
+  for (const o of state.units) if (o.alive && o.side !== u.side && o.cell >= 0) dist[o.cell] = 0;
+  for (;;) {
+    let cur = -1;
+    for (let i = 0; i < n; i++) if (dist[i] >= 0 && !done[i] && (cur < 0 || dist[i] < dist[cur])) cur = i;
+    if (cur < 0) break;
+    done[cur] = true;
+    for (const [a, k] of rev[cur]) {
+      const nc = dist[cur] + k;
+      if (dist[a] < 0 || nc < dist[a]) dist[a] = nc;
+    }
+  }
+  const r = reach(state, u.id);
+  let best = -1;
+  for (const c of r.stops) {                                  // stops ascend (start included), so a tie keeps the lower cell
+    if (dist[c] < 0) continue;
+    if (best < 0 || dist[c] < dist[best]) best = c;
+  }
+  if (best < 0) best = u.cell;                                // no player reachable at any distance: stay
+  const out = [];
+  if (best !== u.cell) out.push({ t: 'move', unit: u.id, to: best });
+  out.push({ t: 'wait', unit: u.id });
+  return out;
+}
+
+export function createFoeAi({ seed = 0 } = {}) {
+  const rng = createRng(seed);
+  return {
+    rng,
+    /** Commands for the first foe unit (by slot) that can act; [{t:'end'}] when none can; [] outside the foe phase. */
+    nextCommands(state, combat) {
+      if (state.over || state.phase !== FOE_SIDE) return [];
+      const ready = state.units.filter((x) => x.side === FOE_SIDE && x.alive && !x.acted).sort((a, b) => a.slot - b.slot);
+      if (!ready.length) return [{ t: 'end' }];
+      const u = ready[0];
+      const stops = u.moved ? [u.cell] : reach(state, u.id).stops;
+      let best = null;
+      for (const stop of stops) {
+        for (let k = 0; k < u.moves.length; k++) {
+          const m = u.moves[k];
+          if (m.kind !== 'damage' || !(m.pp > 0)) continue;
+          for (const tc of shapeCells(state, u.id, k, stop)) {
+            const sc = scoreCandidate(state, u, k, stop, tc, combat);
+            if (!sc) continue;
+            if (!best || sc.score > best.score) best = { score: sc.score, stop, k, tc };
+          }
+        }
+      }
+      if (!best) return u.moved ? [{ t: 'wait', unit: u.id }] : approach(state, u);
+      const out = [];
+      if (best.stop !== u.cell) out.push({ t: 'move', unit: u.id, to: best.stop });
+      out.push({ t: 'fight', unit: u.id, move: best.k, target: best.tc });
+      return out;
+    },
+  };
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "stages": [
+    {
+      "id": "violet-gym",
+      "map": { "group": 3, "num": 5 },
+      "rect": { "x": 0, "y": 0, "w": 19, "h": 21 },
+      "trainer": 19,
+      "foeObject": 1,
+      "entryWarp": 0,
+      "squad": { "species": [152, 155, 158], "level": 12 },
+      "checks": {
+        "size": [19, 21],
+        "layoutId": 673,
+        "blocksSha1": "ad4ccf7e8e08eeb4d2d7f946dfc931b29dbbb7c3",
+        "trainerNameSha1": "3008ee29112a8ae6959823db626b7f1cf611f840",
+        "classNameSha1": "2f764dd37ad4e0fddca5d8a569746ef07e3fbc02",
+        "partySize": 3
+      }
+    }
+  ]
+}

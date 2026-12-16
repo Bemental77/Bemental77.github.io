@@ -1,0 +1,215 @@
+// pokemonTactics/js/sim.js -- the pure stage state machine: (state, command, combat) -> { state, events }.
+// CORE module (CONTRACT.md section 8). Never mutates its input; throws SimError on an illegal command. Every value in State and
+// in events is JSON (arrays of integers, strings, booleans, null). Combat comes in through the Combat interface (section 6);
+// the only random draws are the ones combat.resolve makes through the closure handed to it, on state.rng.
+
+import { classifyGrid } from './terrain.js';
+import { reach, pathTo, shapeCells, targetsOf, spawnCells, strikes, unitById } from './reach.js';
+import { turnOrder } from './turn.js';
+
+export const SIM_VERSION = 1;
+export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
+export const ERROR_CODES = Object.freeze(['over', 'not-your-phase', 'no-unit', 'fainted', 'already-acted', 'already-moved', 'not-moved',
+  'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command']);
+
+export class SimError extends Error {
+  constructor(code, msg) { super(msg ? code + ': ' + msg : code); this.name = 'SimError'; this.code = code; }
+}
+
+function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+/** The engine's generator (engine_exec.js rand) on state.rng: advances it and returns (s >>> 16) % n. */
+export function rand(state, n) {
+  const s = (Math.imul(state.rng, 0x41C64E6D) + 0x6073) >>> 0;
+  state.rng = s;
+  return (s >>> 16) % n;
+}
+
+export function createState({ seed, raw, anchors, units, order = 'fe' }) {
+  turnOrder(order);                                         // throws on an unknown kind
+  const terrain = classifyGrid(raw);
+  const us = clone(units);
+  const taken = [];
+  for (const side of [0, 1]) {
+    const mine = us.filter((u) => u.side === side).sort((a, b) => a.slot - b.slot);
+    for (const u of mine) {
+      // one cell per unit, in slot order, so each unit's own standability (water) applies. Among the cells in spawnCells (BFS) order, the first
+      // one with no unit directly above or below it is taken (site choice: a 32x32 follower stands on a 16x16 cell, so a unit one cell south
+      // covers the one north of it); only when every candidate has such a neighbour does the plain BFS order decide.
+      const got = spawnCells(terrain, u, anchors[side], terrain.w * terrain.h, taken);
+      if (!got.length) throw new Error('createState: no spawn cell for ' + u.id);
+      const stacked = (c) => taken.indexOf(c - terrain.w) >= 0 || taken.indexOf(c + terrain.w) >= 0;
+      const free = got.find((c) => !stacked(c));
+      u.cell = free === undefined ? got[0] : free;
+      u.elev = terrain.e[u.cell];
+      taken.push(u.cell);
+    }
+  }
+  for (const u of us) {
+    u.alive = true; u.moved = false; u.acted = false; u.from = -1;
+    if (!u.stages) u.stages = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0, eva: 0 };
+    if (u.hp === undefined) u.hp = u.maxHp;
+  }
+  return { v: SIM_VERSION, seed: seed >>> 0, rng: seed >>> 0, turn: 1, phase: 0, over: null, order, terrain, units: us };
+}
+
+function needUnit(s, id) {
+  const u = unitById(s, id);
+  if (!u) throw new SimError('no-unit', String(id));
+  if (!u.alive) throw new SimError('fainted', u.id);
+  if (u.side !== s.phase) throw new SimError('not-your-phase', u.id);
+  return u;
+}
+
+function clampStage(v) { return v < -6 ? -6 : v > 6 ? 6 : v; }
+
+/** One hit of att's move `moveId` on def; emits hit (+ faint). */
+function strike(s, att, def, moveId, counter, combat, events) {
+  const r = combat.resolve(att, def, moveId, (n) => rand(s, n));
+  const dealt = r.hit ? Math.min(Math.max(0, r.damage | 0), def.hp) : 0;
+  def.hp -= dealt;
+  const m = att.moves.find((x) => x.id === moveId);
+  events.push({ t: 'hit', unit: att.id, target: def.id, move: moveId, counter, hit: !!r.hit, crit: !!(r.hit && r.crit), roll: r.hit ? r.roll : -1,
+    damage: dealt, hp: def.hp, pp: m ? m.pp : 0 });
+  if (def.hp <= 0) {
+    def.hp = 0; def.alive = false; def.cell = -1;
+    events.push({ t: 'faint', unit: def.id });
+  }
+}
+
+function fight(s, u, cmd, combat, events) {
+  const k = cmd.move;
+  const m = u.moves[k];
+  if (!m || m.kind === 'off') throw new SimError('move-off', u.id + ' move ' + k);
+  if (!(m.pp > 0)) throw new SimError('no-pp', u.id + ' move ' + k);
+  if (shapeCells(s, u.id, k, u.cell).indexOf(cmd.target) < 0) throw new SimError('bad-target', u.id + ' -> ' + cmd.target);
+  const tids = targetsOf(s, u.id, k, u.cell, cmd.target);
+  if (!tids.length) throw new SimError('no-targets', u.id + ' -> ' + cmd.target);
+  m.pp -= 1;                                                 // once per use, however many targets
+  if (m.kind === 'selfStat') {
+    const self = m.self || {};
+    for (const st of STAT_ORDER) {
+      if (!(st in self)) continue;
+      const before = u.stages[st] | 0;
+      const after = clampStage(before + self[st]);
+      u.stages[st] = after;
+      events.push({ t: 'stat', unit: u.id, move: m.id, stat: st, delta: after - before, stage: after, pp: m.pp });
+    }
+    return;
+  }
+  for (const tid of tids) {
+    const def = unitById(s, tid);
+    if (!def || !def.alive) continue;
+    strike(s, u, def, m.id, false, combat, events);
+  }
+  // FE counter: codes 1 and 6 only, from the primary target only, once, and never countered itself.
+  if (m.target !== 1 && m.target !== 6) return;
+  const p = unitById(s, tids[0]);
+  if (!p || !p.alive || p.side === u.side || !u.alive) return;
+  const ids = [];
+  for (let j = 0; j < p.moves.length; j++) {
+    const pm = p.moves[j];
+    if (pm.kind === 'damage' && pm.pp > 0 && strikes(s, p.id, j, p.cell, u.cell)) ids.push(pm.id);
+  }
+  if (!ids.length) return;
+  const pick = combat.pickCounter(p, u, ids);
+  if (pick === null || pick === undefined || ids.indexOf(pick) < 0) return;
+  const pm = p.moves.find((x) => x.id === pick && x.kind === 'damage' && x.pp > 0);
+  pm.pp -= 1;
+  strike(s, p, u, pick, true, combat, events);
+}
+
+export function step(state, command, combat) {
+  const s = clone(state);
+  const events = [];
+  if (s.over) throw new SimError('over');
+  const order = turnOrder(s.order || 'fe');
+  const cmd = command || {};
+  switch (cmd.t) {
+    case 'move': {
+      const u = needUnit(s, cmd.unit);
+      if (u.acted) throw new SimError('already-acted', u.id);
+      if (u.moved) throw new SimError('already-moved', u.id);
+      const r = reach(s, u.id);
+      if (r.stops.indexOf(cmd.to) < 0) throw new SimError('unreachable', u.id + ' -> ' + cmd.to);
+      const from = u.cell;
+      u.from = from; u.cell = cmd.to; u.elev = s.terrain.e[cmd.to]; u.moved = true;
+      events.push({ t: 'move', unit: u.id, from, to: cmd.to, path: pathTo(r, cmd.to) });
+      break;
+    }
+    case 'cancel': {
+      const u = needUnit(s, cmd.unit);
+      if (u.acted) throw new SimError('already-acted', u.id);
+      if (!u.moved) throw new SimError('not-moved', u.id);
+      u.cell = u.from; u.elev = s.terrain.e[u.cell]; u.moved = false; u.from = -1;
+      events.push({ t: 'cancel', unit: u.id, to: u.cell });
+      break;
+    }
+    case 'fight': {
+      const u = needUnit(s, cmd.unit);
+      if (u.acted) throw new SimError('already-acted', u.id);
+      fight(s, u, cmd, combat, events);
+      u.acted = true;
+      break;
+    }
+    case 'wait': {
+      const u = needUnit(s, cmd.unit);
+      if (u.acted) throw new SimError('already-acted', u.id);
+      u.acted = true;
+      events.push({ t: 'wait', unit: u.id });
+      break;
+    }
+    case 'end': {
+      for (const u of s.units) {
+        if (!order.canAct(s, u.id)) continue;
+        u.acted = true;
+        events.push({ t: 'wait', unit: u.id });
+      }
+      break;
+    }
+    default:
+      throw new SimError('bad-command', String(cmd.t));
+  }
+  // win / lose after the whole exchange (counter included); player victory first
+  const alive = [0, 0];
+  for (const u of s.units) if (u.alive) alive[u.side]++;
+  if (alive[1] === 0) s.over = { winner: 0 };
+  else if (alive[0] === 0) s.over = { winner: 1 };
+  if (s.over) { events.push({ t: 'over', winner: s.over.winner }); return { state: s, events }; }
+  if (order.phaseOver(s)) {
+    const nx = order.advance(s);
+    s.phase = nx.phase; s.turn = nx.turn;
+    for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }
+    events.push({ t: 'phase', side: s.phase, turn: s.turn });
+  }
+  return { state: s, events };
+}
+
+/** JSON.stringify with object keys sorted recursively; arrays keep their order. */
+export function canonicalJSON(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map((x) => (x === undefined ? 'null' : canonicalJSON(x))).join(',') + ']';
+  const keys = Object.keys(v).filter((k) => v[k] !== undefined).sort();
+  return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalJSON(v[k])).join(',') + '}';
+}
+
+/** FNV-1a 32 over the UTF-16 code units of a string -> 8 lowercase hex. */
+export function fnv1a(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+
+export function hash(state) { return fnv1a(canonicalJSON(state)); }
+
+/** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
+export function replay({ seed, raw, anchors, units, commands, order }, combat) {
+  let state = createState({ seed, raw, anchors, units, order });
+  const events = [];
+  for (const c of commands || []) {
+    const r = step(state, c, combat);
+    state = r.state;
+    for (const e of r.events) events.push(e);
+  }
+  return { state, events, hash: hash(state) };
+}

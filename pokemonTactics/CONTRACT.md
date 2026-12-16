@@ -1,0 +1,445 @@
+# pokemonTactics: interface contract (Milestone 1)
+
+Two teams build from this file in parallel:
+
+- **CORE**: `js/terrain.js`, `js/reach.js`, `js/turn.js`, `js/sim.js`, `js/foe_ai.js`, `tools/pokemonTactics_rules_test.mjs`. No ROM. Combat comes in through the `Combat` interface (section 6), so CORE tests run on a fake.
+- **ROM**: `js/trainers_rom.js`, `js/units.js`, `js/field.js`, `js/combat.js`, `stage.manifest.json`, `pokemonTactics/package.json`, `tools/pokemonTactics_lib.mjs`, `tools/pokemonTactics_rom_test.mjs`.
+
+The UI modules (`camera`, `model`, `screen`, `boot`, `frame`, `words`) come later. Their shapes are in section 10 only so that nobody blocks on them.
+
+The plan is `plan.md` (§2 rules, §6 owner defaults). Section 11 lists the plan facts Step 0 checked against the ROM. Where this file and the plan disagree, this file is the corrected one.
+
+**Ground rules for every module listed here**
+- Pure ES modules. No DOM, no clock, no `Math.random`, no storage, no `node:` imports.
+- Every value in the state and in events can be written as JSON. Use arrays of integers, never typed arrays.
+- Nothing ROM-derived is written into the source: only offsets, ids, strides and hashes.
+- Arena modules are imported from `/pokemonarena/js/` unchanged, written as the relative specifier `'../../pokemonarena/js/<file>.js'` so the same import works in the browser (`/pokemonTactics/js/` → `/pokemonarena/js/`) and in Node tests (a root-absolute `'/pokemonarena/...'` resolves to the drive root in Node). Added in the ROM step, §12.
+- Words that reach the screen are not built here. Events carry ids, and the UI resolves names from the ROM tables or from `words.js`.
+
+---
+
+## 0. Ownership
+
+| Module | Team | Owns | Imports (allowed) |
+|---|---|---|---|
+| `terrain.js` | CORE | terrain classes, costs, step rule (incl. ledges, water, elevation) | nothing |
+| `reach.js` | CORE | MOV, Dijkstra reach and path, attack shapes, target lists, spawn BFS | `terrain.js` |
+| `turn.js` | CORE | `turnOrder()`: FE phases | nothing |
+| `sim.js` | CORE | state, commands, events, RNG, counter, faint, win/lose, `hash`, `replay` | `terrain.js`, `reach.js`, `turn.js` |
+| `foe_ai.js` | CORE | enemy-phase commands | `reach.js`, `terrain.js` (CORE build: `stepTo` for the approach search) (+ the injected `Combat`) |
+| `trainers_rom.js` | ROM | trainer and party decoding | `/pokemonarena/js/trainer_figures.js`, `charset.js`, `tables.js` (`STAT_KEYS` only; added in the ROM step, §12) |
+| `units.js` | ROM | `Unit` records and `MoveMeta` from the pack | `/pokemonarena/js/rules.js`, `tables.js`, `engine_data.js` |
+| `field.js` | ROM | stage → `RawGrid` + anchors | `/pokemonarena/js/world_rom.js` |
+| `combat.js` | ROM | the `Combat` implementation over the Arena engine | `/pokemonarena/js/engine.js`, `engine_calc.js`, `engine_data.js`, `rules.js`, `ai.js` |
+
+CORE never imports a ROM-team module, and the ROM team never imports `sim.js`. Their only meeting points are the shapes in sections 1-6. `boot.js` / `model.js` connect them like this:
+
+```
+pack  = loadPack(rom)                    // tables.js
+world = loadWorld(rom)                   // world_rom.js
+stage = field.loadStage(world, manifest.stages[0])               // RawGrid + anchors
+foes  = units.foeUnits(pack, trainers_rom.readTrainer(rom, pack, stage.trainer))
+mine  = units.squadUnits(pack, manifest.stages[0].squad)
+combat= combat.createCombat(pack)
+state = sim.createState({ seed, raw: stage.raw, anchors: stage.anchors, units: [...mine, ...foes] })
+{ state, events } = sim.step(state, command, combat)
+```
+
+---
+
+## 1. Coordinates and directions (shared by all)
+
+- A **cell** is the integer `i = y * w + x` in the stage rectangle (rect-local, row-major). `x = i % w`, `y = (i / w) | 0`.
+- The map cell is `(rect.x + x, rect.y + y)`.
+- `DIRS = ['down', 'up', 'left', 'right']`, with deltas `[0,1]`, `[0,-1]`, `[-1,0]`, `[1,0]`. This is the order of `world_rom.js:233`.
+- **Every** neighbour loop, BFS, Dijkstra relaxation and adjacency list iterates in this order. Ties anywhere are broken by the lower cell index unless a rule below says otherwise.
+- Manhattan distance is `|dx| + |dy|`.
+
+## 2. RawGrid (field.js produces it, terrain.js consumes it)
+
+```js
+RawGrid = {
+  w, h,                 // rect size in cells (Violet Gym: 19 x 21)
+  b: number[w*h],       // metatile behaviour byte (attribute low byte), 0..255   = map.behavior
+  c: number[w*h],       // collision bit, 0 | 1                                    = map.collision
+  e: number[w*h],       // elevation, 0..15                                        = map.elevation
+}
+```
+
+field.js copies these straight from `world.map(group, num)` (`world_rom.js` map fields `behavior`, `collision`, `elevation`), cropped to the rect. Nothing is reclassified on the ROM side.
+
+## 3. terrain.js (CORE)
+
+```js
+export const CLASS = { GROUND: 'ground', GRASS: 'grass', SAND: 'sand', WATER: 'water', LEDGE: 'ledge', WALL: 'wall' };
+export const COST  = { ground: 1, grass: 2, sand: 2, water: 1 };      // water: only for units that may enter it (below)
+export const MB_GRASS = [0x02, 0x03, 0x06, 0x07];
+export const MB_SAND  = [0x17, 0x21];
+export const MB_WATER = [0x10, 0x15];
+export const MB_LEDGE = { 0x38: 'right', 0x39: 'left', 0x3b: 'down' };   // 0x3a (north) occurs on no cell of this ROM
+
+export function classifyGrid(raw) -> Terrain
+export function stepTo(terrain, unit, from, dir) -> { to, cost, elev } | null
+export function canStand(terrain, unit, cell) -> boolean
+```
+
+```js
+Terrain = { w, h, cls: string[w*h], e: number[w*h], ledge: (null|'down'|'left'|'right')[w*h] }
+```
+
+**classifyGrid**, per cell `i`:
+1. `c === 1`: the cell is `'ledge'` if `b ∈ MB_LEDGE`, and both the cell before it and the cell beyond it (along the jump direction) are inside the grid, have `c === 0`, and are not water. Otherwise it is `'wall'`.
+2. `c === 0`:
+   - `'water'` if `e === 1` or `b ∈ MB_WATER`;
+   - else `'grass'` if `b ∈ MB_GRASS`;
+   - else `'sand'` if `b ∈ MB_SAND`;
+   - else `'ground'`.
+
+   A collision-0 cell with a jump behaviour (the shore corners of map 0.40) is classified by these rules and is not a ledge.
+
+**Unit traits used here:** `unit.traits = { flying, water, surf }` (section 5).
+
+**stepTo(from, dir)**: let `n` be the neighbour in `dir`.
+- `n` is outside the grid → `null`.
+- `cls[n] === 'wall'` → `null`.
+- `cls[n] === 'ledge'`: allowed only if `ledge[n] === dir`. The unit lands on `m = n + dir`, which must pass `canStand`. Cost = `COST[cls[m]] + 1`. Result `{ to: m, cost, elev: e[m] }`.
+- `cls[n] === 'water'`: allowed only if `flying || water || surf`. Cost 1, and elevation is ignored.
+- ground, grass or sand: allowed if the unit is flying (which ignores elevation), or if the Emerald elevation rule passes: `e[n] === 0 || e[n] === 15 || e[from] === 0 || e[from] === 15 || e[n] === e[from]`. A water-capable unit leaving a water cell also passes. Cost = `COST[cls[n]]`.
+
+**canStand(cell)**: the class is ground, grass or sand, or it is water and the unit may enter water. Walls and ledges are never standable.
+
+All costs, the water rule and the ledge cost are **site choices** (to go in `RULES.md`). The behaviour labels are confirmed in section 11.
+
+## 4. Units and moves (units.js produces them; sim, reach and foe_ai consume them)
+
+```js
+Unit = {
+  id: 'P0' | 'P1' | ... | 'F0' | ...,  // P = player side, F = foe side; digit = party slot
+  side: 0 | 1,                         // 0 player, 1 foe
+  slot: int,                           // party index
+  species: int, level: int,
+  traits: { flying: bool, water: bool, surf: bool },   // Flying type / Water type / Surf (move 57) in learnableMoves(...).all
+  baseSpe: int,                        // species baseStats.spe (for MOV)
+  maxHp: int, hp: int,                 // battleStats at the unit's own level (ruleset with level.battle = null)
+  stats: { atk, def, spa, spd, spe },  // same source; informational for UI and AI
+  stages: { atk:0, def:0, spa:0, spd:0, spe:0, acc:0, eva:0 },   // -6..6, written by sim
+  moves: MoveMeta[],                   // 1..4, in record order
+  rec: EngineRec,                      // what combat.js hands createBattle (never read by CORE)
+  cell: -1, elev: 0,                   // set by sim.createState
+  alive: true, moved: false, acted: false, from: -1,   // set by sim
+}
+MoveMeta = {
+  id: int, pp: int, maxPp: int,
+  target: int,          // ROM target code (tables.js TARGET)
+  contact: bool,        // pack.moves[id].flags.contact
+  kind: 'damage' | 'selfStat' | 'off',
+  self: { [stat]: delta } | null,   // only for kind 'selfStat': EFFECTS[effect].self, e.g. Harden { def: 1 }
+}
+EngineRec = { species, level, nature, abilitySlot, heldItem, moves: [{ id, ppUps: 0 }], ev: {hp,atk,def,spa,spd,spe}, iv: {…}, gender: 'M'|'F'|'-' }
+```
+
+**kind** (units.js):
+- `'damage'` if `category !== 2`, the target code is 1, 6 or 11, and the engine supports the move (`engineSupports(pack).moves`).
+- `'selfStat'` if target is 7 and `EFFECTS[mv.effect].kind === 'stats'` with a `self` object.
+- Otherwise `'off'`: shown greyed and never usable. That covers Synthesis (kind `heal`), Leer, Growl, Smokescreen and Poison Powder.
+
+**units.js exports:**
+- `levelUpMoves(pack, species, level) -> int[]`: the last four distinct level-up moves at or below `level`. This is the same rule as `tower_sets.js` `levelUpMoves`, copied.
+- `moveMeta(pack, moveId) -> MoveMeta`
+- `squadUnits(pack, { species: int[], level }) -> Unit[]`: ids `P0..`. The record uses nature 0, abilitySlot 0, heldItem 0, EV 0, **IV 31**, and moves = `levelUpMoves`. The IV value is a site choice: the Arena's famous sets use 31 (`tower_sets.js` readFamous). The plan does not set it.
+- `foeUnits(pack, trainer) -> Unit[]`: ids `F0..` from a `Trainer` (section 7). The ROM moves are kept as given, and a party member with no moves gets `levelUpMoves`.
+- `movOf` lives in **reach.js**, not here.
+
+## 5. reach.js (CORE)
+
+```js
+export function movOf(unit) -> int      // 4, +1 if baseSpe >= 100, -1 if baseSpe <= 50, +1 if traits.flying   (plan §2)
+export function reach(state, unitId) -> { cost: number[w*h] (-1 = not reached), prev: number[w*h] (-1), stops: number[] (ascending) }
+export function pathTo(reachResult, cell) -> number[]   // start .. cell, inclusive; [] if not reached
+export function shapeCells(state, unitId, moveIndex, fromCell) -> number[]   // cells a target may be chosen on, ascending
+export function targetsOf(state, unitId, moveIndex, fromCell, targetCell) -> string[]  // unit ids hit, in hit order
+export function spawnCells(terrain, unitLike, anchor, count, taken) -> number[]
+```
+
+**reach** is a Dijkstra from `unit.cell` with budget `movOf(unit)`. The priority queue orders by `(cost, cell)`. Neighbours are taken in `DIRS` order through `terrain.stepTo`.
+- A cell holding a living unit of the other side cannot be entered or passed.
+- A cell holding a living ally can be passed through but is not added to `stops`.
+- `stops` includes the start cell.
+- A ledge jump passes over the ledge cell, and only the landing cell is entered.
+
+**shapeCells** for move `m = unit.moves[moveIndex]` from `fromCell`:
+- `'off'` → `[]`.
+- `'selfStat'` → `[fromCell]`.
+- `'damage'` with target 1 or 6: cells at distance 1 if `m.contact`, otherwise distance 1..2. Only cells inside the grid count.
+- `'damage'` with target 11 → `[fromCell]`. This means "no aim needed": the move hits every unit adjacent to the user.
+
+**targetsOf** (the hit order is pinned):
+- target 1: `[the other-side unit on targetCell]`, or `[]`.
+- target 6: the other-side unit on `targetCell` (the primary) first. Then each other-side unit orthogonally adjacent to the primary, in `DIRS` order around the primary.
+- target 11: every living unit (either side) orthogonally adjacent to `fromCell`, in `DIRS` order. Allies are hit (friendly fire).
+- `selfStat`: `[unitId]`.
+- *(CORE build)* The user itself is never in a target list, except for `selfStat`. This matters when the AI scores a stop the unit is not yet standing on. For code 6, an empty `targetCell` gives `[]` because there is no primary.
+- *(CORE build)* `strikes(state, unitId, moveIndex, fromCell, cell) -> bool`: for code 11 the test is "cell is adjacent to fromCell"; for other codes it is "cell ∈ shapeCells". The counter rule (section 8) and the AI's counter estimate (section 9) use it, because code 11's shape is `[fromCell]` and so never contains the attacker's cell.
+
+No spread penalty. Each target takes the full one-hit damage (plan §2).
+
+**spawnCells** runs a BFS from `anchor` in `DIRS` order. It walks through cells that pass `canStand` for `unitLike` (ignoring the elevation rule), takes the anchor itself first if it is standable, skips cells in `taken`, and returns the first `count` cells.
+
+## 6. Combat interface (ROM implements it, CORE calls it; CORE tests use a fake)
+
+```js
+Combat = {
+  // Pure: no RNG, no state change. One hit of att.moves[k] (id moveId) on def, with both units' current hp and stages.
+  forecast(att: Unit, def: Unit, moveId: int) -> {
+    min: int,       // previewDamage roll 15, no crit
+    max: int,       // previewDamage roll 0, no crit
+    critMin: int, critMax: int,   // the same with crit: true
+    hitPct: int,    // 0..100; 100 when the move cannot miss
+    critOdds: int,  // N of "1 in N" (E.critOdds[stage]); stage = clamp(mv.critStage, 0, 3)
+  },
+  // Draws through rand in the pinned order (section 8). Damage is NOT capped at def.hp; sim caps it.
+  resolve(att: Unit, def: Unit, moveId: int, rand: (n) => int) -> { hit: bool, crit: bool, roll: int (-1 if missed), damage: int },
+  // FE counter choice: the best of moveIds by ai.moveValue frac*acc; ties go to the lowest index in moveIds; null if moveIds is empty.
+  pickCounter(def: Unit, att: Unit, moveIds: int[]) -> int | null,
+}
+```
+
+**combat.js implementation** (ROM team; numbers checked in section 11):
+- `createCombat(pack)` builds one ruleset: a JSON copy of `resolveRuleset('arena-gen3-standard')` with `id: 'tactics-m1'` and `level.battle = null`. `checkRuleset` returns `[]` for it.
+- It keeps one cached 1v1 `createBattle({ pack, ruleset, teams: [[att.rec], [def.rec]], validate: false })` per `(att.id, def.id)` pair. `validate:false` is **required**, because the ROM party fails validation (section 11).
+- Before each preview it writes `hp` into `b.s.sides[k].team[0].hp` and `stages` into `b.s.sides[k].team[0].sg`. It never touches `b.s.rng`.
+- Accuracy mirrors `engine_exec.js checkAccuracy` without abilities, items or weather. If `mv.accuracy === 0`, the move hits and nothing is drawn. Otherwise `acc = applyAccStage(mv.accuracy, att.stages.acc - def.stages.eva)`. If `acc >= 100` the move hits with no draw. Otherwise the move hits when `rand(100) < max(1, acc)`.
+- Crit: `rand(critOdds) === 0`. Roll: `rand(16)`. Damage: `b.previewDamage(0, moveId, { roll, crit })`.
+- previewDamage returns ONE hit and returns 0 for status moves (`engine.js:1110-1115`). M1 has no secondary effects.
+
+**CORE fake** (for the rules test): `forecast` returns fixed numbers from a table keyed by moveId. `resolve` makes the same draws in the same order and computes `damage = max - roll` (or another deterministic function). The draw order is what the test pins.
+
+## 7. Trainer and stage (ROM side)
+
+```js
+// trainers_rom.js
+export const PARTY = { ptrAt: 8, sizeAt: 43, stride: 40, evPtr: 4, ivs: 8, moves: 12, species: 20, item: 22, ability: 26, level: 28, nature: 31 };   // copied from tower_sets.js:37
+export function readTrainer(rom, pack, tid) -> Trainer | null
+Trainer = { id, classId, className, name, party: [{ species, level, moves: int[] (zeros dropped), heldItem, abilitySlot, nature (byte & 31; > 24 -> 0), shiny (byte & 0x80), iv: {…} (5 bits each, ROM_STAT_ORDER), ev: {…} (0 when the EV pointer is null) }] }
+
+// field.js
+export function loadStage(world, entry) -> Stage
+Stage = {
+  id, map: { group, num }, rect: { x, y, w, h },
+  raw: RawGrid,
+  anchors: { 0: cell (the entry warp's cell), 1: cell (the trainer object's cell) },
+  trainer: int,
+  squad: { species: int[], level: int },
+}
+```
+
+**stage.manifest.json** may contain only these keys, which the rule audit whitelists. All values are ids, numbers and hashes:
+
+```json
+{ "schema": 1, "stages": [ {
+  "id": "violet-gym", "map": { "group": 3, "num": 5 }, "rect": { "x": 0, "y": 0, "w": 19, "h": 21 },
+  "trainer": 19, "foeObject": 1, "entryWarp": 0,
+  "squad": { "species": [152, 155, 158], "level": 12 },
+  "checks": { "size": [19, 21], "layoutId": 673, "blocksSha1": "ad4ccf7e8e08eeb4d2d7f946dfc931b29dbbb7c3",
+              "trainerNameSha1": "3008ee29112a8ae6959823db626b7f1cf611f840", "classNameSha1": "2f764dd37ad4e0fddca5d8a569746ef07e3fbc02", "partySize": 3 } } ] }
+```
+
+- `blocksSha1` = SHA-1 of `map.blocks` as little-endian u16 bytes (the whole map).
+- The name hashes are SHA-1 of the raw ROM bytes from the field start up to, but not including, the first `0xFF`. The name field is at most 12 bytes and the class field at most 13.
+- I computed all of these values in Step 0 (section 11).
+- `foeObject` is the object event's `localId`, and `entryWarp` is the warp's index in `events.warps`.
+
+## 8. sim.js (CORE)
+
+```js
+export const SIM_VERSION = 1;
+export function createState({ seed, raw, anchors, units, order = 'fe' }) -> State
+export function step(state, command, combat) -> { state, events }   // pure: never mutates its input; throws SimError on an illegal command
+export function hash(state) -> string        // 8 hex: FNV-1a 32 over canonicalJSON(state)
+export function replay({ seed, raw, anchors, units, commands }, combat) -> { state, events, hash }
+export function rand(state, n) -> int        // advances state.rng (used only through step)
+export class SimError extends Error { code }  // codes below
+```
+
+```js
+State = {
+  v: 1, seed: u32, rng: u32,
+  turn: int (from 1), phase: 0 | 1 (the side acting), over: null | { winner: 0 | 1 },
+  terrain: Terrain,
+  units: Unit[],          // P0.. then F0.., never reordered; fainted units stay with alive:false, cell:-1
+  order: 'fe',            // (CORE build) the turnOrder kind createState was given; step reads it
+}
+Command =
+  | { t: 'move',   unit, to: cell }                  // to ∈ reach(...).stops; once per phase; not after acting
+  | { t: 'cancel', unit }                            // undo the move (moved && !acted)
+  | { t: 'fight',  unit, move: moveIndex, target: cell }   // target ∈ shapeCells(from the current cell); targetsOf non-empty
+  | { t: 'wait',   unit }
+  | { t: 'end' }                                     // every ready unit of the phase side waits
+Event =
+  | { t: 'phase', side, turn }
+  | { t: 'move',  unit, from, to, path: cell[] }
+  | { t: 'cancel', unit, to }
+  | { t: 'hit',   unit, target, move: moveId, counter: bool, hit, crit, roll, damage (capped), hp (after), pp (attacker's after) }
+  | { t: 'stat',  unit, move: moveId, stat, delta (applied, after clamping), stage (after), pp }
+  | { t: 'faint', unit }
+  | { t: 'wait',  unit }
+  | { t: 'over',  winner }
+```
+
+**SimError codes:** `over`, `not-your-phase`, `no-unit`, `fainted`, `already-acted`, `already-moved`, `not-moved`, `unreachable`, `move-off`, `no-pp`, `bad-target`, `no-targets`, and *(CORE build)* `bad-command` for an unknown `t`. They are checked in this order: `over`, then `no-unit`, `fainted`, `not-your-phase`, `already-acted`, then the per-command codes. A fight with a missing move index is `move-off`.
+
+**createState**
+- `rng = seed >>> 0`, `turn: 1`, `phase: 0`.
+- Units are placed with `spawnCells(terrain, unit, anchors[side], n, taken)`: side 0 first, then side 1. Each side's units are placed in slot order.
+- *(CORE build, pinned)* createState emits nothing, and `step` never emits the opening `{ t:'phase', side:0, turn:1 }`. The UI shows the opening banner from `state.phase` / `state.turn`. `step` emits `phase` only when the phase changes.
+- *(CORE build)* Placement is done one unit at a time: `spawnCells(terrain, unit, anchors[side], 1, taken)` per unit in slot order, side 0 first, with `taken` growing. For units with the same standability this gives the same cells as one `n`-cell call; it lets each unit's own water access apply.
+
+**RNG.** `rand(n)`: `s = (Math.imul(s, 0x41C64E6D) + 0x6073) >>> 0; return (s >>> 16) % n`. This is the engine's generator (`engine_exec.js:51-56`) on `state.rng`. Only `combat.resolve` draws, through the `rand` closure sim hands it. Sim writes the advanced state back.
+
+**Draw order for one `fight` command (pinned):**
+1. For each target in `targetsOf` order:
+   - accuracy `rand(100)`, only if `hitPct < 100`;
+   - if hit: crit `rand(critOdds)`, then roll `rand(16)`.
+
+   A miss draws nothing more.
+2. Then the counter, if one happens: the same draw sequence for the counter-attacker.
+3. `selfStat` moves, `move`, `wait` and `end` draw nothing.
+
+**fight**
+- Costs 1 PP of the move used, once per use however many targets there are.
+- The damage on each target is `min(damage, hp)`. If `hp` reaches 0, sim emits `faint` right after that target's `hit`, then sets `alive:false` and `cell:-1`.
+- `selfStat` adds `m.self` deltas to `stages`, clamped to -6..6. One `stat` event is emitted per stat, in `atk, def, spa, spd, spe, acc, eva` order.
+
+**Counter (FE, plan §2):**
+- It applies only to target codes 1 and 6, and only from the **primary** target.
+- The primary must be alive, on the other side, and hold at least one `'damage'` move with `pp > 0` that `strikes` the attacker's cell from the primary's cell (section 5: adjacency for code 11, otherwise `shapeCells`). The attacker must also still be alive.
+- The candidates go to `combat.pickCounter(primary, attacker, ids)`. The counter is a single-target hit on the attacker only, even if its code is 6 or 11. It costs 1 PP and never triggers a counter.
+- Moves with code 11 get no counter. That is a site choice.
+
+**Phase**
+- `fight` and `wait` set `acted`. `move` sets `moved` and `from`.
+- When every living unit of `phase` has `acted`:
+  - emit `phase` for the other side, and reset `moved/acted/from` for that side;
+  - when the phase returns to side 0, `turn++` happens before the event.
+- The `turn.js` object decides this:
+
+```js
+// turn.js
+export function turnOrder(kind = 'fe') -> {
+  kind, canAct(state, unitId) -> bool,          // FE: unit.side === state.phase && alive && !acted
+  phaseOver(state) -> bool,                     // FE: no unit of state.phase can act
+  advance(state) -> { phase, turn },            // FE: other side; turn+1 when it becomes 0
+}
+```
+
+**Win/lose** is checked after each command's whole exchange, counter included:
+- if no foe-side unit is alive: `over = { winner: 0 }`, then emit `over`;
+- else, if no player-side unit is alive: `winner: 1`.
+
+Player victory is checked first (friendly fire can empty both sides in one exchange). Once `over` is set, every command throws `over`.
+
+**hash**
+- `canonicalJSON` is `JSON.stringify` with object keys sorted (recursively) and arrays in order. Integers only, so there is no float formatting.
+- FNV-1a 32 runs over the string's UTF-16 code units: start `0x811c9dc5`, then `h ^= code; h = Math.imul(h, 0x01000193) >>> 0`.
+- The output is 8 lowercase hex characters. Node and Chrome must give the same value (page test).
+
+**replay** is `createState` followed by `step` for each command. The test runs it twice and expects identical hashes. Enemy-phase commands are part of `commands`; the AI is not re-run inside replay.
+
+## 9. foe_ai.js (CORE)
+
+```js
+export function createFoeAi({ seed }) -> { nextCommands(state, combat) -> Command[] }   // the commands for ONE foe unit, or [{ t:'end' }] when none can act
+```
+
+The AI picks the first foe unit (by slot) that can act. Its candidate set is every stop in `reach`, times every `'damage'` move with `pp > 0`, times every target cell in `shapeCells` that gives a non-empty `targetsOf`. Scores are integers (hundredths of HP), computed with `forecast` on the unit as if it stood on the stop:
+
+- `exp(f) = floor((f.min + f.max) * f.hitPct / 2)`, summed over the move's targets. An allied target (code 11) **subtracts** its `exp`.
+- `ko = 50 * f.hitPct` for each other-side target where `f.max >= target.hp`.
+- `counter`: computed for the primary target only, and only if `exp < primary.hp * 100`. It is the best `exp` among the primary's `'damage'` moves with `pp > 0` whose shape from its cell reaches the stop. It is 0 for code 11.
+- `score = exp + ko - counter`.
+
+The highest score wins. Ties are broken by lower stop cell, then lower move index, then lower target cell. The result is `[{t:'move', unit, to: stop}, {t:'fight', unit, move, target}]`. The `move` command is omitted when `stop === unit.cell`. *(CORE build)* The commands carry `unit` because `step` needs it. In the `exp < primary.hp * 100` test, `exp` is the expected damage on the primary alone. `nextCommands` returns `[]` when `state.over` is set or `state.phase !== 1`, so it never ends the player's phase.
+
+If there is no candidate, the AI runs a multi-source Dijkstra from every living player unit over the **reversed** `stepTo` graph (an edge a -> b of cost k is relaxed from b back to a), so `dist[c]` is what it costs THIS foe to walk from c to a player cell by its own forward steps; no MOV limit, other units passable. It moves to the stop with the least distance (ties to the lower cell), then `wait`s. *(Review fix 2026-12-15: the search used to run forward from the players, which jumps one-way ledges the foe cannot climb back, so a foe walked into the dead end below a ledge and stayed; `rules_test` `ai-approach-ledge`, mutant A12.)*
+
+`selfStat` moves are never chosen in M1. That is a site choice.
+
+The xorshift stream (`createRng(seed)` from `ai.js:36` may be copied) is created but **M1 draws nothing from it**. The test pins that two runs give equal commands.
+
+## 10. UI shapes (later phase; listed so nothing blocks)
+
+```js
+View = { scene: 'title'|'map'|'result', camera: { x, y } (pixels), cursor: cell, phase, turn,
+         sel: null | { unit, stops?: cell[], shape?: cell[], menu?: { items: [{ label, enabled }], index } , forecast?: Forecast },
+         anim: null | { kind: 'walk'|'bump'|'drain'|'banner', ... }, result: null | { winner } }
+model.press(model, button) / pointer(model, x, y, kind) / tick(model) -> { model, effects: [...] };  view(model) -> View
+screen.draw(view, assets, into: Uint8ClampedArray(240*160*4))
+words.js: export const WORDS = { ... }; export function fallbacks() -> string[]
+```
+
+## 11. Step 0: plan facts checked against the ROM
+
+All of this comes from read-only scripts in the session scratchpad (`step0/*.mjs`), run on `gba/gbaWasm/roms/Pokemon SoulGold (v1.1.1).gba`. `loadPack` reported `verified sha256 8071e2c3…060a`.
+
+| Plan fact | Result |
+|---|---|
+| Map 3.5 is Violet Gym, 19x21 | **Confirmed.** `world.map(3,5)`: 19 x 21, layout 673, regionSection 196. Section 196 is shared only by 0.2 (54x55, the city) and 3.0-3.4 (buildings). The single warp of 3.5 is at (9,19), leading to 0.2 warp 7, and 0.2's warp at (23,36) leads back to 3.5. The render shows a gym with a blue-haired leader, two Bird Keepers, a bird statue and a door mat. |
+| The leader's object | Object localId **1** at **(9,4)**, elevation 0. Its script has `0x5c` at +19 with trainer u16 at +22 = **19**. In this ROM, trainerbattle is `0x5c, u16, u16 trainerId`; the +3 reading resolves to a named trainer for 361 of 362 trainer scripts. Other objects: localId 2 and 3 are trainers 358 and 9; localId 4 is not a trainer (inferred: its script reaches `0x02` end before the next `0x5c`); localId 5 is a follower Pokemon sprite inside the wall row. M1 uses only trainer 19's party. |
+| Trainer 19, 3 Pokemon, L11-12 | **Confirmed.** Class 32. Species 16 L11 (moves 33, 16, 98), species 207 L11 (98, 40, 106), species 17 L12 (33, 189, 64) holding item 520. All have ability 0, nature 0, IV 12 for every stat, EV pointer null. Trainers 26 and 891 carry the same name (rematch parties). Names are checked by SHA-1 only (`stage.manifest.json`, `rom_test` E2-E4, E9, E11). |
+| Entry and spawns | The entry warp cell (9,19) has behaviour 0x65. 141 cells are reachable from it at elevation 3; the leader's cell is 23 steps away. Plain BFS order gives (9,19), (9,18), (8,19) and (9,4), (9,5), (9,3); `createState` skips a cell with a unit directly above or below it, so the units start on (9,19), (8,19), (10,19) and (9,4), (8,4), (10,4) (`rom_test` D1-D2, D8-D9; review fix 2026-12-15). |
+| Terrain of 3.5 | Behaviours: 0x00 (140 open, 164 wall), 0x0f (35 open, 59 wall), 0x65 (1 open). Every open cell is at elevation 3. The 35 open 0x0f cells are the brown wooden platforms, which are **cut off** from the walkable floor (BFS: none reachable). The wall 0x0f cells are the dark strips. M1 classifies 0x0f as ground, which has no effect here. |
+| Grass 0x02 / 0x03 / 0x07 | Looked at: 0x02 is tall grass (map 0.16), 0x03 long grass (24.14), 0x07 short grass (19.8). Cost 2 as planned. |
+| **Sand 0x06** | **Corrected:** map 0.47 draws 0x06 as tall dry grass on sand, so it is classed `grass`. Cost 2 is unchanged. |
+| Sand 0x21 | Confirmed: beach sand (0.23, 26.18). |
+| **Water 0x17** | **Corrected:** 0x17 is walkable ground at elevation 3 (1261 of 1338 cells). It is drawn as beach sand at the shoreline (0.23, 26.18) and as pale snowy ground in 19.8. It is classed `sand`, not water. |
+| Water 0x10 / 0x15 / elevation 1 | Confirmed: 0x10 at e1 is cave water (25.14) and 0x15 at e1 is ocean (0.40). Some cells were not looked at: 0x10 at e3 (24.104, drawn as flat blue) and 0x15 at e4 (1424 cells). The rule classes them as water. |
+| **Ledges 0x38 / 0x39 / 0x3b** | **Corrected.** Ledge cells are **collision 1** (0x3b: 1465 of 1516, 0x39: 167 of 212, 0x38: 223 of 238), and the jump crosses them. Directions looked at: 0x3b south (23.46), 0x39 west (23.46), 0x38 east (0.20). 0x3a has **0** cells. 0x38 also marks sea rocks (0.40) and indoor furniture (24.44), so a cell is a ledge only when its before and beyond cells are open non-water. The collision-0 jump cells are sand shore corners (0.40). |
+| Learnsets at L12 | Species 152: moves 45, 75, 77, 235; only 75 is usable in M1 (the others are status moves, `'off'`); this is an issue for the owner. Species 155: 43, 52, 108, 98 (usable: 52, 98). Species 158: 43, 55, 99, 44 (usable: 55, 99, 44); 158's learnable moves include move 57; the other two do not. MOV: 152 is 3, 155 is 4, 158 is 3; the three foes are all 5 (Flying). Pinned by `rom_test` F5 (ids, plus a SHA-1 of the names), F13-F16. |
+| Target codes | Move 75 is code 6 (foes). Moves 52, 55, 44, 99, 98, 33, 16, 64, 40 and 189 are code 1. Moves 106 and 235 are code 7. Moves 43 and 45 are code 6 (status). |
+| Ruleset `level.battle:null` + `validate:false` | Confirmed: `checkRuleset` -> `[]`. `createBattle` with the object ruleset gives phase `move` and each Pokemon at its own level; the unit stats equal `battleStats` (`rom_test` F17). **Validation is required to be off:** with it on, a party member of trainer 19 is rejected (`move.illegal`: one of its ROM moves is below the Arena's level gate; `rom_test` G7). |
+| previewDamage on it | Pinned in `rom_test` G10-G18: the roll-0 / roll-15 / crit previews, a +2 Sp. Def stage and a -1 Sp. Atk stage on the preview, restoring the stages, and that the preview is **not** capped at the target's HP (sim caps it). Status moves preview 0. |
+| Parity figure | L50 Charizard (6) Flamethrower (53) on Venusaur (3), default ruleset, nature 0, EV 0, equal IVs on both sides (0 or 31): **132** at roll 0 and **110** at roll 15. Confirmed. |
+
+## 12. ROM step: what was built and what it added to this contract
+
+Built: `js/trainers_rom.js`, `js/units.js`, `js/field.js`, `js/combat.js`, `stage.manifest.json`, `package.json`, `tools/pokemonTactics_lib.mjs`, `tools/pokemonTactics_rom_test.mjs`. Everything in §2, §4, §6 and §7 is implemented as written; the items below are **additions or clarifications**, none of them changes a shape CORE consumes.
+
+1. **Import specifier** (§0 ground rules): `'../../pokemonarena/js/<file>.js'`, relative, for browser + Node.
+2. **`trainers_rom.js` also imports `tables.js`** for `STAT_KEYS` (the ROM IV/EV byte order `hp, atk, def, spe, spa, spd`), instead of copying the order.
+3. **Extra exports** (all optional for CORE):
+   - `trainers_rom.js`: `NAME_MAX` (12), `CLASS_NAME_MAX` (13), `nameBytes(rom, tid)`, `classNameBytes(rom, classId)` (raw field bytes up to the first 0xFF), `sha1Hex(bytes)`, `trainerHashes(rom, tid) -> Promise<{ nameSha1, classNameSha1 }>`. `readTrainer` returns null for an id outside `1..TRAINER_TABLE.count-1`, an empty name, a party size outside 1..6, a bad party pointer or an unknown species. `abilitySlot` = index of the ROM ability id in the species' abilities (0 when the field is 0 or not found), as `tower_sets.js` readGym reads it.
+   - `field.js`: `stageHashes(world, entry) -> Promise<{ size: [w, h], layoutId, blocksSha1 }>` (compare with `entry.checks`), and `StageError` with `code` ∈ `no-map`, `bad-rect`, `no-warp`, `no-object`, `anchor-outside` (thrown by `loadStage`). SHA-1 uses `globalThis.crypto.subtle` (async; browser secure context and Node 19+), so the ground rule "no `node:` imports" holds.
+   - `units.js`: `tacticsRuleset()` (the same ruleset combat.js builds), `SURF_MOVE = 57`, `PLAYER_IV = 31`. `rec.gender` is `'-'`/`'F'`/`'M'` from the species' gender ratio (a two-gender species is `'M'`, as `tower_sets.js` genderFor).
+   - `createCombat(pack)` also returns `ruleset`.
+4. **combat.js battle cache** is keyed by `att.id`, `def.id` **and** both records (JSON), not by the ids alone, so a later stage that reuses ids with different Pokemon never gets a stale battle. Each preview writes `hp` and all seven `sg` stages (missing ones as 0) of both units.
+5. **`pickCounter` inputs to `ai.moveValue`**: `me` = the counter-attacker `{ level, stats: { hp: maxHp, ...stats }, ty (from its engine battle mon), stages, status: 0, ab: ability name }`, `foe` = the same for the attacker plus `hpFrac = hp / maxHp`; weather 0. Strictly greater value wins, so ties keep the first id.
+6. **`forecast.hitPct`** is exactly the threshold `resolve` draws against: 100 when `mv.accuracy === 0` or the staged accuracy is ≥ 100, else `max(1, staged)`. So "`rand(100)` only if `hitPct < 100`" in §8 and §6 agree.
+
+Owner question still open from Step 0: Chikorita at L12 has one usable move (Razor Leaf).
+
+## 12. CORE build notes (2026-12-15)
+
+The changes and clarifications made while building the CORE modules are marked *(CORE build)* in sections 5, 8 and 9. The ROM team needs none of them to build its modules; they matter to whoever writes `boot.js` / `model.js`. Summary:
+- `State` gains `order`.
+- `bad-command` is a new SimError code, and the order the codes are checked in is pinned.
+- `step` never emits the opening phase event.
+- Units are placed one at a time.
+- Counter eligibility goes through `strikes`, which uses adjacency for code 11.
+- AI commands carry `unit`, and the AI returns `[]` outside the foe phase.
+- A target list never contains the user, except for `selfStat`.
+
+Extra exports beyond the signatures above (all pure):
+- `terrain.js`: `DIRS`, `DELTA`, `neighbor(w, h, i, dir)`, `mayWater(unit)`.
+- `reach.js`: `unitById`, `unitAt`, `strikes`.
+- `turn.js`: `ORDERS`.
+- `sim.js`: `STAT_ORDER`, `ERROR_CODES`, `canonicalJSON`, `fnv1a`.
+- `foe_ai.js`: `FOE_SIDE`, `createRng` (copied from `ai.js`), `scoreCandidate`.
+
+`tools/pokemonTactics_rules_test.mjs` pins all of this. It runs 56 named checks plus 68 source mutants, and each mutant must fail its named check while the unmutated twin passes it.
+
+## 13. Review fixes (2026-12-15)
+
+- `foe_ai.js` approach: reversed-graph distance (§9).
+- `sim.js` createState: a unit's spawn cell is the first BFS cell with no unit directly above or below it, else the first BFS cell (`create-state`, mutant S26).
+- `units.js` `offReason(mv)`: a damaging move whose mechanics are more than one plain hit is `kind: 'off'` (effect kinds in `OFF_EFFECT_KINDS`, `strikeCount > 1`, raw byte 5 bit 0 (2-5 hits) or bit 1 (the user faints), an ADDITIONAL `recharge` / `rampage`). No M1 move changes kind (`rom_test` F6-F7, F25-F26).
+- `model.js` / `screen.js`: overlay layers (reach steady, attack ring blinking, aim cells blinking, hit cells steady), darkening by the GBA's BLDY on the 5-bit value (`screen.js` `bldy`), a hold after every HP drain with no line after it, the exchange windows kept open into a counter, ROM stat words and adverbs, the ROM no-effect line, the camera stopping above the map's last open row, the cursor unit drawn on top, foes' windows on the right, the intro camera on the foe, FIGHT/BACK chips at the picture's edge, NO TARGET in the move panel, the target count in the forecast.
