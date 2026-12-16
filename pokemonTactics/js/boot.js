@@ -26,7 +26,7 @@ import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
 import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
-import { mergeStoryParts, PART_FILE } from './story_parts.js';   // [story:parts]
+import { applyStoryParts, PART_FILE } from './story_parts.js';   // [story:parts]
 import { decodeSave, encodeSave } from './progress.js';
 import { fallbacks, word, WORDS, HINTS } from './words.js';   // [genre:danger] (word)
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
@@ -760,11 +760,12 @@ async function main() {
       // map only); ?story=0 loads none (tests)
       let beatFiles = {};
       if (!/[?&]story=0\b/.test(location.search)) await Promise.all(Object.entries(storyManifest.regions || {}).filter(([, r]) => r && typeof r.beats === 'string').map(([z, r]) => json(new URL('../' + r.beats, import.meta.url)).then((b) => { if (b) beatFiles[z] = b; }).catch(() => null)));
-      // [story:parts] the zone's campaign written in parts (story.manifest.json regions[z].parts: story.part.<zone>.<part>.json, story_parts.js): their
-      // stages and world nodes always join the region (the campaign order); their chapters join the zone's beat file when it has one
-      const partNames = Object.values(storyManifest.regions || {}).flatMap((r) => (r && Array.isArray(r.parts) ? r.parts : [])).filter((f) => PART_FILE.test(f));
-      const parts = partNames.length ? await Promise.all(partNames.map((f) => json(new URL('../' + f, import.meta.url)))) : [];
-      ({ storyManifest, beatFiles } = mergeStoryParts(storyManifest, beatFiles, parts));
+      // [story:parts] the zone's campaign written in parts (story.manifest.json regions[z].parts: story.part.<zone>.<part>.json or story.part.<name>.json,
+      // story_parts.js): their stages and world nodes always join the region (the campaign order); their chapters join the zone's beat file when it has
+      // one. A part that is missing or does not fit (its pinned seam is not the zone's end) is left out: the zone keeps the story it has
+      const partNames = Object.values(storyManifest.regions || {}).flatMap((r) => (r && Array.isArray(r.parts) ? r.parts : [])).filter((f) => typeof f === 'string').filter((f) => PART_FILE.test(f));
+      const parts = partNames.length ? (await Promise.all(partNames.map((f) => json(new URL('../' + f, import.meta.url)).catch(() => null)))).filter(Boolean) : [];
+      { const ap = applyStoryParts(storyManifest, beatFiles, parts); ({ storyManifest, beatFiles } = ap); if (ap.errors.length) console.warn('story parts left out', ap.errors); }
       G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest, beatFiles }); manifest0 = manifest; bytes0 = bytes;
       game = G.quick; C = G.C; T = game.tactics;
       { const zs = [savedZone(get(CAMP_KEY)), savedZone(get(HELD_KEY))]; if (zs.some((z) => z && G.romFor(z) === 'uv')) { els.bootText.textContent = 'Loading Pokemon Ultra Violet (your run is in Kanto)...'; await ensureUv((got, total) => { els.bar.value = got / total; els.bootText.textContent = 'Loading Ultra Violet  ' + mbs(got) + ' / ' + mbs(total) + ' MB'; }); } }

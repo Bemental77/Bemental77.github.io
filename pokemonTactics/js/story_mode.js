@@ -15,7 +15,7 @@
 
 import { createTown, newStory, inArea, FADE_STEPS } from './town.js';
 import { loadBeats } from './beats.js';
-import { flagSet, varRaw } from './script_vm.js';
+import { flagSet, flagGet, varRaw } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -85,7 +85,13 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       },
       // [story:full-2] SITE RULE (RULES.md "The story"): an HM is a field key, not a move slot -- checkpartymove answers with the first roster member whose
       // species can learn the move by the ROM's TM/HM table while that HM is in the story bag (the script itself checks the badge); 6: none
-      partyMove: (move) => (cur && cur.c && cur.c.run && Array.isArray(cur.c.run.roster) && fieldMove ? fieldMove(cur.c.run.roster, move, cur.S.items || {}) : 6),
+      // [story:johto-2] (merge v3b) an engine that names its field moves (ops.fieldMoves: SoulGold) keeps the johto-2 rule: usable when the story bag
+      // holds the HM and its badge flag is set; any other engine: the full-2 rule above
+      partyMove: (move) => {
+        const fm = ops.fieldMoves && ops.fieldMoves[move];
+        if (fm) { if (!cur) return 6; const S = cur.S; return (S.items && (S.items[String(fm.item)] | 0) > 0) && (!fm.flag || flagGet(S, fm.flag)) ? 0 : 6; }
+        return cur && cur.c && cur.c.run && Array.isArray(cur.c.run.roster) && fieldMove ? fieldMove(cur.c.run.roster, move, cur.S.items || {}) : 6;
+      },
     },
   });
   const names = (c) => ({ player: (c.me && c.me.name) || cur0.word('playerDefault'), rival: rivalName() });
@@ -131,7 +137,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     // [story:full-2] the hooks (the story bag, the party) read the state being run and ITS run (`run`: the party a field move is checked on), never
     // the model of the last call (a stale one answered Cut's checkpartymove from another run's party)
     const keep = cur; cur = { c: { run }, S, names: keep ? keep.names : { player: '', rival: '' }, given: [], replay: false, fx: [] };
-    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' ? 1 : w.def | 0);   // the run's own starter
+    // [story:johto-2] a beat's `answers` (beat file: the ROM's own right answers, in order -- Goldenrod's Radio Quiz) answer its yes / no boxes first
+    let ak = 0;
+    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' && Array.isArray(b.answers) && ak < b.answers.length ? b.answers[ak++] : w.choice === 'yesno' ? 1 : w.def | 0);   // the run's own starter
     const battle = (w) => { const i = trainerStage.get(w.tb ? w.tb.trainer : -1); return i === undefined || won(i) ? 'won' : null; };
     let r = town.runHeadless(ow, S, addr, ctx, { trig, follow: false, answer, battle });
     // [story:full-2] a beat's `chain`: the triggers the player sets off next on the same map, run on at once (no map load between: the temp flags a
@@ -160,7 +168,14 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   /** THE MIGRATION / SKIP: a run with `cleared` stages won and no story state (a save of schema 1-4) -> the story state a player who played to there
    *  would have: every beat before the first stage still to win, in order, run headless; the stages' trainers beaten. Pure (the ROM's scripts). */
   function settle(run) {
+    // [story:johto-2] the hooks see the settled story while it runs (the bag: a ROM `checkitem` of an item an earlier beat gave -- Route 36's
+    // Squirtbottle -- answers as the player's bag would; before, the hooks saw no state and every checkitem failed)
+    const prev = cur;
+    try { return settle0(run); } finally { cur = prev; }
+  }
+  function settle0(run) {
     const k = run.cleared | 0, S = freshStory(run.seed || 1);
+    cur = { c: {}, S, names: { player: '', rival: rivalName() }, given: [], replay: false, fx: [] };   // [story:johto-2]
     let lastAt = null;
     const openAt = B.chapters.findIndex((ch) => (ch.stages || []).some((sid) => stageIdx(sid) >= k));
     for (let ci = 0; ci < B.chapters.length; ci++) {

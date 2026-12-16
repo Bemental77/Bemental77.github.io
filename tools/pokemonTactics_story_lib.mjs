@@ -25,12 +25,14 @@ export async function buildStoryGame() {
 }
 /** The campaign game with Johto's story (SoulGold's own scripts, story.beats.johto.json) -- and Kanto's when the Ultra Violet ROM is here. */
 export const JOHTO = 'johto';
-export async function buildJohtoGame({ withUv = false } = {}) {
+export async function buildJohtoGame({ withUv = false, parts = true } = {}) {   // [story:parts] parts: true (default, v2) = the page's story (story.part.*.json applied)
   const { buildCampaignGame } = await tmod('campaign_game.js');
   const rom = readRom();
   const uv = withUv && fs.existsSync(UV_PATH) ? new Uint8Array(fs.readFileSync(UV_PATH)) : null;
-  // the story parts merged in as boot.js does (their stages and nodes always join the region; their chapters join Kanto's beat file when it is loaded)
-  const { storyManifest, beatFiles } = await mergedStory({ [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) });
+  // the story parts merged in as boot.js does (their stages and nodes always join the region; their chapters join the zone's beat file when it is loaded).
+  // [story:parts] parts: false = the zones' own beat files only (no part applied)
+  const bfs = { [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) };
+  const { storyManifest, beatFiles } = parts ? await mergedStory(bfs) : { storyManifest: rd('pokemonTactics/story.manifest.json'), beatFiles: bfs };
   return buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest,
     textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles });
 }
@@ -42,6 +44,19 @@ export async function mergedStory(beatFiles = { [ZONE]: beatFile() }) {
   const { mergeStoryParts } = await tmod('story_parts.js');
   return mergeStoryParts(rd('pokemonTactics/story.manifest.json'), beatFiles, partFiles().map((f) => rd('pokemonTactics/' + f)));
 }
+// [story:parts] begin -- the story as the page loads it (boot.js) from a given manifest: each zone's story.part.*.json files (story.manifest.json
+// regions[z].parts) applied (story_parts.js). parts = false: the zone's own beat file only.
+const partFilesOf = (sm, zone) => ((sm.regions && sm.regions[zone] && sm.regions[zone].parts) || []).map((f) => rd('pokemonTactics/' + f));
+export async function storyWithParts(sm, beatFiles, parts = true) {
+  if (!parts) return { storyManifest: sm, beatFiles, errors: [] };
+  const { applyStoryParts } = await tmod('story_parts.js');
+  const byZone = {};
+  for (const z of Object.keys(beatFiles)) byZone[z] = partFilesOf(sm, z);
+  const r = applyStoryParts(sm, beatFiles, byZone);
+  if (r.errors.length) throw new Error('story parts do not apply: ' + JSON.stringify(r.errors));
+  return r;
+}
+// [story:parts] end
 
 const DXY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 /** A driver over one campaign model. Every step goes through G.press / G.tick (the game's own entry points). */
