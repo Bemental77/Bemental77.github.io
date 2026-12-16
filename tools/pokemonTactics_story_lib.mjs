@@ -25,22 +25,32 @@ export async function buildStoryGame() {
 }
 /** The campaign game with Johto's story (SoulGold's own scripts, story.beats.johto.json) -- and Kanto's when the Ultra Violet ROM is here. */
 export const JOHTO = 'johto';
-export async function buildJohtoGame({ withUv = false } = {}) {
+export async function buildJohtoGame({ withUv = false, parts = true } = {}) {
   const { buildCampaignGame } = await tmod('campaign_game.js');
   const rom = readRom();
   const uv = withUv && fs.existsSync(UV_PATH) ? new Uint8Array(fs.readFileSync(UV_PATH)) : null;
-  // the story parts merged in as boot.js does (their stages and nodes always join the region; their chapters join Kanto's beat file when it is loaded)
-  const { storyManifest, beatFiles } = await mergedStory({ [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) });
+  // the story parts merged in as boot.js does (their stages and nodes always join the region; their chapters join the zone's beat file when it is loaded).
+  // [story:johto-rockets] `parts`: true (default) every part the manifest names, false none, a list of file names just those
+  const beatFiles0 = { [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) };
+  const { storyManifest, beatFiles } = parts === false ? { storyManifest: rd('pokemonTactics/story.manifest.json'), beatFiles: beatFiles0 }
+    : await mergedStory(rd('pokemonTactics/story.manifest.json'), beatFiles0, parts === true ? null : parts);
   return buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest,
     textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles });
 }
-/** [story:parts] the story manifest and the zone's beat file with every part story.manifest.json names merged in (story_parts.js), as boot.js does */
+/** [story:parts] the part file names story.manifest.json lists, every zone's */
 export const partFiles = () => { const sm = rd('pokemonTactics/story.manifest.json'); return Object.values(sm.regions).flatMap((r) => (r && Array.isArray(r.parts) ? r.parts : [])); };
 /** [story:parts] the zone's beat file with every part's chapters (what the game plays: the base file's chapters, then each part's) */
 export const mergedBeatFile = async () => (await mergedStory()).beatFiles[ZONE];
-export async function mergedStory(beatFiles = { [ZONE]: beatFile() }) {
+/** [story:parts] the story manifest and the beat files with the parts story.manifest.json names merged in (story_parts.js), as boot.js does ->
+ *  { storyManifest, beatFiles, merged }. mergedStory(beatFiles?) reads the manifest itself; mergedStory(storyManifest, beatFiles, only?) merges onto
+ *  the manifest given (`only`: just those part file names) */
+export async function mergedStory(a, b, c = null) {
   const { mergeStoryParts } = await tmod('story_parts.js');
-  return mergeStoryParts(rd('pokemonTactics/story.manifest.json'), beatFiles, partFiles().map((f) => rd('pokemonTactics/' + f)));
+  const given = !!(a && a.regions);
+  const storyManifest = given ? a : rd('pokemonTactics/story.manifest.json'), beatFiles = given ? b : (a || { [ZONE]: beatFile() }), only = given ? c : null;
+  const parts = {};
+  for (const [z, r] of Object.entries(storyManifest.regions || {})) for (const f of (r && r.parts) || []) if (!only || only.includes(f)) (parts[z] = parts[z] || []).push(rd('pokemonTactics/' + f));
+  return mergeStoryParts(storyManifest, beatFiles, parts);
 }
 
 const DXY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -102,6 +112,9 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
     const prev = new Map([[key(o.player.x, o.player.y), null]]), q = [[o.player.x, o.player.y]];
     const zOf = new Map([[key(o.player.x, o.player.y), o.player.z | 0]]);           // the walker's elevation on the way (town.js blockedAt's rule)
     const water = M.ops.waterBehaviors || [];
+    const S0 = d.S(), surf = !!(M.ops.surfItem && S0 && S0.items && (S0.items[String(M.ops.surfItem)] | 0) > 0);   // [story:surf] town.js blockedAt's rule
+    const EDGE = { up: ['n', 's'], down: ['s', 'n'], left: ['w', 'e'], right: ['e', 'w'] };   // [story:johto-rockets] town.js edgeBlocked
+    const edgeOf = (x, y, dir, into) => { if (!m.inside(x, y) || (o.tiles && o.tiles[x + ',' + y])) return false; const e = M.ops.blockedEdges[m.behavior[key(x, y)]]; return !!e && e.includes(EDGE[dir][into]); };
     while (q.length) {
       const [x, y] = q.shift(); if (x === tx && y === ty) break;
       for (const [dir, [dx, dy]] of Object.entries(DXY)) {
@@ -110,10 +123,13 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
         if (ledge) { if (ledge !== dir) continue; nx += dx; ny += dy; if (!m.inside(nx, ny)) continue; }   // a ledge: jumped downhill only, 2 tiles
         const k = key(nx, ny); if (prev.has(k)) continue;
         const goal = nx === tx && ny === ty;
-        const tl = o.tiles && o.tiles[nx + ',' + ny];                  // a metatile the ROM's script set (an opened door): its collision, as town.js
-        if (((tl ? tl.c : m.collision[k]) || occ.has(k)) && !goal) continue;
+        const tk = o.tiles && o.tiles[nx + ',' + ny];                                   // [story:johto-rockets] a ROM setmetatile (town.js ow.tiles) overrides the map
+        if (!goal && M.ops.blockedEdges && (edgeOf(x, y, dir, 0) || edgeOf(nx, ny, dir, 1))) continue;   // [story:johto-rockets] a one-way wall (town.js tryStep's rule)
+        if (((tk ? tk.c : m.collision[k]) || occ.has(k)) && !goal) continue;
         const z = zOf.get(key(x, y)), e = m.elevation[k];
-        if (!goal && (water.includes(m.behavior[k]) || (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z))) continue;
+        const wk = water.includes(m.behavior[k]), wh = water.includes(m.behavior[key(x, y)]);
+        if (!goal && surf && (wk || wh)) { if (m.behavior[k] === M.ops.waterfallBehavior) continue; zOf.set(k, e); prev.set(k, [x, y, dir]); q.push([nx, ny]); continue; }   // [story:surf]
+        if (!goal && (wk || (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z))) continue;
         zOf.set(k, e === 15 || m.elevation[key(x, y)] === 15 ? z : e);
         prev.set(k, [x, y, dir]); q.push([nx, ny]);
       }

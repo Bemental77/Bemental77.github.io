@@ -192,6 +192,8 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'yesnobox': return wait({ kind: 'choice', choice: 'yesno', x: a[0], y: a[1] });
       case 'multichoice': return wait({ kind: 'choice', choice: 'multi', x: a[0], y: a[1], list: a[2], noB: a[3], def: 0 });
       case 'multichoicedefault': return wait({ kind: 'choice', choice: 'multi', x: a[0], y: a[1], list: a[2], def: a[3], noB: a[4] });
+      // [story:parts] the expansion's dynmultichoice (script_ops_emer.js 0xE3): rows are ROM strings; the answer is the row's index (VAR_RESULT)
+      case 'dynmultichoice': return wait({ kind: 'choice', choice: 'dyn', x: a[0], y: a[1], noB: a[2], def: vg(a[5]), values: a[7].map((_t, i) => i), texts: a[7].slice() });
       case 'multichoicegrid': return wait({ kind: 'choice', choice: 'multi', x: a[0], y: a[1], list: a[2], noB: a[3], def: 0 });
       case 'drawbox': case 'erasebox': case 'drawboxtext': case 'showcontestpainting': case 'braillemessage': return null;
       case 'showmonpic': host.monpic(vg(a[0]), a[1], a[2]); return null;

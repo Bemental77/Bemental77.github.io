@@ -54,9 +54,9 @@ if (old) {
   const MAPX_KEYS = ['fog', 'reinforce'];
   const unMapx = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of MAPX_KEYS) delete o[k]; return o; }) });
   // [story] the story track adds to Johto: its beat file's name (`beats`, story.beats.johto.json) and (schema 8) the friend's battle as stage 0,
-  // `newbark-friend`, on New Bark's node, every later unlock count + 1; everything else is as it was
+  // `newbark-friend`, on New Bark's node (and [story:johto-rockets] its story parts' file names, `parts`), every later unlock count + 1; everything else is as it was
   const FRIEND = 'newbark-friend';
-  const unStory = ({ beats: _b, ...blk }) => ({ ...blk, stages: blk.stages.filter((st) => st.id !== FRIEND),
+  const unStory = ({ beats: _b, parts: _p /* [story:johto-rockets] its part files */, ...blk }) => ({ ...blk, stages: blk.stages.filter((st) => st.id !== FRIEND),
     ...(blk.world ? { world: { ...blk.world, nodes: blk.world.nodes.map((n) => { const o = { ...n }; if (o.need > 0) o.need -= 1; if (Array.isArray(o.stages)) { o.stages = o.stages.filter((x) => x !== FRIEND); if (!o.stages.length) delete o.stages; } return o; }) } } : {}) });
   c.eq(storyManifest.regions.johto.stages[0].id, FRIEND, 'Johto\'s stage 0 is the friend\'s battle (the story track, schema 8)');
   const unGenre = (blk0) => { const blk = unStory(blk0); return { ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) }; };

@@ -78,10 +78,22 @@ function trainerbattle(rom, pc) {
     cont: ptrOf(rom, pc + 13), trainerB: u16(rom, pc + 18), victory: ptrOf(rom, pc + 32), notEnough: ptrOf(rom, pc + 36), next: pc + TB_LEN };
 }
 /** callnative targets (the raw u32, Thumb bit set) -> the inline argument bytes after the command (INFERRED by scoring; see the header). */
-const CALLNATIVE_ARGS = new Map([[0x8154b81, 4], [0x82330dd, 8], [0x8154ba9, 2], [0x81d182d, 12], [0x81d19c5, 11], [0x810037d, 1], [0x807e72d, 1], [0x8169c41, 1]]);
+const CALLNATIVE_ARGS = new Map([[0x8154b81, 4], [0x82330dd, 8], [0x8154ba9, 2], [0x81d182d, 12], [0x81d19c5, 11], [0x810037d, 1], [0x807e72d, 1], [0x8169c41, 1],
+  [0x80bf5d1, 14]]);   // [story:parts] the two-trainer battle (u16 trainer, ptr text, u16 trainer, ptr text, u16): both ROM sites (0x2E4666, 0x3CB798) are followed by special 0x111
 
+// [story:parts] 0xE3, the expansion's dynmultichoice (a list whose rows are ROM strings): u16 left, u16 top, u8 ignoreBPress, u8 maxBeforeScroll,
+// u8 shouldSort, u16 initialSelected, u8 callbacks, u8 argc, then argc string pointers -- 12 + 4 * argc bytes. MEASURED on this ROM: 15 commands
+// after a message box, every one followed by a decodable command at that length (the Radio Director's wing choice at 0x3B85A4: 2 rows, 20 bytes)
+const DYN_MULTICHOICE = 0xe3;
+function dynmultichoice(rom, pc) {
+  const n = rom[pc + 11], texts = [];
+  for (let i = 0; i < n; i++) texts.push(ptrOf(rom, pc + 12 + 4 * i));
+  return { op: DYN_MULTICHOICE, name: 'dynmultichoice', a: [u16(rom, pc + 1), u16(rom, pc + 3), rom[pc + 5], rom[pc + 6], rom[pc + 7], u16(rom, pc + 8), rom[pc + 10], texts], next: pc + 12 + 4 * n };
+}
+// [story:parts] end
 function args(rom, pc) {
   const op = rom[pc], d = CMDS[op];
+  if (op === DYN_MULTICHOICE) return dynmultichoice(rom, pc);   // [story:parts]
   if (!d) return null;
   if (d[1] === 'TB') { const t = trainerbattle(rom, pc); return { op, name: d[0], a: [t], next: t.next }; }
   let q = pc + 1;
@@ -120,7 +132,7 @@ function movement(code) { return MOVE.get(code) || { kind: 'noop', frames: 1, co
 export const OPS_EMER = Object.freeze({
   engine: 'emer',
   count: CMDS.length,
-  name: (op) => (CMDS[op] ? CMDS[op][0] : null),
+  name: (op) => (CMDS[op] ? CMDS[op][0] : op === DYN_MULTICHOICE ? 'dynmultichoice' : null),   // [story:parts] 0xE3
   len, args, movement, trainerbattle,
   terminal: (name) => TERMINAL.has(name),
   stdScripts: 0x2d0488, stdCount: 11,
@@ -144,7 +156,19 @@ export const OPS_EMER = Object.freeze({
   objectGfxVarBase: 331, gfxVar0: 0x4010,      // a graphics id 331..346 is the value of var 0x4010 + (id - 331): the ROM's GetObjectEventGraphicsInfo (0x813c744: id - 0x14b <= 15 -> VarGet(0x4010 + n), the routine at 0x8132da0); 330 ids in the info table. New Bark's friend is 331
   counterBehavior: 0x80,                       // MB_COUNTER (pokemonarena world_rom.js MB.COUNTER, confirmed in the Center)
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15],        // pond, interior deep, deep, waterfall, Sootopolis deep, ocean (puddles and shallow water are walked)
+  // [story:surf] HM03 Surf (this ROM's item table: 682 HM01 Cut .. 691 HM10 Whirlpool, MEASURED by name) and the waterfall behaviour Surf does not cross
+  surfItem: 684, waterfallBehavior: 0x13,
+  // [story:parts] sMultichoiceLists ({ MenuAction *list, u8 count } x 136, MEASURED: the only run of 100+ such entries in the ROM; list 0x7A is the Elder's
+  // 'Weak person / Tough person / Anybody'): a multichoice's rows are its ROM strings, and the player can pick any of them
+  multichoiceLists: 0xf3353c, multichoiceCount: 136,
   ledges: Object.freeze({ 0x38: 'right', 0x39: 'left', 0x3a: 'up', 0x3b: 'down' }),
+  // [story:johto-rockets] THE FIELD MOVES (the site's HM rule, as story:johto-2 has it: `checkpartymove move` answers "a Pokemon knows it" when the bag
+  //   holds the HM and the badge flag is set). The whirlpool's field script 0x33788A asks for move 15 (after its own Glacierbadge check, flag 0x999);
+  //   the HM is Whirlpool, item 691, the one Lance's hideout script gives (**inferred**: the move -> HM pairing is read off the scripts, not a table)
+  fieldMoves: Object.freeze({ 15: Object.freeze({ item: 691, flag: 0x999 }) }),
+  // [story:johto-rockets] the one-way walls (MB_IMPASSABLE_EAST .. _SOUTHWEST, 0x30-0x37): the edges of the cell a step cannot cross (the Radio
+  // Tower's shutter, closed until the Card Key's script lays an open tile)
+  blockedEdges: Object.freeze({ 0x30: 'e', 0x31: 'w', 0x32: 'n', 0x33: 's', 0x34: 'ne', 0x35: 'nw', 0x36: 'se', 0x37: 'sw' }),
   playerGfx: 0,
   /** gStdStrings (INFERRED by layout: the pointer table whose entries 0..0x12 are pokeemerald's STDSTRING order -- Cool, Beauty, Cute, Smart, Tough,
    *  Normal, Super, Hyper, Master, the five contest names again, Items, Key Items, Poke Balls, TMs & HMs, Berries -- and whose 0x1E..0x20 are this
