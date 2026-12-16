@@ -27,7 +27,7 @@ import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
-import { fallbacks } from './words.js';
+import { fallbacks, word } from './words.js';   // [genre:danger] (word)
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
 
@@ -126,6 +126,7 @@ async function main() {
    *   tactics.suspend.v1   the quick battle's suspend save (the seed + every sim command, sim.js replays them exactly), as before
    * A save that does not parse or fails the schema check is never loaded: it is moved aside to <key>.bad and the title offers no CONTINUE for it. */
   const SAVE_KEY = 'tactics.suspend.v1', CAMP_KEY = 'tactics.campaign.v1';
+  const SPEED_KEY = 'tactics.speed';                                             // [genre:tempo]
   const store = (() => { try { const s = window.localStorage; s.getItem(SAVE_KEY); return s; } catch (_e) { return null; } })();
   const lastWritten = { quick: null, campaign: null };
   const get = (k) => { try { return store ? store.getItem(k) : null; } catch (_e) { return null; } };
@@ -198,6 +199,7 @@ async function main() {
       if (e.type === 'newRun') { drop(CAMP_KEY); lastWritten.campaign = null; }
       if (e.type === 'continue' && e.mode === 'quick') lastWritten.quick = JSON.stringify(T.commands(model));
       if (e.type === 'saveTrainer') saveTrainer(e.draft);
+      if (e.type === 'speed') put(SPEED_KEY, String(e.value));                    // [genre:tempo] the battle speed is kept
       if ((e.type === 'won' || e.type === 'lost') && camp.battle) bump(e.type === 'won');
     }
     writeSave();
@@ -277,7 +279,7 @@ async function main() {
         const g = (a) => { try { return input.glyph(a, src) || ''; } catch (_e) { return ''; } };
         if (hintMode === 'lobby') return src === 'keyboard' || src === 'gamepad' ? 'UP to the page name, then LEFT / RIGHT (or ' + g('l') + ' / ' + g('r') + '): squad page \u00b7 ' + g('start') + ': READY' : 'tap the page name: next squad page';
         if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return g('a') + ' on an empty cell or ' + g('start') + ': END TURN or FORFEIT' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
-        if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
+        if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + word('txDangerHint').replace('SELECT', g('select') || 'SELECT') /* [genre:danger] */ + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
         if (src === 'mouse' || src === 'touch') return 'an empty cell: END TURN \u00b7 a foe: its range';
         return '';
       };
@@ -383,7 +385,7 @@ async function main() {
       game = G.quick; C = G.C; T = game.tactics;
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave() });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), speed: get(SPEED_KEY) /* [genre:tempo] */ });
       model = null;
       makeHook(seed);
       openAcct();

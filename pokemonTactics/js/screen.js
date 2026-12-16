@@ -29,6 +29,9 @@ import { Frame, makeHelpers, SCREEN_W, SCREEN_H } from './frame.js';
 import { GFX } from '../../pokemonarena/js/world_rom.js';
 import { hpBarColor, hpFillPixels } from '../../pokemonarena/js/battle_ui.js';
 import { word } from './words.js';
+// [genre:screen] begin
+import { createGenreScreen } from './genre_screen.js';
+// [genre:screen] end
 
 export const CELL = 16;
 /** BLDY EVY (0..16, the GBA brightness-decrease coefficient) per overlay layer and for an acted unit. */
@@ -41,6 +44,7 @@ function lutOf(evy) { let t = LUTS.get(evy); if (!t) { t = new Uint8Array(256); 
 export function createScreen({ ui, world, art, stage, items = null }) {
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
+  const gs = createGenreScreen({ ui, h });                  // [genre:screen]
   const TEXT = ui.TEXT, COL = ui.COL;
   const map = world.map(stage.map.group, stage.map.num);
   const ox = stage.rect.x * CELL, oy = stage.rect.y * CELL;
@@ -127,6 +131,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
         for (const c of L.cells) shadeCell(f, (c % W) * CELL - cx, ((c / W) | 0) * CELL - cy, evy);
       }
     }
+    gs.under(f, v, shadeCell);                                // [genre:screen] the danger zone, the seize / defend mark
     // the units, top to bottom (a 32x32 follower stands with its feet on its cell's bottom edge, centred on the cell); the unit under the cursor
     // is drawn last, so one standing just north of another is never hidden while you look at it
     const list = v.units.filter((u) => u.visible).slice().sort((a, b) => (a.top ? 1 : 0) - (b.top ? 1 : 0) || a.y - b.y || (a.id < b.id ? -1 : 1));
@@ -222,6 +227,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     side(fc.right, fc.x + fc.w - 40, true);
     fc.labels.forEach((lb, i) => h.textCentre(f, 'small', lb, mid, fc.y + 14 + i * 12 - 3, TEXT.dark));
     for (const c of fc.chips) h.chip(f, c, c.label, c.on);
+    gs.forecastMark(f, fc);                                   // [genre:screen] the terrain's +AVO beside HIT
   }
   function drawDuel(f, d) {
     const w = 100;
@@ -296,7 +302,8 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     if (view.items) drawItems(f, view.items);
     if (view.forecast) drawForecast(f, view.forecast);
     if (view.banner) drawBanner(f, view.banner);
-    if (view.status) drawStatus(f, view.status);
+    if (view.status) { drawStatus(f, view.status); gs.statusAi(f, view); }   // [genre:screen] (statusAi)
+    gs.over(f, view);                                         // [genre:screen] strip, terrain window, banners, rewind, prompts, panel
     if (view.msg) h.drawMessage(f, view.msg);
     if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
     return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };

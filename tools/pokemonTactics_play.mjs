@@ -17,6 +17,24 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tm = (n) => import(pathToFileURL(path.join(root, 'pokemonTactics', 'js', n)).href);
 const { reach, shapeCells, targetsOf, unitById } = await tm('reach.js');
+const { DIRS, stepTo } = await tm('terrain.js');
+
+/** [genre] What it costs unit u to walk from each cell to a cell next to a foe, by u's own steps (stepTo over the reversed step graph, as foe_ai.js
+ *  approach does): a person walks AROUND a wall, so the plan does too (a straight-line distance walked the squad into the Violet Gym's dead ends). */
+function walkCost(s, u, foes) {
+  const t = s.terrain, n = t.w * t.h, rev = Array.from({ length: n }, () => []);
+  for (let a = 0; a < n; a++) for (const dir of DIRS) { const st = stepTo(t, u, a, dir); if (st) rev[st.to].push([a, st.cost]); }
+  const dist = new Array(n).fill(-1), done = new Array(n).fill(false);
+  for (const f of foes) dist[f.cell] = 0;
+  for (;;) {
+    let cur = -1;
+    for (let i = 0; i < n; i++) if (dist[i] >= 0 && !done[i] && (cur < 0 || dist[i] < dist[cur])) cur = i;
+    if (cur < 0) break;
+    done[cur] = true;
+    for (const [a, k] of rev[cur]) { const nc = dist[cur] + k; if (dist[a] < 0 || nc < dist[a]) dist[a] = nc; }
+  }
+  return dist;
+}
 
 export function planFor(game, s, uid) {
   const u = unitById(s, uid), W = s.terrain.w, combat = game.combat;
@@ -42,10 +60,11 @@ export function planFor(game, s, uid) {
   }
   if (best) return { unit: uid, stop: best.stop, k: best.k, tc: best.tc };
   const foes = s.units.filter((o) => o.alive && o.side !== u.side);
+  const walk = walkCost(s, u, foes);                                  // [genre] by path, not by straight line
   let stop = u.cell, bd = Infinity;
   for (const c of stops) {
-    let d = Infinity;
-    for (const f of foes) d = Math.min(d, Math.abs((c % W) - (f.cell % W)) + Math.abs(((c / W) | 0) - ((f.cell / W) | 0)));
+    let d = walk[c] >= 0 ? walk[c] * 1000 : Infinity;
+    if (d === Infinity) for (const f of foes) d = Math.min(d, 1000000 + Math.abs((c % W) - (f.cell % W)) + Math.abs(((c / W) | 0) - ((f.cell / W) | 0)));
     if (d < bd) { bd = d; stop = c; }
   }
   return { unit: uid, stop, k: null, tc: null };

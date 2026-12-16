@@ -39,6 +39,9 @@ import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, enco
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip } from './bag.js';
 import { wildHeld, dropDraw } from './drops.js';
+// [genre:campaign] begin
+import { speedOf, nextSpeed } from './tempo.js';
+// [genre:campaign] end
 
 /* (items track) THE STAGE-CLEAR REWARD, a site rule (RULES.md "Items"): every foe knocked out also yields its species' ROM wild held item at the ROM's
  * wild rates (common 50 %, rare 5 %: drops.js wildHeld), drawn from the battle seed's own draw (SPOILS_SALT keeps it apart from a wild unit's roll). */
@@ -102,11 +105,11 @@ export function createCampaign(host) {
     if (c.saved || c.quickSave) rows.push({ id: 'continue', label: word('continue') });
     rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'versus', label: word('versus') });     // VERSUS: versus.js (boot.js hands the picture to it)
     if (host.looks) rows.push({ id: 'trainer', label: word('trainer') });
-    rows.push({ id: 'controls', label: word('controls') }, { id: 'sound', label: word('sound') });
+    rows.push({ id: 'controls', label: word('controls') }, { id: 'gxSpeed', label: c.speed === 'skip' ? word('txSpeedSkip') : word('txSpeedRow', { n: { '1x': 1, '2x': 2, '4x': 4 }[speedOf(c.speed)] }) } /* [genre:tempo] */, { id: 'sound', label: word('sound') });
     return rows;
   }
-  function init({ seed = 1, saved = null, quick = null } = {}) {
-    return { v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, speed = null } = {}) {
+    return { speed: speedOf(speed) /* [genre:tempo] */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null };
   }
@@ -192,6 +195,7 @@ export function createCampaign(host) {
     c.battle = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}) };
     if (p.kind === 'wild') c.battle.foes = clone(p.foes);
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed);
+    c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
     c.scene = 'battle'; c.lost = null; c.pending = null;
   }
   /** A saved battle: the same stage (or wild field and wild Pokemon), the same deployed members as they were when it began, the same seed, every
@@ -199,7 +203,8 @@ export function createCampaign(host) {
   function resumeBattle(c, b) {
     c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
-    c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands });
+    c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands, genre: b.genre || null /* [genre:core] */ });
+    c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
     c.scene = 'battle'; c.lost = null;
   }
   const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined });
@@ -382,18 +387,20 @@ export function createCampaign(host) {
       case 'title': {
         const rows = titleRows(c);
         if (ud) { c.cur = (c.cur + rows.length + ud) % rows.length; return out(); }
+        if (lr && rows[c.cur].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
         if (action !== 'a' && action !== 'start') return out();
         const id = rows[c.cur].id;
         if (id === 'controls') { fx.push({ type: 'controls' }); return out(); }
         if (id === 'trainer') { openProfile(c, 'title'); return out(); }
         if (id === 'versus') { fx.push({ type: 'versus' }); return out(); }
         if (id === 'sound') { fx.push({ type: 'sound' }); return out(); }
+        if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
         if (id === 'new') { c.scene = 'starter'; c.cur = 1; c.confirm = null; c.run = null; return out(); }
-        if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed); if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
+        if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.setSpeed(host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed), speedOf(c.speed)) /* [genre:tempo] */; if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
         if (id === 'continue') {
           const useQuick = c.quickSave && (!c.saved || (c.quickSave.at || 0) > (c.saved.at || 0));
           if (useQuick) {
-            try { c.inner = host.quick.tactics.begin(c.quickSave.seed, c.quickSave); c.scene = 'quick'; c.seed = c.quickSave.seed >>> 0; c.quickSave = null; c.games++; fx.push({ type: 'continue', mode: 'quick' }); }
+            try { c.inner = host.quick.tactics.setSpeed(host.quick.tactics.begin(c.quickSave.seed, c.quickSave), speedOf(c.speed)) /* [genre:tempo] */; c.scene = 'quick'; c.seed = c.quickSave.seed >>> 0; c.quickSave = null; c.games++; fx.push({ type: 'continue', mode: 'quick' }); }
             catch (_e) { c.quickSave = null; c.cur = 0; c.scene = 'title'; c.inner = null; fx.push({ type: 'badSave', mode: 'quick' }); }
             return out();
           }
@@ -513,6 +520,10 @@ export function createCampaign(host) {
     c.inner = r.model;
     for (const e of r.effects || []) {
       if (c.scene === 'quick' && e.type === 'title') { c.scene = 'title'; c.inner = null; c.cur = 0; fx.push(e); continue; }
+      // [genre:campaign] begin -- SPEED set in a battle is the setting; RETREAT / TIME UP leave the stage as a loss's BACK does (HP and EXP kept)
+      if (e.type === 'speed') c.speed = speedOf(e.value);
+      if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { const b = c.battle; fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); return { model: c, effects: fx }; }
+      // [genre:campaign] end
       fx.push(e);
     }
     if (c.scene === 'battle' && c.inner.scene === 'result' && c.inner.result) {
@@ -739,7 +750,7 @@ export function createCampaign(host) {
       if (!c.inner || c.inner.scene !== 'map' || !c.inner.sim) return null;
       if (c.inner.sim.over) return { key: 'quick', record: null };
       const cmds = host.quick.tactics.commands(c.inner);
-      return cmds.length ? { key: 'quick', record: { v: 1, seed: c.inner.seed >>> 0, commands: cmds } } : null;
+      return cmds.length ? { key: 'quick', record: { v: 1, seed: c.inner.seed >>> 0, commands: cmds, genre: host.quick.tactics.genreSave(c.inner) /* [genre:core] */ } } : null;
     }
     if (!c.run) return null;
     let battle = null;
@@ -747,6 +758,7 @@ export function createCampaign(host) {
     if (c.scene === 'battle' && c.battle && c.inner && c.inner.sim && !c.inner.sim.over) {
       const b = c.battle;
       battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
+      const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
       if (b.kind === 'wild') battle.foes = clone(b.foes);
     }
     if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'profile', 'bag'].includes(c.scene)) return null;     // mid-reward: the save waits for the map

@@ -78,10 +78,27 @@ knock-out, minus the counter it would take. Ties go to the lower cell, then the 
 walks toward the nearest of your units, nearest by its OWN walk (a ledge it cannot climb back is not a way to you), and waits. The enemy draws no random
 numbers of its own. Only the battle rolls are random.
 
+### Foe AI tags (genre track; site choices)
+
+Each story trainer's party carries one tag (`story.manifest.json` `trainers[].ai`, default ZONE). A wild Pokemon, an extra wild Pokemon and every foe of the
+quick battle are CHARGE (the rule above). The STATUS screen of a foe names its tag (AI CHARGE / HOLD / ZONE / GUARD / BOSS).
+
+| Tag | Behaviour |
+|---|---|
+| CHARGE | the rule above; on an equal score it hits a unit already hurt, then the one left with the lowest HP (focus fire) |
+| HOLD | never moves; attacks what is in reach from where it stands |
+| ZONE | the trainer's party sleeps (HOLD) until one of your units stands in a cell any of them could hit, or one of them is hurt; then it CHARGES. A party with no walk to any of your units at all (Sprout Tower 2F's two halves) does not wait: it walks to the cell of its own floor nearest you |
+| GUARD / BOSS | stays within 1 cell (or its starting distance) of the trainer's spot; fights what comes; below a third of its HP it falls back to the spot. The objective boss is BOSS |
+
+The tags choose among the same (stop, move, target) candidates; they draw no random numbers, so a replay is unchanged.
+
 ## Randomness and replays
 
 All randomness is the battle engine's generator on one seed: accuracy, then (on a hit) the critical hit, then the damage roll, per target, then the
 counter. The same seed and the same commands always give the same game in Node and in the browser (`sim.hash`, checked by the page test).
+
+REWIND (the turnwheel) restores the whole state, the generator included, so an attack rewound and made again rolls exactly the same: rewinding is for
+taking a different action, not for re-rolling the same one.
 
 ## How it is shown (site choices unless marked ROM)
 
@@ -196,3 +213,57 @@ that is not a ROM item, a count outside 1..999, or a held item that is not a ROM
 | Lockstep | only the side whose phase it is can act. Every sim command is sent with the sender's `sim.hash` after it; the receiver steps the same command through the same `sim.js` and answers with its own hash. A different hash, or an illegal command, stops the match as OUT OF SYNC (shown in the picture) | **site choice** |
 | Disconnect | LINK LOST is shown in the picture; the match is kept in `tactics.versus.v1` (seed, map, squads, every command). Opening the same link again (or reloading) replays the command list and must land on the other machine's hash; commands made while the link was down are sent when it comes back | **site choice** |
 | End | the ROM's win / lose line naming the other player (PLAYER 1 = host, PLAYER 2 = guest); TITLE leaves VERSUS and forgets the match | ROM + **site choice** |
+
+## Genre track: terrain, objectives, speed, rewind (site choices)
+
+### Terrain bonuses
+
+A defender standing on a cell gets these against every attack (shown in the terrain window by the cursor and as `+n` beside HIT in the forecast):
+
+| Cell (ROM behaviour class) | DEF | AVO | Type extra |
+|---|---|---|---|
+| Tall grass | 10 | 15 | Bug or Grass: AVO +5 |
+| Sand | 0 | 5 | Ground, Rock or Steel: DEF +10 |
+| Water | 0 | 10 | Water: AVO +20 |
+| Higher than the attacker (elevation) | 10 | 10 | - |
+| Any other | 0 | 0 | - |
+
+DEF cuts the damage by that percent (at least 1); AVO is taken off the HIT chance (0-100). A Flying defender gets no terrain bonus. A move that cannot
+miss ignores AVO. Elevation 0 and 15 are the ROM's "any level" and never count as high ground. The forecast is the exact rule the battle uses.
+
+### Objectives
+
+| Objective | Win | Lose |
+|---|---|---|
+| ROUT (default; old saves) | every foe down | every unit of yours down |
+| DEFEAT (boss) | the trainer's last Pokemon (the BOSS) down; the others may still stand | routed |
+| SURVIVE n TURNS | the start of your phase on turn n+1 | routed |
+| HOLD THE MARK n TURNS (defend) | as SURVIVE | routed, or a foe on the mark when a phase ends |
+| SEIZE | a unit of yours ends its action on the mark | routed |
+
+The objective is shown as a banner when the battle opens and on STATUS (map menu), with the turn count, ALLY n, FOE n and every unit by Speed.
+Story content: Violet Gym and Sprout Tower 3F are DEFEAT (Falkner's Pidgeotto; Sage Li's Bellsprout); Route 31 is SURVIVE 6 TURNS with 2 extra wild
+Pokemon from the route's ROM land table; Route 30 fields 4 foes. VERSUS and the quick battle are ROUT.
+
+### Turn limit, TIME UP and RETREAT
+
+A campaign ROUT, DEFEAT or SEIZE stage has a limit of 30 turns. When turn 31 starts, TIME UP is shown and the stage is left as a retreat. RETREAT on
+the map menu (campaign only) asks first (NO is the default) and leaves the stage. A retreat costs nothing and gains nothing: the roster comes back as it
+went in, the stage stays uncleared, and the battle is removed from the save.
+
+### Battle speed
+
+SPEED (title menu and map menu): 1x, 2x (the default), 4x, SKIP. It changes only how long the pictures take, never the game: the same seed and
+commands end in the same state at every speed. SKIP in the enemy phase: walks jump, messages go to one line, the duel shows its end. B held in the
+enemy phase plays it at 4x.
+
+### REWIND (the turnwheel)
+
+REWIND on the map menu scrubs back through your own actions this phase (LEFT further back, RIGHT forward, A rewind, B keep). 3 rewinds per stage,
+kept in the save; actions in the enemy phase and earlier turns cannot be rewound. VERSUS has no REWIND.
+
+### END TURN with units still ready; danger zone; initiative
+
+END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first); holding START skips the question. SELECT shows every cell any foe
+could hit next phase (darkened, outlined in red); the setting is kept in the save. In the enemy phase a strip at the top shows the foes still to act,
+in the order they will act.

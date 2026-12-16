@@ -62,7 +62,10 @@ for (const [i, st] of story.stages.entries()) {
     const tr = st.trainers(s.species);
     if (s !== story.starters[0] && st.entry.trainers.every((t) => t.id !== 0)) continue;
     const g = G.stageGame(i, s.species, [newMember(pack, s.species, s.level)]);
-    c.ok(g.units.filter((u) => u.side === 1).length === tr.reduce((n, t) => n + t.trainer.party.length, 0), 'stage ' + st.id + ': the foe army is every trainer\'s whole party');
+    // [genre:stage] the army is every trainer's whole party, capped by the manifest's foeCap, plus its extraWild wild Pokemon (genre_stage.js)
+    const whole = tr.reduce((n, t) => n + t.trainer.party.length, 0), want = Math.min(whole, st.entry.foeCap || whole) + (st.entry.extraWild | 0);
+    c.ok(g.units.filter((u) => u.side === 1).length === want, 'stage ' + st.id + ': the foe army is every trainer\'s whole party (foeCap ' + (st.entry.foeCap || '-') + ', +' + (st.entry.extraWild | 0) + ' wild)', g.units.filter((u) => u.side === 1).length + ' vs ' + want);
+    c.ok(g.units.filter((u) => u.extra).every((u) => u.wild && u.trainer === tr.length), 'stage ' + st.id + ': the extra wild Pokemon are their own group and carry a wild record');
     const placed = g.tactics.begin(1).sim.units;
     c.ok(placed.every((u) => u.cell >= 0) && new Set(placed.map((u) => u.cell)).size === placed.length, 'stage ' + st.id + ': every unit starts on its own cell');
     table.push({ stage: i + 1, id: st.id, map: st.entry.map.group + '.' + st.entry.map.num, rect: st.entry.rect, trainers: tr.map((t) => ({ id: t.id, levels: t.trainer.party.map((p) => p.level), species: t.trainer.party.map((p) => p.species) })) });
@@ -257,7 +260,7 @@ async function browserJourney(page) {
   await boot(BASE + '/pokemonTactics/?seed=' + journeySeed);
   await page.eval(`${H}.pause(true)`);
   let cv = await page.eval(`${H}.cview()`);
-  c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'controls', 'sound'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS');
+  c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'controls', 'gxSpeed', 'sound'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS');
   await shot('b01_title');
   await key('a');
   cv = await page.eval(`${H}.cview()`);

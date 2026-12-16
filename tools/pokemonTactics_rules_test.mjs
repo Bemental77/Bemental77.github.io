@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const SRC = path.join(ROOT, 'pokemonTactics', 'js');
-const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js'];   // (drops.js: the wild held-item rule sim.js rolls, items track)
+const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js', 'objective.js', 'ai_tags.js', 'danger.js'];   // [genre] objective.js (sim.js's objective check), ai_tags.js + danger.js (foe_ai.js's tags)   // (drops.js: the wild held-item rule sim.js rolls, items track)
 const argv = process.argv.slice(2);
 const NO_MUTANTS = argv.includes('--no-mutants');
 const ONLY = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
@@ -641,7 +641,9 @@ function buildChecks(M) {
     // P1 (lower cell) at full HP, P0 KO-able; both adjacent to F0's start, neither can counter
     const st = foeTurn(stateWith(M, open(5, 5), [unit('P0', { hp: 9, moves: [MV.GROWL] }), unit('P1', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.TACKLE], baseSpe: 40 })], { P0: 13, P1: 11, F0: 12 }), cb);
     const cmds = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
-    return eq(cmds, [{ t: 'move', unit: 'F0', to: 8 }, { t: 'fight', unit: 'F0', move: 0, target: 13 }]) || J(cmds);
+    // [genre:ai] focus fire (ai_tags.js) would also pick the hurt P0 on an equal score, so the KO bonus is read off the score itself too
+    const ko = A.scoreCandidate(st, U(st, 'F0'), 0, 8, 13, cb).ko;
+    return (ko > 0 && eq(cmds, [{ t: 'move', unit: 'F0', to: 8 }, { t: 'fight', unit: 'F0', move: 0, target: 13 }])) || J({ cmds, ko });
   });
   add('ai-counter-penalty', () => {
     const cb = fakeCombat();
@@ -794,7 +796,7 @@ export const MUTANTS = [
   ['A01 no KO bonus', 'foe_ai.js', 'if (f.max >= t.hp) ko += 50 * f.hitPct;', '', 'ai-ko-bonus'],
   ['A02 the counter is not subtracted', 'foe_ai.js', 'return { score: exp + ko - counter, exp, ko, counter };', 'return { score: exp + ko, exp, ko, counter };', 'ai-counter-penalty'],
   ['A03 friendly fire counts as damage dealt', 'foe_ai.js', 'if (t.side === u.side) exp -= e;', 'if (t.side === u.side) exp += e;', 'ai-friendly-fire'],
-  ['A04 ties go to the last candidate', 'foe_ai.js', 'if (!best || sc.score > best.score)', 'if (!best || sc.score >= best.score)', 'ai-tie-break'],
+  ['A04 ties go to the last candidate', 'ai_tags.js', '  return a.left < b.left;', '  return a.left <= b.left;', 'ai-tie-break'],   // [genre:ai] the tie-break moved into ai_tags.js better()
   ['A05 approach ties go to the higher cell', 'foe_ai.js', 'if (best < 0 || dist[c] < dist[best]) best = c;', 'if (best < 0 || dist[c] <= dist[best]) best = c;', 'ai-approach'],
   ['A06 expected damage uses max only', 'foe_ai.js', 'const expOf = (f) => Math.floor((f.min + f.max) * f.hitPct / 2);', 'const expOf = (f) => Math.floor(f.max * f.hitPct);', 'ai-score-exact'],
   ['A07 the AI draws from its stream', 'foe_ai.js', 'const u = ready[0];', 'const u = ready[0]; rng(7);', 'ai-rng-untouched'],

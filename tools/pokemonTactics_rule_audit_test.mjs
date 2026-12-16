@@ -93,7 +93,10 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   '.world.nodes[].maps[][]', '.world.nodes[].wild', '.world.nodes[].wild[]', '.world.nodes[].field', '.world.nodes[].field.map', '.world.nodes[].field.map.group',
   '.world.nodes[].field.map.num', '.world.nodes[].field.rect', '.world.nodes[].field.rect.x', '.world.nodes[].field.rect.y', '.world.nodes[].field.rect.w',
   '.world.nodes[].field.rect.h', '.world.nodes[].field.player', '.world.nodes[].field.player[]', '.world.nodes[].field.foe', '.world.nodes[].field.foe[]',
-  '.world.nodes[].center', '.world.nodes[].stages', '.world.nodes[].stages[]'];
+  '.world.nodes[].center', '.world.nodes[].stages', '.world.nodes[].stages[]',
+  // [genre:stage] the tactics-genre fields (genre_stage.js): an objective (a kind word + numbers), a turn limit, a foe cap, extra wild count, a trainer's AI tag word
+  '.stages[].objective', '.stages[].objective.kind', '.stages[].objective.trainer', '.stages[].objective.turns', '.stages[].objective.cell', '.stages[].objective.cell[]',
+  '.stages[].turnLimit', '.stages[].foeCap', '.stages[].extraWild', '.stages[].trainers[].ai'];
 const sSeen = new Set(), sStrings = [];
 (function walk(o, p) {
   if (Array.isArray(o)) { if (!o.length || typeof o[0] !== 'object') sSeen.add(p + '[]'); for (const x of o) walk(x, p + '[]'); return; }
@@ -102,7 +105,7 @@ const sSeen = new Set(), sStrings = [];
 })(storyM, '');
 c.eq([...sSeen].filter((k) => SKEYS.indexOf(k) < 0), [], 'story.manifest.json carries only whitelisted keys');
 const SIDS = ['.stages[].id', '.world.start', '.world.nodes[].id', '.world.nodes[].stages[]'];
-c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (p === '.world.nodes[].kind' && ['town', 'route', 'dungeon'].includes(v)))), [], 'story.manifest.json strings are only ids (stage / node ids, a node kind): no names, no story text, no parties');
+c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (p === '.world.nodes[].kind' && ['town', 'route', 'dungeon'].includes(v)) || (p === '.stages[].objective.kind' && ['rout', 'boss', 'seize', 'defend', 'survive'].includes(v)) || (p === '.stages[].trainers[].ai' && ['charge', 'hold', 'zone', 'guard', 'boss'].includes(v)) /* [genre:stage] */)), [], 'story.manifest.json strings are only ids (stage / node ids, a node kind): no names, no story text, no parties');
 c.ok(sStrings.filter(([p]) => p === '.world.nodes[].stages[]' || p === '.world.start').every(([p, v]) => (p === '.world.start' ? storyM.world.nodes : storyM.stages).some((x) => x.id === v)), 'every id the world names is a stage / node id of the manifest');
 
 /* ---- DRAWING ---- */

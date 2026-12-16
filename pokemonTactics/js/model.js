@@ -32,6 +32,9 @@ import { turnOrder } from './turn.js';
 import { follow, centre, glide, CELL, VIEW_W, VIEW_H } from './camera.js';
 import { word } from './words.js';
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
+// [genre:core] begin
+import { createGenre } from './genre.js';
+// [genre:core] end
 
 export const MODEL_VERSION = 1;
 
@@ -76,6 +79,10 @@ export function createTactics(env) {
   const ME = env.me === 1 ? 1 : 0, VS = !!env.versus;
   const FOE_NO = 2 - ME;                                  // VERSUS: the other player's number (PLAYER 1 = the host = side 0)
   const rel = (side) => (side === ME ? 0 : 1);          // the side as the screen draws it: 0 = this player's, 1 = the other's
+  // [genre:core] begin -- the tactics-genre layer (genre.js): danger zone, speed, Turnwheel, RETREAT / TIME UP, objective, prompts, panels
+  const G = createGenre(env, { ME, VS, TIMING, busy: (m) => busy(m), syncShown: (m) => syncShown(m), readyUnits: (m) => readyUnits(m), endTurn: (m) => endTurn(m), mapRows: (m) => mapMenuRows(m) });
+  const T = (m) => G.T(m);                                  // [genre:tempo] the accessor: TIMING scaled by the battle speed (tempo.js)
+  // [genre:core] end
 
   /* ------------------------------------------------------------------------------------------------ helpers over a sim state */
   const nameOf = (u) => env.speciesName(u.species);
@@ -128,7 +135,7 @@ export function createTactics(env) {
   function newGame(m, seed) {
     m.scene = 'map';
     m.seed = seed >>> 0;
-    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null });
+    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null });   // [genre:objective] (objective)
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
@@ -148,12 +155,14 @@ export function createTactics(env) {
     if (leader) m.queue.push({ k: 'look', cell: leader.cell });           // the camera pans to the foe while the challenge is read, back at the banner
     if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })));     // (a wild battle has no trainer to challenge)
     m.queue.push({ k: 'banner', side: 0, turn: 1, t: 0 });
+    G.onNewGame(m);                                                    // [genre:core] the objective banner, m.gx
     return m;
   }
   /** Resume a suspended game: the same seed and the same sim commands, replayed (sim.js is deterministic), shown from the current phase's banner. */
   function resume(m, save) {
     newGame(m, save.seed);
     for (const cmd of save.commands) { m.sim = simStep(m.sim, cmd, combat).state; m.log.push(cmd); }
+    G.restore(m, save);                                               // [genre:core] the danger toggle and the Turnwheel charges the save kept
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
     if (!m.sim.over) {
@@ -164,7 +173,7 @@ export function createTactics(env) {
     return m;
   }
   function init(seed = 1, save = null) {
-    return { save: save && Number.isInteger(save.seed) && Array.isArray(save.commands) ? { seed: save.seed >>> 0, commands: save.commands } : null, v: MODEL_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, titleCursor: 0, sim: null, log: [], shown: null, queue: [], cur: null, aiPending: [], mode: 'free', cursor: 0, cam: { x: 0, y: 0 }, camGoal: { x: 0, y: 0 }, sel: null, menu: null, target: null, peek: null, duel: null, result: null, look: null, games: 0 };
+    return { save: save && Number.isInteger(save.seed) && Array.isArray(save.commands) ? { seed: save.seed >>> 0, commands: save.commands, genre: save.genre || null /* [genre:core] */ } : null, v: MODEL_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, titleCursor: 0, sim: null, log: [], shown: null, queue: [], cur: null, aiPending: [], mode: 'free', cursor: 0, cam: { x: 0, y: 0 }, camGoal: { x: 0, y: 0 }, sel: null, menu: null, target: null, peek: null, duel: null, result: null, look: null, games: 0 };
   }
 
   /* ------------------------------------------------------------------------------------------------ messages */
@@ -279,9 +288,11 @@ export function createTactics(env) {
   function apply(m, cmd) {
     const before = m.sim;
     const r = simStep(m.sim, cmd, combat);
+    G.beforeCmd(m, cmd);                                              // [genre:turnwheel] the state before your command (only once it was legal)
     m.sim = r.state;
     m.log.push(cmd);
     enqueueEvents(m, before, r.events);
+    G.afterEvents(m, r.events);                                       // [genre:turnwheel] a new phase empties the stack
     return r.events;
   }
 
@@ -293,6 +304,8 @@ export function createTactics(env) {
     if (!a) return;
     const S = m.shown;
     const done = () => { m.cur = null; };
+    if (G.anim(m, a)) { if (!busy(m)) syncShown(m); return; }        // [genre:tempo] SKIP in the enemy phase; the objective / TIME UP banners
+    const TIMING = T(m);                                              // [genre:tempo] every TIMING read below is the scaled one
     switch (a.k) {
       case 'walk': {
         const sh = S[a.unit], seg = Math.floor(a.t / TIMING.walkPerCell), path = a.path;
@@ -382,7 +395,7 @@ export function createTactics(env) {
   /* ------------------------------------------------------------------------------------------------ the enemy phase */
   function enemyStep(m) {
     if (VS || !m.sim || m.sim.over || m.sim.phase !== 1 || busy(m)) return;
-    if (!m.aiPending.length) m.aiPending = createFoeAi({ seed: m.seed }).nextCommands(m.sim, combat);
+    if (!m.aiPending.length) m.aiPending = createFoeAi({ seed: m.seed, tags: env.aiTags || null /* [genre:ai] */ }).nextCommands(m.sim, combat);
     const cmd = m.aiPending.shift();
     if (!cmd) return;
     const u = cmd.unit ? unitById(m.sim, cmd.unit) : null;
@@ -404,8 +417,8 @@ export function createTactics(env) {
       .map((id) => ({ id, label: env.itemName(id), count: bag[id] | 0, disabled: u.hp >= u.maxHp }));
   }
   // VERSUS adds FORFEIT (versus.js asks to confirm it: the row only raises a { type: 'forfeit' } effect)
-  const mapMenuRows = () => [{ id: 'end', label: word('endTurn'), disabled: false }, ...(VS ? [{ id: 'forfeit', label: word('vsForfeit'), disabled: false }] : []), { id: 'back', label: word('back'), disabled: false }];
-  function mapMenuPick(m, id, fx) { if (id === 'end') endTurn(m); else if (id === 'forfeit') { back(m); fx.push({ type: 'forfeit' }); } else back(m); }
+  const mapMenuRows = (m) => G.mapRows(m, [{ id: 'end', label: word('endTurn'), disabled: false }, ...(VS ? [{ id: 'forfeit', label: word('vsForfeit'), disabled: false }] : []), { id: 'back', label: word('back'), disabled: false }]);   // [genre:menu] (G.mapRows)
+  function mapMenuPick(m, id, fx) { if (G.mapPick(m, id, fx)) return; /* [genre:menu] */ if (id === 'end') endTurn(m); else if (id === 'forfeit') { back(m); fx.push({ type: 'forfeit' }); } else back(m); }
   const titleRows = (m) => [...(m && m.save ? [{ id: 'continue', label: word('continue'), disabled: false }] : []), { id: 'start', label: word('start'), disabled: false }, { id: 'controls', label: word('controls'), disabled: false }];
   const resultRows = () => [{ id: 'retry', label: word('retry'), disabled: false }, { id: 'title', label: word('toTitle'), disabled: false }];
   function moveRows(m) {
@@ -447,7 +460,7 @@ export function createTactics(env) {
       return 'select';
     }
     if (u) { const stops = reach(m.sim, u.id).stops; m.peek = { unit: u.id, stops, strike: strikeArea(m.sim, u, stops) }; m.mode = 'peek'; return 'peek'; }
-    m.mode = 'mapmenu'; m.menu = { cursor: mapMenuRows().findIndex((r) => r.id === 'back') }; /* opens on BACK (versus: END TURN / FORFEIT / BACK), so MENU, A never ends or forfeits */
+    m.mode = 'mapmenu'; m.menu = { cursor: mapMenuRows(m).findIndex((r) => r.id === 'back') }; /* opens on BACK (versus: END TURN / FORFEIT / BACK), so MENU, A never ends or forfeits */
     return 'menu';
   }
   function confirmStop(m, cell) {
@@ -546,9 +559,9 @@ export function createTactics(env) {
   function skipAnim(m) {
     const a = m.cur || m.queue[0];
     if (!a) return false;
-    if (a.k === 'msg') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = TIMING.msgHold; return true; }
-    if (a.k === 'banner') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = TIMING.banner; return true; }
-    if (a.k === 'hold') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = TIMING.hold; return true; }
+    if (a.k === 'msg') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).msgHold; return true; }
+    if (a.k === 'banner' || a.k === 'gxObjective') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).banner; return true; }   // [genre:core] (gxObjective)
+    if (a.k === 'hold') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).hold; return true; }
     return false;
   }
   function press(m0, action) {
@@ -578,8 +591,10 @@ export function createTactics(env) {
       return out();
     }
     // the map
+    G.pressEarly(m, action);                                          // [genre:tempo] B held in the enemy phase: 4x; START held: end the turn
     if (busy(m)) { if (action === 'a' || action === 'b') skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
+    if (G.press(m, action, fx)) return out();                         // [genre:core] the danger toggle, SPEED, REWIND, the prompts, the STATUS panel
     if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m); return out(); }
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
     switch (m.mode) {
@@ -600,10 +615,10 @@ export function createTactics(env) {
           if (nx) m.cursor = nx.cell;
           return out();
         }
-        if (action === 'start' && m.mode === 'free') { m.mode = 'mapmenu'; m.menu = { cursor: mapMenuRows().findIndex((r) => r.id === 'back') }; /* opens on BACK (versus: END TURN / FORFEIT / BACK), so MENU, A never ends or forfeits */ return out(); }
+        if (action === 'start' && m.mode === 'free') { m.mode = 'mapmenu'; m.menu = { cursor: mapMenuRows(m).findIndex((r) => r.id === 'back') }; /* opens on BACK (versus: END TURN / FORFEIT / BACK), so MENU, A never ends or forfeits */ return out(); }
         return out();
       case 'action': case 'mapmenu': {
-        const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows();
+        const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows(m);
         if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
         if (action === 'a') {
           const r = rows[m.menu.cursor];
@@ -672,6 +687,7 @@ export function createTactics(env) {
     }
     if (busy(m)) { if (click) skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
+    if (G.pointer(m, ev, fx)) return out();                           // [genre:core]
     if (m.mode === 'status') { if (click) closeStatus(m); return out(); }
     switch (m.mode) {
       case 'free': case 'select': case 'peek': case 'target': {
@@ -692,7 +708,7 @@ export function createTactics(env) {
         return out();
       }
       case 'action': case 'mapmenu': {
-        const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows();
+        const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows(m);
         const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m);
         menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'action') chooseAction(m, r.id); else mapMenuPick(m, r.id, fx); });
         return out();
@@ -728,6 +744,7 @@ export function createTactics(env) {
       if (busy(m)) runAnim(m);
       if (m.duel && m.shown[m.duel.a] && m.shown[m.duel.d]) { const A = m.shown[m.duel.a], D = m.shown[m.duel.d]; m.focus = { x: (A.x + D.x) >> 1, y: (A.y + D.y) >> 1, centre: true }; }
       else if (m.scene === 'map') enemyStep(m);
+      if (m.scene === 'map') G.tick(m, fx);                           // [genre:core] the danger cache, TIME UP
       if (!m.focus && m.look !== null && m.look !== undefined && m.look >= 0) { const p = xy(m.look); m.focus = { x: p.x * CELL, y: p.y * CELL, centre: true }; }
       // the camera: the walking / acting unit while something is shown, else the cursor
       let goal;
@@ -786,7 +803,7 @@ export function createTactics(env) {
       if (u) { const sc = screenOf(m, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1 }; }
     }
     if (idle && m.mode === 'action') v.menu = { rows: actionRows(m), cursor: m.menu.cursor, ...actionGeom(m) };
-    if (idle && m.mode === 'mapmenu') v.menu = { rows: mapMenuRows(), cursor: m.menu.cursor, ...mapMenuGeom(m) };
+    if (idle && m.mode === 'mapmenu') v.menu = { rows: mapMenuRows(m), cursor: m.menu.cursor, ...mapMenuGeom(m) };
     if (idle && m.mode === 'moves') {
       const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor];
       const range = mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 });
@@ -800,14 +817,14 @@ export function createTactics(env) {
     if (idle && m.mode === 'forecast') {
       const u = unitById(s, m.sel.unit), k = m.target.move, tc = m.target.cells[m.target.i];
       const tids = targetsOf(s, u.id, k, u.cell, tc), d = unitById(s, tids[0]);
-      const f = combat.forecast(u, d, u.moves[k].id);
+      const f = combat.forecast(u, d, u.moves[k].id, s);                       // [genre:terrain]
       const cid = (u.moves[k].target === 1 || u.moves[k].target === 6) ? counterOf(s, u, d) : null;
-      const cf = cid !== null ? combat.forecast(d, u, cid) : null;
+      const cf = cid !== null ? combat.forecast(d, u, cid, s) : null;         // [genre:terrain]
       const g = forecastGeom(m);
       v.forecast = {
         ...g, move: env.moveName(u.moves[k].id), count: tids.length, times: tids.length > 1 ? word('times', { n: tids.length }) : null, labels: [word('hp'), word('dmg'), word('hit'), word('crit')],
-        left: { ...unitInfo(m, u, u.hp), dmg: [f.min, f.max], hit: f.hitPct, crit: Math.floor(100 / f.critOdds) },
-        right: { ...unitInfo(m, d, d.hp), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null },
+        left: { ...unitInfo(m, u, u.hp), dmg: [f.min, f.max], hit: f.hitPct, crit: Math.floor(100 / f.critOdds), terr: f.terrain ? f.terrain.avo : 0 },   // [genre:terrain] (terr)
+        right: { ...unitInfo(m, d, d.hp), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0 },   // [genre:terrain] (terr)
         chips: forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })),
       };
     }
@@ -840,13 +857,14 @@ export function createTactics(env) {
       v.result = { winner: m.result.winner, lines: msgSteps(env.msg(m.result.winner === ME ? 'result.win' : 'result.lose', { foeName: env.foeName }))[0].lines, menu: { rows: resultRows(), cursor: m.result.cursor, ...GEOM.resultMenu } };
     }
     v.mode = busy(m) ? 'busy' : m.mode;
+    G.view(m, v);                                                     // [genre:core] v.gx: danger, terrain window, strip, banners, prompts, panel
     return v;
   }
 
   /** A game already on the map (the campaign skips this stage's own title): a new game on `seed`, or `save` ({ seed, commands }) resumed. */
   function begin(seed, save = null) {
     const m = init(seed);
-    if (save && Number.isInteger(save.seed) && Array.isArray(save.commands) && save.commands.length) resume(m, save); else newGame(m, seed);
+    if (save && Number.isInteger(save.seed) && Array.isArray(save.commands) && save.commands.length) resume(m, save); else { newGame(m, seed); if (save) G.restore(m, save); /* [genre:core] */ }
     m.games = 1;
     return m;
   }
@@ -870,5 +888,7 @@ export function createTactics(env) {
     },
     me: ME,
     cellAt, GEOM,
+    genreSave: (m) => G.saveOf(m),                                   // [genre:core] what a campaign save keeps of m.gx
+    setSpeed: (m0, sp) => { const m = clone(m0); if (!m.gx) G.fresh(m); m.gx.speed = sp; return m; },   // [genre:tempo]
   };
 }

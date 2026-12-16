@@ -31,6 +31,9 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
 | `js/sim.js`, `reach.js`, `terrain.js`, `turn.js`, `foe_ai.js` | the rules: deterministic, seeded, hashable (see `CONTRACT.md`) |
 | `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
+| `js/genre.js` / `js/genre_screen.js` | the tactics-genre layer (RULES.md "Genre track"), hooked into model.js / screen.js by fenced `[genre:...]` blocks: map menu rows (STATUS, DANGER, REWIND, SPEED, RETREAT), the END TURN prompt, the turnwheel scrubber, TIME UP, the danger zone, terrain window, initiative strip, objective banner and STATUS panel |
+| `js/terrain_fx.js`, `objective.js`, `ai_tags.js`, `danger.js`, `turnwheel.js`, `initiative.js`, `tempo.js`, `genre_stage.js` | pure rules for it: terrain DEF / AVO, chapter objectives, foe AI tags, the danger cells, the rewind stack, the next actors / Speed order, the battle speeds, a stage's objective / extra wild Pokemon / foe cap from `story.manifest.json` |
+| `genre.golden.json` | FNV-1a 32 hashes of the genre frames (the `tools/pokemonTactics_*_test.mjs` below, `--update`) |
 
 ## How it looks
 
@@ -127,6 +130,21 @@ node tools/pokemonTactics_world_test.mjs       # the world map: region picture, 
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_world_test.mjs      # + phone journey: world map, Cherrygrove, a wild battle on Route 30, Center, reload, CONTINUE
 node tools/pokemonTactics_trainer_test.mjs     # the trainer: ROM looks / figures, the Arena profile read and written back (name + card only), TRAINER screen, marker, battle intro
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_trainer_test.mjs    # + cross-app proof: a trainer made on the Arena page shows in Tactics; a change in Tactics shows in the Arena hub
+```
+
+The genre track (RULES.md "Genre track"), one at a time:
+
+```bash
+node tools/pokemonTactics_danger_test.mjs      # danger cells = the union of every foe's reach + strike; SELECT / DANGER row; kept in the save
+node tools/pokemonTactics_tempo_test.mjs       # SPEED 1x / 2x / 4x / SKIP change frames only (same end state); SKIP enemy phase <= 25 % of 1x
+node tools/pokemonTactics_retreat_test.mjs     # RETREAT, TIME UP at turn 31, Sprout 2F no longer deadlocks, the END TURN prompt and START held
+node tools/pokemonTactics_terrain_test.mjs     # terrain DEF / AVO: the forecast is exactly what resolve does over 200 seeds per class
+node tools/pokemonTactics_objective_test.mjs   # ROUT / DEFEAT / SURVIVE / HOLD THE MARK / SEIZE: a win and a loss each; banner; STATUS
+node tools/pokemonTactics_ai_test.mjs          # AI tags: HOLD never moves, ZONE wakes on entry, BOSS stays home, stranded foes walk, focus fire
+node tools/pokemonTactics_turnwheel_test.mjs   # REWIND restores the byte-identical state and cuts the log; charges saved; none in VERSUS
+node tools/pokemonTactics_initiative_test.mjs  # the strip = the order foe_ai.js acts in; Speed order with stages
+node tools/pokemonTactics_genre_campaign_test.mjs   # the whole campaign scripted on 3 seeds: no battle hangs; every stage ends
+TACTICS_PORT=10440 TACTICS_CDP=11640 node tools/pokemonTactics_genre_page_test.mjs   # headless Chrome, desktop + phone: banner, danger, terrain, STATUS, REWIND, prompt
 ```
 
 `tools/pokemonTactics_play.mjs` is the scripted player the screen, audit and page tests use. Scratch output goes to `TACTICS_OUT` (default

@@ -141,7 +141,7 @@ async function taps(page, tag) {
   c.eq(i2.mode, 'free', tag + ' tap B: the status closes');
   const m1 = await tapBtn(page, 'bStart');
   c.eq(m1.mode, 'mapmenu', tag + ' tap MENU: the map menu (END TURN) opens');
-  c.eq(await page.eval(`${H}.model().menu.cursor`), 1, tag + ' tap MENU: its cursor is on BACK, not END TURN');
+  c.eq(await page.eval(`${H}.view().menu.rows[${H}.model().menu.cursor].id`), 'back', tag + ' tap MENU: its cursor is on BACK, not END TURN');   // (genre: the menu has STATUS / REWIND / SPEED rows between them)
   const m1a = await tapBtn(page, 'bA');
   c.eq(m1a.mode, 'free', tag + ' tap MENU then A: back to the map, the turn is NOT ended');
   await tapBtn(page, 'bStart');

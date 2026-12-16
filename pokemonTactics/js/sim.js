@@ -7,6 +7,9 @@ import { classifyGrid } from './terrain.js';
 import { reach, pathTo, shapeCells, targetsOf, spawnCells, strikes, unitById } from './reach.js';
 import { turnOrder } from './turn.js';
 import { wildHeld, dropDraw } from './drops.js';
+// [genre:objective] begin
+import { check as objectiveCheck } from './objective.js';
+// [genre:objective] end
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
@@ -26,7 +29,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe', bag = null }) {
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null }) {
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -55,6 +58,9 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
   }
   const st = { v: SIM_VERSION, seed: seed >>> 0, rng: seed >>> 0, turn: 1, phase: 0, over: null, order, terrain, units: us };
   if (bag) st.bag = clone(bag);                              // (items track) the player's bag for this stage: the ITEM command spends from it
+  // [genre:objective] begin -- the stage's objective (objective.js) lives in the state: replayed, hashed and saved with it; absent = rout
+  if (objective && objective.kind && objective.kind !== 'rout') st.objective = clone(objective);
+  // [genre:objective] end
   return st;
 }
 
@@ -70,7 +76,7 @@ function clampStage(v) { return v < -6 ? -6 : v > 6 ? 6 : v; }
 
 /** One hit of att's move `moveId` on def; emits hit (+ faint). */
 function strike(s, att, def, moveId, counter, combat, events) {
-  const r = combat.resolve(att, def, moveId, (n) => rand(s, n));
+  const r = combat.resolve(att, def, moveId, (n) => rand(s, n), s);          // [genre:terrain] the state: the defender's terrain
   let dealt = r.hit ? Math.min(Math.max(0, r.damage | 0), def.hp) : 0;
   let sash = false;
   if (dealt > 0 && dealt >= def.hp && def.item > 0 && combat.itemSash && combat.itemSash(def, dealt)) { dealt = def.hp - 1; sash = true; }   // (items track) Focus Sash
@@ -150,7 +156,7 @@ function fight(s, u, cmd, combat, events) {
     for (const tid of tids) {
       const def = unitById(s, tid);
       if (!def || !def.alive || def.side === u.side) continue;
-      const pct = combat.forecast(u, def, m.id).hitPct;
+      const pct = combat.forecast(u, def, m.id, s).hitPct;                    // [genre:terrain]
       const hit = !(pct < 100) || rand(s, 100) < pct;
       events.push({ t: 'hit', unit: u.id, target: def.id, move: m.id, counter: false, status: true, hit, crit: false, roll: -1, damage: 0, hp: def.hp, pp: m.pp });
       if (!hit) continue;
@@ -249,7 +255,11 @@ export function step(state, command, combat) {
   // win / lose after the whole exchange (counter included); player victory first
   const alive = [0, 0];
   for (const u of s.units) if (u.alive) alive[u.side]++;
-  if (alive[1] === 0) s.over = { winner: 0 };
+  // [genre:objective] begin -- boss / seize decide before the rout (objective.js); the loss when every unit of yours is down stays below
+  const ob = alive[0] > 0 ? objectiveCheck(s, 'cmd') : null;
+  if (ob) s.over = { winner: ob.winner };
+  // [genre:objective] end
+  if (s.over) { /* decided by the objective */ } else if (alive[1] === 0) s.over = { winner: 0 };
   else if (alive[0] === 0) s.over = { winner: 1 };
   if (s.over) { events.push({ t: 'over', winner: s.over.winner }); return { state: s, events }; }
   if (order.phaseOver(s)) {
@@ -262,6 +272,10 @@ export function step(state, command, combat) {
     const alive2 = [0, 0];
     for (const u of s.units) if (u.alive) alive2[u.side]++;
     if (alive2[1] === 0 || alive2[0] === 0) { s.over = { winner: alive2[1] === 0 ? 0 : 1 }; events.push({ t: 'over', winner: s.over.winner }); }
+    // [genre:objective] begin -- defend / survive decide when a phase passes (objective.js)
+    const obp = s.over ? null : objectiveCheck(s, 'phase');
+    if (obp) { s.over = { winner: obp.winner }; events.push({ t: 'over', winner: s.over.winner }); }
+    // [genre:objective] end
   }
   return { state: s, events };
 }
@@ -284,8 +298,8 @@ export function fnv1a(str) {
 export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
-export function replay({ seed, raw, anchors, units, commands, order, bag = null }, combat) {
-  let state = createState({ seed, raw, anchors, units, order, bag });
+export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null }, combat) {
+  let state = createState({ seed, raw, anchors, units, order, bag, objective });   // [genre:objective] (objective)
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);

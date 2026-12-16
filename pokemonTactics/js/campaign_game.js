@@ -20,13 +20,16 @@ import { createCampaignScreen } from './campaign_screen.js';
 import { trainerOptions, NAME_MAX } from './trainer.js';
 import { word } from './words.js';
 import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
+// [genre:stage] begin
+import { extraFoes } from './genre_stage.js';
+// [genre:stage] end
 
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null }) {
   const kit = kit0 || buildKit({ rom, textManifest });
   const quick = buildGame({ rom, manifest, kit });
   const story = loadStory(rom, kit.pack, kit.world, storyManifest);
   const region = loadRegion(rom, kit.world, storyManifest, story);
-  const stageGame = (i, starter, members, bag = null) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members, bag });
+  const stageGame = (i, starter, members, bag = null) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members, bag, extra: extraFoes(story.stages[i].entry, region, i) /* [genre:stage] */ });
   const wildGame = (nodeIdx, foes, members, bag = null) => buildWildStage(kit, { field: region.nodes[nodeIdx].field, foes, members, bag });
   const statsMemo = new Map();
   const stats = (m) => {

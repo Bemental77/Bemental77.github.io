@@ -253,10 +253,10 @@ Stage = {
 
 ```js
 export const SIM_VERSION = 1;
-export function createState({ seed, raw, anchors, units, order = 'fe' }) -> State
+export function createState({ seed, raw, anchors, units, order = 'fe', objective = null }) -> State   // (genre) objective: see below
 export function step(state, command, combat) -> { state, events }   // pure: never mutates its input; throws SimError on an illegal command
 export function hash(state) -> string        // 8 hex: FNV-1a 32 over canonicalJSON(state)
-export function replay({ seed, raw, anchors, units, commands }, combat) -> { state, events, hash }
+export function replay({ seed, raw, anchors, units, commands, objective }, combat) -> { state, events, hash }
 export function rand(state, n) -> int        // advances state.rng (used only through step)
 export class SimError extends Error { code }  // codes below
 ```
@@ -268,6 +268,8 @@ State = {
   terrain: Terrain,
   units: Unit[],          // P0.. then F0.., never reordered; fainted units stay with alive:false, cell:-1
   order: 'fe',            // (CORE build) the turnOrder kind createState was given; step reads it
+  objective?: { kind: 'boss', unit } | { kind: 'survive', turns } | { kind: 'defend', cell, turns } | { kind: 'seize', cell }
+                          // (genre) absent = rout, so every older state / save hashes exactly as before (objective.js)
 }
 Command =
   | { t: 'move',   unit, to: cell }                  // to ∈ reach(...).stops; once per phase; not after acting
@@ -287,6 +289,14 @@ Event =
 ```
 
 **SimError codes:** `over`, `not-your-phase`, `no-unit`, `fainted`, `already-acted`, `already-moved`, `not-moved`, `unreachable`, `move-off`, `no-pp`, `bad-target`, `no-targets`, and *(CORE build)* `bad-command` for an unknown `t`. They are checked in this order: `over`, then `no-unit`, `fainted`, `not-your-phase`, `already-acted`, then the per-command codes. A fight with a missing move index is `move-off`.
+
+**Genre track additions (pinned).**
+- `combat.forecast(att, def, moveId, state)` and `combat.resolve(..., rand, state)` take the state for the terrain bonus (terrain_fx.js): DEF scales
+  min / max / critMin / critMax by (100 - DEF) % (at least 1), AVO is taken off hitPct (0-100; not for a move that cannot miss). No new draws: the
+  accuracy draw is still `rand(100)` exactly when hitPct < 100, so the forecast and the result agree.
+- `step` checks the objective (objective.js `check`) after each command (before the rout check, only while side 0 has units) and after a phase change.
+- REWIND (turnwheel.js) is UI only: it restores a `canonicalJSON` snapshot taken before the command and cuts the model's command log to its length then;
+  `replay` of the cut log rebuilds the same state. foe_ai.js reads AI tags (ai_tags.js) but draws no random numbers.
 
 **createState**
 - `rng = seed >>> 0`, `turn: 1`, `phase: 0`.

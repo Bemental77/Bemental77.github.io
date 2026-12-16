@@ -91,7 +91,7 @@ async function desktopArm(page) {
   c.eq(visible.sort(), ['controlsBtn', 'fullBtn', 'homeLink'].sort(), 'the header carries Home, Fullscreen and Controls only', J(visible));
 
   // the title is the campaign's (NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS, SOUND): the Controls panel from its CONTROLS row: down x4, A -> open; B (Escape) closes
-  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'controls', 'sound'], 'the title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS, SOUND');
+  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'controls', 'gxSpeed', 'sound'], 'the title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS, SPEED, SOUND');
   await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a);
   await page.waitFor(`${H}.dialogOpen()`, { timeoutMs: 10000 }).catch(() => false);
   c.ok(await page.eval(`${H}.dialogOpen() && !document.getElementById('controlsDialog').hidden`), 'the title CONTROLS row opens the Controls panel');

@@ -18,6 +18,9 @@ import { resolveRuleset } from '../../pokemonarena/js/rules.js';
 import { moveValue } from '../../pokemonarena/js/ai.js';
 import { itemReason } from '../../pokemonarena/js/engine_support.js';
 import { heldOf } from './items.js';
+// [genre:terrain] begin
+import { terrainFx, applyFx, fxDamage } from './terrain_fx.js';
+// [genre:terrain] end
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 
@@ -67,19 +70,25 @@ export function createCombat(pack, host = null) {
     return E.critOdds[Math.max(0, Math.min(3, st))];
   }
 
-  function forecast(att, def, moveId) {
+  // [genre:terrain] begin -- with the sim state, the defender's cell (and the high ground) changes DMG and HIT (terrain_fx.js; RULES.md)
+  const typesOf = (u) => { const sp = pack.species[u.species]; return sp ? [...new Set(sp.types)].map((t) => (pack.types[t] ? pack.types[t].name : '')) : []; };
+  const fxOf = (state, att, def) => (state && state.terrain ? terrainFx(state, def, att, typesOf) : null);
+  const sure = (mv) => mv.accuracy === 0 || mv.accuracy === undefined;
+  // [genre:terrain] end
+  function forecast(att, def, moveId, state = null) {
     const mv = moveOf(moveId), b = prepared(att, def);
     const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
-    return { min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) };
+    return applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) }, fxOf(state, att, def), sure(mv));   // [genre:terrain] (applyFx)
   }
 
-  function resolve(att, def, moveId, rand) {
-    const mv = moveOf(moveId), hitPct = hitPctOf(mv, att, def);
+  function resolve(att, def, moveId, rand, state = null) {
+    const fx = fxOf(state, att, def);                                                       // [genre:terrain]
+    const mv = moveOf(moveId), hitPct = fx && !sure(mv) ? Math.max(0, Math.min(100, hitPctOf(mv, att, def) - fx.avo)) : hitPctOf(mv, att, def);   // [genre:terrain]
     if (hitPct < 100 && !(rand(100) < hitPct)) return { hit: false, crit: false, roll: -1, damage: 0 };
     const b = prepared(att, def);
     const crit = rand(critOddsOf(mv, b)) === 0;
     const roll = rand(16);
-    return { hit: true, crit, roll, damage: b.previewDamage(0, moveId, { roll, crit }) };
+    return { hit: true, crit, roll, damage: fxDamage(b.previewDamage(0, moveId, { roll, crit }), fx) };   // [genre:terrain] (fxDamage)
   }
 
   const abName = (id) => (pack.abilities[id] ? pack.abilities[id].name : '');
@@ -152,5 +161,5 @@ export function createCombat(pack, host = null) {
   }
   const medicinePocket = (id) => (host && host.pocketOf ? host.pocketOf(id) : -1);
 
-  return { forecast, resolve, pickCounter, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine };
+  return { forecast, resolve, pickCounter, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */ };
 }

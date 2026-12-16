@@ -145,6 +145,45 @@ export const WORDS = Object.freeze({
   entryCount: '{a}/{b}',
   // sound (audio.js): the title's and the world map's row that opens the Arena's SOUND panel
   sound: 'SOUND',
+  // [genre:words] begin -- the tactics-genre layer (genre.js, genre_screen.js, campaign title SPEED row)
+  txDanger: 'DANGER',
+  txDangerOn: 'DANGER ON',
+  txDangerOff: 'DANGER OFF',
+  txDangerHint: "SELECT: all foes' reach",
+  txGrass: 'GRASS',
+  txSand: 'SAND',
+  txWater: 'WATER',
+  txHigh: 'HIGH',
+  txFlat: 'FLAT',
+  txDef: 'DEF {n}',
+  txAvo: 'AVO {n}',
+  txPlus: '+{n}',
+  txRout: 'DEFEAT ALL FOES',
+  // [genre:words] end
+  // [genre:words] begin -- (continued)
+  txBoss: 'DEFEAT',
+  txSeize: 'REACH THE MARK',
+  txDefend: 'HOLD THE MARK {n} TURNS',
+  txSurvive: 'SURVIVE {n} TURNS',
+  txAlly: 'ALLY {n}',
+  txFoe: 'FOE {n}',
+  txTurn: 'TURN {a}/{b}',
+  txSpeedRow: 'SPEED {n}x',
+  txSpeedSkip: 'SPEED SKIP',
+  txRewind: 'REWIND {n}',
+  txRewindAt: 'REWIND {a}/{b}',
+  txRetreat: 'RETREAT',
+  txRetreatAsk: 'RETREAT?',
+  // [genre:words] end
+  // [genre:words] begin -- (continued)
+  txTimeUp: 'TIME UP',
+  txEndReady: '{n} READY. END TURN?',
+  txAiCharge: 'AI CHARGE',
+  txAiHold: 'AI HOLD',
+  txAiZone: 'AI ZONE',
+  txAiGuard: 'AI GUARD',
+  txAiBoss: 'AI BOSS',
+  // [genre:words] end
 });
 
 const used = new Set();

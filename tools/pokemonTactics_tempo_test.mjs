@@ -1,0 +1,88 @@
+// tools/pokemonTactics_tempo_test.mjs -- BATTLE SPEED (tempo.js, genre.js): the timing table at each setting; a stage ends in the byte-identical sim state
+// at 1x / 2x / 4x / SKIP; the enemy phase of the scripted Route 30 run takes at most 25 % of its 1x frames under SKIP; B in the enemy phase runs it at 4x;
+// SPEED on the map menu and on the campaign title cycles and is reported (effect speed) so the page keeps it.
+//   node tools/pokemonTactics_tempo_test.mjs
+import { makeCounter, tmod, J } from './pokemonTactics_lib.mjs';
+import { G, quick, campaignStage, playCampaignStage } from './pokemonTactics_genre_lib.mjs';
+import { makePlayer } from './pokemonTactics_play.mjs';
+
+const c = makeCounter('pokemonTactics tempo');
+const { scaledTiming, SPEEDS, nextSpeed, DEFAULT_SPEED } = await tmod('tempo.js');
+const { TIMING } = await tmod('model.js');
+const { canonicalJSON } = await tmod('sim.js');
+
+/* 1. the table */
+c.eq(DEFAULT_SPEED, '2x', 'the default speed is 2x');
+c.eq(J(scaledTiming(TIMING, '1x')), J({ ...TIMING, skip: false }), '1x is the TIMING table itself');
+for (const sp of SPEEDS) {
+  const t = scaledTiming(TIMING, sp);
+  c.ok(Object.keys(TIMING).every((k) => t[k] >= 1), sp + ': every value is at least 1 frame');
+  if (sp !== 'skip') c.ok(t.msgHold >= 20, sp + ': msgHold stays at least 20 frames', t.msgHold);
+}
+c.eq(scaledTiming(TIMING, '2x').walkPerCell, TIMING.walkPerCell / 2, '2x halves a walk step');
+c.eq(scaledTiming(TIMING, '4x').banner, TIMING.banner / 4, '4x quarters the banner');
+c.eq(SPEEDS.map((s) => nextSpeed(s, 1)), ['2x', '4x', 'skip', '1x'], 'SPEED cycles 1x -> 2x -> 4x -> SKIP -> 1x');
+
+/* 2. the sim does not see the speed: the same stage, the same presses -> the byte-identical end state at every speed */
+function playAt(sp, seed) {
+  const T = quick.tactics, p = makePlayer(quick);
+  let m = T.setSpeed(T.begin(seed), sp), frames = 0, foeFrames = 0;
+  for (let i = 0; i < 400000; i++) {
+    const k = p.next(m);
+    if (k === null) break;
+    if (k === 'tick') { if (m.sim.phase === 1 && !m.sim.over) foeFrames++; m = T.tick(m).model; frames++; } else m = T.press(m, k).model;
+  }
+  return { m, frames, foeFrames };
+}
+for (const seed of [1, 4]) {
+  const runs = SPEEDS.map((sp) => playAt(sp, seed));
+  const ends = runs.map((r) => canonicalJSON(r.m.sim));
+  c.ok(ends.every((e) => e === ends[0]) && runs[0].m.sim.over, 'seed ' + seed + ': the sim ends byte-identical at ' + SPEEDS.join(' / ') + ' (frames ' + runs.map((r) => r.frames).join(' / ') + ')');
+  c.ok(runs[1].frames < runs[0].frames && runs[2].frames < runs[1].frames, 'seed ' + seed + ': each faster setting takes fewer frames');
+}
+
+/* 3. Route 30, the scripted campaign run: the enemy phase under SKIP <= 25 % of 1x */
+function route30(speed) {
+  let foe = 0;
+  const r = playCampaignStage(campaignStage('route30', { seed: 5, speed, level: 9 }), { onStep: (cc, k) => { if ((k === 'tick' || k === null) && cc.inner && cc.inner.sim && cc.inner.sim.phase === 1 && !cc.inner.sim.over) foe++; } });
+  return { foe, end: r.c, effects: r.effects };
+}
+{
+  const one = route30('1x'), skip = route30('skip');
+  c.ok(one.foe > 0, 'Route 30 at 1x: the enemy phases take ' + one.foe + ' frames');
+  c.ok(skip.foe <= one.foe * 0.25, 'Route 30 under SKIP: the enemy phases take ' + skip.foe + ' frames <= 25 % of 1x (' + one.foe + ')', (skip.foe / one.foe).toFixed(3));
+  c.eq(J(skip.effects.filter((e) => e.type === 'won' || e.type === 'lost' || e.type === 'retreated').map((e) => e.type)), J(one.effects.filter((e) => e.type === 'won' || e.type === 'lost' || e.type === 'retreated').map((e) => e.type)), 'Route 30: the same outcome at 1x and SKIP');
+}
+
+/* 4. B in the enemy phase forces 4x; SPEED on the map menu and the campaign title */
+{
+  const T = quick.tactics;
+  let m = T.setSpeed(T.begin(2), '1x');
+  for (let i = 0; i < 4000 && T.busy(m); i++) m = T.tick(m).model;
+  m = T.press(m, 'start').model;
+  const rows = T.view(m).menu.rows.map((r) => r.id);
+  c.eq(J(rows), J(['end', 'gxStatus', 'gxDanger', 'gxRewind', 'gxSpeed', 'back']), 'the quick battle map menu: END TURN / STATUS / DANGER / REWIND / SPEED / BACK');
+  m.menu.cursor = rows.indexOf('gxSpeed');
+  let r = T.press(m, 'right'); m = r.model;
+  c.ok(m.gx.speed === '2x' && r.effects.some((e) => e.type === 'speed' && e.value === '2x'), 'RIGHT on SPEED: 1x -> 2x (effect speed)');
+  r = T.press(m, 'a'); m = r.model;
+  c.eq(m.gx.speed, '4x', 'A on SPEED: 2x -> 4x');
+  m = T.setSpeed(m, '1x');
+  m.menu.cursor = rows.indexOf('end');
+  m = T.press(m, 'a').model;                                   // END TURN: 3 ready -> the prompt
+  m = T.press(m, 'up').model; m = T.press(m, 'a').model;       // YES
+  for (let i = 0; i < 400 && m.sim.phase === 0; i++) m = T.tick(m).model;
+  c.eq(m.sim.phase, 1, 'the enemy phase begins');
+  const slow = T.view(m);
+  m = T.press(m, 'b').model;
+  c.ok(m.gx.fastUntil > m.tick, 'B in the enemy phase holds it at 4x for a moment');
+  c.ok(!!slow, 'view ok');
+  let c1 = G.C.init({ seed: 1, speed: '1x' });
+  const ti = G.C.titleRows(c1).findIndex((x) => x.id === 'gxSpeed');
+  c.ok(ti >= 0, 'the campaign title has a SPEED row');
+  c1.cur = ti;
+  r = G.press(c1, 'a'); c1 = r.model;
+  c.ok(c1.speed === '2x' && r.effects.some((e) => e.type === 'speed' && e.value === '2x'), 'title SPEED: A cycles it and reports it (the page keeps tactics.speed)');
+  c.eq(G.C.titleRows(c1)[ti].label, 'SPEED 2x', 'the row reads SPEED 2x');
+}
+c.finish();

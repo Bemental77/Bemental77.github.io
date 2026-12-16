@@ -5,6 +5,9 @@
 
 import { reach, shapeCells, targetsOf, strikes, unitById } from './reach.js';
 import { DIRS, stepTo } from './terrain.js';
+// [genre:ai] begin
+import { stance, filterStops, better, idle, homeStop, stranded, strandStop } from './ai_tags.js';
+// [genre:ai] end
 
 export const FOE_SIDE = 1;
 
@@ -27,7 +30,7 @@ function counterExp(state, p, u, stop, combat) {
     const pm = p.moves[j];
     if (pm.kind !== 'damage' || !(pm.pp > 0)) continue;
     if (!strikes(state, p.id, j, p.cell, stop)) continue;
-    const e = expOf(combat.forecast(p, u, pm.id));
+    const e = expOf(combat.forecast(p, { ...u, cell: stop }, pm.id, state));   // [genre:terrain] (u as it would stand at stop)
     if (e > best) best = e;
   }
   return best;
@@ -41,7 +44,7 @@ export function scoreCandidate(state, u, k, stop, tc, combat) {
   let exp = 0, ko = 0, primaryExp = 0;
   for (let i = 0; i < tids.length; i++) {
     const t = unitById(state, tids[i]);
-    const f = combat.forecast(u, t, m.id);
+    const f = combat.forecast({ ...u, cell: stop }, t, m.id, state);          // [genre:terrain] (u as it would stand at stop)
     const e = expOf(f);
     if (t.side === u.side) exp -= e;
     else {
@@ -90,14 +93,16 @@ function approach(state, u) {
     if (dist[c] < 0) continue;
     if (best < 0 || dist[c] < dist[best]) best = c;
   }
-  if (best < 0) best = u.cell;                                // no player reachable at any distance: stay
+  // [genre:ai] begin -- no player reachable at any distance: walk toward the nearest cell of its own region (ai_tags.js stranded), else stay
+  if (best < 0) { const goal = stranded(state, u); best = goal >= 0 ? strandStop(state, u, r.stops, goal) : u.cell; }
+  // [genre:ai] end
   const out = [];
   if (best !== u.cell) out.push({ t: 'move', unit: u.id, to: best });
   out.push({ t: 'wait', unit: u.id });
   return out;
 }
 
-export function createFoeAi({ seed = 0 } = {}) {
+export function createFoeAi({ seed = 0, tags = null } = {}) {   // [genre:ai] tags: env.aiTags (ai_tags.js)
   const rng = createRng(seed);
   return {
     rng,
@@ -107,7 +112,10 @@ export function createFoeAi({ seed = 0 } = {}) {
       const ready = state.units.filter((x) => x.side === FOE_SIDE && x.alive && !x.acted).sort((a, b) => a.slot - b.slot);
       if (!ready.length) return [{ t: 'end' }];
       const u = ready[0];
-      const stops = u.moved ? [u.cell] : reach(state, u.id).stops;
+      // [genre:ai] begin -- the unit's tag decides which stops it may use (hold / zone asleep: its own cell; guard / boss: near its anchor)
+      const st = stance(state, u, tags);
+      const stops = u.moved ? [u.cell] : filterStops(state, u, reach(state, u.id).stops, st);
+      // [genre:ai] end
       let best = null;
       for (const stop of stops) {
         for (let k = 0; k < u.moves.length; k++) {
@@ -116,10 +124,15 @@ export function createFoeAi({ seed = 0 } = {}) {
           for (const tc of shapeCells(state, u.id, k, stop)) {
             const sc = scoreCandidate(state, u, k, stop, tc, combat);
             if (!sc) continue;
-            if (!best || sc.score > best.score) best = { score: sc.score, stop, k, tc };
+            const cand = { score: sc.score, stop, k, tc, exp: sc.exp };
+            if (better(state, u, cand, best, st)) best = cand;     // [genre:ai] the score, then focus fire (ai_tags.js better)
           }
         }
       }
+      // [genre:ai] begin -- nothing to hit: hold waits, guard / boss walk back toward the anchor, charge approaches (path distance)
+      if (!best && !u.moved && (st.mode === 'guard' || st.mode === 'retreat')) { const h = homeStop(state, u, stops); return h !== u.cell ? [{ t: 'move', unit: u.id, to: h }, { t: 'wait', unit: u.id }] : [{ t: 'wait', unit: u.id }]; }
+      if (!best && idle(state, u, st)) return idle(state, u, st);
+      // [genre:ai] end
       if (!best) return u.moved ? [{ t: 'wait', unit: u.id }] : approach(state, u);
       const out = [];
       if (best.stop !== u.cell) out.push({ t: 'move', unit: u.id, to: best.stop });

@@ -163,7 +163,7 @@ try {
     c.eq(await host.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 120000 }), 'ready', 'host: the page boots to ready');
     await host.eval(`document.getElementById('hub').focus()`);
     const rows = (await host.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id);
-    c.eq(rows, ['continue', 'new', 'quick', 'versus', 'controls', 'sound'], 'host: the title offers VERSUS (between QUICK BATTLE and CONTROLS)');
+    c.eq(rows, ['continue', 'new', 'quick', 'versus', 'controls', 'gxSpeed', 'sound'], 'host: the title offers VERSUS (between QUICK BATTLE and CONTROLS)');
     await shot(host, 'h01_title');
     for (let i = 0; i < rows.indexOf('versus'); i++) { await host.press(...KEY.down); await sleep(60); }
     await host.press(...KEY.a);

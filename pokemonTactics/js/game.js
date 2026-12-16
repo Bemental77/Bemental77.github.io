@@ -21,6 +21,9 @@ import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
 import { replay } from './sim.js';
 import { createItemKit } from './items.js';
+// [genre:stage] begin
+import { applyStage } from './genre_stage.js';
+// [genre:stage] end
 
 /** The ROM pieces every stage shares (decoded once). */
 export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
@@ -78,18 +81,21 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
  * The trainers' ROM intro lines are read at the start (the camera on each trainer in turn); the leader (the last trainer) is the one named in the
  * ROM's challenge and result lines.
  */
-export function buildCampaignStage(kit, { entry, trainers, members, bag = null }) {
+export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [] }) {
   const { pack, world, ui, art, combat } = kit;
   const stage = loadCampaignStage(world, entry);
-  const units = [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)];
+  // [genre:stage] begin -- the manifest's objective, AI tags, turn limit, foe cap and extra wild Pokemon (genre_stage.js)
+  const gx = applyStage(pack, { entry, trainers, stage, extra, units: [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)] });
+  const units = gx.units;
+  // [genre:stage] end
   const lead = trainers[trainers.length - 1].trainer;
   const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: t.intro })).filter((x) => x.text);
-  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null });
+  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName /* [genre:stage] */ });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
     kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag,
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands }, combat),
+    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective /* [genre:objective] */ }, combat),
   };
 }
 
