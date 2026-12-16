@@ -9,10 +9,11 @@
 //            paralysis / confusion, the ROM abilities, per-move ranges, every multi-strike / charge / recharge / self-KO ... move on the grid, heals,
 //            Protect / Endure / screens, the smarter foe AI. A battle saved without it plays the rules it was saved under (sim.js createState legacyMoves)
 //   'break'  Engage's BREAK (sim.js breaks); 'curve' the early-stage difficulty curve (curve.js); 'sup' FE supports (support.js)
+//   'items3' the wider ITEM action (item_use.js: an adjacent ally, cures, Revive, X items, Dire Hit, PP items, escape items; a loss keeps the bag)
 //   'mapx'   map systems (Track C): REINFORCEMENTS (waves.js, state.reserve) and FOG OF WAR (fog.js, state.fog + the ambush stop)
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['act', 'break', 'curve', 'mapx', 'sup']);   // [act]   // (integrated A+B+C) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'break', 'curve', 'items3', 'mapx', 'sup']);   // [act] [items3] (MART: the wider ITEM action, item_use.js)   // (integrated A+B+C) the ONE list; sim.js RULE_FEATURES is this
 
 /** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
 export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }

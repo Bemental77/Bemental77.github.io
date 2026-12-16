@@ -166,8 +166,8 @@ export function createCombat(pack, host = null) {
   const v3 = (state) => !!(state && state.terrain && actOn(state));
   const chainOf = (att, mv) => (att.chain && att.chain.mv === mv.id ? att.chain.n | 0 : 0);
   // the crit stage: the move's own, plus the attacker's held item (Scope Lens, Leek, Lucky Punch: the engine's critBoost hook)
-  function critOddsOf(mv, b) {
-    let st = mv.critStage | 0;
+  function critOddsOf(mv, b, att = null) {
+    let st = (mv.critStage | 0) + ((att && att.focus) | 0);                 // [items3] Dire Hit: unit.focus critical-hit stages (item_use.js)
     if (b) { const u = b.s.sides[0].team[0], f = b.itFn(u, 'critBoost'); if (f) st += f(b, { user: u, target: b.s.sides[1].team[0], mv, id: mv.id }) | 0; }
     return E.critOdds[Math.max(0, Math.min(3, st))];
   }
@@ -193,15 +193,15 @@ export function createCombat(pack, host = null) {
     if (!v3(state)) {                                                                       // the rules of versions 1-2 (and no state): as before
       const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
       const fx = fxOf(state, att, def);
-      const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) }, fx, sure(mv));   // [genre:terrain] (applyFx)
+      const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b, att) /* [items3] (att: Dire Hit) */ }, fx, sure(mv));   // [genre:terrain] (applyFx)
       return fx && fx.sup ? { ...r, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } } : r;   // [track-b:support]
     }
     const chainN = chainOf(att, mv), f = modsOf(att, def, mv, state);
     const first = calc(b, moveId, { roll: 0, crit: false, chain: chainN });
-    if (first.immune) return { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: critOddsOf(mv, b), immune: first.immune };
+    if (first.immune) return { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: critOddsOf(mv, b, att), immune: first.immune };
     const pv = (roll, crit) => Math.floor(calc(b, moveId, { roll, crit, chain: chainN }).d * f);
     const fx = fxOf(state, att, def);
-    let out = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def, b), critOdds: critOddsOf(mv, b) }, fx, sure(mv) || hitPctOf(mv, att, def, b) === 0);
+    let out = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def, b), critOdds: critOddsOf(mv, b, att) /* [items3] (att: Dire Hit) */ }, fx, sure(mv) || hitPctOf(mv, att, def, b) === 0);
     if (fx && fx.sup) out = { ...out, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } };   // [track-b:support]
     if (hitPctOf(mv, att, def, b) === 0) out.hitPct = 0;                                    // (an OHKO move on a higher level: it cannot hit)
     return out;
@@ -216,7 +216,7 @@ export function createCombat(pack, host = null) {
       const hitPct = fx && !sure(mv) ? Math.max(0, Math.min(100, hitPctOf(mv, att, def) - fx.avo)) : hitPctOf(mv, att, def);   // [genre:terrain]
       if (hitPct < 100 && !(rand(100) < hitPct)) return { hit: false, crit: false, roll: -1, damage: 0 };
       const b = prepared(att, def);
-      const crit = rand(critOddsOf(mv, b)) === 0;
+      const crit = rand(critOddsOf(mv, b, att)) === 0;
       const roll = rand(16);
       return { hit: true, crit, roll, damage: fxDamage(b.previewDamage(0, moveId, { roll, crit }), fx) };   // [genre:terrain] (fxDamage)
     }
@@ -235,7 +235,7 @@ export function createCombat(pack, host = null) {
       bp = r < 40 ? 40 : r < 70 ? 80 : 120;
     }
     const K = ef ? MOVE_KINDS[ef.kind] : null;
-    const crit = K && K.noCrit ? false : rand(critOddsOf(mv, b)) === 0;
+    const crit = K && K.noCrit ? false : rand(critOddsOf(mv, b, att)) === 0;
     const roll = rand(16);
     const d = calc(b, moveId, { roll, crit, chain: chainN, bp, hit: hitIdx }).d;
     return { hit: true, crit, roll, damage: fxDamage(Math.floor(d * modsOf(att, def, mv, state)), fx) };   // [genre:terrain] (fxDamage)
@@ -389,6 +389,9 @@ export function createCombat(pack, host = null) {
     return null;
   }
 
-  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */,
+  // [items3] begin -- the bag item's effect on the grid (items.js effectOf: the ROM item-effect bytes), for item_use.js; null = none
+  const itemEffect = (itemId) => (host && host.effectOf ? host.effectOf(itemId) : null);
+  // [items3] end
+  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */, itemEffect /* [items3] */,
     onHit, intimidate, abilityFlags, statusImmune /* [act] */ };
 }

@@ -295,6 +295,9 @@ export const WORDS = Object.freeze({
   txDangerShow: 'SHOW DANGER',
   txDangerHide: 'HIDE DANGER',
   txHoldB: 'HOLD B: FAST',
+  // [mart] begin -- the POKe MART row of a town's menu (the shop's own words are the ROM's: mart.js SHOP_TEXT)
+  mart: 'POK{E} MART',
+  // [mart] end
 });
 
 /** THE PAGE'S OWN WORDS UNDER THE PICTURE (DOM text, not drawn on the picture): the device hint line and the Controls panel's row names. {A}-style

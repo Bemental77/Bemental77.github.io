@@ -22,7 +22,14 @@
 //   measure(font, s), msgPx,                // ROM font widths (message wrapping)
 //   msg(key, roles)                         // battle_text.js compose (the ROM's result lines)
 //   looks                                   // trainer.js trainerOptions (the ROM's looks, colours, hair, front figures); absent: no TRAINER screen
+//   shop                                    // [mart] campaign_game.js: { text(key, vals, codes), field(key, vals, codes), stock(zone, node, progress),
+//                                           //   prize(zone, trainers), startMoney(zone), greet(zone), bye(zone), room(zone, node) }; absent: no money, no marts
 // }
+//
+// [mart] MONEY, THE POKe MART, FIELD ITEMS (RULES.md "Money, Marts, items"): run.money starts at the zone ROM's own starting money; a trainer stage pays
+// its ROM prize on its FIRST clear only; a town with a ROM mart has a POKe MART row (scene 'mart': mart.js); the BAG uses an Escape Rope (a dungeon node
+// -> the last Center used, run.center), a Repel (run.repel node arrivals), a Rare Candy and an HP medicine on a member. Under the rule feature 'items3' a lost,
+// retreated or fled battle keeps the bag as the battle left it (the items spent stay spent).
 //
 // THE PLAYER'S TRAINER (the Pokemon Arena account, trainer.js / account.js): c.me = the active Arena trainer ({ id, name, gfx, paint, hair, front } or
 // null), set from outside with C.setMe(c, me, stats); it is the world map's marker (the ROM walker of the look, in its colours) and the front figure of
@@ -45,12 +52,13 @@ import { nextSeed } from './model.js';
 import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, MAX_ROSTER, expAt } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { draftOf, cycle, placeOf } from './trainer.js';
-import { bagAdd, bagList, equip, unequip } from './bag.js';
+import { bagAdd, bagList, equip, unequip, bagTake } from './bag.js';   // [mart] (bagTake)
+import { hpGain } from './item_use.js';   // [mart]
 import { wildHeld, dropDraw } from './drops.js';
 import { word as wordOf } from './words.js';
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
-import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES)
+import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
 // [trackA:fainting] begin
 import { FAINT_MODES, DEFAULT_MODE, fallenOf, leave } from './fainting.js';
 // [trackA:fainting] end
@@ -59,6 +67,10 @@ import { FAINT_MODES, DEFAULT_MODE, fallenOf, leave } from './fainting.js';
 import { pairKey, rankOf, bondsFor, pointsOf, addPoints, remapSwap, cleanSup, SUPPORT, RANK_WORD } from './support.js';
 import { optionsAt, optionsFor, evoItems, romLines, EVO_END } from './promote.js';
 // [track-b] end
+// [mart] begin
+import { martNode, openMart, martPress, martView, FIELD_USE } from './mart.js';
+import { addMoney } from './money.js';
+// [mart] end
 
 /* (items track) THE STAGE-CLEAR REWARD, a site rule (RULES.md "Items"): every foe knocked out also yields its species' ROM wild held item at the ROM's
  * wild rates (common 50 %, rare 5 %: drops.js wildHeld), drawn from the battle seed's own draw (SPOILS_SALT keeps it apart from a wild unit's roll). */
@@ -100,7 +112,8 @@ export function titleGeom(n) {
 }
 
 export function createCampaign(host) {
-  let pack = host.pack, STATS = host.stats;      // (zones) the zone's own: REG[id].pack / .stats when it has them (a zone on the second ROM)
+  let pack = host.pack, STATS = host.stats;
+  const SHOP = host.shop || null;                // [mart] money, marts, field items (absent: none of them)      // (zones) the zone's own: REG[id].pack / .stats when it has them (a zone on the second ROM)
   /* THE ZONES (story manifest schema 2): host.regions[id] = { story, region, stageGame, wildGame }, host.order = their ids (the zones that load). A host
    * with no regions is the one region 'johto' (host.story, host.region, ...). The run carries its zone (run.region); every function below reads the
    * zone of the model it is handed: use(c) points story / region / NODES / N at it (the model decides, so the functions stay pure). */
@@ -197,12 +210,14 @@ export function createCampaign(host) {
     c.wmenu = openMenu ? { cursor: 0 } : null;
   }
   /** The rows of node i's menu: its story stages up to the next one (the next one first when it waits here), WILD, CENTER, PARTY, SAVE, TITLE. */
+  const WMENU_ROWS = 8;                                                     // [mart] the node menu's visible rows (26 + 8 x 16 px fits the 160-px picture)
   function menuRows(c, i) {
     const n = NODES[i], rows = [];
     if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word('storyRow') });
     for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') });
+    if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
     rows.push({ id: 'party', label: word('party') }, { id: 'bag', label: word('bag') }, { id: 'save', label: word('save') }, { id: 'sound', label: word('sound') }, { id: 'title', label: word('toTitle') });
     return rows;
@@ -226,12 +241,24 @@ export function createCampaign(host) {
     c.walk = null; c.run.at = NODES[dest].id; c.wsel = dest;
     fx.push({ type: 'arrive', node: NODES[dest].id });
     const n = NODES[dest], pend = pendingAt(region, dest, c.run.cleared);
-    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); return; }
+    const repel = repelStep(c);                                                             // [mart] a Repel counts node arrivals
+    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); repelDone(c, fx); return; }
     if (n.wild && n.field) {
       c.seed = nextSeed(c.seed);
-      if (((c.seed >>> 16) % 100) < encounterChance(n.wild.rate)) encounter(c, dest, fx);
+      if (((c.seed >>> 16) % 100) < encounterChance(n.wild.rate)) {
+        // [mart] begin -- Repel (the series' rule): the encounter is cancelled when every wild Pokemon drawn is at or below the lead member's level
+        if (repel) { const cnt = Math.min(WILD_MAX, DEPLOY, c.run.roster.length), d = drawWild(n.wild, nextSeed(c.seed), cnt); if (d.foes.every((f) => f.level <= c.run.roster[0].level)) { repelDone(c, fx); return; } }
+        // [mart] end
+        encounter(c, dest, fx);
+      }
     }
+    repelDone(c, fx);
   }
+  // [mart] begin -- Repel steps: one per node arrival; the ROM's "...'s effect wore off..." when the last one is used
+  function repelStep(c) { if (!(c.run.repel > 0)) return false; c.run.repel--; c.repelOff = c.run.repel === 0; return true; }
+  function repelDone(c, fx) { if (c.repelOff && SHOP && c.scene === 'world') { c.wmsg = pagesOf(SHOP.field('repelOff', [kit.info(repelItem()).name]))[0] || null; fx.push({ type: 'repelOff' }); } c.repelOff = false; }
+  function repelItem() { for (let k = 1; k < 1000; k++) { const i = kit.info(k); if (!i) break; if (i.fieldUse === FIELD_USE.REPEL) return k; } return 0; }
+  // [mart] end
   function goTo(c, target, fx) {
     const at = here(c);
     if (target === at) { openMenu(c); return; }
@@ -253,7 +280,8 @@ export function createCampaign(host) {
       if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx); }
       else if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
-      else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); }
+      else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); if (SHOP) c.run.center = NODES[here(c)].id; /* [mart] the Escape Rope's way back */ }
+      else if (r.id === 'mart') { c.wmenu = null; openShop(c); fx.push({ type: 'mart', node: NODES[here(c)].id }); }   // [mart]
       else if (r.id === 'trainer') openProfile(c, 'world');
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
@@ -268,6 +296,33 @@ export function createCampaign(host) {
     if (action === 'b') { c.wsel = here(c); return; }
   }
 
+  // [mart] begin -- under the rule feature 'items3' a battle that is lost, retreated from or fled keeps the bag as the battle left it (RULES.md); without it: nothing
+  function keepBag(c) { const s = c.inner && c.inner.sim; if (s && featOn(s, 'items3') && c.run) c.run.bag = clone(s.bag || {}); }
+  // [mart] end
+  // [mart] begin -- THE POKe MART scene's tap areas (mart.js MGEOM): the menu rows, the list rows, YES / NO, the quantity window (left -1, right +1, middle A)
+  function martHits(mv) {
+    const out = [];
+    if (mv.mode === 'menu' && mv.menu) mv.menu.rows.forEach((_, i) => out.push({ kind: 'mmenu', i, x: mv.menu.x, y: mv.menu.y + i * mv.menu.pitch, w: mv.menu.w, h: mv.menu.pitch }));
+    if (mv.mode === 'list' && mv.list) mv.list.rows.forEach((_, i) => out.push({ kind: 'mlist', i: mv.list.top + i, x: mv.list.x, y: mv.list.y + i * mv.list.pitch, w: mv.list.w, h: mv.list.pitch }));
+    if (mv.yesNo) [0, 1].forEach((i) => out.push({ kind: 'myn', i, x: mv.yesNo.x, y: mv.yesNo.y + i * mv.yesNo.pitch, w: mv.yesNo.w, h: mv.yesNo.pitch }));
+    if (mv.qty) { const q = mv.qty, t = Math.floor(q.w / 3); out.push({ kind: 'mqty', i: -1, x: q.x, y: q.y, w: t, h: q.h }, { kind: 'mqty', i: 0, x: q.x + t, y: q.y, w: q.w - 2 * t, h: q.h }, { kind: 'mqty', i: 1, x: q.x + q.w - t, y: q.y, w: t, h: q.h }); }
+    return out;
+  }
+  // THE POKe MART scene (mart.js: the ROM's BUY / SELL / QUIT flow over the town's ROM lists)
+  const progressOf = (c) => ({ cleared: c.run.cleared, clearedIds: story.stages.slice(0, c.run.cleared).map((st) => st.entry ? st.entry.id : st.id) });
+  function openShop(c) {
+    if (c.run.money === undefined) c.run.money = 0;
+    const node = NODES[here(c)].id;
+    c.shop = { node, st: openMart(SHOP.stock(RID, node, progressOf(c)), SHOP.greet(RID)) };
+    c.scene = 'mart';
+  }
+  const shopText = (k, vals) => (k === 'bye' ? SHOP.bye(RID) : SHOP.text(k, vals));
+  function shopPress(c, action, fx) {
+    const r = martPress(c.shop.st, c.run, action, kit, shopText);
+    c.shop.st = r.st; c.run = r.run; fx.push(...r.fx);
+    if (r.close) { c.shop = null; toWorld(c, true); }
+  }
+  // [mart] end
   /* ---- the stage ---- */
   /** [track-b] The battle record of pending p with these deployed members on this seed: what FIGHT begins and what PREPARATIONS' map shows (the same
    *  record, so the peek is the battle). The support ranks (support.js) ride on the deployed members (member.bond, by slot). */
@@ -376,13 +431,21 @@ export function createCampaign(host) {
     const who = [...(fallenText.length ? pagesOf(fallenText.join('\\p')).map(() => null) : []), ...(wild ? [] : g.trainers.filter((t) => t.defeat).flatMap((t) => pagesOf(t.defeat).map(() => (t.trainer ? [t.trainer.className, t.trainer.name] : null))))];
     c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain', who };
     if (!c.pages.lines.length) { c.pages = null; c.scene = 'gain'; } else c.scene = 'story';
+    // [mart] begin -- the trainers' ROM prize, on the stage's FIRST clear only (no money from a replay or a wild battle)
+    c.prize = 0;
+    if (!wild && SHOP && b.stage === c.run.cleared) { c.prize = SHOP.prize(RID, g.trainers) | 0; if (c.prize > 0) c.run.money = addMoney(c.run.money, c.prize); }
+    if (c.prize > 0) {                                     // the ROM's "You got $n for winning!" after the defeat lines, over the battle map
+      const pl = pagesOf(SHOP.field('prize', [], { 0: c.prize }));
+      if (c.pages) c.pages.lines.push(...pl); else { c.pages = { lines: pl, i: 0, then: 'gain' }; c.scene = 'story'; }
+    }
+    // [mart] end
     if (!wild) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);
     if (!wild && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle); if (c.owBattle) c.owResult = 'won'; }
     c.cur = 0;
   }
   function finishStage(c) {
     const at = c.battle ? c.battle.node : c.run.at;
-    c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null; c.loot = null; c.promo = null; c.bond = null;   // [track-b]
+    c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null; c.loot = null; c.promo = null; c.bond = null; c.prize = 0;   // [track-b] [mart] (prize)
     c.run.at = at;
     toWorld(c);
   }
@@ -542,6 +605,7 @@ export function createCampaign(host) {
     const B = c.bagUi, rows = bagRows(c), n = rows.length, total = n + 1;              // the last cell is TAKE (a held item back into the bag)
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
     B.note = null;
+    if (B.say) { B.say = null; if (B.next) { const e = B.next; B.next = null; c.promo = { q: [e], from: 'bag', phase: 'idle', cur: 0, t: 0, pick: null }; openPromo(c, fx); } return out(); }   // [mart] a ROM line read: the next press closes it (a Rare Candy's level may offer its evolution)
     if (B.mode === 'list') {
       if (ud) { B.cur = Math.max(0, Math.min(total - 1, B.cur + ud)); }
       else if (lr) { B.cur = lr > 0 ? n : Math.min(B.cur, Math.max(0, n - 1)); }
@@ -549,6 +613,7 @@ export function createCampaign(host) {
       else if (action === 'a') {
         if (B.cur === n) { B.mode = 'member'; B.pick = 0; B.mcur = 0; }
         else if (rows[B.cur] && (kit.info(rows[B.cur].id).hold || evoItem(c, rows[B.cur].id) /* [track-b:promote] */)) { B.mode = 'member'; B.pick = rows[B.cur].id; B.mcur = 0; }
+        else if (rows[B.cur] && fieldKind(rows[B.cur].id)) { const id = rows[B.cur].id, k = fieldKind(id); if (k === 'rope' || k === 'repel') { if (fieldUse(c, id, k, -1, fx)) return out(); } else { B.mode = 'member'; B.pick = id; B.use = true; B.mcur = 0; } }   // [mart]
         else B.note = 'noEffect';
       }
       B.cur = Math.max(0, Math.min(total - 1, B.cur));
@@ -559,7 +624,8 @@ export function createCampaign(host) {
     const G = CGEOM.grid, m = c.run.roster.length;
     if (ud) { B.mcur = Math.max(0, Math.min(m - 1, B.mcur + ud * G.cols)); return out(); }
     if (lr) { B.mcur = Math.max(0, Math.min(m - 1, B.mcur + lr)); return out(); }
-    if (action === 'b') { B.mode = 'list'; return out(); }
+    if (action === 'b') { B.mode = 'list'; B.use = false; return out(); }
+    if (action === 'a' && B.use) { fieldUse(c, B.pick, fieldKind(B.pick), B.mcur, fx); return out(); }      // [mart] a field item on a member
     if (action === 'a') {
       // [track-b:promote] an evolution item used on a member it evolves: the PROMOTION scene (the item is used up when the evolution completes)
       const evo = B.pick ? optionsFor(pack, c.run.roster[B.mcur], B.pick) : [];
@@ -575,20 +641,79 @@ export function createCampaign(host) {
     const B = c.bagUi, rows = bagRows(c), L = CGEOM.bagList;
     v.header = B.mode === 'member' ? (B.pick ? kit.info(B.pick).name : word('take')) : word('bag');
     if (B.mode === 'list') {
-      v.list = { ...L, top: B.top, cursor: B.cur, rows: rows.slice(B.top, B.top + L.rows).map((r) => { const inf = kit.info(r.id); return { id: r.id, name: inf.name, count: word('times', { n: r.count }), grey: !inf.hold && !inf.heal }; }) };
+      v.list = { ...L, top: B.top, cursor: B.cur, rows: rows.slice(B.top, B.top + L.rows).map((r) => { const inf = kit.info(r.id); return { id: r.id, name: inf.name, count: word('times', { n: r.count }), grey: !inf.hold && !inf.heal && !fieldKind(r.id) /* [mart] */ }; }) };
       v.chip = { label: word('take'), ...CGEOM.chip, on: B.cur === rows.length };
       const cur = rows[B.cur];
-      v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !kit.info(cur.id).hold && !kit.info(cur.id).heal, tag: cur ? (kit.info(cur.id).hold ? word('hold') : kit.info(cur.id).heal ? word('item') : word('noEffect')) : '' };
+      v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !kit.info(cur.id).hold && !kit.info(cur.id).heal && !fieldKind(cur.id), tag: cur ? (kit.info(cur.id).hold ? word('hold') : kit.info(cur.id).heal || fieldKind(cur.id) ? word('item') : word('noEffect')) : '' };   // [mart] (fieldKind)
       v.msg = cur ? descLines(kit.info(cur.id).desc) : [word('takeHint')];
       v.hits = v.list.rows.map((_, i) => ({ i: B.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch })).concat([{ i: rows.length, ...CGEOM.chip }]);
     } else {
-      v.cells = c.run.roster.map((mb) => ({ species: mb.species, name: name(mb.species), level: mb.level, exp: mb.held ? kit.info(mb.held).name : word('none'), held: mb.held | 0 }));
+      v.cells = c.run.roster.map((mb) => ({ species: mb.species, name: name(mb.species), level: mb.level, exp: B.use ? word('hpOf', { a: hpOf(mb).hp, b: hpOf(mb).max }) /* [mart] */ : mb.held ? kit.info(mb.held).name : word('none'), held: mb.held | 0 }));
       v.grid = CGEOM.grid; v.cursor = B.mcur;
       v.hits = gridHits(v.cells.length, false);
     }
     if (B.note) v.msg = [word(B.note)];
+    if (B.say) v.msg = B.say.slice();                                                           // [mart] a ROM line (field items)
     return v;
   }
+  // [mart] begin -- FIELD ITEMS from the BAG (RULES.md "Money, Marts, items"): what an item does on the world map, by its ROM field-use function
+  function fieldKind(id) {
+    if (!SHOP) return null;
+    const inf = kit.info(id);
+    if (!inf) return null;
+    if (inf.fieldUse === FIELD_USE.ESCAPE_ROPE) return 'rope';
+    if (inf.fieldUse === FIELD_USE.REPEL) return 'repel';
+    if (inf.fieldUse === FIELD_USE.RARE_CANDY && inf.effect && inf.effect.levelUp) return 'candy';
+    if (inf.fieldUse === FIELD_USE.MEDICINE && inf.effect && inf.effect.hp > 0) return 'hp';
+    return null;
+  }
+  const playerName = (c) => (c.me && c.me.name) || word('playerDefault');
+  /** Use field item `id` (kind k) -- on roster member `k0` for candy / hp. A ROM line says what happened; nothing is spent when it would do nothing. */
+  function fieldUse(c, id, k, k0, fx) {
+    const B = c.bagUi, inf = kit.info(id), say = (t) => { B.say = pagesOf(t)[0] || []; };
+    const none = () => { say(SHOP.field('noEffect')); return false; };
+    if (k === 'rope') {
+      if (NODES[here(c)].kind !== 'dungeon') return none();
+      c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
+      const to = c.run.center && NODES.some((n) => n.id === c.run.center) ? c.run.center : NODES[region.start].id;
+      c.bagUi = null; c.run.at = to; toWorld(c);
+      c.wmsg = pagesOf(SHOP.field('usedThe', [playerName(c), inf.name], { 1: playerName(c) }))[0] || null;
+      fx.push({ type: 'escapeRope', to });
+      return true;
+    }
+    if (k === 'repel') {
+      if (c.run.repel > 0) return none();
+      c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
+      c.run.repel = Math.max(1, Math.min(5, Math.floor((inf.param | 0) / 50)));
+      say(SHOP.field('usedThe', [playerName(c), inf.name], { 1: playerName(c) }));
+      fx.push({ type: 'repel', steps: c.run.repel });
+      return false;
+    }
+    const m = c.run.roster[k0];
+    if (!m) return false;
+    if (k === 'candy') {
+      if (m.level >= 100) return none();
+      const r = gainExp(pack, m, expAt(pack, m.species, m.level + 1) - m.exp, { hold: true });   // (the evolution is OFFERED, as after a battle: [track-b:promote])
+      c.run.roster[k0] = r.member;
+      c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
+      say(SHOP.field('elevated', [name(r.member.species), r.member.level]));
+      fx.push({ type: 'rareCandy', member: k0, level: r.member.level });
+      const evo = optionsAt(pack, r.member, c.run.bag);
+      if (evo.length) { B.mode = 'list'; B.use = false; B.next = { ri: k0, opts: evo }; return false; }
+    } else if (k === 'hp') {
+      const max = STATS(m).maxHp;
+      if (!Number.isInteger(m.hp) || m.hp >= max) return none();
+      const to = Math.min(max, m.hp + hpGain(inf.effect, max)), got = to - m.hp;
+      if (to >= max) delete m.hp; else m.hp = to;
+      c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
+      say(SHOP.field('hpRestored', [name(m.species), got]));
+      fx.push({ type: 'fieldHeal', member: k0, hp: got });
+    }
+    B.mode = 'list'; B.use = false;
+    const n = bagRows(c).length; B.cur = Math.min(B.cur, n); B.top = Math.max(0, Math.min(B.top, n - 1));
+    return false;
+  }
+  // [mart] end
   function descLines(text) { return pagesOf(String(text || '').replace(/\n/g, ' '))[0] || []; }
 
   /* ---- input ---- */
@@ -668,6 +793,7 @@ export function createCampaign(host) {
           if (action === 'a') {
             const st = story.starters[c.cur];
             c.run = { starter: st.species, roster: [newMember(pack, st.species, st.level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, faint: c.faint || DEFAULT_MODE /* [trackA:fainting] */ };
+            if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [st.species], caught: [st.species] }, repel: 0, center: NODES[region.start].id });   // [mart] schema 5
             c.saved = null; c.confirm = null; toWorld(c); fx.push({ type: 'newRun', starter: st.species, region: RID });
           }
           return out();
@@ -762,6 +888,7 @@ export function createCampaign(host) {
       case 'prepmap': prepPress(c, action, fx); return out();
       // [track-b] end
       case 'bag': return bagPress(c, action, fx, out);
+      case 'mart': shopPress(c, action, fx); return out();                     // [mart]
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
         if (ud) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + ud * G.cols)); return out(); }
@@ -800,13 +927,20 @@ export function createCampaign(host) {
       if (c.scene === 'quick' && e.type === 'title') { c.scene = 'title'; c.inner = null; c.cur = 0; fx.push(e); continue; }
       // [genre:campaign] begin -- SPEED set in a battle is the setting; RETREAT / TIME UP leave the stage as a loss's BACK does (the roster comes back as it went in: RULES.md)
       if (e.type === 'speed') c.speed = speedOf(e.value);
-      if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { const b = c.battle; fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); return { model: c, effects: fx }; }
+      if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { keepBag(c); /* [mart] */ const b = c.battle; fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); return { model: c, effects: fx }; }
       // [genre:campaign] end
       fx.push(e);
     }
     if (c.scene === 'battle' && c.inner.scene === 'result' && c.inner.result) {
       if (c.inner.result.winner === 0) { cleared(c); fx.push({ type: 'won', stage: c.battle.stage, kind: c.battle.kind }); }
-      else { c.scene = 'lost'; c.lost = { cur: 0 }; fx.push({ type: 'lost', stage: c.battle.stage, kind: c.battle.kind }); }
+      // [mart] begin -- a Poke Doll / Fluffy Tail (item_use.js escape): away safely, back on the map where it was fought, the bag as it was left
+      else if (c.inner.result.winner === -1 && c.inner.sim && c.inner.sim.over && c.inner.sim.over.fled) {
+        keepBag(c); const b = c.battle; fx.push({ type: 'fled', stage: b.stage, kind: b.kind });
+        c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c);
+        if (SHOP) c.wmsg = pagesOf(SHOP.field('gotAway'))[0] || null;
+      }
+      // [mart] end
+      else { keepBag(c); /* [mart] */ c.scene = 'lost'; c.lost = { cur: 0 }; fx.push({ type: 'lost', stage: c.battle.stage, kind: c.battle.kind }); }
     }
     return { model: c, effects: fx };
   }
@@ -834,6 +968,8 @@ export function createCampaign(host) {
     if (c0.scene === 'story' || c0.scene === 'gain' || c0.scene === 'center' || c0.scene === 'loot') return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'world' && (c0.wmsg || c0.walk)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'profile' && (c0.prof.msg || c0.prof.busy)) return click ? press(c0, 'a') : { model: c0, effects: [] };
+    if (c0.scene === 'mart' && c0.shop.st.mode === 'msg') return click ? press(c0, 'a') : { model: c0, effects: [] };     // [mart] a ROM line: a tap reads on
+    if (c0.scene === 'bag' && c0.bagUi && c0.bagUi.say) return click ? press(c0, 'a') : { model: c0, effects: [] };       // [mart] a field item's ROM line
     const under = (v.hits || []).filter((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
     // a node's tap area reaches 4 px past its box, so neighbours overlap: the first row hit wins, else the node whose box centre is nearest the tap
     // (a tap inside a node's own box goes to the smallest such box first, so a dungeon pin on top of a route stays tappable)
@@ -857,6 +993,11 @@ export function createCampaign(host) {
     else if (c.scene === 'promote') c.promo.cur = hit.i;          // [track-b:promote] the branch choice
     else if (c.scene === 'bag') { if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i; }
     else if (c.scene === 'fmode' && hit.i !== c.cur) { c.cur = hit.i; return { model: c, effects: [] }; }   // [fix:fmode] a first tap on the other mode shows its rule in the message box; a tap on the shown one picks it
+    else if (c.scene === 'mart') {                                                                  // [mart] the shop's menu, list, YES / NO, quantity
+      const S = c.shop.st;
+      if (hit.kind === 'mmenu') S.menu = hit.i; else if (hit.kind === 'mlist') S.cur = hit.i; else if (hit.kind === 'myn') S.yes = hit.i;
+      else if (hit.kind === 'mqty') { if (!click) return { model: c, effects: [] }; return press(c, hit.i < 0 ? 'down' : hit.i > 0 ? 'up' : 'a'); }
+    }
     else c.cur = hit.i;
     if (!click) return { model: c, effects: c.scene === 'zone' && LIST()[c.cur] && !LIST()[c.cur].ready ? [{ type: 'zoneList' }] : [] };
     return press(c, 'a');
@@ -950,9 +1091,11 @@ export function createCampaign(host) {
         v.walking = !!c.walk;
         v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
         if (c.wmenu) {
-          const rows = menuRows(c, at), g = CGEOM.wmenu;
-          v.menu = { rows, cursor: c.wmenu.cursor, ...g };
-          v.hits = rows.map((_, i) => ({ kind: 'row', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
+          const all = menuRows(c, at), g = CGEOM.wmenu;
+          // [mart] at most WMENU_ROWS rows in the picture (a town with a MART has nine): the window scrolls with the cursor, {UP} / {DOWN} mark the rest
+          const top = Math.max(0, Math.min(c.wmenu.cursor - WMENU_ROWS + 1, all.length - WMENU_ROWS)), rows = all.slice(top, top + WMENU_ROWS);
+          v.menu = { rows, cursor: c.wmenu.cursor - top, top, less: top > 0, more: top + WMENU_ROWS < all.length, ...g };
+          v.hits = rows.map((_, i) => ({ kind: 'row', i: top + i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
         }
         if (c.wmsg) v.msg = c.wmsg.slice();
         return v;
@@ -1111,6 +1254,14 @@ export function createCampaign(host) {
         return v;
       }
       case 'bag': return bagView(c, v);
+      case 'mart': {                                                          // [mart] the shop (mart.js martView; mart_screen.js draws it)
+        v.header = NODES[here(c)].name; v.mart = martView(c.shop.st, c.run, kit, shopText); v.room = SHOP.room(RID, c.shop.node);
+        if (v.mart.msg) v.mart.msgLines = pagesOf(v.mart.msg)[0] || [];
+        if (v.mart.qty) v.mart.qty.label = word('times', { n: v.mart.qty.n });
+        if (v.mart.yesNo) v.mart.yesNo.labels = [word('yes'), word('no')];
+        v.hits = martHits(v.mart);
+        return v;
+      }
       case 'loot': {
         v.header = word('obtained');
         v.cells = c.loot.items.map((it) => { const inf = kit.info(it.id); return { item: it.id, name: inf.name, exp: it.src === 'drop' ? word('dropped') : word('spoils') }; });
@@ -1175,7 +1326,7 @@ export function createCampaign(host) {
       if (b.kind === 'wild') battle.foes = clone(b.foes);
     }
     if (c.scene === 'ow' && SM() && SM().owIdle(c)) return { key: 'campaign', record: { run: clone(c.run), battle: null } };   // (story) the overworld, nothing running
-    if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'profile', 'bag'].includes(c.scene)) return null;     // mid-reward: the save waits for the map
+    if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'profile', 'bag', 'mart' /* [mart] */].includes(c.scene)) return null;     // mid-reward: the save waits for the map
     return { key: 'campaign', record: { run: clone(c.run), battle } };
   }
   function stage(c) { const g = innerGame(c); return g && c.inner ? { game: g, model: c.inner } : null; }
