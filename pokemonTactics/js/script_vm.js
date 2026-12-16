@@ -180,9 +180,9 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'showmonpic': host.monpic(vg(a[0]), a[1], a[2]); return null;
       case 'hidemonpic': host.monpic(null, 0, 0); return null;
       case 'givemon': result(host.givemon(vg(a[0]), a[1], vg(a[2]))); return null;
-      case 'giveegg': result(0); return null;
+      case 'giveegg': result(host.givemon(vg(a[0]), 5)); return null;   // [story:k3] an egg joins as the mon it hatches into (a Gen III hatchling is level 5)
       case 'setmonmove': return null;
-      case 'checkpartymove': result(6); return null;
+      case 'checkpartymove': result(typeof host.partyMove === 'function' ? host.partyMove(a[0]) : 6); return null;   // [story:k3] the party slot that knows the move (6: none)
       case 'bufferspeciesname': R.bufs[a[0] % 3] = { species: vg(a[1]) }; return null;
       case 'bufferleadmonspeciesname': R.bufs[a[0] % 3] = { lead: 1 }; return null;
       case 'bufferpartymonnick': R.bufs[a[0] % 3] = { nick: vg(a[1]) }; return null;

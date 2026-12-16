@@ -26,6 +26,8 @@
 import { decodeText } from '../../pokemonarena/js/charset.js';
 import { readTrainer } from './trainers_rom.js';
 import { readFrlgTrainer, frlgTrainerLines, OP as FROP } from './rom_frlg.js';
+import { OPS_FRLG } from './script_ops_frlg.js';     // [story:doors]
+import { doorCells } from './stage_doors.js';       // [story:doors]
 
 export class StoryError extends Error { constructor(msg, code) { super(msg); this.name = 'StoryError'; this.code = code; } }
 
@@ -166,7 +168,9 @@ export function loadStory(rom, pack, world, sm0, regionId = DEFAULT_REGION) {
     }
     return memo.get(key);
   };
-  const stages = sm.stages.map((entry) => {
+  const stages = sm.stages.map((entry0) => {
+    // [story:doors] a stage whose rooms the ROM opens with scripts (`doors`): the cells those scripts open, read now (stage_doors.js, field.js)
+    const entry = Array.isArray(entry0.doors) && frlg ? { ...entry0, openCells: doorCells(rom, OPS_FRLG, entry0.doors) } : entry0;
     const scaled = new Map();
     if (entry.levels && !(Array.isArray(entry.levels) && entry.levels.length === 2 && entry.levels.every((x) => Number.isInteger(x) && x >= 1 && x <= 100) && entry.levels[0] <= entry.levels[1])) throw new StoryError('stage ' + entry.id + ': bad levels', 'levels');
     const mi = maps.find((x) => x.group === entry.map.group && x.num === entry.map.num);

@@ -67,7 +67,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         id, story: st, region: rg, kit: zk, pack: zk.pack, ui: zk.ui, world: zk.world, rom: romOf(id), hidden: hiddenOf(id), stats: statsOf(zk),
         // [genre:stage] plain: a battle saved before the genre rules (sim.js RULES_VERSION): the old unit list (no foe cap, no extra wild Pokemon) and the old rules
         stageGame: (i, starter, members, bag = null, plain = false) => buildCampaignStage(zk, { entry: st.stages[i].entry, trainers: named(st.stages[i].trainers(starter)), members, bag, extra: plain ? [] : extraFoes(st.stages[i].entry, rg, i), plain }),
-        wildGame: (nodeIdx, foes, members, bag = null, plain = false) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain }),
+        wildGame: (nodeIdx, foes, members, bag = null, plain = false, field = null) => buildWildStage(zk, { field: field ? { id: 'wild-story', ...field } : rg.nodes[nodeIdx].field, foes, members, bag, plain }),   // [story:k3] (field)
       };
       const bf = beatFiles && beatFiles[id];
       if (bf && OPS[bf.engine] && (bf.rom || 'sg') === romOf(id)) {
@@ -78,7 +78,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         regions[id].storyMode = createStoryMode({ id, rom: zk.rom, ops: OPS[bf.engine], world: zk.world, beatFile: bf, manifest: rm,
           sectionName: (sec) => sectionName(zk.rom, rm.sectionNames, sec), rivalName: () => rivalName,
           speciesName: (sp) => (P.species[sp] ? P.species[sp].label || P.species[sp].name : ''), itemName: (it) => (zk.zoneRom === 'uv' ? (it > 0 && it < FRLG.items.count ? romName(zk.rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen) : '') : P.items && P.items[it] ? P.items[it].name : ''),
-          moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a) });
+          moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a), pack: P /* [story:k3] partyMove */ });
       }
       delete regionErrors[id];
     } catch (e) { if (!order.length && id === all[0]) throw e; regionErrors[id] = String((e && e.message) || e); }

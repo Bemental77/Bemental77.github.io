@@ -143,10 +143,14 @@ function validBattle(pack, run, b, storyLen0, world0) {
   if (!Array.isArray(b.roster) || b.roster.length !== b.deploy.length || !b.roster.every((m) => okMember(pack, m))) return false;
   if (world && !world.ids.includes(b.node)) return false;
   if (b.kind === 'wild') {
-    if (b.stage !== -1 || (world && !world.wild(b.node))) return false;
+    // [story:k3] a legendary's battle carries its own field (the ROM map it stands on): { map: { group, num }, rect: { x, y, w, h }, player: [x, y], foe: [x, y] }
+    const okField = (f) => !!f && typeof f === 'object' && f.map && isInt(f.map.group, 0, 255) && isInt(f.map.num, 0, 255) && f.rect && ['x', 'y', 'w', 'h'].every((k) => isInt(f.rect[k], 0, 255)) && [f.player, f.foe].every((p) => Array.isArray(p) && p.length === 2 && p.every((v) => isInt(v, 0, 255)));
+    if (b.stage !== -1 || (world && !world.wild(b.node) && !okField(b.field))) return false;
     return Array.isArray(b.foes) && b.foes.length >= 1 && b.foes.length <= 6 && b.foes.every((f) => f && isInt(f.species, 1, 65535) && !!pack.species[f.species] && isInt(f.level, 1, 100));
   }
-  return b.kind === 'story' && isInt(b.stage, 0, storyLen - 1) && b.stage <= run.cleared;
+  // [story:side] a side chapter's stage (campaign.js sideStage) is fought whatever `cleared` says: the battle carries side: 1
+  if (b.side !== undefined && b.side !== 1) return false;
+  return b.kind === 'story' && isInt(b.stage, 0, storyLen - 1) && (b.stage <= run.cleared || b.side === 1);
 }
 export function encodeSave(run, battle = null, at = 0) {
   const r = run && run.story && typeof run.story === 'object' ? { ...run, story: Object.fromEntries(Object.entries(run.story).map(([z, S]) => [z, packStory(S)])) } : run;

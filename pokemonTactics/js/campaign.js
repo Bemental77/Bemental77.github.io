@@ -113,19 +113,27 @@ export function createCampaign(host) {
       addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(newMember(pack, species, level)); },
       heal() { if (c.run) for (const m of c.run.roster) delete m.hp; },
       toDeploy(i) { toDeploy(c, { kind: 'story', stage: i, node: nodeOfStage(region, i) }); },
+      // [story:legend] a legendary's battle from the overworld: a WILD battle of the ROM's Pokemon on the chapter node's field (the recruit offer after
+      // it is the catch until tactics-catch lands: CATCH HOOK)
+      // [story:k3] `field` (optional): the battle's own field cut from the overworld map the Pokemon stands on (story_mode.js legendField), kept with
+      // the battle (saved, resumed); without one, the node's WILD field
+      toWild(nodeId, foes, field = null) { const i = NODES.findIndex((n) => n.id === nodeId); if (i < 0 || (!field && !region.nodes[i].field)) return false; toDeploy(c, { kind: 'wild', node: i, foes, ...(field ? { field: clone(field) } : {}) }); return true; },
       toWorld(open) { c.ow = null; toWorld(c, open); },
     };
   }
   let ME = '';
   const use = (c) => { useId(zoneOf(c)); ME = (c && c.me && c.me.name) || ''; if (host.setPlayer) host.setPlayer(ME); };
   useId(ORD()[0]);
+  // [story:side] a SIDE STAGE (story.manifest.json stage `side: true`, written by a story part): a side chapter's battle -- fought when its side
+  // chapter reaches it, whatever the campaign's `cleared`, and winning it never moves `cleared` (the main story's order stays the ROM's)
+  const sideStage = (i) => !!(story && story.stages[i] && story.stages[i].entry && story.stages[i].entry.side === true);
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
   function stageGameOf(b, starter) {
-    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0);   // [genre:campaign] (plain)
+    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + JSON.stringify(b.field || null) /* [story:k3] */ + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0);   // [genre:campaign] (plain)
     let g = memo.get(key);
     if (!g) {
-      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain);   // [genre:campaign] (plain)
+      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain, b.field || null) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain);   // [genre:campaign] (plain)
       memo.set(key, g); if (memo.size > 3) memo.delete(memo.keys().next().value);
     }
     return g;
@@ -184,7 +192,7 @@ export function createCampaign(host) {
   /** The rows of node i's menu: its story stages up to the next one (the next one first when it waits here), WILD, CENTER, PARTY, SAVE, TITLE. */
   function menuRows(c, i) {
     const n = NODES[i], rows = [];
-    if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word('storyRow') });
+    if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word(ch.optional ? 'storySide' : 'storyRow') });   // [story:parts] a side chapter's row
     for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') });
@@ -235,7 +243,7 @@ export function createCampaign(host) {
       if (action === 'b') { c.wmenu = null; return; }
       if (action !== 'a' && action !== 'start') return;
       const r = rows[c.wmenu.cursor];
-      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx); }
+      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx, r.chapter); }
       else if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); }
@@ -255,9 +263,12 @@ export function createCampaign(host) {
 
   /* ---- the stage ---- */
   function startBattle(c, p, deploy, seed) {
+    c.caught = null;   // [story:k3]
     const roster = deploy.map((i) => clone(c.run.roster[i]));
     c.battle = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}) };
     if (p.kind === 'wild') c.battle.foes = clone(p.foes);
+    if (p.kind === 'wild' && p.field) c.battle.field = clone(p.field);   // [story:k3]
+    if (p.kind !== 'wild' && sideStage(p.stage)) c.battle.side = 1;     // [story:side] kept with the battle (progress.js)
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed);
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
     c.scene = 'battle'; c.lost = null; c.pending = null;
@@ -267,12 +278,14 @@ export function createCampaign(host) {
   function resumeBattle(c, b) {
     c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
+    if (b.kind === 'wild' && b.field) c.battle.field = clone(b.field);   // [story:k3]
+    if (b.side === 1) c.battle.side = 1;                                  // [story:side]
     if (!(b.genre && b.genre.gr >= RULES_VERSION) && Array.isArray(b.commands) && b.commands.length) c.battle.plain = 1;   // [genre:campaign] saved before the genre rules: the old stage
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands, genre: b.genre || null /* [genre:core] */ });
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
     c.scene = 'battle'; c.lost = null;
   }
-  const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined });
+  const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined, ...(b.field ? { field: clone(b.field) } : {}) });   // [story:k3] (field)
   function stageSeed(c) { c.seed = nextSeed(c.seed); return c.seed; }
   /** The stage is won: EXP for each knock-out (to the unit that dealt it), level-ups and evolutions, the HP each member carries away (a fainted one:
    *  1), the defeat lines, the recruits. */
@@ -316,8 +329,9 @@ export function createCampaign(host) {
     const defeat = wild ? '' : g.trainers.map((t) => t.defeat).filter(Boolean).join('\\p');
     c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain' };
     if (!c.pages.lines.length) { c.pages = null; c.scene = 'gain'; } else c.scene = 'story';
-    if (!wild) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);
+    if (!wild && !sideStage(b.stage)) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);   // [story:side] a side stage never moves the campaign on
     if (!wild && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle); if (c.owBattle) c.owResult = 'won'; }
+    if (wild && SM() && c.owBattle) c.owResult = 'won';               // [story:legend] the overworld's legendary battle: the script goes on
     c.cur = 0;
   }
   function finishStage(c) {
@@ -590,7 +604,7 @@ export function createCampaign(host) {
         if (lr) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + lr)); return out(); }
         if (action === 'a') {
           const k = c.recruit.cursor;
-          if (k < n) { const o = c.recruit.options[k]; c.run.roster.push(newMember(pack, o.species, o.level)); fx.push({ type: 'recruit', species: o.species }); }
+          if (k < n) { const o = c.recruit.options[k]; c.run.roster.push(newMember(pack, o.species, o.level)); fx.push({ type: 'recruit', species: o.species }); c.caught = o.species; }   // [story:k3] caught: the ROM script's battle outcome
           finishStage(c); fx.push({ type: 'stageClear' });
         }
         return out();
@@ -878,6 +892,8 @@ export function createCampaign(host) {
       battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
       const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
       if (b.kind === 'wild') battle.foes = clone(b.foes);
+      if (b.kind === 'wild' && b.field) battle.field = clone(b.field);   // [story:k3]
+      if (b.side === 1) battle.side = 1;                                    // [story:side]
     }
     if (c.scene === 'ow' && SM() && SM().owIdle(c)) return { key: 'campaign', record: { run: clone(c.run), battle: null } };   // (story) the overworld, nothing running
     if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'profile', 'bag'].includes(c.scene)) return null;     // mid-reward: the save waits for the map

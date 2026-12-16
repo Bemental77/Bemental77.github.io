@@ -149,6 +149,11 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
       const x = 180, y = 74, w = 48, p = 16, rows = v.choice.labels || ['', ''];
       ui.drawWindow(f, x, y, w, rows.length * p);
       rows.forEach((lab, i) => { h.text(f, 'normal', lab, x + 12, y + i * p + 1); if (i === v.choice.cur) h.text(f, 'normal', '{CURSOR}', x + 2, y + i * p + 1); });
+    } else if (v.choice && v.choice.labels) {
+      // a list choice (the starter case: the ROM's species names) at the right, above the message box
+      const p = 16, rows = v.choice.labels, w = 84, x = 240 - w - 4, y = Math.max(4, 112 - rows.length * p - 4);
+      ui.drawWindow(f, x, y, w, rows.length * p);
+      rows.forEach((lab, i) => { h.text(f, h.fitFont(lab, w - 14), lab, x + 12, y + i * p + 1); if (i === v.choice.cur) h.text(f, 'normal', '{CURSOR}', x + 2, y + i * p + 1); });
     }
   }
   /** The FFT chapter card: the chapter label (words.js) and the ROM's section name over the ROM map, darkened. */

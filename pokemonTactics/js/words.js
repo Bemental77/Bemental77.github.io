@@ -207,6 +207,7 @@ export const WORDS = Object.freeze({
   chronEvents: 'EVENTS',
   chronLog: 'LOG',
   chronEmpty: 'NOTHING YET',
+  storySide: 'SIDE STORY',               // [story:parts] world-map menu: walk a side chapter (optional, FE's side chapters) at this node
   // [story:words] end
 });
 

@@ -34,7 +34,8 @@
 //          stage?: stage id (battle beats), requires: [beat ids], optional?: bool }
 // Chapter = { id, title: { section } , start: { map, x, y, dir } | null, area: [[group, num], ...], until: Cond, beats: [Beat ...], node?: world node id,
 //             stages?: [stage ids this chapter's battles hand off to], requires: [chapter ids] }
-// Cond = { var, op: '=='|'>='|'!=', value } | { flag, set: bool } | { all: [Cond] } | { seen: beatId }
+//             when?: Cond, optional?: bool   ([story:parts] story_parts.js: a ROM gate besides `requires`; a side chapter)
+// Cond = { var, op: '=='|'>='|'!=', value } | { flag, set: bool } | { all: [Cond] } | { any: [Cond] } ([story:k3]) | { seen: beatId }
 // BeatFile = { schema: 1, zone, rom: 'uv'|'sg', engine: 'frlg'|'emer', start: { map, x, y, dir }, chapters: [Chapter] }
 
 export const CONTRACT_VERSION = 1;
@@ -74,6 +75,7 @@ function triggerOk(t) {
 export function condOk(c) {
   if (!c || typeof c !== 'object') return false;
   if (Array.isArray(c.all)) return c.all.every(condOk);
+  if (Array.isArray(c.any)) return c.any.length > 0 && c.any.every(condOk);     // [story:k3] one of (the Catacombs' three statues: the one the room chose)
   if ('seen' in c) return typeof c.seen === 'string';
   if ('flag' in c) return Number.isInteger(c.flag) && typeof c.set === 'boolean';
   return Number.isInteger(c.var) && ['==', '>=', '!=', '<'].includes(c.op) && Number.isInteger(c.value);
@@ -91,6 +93,8 @@ export function checkBeatFile(bf) {
     if (!Array.isArray(ch.area) || !ch.area.every((a) => Array.isArray(a) && a.length === 2 && a.every(Number.isInteger))) bad.push('chapter ' + ch.id + ' area');
     if (ch.start && !(isMap(ch.start.map) && Number.isInteger(ch.start.x) && Number.isInteger(ch.start.y))) bad.push('chapter ' + ch.id + ' start');
     if (!condOk(ch.until)) bad.push('chapter ' + ch.id + ' until');
+    if (ch.when !== undefined && !condOk(ch.when)) bad.push('chapter ' + ch.id + ' when');          // [story:parts] story_parts.js
+    if (ch.optional !== undefined && typeof ch.optional !== 'boolean') bad.push('chapter ' + ch.id + ' optional');
     for (const b of ch.beats || []) {
       if (typeof b.id !== 'string' || beats.has(b.id)) bad.push('beat id ' + b.id);
       if (!BEAT_KINDS.includes(b.kind)) bad.push('beat ' + b.id + ' kind');
