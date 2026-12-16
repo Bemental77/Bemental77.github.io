@@ -143,6 +143,8 @@ export const WORDS = Object.freeze({
   entryBad: 'That character cannot be used here.',
   entryBadSome: 'Some characters cannot be used here.',
   entryCount: '{a}/{b}',
+  // sound (audio.js): the title's and the world map's row that opens the Arena's SOUND panel
+  sound: 'SOUND',
 });
 
 const used = new Set();

@@ -102,7 +102,7 @@ export function createCampaign(host) {
     if (c.saved || c.quickSave) rows.push({ id: 'continue', label: word('continue') });
     rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'versus', label: word('versus') });     // VERSUS: versus.js (boot.js hands the picture to it)
     if (host.looks) rows.push({ id: 'trainer', label: word('trainer') });
-    rows.push({ id: 'controls', label: word('controls') });
+    rows.push({ id: 'controls', label: word('controls') }, { id: 'sound', label: word('sound') });
     return rows;
   }
   function init({ seed = 1, saved = null, quick = null } = {}) {
@@ -124,7 +124,7 @@ export function createCampaign(host) {
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') });
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
-    rows.push({ id: 'party', label: word('party') }, { id: 'bag', label: word('bag') }, { id: 'save', label: word('save') }, { id: 'title', label: word('toTitle') });
+    rows.push({ id: 'party', label: word('party') }, { id: 'bag', label: word('bag') }, { id: 'save', label: word('save') }, { id: 'sound', label: word('sound') }, { id: 'title', label: word('toTitle') });
     return rows;
   }
   function openMenu(c) {
@@ -176,6 +176,7 @@ export function createCampaign(host) {
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
       else if (r.id === 'save') { c.wmenu = null; c.wmsg = [word('saved')]; fx.push({ type: 'save' }); }
+      else if (r.id === 'sound') { fx.push({ type: 'sound' }); }
       else if (r.id === 'title') { c.scene = 'title'; c.cur = 0; c.wmenu = null; c.saved = { run: clone(c.run), battle: null, at: 0 }; }
       return;
     }
@@ -386,6 +387,7 @@ export function createCampaign(host) {
         if (id === 'controls') { fx.push({ type: 'controls' }); return out(); }
         if (id === 'trainer') { openProfile(c, 'title'); return out(); }
         if (id === 'versus') { fx.push({ type: 'versus' }); return out(); }
+        if (id === 'sound') { fx.push({ type: 'sound' }); return out(); }
         if (id === 'new') { c.scene = 'starter'; c.cur = 1; c.confirm = null; c.run = null; return out(); }
         if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed); if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
         if (id === 'continue') {

@@ -60,6 +60,7 @@ async function main() {
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
+  let audio = null, lastAction = null;          // SOUND (audio.js: the Arena's sound system, the ROM's songs); null until it loads, and the game runs without it
   const mbs = (n) => (n / 1048576).toFixed(1);
 
   /* ---- VERSUS (versus_boot.js, loaded on first use): while it is open it owns the picture and the input; leaving returns to the title ---- */
@@ -183,6 +184,7 @@ async function main() {
   function bump(won) { put(STATS_KEY, JSON.stringify(bumpStats(parseStats(get(STATS_KEY)), acct && acct.row() ? acct.row().id : null, won))); applyMe(); }
 
   function run(r) {
+    const before = camp;
     camp = r.model;
     const st = C.stage(camp);
     model = st ? st.model : null;
@@ -190,6 +192,7 @@ async function main() {
     for (const e of r.effects || []) {
       if (e.type === 'controls') openControls();
       if (e.type === 'versus') openVersus();
+      if (e.type === 'sound') openSound();
       if (e.mode === 'quick' && (e.type === 'start' || e.type === 'badSave')) clearSave();
       if (e.mode === 'campaign' && e.type === 'badSave') { const raw = get(CAMP_KEY); if (raw) put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); lastWritten.campaign = null; }
       if (e.type === 'newRun') { drop(CAMP_KEY); lastWritten.campaign = null; }
@@ -198,10 +201,15 @@ async function main() {
       if ((e.type === 'won' || e.type === 'lost') && camp.battle) bump(e.type === 'won');
     }
     writeSave();
+    if (audio && before) { try { const sc = camp.scene, inStage = sc === 'battle' || sc === 'quick', mode = inStage && model ? T.view(model).mode : null;
+      audio.step(before, camp, lastAction, inStage ? ['action', 'moves', 'mapmenu', 'status'].includes(mode) : !(sc === 'world' && !camp.wmenu)); } catch (e) { loopFault('sound', e); } }
+    lastAction = null;
   }
-  const press = (a) => { if (vsOn()) { vs.press(a); return; } if (!camp) return; run(G.press(camp, a)); };
-  const pointer = (ev) => { if (vsOn()) { vs.pointer(ev); return; } if (!camp) return; run(G.pointer(camp, ev)); };
+  const press = (a) => { if (vsOn()) { vs.press(a); return; } if (!camp) return; lastAction = a; run(G.press(camp, a)); };
+  const pointer = (ev) => { if (vsOn()) { vs.pointer(ev); return; } if (!camp) return; lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
   const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
+  // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
+  function openSound() { if (!audio || dialogOpen) return; audio.openPanel(() => focusCanvas()); }
 
   /* ---- drawing ---- */
   const img = new ImageData(SCREEN_W, SCREEN_H);
@@ -209,6 +217,7 @@ async function main() {
   function draw() {
     const f = vsOn() ? vs.render() : G.render(camp);
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
+    if (audio && !vsOn()) { try { audio.update(camp); } catch (e) { loopFault('sound', e); } }
     if (!vsOn()) speak(C.view(camp));
     // VERSUS: the hint under the picture follows the lobby / match (the battle keys only in a match)
     const vk = vsOn() && vs.V() ? (vs.V().state().scene === 'battle' ? 'battle' : 'lobby') : 'game';
@@ -339,6 +348,7 @@ async function main() {
       said: () => G.said(camp),
       dialogOpen: () => dialogOpen,
       openControls,
+      audio: () => (audio ? audio.state() : null),
     });
     Object.defineProperty(hook, 'renders', { get: () => renders, configurable: true });
   }
@@ -365,10 +375,11 @@ async function main() {
   }
   const json = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(url + ': HTTP ' + r.status); return r.json(); };
 
+  let manifest0 = null;
   async function start({ bytes, sha256, cached, verify }) {
     try {
       const [manifest, storyManifest, textManifest] = await Promise.all([json(new URL('../stage.manifest.json', import.meta.url)), json(new URL('../story.manifest.json', import.meta.url)), json(new URL('../../pokemonarena/text_manifest.json', import.meta.url)).catch(() => null)]);
-      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest });
+      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest }); manifest0 = manifest;
       game = G.quick; C = G.C; T = game.tactics;
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
@@ -394,10 +405,21 @@ async function main() {
     if (!cached) { try { session.removeItem(RETRY_KEY); } catch (_e) { /* ignore */ } }
     if (verify) window.requestAnimationFrame(() => window.setTimeout(() => verify().then(() => { hook.rom.verified = true; }, recalledCopyFailed), 0));
     focusCanvas();
+    startSound(bytes, manifest0);
     runLoop();
     vsSha = sha256;
     const at = roomFromQuery(location.search);
     if (at) openVersus(at);           // a friend's VERSUS link (or a reload of a match): straight into the room
+  }
+  // SOUND: loaded after the game is up (a missing or failing engine leaves the game playable and silent)
+  async function startSound(bytes, manifest) {
+    try {
+      const [soundMod, mapMod, audioMod] = await Promise.all([import('../../pokemonarena/js/sound_system.js'), import('../../pokemonarena/js/music_map.js'), import('./audio.js')]);
+      const a = audioMod.createTacticsAudio({ soundMod, mapMod, input, storage: audioMod.tacticsStorage(store), enableDomNav: nav.enableDomNav,
+        onPanelOpen: () => { dialogOpen = true; }, onPanelClose: () => { dialogOpen = false; } });
+      a.setRom({ bytes, pack: G.kit.pack, plan: audioMod.buildSongPlan({ rom: bytes, G, manifest }) });
+      audio = a; hook.sound = a.sys;
+    } catch (e) { console.warn('[tactics] the sound could not start; the game plays silent:', e); hook.soundError = String(e && e.message ? e.message : e); }
   }
 
   const loaded = await load(earlyLoad);
