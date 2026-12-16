@@ -314,7 +314,7 @@ if (won) {
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the campaign screens drew is a ROM name, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
-  for (const k of ['newGame', 'quick', 'choose', 'thisOne', 'yes', 'no', 'story', 'cleared', 'deploy', 'begin', 'expGain', 'lvUp', 'evolved', 'recruit', 'skip', 'next']) {
+  for (const k of ['newGame', 'quick', 'choose', 'thisOne', 'yes', 'no', 'story', 'cleared', 'deploy', 'begin', 'expGain', 'lvUp', 'expKoN', 'expKoExp', 'expAssistN', 'expAssistExp', 'expPlus', 'canEvolve', 'recruit', 'skip', 'next']) {
     const s = WORDS[k].replace(/\{[a-z]\}/g, '1'); c.eq(G.kit.ui.safeText(s), s, 'campaign ledger word is in the ROM font: ' + k);
   }
 }

@@ -105,7 +105,7 @@ console.log('  (replays where the split differs from KO-er-only: ' + shared + ' 
     c.ok(rows.every((r) => r.exp === r.ko + r.assist && r.ko >= 0 && r.assist >= 0), 'each EXP row = KO + ASSIST', J(rows));
     c.ok(rows.some((r) => r.assist > 0), 'someone earned ASSIST EXP without the knock-out', J(rows));
     const v = C.view(best.m);
-    c.ok(v.split && v.split.rows.length === 4 && v.split.head.length === 2, 'the EXP screen carries the KO / ASSIST breakdown', J(v.split));
+    c.ok(v.split && v.split.rows.length === 4 && J(v.split.head) === J(['KOs', 'KO EXP', 'ASSISTS', 'ASSIST EXP']) && v.split.rows.every((r, k) => r.cols[1] === (rows[k].ko ? '+' + rows[k].ko : '0') && r.cols[3] === (rows[k].assist ? '+' + rows[k].assist : '0')), 'the EXP screen carries the KO / ASSIST breakdown, four labelled columns (tr3-f F141)', J(v.split));
     const { writePNG, scaleRGBA } = await import('./arena_png.mjs');
     const out = path.join(outDir('inplace'), 'gain_split.png');
     writePNG(out, 480, 320, scaleRGBA(240, 160, G.render(best.m).rgba, 2).rgba);
