@@ -190,13 +190,13 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
 
 /* ------------------------------------------------------------------------------------------------ 3. the save: schema 4, run.region */
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [4, [1, 2, 3, 4]], 'the campaign save is schema 4 (run.region); schemas 1-3 are still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [5, [1, 2, 3, 4, 5]], 'the campaign save is schema 5 (run.region from 4, run.story from 5); schemas 1-4 are still read');
   const SW = G.saveWorld, NJ = G.regions.johto.story.stages.length, NK = K.story.stages.length;
   c.eq(Object.keys(SW.regions), ['johto', 'kanto'], 'the save checks know every zone');
   const runJ = { starter: 155, roster: [{ species: 155, level: 7, exp: 300, held: 0, hp: 9 }], cleared: 2, at: 'route30', bag: { 17: 2 } };
   const v3 = JSON.stringify({ v: 3, kind: 'tactics.campaign', run: runJ, battle: null, at: 5 });
   const d3 = P.decodeSave(pack, v3, NJ, SW);
-  c.eq(d3 && [d3.run, d3.migrated], [{ ...runJ, region: 'johto' }, true], 'a schema-3 save migrates to schema 4: every field kept, run.region = johto');
+  c.eq(d3 && [d3.run, d3.migrated], [{ ...runJ, region: 'johto', story: {} }, true], 'a schema-3 save migrates (to 4, then 5): every field kept, run.region = johto, run.story = {} (settled on Continue)');
   const runK = { starter: 4, roster: [{ species: 4, level: 9, exp: 700, held: 0 }], cleared: 3, at: 'pewter', bag: {}, region: 'kanto' };
   const dk = P.decodeSave(pack, P.encodeSave(runK, null, 1), NJ, SW);
   c.eq(dk && dk.run, runK, 'a Kanto run round-trips (checked against Kanto\'s nodes and story length)');
@@ -204,7 +204,7 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runJ, region: 'johto', at: 'pewter' }, null, 1), NJ, SW), null, 'a Johto run standing on a Kanto node is refused');
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runK, region: 'hoenn' }, null, 1), NJ, SW), null, 'a save in an unknown zone is refused');
   c.eq(P.decodeSave(pack, P.encodeSave({ ...runK, cleared: NK + 1 }, null, 1), NJ, SW), null, 'a Kanto run past Kanto\'s story length is refused');
-  c.eq(P.decodeSave(pack, JSON.stringify({ v: 5, kind: 'tactics.campaign', run: runK, battle: null }), NJ, SW), null, 'a newer schema (5) is not read');
+  c.eq(P.decodeSave(pack, JSON.stringify({ v: 6, kind: 'tactics.campaign', run: runK, battle: null }), NJ, SW), null, 'a newer schema (6) is not read');
   const kb = { kind: 'story', stage: 2, node: 'pewter', deploy: [0], roster: [runK.roster[0]], seed: 3, commands: [], bag: {} };
   const db = P.decodeSave(pack, P.encodeSave(runK, kb, 1), NJ, SW);
   c.eq(db && db.battle, kb, 'a Kanto story battle in progress round-trips');

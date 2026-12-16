@@ -22,6 +22,8 @@ import { lookPaint } from '../../pokemonarena/js/look_paint.js';
 import { trainerFront } from '../../pokemonarena/js/speciesgfx.js';
 import { bitmapToRGBA } from '../../pokemonarena/js/gfxcodec.js';
 import { createTextEntryScreen } from '../../pokemonarena/js/textentry_screen.js';
+import { createSceneArt } from './scene.js';
+import { FW } from './world_frlg.js';
 // [track-b:promote] begin
 import { frameAt } from './promote.js';
 // [track-b:promote] end
@@ -44,6 +46,38 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const p = { width: W, height: H, rgba: o }; previews.set(id, p); return p;
   }
   const saidSet = new Set();
+  /* (story) the overworld of the view's zone: scene.js over the zone's ROM maps and people (one per zone) */
+  const arts = new Map();
+  function artOf() {
+    if (arts.has(ZID)) return arts.get(ZID);
+    const z = regions && regions[ZID], kit = z && z.kit;
+    const a = createSceneArt({ ui, h, world, sgWorld: world0, rom: kit ? kit.rom : null, frlg: kit && kit.zoneRom === 'uv' ? FW : null, lookPaint });
+    arts.set(ZID, a); return a;
+  }
+  function story(f, v) {
+    const A = artOf();
+    if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null });
+    if (v.scene === 'card' && v.card) A.card(f, v.card);
+    if (v.scene === 'ow') {
+      if (v.owMenu) { const rows = v.owMenu.rows, x = 156, w = 80; ui.drawWindow(f, x, 8, w, rows.length * 16); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, 9 + i * 16); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, 9 + i * 16); }); }
+      if (v.owNote) h.drawMessage(f, [v.owNote]);
+    }
+    if (v.scene === 'chron' && v.chron) {
+      const C = v.chron;
+      bg(f, 0);
+      ui.drawWindow(f, 8, 6, 224, 14);
+      C.tabs.forEach((t, i) => h.textCentre(f, 'normal', t, 64 + i * 112, 5, i === C.tab ? TEXT.red : TEXT.dark));
+      ui.drawWindow(f, 8, 28, 224, 124);
+      if (!C.rows.length) h.textCentre(f, 'small', h.fitText('small', C.empty, 212), 120, 80);
+      C.rows.forEach((r, i) => {
+        const y = 29 + i * 20, x = C.tab === 0 ? 34 : 14, w = 232 - x - 8;
+        if (C.tab === 0) h.text(f, 'small', String(r.chapter), 22, y + 2, TEXT.red);
+        const tf = h.fitFont(r.text, w, ['normal', 'small', 'smallNarrow']);
+        h.text(f, tf, h.fitText(tf, r.text, w), x, y);
+        if (C.tab === 0 && i === C.cursor) h.text(f, 'normal', '{CURSOR}', 10, y);
+      });
+    }
+  }
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
   const TEXT = ui.TEXT;
   const full = (r) => ({ width: SCREEN_W, height: SCREEN_H, rgba: r });
@@ -137,7 +171,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     for (const n of v.nodes) if (!n.open) shade(f, n.box, WORLD_SHADE.locked);
     for (const n of v.nodes) if (n.pin) pinRing(f, n.box, n.open);     // a node with no map on the picture (Kanto's forest, Mt. Moon): its box, ringed
     const em = world.emotes[0];
-    for (const n of v.nodes) if (n.next && n.open) f.blit(16, 16, em.frames[(v.tick >> 4) % em.frames.length], Math.round(n.cx - 8), n.box.y - 17 - ((v.tick >> 3) & 1));
+    for (const n of v.nodes) if ((n.next || n.story) && n.open) f.blit(16, 16, em.frames[(v.tick >> 4) % em.frames.length], Math.round(n.cx - 8), n.box.y - 17 - ((v.tick >> 3) & 1));
     if (v.cursorNode >= 0) {
       const b = v.nodes[v.cursorNode].box, d = (v.tick >> 4) & 1;
       f.blit(6, 6, corners.tl, b.x - 4 - d, b.y - 4 - d); f.blit(6, 6, corners.tr, b.x + b.w - 2 + d, b.y - 4 - d);
@@ -280,6 +314,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     let f = new Frame();
     if (v.inner && stageScreen) { const r = stageScreen.render(v.inner); f.rgba.set(r.rgba); }
     switch (v.scene) {
+      case 'ow': case 'card': case 'chron': story(f, v); break;
       case 'zone': {                                                        // CHOOSE A STARTING ZONE: the zones, the highlighted one's world picture + starters
         bg(f, 0);
         header(f, v.header, 8, 224);

@@ -347,6 +347,38 @@ never end the turn. SELECT shows every cell any foe
 could hit next phase (darkened, outlined in red); the setting is kept in the save. In the enemy phase a strip at the top shows the foes still to act,
 in the order they will act; the one that acts next is underlined in red.
 
+## The story (Kanto, Ultra Violet: `story_mode.js`; site choices unless marked ROM)
+
+- NEW GAME in Kanto starts in the player's bedroom on the ROM map (ROM: the new-game flag script runs first). Every line, person, map, picture and
+  sound is the ROM's: the overworld runs the ROM's own event scripts (`script_vm.js`). The site adds only the words in `words.js` `[story:words]`
+  (CHAPTER n, STORY, NOT YET, NO BATTLE HERE, the START menu rows, the Chronicle tabs).
+- CHAPTERS (`story.beats.kanto-uv.json`): 1 Pallet Town (to the rival's lab battle), 2 the parcel (Route 1, Viridian), 3 the Pokedex, 4 the old man
+  of Viridian, 5 Viridian Forest (world-map stages), 6 Pewter City (Liam, Brock, the Running Shoes), 7 Route 22 / Route 3 / Mt. Moon (world-map
+  stages), 8 Cerulean City (the rival, Nugget Bridge, the gym, Misty). A chapter ENDS on the ROM's own condition (a story var or flag, e.g. the
+  lab var reaching the value the ROM sets after the rival's battle), so it ends exactly when the cartridge's story moves on. Each opens on a card:
+  CHAPTER n over the ROM's section name.
+- A chapter played in the overworld is a FREE-ROAM AREA (its maps); walking out of it is a bump. A chapter of world-map stages is played on the
+  world map; the node where the story waits is marked "!" and its menu offers STORY.
+- NOTHING SKIPS PAST STORY: a world-map stage a chapter names in `gates` is not offered until that chapter is done; a ROM trainer in the overworld
+  whose campaign stage comes later than the next one in order is refused (NOT YET), one with no campaign stage too (NO BATTLE HERE).
+- THE BATTLE HAND-OFF: a ROM trainerbattle in the overworld opens the deploy screen of that trainer's stage (`story.manifest.json` trainers; a rival's
+  three starter variants all map to the rival's stage). Won: the stage's rewards, then back in the overworld where the ROM script goes on. Lost and
+  BACK: the script goes on as the ROM's does after a loss (the lab rival's battle continues; others end). Deploy BACK / RETREAT: the script ends,
+  the trigger stays (talk again to fight). After a won battle a scripted (no-intro, type 3) or rival (type 9) battle returns to its script; a
+  trainer with a continue script runs it (ROM: pokefirered battle_setup.c). A stage won on the world map instead runs its boss scene's ROM script
+  headless (the badge, the TM, the Running Shoes' var), so the story state is the same either way.
+- The starter is the ball the player takes in Oak's lab (ROM script); the run is made at that moment.
+- INPUT: A advances / talks / reads, holding B fast-forwards a scene (text at once, everything 4x) and runs when walking; START skips the scene (the
+  script runs on with every wait done at once -- every var, flag, item and Pokemon still happens -- and stops at a choice, which the player answers,
+  and at a battle); START when nothing runs opens the menu (CHRONICLE, PARTY, SAVE, WORLD MAP, TITLE); SELECT opens the Chronicle.
+- THE CHRONICLE: EVENTS lists every beat seen, named by its first ROM line; A plays it again from the moment it began (nothing it does is kept).
+  LOG lists the last 200 ROM messages shown. The save keeps ADDRESSES only; the text is decoded from the ROM each time.
+- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 5 (progress.js). A run saved before the
+  story (schemas 1-4) is SETTLED on CONTINUE: the ROM beat scripts before its next stage run headless, so it plays on from the right chapter.
+- Interpreter choices: a special the table does not list does nothing and answers 0; an unknown multichoice answers its default; a door animation
+  is 16 frames; story items (key items, gifts) are kept in the story state (`checkitem` reads them), not in the battle BAG.
+
+
 ## Track A: BREAK, fainting modes, the difficulty curve (2026-12-16; rules version 3, features `break` and `curve`: CONTRACT.md "Rule features")
 
 ### Break (feature `break`; site choice after Fire Emblem Engage)

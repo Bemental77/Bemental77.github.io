@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "note": "FNV-1a of each story scene picture (240x160 RGBA); hashes only",
+ "frames": {
+  "card": "fc8fc9cb",
+  "bedroom": "c4a0fc64",
+  "menu": "d350a689",
+  "pallet": "ecbac67e",
+  "emote": "9569f7da",
+  "message": "0339741b",
+  "monpic": "a315d74a",
+  "yesno": "c613dd48",
+  "chronicle_events": "3edd11ce",
+  "chronicle_log": "eddfd070",
+  "deploy_rival": "93c6238a",
+  "refused": "f1a707da",
+  "world_story_mark": "e9177476"
+ }
+}
