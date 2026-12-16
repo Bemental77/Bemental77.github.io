@@ -194,6 +194,20 @@ export const WORDS = Object.freeze({
   txAiGuard: 'AI GUARD',
   txAiBoss: 'AI BOSS',
   // [genre:words] end
+  // [story:words] begin -- the story mode's own words (story_mode.js); every line a ROM character says is the ROM's
+  chapterNo: 'CHAPTER {n}',              // the chapter card's label over the ROM section name (FFT)
+  storyRow: 'STORY',                     // world-map menu: walk the chapter waiting at this node
+  storyLater: 'NOT YET',                 // a ROM trainer whose stage comes later in the campaign order
+  storyNoStage: 'NO BATTLE HERE',        // a ROM trainer with no campaign stage
+  ow_chronicle: 'CHRONICLE',
+  ow_party: 'PARTY',
+  ow_save: 'SAVE',
+  ow_world: 'WORLD MAP',
+  ow_title: 'TITLE',
+  chronEvents: 'EVENTS',
+  chronLog: 'LOG',
+  chronEmpty: 'NOTHING YET',
+  // [story:words] end
 });
 
 const used = new Set();

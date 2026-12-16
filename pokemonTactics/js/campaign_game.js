@@ -21,7 +21,10 @@
 // Pure ES module: no DOM, no clock, no storage. NOTHING ROM-DERIVED IS WRITTEN HERE.
 
 import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildUvKit, fillPlayer } from './game.js';
-import { loadStory, regionIds, regionManifest } from './story.js';
+import { loadStory, regionIds, regionManifest, sectionName, romText } from './story.js';
+import { createStoryMode } from './story_mode.js';
+import { OPS_FRLG } from './script_ops_frlg.js';
+import { readFrlgTrainer, FRLG, romName } from './rom_frlg.js';
 import { loadRegion } from './world.js';
 import { memberUnits } from './units.js';
 import { createCampaign } from './campaign.js';
@@ -33,7 +36,10 @@ import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
 
-export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null }) {
+//   THE STORY: beatFiles[id] (story.beats.<id>.json, boot.js fetches them) gives zone `id` its story mode (story_mode.js) when an engine table for
+//   its `engine` is here: opsTables (default { frlg: OPS_FRLG }; the Emerald-engine table joins it as opsTables.emer). G.regions[id].storyMode.
+export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null, beatFiles = null, opsTables = null }) {
+  const OPS = { frlg: OPS_FRLG, ...(opsTables || {}) };
   const kit = kit0 || buildKit({ rom, textManifest });
   const quick = buildGame({ rom, manifest, kit });
   // THE ZONES: every region of the story manifest that LOADS (its story and its world from its ROM); one that throws is left out (regionErrors), never
@@ -63,6 +69,17 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         stageGame: (i, starter, members, bag = null, plain = false) => buildCampaignStage(zk, { entry: st.stages[i].entry, trainers: named(st.stages[i].trainers(starter)), members, bag, extra: plain ? [] : extraFoes(st.stages[i].entry, rg, i), plain }),
         wildGame: (nodeIdx, foes, members, bag = null, plain = false) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain }),
       };
+      const bf = beatFiles && beatFiles[id];
+      if (bf && OPS[bf.engine] && (bf.rom || 'sg') === romOf(id)) {
+        const rm = regionManifest(storyManifest, id), P = zk.pack;
+        const rival = rm.rivals && Object.values(rm.rivals)[0];
+        let rivalName = '';
+        try { const t = rival && zk.zoneRom === 'uv' ? readFrlgTrainer(zk.rom, P, rival.trainer[0]) : null; rivalName = t ? t.name : ''; } catch (_e) { rivalName = ''; }
+        regions[id].storyMode = createStoryMode({ id, rom: zk.rom, ops: OPS[bf.engine], world: zk.world, beatFile: bf, manifest: rm,
+          sectionName: (sec) => sectionName(zk.rom, rm.sectionNames, sec), rivalName: () => rivalName,
+          speciesName: (sp) => (P.species[sp] ? P.species[sp].label || P.species[sp].name : ''), itemName: (it) => (zk.zoneRom === 'uv' ? (it > 0 && it < FRLG.items.count ? romName(zk.rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen) : '') : P.items && P.items[it] ? P.items[it].name : ''),
+          moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a) });
+      }
       delete regionErrors[id];
     } catch (e) { if (!order.length && id === all[0]) throw e; regionErrors[id] = String((e && e.message) || e); }
   }
