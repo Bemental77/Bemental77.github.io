@@ -29,6 +29,7 @@ import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
 import { fallbacks } from './words.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
+import { roomFromQuery } from './versus_link.js';
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
 const STEP_MS = 1000 / GBA_FPS;
@@ -60,6 +61,27 @@ async function main() {
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
   const mbs = (n) => (n / 1048576).toFixed(1);
+
+  /* ---- VERSUS (versus_boot.js, loaded on first use): while it is open it owns the picture and the input; leaving returns to the title ---- */
+  let vs = null, vsSha = '';
+  let hintMode = 'game', repaintHint = null;     // the hint under the picture: 'game' | VERSUS 'lobby' | VERSUS 'battle' (draw() repaints it on a change)
+  const vsOn = () => !!(vs && vs.active());
+  async function openVersus(at) {
+    try {
+      if (!vs) { const m = await import('./versus_boot.js'); vs = m.createVersusHost({ G, win: window, romSha: vsSha, onExit: () => { hook.versus = false; } }); }
+      await vs.open(at || {});
+      hook.versus = true;
+    } catch (e) { loopFault('versus', e); }
+  }
+  const TEXT_KEYS = { Backspace: 'backspace', Enter: 'enter', Escape: 'escape', Delete: 'delete', ArrowLeft: 'left', ArrowRight: 'right', Home: 'home', End: 'end' };
+  window.addEventListener('keydown', (e) => {
+    if (!vsOn() || !vs.wantsText() || dialogOpen || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const k = e.key;
+    if (typeof k === 'string' && k.length === 1) vs.type({ text: k }); else if (TEXT_KEYS[k]) vs.type({ key: TEXT_KEYS[k] }); else return;
+    e.preventDefault(); e.stopPropagation();
+  }, true);
+  window.addEventListener('paste', (e) => { if (!vsOn() || !vs.wantsText()) return; const t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (t) { e.preventDefault(); const m = /[?&](?:room|np)=([A-Za-z0-9]{4,8})/.exec(t); vs.type({ text: m ? m[1] : t }); } });
+  /* ---- (end VERSUS) ---- */
 
   /* ---- errors: the Arena's one error experience ---- */
   function showError(info) {
@@ -167,6 +189,7 @@ async function main() {
     T = st ? st.game.tactics : game.tactics;
     for (const e of r.effects || []) {
       if (e.type === 'controls') openControls();
+      if (e.type === 'versus') openVersus();
       if (e.mode === 'quick' && (e.type === 'start' || e.type === 'badSave')) clearSave();
       if (e.mode === 'campaign' && e.type === 'badSave') { const raw = get(CAMP_KEY); if (raw) put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); lastWritten.campaign = null; }
       if (e.type === 'newRun') { drop(CAMP_KEY); lastWritten.campaign = null; }
@@ -176,17 +199,20 @@ async function main() {
     }
     writeSave();
   }
-  const press = (a) => { if (!camp) return; run(G.press(camp, a)); };
-  const pointer = (ev) => { if (!camp) return; run(G.pointer(camp, ev)); };
-  const typeText = (input) => { if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
+  const press = (a) => { if (vsOn()) { vs.press(a); return; } if (!camp) return; run(G.press(camp, a)); };
+  const pointer = (ev) => { if (vsOn()) { vs.pointer(ev); return; } if (!camp) return; run(G.pointer(camp, ev)); };
+  const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
 
   /* ---- drawing ---- */
   const img = new ImageData(SCREEN_W, SCREEN_H);
   let lastSpoken = '', renders = 0;
   function draw() {
-    const f = G.render(camp);
+    const f = vsOn() ? vs.render() : G.render(camp);
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
-    speak(C.view(camp));
+    if (!vsOn()) speak(C.view(camp));
+    // VERSUS: the hint under the picture follows the lobby / match (the battle keys only in a match)
+    const vk = vsOn() && vs.V() ? (vs.V().state().scene === 'battle' ? 'battle' : 'lobby') : 'game';
+    if (vk !== hintMode) { hintMode = vk; if (repaintHint) repaintHint(); }
   }
   // a plain-text mirror of the picture for screen readers (the canvas itself has only a static label)
   function speak(v) {
@@ -213,9 +239,9 @@ async function main() {
 
   /* ---- a REAL KEYBOARD types into the Arena's text entry while it is open (the Arena's rule, pokemonarena/js/boot.js): printable keys, Backspace, Enter,
    *      Escape, Delete, Home / End and left / right are text, taken before the input layer can read M as A or N as B ---- */
-  const TEXT_KEYS = Object.freeze({ Backspace: 'backspace', Enter: 'enter', Escape: 'escape', Delete: 'delete', ArrowLeft: 'left', ArrowRight: 'right', Home: 'home', End: 'end' });
+  // (TEXT_KEYS is declared once, above, with the VERSUS text entry)
   window.addEventListener('keydown', (e) => {
-    if (!G || !G.entry() || dialogOpen || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229) return;
+    if (!G || vsOn() || !G.entry() || dialogOpen || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229) return;
     let inp = null;
     if (Object.prototype.hasOwnProperty.call(TEXT_KEYS, e.key)) inp = { key: TEXT_KEYS[e.key] };
     else if (typeof e.key === 'string' && e.key.length === 1) inp = { text: e.key };
@@ -240,12 +266,15 @@ async function main() {
       const keysEl = els.keys, first = keysEl.textContent;
       const tail = (src) => {
         const g = (a) => { try { return input.glyph(a, src) || ''; } catch (_e) { return ''; } };
+        if (hintMode === 'lobby') return src === 'keyboard' || src === 'gamepad' ? 'UP to the page name, then LEFT / RIGHT (or ' + g('l') + ' / ' + g('r') + '): squad page \u00b7 ' + g('start') + ': READY' : 'tap the page name: next squad page';
+        if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return g('a') + ' on an empty cell or ' + g('start') + ': END TURN or FORFEIT' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
         if (src === 'keyboard' || src === 'gamepad') return g('a') + ' on an empty cell or ' + g('start') + ': END TURN' + ' \u00b7 ' + g('a') + ' on a foe: its range' + ' \u00b7 ' + g('l') + ' / ' + g('r') + ': next ready unit';
         if (src === 'mouse' || src === 'touch') return 'an empty cell: END TURN \u00b7 a foe: its range';
         return '';
       };
       const paint = (src) => { const t = hintFor(input, src, { menu: false, pad: () => touchPad }), x = t ? tail(src) : ''; keysEl.textContent = t ? t + (x ? ' \u00b7 ' + x : '') : first; keysEl.dataset.hintSource = t ? src : ''; };
       input.on('source', (e) => paint(e.source));
+      repaintHint = () => { if (input.sourceKnown) paint(input.lastSource); };
       input.on('bindings', () => { if (input.sourceKnown) paint(input.lastSource); });
     }
     const toLocal = input.mapClientToLogical(canvas, SCREEN_W, SCREEN_H);
@@ -270,7 +299,7 @@ async function main() {
       requestAnimationFrame(loop);
       try {
         const dt = Math.min(250, now - last); last = now;
-        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; run(G.tick(camp)); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vs.tick(); else run(G.tick(camp)); } if (n >= 8) acc = 0; }
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
     };
@@ -290,12 +319,13 @@ async function main() {
       cview: () => C.view(camp),
       press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
-      tick: (n = 1) => { for (let i = 0; i < n; i++) run(G.tick(camp)); draw(); return C.view(camp).mode || camp.scene; },
+      tick: (n = 1) => { for (let i = 0; i < n; i++) { if (vsOn()) vs.tick(); else run(G.tick(camp)); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
       type: (input) => { typeText(input); return G.entry(); },
       entry: () => G.entry(),
       me: () => camp.me,
       account: () => (acct ? { row: acct.row(), status: acct.status } : null),
       refreshAccount: async () => { if (acct) { await acct.refresh(); applyMe(); } return camp.me; },
+      versusHost: () => vs,
       pause: (v) => { hook.paused = !!v; },
       busy: () => T.busy(model),
       hash: () => (model ? T.hash(model) : ''),
@@ -365,6 +395,9 @@ async function main() {
     if (verify) window.requestAnimationFrame(() => window.setTimeout(() => verify().then(() => { hook.rom.verified = true; }, recalledCopyFailed), 0));
     focusCanvas();
     runLoop();
+    vsSha = sha256;
+    const at = roomFromQuery(location.search);
+    if (at) openVersus(at);           // a friend's VERSUS link (or a reload of a match): straight into the room
   }
 
   const loaded = await load(earlyLoad);

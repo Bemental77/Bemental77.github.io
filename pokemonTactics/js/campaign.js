@@ -100,7 +100,7 @@ export function createCampaign(host) {
   function titleRows(c) {
     const rows = [];
     if (c.saved || c.quickSave) rows.push({ id: 'continue', label: word('continue') });
-    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') });
+    rows.push({ id: 'new', label: word('newGame') }, { id: 'quick', label: word('quick') }, { id: 'versus', label: word('versus') });     // VERSUS: versus.js (boot.js hands the picture to it)
     if (host.looks) rows.push({ id: 'trainer', label: word('trainer') });
     rows.push({ id: 'controls', label: word('controls') });
     return rows;
@@ -385,6 +385,7 @@ export function createCampaign(host) {
         const id = rows[c.cur].id;
         if (id === 'controls') { fx.push({ type: 'controls' }); return out(); }
         if (id === 'trainer') { openProfile(c, 'title'); return out(); }
+        if (id === 'versus') { fx.push({ type: 'versus' }); return out(); }
         if (id === 'new') { c.scene = 'starter'; c.cur = 1; c.confirm = null; c.run = null; return out(); }
         if (id === 'quick') { c.scene = 'quick'; c.inner = host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed); if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out(); }
         if (id === 'continue') {

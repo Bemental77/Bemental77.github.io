@@ -102,6 +102,8 @@ node tools/pokemonTactics_screen_test.mjs       # key frames of a whole scripted
 node tools/pokemonTactics_rule_audit_test.mjs   # the asset rule: files, manifest keys, drawing, every drawn string accounted for
 TACTICS_PORT=8400 TACTICS_CDP=9600 node tools/pokemonTactics_page_test.mjs   # headless Chrome (muted, throwaway profile): keyboard win, tap turn, error screens
 TACTICS_PORT=9300 TACTICS_CDP=10500 node tools/pokemonTactics_controls_test.mjs   # the touch pad against its rules at 6 sizes x normal / fullscreen, and every button tapped
+
+node tools/pokemonTactics_versus_test.mjs      # VERSUS protocol + lobby in Node: a modified peer refused, forfeit, rematch, squad header
 node tools/pokemonTactics_campaign_test.mjs    # the campaign: ROM story, progression math, save + corruption, stage sanity, a Node journey
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_campaign_test.mjs   # + phone journey: new game, starter, stage 1, reload, CONTINUE, mid-stage reload
 node tools/pokemonTactics_world_test.mjs       # the world map: region picture, nodes, roads, unlock order, ROM wild tables, wild battle + recruit, Center, party, save v2 + migration
