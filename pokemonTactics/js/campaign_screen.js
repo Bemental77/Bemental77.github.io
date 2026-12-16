@@ -22,6 +22,7 @@ import { lookPaint } from '../../pokemonarena/js/look_paint.js';
 import { trainerFront } from '../../pokemonarena/js/speciesgfx.js';
 import { bitmapToRGBA } from '../../pokemonarena/js/gfxcodec.js';
 import { createTextEntryScreen } from '../../pokemonarena/js/textentry_screen.js';
+import { createMartScreen } from './mart_screen.js';                 // [mart]
 
 export const WORLD_SHADE = Object.freeze({ locked: 8 });     // BLDY EVY of a node the story has not reached yet
 
@@ -105,6 +106,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     return s;
   }
   const entryScreen = createTextEntryScreen(ui, h);
+  const martScreen = createMartScreen({ ui: ui0, h, items, TEXT });          // [mart] the POKe MART (SoulGold's shop art in every zone)
   const corners = (() => {
     const f = new Frame(); f.rgba.fill(0);
     ui.drawWindow(f, 6, 6, 16, 16);
@@ -289,6 +291,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         break;
       }
       case 'member': memberCard(f, v); break;
+      case 'mart': martScreen.draw(f, v, world); break;                 // [mart] the zone's own mart room under SoulGold's shop frame
       case 'profile': profile(f, v); break;
       case 'hub': {
         bg(f, 0);

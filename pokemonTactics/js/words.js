@@ -197,6 +197,9 @@ export const WORDS = Object.freeze({
   txAiGuard: 'AI GUARD',
   txAiBoss: 'AI BOSS',
   // [genre:words] end
+  // [mart] begin -- the POKe MART row of a town's menu (the shop's own words are the ROM's: mart.js SHOP_TEXT)
+  mart: 'POK{E} MART',
+  // [mart] end
 });
 
 const used = new Set();

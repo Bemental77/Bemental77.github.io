@@ -32,6 +32,10 @@ import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 // [genre:stage] begin
 import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
+// [mart] begin
+import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode } from './mart.js';
+import { prizeOf, startMoney } from './money.js';
+// [mart] end
 
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null }) {
   const kit = kit0 || buildKit({ rom, textManifest });
@@ -76,8 +80,22 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   /** the zones the CHOOSE A STARTING ZONE list shows, in the manifest's order: loaded or still waiting for their ROM; never a hidden one, a failed
    *  ROM's or one that threw */
   const zones = () => all.filter((id) => !hiddenOf(id) && !failed.has(romOf(id)) && !(id in regionErrors)).map((id) => ({ id, ready: !!regions[id] })).filter((z) => z.ready || !kits[romOf(z.id)]);
+  // [mart] begin -- money, the POKe MARTs and the field items' ROM lines (campaign.js host.shop): the shop's windows, words and items are SoulGold's in
+  // every zone; a zone's stock, prize money, starting money and clerk greeting are its own ROM's (RULES.md "Money, Marts, items")
+  const zoneRomBytes = (zone) => (romOf(zone) === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom);
+  const shop = {
+    text: (k, vals = [], codes = {}) => romFill(kit.rom, SHOP_TEXT[k], vals, codes),
+    field: (k, vals = [], codes = {}) => romFill(kit.rom, FIELD_TEXT[k], vals, codes),
+    stock: (zone, node, progress) => stockOf({ sg: kit.rom, uv: kits.uv ? kits.uv.rom : null, pack: regions[zone] ? regions[zone].pack : kit.pack, kit: kit.items }, zone, node, progress),
+    prize: (zone, trainers) => (zoneRomBytes(zone) ? prizeOf(zoneRomBytes(zone), romOf(zone), trainers) : 0),
+    startMoney: (zone) => (zoneRomBytes(zone) ? startMoney(zoneRomBytes(zone), romOf(zone)) : 0),
+    greet: (zone) => { const M = MART_ROM[zone], r = M ? (M.rom === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) : null; return r ? romFill(r, M.greet) : ''; },
+    bye: (zone) => { const M = MART_ROM[zone], r = M ? (M.rom === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) : null; return r ? romFill(r, M.bye) : ''; },
+    room: (zone, node) => { const n = martNode(zone, node); return n ? { group: n.room[0], num: n.room[1] } : null; },
+  };
+  // [mart] end
   const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
-    setPlayer: (name) => { playerName = name || word('playerDefault'); } });
+    setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */ });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items });
   const slot = createEntrySlot();
   let done = null;
@@ -104,7 +122,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };
   /** progress.js decodeSave's world argument: the node ids, the start, each stage's node, which nodes hold wild battles. */
   //  (zones) saveWorld.regions[id] is the same for each region, with its story length; saveWorld itself is the first region's (older callers)
-  const worldOf = (id) => { const rg = regions[id].region; return { ids: rg.nodes.map((n) => n.id), start: rg.nodes[rg.start].id, nodeOfStage: (i) => rg.nodes[C.nodeOfStage(i, id)].id, wild: (nid) => rg.nodes.some((n) => n.id === nid && !!n.wild && !!n.field), storyLen: regions[id].story.stages.length }; };
+  const worldOf = (id) => { const rg = regions[id].region; return { ids: rg.nodes.map((n) => n.id), start: rg.nodes[rg.start].id, nodeOfStage: (i) => rg.nodes[C.nodeOfStage(i, id)].id, wild: (nid) => rg.nodes.some((n) => n.id === nid && !!n.wild && !!n.field), storyLen: regions[id].story.stages.length, startMoney: shop.startMoney(id) /* [mart] */ }; };
   const saveWorld = { ...worldOf(order[0]), order: order.slice(), regions: Object.fromEntries(order.map((id) => [id, worldOf(id)])) };
   const syncSave = () => { saveWorld.order = order.slice(); for (const id of order) if (!saveWorld.regions[id]) saveWorld.regions[id] = worldOf(id); };
   /** Hand over the second ROM's verified bytes: its zones load now (each one that throws is left out, regionErrors). -> the ids that loaded. */

@@ -5,6 +5,8 @@
 //   K.icon(id)      -> { width: 24, height: 24, rgba }     the ROM's own item icon (a missing icon -- the TM/HM records -- draws item 0's "?" icon)
 //   K.mini(id)      -> { width: 12, height: 12, rgba }     the same icon at half size (every other ROM pixel): the map marker over a carrier
 //   pocketOf(rom, id), heldOf(pack, holdEffect)          the record fields read here (see ITEM_REC)
+//   [mart] K.info(id) also carries price (the record's +0 u32), battleUsage (+0x22), type (+0x21), ball (+6 secondaryId of a Poke Ball, else 0),
+//          fieldUse (+8, the field-use function pointer) and effect (effectOf: the ROM item-effect bytes at the +0x10 pointer, decoded)
 //   wildHeld, dropDraw                                   re-exported from drops.js (the wild held-item rule and its seeded draw)
 //
 // ROM FACTS USED (pokemonarena/js/tables.js decodes name / desc / price / holdEffect / holdEffectParam; the rest is read here from the same 44-byte record):
@@ -19,6 +21,39 @@ import { decompressAny, tilesToBitmap, readPalette, bitmapToRGBA } from '../../p
 import { itemReason } from '../../pokemonarena/js/engine_support.js';
 
 export const ITEM_REC = Object.freeze({ flags: 0x1e, icon: 0x24, pal: 0x28 });
+// [mart] begin -- the rest of the 44-byte record this track reads (pokeemerald-expansion struct Item, checked against this ROM's bytes: Poke Ball +6 = 1,
+// Potion +0x22 = 1, Revive +0x22 = 9, Escape Rope +0x21 = 2; the dump is in tools/pokemonTactics_mart_test.mjs)
+export const ITEM_REC3 = Object.freeze({ price: 0x00, secondary: 0x06, fieldUse: 0x08, effect: 0x10, type: 0x21, battleUsage: 0x22 });
+/** battleUsage values (the expansion's EFFECT_ITEM_*), as this ROM's records carry them. */
+export const USE = Object.freeze({ NONE: 0, RESTORE_HP: 1, CURE_STATUS: 2, HEAL_AND_CURE: 3, INCREASE_STAT: 4, SET_MIST: 5, SET_FOCUS_ENERGY: 6, ESCAPE: 7, THROW_BALL: 8, REVIVE: 9, RESTORE_PP: 10 });
+/** The ITEM3 status bits of an item-effect record's byte 3 -> status.js st codes (1 sleep, 2 poison, 3 burn, 4 freeze, 5 paralysis, 6 toxic, 7 frostbite);
+ *  bit 0x01 is confusion (status.js conf). Freeze's bit also cures frostbite, poison's also toxic (the expansion's Ice Heal / Antidote). */
+export const CURE_BITS = Object.freeze([[0x20, [1]], [0x10, [2, 6]], [0x08, [3]], [0x04, [4, 7]], [0x02, [5]]]);
+/** The X items' byte 1 = the stat (the expansion's STAT_ order) -> the grid's stage key. */
+export const X_STAT = Object.freeze({ 1: 'atk', 2: 'def', 3: 'spe', 4: 'spa', 5: 'spd', 6: 'acc', 7: 'eva' });
+/** Decode the item-effect bytes at `at` (file offset; -1 = none) of an item whose battleUsage is `use` and holdEffectParam `param` -> the effect, or null.
+ *  The layout (pokeemerald-expansion item_effects.h): byte 0 bits 0x30 Dire Hit; byte 1 the X item's stat; byte 3 the status cures (CURE_BITS, 0x01
+ *  confusion, 0x40 level up, 0x80 Guard Spec.); byte 4 bits 0x01 / 0x02 EVs, 0x04 heal HP, 0x08 heal PP, 0x10 PP of one move, 0x40 revive; byte 5 EVs and
+ *  friendship; then one byte of data per data-carrying bit, in bit order from byte 4 bit 0 (EV HP, EV Atk, HP amount, PP amount), then byte 5's. An HP
+ *  amount of 255 is all of it, 254 half (a revive), 253 the level-up amount; a PP amount of 127 (0x7F) is all of it. */
+export function effectOf(rom, at, use, param) {
+  const e = { use, hp: 0, cure: 0, conf: false, revive: 0, stages: null, focus: 0, mist: false, pp: 0, ppOne: false, escape: use === USE.ESCAPE, ball: use === USE.THROW_BALL, levelUp: false };
+  if (!(at >= 0) || at + 7 > rom.length) return use ? e : null;
+  const b = rom.subarray(at, at + 16);
+  for (const [bit, sts] of CURE_BITS) if (b[3] & bit) for (const st of sts) e.cure |= 1 << st;
+  e.conf = !!(b[3] & 0x01);
+  e.levelUp = !!(b[3] & 0x40);
+  e.mist = !!(b[3] & 0x80);
+  if (b[0] & 0x30) e.focus = 2;                         // Dire Hit: Focus Energy (+2 critical-hit stages, the Generation III Focus Energy: INFERRED from the expansion source)
+  if (use === USE.INCREASE_STAT && X_STAT[b[1]]) e.stages = { [X_STAT[b[1]]]: param | 0 };
+  let k = 6;
+  const take = () => b[k++];
+  if (b[4] & 0x01) take(); if (b[4] & 0x02) take();
+  if (b[4] & 0x04) { const v = take(); if (v === 253) e.levelUp = true; else if (b[4] & 0x40) e.revive = v === 255 ? 'full' : 'half'; else e.hp = v; }   // (Rare Candy: 0x44 + 253, the level-up heal)
+  if (b[4] & 0x08) { const v = take(); e.pp = v === 0x7f ? 'full' : v; e.ppOne = !!(b[4] & 0x10); }
+  return e;
+}
+// [mart] end
 export const POCKET = Object.freeze({ ITEMS: 0, MEDICINE: 1, BATTLE: 2, BALLS: 3, TMS: 4, MEGA: 5, BERRIES: 6, KEY: 7 });
 /** The bag's pocket order (the ROM's own pocket numbers; the bag lists Medicine, Berries and Battle items first, as they matter on the grid). */
 export const POCKET_ORDER = Object.freeze([1, 6, 2, 0, 3, 4, 5, 7]);
@@ -54,7 +89,11 @@ export function createItemKit(rom, pack) {
     const pocket = pocketOf(rom, id);
     const hold = heldOf(it.holdEffect) && itemReason(pack, id) === null;
     const heal = pocket === POCKET.MEDICINE && it.holdEffect === 0 && it.holdEffectParam > 0 ? it.holdEffectParam : 0;
-    v = Object.freeze({ id, name: it.name, desc: it.desc || '', pocket, holdEffect: it.holdEffect, param: it.holdEffectParam, hold, heal });
+    // [mart] the price, the battle use, the ball id, the field use and the effect (ITEM_REC3)
+    const a = recOf(id), battleUsage = rom[a + ITEM_REC3.battleUsage], ep = u32(rom, a + ITEM_REC3.effect);
+    const effect = effectOf(rom, ep >= 0x08000000 && ep - 0x08000000 < rom.length ? ep - 0x08000000 : -1, battleUsage, it.holdEffectParam);
+    v = Object.freeze({ id, name: it.name, desc: it.desc || '', pocket, holdEffect: it.holdEffect, param: it.holdEffectParam, hold, heal,
+      price: it.price >>> 0, battleUsage, type: rom[a + ITEM_REC3.type], ball: pocket === POCKET.BALLS && battleUsage === USE.THROW_BALL ? rom[a + ITEM_REC3.secondary] : 0, fieldUse: u32(rom, a + ITEM_REC3.fieldUse), effect });
     infos.set(id, v);
     return v;
   }
