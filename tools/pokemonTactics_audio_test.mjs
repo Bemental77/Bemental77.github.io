@@ -51,7 +51,7 @@ function begin(m) { while (m.cur !== m.run.roster.length) m = C.press(m, 'right'
 const songs = [], cries = [], frames = [];
 const rec = (m, prev) => { const s = A.songFor(m, plan); const k = m.scene + ' ' + (s ? s.key + (s.then ? '>' + s.then : '') : '-'); if (songs[songs.length - 1] !== k) songs.push(k); if (prev) for (const x of A.criesBetween(prev, m)) cries.push(x); return m; };
 /** One frame of a battle, for the ORDER checks: the song, the stage's own scene and current animation step, the cries and hit sound this step asked for. */
-const frame = (prev, m) => { const s = A.songFor(m, plan), cur = m.inner && m.inner.cur; frames.push({ scene: m.scene, inner: m.inner ? m.inner.scene : null, cur: cur ? cur.k : null, song: s ? s.key : null, cries: A.criesBetween(prev, m), hit: A.hitSoundBetween(prev.inner, m.inner) }); };
+const frame = (prev, m) => { const s = A.songFor(m, plan), cur = m.inner && m.inner.cur, q0 = m.inner && m.inner.queue && m.inner.queue[0]; frames.push({ scene: m.scene, inner: m.inner ? m.inner.scene : null, cur: cur ? cur.k : null, endNext: !cur && !!q0 && (q0.k === 'clear' || q0.k === 'over'), song: s ? s.key : null, cries: A.criesBetween(prev, m), hit: A.hitSoundBetween(prev.inner, m.inner), cues: A.cuesBetween(prev.inner, m.inner) }); };
 function fight(m, scene = 'battle') {
   const p = makePlayer(C.stage(m).game);
   for (let i = 0; i < 300000 && m.scene === scene && !(m.inner && m.inner.scene === 'result'); i++) { const k = p.next(m.inner); if (k === null) break; const n = k === 'tick' ? C.tick(m).model : C.press(m, k).model; rec(n, m); frame(m, n); m = n; }
@@ -68,7 +68,7 @@ function journey(seed, starterIdx) {
   m = fight(rec(begin(m)));
   if (m.scene === 'lost') return null;
   while (m.scene === 'story') m = rec(C.press(m, 'a').model);
-  { const p = m; m = rec(C.press(m, 'a').model, p); }
+  for (let i = 0; i < 40 && m.scene === 'gain'; i++) { const p = m; m = rec(C.press(m, 'a').model, p); }     // (tfix-4) the EXP bars fill, the level-up pages, NEXT
   if (m.scene === 'recruit') { const p = m; m = rec(C.press(m, 'a').model, p); }
   m = rec(walkTo(m, 'route30'));
   m = rec(menuTo(m, 'wild'));
@@ -94,9 +94,12 @@ if (JR) {
   c.ok(JR.cries.some((x) => x.mode === 'normal'), 'choosing the starter (or a recruit) plays its cry', J(JR.cries.slice(0, 4)));
   c.ok(JR.cries.some((x) => x.mode === 'faint'), 'a unit that faints plays its faint cry', J(JR.cries.length));
   // THE ORDER (owner: "it places a battle win before the fight outcome is shown"): the win / loss music never plays while the battle is still being
-  // shown -- it waits for the stage's own result (the last attack, its HP drain, the faint and the "fainted!" line all come first)
-  const early = JR.frames.filter((f) => (f.scene === 'battle' || f.scene === 'quick') && f.inner !== 'result' && /^(victory|defeat)/.test(f.song || ''));
+  // shown -- it waits for the stage's end (the last attack, its HP drain, the faint and the "fainted!" line all come first). (tfix-4, F83) It starts
+  // with the VICTORY banner held over the map (model.js 'clear'), before the result
+  const early = JR.frames.filter((f) => (f.scene === 'battle' || f.scene === 'quick') && f.inner !== 'result' && f.cur !== 'clear' && f.cur !== 'over' && !(f.cur === null && f.endNext) && /^(victory|defeat)/.test(f.song || ''));
   c.eq(early.length, 0, 'no frame plays the victory / defeat music while the battle is still on screen', J(early.slice(0, 3)));
+  const firstWin = JR.frames.find((f) => /^(victory|defeat)/.test(f.song || ''));
+  c.ok(!!firstWin && (firstWin.cur === 'clear' || firstWin.endNext), 'the victory music starts with the VICTORY banner (the clear step), before the result screen', J(firstWin));
   const faintCries = JR.frames.filter((f) => f.cries.some((x) => x.mode === 'faint'));
   c.ok(faintCries.length >= 2 && faintCries.every((f) => f.cur === 'faint'), 'every faint cry sounds on the first frame of the faint ANIMATION (' + faintCries.length + ' faints), not when the command is entered', J(faintCries.slice(0, 3)));
   const hits = JR.frames.filter((f) => f.hit);
@@ -111,8 +114,8 @@ if (JR) {
   if (q.scene === 'quick') q = fight(q, 'quick');
   const res = q.inner && q.inner.scene === 'result' ? q.inner.result : null;
   c.ok(!!res, 'the quick battle (seed 4) is played to its result', q.scene + ' ' + (q.inner && q.inner.scene));
-  const early = frames.filter((f) => f.inner !== 'result' && /^(victory|defeat)/.test(f.song || ''));
-  c.eq(early.length, 0, 'quick battle: no victory / defeat music before the result is on screen', J(early.slice(0, 3)));
+  const early = frames.filter((f) => f.inner !== 'result' && f.cur !== 'clear' && f.cur !== 'over' && !f.endNext && /^(victory|defeat)/.test(f.song || ''));
+  c.eq(early.length, 0, 'quick battle: no victory / defeat music before the VICTORY banner is on screen', J(early.slice(0, 3)));
   if (res) c.eq(A.songFor(q, plan), res.winner === 0 ? { key: 'victory_gym', then: null } : { key: 'defeat', then: 'result_lose' }, 'quick battle: the result screen plays the ' + (res.winner === 0 ? 'gym-leader victory' : 'defeat fanfare then the result music'));
 }
 // center, lost, quick
@@ -127,7 +130,7 @@ if (JR) {
   c.eq(A.songFor({ ...w, scene: 'bag' }, plan), A.songFor(w, plan), 'the BAG keeps the world map\'s song');
   c.eq(A.songFor({ ...w, scene: 'profile', prof: { from: 'world' } }, plan), A.songFor(w, plan), 'the TRAINER screen from the world map keeps its song');
   c.eq(A.songFor({ ...w, scene: 'profile', prof: { from: 'title' }, run: null }, plan), { key: 'title', then: 'title' }, 'the TRAINER screen from the title keeps the title song');
-  c.eq(A.songFor({ ...w, scene: 'loot', battle: { kind: 'wild', stage: -1 } }, plan), { key: 'victory', then: null }, 'the stage\'s items screen keeps the victory music');
+  c.eq(A.songFor({ ...w, scene: 'loot', battle: { kind: 'wild', stage: -1 } }, plan), { key: 'item', then: 'victory' }, 'the stage\'s items screen plays the ROM item fanfare, then the victory music (F88)');
   for (const sc of ['title', 'starter', 'world', 'party', 'member', 'bag', 'profile', 'center', 'deploy', 'story', 'gain', 'loot', 'recruit', 'lost']) c.ok(!!A.songFor({ ...w, scene: sc, prof: { from: 'world' }, gain: { rows: [] }, pending: null, battle: { kind: 'wild', stage: -1 } }, plan), 'scene ' + sc + ' has a song');
 }
 // CONTINUE after a reload: the saved roster appears, but nobody JOINED -- no cry (there used to be one)
@@ -169,7 +172,9 @@ if (JR) {
   au.update({ ...b, scene: 'loot' }); await settle();                                   // A on the EXP screen while the level-up fanfare plays
   c.eq((director.state().cur || {}).index, I('levelup'), 'the next screen does NOT cut the level-up fanfare (it used to restart the victory music after 10 ticks)', J(played));
   ended(I('levelup')); await settle(); au.update({ ...b, scene: 'loot' }); await settle();
-  c.eq(played, [I('victory'), I('levelup'), I('victory')], 'the victory music follows the fanfare when it ends', J(played));
+  c.eq(played, [I('victory'), I('levelup'), I('item')], 'the spoils\' item fanfare waits for the level-up fanfare to end, then plays', J(played));
+  ended(I('item')); await settle(); au.update({ ...b, scene: 'loot' }); await settle();
+  c.eq(played, [I('victory'), I('levelup'), I('item'), I('victory')], 'the victory music follows the fanfares when they end', J(played));
   played.length = 0; au.update({ ...b, scene: 'world', run: { starter: S0, at: 'newbark', roster: [] } }); await settle();
   c.eq(director.state().want && director.state().want.key, plan.nodes[idx('newbark')], 'leaving for the map still changes the song at once');
   // a stage with NO recruit: the EXP screen goes straight to the world map (Cherrygrove, the first stage, every new game) -- the level-up fanfare used to be
@@ -284,7 +289,7 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
         if (k === 'tick') {
           // tick one at a time in the page until the game wants input again, logging every new sound with the step on screen at that tick
           const part = await p.eval(`(() => { const h = ${H}, out = []; for (let t = 0; t < 900; t++) { const n0 = h.audio().log.length; h.tick(1); const m = h.model(), L = h.audio().log;
-            for (let j = n0; j < L.length; j++) out.push({ ...L[j], cur: m.cur ? m.cur.k : null, scene: m.scene, why: 'tick' }); if (m.scene === 'result' || !h.busy()) break; } return out; })()`);
+            for (let j = n0; j < L.length; j++) out.push({ ...L[j], cur: m.cur ? m.cur.k : (m.queue && m.queue[0] ? 'next:' + m.queue[0].k : null), scene: m.scene, why: 'tick' }); if (m.scene === 'result' || !h.busy()) break; } return out; })()`);
           got.push(...part); continue;
         }
         const o = await p.eval(OBS);
@@ -302,7 +307,7 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
       c.ok(cries.length >= 1 && cries.every((e) => e.cur === 'faint'), 'browser: every faint cry sounded on the faint animation (' + cries.length + ')', J(cries.slice(0, 4)));
       c.ok(hitsB.length >= 2 && hitsB.every((e) => e.cur === 'drain'), 'browser: every hit SE sounded at the start of an HP drain (' + hitsB.length + ')', J(hitsB.slice(0, 4)));
       const res = got.filter((e) => e.op === 'want' && /^(victory|defeat)/.test(e.key || ''));
-      c.ok(res.length === 1 && res[0].scene === 'result', 'browser: the victory / defeat music is asked for once, on the result screen (not on the final press)', J(res));
+      c.ok(res.length === 1 && (res[0].cur === 'clear' || res[0].cur === 'next:clear'), 'browser: the victory / defeat music is asked for once, on the VICTORY banner (not on the final press)', J(res));
       c.eq(busyPress.filter((e) => e.op === 'sfx' && e.key === 'se_select'), [], 'browser: A pressed while the attack plays out (' + probedBusy + ' times) plays no menu select sound', J(busyPress));
       c.ok(probedBusy >= 1, 'browser: the busy-press probe ran', probedBusy);
       if (endM.result && endM.result.winner === 0) {

@@ -16,7 +16,7 @@ const settleC = (cc) => { const T = G.C.stage(cc).game.tactics; for (let i = 0; 
   const before = J(cc.run.roster);
   cc = G.press(cc, 'start').model;
   const v = G.C.view(cc).inner;
-  c.eq(J(v.menu.rows.map((r) => r.id)), J(['end', 'gxStatus', 'gxDanger', 'gxRewind', 'gxSpeed', 'gxRetreat', 'back']), 'the campaign map menu: END TURN / STATUS / DANGER / REWIND / SPEED / RETREAT / BACK');
+  c.eq(J(v.menu.rows.map((r) => r.id)), J(['end', 'gxStatus', 'gxDanger', 'gxRewind', 'gxSpeed', 'gxAnim', 'gxTick', 'gxRetreat', 'back']), 'the campaign map menu: END TURN / STATUS / DANGER / REWIND / SPEED / ANIM / CURSOR SE / RETREAT / BACK');
   c.eq(v.menu.rows[v.menu.cursor].id, 'back', 'it opens on BACK');
   cc = G.press(cc, 'up').model;
   let r = G.press(cc, 'a'); cc = r.model;
@@ -36,12 +36,12 @@ const settleC = (cc) => { const T = G.C.stage(cc).game.tactics; for (let i = 0; 
   const rec = G.C.saveRecord(cc);
   c.ok(rec && rec.record.battle === null, '... the battle is cleared from the save');
 }
-/* 1b. the 7-row campaign menu opening on the right does not run into the turn box (Violet Gym: the cursor starts on the left) */
+/* 1b. the 9-row campaign menu opening on the right does not run into the turn box (Violet Gym: the cursor starts on the left) */
 {
   let cc = settleC(campaignStage('violet-gym', { seed: 2 }));
   cc = G.press(cc, 'start').model;
   const v = G.C.view(cc).inner;
-  c.ok(v.menu.rows.length === 7 && v.menu.x >= 120 && !v.turnTag, 'Violet Gym: the 7-row menu on the right; the turn box steps aside', J({ n: v.menu.rows.length, x: v.menu.x, tag: !!v.turnTag }));
+  c.ok(v.menu.rows.length === 9 && v.menu.x >= 120 && !v.turnTag && v.menu.y + 9 * v.menu.pitch <= 158, 'Violet Gym: the 9-row menu (fits the picture) on the right; the turn box steps aside', J({ n: v.menu.rows.length, x: v.menu.x, tag: !!v.turnTag }));
   const f = G.render(cc); gold.check(c, 'campaign-mapmenu', frameHash(f)); console.log('png', png(f, 'campaign_mapmenu_gym'));
 }
 /* 2. the playtest's Sprout Tower 2F seeds 2 and 3 at L9: they finish by turn 30 or reach TIME UP; neither hangs */

@@ -10,11 +10,11 @@
     "bag-take-chip": "0aef11b5",
     "bag-take-member": "b2201064",
     "loot": "3998dcac",
-    "map-marker": "9f2a2f78",
-    "status-foe-held": "09cc7176",
-    "status-held": "6b323e1d",
-    "action-item": "07b8625f",
-    "items-menu": "a063c47d",
-    "item-used-message": "855111ce"
+    "map-marker": "dd610b06",
+    "status-foe-held": "f86871df",
+    "status-held": "3900cab0",
+    "action-item": "d39bcd36",
+    "items-menu": "f829714a",
+    "item-used-message": "c81a22f5"
   }
 }

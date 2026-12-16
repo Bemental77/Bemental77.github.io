@@ -188,6 +188,16 @@ export const WORDS = Object.freeze({
   txRetreat: 'RETREAT',
   txRetreatAsk: 'RETREAT?',
   // [genre:words] end
+  // battle presentation (tfix-4): the map's hit marks, the end-of-stage banner, the loss summary, the animation setting
+  miss: 'MISS',                           // over a unit that dodged (Fire Emblem's / FFT's map mark)
+  victory: 'VICTORY',                     // the end-of-stage banner and the EXP screen's header (FE's map-clear banner)
+  foesLeft: 'FOES LEFT {n}',              // the loss summary (F80)
+  rivalName: 'RIVAL',                     // the rival's name when the ROM's own spelling of it cannot be read (the ROM writes it as a placeholder)
+  txAnimOn: 'ANIM ON',                    // the ROM move animations as a cut-in (FE's battle animations ON)
+  txAnimMap: 'ANIM MAP',                  // on the map only: the strike, the blink, the number, and the move's ROM sounds
+  txAnimOff: 'ANIM OFF',                  // on the map only, the move's ROM sounds off (the hit sound stays)
+  txTickOn: 'CURSOR SE ON',               // the map cursor's tick sound
+  txTickOff: 'CURSOR SE OFF',
   // [genre:words] begin -- (continued)
   txTimeUp: 'TIME UP',
   txEndReady: '{n} READY. END TURN?',

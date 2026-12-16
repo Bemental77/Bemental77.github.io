@@ -21,6 +21,8 @@ import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
 import { replay } from './sim.js';
 import { createItemKit } from './items.js';
+import { romLines } from './romlines.js';
+import { word } from './words.js';
 // [genre:stage] begin
 import { applyStage } from './genre_stage.js';
 // [genre:stage] end
@@ -31,7 +33,7 @@ import { loadFrlgWorld } from './world_frlg.js';
 export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
   const p = pack || loadPack(rom, { verify: 'header', dexText: false });
   const items = createItemKit(rom, p);           // (items track) ROM item names, descriptions, pockets, icons
-  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id) }) };
+  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id) }), lines: romLines(rom) };
 }
 
 /**
@@ -47,6 +49,19 @@ export function buildUvKit(kit, uv) {
 }
 /** A ROM line with the player's name where FireRed's script names the player ({FD}{01}, rom_frlg.js frlgText's '{PLAYER}'). */
 export const fillPlayer = (s, name) => (typeof s === 'string' ? s.split('{PLAYER}').join(name) : s);
+
+/**
+ * F35: the name a trainer is called by in the battle lines. Two ROM spellings are not shown as they are: the PKMN ligature ({PK}{MN}: two 8-px mini
+ * glyphs that read as noise at the message box's size) is spelled out the way the ROM's own dialogue spells it, "Pokemon" (with the ROM's e-acute);
+ * and the rival, whose ROM trainer name is a placeholder ("???" or the {FD}{06} rival-name code the game fills in at run time), takes the name the
+ * ROM's own rival dialogue uses (romlines.js L.rival), else words.js 'rivalName'.
+ */
+export function foeNameOf(kit, t) {
+  const cls = String(t.className || '').split('{PK}{MN}').join('Pok\u00e9mon');
+  let nm = String(t.name || '');
+  if (!nm || /^\?+$/.test(nm) || nm.includes('{FD}') || /^\{[^}]*\}\S?$/.test(nm)) nm = (kit.lines && kit.lines.rival) || word('rivalName');
+  return (cls ? cls + ' ' : '') + nm;
+}
 
 function envFor(kit, stage, units, foeName, extra = {}) {
   const pack = kit.pack, text = kit.text, ui = kit.ui;
@@ -84,7 +99,7 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
   const trainer = readTrainer(kit.rom, pack, stage.trainer);
   if (!trainer) throw new Error('stage ' + entry.id + ': trainer ' + stage.trainer + ' is not in the ROM');
   const units = [...squadUnits(pack, stage.squad), ...foeUnits(pack, trainer)];
-  const env = envFor(kit, stage, units, trainer.className + ' ' + trainer.name);
+  const env = envFor(kit, stage, units, foeNameOf(kit, trainer));
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
@@ -109,7 +124,7 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   // [genre:stage] end
   const lead = trainers[trainers.length - 1].trainer;
   const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: t.intro })).filter((x) => x.text);
-  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */ });
+  const env = envFor(kit, stage, units, foeNameOf(kit, lead), { intro, campaign: true, bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */ });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {

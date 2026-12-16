@@ -32,6 +32,10 @@
     "deploy": {
       "hash": "ea5a386e",
       "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+    },
+    "battle": {
+      "hash": "2a89e621",
+      "why": "tfix-4 battle presentation (F164 / F93): nobody stands on the map before the send-out (the rival's Pokemon is not drawn yet while his first line is read), and the line types itself in at the ROM's text speed (looked at against the frame the code before drew: only the hidden unit and the dots typed so far differ)"
     }
   },
   "frames": {

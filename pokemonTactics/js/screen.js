@@ -148,8 +148,39 @@ export function createScreen({ ui, world, art, stage, items = null }) {
   }
 
   /* ---- the stage ---- */
+  // the hit blink / send-out silhouette: the sprite's own pixels mixed toward white (k 0..16), as the ROM's send-out and hit flashes do
+  const whites = new Map();
+  function whiteOf(key, rgba, k) {
+    const kk = key + '#' + k; let w = whites.get(kk);
+    // the GBA's brightness INCREASE (BLDY with BLDCNT effect 2) on the 5-bit value: c + ((31 - c) * EVY >> 4), expanded as the ROM colours are
+    const up = (c8) => { const c5 = c8 >> 3, o = c5 + (((31 - c5) * k) >> 4); return (o << 3) | (o >> 2); };
+    if (!w) { w = new Uint8Array(rgba.length); for (let i = 0; i < rgba.length; i += 4) { w[i] = up(rgba[i]); w[i + 1] = up(rgba[i + 1]); w[i + 2] = up(rgba[i + 2]); w[i + 3] = rgba[i + 3]; } if (whites.size > 400) whites.clear(); whites.set(kk, w); }
+    return w;
+  }
+  /** blit with the rows at or below `clipY` (frame coordinates) left out: a fainting unit sinks below the line it stood on */
+  function blitClip(f, w, hh, rgba, dx, dy, clipY) {
+    const rows = Math.max(0, Math.min(hh, clipY - Math.floor(dy)));
+    if (rows <= 0) return;
+    f.blit(w, rows, rgba.subarray(0, rows * w * 4), dx, dy);
+  }
+  function drawPop(f, u, cx, cy) {
+    // a damage number / MISS over the unit's body, in the ROM's big font, white with the ROM's dark text colour as an 8-way outline (FFT's rising
+    // number): it rises 10 px and stays. A critical / super-effective number is the ROM red inside the outline.
+    const p = u.pop, font = 'normal', w = h.width(font, p.text), x = Math.round(u.x - cx + CELL / 2 - w / 2), y = Math.round(u.y - cy - 6 - p.dy);
+    for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) h.text(f, font, p.text, x + ox, y + oy, TEXT.dark, null);
+    h.text(f, font, p.text, x, y, p.kind === 'crit' || p.kind === 'super' ? TEXT.red : TEXT.white, null);
+  }
+  function drawClear(f, c) {
+    if (!c.lines) return;
+    const g = { x: 32, y: 44, w: 176, h: 16 * Math.min(3, c.lines.length) + 2 };
+    ui.drawWindow(f, g.x, g.y, g.w, g.h);
+    h.textCentre(f, 'normal', c.lines[0], g.x + g.w / 2, g.y + 1, TEXT.red);
+    c.lines.slice(1, 3).forEach((ln, i) => { const ft = h.fitFont(ln, g.w - 4); h.textCentre(f, ft, ln, g.x + g.w / 2, g.y + 17 + i * 16); });
+  }
+  function fadeAll(f, evy) { const t = lutOf(Math.min(16, evy)); for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = t[f.rgba[i]]; f.rgba[i + 1] = t[f.rgba[i + 1]]; f.rgba[i + 2] = t[f.rgba[i + 2]]; } }
+
   function drawMap(f, v) {
-    const cx = v.cam.x, cy = v.cam.y;
+    const cx = v.cam.x + (v.shake ? v.shake.dx : 0), cy = v.cam.y + (v.shake ? v.shake.dy : 0);
     if (!bufAt || bufAt.x !== cx || bufAt.y !== cy) { world.renderView(map, ox + cx, oy + cy, SCREEN_W, SCREEN_H, buf); bufAt = { x: cx, y: cy }; }
     f.rgba.set(buf.under);
     const W = v.map.w;
@@ -164,10 +195,17 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     // the units, top to bottom (a 32x32 follower stands with its feet on its cell's bottom edge, centred on the cell); the unit under the cursor
     // is drawn last, so one standing just north of another is never hidden while you look at it
     const list = v.units.filter((u) => u.visible).slice().sort((a, b) => (a.top ? 1 : 0) - (b.top ? 1 : 0) || a.y - b.y || (a.id < b.id ? -1 : 1));
+    for (const u of v.units) if (u.ball) {                                // the ROM's Poke Ball dropping onto the cell the unit comes out on, then opening
+      let b = null; try { b = ui.ballRGBA ? ui.ballRGBA(1, u.ball.frame) : null; } catch (_e) { b = null; }
+      if (b) f.blit(b.w, b.h, b.rgba, u.x - cx + (CELL - b.w) / 2, u.y - cy + CELL - b.h - Math.max(0, 6 - 2 * u.ball.t));
+    }
     for (const u of list) {
-      const s = walker(u.species, u.dir, u.step);
-      const rgba = u.dim ? dimOf(u.species + ':' + u.dir + ':' + u.step, s.rgba) : s.rgba;
-      f.blit(s.width, s.height, rgba, u.x - cx - (s.width - CELL) / 2, u.y - cy + CELL - s.height);
+      const s = walker(u.species, u.dir, u.step), key = u.species + ':' + u.dir + ':' + u.step;
+      let rgba = u.dim ? dimOf(key, s.rgba) : s.rgba;
+      if (u.flash) rgba = whiteOf(key + (u.dim ? 'd' : ''), rgba, Math.min(16, u.flash));
+      const dx = u.x - cx - (s.width - CELL) / 2, dy = u.y - cy + CELL - s.height;
+      if (u.sink) blitClip(f, s.width, s.height, rgba, dx, dy + u.sink, u.y - cy + CELL);
+      else f.blit(s.width, s.height, rgba, dx, dy);
     }
     f.blit(SCREEN_W, SCREEN_H, buf.over, 0, 0);
     // (items track) a foe carrying an item: the ROM item icon at half size over its sprite's top-right (Fire Emblem's drop marker)
@@ -187,6 +225,8 @@ export function createScreen({ ui, world, art, stage, items = null }) {
       const em = emotes[u.emote.e]; if (!em) continue;
       f.blit(16, 16, em.frames[u.emote.f % em.frames.length], u.x - cx, u.y - cy - 26);
     }
+    if (v.fade) fadeAll(f, v.fade);                                        // a lost stage: the map fades toward black (BLDY), the windows stay readable
+    for (const u of v.units) if (u.pop && u.visible) drawPop(f, u, cx, cy);
     if (v.cursor) {
       const x = v.cursor.x - cx, y = v.cursor.y - cy, d = v.cursor.pulse ? 1 : 0;
       f.blit(6, 6, corners.tl, x - 3 - d, y - 3 - d); f.blit(6, 6, corners.tr, x + 13 + d, y - 3 - d);
@@ -349,6 +389,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     if (view.items) drawItems(f, view.items);
     if (view.forecast) drawForecast(f, view.forecast);
     if (view.banner) drawBanner(f, view.banner);
+    if (view.clear) drawClear(f, view.clear);
     if (view.status) { drawStatusScreen(f, view.status); gs.statusAi(f, view); }   // [genre:screen] (statusAi)
     gs.over(f, view);                                         // [genre:screen] strip, terrain window, banners, rewind, prompts, panel
     if (view.msg) h.drawMessage(f, view.msg);

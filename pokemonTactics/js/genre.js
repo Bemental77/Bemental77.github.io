@@ -27,6 +27,13 @@ export const GX = Object.freeze({
 });
 const HOLD_START = 30;                     // frames START is held DOWN (the input layer's isDown: A, B and START never repeat) to end the turn unasked
 
+/** (tfix-4) The battle-animation setting (Fire Emblem's): 'on' = the ROM move animation as a cut-in, 'map' = on the map with the move's ROM sounds,
+ *  'off' = on the map, no move sounds. The model never reads it (anim.js does); it is kept in m.gx so the map menu shows and changes it. */
+export const ANIMS = Object.freeze(['on', 'map', 'off']);
+export const animOf = (v) => (ANIMS.includes(v) ? v : 'on');
+export const nextAnim = (v, dir = 1) => ANIMS[(ANIMS.indexOf(animOf(v)) + ANIMS.length + (dir < 0 ? -1 : 1)) % ANIMS.length];
+const ANIM_WORD = Object.freeze({ on: 'txAnimOn', map: 'txAnimMap', off: 'txAnimOff' });
+
 export function createGenre(env, api) {
   const { ME, VS } = api;
   const W = env.stage.w;
@@ -35,7 +42,7 @@ export function createGenre(env, api) {
   const typesOf = env.combat && env.combat.typesOf ? env.combat.typesOf : () => [];
 
   function fresh(m) {
-    m.gx = { speed: speedOf(env.speed || DEFAULT_SPEED), danger: false, dk: null, dc: null, wheel: TW.fresh(), confirm: null, rw: null, fastUntil: 0, timeUp: 0, log: null, hold: 0 };
+    m.gx = { speed: speedOf(env.speed || DEFAULT_SPEED), anim: animOf(env.anim), tick: env.tick !== false, danger: false, dk: null, dc: null, wheel: TW.fresh(), confirm: null, rw: null, fastUntil: 0, timeUp: 0, log: null, hold: 0 };
   }
   const gx = (m) => { if (!m.gx) fresh(m); return m.gx; };
   /** The timing table at this moment: the setting, or 4x while B is held in the enemy phase (SKIP stays SKIP). */
@@ -63,6 +70,8 @@ export function createGenre(env, api) {
     rows.push({ id: 'gxDanger', label: word(g.danger ? 'txDangerOn' : 'txDangerOff'), disabled: false });     // (touch has no SELECT: the same toggle)
     rows.push({ id: 'gxRewind', label: word('txRewind', { n: g.wheel.charges }), disabled: !(g.wheel.charges > 0 && TW.depth(g.wheel) > 0) });
     rows.push({ id: 'gxSpeed', label: speedLabel(g.speed), disabled: false });
+    rows.push({ id: 'gxAnim', label: word(ANIM_WORD[animOf(g.anim)]), disabled: false });          // (tfix-4) the ROM move animations: ON / MAP / OFF
+    rows.push({ id: 'gxTick', label: word(g.tick === false ? 'txTickOff' : 'txTickOn'), disabled: false });   // (tfix-4) the map cursor's tick
     if (env.campaign) rows.push({ id: 'gxRetreat', label: word('txRetreat'), disabled: false });
     rows.push(base.find((r) => r.id === 'back'));
     return rows;
@@ -79,6 +88,8 @@ export function createGenre(env, api) {
     if (id === 'gxStatus') { m.mode = 'gxPanel'; m.menu = null; return true; }
     if (id === 'gxDanger') { g.danger = !g.danger; g.dk = null; refreshDanger(m); fx.push({ type: 'danger', on: g.danger }); m.mode = 'free'; m.menu = null; return true; }
     if (id === 'gxSpeed') { g.speed = nextSpeed(g.speed, 1); fx.push({ type: 'speed', value: g.speed }); return true; }
+    if (id === 'gxAnim') { g.anim = nextAnim(g.anim, 1); fx.push({ type: 'anim', value: g.anim }); return true; }
+    if (id === 'gxTick') { g.tick = g.tick === false; fx.push({ type: 'tick', value: g.tick }); return true; }
     if (id === 'gxRetreat') { g.confirm = { what: 'retreat', cur: 1 }; m.mode = 'gxConfirm'; m.menu = null; return true; }
     if (id === 'gxRewind') {
       if (!(g.wheel.charges > 0 && TW.depth(g.wheel) > 0)) return true;
@@ -127,6 +138,8 @@ export function createGenre(env, api) {
     if (m.mode === 'mapmenu' && (action === 'left' || action === 'right')) {
       const rows = api.mapRows(m), r = rows[m.menu.cursor];
       if (r && r.id === 'gxSpeed') { g.speed = nextSpeed(g.speed, action === 'left' ? -1 : 1); fx.push({ type: 'speed', value: g.speed }); return true; }
+      if (r && r.id === 'gxAnim') { g.anim = nextAnim(g.anim, action === 'left' ? -1 : 1); fx.push({ type: 'anim', value: g.anim }); return true; }
+      if (r && r.id === 'gxTick') { g.tick = g.tick === false; fx.push({ type: 'tick', value: g.tick }); return true; }
     }
     return false;
   }
@@ -176,7 +189,8 @@ export function createGenre(env, api) {
     switch (a.k) {
       case 'walk': { const end = a.path[a.path.length - 1], p = { x: end % W, y: (end / W) | 0 }; Object.assign(S[a.unit], { cell: end, x: p.x * 16, y: p.y * 16, ox: 0, oy: 0, step: 0, walking: false }); done(); return true; }
       case 'msg': { gx(m).log = a.lines.slice(-1); done(); return true; }
-      case 'bump': done(); return true;
+      case 'bump': case 'strike': case 'statfx': case 'useItem': done(); return true;
+      case 'sendout': for (const id of a.units) if (S[id]) S[id].visible = true; done(); return true;
       case 'drain': S[a.unit].hp = a.to; done(); return true;
       case 'faint': S[a.unit].visible = false; done(); return true;
       case 'hold': done(); return true;

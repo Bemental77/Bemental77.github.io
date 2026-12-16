@@ -28,6 +28,8 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/game.js` | builds one stage from the ROM: pack, world, ROM art, battle text, units, combat, the model and the renderer (the same in Node and Chrome) |
 | `js/model.js` | the state machine: `press` / `pointer` / `tick` / `view`, pure (a model in, a new model + effects out). Holds the sim state, the animation queue, the cursor, menus, camera |
 | `js/screen.js` | the renderer: `render(view)` -> a 240x160 RGBA frame, drawn only from ROM assets |
+| `js/anim.js` | the ROM move animations: the Arena's animator (`pokemonarena/js/move_anim.js`, unchanged) played as a Fire Emblem-style cut-in (ANIM ON), for its sounds only (MAP), or not at all (OFF); status animations for their sound (RULES.md "The battle presentation") |
+| `js/romlines.js` | ROM lines the battle text table lacks (grew to Lv. / learned / forgot / caught / whited out) and the rival's name, at pinned offsets, checked and searched for, composed at run time |
 | `js/frame.js` | the frame buffer and text helpers (the Arena hub's Frame, copied) |
 | `js/camera.js` | camera follow / centre / glide in 16 px cells |
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
@@ -107,7 +109,31 @@ The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, 
 | Lost | 391 (the ROM's only sad fanfare; a design choice) | music_map.js `defeat` |
 | Pokemon Center | heal fanfare 946, then 400 MUS-POKE-CENTER | sFanfares, name table |
 
-Cries: a unit that faints, a Pokemon that joins (starter, recruit). Menu sounds: the ROM's cursor / select / back SE in menus (not for the map cursor). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only).
+Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CURSOR SE is on (the map menu). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only).
+
+**The battle presentation's sounds (tfix-4)** are found BY NAME in the ROM's own song-name tables (the SoulGold build keeps the sound-test names: 269
+SE names from song 1 at 0x4CC990, 210 music names from song 349 at 0x4CCDC4; `audio.js romSongNames`), so no number is written in the code:
+
+| Moment | Sound | Where it comes from |
+|---|---|---|
+| The trainers' lines and the send-out | the trainer's own ENCOUNTER music (the rival: 860) | trainer row +29 (low 7 bits) -> the u16 table at 0x447620 |
+| The enemy phase | the FireRed/LeafGreen arrangement of the battle song (MUS-RG-VS-WILD / -TRAINER / -GYM-LEADER / -CHAMPION; the rival MUS-VS-RIVAL, a villain MUS-VS-AQUA-MAGMA) | name table; FE's phase music (site choice) |
+| The last foe of a trainer stage (of 2+) | the leader's battle song | site choice (FE's boss music) |
+| A phase banner | SE-MUGSHOT | name table |
+| A step onto a cell / over a ledge | SE-BRIDGE-WALK / SE-LEDGE | name table |
+| A miss | se_flee | music_map.js |
+| A stat up / down | SE-M-STAT-INCREASE / -DECREASE | name table |
+| An item used, a save | se_use_item, se_save | music_map.js |
+| Low HP | se_lowhp once when one of your units' drain ends in the red (0 < HP <= max / 5, the Arena's isLowHp); stopped when the exchange ends | the ROM's HandleLowHpMusicChanges rule |
+| The send-out | se_ball_open + the cry (a wild one: the cry) | music_map.js, cries |
+| The VICTORY banner | the victory music (or the defeat fanfare) starts with it | |
+| The EXP bars | SE-EXP as they start, SE-EXP-MAX on each level; the level-up fanfare on the level-up page | music_map.js |
+| A recruit | se_ball_throw, then MUS-CAUGHT as a fanfare (it plays to its end) | name table |
+| The spoils | the item fanfare, then the victory music | music_map.js `item` |
+| A move | its ROM battle animation's own sounds and cries (ANIM ON / MAP) | the animator |
+
+These are SoulGold songs: with the Ultra Violet soundtrack the music falls back to the scene's own key and the named SEs are silent. Test:
+`node tools/pokemonTactics_present_test.mjs` (`TACTICS_BROWSER=1` adds the page: the animator loads, a strike plays its cut-in, A ends it).
 
 ## Tests
 
@@ -148,6 +174,7 @@ The genre track (RULES.md "Genre track"), one at a time:
 ```bash
 node tools/pokemonTactics_danger_test.mjs      # danger cells = the union of every foe's reach + strike; SELECT / DANGER row; kept in the save
 node tools/pokemonTactics_tempo_test.mjs       # SPEED 1x / 2x / 4x / SKIP change frames only (same end state); SKIP enemy phase <= 25 % of 1x
+node tools/pokemonTactics_present_test.mjs     # the battle presentation: attack order, strike / number / miss / faint / VICTORY, typing, send-out, EXP screen, loss, sounds, ROM cut-ins
 node tools/pokemonTactics_retreat_test.mjs     # RETREAT, TIME UP at turn 31, Sprout 2F no longer deadlocks, the END TURN prompt and START held
 node tools/pokemonTactics_terrain_test.mjs     # terrain DEF / AVO: the forecast is exactly what resolve does over 200 seeds per class
 node tools/pokemonTactics_objective_test.mjs   # ROUT / DEFEAT / SURVIVE / HOLD THE MARK / SEIZE: a win and a loss each; banner; STATUS

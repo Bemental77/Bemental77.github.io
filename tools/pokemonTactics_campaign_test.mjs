@@ -310,7 +310,14 @@ if (won) {
   for (const id of G.order) for (const n of G.regions[id].region.nodes) names.add(n.name);     // (zones) every zone's ROM node names (the zone picker shows each start town)
   const lines = story.stages.flatMap((st) => story.starters.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
-  const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
+  // (tfix-4) the ROM's own battle lines the EXP screen and the loss screen print: the stat names (battle_text 'stat.*') and the level-up / learned /
+  // forgot / white-out lines (romlines.js), recognised by their ROM template (the placeholders filled with any ROM name or number)
+  for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) names.add(G.kit.text.compose('stat.' + k, {}));
+  const RL = G.kit.lines, esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tmpl = [RL.grew('\u0001', '\u0002'), RL.learned('\u0001', '\u0002'), RL.forgot('\u0001', '\u0002'), RL.whiteout('\u0001')].filter(Boolean)
+    .flatMap((t) => t.split(/\\p|\n/)).map((t) => new RegExp('^' + esc(t.trim()).replace(/\u0001|\u0002/g, '(.+)') + '$'));
+  const romLine = (s) => tmpl.some((re) => { const m = re.exec(s.trim()); return m && m.slice(1).every((x) => names.has(x) || /^\d+$/.test(x) || isLedgerText(x)); });
+  const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || romLine(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the campaign screens drew is a ROM name, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
   for (const k of ['newGame', 'quick', 'choose', 'thisOne', 'yes', 'no', 'story', 'cleared', 'deploy', 'begin', 'expGain', 'lvUp', 'evolved', 'recruit', 'skip', 'next']) {
     const s = WORDS[k].replace(/\{[a-z]\}/g, '1'); c.eq(G.kit.ui.safeText(s), s, 'campaign ledger word is in the ROM font: ' + k);

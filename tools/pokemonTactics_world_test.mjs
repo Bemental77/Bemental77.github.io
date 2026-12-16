@@ -160,14 +160,15 @@ function journey(seed, starterIdx) {
   m = fight(begin(m));
   if (m.scene === 'lost') return null;
   while (m.scene === 'story') m = C.press(m, 'a').model;
-  m = C.press(m, 'a').model; if (m.scene === 'recruit') m = C.press(m, 'a').model;
+  for (let i = 0; i < 40 && m.scene === 'gain'; i++) m = C.press(m, 'a').model;      // (tfix-4) the EXP bars fill, the level-up pages, NEXT
+  if (m.scene === 'recruit') m = C.press(m, 'a').model;
   log.back = m;
   m = walkTo(m, 'route30'); log.r30 = m;
   m = menuTo(m, 'wild'); log.wildDeploy = m;
   m = fight(begin(m));
   if (m.scene !== 'gain' && m.scene !== 'story') return null;
   log.wildGain = m;
-  m = C.press(m, 'a').model; log.wildRecruit = m;
+  for (let i = 0; i < 40 && m.scene === 'gain'; i++) m = C.press(m, 'a').model; log.wildRecruit = m;
   if (m.scene === 'recruit') m = C.press(m, 'a').model;
   log.afterWild = m;
   return log;

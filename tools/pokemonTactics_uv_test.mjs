@@ -236,6 +236,8 @@ let firstUv = null;
   const g = C.stage(m).game;
   c.eq([m.scene, g.entry.id, g.trainers[0].id], ['battle', 'lab-rival', 326], 'BEGIN: the rival\'s lab battle (Charmander -> the rival holds Squirtle, trainer 326)');
   for (let i = 0; i < 6; i++) m = C.tick(m).model;
+  // (tfix-4) the line types itself in: the frame is taken once its letters are all out
+  for (let i = 0; i < 400; i++) { const v = C.stage(m).game.tactics.view(m.inner); if (v.msg && v.msgFull && v.msg.join('') === v.msgFull.join('')) break; m = C.tick(m).model; }
   snap(m, 'u05_battle_intro');
   firstUv = m;
   const p = makePlayer(g);
