@@ -33,6 +33,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/frame.js` | the frame buffer and text helpers (the Arena hub's Frame, copied) |
 | `js/camera.js` | camera follow / centre / glide in 16 px cells |
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
+| `js/version.js` | the game's version (`GAME_VERSION`), the one place the number is written (README "Versions") |
 | `js/sim.js`, `reach.js`, `terrain.js`, `turn.js`, `foe_ai.js`, `status.js` | the rules: deterministic, seeded, hashable (see `CONTRACT.md`); `status.js` = status conditions, secondary effects, drain / recoil, berries, the phase-start upkeep (RULES.md "Status") |
 | `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
 | `js/genre.js` / `js/genre_screen.js` | the tactics-genre layer (RULES.md "Genre track"), hooked into model.js / screen.js by fenced `[genre:...]` blocks: map menu rows (STATUS, DANGER, REWIND, SPEED, RETREAT), the END TURN prompt, the turnwheel scrubber, TIME UP, the danger zone, terrain window, initiative strip, objective banner and STATUS panel |
@@ -159,6 +160,9 @@ These are SoulGold songs: with the Ultra Violet soundtrack the music falls back 
 
 ## Tests
 
+The version (README "Versions"): `node tools/pokemonTactics_version_test.mjs` (Node: the one source, the title's label and its pixels);
+`TACTICS_BROWSER=1` adds the phone and desktop page; `TACTICS_BASE=<site>` points the page checks at a deployed site.
+
 Items and drops (held items, the BAG, a foe's drop, the spoils, the ITEM action): see RULES.md "Items and drops". Tests:
 `node tools/pokemonTactics_items_test.mjs` (Node + the screen goldens in items.golden.json), `TACTICS_BROWSER=1` adds the browser journey.
 
@@ -242,6 +246,18 @@ node tools/pokemonTactics_mapx_test.mjs        # reinforcements (arrival, telegr
 
 - No `coi-serviceworker.js`: the game needs no SharedArrayBuffer. (The Arena hub page does not load it either.)
 - No Sound button or volume bar: M1 has no sound.
+
+## Versions
+
+The number is written in ONE place, `js/version.js` (`GAME_VERSION`); the title screen draws it small in its bottom-right corner in the ROM
+font (the `v` is the words.js ledger's `version` entry), and the line under the picture names it. `tools/pokemonTactics_version_test.mjs`
+checks both and that no other file of the game writes the number.
+
+- **v1** (commit 73448c98, live 2026-12-16): the first live release: catching, the Kanto (Ultra Violet) and Johto (SoulGold) story
+  chapters, the playtest blocker fixes (see "v1" below).
+- **v1.0.1**: the owner's first phone playtest fixes (2026-12-16): the player faces right when walking right; the battle music starts
+  when the first rival battle starts; screens and boxes change with the ROM's fades instead of flashing or cutting; a Pokemon turns to
+  the facing chosen for it. The version is shown on the start screen from this release on.
 
 ## v1
 

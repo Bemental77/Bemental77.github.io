@@ -31,7 +31,7 @@ import { createState, step as simStep, hash as simHash, featOn, counterMoves, ac
 import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
 import { follow, centre, glide, clamp, CELL, VIEW_W, VIEW_H } from './camera.js';
-import { word } from './words.js';
+import { word, versionLabel } from './words.js';
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
 import { createGenre } from './genre.js';
@@ -1544,7 +1544,7 @@ export function createTactics(env) {
   function view(m) {
     const v = { scene: m.scene, tick: m.tick };
     if (m.scene === 'title') {
-      v.title = { text: word('title'), sub: word('stageName'), menu: { rows: titleRows(m), cursor: m.titleCursor, ...GEOM.titleMenu } };
+      v.title = { text: word('title'), sub: word('stageName'), version: versionLabel(), menu: { rows: titleRows(m), cursor: m.titleCursor, ...GEOM.titleMenu } };
       return v;
     }
     const s = m.sim;

@@ -47,7 +47,7 @@
 //
 // PURE as model.js is: no DOM, no clock, no storage, no randomness of its own (a stage's seed is derived from the run's seed with model.js nextSeed).
 
-import { word } from './words.js';
+import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
 import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
@@ -1520,7 +1520,7 @@ export function createCampaign(host) {
     switch (c.scene) {
       case 'title': {
         const rows = titleRows(c), g = titleGeom(rows.length), cur = rows[c.cur] ? rows[c.cur].id : '';
-        v.title = { text: word('title'), sub: word('story'), menu: { rows, cursor: c.cur, ...g } };
+        v.title = { text: word('title'), sub: word('story'), version: versionLabel(), menu: { rows, cursor: c.cur, ...g } };
         // CONTINUE's summary (F155): the run you would continue, beside the menu; on the held run's row, that run
         if (cur === 'continue' && c.saved) v.title.summary = { ...summaryOf(c.saved.run, c.saved.run.region || ORD()[0]), ...CGEOM.summary };
         else if (cur === 'held' && c.held && c.held.run) v.title.summary = { ...summaryOf(c.held.run, c.held.region), ...CGEOM.summary };

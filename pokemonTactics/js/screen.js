@@ -729,6 +729,9 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     h.textCentre(f, 'normal', t.text, g.x + g.w / 2, g.y + 1);
     h.textCentre(f, 'small', t.sub, g.x + g.w / 2, g.y + 15);
     drawMenu(f, t.menu);
+    // the game's version (js/version.js through words.js 'version'), small in the bottom-right corner: under the sprite, clear of the menu (x <= 108),
+    // CONTINUE's summary (y <= 128) and the title window
+    if (t.version) h.textRight(f, 'smallNarrow', t.version, SCREEN_W - 4, SCREEN_H - 15, COL.line);
   }
 
   function render(view) {
