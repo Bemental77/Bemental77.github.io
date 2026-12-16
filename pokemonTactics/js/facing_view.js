@@ -4,9 +4,11 @@
 //   const F = createFacingView(env, api)    api: { ME, W, CELL, GEOM, VIEW_H, apply, afterAct, actionRows, screenOf }
 //   F.on(m)                    is facing on in this battle (the sim state's features)
 //   F.dir(s, u)                the direction a unit's ROM overworld sprite looks: its face (facing on), else 'down' as before
-//   F.wait(m, u)               WAIT chosen: with facing on, FFT's facing select opens (mode 'face') and true is returned; else false
-//   F.press(m, action)         in mode 'face': arrows turn, A = WAIT with that face, B = back to the action menu
+//   F.wait(m, u, cmd?)         WAIT chosen: with facing on, FFT's facing select opens (mode 'face') and true is returned; else false. cmd: the
+//                              turn-ending command the face is for when it is not WAIT ([cx] RESCUE / DROP: { t, unit, to }); its chip says so
+//   F.press(m, action)         in mode 'face': arrows turn, A = WAIT (or the cmd) with that face, B = back to the action menu
 //   F.pointer(m, ev)           in mode 'face': a tap on the map turns the unit toward the tapped cell (on the unit itself: WAIT), the WAIT / BACK chips
+//   F.via(ptr)                 the input that is driving the model (true: a tap / click; false: keys): the facing select's hint names it
 //   F.turned(s, u, cell)       the unit as it will stand when it attacks `cell` (it turns to its target first): the counter's forecast
 //   F.forecast(m, fc, f, cf)   the forecast's FACE / HEIGHT marks (fc.left/right .fhMark 'BACK+20' / 'SIDE+10', .hiMark 'HI+10%')
 //   F.view(m, v)               v.fh (the facing select: the front cell under the ROM cursor, the exposed back cell, the window lines, the chips), the
@@ -34,14 +36,17 @@ export function createFacingView(env, api) {
     const y = s.y >= 72 ? 4 : VIEW_H - 4 - GEOM.chipH;               // the edge away from the unit
     return [{ id: 'wait', x: 120 - 8 - GEOM.chipW, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: 120 + 8, y, w: GEOM.chipW, h: GEOM.chipH }];
   }
-  function wait(m, u) {
+  let ptr = false;
+  const via = (p) => { ptr = !!p; };
+  const cmdRow = (c) => (c && c.t === 'rescue' ? 'cxRescue' : c && c.t === 'drop' ? 'cxDrop' : 'wait');   // [cx] the action-menu row the cmd came from
+  function wait(m, u, cmd = null) {
     if (!on(m)) return false;
     m.mode = 'face'; m.menu = { cursor: 0 };
-    m.fh = { unit: u.id, dir: Number.isInteger(u.face) ? u.face : 0 };
+    m.fh = { unit: u.id, dir: Number.isInteger(u.face) ? u.face : 0, ...(cmd ? { cmd: { ...cmd } } : {}), ...(ptr ? { ptr: true } : {}) };
     return true;
   }
-  function confirm(m) { const id = m.fh.unit, d = m.fh.dir; m.fh = null; api.apply(m, { t: 'wait', unit: id, face: d }); api.afterAct(m); }
-  function back(m) { m.fh = null; m.mode = 'action'; m.menu = { cursor: Math.max(0, api.actionRows(m).findIndex((r) => r.id === 'wait')) }; }
+  function confirm(m) { const id = m.fh.unit, d = m.fh.dir, c = m.fh.cmd; m.fh = null; api.apply(m, c ? { ...c, face: d } : { t: 'wait', unit: id, face: d }); api.afterAct(m); }
+  function back(m) { const row = cmdRow(m.fh && m.fh.cmd); m.fh = null; m.mode = 'action'; m.menu = { cursor: Math.max(0, api.actionRows(m).findIndex((r) => r.id === row)) }; }
   function press(m, action) {
     if (m.mode !== 'face' || !m.fh) return false;
     if (action in KEY_DIR) { m.fh.dir = KEY_DIR[action]; m.menu.cursor = 0; return true; }
@@ -81,14 +86,14 @@ export function createFacingView(env, api) {
       delete v.turnTag;                                                  // (the select's window and chips take the picture's edge)
       if (front >= 0) v.cursor = { cell: front, x: (front % W) * CELL, y: ((front / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) };
       const sc = api.screenOf(m, u.cell);
-      v.fh = { back: bk, on: ((m.tick >> 3) & 1) === 0, lines: [word(FACE_WORD[d]), word('fhFaceHint')],
+      v.fh = { back: bk, on: ((m.tick >> 3) & 1) === 0, lines: [word(FACE_WORD[d]), word(m.fh.ptr ? 'fhFaceHintPtr' : 'fhFaceHint')],
         win: { x: 64, y: sc.y >= 72 ? 26 : 160 - 26 - 30, w: 112, h: 26 },
-        chips: chips(m).map((c, i) => ({ ...c, label: word(i === 0 ? 'wait' : 'back'), on: m.menu.cursor === i })) };
+        chips: chips(m).map((c, i) => ({ ...c, label: word(i === 0 ? cmdRow(m.fh.cmd) : 'back'), on: m.menu.cursor === i })) };
     }
     if (v.gx && v.gx.terrain) {
       const e = s.terrain.e[m.cursor];
       v.gx.terrain.hgt = real(e) ? word('fhHeight', { n: e }) : word('fhAny');
     }
   }
-  return { on, dir, wait, press, pointer, turned, forecast, view };
+  return { on, dir, via, wait, press, pointer, turned, forecast, view };
 }

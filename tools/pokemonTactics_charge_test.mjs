@@ -254,6 +254,71 @@ c.ok(spot.length >= 2, 'two free cells beside the rival\'s Pokemon', J(spot));
     const cz = fell.state.units.find((u) => u.id === cyn.id), un = fell.events.find((z) => z.t === 'unload');
     c.eq([cz.cell, cz.by, un && un.fell], [a, undefined, true], 'the carrier fainted: the carried unit is set down where it fell (Fire Emblem)');
   } else c.ok(false, 'the carrier fell to the foe within 40 seeds');
+  // [review fixes] a carrier that faints any other way (poison here: status.js faintIf) sets its unit down too -- else the unit stayed carried by a
+  // fainted carrier for ever, and a side whose last unit it was never lost (enemy phases looped)
+  {
+    const pz = clone(r.state); const np = pz.units.find((u) => u.id === noc.id); np.st = ST.PSN; np.hp = 1;
+    for (const u of pz.units) if (u.side === 0) u.acted = true;
+    let q = S.step(pz, { t: 'end' }, combat); const ev = [...q.events];
+    for (let i = 0; i < 6 && q.state.phase !== 0 && !q.state.over; i++) { q = S.step(q.state, { t: 'end' }, combat); ev.push(...q.events); }
+    const cp = q.state.units.find((u) => u.id === cyn.id), np2 = q.state.units.find((u) => u.id === noc.id), un = ev.find((z) => z.t === 'unload');
+    c.eq([np2.alive, np2.held, cp.alive, cp.cell, cp.by, un && un.fell, J(q.state).includes('fellAt')], [false, undefined, true, a, undefined, true, false],
+      'POISON faints the carrier: the carried unit is set down where it fell, nothing left carried, no fellAt left in the state');
+    // with every other unit of the side down, the battle goes on to the player (it used to loop enemy phases for ever)
+    const lone = clone(pz); for (const u of lone.units) if (u.side === 0 && u.id !== noc.id && u.id !== cyn.id) { u.alive = false; u.hp = 0; u.cell = -1; }
+    let z = S.step(lone, { t: 'end' }, combat); for (let i = 0; i < 6 && z.state.phase !== 0 && !z.state.over; i++) z = S.step(z.state, { t: 'end' }, combat);
+    const cz = z.state.units.find((u) => u.id === cyn.id);
+    if (!z.state.over) { z = S.step(z.state, { t: 'end' }, combat); for (let i = 0; i < 6 && z.state.phase !== 0 && !z.state.over; i++) z = S.step(z.state, { t: 'end' }, combat); }
+    const cz2 = z.state.units.find((u) => u.id === cyn.id);
+    c.ok(cz.cell >= 0 && (z.state.over || (z.state.phase === 0 && cz2.alive && !cz2.acted && !cz2.by)), 'the last unit, set down by its poisoned carrier, gets its next turn (no endless enemy phases)', J({ over: z.state.over, phase: z.state.phase, c: cz2 }));
+  }
+  // an item faint (sim.js itemHook) / any faint path: settle() finds the fainted carrier by its fellAt
+  {
+    const iz = clone(r.state); const ni = iz.units.find((u) => u.id === noc.id); ni.alive = false; ni.hp = 0; ni.fellAt = a; ni.cell = -1;
+    const ev = []; RX.settle(iz, ev);
+    const ci = iz.units.find((u) => u.id === cyn.id);
+    c.eq([ci.cell, ci.by, ni.held, ni.fellAt, ev.map((q) => q.t)], [a, undefined, undefined, undefined, ['unload']], 'settle: a fainted carrier (fellAt) sets its unit down, once');
+  }
+  // the carrier falls on WATER over a unit that cannot swim: set down on the nearest free cell it can stand on (Fire Emblem)
+  {
+    const t0 = s0.terrain, wcell = [...Array(t0.w * t0.h).keys()].find((x) => t0.cls[x] === 'water');
+    if (wcell === undefined) c.ok(false, 'Cherrygrove has a water cell');
+    else {
+      const wz = clone(r.state); const nw = wz.units.find((u) => u.id === noc.id), dg = wz.units.find((u) => u.id === dig.id), cw = wz.units.find((u) => u.id === cyn.id);
+      dg.cell = -1; dg.alive = true; dg.by = noc.id; nw.held = dig.id; cw.cell = two; delete cw.by;
+      const ev = []; RX.carrierDown(wz, nw, wcell, ev);
+      const { canStand } = await tmod('terrain.js');
+      const dist = (p2, q2) => Math.abs(p2 % W - q2 % W) + Math.abs(((p2 / W) | 0) - ((q2 / W) | 0));
+      const best = Math.min(...[...Array(t0.w * t0.h).keys()].filter((x) => canStand(wz.terrain, dg, x) && !wz.units.some((u) => u.alive && u.cell === x && u.id !== dig.id)).map((x) => dist(x, wcell)));
+      c.eq([canStand(wz.terrain, dg, dg.cell), dist(dg.cell, wcell), ev[0] && ev[0].cell], [true, best, dg.cell], 'a non-swimmer whose carrier falls on water is set down on the nearest cell it can stand on (distance ' + best + ')');
+    }
+  }
+  // DROP and RESCUE cross only a legal step: a height a walker cannot climb between the two cells refuses them
+  {
+    const hz = clone(st); const tc = hz.units.find((u) => u.id === cyn.id), dz = hz.units.find((u) => u.id === dig.id);
+    const two2 = around(hz, tc.cell).find((x) => x !== a);
+    if (two2 !== undefined) {
+      for (const u of hz.units) if (u.id === noc.id) { u.cell = -1; u.alive = false; }
+      dz.cell = two2; hz.terrain.e[tc.cell] = 3; hz.terrain.e[two2] = 3;
+      const ok0 = RX.rescueTargets(hz, cyn.id, combat.weightOf).includes(dig.id);
+      hz.terrain.e[two2] = 4;
+      const ok1 = RX.rescueTargets(hz, cyn.id, combat.weightOf).includes(dig.id);
+      c.eq([ok0, ok1], [true, false], 'RESCUE: an ally one height level away (3 -> 4, no stairs) cannot be picked up; on the same level it can');
+      hz.terrain.e[two2] = 3;
+      const rz = S.step(hz, { t: 'rescue', unit: cyn.id, to: two2 }, combat).state;
+      const tz = rz.units.find((u) => u.id === cyn.id);
+      const c0 = RX.dropCells(rz, cyn.id); rz.terrain.e[two2] = 4; const c1 = RX.dropCells(rz, cyn.id);
+      c.eq([c0.includes(two2), c1.includes(two2), tz.held], [true, false, dig.id], 'DROP: no cell a walker could not step onto from the carrier\'s cell');
+    } else c.ok(false, 'a second free cell beside Totodile');
+  }
+  // supports: a carried unit stands beside no one; a dropped unit stands where it was set down
+  {
+    const SU = await tmod('support.js');
+    const cells0 = { P0: 0, P1: 1, P2: 40 }, dep = [0, 1, 2];
+    const hitBy = (u) => ({ t: 'hit', unit: u, target: 'F0', damage: 5, hit: true });
+    c.eq(SU.pointsOf([{ t: 'rescue', unit: 'P0', target: 'P1', from: 1 }, hitBy('P0')], cells0, dep, 20), {}, 'supports: a carried unit earns nothing beside its old cell');
+    c.eq(SU.pointsOf([{ t: 'rescue', unit: 'P0', target: 'P1', from: 1 }, { t: 'unload', unit: 'P0', target: 'P1', cell: 41 }, hitBy('P2')], cells0, dep, 20), { '1-2': 1 }, 'supports: a dropped unit earns beside its real neighbour');
+  }
 }
 // replay determinism through the real model (a charge declared and released, a rescue and a drop)
 {
@@ -261,6 +326,7 @@ c.ok(spot.length >= 2, 'two free cells beside the rival\'s Pokemon', J(spot));
   const press = (a) => { m = T.press(m, a).model; m = settle(T, m); };
   const st = m.sim; const nocU = byS(st, 158), cynU = byS(st, 50);   // (Totodile carries the Diglett it starts beside)
   const adj = (p, q) => Math.abs(p % W - q % W) + Math.abs(((p / W) | 0) - ((q / W) | 0)) === 1;
+  const actionId = (mm) => { const v = T.view(mm); return v.menu ? v.menu.rows[v.menu.cursor].id : null; };
   let did = [];
   if (adj(nocU.cell, cynU.cell)) {
     m = T.pointer(m, { kind: 'click', x: (nocU.cell % W) * 16 - m.cam.x + 8, y: ((nocU.cell / W) | 0) * 16 - m.cam.y + 8 }).model;
@@ -271,8 +337,15 @@ c.ok(spot.length >= 2, 'two free cells beside the rival\'s Pokemon', J(spot));
     m.menu.cursor = rows.indexOf('cxRescue'); press('a');
     c.eq(T.view(m).mode, 'cxPick', 'RESCUE -> pick the ally');
     shot(game, T.view(m), 'r2_pick'); if (process.env.CX_DEBUG) console.log('  (debug r2) ' + J({ cur: T.view(m).cursor, cx: T.view(m).cx, cam: m.cam }));
-    press('a'); m = settle(T, m);
-    c.ok(!!m.sim.units.find((u) => u.id === nocU.id).held, 'A on the ally: rescued');
+    press('a');
+    // [fh] FFT: RESCUE ends the turn with the facing select (its chip says RESCUE); B goes back to the action menu, A again picks the face
+    { const vf = T.view(m); c.ok(vf.mode === 'face' && vf.fh && vf.fh.chips[0].label === word('cxRescue') && vf.fh.lines[1] === word('fhFaceHint'), 'RESCUE -> the facing select, its chip RESCUE, the keys hint', J(vf.fh && { chips: vf.fh.chips.map((x) => x.label), lines: vf.fh.lines })); }
+    shot(game, T.view(m), 'r2b_rescue_face');
+    press('b'); c.eq([T.view(m).mode, actionId(m)], ['action', 'cxRescue'], 'B in the facing select: back to the action menu, on RESCUE');
+    press('a'); press('a');
+    press('left'); press('a'); m = settle(T, m);
+    c.ok(!!m.sim.units.find((u) => u.id === nocU.id).held, 'A on the ally, then A on a face: rescued');
+    c.eq(m.sim.units.find((u) => u.id === nocU.id).face, 2, 'the carrier faces the way it was turned (LEFT) as its turn ends');
     const v = T.view(m); shot(game, v, 'r3_carrying'); if (process.env.CX_DEBUG) console.log('  (debug r3) ' + J({ carry: v.cx && v.cx.carry, u: v.units.filter((x) => x.id === nocU.id || x.id === cynU.id), cam: m.cam }));
     c.ok(!!(v.cx && v.cx.carry && v.cx.carry.length === 1), 'the map shows the carried unit over its carrier', J(v.cx));
     did.push('rescue');
@@ -289,8 +362,12 @@ c.ok(spot.length >= 2, 'two free cells beside the rival\'s Pokemon', J(spot));
       c.ok(rr.includes('cxDrop'), 'next turn the carrier\'s menu offers DROP', J(rr));
       m.menu.cursor = rr.indexOf('cxDrop'); press('a');
       shot(game, T.view(m), 'r4_drop_pick');
-      press('right'); press('a'); m = settle(T, m);
+      press('right'); press('a');
+      { const vf = T.view(m); c.ok(vf.mode === 'face' && vf.fh && vf.fh.chips[0].label === word('cxDrop'), 'DROP -> the facing select, its chip DROP', J(vf.fh && vf.fh.chips.map((x) => x.label))); }
+      press('up'); press('a'); m = settle(T, m);
       c.ok(m.sim.units.find((u) => u.id === cynU.id).cell >= 0, 'DROP: the Diglett is back on the map');
+      { const cu = m.sim.units.find((u) => u.id === nocU.id), du = m.sim.units.find((u) => u.id === cynU.id), dx = du.cell % W - cu.cell % W, dy = ((du.cell / W) | 0) - ((cu.cell / W) | 0);
+        c.eq([cu.face, du.face], [1, dy > 0 ? 0 : dy < 0 ? 1 : dx < 0 ? 2 : 3], 'DROP: the carrier faces the way it was turned (UP); the dropped unit faces the way it was set down'); }
       shot(game, T.view(m), 'r5_dropped'); if (process.env.CX_DEBUG) console.log('  (debug r5) ' + J({ u: T.view(m).units.filter((x) => x.id === nocU.id || x.id === cynU.id), cam: m.cam }));
       did.push('drop');
     }
@@ -464,7 +541,11 @@ if (process.env.TACTICS_BROWSER) {
         await page.screenshot(path.join(SHOTS, 'p1_menu_rescue.png'));
         await tapRow(v.menu, 'cxRescue');
         m = await MM(); c.eq(m.mode, 'cxPick', 'phone: a tap on RESCUE -> pick the ally');
-        await tapCell(m, digU.cell); await idle();
+        await tapCell(m, digU.cell);
+        v = await V();
+        c.ok(v.mode === 'face' && v.fh && v.fh.chips[0].label === word('cxRescue') && v.fh.lines[1] === word('fhFaceHintPtr'), 'phone: a tap on Diglett -> the facing select (chip RESCUE, the tap hint)', J(v.fh && { chips: v.fh.chips.map((x) => x.label), lines: v.fh.lines }));
+        await page.screenshot(path.join(SHOTS, 'p1b_rescue_face.png'));
+        await tapL(v.fh.chips[0].x + 8, v.fh.chips[0].y + 6); await idle();
         m = await MM();
         c.eq(m.units.find((u) => u.id === carU.id).held, digU.id, 'phone: a tap on Diglett -> rescued');
         await page.screenshot(path.join(SHOTS, 'p2_carrying.png'));
@@ -479,7 +560,10 @@ if (process.env.TACTICS_BROWSER) {
           await tapRow(v.menu, 'cxDrop'); m = await MM(); v = await V();
           await page.screenshot(path.join(SHOTS, 'p3_drop_pick.png'));
           const cell = v.cx && v.cx.pick && v.cx.pick.cells[0];
-          await tapCell(m, cell); await idle(); m = await MM();
+          await tapCell(m, cell); v = await V();
+          c.ok(v.mode === 'face' && v.fh && v.fh.chips[0].label === word('cxDrop'), 'phone: a tap on a free cell -> the facing select (chip DROP)', J(v.fh && v.fh.chips.map((x) => x.label)));
+          if (v.fh) await tapL(v.fh.chips[0].x + 8, v.fh.chips[0].y + 6);
+          await idle(); m = await MM();
           c.eq([m.units.find((u) => u.id === digU.id).cell, m.units.find((u) => u.id === carU.id).held], [cell, null], 'phone: a tap on a free cell -> dropped there');
           await page.screenshot(path.join(SHOTS, 'p4_dropped.png'));
         }

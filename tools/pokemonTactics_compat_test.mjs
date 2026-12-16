@@ -11,6 +11,7 @@ const c = makeCounter('pokemonTactics compat');
 const { hash, RULES_VERSION, RULE_FEATURES, featKey } = await tmod('sim.js');
 const { newMember } = await tmod('progress.js');
 const { createVersus } = await tmod('versus.js');
+const { word } = await tmod('words.js');
 
 /** A battle played under the OLD rules (the stage game with plain = true), stopped at a map moment of the player's phase after >= n commands. */
 function oldBattle(stageId, seed, n = 14) {
@@ -140,6 +141,7 @@ for (const [stageId, seed] of [['route30', 1], ['route31', 2]]) {
     const Gx = mk(); Gx.press('down'); Gx.press('a'); Gx.press('a'); Gx.press('start'); Gx.net({ k: 'up' });
     const fx = Gx.net({ k: 'msg', msg: M('hello', h) });
     c.ok(Gx.state().scene === 'notice' && fx.some((e) => e.type === 'close'), 'versus: a hello of ' + what + ' is refused');
+    c.eq(Gx.view().msg, [word('refusedRules'), word('refusedRules2')], 'versus: the refusal of ' + what + ' says OTHER GAME VERSION / RELOAD BOTH PAGES, not TEAM REFUSED');
   }
 }
 c.finish();

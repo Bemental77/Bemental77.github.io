@@ -176,7 +176,8 @@ export function createVersus(host) {
     try { if (JSON.stringify(m).length > 256 * 1024) return fx; } catch (_e) { return fx; }
     switch (m.k) {
       case 'hello': {
-        if (m.sim !== RULES_VERSION /* [genre:versus] */ || (typeof m.feat === 'string' ? m.feat : '') !== featKey(RULE_FEATURES) /* [rules:features] */ || (host.romSha && m.rom && m.rom !== host.romSha)) return fail([word('refused')]);
+        if (m.sim !== RULES_VERSION /* [genre:versus] */ || (typeof m.feat === 'string' ? m.feat : '') !== featKey(RULE_FEATURES) /* [rules:features] */) return fail([word('refusedRules'), word('refusedRules2')]);   // (the rule set, not the team)
+        if (host.romSha && m.rom && m.rom !== host.romSha) return fail([word('refusedRom')]);
         const j = judgeTeam(pack, m.team);
         if (!j.ok) { fx.push(msg('bad', { why: j.why })); return [...fx, ...fail([word('refused')])]; }
         if (m.map !== undefined && !mapOk(m.map)) return fail([word('refused')]);

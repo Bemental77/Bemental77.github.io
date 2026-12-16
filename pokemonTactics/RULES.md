@@ -512,7 +512,8 @@ unresolved). FFT's own height numbers were NOT verified by that research, so eve
 - A battle starts with every unit looking at the nearest unit of the other side. A walk leaves it facing along its last step (a cancelled walk puts
   the face back). An attack turns the attacker toward its target before it strikes. A unit that counters turns toward its attacker. An item does not
   turn it.
-- **WAIT opens the facing select** (FFT's): the unit turns with the arrows or with a tap on any cell (it looks toward the tap), the ROM cursor sits on
+- **WAIT opens the facing select** (FFT's; its hint names the input that opened it: ARROWS TO TURN from the keys, TAP OR CLICK TO TURN from a tap or
+  a click): the unit turns with the arrows or with a tap on any cell (it looks toward the tap), the ROM cursor sits on
   the cell it faces and the cell behind it blinks dark (where a back attack would come from). A, the WAIT chip, or a tap on the unit itself ends its
   turn facing that way; B or the BACK chip returns to the action menu. The foes' AI ends each WAIT facing the nearest unit of yours.
 - Where the attacker stands, seen from the defender: FRONT when it is more ahead than aside, BACK when more behind than aside, else SIDE (an exact
@@ -581,8 +582,18 @@ cost and the old reach, byte-identical. A VERSUS peer without `fh` is refused (i
   FE's Con / Aid). The carried Pokemon leaves the map: it cannot be targeted and cannot act. The carrier's turn ends.
 - **The carrier** has its **Speed and HIT halved** (FE halves the rescuer's Skl and Spd; Skl is FE's hit stat), MOV unchanged.
 - **DROP** (a later turn): set the carried Pokemon on a free cell beside the carrier (one it can stand on). It counts as having acted that turn
-  and acts again on the next. A carrier that faints sets its load down on its own cell.
+  and acts again on the next. With facing on it faces the way it was set down (away from the carrier).
+- RESCUE and DROP cross only a **legal step**: the carrier could step onto the ally's cell, and the carried Pokemon could step from the carrier's
+  cell onto the drop cell (no wall, no height a walker cannot climb).
+- With facing on, RESCUE and DROP end the turn with **the facing select** (as WAIT does; its chip says RESCUE / DROP, B returns to the action menu).
+- **A carrier that faints, however it faints** (a hit, poison, burn, recoil, a confused self-hit, an item), sets its load down where it fell; on a
+  cell the carried Pokemon cannot stand on (water, for one that cannot swim), on the **nearest free cell it can stand on** (Manhattan distance, then
+  the lower cell), as Fire Emblem puts a rescued unit on the nearest tile it may occupy.
+- **Supports**: a carried Pokemon stands beside no one; a dropped one stands where it was set down (`support.js pointsOf` follows `rescue` and
+  `unload`).
+- The move list says when a move charges: **STRIKES NEXT TURN** (or **THEN RECHARGES**) under its range, as FFT lists charge time with the ability.
 
 ### Saves and versus
 - `charge` and `rescue` are names in the one feature list. A battle saved before them resumes under its own rules: the two-turn moves stay
-  greyed and there is no RESCUE. Versus peers whose feature lists differ refuse each other.
+  greyed and there is no RESCUE. Versus peers whose feature lists differ refuse each other, and the notice says OTHER GAME VERSION / RELOAD BOTH
+  PAGES (not TEAM REFUSED, which is kept for a team that breaks the rules); a peer on another ROM gets OTHER ROM.

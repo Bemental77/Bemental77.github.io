@@ -228,6 +228,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     h.textRight(f, 'small', mv.pp + '/' + mv.maxPp, ix + iw - 2, mv.y - 1);
     h.text(f, h.fitFont(mv.range, iw - 4, ['small', 'smallNarrow']), mv.range, ix + 2, mv.y + 21);
     if (mv.why) h.text(f, h.fitFont(mv.why, iw - 4, ['small', 'smallNarrow']), mv.why, ix + 2, mv.y + 33, COL.line);
+    else if (mv.note) h.text(f, h.fitFont(mv.note, iw - 4, ['small', 'smallNarrow']), mv.note, ix + 2, mv.y + 33, TEXT.dark);   // [cx:screen] a charging move
   }
   // (items track) the ITEM list: the bag's medicines with their counts, and the chosen one's ROM icon and ROM description beside them
   function drawItems(f, it) {

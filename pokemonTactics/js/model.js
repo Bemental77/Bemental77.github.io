@@ -105,7 +105,7 @@ export function createTactics(env) {
   const nameOf = (u) => env.speciesName(u.species);
   const subjOf = (u) => (u.side !== ME ? env.msg('pfx.foe.cap', {}) + nameOf(u) : nameOf(u));
   const otherOf = (u) => (u.side !== ME ? lowerFirst(env.msg('pfx.foe.cap', {})) + nameOf(u) : nameOf(u));      // (scene.js monName(side, false))
-  const CXV = createCx(env, { ME, VS, xy, CELL, msgSteps: (t) => msgSteps(t), subjOf: (u) => subjOf(u), apply: (m, c) => apply(m, c), afterAct: (m) => afterAct(m), actionRows: (m) => actionRows(m), hidden: (m) => X.hidden(m) });   // [cx:model]
+  const CXV = createCx(env, { ME, VS, xy, CELL, msgSteps: (t) => msgSteps(t), subjOf: (u) => subjOf(u), apply: (m, c) => apply(m, c), afterAct: (m) => afterAct(m), actionRows: (m) => actionRows(m), hidden: (m) => X.hidden(m), face: (m, u, c) => F.wait(m, u, c) });   // [cx:model] ([fh] RESCUE / DROP end with the facing select)
   function hasTargets(s, u, k, from) {
     const m = u.moves[k];
     if (!m || m.kind === 'off' || !(m.pp > 0)) return false;
@@ -674,6 +674,7 @@ export function createTactics(env) {
   }
   function press(m0, action) {
     const m = clone(m0), fx = [];
+    F.via(false);                                                     // [fh:model] keys: the facing select says ARROWS
     const out = () => ({ model: m, effects: fx });
     if (m.scene === 'title') {
       const rows = titleRows(m);
@@ -777,6 +778,7 @@ export function createTactics(env) {
   }
   function pointer(m0, ev) {
     const m = clone(m0), fx = [];
+    F.via(true);                                                      // [fh:model] a tap or click: the facing select says so
     const out = () => ({ model: m, effects: fx });
     if (!ev || !Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return out();
     const click = ev.kind === 'click';

@@ -169,7 +169,7 @@ function itemHook(s, u, r, kind, events) {
     events.push({ t: 'stat', unit: u.id, item, stat: st, delta: after - before, stage: after });
   }
   if (r.consumed) u.item = 0;
-  if (u.hp <= 0) { u.alive = false; u.cell = -1; events.push({ t: 'faint', unit: u.id }); }
+  if (u.hp <= 0) { if (u.held) u.fellAt = u.cell; /* [cx:rescue] settle sets its unit down */ u.alive = false; u.cell = -1; events.push({ t: 'faint', unit: u.id }); }
 }
 /** A foe knocked out while carrying an item drops it into the player's loot (Fire Emblem's drop): the stage's spoils, taken at the stage's end. */
 function dropOf(s, def, by, events) {
@@ -355,8 +355,10 @@ export function step(state, command, combat) {
       if (!featOn(s, 'rescue')) throw new SimError('bad-command', String(cmd.t));
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
+      if (cmd.face !== undefined && (!fhOn(s) || !Number.isInteger(cmd.face) || cmd.face < 0 || cmd.face > 3)) throw new SimError('bad-command', 'face ' + String(cmd.face));   // [fh:sim]
       const ok = cmd.t === 'rescue' ? RX.rescue(s, u, cmd.to, combat && combat.weightOf, events) : RX.drop(s, u, cmd.to, events);
       if (!ok) throw new SimError('bad-target', u.id + ' ' + cmd.t + ' ' + cmd.to);
+      if (fhOn(s)) { if (cmd.face !== undefined) u.face = cmd.face; delete u.ff; }   // [fh:sim] FFT: the carrier picks its facing as its turn ends
       u.acted = true;
       break;
     }
@@ -372,6 +374,7 @@ export function step(state, command, combat) {
     default:
       throw new SimError('bad-command', String(cmd.t));
   }
+  if (featOn(s, 'rescue')) RX.settle(s, events);           // [cx:sim] a carrier that fainted by poison, recoil, a self-hit or an item sets its unit down
   // win / lose after the whole exchange (counter included); player victory first
   const alive = [0, 0];
   for (const u of s.units) if (u.alive) alive[u.side]++;
@@ -403,6 +406,7 @@ function upkeepLoop(s, order, combat, events) {
     if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
     if (!s.plain) upkeep(s, s.phase, combat, (n) => rand(s, n), events);
     if (featOn(s, 'charge')) releaseCharges(s, s.phase, combat, events);   // [cx:sim] FFT charge time: the side's charges strike now (charge_sim.js)
+    if (featOn(s, 'rescue')) RX.settle(s, events);                         // [cx:sim] a carrier the upkeep or a release fainted sets its unit down
     if (s.over) return;                                                   // [cx:sim] (a release decided the battle)
     const has = (side) => s.units.some((x) => x.alive && x.side === side) || (side === 1 && pending(s) > 0);   // [mapx:sim] (foes still to come)
     const w = !has(1) ? 0 : !has(0) ? 1 : -1;

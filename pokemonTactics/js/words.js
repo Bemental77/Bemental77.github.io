@@ -132,6 +132,9 @@ export const WORDS = Object.freeze({
   desync: 'OUT OF SYNC',
   desyncAt: 'COMMAND {n}',
   refused: 'TEAM REFUSED',
+  refusedRules: 'OTHER GAME VERSION',          // a VERSUS peer on another rule set (RULES_VERSION / feature key): not the team's fault
+  refusedRules2: 'RELOAD BOTH PAGES',
+  refusedRom: 'OTHER ROM',
   noRoom: 'COULD NOT JOIN',
   player1: 'PLAYER 1',
   player2: 'PLAYER 2',
@@ -244,7 +247,8 @@ export const WORDS = Object.freeze({
   fhFaceUp: 'FACE UP',
   fhFaceLeft: 'FACE LEFT',
   fhFaceRight: 'FACE RIGHT',
-  fhFaceHint: 'TAP OR ARROWS TO TURN',
+  fhFaceHint: 'ARROWS TO TURN',                // the facing select opened from the keys
+  fhFaceHintPtr: 'TAP OR CLICK TO TURN',        // ... from a tap or a click
   fhBack: 'BACK+{n}',
   fhSide: 'SIDE+{n}',
   fhHigh: 'HI+{n}%',

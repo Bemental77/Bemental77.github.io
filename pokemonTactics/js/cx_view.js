@@ -13,7 +13,7 @@
 //                               ally is lifted off the map), 'unload' (it is set down)
 //   CXV.anim(m, a)              the steps 'cxHide' / 'cxShow' (true = handled)
 //   CXV.shown(m)                after model.js syncShown: a carried unit is not on the map
-//   CXV.view(m, v)              v.cx: the telegraphed charge areas (every pending charge: its cells, its side), the charge strip (FFT's turn list:
+//   CXV.view(m, v)              v.moves.note (the move list: STRIKES NEXT TURN / THEN RECHARGES for a charging move); v.cx: the telegraphed charge areas (every pending charge: its cells, its side), the charge strip (FFT's turn list:
 //                               who releases what next), the carried units (a half-size ROM icon over the carrier), the cell pick; v.units: a unit
 //                               in the air drawn high, one underground / underwater not drawn (its cell marked); the forecast's reach line
 //                               (CAN HIT + the ROM name of the target's move + xN, or OUT OF REACH); the danger zone (genre.js) with the charges'
@@ -65,7 +65,9 @@ export function createCx(env, api) {
     if (!P || P.cells.indexOf(cell) < 0) return false;
     const u = unitById(m.sim, m.sel.unit);
     m.cx = null;
-    api.apply(m, { t: P.what === 'cxRescue' ? 'rescue' : 'drop', unit: u.id, to: cell });
+    const cmd = { t: P.what === 'cxRescue' ? 'rescue' : 'drop', unit: u.id, to: cell };
+    if (api.face && api.face(m, u, cmd)) return true;               // [fh] FFT: the turn ends with the facing select (A there sends cmd + face)
+    api.apply(m, cmd);
     api.afterAct(m);
     return true;
   }
@@ -169,6 +171,11 @@ export function createCx(env, api) {
     if (!chg && !res) return;
     const hid = api.hidden ? api.hidden(m) : new Set();
     const on = ((m.tick >> 3) & 1) === 0;
+    // the move list says a move charges (FFT lists charge time with the ability): STRIKES NEXT TURN / THEN RECHARGES under its range
+    if (chg && v.moves && m.sel && m.menu) {
+      const u = unitById(s, m.sel.unit), mv = u && u.moves[m.menu.cursor];
+      if (mv && mv.chg) v.moves.note = word('cxNextTurn'); else if (mv && mv.rch) v.moves.note = word('cxRecharge');
+    }
     if (chg) {
       const P = pending(s).filter((p) => !hid.has(p.unit));
       if (P.length) {

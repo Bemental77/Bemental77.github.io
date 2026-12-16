@@ -596,8 +596,13 @@ when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes wi
   halved for a carrier (`rescue.js carryHit`), Speed too (`initiative.js speedOf`).
 - **State keys** (absent unless used, so other states hash as before): `unit.chg = { k, id, cell }` (a declared charge), `unit.sinv = 'air'|'ground'|'water'`,
   `unit.rch = 1` (recharge next turn), `unit.held = carriedId`, `unit.by = carrierId` (the carried unit: `cell -1`).
-- **Commands**: `{ t: 'rescue', unit, to: allyCell }`, `{ t: 'drop', unit, to: cell }` (`bad-command` without `rescue`; `bad-target` when illegal;
-  the unit's action). A carried unit given any command: SimError `carried`. Versus `CMD_T` carries both.
+- **Commands**: `{ t: 'rescue', unit, to: allyCell, face? }`, `{ t: 'drop', unit, to: cell, face? }` (`bad-command` without `rescue`, or a `face`
+  without `fh` / not 0..3; `bad-target` when illegal, including a step a walker could not take; the unit's action; `face` turns the carrier as WAIT's
+  does). A carried unit given any command: SimError `carried`. Versus `CMD_T` carries both.
+- **Every faint path sets a carried unit down**: `strike` calls `rescue.js carrierDown` directly; `status.js faintIf` and `sim.js itemHook` write
+  `unit.fellAt` (the carrier's cell) and `rescue.js settle` (run by `step` after each command and by `upkeepLoop` after the upkeep and the releases,
+  under `rescue`) sets the unit down and deletes `fellAt` in the same step, so no saved state holds it. `carrierDown` lands on the nearest free cell
+  the carried unit can stand on.
 - **Events**: `{ t:'charge', unit, move, cell, sinv?, pp }` (+ `stat` for Skull Bash); at the side's phase start after upkeep: `{ t:'recharge', unit }`,
   `{ t:'release', unit, move, cell, none? }` then its `hit`s (never countered), `{ t:'chargeLost', unit, move }`; `hit` with `hit:false, avoid: sinv`
   (no draw) for a move that cannot reach; `{ t:'rescue', unit, target, from }`, `{ t:'unload', unit, target, cell, fell? }`.
