@@ -440,7 +440,7 @@ export function createTactics(env) {
       return 'select';
     }
     if (u) { const stops = reach(m.sim, u.id).stops; m.peek = { unit: u.id, stops, strike: strikeArea(m.sim, u, stops) }; m.mode = 'peek'; return 'peek'; }
-    m.mode = 'mapmenu'; m.menu = { cursor: 0 };
+    m.mode = 'mapmenu'; m.menu = { cursor: 1 };
     return 'menu';
   }
   function confirmStop(m, cell) {
@@ -593,7 +593,7 @@ export function createTactics(env) {
           if (nx) m.cursor = nx.cell;
           return out();
         }
-        if (action === 'start' && m.mode === 'free') { m.mode = 'mapmenu'; m.menu = { cursor: 0 }; return out(); }
+        if (action === 'start' && m.mode === 'free') { m.mode = 'mapmenu'; m.menu = { cursor: 1 }; return out(); }
         return out();
       case 'action': case 'mapmenu': {
         const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows();
