@@ -608,8 +608,10 @@ state: unit.focus (Dire Hit: crit stages, combat.js critOddsOf(mv, b, att)); s.o
 
 **campaign.js** host `shop` = `{ text, field, stock, prize, startMoney, greet, bye, room }` (campaign_game.js builds it); scene `'mart'`
 (`c.shop = { node, st }`; view `v.mart` = martView + `msgLines`, `v.room`); a town node's menu row `'mart'`; `run.center` set at a Center; Repel in
-`arrive()`; field items in the BAG (`B.use` member pick, `B.say` a ROM line); `c.prize` paid in `cleared()` on the first clear; `keepBag(c)` on a loss,
-retreat or flee under `items3`. Effects: `martBuy`, `martSell`, `martBye`, `escapeRope`, `repel`, `repelOff`, `rareCandy`, `fieldHeal`, `fled` (the prize is a ROM page after the defeat lines, `c.prize`).
+`arrive()`; field items in the BAG (`B.use` member pick, `B.say` a ROM line); `c.prize` paid in `cleared()` on every won trainer stage (a replay too); `keepBag(c)` on a loss,
+retreat or flee under `items3` (the live battle's bag plus every non-escape `item` command handed back). After a loss / retreat / flee with catches the
+CAUGHT scene shows them (`c.caughtUi.after` = `'lost'` | `'world'`, `.wmsg` the map line kept for after). The PC asks before a move (`c.pcUi.ask = { cur }`).
+The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` / `takeItem`); the story NEW GAME's run carries the schema-6 fields. Effects: `martBuy`, `martSell`, `martBye`, `escapeRope`, `repel`, `repelOff`, `rareCandy`, `fieldHeal`, `fled` (the prize is a ROM page after the defeat lines, `c.prize`).
 
 **progress.js** `SAVE_SCHEMA` 6 (schema 5 = the story's `run.story`; 6 adds `run.money`, `run.box`, `member.nick`, `run.dex`, `run.repel`, `run.center`), `migrateCatch(save, zoneWorld)` v5 -> v6 (a v4 save goes through `migrateStory` first);
 `saveWorld(...).startMoney`.

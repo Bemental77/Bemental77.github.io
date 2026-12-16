@@ -263,6 +263,7 @@ function settleC(cm, max = 30000) {
     const g = C.stage(cm).game, m = cm.inner;
     if (!g.tactics.busy(m) || m.sim.over) return cm;
     cm = G.tick(cm).model;
+    if (globalThis.__sfx && cm.inner && cm.inner.ball && cm.inner.ball.sfx) globalThis.__sfx.push(cm.inner.ball.sfx);   // [catch-fix] the ball step's sounds
   }
   return cm;
 }
@@ -355,7 +356,12 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
   c.ok(n >= 1 && cm.caughtUi.list.every((x) => x.to === 'party'), n + ' catch(es), each to the party');
   const rosterAfter = cm.run.roster.length;
   c.eq(rosterAfter, 3 + n, 'the catches joined the roster');
-  // YES -> the text entry -> a nickname
+  // the cursor starts on NO (a keyboard player mashing A never lands in the text entry); A there goes on without a nickname
+  c.eq(cm.caughtUi.cur, 1, 'GIVE A NICKNAME?: the cursor starts on NO');
+  { const t = G.press(cm, 'a'); c.ok(!t.effects.some((e) => e.type === 'nickEntry') && !G.entry(), 'A on the default (NO) opens no text entry'); }
+  // up -> YES -> the text entry -> a nickname
+  cm = G.press(cm, 'up').model;
+  c.eq(cm.caughtUi.cur, 0, 'up moves the cursor to YES');
   let r = G.press(cm, 'a');
   c.ok(r.effects.some((e) => e.type === 'nickEntry'), 'YES opens the nickname entry');
   c.ok(!!G.entry(), 'the in-picture text entry is open');
@@ -406,13 +412,28 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
   cm = G.press(cm, 'a').model;                                     // A on a box member with a full party -> pick a party member to swap
   c.eq([cm.pcUi.view, cm.pcUi.swap], ['party', 0], 'a full party: withdrawing asks which party member to swap');
   cm = G.press(cm, 'a').model;
+  c.ok(!!cm.pcUi.ask && cm.pcUi.ask.cur === 0 && cm.run.roster[0].species === party0, 'A on a party member asks SWAP? first (YES / NO, the cursor on YES); nothing moved yet');
+  c.eq(C.view(cm).msg && C.view(cm).msg[0], 'SWAP?', 'the PC shows the question');
+  shot(G.render(cm), 'catch-pc-ask');
+  cm = G.press(cm, 'a').model;                                     // YES
   c.ok(cm.run.roster[0].species === boxSp && cm.run.box[0].species === party0, 'swap: the box member and the party member trade places');
   cm.pcUi.view = 'party'; cm.pcUi.cur = 0;
-  cm = G.press(cm, 'a').model;                                     // deposit
+  { const box0 = cm.run.box.length;
+    let t = G.press(cm, 'a').model; t = G.press(t, 'b').model;   // deposit? -> B: nothing moves
+    c.ok(t.run.box.length === box0 && !t.pcUi.ask, 'B at the question: nothing moves');
+    t = G.press(t, 'a').model; t = G.press(t, 'down').model; t = G.press(t, 'a').model;   // deposit? -> NO
+    c.ok(t.run.box.length === box0 && !t.pcUi.ask, 'NO at the question: nothing moves'); }
+  cm = G.press(G.press(cm, 'a').model, 'a').model;                // deposit, YES
   c.ok(cm.run.roster.length === 11 && cm.run.box.length >= 2, 'deposit: a party member into the box');
   cm.pcUi.view = 'box'; cm.pcUi.cur = cm.run.box.length - 1;
-  cm = G.press(cm, 'a').model;                                     // withdraw
+  cm = G.press(G.press(cm, 'a').model, 'a').model;                // withdraw, YES
   c.eq(cm.run.roster.length, 12, 'withdraw: a box member back into the party');
+  { // an emptied box stays on the BOX view (THE BOX IS EMPTY), never flips to DEPOSIT under the player's thumb
+    let t = cm; t.run.roster = t.run.roster.slice(0, 5); t.run.box = t.run.box.slice(0, 1); t.pcUi.view = 'box'; t.pcUi.cur = 0;
+    t = G.press(G.press(t, 'a').model, 'a').model;
+    c.ok(t.run.box.length === 0 && t.pcUi.view === 'box' && t.pcUi.cur === 0, 'the last box member withdrawn: the view stays on the box, the cursor on the chip', J([t.run.box.length, t.pcUi.view, t.pcUi.cur]));
+    const r5 = t.run.roster.length; t = G.press(t, 'a').model;
+    c.ok(t.pcUi.view === 'party' && t.run.roster.length === r5, 'A on the chip only switches the view; nothing moved'); }
   cm = G.press(cm, 'b').model;
   c.eq(cm.scene, 'world', 'B leaves the PC');
 }
@@ -438,9 +459,62 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
     const r = G.press(cr, 'a');
     cr = r.model;
     for (let i = 0; i < 200 && cr.scene === 'battle'; i++) cr = G.tick(cr).model;
+    // [catch-fix] the catch kept by a RETREAT still gets its CAUGHT screen (TO PARTY, the nickname question), then the map
+    c.ok(cr.scene === 'caught' && cr.caughtUi && cr.caughtUi.after === 'world' && cr.caughtUi.list.length === 1 && cr.caughtUi.list[0].to === 'party', 'RETREAT with a catch: the CAUGHT screen first', J([cr.scene, cr.caughtUi && cr.caughtUi.list]));
+    shot(G.render(cr), 'catch-retreat-caught');
+    for (let i = 0; i < 5 && cr.scene === 'caught'; i++) cr = G.press(cr, 'a').model;   // A on the default NO
     c.eq(cr.scene, 'world', 'RETREAT: back on the world map');
     c.eq(cr.run.roster.length, n0 + 1, "RETREAT keeps the catch ('catch')");
     c.eq(cr.run.bag[4] | 0, spent, 'RETREAT keeps the bag as the battle left it (the Master Ball stays spent)');
+  }
+}
+// [catch-fix] a Poke Doll after a catch and a Potion: the catch is kept and shown (CAUGHT, then the map's "You got away safely!"), the Master Ball stays
+// spent, the Doll stays used, and the Potion -- whose healing the roster loses, since it comes back as it went in -- comes back to the bag
+{
+  const plain = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const idOf = (n) => pack.items.findIndex((x) => x && plain(x.name) === n);
+  const BALL = idOf('Master Ball'), POT = idOf('Potion'), DOLL = idOf('Poke Doll');
+  c.ok(BALL > 0 && POT > 0 && DOLL > 0, 'the ROM item ids of Master Ball / Potion / Poke Doll', J([BALL, POT, DOLL]));
+  let cr = wildBattle({ roster: [{ ...newMember(pack, 155, 30), hp: 5 }, newMember(pack, 158, 30), newMember(pack, 152, 30)], bag: { [BALL]: 2, [POT]: 2, [DOLL]: 1 }, seed: 5 });
+  const n0 = cr.run.roster.length;
+  let caught = false;
+  globalThis.__sfx = [];
+  for (let t = 0; t < 10 && !caught && cr.scene === 'battle' && !cr.inner.sim.over; t++) {
+    for (const id of playerIds(cr)) { if (caught || cr.scene !== 'battle' || cr.inner.sim.phase !== 0) break; if (id === 'P0') continue; cr = turnOf(cr, id, BALL, null); caught = !!(cr.inner && cr.inner.sim.caught && cr.inner.sim.caught.length); }
+    if (caught || cr.scene !== 'battle') break;
+    cr = endTurnC(cr);
+  }
+  { // [catch-fix] the ball's sounds: throw, landing bounce, the ROM's wobble per shake, the ROM's click when it stays shut (audio.js ROM_SE / the caught fanfare)
+    const sf = globalThis.__sfx.filter((x, i, a) => i === 0 || x !== a[i - 1]); globalThis.__sfx = null;
+    c.ok(sf[0] === 'se_ball_throw' && sf.includes('se_ball_bounce') && sf.includes('se_ball_wobble') && sf[sf.length - 1] === 'se_ball_click', 'a catch sounds: throw, bounce, wobble..., click', J(sf));
+    const AU = await tmod('audio.js'), MM = await import(pathToFileURL(path.join(root, 'pokemonarena', 'js', 'music_map.js')).href);
+    const prof = MM.ROM_PROFILES.soulgold, u32 = (o) => (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0;
+    const nameAt = (tbl, n) => { const p = u32(tbl.offset + 4 * (n - tbl.firstSong)) - 0x08000000; let t = ''; for (let i = 0; i < 40 && rom[p + i] !== 0xff; i++) { const b = rom[p + i]; t += b >= 0xbb && b <= 0xd4 ? String.fromCharCode(65 + b - 0xbb) : b >= 0xa1 && b <= 0xaa ? String.fromCharCode(48 + b - 0xa1) : '_'; } return t; };
+    c.eq([nameAt(prof.seNamePointerTable, AU.ROM_SE.se_ball_wobble), nameAt(prof.seNamePointerTable, AU.ROM_SE.se_ball_click), nameAt(prof.musNamePointerTable, AU.CAUGHT_FANFARE)], ['SE_BALL', 'SE_RG_BALL_CLICK', 'MUS_RG_CAUGHT_INTRO'], 'the catch sounds\' song-table indexes are what the ROM\'s own name tables call them');
+    c.ok(AU.isFanfareKey('jingle:531') && AU.isFanfareKey('levelup') && !AU.isFanfareKey('battle_easy'), 'the caught fanfare is kept to its end like the other fanfares');
+  }
+  const p0 = cr.inner && cr.inner.sim.units.find((u) => u.id === 'P0');
+  c.ok(caught && cr.scene === 'battle' && !cr.inner.sim.over && p0 && !p0.acted && p0.alive, 'a catch with P0 still to act', J([caught, cr.scene]));
+  if (caught && cr.scene === 'battle' && !cr.inner.sim.over && p0 && !p0.acted) {
+    const T2 = C.stage(cr).game.tactics;
+    const hp0 = p0.hp;
+    cr = { ...cr, inner: T2.remote(cr.inner, { t: 'item', unit: 'P0', item: POT }).model }; cr = settleC(cr);
+    const healed = cr.inner.sim.units.find((u) => u.id === 'P0').hp;
+    c.ok(healed > hp0 && (cr.inner.sim.bag[POT] | 0) === 1, 'the Potion heals P0 in the battle (' + hp0 + ' -> ' + healed + ') and leaves the battle bag');
+    if (cr.inner.sim.phase !== 0) cr = endTurnC(cr);
+    const doll = cr.inner.sim.units.find((u) => u.side === 0 && u.alive && u.cell >= 0 && !u.acted);
+    if (doll && !cr.inner.sim.over) {
+      cr = { ...cr, inner: T2.remote(cr.inner, { t: 'item', unit: doll.id, item: DOLL }).model };
+      for (let i = 0; i < 4000 && cr.scene === 'battle'; i++) cr = G.tick(cr).model;
+      c.ok(cr.scene === 'caught' && cr.caughtUi && cr.caughtUi.after === 'world', 'the Poke Doll: the CAUGHT screen shows the kept catch', J([cr.scene, cr.caughtUi]));
+      c.eq(cr.caughtUi && cr.caughtUi.cur, 1, 'its nickname question starts on NO');
+      for (let i = 0; i < 5 && cr.scene === 'caught'; i++) cr = G.press(cr, 'a').model;
+      const wm = (C.view(cr).msg || []).join(' ');
+      c.ok(cr.scene === 'world' && /^You got away safely!/.test(wm), 'then the map, with the ROM line "You got away safely!" (capital Y: the string\'s own start)', J([cr.scene, wm]));
+      c.eq(cr.run.roster.length, n0 + 1, 'the catch is kept');
+      c.eq([cr.run.bag[BALL] | 0, cr.run.bag[DOLL] | 0, cr.run.bag[POT] | 0], [1, 0, 2], 'the bag: the Master Ball thrown stays thrown, the Doll stays used, the Potion comes back');
+      c.eq(cr.run.roster[0].hp, 5, 'the roster comes back as it went in (P0 at 5 HP): so the Potion did');
+    } else c.ok(false, 'a unit left to use the Poke Doll');
   }
 }
 // a saved battle resumes under the features it was played with (genre.ft): with 'catch' -> THROW; without -> RECRUIT ONE; no gr -> rules 1
@@ -610,7 +684,8 @@ if (process.env.TACTICS_BROWSER === '1') {
     c.eq(sc, 'caught', tag + ': after the battle, the CAUGHT screen');
     if (sc === 'caught') {
       await ev(H + '.tick(1)'); await shotB('05-caught');
-      await key('down'); await key('a');                                                 // NO nickname
+      c.eq(await ev(H + '.campaign().caughtUi.cur'), 1, tag + ': GIVE A NICKNAME? starts on NO');
+      await key('a');                                                                    // NO nickname (the default)
     }
     for (let i = 0; i < 6 && (await ev(H + '.campaign().scene')) !== 'world'; i++) await key('a');
     const r = await ev(H + '.campaign().run');

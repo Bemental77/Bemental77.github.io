@@ -514,8 +514,9 @@ export function createTactics(env) {
           const open = settled && !a.caught;
           m.ball = { ball: a.ball, frame: open ? 1 : 0, x: sd.x + dx, y: sd.y - (t < fly + C.drop ? Math.max(0, 6 - (t - fly)) : 0) };
           if (t === fly + C.drop - 1) m.ball.sfx = 'se_ball_bounce';
-          if (w >= 0 && in1 === 0) m.ball.sfx = 'se_ball_bounce';
+          if (w >= 0 && in1 === 0) m.ball.sfx = 'se_ball_wobble';               // [catch-fix] the ROM's SE_BALL (audio.js plays it by its song-table index)
           if (open) { sd.visible = true; if (t === fly + C.drop + wob * C.wobble) m.ball.sfx = 'se_ball_open'; }
+          else if (settled && a.caught && t === fly + C.drop + wob * C.wobble) m.ball.sfx = 'se_ball_click';   // [catch-fix] caught: SE_RG_BALL_CLICK, then the caught fanfare
         }
         m.focus = { x: sd.x, y: sd.y, centre: true };
         a.t++;

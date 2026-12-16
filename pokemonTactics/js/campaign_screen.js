@@ -371,10 +371,13 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           v.menu.rows.forEach((r, i) => {
             const y = g.y + i * g.pitch + 1;
             if (r.id === 'stage') {
-              h.text(f, 'normal', r.no, g.x + 12, y);
-              const lw = g.w - 24 - (r.clear ? 22 : 0), lf = h.fitFont(r.label, lw);
+              // [catch-fix] the label never runs under CLEAR: when the whole name and CLEAR do not both fit, the name is kept whole and the cleared
+              // stage's number is drawn in CLEAR's red instead (a ROM name is never cut)
+              const full = g.w - 23, cw = r.clear ? h.width('smallNarrow', r.clear) + 3 : 0, lf0 = h.fitFont(r.label, full - cw), both = !r.clear || h.width(lf0, r.label) <= full - cw;
+              h.text(f, 'normal', r.no, g.x + 12, y, r.clear && !both ? TEXT.red : undefined);
+              const lw = both ? full - cw : full, lf = h.fitFont(r.label, lw);
               h.text(f, lf, h.fitText(lf, r.label, lw), g.x + 22, y);
-              if (r.clear) h.textRight(f, 'smallNarrow', r.clear, g.x + g.w - 1, y + 2, TEXT.red);
+              if (r.clear && both) h.textRight(f, 'smallNarrow', r.clear, g.x + g.w - 1, y + 2, TEXT.red);
             } else { const lf = h.fitFont(r.label, g.w - 14); h.text(f, lf, h.fitText(lf, r.label, g.w - 14), g.x + 12, y); }
             if (i === g.cursor) h.text(f, 'normal', '{CURSOR}', g.x + 2, y);
           });

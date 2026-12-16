@@ -51,8 +51,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         if (!cur) return op === 'check' ? 0 : 1;
         const S = cur.S; S.items = S.items || {};
         const k = String(item), have = S.items[k] | 0;
-        if (op === 'add') { if (!cur.replay) S.items[k] = have + (n | 0); return 1; }
-        if (op === 'remove') { if (!cur.replay) { S.items[k] = Math.max(0, have - (n | 0)); if (!S.items[k]) delete S.items[k]; } return 1; }
+        if (op === 'add') { if (!cur.replay) { S.items[k] = have + (n | 0); if (cur0.giveItem) cur0.giveItem(item | 0, n | 0); } return 1; }   // [catch-fix] giveItem: the run's bag
+        if (op === 'remove') { if (!cur.replay) { S.items[k] = Math.max(0, have - (n | 0)); if (!S.items[k]) delete S.items[k]; if (cur0.takeItem) cur0.takeItem(item | 0, n | 0); } return 1; }
         if (op === 'check') return have >= (n | 0) ? 1 : 0;
         return 1;                                                   // room in the bag: always
       },

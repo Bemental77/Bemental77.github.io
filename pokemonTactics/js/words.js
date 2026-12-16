@@ -275,6 +275,9 @@ export const WORDS = Object.freeze({
   cBoxFull: 'THE BOX IS FULL',
   cPartyLast: 'THE LAST ONE STAYS',
   cPartyFull: 'THE PARTY IS FULL',
+  cWithdrawAsk: 'WITHDRAW?',     // [catch-fix] the PC asks before a move
+  cDepositAsk: 'DEPOSIT?',
+  cSwapAsk: 'SWAP?',
   // [catch] end
   // [mart] begin -- the POKe MART row of a town's menu (the shop's own words are the ROM's: mart.js SHOP_TEXT)
   mart: 'POK{E} MART',

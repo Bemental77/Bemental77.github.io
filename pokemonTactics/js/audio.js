@@ -193,9 +193,8 @@ export function hitSoundBetween(ma, mb) {
 }
 // [catch] begin
 /** PURE: a throw's sounds (model.js's 'ball' step names its sound on the tick it belongs to: se_ball_throw as it leaves the hand, se_ball_bounce as it
- *  lands and at each wobble, se_ball_open when the Pokemon breaks free) and se_flee as a wild Pokemon's flight starts; or null. The ROM's own wobble
- *  (SE 23), click (SE 254) and caught jingle (song 531) have no key in the Arena's music map (pokemonarena/js/music_map.js SFX_KEYS), which this site
- *  does not change, so the bounce stands in for the wobble and the caught Pokemon is marked by the ROM's line alone. */
+ *  lands, se_ball_wobble at each wobble, se_ball_click when it stays shut, se_ball_open when the Pokemon breaks free) and se_flee as a wild Pokemon's
+ *  flight starts; or null. [catch-fix] se_ball_wobble / se_ball_click are not Arena keys: the page plays them by the ROM's song-table index (ROM_SE). */
 export function catchSoundBetween(ma, mb) {
   const ba = ma && ma.ball, bb = mb && mb.ball;
   if (bb && bb.sfx && !(ba && ba.sfx === bb.sfx && ba.x === bb.x && ba.y === bb.y && ba.frame === bb.frame)) return bb.sfx;
@@ -203,6 +202,12 @@ export function catchSoundBetween(ma, mb) {
   if (cb && cb.k === 'flee' && !(ca && ca.k === 'flee' && ca.unit === cb.unit)) return 'se_flee';
   return null;
 }
+/** [catch-fix] The ROM's own catch sounds, by SoulGold song-table index (the ROM's SE / MUS name table at 0x4CC990 / 0x4CCDC4 names them: 23 SE_BALL,
+ *  254 SE_RG_BALL_CLICK, 531 MUS_RG_CAUGHT_INTRO). With another soundtrack in use the wobble falls back to the Arena's se_ball_bounce, and the click
+ *  and fanfare are silent (that soundtrack's numbering is not decoded). */
+export const ROM_SE = Object.freeze({ se_ball_wobble: 23, se_ball_click: 254 });
+export const CAUGHT_FANFARE = 531;
+export const isFanfareKey = (k) => FANFARES.has(k) || /^jingle:\d+$/.test(String(k));
 // [catch] end
 /** PURE: what VERSUS plays (its lobby keeps the title song; a match plays the trainer battle song, then the result for THIS player). vstate = versus.js
  *  state(), vview = its view(). The battle song is a site choice: a link battle has no trainer class, so the ROM rule's "any other class" song. */
@@ -246,12 +251,16 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     songFor: (st, key) => {
       const u = /^uvsong:(\d+)\|(.*)$/.exec(key);
       if (u) return st === 'ultraviolet' ? { index: +u[1], loops: true, jingle: false, label: 'Ultra Violet map music ' + u[1], confidence: 'high' } : wrapped.songFor(st, u[2]);
-      const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : null; return mm.songFor(st, key);
+      const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : null;
+      const j = /^jingle:(\d+)$/.exec(key); if (j) return st === 'soulgold' ? { index: +j[1], loops: false, jingle: true, label: 'ROM fanfare ' + j[1], confidence: 'high' } : null;   // [catch-fix]
+      return mm.songFor(st, key);
     },
     resolveSong: (st, key) => {
       const u = /^uvsong:(\d+)\|(.*)$/.exec(key);
       if (u) return st === 'ultraviolet' ? { key, requested: key, index: +u[1], loops: true, jingle: false, label: 'Ultra Violet map music ' + u[1], confidence: 'high' } : wrapped.resolveSong(st, u[2]);
-      const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { key, requested: key, index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : mm.resolveSong(st, 'town'); return mm.resolveSong(st, key);
+      const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { key, requested: key, index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : mm.resolveSong(st, 'town');
+      const j = /^jingle:(\d+)$/.exec(key); if (j) return st === 'soulgold' ? { key, requested: key, index: +j[1], loops: false, jingle: true, label: 'ROM fanfare ' + j[1], confidence: 'high' } : mm.resolveSong(st, 'victory');   // [catch-fix]
+      return mm.resolveSong(st, key);
     },
   });
   let wrapped = null;
@@ -271,7 +280,7 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     // is never cut by ANY next screen: the EXP screen of a stage with no recruit goes straight to the world map, and its level-up fanfare was cut ~1 s in.
     // The fanfare plays to its end, then hands over to the new screen's song (the director: same index playing = no restart; 'then' starts on onEnded).
     // (a next song with a 'then' of its own other than itself -- only the defeat fanfare has one, and no screen leads there from a fanfare -- is not deferred)
-    if (s && (!s.then || s.then === s.key) && d.want && FANFARES.has(d.want.key) && s.key !== d.want.key && d.cur && d.cur.jingle && d.cur.key === d.want.key) {
+    if (s && (!s.then || s.then === s.key) && d.want && isFanfareKey(d.want.key) && s.key !== d.want.key && d.cur && d.cur.jingle && d.cur.key === d.want.key) {
       A.want = sig;
       note({ op: 'keep', key: s.key, then: s.then || null, jingle: d.cur.key });
       sys.director.set(d.want.key, s.key);
@@ -282,6 +291,20 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     if (s) sys.director.set(s.key, s.then || undefined); else sys.director.stop();
   }
   const sfx = (key) => { sys.sfx(key); A.sfx++; note({ op: 'sfx', key }); };
+  // [catch-fix] a catch sound: the ROM's own by its song-table index on the SoulGold soundtrack; the caught click also starts the ROM's caught fanfare,
+  // which then hands back to the song that was playing (the fanfare is kept to its end by want()'s fanfare rule)
+  const soundtrack = () => { try { return sys.mixer.soundtrack(); } catch (_e) { return null; } };
+  function catchSfx(key) {
+    if (!(key in ROM_SE)) { sfx(key); return; }
+    if (soundtrack() !== 'soulgold') { if (key === 'se_ball_wobble') sfx('se_ball_bounce'); else note({ op: 'sfx', key, played: false, why: 'soundtrack' }); return; }
+    try { sys.director.playEffectIndex(ROM_SE[key], 0); } catch (_e) { /* a sound must never break the game */ }
+    A.sfx++; note({ op: 'sfx', key, index: ROM_SE[key] });
+    if (key === 'se_ball_click') {
+      const d = sys.director.state(), back = d.want && !isFanfareKey(d.want.key) ? d.want.key : null;
+      try { sys.director.set('jingle:' + CAUGHT_FANFARE, back || undefined); } catch (_e) { /* ignore */ }
+      note({ op: 'jingle', key: 'jingle:' + CAUGHT_FANFARE, then: back });
+    }
+  }
   const cry = (species, mode) => { try { sys.playCry(species, mode); A.cries++; note({ op: 'cry', species, mode }); } catch (_e) { /* a cry must never break the game */ } };
   return {
     sys,
@@ -297,7 +320,7 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     step(before, after, action, inMenu) {
       const h = hitSoundBetween(before && before.inner, after && after.inner);
       if (h) sfx(h);
-      const cs = catchSoundBetween(before && before.inner, after && after.inner); if (cs) sfx(cs);   // [catch]
+      const cs = catchSoundBetween(before && before.inner, after && after.inner); if (cs) catchSfx(cs);   // [catch] [catch-fix] the ROM's own wobble / click / fanfare
       const z = after && after.run && A.plan && A.plan.zones ? A.plan.zones[after.run.region] : null;      // a zone on the second ROM: its SoulGold twin's cry
       for (const cr of criesBetween(before, after)) { const sp = z && z.cry ? z.cry(cr.species) : cr.species; if (!sp) continue; cry(sp, cr.mode); if (cr.mode === 'faint') sfx('se_faint'); }     // the Arena's faint: the cry and SE se_faint
       if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) sfx(se); }

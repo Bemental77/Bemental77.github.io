@@ -142,8 +142,12 @@ export function createCampaign(host) {
       word: wordOf,
       createRun(species, level, S) {
         c.run = { starter: species, roster: [newMember(pack, species, level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, story: { [RID]: S } };
+        if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [species], caught: [species] }, repel: 0, center: NODES[region.start].id });   // [catch-fix] schema 6, as the starter screen's new run (story NEW GAME)
         c.saved = null;
       },
+      // [catch-fix] a ROM script's additem / removeitem (a gift: Oak's Poke Balls, a Potion) reaches the run's BAG too, not only the story state's own count
+      giveItem(item, n) { if (SHOP && c.run && kit.info(item)) c.run.bag = bagAdd(c.run.bag, item, n | 0); },
+      takeItem(item, n) { if (SHOP && c.run) { const b = bagTake(c.run.bag, item, Math.min(n | 0, (c.run.bag || {})[item] | 0)); if (b) c.run.bag = b; } },
       addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(newMember(pack, species, level)); },
       heal() { if (c.run) for (const m of c.run.roster) delete m.hp; },
       toDeploy(i) { toDeploy(c, { kind: 'story', stage: i, node: nodeOfStage(region, i) }); },
@@ -250,13 +254,13 @@ export function createCampaign(host) {
     c.walk = null; c.run.at = NODES[dest].id; c.wsel = dest;
     fx.push({ type: 'arrive', node: NODES[dest].id });
     const n = NODES[dest], pend = pendingAt(region, dest, c.run.cleared);
-    const repel = repelStep(c);                                                             // [mart] a Repel counts node arrivals
-    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); repelDone(c, fx); return; }
+    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); return; }
+    const repel = n.wild && n.field ? repelStep(c) : false;                                 // [mart] a Repel counts node arrivals [catch-fix] where a wild Pokemon can appear (a town / a stage stop uses none)
     if (n.wild && n.field) {
       c.seed = nextSeed(c.seed);
       if (((c.seed >>> 16) % 100) < encounterChance(n.wild.rate)) {
-        // [mart] begin -- Repel (the series' rule): the encounter is cancelled when every wild Pokemon drawn is at or below the lead member's level
-        if (repel) { const cnt = Math.min(WILD_MAX, DEPLOY, c.run.roster.length), d = drawWild(n.wild, nextSeed(c.seed), cnt); if (d.foes.every((f) => f.level <= c.run.roster[0].level)) { repelDone(c, fx); return; } }
+        // [mart] begin -- Repel (the series' rule): the encounter is cancelled when every wild Pokemon drawn is below the lead member's level
+        if (repel) { const cnt = Math.min(WILD_MAX, DEPLOY, c.run.roster.length), d = drawWild(n.wild, nextSeed(c.seed), cnt); if (d.foes.every((f) => f.level < c.run.roster[0].level)) { repelDone(c, fx); return; } }   // [catch-fix] strictly below (pokeemerald IsWildLevelAllowedByRepel: wildLevel < ourLevel is kept away; from memory of the source)
         // [mart] end
         encounter(c, dest, fx);
       }
@@ -307,7 +311,19 @@ export function createCampaign(host) {
   }
 
   // [mart] begin -- under the rule feature 'items3' a battle that is lost, retreated from or fled keeps the bag as the battle left it (RULES.md); without it: nothing
-  function keepBag(c) { const s = c.inner && c.inner.sim; if (s && featOn(s, 'items3') && c.run) c.run.bag = clone(s.bag || {}); }
+  function keepBag(c) {
+    const s = c.inner && c.inner.sim;
+    if (!(s && featOn(s, 'items3') && c.run)) return;
+    // [catch-fix] the battle's bag, with every ITEM used on a Pokemon handed back: the roster comes back as it went in, so the item that healed it does too
+    // (FE: an item's use stays with its effect). Thrown balls stay thrown (their catches are kept) and an escape item (Poke Doll) stays used (it worked).
+    let bag = clone(s.bag || {});
+    if (c.battle) for (const cmd of stageGameOf(c.battle, c.run.starter).tactics.commands(c.inner)) {
+      if (!cmd || cmd.t !== 'item' || !(cmd.item > 0)) continue;
+      const inf = kit.info(cmd.item);
+      if (!(inf && inf.effect && inf.effect.escape)) bag = bagAdd(bag, cmd.item, 1);
+    }
+    c.run.bag = bag;
+  }
   // [mart] end
   // [mart] begin -- THE POKe MART scene's tap areas (mart.js MGEOM): the menu rows, the list rows, YES / NO, the quantity window (left -1, right +1, middle A)
   function martHits(mv) {
@@ -446,9 +462,9 @@ export function createCampaign(host) {
     const defeat = [...fallenText /* [trackA:fainting] */, ...(wild ? [] : g.trainers.map((t) => t.defeat).filter(Boolean))].join('\\p');
     c.pages = { lines: pagesOf(defeat), i: 0, then: 'gain' };
     if (!c.pages.lines.length) { c.pages = null; c.scene = 'gain'; } else c.scene = 'story';
-    // [mart] begin -- the trainers' ROM prize, on the stage's FIRST clear only (no money from a replay or a wild battle)
+    // [mart] begin -- the trainers' ROM prize on a won trainer stage ([catch-fix] a replay pays again; a wild battle pays nothing)
     c.prize = 0;
-    if (!wild && SHOP && b.stage === c.run.cleared) { c.prize = SHOP.prize(RID, g.trainers) | 0; if (c.prize > 0) c.run.money = addMoney(c.run.money, c.prize); }
+    if (!wild && SHOP) { c.prize = SHOP.prize(RID, g.trainers) | 0;   /* [catch-fix] every won trainer stage pays, a replay too (the series' rematches pay again): money (and so Poke Balls) never runs out for good */ if (c.prize > 0) c.run.money = addMoney(c.run.money, c.prize); }
     if (c.prize > 0) {                                     // the ROM's "You got $n for winning!" after the defeat lines, over the battle map
       const pl = pagesOf(SHOP.field('prize', [], { 0: c.prize }));
       if (c.pages) c.pages.lines.push(...pl); else { c.pages = { lines: pl, i: 0, then: 'gain' }; c.scene = 'story'; }
@@ -464,7 +480,7 @@ export function createCampaign(host) {
     if (!end || !(end.caught && end.caught.length)) return null;
     const r = placeCatches(c.run, end.caught, pack, (m) => STATS(m).maxHp);
     c.run = r.run;
-    return { list: r.placed, i: 0, cur: 0, ask: true };
+    return { list: r.placed, i: 0, cur: 1, ask: true };   // [catch-fix] the cursor starts on NO: A held through the catch never drops a keyboard player into the text entry
   }
   /** The rule feature 'catch', a battle lost or left (RETREAT, TIME UP, an escape item): what it caught and the bag as it left it are kept (RULES.md "Catching"); the
    *  roster comes back as it went in. */
@@ -474,6 +490,14 @@ export function createCampaign(host) {
     const g = stageGameOf(b, c.run.starter), end = g.replay(b.seed, g.tactics.commands(c.inner)).state;
     if (!featOn(c.inner.sim, 'items3')) c.run.bag = clone(end.bag || {});   // (integration) under items3 the bag is keepBag's ([mart]: the live battle's bag), set just before
     return keepCatches(c, end);
+  }
+  /** [catch-fix] A battle lost or left with catches: the CAUGHT screen still shows them (TO PARTY / TO BOX, the nickname), then `after` ('lost': RETRY / BACK;
+   *  'world': the map, with the map's own line -- "You got away safely!" -- kept for after). */
+  function keptScreen(c, kept, after, fx) {
+    if (!kept || !kept.list.length) return;
+    c.caughtUi = { ...kept, after, wmsg: after === 'world' ? c.wmsg || null : null };
+    if (after === 'world') c.wmsg = null;
+    c.scene = 'caught';
   }
   /** The CAUGHT screen: for each catch in turn, GIVE A NICKNAME? YES opens the text entry (effect nickEntry; the host answers C.setNick). */
   function caughtPress(c, action, fx) {
@@ -488,8 +512,12 @@ export function createCampaign(host) {
   }
   function nextCatch(c, fx) {
     const U = c.caughtUi;
-    U.i++; U.cur = 0;
-    if (U.i >= U.list.length) { c.caughtUi = null; nextReward(c, fx); }
+    U.i++; U.cur = 1;   // [catch-fix] NO first
+    if (U.i < U.list.length) return;
+    c.caughtUi = null;
+    if (U.after === 'lost') { c.scene = 'lost'; return; }                                       // [catch-fix] a lost battle's catches: then RETRY / BACK
+    if (U.after === 'world') { toWorld(c); if (U.wmsg) c.wmsg = U.wmsg; return; }               // [catch-fix] a retreat / an escape item's catches: then the map
+    nextReward(c, fx);
   }
   /** The host's text entry closed with a nickname for the catch on screen. */
   function setNickOf(c0, nick) {
@@ -509,20 +537,34 @@ export function createCampaign(host) {
     const n = list.length, total = n + 1;                          // the last cell is the chip: BOX <-> PARTY
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
     P.note = null;
+    // [catch-fix] a move waits for YES: A on a Pokemon asks first (WITHDRAW / DEPOSIT / SWAP WITH ...?), the cursor on YES; B or NO keeps it where it is
+    if (P.ask) {
+      if (ud) { P.ask.cur = 1 - P.ask.cur; return; }
+      if (action === 'b' || (action === 'a' && P.ask.cur === 1)) { P.ask = null; return; }
+      if (action !== 'a' && action !== 'start') return;
+      P.ask = null;
+      pcDo(c, P, fx);
+      return;
+    }
     if (ud) { P.cur = Math.max(0, Math.min(total - 1, P.cur + ud * G.cols)); return; }
     if (lr) { P.cur = Math.max(0, Math.min(total - 1, P.cur + lr)); return; }
     if (action === 'b') { if (P.swap >= 0) { P.swap = -1; P.view = 'box'; P.cur = 0; return; } c.pcUi = null; toWorld(c, true); return; }
     if (action !== 'a' && action !== 'start') return;
     if (P.cur >= n) { P.view = P.view === 'box' ? 'party' : 'box'; P.cur = 0; P.swap = -1; return; }
+    if (P.view === 'box' && P.swap < 0 && c.run.roster.length >= MAX_ROSTER) { P.swap = P.cur; P.view = 'party'; P.cur = 0; P.note = 'cPartyFull'; return; }
+    if (P.view === 'party' && P.swap < 0 && c.run.roster.length <= 1) { P.note = 'cPartyLast'; return; }
+    P.ask = { cur: 0 };
+  }
+  function pcDo(c, P, fx) {
     if (P.view === 'box') {
       const r = withdraw(c.run, P.cur);
-      if (r.ok) { c.run = r.run; fx.push({ type: 'withdraw' }); P.cur = Math.min(P.cur, Math.max(0, c.run.box.length - 1)); if (!c.run.box.length) P.view = 'party'; return; }
-      if (r.why === 'party-full') { P.swap = P.cur; P.view = 'party'; P.cur = 0; P.note = 'cPartyFull'; }
+      if (r.ok) { c.run = r.run; fx.push({ type: 'withdraw' }); P.cur = Math.min(P.cur, c.run.box.length); }   // an emptied box stays on screen (THE BOX IS EMPTY), the cursor on the chip
+      else if (r.why === 'party-full') { P.swap = P.cur; P.view = 'party'; P.cur = 0; P.note = 'cPartyFull'; }
       return;
     }
     if (P.swap >= 0) { const r = pcSwap(c.run, P.cur, P.swap); if (r.ok) { c.run = r.run; fx.push({ type: 'swap' }); } P.swap = -1; P.view = 'box'; P.cur = 0; return; }
     const r = deposit(c.run, P.cur);
-    if (r.ok) { c.run = r.run; fx.push({ type: 'deposit' }); P.cur = Math.min(P.cur, c.run.roster.length - 1); }
+    if (r.ok) { c.run = r.run; fx.push({ type: 'deposit' }); P.cur = Math.min(P.cur, c.run.roster.length); }
     else P.note = r.why === 'last-one' ? 'cPartyLast' : r.why === 'box-full' ? 'cBoxFull' : null;
   }
   function pcView(c, v) {
@@ -534,7 +576,14 @@ export function createCampaign(host) {
     v.grid = CGEOM.grid; v.cursor = P.cur >= list.length ? v.cells.length : P.cur - top;
     v.chip = { label: word(box ? 'party' : 'cBox'), ...CGEOM.chip };
     v.hits = gridHits(v.cells.length, true).map((h) => (h.i === v.cells.length ? { ...h, i: list.length } : { ...h, i: h.i + top }));
-    if (P.note) v.msg = [word(P.note)];
+    if (P.ask) {                                                     // [catch-fix] the YES / NO before a move
+      const m = list[P.cur], nm = m ? (m.nick || name(m.species)) : '';
+      v.msg = [word(box ? 'cWithdrawAsk' : P.swap >= 0 ? 'cSwapAsk' : 'cDepositAsk'), nm];
+      const Y = CGEOM.yesNo;
+      v.menu = { rows: [{ id: 'yes', label: word('yes') }, { id: 'no', label: word('no') }], cursor: P.ask.cur, ...Y };
+      v.hits = [0, 1].map((i) => ({ kind: 'yn', i, x: Y.x, y: Y.y + i * Y.pitch, w: Y.w, h: Y.pitch }));
+    }
+    else if (P.note) v.msg = [word(P.note)];
     else if (box && !list.length) v.msg = [word('cBoxEmpty')];
     return v;
   }
@@ -552,7 +601,7 @@ export function createCampaign(host) {
     if (c.bond) { c.scene = 'bond'; return; }
     if (c.promo && c.promo.q.length) { openPromo(c, fx); return; }
     c.promo = null;
-    if (c.caughtUi && c.caughtUi.list.length && c.scene !== 'caught') { c.scene = 'caught'; c.caughtUi.i = 0; c.caughtUi.cur = 0; return; }   // [catch] the catches (each may be given a nickname)
+    if (c.caughtUi && c.caughtUi.list.length && c.scene !== 'caught') { c.scene = 'caught'; c.caughtUi.i = 0; c.caughtUi.cur = 1; /* [catch-fix] NO first */ return; }   // [catch] the catches (each may be given a nickname)
     if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = 0; return; }
     finishStage(c); fx.push({ type: 'stageClear' });
   }
@@ -1027,7 +1076,7 @@ export function createCampaign(host) {
       if (c.scene === 'quick' && e.type === 'title') { c.scene = 'title'; c.inner = null; c.cur = 0; fx.push(e); continue; }
       // [genre:campaign] begin -- SPEED set in a battle is the setting; RETREAT / TIME UP leave the stage as a loss's BACK does (the roster comes back as it went in: RULES.md)
       if (e.type === 'speed') c.speed = speedOf(e.value);
-      if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { const b = c.battle; keepBag(c); /* [mart] */ keepOnLoss(c); /* [catch] */ fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); return { model: c, effects: fx }; }
+      if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { const b = c.battle; keepBag(c); /* [mart] */ const kept = keepOnLoss(c); /* [catch] */ fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); keptScreen(c, kept, 'world', fx); return { model: c, effects: fx }; }
       // [genre:campaign] end
       fx.push(e);
     }
@@ -1039,9 +1088,10 @@ export function createCampaign(host) {
         if (kept) fx.push({ type: 'caughtKept', n: kept.list.length });   // [catch]
         c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c);
         if (SHOP) c.wmsg = pagesOf(SHOP.field('gotAway'))[0] || null;
+        keptScreen(c, kept, 'world', fx);   // [catch-fix]
       }
       // [mart] end
-      else { keepBag(c); /* [mart] */ const kept = keepOnLoss(c); /* [catch] the catches and the bag are kept */ c.scene = 'lost'; c.lost = { cur: 0 }; fx.push({ type: 'lost', stage: c.battle.stage, kind: c.battle.kind }); if (kept) fx.push({ type: 'caughtKept', n: kept.list.length }); }
+      else { keepBag(c); /* [mart] */ const kept = keepOnLoss(c); /* [catch] the catches and the bag are kept */ c.scene = 'lost'; c.lost = { cur: 0 }; fx.push({ type: 'lost', stage: c.battle.stage, kind: c.battle.kind }); if (kept) fx.push({ type: 'caughtKept', n: kept.list.length }); keptScreen(c, kept, 'lost', fx); /* [catch-fix] */ }
     }
     return { model: c, effects: fx };
   }
@@ -1087,7 +1137,7 @@ export function createCampaign(host) {
     if (c.scene === 'starter' && c.confirm) { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.confirm.cur = hit.i; }
     else if (c.scene === 'recruit') c.recruit.cursor = hit.i;
     else if (c.scene === 'caught') { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.caughtUi.cur = hit.i; }   // [catch]
-    else if (c.scene === 'pc') c.pcUi.cur = hit.i;                                                                          // [catch]
+    else if (c.scene === 'pc') { if (c.pcUi.ask) { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.pcUi.ask.cur = hit.i; } else if (hit.kind === 'yn') return { model: c0, effects: [] }; else c.pcUi.cur = hit.i; }   // [catch] [catch-fix] the move's YES / NO
     else if (c.scene === 'lost') c.lost.cur = hit.i;
     else if (c.scene === 'world') { if (hit.kind === 'row') c.wmenu.cursor = hit.i; else if (hit.kind === 'node') { if (c.wmenu) return click ? press(c0, 'b') : { model: c0, effects: [] }; c.wsel = hit.i; } }
     else if (c.scene === 'party') c.party.cur = hit.i;
