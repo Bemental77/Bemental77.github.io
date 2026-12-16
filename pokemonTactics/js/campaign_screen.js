@@ -402,10 +402,13 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           v.menu.rows.forEach((r, i) => {
             const y = g.y + i * g.pitch + 1;
             if (r.id === 'stage') {
-              h.text(f, 'normal', r.no, g.x + 12, y);
-              const lw = g.w - 24 - (r.clear ? 22 : 0), lf = h.fitFont(r.label, lw);
+              // [catch-fix] the label never runs under CLEAR: when the whole name and CLEAR do not both fit, the name is kept whole and the cleared
+              // stage's number is drawn in CLEAR's red instead (a ROM name is never cut)
+              const full = g.w - 23, cw = r.clear ? h.width('smallNarrow', r.clear) + 3 : 0, lf0 = h.fitFont(r.label, full - cw), both = !r.clear || h.width(lf0, r.label) <= full - cw;
+              h.text(f, 'normal', r.no, g.x + 12, y, r.clear && !both ? TEXT.red : undefined);
+              const lw = both ? full - cw : full, lf = h.fitFont(r.label, lw);
               h.text(f, lf, h.fitText(lf, r.label, lw), g.x + 22, y);
-              if (r.clear) h.textRight(f, 'smallNarrow', r.clear, g.x + g.w - 1, y + 2, TEXT.red);
+              if (r.clear && both) h.textRight(f, 'smallNarrow', r.clear, g.x + g.w - 1, y + 2, TEXT.red);
             } else { const lf = h.fitFont(r.label, g.w - 14); h.text(f, lf, h.fitText(lf, r.label, g.w - 14), g.x + 12, y); }
             if (i === g.cursor) h.text(f, 'normal', '{CURSOR}', g.x + 2, y);
           });
@@ -475,13 +478,13 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.msg) h.drawMessage(f, v.msg);
         break;
       }
-      case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: {
+      case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: case 'caught': case 'pc': /* [catch] */ {
         bg(f, 0);
         if (v.foes) {        // a wild battle: the header holds the wild Pokemon's party icons
           ui.drawWindow(f, 8, 6, 98, 14);
           v.foes.forEach((m, i) => ui.drawIcon(f, m.species, 6 + i * 25, 6, { bob: ((v.tick >> 4) + i) & 1, clip: [2, 22], centerIn: [4, 22] }));
         } else if (v.prepChips) for (const ch of v.prepChips) h.chip(f, ch, ch.label, ch.on);   // [track-b:prep] PREPARATIONS: MAP, ITEMS (the stage name is on the MAP)
-        else header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
+        else header(f, v.header, 8, v.scene === 'deploy' || (v.scene === 'pc' && v.count) /* [catch] */ ? 98 : 156);
         if (v.count) { ui.drawWindow(f, 114, 6, 52, 14); h.textCentre(f, 'smallNarrow', v.count, 140, 7); }
         grid(f, v);
         if (v.split) {       // the EXP screen's breakdown: a ROM window, one row per member; [tr3-f:F141] four labelled columns (KOs, KO EXP, ASSISTS, ASSIST EXP)
@@ -494,6 +497,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
             r.cols.forEach((t, k) => h.textCentre(f, 'smallNarrow', t, S.x + S.cols[k], y));
           });
         }
+        if (v.scene === 'caught' || v.scene === 'pc') { if (v.msg) h.drawMessage(f, v.msg); if (v.menu) menu(f, v.menu); }   // [catch] NICKNAME? / the PC's notes
         break;
       }
       case 'story': case 'lost': {

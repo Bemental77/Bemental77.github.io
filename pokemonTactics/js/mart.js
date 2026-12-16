@@ -62,7 +62,7 @@ export const SHOP_TEXT = Object.freeze({ buy: 0xf445a4, sell: 0xf4459c, quit: 0x
 /** The other ROM lines the money / field-item track shows (SoulGold file offsets): "It won't have any effect.", "{mon}'s HP was restored by {n}
  *  point(s).", "{mon} was elevated to Lv. {n}.", "{PLAYER} used the {item}.", "{item}'s effect wore off...", "You got ${n} for winning!" (a battle
  *  buffer, FD 00), "You got away safely!". */
-export const FIELD_TEXT = Object.freeze({ noEffect: 0xf44198, hpRestored: 0xf43c14, elevated: 0xf43af8, usedThe: 0x34b348, repelOff: 0x34b2ef, prize: 0x443640, gotAway: 0x43c568 });
+export const FIELD_TEXT = Object.freeze({ noEffect: 0xf44198, hpRestored: 0xf43c14, elevated: 0xf43af8, usedThe: 0x34b348, repelOff: 0x34b2ef, prize: 0x443640, gotAway: 0x43c564 });
 export function martNode(zoneId, nodeId) { const z = MART_ROM[zoneId]; return z && z.nodes[nodeId] ? z.nodes[nodeId] : null; }
 
 /** The argument bytes of each FC control code (Generation III's EXT_CTRL_CODE_*: colour 1, highlight 1, shadow 1, all three 3, palette 1, font 1,
@@ -250,7 +250,7 @@ export function martPress(st0, run0, action, kit, text) {
         const inf = kit.info(st.pick);
         fx.push({ type: st.side === 'buy' ? 'martBuy' : 'martSell', item: st.pick, n: st.n, money: run.money, bonus: r.bonus || 0 });
         if (st.side === 'buy') say(text('thanks') + (r.bonus ? '\\p' + text('premier') : ''), 'list');
-        else say(text('turnedOver', [inf.name, sellPrice(inf.price) * st.n]), 'list');
+        else say(text('turnedOver', [sellPrice(inf.price) * st.n, inf.name]), 'list');   // the ROM line fills {FD 03} with the item and {FD 02} with the money ('Turned over the {3} and received ${2}.')
       }
       break;
     default: break;

@@ -22,6 +22,7 @@ const { levelUpMoves } = await tmod('units.js');
 const { step } = await tmod('sim.js');
 const { createFoeAi } = await tmod('foe_ai.js');
 const { WORDS, isLedgerText } = await tmod('words.js');
+const { pcLines } = await tmod('catch_art.js');   // [catch]
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 const SMJ = (await tmod('story.js')).regionManifest(storyManifest, 'johto');       // (zones) the Johto zone as a schema-1 manifest
 const { story, C } = G, pack = G.kit.pack, SW = G.saveWorld;
@@ -313,6 +314,7 @@ if (won) {
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mv of pack.moves) if (mv && mv.name) names.add(mv.name);
   for (const it of pack.items) if (it && it.name) names.add(it.name);          // (items track) ROM item names (the stage's drops and spoils)
   for (const st of story.stages) names.add(st.name);
+  for (const s of Object.values(pcLines(G.kit.rom))) names.add(s);                      // [catch] the PC's ROM menu lines (catch_art.js pcLines)
   for (const id of G.order) for (const n of G.regions[id].region.nodes) names.add(n.name);     // (zones) every zone's ROM node names (the zone picker shows each start town)
   // (C2) the speaker plate: each story trainer's ROM class and ROM name (trainers_rom.js), drawn as two ROM strings
   for (const st of story.stages) for (const s of story.starters) for (const t of st.trainers(s.species)) if (t.trainer) { names.add(t.trainer.className); names.add(t.trainer.name); }

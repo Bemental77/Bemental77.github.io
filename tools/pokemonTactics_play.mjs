@@ -102,7 +102,8 @@ export function makePlayer(game) {
         const u = unitById(s, plan.unit);
         return toward(m.cursor, u.cell, W) || 'a';
       }
-      case 'select': return toward(m.cursor, plan.stop, W) || 'a';
+      case 'select': if (m.sel && m.sel.canto && (!plan || plan.unit !== m.sel.unit)) return 'b';   // (integrated v1) a unit left in Canto by something this player did not plan (a THROW through the menus): B = WAIT
+        return toward(m.cursor, plan.stop, W) || 'a';
       case 'action': {
         // rows are found by id (FIGHT / STATUS / WAIT), never by position
         const rowOf = (id) => v.menu.rows.findIndex((r) => r.id === id);

@@ -1,11 +1,12 @@
 {
- "menu-scrolled": "bd5303b5",
+ "menu-scrolled": "2b4b0702",
  "mart-greet": "6ca235a0",
  "mart-menu": "388bf5bc",
- "mart-list": "fa8b8ab8",
- "mart-qty": "4d850f78",
- "mart-confirm": "ff628435",
- "mart-thanks": "c900f209",
+ "mart-list": "97eed05c",
+ "mart-qty": "ec6abe78",
+ "mart-confirm": "329efec9",
+ "mart-thanks": "dac48a05",
+ "mart-sold": "795baf7a",
  "bag-repel": "215f1359",
  "bag-rope": "907ca14a",
  "bag-candy": "8cf944b1",
@@ -16,7 +17,7 @@
  "prize-4": "1833d06b",
  "prize-5": "1eb1b313",
  "uv-mart-greet": "4cfa29b7",
- "uv-mart-list": "696107b2",
+ "uv-mart-list": "020d81ae",
  "battle-items": "11967ceb",
  "battle-item-who": "3a9802df"
 }

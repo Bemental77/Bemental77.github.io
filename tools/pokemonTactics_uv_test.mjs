@@ -311,7 +311,7 @@ async function browserJourney(page) {
   c.eq([(await ev(`${H}.cview()`)).scene, run.region, run.at, run.starter], ['world', 'kanto-uv', 'pallet', 4], 'browser: the Kanto run opens on the Ultra Violet world at Pallet Town');
   await ev(`${H}.tick(1)`); await shot('b03_world');
   const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-  c.eq(saved && [saved.v, saved.run.region], [P.SAVE_SCHEMA /* [mart] 5 */, 'kanto-uv'], 'browser: the autosave carries run.region kanto-uv');
+  c.eq(saved && [saved.v, saved.run.region], [P.SAVE_SCHEMA /* [mart] 6 */, 'kanto-uv'], 'browser: the autosave carries run.region kanto-uv');
   await key('a'); await key('a');
   c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: Pallet Town -> stage 1 -> deploy');
   for (let i = 0; i < 8 && (await ev(`${H}.campaign().cur`)) !== (await ev(`${H}.campaign().run.roster.length`)); i++) await key('right');

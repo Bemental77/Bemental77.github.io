@@ -39,6 +39,9 @@ import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';   // [rule
 import { supportOf } from './support.js';   // [track-b:support]
 // [genre:core] end
 import { createMapx } from './mapx_view.js';   // [mapx:model] fog of war, reinforcements (Track C)
+// [catch] begin
+import { forecast as catchForecast, inThrowRange, isWild } from './catch.js';
+// [catch] end
 import { itemTargets, gridEffect } from './item_use.js';          // [items3] the ITEM action under the rule feature 'items3'
 
 export const MODEL_VERSION = 1;
@@ -73,6 +76,8 @@ export const TURN_TAG = Object.freeze({ w: 84, h: 26 });
 /** The STATUS screen's page arrows (screen.js drawStatusScreen draws {LEFT}n/3{RIGHT} here): a tap at x >= x and y < y turns the page. */
 export const STATUS_TAB = Object.freeze({ x: 176, y: 24, mid: 204 });
 export const TIMING = Object.freeze({ walkPerCell: 8, bump: 12, emote: 18, msgHold: 80, hold: 48, faint: 30, banner: 72, blink: 16, idle: 16 });
+/** [catch] the throw's frames: the flight, the drop into place, each wobble, the hold after the last one; a wild Pokemon's flight off the map. */
+export const CATCH_T = Object.freeze({ fly: 20, drop: 8, wobble: 24, settle: 20, flee: 30 });
 const EMOTE_EXCLAIM = 0;          // world_rom.js emotes[0] is the ROM's "!" icon
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -225,11 +230,13 @@ export function createTactics(env) {
   function newGame(m, seed, plain = false, feat = featFor(null)) {   // [rules:features] (feat)
     m.scene = 'map';
     m.seed = seed >>> 0;
-    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat, fog: env.fog || null, waves: env.waves || null /* [mapx:model] */ });   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
+    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat, fog: env.fog || null, waves: env.waves || null /* [mapx:model] */,
+      dex: env.dex || null, barred: env.barred || null, dark: !!env.dark /* [catch] read only under the feature 'catch' */ });   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
     m.mode = 'free'; m.sel = null; m.menu = null; m.target = null; m.peek = null; m.duel = null; m.solo = null; m.result = null; m.look = null;
+    m.ball = null;                                                    // [catch] the ball in flight (view.ball)
     const first = m.sim.units.find((u) => u.side === ME && u.alive);
     const foes = m.sim.units.filter((u) => u.side !== ME && u.alive), lastT = Math.max(0, ...foes.map((u) => u.trainer | 0));
     const leader = env.campaign ? foes.find((u) => (u.trainer | 0) === lastT) : foes[0];
@@ -343,6 +350,10 @@ export function createTactics(env) {
         m.queue.push(...msgSteps(line));
       } else if (e.t === 'item' || e.t === 'use' || e.t === 'drop' || e.t === 'focus' || e.t === 'pp' || e.t === 'revive' || e.t === 'escape') {   // [items3] (focus, pp, revive, escape)
         enqueueItem(m, e, units);                                               // (items track)
+      } else if (e.t === 'throw' || e.t === 'flee') {                           // [catch]
+        if (solo) { m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 }); solo = false; }
+        if (inDuel) { m.queue.push({ k: 'endDuel' }); inDuel = false; }
+        enqueueCatch(m, e, units);
       } else if (STATUS_EVENTS.has(e.t)) {
         const u = m.sim.units.find((x) => x.id === e.unit);
         // the start of a phase (upkeep): no exchange is open, so the camera goes to the unit and its own window opens while its lines are read
@@ -365,6 +376,23 @@ export function createTactics(env) {
     if (inDuel) m.queue.push({ k: 'endDuel' });
   }
 
+  // [catch] begin -- what a THROW and a wild Pokemon's flight SHOW: the ball (the ROM's ball sprite, catch_art.js) flying from the thrower in an arc
+  // and wobbling once per shake (Emerald shows at most 3), the ROM's lines by the shake count, and a caught Pokemon leaving the board
+  const CATCH_SAY = ['broke', 'appeared', 'almost', 'close'];
+  const catchLine = (k, mon) => (env.catchText && env.catchText[k] ? env.catchText[k].replace(/\{(39|0)\}/g, mon) : '');
+  function enqueueCatch(m, e, units) {
+    const u = m.sim.units.find((x) => x.id === e.unit);
+    if (e.t === 'flee') {
+      m.queue.push({ k: 'look', cell: e.cell }, { k: 'flee', unit: e.unit, t: 0 });
+      m.queue.push(...msgSteps(catchLine('fled', nameOf(u))), { k: 'look', cell: -1 });
+      return;
+    }
+    const t = m.sim.units.find((x) => x.id === e.target);
+    m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(u), b3: env.itemName(e.item) })));
+    m.queue.push({ k: 'ball', unit: e.unit, target: e.target, ball: e.ball, shakes: e.shakes, caught: !!e.caught, t: 0 });
+    m.queue.push(...msgSteps(e.caught ? catchLine('gotcha', nameOf(t)) : catchLine(CATCH_SAY[Math.min(3, e.shakes)], nameOf(t))));
+  }
+  // [catch] end
   /** (items track) what a held item, a bag medicine or a drop SHOWS: the ROM's own battle lines (battle_text.js), and the HP bar moving. */
   function enqueueItem(m, e, units) {
     const u = m.sim.units.find((x) => x.id === e.unit);
@@ -547,6 +575,44 @@ export function createTactics(env) {
         if (a.t >= TIMING.banner) { if (a.side === ME) m.look = null; done(); }
         break;
       }
+      // [catch] begin -- the ball: BALL_FLY ticks of flight (an arc from the thrower to the target), then per shake a wobble, then the result:
+      // caught = the ball stays shut and the Pokemon is gone; else the ball opens (its half-open ROM frame) and the Pokemon is back
+      case 'ball': {
+        const sa = S[a.unit], sd = S[a.target], C = CATCH_T, wob = Math.min(3, a.shakes);
+        const fly = C.fly, end = fly + C.drop + wob * C.wobble + C.settle;
+        if (a.t === 0) sa.dir = Math.abs(sd.x - sa.x) >= Math.abs(sd.y - sa.y) ? DIR_OF(Math.sign(sd.x - sa.x), 0) : DIR_OF(0, Math.sign(sd.y - sa.y));
+        const t = a.t;
+        if (t < fly) {
+          const f = (t + 1) / fly;
+          m.ball = { ball: a.ball, frame: 0, x: Math.round(sa.x + (sd.x - sa.x) * f), y: Math.round(sa.y + (sd.y - sa.y) * f - 24 * 4 * f * (1 - f)) - 6 };
+          if (t === 0) m.ball.sfx = 'se_ball_throw';
+        } else {
+          if (t === fly) sd.visible = false;                                    // the Pokemon is drawn into the ball
+          const k = t - fly - C.drop, w = k >= 0 && k < wob * C.wobble ? (k / C.wobble) | 0 : -1, in1 = k >= 0 ? k % C.wobble : 0;
+          const dx = w >= 0 && in1 < C.wobble / 2 ? [0, -1, -2, -1, 0, 1, 2, 1][(in1 >> 1) & 7] : 0;
+          const settled = t >= fly + C.drop + wob * C.wobble;
+          const open = settled && !a.caught;
+          m.ball = { ball: a.ball, frame: open ? 1 : 0, x: sd.x + dx, y: sd.y - (t < fly + C.drop ? Math.max(0, 6 - (t - fly)) : 0) };
+          if (t === fly + C.drop - 1) m.ball.sfx = 'se_ball_bounce';
+          if (w >= 0 && in1 === 0) m.ball.sfx = 'se_ball_wobble';               // [catch-fix] the ROM's SE_BALL (audio.js plays it by its song-table index)
+          if (open) { sd.visible = true; if (t === fly + C.drop + wob * C.wobble) m.ball.sfx = 'se_ball_open'; }
+          else if (settled && a.caught && t === fly + C.drop + wob * C.wobble) m.ball.sfx = 'se_ball_click';   // [catch-fix] caught: SE_RG_BALL_CLICK, then the caught fanfare
+        }
+        m.focus = { x: sd.x, y: sd.y, centre: true };
+        a.t++;
+        if (a.t >= end) { m.ball = null; if (a.caught) sd.visible = false; else sd.visible = true; done(); }
+        break;
+      }
+      case 'flee': {
+        const sh = S[a.unit];
+        if (a.t === 0) { sh.dir = 'up'; }
+        a.t++;
+        sh.oy = -Math.min(16, a.t);
+        sh.visible = ((a.t >> 2) & 1) === 0 && a.t < CATCH_T.flee;
+        if (a.t >= CATCH_T.flee) { sh.visible = false; sh.oy = 0; done(); }
+        break;
+      }
+      // [catch] end
       case 'over': {
         m.result = { winner: a.winner, cursor: 0 };
         m.scene = 'result';
@@ -574,6 +640,8 @@ export function createTactics(env) {
     const u = unitById(m.sim, m.sel.unit);
     const rows = [{ id: 'fight', label: word('fight'), disabled: !canFight(m.sim, u) }, { id: 'status', label: word('status'), disabled: false }, { id: 'wait', label: word('wait'), disabled: false }];
     if (m.sim.bag) rows.splice(2, 0, { id: 'item', label: word('item'), disabled: !itemRows(m).some((r) => !r.disabled) });   // (items track) ITEM: a bag medicine
+    // [catch] THROW (the rule feature 'catch', a stage with a bag): greyed with no ball in the bag or no wild Pokemon 1..2 cells away
+    if (m.sim.bag && featOn(m.sim, 'catch')) rows.splice(rows.findIndex((r) => r.id === 'item') + 1, 0, { id: 'throw', label: word('cThrow'), disabled: !ballRows(m).length || !throwCells(m, u).some((c) => isWild(unitAt(m.sim, c))) });
     return rows;
   }
   /** The action menu's first cursor: FIGHT when it can; a unit that MOVED and cannot fight: WAIT (Fire Emblem's); a unit that has not moved and cannot
@@ -589,6 +657,54 @@ export function createTactics(env) {
     for (let k = 1; k <= n; k++) { const i = (((cur + dir * k) % n) + n) % n; if (!rows[i].disabled) return i; }
     return cur;
   }
+  // [catch] begin -- the bag's Poke Balls (combat.ball: the ROM ball id), and the foes a throw can reach (wild or not: a trainer's blocks the ball)
+  function ballRows(m) {
+    const bag = m.sim.bag || {};
+    return Object.keys(bag).map(Number).filter((id) => (bag[id] | 0) > 0 && combat.ball && combat.ball(id) >= 0).sort((a, b) => a - b)
+      .map((id) => ({ id, label: env.itemName(id), count: bag[id] | 0, disabled: false }));
+  }
+  function throwCells(m, u) { const hid = X.hidden(m); return m.sim.units.filter((x) => x.alive && x.side !== u.side && x.cell >= 0 && !hid.has(x.id) /* [mapx:model] a foe you cannot see */ && inThrowRange(u.cell, x.cell, W)).map((x) => x.cell).sort((a, b) => a - b); }
+  function chooseBall(m, r) {
+    if (!r) return;
+    const u = unitById(m.sim, m.sel.unit), cells = throwCells(m, u);
+    if (!cells.length) return;
+    const first = Math.max(0, cells.findIndex((c) => isWild(unitAt(m.sim, c))));
+    m.target = { ball: r.id, cells, i: first, back: m.menu ? m.menu.cursor : 0 };
+    m.cursor = cells[first]; m.mode = 'throwTarget'; m.menu = null;
+  }
+  /** A at the aimed foe: a wild one is thrown at (the sim's THROW); a trainer's blocks the ball (the ROM's lines; nothing is spent: a site choice,
+   *  canon Gen III spends it); a barred one (a starter family) cannot be thrown at. */
+  function throwAt(m) {
+    const u = unitById(m.sim, m.sel.unit), t = unitAt(m.sim, m.target.cells[m.target.i]);
+    if (!t) return;
+    if (!isWild(t)) { m.queue.push(...msgSteps(catchLine('blocked', '')), ...msgSteps(catchLine('thief', ''))); return; }
+    const f = catchForecast(m.sim, u, t, m.target.ball, combat);
+    if (!f.ok) return;
+    apply(m, { t: 'throw', unit: u.id, item: m.target.ball, target: t.id });
+    afterAct(m);
+  }
+  /** The catch forecast (Fire Emblem's combat forecast, for a ball): the exact chance and its parts. */
+  function catchCast(m) {
+    const s = m.sim, u = unitById(s, m.sel.unit), t = unitAt(s, m.target.cells[m.target.i]);
+    if (!t) return null;
+    const g = forecastGeom(m), ballName = env.itemName(m.target.ball);
+    const base = { ...g, ball: m.target.ball, ballName, target: unitInfo(m, t, t.hp), thrower: unitInfo(m, u, u.hp) };
+    if (!isWild(t)) return { ...base, grey: word('cTrainerMon'), rows: [] };
+    const f = catchForecast(s, u, t, m.target.ball, combat);
+    if (!f.ok) return { ...base, grey: word(f.why === 'barred' ? 'cBarred' : 'cNoCatch'), rows: [] };
+    const tenth = (x) => ({ a: (x / 10) | 0, b: x % 10 });
+    const stM = (t.st | 0) === 1 || (t.st | 0) === 4 ? 20 : (t.st | 0) > 0 ? 15 : 10;
+    const rows = [
+      { label: word('hp'), value: t.hp + '/' + t.maxHp },
+      { label: word('cBall'), value: f.mul === 'master' ? word('cSure') : word('cTimes', tenth(f.mul)) },
+      { label: word('cStatus'), value: word('cTimes', tenth(stM)), st: t.st | 0 },
+      { label: word('cPin'), value: word('cPlus', { n: 20 * Math.min(4, f.pins) }) },
+    ];
+    const ch = f.chance;
+    const pct = ch.certain ? word('cPct', { n: 100 }) : ch.under1 ? word('cUnder1') : word('cPct', { n: Math.min(99, ch.pct) });
+    return { ...base, rows, chance: pct, chanceLabel: word('cCatch') };
+  }
+  // [catch] end
   /** (items track) The bag's in-battle medicines (an HP medicine the ROM gives an HP amount), each greyed while the unit's HP is full. */
   function itemRows(m) {
     if (featOn(m.sim, 'items3')) return itemRows3(m);                                   // [items3]
@@ -781,6 +897,8 @@ export function createTactics(env) {
     if (id === 'wait') { apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
     if (id === 'status') { openStatus(m, u.id); return; }
     if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) { if (fx) fx.push(BLOCKED); return; } m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
+    if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) return; m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
+    if (id === 'throw') { if (!ballRows(m).length) { if (fx) fx.push(BLOCKED); return; } m.mode = 'balls'; m.menu = { cursor: 0 }; return; }   // [catch]
     if (id === 'fight') {
       if (!canFight(m.sim, u)) { if (fx) fx.push(BLOCKED); return; }
       m.mode = 'moves'; m.menu = { cursor: defaultMove(m, u) };
@@ -886,6 +1004,8 @@ export function createTactics(env) {
       case 'action': return backToUnit(m);
       case 'moves': m.mode = 'action'; m.menu = { cursor: 0 }; return true;
       case 'items': m.mode = 'action'; m.menu = { cursor: actionRows(m).findIndex((r) => r.id === 'item') }; return true;
+      case 'balls': m.mode = 'action'; m.menu = { cursor: actionRows(m).findIndex((r) => r.id === 'throw') }; return true;   // [catch]
+      case 'throwTarget': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'balls'; m.menu = { cursor: m.target.back | 0 }; m.target = null; return true; }   // [catch]
       case 'itemTarget': { const it = m.itemSel ? m.itemSel.item : 0; m.itemSel = null; m.mode = 'items'; m.menu = { cursor: Math.max(0, itemRows(m).findIndex((r) => r.id === it)) }; return true; }   // [items3]
       case 'itemMove': { if (m.itemSel.targets.length > 1) { m.mode = 'itemTarget'; m.menu = { cursor: Math.max(0, m.itemSel.targets.indexOf(m.itemSel.target)) }; m.itemSel.target = null; } else { const it = m.itemSel.item; m.itemSel = null; m.mode = 'items'; m.menu = { cursor: Math.max(0, itemRows(m).findIndex((r) => r.id === it)) }; } return true; }   // [items3]
       case 'target': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'moves'; m.menu = { cursor: m.target.move }; m.target = null; return true; }
@@ -1002,6 +1122,24 @@ export function createTactics(env) {
         if (action === 'b') back(m);
         return out();
       }
+      // [catch] begin
+      case 'balls': {
+        const rows = ballRows(m);
+        if (!rows.length) { back(m); return out(); }
+        if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
+        if (action === 'a') { chooseBall(m, rows[m.menu.cursor]); return out(); }
+        if (action === 'b') back(m);
+        return out();
+      }
+      case 'throwTarget': {
+        const n = m.target.cells.length;
+        if (action === 'right' || action === 'down') { m.target.i = (m.target.i + 1) % n; m.cursor = m.target.cells[m.target.i]; return out(); }
+        if (action === 'left' || action === 'up') { m.target.i = (m.target.i + n - 1) % n; m.cursor = m.target.cells[m.target.i]; return out(); }
+        if (action === 'a') { throwAt(m); return out(); }
+        if (action === 'b') back(m);
+        return out();
+      }
+      // [catch] end
       case 'itemTarget': case 'itemMove': {                                     // [items3] who gets it; which move an Ether restores
         const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m);
         if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
@@ -1164,6 +1302,20 @@ export function createTactics(env) {
         if (click && !onMenu(m, g, rows.length, ev.x, ev.y)) back(m);
         return out();
       }
+      // [catch] begin -- the ball list (the ITEM list's window) and the aim: a tap on a foe in reach aims at it, a second tap (or a click) throws
+      case 'balls': {
+        const rows = ballRows(m);
+        menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r) => { chooseBall(m, r); });
+        return out();
+      }
+      case 'throwTarget': {
+        const c = cellAt(m, ev.x, ev.y), at = m.target.cells.indexOf(c);
+        if (at < 0) { if (click) back(m); return out(); }
+        m.target.i = at; m.cursor = c;
+        if (click) throwAt(m);
+        return out();
+      }
+      // [catch] end
       case 'itemTarget': case 'itemMove': {                                     // [items3]
         const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m);
         menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'itemTarget') pickItemTarget(m, r); else if (!r.disabled) useItem3m(m, m.itemSel.target, r.id); });
@@ -1264,7 +1416,7 @@ export function createTactics(env) {
       for (const vu of v.units) if (vu.id !== au.id && hitIds.indexOf(vu.id) < 0) vu.dim = true;
     }
     const idle = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
-    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'itemTarget' && m.mode !== 'itemMove' /* [items3] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1), unit: !!unitAt(s, m.cursor) } : null;
+    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'balls' /* [catch] */ && m.mode !== 'itemTarget' && m.mode !== 'itemMove' /* [items3] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1), unit: !!unitAt(s, m.cursor) } : null;
     // the range overlay: LAYERS of cells, each TINTED by the GBA's alpha blend toward one ROM colour (screen.js TINT): your reach blue, the attack
     // ring red, a foe's reach (peek) purple with its attack ring red, the aim cells red and the cells a chosen aim hits deep red. Every layer is
     // steady (no blink: a screenshot mid-blink read as a checkerboard). `path`: the route the selected unit would walk to the cursor (FE's arrow).
@@ -1277,6 +1429,11 @@ export function createTactics(env) {
       const u = unitById(s, m.sel.unit), tc = m.target.cells[m.target.i];
       const hit = targetsOf(s, u.id, m.target.move, u.cell, tc).map((id) => unitById(s, id).cell);
       v.overlay = { kind: 'attack', on: true, layers: [{ cells: m.target.cells.filter((c) => hit.indexOf(c) < 0), shade: 'attack', on: true }, { cells: hit, shade: 'hit', on: true }] };
+    }
+    // [catch] the aim of a throw: the foes in reach blink, the aimed one stays dark
+    if (idle && m.mode === 'throwTarget' && m.target) {
+      const on = ((m.tick >> 3) & 1) === 0, tc = m.target.cells[m.target.i];
+      v.overlay = { kind: 'attack', on, layers: [{ cells: m.target.cells.filter((c) => c !== tc), shade: 'attack', on }, { cells: [tc], shade: 'attack', on: true }] };
     }
     // the unit window: the unit under the cursor
     if (idle && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek')) {
@@ -1301,6 +1458,14 @@ export function createTactics(env) {
       const rows = itemRows(m), cur = rows[m.menu.cursor];
       v.items = { ...movesGeom(m), rows: rows.map((r) => ({ ...r, countText: word('times', { n: r.count }) })), cursor: m.menu.cursor, item: cur ? cur.id : 0, desc: cur && env.items ? env.items.info(cur.id).desc : '' };
     }
+    // [catch] begin -- the ball list (drawn as the ITEM list: ROM icons, names, counts, the ROM description) and the catch forecast
+    if (idle && m.mode === 'balls') {
+      const rows = ballRows(m), cur = rows[m.menu.cursor];
+      v.items = { ...movesGeom(m), rows: rows.map((r) => ({ ...r, countText: word('times', { n: r.count }) })), cursor: m.menu.cursor, item: cur ? cur.id : 0, desc: cur && env.items ? env.items.info(cur.id).desc : '' };
+    }
+    if (idle && m.mode === 'throwTarget' && m.target) { const cc = catchCast(m); if (cc) v.catchCast = cc; }
+    if (m.ball) v.ball = { ...m.ball };
+    // [catch] end
     if (idle && (m.mode === 'itemTarget' || m.mode === 'itemMove') && m.itemSel) {     // [items3] the same window: the targets (HP) or the moves (PP)
       const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m), it = m.itemSel.item;
       v.items = { ...movesGeom(m), rows, cursor: m.menu.cursor, item: it, desc: env.items ? env.items.info(it).desc : '' };
@@ -1399,7 +1564,7 @@ export function createTactics(env) {
     // one unit's own window while the start of a phase is read about it (poison, sleep, confusion ...)
     if (m.solo && !m.duel) { const u = unitById(s, m.solo); if (u && m.shown[u.id]) v.solo = unitInfo(m, u, m.shown[u.id].hp); }
     const a = m.cur || null;
-    if (m.scene === 'map' && !s.over && !v.status && !(a && a.k === 'banner') && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !(a && a.k === 'msg')) {
+    if (m.scene === 'map' && !s.over && !v.status && !(a && a.k === 'banner') && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !v.catchCast /* [catch] */ && !(a && a.k === 'msg')) {
       const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length, foes = s.units.filter((u) => u.side !== ME && u.alive).length;
       // THE TURN TAG goes to the corner that covers nothing you are looking at (FE's corner windows): the cursor's cell, the selected unit (its
       // 32x32 sprite), the unit window and an open menu. Order tried: top-right, bottom-right, top-left, bottom-left.

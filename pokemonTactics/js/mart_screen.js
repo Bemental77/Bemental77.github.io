@@ -82,7 +82,7 @@ export function createMartScreen({ ui, h, items, TEXT }) {
       if (M.item) {
         const ic = M.item.id && items ? items.icon(M.item.id) : null;
         if (ic) f.blit(ic.width, ic.height, ic.rgba, 8, 72);
-        if (M.item.inBag) h.text(f, 'smallNarrow', M.item.inBag, 40, 79);
+        if (M.item.inBag) { ui.drawWindow(f, 40, 81, h.width('smallNarrow', M.item.inBag) + 1, 9); h.text(f, 'smallNarrow', M.item.inBag, 40, 79); }   // [catch-fix] on a ROM window, not over the room's art
         if (!M.msg) wrap('smallNarrow', M.item.desc, 100).slice(0, 4).forEach((ln, i) => h.text(f, 'smallNarrow', ln, 6, 100 + i * 12));
       }
     }

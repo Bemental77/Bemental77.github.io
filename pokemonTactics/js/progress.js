@@ -165,9 +165,9 @@ function okMember(pack, m) {
   return m && typeof m === 'object' && isInt(m.species, 1, 65535) && !!pack.species[m.species] && isInt(m.level, 1, 100) && isInt(m.exp, 0, 0x7fffffff)
     && (m.hp === undefined || isInt(m.hp, 1, 9999))
     && (m.held === undefined || m.held === 0 || okItem(pack, m.held))
-    && (m.nick === undefined || (typeof m.nick === 'string' && m.nick.length >= 1 && m.nick.length <= NICK_MAX));   // [mart] schema 5
+    && (m.nick === undefined || (typeof m.nick === 'string' && m.nick.length >= 1 && m.nick.length <= NICK_MAX));   // [mart] schema 6
 }
-// [mart] begin -- schema 5: a dex list is sorted, unique ROM species; a box is at most BOX_MAX members
+// [mart] begin -- schema 6: a dex list is sorted, unique ROM species; a box is at most BOX_MAX members
 const okSpeciesList = (pack, a) => Array.isArray(a) && a.every((x, i) => isInt(x, 1, 65535) && !!pack.species[x] && (i === 0 || x > a[i - 1]));
 export function validDex(pack, d) { return !!d && typeof d === 'object' && !Array.isArray(d) && okSpeciesList(pack, d.seen) && okSpeciesList(pack, d.caught); }
 function okCatchFields(pack, run, world) {
@@ -222,7 +222,7 @@ export function validRun(pack, run, storyLen0, world0 = null) {
   if (!isInt(run.cleared, 0, storyLen)) return false;
   if (world && !world.ids.includes(run.at)) return false;
   if (run.bag !== undefined && !validBag(pack, run.bag)) return false;          // (no bag yet: an empty one)
-  if (!okCatchFields(pack, run, world)) return false;                          // [mart] schema 5
+  if (!okCatchFields(pack, run, world)) return false;                          // [mart] schema 6
   return true;
 }
 function validBattle(pack, run, b, storyLen0, world0) {

@@ -1,5 +1,5 @@
 // tools/pokemonTactics_mart_test.mjs -- THE MART TRACK of pokemonTactics: money, the POKe MARTs, the field items, the wider ITEM action (rule feature
-// 'items3'), save schema 5.
+// 'items3'), save schema 6 (5 = the story).
 //
 //   node tools/pokemonTactics_mart_test.mjs                    the Node checks + the screen goldens (pokemonTactics/mart.golden.json)
 //   node tools/pokemonTactics_mart_test.mjs --update           rewrite the goldens (FNV-1a 32 of the RGBA: no pixels are written into the repo)
@@ -225,16 +225,18 @@ const tryStep = (s, cmd) => { try { return step(s, cmd, combat); } catch (e) { i
   c.eq([!!gridEffect(combat, ID['Full Restore']), gridEffect(combat, ID.Repel), gridEffect(combat, ID['Rare Candy'])], [true, null, null], 'on the grid: Full Restore yes; Repel, Rare Candy no');
 }
 
-/* ------------------------------------------------------------------------------------------------ 5. the save, schema 5 */
+/* ------------------------------------------------------------------------------------------------ 5. the save, schema 6 (5 = the story) */
 const N = G.story.stages.length, W = G.saveWorld;
 {
   c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5)], [6, true, true], 'SAVE_SCHEMA 6 (integrated: the story shipped schema 5, so the MART fields are 6); schemas 4 and 5 still read');
   const run4 = { starter: 155, roster: [P.newMember(pack, 155, 9), P.newMember(pack, 16, 4)], cleared: 1, at: 'cherrygrove', bag: {}, region: 'johto' };
   const back = P.decodeSave(pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: run4, battle: null, at: 0 }), N, W);
   c.eq(back && [back.migrated, back.run.money, back.run.box, back.run.dex, back.run.repel, back.run.center], [true, 3000, [], { seen: [16, 155], caught: [16, 155] }, 0, 'newbark'],
-    'a schema-4 save migrates: the ROM starting money, an empty box, the dex = the roster, no Repel, the start as the last Center');
+    'a schema-4 save migrates (through 5): the ROM starting money, an empty box, the dex = the roster, no Repel, the start as the last Center');
   const ok5 = { ...run4, money: 500, box: [], dex: { seen: [16, 155], caught: [155] }, repel: 2, center: 'cherrygrove' };
   c.ok(!!P.decodeSave(pack, P.encodeSave(ok5), N, W), 'a valid schema-6 run decodes');
+  { const b5 = P.decodeSave(pack, JSON.stringify({ v: 5, kind: 'tactics.campaign', run: { ...run4, story: {} }, battle: null, at: 0 }), N, W);
+    c.eq(b5 && [b5.migrated, b5.run.money, b5.run.box, b5.run.repel, b5.run.center, J(b5.run.story)], [true, 3000, [], 0, 'newbark', '{}'], 'a schema-5 (story) save migrates to 6: the story kept, the [mart] fields added'); }
   const bad = { money: -1, money2: 1000000, box: 'x', nick: 'ABCDEFGHIJK', dexUnsorted: { seen: [155, 16], caught: [] }, repel: 6, center: 'nowhere' };
   for (const [k, v] of Object.entries(bad)) {
     const r = { ...ok5 };
@@ -266,10 +268,10 @@ function openRow(m, id) {
   let o = openRow(atNode(base), 'mart');
   c.ok(o.rows.some((r) => r.id === 'mart' && r.label === WORDS.mart), 'Cherrygrove\'s menu has the POKe MART row');
   c.eq(openRow(atNode({ ...base, at: 'newbark' }), 'mart').rows.some((r) => r.id === 'mart'), false, 'New Bark (no ROM mart): no MART row');
-  {                                                                              // the nine-row menu scrolls (eight shown)
+  {                                                                              // the ten-row menu scrolls (eight shown) (integration: the catch track's PC row too)
     let w = atNode(base); if (!w.wmenu) w = C.press(w, 'a').model;
     const v0 = C.view(w).menu; w = C.press(w, 'up').model; const v1 = C.view(w).menu;
-    c.eq([o.rows.length, v0.rows.length, v0.more, v0.less, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.less], [9, 8, true, false, 1, 7, 'title', true], 'the node menu: nine rows, eight shown; UP from the first row wraps to TITLE and the window scrolls');
+    c.eq([o.rows.length, v0.rows.length, v0.more, v0.less, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.less], [10, 8, true, false, 2, 7, 'title', true], 'the node menu: ten rows (PC + MART), eight shown; UP from the first row wraps to TITLE and the window scrolls');
     shot(w, 'menu-scrolled');
   }
   m = o.m;
@@ -284,6 +286,15 @@ function openRow(m, id) {
   c.eq([m.run.money, m.run.bag[ID['Poké Ball']]], [2700, 3], 'bought 3 Poke Balls: $2700 left');
   for (let i = 0; i < 6 && m.scene === 'mart'; i++) m = C.press(m, 'b').model;
   c.eq(m.scene, 'world', 'B backs out of the shop to the map');
+  { // [catch-fix] SELL: the ROM line fills the item and the money in their own places ("Turned over the {item} and received ${money}.")
+    let t = openRow(atNode({ ...base, bag: { [ID['Poké Ball']]: 2 } }), 'mart').m;
+    for (let i = 0; i < 4 && t.shop.st.mode === 'msg'; i++) t = C.press(t, 'a').model;
+    t = C.press(t, 'down').model; t = C.press(t, 'a').model;                 // SELL -> the bag's list
+    t = C.press(t, 'a').model; t = C.press(t, 'a').model; t = C.press(t, 'a').model;   // the Poke Ball, 1, YES
+    const said = (C.view(t).mart.msgLines || []).join(' ');
+    c.ok(/^Turned over the Pok. Ball/.test(said) && /received \$50\.$/.test(said) && t.run.money === 3050, 'SELL one Poke Ball: "Turned over the Poke Ball and received $50."', J([said, t.run.money]));
+    shot(t, 'mart-sold');
+  }
   // the same by taps: BUY, Potion, the quantity's middle (OK), YES
   {
     let t = openRow(atNode(base), 'mart').m;
@@ -310,6 +321,14 @@ function openRow(m, id) {
   c.eq([m.run.repel, m.run.bag[ID.Repel] | 0, (C.view(m).msg || []).join(' ')], [2, 0, (C.view(m).msg || []).join(' ')], 'Repel from the BAG: 2 node arrivals (param 100 / 50), one spent');
   c.ok(/used the Repel/.test((C.view(m).msg || []).join(' ')), 'and the ROM line "... used the Repel."', J(C.view(m).msg));
   shot(m, 'bag-repel');
+  { // [catch-fix] a Repel step is used only on an arrival where a wild Pokemon can appear: a town arrival keeps it
+    const R = G.regions.johto.region, at = (id) => R.nodes.findIndex((n) => n.id === id);
+    let t = atNode({ ...base, at: 'route29', repel: 2 }); if (t.wmenu) t = C.press(t, 'b').model;
+    const toward = (id) => { for (const d of ['left', 'right', 'up', 'down']) { const u = C.press(t, d).model; if (u.wsel === at(id)) return u; } return null; };
+    let u = toward('cherrygrove');
+    if (u) { u = C.press(u, 'a').model; for (let i = 0; i < 200 && u.walk; i++) u = C.tick(u).model; }
+    c.ok(!!u && u.run.at === 'cherrygrove' && u.run.repel === 2, 'Repel: arriving in Cherrygrove (a town, no wild Pokemon) uses no step', J(u && [u.run.at, u.run.repel, u.scene]));
+  }
   m = useBag({ ...bagRun, repel: 1 }, ID.Repel);
   c.eq([m.run.repel, m.run.bag[ID.Repel] | 0], [1, 1], 'Repel while one is active: "It won\'t have any effect.", nothing spent');
   m = useBag(bagRun, ID['Escape Rope']);
@@ -363,6 +382,27 @@ function playGym(seed, level, edit = () => {}) {
   for (let seed = 1; seed <= 6 && !lost; seed++) {
     const r = playGym(seed, 2, (m) => { m.inner.sim.bag = {}; });     // (as if the Potion had been used in the battle)
     if (r.m.run && r.m.run.cleared === N - 1 && r.seen.includes('lost')) lost = r;
+  }
+  if (won) { // [catch-fix] a replay of the cleared gym pays its prize again (the series' rematches): money never runs out for good
+    let m = won.m, ok = false;
+    const prize = won.m.run.money - 1000;
+    for (let seed = 1; seed <= 12 && !ok; seed++) {
+      let r = C.init({ seed, saved: { run: JSON.parse(JSON.stringify(won.m.run)), battle: null, at: 1 } });
+      r = C.press(r, 'a').model; if (!r.wmenu) r = C.press(r, 'a').model;
+      const rows = C.menuRows(r, G.regions.johto.region.nodes.findIndex((n) => n.id === r.run.at)), k = rows.findIndex((x) => x.id === 'stage' && x.stage === N - 1);
+      if (k < 0) break;
+      while (r.wmenu.cursor !== k) r = C.press(r, r.wmenu.cursor < k ? 'down' : 'up').model;
+      r = C.press(r, 'a').model;
+      for (let i = 0; i < 20 && r.scene !== 'deploy'; i++) r = C.press(r, 'a').model;
+      while (r.cur !== r.run.roster.length) r = C.press(r, 'right').model;
+      r = C.press(r, 'a').model;
+      if (r.scene !== 'battle') break;
+      const g = C.stage(r).game, p = makePlayer(g);
+      for (let i = 0; i < 400000 && r.scene === 'battle'; i++) { const kk = p.next(r.inner); if (kk === null) break; r = kk === 'tick' ? C.tick(r).model : C.press(r, kk).model; }
+      for (let i = 0; i < 80 && r.scene !== 'world'; i++) r = C.press(r, 'a').model;
+      if (r.scene === 'world' && r.run.money > won.m.run.money) { ok = true; m = r; }
+    }
+    c.ok(ok && m.run.money === won.m.run.money + prize && m.run.cleared === N, 'a replay of the cleared Violet Gym pays the ROM prize again (+' + prize + ')', J([m.run.money, won.m.run.money, prize]));
   }
   c.ok(!!lost, 'the Violet Gym is lost with a level-2 team');
   if (lost) c.eq([lost.m.run.bag[ID.Potion] | 0, lost.m.run.money], [0, 1000], 'a loss under items3: the bag as the battle left it (the Potion spent), no money lost');

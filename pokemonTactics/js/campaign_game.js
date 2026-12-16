@@ -43,6 +43,7 @@ import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
 import { waveWild } from './mapx_stage.js';   // [mapx:stage]
+import { pcLines } from './catch_art.js';   // [catch]
 // [mart] begin
 import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode } from './mart.js';
 import { prizeOf, startMoney } from './money.js';
@@ -80,8 +81,9 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         // [genre:stage] plain: a battle saved before the genre rules (sim.js RULES_VERSION): the old unit list (no foe cap, no extra wild Pokemon) and the old rules
         // [curve] feat: the rules features the battle is played under (sim.js RULE_FEATURES; a saved battle: its own) -- 'curve' patches the entry (curve.js)
         // [mapx:stage] fog + waves only when the battle's features hold 'mapx' (a battle saved before it: none)
-        stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) } }); },
-        wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, feat }),
+        // [catch] cx = { dex, barred, dungeon } (campaign.js stageGameOf): the battle's dex snapshot, the starter families, a dungeon map (read only under 'catch')
+        stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) }, ...(cx || {}) }); },
+        wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, feat, ...(cx || {}) }),
       };
       const bf = beatFiles && beatFiles[id];
       if (bf && OPS[bf.engine] && (bf.rom || 'sg') === romOf(id)) {
@@ -122,7 +124,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     room: (zone, node) => { const n = martNode(zone, node); return n ? { group: n.room[0], num: n.room[1] } : null; },
   };
   // [mart] end
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */ });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items });
   const slot = createEntrySlot();
@@ -130,6 +132,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   function opened(r) {
     for (const e of r.effects || []) if (e.type === 'nameEntry') {
       slot.open({ id: 'name', title: word('yourName'), value: e.value || '', max: NAME_MAX, charset: 'name' }, (res) => { done = { res, thenSave: !!e.thenSave }; return []; });
+    } else if (e.type === 'nickEntry') {                                                     // [catch] a catch's nickname (the CAUGHT screen)
+      slot.open({ id: 'nick', title: word('cNickname'), value: e.value || '', max: e.max || 10, charset: 'name' }, (res) => { done = { res, nick: true }; return []; });
     }
     return r;
   }
@@ -137,6 +141,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     fn();
     if (!done) return { model: c, effects: [] };
     const d = done; done = null;
+    if (d.nick) { const r = C.setNick(c, d.res.ok ? d.res.value : ''); return { model: r.model, effects: [{ type: 'nickDone', value: d.res.ok ? d.res.value : '' }, ...r.effects] }; }   // [catch] (cancel = no nickname)
     if (!d.res.ok) return { model: c, effects: [{ type: 'nameCancel' }] };
     const r = C.setName(c, d.res.value, d.thenSave);
     return { model: r.model, effects: [{ type: 'nameDone', value: d.res.value }, ...r.effects] };

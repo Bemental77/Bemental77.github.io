@@ -64,7 +64,7 @@ export function bldy(c8, evy) { const c5 = c8 >> 3, o = c5 - ((c5 * evy) >> 4); 
 const LUTS = new Map();
 function lutOf(evy) { let t = LUTS.get(evy); if (!t) { t = new Uint8Array(256); for (let v = 0; v < 256; v++) t[v] = bldy(v, evy); LUTS.set(evy, t); } return t; }
 
-export function createScreen({ ui, world, art, stage, items = null }) {
+export function createScreen({ ui, world, art, stage, items = null, balls = null /* [catch] catch_art.js createBallArt */ }) {
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
   const gs = createGenreScreen({ ui, h, items, statusIcon: (st) => statusIcon(st), overview: (step) => overviewPicture(step), bannerY: (v, hh) => bannerY(v, hh) });   // [genre:screen]
@@ -504,6 +504,40 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     }
     // [track-b:support] end
   }
+  // [catch] begin -- the catch forecast: the target (its ROM icon, name, level), the ball (its ROM item icon and name), the parts of the chance (HP, the
+  // ball's multiplier, the status multiplier with the ROM status icon, the PIN bonus) and the chance itself, rounded down; a foe that cannot be caught
+  // says why instead
+  function drawCatch(f, cc) {
+    ui.drawWindow(f, cc.x, cc.y, cc.w, cc.h);
+    const t = cc.target;
+    ui.drawIcon(f, t.species, cc.x - 2, cc.y - 7, {});
+    const nf = h.fitFont(t.name, 64, ['small', 'smallNarrow']);
+    h.text(f, nf, h.fitText(nf, t.name, 64), cc.x + 30, cc.y - 2);
+    h.text(f, 'small', '{LV}' + t.level, cc.x + 30, cc.y + 8);
+    const ic = items && cc.ball ? items.icon(cc.ball) : null;
+    if (ic) f.blit(ic.width, ic.height, ic.rgba, cc.x + cc.w - 26, cc.y - 4);
+    const bf = h.fitFont(cc.ballName, 80, ['small', 'smallNarrow']);
+    h.textRight(f, bf, h.fitText(bf, cc.ballName, 80), cc.x + cc.w - 28, cc.y - 2);
+    if (cc.grey) { h.textCentre(f, h.fitFont(cc.grey, cc.w - 8, ['normal', 'small', 'smallNarrow']), cc.grey, cc.x + cc.w / 2, cc.y + 30, COL.line); return; }
+    cc.rows.forEach((r, i) => {
+      const y = cc.y + 18 + i * 11;
+      h.text(f, 'smallNarrow', r.label, cc.x + 4, y - 3);
+      let x = cc.x + 112;
+      if (r.st) { const c = statusIcon(r.st); if (c) { f.blit(c.w, c.h, c.rgba, cc.x + 58, y); } }
+      h.textRight(f, 'small', r.value, x, y - 3);
+    });
+    const cx = cc.x + 170;
+    h.textCentre(f, 'small', cc.chanceLabel, cx, cc.y + 16);
+    h.textCentre(f, 'normal', cc.chance, cx, cc.y + 30, TEXT.red);
+  }
+  /** The ball in flight / wobbling: the ROM ball sprite's frame (catch_art.js) at the map pixel the model gives. */
+  function drawBall(f, v) {
+    const fr = balls && v.ball ? balls.frames(v.ball.ball) : null;
+    if (!fr) return;
+    const s = fr[Math.min(fr.length - 1, v.ball.frame | 0)];
+    f.blit(16, 16, s.rgba, v.ball.x - v.cam.x, v.ball.y - v.cam.y);
+  }
+  // [catch] end
   function drawDuel(f, d) {
     const w = 100;
     unitWindow(f, 10, 8, w, d.left, 0, true);
@@ -642,6 +676,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     const f = new Frame();
     if (view.scene === 'title') { drawTitle(f, view.title, view.tick | 0); return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba }; }
     drawMap(f, view);
+    if (view.ball) drawBall(f, view);                         // [catch]
     if (view.turnTag) drawTurnTag(f, view.turnTag);
     if (view.info) drawInfo(f, view.info);
     if (view.duel) drawDuel(f, view.duel);
@@ -650,6 +685,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     if (view.moves) drawMoves(f, view.moves);
     if (view.items) drawItems(f, view.items);
     if (view.forecast) drawForecast(f, view.forecast);
+    if (view.catchCast) drawCatch(f, view.catchCast);         // [catch]
     if (view.banner) drawBanner(f, view.banner, view);
     if (view.status) drawStatusScreen(f, view.status, view.gx && view.gx.ai);   // [genre:screen] (the foe's AI words, page 2)
     gs.over(f, view);                                         // [genre:screen] strip, terrain window, banners, rewind, prompts, panel

@@ -20,6 +20,7 @@ const { buildCampaignGame } = await tmod('campaign_game.js');
 const W = await tmod('world.js');
 const { encodeSave, decodeSave, newMember, expGain, SAVE_SCHEMA } = await tmod('progress.js');
 const { WORDS, isLedgerText } = await tmod('words.js');
+const { pcLines } = await tmod('catch_art.js');   // [catch]
 const { classifyGrid, stepTo } = await tmod('terrain.js');
 const { spawnCells } = await tmod('reach.js');
 const { loadFieldStage } = await tmod('field.js');
@@ -198,8 +199,9 @@ if (J1) {
     c.eq(J1.wildRecruit.recruit.options.map((o) => o.species), [...new Set(wd.pending.foes.map((f) => f.species + ':' + f.level))].map((k) => Number(k.split(':')[0])), 'the recruit choice is the wild Pokemon you beat');
     c.eq(J1.afterWild.run.roster.length, J1.wildRecruit.run.roster.length + 1, 'taking one adds it to the roster');
     c.eq(J1.afterWild.run.roster[J1.afterWild.run.roster.length - 1].species, J1.wildRecruit.recruit.options[0].species, 'the recruit is the chosen wild Pokemon');
-  } else c.ok(false, 'the wild win offers a recruit', J1.wildRecruit.scene);
+  } else c.ok((J1.wildGain.inner.sim.feat || []).includes('catch') && J1.wildRecruit.scene !== 'recruit', "the wild win offers a recruit (no feature 'catch') / none with 'catch', where catching replaces it", J1.wildRecruit.scene);   // [catch]
   let m = J1.afterWild;
+  if (m.run.roster.length < 2) m = { ...m, run: { ...m.run, roster: [...m.run.roster, newMember(pack, 16, 5)] } };   // [catch] rules 3 recruits nothing: a second member (as a catch would add) for the PARTY checks below
   c.eq([m.scene, m.run.at], ['world', 'route30'], 'after the wild battle: back on the map at Route 30');
   // HP carried: a member that took damage keeps it; the Center restores it
   const hurt = m.run.roster.filter((x) => Number.isInteger(x.hp)).length;
@@ -245,6 +247,7 @@ if (J1) {
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mvv of pack.moves) if (mvv && mvv.name) names.add(mvv.name);
   for (const s of story.stages) names.add(s.name); for (const n of NODES) names.add(n.name);
   for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) names.add(G.kit.text.compose('stat.' + k, {}));
+  for (const t of Object.values(pcLines(G.kit.rom))) names.add(t);                     // [catch] the PC row is the ROM's "Move Pokemon"
   const lines = story.stages.flatMap((st) => ST.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR|UP|DOWN)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);   // [mart] (UP, DOWN: the scrolling node menu's ROM arrow glyphs)
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));

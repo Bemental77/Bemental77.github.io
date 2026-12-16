@@ -309,6 +309,26 @@ state `later` (Future Sight hits pending).
 - `step` checks the objective (objective.js `check`) after each command (before the rout check, only while side 0 has units) and after a phase change.
 - A save's `genre.gr` is the rules version it is played under; a save with none resumes `plain` (model.js resume; a campaign story battle also gets
   the old unit list: game.js buildCampaignStage `plain`). A campaign battle that throws on replay is dropped (effect `battleDropped`), the run kept.
+
+**The rule feature `catch`** *(catch track; RULES.md "Catching"; one name in `RULE_FEATURES`, see "Rule features")*. `createState({ ..., feat, dex, barred, dark })`:
+- Without `'catch'` in `feat` the state is byte-identical to the build before the feature (same keys, same hash: aa3e93df with no features,
+  a116f4f1 with prod's `['break', 'curve', 'mapx', 'sup']`); `dex`, `barred` and `dark` are ignored. A battle saved before it (its `genre.ft`
+  has no `'catch'`) resumes without THROW and still ends with RECRUIT ONE.
+- With `'catch'` (not plain): `state.dex` (the caught species among the wild units, reserve waves included, sorted) and `state.barred` (the
+  species among them that cannot be caught) only when non-empty; `state.dark = 1` only when true (a Dusk Ball's dark map).
+- Command `{ t: 'throw', unit, item, target }` (`bad-command` unless `featOn(state, 'catch')`); the unit's action. Errors in order after the
+  common ones: `no-item` (no bag, or none of `item` in it), `item-off` (not a ball: `combat.ball(item) < 0`), `bad-target`, `not-wild` (a
+  trainer's Pokemon), `out-of-range` (Manhattan distance not 1..2), `barred`. The ball is spent. Event
+  `{ t: 'throw', unit, target, item, ball, odds, shakes, caught }`; a catch sets the target `alive: false, cell: -1, caught: true` and pushes
+  `state.caught[] { species, level, hp, maxHp, held, ball, item, by, unit }`. It is not a faint (no EXP); the rout check follows.
+- Wild flight: at the start of each wild phase, a wild unit at 1/4 HP or less with no player unit adjacent flees on `rand(2) === 0`
+  (event `{ t: 'flee', unit, cell }`; `alive: false, cell: -1, fled: true`).
+- Combat adds `ball(itemId) -> ballId | -1` (the ROM item record +6, pocket 3) and `catchInfo(unit) -> { rate, types, baseSpe }`.
+- campaign: `stageGame(i, starter, members, bag, plain, feat, cx)` / `wildGame(node, foes, members, bag, plain, feat, cx)` take
+  `cx = { dex, barred, dungeon }`; a battle record keeps `battle.dex` (the dex it began with). After a win under `'catch'` the catches join
+  (pc.js); a loss or a RETREAT keeps the catches and the bag as the battle left it.
+- VERSUS: no bag (`state.bag` absent), so `throw` and `item` raise `no-item`; `'catch'` is in the hello's `feat` key, so a build without
+  it is refused (and refuses this one).
 - REWIND (turnwheel.js) is UI only: it restores a `canonicalJSON` snapshot taken before the FIRST command of a unit action and cuts the model's command log to its length then;
   `replay` of the cut log rebuilds the same state. foe_ai.js reads AI tags (ai_tags.js) but draws no random numbers.
 
@@ -560,7 +580,7 @@ phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups
 ## Track C (map systems) under the integrated rules versioning
 
 (Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
-['act', 'break', 'curve', 'items3', 'mapx', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules) and `items3` (MART); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+['act', 'break', 'catch', 'curve', 'items3', 'mapx', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
 `gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
 when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
 - Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
@@ -599,9 +619,11 @@ state: unit.focus (Dire Hit: crit stages, combat.js critOddsOf(mv, b, att)); s.o
 
 **campaign.js** host `shop` = `{ text, field, stock, prize, startMoney, greet, bye, room }` (campaign_game.js builds it); scene `'mart'`
 (`c.shop = { node, st }`; view `v.mart` = martView + `msgLines`, `v.room`); a town node's menu row `'mart'`; `run.center` set at a Center; Repel in
-`arrive()`; field items in the BAG (`B.use` member pick, `B.say` a ROM line); `c.prize` paid in `cleared()` on the first clear; `keepBag(c)` on a loss,
-retreat or flee under `items3`. Effects: `martBuy`, `martSell`, `martBye`, `escapeRope`, `repel`, `repelOff`, `rareCandy`, `fieldHeal`, `fled` (the prize is a ROM page after the defeat lines, `c.prize`).
+`arrive()`; field items in the BAG (`B.use` member pick, `B.say` a ROM line); `c.prize` paid in `cleared()` on every won trainer stage (a replay too); `keepBag(c)` on a loss,
+retreat or flee under `items3` (the live battle's bag plus every non-escape `item` command handed back). After a loss / retreat / flee with catches the
+CAUGHT scene shows them (`c.caughtUi.after` = `'lost'` | `'world'`, `.wmsg` the map line kept for after). The PC asks before a move (`c.pcUi.ask = { cur }`).
+The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` / `takeItem`); the story NEW GAME's run carries the schema-6 fields. Effects: `martBuy`, `martSell`, `martBye`, `escapeRope`, `repel`, `repelOff`, `rareCandy`, `fieldHeal`, `fled` (the prize is a ROM page after the defeat lines, `c.prize`).
 
-**progress.js** `SAVE_SCHEMA` 5 (`run.money`, `run.box`, `member.nick`, `run.dex`, `run.repel`, `run.center`), `migrateCatch(save, zoneWorld)` v4 -> v5;
+**progress.js** `SAVE_SCHEMA` 6 (schema 5 = the story's `run.story`; 6 adds `run.money`, `run.box`, `member.nick`, `run.dex`, `run.repel`, `run.center`), `migrateCatch(save, zoneWorld)` v5 -> v6 (a v4 save goes through `migrateStory` first);
 `saveWorld(...).startMoney`.
 <!-- [mart] end -->

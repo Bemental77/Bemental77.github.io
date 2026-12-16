@@ -4,6 +4,9 @@
 //    up to TRIES tries a stage, a Center visit before each try (the roster at full HP: what the CENTER row does, campaign.js) -- "a reasonable player"
 //    (the scripted player never heals by itself). Prints every battle; passes when every starter clears the first three stages (the early chapters),
 //    and no early stage after the prologue duel is won by every starter on every first try in fewer than 6 turns (not trivial).
+//    (integrated v1 + catch) RECRUIT ONE is retired under the rule feature 'catch': the reasonable player now CATCHES one Pokemon on the route of
+//    each stage it wins (the route's first ROM encounter slot at its lowest level -- what a throw there brings in; the THROW itself is
+//    pokemonTactics_catch_test.mjs's), so the roster grows as it did with a recruit. Without 'catch' the campaign's own recruit screen is used.
 //   node tools/pokemonTactics_difficulty_test.mjs [seeds=1] [tries=4]
 import { makeCounter, tmod, J } from './pokemonTactics_lib.mjs';
 import { G, pack, campaignStage } from './pokemonTactics_genre_lib.mjs';
@@ -12,7 +15,8 @@ import { makePlayer } from './pokemonTactics_play.mjs';
 const c = makeCounter('pokemonTactics difficulty');
 const { CURVE } = await tmod('curve.js');
 const { RULE_FEATURES } = await tmod('sim.js');
-const { newMember } = await tmod('progress.js');
+const { newMember, MAX_ROSTER } = await tmod('progress.js');
+const caughtLog = [];
 const { C, story } = G;
 const seeds = (process.argv[2] || '1').split(',').map(Number), TRIES = +(process.argv[3] || 4), CAP = 400000, EARLY = 3;
 
@@ -62,6 +66,10 @@ for (const seed of seeds) for (let starter = 0; starter < 3; starter++) {
       for (let s = 0; s < CAP && m.scene === 'battle'; s++) { const k = p.next(m.inner); const r = k === 'tick' || k === null ? C.tick(m) : C.press(m, k); m = r.model; if (m.inner && m.inner.sim) turn = m.inner.sim.turn; for (const e of r.effects) if (e.type === 'won' || e.type === 'lost' || e.type === 'retreated') how = e.type + (e.why ? ':' + e.why : ''); }
       out.push(story.stages[idx].id + ' ' + how + ' t' + turn + ' (' + team + ')');
       won = how === 'won';
+      if (won && RULE_FEATURES.includes('catch')) {                  // (integrated) the catch a reasonable player makes on this route (see the header)
+        const n = G.region.nodes[C.nodeOfStage(idx)], sl = n.wild && n.wild.slots && n.wild.slots[0];
+        if (sl && m.run.roster.length < MAX_ROSTER) { m.run.roster.push({ ...newMember(pack, sl.species, sl.min), held: 0 }); caughtLog.push(story.stages[idx].id + ': caught ' + sl.species + ' L' + sl.min); }
+      }
       if (won && tries === 1) (firstTry[story.stages[idx].id] = firstTry[story.stages[idx].id] || []).push(turn);
       for (let i = 0; i < 200 && m.scene !== 'world'; i++) P('a');
     }
@@ -76,5 +84,5 @@ for (const id of story.stages.slice(1, EARLY).map((s) => s.id)) {   // (Cherrygr
   const runs = seeds.length * 3;
   c.ok(!(t.length === runs && t.every((x) => x < 6)), id + ': not trivial (first-try wins ' + t.length + '/' + runs + ', turns ' + J(t) + ')');
 }
-console.log('cleared per run: ' + J(cleared));
+console.log('cleared per run: ' + J(cleared) + (caughtLog.length ? '; catches: ' + caughtLog.join(', ') : ''));
 c.finish();

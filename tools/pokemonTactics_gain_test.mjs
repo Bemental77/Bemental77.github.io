@@ -188,10 +188,10 @@ if (process.env.TACTICS_BROWSER === '1' && found) {
     await withBrowser({ port: CDP0, width: 390, height: 844, mobile: true, lock: false }, async (page) => {
       await page.setViewport(390, 844, { mobile: true, dpr: 2 });
       const ev = (x) => page.eval(x);
-      await page.navigate(BASE + '/pokemonTactics/?seed=' + found.seed);
+      await page.navigate(BASE + '/pokemonTactics/?story=0&seed=' + found.seed /* (integrated v1) the world-map campaign Node plays: Johto opens on its story otherwise (boot.js ?story=0) */);
       await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 });
       await ev(`localStorage.clear(); localStorage.setItem('tactics.campaign.v1', ${J(encodeSave(runOf(), null, 0))}); true`);
-      await page.navigate(BASE + '/pokemonTactics/?seed=' + found.seed);
+      await page.navigate(BASE + '/pokemonTactics/?story=0&seed=' + found.seed /* (integrated v1) the world-map campaign Node plays: Johto opens on its story otherwise (boot.js ?story=0) */);
       const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 });
       c.eq(st, 'ready', 'phone: the page boots with the saved run');
       await ev(`${H}.pause(true)`);
@@ -212,6 +212,8 @@ if (process.env.TACTICS_BROWSER === '1' && found) {
       const chp = v.chip;
       await page.tap(r.x + ((chp.x + chp.w / 2) / 240) * r.w, r.y + ((chp.y + chp.h / 2) / 160) * r.h);
       await sleep(400);
+      // (integrated v1) [track-b] a support rank-up earned in the same stage shows first (campaign.js nextReward: items, rank-ups, promotions): A past it
+      for (let i = 0; i < 6 && (await ev(`${H}.campaign().scene`)) === 'bond'; i++) { await ev(`${H}.press('a')`); await ev(`${H}.tick(1)`); }
       const s2 = await ev(`(() => { const m = ${H}.campaign(); return [m.scene, m.promo && m.promo.phase]; })()`);
       c.eq(s2[0], 'promote', 'phone: a real tap on EVOLVE -> the PROMOTION screen', J(s2));
       await page.screenshot(path.join(SHOTS, 'phone_promote.png'));

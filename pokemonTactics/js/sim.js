@@ -18,7 +18,7 @@ import { check as objectiveCheck } from './objective.js';
 export const RULES_VERSION = 3;
 export const GENRE_RULES = 2;                               // a save whose genre.gr is at least this plays the genre rules (below: plain)
 import { RULES_FEATURES as RF_ALL } from './rules_features.js';
-export const RULE_FEATURES = RF_ALL;   // what this build plays a NEW battle under (rules_features.js, sorted): 'break' (Engage's BREAK, below), 'curve' (curve.js), 'mapx' (fog.js, waves.js), 'sup' (support.js)
+export const RULE_FEATURES = RF_ALL;   // what this build plays a NEW battle under (rules_features.js, sorted): 'break' (Engage's BREAK, below), 'catch' (catch.js), 'curve' (curve.js), 'mapx' (fog.js, waves.js), 'sup' (support.js)
 export const featKey = (list) => (Array.isArray(list) ? list.slice().sort().join(',') : '');
 export const featOn = (s, f) => !!(s && Array.isArray(s.feat) && s.feat.indexOf(f) >= 0);
 // [rules:features] end
@@ -26,6 +26,9 @@ export const featOn = (s, f) => !!(s && Array.isArray(s.feat) && s.feat.indexOf(
 // [track-b:rules] begin -- (integrated) track B's names for the one feature list above: 'sup' = supports (support.js: a ranked pair's HIT / AVO within 3 tiles)
 export const rulesTag = (features = RULE_FEATURES) => featKey([...features]);
 // [track-b:rules] end
+// [catch] begin -- the rule feature 'catch' (catch.js): THROW and the wild flight
+import { doThrow, fleeCheck } from './catch.js';
+// [catch] end
 // [act] begin -- the rule feature 'act' (tfix-1's rules, RULES.md): act-then-move and Canter, Speed (follow-up hits, MOV from Speed stages), counters
 // that respect sleep / freeze / flinch / paralysis / confusion, the ROM abilities on the grid, per-move ranges, and a grid version of every multi-strike,
 // charge, recharge, rampage, crash, self-KO, delayed, first-turn, OHKO and chain move plus Recover-type heals, Protect / Detect / Endure and the screens.
@@ -46,6 +49,7 @@ export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
 export const ERROR_CODES = Object.freeze(['over', 'not-your-phase', 'no-unit', 'fainted', 'already-acted', 'already-moved', 'not-moved',
   'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command', 'no-item', 'item-off', 'full-hp',
+  'not-wild', 'out-of-range', 'barred' /* [catch] */,
   'no-effect' /* [items3] */]);
 
 export class SimError extends Error {
@@ -61,7 +65,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, feat = null, fog = null, waves = null }) {   // [genre:objective] (plain) [rules:features] (feat) [mapx:sim] (fog, waves)
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null, objective = null, plain = false, feat = null, fog = null, waves = null, dex = null, barred = null, dark = false }) {   // [genre:objective] (plain) [rules:features] (feat) [mapx:sim] (fog, waves) [catch] (dex, barred, dark)
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -120,6 +124,18 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
     for (const mv of u.moves || []) delete mv.rnd;
   }
   // [act] end
+  // [catch] begin -- the rule feature 'catch' (THROW, the wild flight): only what a throw can read is kept, and only when there is something to keep, so
+  // a state without the feature is byte-identical to one built before it (its hash, its replay): the caught species among the wild units (the Repeat
+  // Ball), the barred species among them (the starter families), and a dark map (the Dusk Ball).
+  if (featOn(st, 'catch')) {
+    const wildSp = new Set([...us, ...(st.reserve || []).map((r) => r.unit)].filter((u) => u && u.side === 1 && u.wild).map((u) => u.species));
+    const pick = (list) => [...new Set((list || []).filter((sp) => Number.isInteger(sp) && wildSp.has(sp)))].sort((a, b) => a - b);
+    const d = pick(dex), b = pick(barred);
+    if (d.length) st.dex = d;
+    if (b.length) st.barred = b;
+    if (dark) st.dark = 1;
+  }
+  // [catch] end
   return st;
 }
 
@@ -563,6 +579,18 @@ export function step(state, command, combat) {
       events.push({ t: 'equip', unit: u.id, move: k });
       return { state: s, events };
     }
+    // [catch] begin -- THROW (the rule feature 'catch' only): a Poke Ball from the bag at a wild Pokemon 1..2 cells away (catch.js); the unit's action
+    case 'throw': {
+      if (!featOn(s, 'catch')) throw new SimError('bad-command', 'throw');   // [catch] a battle played without the feature has no THROW
+      const u = needUnit(s, cmd.unit);
+      if (u.acted) throw new SimError('already-acted', u.id);
+      doThrow(s, u, cmd, combat, (n) => rand(s, n), events, SimError);
+      u.acted = true;
+      if (actOn(s)) { u.chain = null; u.lastSx = null; }   // (integrated) [act] a throw is an action like an ITEM: act, then move with the MOV kept
+      kept(s, u);
+      break;
+    }
+    // [catch] end
     case 'wait': {
       const u = needUnit(s, cmd.unit);
       if (u.acted && !(actOn(s) && (u.canto | 0) > 0)) throw new SimError('already-acted', u.id);
@@ -669,6 +697,7 @@ function startOfPhase(s, combat, events) {
  *  version 1 (state.plain) there is no status layer: the turn-start items only, as that version played. */
 function upkeepLoop(s, order, combat, events) {
   for (let guard = 0; guard < 8; guard++) {
+    if (featOn(s, 'catch') && s.phase === 1) fleeCheck(s, (n) => rand(s, n), events);   // [catch] a wild Pokemon at 1/4 HP or less, unpinned, flees (catch.js)
     // (items track) the new phase's units' turn-start items (Leftovers, Black Sludge), in unit order, then status.js upkeep
     if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
     if (actOn(s)) startOfPhase(s, combat, events);
@@ -704,8 +733,8 @@ export function fnv1a(str) {
 export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
-export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, feat = null, fog = null, waves = null }, combat) {   // [mapx:sim] (fog, waves)
-  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, feat, fog, waves });   // [rules:features] (feat)   // [genre:objective] (objective)
+export function replay({ seed, raw, anchors, units, commands, order, bag = null, objective = null, plain = false, feat = null, fog = null, waves = null, dex = null, barred = null, dark = false }, combat) {   // [mapx:sim] (fog, waves) [catch] (dex, barred, dark)
+  let state = createState({ seed, raw, anchors, units, order, bag, objective, plain, feat, fog, waves, dex, barred, dark });   // [rules:features] (feat)   // [genre:objective] (objective) [catch]
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);
