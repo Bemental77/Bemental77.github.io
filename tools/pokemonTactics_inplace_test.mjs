@@ -85,7 +85,7 @@ console.log('  (replays where the split differs from KO-er-only: ' + shared + ' 
   let best = null;
   for (let seed = 1; seed <= 8 && !best; seed++) {
     let m = C.init({ seed }); const P = (a) => { m = C.press(m, a).model; };
-    P('a'); if (m.scene === 'zone') P('a'); P('a'); P('a');                  // NEW GAME (JOHTO), the first starter, YES
+    P('a'); if (m.scene === 'zone') P('a'); if (m.scene === 'fmode') P('a'); /* [integrate] CASUAL */ P('a'); P('a');                  // NEW GAME (JOHTO), the first starter, YES
     const st0 = m.run.roster[0];
     m.run.roster = [st0, ...G.story.starters.slice(1).map((x) => newMember(G.kit.pack, x.species, st0.level)), newMember(G.kit.pack, G.story.starters[0].species, st0.level)];
     const n = G.region.nodes.find((x) => x.id === 'cherrygrove');
