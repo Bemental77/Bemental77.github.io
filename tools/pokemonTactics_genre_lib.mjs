@@ -25,10 +25,10 @@ export function settle(T, m, max = 20000) {
   return m;
 }
 /** A campaign model inside story stage `idx` (by id or index), with `species` at `level`, battle seed chosen by `seed` (the run seed). */
-export function campaignStage(stage, { species = [152, 155, 158], level = 9, seed = 1, speed = '2x', held = [] } = {}) {
+export function campaignStage(stage, { species = [152, 155, 158], level = 9, seed = 1, speed = '2x', held = [], levels = null } = {}) {   // levels: one level per member (default: all `level`)
   const idx = typeof stage === 'number' ? stage : G.story.stages.findIndex((s) => s.id === stage);
   const node = G.region.nodes[G.C.nodeOfStage(idx)].id;
-  const roster = species.map((sp, i) => ({ ...newMember(pack, sp, level), held: held[i] | 0 }));
+  const roster = species.map((sp, i) => ({ ...newMember(pack, sp, levels && levels[i] ? levels[i] : level), held: held[i] | 0 }));
   const run = { starter: species[0], roster, cleared: idx, at: node, bag: {} };
   let c = G.C.init({ seed, saved: { run, battle: null, at: 0 }, speed });
   c = G.press(c, 'a').model;                        // CONTINUE -> the world map at the node

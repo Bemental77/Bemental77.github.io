@@ -34,6 +34,7 @@ import { word } from './words.js';
 // [genre:screen] begin
 import { createGenreScreen } from './genre_screen.js';
 // [genre:screen] end
+import { createMapxScreen } from './mapx_screen.js';   // [mapx:screen]
 
 export const CELL = 16;
 /** BLDY EVY (0..16, the GBA brightness-decrease coefficient) per overlay layer and for an acted unit. */
@@ -48,6 +49,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
   const gs = createGenreScreen({ ui, h });                  // [genre:screen]
   const TEXT = ui.TEXT, COL = ui.COL;
+  const xs = createMapxScreen({ ui, h, emotes: world.emotes });   // [mapx:screen]
   const map = world.map(stage.map.group, stage.map.num);
   const ox = stage.rect.x * CELL, oy = stage.rect.y * CELL;
   const buf = { under: new Uint8Array(SCREEN_W * SCREEN_H * 4), over: new Uint8Array(SCREEN_W * SCREEN_H * 4) };
@@ -170,6 +172,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
       f.blit(s.width, s.height, rgba, u.x - cx - (s.width - CELL) / 2, u.y - cy + CELL - s.height);
     }
     f.blit(SCREEN_W, SCREEN_H, buf.over, 0, 0);
+    xs.map(f, v, shadeCell);                                  // [mapx:screen] the fog, the reinforcement marks
     // (items track) a foe carrying an item: the ROM item icon at half size over its sprite's top-right (Fire Emblem's drop marker)
     if (items) for (const u of list) {
       if (!u.item) continue;
@@ -269,6 +272,14 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     fc.labels.forEach((lb, i) => h.textCentre(f, 'small', lb, mid, fc.y + 14 + i * 12 - 3, TEXT.dark));
     for (const c of fc.chips) h.chip(f, c, c.label, c.on);
     gs.forecastMark(f, fc);                                   // [genre:screen] the terrain's +AVO beside HIT
+    // [track-b:support] begin -- a side's support bonus (support.js) beside its HP: SUP+n (n is its HIT and its AVO bonus)
+    for (const [u, right] of [[fc.left, false], [fc.right, true]]) {
+      if (!u || !(u.sup > 0)) continue;
+      const s = word('supMark', { n: u.sup }), y = fc.y + 14 - 3;
+      if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - 40 - h.width('small', String(u.hp)) - 3, y + 1, TEXT.red);
+      else h.text(f, 'smallNarrow', s, fc.x + 40 + h.width('small', String(u.hp)) + 3, y + 1, TEXT.red);
+    }
+    // [track-b:support] end
   }
   function drawDuel(f, d) {
     const w = 100;
@@ -351,6 +362,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     if (view.banner) drawBanner(f, view.banner);
     if (view.status) { drawStatusScreen(f, view.status); gs.statusAi(f, view); }   // [genre:screen] (statusAi)
     gs.over(f, view);                                         // [genre:screen] strip, terrain window, banners, rewind, prompts, panel
+    xs.over(f, view);                                         // [mapx:screen] REINFORCEMENTS! / AMBUSH! / FOG OF WAR
     if (view.msg) h.drawMessage(f, view.msg);
     if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
     return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };

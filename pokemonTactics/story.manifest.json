@@ -55,6 +55,7 @@
           "map": { "group": 24, "num": 3 },
           "rect": { "x": 0, "y": 0, "w": 21, "h": 18 },
           "entryWarp": 3,
+          "fog": { "sight": 2 },
           "trainers": [
             { "id": 491, "object": 1, "script": 3760275 },
             { "id": 222, "object": 2, "script": 3760226 }
@@ -66,6 +67,10 @@
           "rect": { "x": 0, "y": 0, "w": 23, "h": 19 },
           "entryWarp": 0,
           "objective": { "kind": "boss", "trainer": 3 },
+          "fog": { "sight": 2 },
+          "reinforce": [
+            { "turn": 3, "warp": 1, "wild": 2 }
+          ],
           "trainers": [
             { "id": 803, "object": 2, "script": 3760682 },
             { "id": 220, "object": 1, "script": 3760731 },
@@ -79,6 +84,9 @@
           "rect": { "x": 0, "y": 0, "w": 19, "h": 21 },
           "entryWarp": 0,
           "objective": { "kind": "boss", "trainer": 2 },
+          "reinforce": [
+            { "turn": 3, "warp": 0, "trainer": 0 }
+          ],
           "trainers": [
             { "id": 9, "object": 3, "script": 3844810 },
             { "id": 358, "object": 2, "script": 3844859 },
@@ -200,6 +208,7 @@
           "map": { "group": 1, "num": 1 },
           "rect": { "x": 2, "y": 8, "w": 20, "h": 24 },
           "entryCell": [12, 30],
+          "fog": { "sight": 2 },
           "trainers": [
             { "id": 108, "object": 5, "script": 1443434 },
             { "id": 91, "object": 6, "script": 1443342 },
@@ -242,6 +251,9 @@
           "map": { "group": 7, "num": 5 },
           "rect": { "x": 0, "y": 0, "w": 17, "h": 20 },
           "entryWarp": 1,
+          "reinforce": [
+            { "turn": 3, "warp": 2, "trainer": 0 }
+          ],
           "trainers": [
             { "id": 234, "object": 1, "script": 1485659 },
             { "id": 150, "object": 2, "script": 1485636 }

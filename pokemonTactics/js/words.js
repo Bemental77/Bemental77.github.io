@@ -60,6 +60,9 @@ export const WORDS = Object.freeze({
   deploy: 'DEPLOY {a}/{b}',
   begin: 'BEGIN',
   expGain: '+{n} EXP',
+  expKo: 'KO',                            // the EXP screen's breakdown: EXP from the foes this member knocked out
+  expAssist: 'ASSIST',                    // ... and its shares of the foes it fought that another unit knocked out
+  expPart: '{n} ({k})',                   // EXP (foes)
   lvUp: 'LV UP',
   evolved: 'EVOLVED',
   recruit: 'RECRUIT ONE',
@@ -208,6 +211,45 @@ export const WORDS = Object.freeze({
   chronLog: 'LOG',
   chronEmpty: 'NOTHING YET',
   // [story:words] end
+  // [trackA:words] begin -- BREAK (sim.js feature 'break'), the CLASSIC / CASUAL fainting modes (fainting.js)
+  txBreak: 'BREAK',
+  txBreakCue: 'BREAK! NO COUNTER.',
+  fmHeader: 'FAINTED POK{E}MON',
+  fmClassic: 'CLASSIC',
+  fmCasual: 'CASUAL',
+  fmClassicHint1: 'A POK{E}MON THAT FAINTS IN A STORY',   // (the two lines of the message box, each a whole entry: the rule audit)
+  fmClassicHint2: 'BATTLE LEAVES THE TEAM FOR GOOD.',
+  fmCasualHint1: 'A POK{E}MON THAT FAINTS COMES BACK',
+  fmCasualHint2: 'AFTER THE BATTLE.',
+  fmGone: 'IT HAS LEFT THE TEAM FOR GOOD.',
+  // [trackA:words] end
+  // [track-b:words] begin -- PREPARATIONS, PROMOTION, SUPPORTS (RULES.md)
+  prepMap: 'MAP',
+  prepItems: 'ITEMS',
+  formation: 'FORMATION',
+  swapWith: 'SWAP WITH?',
+  promotion: 'PROMOTION',
+  chooseForm: 'CHOOSE A FORM',
+  cancel: 'CANCEL',
+  canEvolve: 'EVOLVE',
+  supports: 'SUPPORTS',
+  support: 'SUPPORT',
+  supUp: 'RANK UP',
+  supPts: '{a}/{b}',
+  supMark: 'SUP+{n}',
+  noSupports: 'NO SUPPORTS YET',
+  rankC: 'C',
+  rankB: 'B',
+  rankA: 'A',
+  // [track-b:words] end
+  // [mapx:words] begin -- Track C: fog of war and reinforcements
+  mxFog: 'FOG OF WAR',
+  mxWaveAt: 'REINFORCEMENTS TURN {n}',
+  mxWave: 'REINFORCEMENTS!',
+  mxWaveSoon: 'REINFORCEMENTS INCOMING',
+  mxAmbush: 'AMBUSH!',
+  mxFogHint: 'FOES HIDE OUTSIDE YOUR SIGHT',
+  // [mapx:words] end
 });
 
 const used = new Set();

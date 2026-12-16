@@ -16,6 +16,10 @@ import { cellFx } from './terrain_fx.js';
 import { nextActors, bySpeed } from './initiative.js';
 import { tagOf } from './ai_tags.js';
 import { canonicalJSON, RULES_VERSION } from './sim.js';
+// [mapx:genre] begin
+import { hiddenIds } from './fog.js';
+import { nextWave } from './waves.js';
+// [mapx:genre] end
 
 export const GX = Object.freeze({
   terrainWin: Object.freeze({ w: 64, h: 24 }),          // (the spec's 56 px did not hold "DEF 10  AVO 15" in the ROM font: measured, 64)
@@ -214,7 +218,7 @@ export function createGenre(env, api) {
     if (Number.isInteger(s.rewinds)) g.wheel = TW.fresh(s.rewinds);
     refreshDanger(m);
   }
-  const saveOf = (m) => (m && m.gx ? { danger: !!m.gx.danger, rewinds: m.gx.wheel.charges, gr: m.sim && m.sim.plain ? 1 : RULES_VERSION } : null);   // gr: the rules it is played under (model.js resume)
+  const saveOf = (m) => (m && m.gx ? { danger: !!m.gx.danger, rewinds: m.gx.wheel.charges, gr: m.sim && m.sim.plain ? 1 : RULES_VERSION, ft: m.sim && Array.isArray(m.sim.feat) ? m.sim.feat.slice() : [] /* [rules:features] */ } : null);   // gr: the rules it is played under (model.js resume)
 
   /* ---- the view ---- */
   /** The turn count shown: of a survive / defend objective's own turns, else of the stage's limit (none: the plain TURN n). */
@@ -248,7 +252,8 @@ export function createGenre(env, api) {
     const ob = s.objective;
     if (ob && (ob.kind === 'seize' || ob.kind === 'defend')) out.mark = { cell: ob.cell, on: ((m.tick >> 4) & 1) === 0 };
     if (idle && m.mode === 'free' && !v.status && !s.plain) { const t = terrainWin(m, v); if (t) out.terrain = t; }
-    if (!VS && s.phase !== ME && !s.over) out.strip = nextActors(s, 1 - ME).map((id) => { const u = s.units.find((x) => x.id === id); return { id, species: u.species }; });
+    const hid = hiddenIds(s);                                                                  // [mapx:genre] fog: the foes you cannot see are in no list
+    if (!VS && s.phase !== ME && !s.over) out.strip = nextActors(s, 1 - ME).filter((id) => !hid.has(id)).map((id) => { const u = s.units.find((x) => x.id === id); return { id, species: u.species }; });
     const a = m.cur;
     if (a && (a.k === 'gxObjective' || a.k === 'gxTimeUp')) {
       const o = objectiveWords(s);
@@ -266,9 +271,10 @@ export function createGenre(env, api) {
       v.cursor = null; delete v.info; delete v.turnTag;
     }
     if (m.mode === 'gxPanel') {
-      const o = objectiveWords(s), al = s.units.filter((u) => u.side === ME && u.alive).length, fo = s.units.filter((u) => u.side !== ME && u.alive).length;
+      const o = objectiveWords(s), al = s.units.filter((u) => u.side === ME && u.alive).length, fo = s.units.filter((u) => u.side !== ME && u.alive && !hid.has(u.id)).length;   // [mapx:genre] (hid)
       out.panel = { ...GX.panel, line: o.line, boss: o.boss, turn: turnWord(s, s.turn), ally: word('txAlly', { n: al }), foe: word('txFoe', { n: fo }),
-        speed: bySpeed(s).map((r) => { const u = s.units.find((x) => x.id === r.id); return { species: u.species, name: env.speciesName(u.species), side: r.side === ME ? 0 : 1, spe: r.spe }; }), speLabel: env.msg('stat.spe', {}) };
+        speed: bySpeed(s).filter((r) => !hid.has(r.id)).map((r) => {   /* [mapx:genre] (hid) */ const u = s.units.find((x) => x.id === r.id); return { species: u.species, name: env.speciesName(u.species), side: r.side === ME ? 0 : 1, spe: r.spe }; }), speLabel: env.msg('stat.spe', {}),
+        mx: [s.fog ? word('mxFog') : '', nextWave(s) ? word('mxWaveAt', { n: nextWave(s).turn }) : ''].filter(Boolean) /* [mapx:genre] the fog and the next wave */ };
       delete v.turnTag; v.cursor = null; delete v.info;
     }
     if (v.status && m.status) { const u = s.units.find((x) => x.id === m.status.unit); if (u && u.side !== ME && !VS) out.ai = word({ charge: 'txAiCharge', hold: 'txAiHold', zone: 'txAiZone', guard: 'txAiGuard', boss: 'txAiBoss' }[tagOf(u, env.aiTags)]); }

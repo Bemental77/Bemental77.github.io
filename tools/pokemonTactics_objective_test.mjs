@@ -91,7 +91,7 @@ const endTurn = () => ({ t: 'end' });
   c.eq(J(r31.inner.sim.objective), J({ kind: 'survive', turns: 6 }), 'Route 31: SURVIVE 6 TURNS');
   c.eq(r31.inner.sim.units.filter((u) => u.side === 1).length, 4, 'Route 31: the trainer\'s 2 + 2 wild Pokemon from the route\'s ROM land table');
   const r30 = campaignStage('route30', { seed: 1 });
-  c.ok(!r30.inner.sim.objective && r30.inner.sim.units.filter((u) => u.side === 1).length === 4, 'Route 30: a rout of 4 foes');
+  c.ok(!r30.inner.sim.objective && r30.inner.sim.units.filter((u) => u.side === 1).length === 3, 'Route 30: a rout of 3 foes (curve.js: foeCap 3; the manifest\'s own cap is 4)');   // [curve]
   c.eq(J(resolve({ kind: 'boss', trainer: 0 }, [{ id: 'F0', side: 1, trainer: 0 }, { id: 'F1', side: 1, trainer: 0 }, { id: 'F2', side: 1, trainer: 1 }])), J({ kind: 'boss', unit: 'F1' }), 'resolve: the boss is the trainer\'s last party member');
   // the banner at the start (scaled by SPEED) and the STATUS panel
   let cc = campaignStage('route31', { seed: 2, speed: '1x' });

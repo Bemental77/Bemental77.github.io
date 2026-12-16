@@ -79,6 +79,7 @@ export function createGenreScreen({ ui, h }) {
     y += 12;
     if (p.boss) { const ic = halfIcon(p.boss.species); f.blit(16, 16, ic.rgba, p.x + 2, y); h.text(f, 'small', p.boss.mon, p.x + 20, y); y += 14; }
     h.text(f, 'smallNarrow', p.speLabel, p.x + 4, y, COL.line);
+    if (p.mx) { let r = p.x + p.w - 4; for (const s of p.mx.slice().reverse()) { h.textRight(f, 'smallNarrow', s, r, y, TEXT.red); r -= h.width('smallNarrow', s) + 8; } }   // [mapx:screen] FOG OF WAR, REINFORCEMENTS TURN n (genre.js panel.mx)
     y += 15;                                   // (11 put the first row's icon on the label)
     const rows = 6, pitch = 14;
     p.speed.slice(0, rows * 2).forEach((r, i) => {
@@ -115,6 +116,8 @@ export function createGenreScreen({ ui, h }) {
     if (G.panel) panel(f, G.panel);
   }
   function forecastMark(f, fc) {
+    // [rules:break] BREAK in red on the defender's side, in the free cell right of its HIT / CRIT values (under its icon)
+    if (fc.brk) h.textRight(f, 'small', fc.brk, fc.x + fc.w - 3, fc.y + 14 + 3 * 12 - 3, TEXT.red);
     for (const [u, right] of [[fc.left, false], [fc.right, true]]) {
       if (!u || !u.terr || u.hit === null || u.hit === undefined) continue;
       const s = word('txMinus', { n: u.terr }), y = fc.y + 14 + 2 * 12 - 3;
