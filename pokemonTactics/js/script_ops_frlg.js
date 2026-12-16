@@ -139,7 +139,7 @@ export const OPS_FRLG = Object.freeze({
   playerGfx: 0,                                // FireRed's hero walker (graphics id 0)
   /** gStdStrings: the literal-pool word of ScrCmd_bufferstdstring (cmdTable[0x54] -> 0x6BED4, pool word 0x83E06B8). The item-gift script picks the
    *  pocket's string by checkitemtype (std 0x18..0x1C: ITEMS POCKET, KEY ITEMS POCKET, POKe BALLS POCKET, TM CASE, BERRY POUCH -- read from the ROM). */
-  stdStrings: 0x3e06b8,
+  stdStrings: 0x3e06b8, stdStringCount: 40,   // the table's 40 entries (playtest M8, v1)
   /** checkitemtype = the item record's pocket byte (+26 of the 44-byte record at rom_frlg.js FRLG.items; OAK'S PARCEL 2, POTION 1, POKe BALL 3, TM 4,
    *  berry 5 -- the five cases of the ROM's own pocket switch at 0x1A66BC) */
   itemPocket: (rom, item) => (item > 0 && item < 375 ? rom[0x3db028 + item * 44 + 26] : 0),

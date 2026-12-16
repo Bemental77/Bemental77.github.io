@@ -331,8 +331,10 @@ export function createCampaign(host) {
   }
   function openMenu(c) {
     const rows = menuRows(c, here(c)), p = rows.findIndex((r) => r.id === 'stage' && r.stage === c.run.cleared);
-    // the cursor starts on the story battle waiting here; with none, on BACK, so a mashed A never starts a battle (F97)
-    const cur = p >= 0 ? p : rows.findIndex((r) => r.id === 'back');
+    // the cursor starts on the story battle waiting here; with none, on the town's STORY chapter or its CENTER (playtest M2: a town menu that opened
+    // on BACK, scrolled to the bottom, hid STORY / CENTER / MART), else on BACK -- never on a wild battle, so a mashed A never starts one (F97)
+    const at = (id) => rows.findIndex((r) => r.id === id);
+    const cur = p >= 0 ? p : at('story') >= 0 ? at('story') : at('center') >= 0 ? at('center') : at('back');
     c.wmenu = { cursor: cur, top: 0 };
     scrollMenu(c, rows.length);
   }
@@ -393,7 +395,7 @@ export function createCampaign(host) {
       if (action === 'b') { c.wmenu = null; return; }
       if (action !== 'a' && action !== 'start') return;
       const r = rows[c.wmenu.cursor];
-      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx, r.chapter); }
+      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx, { atNode: true, chapter: r.chapter }); }
       else if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); if (SHOP) c.run.center = NODES[here(c)].id; /* [mart] the Escape Rope's way back */ }
@@ -1411,7 +1413,7 @@ export function createCampaign(host) {
     const own = under.filter((r) => r.kind === 'node' && inBox(r)), area = (r) => NODES[r.i].box.w * NODES[r.i].box.h;
     const d2 = (r) => (r.kind === 'node' ? (ev.x - NODES[r.i].cx) ** 2 + (ev.y - NODES[r.i].cy) ** 2 : -1);
     const rowHit = under.find((r) => r.kind !== 'node');
-    const hit = rowHit || (own.length > 1 ? own.reduce((a, b) => (area(b) < area(a) ? b : a)) : under.length ? under.reduce((a, b) => (d2(b) < d2(a) ? b : a)) : undefined);
+    const hit = rowHit || (own.length ? own.reduce((a, b) => (area(b) < area(a) || (area(b) === area(a) && d2(b) < d2(a)) ? b : a)) : under.length ? under.reduce((a, b) => (d2(b) < d2(a) ? b : a)) : undefined);
     if (!hit) {
       if (click && ((c0.scene === 'world' && c0.wmenu) || c0.scene === 'member')) return press(c0, 'b');     // a tap off the menu / the card closes it
       return { model: c0, effects: [] };
