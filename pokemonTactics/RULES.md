@@ -349,6 +349,8 @@ in the order they will act; the one that acts next is underlined in red.
 
 ## The story (Kanto, Ultra Violet: `story_mode.js`; site choices unless marked ROM)
 
+- NEW GAME order (site choice, merge with Track A 2026-12-16): CHOOSE A STARTING ZONE -> CLASSIC / CASUAL -> the story. The story mode begins when the
+  fainting mode is chosen (`campaign.js` case 'fmode').
 - NEW GAME in Kanto starts in the player's bedroom on the ROM map (ROM: the new-game flag script runs first). Every line, person, map, picture and
   sound is the ROM's: the overworld runs the ROM's own event scripts (`script_vm.js`). The site adds only the words in `words.js` `[story:words]`
   (CHAPTER n, STORY, NOT YET, NO BATTLE HERE, the START menu rows, the Chronicle tabs).
