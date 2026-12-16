@@ -213,7 +213,9 @@ function adjacentStart(seed, maxTurns = 14) {
     if (mine.every((u) => !u.acted && !u.moved)) for (const u of mine) { const f = foes.find((x) => dist(u.cell, x.cell) === 1); if (f && u.moves.some((k) => k.kind === 'foeStat') && u.moves.some((k) => k.kind === 'damage')) return { m, u, f }; }
     const u = mine.find((x) => !x.acted); if (!u) continue;
     let r = tapM(tapM(m, u.cell), u.cell); const v = T.view(r);
-    r.menu.cursor = v.menu.rows.findIndex((x) => x.id === 'wait'); m = settle(T.press(r, 'a').model);
+    r.menu.cursor = v.menu.rows.findIndex((x) => x.id === 'wait'); m = T.press(r, 'a').model;
+    if (m.mode === 'face') m = T.press(m, 'a').model;   // [fh] (integrated v1) WAIT opens the facing select: A keeps the face
+    m = settle(m);
   }
   return null;
 }

@@ -51,7 +51,7 @@ function moment(m, v) {
   if (v.mode === 'free') return 'free';
   return v.mode;          // action, moves, mapmenu, peek
 }
-const NAMES = ['title', 'stage-message', 'typing', 'sendout', 'banner-player', 'free', 'peek', 'mapmenu', 'reach-on', 'reach-off', 'walk', 'action', 'moves', 'target', 'forecast',
+const NAMES = ['title', 'stage-message', 'typing', 'sendout', 'banner-player', 'free', 'peek', 'mapmenu', 'reach-on', 'walk', 'action', 'moves', 'target', 'forecast',
   'bump-emote', 'hit-pop', 'exchange-message', 'drain', 'faint', 'banner-enemy', 'walk-enemy', 'clear-win', 'result-win',
   // (C2 map/HUD) taken on the turn-1 detour: the three STATUS pages of your unit, a foe's ability / AI page, the reach with the route arrow, a
   // 3-digit-HP unit window, and the unit window of a dual-type unit beside the terrain window

@@ -513,7 +513,7 @@ export function createCampaign(host) {
       // (tfix-4) what the EXP screen animates and the level-up window shows: the EXP before and after, the stats before and after, the moves that
       // came and went (the four newest level-up moves are the moveset: progress.js), so no move is ever replaced without the player being told
       const s0 = STATS(before), s1 = STATS(m), ids0 = s0.moves.map((x) => x.id), ids1 = s1.moves.map((x) => x.id);
-      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], ko: split[k].ko, koN: split[k].koN, assist: split[k].assist, assistN: split[k].assistN, up: r.levels.length > 0, evolved: r.evolved.length > 0, learned: r.learned, ri, levelled: r.levels.length > 0,
+      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], ko: split[k].ko, koN: split[k].koN, assist: split[k].assist, assistN: split[k].assistN, up: r.levels.length > 0, learned: r.learned, ri, levelled: r.levels.length > 0,
         lv0: before.level, exp0: before.exp | 0, exp1: m.exp | 0,
         stats0: { hp: s0.maxHp, ...s0.stats }, stats1: { hp: s1.maxHp, ...s1.stats },
         got: ids1.filter((id) => !ids0.includes(id)), gone: ids0.filter((id) => !ids1.includes(id)) });

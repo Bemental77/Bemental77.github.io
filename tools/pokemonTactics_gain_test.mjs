@@ -77,7 +77,7 @@ const rows4 = [
   c.eq(v.split.rows.map((r) => r.cols), [['2', '+140', '1', '+46'], ['1', '+52', '0', '0'], ['0', '0', '2', '+35'], ['0', '0', '0', '0']], 'the breakdown: counts and EXP, 0 for none (no bare "-")');
   const f = G.render(m).rgba; shot('gain-4-promo', f);
   // the marks: no red pixel in either LV UP mark's box, white ones there; the right half of a cell (the mark) is drawn in the ROM's white
-  const G0 = C.CGEOM.grid, px = (x, y) => [f[(y * 240 + x) * 4], f[(y * 240 + x) * 4 + 1], f[(y * 240 + x) * 4 + 2]];
+  const G0 = C.CGEOM.gainGrid /* (integrated v1) tfix-4's EXP-screen grid: taller rows for the ROM EXP bar */, px = (x, y) => [f[(y * 240 + x) * 4], f[(y * 240 + x) * 4 + 1], f[(y * 240 + x) * 4 + 2]];
   const box = (i) => { const x = G0.x + (i % G0.cols) * (G0.w + 4), y = G0.y + ((i / G0.cols) | 0) * G0.pitch; const out = []; for (let yy = y + 7; yy < y + 19; yy++) for (let xx = x + G0.w - 30; xx < x + G0.w - 2; xx++) out.push(px(xx, yy)); return out; };
   const is = (p, q) => p[0] === q[0] && p[1] === q[1] && p[2] === q[2];
   for (const i of [0, 2]) {
@@ -125,7 +125,10 @@ for (let seed = 1; seed < 12 && !found; seed++) {
 }
 c.ok(!!found, 'the scripted player won Cherrygrove (the rival) and reached the EXP screen', found && found.seed);
 if (found) {
-  const q = found.gain, rows = q.gain.rows, v = C.view(q);
+  // (integrated v1) tfix-4 fills the ROM EXP bars first (under the victory music); the marks and the level-up fanfare come when the bars are full
+  let q = found.gain;
+  for (let i = 0; i < 4000 && q.gain.phase === 'fill'; i++) { q = G.tick(q).model; found.keys.push(['tick', 1]); }
+  const rows = q.gain.rows, v = C.view(q);
   c.ok(rows.every((r) => !('evolved' in r)), 'no EXP row carries an evolution (evolution is a promotion)', J(rows));
   const k = rows.findIndex((r) => r.levelled);
   c.ok(k >= 0 && rows[k].promo === true && q.promo && q.promo.q.length > 0, 'a member that levelled is OFFERED its evolution (the PROMOTION screen is queued)', J(rows));
@@ -138,6 +141,7 @@ if (found) {
   found.frame = fnv(G.render(q).rgba);
   const was = q.run.roster[k].species;
   let r = G.press(q, 'a'), m = r.model;
+  for (let i = 0; i < 20 && m.scene === 'gain'; i++) { r = G.press(m, 'a'); m = r.model; }   // (integrated v1) A through tfix-4's level-up pages
   // (integrated) the SUPPORTS screen of a pair whose rank went up comes before the PROMOTION (RULES.md "Promotion": after the items and the support rank-ups)
   for (let i = 0; i < 8 && m.scene === 'bond'; i++) { r = G.press(m, 'a'); m = r.model; }
   c.eq([m.scene, m.promo && m.promo.phase], ['promote', 'anim'], 'A on EVOLVE: the PROMOTION screen, the evolution scene');
@@ -158,6 +162,7 @@ if (found) {
 if (found) {
   const p = play(found.seed, { run: runOf(), battle: null, at: 0 });
   let q = p.won; for (let i = 0; i < 8 && q && q.scene === 'story'; i++) q = G.press(q, 'a').model;
+  for (let i = 0; i < 4000 && q && q.scene === 'gain' && q.gain.phase === 'fill'; i++) q = G.tick(q).model;   // (integrated v1) the bars full, as above
   c.ok(!!q && q.scene === 'gain', 'replayed: the EXP screen again');
   if (q && q.scene === 'gain') {
     c.eq(q.gain.rows, found.gain.gain.rows, 'the same stage, the same seed: the same EXP rows');

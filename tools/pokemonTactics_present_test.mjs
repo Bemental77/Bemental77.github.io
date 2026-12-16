@@ -231,12 +231,13 @@ for (const sp of ['1x', '4x']) {
 
 /* ---------------------------------------------------------------- 2. the campaign: EXP screen, loss, cards */
 {
-  let cc = campaignStage('cherrygrove', { seed: 3, level: 4 });
+  // (integrated v1) Route 30, a rout: Cherrygrove is a SURVIVE stage; here it was won without a knock-out (seeds 1-6 tried), so it gave no EXP
+  let cc = campaignStage('route30', { seed: 3, level: 4 });
   // every member one EXP point short of its next level, so the win surely levels somebody up (the level-up page is tested, never skipped)
   { const { expAt } = await tmod('progress.js'); for (const m of cc.run.roster) m.exp = expAt(G.kit.pack, m.species, m.level + 1) - 1; }
   cc = playCampaignStage(cc, { maxSteps: 600000 }).c;
   while (cc.scene === 'story') cc = G.press(cc, 'a').model;
-  c.eq(cc.scene, 'gain', 'the Cherrygrove win reaches the EXP screen');
+  c.eq(cc.scene, 'gain', 'the Route 30 win reaches the EXP screen');
   if (cc.scene === 'gain') {
     const v0 = G.C.view(cc);
     c.eq([v0.header, v0.phase], [word('victory'), 'fill'], 'the EXP screen\'s header says VICTORY and its bars start filling');

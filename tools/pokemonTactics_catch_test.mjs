@@ -215,7 +215,9 @@ async function oldSim(rev, files) {
   const CATCH_CHANGED = { 'mapx-ambush-after': "the action menu of a battle with a bag has the THROW row after ITEM (greyed: no wild Pokemon in reach)" };
   const gold = JSON.parse(execFileSync('git', ['show', 'cc03ffa7:pokemonTactics/genre.golden.json'], { cwd: root }).toString()), now = JSON.parse(fs.readFileSync(tfile('genre.golden.json'), 'utf8'));
   const same = (o) => Object.fromEntries(Object.entries(o.frames).filter(([k]) => !CATCH_CHANGED[k]));
-  c.eq(same(now), same(gold), 'genre.golden.json is unchanged from cc03ffa7 (v1 before catch; but for ' + Object.keys(CATCH_CHANGED).join(', ') + ')');
+  // (integrated v1, after tfix-3 / tfix-4 / tr3-d) later merges redraw frames ON PURPOSE (the EXP bars, the send-out, the facing marks ...), so the
+  // pixel identity held only up to the catch merge (6899ecfb); what still holds: no frame of cc03ffa7 is gone
+  c.eq(Object.keys(same(gold)).filter((k) => !(k in now.frames)), [], 'every genre.golden.json frame of cc03ffa7 (v1 before catch) is still taken (pixel identity held at the catch merge, 6899ecfb: ' + Object.keys(CATCH_CHANGED).join(', ') + ' alone changed)');
   for (const [k, why] of Object.entries(CATCH_CHANGED)) c.ok(gold.frames[k] && now.frames[k] && now.frames[k] !== gold.frames[k], 'genre frame ' + k + ' changed on purpose: ' + why);
 }
 
@@ -308,7 +310,9 @@ function turnOf(cm, id, ball, log) {
     if (log) for (let i = 0; i < 60; i++) { cm = G.tick(cm).model; if (cm.inner && cm.inner.ball && log.ballFrames.length < 3 && i % 15 === 14) log.ballFrames.push(G.render(cm)); }
     return settleC(cm);
   }
-  const wr = T2.view(cm.inner).menu.rows.findIndex((r) => r.id === 'wait'); cm.inner.menu.cursor = wr; return settleC(G.press(cm, 'a').model);
+  const wr = T2.view(cm.inner).menu.rows.findIndex((r) => r.id === 'wait'); cm.inner.menu.cursor = wr; cm = G.press(cm, 'a').model;
+  if (cm.inner && cm.inner.mode === 'face') cm = G.press(cm, 'a').model;   // [fh] (integrated v1) WAIT opens the facing select: A keeps the face
+  return settleC(cm);
 }
 globalThis.__reach = (await tmod('reach.js')).reach;
 /** END TURN through the map menu (START on a free cursor -> END TURN -> YES when the genre layer asks), then the foe phase plays out. */

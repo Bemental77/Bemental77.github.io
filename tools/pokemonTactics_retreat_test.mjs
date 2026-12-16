@@ -16,7 +16,7 @@ const settleC = (cc) => { const T = G.C.stage(cc).game.tactics; for (let i = 0; 
   const before = J(cc.run.roster);
   cc = G.press(cc, 'start').model;
   const v = G.C.view(cc).inner;
-  c.eq(J(v.menu.rows.map((r) => r.id)), J(['end', 'gxUnits', 'gxStatus', 'gxMap', 'gxDanger', 'gxRewind', 'gxSpeed', 'gxAnim', 'gxTick', 'gxRetreat', 'back']), 'the campaign map menu: END TURN / UNITS / STATUS / MAP / DANGER / REWIND / SPEED / ANIM / CURSOR SE / RETREAT / BACK');
+  c.eq(J(v.menu.rows.map((r) => r.id)), J(['end', 'gxUnits', 'gxStatus', 'gxMap', 'gxDanger', 'gxRewind', 'gxOptions', 'gxRetreat', 'back']), 'the campaign map menu: END TURN / UNITS / STATUS / MAP / DANGER / REWIND / OPTIONS (SPEED, ANIM, CLICK) / RETREAT / BACK');
   c.eq(v.menu.rows[v.menu.cursor].id, 'back', 'it opens on BACK');
   cc = G.press(cc, 'up').model;
   let r = G.press(cc, 'a'); cc = r.model;

@@ -74,13 +74,15 @@ export function createGenre(env, api) {
   /* ---- the map menu ---- */
   function mapRows(m, base) {
     if (VS) return base;
-    const g = gx(m), rows = [base.find((r) => r.id === 'end'), { id: 'gxUnits', label: word('txUnits'), disabled: false }, { id: 'gxStatus', label: word('status'), disabled: false }];
+    const g = gx(m);
+    // (integration, tfix-all) OPTIONS: SPEED, ANIM and CLICK on a page of their own (Fire Emblem's Options), so the map menu keeps nine rows at the 16 px pitch
+    if (g.sub === 'opt') return [{ id: 'gxSpeed', label: speedLabel(g.speed), disabled: false }, { id: 'gxAnim', label: word(ANIM_WORD[animOf(g.anim)]), disabled: false },
+      { id: 'gxTick', label: word(g.tick === false ? 'txTickOff' : 'txTickOn'), disabled: false }, base.find((r) => r.id === 'back')];
+    const rows = [base.find((r) => r.id === 'end'), { id: 'gxUnits', label: word('txUnits'), disabled: false }, { id: 'gxStatus', label: word('status'), disabled: false }];
     rows.push({ id: 'gxMap', label: word('txMap'), disabled: false });                                     // the whole stage at a glance
     rows.push({ id: 'gxDanger', label: word(g.danger ? 'txDangerHide' : 'txDangerShow'), disabled: false });   // what choosing it DOES (touch has no SELECT: the same toggle)
     rows.push({ id: 'gxRewind', label: word('txRewind', { n: g.wheel.charges }), disabled: !(g.wheel.charges > 0 && TW.depth(g.wheel) > 0) });
-    rows.push({ id: 'gxSpeed', label: speedLabel(g.speed), disabled: false });
-    rows.push({ id: 'gxAnim', label: word(ANIM_WORD[animOf(g.anim)]), disabled: false });          // (tfix-4) the ROM move animations: ON / MAP / OFF
-    rows.push({ id: 'gxTick', label: word(g.tick === false ? 'txTickOff' : 'txTickOn'), disabled: false });   // (tfix-4) the map cursor's tick
+    rows.push({ id: 'gxOptions', label: word('options'), disabled: false });     // SPEED, (tfix-4) ANIM ON / MAP / OFF and the map cursor's CLICK
     rows.push({ id: 'gxRetreat', label: word('txRetreat'), disabled: false });     // the campaign: back to the map; the quick battle: back to the title, its suspend erased (F95)
     rows.push(base.find((r) => r.id === 'back'));
     return rows;
@@ -89,6 +91,8 @@ export function createGenre(env, api) {
   /** A map-menu row chosen. -> true when it was one of ours (END TURN included: it may ask first). */
   function mapPick(m, id, fx) {
     const g = gx(m);
+    if (id === 'gxOptions' && !VS) { g.sub = 'opt'; m.menu = { cursor: 0 }; return true; }
+    if (id === 'back' && g.sub) { closeSub(m); return true; }
     if (id === 'end' && !VS) {
       const n = api.readyUnits(m).length;
       if (n > 0) { g.confirm = { what: 'end', n, cur: 1 }; m.mode = 'gxConfirm'; m.menu = null; return true; }
@@ -136,8 +140,12 @@ export function createGenre(env, api) {
     if (action === 'b' && m.sim && m.sim.phase !== ME && !VS) gx(m).fastUntil = m.tick + FAST_HOLD;
     return false;
   }
+  /** The OPTIONS page closed: back on the map menu, its cursor on OPTIONS. */
+  function closeSub(m) { const g = gx(m); g.sub = null; m.menu = { cursor: Math.max(0, api.mapRows(m).findIndex((r) => r.id === 'gxOptions')) }; }
   function press(m, action, fx) {
     const g = gx(m);
+    if (g.sub && m.mode !== 'mapmenu') g.sub = null;                        // the OPTIONS page belongs to an open map menu only
+    if (g.sub && m.mode === 'mapmenu' && action === 'b') { closeSub(m); return true; }
     if (action === 'start') g.holdOk = m.mode === 'gxConfirm' && !!g.confirm && g.confirm.what === 'end';   // only a press made ON the END TURN prompt may be held to answer it
     if (m.mode === 'gxUnits') {
       const L = listUnits(m), n = L.length;
@@ -181,6 +189,7 @@ export function createGenre(env, api) {
   }
   function pointer(m, ev, fx) {
     const g = gx(m), click = ev.kind === 'click';
+    if (g.sub && m.mode !== 'mapmenu') g.sub = null;
     if (m.mode === 'gxPanel') { if (click) press(m, 'b', fx); return true; }
     if (m.mode === 'gxUnits') {                    // a row: that unit (the cursor and camera go to it); off the list: back to the map menu
       const U = GX.units, L = listUnits(m), first = Math.max(0, Math.min(g.list - U.rows + 1, L.length - U.rows));

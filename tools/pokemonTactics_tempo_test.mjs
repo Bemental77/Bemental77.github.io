@@ -61,13 +61,19 @@ function route30(speed) {
   for (let i = 0; i < 4000 && T.busy(m); i++) m = T.tick(m).model;
   m = T.press(m, 'start').model;
   const rows = T.view(m).menu.rows.map((r) => r.id);
-  c.eq(J(rows), J(['end', 'gxUnits', 'gxStatus', 'gxMap', 'gxDanger', 'gxRewind', 'gxSpeed', 'gxAnim', 'gxTick', 'gxRetreat', 'back']), 'the quick battle map menu: END TURN / UNITS / STATUS / MAP / DANGER / REWIND / SPEED / ANIM / CURSOR SE / RETREAT (F95) / BACK');
-  m.menu.cursor = rows.indexOf('gxSpeed');
+  c.eq(J(rows), J(['end', 'gxUnits', 'gxStatus', 'gxMap', 'gxDanger', 'gxRewind', 'gxOptions', 'gxRetreat', 'back']), 'the quick battle map menu: END TURN / UNITS / STATUS / MAP / DANGER / REWIND / OPTIONS / RETREAT (F95) / BACK');
+  m.menu.cursor = rows.indexOf('gxOptions');
+  m = T.press(m, 'a').model;                                   // OPTIONS: SPEED / ANIM / CLICK / BACK on their own page
+  const orows = T.view(m).menu.rows.map((r) => r.id);
+  c.eq(J(orows), J(['gxSpeed', 'gxAnim', 'gxTick', 'back']), 'the map menu OPTIONS page: SPEED / ANIM / CLICK / BACK');
+  m.menu.cursor = orows.indexOf('gxSpeed');
   let r = T.press(m, 'right'); m = r.model;
   c.ok(m.gx.speed === '2x' && r.effects.some((e) => e.type === 'speed' && e.value === '2x'), 'RIGHT on SPEED: 1x -> 2x (effect speed)');
   r = T.press(m, 'a'); m = r.model;
   c.eq(m.gx.speed, '4x', 'A on SPEED: 2x -> 4x');
   m = T.setSpeed(m, '1x');
+  m = T.press(m, 'b').model;                                   // B: back from OPTIONS to the map menu, on OPTIONS
+  c.eq(T.view(m).menu.rows[m.menu.cursor].id, 'gxOptions', 'B on the OPTIONS page: back on the map menu, the cursor on OPTIONS');
   m.menu.cursor = rows.indexOf('end');
   m = T.press(m, 'a').model;                                   // END TURN: 3 ready -> the prompt
   m = T.press(m, 'up').model; m = T.press(m, 'a').model;       // YES
