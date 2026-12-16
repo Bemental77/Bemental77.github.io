@@ -71,7 +71,7 @@ export function createVersus(host) {
     salt: null, ended: null, resCur: 0, confirm: null, wantRematch: false, peerRematch: false,
   };
   const HEAD = () => pageOf().mons.length + 2;          // the squad header's cursor stop (LEFT / RIGHT change the page there)
-  const CMD_T = new Set(['move', 'cancel', 'fight', 'wait', 'end']);
+  const CMD_T = new Set(['move', 'cancel', 'fight', 'wait', 'end', 'rescue', 'drop' /* [cx:versus] rule feature 'rescue' (both peers play the same features) */]);
   const CMD_K = new Set(['t', 'unit', 'to', 'move', 'target']);
   const smallInt = (v) => Number.isInteger(v) && v >= 0 && v < 65536;
   /** A command from the peer has the shape of a sim.js command (the sim then judges whether it is legal). */

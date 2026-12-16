@@ -559,3 +559,29 @@ when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes wi
   `already-moved`. Win rule: side 0 wins a rout only when `alive[1] === 0 && pending(state) === 0`.
 - Code of each track sits in fenced blocks (`// [mapx:...] begin/end` or a trailing `/* [mapx:...] */`) and new modules (`fog.js`, `waves.js`,
   `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js`).
+## Charge time and rescue (rule features `charge`, `rescue`)
+
+`js/rules_features.js RULES_FEATURES = ['break', 'charge', 'curve', 'mapx', 'rescue', 'sup']`; `RULES_VERSION` stays 3. Code is fenced
+`// [cx:...]`; new modules `charge.js` (ROM classification), `charge_sim.js` and `rescue.js` (pure sim helpers), `cx_view.js`, `cx_screen.js`.
+
+- **charge.js**: `chargeSpec(pack, moveId)` -> `{ chg: 'charge'|'air'|'ground'|'water', cself? } | { rch: 1 } | null`; `reachMult(pack, moveId, sinv)`
+  -> 0 / 1 / 2; `reachList(pack, sinv)`. SoulGold records use `EFFECTS[effect].kind`, ADDITIONAL `recharge` and the flags byte (`bytes[8]`);
+  Ultra Violet records (`rom: 'uv'`) use their own FireRed effect id `effect3` (rom_frlg.js) under the decomp's rules (cited in the header).
+- **units.js** `chargeMoveMeta(pack, id)`: the move as playable (`kind: 'damage'`) plus the spec. `createState(opts, combat)`: under `charge`, every
+  `'off'` move `combat.chargeMeta(id)` knows becomes playable (`{ ..., chg | rch, cself? }`); without the feature (or without `combat`) nothing changes.
+- **combat.js** adds `chargeMeta(id)`, `invOf(moveId, sinv)`, `weightOf(species)` (the ROM Pokedex weight, hg; UV from `gPokedexEntries`); forecast on a
+  semi-invulnerable defender returns `sinv: { kind, mult }` with min/max/crit multiplied (0: hitPct 0); `accuracy` is 0 when out of reach; HIT is
+  halved for a carrier (`rescue.js carryHit`), Speed too (`initiative.js speedOf`).
+- **State keys** (absent unless used, so other states hash as before): `unit.chg = { k, id, cell }` (a declared charge), `unit.sinv = 'air'|'ground'|'water'`,
+  `unit.rch = 1` (recharge next turn), `unit.held = carriedId`, `unit.by = carrierId` (the carried unit: `cell -1`).
+- **Commands**: `{ t: 'rescue', unit, to: allyCell }`, `{ t: 'drop', unit, to: cell }` (`bad-command` without `rescue`; `bad-target` when illegal;
+  the unit's action). A carried unit given any command: SimError `carried`. Versus `CMD_T` carries both.
+- **Events**: `{ t:'charge', unit, move, cell, sinv?, pp }` (+ `stat` for Skull Bash); at the side's phase start after upkeep: `{ t:'recharge', unit }`,
+  `{ t:'release', unit, move, cell, none? }` then its `hit`s (never countered), `{ t:'chargeLost', unit, move }`; `hit` with `hit:false, avoid: sinv`
+  (no draw) for a move that cannot reach; `{ t:'rescue', unit, target, from }`, `{ t:'unload', unit, target, cell, fell? }`.
+- **foe_ai.js** `chargeThreat(state, u, cell, combat)`; candidates with no reachable target are not attacks; charge / recharge pricing; `approach`
+  avoids telegraphed cells. **model.js** hooks `// [cx:model]` (action rows `cxRescue` / `cxDrop`, mode `cxPick`, steps `cxHide` / `cxShow`, the
+  `avoid` line, `resync(m)` for tests); view `v.cx = { zones, strip, stripMarks, down, reach, dangerTags, carry, pick, ghost, infoCarry }`; in the enemy
+  phase `v.gx.strip` gets the player's pending charges appended (`{ id, species, cx: 1 }`, indices in `v.cx.stripMarks`).
+- **Counters** under `charge`: none from a unit with `chg` / `sinv`, none against a declared charge, and no `chg` / `rch` move is a counter (sim.js,
+  model.js counterOf, foe_ai.js counterExp agree).

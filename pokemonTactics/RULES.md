@@ -464,3 +464,45 @@ deployed members, so a saved battle replays with the ranks it began with. VERSUS
 - A battle's save records `genre.ft`, the rule features it plays (one list for every track: `break`, `curve`, `mapx`, `sup`). A save with no
   `ft` (made before these features) resumes **without fog and without waves** (its old unit list). The versus hello and the saved match carry
   `feat` (the feature key); peers whose features differ refuse each other (as different `sim` versions do).
+
+## Charge time and rescue (rule features `charge` and `rescue`; CONTRACT.md "Charge time and rescue")
+
+### Charge time (Final Fantasy Tactics; the moves and their reach are the ROM's)
+- **Which moves** (charge.js, from each ROM's own move records, keyed by ROM move ids): the two-turn moves charge -- Razor Wind, Solar Beam,
+  Skull Bash, Sky Attack (SoulGold effect kinds `twoturn` / `solarbeam`; Ultra Violet's FireRed effect ids 39 / 151 / 145 / 75). Fly and Bounce
+  put the user **in the air**, Dig **underground**, Dive **underwater** (the semi-invulnerable effect; which state is the move id, as
+  `battle_script_commands.c:8618-8650` sets it). The recharge moves (Hyper Beam, Blast Burn, Hydro Cannon, Frenzy Plant, Giga Impact: SoulGold's
+  ADDITIONAL `recharge`; UV's effect 80) make the user **skip its next turn**.
+- **Declaring**: FIGHT, the move, the target cell, as for any move; the forecast says **STRIKES NEXT TURN**. The move's PP is spent now (the ROM
+  spends PP on the first turn; the release spends none), no random draw happens, the unit's turn ends, and the ROM's first-turn line is read
+  ("Noctowl became cloaked in a harsh light!", "flew up high!", "burrowed its way under the ground!" ...). Skull Bash raises the user's Defense now.
+- **The telegraph**: the aimed cells (the move's own area) are shaded on the map and framed, blinking -- orange for yours, red for a foe's -- and
+  the CHARGE strip at the top lists every charging Pokemon (its ROM icon and the ROM name of its move). In the enemy phase the initiative strip
+  (the foes' turn list) ends with your charges, each underlined orange: FFT's turn list shows a charge as a turn of its own.
+- **The release**: at the start of the unit's next phase (after status upkeep), the move strikes **whoever stands in the aimed cells then** --
+  FFT's panel target: a target that walked out is missed ("used X!", then the ROM's miss line). That is the unit's whole turn. A unit stopped by
+  its status at that moment (asleep, frozen, fully paralysed) **loses** the charge. A charging unit never counters, a declared charge draws
+  no counter, and a two-turn or recharge move is never used AS a counter (the ROM cannot fire it at once); the forecast shows `--` there.
+- **Semi-invulnerable** (in the air / underground / underwater, from the declare to the release): moves cannot reach it -- they miss with the
+  ROM's "avoided the attack!" and no draw -- except the ones the ROM lets through, with the ROM's factor:
+  - **Kanto (Ultra Violet, the FireRed engine; pret/pokefirered `data/battle_scripts_1.s`)**: in the air Gust x2 (1888-1891), Twister x2
+    (1822-1825), Thunder x1 (1916-1918), Sky Uppercut x1 (2704-2705); underground Earthquake x2 (1830-1843) and Magnitude x2 (1679-1687);
+    underwater Surf x2 (239-243) and Whirlpool x2 (829-833). Fissure does **not** reach Dig there (`battle_script_commands.c:1024`).
+  - **Johto (the SoulGold hack's engine)**: the moves whose ROM flags byte marks them as hitting that state, doubled where the engine doubles
+    them -- the same list, plus the hack's later moves (Smack Down, Hurricane, Thousand Arrows in the air) and **Fissure x1 underground**.
+  - A unit in the air is drawn a little high; one underground or underwater is not drawn (its cell is marked). The forecast on such a target says
+    **CAN HIT** <its move> **x2** (or x1) with the multiplied damage, or **OUT OF REACH** <its move> with HIT 0. The danger zone leaves out your
+    semi-invulnerable unit unless a foe can reach it this phase (then the factor is shown over it), and holds the foes' telegraphed cells.
+- **The enemy**: it does not swing at a Pokemon it cannot reach, expects no counter from a charging Pokemon and half the HIT from a carrier, steps out of (never into) your telegraphed cells, prices a charge at half its
+  damage (the target may walk away) and a recharge move at two thirds.
+
+### Rescue (Fire Emblem's Rescue / Drop; weights are the ROMs' Pokedex weights)
+- **RESCUE** (the action menu, after FIGHT): pick up an adjacent ally that **weighs less** than the unit (the ROM Pokedex weight stands in for
+  FE's Con / Aid). The carried Pokemon leaves the map: it cannot be targeted and cannot act. The carrier's turn ends.
+- **The carrier** has its **Speed and HIT halved** (FE halves the rescuer's Skl and Spd; Skl is FE's hit stat), MOV unchanged.
+- **DROP** (a later turn): set the carried Pokemon on a free cell beside the carrier (one it can stand on). It counts as having acted that turn
+  and acts again on the next. A carrier that faints sets its load down on its own cell.
+
+### Saves and versus
+- `charge` and `rescue` are names in the one feature list. A battle saved before them resumes under its own rules: the two-turn moves stay
+  greyed and there is no RESCUE. Versus peers whose feature lists differ refuse each other.

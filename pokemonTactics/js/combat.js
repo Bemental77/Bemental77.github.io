@@ -31,6 +31,12 @@ import { typeEffectiveness } from '../../pokemonarena/js/tables.js';
 // [track-b:support] begin
 import { supportOf } from './support.js';
 // [track-b:support] end
+// [cx:combat] begin -- rule feature 'charge' (charge.js: the ROM's two-turn moves, semi-invulnerable targets) and 'rescue' (rescue.js: a carrier's HIT)
+import { chargeMoveMeta } from './units.js';
+import { reachMult } from './charge.js';
+import { carryHit } from './rescue.js';
+const featOnC = (s, f) => !!(s && Array.isArray(s.feat) && s.feat.indexOf(f) >= 0);
+// [cx:combat] end
 
 const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
 
@@ -70,10 +76,20 @@ export function createCombat(pack, host = null) {
   }
   /** The accuracy check's percentage after stages, or 100 when the move cannot miss (accuracy 0) or the staged value reaches 100. Never below 1. */
   function hitPctOf(mv, att, def) {
-    if (mv.accuracy === 0 || mv.accuracy === undefined) return 100;
+    if (mv.accuracy === 0 || mv.accuracy === undefined) return carryHit(att, 100);   // [cx:combat] (carryHit: a carrier's HIT is halved, rescue.js)
     const acc = applyAccStage(mv.accuracy, ((att.stages && att.stages.acc) || 0) - ((def.stages && def.stages.eva) || 0));
-    return acc >= 100 ? 100 : Math.max(1, acc);
+    return carryHit(att, acc >= 100 ? 100 : Math.max(1, acc));                          // [cx:combat]
   }
+  // [cx:combat] begin -- a semi-invulnerable defender (sim.js: unit.sinv, feature 'charge'): the move's factor on it (0 = it cannot reach it)
+  const sinvOf = (state, def) => (featOnC(state, 'charge') && def && def.sinv ? def.sinv : null);
+  function sinvForecast(r, state, def, moveId) {
+    const k = sinvOf(state, def);
+    if (!k) return r;
+    const x = reachMult(pack, moveId, k);
+    if (!x) return { ...r, min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 0, sinv: { kind: k, mult: 0 } };
+    return { ...r, min: r.min * x, max: r.max * x, critMin: r.critMin * x, critMax: r.critMax * x, sinv: { kind: k, mult: x } };
+  }
+  // [cx:combat] end
   // the crit stage: the move's own, plus the attacker's held item (Scope Lens, Leek, Lucky Punch: the engine's critBoost hook)
   function critOddsOf(mv, b) {
     let st = mv.critStage | 0;
@@ -102,7 +118,7 @@ export function createCombat(pack, host = null) {
     const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
     const fx = fxOf(state, att, def);
     const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) }, fx, sure(mv));   // [genre:terrain] (applyFx)
-    return fx && fx.sup ? { ...r, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } } : r;   // [track-b:support]
+    return sinvForecast(fx && fx.sup ? { ...r, terrain: { def: fx.def, avo: sure(mv) ? 0 : fx.tavo }, support: { ...fx.sup } } : r, state, def, moveId);   // [track-b:support] [cx:combat] (sinvForecast)
   }
 
   function resolve(att, def, moveId, rand, state = null) {
@@ -188,6 +204,7 @@ export function createCombat(pack, host = null) {
   /** [genre:terrain] with the sim state, the defender's terrain AVO comes off a status move's HIT too (as off a damaging or a foeStat move's) */
   function accuracy(att, def, moveId, state = null) {
     const mv = moveOf(moveId), fx = fxOf(state, att, def), h = hitPctOf(mv, att, def);
+    if (sinvOf(state, def) && !reachMult(pack, moveId, def.sinv)) return 0;                   // [cx:combat] the target is out of the move's reach
     return fx && !sure(mv) ? Math.max(0, Math.min(100, h - fx.avo)) : h;
   }
   /** engine.js canMove's confusion hit: floor(floor(floor(2L/5+2) * 40 * A / D) / 50) + 2 with the unit's own staged Attack and Defense, then the roll
@@ -210,5 +227,11 @@ export function createCombat(pack, host = null) {
     return m;
   }
   // [rules:break] end
-  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */ };
+  // [cx:combat] begin -- the ROM rules the sim asks for (feature 'charge': the two-turn move's meta, a move's reach on a semi-invulnerable target;
+  // feature 'rescue': the ROM Pokedex weight)
+  const chargeMeta = (moveId) => chargeMoveMeta(pack, moveId);
+  const invOf = (moveId, sinv) => reachMult(pack, moveId, sinv);
+  const weightOf = (species) => (pack.species[species] ? pack.species[species].weight | 0 : 0);
+  // [cx:combat] end
+  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */, chargeMeta, invOf, weightOf /* [cx:combat] */ };
 }

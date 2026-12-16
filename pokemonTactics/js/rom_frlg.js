@@ -50,6 +50,7 @@ export const FRLG = Object.freeze({
   tmhm: Object.freeze({ offset: 0x252bc8, stride: 8, moves: 0x45a80c, count: 58 }),
   exp: Object.freeze({ offset: 0x253ae4, rows: 6, levels: 101 }),
   moves: Object.freeze({ data: 0x250c04, stride: 12, names: 0x247094, nameLen: 13, count: 355 }),
+  pokedex: Object.freeze({ data: 0x44e850, stride: 0x24, weight: 14 }),   // [cx:weight] gPokedexEntries (pokefirered src/data/pokemon/pokedex_entry.h): u16 weight (hectograms) at +14, by national dex number
   types: Object.freeze({ names: 0x24f1a0, nameLen: 7, count: 18, chart: 0x24f050 }),
   abilities: Object.freeze({ names: 0x24fc40, nameLen: 13, count: 78 }),
   items: Object.freeze({ offset: 0x3db028, stride: 44, nameLen: 14, count: 375 }),
@@ -64,6 +65,9 @@ export const EVO_LEVEL_PLAIN = Object.freeze([4, 13]);
 const PHYSICAL_TYPES_SG = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9]);    // Normal, Fighting, Flying, Poison, Ground, Rock, Bug, Ghost, Steel
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
+// [cx:weight] begin -- the ROM Pokedex weight of a national dex number (0 when the number is out of the table): the FE rescue rule compares weights (rescue.js)
+const dexWeight = (b, natDex) => (natDex > 0 && natDex <= 386 ? u16(b, FRLG.pokedex.data + natDex * FRLG.pokedex.stride + FRLG.pokedex.weight) : 0);
+// [cx:weight] end
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
 const ptrOf = (b, o) => { const p = u32(b, o); return p >= 0x08000000 && p - 0x08000000 < b.length ? p - 0x08000000 : -1; };
 const ascii = (b, o, n) => { let s = ''; for (let i = 0; i < n; i++) s += String.fromCharCode(b[o + i]); return s; };
@@ -178,7 +182,7 @@ export function loadFrlgPack(uv, sgPack) {
     const additional = (sg.additional || []).map((a) => ({ ...a }));
     if (chance > 0 && additional.length === 1 && additional[0].chance > 0) additional[0].chance = chance;
     moves[id] = { ...sg, label: romName(uv, FRLG.moves.names + id * FRLG.moves.nameLen, FRLG.moves.nameLen), type, power, accuracy: uv[o + 3], pp: uv[o + 4],
-      priority: (uv[o + 7] << 24) >> 24, category, additional, rom: 'uv' };
+      priority: (uv[o + 7] << 24) >> 24, category, additional, rom: 'uv', effect3: uv[o] /* [cx:effect3] FireRed's own effect id (charge.js) */ };
   }
   // moves past this ROM's last (354) stay SoulGold's records only because the engine checks the whole table (engine_validate.js): no learnset, TM or
   // trainer of this ROM names one, so no unit of this zone ever knows one (the uv test checks it)
@@ -199,7 +203,7 @@ export function loadFrlgPack(uv, sgPack) {
       types: [uv[o + 6] + 1, uv[o + 7] + 1], catchRate: uv[o + 8], expYield: uv[o + 9], evYield,
       heldItems: { common: item(u16(uv, o + 12)), rare: item(u16(uv, o + 14)) }, genderRatio: uv[o + 16], eggCycles: uv[o + 17], friendship: uv[o + 18],
       growthRate: uv[o + 19], eggGroups: [uv[o + 20], uv[o + 21]], abilities: [a1, a2 || a1, 0], innates: [0, 0, 0], cryId: sgId, natDex, sgSpecies: sgId,
-      height: 0, weight: 0, dexText: '', levelUp: levelUpOf(uv, id), teachable: teachableOf(uv, id, tmMoves), eggMoves: [], evolutions: evolutionsOf(uv, id), forms: [],
+      height: 0, weight: dexWeight(uv, natDex) /* [cx:weight] the ROM Pokedex weight (rescue.js) */, dexText: '', levelUp: levelUpOf(uv, id), teachable: teachableOf(uv, id, tmMoves), eggMoves: [], evolutions: evolutionsOf(uv, id), forms: [],
     });
     roster.push(id);
   }
