@@ -462,7 +462,7 @@ Two party members build **support points** in the run (per pair; kept in the sav
 damaging hit a member makes (not a counter, not a miss) with a partner standing next to it (4-neighbour) gives that pair 1 point, at most **4 per
 pair per battle**, only in a won battle. **C at 5 points, B at 15, A at 30.** After the battle a SUPPORTS screen names every pair whose rank went up.
 **The bonus:** while a ranked partner stands within **3 tiles** (Manhattan), the unit gets **+5 HIT and +5 AVO (C), +10 (B), +15 (A)** per partner,
-at most **+20** in all. The forecast shows each side's SUP+n beside its HP (the bonus is already in its HIT and in the other side's HIT). The member card
+at most **+20** in all. The forecast shows each side's SUP+n in orange on its HIT row, after any terrain mark, or beside its HP when the HIT row has no room left before the HIT label (the bonus is already in its HIT and in the other side's HIT). The member card
 has a SUPPORT chip (X): every partner with points, its rank and the points to the next rank. The ranks a battle begins with are written onto its
 deployed members, so a saved battle replays with the ranks it began with. VERSUS teams have no supports.
 ## Track C: map systems -- reinforcements and fog of war (site choices; rule feature `mapx`)

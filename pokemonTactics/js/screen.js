@@ -287,6 +287,16 @@ export function createScreen({ ui, world, art, stage, items = null }) {
       const hv = u.hit === null || u.hit === undefined ? word('none') : String(u.hit);
       const tw = u.terr && !(u.hit === null || u.hit === undefined) ? h.width('smallNarrow', word('txMinus', { n: u.terr })) + 3 : 0;
       const off = h.width('small', hv) + 3 + tw;
+      // [fh:screen] begin -- a HIT row already holding a terrain mark can leave no room before the centred HIT label (SUP+15 ran into it once
+      // facing changed which fight the forecast shows): then SUP+n stands on the HP row, beside the HP value, which no other mark uses
+      const room = fc.w / 2 - 40 - Math.ceil(h.width('small', fc.labels[2] || '') / 2) - 2;
+      if (off + h.width('smallNarrow', s) > room) {
+        const hy = fc.y + 14 - 3, hw = h.width('small', String(u.hp)) + 3;
+        if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - 40 - hw, hy + 1, TEXT.orange);
+        else h.text(f, 'smallNarrow', s, fc.x + 40 + hw, hy + 1, TEXT.orange);
+        continue;
+      }
+      // [fh:screen] end
       if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - 40 - off, y + 1, TEXT.orange);
       else h.text(f, 'smallNarrow', s, fc.x + 40 + off, y + 1, TEXT.orange);
     }

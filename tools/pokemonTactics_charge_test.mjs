@@ -278,7 +278,7 @@ c.ok(spot.length >= 2, 'two free cells beside the rival\'s Pokemon', J(spot));
     did.push('rescue');
     // next turn: DROP (end the turn through the sim commands the model logs)
     const turn0 = m.sim.turn;
-    for (let i = 0; i < 6 && m.sim.phase === 0 && m.sim.turn === turn0; i++) { const r = m.sim.units.find((u) => u.side === 0 && u.alive && !u.acted && u.cell >= 0); if (!r) break; m = T.pointer(m, { kind: 'click', x: (r.cell % W) * 16 - m.cam.x + 8, y: ((r.cell / W) | 0) * 16 - m.cam.y + 8 }).model; m = T.pointer(m, { kind: 'click', x: (r.cell % W) * 16 - m.cam.x + 8, y: ((r.cell / W) | 0) * 16 - m.cam.y + 8 }).model; const rr = T.view(m).menu.rows.map((q) => q.id); m.menu.cursor = rr.indexOf('wait'); press('a'); }
+    for (let i = 0; i < 6 && m.sim.phase === 0 && m.sim.turn === turn0; i++) { const r = m.sim.units.find((u) => u.side === 0 && u.alive && !u.acted && u.cell >= 0); if (!r) break; m = T.pointer(m, { kind: 'click', x: (r.cell % W) * 16 - m.cam.x + 8, y: ((r.cell / W) | 0) * 16 - m.cam.y + 8 }).model; m = T.pointer(m, { kind: 'click', x: (r.cell % W) * 16 - m.cam.x + 8, y: ((r.cell / W) | 0) * 16 - m.cam.y + 8 }).model; const rr = T.view(m).menu.rows.map((q) => q.id); m.menu.cursor = rr.indexOf('wait'); press('a'); if (m.mode === 'face') press('a'); /* [fh] FFT's facing select: keep the face */ }
     m = settle(T, m);
     const car = m.sim.units.find((u) => u.id === nocU.id);
     if (car.alive && car.held && m.sim.phase === 0) {
@@ -503,7 +503,7 @@ if (process.env.TACTICS_BROWSER) {
         m = await MM(); await tapCell(m, best.st); await sleep(300);
         for (let i = 0; i < 100; i++) { const mm = await MM(); if (mm.mode === 'action') break; await sleep(40); }
         if (best.k === 1) { tgt = best.f; break; }
-        const v = await V(); if (v.menu) await tapRow(v.menu, 'wait');
+        const v = await V(); if (v.menu) await tapRow(v.menu, 'wait'); { await sleep(120); const mf = await MM(); if (mf.mode === 'face') { const vf = await V(); const ch = vf.fh && vf.fh.chips.find((x) => x.id === 'wait'); if (ch) await tapL(ch.x + 8, ch.y + 8); } }   // [fh] FFT's facing select: its WAIT chip
         await idle();
         m = await MM(); if (m.units.filter((u) => u.side === 0 && u.alive && !u.acted && u.cell >= 0).length) { await page.eval(`${H}.press('start')`); const v1 = await V(); await tapRow(v1.menu, 'end'); const v2 = await V(); if (v2.gx && v2.gx.confirm) await tapL(v2.gx.confirm.menu.x + 10, v2.gx.confirm.menu.y + 6); }
       }

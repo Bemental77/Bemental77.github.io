@@ -2,10 +2,10 @@
  "schema": 1,
  "note": "FNV-1a 32 of the 240x160 RGBA of each named PREPARATIONS / PROMOTION / SUPPORTS frame (tools/pokemonTactics_prep_test.mjs --update). Hashes only: no pixels.",
  "frames": {
-  "bond-screen": "2b62197e",
-  "forecast-support": "ec9f92d9",
+  "bond-screen": "1e697240",
+  "forecast-support": "1ef83629",
   "member-card-support-chip": "4afee6b8",
-  "member-supports": "05862ef2",
+  "member-supports": "64b3991c",
   "prep-deploy": "fe368d9b",
   "prep-deploy-map-chip": "346f19ee",
   "prep-items": "afb95315",
@@ -19,9 +19,9 @@
   "promote-choose": "5f4d209f",
   "promote-choose-eevee": "fd1eca33",
   "promote-done": "85e96fc1",
-  "promote-gain": "c5592430",
+  "promote-gain": "9db00bf9",
   "promote-stone": "d06c4c66",
   "promote-stopped": "8661e095",
-  "won-gain": "2e8b8bdc"
+  "won-gain": "54a0f0e8"
  }
 }
