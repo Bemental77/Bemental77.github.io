@@ -24,13 +24,27 @@ export async function buildStoryGame() {
 }
 /** The campaign game with Johto's story (SoulGold's own scripts, story.beats.johto.json) -- and Kanto's when the Ultra Violet ROM is here. */
 export const JOHTO = 'johto';
-export async function buildJohtoGame({ withUv = false } = {}) {
+export async function buildJohtoGame({ withUv = false, parts = false } = {}) {   // [story:parts] parts: true = the page's story (story.part.*.json applied)
   const { buildCampaignGame } = await tmod('campaign_game.js');
   const rom = readRom();
   const uv = withUv && fs.existsSync(UV_PATH) ? new Uint8Array(fs.readFileSync(UV_PATH)) : null;
-  return buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest: rd('pokemonTactics/story.manifest.json'),
-    textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles: { [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) } });
+  const sp = await storyWithParts(rd('pokemonTactics/story.manifest.json'), { [JOHTO]: beatFile(JOHTO), ...(uv ? { [ZONE]: beatFile() } : {}) }, parts);
+  return buildCampaignGame({ rom, manifest: rd('pokemonTactics/stage.manifest.json'), storyManifest: sp.storyManifest,
+    textManifest: rd('pokemonarena/text_manifest.json'), uv, beatFiles: sp.beatFiles });
 }
+// [story:parts] begin -- the story as the page loads it (boot.js): each zone's story.part.<name>.json files (story.manifest.json regions[z].parts) applied
+// in order (story_parts.js). parts = false: the zone's own beat file only.
+export const partFiles = (sm, zone) => ((sm.regions && sm.regions[zone] && sm.regions[zone].parts) || []).map((f) => rd('pokemonTactics/' + f));
+export async function storyWithParts(sm, beatFiles, parts = true) {
+  if (!parts) return { storyManifest: sm, beatFiles, errors: [] };
+  const { applyStoryParts } = await tmod('story_parts.js');
+  const byZone = {};
+  for (const z of Object.keys(beatFiles)) byZone[z] = partFiles(sm, z);
+  const r = applyStoryParts(sm, beatFiles, byZone);
+  if (r.errors.length) throw new Error('story parts do not apply: ' + JSON.stringify(r.errors));
+  return r;
+}
+// [story:parts] end
 
 const DXY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 /** A driver over one campaign model. Every step goes through G.press / G.tick (the game's own entry points). */

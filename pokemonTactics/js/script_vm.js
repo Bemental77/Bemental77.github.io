@@ -51,7 +51,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
   const rand = () => { st.rng = (Math.imul(st.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return st.rng >>> 16; };
 
   function start(addr, ctx = {}) {
-    R.intro = 0; R.pc = addr; R.stack = []; R.regs = [0, 0, 0, 0]; R.cmp = 0; R.wait = null; R.done = !(addr > 0); R.entry = addr; R.bufs = [null, null, null]; R.wild = null; R.color = 0; R.sign = 0; R.ops = 0; R.stop = null;
+    R.intro = 0; R.pc = addr; R.stack = []; R.regs = [0, 0, 0, 0]; R.cmp = 0; R.wait = null; R.done = !(addr > 0); R.entry = addr; R.bufs = [null, null, null]; R.wild = null; R.color = 0; R.sign = 0; R.ops = 0; R.stop = null; delete R.fxArgs;   // [story:johto-2] field-effect arguments: kept on the record only by a script that sets them
     if (Number.isInteger(ctx.talked)) vs(VAR.talked, ctx.talked);
     if (Number.isInteger(ctx.facing)) vs(VAR.facing, ctx.facing);
   }
@@ -138,9 +138,9 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'fadeinbgm': return null;
       case 'warp': case 'warpsilent': case 'warpdoor': case 'warpteleport': case 'warpspinenter': {
         const w = { kind: 'warp', group: a[0], num: a[1], warpId: a[2], x: vg(a[3]), y: vg(a[4]), how: d.name };
-        host.warp(w.group, w.num, w.warpId, w.x, w.y); return wait(w);
+        host.warp(w.group, w.num, w.warpId, w.x, w.y); afterWarp(); return wait(w);
       }
-      case 'warphole': { const w = { kind: 'warp', group: a[0], num: a[1], warpId: 255, x: -1, y: -1, how: d.name }; host.warp(w.group, w.num, 255, -1, -1); return wait(w); }
+      case 'warphole': { const w = { kind: 'warp', group: a[0], num: a[1], warpId: 255, x: -1, y: -1, how: d.name }; host.warp(w.group, w.num, 255, -1, -1); afterWarp(); return wait(w); }
       case 'setwarp': case 'setdynamicwarp': case 'setdivewarp': case 'setholewarp': case 'setescapewarp': return null;
       case 'getplayerxy': { const p = host.playerXY() || [0, 0]; vs(a[0], p[0] | 0); vs(a[1], p[1] | 0); return null; }
       case 'getpartysize': result(host.party ? host.party() : 1); return null;
@@ -198,7 +198,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'givemon': result(host.givemon(vg(a[0]), a[1], vg(a[2]))); return null;
       case 'giveegg': result(0); return null;
       case 'setmonmove': return null;
-      case 'checkpartymove': result(6); return null;
+      case 'checkpartymove': result(host.partyMove ? host.partyMove(a[0]) : 6); return null;   // [story:johto-2] the slot of a party Pokemon that knows the field move, 6 none (story_mode.js: the site's HM rule)
       case 'bufferspeciesname': R.bufs[a[0] % 3] = { species: vg(a[1]) }; return null;
       case 'bufferleadmonspeciesname': R.bufs[a[0] % 3] = { lead: 1 }; return null;
       case 'bufferpartymonnick': R.bufs[a[0] % 3] = { nick: vg(a[1]) }; return null;
@@ -218,7 +218,11 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'getpokenewsactive': result(0); return null;
       case 'fadescreen': host.fade(a[0]); return wait({ kind: 'fade', mode: a[0] });
       case 'fadescreenspeed': host.fade(a[0]); return wait({ kind: 'fade', mode: a[0] });
-      case 'setflashlevel': case 'animateflash': case 'dofieldeffect': case 'setfieldeffectargument': return null;
+      // [story:johto-2] a field effect the game names a party Pokemon in (ops.fieldEffectNick: Strength's, pokeemerald FldEff_UseStrength copies the
+      // nickname of the Pokemon in field-effect argument 0 to STR_VAR_1 for "{STR_VAR_1} used Strength!"); the others draw only
+      case 'setfieldeffectargument': R.fxArgs = R.fxArgs || []; R.fxArgs[a[0] & 7] = vg(a[1]); return null;
+      case 'dofieldeffect': if ((ops.fieldEffectNick || []).includes(a[0]) && R.fxArgs && R.fxArgs[0] !== undefined) R.bufs[0] = { nick: R.fxArgs[0] }; return null;
+      case 'setflashlevel': case 'animateflash': return null;
       case 'waitfieldeffect': return wait({ kind: 'delay', frames: 16 });
       case 'setrespawn': return null;
       case 'checkplayergender': result(0); return null;
@@ -247,6 +251,13 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'setmysteryeventstatus': case 'setptr': case 'loadbytefromptr': case 'setptrbyte': case 'copybyte': return null;
       default: return null;                                      // every other known command: nothing the story needs
     }
+  }
+  /** [story:johto-2] a warp command only starts the warp: the game runs the script on while the screen fades (script.c runs a command that returned
+   *  TRUE again from the next one), so the var / flag commands right after it still happen before the map changes (Burned Tower's rival scene:
+   *  `warphole`, then `setvar 0x405A 3`, then `waitstate`). Those state commands are run here, then the warp is waited for. */
+  const AFTER_WARP = new Set(['setvar', 'addvar', 'subvar', 'copyvar', 'setorcopyvar', 'setflag', 'clearflag']);
+  function afterWarp() {
+    for (let n = 0; n < 16 && R.pc >= 0 && R.pc < rom.length; n++) { const d = ops.args(rom, R.pc); if (!d || !AFTER_WARP.has(d.name)) return; step(); }
   }
   /** Run until a wait or the end; at most `budget` commands (an endless loop yields a one-frame delay instead of hanging the page). */
   function run(budget = 4000) {

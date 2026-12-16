@@ -113,6 +113,7 @@ export function createTown(env) {
     ow.cam = { x: 0, y: 0, mv: null, walk: null };
     ow.tiles = {}; ow.monpic = null; ow.msg = null; ow.choice = null; ow.door = null;
     clearTemps(S);
+    if (ops.strength) flagSet(S, ops.strength.flag, false);   // [story:johto-2] FLAG_SYS_USE_STRENGTH: cleared on every map load (ClearTempFieldEventData)
     spawn(ow, S);
     ow.mapMusic = mapMusicOf(rom, ops, map.group, map.num);
     ow.music = ow.savedBgm || ow.mapMusic;
@@ -178,6 +179,7 @@ export function createTown(env) {
       lock() {}, release() {},
       playerXY() { return [ow.player.x, ow.player.y]; },
       party() { return hooks.party ? hooks.party() : 1; },
+      partyMove(move) { return hooks.partyMove ? hooks.partyMove(move) : 6; },   // [story:johto-2] checkpartymove: the site's HM rule (story_mode.js)
       mart() { ow.events.push({ type: 'mart' }); },
     };
   }
@@ -259,6 +261,14 @@ export function createTown(env) {
     const beh = m.behavior[ny * m.width + nx], ledge = ops.ledges && ops.ledges[beh];
     if (ledge) { if (ledge === dir && m.inside(nx + dx, ny + dy) && !blockedAt(ow, nx + dx, ny + dy)) p.walk = { dir, t: 0, frames: 32, tiles: 2, jump: true }; else ow.events.push({ type: 'bump', why: 'ledge' }); return; }
     const dw = warpAt(ow, nx, ny);
+    // [story:johto-2] STRENGTH (pokeemerald TryPushBoulder): with the ROM's FLAG_SYS_USE_STRENGTH set (the boulder's own field script sets it), walking
+    // into a pushable boulder (ops.strength.gfx) moves it one tile on if that tile is free; the player stays (the next step walks on)
+    { const ob = objAt(ow, nx, ny);
+      if (ob && ops.strength && ops.strength.gfx.includes(ob.gfx) && flagGet(S, ops.strength.flag)) {
+        const bx = nx + dx, by = ny + dy;
+        if (m.inside(bx, by) && !blockedAt(ow, bx, by) && !warpAt(ow, bx, by)) { ob.x = bx; ob.y = by; ow.events.push({ type: 'push', id: ob.id }); } else ow.events.push({ type: 'bump', why: 'boulder' });
+        return;
+      } }
     if (blockedAt(ow, nx, ny)) {
       if (dw && !objAt(ow, nx, ny)) { warpTo(ow, S, dw); return; }                    // a door: walked into
       const here = warpAt(ow, p.x, p.y);
@@ -300,7 +310,19 @@ export function createTown(env) {
     const vm = vmOf(ow, S);
     vm.start(addr, ctx);
     ow.trig = trig; ow.ff = false;
-    const ids = beatsOf.match(ow.map, trig, addr) || [];
+    let ids = beatsOf.match(ow.map, trig, addr) || [];
+    // [story:johto-2] one ROM trigger that is several beats (Whitney's object: her battle, then her Plainbadge; Jasmine's at the Lighthouse: the
+    // errand, then the medicine): the first not yet seen whose `requires` are all seen is the one playing; none ready: no new beat (the ROM's own
+    // script still runs: Whitney sobbing before her badge)
+    if (ids.length > 1) {
+      const ready = ids.filter((id) => { const b = beatsOf.byId(id); return b && (b.requires || []).every((r) => S.seen.includes(r)); });
+      const one = ready.find((id) => !S.seen.includes(id));
+      ids = one ? [one] : [];
+    }
+    // [story:johto-2] a ROM script runs whenever its trigger fires, and its own ROM checks may end it at once (Goldenrod's friend scene: var 0x40DE == 6
+    // from Route 34 on, the scene itself waits for Whitney's flag; Chuck's wife before his badge: "you can't use Fly without this city's Gym Badge"):
+    // it is that beat only once the beats it requires are seen
+    ids = ids.filter((id) => { const b = beatsOf.byId(id); return !b || S.seen.includes(id) || (b.requires || []).every((r) => S.seen.includes(r)); });
     for (const id of ids) {
       if (!S.seen.includes(id)) { S.seen.push(id); S.snaps[id] = { vars: { ...S.vars }, flags: { ...S.flags }, at: { map: { ...ow.map }, x: ow.player.x, y: ow.player.y, dir: ow.player.dir } }; ow.events.push({ type: 'seen', beat: id }); }
     }

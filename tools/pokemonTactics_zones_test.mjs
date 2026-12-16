@@ -51,17 +51,18 @@ if (old) {
   // [genre] the tactics-genre track adds its own stage fields to Johto (genre_stage.js: objective, turnLimit, foeCap, extraWild, a trainer's ai): without
   // them the block is the old manifest's content, moved unchanged; with them it is exactly the genre track's own manifest (68ba9345)
   const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild'];
-  // [story] the story track adds to Johto: its beat file's name (`beats`, story.beats.johto.json) and (schema 6) the friend's battle as stage 0,
-  // `newbark-friend`, on New Bark's node, every later unlock count + 1; everything else is as it was
+  // [story] the story track adds to Johto: its beat file's name (`beats`, story.beats.johto.json), the story parts that follow it (`parts`,
+  // story.part.<name>.json) and (schema 6) the friend's battle as stage 0, `newbark-friend`, on New Bark's node, every later unlock count + 1;
+  // everything else is as it was
   const FRIEND = 'newbark-friend';
-  const unStory = ({ beats: _b, ...blk }) => ({ ...blk, stages: blk.stages.filter((st) => st.id !== FRIEND),
+  const unStory = ({ beats: _b, parts: _p, ...blk }) => ({ ...blk, stages: blk.stages.filter((st) => st.id !== FRIEND),
     ...(blk.world ? { world: { ...blk.world, nodes: blk.world.nodes.map((n) => { const o = { ...n }; if (o.need > 0) o.need -= 1; if (Array.isArray(o.stages)) { o.stages = o.stages.filter((x) => x !== FRIEND); if (!o.stages.length) delete o.stages; } return o; }) } } : {}) });
   c.eq(storyManifest.regions.johto.stages[0].id, FRIEND, 'Johto\'s stage 0 is the friend\'s battle (the story track, schema 6)');
   const unGenre = (blk0) => { const blk = unStory(blk0); return { ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) }; };
   c.eq(unGenre(storyManifest.regions.johto), johtoOld, 'the Johto block is the old manifest\'s content, moved unchanged (deep-equal, the genre track\'s stage fields aside)');
   let genreM = null;
   try { genreM = JSON.parse(execFileSync('git', ['show', '68ba9345:pokemonTactics/story.manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_e) { genreM = null; }
-  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(unStory(storyManifest.regions.johto), johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly (its story beat file\'s name aside)'); c.eq(storyManifest.regions.johto.beats, 'story.beats.johto.json', 'Johto names its story beat file'); }
+  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(unStory(storyManifest.regions.johto), johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly (its story beat file\'s and parts\' names aside)'); c.eq(storyManifest.regions.johto.beats, 'story.beats.johto.json', 'Johto names its story beat file'); }
   c.eq([storyManifest.version, storyManifest.deploy, storyManifest.sectionNames], [version, deploy, sectionNames], 'the shared keys (version, deploy, section names) are unchanged');
   // the Johto story and world, loaded from the OLD schema-1 manifest and from the NEW schema-2 manifest: deep-equal
   const s1 = S.loadStory(rom, pack, world, old), s2j = G.regions.johto.story, s2 = { ...s2j, stages: s2j.stages.filter((st) => st.id !== FRIEND) };

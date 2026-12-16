@@ -79,9 +79,21 @@ function trainerbattle(rom, pc) {
 }
 /** callnative targets (the raw u32, Thumb bit set) -> the inline argument bytes after the command (INFERRED by scoring; see the header). */
 const CALLNATIVE_ARGS = new Map([[0x8154b81, 4], [0x82330dd, 8], [0x8154ba9, 2], [0x81d182d, 12], [0x81d19c5, 11], [0x810037d, 1], [0x807e72d, 1], [0x8169c41, 1]]);
+// [story:johto-2] begin -- three more callnative targets and one hack command, met on the road Falkner .. Jasmine (story.part.johto-2.json). The ROM is
+// also mapped at 0x0A000000 (the GBA's second ROM wait-state mirror), so 0x0A...... targets are ROM code too. Lengths MEASURED from their call sites:
+//   0x0A23393D: 4 bytes (u16 species, u16 2) -- Burned Tower B1F 0x394AB1: three calls, species 243 / 244 / 245, each followed by a decodable command;
+//   0x0A13F479: 6 bytes (u16 0x8004, u16 0x039D, u16 0x8004) -- all 5 sites (the Cut tree 0x336FCE ...) go on with `dofieldeffect n` (0x9C), the
+//               field-move effect; 0x0A13F395: 4 bytes (u16 0x8005, u16 0xFFFF) -- its one site (0x337126) goes on with specialvar.
+CALLNATIVE_ARGS.set(0xa23393d, 4).set(0xa13f479, 6).set(0xa13f395, 4);
+/** The hack's own commands past Emerald's 0xE2 that the story's road reaches (every other one still stops the scene: the decode test lists them).
+ *  0xED: u16 var -- Route 34's friend scene (0x37D525) runs it right after "My grandparents found this strange egg", then compares VAR_RESULT with 2
+ *  ("no space") and 1 ("sent to your PC") before "Received the Odd Egg." -- INFERRED to be the hack's give-random-egg; it runs as Emerald's `giveegg`
+ *  (the VM: result 0, the Egg is the ROM's line only, as the Violet aide's Egg is). Length 3 MEASURED: the next byte decodes as callnative 0x815495D. */
+const HACK_CMDS = new Map([[0xed, ['giveegg', 'h']]]);
+// [story:johto-2] end
 
 function args(rom, pc) {
-  const op = rom[pc], d = CMDS[op];
+  const op = rom[pc], d = CMDS[op] || HACK_CMDS.get(op);   // [story:johto-2] HACK_CMDS
   if (!d) return null;
   if (d[1] === 'TB') { const t = trainerbattle(rom, pc); return { op, name: d[0], a: [t], next: t.next }; }
   let q = pc + 1;
@@ -120,7 +132,7 @@ function movement(code) { return MOVE.get(code) || { kind: 'noop', frames: 1, co
 export const OPS_EMER = Object.freeze({
   engine: 'emer',
   count: CMDS.length,
-  name: (op) => (CMDS[op] ? CMDS[op][0] : null),
+  name: (op) => (CMDS[op] ? CMDS[op][0] : HACK_CMDS.has(op) ? HACK_CMDS.get(op)[0] : null),   // [story:johto-2] HACK_CMDS
   len, args, movement, trainerbattle,
   terminal: (name) => TERMINAL.has(name),
   stdScripts: 0x2d0488, stdCount: 11,
@@ -141,6 +153,19 @@ export const OPS_EMER = Object.freeze({
   /** The specials the Johto beat path calls (the rest return 0, reported once). 0x0 HealPlayerParty is pokeemerald's gSpecials[0] (INFERRED); 0x25E is
    *  the special the police scene calls where the rival is named (INFERRED from that scene: 'nameEntry' -- the site's rival name is used). */
   specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry' }),
+  // [story:johto-2] begin -- THE FIELD MOVES (site rule, RULES.md "Story": HMs are key items): `checkpartymove move` answers "a Pokemon knows it"
+  //   when the bag holds the HM the ROM's own gift script gave and the badge flag is set (tactics roster slots are not the game's move slots). The move
+  //   ids are the ones the ROM's field scripts ask for: the Cut tree 0x336F92 (move 0x100, the HM item 0x2AA Ilex Forest's charcoal man gives, Hive
+  //   Badge flag 0x994 set by Bugsy's script), the Strength boulder 0x3372C9 (move 0x103, HM04 0x2AD from Olivine's cafe sailor; its own script also
+  //   checks the Fog Badge flag 0x996).
+  fieldMoves: Object.freeze({ 0x100: Object.freeze({ item: 0x2aa, flag: 0x994 }), 0x103: Object.freeze({ item: 0x2ad, flag: 0x996 }) }),
+  // STRENGTH: the flag the boulder's field script 0x3372C9 sets once Strength is used (`setflag 0x9B5`, pokeemerald FLAG_SYS_USE_STRENGTH) and the
+  // pushable boulder's graphics id (87, pokeemerald OBJ_EVENT_GFX_PUSHABLE_BOULDER: the gfx of the Strength objects on SoulGold's maps)
+  strength: Object.freeze({ flag: 0x9b5, gfx: Object.freeze([87]) }),
+  // the field effects that name the party Pokemon of field-effect argument 0 in STR_VAR_1 (0x28 FLDEFF_USE_STRENGTH: the boulder script 0x3372C9 runs
+  // `setfieldeffectargument 0 0x800D`, `dofieldeffect 0x28`, then shows "used Strength!" with no buffer command of its own)
+  fieldEffectNick: Object.freeze([0x28]),
+  // [story:johto-2] end
   objectGfxVarBase: 0xffff, gfxVar0: 0x4010,   // no graphics-id vars on the story's maps (the Johto test checks every object's id is a real one)
   counterBehavior: 0x80,                       // MB_COUNTER (pokemonarena world_rom.js MB.COUNTER, confirmed in the Center)
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15],        // pond, interior deep, deep, waterfall, Sootopolis deep, ocean (puddles and shallow water are walked)

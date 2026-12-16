@@ -399,3 +399,57 @@ in the order they will act; the one that acts next is underlined in red.
   this site picked (`entryCell`). Won, the ROM's script goes on (its defeat line, the friend leaves). The rival's
   name is the ROM trainer table's: the name-entry special the police scene calls does nothing (no name-entry screen).
 - Not drawn yet: the hack's speaker-name box (`callnative` 0x8154B81, **inferred**), the PokeNav call frame (shown as a message box).
+
+## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
+
+- A ZONE'S STORY IN PARTS (`js/story_parts.js`): `story.manifest.json` regions[z].parts names, in order, part files that each continue the story
+  where the one before ends. A part = `{schema 1, zone, part, after: {stage, chapter}, stages, rivals?, nodes, chapters, noStage?}`; its stages,
+  rivals, world nodes and chapters are appended to the zone's (a stage's place in the story is its index: `run.cleared` counts them). A part's
+  world node names its unlock as a stage id (`need`: it opens once the stages before that one are won); the count is worked out when the part is
+  applied, so a stage added earlier in the story (Johto's friend battle, schema 6) moves it along. `after`
+  pins the seam: a part applies only on top of a story whose last stage and chapter are those ids; one that does not fit is left out and
+  reported, and the zone keeps the story it has. Several builders can each add a stretch of the road without editing the same arrays. The same
+  asset rule holds for a part as for a beat file (ids, numbers and var / flag numbers only; the rule audit walks both).
+- CHAPTERS (17, each ending on the ROM's own var / flag): Route 32 (the Miracle Seed man, the trainers, the friend at the Hidden Grotto), Union
+  Cave + Route 33, Azalea (Kurt, the Slowpoke Well and Proton, Kurt's Balls, Bugsy, the rival), Ilex Forest (the Farfetch'd, HM Cut, the Kimono
+  girl), Route 34 (the trainers, the friend's battle and the Odd Egg, Elm's call), Goldenrod (the Radio Quiz, Whitney, Plainbadge, the friend,
+  the Squirtbottle), Route 35 and National Park (world-map stages), Route 36 (the trainers, Sudowoodo), Ecruteak (Route 37, the Dance Theater
+  Rocket, HM Surf), the Burned Tower (Eusine, the rival, the three beasts), Morty, Routes 38-39 (world-map stages), Olivine (the rival, the friend,
+  HM Strength, the Lighthouse and Amphy), the sea (Routes 40-41, world-map stages), Cianwood (Eusine's battle, the Secret Potion, Chuck, HM
+  Fly), Jasmine. Optional side chapters (`optional: true`, never needed): the Slowpoke Tail seller, the Ilex gate, the GS Ball and Celebi at the
+  Ilex shrine, the Route 34 gate and the Day-Care, the bike shop.
+- THE ORDER the ROM does not enforce, kept by the beat file (**site rule**): Bugsy waits for Kurt's Balls (the Gym's script sets 0x4058 = 5 on
+  its own, so beating Bugsy first would skip the well's 3 and 4); the Secret Potion waits for Amphy's errand and Jasmine for the cure (the
+  pharmacy's script only checks 0x405C < 5). SoulGold scales Chuck and Jasmine by the badges held (three trainer ids each, ROM); the story plays
+  Chuck first, so the stages use Chuck's 0-badge team (510) and Jasmine's 1-badge team (651).
+- HMs ARE KEY ITEMS (**site rule**): a ROM `checkpartymove` for a field move answers "a Pokemon knows it" when the bag holds the HM the ROM's own
+  gift script gave and its badge flag is set (`script_ops_emer.js` fieldMoves: Cut = item 0x2AA + Hive Badge flag 0x994, Strength = 0x2AD + the
+  Fog Badge flag 0x996 its own script also checks). The tree / boulder then runs its own ROM field script. Tactics roster slots are not the
+  game's move slots, so no Pokemon has to learn the HM.
+- STRENGTH in free roam (`town.js`, pokeemerald TryPushBoulder): once the boulder's own ROM script has set FLAG_SYS_USE_STRENGTH (0x9B5),
+  walking into a pushable boulder (graphics id 87) moves it one tile on when that tile is free; the player stays put. The flag is cleared on
+  every map load, as the game clears it. The boulder jumps the tile (no slide animation yet). The boulder script's "used Strength!" names the
+  Pokemon in field-effect argument 0 (`dofieldeffect 0x28` copies its name to STR_VAR_1, as the game's Strength field effect does; the script
+  has no buffer command of its own).
+- A STATIC WILD BATTLE of a story script (Sudowoodo: `setwildbattle` + `dowildbattle`) is fought on the chapter node's wild field
+  (`campaign.js` api.toWild; the node's `field` in the part), then the ROM script goes on as it does after a wild battle. **[catch-hook]**:
+  until the catching system (branch tactics-catch) lands, the existing recruit path follows the battle; that system takes this hook over. Where a
+  chapter node has no field, or the beat is replayed, the battle is passed as won. The roaming beasts (the Burned Tower's `callnative`
+  0x0A23393D, **inferred** to be the roamer set-up) are not chased yet.
+- A PUZZLE GYM'S FLOOR (`field.js`, a stage's `open: [[x, y, w, h]]` in map cells; **site rule**): Azalea Gym's floor, which the game joins
+  with minecart tracks laid by its switch tiles, is one open floor on the battle grid (its collision is ignored inside those rectangles).
+- THE RADIO QUIZ: a beat's `answers` (VM results, in order) answer its yes / no boxes when the beat is run headless (skip / settle); they are the
+  ROM script's own right answers (each wrong one ends the script on the ROM's "you got it wrong").
+- ENGINE RULES this stretch needed (each is the game's behaviour):
+  - one ROM trigger that is several beats (Whitney's object: her battle, then her Plainbadge; Jasmine's at the Lighthouse: the errand, then the
+    cure) is the first not yet seen whose `requires` are seen; none ready, no new beat (the ROM script still runs);
+  - a ROM script runs whenever its trigger fires and may end at once on its own checks (Goldenrod's friend scene waits for Whitney's flag;
+    Chuck's wife before his badge says Fly needs it), so it is its beat only once that beat's `requires` are seen;
+  - a warp command only starts the warp: the var / flag commands right after it still run before the map changes (the Burned Tower rival's
+    `warphole`, then `setvar 0x405A 3`; pokeemerald's script.c runs on from the next command while the screen fades).
+- ROM COMMANDS met on this road (`script_ops_emer.js`, all **inferred** from their call sites): the hack's 0xED (3 bytes: a var), run as
+  `giveegg` (Route 34's Odd Egg; the Egg is the ROM's line only); `callnative` 0x0A23393D (4 bytes: species, 2), 0x0A13F479 (6 bytes, the
+  field-move effect) and 0x0A13F395 (4 bytes). 0x0A000000 is the GBA's second ROM mirror, so those are ROM code too.
+- Not built: Bill's scene in Ecruteak (the hack's opcode 0xE5 stops it; optional), the Bug-Catching Contest (a daily event; it needs the
+  catching system), the Goldenrod Underground, the Rocket Arcade, Moomoo Farm, Baoba, the Whirl Islands, Snowtop Mountain and the Railway Cave
+  (optional hack areas off the main road).

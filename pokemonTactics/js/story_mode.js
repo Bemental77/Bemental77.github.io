@@ -15,7 +15,7 @@
 
 import { createTown, newStory, inArea, FADE_STEPS } from './town.js';
 import { loadBeats } from './beats.js';
-import { flagSet, varRaw } from './script_vm.js';
+import { flagSet, flagGet, varRaw } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -66,6 +66,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       party: () => (cur && cur.c.run ? cur.c.run.roster.length : 0),
       // a trainer's intro box is shown in the field only before a battle that will be handed off (never before a NOT YET / NO BATTLE HERE refusal)
       canBattle: (t) => { if (!cur || cur.replay || !cur.c.run) return false; const i = trainerStage.get(t.trainer); return i !== undefined && i <= cur.c.run.cleared; },
+      // [story:johto-2] the site's HM rule (RULES.md "Story"): a field move (ops.fieldMoves) is usable when the bag holds its HM and its badge flag is set
+      partyMove: (move) => { const fm = ops.fieldMoves && ops.fieldMoves[move]; if (!fm || !cur) return 6; const S = cur.S; return (S.items && (S.items[String(fm.item)] | 0) > 0) && (!fm.flag || flagGet(S, fm.flag)) ? 0 : 6; },
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {
@@ -111,7 +113,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (addr <= 0) return { stop: 'noscript' };
     const ow = town.enter(S, beatAt(b, trig), { fadeIn: false });
     const ctx = 'object' in trig ? { talked: trig.object, facing: 2 } : { facing: 2 };
-    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' ? 1 : w.def | 0);   // the run's own starter
+    // [story:johto-2] a beat's `answers` (beat file: the ROM's own right answers, in order -- Goldenrod's Radio Quiz) answer its yes / no boxes first
+    let ak = 0;
+    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' && Array.isArray(b.answers) && ak < b.answers.length ? b.answers[ak++] : w.choice === 'yesno' ? 1 : w.def | 0);   // the run's own starter
     const r = town.runHeadless(ow, S, addr, ctx, { trig, follow: false, answer, battle: (w) => { const i = trainerStage.get(w.tb ? w.tb.trainer : -1); return i === undefined || won(i) ? 'won' : null; } });
     r.at = { map: { ...ow.map }, x: ow.player.x, y: ow.player.y, dir: ow.player.dir };
     if (!S.seen.includes(b.id)) S.seen.push(b.id);
@@ -130,7 +134,14 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   /** THE MIGRATION / SKIP: a run with `cleared` stages won and no story state (a save of schema 1-4) -> the story state a player who played to there
    *  would have: every beat before the first stage still to win, in order, run headless; the stages' trainers beaten. Pure (the ROM's scripts). */
   function settle(run) {
+    // [story:johto-2] the hooks see the settled story while it runs (the bag: a ROM `checkitem` of an item an earlier beat gave -- Route 36's
+    // Squirtbottle -- answers as the player's bag would; before, the hooks saw no state and every checkitem failed)
+    const prev = cur;
+    try { return settle0(run); } finally { cur = prev; }
+  }
+  function settle0(run) {
     const k = run.cleared | 0, S = freshStory(run.seed || 1);
+    cur = { c: {}, S, names: { player: '', rival: rivalName() }, given: [], replay: false, fx: [] };   // [story:johto-2]
     let lastAt = null;
     const openAt = B.chapters.findIndex((ch) => (ch.stages || []).some((sid) => stageIdx(sid) >= k));
     for (let ci = 0; ci < B.chapters.length; ci++) {
@@ -208,6 +219,18 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   function handle(c, evs, api, fx) {
     const S = cur.S;
     for (const e of evs) {
+      // [story:johto-2] begin -- [catch-hook] a static wild battle (setwildbattle + dowildbattle): fought on the chapter node's field (campaign.js
+      // api.toWild), the ROM script resumed after it (won or lost, as the game goes on after a wild battle); a replay or a chapter node with no field: won
+      if (e.type === 'battle' && e.tb && e.tb.wild) {
+        const ch = B.active(S), w = e.tb.wild;
+        if (!c.replay && c.run && api.toWild && ch && ch.node && api.toWild([{ species: w.species, level: w.level }], ch.node)) {
+          c.owBattle = { wild: true };
+          fx.push({ type: 'storyWild', species: w.species, level: w.level });
+          return;
+        }
+        const r = town.battleDone(c.ow, S, 'won'); handle(c, r, api, fx); continue;
+      }
+      // [story:johto-2] end
       if (e.type === 'battle') {
         const i = trainerStage.has(e.tb.trainer) ? trainerStage.get(e.tb.trainer) : -1;
         if (c.replay) { const r = town.battleDone(c.ow, S, 'won'); handle(c, r, api, fx); continue; }

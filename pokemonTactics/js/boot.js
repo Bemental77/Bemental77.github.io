@@ -26,6 +26,7 @@ import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
 import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
+import { applyStoryParts } from './story_parts.js';   // [story:parts]
 import { decodeSave, encodeSave } from './progress.js';
 import { fallbacks, word, WORDS } from './words.js';   // [genre:danger] (word)
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
@@ -467,7 +468,20 @@ async function main() {
       // map only); ?story=0 loads none (tests)
       const beatFiles = {};
       if (!/[?&]story=0\b/.test(location.search)) await Promise.all(Object.entries(storyManifest.regions || {}).filter(([, r]) => r && typeof r.beats === 'string').map(([z, r]) => json(new URL('../' + r.beats, import.meta.url)).then((b) => { if (b) beatFiles[z] = b; }).catch(() => null)));
-      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest, beatFiles }); manifest0 = manifest; bytes0 = bytes;
+      // [story:parts] begin -- each zone's story parts (story.manifest.json regions[z].parts: story.part.<name>.json, in order; story_parts.js), applied
+      // on top of its beat file; a part that is missing or does not fit is left out (the zone keeps the story it has)
+      let storyM = storyManifest;
+      if (!/[?&]story=0\b/.test(location.search)) {
+        const parts = {};
+        await Promise.all(Object.entries(storyManifest.regions || {}).filter(([z, r]) => r && Array.isArray(r.parts) && beatFiles[z]).map(async ([z, r]) => {
+          parts[z] = (await Promise.all(r.parts.filter((f) => typeof f === 'string').map((f) => json(new URL('../' + f, import.meta.url)).catch(() => null)))).filter(Boolean);
+        }));
+        const ap = applyStoryParts(storyManifest, beatFiles, parts);
+        storyM = ap.storyManifest; Object.assign(beatFiles, ap.beatFiles);
+        if (ap.errors.length) console.warn('story parts left out', ap.errors);
+      }
+      // [story:parts] end
+      G = buildCampaignGame({ rom: bytes, manifest, storyManifest: storyM, textManifest, beatFiles }); manifest0 = manifest; bytes0 = bytes;
       game = G.quick; C = G.C; T = game.tactics;
       { const zs = [savedZone(get(CAMP_KEY)), savedZone(get(HELD_KEY))]; if (zs.some((z) => z && G.romFor(z) === 'uv')) { els.bootText.textContent = 'Loading Pokemon Ultra Violet (your run is in Kanto)...'; await ensureUv((got, total) => { els.bar.value = got / total; els.bootText.textContent = 'Loading Ultra Violet  ' + mbs(got) + ' / ' + mbs(total) + ' MB'; }); } }
       const q = seedFromQuery(location.search);

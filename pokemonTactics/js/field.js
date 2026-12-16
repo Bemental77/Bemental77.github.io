@@ -67,6 +67,11 @@ export function loadCampaignStage(world, entry) {
   const first = entry.trainers && entry.trainers[0];
   if (!first) throw new StageError('stage ' + entry.id + ': no trainers', 'no-trainer');
   const raw = cutGrid(m, entry);
+  // [story:johto-2] SITE RULE (RULES.md "Story"): `open: [[x, y, w, h], ...]` (map cells) -- a puzzle gym whose floor the game joins with moving parts
+  // (Azalea's minecart tracks laid by its switch tiles) is one open floor on the battle grid: its collision is ignored inside those rectangles
+  for (const o of Array.isArray(entry.open) ? entry.open : []) {
+    for (let y = Math.max(o[1], r.y); y < Math.min(o[1] + o[3], r.y + r.h); y++) for (let x = Math.max(o[0], r.x); x < Math.min(o[0] + o[2], r.x + r.w); x++) raw.c[(y - r.y) * r.w + (x - r.x)] = 0;
+  }
   const cellOf = (mx, my, what) => {
     const x = mx - r.x, y = my - r.y;
     if (x < 0 || y < 0 || x >= r.w || y >= r.h) throw new StageError('stage ' + entry.id + ': the ' + what + ' at (' + mx + ',' + my + ') is outside the rect', 'anchor-outside');

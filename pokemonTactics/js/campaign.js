@@ -113,6 +113,10 @@ export function createCampaign(host) {
       addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(newMember(pack, species, level)); },
       heal() { if (c.run) for (const m of c.run.roster) delete m.hp; },
       toDeploy(i) { toDeploy(c, { kind: 'story', stage: i, node: nodeOfStage(region, i) }); },
+      // [story:johto-2] [catch-hook] a STATIC wild battle of a story script (setwildbattle + dowildbattle: Sudowoodo ...): a wild battle on world node
+      // `nodeId`'s field (story.part.<zone>.json gives that node a field), the existing recruit path after it. The catching system (tactics-catch)
+      // takes this hook over: then the foe is caught rather than offered as a recruit. -> false when the node has no field (the script goes on as won)
+      toWild(foes, nodeId) { const i = NODES.findIndex((n) => n.id === nodeId); if (i < 0 || !NODES[i].field) return false; toDeploy(c, { kind: 'wild', node: i, foes: clone(foes) }); return true; },
       toWorld(open) { c.ow = null; toWorld(c, open); },
     };
   }
@@ -318,6 +322,7 @@ export function createCampaign(host) {
     if (!c.pages.lines.length) { c.pages = null; c.scene = 'gain'; } else c.scene = 'story';
     if (!wild) c.run.cleared = Math.max(c.run.cleared, b.stage + 1);
     if (!wild && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle); if (c.owBattle) c.owResult = 'won'; }
+    if (wild && c.owBattle) c.owResult = 'won';   // [story:johto-2] [catch-hook] a story script's static wild battle, won: the ROM script goes on
     c.cur = 0;
   }
   function finishStage(c) {
