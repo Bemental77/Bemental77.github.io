@@ -23,16 +23,17 @@ const { step } = await tmod('sim.js');
 const { createFoeAi } = await tmod('foe_ai.js');
 const { WORDS, isLedgerText } = await tmod('words.js');
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
+const SMJ = (await tmod('story.js')).regionManifest(storyManifest, 'johto');       // (zones) the Johto zone as a schema-1 manifest
 const { story, C } = G, pack = G.kit.pack, SW = G.saveWorld;
 const u16 = (o) => rom[o] | (rom[o + 1] << 8);
 const u32 = (o) => (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0;
 
 /* ------------------------------------------------------------------------------------------------ 1. the story from the ROM */
-c.eq(story.starters.map((s) => s.species), storyManifest.starters.species, 'the three starters are the species the lab script shows (showmonpic at each offset)');
+c.eq(story.starters.map((s) => s.species), SMJ.starters.species, 'the three starters are the species the lab script shows (showmonpic at each offset)');
 c.ok(story.starters.every((s) => pack.species[s.species] && pack.species[s.species].name), 'each starter has a ROM name');
 // the rival: the ROM's Cherrygrove script compares ONE variable with 0, 1, 2 and jumps to the three trainerbattle commands in that order
 {
-  const R = storyManifest.rival, found = [];
+  const R = SMJ.rival, found = [];
   for (let o = R.introAt; o < R.introAt + 64; o++) {
     if (rom[o] === 0x21 && rom[o + 5] === 0x06) { const k = u16(o + 3), dest = u32(o + 7) - 0x08000000; found.push({ v: u16(o + 1), k, dest }); }
   }
@@ -231,6 +232,7 @@ function playJourney(seed, starterIdx) {
   let m = C.init({ seed });
   const P = (a) => { m = C.press(m, a).model; };
   P('a');                                                    // NEW GAME
+  if (m.scene === 'zone') P('a');                            // (zones) CHOOSE A STARTING ZONE: JOHTO (the first row)
   while (m.cur !== starterIdx) P('right');
   P('a'); P('a');                                            // choose, YES
   m = walkTo(m, 'cherrygrove'); P('a');                      // the world map: walk to Cherrygrove (its menu opens on stage 1) -> deploy
@@ -302,7 +304,7 @@ if (won) {
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mv of pack.moves) if (mv && mv.name) names.add(mv.name);
   for (const it of pack.items) if (it && it.name) names.add(it.name);          // (items track) ROM item names (the stage's drops and spoils)
   for (const st of story.stages) names.add(st.name);
-  for (const n of G.region.nodes) names.add(n.name);
+  for (const id of G.order) for (const n of G.regions[id].region.nodes) names.add(n.name);     // (zones) every zone's ROM node names (the zone picker shows each start town)
   const lines = story.stages.flatMap((st) => story.starters.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
@@ -334,7 +336,10 @@ async function browserJourney(page) {
   await shot('b01_title');
   await key('a');
   cv = await page.eval(`${H}.cview()`);
-  c.eq(cv.scene, 'starter', 'browser: NEW GAME opens the starter choice');
+  c.eq([cv.scene, cv.zones && cv.zones.map((z) => z.id)], ['zone', ['johto', 'kanto-uv']], 'browser: NEW GAME opens CHOOSE A STARTING ZONE (Johto, Kanto from Ultra Violet)');
+  await key('a');                                            // JOHTO
+  cv = await page.eval(`${H}.cview()`);
+  c.eq(cv.scene, 'starter', 'browser: JOHTO opens the starter choice');
   await page.eval(`${H}.tick(1)`); await shot('b02_starter');
   for (let i = 0; i < 3 && (await page.eval(`${H}.campaign().cur`)) !== journeyStarter; i++) await key('right');
   await key('a'); await page.eval(`${H}.tick(1)`); await shot('b03_confirm'); await key('a');

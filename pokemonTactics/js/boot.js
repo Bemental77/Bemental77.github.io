@@ -55,7 +55,7 @@ async function main() {
   const [inputMod, nav] = await Promise.all([import('../../pokemonarena/js/input.js').catch(() => ({})), import('../../pokemonarena/js/uinav.js').catch(() => ({}))]);
   const $ = (id) => document.getElementById(id);
   const canvas = $('hub'), ctx = canvas.getContext('2d', { alpha: false });
-  const els = { boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys') };
+  const els = { boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
   const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null };
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
@@ -124,8 +124,12 @@ async function main() {
    *                        deployed members as they began it, the seed and every sim command so far), written after every change, so a reload in the
    *                        middle of a stage on a phone resumes in the middle of that stage; a stage's result is saved when the story map comes back
    *   tactics.suspend.v1   the quick battle's suspend save (the seed + every sim command, sim.js replays them exactly), as before
+   *   tactics.campaign.v1.held  a second campaign run KEPT ASIDE: a run whose zone's ROM did not arrive this visit (Kanto without Ultra Violet) is moved
+   *                        here at boot, so a NEW GAME cannot write over it; it comes back by itself when the first slot is empty and its ROM is here,
+   *                        and while it is held the title shows it as a row (KANTO RUN / JOHTO RUN): greyed while its ROM is missing, else A swaps
+   *                        the two slots (campaign effect swapRun)
    * A save that does not parse or fails the schema check is never loaded: it is moved aside to <key>.bad and the title offers no CONTINUE for it. */
-  const SAVE_KEY = 'tactics.suspend.v1', CAMP_KEY = 'tactics.campaign.v1';
+  const SAVE_KEY = 'tactics.suspend.v1', CAMP_KEY = 'tactics.campaign.v1', HELD_KEY = CAMP_KEY + '.held';
   const store = (() => { try { const s = window.localStorage; s.getItem(SAVE_KEY); return s; } catch (_e) { return null; } })();
   const lastWritten = { quick: null, campaign: null };
   const get = (k) => { try { return store ? store.getItem(k) : null; } catch (_e) { return null; } };
@@ -134,10 +138,40 @@ async function main() {
   function readSave() {
     try { const s = JSON.parse(get(SAVE_KEY) || 'null'); return s && s.v === 1 && Number.isInteger(s.seed) && Array.isArray(s.commands) && s.commands.length ? s : null; } catch (_e) { return null; }
   }
+  /** the zone a stored campaign record names (null: none or unreadable) */
+  const savedZone = (raw) => { try { const s = JSON.parse(raw); return s && s.run && typeof s.run.region === 'string' ? s.run.region : null; } catch (_e) { return null; } };
+  /** false for a stored run in a zone of the second ROM when that ROM did not arrive (its zone is not loaded) */
+  const playable = (raw) => { const z = savedZone(raw); return !(z && G.romFor(z) === 'uv' && !G.regions[z]); };
+  /** Before the title: a run that cannot be played this visit goes to the HELD slot (a playable held run takes its place), and a playable held
+   *  run fills an empty first slot. Nothing is ever dropped here: both records are kept, only their slots change. */
+  function arrangeSaves() {
+    const a = get(CAMP_KEY), h = get(HELD_KEY);
+    if (a && !playable(a)) {
+      hook.uvSaveBlocked = true;
+      if (!h) { if (put(HELD_KEY, a)) drop(CAMP_KEY); }
+      else if (playable(h)) { put(CAMP_KEY, h); put(HELD_KEY, a); }
+    } else if (!a && h && playable(h)) { if (put(CAMP_KEY, h)) drop(HELD_KEY); }
+    const h2 = get(HELD_KEY);
+    if (h2 && !playable(h2)) hook.uvSaveBlocked = true;
+  }
+  /** the held run the title shows ({ region, ready }: ready = it can be swapped in now, its zone's ROM is here), or null (none) */
+  function readHeld() { const h = get(HELD_KEY), z = h ? savedZone(h) : null; return z ? { region: z, ready: playable(h) } : null; }
+  function swapRuns() {
+    const a = get(CAMP_KEY), h = get(HELD_KEY);
+    if (!h || !playable(h)) return;
+    put(CAMP_KEY, h); if (a) put(HELD_KEY, a); else drop(HELD_KEY);
+    lastWritten.campaign = null;
+    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld() });
+    applyMe();
+    hook.swapped = (hook.swapped | 0) + 1;
+  }
   function readCampaign() {
     const raw = get(CAMP_KEY);
     if (!raw) return null;
-    const s = decodeSave(game.pack, raw, G.story.stages.length, G.saveWorld);
+    // a run in a zone of the second ROM whose ROM did not arrive (both slots hold such a run): KEPT, never moved aside; no CONTINUE this visit
+    if (!playable(raw)) { hook.uvSaveBlocked = true; return null; }
+    const z = savedZone(raw);
+    const s = decodeSave(G.packFor(z), raw, G.story.stages.length, G.saveWorld);
     if (!s) { put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); hook.badSave = true; }
     return s;
   }
@@ -190,6 +224,8 @@ async function main() {
     model = st ? st.model : null;
     T = st ? st.game.tactics : game.tactics;
     for (const e of r.effects || []) {
+      if (e.type === 'zoneList') ensureUv();
+      if (e.type === 'swapRun') swapRuns();
       if (e.type === 'controls') openControls();
       if (e.type === 'versus') openVersus();
       if (e.type === 'sound') openSound();
@@ -260,7 +296,7 @@ async function main() {
     else if (v.result) s = v.result.lines.join(' ') + ' ' + v.result.menu.rows[v.result.menu.cursor].label + '.';
     else if (v.banner) s = v.banner.lines.join(', ') + '.';
     else if (v.msg) s = v.msg.join(' ');
-    else if (v.forecast) s = v.forecast.left.name + ' uses ' + v.forecast.move + ' on ' + v.forecast.right.name + '. Damage ' + v.forecast.left.dmg.join(' to ') + ', hit ' + v.forecast.left.hit + ' percent.';
+    else if (v.forecast) s = v.forecast.left.name + ' uses ' + v.forecast.move + ' on ' + v.forecast.right.name + (v.forecast.left.dmg ? '. Damage ' + v.forecast.left.dmg.join(' to ') : '. No damage' + (v.forecast.inflict ? ', a status move' : '')) + ', hit ' + v.forecast.left.hit + ' percent.';
     else if (v.moves) s = v.moves.rows[v.moves.cursor].label + ', PP ' + v.moves.pp + ' of ' + v.moves.maxPp + '.';
     else if (v.menu) s = v.menu.rows[v.menu.cursor].label + '.';
     else if (v.info) s = v.info.name + ', level ' + v.info.level + ', HP ' + v.info.hp + ' of ' + v.info.maxHp + '.';
@@ -397,14 +433,36 @@ async function main() {
   const json = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(url + ': HTTP ' + r.status); return r.json(); };
 
   let manifest0 = null;
+  /* ---- THE SECOND ROM (Pokemon Ultra Violet: the Kanto zone, RULES.md "Zones") ----
+   * fetched from this site like SoulGold (rom_frlg.js loadUvRom: the pinned length, header and SHA-256; kept in Cache Storage) only when it is
+   * needed: when the KANTO row of CHOOSE A STARTING ZONE is highlighted (campaign effect 'zoneList') or when a stored run (either slot) is in its zone. It joins the game with
+   * G.addRom('uv'); if it cannot be had, G.failRom('uv') hides the zone (hook.uv says why) and everything else plays on. */
+  let uvLoad = null;
+  function ensureUv(onProgress = null) {
+    if (uvLoad) return uvLoad;
+    if (!G || !G.romsWanted().includes('uv')) return Promise.resolve(true);
+    hook.uv = { state: 'loading' };
+    uvLoad = import('./rom_frlg.js').then((F) => F.loadUvRom({ onProgress: (got, total) => { hook.uv.got = got; hook.uv.total = total; if (onProgress) onProgress(got, total); } }))
+      .then((r) => {
+        const ids = G.addRom('uv', r.bytes);
+        hook.uv = { state: 'ready', sha256: r.sha256, cached: !!r.cached, zones: ids, errors: { ...G.regionErrors } };
+        if (els.status.textContent && !/Ultra Violet/.test(els.status.textContent)) els.status.textContent += ' Kanto: Pokemon Ultra Violet verified (SHA-256 ' + r.sha256.slice(0, 8) + '...).';
+        if (audio && audioMod0) { try { audio.setRom({ bytes: bytes0, pack: G.kit.pack, plan: audioMod0.buildSongPlan({ rom: bytes0, G, manifest: manifest0 }) }); } catch (_e) { /* the music plan of the new zone: silent on failure */ } }
+        return true;
+      }, (e) => { G.failRom('uv'); hook.uv = { state: 'failed', kind: (e && e.kind) || null, error: String((e && e.message) || e) }; console.warn('[tactics] Ultra Violet is unavailable; the Kanto zone is hidden:', e); return false; });
+    return uvLoad;
+  }
+  let audioMod0 = null, bytes0 = null;
   async function start({ bytes, sha256, cached, verify }) {
     try {
       const [manifest, storyManifest, textManifest] = await Promise.all([json(new URL('../stage.manifest.json', import.meta.url)), json(new URL('../story.manifest.json', import.meta.url)), json(new URL('../../pokemonarena/text_manifest.json', import.meta.url)).catch(() => null)]);
-      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest }); manifest0 = manifest;
+      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest }); manifest0 = manifest; bytes0 = bytes;
       game = G.quick; C = G.C; T = game.tactics;
+      { const zs = [savedZone(get(CAMP_KEY)), savedZone(get(HELD_KEY))]; if (zs.some((z) => z && G.romFor(z) === 'uv')) { els.bootText.textContent = 'Loading Pokemon Ultra Violet (your run is in Kanto)...'; await ensureUv((got, total) => { els.bar.value = got / total; els.bootText.textContent = 'Loading Ultra Violet  ' + mbs(got) + ' / ' + mbs(total) + ' MB'; }); } }
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave() });
+      arrangeSaves();
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld() });
       model = null;
       makeHook(seed);
       openAcct();
@@ -418,6 +476,12 @@ async function main() {
     document.body.dataset.state = 'ready';
     if (errNav) { try { errNav.disable(); } catch (_e) { /* ignore */ } }
     els.status.textContent = 'ROM verified: Pokemon SoulGold v1.1.1 (SHA-256 ' + sha256.slice(0, 8) + '...). Everything on screen is drawn from it; nothing is uploaded.';
+    if (hook.uv && hook.uv.state === 'ready') els.status.textContent += ' Kanto: Pokemon Ultra Violet verified (SHA-256 ' + hook.uv.sha256.slice(0, 8) + '...).';   // it arrived during the boot (a stored Kanto run)
+    if (hook.uvSaveBlocked) {     // a Kanto run is kept but cannot be played: say so on the page (#note, under the picture) and why
+      const msg = 'Your Kanto run is saved and kept, but it needs Pokemon Ultra Violet, which could not be loaded this visit. A NEW GAME will not replace it; reload to try again.';
+      if (els.note) { els.note.textContent = msg; els.note.hidden = false; }
+      hook.note = msg;
+    }
     touchPad = coarse();
     fit();
     wireInput();
@@ -439,6 +503,7 @@ async function main() {
       const a = audioMod.createTacticsAudio({ soundMod, mapMod, input, storage: audioMod.tacticsStorage(store), enableDomNav: nav.enableDomNav,
         onPanelOpen: () => { dialogOpen = true; }, onPanelClose: () => { dialogOpen = false; } });
       a.setRom({ bytes, pack: G.kit.pack, plan: audioMod.buildSongPlan({ rom: bytes, G, manifest }) });
+      audioMod0 = audioMod;
       audio = a; hook.sound = a.sys;
     } catch (e) { console.warn('[tactics] the sound could not start; the game plays silent:', e); hook.soundError = String(e && e.message ? e.message : e); }
   }

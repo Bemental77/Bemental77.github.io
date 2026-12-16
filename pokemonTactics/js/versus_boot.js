@@ -80,7 +80,7 @@ export function createVersusHost({ G, win, romSha, onExit }) {
     const out = [];
     try {
       const raw = get('tactics.campaign.v1');
-      const s = raw ? decodeSave(G.kit.pack, raw, G.story.stages.length) : null;
+      const s = raw ? decodeSave(G.kit.pack, raw, G.story.stages.length, G.saveWorld) : null;
       if (s && s.run && s.run.roster.length) out.push({ kind: 'campaign', name: word('campaign'), mons: s.run.roster.map((m) => ({ species: m.species, moves: [] })) });
     } catch (_e) { /* no campaign */ }
     return out;

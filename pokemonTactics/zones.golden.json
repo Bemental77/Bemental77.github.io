@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "note": "FNV-1a 32 of the 240x160 RGBA of each named moment (tools/pokemonTactics_zones_test.mjs). Hashes only: no pixels. johtoBefore: the Johto moments rendered by the code before the zones (fa7806ff); --update never rewrites them.",
+  "johtoBefore": {
+    "title": "88378ca4",
+    "starter": "3fb59be5",
+    "starter-right": "adf951b1",
+    "starter-confirm": "2eba0c7f",
+    "world": "7673d5c0",
+    "walking": "ea27f8ad",
+    "cherrygrove-menu": "560fe557",
+    "deploy": "dfab9b07",
+    "battle": "ce5e63f1"
+  },
+  "johtoIntended": {
+    "title": {
+      "hash": "51f7b3d0",
+      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture"
+    }
+  },
+  "frames": {
+    "title": "51f7b3d0",
+    "zone-johto": "6e8cdbf0",
+    "zone-kanto-loading": "32c0d130",
+    "kanto-world": "b8a9cef5",
+    "kanto-forest-menu": "19c2c820",
+    "johto-world": "c3051b11"
+  }
+}

@@ -43,6 +43,14 @@ export const WORDS = Object.freeze({
   newGame: 'NEW GAME',
   quick: 'QUICK BATTLE',
   choose: 'CHOOSE A POK{E}MON',
+  // the zones (RULES.md "Zones"): the ROM has no region name as a label, so the zone names are the site's; the start town under each is the ROM's
+  chooseZone: 'CHOOSE A STARTING ZONE',
+  zoneJohto: 'JOHTO',
+  zoneKanto: 'KANTO',
+  zone: 'ZONE',
+  zoneLoading: 'LOADING...',              // a zone on the second ROM (Kanto: Ultra Violet) while that ROM downloads
+  heldRun: 'RUN',                         // the title row of the run kept aside (zone word + this: KANTO RUN); the stored runs swap places
+  playerDefault: 'PLAYER',                // the player's name in a FireRed line ({FD}{01}) when no Arena trainer is signed in
   thisOne: 'THIS POK{E}MON?',
   yes: 'YES',
   no: 'NO',

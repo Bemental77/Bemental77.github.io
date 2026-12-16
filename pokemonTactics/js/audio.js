@@ -28,6 +28,13 @@
 //   menu sounds            the Arena's se_cursor / se_select / se_back (the ROM's SE) on menu moves, confirms and backs; none for moving the map cursor,
 //                          none for a press while the battle is playing out (boot.js: mode 'busy' before the press -- skipping a message is no choice)
 //
+// A ZONE ON THE SECOND ROM (Kanto from Pokemon Ultra Violet): its world map, deploy and field songs are ITS map headers' music (FireRed's MapHeader
+// music u16 at +16, world_frlg.js), keyed 'uvsong:N|<fallback>': the Arena's sound system plays a song of the soundtrack in use, so song N of Ultra
+// Violet plays when the player's soundtrack is Ultra Violet (the SOUND panel); with the SoulGold soundtrack the fallback plays, the SoulGold song of
+// the same place (the hidden SoulGold Kanto zone's node of the same id: its HGSS Kanto map music), else 'town'. Its battles use FireRed's trainer
+// classes mapped onto the rule above (UV_CLASS: Leader 84 -> 32, Elite Four 87 -> 31, Champion 90 -> 38, rival 81 / 89 -> 50, Team Rocket 85 -> 68;
+// the Arena's music map then gives each soundtrack its own song for that key, music_map.js). Its cries are the SoulGold species of the same Pokemon
+// (rom_frlg.js sgSpecies; none for a Pokemon SoulGold does not have).
 // NOTHING ROM-DERIVED IS WRITTEN HERE: rules and code addresses only. songFor / buildSongPlan are pure (no DOM, no clock, no storage).
 
 import { WORLD_OFFSETS } from '../../pokemonarena/js/world_rom.js';
@@ -58,35 +65,54 @@ export const victoryKey = (classIds) => (classIds && classIds.includes(32) ? 'vi
 const songKey = (n) => (n > 0 ? 'song:' + n : 'town');
 /** The fanfares the ROM's script waits on (sFanfares @0x08F3C594 lists each with its length): once started they play to the end, whatever screen comes next. */
 export const FANFARES = new Set(['levelup', 'evolved', 'heal']);
+/** FireRed trainer classes (Ultra Violet's) -> the SoulGold class of the same role, for battleKey / victoryKey (site mapping; RULES.md "Zones"). */
+export const UV_CLASS = Object.freeze({ 81: 50, 84: 32, 85: 68, 87: 31, 89: 50, 90: 38 });
+const uvKey = (n, fallback) => (n > 0 ? 'uvsong:' + n + '|' + (fallback || 'town') : fallback || 'town');
 
 /** Everything songFor needs, read once from the ROM. */
 export function buildSongPlan({ rom, G, manifest = null }) {
   const pack = G.kit.pack;
-  const nodes = G.region.nodes.map((n) => songKey(mapMusic(rom, n.maps[0][0], n.maps[0][1])));
-  const fieldSong = G.region.nodes.map((n) => (n.field ? songKey(mapMusic(rom, n.field.map.group, n.field.map.num)) : null));
-  const stageMap = G.story.stages.map((s) => songKey(mapMusic(rom, s.entry.map.group, s.entry.map.num)));
-  const classMemo = new Map();
-  const stageClasses = (i, starter) => {
-    const k = i + ':' + starter;
-    if (!classMemo.has(k)) classMemo.set(k, G.story.stages[i].trainers(starter).map((t) => (t.trainer ? t.trainer.classId : t.classId)).filter((x) => Number.isInteger(x)));
-    return classMemo.get(k);
+  // (zones) one plan per zone: each zone's nodes play their own ROM map music (Kanto's Pallet / Pewter / Route 1 ... songs are its maps' header music)
+  const zonePlan = (story, region, Z = null, fb = null) => {
+    // a zone on the second ROM: its own map music (Z.world, the zone's world), each with the SoulGold fallback of the node of the same id (fb)
+    const uv = !!(Z && Z.rom === 'uv');
+    const music = (g, n) => (uv ? Z.world.map(g, n).music : mapMusic(rom, g, n));
+    const fbOf = (id) => { if (!fb) return null; const k = fb.ids.indexOf(id); return k < 0 ? null : fb.nodes[k]; };
+    const key = (g, n, nodeId) => (uv ? uvKey(music(g, n), fbOf(nodeId)) : songKey(music(g, n)));
+    const nodes = region.nodes.map((n) => key(n.maps[0][0], n.maps[0][1], n.id));
+    const fieldSong = region.nodes.map((n) => (n.field ? key(n.field.map.group, n.field.map.num, n.id) : null));
+    const stageNode = (i) => { const nd = region.nodes.find((n) => n.stages.includes(i)); return nd ? nd.id : null; };
+    const stageMap = story.stages.map((s, i) => key(s.entry.map.group, s.entry.map.num, stageNode(i)));
+    const classMemo = new Map();
+    const stageClasses = (i, starter) => {
+      const k = i + ':' + starter;
+      if (!classMemo.has(k)) classMemo.set(k, story.stages[i].trainers(starter).map((t) => (t.trainer ? t.trainer.classId : t.classId)).filter((x) => Number.isInteger(x)).map((x) => (uv ? UV_CLASS[x] || 0 : x)));
+      return classMemo.get(k);
+    };
+    const cry = uv ? (sp) => (Z.pack.species[sp] && Z.pack.species[sp].sgSpecies) || 0 : null;
+    return { nodes, fieldSong, stageMap, stageClasses, cry, ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
   };
   let quickClasses = [];
   try { const qm = manifest; const tid = qm && qm.stages ? qm.stages[0].trainer : null; const t = Number.isInteger(tid) ? readTrainer(rom, pack, tid) : null; if (t) quickClasses = [t.classId]; } catch (_e) { quickClasses = []; }
-  return { nodes, fieldSong, stageMap, stageClasses, quickClasses, nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < G.region.nodes.length ? id : Math.max(0, G.region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
+  const zones = {};
+  if (G.regions) for (const id of Object.keys(G.regions)) if (G.regions[id].rom !== 'uv') zones[id] = zonePlan(G.regions[id].story, G.regions[id].region);
+  const fb = zones.kanto || null;           // the SoulGold songs of Kanto's places (the hidden stand-in zone): the second ROM's zone's fallback
+  if (G.regions) for (const id of Object.keys(G.regions)) if (G.regions[id].rom === 'uv') zones[id] = zonePlan(G.regions[id].story, G.regions[id].region, G.regions[id], fb);
+  return { ...zonePlan(G.story, G.region), quickClasses, zones };
 }
 
 const T = (key, then = null) => ({ key, then });
 
 /** PURE: what should be playing for campaign model c. */
-export function songFor(c, plan) {
+export function songFor(c, plan0) {
   if (!c) return null;
+  const plan = c.run && plan0.zones && plan0.zones[c.run.region] ? { ...plan0, ...plan0.zones[c.run.region] } : plan0;
   const battleClasses = () => (c.battle && c.battle.kind !== 'wild' && Number.isInteger(c.battle.stage) && c.run ? plan.stageClasses(c.battle.stage, c.run.starter) : []);
   // the PRESENTED end (model.js's queued 'over' step: m.scene 'result', m.result.winner), NOT sim.over -- that is set the moment the last command is
   // applied, before its attack, HP drain, faint and "fainted!" line are shown, and the victory music must not run ahead of the picture
   const overOf = (m) => (m && m.scene === 'result' && m.result ? m.result : null);
   switch (c.scene) {
-    case 'title': case 'starter': return T('title', 'title');
+    case 'title': case 'zone': case 'starter': return T('title', 'title');
     case 'world': case 'party': case 'member': case 'bag': return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'center': return T('heal', 'pokecenter');
@@ -185,10 +211,19 @@ export function tacticsStorage(ls) {
 export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDomNav, onPanelOpen, onPanelClose }) {
   const wrapMap = (mm) => ({
     ...mm,
-    songFor: (st, key) => { const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : null; return mm.songFor(st, key); },
-    resolveSong: (st, key) => { const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { key, requested: key, index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : mm.resolveSong(st, 'town'); return mm.resolveSong(st, key); },
+    songFor: (st, key) => {
+      const u = /^uvsong:(\d+)\|(.*)$/.exec(key);
+      if (u) return st === 'ultraviolet' ? { index: +u[1], loops: true, jingle: false, label: 'Ultra Violet map music ' + u[1], confidence: 'high' } : wrapped.songFor(st, u[2]);
+      const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : null; return mm.songFor(st, key);
+    },
+    resolveSong: (st, key) => {
+      const u = /^uvsong:(\d+)\|(.*)$/.exec(key);
+      if (u) return st === 'ultraviolet' ? { key, requested: key, index: +u[1], loops: true, jingle: false, label: 'Ultra Violet map music ' + u[1], confidence: 'high' } : wrapped.resolveSong(st, u[2]);
+      const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { key, requested: key, index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : mm.resolveSong(st, 'town'); return mm.resolveSong(st, key);
+    },
   });
-  const sys = soundMod.createSoundSystem({ page: 'tactics', effects: true, bar: false, input: () => input, storage, enableDomNav, ownNav: true, loadMap: async () => wrapMap(mapMod || await import('../../pokemonarena/js/music_map.js')), onPanelOpen, onPanelClose });
+  let wrapped = null;
+  const sys = soundMod.createSoundSystem({ page: 'tactics', effects: true, bar: false, input: () => input, storage, enableDomNav, ownNav: true, loadMap: async () => (wrapped = wrapMap(mapMod || await import('../../pokemonarena/js/music_map.js'))), onPanelOpen, onPanelClose });
   const A = { want: null, plan: null, cries: 0, sfx: 0, log: [] };
   const note = (rec) => { A.log.push(rec); if (A.log.length > 300) A.log.shift(); };
   function want(s) {
@@ -230,7 +265,8 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     step(before, after, action, inMenu) {
       const h = hitSoundBetween(before && before.inner, after && after.inner);
       if (h) sfx(h);
-      for (const cr of criesBetween(before, after)) { cry(cr.species, cr.mode); if (cr.mode === 'faint') sfx('se_faint'); }     // the Arena's faint: the cry and SE se_faint
+      const z = after && after.run && A.plan && A.plan.zones ? A.plan.zones[after.run.region] : null;      // a zone on the second ROM: its SoulGold twin's cry
+      for (const cr of criesBetween(before, after)) { const sp = z && z.cry ? z.cry(cr.species) : cr.species; if (!sp) continue; cry(sp, cr.mode); if (cr.mode === 'faint') sfx('se_faint'); }     // the Arena's faint: the cry and SE se_faint
       if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) sfx(se); }
     },
     /** VERSUS: after a press / tick of the match or the lobby (b / a = boot.js snapshots: { inner, sig }) -- hit sounds, faint cries, menu sounds */

@@ -5,14 +5,23 @@
 //   const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 //   G.C (campaign.js), G.render(c) -> { width, height, rgba }, G.stage(c) -> { game, model } | null, G.story, G.kit, G.quick, G.region (world.js),
 //   G.saveWorld (progress.js decodeSave's world argument), G.looks (trainer.js trainerOptions)
+//   G.regions[id] = { id, story, region, stageGame, wildGame } for every zone that loads, G.order (their ids), G.regionErrors (the ones that did not);
+//   G.story / G.region / G.stageGame / G.wildGame are the first zone's (Johto)
 //   G.press(c, a) / G.pointer(c, ev) / G.type(c, input) / G.tick(c) -> { model, effects }: C's, with THE TEXT ENTRY in front of it: a nameEntry effect
 //   opens the Arena's own text entry (textentry.js, charset 'name', at most NAME_MAX letters); while it is open every input goes to it, and its OK hands
 //   the name to C.setName. G.entry() is its view (null when closed). G.render(c) draws it over the picture.
 //
+//   ZONES ON THE SECOND ROM (a region with rom 'uv': Kanto from Pokemon Ultra Violet): such a zone loads only when its ROM is handed over,
+//   G.addRom('uv', bytes) (boot.js fetches it when the zone list is opened or a save needs it) or buildCampaignGame({ uv }). Until then it is pending:
+//   G.romsWanted() names the ROMs still wanted, G.zones() lists the zones the picker shows ({ id, ready }), G.failRom('uv') drops its zones from the
+//   list (the ROM is missing or not the pinned one: the zone is hidden, never offered half-built). A region with `hidden: true` (the SoulGold
+//   stand-in Kanto, kept only so a run saved in it still loads) is never listed. Each zone has its own kit (pack, world, pictures, combat):
+//   G.regions[id].kit / .pack / .stats; G.packFor(id) is the pack a save of that zone is checked against.
+//
 // Pure ES module: no DOM, no clock, no storage. NOTHING ROM-DERIVED IS WRITTEN HERE.
 
-import { buildKit, buildGame, buildCampaignStage, buildWildStage } from './game.js';
-import { loadStory } from './story.js';
+import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildUvKit, fillPlayer } from './game.js';
+import { loadStory, regionIds, regionManifest } from './story.js';
 import { loadRegion } from './world.js';
 import { memberUnits } from './units.js';
 import { createCampaign } from './campaign.js';
@@ -21,23 +30,51 @@ import { trainerOptions, NAME_MAX } from './trainer.js';
 import { word } from './words.js';
 import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 
-export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null }) {
+export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null }) {
   const kit = kit0 || buildKit({ rom, textManifest });
   const quick = buildGame({ rom, manifest, kit });
-  const story = loadStory(rom, kit.pack, kit.world, storyManifest);
-  const region = loadRegion(rom, kit.world, storyManifest, story);
-  const stageGame = (i, starter, members, bag = null) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members, bag });
-  const wildGame = (nodeIdx, foes, members, bag = null) => buildWildStage(kit, { field: region.nodes[nodeIdx].field, foes, members, bag });
-  const statsMemo = new Map();
-  const stats = (m) => {
-    const k = m.species + ':' + m.level;
-    let u = statsMemo.get(k);
-    if (!u) { const x = memberUnits(kit.pack, [{ species: m.species, level: m.level, exp: 0 }])[0]; u = { maxHp: x.maxHp, stats: x.stats, moves: x.moves.map((mv) => ({ id: mv.id, pp: mv.pp, maxPp: mv.maxPp })) }; statsMemo.set(k, u); }
-    return u;
+  // THE ZONES: every region of the story manifest that LOADS (its story and its world from its ROM); one that throws is left out (regionErrors), never
+  // offered. The first region of the manifest's order must load (it is the game as it was before the zones: G.story / G.region are its).
+  const regions = {}, order = [], regionErrors = {}, kits = { sg: kit }, failed = new Set();
+  const all = regionIds(storyManifest), romOf = (id) => regionManifest(storyManifest, id).rom || 'sg', hiddenOf = (id) => !!regionManifest(storyManifest, id).hidden;
+  const statsOf = (zk) => {
+    const memo = new Map();
+    return (m) => {
+      const k = m.species + ':' + m.level;
+      let u = memo.get(k);
+      if (!u) { const x = memberUnits(zk.pack, [{ species: m.species, level: m.level, exp: 0 }])[0]; u = { maxHp: x.maxHp, stats: x.stats, moves: x.moves.map((mv) => ({ id: mv.id, pp: mv.pp, maxPp: mv.maxPp })) }; memo.set(k, u); }
+      return u;
+    };
   };
+  let playerName = word('playerDefault');
+  function load(id) {
+    const zk = kits[romOf(id)];
+    try {
+      const st = loadStory(zk.rom, zk.pack, zk.world, storyManifest, id);
+      for (const stg of st.stages) for (const s0 of st.starters) stg.trainers(s0.species);     // every stage's ROM trainers and lines read now: a zone that does not load is not offered
+      const rg = loadRegion(zk.rom, zk.world, storyManifest, st);
+      const named = (list) => (zk.zoneRom ? list.map((t) => ({ ...t, intro: fillPlayer(t.intro, playerName), defeat: fillPlayer(t.defeat, playerName) })) : list);
+      regions[id] = {
+        id, story: st, region: rg, kit: zk, pack: zk.pack, ui: zk.ui, world: zk.world, rom: romOf(id), hidden: hiddenOf(id), stats: statsOf(zk),
+        stageGame: (i, starter, members, bag = null) => buildCampaignStage(zk, { entry: st.stages[i].entry, trainers: named(st.stages[i].trainers(starter)), members, bag }),
+        wildGame: (nodeIdx, foes, members, bag = null) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag }),
+      };
+      delete regionErrors[id];
+    } catch (e) { if (!order.length && id === all[0]) throw e; regionErrors[id] = String((e && e.message) || e); }
+  }
+  for (const id of all) if (kits[romOf(id)]) load(id);
+  const sync = () => { order.length = 0; for (const id of all) if (regions[id]) order.push(id); };
+  sync();
+  const story = regions[order[0]].story, region = regions[order[0]].region;
+  const stageGame = regions[order[0]].stageGame, wildGame = regions[order[0]].wildGame;
+  const stats = regions[order[0]].stats;
   const looks = trainerOptions(rom || kit.rom, kit.world);
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, stats, looks, items: kit.items, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r) });
-  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, items: kit.items });
+  /** the zones the CHOOSE A STARTING ZONE list shows, in the manifest's order: loaded or still waiting for their ROM; never a hidden one, a failed
+   *  ROM's or one that threw */
+  const zones = () => all.filter((id) => !hiddenOf(id) && !failed.has(romOf(id)) && !(id in regionErrors)).map((id) => ({ id, ready: !!regions[id] })).filter((z) => z.ready || !kits[romOf(z.id)]);
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
+    setPlayer: (name) => { playerName = name || word('playerDefault'); } });
+  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items });
   const slot = createEntrySlot();
   let done = null;
   function opened(r) {
@@ -62,6 +99,26 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };
   /** progress.js decodeSave's world argument: the node ids, the start, each stage's node, which nodes hold wild battles. */
-  const saveWorld = { ids: region.nodes.map((n) => n.id), start: region.nodes[region.start].id, nodeOfStage: (i) => region.nodes[C.nodeOfStage(i)].id, wild: (id) => region.nodes.some((n) => n.id === id && !!n.wild && !!n.field) };
-  return { kit, quick, story, region, stageGame, wildGame, stats, saveWorld, C, screen, render, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close() };
+  //  (zones) saveWorld.regions[id] is the same for each region, with its story length; saveWorld itself is the first region's (older callers)
+  const worldOf = (id) => { const rg = regions[id].region; return { ids: rg.nodes.map((n) => n.id), start: rg.nodes[rg.start].id, nodeOfStage: (i) => rg.nodes[C.nodeOfStage(i, id)].id, wild: (nid) => rg.nodes.some((n) => n.id === nid && !!n.wild && !!n.field), storyLen: regions[id].story.stages.length }; };
+  const saveWorld = { ...worldOf(order[0]), order: order.slice(), regions: Object.fromEntries(order.map((id) => [id, worldOf(id)])) };
+  const syncSave = () => { saveWorld.order = order.slice(); for (const id of order) if (!saveWorld.regions[id]) saveWorld.regions[id] = worldOf(id); };
+  /** Hand over the second ROM's verified bytes: its zones load now (each one that throws is left out, regionErrors). -> the ids that loaded. */
+  function addRom(romId, bytes) {
+    if (romId !== 'uv') throw new Error('unknown zone ROM ' + romId);
+    if (kits.uv) return order.filter((id) => romOf(id) === 'uv');
+    kits.uv = buildUvKit(kit, bytes);
+    for (const id of all) if (romOf(id) === 'uv') load(id);
+    sync(); syncSave();
+    return order.filter((id) => romOf(id) === 'uv');
+  }
+  /** The zone ROMs a listed zone still waits for (['uv'] until G.addRom('uv') or G.failRom('uv')). */
+  const romsWanted = () => [...new Set(all.filter((id) => !hiddenOf(id) && !kits[romOf(id)] && !failed.has(romOf(id))).map(romOf))];
+  /** The pack a save of zone `id` is checked against (the first zone's when `id` is not a loaded zone). */
+  const packFor = (id) => (regions[id] ? regions[id].pack : kit.pack);
+  /** The zone ROM a region needs ('sg' or 'uv'), or null for an id the manifest does not have. */
+  const romFor = (id) => (all.includes(id) ? romOf(id) : null);
+  if (uv) addRom('uv', uv);
+  return { kit, quick, story, region, regions, order, regionErrors, stageGame, wildGame, stats, saveWorld, C, screen, render, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close(),
+    addRom, failRom: (romId) => { failed.add(romId); }, romsWanted, zones, packFor, romFor };
 }

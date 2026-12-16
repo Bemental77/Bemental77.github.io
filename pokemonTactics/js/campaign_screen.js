@@ -25,7 +25,21 @@ import { createTextEntryScreen } from '../../pokemonarena/js/textentry_screen.js
 
 export const WORLD_SHADE = Object.freeze({ locked: 8 });     // BLDY EVY of a node the story has not reached yet
 
-export function createCampaignScreen({ ui, titleScreen, world = null, region = null, items = null }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null }) {
+  // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
+  // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
+  let ui = ui0, world = world0, ZID = '';
+  const useView = (v) => { const z = regions && v && regions[v.region]; ui = (z && z.ui) || ui0; world = (z && z.world) || world0; ZID = (z && z.id) || ''; };
+  /** (zones) the world picture of the view's zone: regions[v.region].region (campaign_game.js), else the one region */
+  const regionOfView = (v) => (regions && v && regions[v.region] ? regions[v.region].region : region);
+  const previews = new Map();
+  /** a zone's world picture at half size (every other pixel: ROM colours), the CHOOSE A STARTING ZONE preview */
+  function preview(id) {
+    if (previews.has(id)) return previews.get(id);
+    const rg = regions && regions[id] ? regions[id].region : region, src = rg.picture.rgba, W = 120, H = 80, o = new Uint8Array(W * H * 4);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = ((y * 2) * SCREEN_W + x * 2) * 4, b = (y * W + x) * 4; o[b] = src[a]; o[b + 1] = src[a + 1]; o[b + 2] = src[a + 2]; o[b + 3] = 255; }
+    const p = { width: W, height: H, rgba: o }; previews.set(id, p); return p;
+  }
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
   const TEXT = ui.TEXT;
@@ -74,10 +88,10 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
   /* ---- the world map pieces ---- */
   const walkers = new Map();
   function walker(species, dir, step, look = null) {
-    const k = (look ? 'w' + look.gfx + ':' + look.paint + ':' + look.hair : species) + ':' + dir + ':' + step;
+    const k = (look ? 'w' + look.gfx + ':' + look.paint + ':' + look.hair : ZID + '#' + species) + ':' + dir + ':' + step;
     let s = walkers.get(k);
     if (!s) {
-      s = look ? lookPaint(world).walker(look.gfx, dir, step, { paint: look.paint, hair: look.hair }) : world.ow.walker(GFX.MON | species, dir, step);
+      s = look ? lookPaint(world0).walker(look.gfx, dir, step, { paint: look.paint, hair: look.hair }) : world.ow.walker(GFX.MON | species, dir, step);
       if (walkers.size > 300) walkers.delete(walkers.keys().next().value);
       walkers.set(k, s);
     }
@@ -108,9 +122,17 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
     for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) { const a = (y * s.width + x) * 4, b = (y * s.width + (s.width - 1 - x)) * 4; o[b] = s.rgba[a]; o[b + 1] = s.rgba[a + 1]; o[b + 2] = s.rgba[a + 2]; o[b + 3] = s.rgba[a + 3]; }
     f.blit(s.width, s.height, o, dx, dy);
   }
+  /** SITE CHOICE (RULES.md "Zones"): a pinned node's 8x8 box drawn as a ring, dark outside and light inside (dimmed while locked). */
+  function pinRing(f, b, open) {
+    const px = (x, y, c) => { if (x < 0 || y < 0 || x >= SCREEN_W || y >= SCREEN_H) return; const o = (y * SCREEN_W + x) * 4; f.rgba[o] = f.rgba[o + 1] = f.rgba[o + 2] = c; f.rgba[o + 3] = 255; };
+    const ring = (x0, y0, x1, y1, c) => { for (let x = x0; x <= x1; x++) { px(x, y0, c); px(x, y1, c); } for (let y = y0; y <= y1; y++) { px(x0, y, c); px(x1, y, c); } };
+    ring(b.x - 1, b.y - 1, b.x + b.w, b.y + b.h, 0);
+    ring(b.x, b.y, b.x + b.w - 1, b.y + b.h - 1, open ? 248 : 120);
+  }
   function worldMap(f, v) {
-    f.rgba.set(region.picture.rgba);
+    f.rgba.set(regionOfView(v).picture.rgba);
     for (const n of v.nodes) if (!n.open) shade(f, n.box, WORLD_SHADE.locked);
+    for (const n of v.nodes) if (n.pin) pinRing(f, n.box, n.open);     // a node with no map on the picture (Kanto's forest, Mt. Moon): its box, ringed
     const em = world.emotes[0];
     for (const n of v.nodes) if (n.next && n.open) f.blit(16, 16, em.frames[(v.tick >> 4) % em.frames.length], Math.round(n.cx - 8), n.box.y - 17 - ((v.tick >> 3) & 1));
     if (v.cursorNode >= 0) {
@@ -119,12 +141,12 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
       f.blit(6, 6, corners.bl, b.x - 4 - d, b.y + b.h - 2 + d); f.blit(6, 6, corners.br, b.x + b.w - 2 + d, b.y + b.h - 2 + d);
     }
     const mk = v.marker, s = walker(mk.species, mk.dir, mk.step, mk.look || null);
-    blitFlip(f, s, mk.x - (s.width >> 1), mk.y - s.height + 6);
+    blitFlip(f, s, mk.x - (s.width >> 1), Math.min(mk.y - s.height + 6, SCREEN_H - s.height));     // never cut off by the bottom edge
     header(f, v.header, 8, 120);
   }
   const centerPics = new Map();
   function centerRoom(f, c) {
-    const k = c.group + '.' + c.num;
+    const k = ZID + '#' + c.group + '.' + c.num;
     let pic = centerPics.get(k);
     if (!pic) {
       const m = world.map(c.group, c.num);
@@ -195,6 +217,7 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
   }
 
   function render(v, stageScreen, entry = null) {
+    useView(v);
     if (entry) { const f = new Frame(); entryScreen.draw(f, entry, v.tick | 0); return full(f.rgba); }
     if (v.scene === 'title') return titleScreen.render({ scene: 'title', tick: v.tick, title: v.title });
     if ((v.scene === 'battle' || v.scene === 'quick') && stageScreen) {
@@ -205,6 +228,26 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
     let f = new Frame();
     if (v.inner && stageScreen) { const r = stageScreen.render(v.inner); f.rgba.set(r.rgba); }
     switch (v.scene) {
+      case 'zone': {                                                        // CHOOSE A STARTING ZONE: the zones, the highlighted one's world picture + starters
+        bg(f, 0);
+        header(f, v.header, 8, 224);
+        const Z = v.zoneGeom;
+        for (const z of v.zones) {
+          ui.panel(f, Z.x, z.y, Z.w, Z.pitch - 4, z.on ? 'sel' : 'normal', true);
+          h.text(f, h.fitFont(z.label, Z.w - 14), z.label, Z.x + 12, z.y - 3, z.on ? TEXT.red : TEXT.dark);
+          const sf = h.fitFont(z.sub, Z.w - 14, ['small', 'smallNarrow']);
+          h.text(f, sf, h.fitText(sf, z.sub, Z.w - 14), Z.x + 12, z.y + 9);
+          if (z.on) h.text(f, 'normal', '{CURSOR}', Z.x + 2, z.y - 3);
+        }
+        const p = v.preview ? preview(v.preview) : null, px = Z.x + Z.w + 8, py = Z.y - 2, PW = 120, PH = 80;
+        ui.drawWindow(f, px, py, PW, PH);
+        if (p) f.blit(p.width, p.height, p.rgba, px, py);
+        else h.textCentre(f, 'small', h.fitText('small', v.loading || '', PW - 8), px + PW / 2, py + PH / 2 - 8);    // the zone's ROM is on the way
+        const pz = regions && v.preview ? regions[v.preview] : null, st = pz ? pz.story.starters : [], pui = (pz && pz.ui) || ui0;
+        ui.drawWindow(f, px, py + PH + 8, PW, 24);
+        st.forEach((s, i) => pui.drawIcon(f, s.species, px + 8 + i * 40, py + PH + 8, { bob: ((v.tick >> 4) & 1) === 1 && i === ((v.tick >> 6) % st.length), clip: [py + PH + 6, py + PH + 34], centerIn: [py + PH + 6, py + PH + 34] }));
+        break;
+      }
       case 'starter': {
         bg(f, 0);
         header(f, v.header, 8, 224);
