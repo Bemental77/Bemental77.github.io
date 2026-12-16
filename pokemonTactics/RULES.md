@@ -101,3 +101,35 @@ counter. The same seed and the same commands always give the same game in Node a
 - The camera stops above the map's last row that holds an open cell (on this map, the black wall row under the door).
 - The few words that are not in the ROM (POKeMON TACTICS, PLAYER PHASE, TURN 1, FIGHT, WAIT, END TURN, RANGE 1-2, NO TARGET, the forecast's HP / DMG /
   HIT / CRIT, ...) are listed in `js/words.js` and drawn in the ROM font.
+
+## The campaign (story v1)
+
+The title offers **NEW GAME** (the campaign), **QUICK BATTLE** (the one-stage Violet Gym battle above, unchanged), **CONTROLS**, and **CONTINUE**
+when a save exists (the newer of the campaign save and the quick battle's suspend save).
+
+| | | Source |
+|---|---|---|
+| The starters | the three Pokemon Elm's lab script shows (a `showmonpic` command at each of three offsets, checked at load), at the level the lab gives them | ROM (`story.manifest.json` offsets, `story.js`) |
+| The rival | the ROM's Cherrygrove script compares one variable with 0, 1, 2 and jumps to three `trainerbattle` commands; the test checks all of that. Which choice index is which starter is **inferred**: the original game's rule that the rival takes the starter strong against yours, and the test checks that the rival's species beats yours by the ROM's type table | ROM + **inference** |
+| Stage order | Cherrygrove (rival) -> Route 30 -> Route 31 -> Sprout Tower (two floors) -> Violet Gym, the original game's walkthrough order | **site choice** ("close enough", owner) |
+| Each stage | a ROM map cut to a rectangle; the enemy army is every listed ROM trainer's whole party at its ROM levels, moves, IVs and EVs; each trainer's units start at that trainer's own ROM object (the rival, who has none, at the ROM step trigger that starts his battle); you start at one of the map's ROM warps | ROM (ids) + **site choice** (the rectangle, the warp, which trainers share a stage) |
+| Stage names | the ROM's own map-section names (the town / route name the game shows), read through the ROM's section-name table | ROM |
+| Story text | each trainer's ROM intro line (its `trainerbattle` intro pointer, or the message its script shows just before the battle) at the start, the camera on that trainer; each trainer's ROM defeat line after the win. A name the game fills in at run time (the player's) is left out of a line | ROM |
+| Deploy | up to 4 of your roster, chosen before each stage (default: the first 4) | **site choice** |
+| EXP | the unit that knocks a foe out gets floor(floor(yield x L / 7) x 3 / 2): the Gen III trainer-battle formula with the ROM's EXP yield of the foe's species and the foe's level. No EXP share, no EXP for damage alone | ROM tables + **site choice** (KO-er only) |
+| Level-up | the ROM growth-rate table of the species (`pack.exp`); several levels at once if the EXP allows | ROM |
+| Moves | a member always knows the last four level-up moves of its level (the ROM learnset): the newest four are learned automatically | ROM + **site choice** |
+| Evolution | on reaching the level of a ROM level-up evolution with no extra condition (method 1), the member evolves into the ROM target | ROM |
+| Recruits | after a cleared stage, choose one of the defeated trainers' Pokemon (each species + level once) to join at its ROM level, or SKIP; at most 12 in the roster. Recruits use your squad's record rule (IV 31, nature 0, EV 0) | **site choice** |
+| Fainting | casual: every unit is back, at full HP, after the stage. Losing a stage: RETRY (a new seed) or BACK to the story map; nothing is lost | **site choice** |
+| Replaying | a cleared stage can be fought again from the story map (for EXP) | **site choice** |
+
+**Guesses noted (story v1, "close enough"):** the order of stages and which trainers share one stage are the walkthrough's, not a ROM table; the Sprout
+Tower floor 1 sage (trainer 577, map 24.2) is left out; the Route 31 Cooltrainer (trainer 864) is left out because the original game has no trainer
+there at this point; the stage rectangles and the player's warp are hand-picked; the starter-index to rival mapping is inferred (above).
+
+**The save** (`localStorage`, key `tactics.campaign.v1`, schema 1): `{ v: 1, kind, run: { starter, roster: [{ species, level, exp }], cleared },
+battle: null | { stage, deploy, roster, seed, commands }, at }`. It is written after every change: during a stage, after every sim command (a reload in
+the middle of a stage resumes in the middle, the same sim hash); after a stage, when the story map comes back (autosave). A save that does not parse
+or fails any check (`progress.js decodeSave`: schema, kind, every species known, levels 1-100, the battle's stage not past the progress, its deploy
+indexes in range, its commands a list) is never loaded: it is moved to `tactics.campaign.v1.bad` and the title offers no CONTINUE for it.

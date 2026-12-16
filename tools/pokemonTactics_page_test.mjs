@@ -89,8 +89,9 @@ async function desktopArm(page) {
   const visible = await page.eval(`[...document.querySelectorAll('#top button, #top a')].filter((e) => e.offsetParent !== null).map((e) => e.id || e.className)`);
   c.eq(visible.sort(), ['controlsBtn', 'fullBtn', 'homeLink'].sort(), 'the header carries Home, Fullscreen and Controls only', J(visible));
 
-  // the Controls panel from the in-canvas title menu: down, A -> open; B (Escape) closes
-  await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a);
+  // the title is the campaign's (NEW GAME, QUICK BATTLE, CONTROLS): the Controls panel from its CONTROLS row: down, down, A -> open; B (Escape) closes
+  c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'controls'], 'the title offers NEW GAME, QUICK BATTLE, CONTROLS');
+  await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a);
   await page.waitFor(`${H}.dialogOpen()`, { timeoutMs: 10000 }).catch(() => false);
   c.ok(await page.eval(`${H}.dialogOpen() && !document.getElementById('controlsDialog').hidden`), 'the title CONTROLS row opens the Controls panel');
   await shot(page, 'd02_controls');
@@ -98,6 +99,9 @@ async function desktopArm(page) {
   c.ok(!(await page.eval(`${H}.dialogOpen()`)), 'Escape closes the Controls panel');
   await page.eval(`document.getElementById('hub').focus()`);
   await page.press(...KEY.up); await sleep(80);
+  c.eq((await page.eval(`${H}.cview()`)).title.menu.cursor, 1, 'the cursor is on QUICK BATTLE');
+  await page.press(...KEY.a); await sleep(80);
+  c.eq(await page.eval(`${H}.stageId()`), 'violet-gym', 'QUICK BATTLE starts the one-stage Violet Gym battle');
 
   // the whole game by keyboard
   const p = makePlayer(g);
@@ -157,8 +161,8 @@ async function mobileArm(page) {
   await sleep(700);
   c.eq(await page.eval('document.body.dataset.pad'), 'on', 'mobile: the touch pad is shown');
   await shot(page, 'm01_title');
-  const geom = T.GEOM;
-  await tapLogical(page, geom.titleMenu.x + 10, geom.titleMenu.y + 4);          // START
+  const tmenu = (await page.eval(`${H}.cview()`)).title.menu, qi = tmenu.rows.findIndex((r) => r.id === 'quick');
+  await tapLogical(page, tmenu.x + 10, tmenu.y + qi * tmenu.pitch + 4);          // QUICK BATTLE
   let units = 0, taps = 1;
   for (let guard = 0; guard < 400; guard++) {
     const m = await page.eval(`${H}.model()`), v = T.view(m);

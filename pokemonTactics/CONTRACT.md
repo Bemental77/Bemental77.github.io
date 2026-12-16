@@ -443,3 +443,17 @@ Extra exports beyond the signatures above (all pure):
 - `sim.js` createState: a unit's spawn cell is the first BFS cell with no unit directly above or below it, else the first BFS cell (`create-state`, mutant S26).
 - `units.js` `offReason(mv)`: a damaging move whose mechanics are more than one plain hit is `kind: 'off'` (effect kinds in `OFF_EFFECT_KINDS`, `strikeCount > 1`, raw byte 5 bit 0 (2-5 hits) or bit 1 (the user faints), an ADDITIONAL `recharge` / `rampage`). No M1 move changes kind (`rom_test` F6-F7, F25-F26).
 - `model.js` / `screen.js`: overlay layers (reach steady, attack ring blinking, aim cells blinking, hit cells steady), darkening by the GBA's BLDY on the 5-bit value (`screen.js` `bldy`), a hold after every HP drain with no line after it, the exchange windows kept open into a counter, ROM stat words and adverbs, the ROM no-effect line, the camera stopping above the map's last open row, the cursor unit drawn on top, foes' windows on the right, the intro camera on the foe, FIGHT/BACK chips at the picture's edge, NO TARGET in the move panel, the target count in the forecast.
+
+## 13. Campaign additions (story v1)
+
+- **sim.createState**: a unit may carry `anchor` (a cell). It spawns by `spawnCells` from that cell instead of `anchors[side]`. Units without it are
+  placed exactly as before (the quick battle's hashes and goldens are unchanged).
+- **units.js**: `memberUnits(pack, members)` (the roster, each at its own level, the squad's record rule) and `armyUnits(pack, trainers, anchors)` (several
+  trainers' parties as one army `F0..`, each unit with `anchor` = its trainer's cell and `trainer` = the trainer's index).
+- **field.js**: `loadCampaignStage(world, entry)` -> `{ id, map, rect, raw, anchors, trainerAnchors }` (a trainer anchors at its ROM object, `object:
+  localId`, or at a ROM coord event, `coord: index`).
+- **model.js**: `begin(seed, save?)` starts (or resumes) a game already on the map; `env.intro = [{ cell, text }]` is read first (the camera on each
+  cell); `env.campaign` makes the last trainer's first unit the leader the camera shows for the challenge.
+- **game.js**: `buildKit({ rom, textManifest })` decodes the shared ROM pieces once; `buildGame` takes an optional `kit`; `buildCampaignStage(kit, { entry,
+  trainers, members })`.
+- **story.js / progress.js / campaign.js / campaign_screen.js / campaign_game.js**: see their headers. All pure ES modules (no DOM, clock or storage).
