@@ -2,7 +2,10 @@
 //
 //   const cs = createCampaignScreen({ ui, titleScreen, world, region });   // titleScreen: the quick battle's screen.js (its title picture is reused);
 //                                                                         // world: world_rom.js; region: world.js loadRegion (the region map)
-//   cs.render(view, stageScreen)                                    // stageScreen: the live stage's screen.js (null when no stage is up)
+//   cs.render(view, stageScreen, entry)                             // stageScreen: the live stage's screen.js (null when no stage is up); entry: an open
+//                                                                   // text entry's view (the Arena's textentry.js), drawn over everything by its own renderer
+// THE TRAINER (the Arena account): the TRAINER screen draws the ROM front figure (speciesgfx.js trainerFront) and the ROM walker of the look in its ROM
+// colours (look_paint.js), the world-map marker is that walker, and the battle intro shows the front figure beside the first PLAYER PHASE banner.
 //
 // EVERY PIXEL IS THE ROM'S, as in screen.js: the battle backgrounds (ui.env), the front sprites of the starters (ui.sprite), the party icons
 // (ui.drawIcon), the party-menu panels (ui.panel), the window ring (ui.drawWindow), the message box and the fonts (frame.js helpers), THE WORLD MAP
@@ -15,6 +18,10 @@
 import { Frame, makeHelpers, SCREEN_W, SCREEN_H } from './frame.js';
 import { bldy } from './screen.js';
 import { GFX } from '../../pokemonarena/js/world_rom.js';
+import { lookPaint } from '../../pokemonarena/js/look_paint.js';
+import { trainerFront } from '../../pokemonarena/js/speciesgfx.js';
+import { bitmapToRGBA } from '../../pokemonarena/js/gfxcodec.js';
+import { createTextEntryScreen } from '../../pokemonarena/js/textentry_screen.js';
 
 export const WORLD_SHADE = Object.freeze({ locked: 8 });     // BLDY EVY of a node the story has not reached yet
 
@@ -56,12 +63,24 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
 
   /* ---- the world map pieces ---- */
   const walkers = new Map();
-  function walker(species, dir, step) {
-    const k = species + ':' + dir + ':' + step;
+  function walker(species, dir, step, look = null) {
+    const k = (look ? 'w' + look.gfx + ':' + look.paint + ':' + look.hair : species) + ':' + dir + ':' + step;
     let s = walkers.get(k);
-    if (!s) { s = world.ow.walker(GFX.MON | species, dir, step); walkers.set(k, s); }
+    if (!s) {
+      s = look ? lookPaint(world).walker(look.gfx, dir, step, { paint: look.paint, hair: look.hair }) : world.ow.walker(GFX.MON | species, dir, step);
+      if (walkers.size > 300) walkers.delete(walkers.keys().next().value);
+      walkers.set(k, s);
+    }
     return s;
   }
+  const fronts = new Map();
+  function front(pic) {
+    if (!Number.isInteger(pic)) return null;
+    let s = fronts.get(pic);
+    if (s === undefined) { try { const t = trainerFront(ui.rom, pic); s = { width: t.bitmap.width, height: t.bitmap.height, rgba: bitmapToRGBA(t.bitmap, t.palette, { transparent0: true }) }; } catch (_e) { s = null; } fronts.set(pic, s); }
+    return s;
+  }
+  const entryScreen = createTextEntryScreen(ui, h);
   const corners = (() => {
     const f = new Frame(); f.rgba.fill(0);
     ui.drawWindow(f, 6, 6, 16, 16);
@@ -89,7 +108,7 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
       f.blit(6, 6, corners.tl, b.x - 4 - d, b.y - 4 - d); f.blit(6, 6, corners.tr, b.x + b.w - 2 + d, b.y - 4 - d);
       f.blit(6, 6, corners.bl, b.x - 4 - d, b.y + b.h - 2 + d); f.blit(6, 6, corners.br, b.x + b.w - 2 + d, b.y + b.h - 2 + d);
     }
-    const mk = v.marker, s = walker(mk.species, mk.dir, mk.step);
+    const mk = v.marker, s = walker(mk.species, mk.dir, mk.step, mk.look || null);
     blitFlip(f, s, mk.x - (s.width >> 1), mk.y - s.height + 6);
     header(f, v.header, 8, 120);
   }
@@ -131,9 +150,48 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
     h.chip(f, v.chip, v.chip.label, true);
   }
 
-  function render(v, stageScreen) {
+  function profile(f, v) {
+    bg(f, 0);
+    header(f, v.header, 8, 80);
+    const d = v.draft;
+    ui.drawWindow(f, 8, 26, 64, 64);
+    const fr = front(d.front);
+    if (fr) f.blit(fr.width, fr.height, fr.rgba, 8, 26);
+    if (Number.isInteger(d.gfx)) { const w = walker(0, 'down', [1, 0, 2, 0][(v.tick >> 4) & 3], { gfx: d.gfx, paint: d.paint, hair: d.hair }); blitFlip(f, w, 86 - (w.width >> 1), 92 - w.height); }
+    ui.drawWindow(f, 8, 96, 80, 14);
+    const nm = d.name || '';
+    if (nm) { const nf = h.fitFont(nm, 78); h.text(f, nf, h.fitText(nf, nm, 78), 9, 95); }
+    ui.drawWindow(f, 8, 116, 80, 38);
+    v.stats.forEach((s, i) => h.text(f, h.fitFont(s, 78, ['smallNarrow']), s, 9, 113 + i * 12));
+    const g = v.menu;
+    ui.drawWindow(f, g.x, g.y, g.w, g.rows.length * g.pitch);
+    g.rows.forEach((r, i) => {
+      const y = g.y + i * g.pitch + 1;
+      h.text(f, h.fitFont(r.label, 56), r.label, g.x + 12, y);
+      if (r.value) {
+        const vx = g.x + 62, vw = g.w - 64, vf = h.fitFont(r.value, vw - (r.arrows ? 16 : 0));
+        if (r.arrows && i === g.cursor) { h.text(f, 'normal', '{LEFT}', vx, y); h.textRight(f, 'normal', '{RIGHT}', g.x + g.w - 1, y); }
+        h.textCentre(f, vf, h.fitText(vf, r.value, vw - (r.arrows ? 16 : 0)), vx + vw / 2, y);
+      }
+      if (i === g.cursor) h.text(f, 'normal', '{CURSOR}', g.x + 2, y);
+    });
+    if (v.msg) h.drawMessage(f, v.msg);
+  }
+  function battleIntro(f, it) {
+    const fr = front(it.front);
+    ui.drawWindow(f, 6, 34, 64, 64);
+    if (fr) f.blit(fr.width, fr.height, fr.rgba, 6, 34);
+    if (it.name) { ui.drawWindow(f, 6, 106, 64, 14); const nf = h.fitFont(it.name, 62); h.textCentre(f, nf, h.fitText(nf, it.name, 62), 38, 105); }
+  }
+
+  function render(v, stageScreen, entry = null) {
+    if (entry) { const f = new Frame(); entryScreen.draw(f, entry, v.tick | 0); return full(f.rgba); }
     if (v.scene === 'title') return titleScreen.render({ scene: 'title', tick: v.tick, title: v.title });
-    if ((v.scene === 'battle' || v.scene === 'quick') && stageScreen) return stageScreen.render(v.inner);
+    if ((v.scene === 'battle' || v.scene === 'quick') && stageScreen) {
+      const r = stageScreen.render(v.inner);
+      if (!v.intro) return r;
+      const f = new Frame(); f.rgba.set(r.rgba); battleIntro(f, v.intro); return full(f.rgba);
+    }
     let f = new Frame();
     if (v.inner && stageScreen) { const r = stageScreen.render(v.inner); f.rgba.set(r.rgba); }
     switch (v.scene) {
@@ -178,6 +236,7 @@ export function createCampaignScreen({ ui, titleScreen, world = null, region = n
         break;
       }
       case 'member': memberCard(f, v); break;
+      case 'profile': profile(f, v); break;
       case 'deploy': case 'recruit': case 'gain': case 'party': {
         bg(f, 0);
         if (v.foes) {        // a wild battle: the header holds the wild Pokemon's party icons

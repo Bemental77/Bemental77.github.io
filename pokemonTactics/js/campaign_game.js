@@ -4,7 +4,10 @@
 //
 //   const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 //   G.C (campaign.js), G.render(c) -> { width, height, rgba }, G.stage(c) -> { game, model } | null, G.story, G.kit, G.quick, G.region (world.js),
-//   G.saveWorld (progress.js decodeSave's world argument)
+//   G.saveWorld (progress.js decodeSave's world argument), G.looks (trainer.js trainerOptions)
+//   G.press(c, a) / G.pointer(c, ev) / G.type(c, input) / G.tick(c) -> { model, effects }: C's, with THE TEXT ENTRY in front of it: a nameEntry effect
+//   opens the Arena's own text entry (textentry.js, charset 'name', at most NAME_MAX letters); while it is open every input goes to it, and its OK hands
+//   the name to C.setName. G.entry() is its view (null when closed). G.render(c) draws it over the picture.
 //
 // Pure ES module: no DOM, no clock, no storage. NOTHING ROM-DERIVED IS WRITTEN HERE.
 
@@ -14,6 +17,9 @@ import { loadRegion } from './world.js';
 import { memberUnits } from './units.js';
 import { createCampaign } from './campaign.js';
 import { createCampaignScreen } from './campaign_screen.js';
+import { trainerOptions, NAME_MAX } from './trainer.js';
+import { word } from './words.js';
+import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null }) {
   const kit = kit0 || buildKit({ rom, textManifest });
@@ -29,12 +35,33 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     if (!u) { const x = memberUnits(kit.pack, [{ species: m.species, level: m.level, exp: 0 }])[0]; u = { maxHp: x.maxHp, stats: x.stats, moves: x.moves.map((mv) => ({ id: mv.id, pp: mv.pp, maxPp: mv.maxPp })) }; statsMemo.set(k, u); }
     return u;
   };
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, stats, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r) });
+  const looks = trainerOptions(rom || kit.rom, kit.world);
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, stats, looks, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r) });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region });
-  const render = (c) => { const s = C.stage(c); return screen.render(C.view(c), s ? s.game.screen : null); };
+  const slot = createEntrySlot();
+  let done = null;
+  function opened(r) {
+    for (const e of r.effects || []) if (e.type === 'nameEntry') {
+      slot.open({ id: 'name', title: word('yourName'), value: e.value || '', max: NAME_MAX, charset: 'name' }, (res) => { done = { res, thenSave: !!e.thenSave }; return []; });
+    }
+    return r;
+  }
+  function viaEntry(c, fn) {
+    fn();
+    if (!done) return { model: c, effects: [] };
+    const d = done; done = null;
+    if (!d.res.ok) return { model: c, effects: [{ type: 'nameCancel' }] };
+    const r = C.setName(c, d.res.value, d.thenSave);
+    return { model: r.model, effects: [{ type: 'nameDone', value: d.res.value }, ...r.effects] };
+  }
+  const press = (c, a) => (slot.isOpen() ? viaEntry(c, () => slot.press(a)) : opened(C.press(c, a)));
+  const pointer = (c, ev) => (slot.isOpen() ? viaEntry(c, () => slot.pointer(ev)) : opened(C.pointer(c, ev)));
+  const type = (c, input) => (slot.isOpen() ? viaEntry(c, () => slot.type(input)) : { model: c, effects: [] });
+  const tick = (c) => C.tick(c);
+  const render = (c) => { const s = C.stage(c); return screen.render(C.view(c), s ? s.game.screen : null, slot.view()); };
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };
   /** progress.js decodeSave's world argument: the node ids, the start, each stage's node, which nodes hold wild battles. */
   const saveWorld = { ids: region.nodes.map((n) => n.id), start: region.nodes[region.start].id, nodeOfStage: (i) => region.nodes[C.nodeOfStage(i)].id, wild: (id) => region.nodes.some((n) => n.id === id && !!n.wild && !!n.field) };
-  return { kit, quick, story, region, stageGame, wildGame, stats, saveWorld, C, screen, render, said };
+  return { kit, quick, story, region, stageGame, wildGame, stats, saveWorld, C, screen, render, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close() };
 }
