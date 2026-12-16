@@ -272,12 +272,15 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     fc.labels.forEach((lb, i) => h.textCentre(f, 'small', lb, mid, fc.y + 14 + i * 12 - 3, TEXT.dark));
     for (const c of fc.chips) h.chip(f, c, c.label, c.on);
     gs.forecastMark(f, fc);                                   // [genre:screen] the terrain's +AVO beside HIT
-    // [track-b:support] begin -- a side's support bonus (support.js) beside its HP: SUP+n (n is its HIT and its AVO bonus)
+    // [track-b:support] begin -- a side's support bonus (support.js) on its HIT row, after the value and any terrain mark: SUP+n (n is its HIT and its AVO bonus), in the ROM's orange (a bonus, not the red of a penalty)
     for (const [u, right] of [[fc.left, false], [fc.right, true]]) {
       if (!u || !(u.sup > 0)) continue;
-      const s = word('supMark', { n: u.sup }), y = fc.y + 14 - 3;
-      if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - 40 - h.width('small', String(u.hp)) - 3, y + 1, TEXT.red);
-      else h.text(f, 'smallNarrow', s, fc.x + 40 + h.width('small', String(u.hp)) + 3, y + 1, TEXT.red);
+      const s = word('supMark', { n: u.sup }), y = fc.y + 14 + 2 * 12 - 3;
+      const hv = u.hit === null || u.hit === undefined ? word('none') : String(u.hit);
+      const tw = u.terr && !(u.hit === null || u.hit === undefined) ? h.width('smallNarrow', word('txMinus', { n: u.terr })) + 3 : 0;
+      const off = h.width('small', hv) + 3 + tw;
+      if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - 40 - off, y + 1, TEXT.orange);
+      else h.text(f, 'smallNarrow', s, fc.x + 40 + off, y + 1, TEXT.orange);
     }
     // [track-b:support] end
   }

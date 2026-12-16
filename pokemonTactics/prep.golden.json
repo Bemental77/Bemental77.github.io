@@ -3,7 +3,7 @@
  "note": "FNV-1a 32 of the 240x160 RGBA of each named PREPARATIONS / PROMOTION / SUPPORTS frame (tools/pokemonTactics_prep_test.mjs --update). Hashes only: no pixels.",
  "frames": {
   "bond-screen": "2b62197e",
-  "forecast-support": "31f79b40",
+  "forecast-support": "7133942c",
   "member-card-support-chip": "4afee6b8",
   "member-supports": "05862ef2",
   "prep-deploy": "fe368d9b",

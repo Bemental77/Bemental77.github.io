@@ -815,6 +815,7 @@ export function createCampaign(host) {
     else if (c.scene === 'member') { if (hit.i === 1) return click ? press(c, 'x') : { model: c, effects: [] }; /* [track-b:support] the SUPPORT chip; i 0: the SWAP chip */ }
     else if (c.scene === 'promote') c.promo.cur = hit.i;          // [track-b:promote] the branch choice
     else if (c.scene === 'bag') { if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i; }
+    else if (c.scene === 'fmode' && hit.i !== c.cur) { c.cur = hit.i; return { model: c, effects: [] }; }   // [fix:fmode] a first tap on the other mode shows its rule in the message box; a tap on the shown one picks it
     else c.cur = hit.i;
     if (!click) return { model: c, effects: c.scene === 'zone' && LIST()[c.cur] && !LIST()[c.cur].ready ? [{ type: 'zoneList' }] : [] };
     return press(c, 'a');
