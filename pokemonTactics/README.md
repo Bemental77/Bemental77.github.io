@@ -44,6 +44,32 @@ Arrows / WASD move the cursor. M (or Z, Enter, Space) is A. N (or X, Backspace, 
 menu row to choose it. A click or tap also skips a message. Keys and controller buttons can be changed in the Controls panel. Bindings are stored
 under `tactics.bindings`.
 
+## Touch controls: research and decisions
+
+The touch pad (`index.html`'s `<style>`; the Arena's shared `arena.css` / `input.css` are unchanged) is built from documented rules, not taste. Each
+rule id below also appears in the comment block in `index.html`, and `tools/pokemonTactics_controls_test.mjs` measures every one of them at 360x780,
+390x844, 412x917, 430x932, 844x390 and 932x430, in the normal layout and in fullscreen. Direct touch on the picture stays the first path (tap a unit,
+tap a cell, tap a menu row); the pad is the second, for precise cursor work (Apple: "consider letting players tap objects to select them").
+Millimetres are converted at 0.1875 mm per CSS px, INFERRED from Google's "48x48dp results in a physical size of about 9mm"; the real figure on a
+given phone is not measured.
+
+| Decision | Rule it follows | Source |
+|---|---|---|
+| S1: d-pad arms, A, B are at least 52 px (portrait 56 / 64; fullscreen sideways 52 / 56, not the Arena's 44) | 9.6 mm for serial thumb tapping (Parhi et al. 2006); Apple's 44 pt plus Hoober's "about 20% larger"; Li et al. 2021: 12 mm buttons were 100 % accurate two-thumbed | https://www.telerik.com/docs/default-source/blogs-docs/parhi-mobilehci06-pdf , https://developer.apple.com/design/human-interface-guidelines/game-controls , https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php , https://arxiv.org/pdf/2110.08753 |
+| S2: L, R, INFO, MENU are at least 48 x 48 px | Google "at least 48x48dp"; WCAG 2.5.5 44 x 44; Apple menus at least 28 x 28 pt | https://support.google.com/accessibility/android/answer/7101858 , https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html |
+| G1: at least 12 px between targets of different functions (the picture, header and exit buttons included); the four d-pad arms are one control | Apple "about 12 points of padding around elements that include a bezel" (more than Google's 8dp; NN/g's 2 mm); Delta's d-pad is "only one [mapping] for the entire D-Pad" | https://developer.apple.com/design/human-interface-guidelines/accessibility , https://www.nngroup.com/articles/touch-target-size/ , https://noah978.gitbook.io/delta-docs/skins |
+| G2: MENU keeps at least 32 px (about 6 mm) from every other target, the picture included, and sits on the d-pad side, never near A | MENU's map menu opens on END TURN, so a slip onto MENU followed by an intended A ends the turn. Hoober: accuracy is 12 mm at the corners (a 6 mm radius), so a tap aimed at another control's centre misses MENU; "design to avoid catastrophic actions" next to frequent ones; Microsoft: targets "that have severe consequences if touched in error should have greater padding" | https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php , https://learn.microsoft.com/en-us/windows/apps/design/input/guidelines-for-targeting |
+| P1: L and R are a mirrored pair: same size, same top, same inset from their own edge, the top row of the controls above the d-pad and A / B | Delta's GBA skin (`"l"` x 0 y 2, `"r"` x 212 y 2, 108 x 30 each, above the d-pad and A / B) and RetroArch's gba.cfg (`l,0.104,0.619` / `r,0.896,0.619`); Apple maps the shoulders to navigate left / right | https://raw.githubusercontent.com/rileytestut/GBADeltaCore/HEAD/GBADeltaCore/Controller%20Skin/info.json , https://raw.githubusercontent.com/libretro/common-overlays/HEAD/gamepads/gba/gba.cfg |
+| P2: portrait: INFO centred between L and R at their height, MENU centred above it at the top of the controls; landscape: MENU in the d-pad's column, INFO in A / B's; d-pad on the left, A high and outer, B low and inner | RetroArch gba.cfg puts select centred at L / R's height; Apple: "Place secondary controls, like menus, at the top of the screen" and "players expect to control movement using the left side"; Delta's A / B frames | https://raw.githubusercontent.com/libretro/common-overlays/HEAD/gamepads/gba/gba.cfg , https://developer.apple.com/design/human-interface-guidelines/game-controls |
+| P3: nothing off-screen or over the picture; the body keeps its `env(safe-area-inset-*)` padding, so no control is flush with the glass | Apple: "Take into account the device's boundaries and safe areas"; Hoober: "phones are not flat", edges are worse | https://developer.apple.com/design/human-interface-guidelines/game-controls , https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php |
+| P4: landscape: the d-pad and A / B sit at the bottom of their side columns, their centres 13.8-41.3 mm from their lower corner; L / R in the top corners | Li et al. 2021 (two thumbs, landscape): most comfortable radius 27.5-41.3 mm from the lower corner, 13.8-27.5 mm the secondary zone; Delta's landscape skin puts L / R in the top corners | https://arxiv.org/pdf/2110.08753 |
+| F1: a pressed button glows well past its own edge | Apple: a press state "they can see even when their finger is covering the control"; buttons fire on touch-down (Apple sample: `minimumPressDuration = 0`) | https://developer.apple.com/design/human-interface-guidelines/game-controls |
+| Portrait is the main case | Hoober: of two-handed users, 90 % held the phone upright | https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php |
+
+Not done, and why: haptics (iOS Safari has no `navigator.vibrate`, and Delta makes it a setting, so it needs a toggle); action labels in place of
+L / R (Apple advises against controller letters, but the game's own text says L / R); the map menu still opens with its cursor on END TURN (a
+`model.js` change, outside this pad).
+
 ## Tests
 
 Run from the repo root, one at a time:
@@ -54,6 +80,7 @@ node tools/pokemonTactics_rom_test.mjs          # the ROM side: stage, trainer, 
 node tools/pokemonTactics_screen_test.mjs       # key frames of a whole scripted game vs screen.golden.json (--update to rewrite)
 node tools/pokemonTactics_rule_audit_test.mjs   # the asset rule: files, manifest keys, drawing, every drawn string accounted for
 TACTICS_PORT=8400 TACTICS_CDP=9600 node tools/pokemonTactics_page_test.mjs   # headless Chrome (muted, throwaway profile): keyboard win, tap turn, error screens
+TACTICS_PORT=9300 TACTICS_CDP=10500 node tools/pokemonTactics_controls_test.mjs   # the touch pad against its rules at 6 sizes x normal / fullscreen, and every button tapped
 node tools/pokemonTactics_campaign_test.mjs    # the campaign: ROM story, progression math, save + corruption, stage sanity, a Node journey
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_campaign_test.mjs   # + phone journey: new game, starter, stage 1, reload, CONTINUE, mid-stage reload
 ```

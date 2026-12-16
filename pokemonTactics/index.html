@@ -11,21 +11,71 @@
   <link rel="stylesheet" href="/pokemonarena/arena.css" />
   <link rel="stylesheet" href="/pokemonarena/input.css" />
   <style>
-    /* Tactics' extra pad buttons, laid out like a GBA (the Arena's shared CSS is unchanged): L over the d-pad and R over A/B, one shoulder button per
-       thumb; INFO / MENU (Select / Start) in their own row UNDER the d-pad, well clear of A/B so the most-pressed buttons have no neighbour to mis-hit. */
-    #dpad { grid-template-rows: 52px repeat(3, 56px) 40px; grid-template-areas: "l l ." ". up ." "left . right" ". down ." "mini mini mini"; }
-    #bL { grid-area: l; justify-self: start; align-self: start; }
-    #dpad { row-gap: 4px; } #dpad #bL { margin-bottom: 12px; }
-    #dpad .minirow { grid-area: mini; display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
-    #ab .abrow.mini { justify-content: flex-end; width: 100%; margin-bottom: 10px; }
-    .pbtn.mini, #ab .pbtn.mini { width: 76px; height: 40px; border-radius: 12px; font-size: 14px; letter-spacing: 0.5px; }
-    #dpad .minirow .pbtn.mini { width: 82px; }
-    #ab { gap: 4px; }
-    @media (max-width: 380px) { #dpad .minirow .pbtn.mini { width: 70px; } .pbtn.mini, #ab .pbtn.mini { width: 66px; } }
-    body[data-full="1"][data-layout="landscape"] #dpad { grid-template-rows: 44px repeat(3, 44px) 34px; }
-    body[data-full="1"][data-layout="landscape"] .pbtn.mini, body[data-full="1"][data-layout="landscape"] #ab .pbtn.mini { height: 34px; width: 60px; font-size: 12px; }
-    body[data-full="1"][data-layout="landscape"] #dpad .minirow .pbtn.mini { width: 62px; }
-    body[data-full="1"][data-layout="landscape"] #dpad .minirow { margin-top: 8px; }
+    /* TACTICS TOUCH PAD (the Arena's shared CSS is unchanged; everything here is the page's own). Every number traces to a documented rule; the full
+       table with URLs is README.md "Touch controls: research and decisions", and tools/pokemonTactics_controls_test.mjs measures each rule at 6 sizes x
+       normal / fullscreen. 1 CSS px ~ 0.1875 mm on a phone is INFERRED from Google's "48x48dp ... about 9mm".
+       S1  d-pad arms, A, B (frequent, serial taps) >= 52 px (Parhi 2006: 9.6 mm serial ~ 51 px; Apple 44 pt + Hoober's 20 % ~ 53). Portrait 56 / 64.
+       S2  L, R, INFO, MENU >= 48 x 48 px (Google 48dp; WCAG 2.5.5 44; Apple menus 28 pt).
+       G1  >= 12 px between controls of different functions (Apple HIG: "about 12 points of padding around elements that include a bezel"; > Google 8dp).
+       G2  MENU (its first row is END TURN, so MENU then A ends the turn) keeps >= 32 px (~6 mm) from EVERY other target, the picture included: a tap
+           aimed at another control's centre then misses MENU by more than Hoober's 12 mm worst-case (corner) accuracy circle (radius 6 mm). It sits on
+           the d-pad side, never near A (Hoober / Microsoft: keep catastrophic targets away from frequent ones, with greater padding).
+       P1  L and R are a mirrored pair: same size, same top, same inset from their own edge, the top row of the controls above the d-pad and A / B
+           (Delta's GBA skin and RetroArch's gba.cfg both do exactly this; Apple's mapping: shoulders = navigate left / right).
+       P2  INFO and MENU (Select / Start) sit between L and R / at the top of the controls (RetroArch gba.cfg: select centred at L / R's height;
+           Apple: "Place secondary controls, like menus, at the top"); d-pad left (Apple: movement on the left), A high and outer, B low and inner (Delta).
+       P3  nothing off-screen or under the picture; the body's safe-area padding is kept (Apple: safe areas; Hoober: "phones are not flat").
+       P4  landscape: d-pad and A / B at the bottom of their side columns, near the lower corners where Li et al. 2021 measured the most comfortable
+           two-thumb zone; L / R in the top corners (Delta's landscape skin).
+       F1  a pressed button glows well past its own edge (Apple: a press state visible "even when their finger is covering the control"). */
+    body[data-pad="on"] .pbtn.down { box-shadow: 0 0 0 3px var(--accent), 0 0 16px 10px rgba(102, 170, 255, .55); }
+    /* the shoulder and Select / Start buttons are flat pills the same shape on both sides (the Arena's #ab rule would make R and INFO round and 22 px) */
+    body[data-pad="on"] #dpad .pbtn.mini, body[data-pad="on"] #ab .pbtn.mini { font-size: 15px; letter-spacing: 0.5px; border-radius: 12px; }
+    #dpad #bStart, #ab #bX { font-size: 13px; }
+
+    /* PORTRAIT: the two clusters share ONE full-width grid area and the same row template, so their rows line up exactly (L level with R, INFO
+       centred between them, MENU centred above INFO). #ab lies over #dpad; it lets taps through except on its own buttons. */
+    body[data-pad="on"][data-layout="portrait"] #play { grid-template-columns: 1fr; grid-template-areas: "screen" "pads"; }
+    body[data-pad="on"][data-layout="portrait"] #dpad, body[data-pad="on"][data-layout="portrait"] #ab {
+      grid-area: pads; justify-self: stretch; width: 100%; padding-top: 22px;                                        /* 10 px grid gap + 22 = G2's 32 px from the picture */
+      display: grid; row-gap: 4px; column-gap: 4px; grid-template-rows: 48px 24px 52px 8px 56px 56px 56px;           /* MENU / 24 / L R INFO / 8 / the d-pad rows */
+    }
+    body[data-pad="on"][data-layout="portrait"] #dpad { grid-template-columns: repeat(3, 56px) 1fr; grid-template-areas: "menu menu menu menu" ". . . ." "l l l l" ". . . ." ". up . ." "left . right ." ". down . ."; }
+    body[data-pad="on"][data-layout="portrait"] #ab { grid-template-columns: 1fr; grid-template-areas: "menu" "." "lr" "." "ab" "ab" "ab"; pointer-events: none; }
+    body[data-pad="on"][data-layout="portrait"] #ab .pbtn { pointer-events: auto; }
+    body[data-pad="on"][data-layout="portrait"] #bStart { grid-area: menu; justify-self: center; align-self: start; width: 80px; height: 48px; }
+    body[data-pad="on"][data-layout="portrait"] #bL { grid-area: l; justify-self: start; width: 100px; height: 52px; }
+    body[data-pad="on"][data-layout="portrait"] #bR { grid-area: lr; justify-self: end; width: 100px; height: 52px; }
+    body[data-pad="on"][data-layout="portrait"] #bX { grid-area: lr; justify-self: center; align-self: center; width: 80px; height: 48px; }
+    body[data-pad="on"][data-layout="portrait"] #ab .abrow { grid-area: ab; justify-self: end; align-self: center; gap: 12px; pointer-events: none; }
+    @media (max-width: 359px) {
+      body[data-pad="on"][data-layout="portrait"] #bL, body[data-pad="on"][data-layout="portrait"] #bR { width: 84px; }
+      body[data-pad="on"][data-layout="portrait"] #bX, body[data-pad="on"][data-layout="portrait"] #bStart { width: 64px; }
+      body[data-pad="on"][data-layout="portrait"] #dpad { grid-template-columns: repeat(3, 48px) 1fr; grid-template-rows: 48px 24px 52px 8px 48px 48px 48px; }
+      body[data-pad="on"][data-layout="portrait"] #ab { grid-template-rows: 48px 24px 52px 8px 48px 48px 48px; }
+    }
+
+    /* LANDSCAPE: a side column each; the top row is [L (outer) | 32 px | MENU] on the left and [INFO | 32 px | R (outer)] on the right, the d-pad and A / B
+       at the bottom. Both columns have the same width and rows (mirror). MENU's right edge is 24 px inside its column + the grid gap from the picture. */
+    body[data-pad="on"][data-layout="landscape"] #play { flex: 1 1 auto; align-items: stretch; column-gap: 12px; }       /* G1 between the inner arms and the picture */
+    body[data-pad="on"][data-layout="landscape"] #screenWrap { align-self: center; }
+    body[data-pad="on"][data-layout="landscape"] #dpad, body[data-pad="on"][data-layout="landscape"] #ab {
+      --arm: 56px; --sh: 72px; align-self: stretch; padding-top: 8px; display: grid; row-gap: 4px; column-gap: 4px; width: calc(3 * var(--arm) + 8px);
+      grid-template-rows: 52px minmax(24px, 1fr) repeat(3, var(--arm));
+    }
+    body[data-pad="on"][data-layout="landscape"] #dpad { grid-template-columns: repeat(3, var(--arm)); grid-template-areas: "top top top" ". . ." ". up ." "left . right" ". down ."; }
+    body[data-pad="on"][data-layout="landscape"] #ab { grid-template-columns: 1fr; grid-template-areas: "top" "." "ab" "ab" "ab"; }
+    body[data-pad="on"][data-layout="landscape"] #dpad .pbtn:not(.mini) { width: var(--arm); height: var(--arm); }
+    body[data-pad="on"][data-layout="landscape"] #dpad #bL { grid-area: top; justify-self: start; align-self: start; width: var(--sh); height: 52px; }
+    body[data-pad="on"][data-layout="landscape"] #dpad #bStart { grid-area: top; justify-self: start; align-self: start; margin-left: calc(var(--sh) + 32px); width: 48px; height: 48px; }
+    body[data-pad="on"][data-layout="landscape"] #ab #bR { grid-area: top; justify-self: end; align-self: start; width: var(--sh); height: 52px; }
+    body[data-pad="on"][data-layout="landscape"] #ab #bX { grid-area: top; justify-self: end; align-self: start; margin-right: calc(var(--sh) + 32px); width: 48px; height: 48px; }
+    body[data-pad="on"][data-layout="landscape"] #ab .abrow { grid-area: ab; justify-self: end; align-self: end; gap: 12px; }
+    /* fullscreen sideways: the header is gone and the floating exit button (44 px at the top left) takes the corner, so both columns start 60 px down (G1 from it); the
+       arms stay at 52 px (S1) instead of the Arena's 44, A / B at 56 */
+    body[data-pad="on"][data-full="1"][data-layout="landscape"] #dpad, body[data-pad="on"][data-full="1"][data-layout="landscape"] #ab { --arm: 52px; --sh: 56px; padding-top: 60px; }
+    body[data-pad="on"][data-full="1"][data-layout="landscape"] #dpad .pbtn:not(.mini) { font-size: 18px; }
+    body[data-pad="on"][data-full="1"][data-layout="landscape"] #ab .abrow .pbtn { width: 56px; height: 56px; border-radius: 28px; }
     /* landscape: the pads take both side columns down to the bottom, so the ROM line stays between them */
     body[data-pad="on"][data-layout="landscape"] #romStatus { padding: 0 200px; font-size: 12px; }
   </style>
@@ -46,15 +96,12 @@
 
   <main id="play">
     <div id="dpad" class="cluster" aria-label="Directional pad">
+      <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: end turn" type="button">MENU</button>
+      <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: previous ready unit" type="button">L &#9664;</button>
       <button class="pbtn" data-btn="up" id="bUp" aria-label="Up" type="button">&#9650;</button>
       <button class="pbtn" data-btn="left" id="bLeft" aria-label="Left" type="button">&#9664;</button>
       <button class="pbtn" data-btn="right" id="bRight" aria-label="Right" type="button">&#9654;</button>
       <button class="pbtn" data-btn="down" id="bDown" aria-label="Down" type="button">&#9660;</button>
-      <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: previous ready unit" type="button">L &#9664;</button>
-      <div class="minirow">
-        <button class="pbtn mini" data-btn="x" id="bX" aria-label="INFO: the unit's status" type="button">INFO</button>
-        <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: end turn" type="button">MENU</button>
-      </div>
     </div>
 
     <div id="screenWrap">
@@ -75,9 +122,8 @@
     </div>
 
     <div id="ab" class="cluster" aria-label="Action buttons">
-      <div class="abrow mini">
-        <button class="pbtn mini" data-btn="r" id="bR" aria-label="R: next ready unit" type="button">&#9654; R</button>
-      </div>
+      <button class="pbtn mini" data-btn="x" id="bX" aria-label="INFO: the unit's status" type="button">INFO</button>
+      <button class="pbtn mini" data-btn="r" id="bR" aria-label="R: next ready unit" type="button">&#9654; R</button>
       <div class="abrow">
         <button class="pbtn" data-btn="b" id="bB" aria-label="B (back)" type="button">B</button>
         <button class="pbtn" data-btn="a" id="bA" aria-label="A (confirm)" type="button">A</button>
