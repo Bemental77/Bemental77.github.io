@@ -47,6 +47,7 @@ export function makeDriver(G, seed = 7) {
     d.press('a');
     for (let i = 0; i < 4 && d.view().zones && d.view().zones[d.c.cur].id !== ZONE; i++) d.press('down');
     d.press('a');
+    if (d.c.scene === 'fmode') d.press('a');   // the CLASSIC / CASUAL picker comes before the story (merge with prod): the default, CASUAL
     d.card();
   };
   d.card = () => { for (let i = 0; i < 200 && d.c.scene === 'card'; i++) { d.tick(); d.press('a'); } };

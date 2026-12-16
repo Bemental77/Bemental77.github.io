@@ -24,7 +24,7 @@ function grab(d, name) {
   writePNG(path.join(shots, 'story_' + name + '.png'), 480, 320, scaleRGBA(240, 160, r.rgba, 2).rgba);
 }
 const d = makeDriver(G, 7);
-d.press('a'); for (let i = 0; i < 4 && d.view().zones && d.view().zones[d.c.cur].id !== ZONE; i++) d.press('down'); d.press('a');
+d.press('a'); for (let i = 0; i < 4 && d.view().zones && d.view().zones[d.c.cur].id !== ZONE; i++) d.press('down'); d.press('a'); if (d.c.scene === 'fmode') d.press('a');   /* the CLASSIC / CASUAL picker comes before the story (merge with prod) */
 c.eq(d.c.scene, 'card', 'NEW GAME in Kanto opens on chapter 1\'s card');
 d.tick(40); grab(d, 'card'); d.card();
 d.tick(30); grab(d, 'bedroom');
