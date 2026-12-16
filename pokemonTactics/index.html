@@ -11,13 +11,23 @@
   <link rel="stylesheet" href="/pokemonarena/arena.css" />
   <link rel="stylesheet" href="/pokemonarena/input.css" />
   <style>
-    /* Tactics' extra pad buttons (the Arena's shared CSS is unchanged): shoulder L / R above A/B, INFO / MENU below. 48 px tall, thumb-sized. */
-    #ab .abrow.mini { gap: 10px; }
-    #ab .abrow.mini .pbtn.mini { width: 66px; height: 44px; border-radius: 12px; font-size: 14px; letter-spacing: 0.5px; margin-top: 0; }
-    #ab .abrow:not(.mini) #bB { margin-top: 24px; }
-    #ab { gap: 10px; }
-    @media (max-height: 700px) { #ab .abrow.mini .pbtn.mini { height: 40px; width: 60px; } #ab { gap: 6px; } }
-    body[data-full="1"][data-layout="landscape"] #ab .abrow.mini .pbtn.mini { width: 54px; height: 36px; font-size: 12px; }
+    /* Tactics' extra pad buttons, laid out like a GBA (the Arena's shared CSS is unchanged): L over the d-pad and R over A/B, one shoulder button per
+       thumb; INFO / MENU (Select / Start) in their own row UNDER the d-pad, well clear of A/B so the most-pressed buttons have no neighbour to mis-hit. */
+    #dpad { grid-template-rows: 52px repeat(3, 56px) 40px; grid-template-areas: "l l ." ". up ." "left . right" ". down ." "mini mini mini"; }
+    #bL { grid-area: l; justify-self: start; align-self: start; }
+    #dpad { row-gap: 4px; } #dpad #bL { margin-bottom: 12px; }
+    #dpad .minirow { grid-area: mini; display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    #ab .abrow.mini { justify-content: flex-end; width: 100%; margin-bottom: 10px; }
+    .pbtn.mini, #ab .pbtn.mini { width: 76px; height: 40px; border-radius: 12px; font-size: 14px; letter-spacing: 0.5px; }
+    #dpad .minirow .pbtn.mini { width: 82px; }
+    #ab { gap: 4px; }
+    @media (max-width: 380px) { #dpad .minirow .pbtn.mini { width: 70px; } .pbtn.mini, #ab .pbtn.mini { width: 66px; } }
+    body[data-full="1"][data-layout="landscape"] #dpad { grid-template-rows: 44px repeat(3, 44px) 34px; }
+    body[data-full="1"][data-layout="landscape"] .pbtn.mini, body[data-full="1"][data-layout="landscape"] #ab .pbtn.mini { height: 34px; width: 60px; font-size: 12px; }
+    body[data-full="1"][data-layout="landscape"] #dpad .minirow .pbtn.mini { width: 62px; }
+    body[data-full="1"][data-layout="landscape"] #dpad .minirow { margin-top: 8px; }
+    /* landscape: the pads take both side columns down to the bottom, so the ROM line stays between them */
+    body[data-pad="on"][data-layout="landscape"] #romStatus { padding: 0 200px; font-size: 12px; }
   </style>
   <!-- The game library's origin: ONE constant for the whole site (see lib/asset_base.js). The ROM URL is built from it in pokemonarena/js/romfetch.js. -->
   <script src="/lib/asset_base.js"></script>
@@ -40,6 +50,11 @@
       <button class="pbtn" data-btn="left" id="bLeft" aria-label="Left" type="button">&#9664;</button>
       <button class="pbtn" data-btn="right" id="bRight" aria-label="Right" type="button">&#9654;</button>
       <button class="pbtn" data-btn="down" id="bDown" aria-label="Down" type="button">&#9660;</button>
+      <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: previous ready unit" type="button">L &#9664;</button>
+      <div class="minirow">
+        <button class="pbtn mini" data-btn="x" id="bX" aria-label="INFO: the unit's status" type="button">INFO</button>
+        <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: end turn" type="button">MENU</button>
+      </div>
     </div>
 
     <div id="screenWrap">
@@ -61,16 +76,11 @@
 
     <div id="ab" class="cluster" aria-label="Action buttons">
       <div class="abrow mini">
-        <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: previous ready unit" type="button">&#9664; L</button>
-        <button class="pbtn mini" data-btn="r" id="bR" aria-label="R: next ready unit" type="button">R &#9654;</button>
+        <button class="pbtn mini" data-btn="r" id="bR" aria-label="R: next ready unit" type="button">&#9654; R</button>
       </div>
       <div class="abrow">
         <button class="pbtn" data-btn="b" id="bB" aria-label="B (back)" type="button">B</button>
         <button class="pbtn" data-btn="a" id="bA" aria-label="A (confirm)" type="button">A</button>
-      </div>
-      <div class="abrow mini">
-        <button class="pbtn mini" data-btn="x" id="bX" aria-label="INFO: the unit's status" type="button">INFO</button>
-        <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: end turn" type="button">MENU</button>
       </div>
     </div>
   </main>
