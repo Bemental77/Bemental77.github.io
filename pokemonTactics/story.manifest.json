@@ -7,7 +7,7 @@
   "regions": {
     "johto": {
       "beats": "story.beats.johto.json",
-      "parts": ["story.part.johto-rockets.json"],
+      "parts": ["story.part.johto-rockets.json", "story.part.johto-league.json"],
       "starters": {
         "level": 5,
         "species": [152, 155, 158],

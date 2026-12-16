@@ -80,6 +80,9 @@ function trainerbattle(rom, pc) {
 /** callnative targets (the raw u32, Thumb bit set) -> the inline argument bytes after the command (INFERRED by scoring; see the header). */
 const CALLNATIVE_ARGS = new Map([[0x8154b81, 4], [0x82330dd, 8], [0x8154ba9, 2], [0x81d182d, 12], [0x81d19c5, 11], [0x810037d, 1], [0x807e72d, 1], [0x8169c41, 1],
   [0x80bf5d1, 14]]);   // [story:parts] the two-trainer battle (u16 trainer, ptr text, u16 trainer, ptr text, u16): both ROM sites (0x2E4666, 0x3CB798) are followed by special 0x111
+// [story:league] 0xA05BDC1, called before a legendary's cry (Tin Tower's Ho-Oh 0x395672 / 0x395712, Whirl Islands' Lugia): 8 inline bytes (u32 2 or 4,
+// u32 0x6E). MEASURED: at both Ho-Oh sites the command 8 bytes on is playmoncry of species 250 (0xA1 FA 00), and the script then decodes to its end
+CALLNATIVE_ARGS.set(0xa05bdc1, 8);
 
 // [story:parts] 0xE3, the expansion's dynmultichoice (a list whose rows are ROM strings): u16 left, u16 top, u8 ignoreBPress, u8 maxBeforeScroll,
 // u8 shouldSort, u16 initialSelected, u8 callbacks, u8 argc, then argc string pointers -- 12 + 4 * argc bytes. MEASURED on this ROM: 15 commands
