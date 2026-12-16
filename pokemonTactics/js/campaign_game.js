@@ -24,6 +24,8 @@ import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildUvKit, fi
 import { loadStory, regionIds, regionManifest, sectionName, romText, scaleTrainers } from './story.js';
 import { createStoryMode } from './story_mode.js';
 import { OPS_FRLG } from './script_ops_frlg.js';
+import { OPS_EMER } from './script_ops_emer.js';
+import { readTrainer } from './trainers_rom.js';
 import { readFrlgTrainer, FRLG, romName } from './rom_frlg.js';
 // [curve] begin
 import { curveEntry, curveTrainers } from './curve.js';
@@ -43,9 +45,9 @@ import { extraFoes } from './genre_stage.js';
 import { waveWild } from './mapx_stage.js';   // [mapx:stage]
 
 //   THE STORY: beatFiles[id] (story.beats.<id>.json, boot.js fetches them) gives zone `id` its story mode (story_mode.js) when an engine table for
-//   its `engine` is here: opsTables (default { frlg: OPS_FRLG }; the Emerald-engine table joins it as opsTables.emer). G.regions[id].storyMode.
+//   its `engine` is here: opsTables (default { frlg: OPS_FRLG, emer: OPS_EMER }: FireRed's and Emerald's command sets). G.regions[id].storyMode.
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null, beatFiles = null, opsTables = null }) {
-  const OPS = { frlg: OPS_FRLG, ...(opsTables || {}) };
+  const OPS = { frlg: OPS_FRLG, emer: OPS_EMER, ...(opsTables || {}) };
   const kit = kit0 || buildKit({ rom, textManifest });
   const quick = buildGame({ rom, manifest, kit });
   // THE ZONES: every region of the story manifest that LOADS (its story and its world from its ROM); one that throws is left out (regionErrors), never
@@ -80,9 +82,10 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
       const bf = beatFiles && beatFiles[id];
       if (bf && OPS[bf.engine] && (bf.rom || 'sg') === romOf(id)) {
         const rm = regionManifest(storyManifest, id), P = zk.pack;
-        const rival = rm.rivals && Object.values(rm.rivals)[0];
+        const rival = (rm.rivals && Object.values(rm.rivals)[0]) || rm.rival || null;    // FireRed's meetings, or SoulGold's one rival
         let rivalName = '';
-        try { const t = rival && zk.zoneRom === 'uv' ? readFrlgTrainer(zk.rom, P, rival.trainer[0]) : null; rivalName = t ? t.name : ''; } catch (_e) { rivalName = ''; }
+        // {RIVAL} is the rival trainer's ROM name (SoulGold: the name his trainer entry carries; the ROM's name-entry screen is not drawn here)
+        try { const t = rival ? (zk.zoneRom === 'uv' ? readFrlgTrainer(zk.rom, P, rival.trainer[0]) : readTrainer(zk.rom, P, rival.trainer[0])) : null; rivalName = t ? t.name : ''; } catch (_e) { rivalName = ''; }
         regions[id].storyMode = createStoryMode({ id, rom: zk.rom, ops: OPS[bf.engine], world: zk.world, beatFile: bf, manifest: rm,
           sectionName: (sec) => sectionName(zk.rom, rm.sectionNames, sec), rivalName: () => rivalName,
           speciesName: (sp) => (P.species[sp] ? P.species[sp].label || P.species[sp].name : ''), itemName: (it) => (zk.zoneRom === 'uv' ? (it > 0 && it < FRLG.items.count ? romName(zk.rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen) : '') : P.items && P.items[it] ? P.items[it].name : ''),

@@ -337,9 +337,9 @@ async function browserJourney(page) {
   const camp = () => ev(`${H}.campaign()`);
   const canvasRect = () => ev(`(() => { const c = document.getElementById('hub'), b = c.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; })()`);
   const tapAt = async (x, y) => { const r = await canvasRect(); await page.tap(r.x + (x / 240) * r.w, r.y + (y / 160) * r.h); await sleep(80); };
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   await key('a');
   let cv = await ev(`${H}.cview()`);
@@ -350,7 +350,7 @@ async function browserJourney(page) {
   // a stored SoulGold Kanto run (the hidden zone) still CONTINUEs after a reload
   const legacy = P.encodeSave({ starter: 4, roster: [{ species: 4, level: 5, exp: 0, held: 0 }], cleared: 0, at: 'pallet', bag: {}, region: 'kanto' }, null, 1);
   await ev(`localStorage.setItem('tactics.campaign.v1', ${JSON.stringify(legacy)})`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   c.eq((await ev(`${H}.cview()`)).title.menu.rows.map((r) => r.id)[0], 'continue', 'browser: a stored SoulGold Kanto run offers CONTINUE');
   await key('a');
@@ -359,7 +359,7 @@ async function browserJourney(page) {
   await ev(`${H}.tick(1)`); await shot('b04_kanto_world');
   // Johto unchanged: a fresh profile, NEW GAME -> JOHTO -> the starter -> New Bark Town
   await ev(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=1');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=1');
   await ev(`${H}.pause(true)`);
   await key('a'); await ev(`${H}.tick(1)`); await key('a'); await key('a');   // [trackA:fainting] (the fainting-mode picker: CASUAL)
   c.eq([(await camp()).scene, (await camp()).zone], ['starter', 'johto'], 'browser: NEW GAME -> JOHTO -> CASUAL opens the Johto starters');

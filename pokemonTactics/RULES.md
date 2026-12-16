@@ -379,6 +379,24 @@ in the order they will act; the one that acts next is underlined in red.
   is 16 frames; story items (key items, gifts) are kept in the story state (`checkitem` reads them), not in the battle BAG.
 
 
+## The story (Johto, SoulGold: the same engine through the Emerald command table)
+
+- SoulGold is a pokeemerald-expansion hack, so its field scripts run through `script_ops_emer.js` (Emerald's command table 0x00-0xE2; a hack
+  command at 0xE3 or above is never reached by a beat, the test walks every beat script). ROM: SoulGold's 40-byte `trainerbattle` (mode in the
+  flags byte's upper nibble), its 11-entry std-script table, its new-game flag script. **Inferred** (by decoding, not from source): the inline
+  argument lengths of the hack's `callnative` routines, the starter-case routine (the script reads the species from var 0x40B8 and the
+  Cherrygrove rival from var 0x4023 = the case index), and the Emerald movement codes.
+- NEW GAME in Johto starts in the player's bedroom (1.5). CHAPTERS (`story.beats.johto.json`): 1 New Bark Town (the clock, Mom, Elm and the
+  starter case, the errand, the aide's Potion, the friend's battle), 2 Cherrygrove (the guide, Mr. Pokemon and Oak, Elm's call, the rival),
+  3 the stolen Egg (the police at the lab, the aide's Poke Balls), 4 Route 30 and 5 Route 31 (world-map stages), 6 Violet City (the gate, Sprout
+  Tower, the rival there, Elder Li, Falkner, Elm's call about the Egg, the aide's Egg, the Kimono house). Each ends on the ROM's own var / flag.
+- THE STARTER CASE: the ROM script calls the hack's starter screen; the site shows the three ROM species names in a list window and the ROM
+  picture of the highlighted one (**site choice**: the hack's own screen is native code, not a script), then the ROM vars are set as the script
+  reads them and the run is made.
+- The friend's battle in New Bark (trainers 866 / 867) has no stage of its own: it is passed as won (the BeatFile's `noStage`). The rival's
+  name is the ROM trainer table's: the name-entry special the police scene calls does nothing (no name-entry screen).
+- Not drawn yet: the hack's speaker-name box (`callnative` 0x8154B81, **inferred**), the PokeNav call frame (shown as a message box).
+
 ## Track A: BREAK, fainting modes, the difficulty curve (2026-12-16; rules version 3, features `break` and `curve`: CONTRACT.md "Rule features")
 
 ### Break (feature `break`; site choice after Fire Emblem Engage)

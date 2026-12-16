@@ -1,0 +1,3200 @@
+{
+ "schema": 1,
+ "zone": "johto",
+ "part": "johto-rockets",
+ "order": 30,
+ "stages": [
+  {
+   "id": "route43-south",
+   "map": {
+    "group": 0,
+    "num": 25
+   },
+   "rect": {
+    "x": 8,
+    "y": 22,
+    "w": 20,
+    "h": 31
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 159,
+     "object": 1,
+     "script": 3676593
+    },
+    {
+     "id": 131,
+     "object": 2,
+     "script": 3676642
+    },
+    {
+     "id": 840,
+     "object": 17,
+     "script": 3676495
+    }
+   ]
+  },
+  {
+   "id": "route43-north",
+   "map": {
+    "group": 0,
+    "num": 25
+   },
+   "rect": {
+    "x": 4,
+    "y": 11,
+    "w": 22,
+    "h": 23
+   },
+   "entryWarp": 3,
+   "trainers": [
+    {
+     "id": 223,
+     "object": 18,
+     "script": 3676446
+    },
+    {
+     "id": 742,
+     "object": 4,
+     "script": 3676544
+    }
+   ]
+  },
+  {
+   "id": "lake-of-rage",
+   "map": {
+    "group": 24,
+    "num": 23
+   },
+   "rect": {
+    "x": 0,
+    "y": 4,
+    "w": 46,
+    "h": 46
+   },
+   "entryCell": [
+    39,
+    44
+   ],
+   "trainers": [
+    {
+     "id": 363,
+     "object": 2,
+     "script": 3748430
+    },
+    {
+     "id": 46,
+     "object": 5,
+     "script": 3748479
+    },
+    {
+     "id": 404,
+     "object": 7,
+     "script": 3748577
+    },
+    {
+     "id": 397,
+     "object": 9,
+     "script": 3748528
+    }
+   ]
+  },
+  {
+   "id": "hideout-b1f",
+   "map": {
+    "group": 24,
+    "num": 83
+   },
+   "rect": {
+    "x": 17,
+    "y": 0,
+    "w": 34,
+    "h": 18
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 693,
+     "coord": 0,
+     "script": 3975952,
+     "introAt": 3975944
+    },
+    {
+     "id": 114,
+     "coord": 1,
+     "script": 3976227,
+     "introAt": 3976219
+    },
+    {
+     "id": 189,
+     "object": 5,
+     "script": 3976477
+    },
+    {
+     "id": 714,
+     "object": 9,
+     "script": 3976909
+    }
+   ]
+  },
+  {
+   "id": "hideout-b3f",
+   "map": {
+    "group": 24,
+    "num": 85
+   },
+   "rect": {
+    "x": 1,
+    "y": 0,
+    "w": 31,
+    "h": 21
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 740,
+     "object": 1,
+     "script": 3983398
+    },
+    {
+     "id": 778,
+     "object": 10,
+     "script": 3983465
+    },
+    {
+     "id": 841,
+     "object": 13,
+     "script": 3983532
+    },
+    {
+     "id": 500,
+     "object": 11,
+     "script": 3983581
+    }
+   ]
+  },
+  {
+   "id": "petrel-hideout",
+   "map": {
+    "group": 24,
+    "num": 85
+   },
+   "rect": {
+    "x": 4,
+    "y": 0,
+    "w": 14,
+    "h": 15
+   },
+   "entryCell": [
+    10,
+    8
+   ],
+   "trainers": [
+    {
+     "id": 467,
+     "object": 16,
+     "script": 3984313,
+     "introAt": 3984305,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "ariana-hideout",
+   "map": {
+    "group": 24,
+    "num": 84
+   },
+   "rect": {
+    "x": 3,
+    "y": 0,
+    "w": 29,
+    "h": 30
+   },
+   "entryCell": [
+    15,
+    17
+   ],
+   "trainers": [
+    {
+     "id": 378,
+     "object": 9,
+     "script": 3982170
+    },
+    {
+     "id": 408,
+     "object": 10,
+     "script": 3982448
+    },
+    {
+     "id": 45,
+     "object": 11,
+     "script": 3982632
+    },
+    {
+     "id": 127,
+     "object": 14,
+     "script": 3979338,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 3
+   }
+  },
+  {
+   "id": "mahogany-gym",
+   "map": {
+    "group": 9,
+    "num": 1
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 25,
+    "h": 30
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 350,
+     "object": 3,
+     "script": 3917607
+    },
+    {
+     "id": 842,
+     "object": 5,
+     "script": 3917754
+    },
+    {
+     "id": 701,
+     "object": 2,
+     "script": 3917656
+    },
+    {
+     "id": 153,
+     "object": 4,
+     "script": 3917705
+    },
+    {
+     "id": 435,
+     "object": 1,
+     "script": 3917803
+    },
+    {
+     "id": 707,
+     "object": 6,
+     "script": 3918095,
+     "introAt": 3917863,
+     "alias": [
+      546,
+      578
+     ],
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 5
+   }
+  },
+  {
+   "id": "radio-1f",
+   "map": {
+    "group": 5,
+    "num": 15
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 16
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 741,
+     "object": 3,
+     "script": 3882961,
+     "introAt": 3882953
+    }
+   ]
+  },
+  {
+   "id": "radio-2f",
+   "map": {
+    "group": 5,
+    "num": 16
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 16
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 559,
+     "object": 4,
+     "script": 3887449
+    },
+    {
+     "id": 563,
+     "object": 5,
+     "script": 3887547
+    },
+    {
+     "id": 562,
+     "object": 7,
+     "script": 3887498
+    },
+    {
+     "id": 294,
+     "object": 6,
+     "script": 3887596
+    }
+   ]
+  },
+  {
+   "id": "radio-3f",
+   "map": {
+    "group": 5,
+    "num": 17
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 16
+   },
+   "entryWarp": 2,
+   "trainers": [
+    {
+     "id": 564,
+     "object": 4,
+     "script": 3892729
+    },
+    {
+     "id": 571,
+     "object": 1,
+     "script": 3892876
+    },
+    {
+     "id": 565,
+     "object": 5,
+     "script": 3892778
+    },
+    {
+     "id": 475,
+     "object": 6,
+     "script": 3892827
+    }
+   ]
+  },
+  {
+   "id": "radio-4f",
+   "map": {
+    "group": 5,
+    "num": 18
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 16
+   },
+   "entryWarp": 2,
+   "trainers": [
+    {
+     "id": 428,
+     "object": 5,
+     "script": 3894407
+    },
+    {
+     "id": 743,
+     "object": 2,
+     "script": 3894456
+    },
+    {
+     "id": 53,
+     "object": 1,
+     "script": 3894567
+    }
+   ]
+  },
+  {
+   "id": "fake-director",
+   "map": {
+    "group": 5,
+    "num": 19
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 16
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 278,
+     "object": 1,
+     "script": 3896366,
+     "introAt": 3896358,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "underground-rival",
+   "map": {
+    "group": 5,
+    "num": 3
+   },
+   "rect": {
+    "x": 20,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "entryWarp": 1,
+   "trainers": [
+    {
+     "id": 0,
+     "rival": "underground",
+     "coord": 0,
+     "script": 0,
+     "ai": "boss"
+    }
+   ]
+  },
+  {
+   "id": "warehouse",
+   "map": {
+    "group": 5,
+    "num": 3
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 18
+   },
+   "entryCell": [
+    26,
+    6
+   ],
+   "trainers": [
+    {
+     "id": 705,
+     "object": 3,
+     "script": 3867816
+    },
+    {
+     "id": 120,
+     "object": 2,
+     "script": 3867865
+    },
+    {
+     "id": 698,
+     "object": 1,
+     "script": 3868012
+    },
+    {
+     "id": 496,
+     "object": 4,
+     "script": 3867914
+    },
+    {
+     "id": 332,
+     "object": 5,
+     "script": 3867963
+    },
+    {
+     "id": 511,
+     "object": 6,
+     "script": 3868061
+    }
+   ]
+  },
+  {
+   "id": "director-rescue",
+   "map": {
+    "group": 5,
+    "num": 4
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 19
+   },
+   "entryWarp": 1,
+   "trainers": [
+    {
+     "id": 855,
+     "object": 4,
+     "script": 3870376
+    },
+    {
+     "id": 117,
+     "object": 5,
+     "script": 3870327
+    },
+    {
+     "id": 779,
+     "object": 6,
+     "script": 3870425,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 2
+   }
+  },
+  {
+   "id": "radio-4f-east",
+   "map": {
+    "group": 5,
+    "num": 18
+   },
+   "rect": {
+    "x": 20,
+    "y": 0,
+    "w": 12,
+    "h": 16
+   },
+   "entryWarp": 1,
+   "trainers": [
+    {
+     "id": 279,
+     "object": 6,
+     "script": 3894505,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "radio-5f",
+   "map": {
+    "group": 5,
+    "num": 19
+   },
+   "rect": {
+    "x": 17,
+    "y": 0,
+    "w": 17,
+    "h": 16
+   },
+   "entryWarp": 1,
+   "trainers": [
+    {
+     "id": 132,
+     "object": 3,
+     "script": 3897242
+    },
+    {
+     "id": 468,
+     "object": 2,
+     "script": 3900692,
+     "introAt": 3900684,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 1
+   }
+  },
+  {
+   "id": "route44-west",
+   "map": {
+    "group": 0,
+    "num": 26
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 28
+   },
+   "entryCell": [
+    1,
+    12
+   ],
+   "trainers": [
+    {
+     "id": 400,
+     "object": 1,
+     "script": 3678964
+    },
+    {
+     "id": 567,
+     "object": 27,
+     "script": 3678915
+    },
+    {
+     "id": 79,
+     "object": 2,
+     "script": 3678866
+    }
+   ]
+  },
+  {
+   "id": "route44-east",
+   "map": {
+    "group": 0,
+    "num": 26
+   },
+   "rect": {
+    "x": 34,
+    "y": 0,
+    "w": 36,
+    "h": 28
+   },
+   "entryCell": [
+    36,
+    14
+   ],
+   "trainers": [
+    {
+     "id": 588,
+     "object": 3,
+     "script": 3678817
+    },
+    {
+     "id": 590,
+     "object": 4,
+     "script": 3679013
+    },
+    {
+     "id": 343,
+     "object": 6,
+     "script": 3679111
+    },
+    {
+     "id": 333,
+     "object": 5,
+     "script": 3679062
+    }
+   ]
+  },
+  {
+   "id": "ice-path-friend",
+   "map": {
+    "group": 24,
+    "num": 25
+   },
+   "rect": {
+    "x": 20,
+    "y": 1,
+    "w": 20,
+    "h": 16
+   },
+   "entryCell": [
+    24,
+    8
+   ],
+   "trainers": [
+    {
+     "id": 880,
+     "coord": 1,
+     "script": 3721332,
+     "introAt": 3721192,
+     "alias": [
+      879
+     ],
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "blackthorn-gym",
+   "map": {
+    "group": 10,
+    "num": 2
+   },
+   "rect": {
+    "x": 5,
+    "y": 2,
+    "w": 31,
+    "h": 57
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 58,
+     "object": 2,
+     "script": 3925209
+    },
+    {
+     "id": 329,
+     "object": 8,
+     "script": 3925258
+    },
+    {
+     "id": 275,
+     "object": 9,
+     "script": 3925307
+    },
+    {
+     "id": 492,
+     "object": 1,
+     "script": 3925356
+    },
+    {
+     "id": 512,
+     "object": 3,
+     "script": 3925405
+    },
+    {
+     "id": 541,
+     "object": 4,
+     "script": 3925495,
+     "introAt": 3925487,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 5
+   }
+  },
+  {
+   "id": "dragons-den",
+   "map": {
+    "group": 24,
+    "num": 31
+   },
+   "rect": {
+    "x": 2,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 470,
+     "object": 1,
+     "script": 3742932
+    },
+    {
+     "id": 712,
+     "object": 4,
+     "script": 3742981
+    },
+    {
+     "id": 50,
+     "object": 2,
+     "script": 3743083
+    }
+   ]
+  }
+ ],
+ "rivals": {
+  "underground": {
+   "trainer": [
+    621,
+    503,
+    552
+   ],
+   "script": [
+    3867647,
+    3867688,
+    3867729
+   ],
+   "introAt": 3867402
+  }
+ },
+ "nodes": [
+  {
+   "id": "mahogany",
+   "kind": "town",
+   "needStage": "route43-south",
+   "maps": [
+    [
+     0,
+     9
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     24,
+     83
+    ],
+    [
+     24,
+     84
+    ],
+    [
+     24,
+     85
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "hideout-b1f",
+    "hideout-b3f",
+    "petrel-hideout",
+    "ariana-hideout",
+    "mahogany-gym"
+   ]
+  },
+  {
+   "id": "route43",
+   "kind": "route",
+   "needStage": "route43-south",
+   "maps": [
+    [
+     0,
+     25
+    ],
+    [
+     22,
+     10
+    ],
+    [
+     22,
+     11
+    ]
+   ],
+   "stages": [
+    "route43-south",
+    "route43-north"
+   ]
+  },
+  {
+   "id": "lake-of-rage",
+   "kind": "route",
+   "needStage": "route43-south",
+   "maps": [
+    [
+     24,
+     23
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "stages": [
+    "lake-of-rage"
+   ]
+  },
+  {
+   "id": "goldenrod",
+   "kind": "town",
+   "needStage": "radio-1f",
+   "maps": [
+    [
+     0,
+     4
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     19
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "radio-1f",
+    "radio-2f",
+    "radio-3f",
+    "radio-4f",
+    "fake-director",
+    "underground-rival",
+    "warehouse",
+    "director-rescue",
+    "radio-4f-east",
+    "radio-5f"
+   ]
+  },
+  {
+   "id": "route44",
+   "kind": "route",
+   "needStage": "route44-west",
+   "maps": [
+    [
+     0,
+     26
+    ]
+   ],
+   "stages": [
+    "route44-west",
+    "route44-east"
+   ]
+  },
+  {
+   "id": "ice-path",
+   "kind": "dungeon",
+   "needStage": "route44-west",
+   "maps": [
+    [
+     24,
+     25
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     24,
+     29
+    ]
+   ],
+   "stages": [
+    "ice-path-friend"
+   ]
+  },
+  {
+   "id": "blackthorn",
+   "kind": "town",
+   "needStage": "ice-path-friend",
+   "maps": [
+    [
+     0,
+     10
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     5
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "blackthorn-gym"
+   ]
+  },
+  {
+   "id": "dragons-den",
+   "kind": "dungeon",
+   "needStage": "ice-path-friend",
+   "maps": [
+    [
+     24,
+     30
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     24,
+     32
+    ]
+   ],
+   "stages": [
+    "dragons-den"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "mahogany",
+   "title": {
+    "section": 203
+   },
+   "walk": true,
+   "node": "mahogany",
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 24
+    },
+    "x": 73,
+    "y": 8,
+    "dir": "right"
+   },
+   "area": [
+    [
+     0,
+     24
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     22,
+     10
+    ],
+    [
+     0,
+     25
+    ],
+    [
+     22,
+     11
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16475,
+      "op": ">=",
+      "value": 5
+     },
+     {
+      "flag": 65695,
+      "set": true
+     },
+     {
+      "flag": 65667,
+      "set": true
+     },
+     {
+      "flag": 66376,
+      "set": true
+     },
+     {
+      "flag": 65759,
+      "set": true
+     },
+     {
+      "flag": 66278,
+      "set": true
+     },
+     {
+      "flag": 65899,
+      "set": true
+     },
+     {
+      "flag": 65582,
+      "set": true
+     },
+     {
+      "flag": 65933,
+      "set": true
+     }
+    ]
+   },
+   "stages": [
+    "route43-south",
+    "route43-north",
+    "lake-of-rage"
+   ],
+   "requires": [
+    "@prev"
+   ],
+   "beats": [
+    {
+     "id": "mahogany-arrive",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 24
+     },
+     "trigger": {
+      "coord": 1
+     },
+     "alt": [
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      },
+      {
+       "coord": 4
+      }
+     ],
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "ragecandybar",
+     "kind": "town",
+     "map": {
+      "group": 0,
+      "num": 9
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "r43-spencer",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 25
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "route43-south"
+    },
+    {
+     "id": "r43-tiffany",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 25
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "route43-south"
+    },
+    {
+     "id": "r43-ron",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 25
+     },
+     "trigger": {
+      "object": 17
+     },
+     "requires": [],
+     "stage": "route43-south"
+    },
+    {
+     "id": "r43-toll",
+     "kind": "scene",
+     "map": {
+      "group": 22,
+      "num": 11
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16384,
+       "value": 0
+      }
+     },
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "r43-brent",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 25
+     },
+     "trigger": {
+      "object": 18
+     },
+     "requires": [],
+     "stage": "route43-north"
+    },
+    {
+     "id": "r43-marvin",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 25
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "route43-north"
+    },
+    {
+     "id": "lake-andre",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 23
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "lake-of-rage"
+    },
+    {
+     "id": "lake-raymond",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 23
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "lake-of-rage"
+    },
+    {
+     "id": "lake-lois",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 23
+     },
+     "trigger": {
+      "object": 7
+     },
+     "requires": [],
+     "stage": "lake-of-rage",
+     "optional": true
+    },
+    {
+     "id": "lake-aaron",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 23
+     },
+     "trigger": {
+      "object": 9
+     },
+     "requires": [],
+     "stage": "lake-of-rage"
+    },
+    {
+     "id": "red-gyarados",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 23
+     },
+     "trigger": {
+      "object": 8
+     },
+     "requires": []
+    },
+    {
+     "id": "lance-lake",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 23
+     },
+     "trigger": {
+      "object": 3
+     },
+     "requires": [
+      "red-gyarados"
+     ]
+    },
+    {
+     "id": "souvenir-shop",
+     "kind": "scene",
+     "map": {
+      "group": 9,
+      "num": 2
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16475,
+       "value": 4
+      }
+     },
+     "requires": [
+      "lance-lake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocket-hideout",
+   "title": {
+    "section": 117
+   },
+   "walk": true,
+   "node": "mahogany",
+   "start": {
+    "map": {
+     "group": 24,
+     "num": 83
+    },
+    "x": 48,
+    "y": 3,
+    "dir": "down"
+   },
+   "area": [
+    [
+     9,
+     2
+    ],
+    [
+     24,
+     83
+    ],
+    [
+     24,
+     84
+    ],
+    [
+     24,
+     85
+    ],
+    [
+     0,
+     9
+    ]
+   ],
+   "until": {
+    "var": 16475,
+    "op": ">=",
+    "value": 14
+   },
+   "stages": [
+    "hideout-b1f",
+    "hideout-b3f",
+    "petrel-hideout",
+    "ariana-hideout"
+   ],
+   "gates": [
+    "hideout-b1f",
+    "hideout-b3f",
+    "petrel-hideout",
+    "ariana-hideout"
+   ],
+   "requires": [
+    "mahogany"
+   ],
+   "beats": [
+    {
+     "id": "hideout-alarm",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 83
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 14
+      },
+      {
+       "coord": 1
+      },
+      {
+       "coord": 17
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 27
+      },
+      {
+       "coord": 3
+      },
+      {
+       "coord": 24
+      },
+      {
+       "coord": 4
+      },
+      {
+       "coord": 20
+      }
+     ],
+     "requires": [],
+     "stage": "hideout-b1f"
+    },
+    {
+     "id": "hideout-jed",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 83
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "hideout-b1f"
+    },
+    {
+     "id": "hideout-grunt-b1f",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 83
+     },
+     "trigger": {
+      "object": 9
+     },
+     "requires": [],
+     "stage": "hideout-b1f"
+    },
+    {
+     "id": "hideout-switch",
+     "kind": "town",
+     "map": {
+      "group": 24,
+      "num": 83
+     },
+     "trigger": {
+      "bg": 10
+     },
+     "alt": [
+      {
+       "bg": 4
+      }
+     ],
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "hideout-lance-heal",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "requires": []
+    },
+    {
+     "id": "hideout-passwords",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16475,
+       "value": 6
+      }
+     },
+     "requires": [
+      "hideout-lance-heal"
+     ]
+    },
+    {
+     "id": "hideout-rival",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "requires": [
+      "hideout-passwords"
+     ]
+    },
+    {
+     "id": "hideout-password-1",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "hideout-b3f"
+    },
+    {
+     "id": "hideout-password-2",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "object": 10
+     },
+     "requires": [],
+     "stage": "hideout-b3f"
+    },
+    {
+     "id": "hideout-ross",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "object": 13
+     },
+     "requires": [],
+     "stage": "hideout-b3f"
+    },
+    {
+     "id": "hideout-mitch",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "object": 11
+     },
+     "requires": [],
+     "stage": "hideout-b3f"
+    },
+    {
+     "id": "petrel-hideout",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "object": 16
+     },
+     "requires": [
+      "hideout-rival"
+     ],
+     "stage": "petrel-hideout"
+    },
+    {
+     "id": "murkrow-1",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "coord": 3
+     },
+     "alt": [
+      {
+       "coord": 4
+      },
+      {
+       "coord": 11
+      },
+      {
+       "coord": 12
+      }
+     ],
+     "requires": [
+      "petrel-hideout"
+     ]
+    },
+    {
+     "id": "murkrow-2",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 85
+     },
+     "trigger": {
+      "coord": 1
+     },
+     "alt": [
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      },
+      {
+       "coord": 4
+      },
+      {
+       "coord": 5
+      },
+      {
+       "coord": 6
+      },
+      {
+       "coord": 7
+      },
+      {
+       "coord": 8
+      }
+     ],
+     "requires": [
+      "murkrow-1"
+     ]
+    },
+    {
+     "id": "hideout-door",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "coord": 5
+     },
+     "alt": [
+      {
+       "coord": 6
+      },
+      {
+       "coord": 7
+      },
+      {
+       "coord": 8
+      },
+      {
+       "coord": 9
+      },
+      {
+       "coord": 10
+      }
+     ],
+     "requires": [
+      "murkrow-2"
+     ]
+    },
+    {
+     "id": "hideout-grunt-b2f-1",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "object": 9
+     },
+     "requires": [],
+     "stage": "ariana-hideout"
+    },
+    {
+     "id": "hideout-grunt-b2f-2",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "object": 10
+     },
+     "requires": [],
+     "stage": "ariana-hideout"
+    },
+    {
+     "id": "hideout-grunt-b2f-3",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "object": 11
+     },
+     "requires": [],
+     "stage": "ariana-hideout"
+    },
+    {
+     "id": "ariana-hideout",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "coord": 13
+     },
+     "alt": [
+      {
+       "coord": 14
+      },
+      {
+       "coord": 15
+      }
+     ],
+     "requires": [
+      "hideout-door"
+     ],
+     "stage": "ariana-hideout"
+    },
+    {
+     "id": "lance-electrodes",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "coord": 16
+     },
+     "alt": [
+      {
+       "coord": 17
+      },
+      {
+       "coord": 18
+      }
+     ],
+     "requires": [
+      "ariana-hideout"
+     ]
+    },
+    {
+     "id": "electrode-1",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [
+      "lance-electrodes"
+     ]
+    },
+    {
+     "id": "electrode-2",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [
+      "lance-electrodes"
+     ]
+    },
+    {
+     "id": "electrode-3",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [
+      "lance-electrodes"
+     ]
+    },
+    {
+     "id": "lance-whirlpool",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 84
+     },
+     "trigger": {
+      "coord": 16
+     },
+     "alt": [
+      {
+       "coord": 17
+      },
+      {
+       "coord": 18
+      }
+     ],
+     "requires": [
+      "electrode-1",
+      "electrode-2",
+      "electrode-3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mahogany-gym",
+   "title": {
+    "section": 203
+   },
+   "walk": true,
+   "node": "mahogany",
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 9
+    },
+    "x": 10,
+    "y": 20,
+    "dir": "up"
+   },
+   "area": [
+    [
+     0,
+     9
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     22,
+     10
+    ],
+    [
+     0,
+     24
+    ]
+   ],
+   "until": {
+    "var": 16475,
+    "op": ">=",
+    "value": 16
+   },
+   "stages": [
+    "mahogany-gym"
+   ],
+   "gates": [
+    "mahogany-gym"
+   ],
+   "requires": [
+    "rocket-hideout"
+   ],
+   "beats": [
+    {
+     "id": "gym-ronald",
+     "kind": "battle",
+     "map": {
+      "group": 9,
+      "num": 1
+     },
+     "trigger": {
+      "object": 3
+     },
+     "requires": [],
+     "stage": "mahogany-gym"
+    },
+    {
+     "id": "gym-roxanne",
+     "kind": "battle",
+     "map": {
+      "group": 9,
+      "num": 1
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "mahogany-gym"
+    },
+    {
+     "id": "gym-brad",
+     "kind": "battle",
+     "map": {
+      "group": 9,
+      "num": 1
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "mahogany-gym"
+    },
+    {
+     "id": "gym-douglas",
+     "kind": "battle",
+     "map": {
+      "group": 9,
+      "num": 1
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "mahogany-gym"
+    },
+    {
+     "id": "gym-clarissa",
+     "kind": "battle",
+     "map": {
+      "group": 9,
+      "num": 1
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "mahogany-gym"
+    },
+    {
+     "id": "pryce",
+     "kind": "battle",
+     "map": {
+      "group": 9,
+      "num": 1
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [],
+     "stage": "mahogany-gym"
+    },
+    {
+     "id": "elm-radio-call",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 9
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16475,
+       "value": 15
+      }
+     },
+     "requires": [
+      "pryce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio-tower",
+   "title": {
+    "section": 198
+   },
+   "walk": true,
+   "node": "goldenrod",
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 4
+    },
+    "x": 16,
+    "y": 23,
+    "dir": "up"
+   },
+   "area": [
+    [
+     0,
+     4
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     19
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "until": {
+    "var": 16473,
+    "op": ">=",
+    "value": 11
+   },
+   "stages": [
+    "radio-1f",
+    "radio-2f",
+    "radio-3f",
+    "radio-4f",
+    "fake-director",
+    "underground-rival",
+    "warehouse",
+    "director-rescue",
+    "radio-4f-east",
+    "radio-5f"
+   ],
+   "gates": [
+    "radio-1f",
+    "radio-2f",
+    "radio-3f",
+    "radio-4f",
+    "fake-director",
+    "underground-rival",
+    "warehouse",
+    "director-rescue",
+    "radio-4f-east",
+    "radio-5f"
+   ],
+   "requires": [
+    "mahogany-gym"
+   ],
+   "beats": [
+    {
+     "id": "goldenrod-rockets",
+     "kind": "town",
+     "map": {
+      "group": 0,
+      "num": 4
+     },
+     "trigger": {
+      "object": 3
+     },
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "radio-1f",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 15
+     },
+     "trigger": {
+      "object": 3
+     },
+     "requires": [],
+     "stage": "radio-1f"
+    },
+    {
+     "id": "radio-2f-1",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 16
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "radio-2f"
+    },
+    {
+     "id": "radio-2f-2",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 16
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "radio-2f"
+    },
+    {
+     "id": "radio-2f-3",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 16
+     },
+     "trigger": {
+      "object": 7
+     },
+     "requires": [],
+     "stage": "radio-2f"
+    },
+    {
+     "id": "radio-2f-4",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 16
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [],
+     "stage": "radio-2f"
+    },
+    {
+     "id": "radio-3f-1",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 17
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "radio-3f"
+    },
+    {
+     "id": "radio-3f-2",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 17
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "radio-3f"
+    },
+    {
+     "id": "radio-3f-3",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 17
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "radio-3f"
+    },
+    {
+     "id": "radio-3f-4",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 17
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [],
+     "stage": "radio-3f"
+    },
+    {
+     "id": "radio-4f-1",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 18
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "radio-4f"
+    },
+    {
+     "id": "radio-4f-2",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 18
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "radio-4f"
+    },
+    {
+     "id": "radio-4f-3",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 18
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "radio-4f"
+    },
+    {
+     "id": "fake-director",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 19
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "fake-director"
+    },
+    {
+     "id": "underground-stranger",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 2
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      }
+     ],
+     "requires": [
+      "fake-director"
+     ]
+    },
+    {
+     "id": "underground-door",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 2
+     },
+     "trigger": {
+      "bg": 0
+     },
+     "requires": [
+      "fake-director"
+     ]
+    },
+    {
+     "id": "underground-rival",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 3
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      }
+     ],
+     "requires": [
+      "underground-stranger"
+     ],
+     "stage": "underground-rival"
+    },
+    {
+     "id": "warehouse-1",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 3
+     },
+     "trigger": {
+      "object": 3
+     },
+     "requires": [],
+     "stage": "warehouse"
+    },
+    {
+     "id": "warehouse-2",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 3
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "warehouse"
+    },
+    {
+     "id": "warehouse-3",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 3
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "warehouse"
+    },
+    {
+     "id": "warehouse-4",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 3
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "warehouse"
+    },
+    {
+     "id": "warehouse-5",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 3
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "warehouse"
+    },
+    {
+     "id": "warehouse-6",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 3
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [],
+     "stage": "warehouse"
+    },
+    {
+     "id": "director-rescue-1",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 4
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "director-rescue"
+    },
+    {
+     "id": "director-rescue-2",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 4
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "director-rescue"
+    },
+    {
+     "id": "director-rescue-3",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 4
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [],
+     "stage": "director-rescue"
+    },
+    {
+     "id": "director-card-key",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 4
+     },
+     "trigger": {
+      "object": 7
+     },
+     "requires": [
+      "underground-rival"
+     ]
+    },
+    {
+     "id": "card-key-slot",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 17
+     },
+     "trigger": {
+      "bg": 2
+     },
+     "alt": [
+      {
+       "bg": 3
+      },
+      {
+       "bg": 4
+      },
+      {
+       "bg": 5
+      },
+      {
+       "bg": 6
+      },
+      {
+       "bg": 7
+      },
+      {
+       "bg": 8
+      }
+     ],
+     "requires": [
+      "director-card-key"
+     ]
+    },
+    {
+     "id": "proton",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 18
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [
+      "card-key-slot"
+     ],
+     "stage": "radio-4f-east"
+    },
+    {
+     "id": "ariana-radio",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 19
+     },
+     "trigger": {
+      "object": 3
+     },
+     "requires": [],
+     "stage": "radio-5f"
+    },
+    {
+     "id": "archer",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 19
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [
+      "proton"
+     ],
+     "stage": "radio-5f"
+    }
+   ]
+  },
+  {
+   "id": "route44",
+   "title": {
+    "section": 225
+   },
+   "walk": false,
+   "node": "route44",
+   "start": null,
+   "area": [],
+   "until": {
+    "all": [
+     {
+      "flag": 65936,
+      "set": true
+     },
+     {
+      "flag": 66103,
+      "set": true
+     },
+     {
+      "flag": 65615,
+      "set": true
+     },
+     {
+      "flag": 66124,
+      "set": true
+     },
+     {
+      "flag": 66126,
+      "set": true
+     },
+     {
+      "flag": 65879,
+      "set": true
+     },
+     {
+      "flag": 65869,
+      "set": true
+     }
+    ]
+   },
+   "stages": [
+    "route44-west",
+    "route44-east"
+   ],
+   "requires": [
+    "radio-tower"
+   ],
+   "beats": [
+    {
+     "id": "r44-phil",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 26
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "route44-west"
+    },
+    {
+     "id": "r44-vance",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 26
+     },
+     "trigger": {
+      "object": 27
+     },
+     "requires": [],
+     "stage": "route44-west"
+    },
+    {
+     "id": "r44-edgar",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 26
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "route44-west"
+    },
+    {
+     "id": "r44-wilton",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 26
+     },
+     "trigger": {
+      "object": 3
+     },
+     "requires": [],
+     "stage": "route44-east"
+    },
+    {
+     "id": "r44-zach",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 26
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "route44-east"
+    },
+    {
+     "id": "r44-cybil",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 26
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [],
+     "stage": "route44-east"
+    },
+    {
+     "id": "r44-allen",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 26
+     },
+     "trigger": {
+      "object": 5
+     },
+     "requires": [],
+     "stage": "route44-east"
+    }
+   ]
+  },
+  {
+   "id": "ice-path",
+   "title": {
+    "section": 242
+   },
+   "walk": true,
+   "node": "ice-path",
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 26
+    },
+    "x": 67,
+    "y": 13,
+    "dir": "right"
+   },
+   "area": [
+    [
+     0,
+     26
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     24,
+     29
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "until": {
+    "var": 16606,
+    "op": ">=",
+    "value": 10
+   },
+   "stages": [
+    "ice-path-friend"
+   ],
+   "gates": [
+    "ice-path-friend"
+   ],
+   "requires": [
+    "route44"
+   ],
+   "beats": [
+    {
+     "id": "ice-path-friend",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 25
+     },
+     "trigger": {
+      "coord": 1
+     },
+     "alt": [
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      },
+      {
+       "object": 12
+      }
+     ],
+     "requires": [],
+     "stage": "ice-path-friend"
+    },
+    {
+     "id": "ice-path-kimono",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 25
+     },
+     "trigger": {
+      "object": 9
+     },
+     "requires": [],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "blackthorn",
+   "title": {
+    "section": 204
+   },
+   "walk": true,
+   "node": "blackthorn",
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 10
+    },
+    "x": 42,
+    "y": 24,
+    "dir": "down"
+   },
+   "area": [
+    [
+     0,
+     10
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     24,
+     32
+    ],
+    [
+     24,
+     25
+    ]
+   ],
+   "until": {
+    "var": 16479,
+    "op": ">=",
+    "value": 5
+   },
+   "stages": [
+    "blackthorn-gym",
+    "dragons-den"
+   ],
+   "gates": [
+    "blackthorn-gym",
+    "dragons-den"
+   ],
+   "requires": [
+    "ice-path"
+   ],
+   "beats": [
+    {
+     "id": "baoba-call",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 10
+     },
+     "trigger": {
+      "coord": 1
+     },
+     "alt": [
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      }
+     ],
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "den-guard",
+     "kind": "town",
+     "map": {
+      "group": 0,
+      "num": 10
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "bgym-cody",
+     "kind": "battle",
+     "map": {
+      "group": 10,
+      "num": 2
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "blackthorn-gym"
+    },
+    {
+     "id": "bgym-fran",
+     "kind": "battle",
+     "map": {
+      "group": 10,
+      "num": 2
+     },
+     "trigger": {
+      "object": 8
+     },
+     "requires": [],
+     "stage": "blackthorn-gym"
+    },
+    {
+     "id": "bgym-paul",
+     "kind": "battle",
+     "map": {
+      "group": 10,
+      "num": 2
+     },
+     "trigger": {
+      "object": 9
+     },
+     "requires": [],
+     "stage": "blackthorn-gym"
+    },
+    {
+     "id": "bgym-mike",
+     "kind": "battle",
+     "map": {
+      "group": 10,
+      "num": 2
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "blackthorn-gym"
+    },
+    {
+     "id": "bgym-lola",
+     "kind": "battle",
+     "map": {
+      "group": 10,
+      "num": 2
+     },
+     "trigger": {
+      "object": 3
+     },
+     "requires": [],
+     "stage": "blackthorn-gym"
+    },
+    {
+     "id": "clair",
+     "kind": "battle",
+     "map": {
+      "group": 10,
+      "num": 2
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "blackthorn-gym"
+    },
+    {
+     "id": "den-darin",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 31
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "dragons-den"
+    },
+    {
+     "id": "den-cara",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 31
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "dragons-den"
+    },
+    {
+     "id": "den-twins",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 31
+     },
+     "trigger": {
+      "object": 2
+     },
+     "alt": [
+      {
+       "object": 3
+      }
+     ],
+     "requires": [],
+     "stage": "dragons-den"
+    },
+    {
+     "id": "elder-quiz",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 32
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "requires": [
+      "clair"
+     ],
+     "answers": [
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "id": "clair-apology",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 31
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "requires": [
+      "elder-quiz"
+     ]
+    },
+    {
+     "id": "elder-dratini",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 32
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "blackthorn-return",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 10
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16479,
+       "value": 4
+      }
+     },
+     "requires": [
+      "clair-apology"
+     ]
+    }
+   ]
+  }
+ ],
+ "wildJoin": [
+  130
+ ]
+}

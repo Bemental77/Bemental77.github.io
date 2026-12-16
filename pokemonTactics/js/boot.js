@@ -26,6 +26,7 @@ import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
 import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
+import { mergeStoryParts } from './story_parts.js';   // [story:parts]
 import { decodeSave, encodeSave } from './progress.js';
 import { fallbacks, word } from './words.js';   // [genre:danger] (word)
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
@@ -242,7 +243,7 @@ async function main() {
     if (audio && before) { try { const sc = camp.scene, inStage = sc === 'battle' || sc === 'quick', mode = inStage && model ? T.view(model).mode : null;
       // a press while the stage is still playing out (an attack, a message, a banner: mode 'busy' BEFORE the press) is no menu choice: no menu sound
       const bs = lastAction && (before.scene === 'battle' || before.scene === 'quick') ? C.stage(before) : null, wasBusy = !!(bs && bs.game.tactics.view(bs.model).mode === 'busy');
-      audio.step(before, camp, wasBusy ? null : lastAction, inStage ? ['action', 'moves', 'mapmenu', 'status'].includes(mode) || !!(model && model.scene === 'result') : !(sc === 'world' && !camp.wmenu)); } catch (e) { loopFault('sound', e); } }
+      audio.step(before, camp, wasBusy ? null : lastAction, inStage ? ['action', 'moves', 'mapmenu', 'status'].includes(mode) || !!(model && model.scene === 'result') : !(sc === 'world' && !camp.wmenu), r.effects); } catch (e) { loopFault('sound', e); } }
     lastAction = null;
   }
   // VERSUS sound: the same rules as the campaign's (audio.js) on the match's stage model and the lobby's state -- hit sounds, faint cries, menu sounds
@@ -465,7 +466,12 @@ async function main() {
       // map only); ?story=0 loads none (tests)
       const beatFiles = {};
       if (!/[?&]story=0\b/.test(location.search)) await Promise.all(Object.entries(storyManifest.regions || {}).filter(([, r]) => r && typeof r.beats === 'string').map(([z, r]) => json(new URL('../' + r.beats, import.meta.url)).then((b) => { if (b) beatFiles[z] = b; }).catch(() => null)));
-      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest, beatFiles }); manifest0 = manifest; bytes0 = bytes;
+      // [story:parts] a zone's later chapters in parts (story.manifest.json regions[z].parts: story.part.<zone>-<span>.json), merged onto its beat file
+      const parts = {};
+      if (!/[?&]story=0\b/.test(location.search)) await Promise.all(Object.entries(storyManifest.regions || {}).filter(([z, r]) => r && Array.isArray(r.parts) && beatFiles[z]).flatMap(([z, r]) => r.parts.filter((f) => typeof f === 'string').map((f) => json(new URL('../' + f, import.meta.url)).then((p) => { if (p) (parts[z] = parts[z] || []).push(p); }).catch(() => null))));
+      const SP = mergeStoryParts(storyManifest, beatFiles, parts);
+      // [story:parts] end
+      G = buildCampaignGame({ rom: bytes, manifest, storyManifest: SP.storyManifest, textManifest, beatFiles: SP.beatFiles }); manifest0 = manifest; bytes0 = bytes;
       game = G.quick; C = G.C; T = game.tactics;
       { const zs = [savedZone(get(CAMP_KEY)), savedZone(get(HELD_KEY))]; if (zs.some((z) => z && G.romFor(z) === 'uv')) { els.bootText.textContent = 'Loading Pokemon Ultra Violet (your run is in Kanto)...'; await ensureUv((got, total) => { els.bar.value = got / total; els.bootText.textContent = 'Loading Ultra Violet  ' + mbs(got) + ' / ' + mbs(total) + ' MB'; }); } }
       const q = seedFromQuery(location.search);

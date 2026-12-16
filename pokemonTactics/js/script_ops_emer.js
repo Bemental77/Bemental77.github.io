@@ -1,0 +1,167 @@
+// pokemonTactics/js/script_ops_emer.js -- THE EMERALD-ENGINE EVENT-SCRIPT COMMAND SET (Pokemon SoulGold, a pokeemerald-expansion hack, game code BPEE):
+// the per-engine table the story VM (script_vm.js) runs SoulGold's own scripts with. It satisfies story_contract.js OpsTable.
+//
+//   import { OPS_EMER } from './script_ops_emer.js';
+//   OPS_EMER.len(rom, pc) / args(rom, pc) / movement(code) / trainerbattle(rom, pc)    (story_contract.js; args() steps over a callnative's inline bytes)
+//
+// WHERE EACH NUMBER COMES FROM:
+//   - the command list 0x00-0xC6 is the one Emerald shares with FireRed (pokeemerald data/script_cmd_table.inc; script_ops_frlg.js has it); 0xC7-0xE2
+//     are Emerald's own (the FireRed help / world-map / text-colour commands are no-ops there; the rotating-tile, trainer-approach, Pokenav-call and
+//     white-fade-warp commands follow). MEASURED on this ROM: every script reachable from every map's object / coord / bg / map-script entry decodes with
+//     this table and the callnative lengths below; the stops left are opcodes 0xE3 and up (the hack's own commands) -- the story decode test lists them
+//     and fails on any new one (tools/pokemonTactics_story_johto_test.mjs).
+//   - trainerbattle: the expansion's FIXED 40-byte command (opcode + the packed TrainerBattleParameter: u8 flags -- bit 0 double, bit 1 rematch, bit 2
+//     play music, upper nibble the battle MODE --, u8 local id, u16 trainer, intro*, defeat*, return-script*, then trainer B's u8 / u16 / 3 pointers,
+//     victory*, cannot-battle*). MEASURED: Youngster Joey's command at 0x37A794 reads trainer 322 with its intro and defeat lines; Elder Li (0x3963EC),
+//     Falkner (0x3AAB3F) and the Cherrygrove rival (0x372BBE) read mode 3 (no intro: the script goes on after the battle) and the manifest's trainers.
+//     The MODE numbers are Emerald's (0 single ... 8), the same as FireRed's types 0-8, so the VM's rules for them hold.
+//   - gStdScripts at 0x2D0488: 11 entries (index 2 the NPC message box, 4 the plain one, 5 yes / no -- pokeemerald's order); measured: 11 ROM script
+//     pointers, the 12th word is script bytes.
+//   - the new-game flag script 0x317587: the longest run of setflag commands in the ROM (55, then clearflags), and its only code reference (the literal
+//     pool at 0x1B76F0) -- INFERRED to be EventScript_ResetAllMapFlags, run at a new game.
+//   - callnative arguments: SoulGold's callnative targets that read bytes after the command (the expansion's NATIVE commands). Their lengths are
+//     INFERRED by scoring: for each target, the argument length after which the most call sites continue with a decodable command (research script
+//     cnlen.mjs; 81 sites of 0x8154B81 all decode with 4). Not located in the ROM's code; a wrong one shows up as a decode stop in the test.
+//   - the movement codes: pokeemerald include/constants/event_object_movement.h (MOVEMENT_ACTION_*), as recalled -- INFERRED; the Johto beat test
+//     checks the walks the beats use end where the scripts then need the actors.
+//   - trainer flags: this ROM's TRAINER_FLAGS_START is NOT located (the expansion moves it with its flag count), so the story keeps the trainer-beaten
+//     flags in a private range above every ROM flag (0x10000 + trainer): the scripts' trainerbattle / checktrainerflag / settrainerflag all go through
+//     it, so they agree with each other; a script that reads a trainer flag with plain checkflag would not see it (none on the story's path does: the
+//     Johto beat test runs them).
+// NOTHING ROM-DERIVED IS WRITTEN HERE: opcodes, layouts and addresses only. Pure ES module.
+
+const u16 = (b, o) => b[o] | (b[o + 1] << 8);
+const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+const ptrOf = (b, o) => { const p = u32(b, o); return p >= 0x08000000 && p - 0x08000000 < b.length ? p - 0x08000000 : -1; };
+
+// argument layout letters: b u8, h u16, w u32, s script pointer, t text pointer, m movement pointer, p other pointer
+const W = 'bbbhh';
+const CMDS = [
+  ['nop', ''], ['nop1', ''], ['end', ''], ['return', ''], ['call', 's'], ['goto', 's'], ['goto_if', 'bs'], ['call_if', 'bs'],
+  ['gotostd', 'b'], ['callstd', 'b'], ['gotostd_if', 'bb'], ['callstd_if', 'bb'], ['returnram', ''], ['endram', ''], ['setmysteryeventstatus', 'b'], ['loadword', 'bt'],
+  ['loadbyte', 'bb'], ['setptr', 'bw'], ['loadbytefromptr', 'bw'], ['setptrbyte', 'bw'], ['copylocal', 'bb'], ['copybyte', 'ww'], ['setvar', 'hh'], ['addvar', 'hh'],
+  ['subvar', 'hh'], ['copyvar', 'hh'], ['setorcopyvar', 'hh'], ['compare_local_to_local', 'bb'], ['compare_local_to_value', 'bb'], ['compare_local_to_ptr', 'bw'], ['compare_ptr_to_local', 'wb'], ['compare_ptr_to_value', 'wb'],
+  ['compare_ptr_to_ptr', 'ww'], ['compare_var_to_value', 'hh'], ['compare_var_to_var', 'hh'], ['callnative', 'w'], ['gotonative', 'w'], ['special', 'h'], ['specialvar', 'hh'], ['waitstate', ''],
+  ['delay', 'h'], ['setflag', 'h'], ['clearflag', 'h'], ['checkflag', 'h'], ['initclock', 'hh'], ['dotimebasedevents', ''], ['gettime', ''], ['playse', 'h'],
+  ['waitse', ''], ['playfanfare', 'h'], ['waitfanfare', ''], ['playbgm', 'hb'], ['savebgm', 'h'], ['fadedefaultbgm', ''], ['fadenewbgm', 'h'], ['fadeoutbgm', 'b'],
+  ['fadeinbgm', 'b'], ['warp', W], ['warpsilent', W], ['warpdoor', W], ['warphole', 'bb'], ['warpteleport', W], ['setwarp', W], ['setdynamicwarp', W],
+  ['setdivewarp', W], ['setholewarp', W], ['getplayerxy', 'hh'], ['getpartysize', ''], ['additem', 'hh'], ['removeitem', 'hh'], ['checkitemspace', 'hh'], ['checkitem', 'hh'],
+  ['checkitemtype', 'h'], ['addpcitem', 'hh'], ['checkpcitem', 'hh'], ['adddecoration', 'h'], ['removedecoration', 'h'], ['checkdecor', 'h'], ['checkdecorspace', 'h'], ['applymovement', 'hm'],
+  ['applymovementat', 'hmbb'], ['waitmovement', 'h'], ['waitmovementat', 'hbb'], ['removeobject', 'h'], ['removeobjectat', 'hbb'], ['addobject', 'h'], ['addobjectat', 'hbb'], ['setobjectxy', 'hhh'],
+  ['showobjectat', 'hbb'], ['hideobjectat', 'hbb'], ['faceplayer', ''], ['turnobject', 'hb'], ['trainerbattle', 'TB'], ['dotrainerbattle', ''], ['gotopostbattlescript', ''], ['gotobeatenscript', ''],
+  ['checktrainerflag', 'h'], ['settrainerflag', 'h'], ['cleartrainerflag', 'h'], ['setobjectxyperm', 'hhh'], ['moveobjectoffscreen', 'h'], ['setobjectmovementtype', 'hb'], ['waitmessage', ''], ['message', 't'],
+  ['closemessage', ''], ['lockall', ''], ['lock', ''], ['releaseall', ''], ['release', ''], ['waitbuttonpress', ''], ['yesnobox', 'bb'], ['multichoice', 'bbbb'],
+  ['multichoicedefault', 'bbbbb'], ['multichoicegrid', 'bbbbb'], ['drawbox', ''], ['erasebox', 'bbbb'], ['drawboxtext', 'bbbb'], ['showmonpic', 'hbb'], ['hidemonpic', ''], ['showcontestpainting', 'b'],
+  ['braillemessage', 'p'], ['givemon', 'hbhwwb'], ['giveegg', 'h'], ['setmonmove', 'bbh'], ['checkpartymove', 'h'], ['bufferspeciesname', 'bh'], ['bufferleadmonspeciesname', 'b'], ['bufferpartymonnick', 'bh'],
+  ['bufferitemname', 'bh'], ['bufferdecorationname', 'bh'], ['buffermovename', 'bh'], ['buffernumberstring', 'bh'], ['bufferstdstring', 'bh'], ['bufferstring', 'bt'], ['pokemart', 'p'], ['pokemartdecoration', 'p'],
+  ['pokemartdecoration2', 'p'], ['playslotmachine', 'h'], ['setberrytree', 'bbb'], ['choosecontestmon', ''], ['startcontest', ''], ['showcontestresults', ''], ['contestlinktransfer', ''], ['random', 'h'],
+  ['addmoney', 'wb'], ['removemoney', 'wb'], ['checkmoney', 'wb'], ['showmoneybox', 'bbb'], ['hidemoneybox', ''], ['updatemoneybox', 'bbb'], ['getpokenewsactive', 'h'], ['fadescreen', 'b'],
+  ['fadescreenspeed', 'bb'], ['setflashlevel', 'h'], ['animateflash', 'b'], ['messageautoscroll', 't'], ['dofieldeffect', 'h'], ['setfieldeffectargument', 'bh'], ['waitfieldeffect', 'h'], ['setrespawn', 'h'],
+  ['checkplayergender', ''], ['playmoncry', 'hh'], ['setmetatile', 'hhhh'], ['resetweather', ''], ['setweather', 'h'], ['doweather', ''], ['setstepcallback', 'b'], ['setmaplayoutindex', 'h'],
+  ['setobjectsubpriority', 'hbb'], ['resetobjectsubpriority', 'hbb'], ['createvobject', 'bbhhbb'], ['turnvobject', 'bb'], ['opendoor', 'hh'], ['closedoor', 'hh'], ['waitdooranim', ''], ['setdooropen', 'hh'],
+  ['setdoorclosed', 'hh'], ['addelevmenuitem', 'bhhh'], ['showelevmenu', ''], ['checkcoins', 'h'], ['addcoins', 'h'], ['removecoins', 'h'], ['setwildbattle', 'hbh'], ['dowildbattle', ''],
+  ['setvaddress', 'w'], ['vgoto', 'w'], ['vcall', 'w'], ['vgoto_if', 'bw'], ['vcall_if', 'bw'], ['vmessage', 'w'], ['vbuffermessage', 'w'], ['vbufferstring', 'bw'],
+  ['showcoinsbox', 'bb'], ['hidecoinsbox', 'bb'], ['updatecoinsbox', 'bb'], ['incrementgamestat', 'b'], ['setescapewarp', W], ['waitmoncry', ''], ['bufferboxname', 'bh'],
+  // 0xC7.. Emerald's own
+  ['nop1', ''], ['nop1', ''], ['nop1', ''], ['signmsg', ''], ['normalmsg', ''], ['comparehiddenvar', 'bw'], ['setmodernfatefulencounter', 'h'], ['checkmodernfatefulencounter', 'h'],
+  ['trywondercardscript', ''], ['nop1', ''], ['warpspinenter', W], ['setmonmetlocation', 'hb'], ['moverotatingtileobjects', 'h'], ['turnrotatingtileobjects', ''], ['initrotatingtilepuzzle', 'h'], ['freerotatingtilepuzzle', ''],
+  ['warpmossdeepgym', W], ['selectapproachingtrainer', ''], ['lockfortrainer', ''], ['closebraillemessage', ''], ['messageinstant', 't'], ['fadescreenswapbuffers', 'b'], ['buffertrainerclassname', 'bh'], ['buffertrainername', 'bh'],
+  ['pokenavcall', 't'], ['warpwhitefade', W], ['buffercontestname', 'bh'], ['bufferitemnameplural', 'bhh'],
+];
+const TERMINAL = new Set(['end', 'return', 'goto', 'gotostd', 'returnram', 'endram', 'gotopostbattlescript', 'gotobeatenscript', 'vgoto', 'gotonative']);
+export const TB_LEN = 40;
+
+/** The expansion's packed trainerbattle (see the header): -> the contract's { type, trainer, local, intro, defeat, cont, notEnough, victory, next }. */
+function trainerbattle(rom, pc) {
+  const flags = rom[pc + 1], mode = flags >> 4;
+  return { type: mode <= 8 ? mode : 0, double: !!(flags & 1), rematch: !!(flags & 2), local: rom[pc + 2], trainer: u16(rom, pc + 3), intro: ptrOf(rom, pc + 5), defeat: ptrOf(rom, pc + 9),
+    cont: ptrOf(rom, pc + 13), trainerB: u16(rom, pc + 18), victory: ptrOf(rom, pc + 32), notEnough: ptrOf(rom, pc + 36), next: pc + TB_LEN };
+}
+/** callnative targets (the raw u32, Thumb bit set) -> the inline argument bytes after the command (INFERRED by scoring; see the header). */
+const CALLNATIVE_ARGS = new Map([[0x8154b81, 4], [0x82330dd, 8], [0x8154ba9, 2], [0x81d182d, 12], [0x81d19c5, 11], [0x810037d, 1], [0x807e72d, 1], [0x8169c41, 1],
+  [0x80bf5d1, 14]]);   // [story:parts] the two-trainer battle (u16 trainer, ptr text, u16 trainer, ptr text, u16): both ROM sites (0x2E4666, 0x3CB798) are followed by special 0x111
+
+// [story:parts] 0xE3, the expansion's dynmultichoice (a list whose rows are ROM strings): u16 left, u16 top, u8 ignoreBPress, u8 maxBeforeScroll,
+// u8 shouldSort, u16 initialSelected, u8 callbacks, u8 argc, then argc string pointers -- 12 + 4 * argc bytes. MEASURED on this ROM: 15 commands
+// after a message box, every one followed by a decodable command at that length (the Radio Director's wing choice at 0x3B85A4: 2 rows, 20 bytes)
+const DYN_MULTICHOICE = 0xe3;
+function dynmultichoice(rom, pc) {
+  const n = rom[pc + 11], texts = [];
+  for (let i = 0; i < n; i++) texts.push(ptrOf(rom, pc + 12 + 4 * i));
+  return { op: DYN_MULTICHOICE, name: 'dynmultichoice', a: [u16(rom, pc + 1), u16(rom, pc + 3), rom[pc + 5], rom[pc + 6], rom[pc + 7], u16(rom, pc + 8), rom[pc + 10], texts], next: pc + 12 + 4 * n };
+}
+// [story:parts] end
+function args(rom, pc) {
+  const op = rom[pc], d = CMDS[op];
+  if (op === DYN_MULTICHOICE) return dynmultichoice(rom, pc);   // [story:parts]
+  if (!d) return null;
+  if (d[1] === 'TB') { const t = trainerbattle(rom, pc); return { op, name: d[0], a: [t], next: t.next }; }
+  let q = pc + 1;
+  const a = [];
+  for (const k of d[1]) {
+    if (k === 'b') { a.push(rom[q]); q += 1; } else if (k === 'h') { a.push(u16(rom, q)); q += 2; } else if (k === 'w') { a.push(u32(rom, q)); q += 4; } else { a.push(ptrOf(rom, q)); q += 4; }
+  }
+  if (d[0] === 'callnative') { const n = CALLNATIVE_ARGS.get(a[0]); if (n) q += n; }
+  return { op, name: d[0], a, next: q };
+}
+function len(rom, pc) { const r = args(rom, pc); return r ? r.next - pc : -1; }
+
+/* ---- movement codes (applymovement): pokeemerald MOVEMENT_ACTION_* ---- */
+const DIRS = ['down', 'up', 'left', 'right'];
+const MOVE = new Map();
+const span = (from, kind, extra) => DIRS.forEach((dir, i) => MOVE.set(from + i, { kind, dir, ...extra }));
+span(0x00, 'face', { frames: 1 });
+span(0x04, 'walk', { frames: 32, tiles: 1 });            // WALK_SLOW
+span(0x08, 'walk', { frames: 16, tiles: 1 });            // WALK_NORMAL
+span(0x0c, 'jump', { frames: 32, tiles: 2 });            // JUMP_2
+[[0x10, 1], [0x11, 2], [0x12, 4], [0x13, 8], [0x14, 16]].forEach(([c, n]) => MOVE.set(c, { kind: 'delay', frames: n }));
+span(0x15, 'walk', { frames: 8, tiles: 1 });             // WALK_FAST
+span(0x19, 'inplace', { frames: 32 }); span(0x1d, 'inplace', { frames: 16 }); span(0x21, 'inplace', { frames: 8 }); span(0x25, 'inplace', { frames: 4 });
+span(0x29, 'walk', { frames: 16, tiles: 1 });            // RIDE_WATER_CURRENT
+span(0x2d, 'walk', { frames: 4, tiles: 1 });             // WALK_FASTER
+span(0x31, 'slide', { frames: 8, tiles: 1 });
+span(0x35, 'walk', { frames: 8, tiles: 1 });             // PLAYER_RUN
+span(0x3a, 'jump', { frames: 32, tiles: 1 });            // JUMP_SPECIAL
+span(0x42, 'jump', { frames: 16, tiles: 1 });            // JUMP
+span(0x46, 'inplace', { frames: 16 });                   // JUMP_IN_PLACE
+MOVE.set(0x54, { kind: 'hide', frames: 1 }); MOVE.set(0x55, { kind: 'show', frames: 1 });
+MOVE.set(0x56, { kind: 'emote', emote: '!', frames: 48 }); MOVE.set(0x57, { kind: 'emote', emote: '?', frames: 48 }); MOVE.set(0x58, { kind: 'emote', emote: 'smile', frames: 48 });
+MOVE.set(0xfe, { kind: 'end', frames: 0 });
+function movement(code) { return MOVE.get(code) || { kind: 'noop', frames: 1, code }; }
+
+export const OPS_EMER = Object.freeze({
+  engine: 'emer',
+  count: CMDS.length,
+  name: (op) => (CMDS[op] ? CMDS[op][0] : op === DYN_MULTICHOICE ? 'dynmultichoice' : null),   // [story:parts] 0xE3
+  len, args, movement, trainerbattle,
+  terminal: (name) => TERMINAL.has(name),
+  stdScripts: 0x2d0488, stdCount: 11,
+  newGame: 0x317587,
+  trainerFlag: (id) => 0x10000 + id,
+  /** the callnative argument lengths (args() already steps over them, so the VM's own callnative hook is not given: no double step) */
+  nativeArgs: (target) => CALLNATIVE_ARGS.get(target) || 0,
+  /** the native routines the story needs, by meaning: 0x8234F55 is the routine the starter case's script calls before it shows the chosen Pokemon
+   *  (showmonpic var 0x40B8) -- the hack's own starter screen (INFERRED from that script). The site answers it with its own choice of the region's
+   *  three starters (story.manifest.json); the chosen species goes into var 0x40B8 and its index into var 0x4023, the var the Cherrygrove rival's
+   *  script reads to pick his trainer (0, 1, 2 -> the manifest's rival trainers for Chikorita, Cyndaquil, Totodile: INFERRED from that script). */
+  natives: Object.freeze({ 0x8234f55: 'starter' }),
+  starterVars: Object.freeze({ species: 0x40b8, index: 0x4023 }),
+  textCodes: Object.freeze({ player: 1, str1: 2, str2: 3, str3: 4, rival: 6, scroll: 0xfa, box: 0xfb, line: 0xfe, ext: 0xfc, buf: 0xfd, end: 0xff,
+    extLen: Object.freeze([1, 2, 2, 2, 4, 2, 2, 1, 2, 1, 1, 3, 2, 2, 2, 1, 3, 2, 2, 2, 2, 1, 1, 1, 1]) }),
+  mapScriptsAt: 8,
+  mapGroups: 0x1572e10,                        // gMapGroups (pokemonarena world_rom.js WORLD_OFFSETS.mapGroups)
+  /** The specials the Johto beat path calls (the rest return 0, reported once). 0x0 HealPlayerParty is pokeemerald's gSpecials[0] (INFERRED); 0x25E is
+   *  the special the police scene calls where the rival is named (INFERRED from that scene: 'nameEntry' -- the site's rival name is used). */
+  specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry' }),
+  objectGfxVarBase: 0xffff, gfxVar0: 0x4010,   // no graphics-id vars on the story's maps (the Johto test checks every object's id is a real one)
+  counterBehavior: 0x80,                       // MB_COUNTER (pokemonarena world_rom.js MB.COUNTER, confirmed in the Center)
+  waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15],        // pond, interior deep, deep, waterfall, Sootopolis deep, ocean (puddles and shallow water are walked)
+  // [story:surf] HM03 Surf (this ROM's item table: 682 HM01 Cut .. 691 HM10 Whirlpool, MEASURED by name) and the waterfall behaviour Surf does not cross
+  surfItem: 684, waterfallBehavior: 0x13,
+  // [story:parts] sMultichoiceLists ({ MenuAction *list, u8 count } x 136, MEASURED: the only run of 100+ such entries in the ROM; list 0x7A is the Elder's
+  // 'Weak person / Tough person / Anybody'): a multichoice's rows are its ROM strings, and the player can pick any of them
+  multichoiceLists: 0xf3353c, multichoiceCount: 136,
+  ledges: Object.freeze({ 0x38: 'right', 0x39: 'left', 0x3a: 'up', 0x3b: 'down' }),
+  playerGfx: 0,
+});
+export default OPS_EMER;

@@ -321,6 +321,8 @@ if (won) {
 
 /* ------------------------------------------------------------------------------------------------ 6. the browser journey */
 async function browserJourney(page) {
+  // the WORLD-MAP campaign (the starter screen, stages from the map): the page's ?story=0 (boot.js), since Johto and Kanto now both open on their
+  // story (tools/pokemonTactics_story_johto_test.mjs / pokemonTactics_story_phone_test.mjs play those in the page)
   const H = 'window.__tacticsHub';
   const KEY = { up: ['ArrowUp', 'ArrowUp', 38], down: ['ArrowDown', 'ArrowDown', 40], left: ['ArrowLeft', 'ArrowLeft', 37], right: ['ArrowRight', 'ArrowRight', 39], a: ['m', 'KeyM', 77], b: ['n', 'KeyN', 78], start: ['p', 'KeyP', 80] };
   const shots = outDir('campaign');
@@ -332,9 +334,9 @@ async function browserJourney(page) {
     for (let i = 0; i < 60 && (await page.eval(`!!${H}.campaign().walk`)); i++) await page.eval(`${H}.tick(10)`);
   };
   const boot = async (url) => { await page.navigate(url); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 120000 }); c.eq(st, 'ready', 'browser: the page boots to ready (' + url.replace(BASE, '') + ')', await page.eval(`${H}.error`)); await sleep(300); };
-  await boot(BASE + '/pokemonTactics/?seed=' + journeySeed);
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + journeySeed);
   await page.eval(`localStorage.clear()`);
-  await boot(BASE + '/pokemonTactics/?seed=' + journeySeed);
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + journeySeed);
   await page.eval(`${H}.pause(true)`);
   let cv = await page.eval(`${H}.cview()`);
   c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'controls', 'gxSpeed', 'sound'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS');
@@ -388,7 +390,7 @@ async function browserJourney(page) {
   c.ok(saved && saved.v === SAVE_SCHEMA && saved.run && saved.run.cleared === 1 && saved.run.at === 'cherrygrove' && saved.battle === null, 'browser: the stage was autosaved (schema ' + SAVE_SCHEMA + ', 1 cleared, at Cherrygrove)', J(saved && { v: saved.v, cleared: saved.run && saved.run.cleared }));
   await page.eval(`${H}.pause(false)`);
   // reload: CONTINUE lands on stage 2
-  await boot(BASE + '/pokemonTactics/?seed=' + (journeySeed + 1));
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + (journeySeed + 1));
   await page.eval(`${H}.pause(true)`);
   cv = await page.eval(`${H}.cview()`);
   c.eq(cv.title.menu.rows[0].id, 'continue', 'browser reload: the title offers CONTINUE first');
@@ -416,7 +418,7 @@ async function browserJourney(page) {
   const before = await page.eval(`({ hash: ${H}.hash(), n: ${H}.commands().length, save: JSON.parse(localStorage.getItem('tactics.campaign.v1')) })`);
   c.ok(before.n >= 5 && before.save.battle && before.save.battle.commands.length === before.n, 'browser: the mid-stage save holds every command (' + before.n + ')', J(before.save && before.save.battle && before.save.battle.commands.length));
   c.eq(g2.replay(bt.seed, before.save.battle.commands).hash, before.hash, 'Node vs Chrome: the saved commands replayed in Node give the page\'s sim hash');
-  await boot(BASE + '/pokemonTactics/?seed=' + (journeySeed + 2));
+  await boot(BASE + '/pokemonTactics/?story=0&seed=' + (journeySeed + 2));
   await page.eval(`${H}.pause(true)`);
   await key('a');
   const after = await page.eval(`({ hash: ${H}.hash(), n: ${H}.commands().length, scene: ${H}.campaign().scene, stage: ${H}.stageId() })`);
