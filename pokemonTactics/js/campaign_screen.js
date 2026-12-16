@@ -10,7 +10,7 @@
 
 import { Frame, makeHelpers, SCREEN_W, SCREEN_H } from './frame.js';
 
-export function createCampaignScreen({ ui, titleScreen }) {
+export function createCampaignScreen({ ui, titleScreen, items = null }) {
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
   const TEXT = ui.TEXT;
@@ -32,7 +32,14 @@ export function createCampaignScreen({ ui, titleScreen }) {
   function cell(f, x, y, w, hh, c, sel, tick) {
     // a party-menu panel (the ROM's): the cursor's is 'sel'; in DEPLOY a member left out is 'grey'
     ui.panel(f, x, y, w, hh, sel ? 'sel' : c.on === false ? 'grey' : 'normal', true);
+    if (c.item) {                                       // (items track) an item cell (the stage's drops and spoils): the ROM item icon, name, where from
+      const ic = items && items.icon(c.item); if (ic) f.blit(ic.width, ic.height, ic.rgba, x + 4, y - 2);
+      h.text(f, h.fitFont(c.name, w - 34, ['small', 'smallNarrow']), h.fitText('smallNarrow', c.name, w - 34), x + 32, y - 3);
+      if (c.exp) h.text(f, 'smallNarrow', c.exp, x + 32, y + 7, TEXT.red);
+      return;
+    }
     ui.drawIcon(f, c.species, x + 1, y, { bob: sel && ((tick >> 4) & 1) === 1, clip: [y, y + hh], centerIn: [y, y + hh] });
+    if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, x + 20, y + 8); }      // (items track) its held item
     const lv = '{LV}' + c.level, lvw = h.width('small', lv);
     h.textRight(f, 'small', lv, x + w - 3, y - 3);
     const nf = h.fitFont(c.name, w - 34 - lvw, ['small', 'smallNarrow']);
@@ -79,10 +86,38 @@ export function createCampaignScreen({ ui, titleScreen }) {
         });
         // the roster down the right side: the party icons
         ui.drawWindow(f, 172, 34, 60, 112);
-        v.roster.slice(0, 12).forEach((m, i) => ui.drawIcon(f, m.species, 172 + (i % 2) * 29, 28 + ((i / 2) | 0) * 19, { bob: ((v.tick >> 4) + i) & 1 }));
+        v.roster.slice(0, 12).forEach((m, i) => {
+          ui.drawIcon(f, m.species, 172 + (i % 2) * 29, 28 + ((i / 2) | 0) * 19, { bob: ((v.tick >> 4) + i) & 1 });
+          if (m.held && items) { const ic = items.mini(m.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, 172 + (i % 2) * 29 + 18, 28 + ((i / 2) | 0) * 19 + 16); }
+        });
+        if (v.chip) h.chip(f, v.chip, v.chip.label, false);                 // (items track) BAG
         break;
       }
-      case 'deploy': case 'recruit': case 'gain': {
+      case 'bag': {                                                         // (items track) the BAG: ROM item icons, names, counts; the ROM description below
+        bg(f, 0);
+        header(f, v.header, 8, 150);
+        if (v.list) {
+          const L = v.list;
+          ui.drawWindow(f, L.x, L.y, L.w, L.h);
+          L.rows.forEach((r, i) => {
+            const y = L.y + i * L.pitch, on = L.top + i === L.cursor;
+            const ic = items && items.mini(r.id); if (ic) f.blit(ic.width, ic.height, ic.rgba, L.x + 10, y);
+            const nf = h.fitFont(r.name, L.w - 60, ['small', 'smallNarrow']);
+            h.text(f, nf, h.fitText(nf, r.name, L.w - 60), L.x + 24, y - 3, r.grey ? ui.COL.line : TEXT.dark);
+            h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, r.grey ? ui.COL.line : TEXT.dark);
+            if (on) h.text(f, 'small', '{CURSOR}', L.x + 1, y - 3);
+          });
+          const S = v.side;
+          ui.drawWindow(f, S.x, S.y, S.w, S.h);
+          const big = items && S.item ? items.icon(S.item) : null;
+          if (big) f.blit(big.width, big.height, big.rgba, S.x + (S.w - 24) / 2, S.y + 4);
+          if (S.tag) h.textCentre(f, h.fitFont(S.tag, S.w - 2, ['small', 'smallNarrow']), S.tag, S.x + S.w / 2, S.y + 34, S.grey ? ui.COL.line : TEXT.dark);
+          if (v.chip) h.chip(f, v.chip, v.chip.label, v.chip.on);
+        } else grid(f, v);
+        if (v.msg) h.drawMessage(f, v.msg);
+        break;
+      }
+      case 'deploy': case 'recruit': case 'gain': case 'loot': {
         bg(f, 0);
         header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
         if (v.count) { ui.drawWindow(f, 114, 6, 52, 14); h.textCentre(f, 'smallNarrow', v.count, 140, 7); }

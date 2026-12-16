@@ -6,11 +6,12 @@
 import { classifyGrid } from './terrain.js';
 import { reach, pathTo, shapeCells, targetsOf, spawnCells, strikes, unitById } from './reach.js';
 import { turnOrder } from './turn.js';
+import { wildHeld, dropDraw } from './drops.js';
 
 export const SIM_VERSION = 1;
 export const STAT_ORDER = Object.freeze(['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']);
 export const ERROR_CODES = Object.freeze(['over', 'not-your-phase', 'no-unit', 'fainted', 'already-acted', 'already-moved', 'not-moved',
-  'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command']);
+  'unreachable', 'move-off', 'no-pp', 'bad-target', 'no-targets', 'bad-command', 'no-item', 'item-off', 'full-hp']);
 
 export class SimError extends Error {
   constructor(code, msg) { super(msg ? code + ': ' + msg : code); this.name = 'SimError'; this.code = code; }
@@ -25,7 +26,7 @@ export function rand(state, n) {
   return (s >>> 16) % n;
 }
 
-export function createState({ seed, raw, anchors, units, order = 'fe' }) {
+export function createState({ seed, raw, anchors, units, order = 'fe', bag = null }) {
   turnOrder(order);                                         // throws on an unknown kind
   const terrain = classifyGrid(raw);
   const us = clone(units);
@@ -49,8 +50,12 @@ export function createState({ seed, raw, anchors, units, order = 'fe' }) {
     u.alive = true; u.moved = false; u.acted = false; u.from = -1;
     if (!u.stages) u.stages = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0, eva: 0 };
     if (u.hp === undefined) u.hp = u.maxHp;
+    // (items track) a WILD unit's held item: the ROM species' common / rare slots by the Gen III rule, on the stage seed's own draw (drops.js)
+    if (u.wild && !(u.item > 0)) u.item = wildHeld(u.wild, dropDraw(seed, u.slot));
   }
-  return { v: SIM_VERSION, seed: seed >>> 0, rng: seed >>> 0, turn: 1, phase: 0, over: null, order, terrain, units: us };
+  const st = { v: SIM_VERSION, seed: seed >>> 0, rng: seed >>> 0, turn: 1, phase: 0, over: null, order, terrain, units: us };
+  if (bag) st.bag = clone(bag);                              // (items track) the player's bag for this stage: the ITEM command spends from it
+  return st;
 }
 
 function needUnit(s, id) {
@@ -66,15 +71,57 @@ function clampStage(v) { return v < -6 ? -6 : v > 6 ? 6 : v; }
 /** One hit of att's move `moveId` on def; emits hit (+ faint). */
 function strike(s, att, def, moveId, counter, combat, events) {
   const r = combat.resolve(att, def, moveId, (n) => rand(s, n));
-  const dealt = r.hit ? Math.min(Math.max(0, r.damage | 0), def.hp) : 0;
+  let dealt = r.hit ? Math.min(Math.max(0, r.damage | 0), def.hp) : 0;
+  let sash = false;
+  if (dealt > 0 && dealt >= def.hp && def.item > 0 && combat.itemSash && combat.itemSash(def, dealt)) { dealt = def.hp - 1; sash = true; }   // (items track) Focus Sash
   def.hp -= dealt;
   const m = att.moves.find((x) => x.id === moveId);
   events.push({ t: 'hit', unit: att.id, target: def.id, move: moveId, counter, hit: !!r.hit, crit: !!(r.hit && r.crit), roll: r.hit ? r.roll : -1,
     damage: dealt, hp: def.hp, pp: m ? m.pp : 0 });
+  if (sash) { events.push({ t: 'item', unit: def.id, item: def.item, kind: 'sash', from: def.hp + dealt, hp: def.hp, consumed: true }); def.item = 0; }
   if (def.hp <= 0) {
     def.hp = 0; def.alive = false; def.cell = -1;
     events.push({ t: 'faint', unit: def.id });
+    dropOf(s, def, att, events);
+  } else if (dealt > 0) itemHook(s, def, combat.itemOnHp ? combat.itemOnHp(def) : null, 'hp', events);
+  return dealt;
+}
+
+/* ---- (items track) held items on the grid. The ROM-side combat.js runs the Arena engine's own item hooks (null = nothing happened); sim.js applies the
+ * result and says so in events. A fake combat without these methods (the CORE rules test) leaves every item inert. ---- */
+function itemHook(s, u, r, kind, events) {
+  if (!r) return;
+  const item = u.item, from = u.hp;
+  u.hp = Math.max(0, Math.min(u.maxHp, r.hp | 0));
+  events.push({ t: 'item', unit: u.id, item, kind, from, hp: u.hp, consumed: !!r.consumed });
+  if (r.stages) for (const st of STAT_ORDER) if (st in r.stages) {
+    const before = u.stages[st] | 0, after = clampStage(r.stages[st]);
+    u.stages[st] = after;
+    events.push({ t: 'stat', unit: u.id, item, stat: st, delta: after - before, stage: after });
   }
+  if (r.consumed) u.item = 0;
+  if (u.hp <= 0) { u.alive = false; u.cell = -1; events.push({ t: 'faint', unit: u.id }); }
+}
+/** A foe knocked out while carrying an item drops it into the player's loot (Fire Emblem's drop): the stage's spoils, taken at the stage's end. */
+function dropOf(s, def, by, events) {
+  if (def.side !== 1 || !(def.item > 0)) return;
+  if (!s.loot) s.loot = [];
+  s.loot.push({ item: def.item, from: def.id, by: by ? by.id : null });
+  events.push({ t: 'drop', unit: def.id, item: def.item, by: by ? by.id : null });
+  def.item = 0;
+}
+/** The ITEM command: an HP medicine from the bag on the unit itself (Fire Emblem's Vulnerary); combat.medicine says how much (0 = not a medicine). */
+function useItem(s, u, cmd, combat, events) {
+  const id = cmd.item;
+  if (!s.bag || !Number.isInteger(id) || !((s.bag[id] | 0) > 0)) throw new SimError('no-item', u.id + ' item ' + id);
+  const amount = combat.medicine ? combat.medicine(id) | 0 : 0;
+  if (!(amount > 0)) throw new SimError('item-off', String(id));
+  if (u.hp >= u.maxHp) throw new SimError('full-hp', u.id);
+  s.bag[id] = (s.bag[id] | 0) - 1;
+  if (s.bag[id] <= 0) delete s.bag[id];
+  const from = u.hp;
+  u.hp = Math.min(u.maxHp, u.hp + (amount >= 255 ? u.maxHp : amount));
+  events.push({ t: 'use', unit: u.id, item: id, from, hp: u.hp });
 }
 
 function fight(s, u, cmd, combat, events) {
@@ -116,11 +163,13 @@ function fight(s, u, cmd, combat, events) {
     }
     return;
   }
+  let total = 0;
   for (const tid of tids) {
     const def = unitById(s, tid);
     if (!def || !def.alive) continue;
-    strike(s, u, def, m.id, false, combat, events);
+    total += strike(s, u, def, m.id, false, combat, events);
   }
+  if (u.alive && total > 0 && u.item > 0 && combat.itemAfter) itemHook(s, u, combat.itemAfter(u, total), 'after', events);   // (items track) Life Orb, Shell Bell
   // FE counter: codes 1 and 6 only, from the primary target only, once, and never countered itself.
   if (m.target !== 1 && m.target !== 6) return;
   const p = unitById(s, tids[0]);
@@ -135,7 +184,8 @@ function fight(s, u, cmd, combat, events) {
   if (pick === null || pick === undefined || ids.indexOf(pick) < 0) return;
   const pm = p.moves.find((x) => x.id === pick && x.kind === 'damage' && x.pp > 0);
   pm.pp -= 1;
-  strike(s, p, u, pick, true, combat, events);
+  const back = strike(s, p, u, pick, true, combat, events);
+  if (p.alive && back > 0 && p.item > 0 && combat.itemAfter) itemHook(s, p, combat.itemAfter(p, back), 'after', events);
 }
 
 export function step(state, command, combat) {
@@ -171,6 +221,13 @@ export function step(state, command, combat) {
       u.acted = true;
       break;
     }
+    case 'item': {                                           // (items track) a bag medicine, the unit's action
+      const u = needUnit(s, cmd.unit);
+      if (u.acted) throw new SimError('already-acted', u.id);
+      useItem(s, u, cmd, combat, events);
+      u.acted = true;
+      break;
+    }
     case 'wait': {
       const u = needUnit(s, cmd.unit);
       if (u.acted) throw new SimError('already-acted', u.id);
@@ -200,6 +257,11 @@ export function step(state, command, combat) {
     s.phase = nx.phase; s.turn = nx.turn;
     for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }
     events.push({ t: 'phase', side: s.phase, turn: s.turn });
+    // (items track) the new phase's units' turn-start items (Leftovers, Black Sludge), in unit order
+    if (combat && combat.itemTurn) for (const u of s.units) if (u.side === s.phase && u.alive && u.item > 0) itemHook(s, u, combat.itemTurn(u), 'turn', events);
+    const alive2 = [0, 0];
+    for (const u of s.units) if (u.alive) alive2[u.side]++;
+    if (alive2[1] === 0 || alive2[0] === 0) { s.over = { winner: alive2[1] === 0 ? 0 : 1 }; events.push({ t: 'over', winner: s.over.winner }); }
   }
   return { state: s, events };
 }
@@ -222,8 +284,8 @@ export function fnv1a(str) {
 export function hash(state) { return fnv1a(canonicalJSON(state)); }
 
 /** createState, then step for each command (enemy-phase commands included; the AI is not re-run). */
-export function replay({ seed, raw, anchors, units, commands, order }, combat) {
-  let state = createState({ seed, raw, anchors, units, order });
+export function replay({ seed, raw, anchors, units, commands, order, bag = null }, combat) {
+  let state = createState({ seed, raw, anchors, units, order, bag });
   const events = [];
   for (const c of commands || []) {
     const r = step(state, c, combat);

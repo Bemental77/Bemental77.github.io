@@ -16,9 +16,9 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const kit = kit0 || buildKit({ rom, textManifest });
   const quick = buildGame({ rom, manifest, kit });
   const story = loadStory(rom, kit.pack, kit.world, storyManifest);
-  const stageGame = (i, starter, members) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members });
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r) });
-  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen });
+  const stageGame = (i, starter, members, bag = null) => buildCampaignStage(kit, { entry: story.stages[i].entry, trainers: story.stages[i].trainers(starter), members, bag });
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, items: kit.items, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r) });
+  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, items: kit.items });
   const render = (c) => { const s = C.stage(c); return screen.render(C.view(c), s ? s.game.screen : null); };
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };

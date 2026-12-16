@@ -111,7 +111,7 @@ for (const r of table) console.log('  ' + r.stage + ' ' + r.id + ' map ' + r.map
     'not JSON': enc.slice(0, enc.length - 7),
     'empty': '',
     'null': 'null',
-    'other schema': enc.replace('"v":' + SAVE_SCHEMA, '"v":2'),
+    'other schema': enc.replace('"v":' + SAVE_SCHEMA, '"v":99'),
     'other kind': enc.replace('tactics.campaign', 'tactics.other'),
     'unknown species': enc.replace('"starter":152', '"starter":99999'),
     'level 0': JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { ...run, roster: [{ species: 152, level: 0, exp: 0 }] }, battle: null }),
@@ -218,6 +218,7 @@ if (won) {
   drawAll(won); let w2 = won; while (w2.scene !== 'hub') { w2 = drawAll(C.press(w2, 'a').model); }
   const said = [...new Set(G.said(w2))];
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mv of pack.moves) if (mv && mv.name) names.add(mv.name);
+  for (const it of pack.items) if (it && it.name) names.add(it.name);          // (items track) ROM item names (the stage's drops and spoils)
   for (const st of story.stages) names.add(st.name);
   const lines = story.stages.flatMap((st) => story.starters.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
@@ -281,7 +282,7 @@ async function browserJourney(page) {
   cv = await page.eval(`${H}.cview()`);
   c.eq([cv.scene, cv.menu.cursor], ['hub', 1], 'browser: back on the story map, the cursor on stage 2');
   const saved = await page.eval(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
-  c.ok(saved && saved.v === 1 && saved.run && saved.run.cleared === 1 && saved.battle === null, 'browser: the stage was autosaved (schema 1, 1 cleared)', J(saved && { v: saved.v, cleared: saved.run && saved.run.cleared }));
+  c.ok(saved && saved.v === SAVE_SCHEMA && saved.run && saved.run.cleared === 1 && saved.battle === null, 'browser: the stage was autosaved (schema ' + SAVE_SCHEMA + ', 1 cleared)', J(saved && { v: saved.v, cleared: saved.run && saved.run.cleared }));
   await page.eval(`${H}.pause(false)`);
   // reload: CONTINUE lands on stage 2
   await boot(BASE + '/pokemonTactics/?seed=' + (journeySeed + 1));
@@ -299,7 +300,7 @@ async function browserJourney(page) {
   await key('a');
   c.eq(await page.eval(`${H}.stageId()`), story.stages[1].id, 'browser: stage 2 begins');
   const run = await page.eval(`${H}.campaign().run`), bt = await page.eval(`${H}.campaign().battle`);
-  const g2 = G.stageGame(1, run.starter, bt.roster), p2 = makePlayer(g2);
+  const g2 = G.stageGame(1, run.starter, bt.roster, bt.bag), p2 = makePlayer(g2);          // (the stage's bag is part of the stage: items track)
   for (let guard = 0; guard < 4000 && (await page.eval(`${H}.commands().length`)) < 5; guard++) {
     const m = await page.eval(`${H}.model()`), k = p2.next(m);
     if (k === null) break;

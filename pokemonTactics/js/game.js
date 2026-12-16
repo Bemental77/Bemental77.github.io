@@ -19,11 +19,13 @@ import { createCombat } from './combat.js';
 import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
 import { replay } from './sim.js';
+import { createItemKit } from './items.js';
 
 /** The ROM pieces every stage shares (decoded once). */
 export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
   const p = pack || loadPack(rom, { verify: 'header', dexText: false });
-  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), combat: createCombat(p) };
+  const items = createItemKit(rom, p);           // (items track) ROM item names, descriptions, pockets, icons
+  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id) }) };
 }
 
 function envFor(kit, stage, units, foeName, extra = {}) {
@@ -43,6 +45,8 @@ function envFor(kit, stage, units, foeName, extra = {}) {
       return m;
     },
     msg: (key, roles) => text.compose(key, roles),
+    itemName: (id) => (pack.items[id] ? pack.items[id].name : ''),       // (items track) ROM item names
+    items: kit.items,
     foeName,
     measure: (font, s) => ui.measure(font, s),
     msgPx: ui.R.msg.w - 4,
@@ -60,7 +64,7 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
   const units = [...squadUnits(pack, stage.squad), ...foeUnits(pack, trainer)];
   const env = envFor(kit, stage, units, trainer.className + ' ' + trainer.name);
   const tactics = createTactics(env);
-  const screen = createScreen({ ui, world, art, stage });
+  const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
     kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen,
     /** sim.replay of this stage: the same seed and commands give the same hash in Node and in the browser. */
@@ -73,17 +77,17 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
  * The trainers' ROM intro lines are read at the start (the camera on each trainer in turn); the leader (the last trainer) is the one named in the
  * ROM's challenge and result lines.
  */
-export function buildCampaignStage(kit, { entry, trainers, members }) {
+export function buildCampaignStage(kit, { entry, trainers, members, bag = null }) {
   const { pack, world, ui, art, combat } = kit;
   const stage = loadCampaignStage(world, entry);
   const units = [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)];
   const lead = trainers[trainers.length - 1].trainer;
   const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: t.intro })).filter((x) => x.text);
-  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true });
+  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null });
   const tactics = createTactics(env);
-  const screen = createScreen({ ui, world, art, stage });
+  const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {
-    kit, entry, stage, trainers, units, combat, env, tactics, screen,
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands }, combat),
+    kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag,
+    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands }, combat),
   };
 }

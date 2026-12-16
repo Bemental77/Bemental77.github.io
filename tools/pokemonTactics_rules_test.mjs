@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const SRC = path.join(ROOT, 'pokemonTactics', 'js');
-const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js'];
+const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js'];   // (drops.js: the wild held-item rule sim.js rolls, items track)
 const argv = process.argv.slice(2);
 const NO_MUTANTS = argv.includes('--no-mutants');
 const ONLY = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
@@ -771,10 +771,10 @@ export const MUTANTS = [
   ['S02 RNG state is not written back', 'sim.js', '  state.rng = s;\n', '\n', 'draw-order'],
   ['S03 damage is not capped at HP', 'sim.js', 'Math.min(Math.max(0, r.damage | 0), def.hp)', 'Math.max(0, r.damage | 0)', 'damage-cap-faint'],
   ['S04 a fainted unit keeps its cell', 'sim.js', 'def.hp = 0; def.alive = false; def.cell = -1;', 'def.hp = 0; def.alive = false;', 'damage-cap-faint'],
-  ['S05 PP is spent per target', 'sim.js', '    strike(s, u, def, m.id, false, combat, events);', '    m.pp -= 1; strike(s, u, def, m.id, false, combat, events);', 'pp-once-per-use'],
+  ['S05 PP is spent per target', 'sim.js', '    total += strike(s, u, def, m.id, false, combat, events);', '    m.pp -= 1; total += strike(s, u, def, m.id, false, combat, events);', 'pp-once-per-use'],
   ['S06 code 11 moves are countered', 'sim.js', 'if (m.target !== 1 && m.target !== 6) return;', 'if (m.target !== 1 && m.target !== 6 && m.target !== 11) return;', 'no-counter-code11'],
   ['S07 the counter ignores range', 'sim.js', "if (pm.kind === 'damage' && pm.pp > 0 && strikes(s, p.id, j, p.cell, u.cell)) ids.push(pm.id);", "if (pm.kind === 'damage' && pm.pp > 0) ids.push(pm.id);", 'counter-range'],
-  ['S08 the counter costs no PP', 'sim.js', '  pm.pp -= 1;\n  strike(s, p, u, pick, true, combat, events);', '  strike(s, p, u, pick, true, combat, events);', 'counter-pp'],
+  ['S08 the counter costs no PP', 'sim.js', '  pm.pp -= 1;\n  const back = strike(s, p, u, pick, true, combat, events);', '  const back = strike(s, p, u, pick, true, combat, events);', 'counter-pp'],
   ['S09 the counter comes from the last target', 'sim.js', 'const p = unitById(s, tids[0]);', 'const p = unitById(s, tids[tids.length - 1]);', 'counter-primary-only'],
   ['S10 a fainted primary still counters', 'sim.js', 'if (!p || !p.alive || p.side === u.side || !u.alive) return;', 'if (!p || p.side === u.side || !u.alive) return;', 'no-counter-when-fainted'],
   ['S11 player victory awards the foe', 'sim.js', 'if (alive[1] === 0) s.over = { winner: 0 };', 'if (alive[1] === 0) s.over = { winner: 1 };', 'win-lose'],
@@ -789,7 +789,7 @@ export const MUTANTS = [
   ['S20 a unit may move twice', 'sim.js', "if (u.moved) throw new SimError('already-moved', u.id);", '', 'move-cancel'],
   ['S21 end makes acted units wait again', 'sim.js', 'if (!order.canAct(s, u.id)) continue;', 'if (u.side !== s.phase || !u.alive) continue;', 'end-command'],
   ['S22 the foe side spawns first', 'sim.js', 'for (const side of [0, 1]) {', 'for (const side of [1, 0]) {', 'create-state'],
-  ['S24 the counter happens before the other targets', 'sim.js', "  for (const tid of tids) {\n    const def = unitById(s, tid);\n    if (!def || !def.alive) continue;\n    strike(s, u, def, m.id, false, combat, events);\n  }\n", "  for (const tid of tids.slice(0, 1)) {\n    const def = unitById(s, tid);\n    if (!def || !def.alive) continue;\n    strike(s, u, def, m.id, false, combat, events);\n  }\n", 'counter-primary-only'],
+  ['S24 the counter happens before the other targets', 'sim.js', "  for (const tid of tids) {\n    const def = unitById(s, tid);\n    if (!def || !def.alive) continue;\n    total += strike(s, u, def, m.id, false, combat, events);\n  }\n", "  for (const tid of tids.slice(0, 1)) {\n    const def = unitById(s, tid);\n    if (!def || !def.alive) continue;\n    total += strike(s, u, def, m.id, false, combat, events);\n  }\n", 'counter-primary-only'],
   ['S25 a counter can KO-trigger no game over', 'sim.js', 'else if (alive[0] === 0) s.over = { winner: 1 };', '', 'counter-faints-attacker'],
   ['A01 no KO bonus', 'foe_ai.js', 'if (f.max >= t.hp) ko += 50 * f.hitPct;', '', 'ai-ko-bonus'],
   ['A02 the counter is not subtracted', 'foe_ai.js', 'return { score: exp + ko - counter, exp, ko, counter };', 'return { score: exp + ko, exp, ko, counter };', 'ai-counter-penalty'],

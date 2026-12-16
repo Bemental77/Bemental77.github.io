@@ -457,3 +457,17 @@ Extra exports beyond the signatures above (all pure):
 - **game.js**: `buildKit({ rom, textManifest })` decodes the shared ROM pieces once; `buildGame` takes an optional `kit`; `buildCampaignStage(kit, { entry,
   trainers, members })`.
 - **story.js / progress.js / campaign.js / campaign_screen.js / campaign_game.js**: see their headers. All pure ES modules (no DOM, clock or storage).
+
+## Items track (held items, the bag, drops)
+
+- **units.js**: `Unit.item` (the item the unit carries, 0 = none; from `rec.heldItem`); `memberUnits` takes `member.held`; `wildUnits(pack, list, anchor)`
+  makes wild foes with `wild = { common, rare }` (the species' ROM held items).
+- **sim.js**: `createState({ ..., bag })` (the player's bag, `state.bag`); a `wild` unit's item is rolled in createState (`drops.js`, never on `state.rng`).
+  New command `{ t: 'item', unit, item }` (an HP medicine on the unit itself; errors `no-item`, `item-off`, `full-hp`). New events
+  `{ t: 'item', unit, item, kind: 'hp'|'turn'|'sash'|'after', from, hp, consumed }`, `{ t: 'stat', unit, item, stat, delta, stage }` (a stat berry),
+  `{ t: 'drop', unit, item, by }`, `{ t: 'use', unit, item, from, hp }`; `state.loot = [{ item, from, by }]` (lazily created). The optional Combat methods
+  `itemOnHp(unit)`, `itemTurn(unit)`, `itemSash(unit, damage)`, `itemAfter(unit, total)`, `medicine(itemId)` are called only when present (the CORE fake has
+  none, so every item is inert there and the CORE rules are unchanged).
+- **combat.js**: `createCombat(pack, { pocketOf })`; the units' `item` is written into the engine mon (`it`) when it works on the grid (`items.js heldOf`),
+  so the forecast and the hit include it; the crit stage includes the item's `critBoost`; the item hooks run on `Battle.scratch()` copies.
+- **items.js / bag.js / drops.js**: see their headers. **progress.js**: `SAVE_SCHEMA = 2`, `migrateSave`, `validBag`.

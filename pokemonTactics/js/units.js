@@ -87,6 +87,7 @@ function makeUnit(pack, side, slot, rec) {
     stages: STAGES0(),
     moves: rec.moves.map((m) => moveMeta(pack, m.id)),
     rec,
+    item: rec.heldItem | 0,             // (items track) the item the unit CARRIES now (0 = none): what it holds in battle and what a foe drops (items.js)
     cell: -1, elev: 0,
     alive: true, moved: false, acted: false, from: -1,
   };
@@ -123,7 +124,7 @@ export function memberUnits(pack, members) {
     if (!sp) throw new RangeError('unknown species ' + String(mb.species));
     const moves = levelUpMoves(pack, mb.species, mb.level);
     if (!moves.length) throw new RangeError('species ' + mb.species + ' knows no move at L' + mb.level);
-    const rec = { species: mb.species, level: mb.level, nature: 0, abilitySlot: 0, heldItem: 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(PLAYER_IV), gender: genderFor(sp) };
+    const rec = { species: mb.species, level: mb.level, nature: 0, abilitySlot: 0, heldItem: mb.held | 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(PLAYER_IV), gender: genderFor(sp) };
     return makeUnit(pack, 0, slot, rec);
   });
 }
@@ -136,4 +137,20 @@ export function armyUnits(pack, trainers, anchors) {
     for (const u of foeUnits(pack, t)) { u.slot = out.length; u.id = 'F' + u.slot; u.anchor = anchors[ti]; u.trainer = ti; out.push(u); }
   });
   return out;
+}
+
+/* ---- items track: WILD units. A wild Pokemon's held item comes from the ROM's species record (heldItems: common / rare) and is rolled when the stage
+ *  begins, by sim.createState (the items.js wildHeld rule on the stage seed's own draw), so a carrier's marker shows the result before any fight. ---- */
+/** Wild foes: ids F<slot>.., the player's record rule at the given level (levelUpMoves, IV 0); `wild` = the species' ROM held-item slots. */
+export function wildUnits(pack, list, anchor) {
+  return list.map((w, slot) => {
+    const sp = pack.species[w.species];
+    if (!sp) throw new RangeError('unknown species ' + String(w.species));
+    const moves = levelUpMoves(pack, w.species, w.level);
+    const rec = { species: w.species, level: w.level, nature: 0, abilitySlot: 0, heldItem: 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(0), gender: genderFor(sp) };
+    const u = makeUnit(pack, 1, slot, rec);
+    u.wild = { common: sp.heldItems ? sp.heldItems.common | 0 : 0, rare: sp.heldItems ? sp.heldItems.rare | 0 : 0 };
+    if (Number.isInteger(anchor)) u.anchor = anchor;
+    return u;
+  });
 }

@@ -46,6 +46,10 @@ under `tactics.bindings`.
 
 ## Tests
 
+Items and drops (held items, the BAG, a foe's drop, the spoils, the ITEM action): see RULES.md "Items and drops". Tests:
+`node tools/pokemonTactics_items_test.mjs` (Node + the screen goldens in items.golden.json), `TACTICS_BROWSER=1` adds the browser journey.
+
+
 Run from the repo root, one at a time:
 
 ```bash
