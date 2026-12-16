@@ -8,7 +8,7 @@ import { G, quick, pack, campaignStage } from './pokemonTactics_genre_lib.mjs';
 import { makePlayer } from './pokemonTactics_play.mjs';
 
 const c = makeCounter('pokemonTactics compat');
-const { hash, RULES_VERSION } = await tmod('sim.js');
+const { hash, RULES_VERSION, RULES_FEATURES } = await tmod('sim.js');   // [mapx:versus] (RULES_FEATURES)
 const { newMember } = await tmod('progress.js');
 const { createVersus } = await tmod('versus.js');
 
@@ -106,7 +106,7 @@ for (const [stageId, seed] of [['route30', 1], ['route31', 2]]) {
   c.ok(Gs.state().scene === 'notice' && fx1.some((e) => e.type === 'close') && !Gs.state().match, 'versus: a hello of rules 1 (an old build) is refused and the link closed', J({ scene: Gs.state().scene }));
   const old = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
   c.ok(!old.state().match, 'versus: a match saved by the old build (no rules) is not replayed');
-  const cur = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, rules: RULES_VERSION, room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
+  const cur = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, rules: RULES_VERSION, rx: RULES_FEATURES /* [mapx:versus] this build's record carries its rule features */, room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
   c.ok(!!cur.state().match, 'versus (control): a match saved by this build is replayed');
 }
 c.finish();

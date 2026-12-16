@@ -50,12 +50,14 @@ if (old) {
   const { schema, version, deploy, sectionNames, ...johtoOld } = old;
   // [genre] the tactics-genre track adds its own stage fields to Johto (genre_stage.js: objective, turnLimit, foeCap, extraWild, a trainer's ai): without
   // them the block is the old manifest's content, moved unchanged; with them it is exactly the genre track's own manifest (68ba9345)
-  const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild'];
+  const GENRE_KEYS = ['objective', 'turnLimit', 'foeCap', 'extraWild', 'fog', 'reinforce'];   // [mapx] Track C's stage fields (mapx_stage.js) aside too
+  const MAPX_KEYS = ['fog', 'reinforce'];
+  const unMapx = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of MAPX_KEYS) delete o[k]; return o; }) });
   const unGenre = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) });
   c.eq(unGenre(storyManifest.regions.johto), johtoOld, 'the Johto block is the old manifest\'s content, moved unchanged (deep-equal, the genre track\'s stage fields aside)');
   let genreM = null;
   try { genreM = JSON.parse(execFileSync('git', ['show', '68ba9345:pokemonTactics/story.manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_e) { genreM = null; }
-  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(storyManifest.regions.johto, johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly'); }
+  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(unMapx(storyManifest.regions.johto), johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly (Track C\'s fog / reinforce aside)'); }
   c.eq([storyManifest.version, storyManifest.deploy, storyManifest.sectionNames], [version, deploy, sectionNames], 'the shared keys (version, deploy, section names) are unchanged');
   // the Johto story and world, loaded from the OLD schema-1 manifest and from the NEW schema-2 manifest: deep-equal
   const s1 = S.loadStory(rom, pack, world, old), s2 = G.regions.johto.story;

@@ -45,6 +45,7 @@ import { wildHeld, dropDraw } from './drops.js';
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { RULES_VERSION } from './sim.js';
+import { hasFeature } from './rules_features.js';   // [mapx:campaign]
 // [genre:campaign] end
 
 /* (items track) THE STAGE-CLEAR REWARD, a site rule (RULES.md "Items"): every foe knocked out also yields its species' ROM wild held item at the ROM's
@@ -100,10 +101,10 @@ export function createCampaign(host) {
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
   function stageGameOf(b, starter) {
-    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0);   // [genre:campaign] (plain)
+    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0) + '|' + (b.nomapx ? 1 : 0);   // [genre:campaign] (plain) [mapx:campaign] (nomapx)
     let g = memo.get(key);
     if (!g) {
-      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain);   // [genre:campaign] (plain)
+      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain, !!b.nomapx);   // [genre:campaign] (plain) [mapx:campaign] (nomapx)
       memo.set(key, g); if (memo.size > 3) memo.delete(memo.keys().next().value);
     }
     return g;
@@ -237,6 +238,7 @@ export function createCampaign(host) {
     c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
     if (!(b.genre && b.genre.gr >= RULES_VERSION) && Array.isArray(b.commands) && b.commands.length) c.battle.plain = 1;   // [genre:campaign] saved before the genre rules: the old stage
+    if (!(b.genre && hasFeature(b.genre.gf, 'mapx')) && Array.isArray(b.commands) && b.commands.length) c.battle.nomapx = 1;   // [mapx:campaign] saved before rule feature 'mapx': no fog, no waves
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands, genre: b.genre || null /* [genre:core] */ });
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
     c.scene = 'battle'; c.lost = null;

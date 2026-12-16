@@ -35,6 +35,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
 | `js/genre.js` / `js/genre_screen.js` | the tactics-genre layer (RULES.md "Genre track"), hooked into model.js / screen.js by fenced `[genre:...]` blocks: map menu rows (STATUS, DANGER, REWIND, SPEED, RETREAT), the END TURN prompt, the turnwheel scrubber, TIME UP, the danger zone, terrain window, initiative strip, objective banner and STATUS panel |
 | `js/terrain_fx.js`, `objective.js`, `ai_tags.js`, `danger.js`, `turnwheel.js`, `initiative.js`, `tempo.js`, `genre_stage.js` | pure rules for it: terrain DEF / AVO, chapter objectives, foe AI tags, the danger cells, the rewind stack, the next actors / Speed order, the battle speeds, a stage's objective / extra wild Pokemon / foe cap from `story.manifest.json` |
+| `js/fog.js`, `waves.js`, `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js` | Track C, the map systems (RULES.md "Track C"), hooked in by fenced `[mapx:...]` blocks: fog of war (sight, hidden foes, the ambush stop), reinforcement waves (arrival, the warning mark, the rout that waits for them), a stage's `fog` / `reinforce` from `story.manifest.json`, and the rule-feature list saves and versus check |
 | `genre.golden.json` | FNV-1a 32 hashes of the genre frames (the `tools/pokemonTactics_*_test.mjs` below, `--update`) |
 
 ## How it looks
@@ -154,6 +155,12 @@ node tools/pokemonTactics_compat_test.mjs      # saves from before the genre rul
 node tools/pokemonTactics_initiative_test.mjs  # the strip = the order foe_ai.js acts in; Speed order with stages
 node tools/pokemonTactics_genre_campaign_test.mjs   # the whole campaign scripted on 3 seeds: no battle hangs; every stage ends
 TACTICS_PORT=10440 TACTICS_CDP=11640 node tools/pokemonTactics_genre_page_test.mjs   # headless Chrome, desktop + phone: banner, danger, terrain, STATUS, REWIND, prompt
+```
+
+Track C, the map systems (RULES.md "Track C"):
+
+```bash
+node tools/pokemonTactics_mapx_test.mjs        # reinforcements (arrival, telegraph, rout waits) + fog of war (sight, hidden foes, ambush) on the sim and the campaign; gf saves; versus rx
 ```
 
 `tools/pokemonTactics_play.mjs` is the scripted player the screen, audit and page tests use. Scratch output goes to `TACTICS_OUT` (default

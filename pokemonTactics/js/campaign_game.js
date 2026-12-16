@@ -32,6 +32,7 @@ import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 // [genre:stage] begin
 import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
+import { waveWild } from './mapx_stage.js';   // [mapx:stage]
 
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null }) {
   const kit = kit0 || buildKit({ rom, textManifest });
@@ -60,7 +61,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
       regions[id] = {
         id, story: st, region: rg, kit: zk, pack: zk.pack, ui: zk.ui, world: zk.world, rom: romOf(id), hidden: hiddenOf(id), stats: statsOf(zk),
         // [genre:stage] plain: a battle saved before the genre rules (sim.js RULES_VERSION): the old unit list (no foe cap, no extra wild Pokemon) and the old rules
-        stageGame: (i, starter, members, bag = null, plain = false) => buildCampaignStage(zk, { entry: st.stages[i].entry, trainers: named(st.stages[i].trainers(starter)), members, bag, extra: plain ? [] : extraFoes(st.stages[i].entry, rg, i), plain }),
+        // [mapx:stage] nomapx: a battle saved before rule feature 'mapx' (rules_features.js): no fog, no waves
+        stageGame: (i, starter, members, bag = null, plain = false, nomapx = false) => buildCampaignStage(zk, { entry: st.stages[i].entry, trainers: named(st.stages[i].trainers(starter)), members, bag, extra: plain ? [] : extraFoes(st.stages[i].entry, rg, i), plain, mapx: plain || nomapx ? null : { wild: waveWild(st.stages[i].entry, rg, i) } }),
         wildGame: (nodeIdx, foes, members, bag = null, plain = false) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain }),
       };
       delete regionErrors[id];

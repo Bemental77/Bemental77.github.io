@@ -79,6 +79,7 @@ export function createGenreScreen({ ui, h }) {
     y += 12;
     if (p.boss) { const ic = halfIcon(p.boss.species); f.blit(16, 16, ic.rgba, p.x + 2, y); h.text(f, 'small', p.boss.mon, p.x + 20, y); y += 14; }
     h.text(f, 'smallNarrow', p.speLabel, p.x + 4, y, COL.line);
+    if (p.mx) { let r = p.x + p.w - 4; for (const s of p.mx.slice().reverse()) { h.textRight(f, 'smallNarrow', s, r, y, TEXT.red); r -= h.width('smallNarrow', s) + 8; } }   // [mapx:screen] FOG OF WAR, REINFORCEMENTS TURN n (genre.js panel.mx)
     y += 15;                                   // (11 put the first row's icon on the label)
     const rows = 6, pitch = 14;
     p.speed.slice(0, rows * 2).forEach((r, i) => {

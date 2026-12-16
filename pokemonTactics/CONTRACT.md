@@ -484,3 +484,22 @@ Extra exports beyond the signatures above (all pure):
 - **combat.js**: `createCombat(pack, { pocketOf })`; the units' `item` is written into the engine mon (`it`) when it works on the grid (`items.js heldOf`),
   so the forecast and the hit include it; the crit stage includes the item's `critBoost`; the item hooks run on `Battle.scratch()` copies.
 - **items.js / bag.js / drops.js**: see their headers. **progress.js**: `SAVE_SCHEMA = 2`, `migrateSave`, `validBag`.
+
+## Rule features (versioning scheme for parallel tracks; Track C 2026-12-16)
+
+`RULES_VERSION` (sim.js) stays **2**. A rule added by one of the parallel tracks does NOT renumber it: it adds ONE feature id to
+`RULES_FEATURES` in `js/rules_features.js` (re-exported by sim.js). The integrator keeps the UNION of the ids (A + B + C), with no renumbering.
+
+- The feature list is what a build plays. `hasFeature(list, id)`, `sameFeatures(a, b)` (order ignored; a missing list = []).
+- **Saves:** `genre.gf` = the features the battle was started under (genre.js saveOf; `[]` for a `plain` battle or one resumed under no features).
+  On resume, a feature missing from `gf` is OFF for that battle (campaign.js resumeBattle sets a per-feature flag: Track C's is `battle.nomapx`, which
+  makes campaign_game.js build the stage without fog and waves). Each track gates only its own rules on its own id.
+- **Versus:** the hello carries `rx` and the saved match record carries `rx`; `!sameFeatures(m.rx, RULES_FEATURES)` refuses the peer exactly like
+  `m.sim !== RULES_VERSION`; a saved match with other features does not resume.
+- Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
+  `state.fog = { sight }`, `state.reserve = [{ turn, cell, unit }]`, `unit.eye` (fog stages), `unit.amb` (an ambushed move, cleared by the unit's next
+  move). Events: `{ t:'arrive', unit, cell }` (right after the enemy-phase `phase` event), `{ t:'move', ..., ambush: foeId }` (the walk cut short).
+  `createState` / `replay` take `fog` and `waves` (`[{ turn, cell, units }]`, mapx_stage.js applyMapx). SimError: `cancel` after an ambush is
+  `already-moved`. Win rule: side 0 wins a rout only when `alive[1] === 0 && pending(state) === 0`.
+- Code of each track sits in fenced blocks (`// [mapx:...] begin/end` or a trailing `/* [mapx:...] */`) and new modules (`fog.js`, `waves.js`,
+  `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js`).

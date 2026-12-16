@@ -37,6 +37,7 @@ import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 import { createGenre } from './genre.js';
 import { RULES_VERSION } from './sim.js';
 // [genre:core] end
+import { createMapx } from './mapx_view.js';   // [mapx:model] fog of war, reinforcements (Track C)
 
 export const MODEL_VERSION = 1;
 
@@ -94,6 +95,7 @@ export function createTactics(env) {
   const G = createGenre(env, { ME, VS, TIMING, busy: (m) => busy(m), syncShown: (m) => syncShown(m), readyUnits: (m) => readyUnits(m), endTurn: (m) => endTurn(m), mapRows: (m) => mapMenuRows(m) });
   const T = (m) => G.T(m);                                  // [genre:tempo] the accessor: TIMING scaled by the battle speed (tempo.js)
   // [genre:core] end
+  const X = createMapx(env, { ME, VS, xy, CELL });          // [mapx:model]
 
   /* ------------------------------------------------------------------------------------------------ helpers over a sim state */
   const nameOf = (u) => env.speciesName(u.species);
@@ -146,7 +148,7 @@ export function createTactics(env) {
   function newGame(m, seed, plain = false) {
     m.scene = 'map';
     m.seed = seed >>> 0;
-    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain) });   // [genre:objective] (objective, plain: a pre-version-2 save)
+    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), fog: env.fog || null, waves: env.waves || null /* [mapx:model] */ });   // [genre:objective] (objective, plain: a pre-version-2 save)
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
@@ -167,6 +169,7 @@ export function createTactics(env) {
     if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })));     // (a wild battle has no trainer to challenge)
     m.queue.push({ k: 'banner', side: 0, turn: 1, t: 0 });
     G.onNewGame(m);                                                    // [genre:core] the objective banner, m.gx
+    X.onNewGame(m);                                                    // [mapx:model] FOG OF WAR / REINFORCEMENTS TURN n
     return m;
   }
   /** Resume a suspended game: the same seed and the same sim commands, replayed (sim.js is deterministic), shown from the current phase's banner. */
@@ -215,6 +218,7 @@ export function createTactics(env) {
     for (const u of before.units) units[u.id] = u;
     let inDuel = false, pair = '', solo = false;
     for (const e of events) {
+      if (X.events(m, e)) continue;                                            // [mapx:model] an arrival, an ambushed walk
       if (e.t === 'move') m.queue.push({ k: 'walk', unit: e.unit, path: e.path, t: 0 });
       else if (e.t === 'cancel') m.queue.push({ k: 'snap', unit: e.unit, to: e.to });
       else if (e.t === 'hit' || e.t === 'smove') {
@@ -269,6 +273,7 @@ export function createTactics(env) {
         m.queue.push({ k: 'endDuel' });
         inDuel = false;
         m.queue.push({ k: 'banner', side: e.side, turn: e.turn, t: 0 });
+        X.phase(m, e);                                                          // [mapx:model] the warning the turn a wave comes
       } else if (e.t === 'over') {
         m.queue.push({ k: 'endDuel' });
         inDuel = false;
@@ -359,6 +364,7 @@ export function createTactics(env) {
     const done = () => { m.cur = null; };
     if (G.anim(m, a)) { if (!busy(m)) syncShown(m); return; }        // [genre:tempo] SKIP in the enemy phase; the objective / TIME UP banners
     const TIMING = T(m);                                              // [genre:tempo] every TIMING read below is the scaled one
+    if (X.anim(m, a, TIMING)) { if (!busy(m)) syncShown(m); return; }  // [mapx:model]
     switch (a.k) {
       case 'walk': {
         const sh = S[a.unit], seg = Math.floor(a.t / TIMING.walkPerCell), path = a.path;
@@ -375,7 +381,7 @@ export function createTactics(env) {
         sh.oy = span > 1 ? -[0, 3, 5, 6, 6, 5, 3, 0][f - 1] : 0;
         sh.step = f <= TIMING.walkPerCell / 2 ? 1 : 0;
         sh.walking = true;
-        m.focus = { x: sh.x, y: sh.y };
+        if (!X.hidden(m).has(a.unit)) m.focus = { x: sh.x, y: sh.y };     // [mapx:model] (the camera does not follow a foe you cannot see)
         a.t++;
         break;
       }
@@ -507,7 +513,7 @@ export function createTactics(env) {
     return true;
   }
   function selectAt(m, cell) {
-    const u = unitAt(m.sim, cell);
+    const u0 = unitAt(m.sim, cell), u = u0 && X.hidden(m).has(u0.id) ? null : u0;   // [mapx:model] a foe you cannot see is not there for you
     if (u && u.side === ME && order.canAct(m.sim, u.id) && m.sim.phase === ME) {
       if (u.moved) { m.sel = { unit: u.id, stops: [u.cell], strike: strikeArea(m.sim, u, [u.cell]), moved: true }; m.mode = 'action'; m.menu = { cursor: 0 }; return 'select'; }
       const stops = reach(m.sim, u.id).stops;
@@ -595,6 +601,7 @@ export function createTactics(env) {
       case 'mapmenu': m.menu = null; m.mode = 'free'; return true;
       case 'action': {
         const u = unitById(m.sim, m.sel.unit);
+        if (u.moved && u.amb) return true;                                   // [mapx:model] an ambushed unit stays where the foe stopped it
         if (u.moved) apply(m, { t: 'cancel', unit: u.id });
         const u2 = unitById(m.sim, m.sel.unit);
         const stops = reach(m.sim, u2.id).stops;
@@ -924,6 +931,7 @@ export function createTactics(env) {
     }
     v.mode = busy(m) ? 'busy' : m.mode;
     G.view(m, v);                                                     // [genre:core] v.gx: danger, terrain window, strip, banners, prompts, panel
+    X.view(m, v);                                                     // [mapx:model] v.mx: the fog, the wave marks, its banners; hidden foes left out
     return v;
   }
 

@@ -168,7 +168,7 @@ const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findInde
       c.ok(tr.length === st.entry.trainers.length && tr.every((t) => !!t.trainer && t.trainer.rom === 'uv' && t.trainer.party.length >= 1), 'stage ' + st.id + ' (starter ' + s + '): every trainer is a ROM trainer of Ultra Violet');
     }
     const g = K.stageGame(i, 4, [{ species: 4, level: 5, exp: 0, held: 0 }], {});
-    const foes = g.units.filter((u) => u.side === 1);
+    const foes = [...g.units.filter((u) => u.side === 1), ...(g.env.waves || []).flatMap((w) => w.units)].sort((a, b) => a.slot - b.slot);   // [mapx] a wave trainer's party comes later (reinforcements)
     c.eq(foes.map((u) => [u.species, u.level]), st.trainers(4).flatMap((t) => t.trainer.party.map((p) => [p.species, p.level])), 'stage ' + st.id + ': the foes are the ROM parties, ROM species and levels, in order');
     c.ok(g.units.every((u) => !!K.pack.species[u.species] && u.moves.every((mv) => mv.id >= 1 && mv.id < F.FRLG.moves.count)), 'stage ' + st.id + ': every unit is an Ultra Violet species knowing Ultra Violet moves');
     c.ok(st.name.length > 0 && st.name === st.name.toUpperCase(), 'stage ' + st.id + ': its ROM section name decodes (' + st.name + ')');

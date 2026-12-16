@@ -1,0 +1,17 @@
+// pokemonTactics/js/rules_features.js -- THE RULE FEATURES inside a battle-rules version (sim.js RULES_VERSION), so parallel tracks can each add a
+// rule without renumbering the version (CONTRACT.md "Rule features").
+//
+//   RULES_FEATURES                  the features this build plays (sorted ids). Each track adds ONE id; the integrator keeps the union.
+//   hasFeature(list, id)            is `id` in a save's / a peer's feature list (absent list = none: a battle from before any feature)
+//   sameFeatures(a, b)              do two builds play the same features (order ignored)? VERSUS peers that differ refuse each other.
+//
+//   'mapx'   map systems (Track C): REINFORCEMENTS (waves.js, state.reserve) and FOG OF WAR (fog.js, state.fog + the ambush stop)
+// Pure ES module: no imports, no DOM, no clock, no randomness.
+
+export const RULES_FEATURES = Object.freeze(['mapx']);
+
+export function hasFeature(list, id) { return Array.isArray(list) && list.includes(id); }
+export function sameFeatures(a, b) {
+  const k = (x) => (Array.isArray(x) ? x.filter((s) => typeof s === 'string').slice().sort().join(',') : '');
+  return k(a) === k(b);
+}

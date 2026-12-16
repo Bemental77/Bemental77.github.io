@@ -9,6 +9,7 @@
 
 import { reach, shapeCells } from './reach.js';
 import { neighbor, DIRS } from './terrain.js';
+import { seenSet, isHidden } from './fog.js';   // [mapx:fog]
 
 const open = (t, c) => c >= 0 && c < t.w * t.h && t.cls[c] !== 'wall' && t.cls[c] !== 'ledge';
 
@@ -30,7 +31,8 @@ export function dangerOf(sim, unitId) {
 
 export function dangerCells(sim, side = 1) {
   const all = new Set();
-  for (const u of sim.units) if (u.side === side && u.alive && u.cell >= 0) for (const c of dangerOf(sim, u.id)) all.add(c);
+  const seen = sim.fog && side !== 0 ? seenSet(sim, 0) : null;   // [mapx:fog] a foe the player cannot see adds nothing to the danger zone
+  for (const u of sim.units) if (u.side === side && u.alive && u.cell >= 0 && !isHidden(sim, u, seen)) for (const c of dangerOf(sim, u.id)) all.add(c);
   return [...all].sort((a, b) => a - b);
 }
 
