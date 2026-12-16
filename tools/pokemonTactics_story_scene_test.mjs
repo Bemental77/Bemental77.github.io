@@ -75,6 +75,22 @@ c.ok(!!e.c.owNote, 'Brock before Liam: the refusal note'); grab(e, 'refused');
 const w = makeDriver(G, 5); w.c = G.C.init({ seed: 5, saved: rec(5, 'pewter') }); w.press('a'); w.card(); w.idle(); w.press('start');
 { const rows = w.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) w.press('down'); w.press('a'); }
 c.eq(w.c.scene, 'world', 'START -> WORLD MAP: the world map'); if (w.c.wmenu) w.press('b'); c.ok(!w.c.wmenu && w.c.scene === 'world', 'the node menu closed: the world map itself'); w.tick(20); grab(w, 'world_story_mark');
+// [v2] a chapter card that leads to the world map (a chapter fought from its nodes: story_mode.js card(c, a, 'world'), c.ow null) is drawn OVER THE WORLD
+// MAP, as every other card is drawn over its overworld -- it was drawn on a blank white picture (playtest: Rocket Hideout's card). Not in the golden: the
+// world map above and below the card window is compared with the world map's own picture (the card dims what is behind it).
+{
+  const bf = G.regions[ZONE].storyMode.B, ch = bf.chapters.find((x) => !x.walk);
+  w.c.scene = 'card'; w.c.ow = null; w.c.card = { ch: ch.id, n: bf.chapters.indexOf(ch) + 1, then: 'world', t: 40, section: ch.title.section };
+  const v = w.view(), card = w.render().rgba.slice();
+  w.c.scene = 'world'; w.c.card = null; const plain = w.render().rgba;   // the same model on the world map itself
+  c.ok(!!v.worldBg && !v.ow && !!v.card, 'a card that leads to the world map carries the world map as its backdrop (' + ch.id + ')', J(Object.keys(v)));
+  let white = 0, same = 0, n = 0;
+  for (let y = 0; y < 160; y++) for (let x = 0; x < 240; x++) { const i = (y * 240 + x) * 4; if (card[i] > 245 && card[i + 1] > 245 && card[i + 2] > 245) white++; if (y < 30 || y > 130) { n++; if (card[i] <= plain[i] && card[i + 1] <= plain[i + 1] && card[i + 2] <= plain[i + 2] && (card[i] + card[i + 1] + card[i + 2] > 0 || plain[i] + plain[i + 1] + plain[i + 2] < 60)) same++; } }
+  c.ok(white < 240 * 160 / 2, 'the card is not drawn on a blank white picture (' + white + ' white pixels)');
+  c.ok(same / n > 0.9, 'above and below the card window the picture is the world map, dimmed as behind every card (' + same + '/' + n + ' pixels the world map\'s or darker, not black)');
+  writePNG(path.join(shots, 'story_card_world.png'), 480, 320, scaleRGBA(240, 160, card, 2).rgba);
+  writePNG(path.join(shots, 'story_card_world_plain.png'), 480, 320, scaleRGBA(240, 160, plain, 2).rgba);
+}
 const GOLD = tfile('story.scene.golden.json');
 if (process.env.TACTICS_UPDATE === '1' || !fs.existsSync(GOLD)) { fs.writeFileSync(GOLD, JSON.stringify({ schema: 1, note: 'FNV-1a of each story scene picture (240x160 RGBA); hashes only', frames: got }, null, 1) + '\n'); console.log('wrote ' + GOLD); }
 const gold = JSON.parse(fs.readFileSync(GOLD, 'utf8'));

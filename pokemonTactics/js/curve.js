@@ -16,6 +16,9 @@ export const CURVE = Object.freeze({
     sprout2: Object.freeze({ levels: [5, 6] }),         // ROM L5-7 -> L5-6
     sprout3: Object.freeze({ levels: [7, 9] }),         // ROM L8-10 -> L7-9 (Li's at L9): recruits join at their trainers' levels, below the starter
   }),
+  'kanto-uv': Object.freeze({
+    'route22-rival': Object.freeze({ levels: [4, 4] }),   // [v2] the rival's Pidgey and starter at L4 (ROM: L9) against a lone starter at ~L6 -- the stage now comes right after the lab (Route 22, before the forest), and at L5 Pidgey's Sand-Attack walls a lone starter (measured: L9 0/12, L5 0/12, L4 11/12 first tries, 3 starters x seeds 1-4)
+  }),
 });
 
 const on = (feat) => Array.isArray(feat) && feat.indexOf('curve') >= 0;

@@ -141,7 +141,7 @@ export const OPS_EMER = Object.freeze({
   /** The specials the Johto beat path calls (the rest return 0, reported once). 0x0 HealPlayerParty is pokeemerald's gSpecials[0] (INFERRED); 0x25E is
    *  the special the police scene calls where the rival is named (INFERRED from that scene: 'nameEntry' -- the site's rival name is used). */
   specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry' }),
-  objectGfxVarBase: 0xffff, gfxVar0: 0x4010,   // no graphics-id vars on the story's maps (the Johto test checks every object's id is a real one)
+  objectGfxVarBase: 331, gfxVar0: 0x4010,      // a graphics id 331..346 is the value of var 0x4010 + (id - 331): the ROM's GetObjectEventGraphicsInfo (0x813c744: id - 0x14b <= 15 -> VarGet(0x4010 + n), the routine at 0x8132da0); 330 ids in the info table. New Bark's friend is 331
   counterBehavior: 0x80,                       // MB_COUNTER (pokemonarena world_rom.js MB.COUNTER, confirmed in the Center)
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15],        // pond, interior deep, deep, waterfall, Sootopolis deep, ocean (puddles and shallow water are walked)
   ledges: Object.freeze({ 0x38: 'right', 0x39: 'left', 0x3a: 'up', 0x3b: 'down' }),

@@ -77,4 +77,33 @@ for (const id of story.stages.slice(DUELS, EARLY).map((s) => s.id)) {   // (the 
   c.ok(!(t.length === runs && t.every((x) => x < 6)), id + ': not trivial (first-try wins ' + t.length + '/' + runs + ', turns ' + J(t) + ')');
 }
 console.log('cleared per run: ' + J(cleared));
+
+/* 3. [v2] Kanto (Ultra Violet): the Route 22 rival right after the lab, the run's lone starter at L6 -- the curve's levels, and the chapter walked and
+ *    the battle fought once (no retry) through the story driver, 3 starters x seeds 1-4 (RULES.md: 0/12 at the ROM's L9, 11/12 with the curve) */
+{
+  const { buildStoryGame, makeDriver, ZONE } = await import('./pokemonTactics_story_lib.mjs');
+  const KG = await buildStoryGame();
+  if (!KG) console.log('SKIP Kanto: no Ultra Violet ROM');
+  else {
+    const { makeWalker } = await import('./pokemonTactics_story_walk.mjs');
+    const R = KG.regions[ZONE], K = makeWalker(KG), i = R.story.stages.findIndex((s) => s.id === 'route22-rival'), p = CURVE[ZONE]['route22-rival'];
+    c.eq(i, 1, 'kanto-uv: the Route 22 rival is stage 1 (right after the lab)');
+    for (const st of [1, 4, 7]) {
+      const on = foesOf(R.stageGame(i, st, [newMember(R.pack, st, 6)], {}, false, RULE_FEATURES)), off = foesOf(R.stageGame(i, st, [newMember(R.pack, st, 6)], {}, false, []));
+      c.eq(on.map((u) => u.level), [p.levels[1], p.levels[1]], 'kanto-uv route22-rival, starter ' + st + ': both foes at L' + p.levels[1] + ' (without the curve: ' + J(off.map((u) => u.level)) + ')');
+    }
+    let won = 0;
+    for (const starter of [1, 4, 7]) for (const seed of [1, 2, 3, 4]) {
+      const d = makeDriver(KG, seed);
+      const save = { v: 4, kind: 'tactics.campaign', run: { starter, roster: [newMember(R.pack, starter, 6)], cleared: 1, at: 'viridian', bag: {}, region: ZONE }, battle: null, at: 1 };
+      d.c = KG.C.init({ seed, saved: (await tmod('progress.js')).decodeSave(R.pack, JSON.stringify(save), KG.story.stages.length, KG.saveWorld) });
+      d.press('a'); d.card();
+      const f0 = d.fight; d.fight = () => f0(0);
+      K.playStory(d, { last: 'old-man', log: [] });
+      const ok = d.c.run.cleared >= 2; won += ok ? 1 : 0;
+      console.log('kanto-uv route22-rival: starter ' + starter + ' L6 seed ' + seed + ': ' + (ok ? 'won' : 'lost (' + d.c.scene + ')'));
+    }
+    c.ok(won >= 10, 'kanto-uv: a lone L6 starter wins the Route 22 rival on the first try in >= 10 of 12 runs (' + won + '/12)');
+  }
+}
 c.finish();

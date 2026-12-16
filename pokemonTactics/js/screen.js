@@ -129,7 +129,10 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     ui.drawWindow(f, x, y, w, 26);
     ui.drawIcon(f, u.species, x - 4, y - 7, { bob: !!bob });
     const nx = x + 26;
-    const right = compact ? u.hp + '/' + u.maxHp : '{LV}' + u.level;
+    // [v2] compact: "185/185" beside a long name would cut the name ("CHARIZA"); then only the HP is shown, as Fire Emblem's forecast does (the bar shows the
+    // fraction). Two windows side by side (drawDuel) cannot widen: their rings would overlap.
+    const full = u.hp + '/' + u.maxHp, nameW = Math.min(h.width('small', u.name), h.width('smallNarrow', u.name));
+    const right = compact ? (26 + nameW + 3 + h.width('smallNarrow', full) <= w ? full : String(u.hp)) : '{LV}' + u.level;
     h.textRight(f, compact ? 'smallNarrow' : 'small', right, x + w - 1, y - 3);
     const nameMax = w - 26 - h.width(compact ? 'smallNarrow' : 'small', right) - 3;     // measured in the font it is drawn in
     const nf = h.width('small', u.name) <= nameMax ? 'small' : 'smallNarrow';
@@ -138,6 +141,15 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     if (!compact) h.textRight(f, 'smallNarrow', u.hp + '/' + u.maxHp, x + w - 1, y + 10);
     if (u.st) drawStatus(f, u.st, nx, y + 7);          // the ROM status icon between the name and the HP bar (as the ROM's party menu shows it)
     return end;
+  }
+  /** [v2] the width a unit window needs (at least `base`): the name beside the HP numbers (compact: the solo window) or the numbers right of the bar's
+   *  end (not compact: the info window), so a three-digit HP ("202/202") neither cuts the name short ("CHARIZA") nor runs over the bar. Two-digit HP
+   *  keeps the old widths. */
+  function windowW(u, compact, base, cap = SCREEN_W - 20) {
+    const nums = h.width('smallNarrow', u.hp + '/' + u.maxHp);
+    const need = compact ? 26 + Math.min(h.width('small', u.name), h.width('smallNarrow', u.name)) + 3 + nums
+      : 26 + hpLabel.width + bar(hpBarColor(u.maxHp, u.maxHp), hpFillPixels(u.maxHp, u.maxHp)).w + 2 + nums;
+    return Math.max(base, Math.min(cap, need));
   }
   function drawMenu(f, menu) {
     const n = menu.rows.length, p = menu.pitch || 16;
@@ -199,7 +211,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
 
   function drawInfo(f, info) {
     // your units' window opens on the left, a foe's on the right (the side is the only thing that tells two of the same species apart)
-    const w = 120, foe = info.side === 1, x = foe ? SCREEN_W - 8 - w : 8, y = info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
+    const w = windowW(info, false, 120), foe = info.side === 1, x = foe ? SCREEN_W - 8 - w : 8, y = info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
     unitWindow(f, x, y, w, info, info.bob);
     // the Pokemon's types: the ROM's type badges, beside the window (on its inner side)
     info.types.forEach((t, i) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, foe ? x - 8 - (i + 1) * 34 + 2 : x + w + 8 + i * 34, y + 5); });
@@ -290,7 +302,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     unitWindow(f, SCREEN_W - 10 - w, 8, w, d.right, 0, true);
   }
   function drawSolo(f, u) {
-    const w = 100;
+    const w = windowW(u, true, 100);
     unitWindow(f, u.side === 0 ? 10 : SCREEN_W - 10 - w, 8, w, u, 0, true);
   }
   function drawBanner(f, b) {

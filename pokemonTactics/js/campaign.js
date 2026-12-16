@@ -942,24 +942,7 @@ export function createCampaign(host) {
         }
         return v;
       }
-      case 'world': {
-        const cl = c.run.cleared, at = here(c);
-        const marks = SM() ? SM().marks(c) : new Set();
-        v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(marks.has(n.id) ? { story: true } : {}), ...(n.pin ? { pin: true } : {}) }));
-        v.cursorNode = c.walk ? -1 : c.wsel;
-        v.header = NODES[c.walk ? c.walk.path[c.walk.path.length - 1] : c.wsel].name;
-        v.marker = { ...markerOf(c), species: c.run.roster[0].species };
-        if (c.me && Number.isInteger(c.me.gfx)) v.marker.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
-        v.walking = !!c.walk;
-        v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
-        if (c.wmenu) {
-          const rows = menuRows(c, at), g = CGEOM.wmenu;
-          v.menu = { rows, cursor: c.wmenu.cursor, ...g };
-          v.hits = rows.map((_, i) => ({ kind: 'row', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
-        }
-        if (c.wmsg) v.msg = c.wmsg.slice();
-        return v;
-      }
+      case 'world': return worldView(c, v);
       case 'profile': {
         const P = c.prof, d = P.draft, G = CGEOM.prof, L = host.looks;
         const run = c.run || (c.saved && c.saved.run) || null;
@@ -1142,9 +1125,36 @@ export function createCampaign(host) {
         if (c.scene === 'battle' && c.me && Number.isInteger(c.me.front) && v.inner.banner && v.inner.banner.side === 0 && c.inner.sim && c.inner.sim.turn === 1) v.intro = { front: c.me.front, name: c.me.name };
         return v;
       }
-      case 'ow': case 'card': case 'chron': return SM() ? SM().view(c, v, { word: wordOf }) : v;
+      case 'ow': case 'card': case 'chron': {
+        // [v2] a chapter card that leads to the world map (the chapter is fought from its nodes, story_mode.js card(c, a, 'world')) is drawn over the
+        // world map, as every other card is drawn over its overworld (it used to be drawn on a blank white picture)
+        const bg = c.scene === 'card' && c.card && c.card.then === 'world' && !c.ow && c.run ? worldView(c, { ...v, scene: 'world', hits: [] }) : null;
+        const out = SM() ? SM().view(c, v, { word: wordOf }) : v;
+        if (bg) { delete bg.hits; delete bg.menu; delete bg.msg; out.worldBg = bg; }
+        return out;
+      }
       default: return v;
     }
+  }
+
+  /** The world map's view fields (scene 'world'; [v2] also the backdrop of a card that leads to it) */
+  function worldView(c, v) {
+    const cl = c.run.cleared, at = here(c);
+    const marks = SM() ? SM().marks(c) : new Set();
+    v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(marks.has(n.id) ? { story: true } : {}), ...(n.pin ? { pin: true } : {}) }));
+    v.cursorNode = c.walk ? -1 : c.wsel;
+    v.header = NODES[c.walk ? c.walk.path[c.walk.path.length - 1] : c.wsel].name;
+    v.marker = { ...markerOf(c), species: c.run.roster[0].species };
+    if (c.me && Number.isInteger(c.me.gfx)) v.marker.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
+    v.walking = !!c.walk;
+    v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
+    if (c.wmenu) {
+      const rows = menuRows(c, at), g = CGEOM.wmenu;
+      v.menu = { rows, cursor: c.wmenu.cursor, ...g };
+      v.hits = rows.map((_, i) => ({ kind: 'row', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
+    }
+    if (c.wmsg) v.msg = c.wmsg.slice();
+    return v;
   }
 
   /** What boot.js stores now (or null: nothing to store). The campaign: the run + the battle in progress (the seed and every sim command, so a reload

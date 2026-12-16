@@ -103,6 +103,19 @@ function opening(d, pick, shot) {
   d.walk(8, 6); p(d, 'errand');
   d.walk(6, 12); p(d, 'aide');
   d.step('down'); p(d, 'friend');
+  // [v2] the friend is DRAWN: her object's graphics id is 331, a graphics-id var (the ROM's GetObjectEventGraphicsInfo at 0x813c744: id - 0x14b <= 15 ->
+  // VarGet(0x4010 + n); 0xfeb50000 at 0x13c7f0 is its -331); the map's script sets var 0x4010 to her sprite. Before, 331 was looked up past the 330-entry
+  // table, threw, and only her Marill was on screen while she spoke.
+  if (shot) {
+    const u32 = (o) => (rom[o] | rom[o + 1] << 8 | rom[o + 2] << 16 | rom[o + 3] << 24) >>> 0;
+    c.eq(0x10000 - (u32(0x13c7f0) >>> 16), OPS_EMER.objectGfxVarBase, 'the graphics-id var base is the ROM\'s (0x10000 - the high half of the literal at 0x13c7f0)');
+    const fo = d.c.ow && d.c.ow.objs.find((q) => q.id === 10), mo = d.c.ow && d.c.ow.objs.find((q) => q.id === 11);
+    const tmpl = W.map(0, 0).events.objects.find((q) => q.localId === 10);
+    c.eq(tmpl && tmpl.gfx, 331, 'New Bark object 10 (the friend) has graphics id 331 in the ROM');
+    let spr = null; try { spr = fo && W.ow.walker(fo.gfx, 'down', 0); } catch (e) { spr = String(e && e.message); }
+    c.ok(fo && fo.vis && fo.gfx < 330 && spr && spr.width > 0, 'the friend is drawn: graphics id ' + (fo && fo.gfx) + ' from var 0x4010, a ' + (spr && spr.width) + 'x' + (spr && spr.height) + ' sprite', J(fo) + ' ' + J(spr && spr.width ? 'ok' : spr));
+    c.eq(mo && mo.gfx, W.map(0, 0).events.objects.find((q) => q.localId === 11).gfx, 'her Marill keeps its own id (a follower id past the 16 vars is not a var)');
+  }
   // the friend's battle is handed to its own stage (stage 0, schema 6: it used to be passed as won with nothing shown); a won battle goes on in the ROM's script
   c.eq(d.c.scene, 'deploy', 'the friend\'s battle opens its stage\'s deploy screen');
   const fr = d.fx.find((e) => e.type === 'storyBattle');

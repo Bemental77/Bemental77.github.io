@@ -2,7 +2,7 @@
   "schema": 1,
   "note": "FNV-1a 32 of the 240x160 RGBA of each named tactics-genre frame (tools/pokemonTactics_*_test.mjs --update). Hashes only: no pixels.",
   "frames": {
-    "break-cue": "7533187d",
+    "break-cue": "2afa540c",
     "break-forecast": "4df00f83",
     "campaign-mapmenu": "7b2d0f34",
     "danger-route30": "868f1a8c",

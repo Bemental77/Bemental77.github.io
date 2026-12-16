@@ -89,7 +89,9 @@ export function createTown(env) {
   const mapOf = (m) => world.map(m.group, m.num);
 
   /* ---- objects ---- */
-  const gfxOf = (S, gfx) => (gfx >= ops.objectGfxVarBase ? varGet(S, ops.gfxVar0 + gfx - ops.objectGfxVarBase) : gfx);
+  // the 16 graphics-id vars (OBJ_EVENT_GFX_VAR_0..F: both games test id - base <= 15); an id past them is a graphics id of its own (Emerald: a
+  // follower Pokemon, GFX.MON | species)
+  const gfxOf = (S, gfx) => (gfx >= ops.objectGfxVarBase && gfx < ops.objectGfxVarBase + 16 ? varGet(S, ops.gfxVar0 + gfx - ops.objectGfxVarBase) : gfx);
   function spawn(ow, S) {
     const m = mapOf(ow.map);
     ow.objs = m.events.objects.map((o) => ({ id: o.localId, gfx: o.gfx, x: o.x, y: o.y, px: o.x, py: o.y, dir: o.facing || 'down', flag: o.flag | 0, script: addrOf(o.script),

@@ -23,6 +23,7 @@ const uvBuf = fs.readFileSync(UV_PATH), uv = new Uint8Array(uvBuf.buffer, uvBuf.
 const rd = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const manifest = rd(tfile('stage.manifest.json')), storyManifest = rd(tfile('story.manifest.json')), textManifest = rd(path.join(root, 'pokemonarena', 'text_manifest.json'));
 const F = await tmod('rom_frlg.js');
+const UV_CURVE = (await tmod('curve.js')).CURVE['kanto-uv'] || {};   // [v2] the difficulty curve's Kanto stages (the Route 22 rival)
 const WF = await tmod('world_frlg.js');
 const W = await tmod('world.js');
 const P = await tmod('progress.js');
@@ -169,7 +170,11 @@ const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findInde
     }
     const g = K.stageGame(i, 4, [{ species: 4, level: 5, exp: 0, held: 0 }], {});
     const foes = [...g.units.filter((u) => u.side === 1), ...(g.env.waves || []).flatMap((w) => w.units)].sort((a, b) => a.slot - b.slot);   // [mapx] a wave trainer's party comes later (reinforcements)
-    c.eq(foes.map((u) => [u.species, u.level]), st.trainers(4).flatMap((t) => t.trainer.party.map((p) => [p.species, p.level])), 'stage ' + st.id + ': the foes are the ROM parties, ROM species and levels, in order');
+    // [v2] a stage the difficulty curve patches (curve.js CURVE['kanto-uv']: the Route 22 rival, right after the lab) keeps the ROM species in order at
+    // the curve's levels; every other stage is the ROM's levels
+    const lv = UV_CURVE[st.id] && UV_CURVE[st.id].levels, rom = st.trainers(4).flatMap((t) => t.trainer.party.map((p) => [p.species, p.level]));
+    if (lv) c.ok(J(foes.map((u) => u.species)) === J(rom.map((x) => x[0])) && foes.every((u) => u.level >= lv[0] && u.level <= lv[1]), 'stage ' + st.id + ': the foes are the ROM parties, ROM species in order, at the curve\'s levels ' + J(lv), J(foes.map((u) => [u.species, u.level])));
+    else c.eq(foes.map((u) => [u.species, u.level]), rom, 'stage ' + st.id + ': the foes are the ROM parties, ROM species and levels, in order');
     c.ok(g.units.every((u) => !!K.pack.species[u.species] && u.moves.every((mv) => mv.id >= 1 && mv.id < F.FRLG.moves.count)), 'stage ' + st.id + ': every unit is an Ultra Violet species knowing Ultra Violet moves');
     c.ok(st.name.length > 0 && st.name === st.name.toUpperCase(), 'stage ' + st.id + ': its ROM section name decodes (' + st.name + ')');
     c.ok(!g.env.intro.some((x) => /\{PLAYER\}|\{F[A-F]\}/.test(x.text)), 'stage ' + st.id + ': no buffer token is left in the lines the battle shows');
