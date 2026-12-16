@@ -4,14 +4,36 @@
 
 import { DIRS, neighbor, stepTo, canStand } from './terrain.js';
 import { seenSet, isHidden } from './fog.js';   // [mapx:fog]
+import { actOn } from './rules_features.js';   // [act] the act-then-move rules (rule feature 'act')
 
-/** MOV = 4, +1 if base Speed >= 100, -1 if base Speed <= 50, +1 for Flying types (plan section 2; a site choice). */
-export function movOf(unit) {
+/** MOV = 4, +1 if base Speed >= 100, -1 if base Speed <= 50, +1 for Flying types (plan section 2; a site choice); then the unit's Speed
+ *  STAGES move it (site choice, RULES.md "Speed"): +1 MOV per 2 stages up (Agility, Rock Polish: +2 stages = +1 MOV), -1 MOV per stage down
+ *  (String Shot -1, Scary Face and Cotton Spore -2). Never below 1. */
+export function movOf(unit, state = null) {
   let m = 4;
   if (unit.baseSpe >= 100) m += 1;
   if (unit.baseSpe <= 50) m -= 1;
   if (unit.traits && unit.traits.flying) m += 1;
-  return m;
+  const sg = state && !actOn(state) ? 0 : (unit.stages && unit.stages.spe) | 0;   // (a version-1 battle: MOV from the species only)
+  if (sg > 0) m += Math.floor(sg / 2);
+  else if (sg < 0) m += sg;
+  return Math.max(1, m);
+}
+
+/** CANTER (site choice, RULES.md "A turn"): the MOV a unit keeps after it has MOVED and then acted. Flying types and base Speed >= 100: 2 (Engage's
+ *  Canter); everyone else 0. A unit that acts WITHOUT moving first keeps its whole MOV (Final Fantasy Tactics: act, then move). */
+export function canterOf(unit) {
+  return (unit.traits && unit.traits.flying) || unit.baseSpe >= 100 ? 2 : 0;
+}
+
+/** A move's range on the grid (site choice, RULES.md "Range"): [lo, hi] in cells.
+ *    contact moves 1; a status or stat-lowering move (Leer, Growl, Thunder Wave, Sleep Powder) 1-3; a SOUND move (Growl, Screech, Roar ...) 1-3;
+ *    every other non-contact move 1-2. Code 11 (all adjacent) is the four cells around the user and is not ranged. */
+export function rangeOf(m) {
+  if (!m) return [1, 1];
+  if (m.contact) return [1, 1];
+  if (m.kind === 'status' || m.kind === 'foeStat' || m.sound) return [1, 3];
+  return [1, 2];
 }
 
 export function unitById(state, id) {
@@ -28,9 +50,9 @@ export function unitAt(state, cell) {
 
 function manhattan(w, a, b) { return Math.abs((a % w) - (b % w)) + Math.abs(((a / w) | 0) - ((b / w) | 0)); }
 
-/** Dijkstra from the unit's cell with budget movOf(unit). Queue order (cost, cell). Enemies block; allies are passable but are
- *  not stops. Returns { cost[] (-1 = not reached), prev[] (-1), stops[] ascending, start included }. */
-export function reach(state, unitId) {
+/** Dijkstra from the unit's cell with budget movOf(unit) (or, for a unit that has already acted, its remaining `canto`). Queue order (cost,
+ *  cell). Enemies block; allies are passable but are not stops. Returns { cost[] (-1 = not reached), prev[] (-1), stops[] ascending, start included }. */
+export function reach(state, unitId, budgetOverride) {
   const u = unitById(state, unitId);
   const t = state.terrain;
   const n = t.w * t.h;
@@ -41,7 +63,7 @@ export function reach(state, unitId) {
   const seen = state.fog && u.side === 0 ? seenSet(state, 0) : null;
   for (const o of state.units) if (o.alive && o.cell >= 0 && o.id !== u.id && !isHidden(state, o, seen)) occ[o.cell] = o;
   // [mapx:fog] end
-  const budget = movOf(u);
+  const budget = Number.isInteger(budgetOverride) ? budgetOverride : u.acted && (u.canto | 0) > 0 ? u.canto | 0 : movOf(u, state);
   cost[u.cell] = 0;
   for (;;) {
     let cur = -1;
@@ -76,12 +98,13 @@ export function shapeCells(state, unitId, moveIndex, fromCell) {
   const u = unitById(state, unitId);
   const m = u && u.moves[moveIndex];
   if (!m || m.kind === 'off') return [];
+  if (m.gk === 'firstturn' && (u.used | 0) > 0 && actOn(state)) return [];   // (rules version 3) Fake Out: the unit's first action of the battle only
   if (m.kind === 'selfStat') return [fromCell];
   if (m.kind !== 'damage' && m.kind !== 'foeStat' && m.kind !== 'status') return [];     // (foeStat / status moves are aimed as a damaging one of their target code)
   if (m.target === 11) return [fromCell];
   if (m.target !== 1 && m.target !== 6) return [];
   const { w, h } = state.terrain;
-  const lo = 1, hi = m.contact ? 1 : 2;
+  const [lo, hi] = !actOn(state) ? [1, m.contact ? 1 : 2] : rangeOf(m);     // (a version-1 battle keeps the old 1 / 1-2 ranges)
   const out = [];
   const fx = fromCell % w, fy = (fromCell / w) | 0;
   for (let y = Math.max(0, fy - hi); y <= Math.min(h - 1, fy + hi); y++) {

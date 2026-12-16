@@ -5,12 +5,17 @@
 //   hasFeature(list, id)            is `id` in a save's / a peer's feature list (absent list = none: a battle from before any feature)
 //   sameFeatures(a, b)              do two builds play the same features (order ignored)? VERSUS peers that differ refuse each other.
 //
+//   'act'    the act-then-move rules (track tfix-1, RULES.md): Canter, Speed follow-ups and MOV, counters that respect sleep / freeze / flinch /
+//            paralysis / confusion, the ROM abilities, per-move ranges, every multi-strike / charge / recharge / self-KO ... move on the grid, heals,
+//            Protect / Endure / screens, the smarter foe AI. A battle saved without it plays the rules it was saved under (sim.js createState legacyMoves)
 //   'break'  Engage's BREAK (sim.js breaks); 'curve' the early-stage difficulty curve (curve.js); 'sup' FE supports (support.js)
 //   'mapx'   map systems (Track C): REINFORCEMENTS (waves.js, state.reserve) and FOG OF WAR (fog.js, state.fog + the ambush stop)
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['break', 'curve', 'mapx', 'sup']);   // (integrated A+B+C) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'break', 'curve', 'mapx', 'sup']);   // [act]   // (integrated A+B+C) the ONE list; sim.js RULE_FEATURES is this
 
+/** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
+export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }
 export function hasFeature(list, id) { return Array.isArray(list) && list.includes(id); }
 export function sameFeatures(a, b) {
   const k = (x) => (Array.isArray(x) ? x.filter((s) => typeof s === 'string').slice().sort().join(',') : '');

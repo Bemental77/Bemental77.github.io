@@ -54,13 +54,26 @@ if (old) {
   const MAPX_KEYS = ['fog', 'reinforce'];
   const unMapx = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of MAPX_KEYS) delete o[k]; return o; }) });
   const unGenre = (blk) => ({ ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) });
-  c.eq(unGenre(storyManifest.regions.johto), johtoOld, 'the Johto block is the old manifest\'s content, moved unchanged (deep-equal, the genre track\'s stage fields aside)');
+  // (rules version 3, F71) Sprout Tower 2F was unwinnable: its two trainers stand on floors the ROM does not join. It now starts at the west
+  // ladder (ROM warp 0) with the west sage only (RULES.md "Objectives"); that is the one non-genre change to the old Johto block
+  const v3Patch = (blk) => ({ ...blk, stages: blk.stages.map((st) => (st.id === 'sprout2' ? { ...st, entryWarp: 0, trainers: st.trainers.slice(0, 1) } : st)) });
+  c.eq(unGenre(storyManifest.regions.johto), v3Patch(johtoOld), 'the Johto block is the old manifest\'s content, moved unchanged (deep-equal, the genre track\'s stage fields and the Sprout 2F fix aside)');
   let genreM = null;
   try { genreM = JSON.parse(execFileSync('git', ['show', '68ba9345:pokemonTactics/story.manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_e) { genreM = null; }
-  if (genreM) { const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM; c.eq(unMapx(storyManifest.regions.johto), johtoGenre, 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly (Track C\'s fog / reinforce aside)'); }
+  if (genreM) {
+    const { schema: _s, version: _v, deploy: _d, sectionNames: _n, ...johtoGenre } = genreM;
+    // (rules version 3) the stages it changed on purpose: the Cherrygrove opener (SURVIVE 3 against a CHARGING rival), Sprout 2F (F71: SEIZE the ladder up, 2 extra wild, the west
+    // sage GUARD), Violet Gym's first trainer CHARGE (F74); every other stage is the genre track's own exactly
+    const CHANGED = ['cherrygrove', 'sprout2', 'violet-gym'];
+    const keep = (blk) => ({ ...blk, stages: blk.stages.filter((st) => !CHANGED.includes(st.id)) });
+    c.eq(keep(unMapx(storyManifest.regions.johto)), keep(johtoGenre), 'the Johto block with its genre fields is the genre track\'s manifest (68ba9345) exactly, the three rules-version-3 stages aside');
+    const by = (id) => unMapx(storyManifest.regions.johto).stages.find((st) => st.id === id);
+    c.eq([by('cherrygrove').objective, by('cherrygrove').trainers[0].ai, by('sprout2').objective, by('sprout2').extraWild, by('sprout2').trainers.map((t) => [t.id, t.ai]), by('violet-gym').trainers.map((t) => t.ai || null)],
+      [{ kind: 'survive', turns: 3 }, 'charge', { kind: 'seize', cell: [10, 16] }, 2, [[491, 'guard']], ['charge', null, 'boss']], 'the rules-version-3 stage changes are exactly the documented ones');
+  }
   c.eq([storyManifest.version, storyManifest.deploy, storyManifest.sectionNames], [version, deploy, sectionNames], 'the shared keys (version, deploy, section names) are unchanged');
   // the Johto story and world, loaded from the OLD schema-1 manifest and from the NEW schema-2 manifest: deep-equal
-  const s1 = S.loadStory(rom, pack, world, old), s2 = G.regions.johto.story;
+  const s1 = S.loadStory(rom, pack, world, v3Patch(old)), s2 = G.regions.johto.story;
   const storyOf = (s) => ({ starters: s.starters, deploy: s.deploy, version: s.version, rival: s.starters.map((x) => s.rivalFor(x.species)),
     stages: s.stages.map((st) => ({ id: st.id, name: st.name, entry: unGenre({ stages: [st.entry] }).stages[0], trainers: s.starters.map((x) => st.trainers(x.species)) })) });
   c.eq(storyOf(s2), storyOf(s1), 'Johto\'s story (starters, rival, stages, trainers, lines) is deep-equal to the one the schema-1 manifest gives');

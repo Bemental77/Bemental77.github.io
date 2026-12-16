@@ -253,7 +253,7 @@ Stage = {
 
 ```js
 export const SIM_VERSION = 1;
-export const RULES_VERSION = 2;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js). The versus hello's `sim` is this number
+export const RULES_VERSION = 3;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js); 3 = act-then-move, follow-ups, abilities, every move kind, GUARD / EQUIP (RULES.md). The versus hello's `sim` is this number
 export function createState({ seed, raw, anchors, units, order = 'fe', objective = null, plain = false }) -> State   // (genre) objective: see below; plain: rules 1 (state.plain = 1, no terrain bonus, no status layer: status / drain / recoil moves 'off', no afterHit, no upkeep)
 export function step(state, command, combat) -> { state, events }   // pure: never mutates its input; throws SimError on an illegal command
 export function hash(state) -> string        // 8 hex: FNV-1a 32 over canonicalJSON(state)
@@ -273,7 +273,9 @@ State = {
                           // (genre) absent = rout, so every older state / save hashes exactly as before (objective.js)
 }
 Command =
-  | { t: 'move',   unit, to: cell }                  // to ∈ reach(...).stops; once per phase; not after acting
+  | { t: 'move',   unit, to: cell }                  // to ∈ reach(...).stops; once per phase; (rules 3) once more after acting while unit.canto > 0, which ends the unit
+  | { t: 'guard',  unit }                            // (rules 3) the unit's action: 2/3 damage taken until its side's next phase
+  | { t: 'equip',  unit, move: moveIndex | null }    // (rules 3) no action: the move it counters with (unit.ctr)
   | { t: 'cancel', unit }                            // undo the move (moved && !acted)
   | { t: 'fight',  unit, move: moveIndex, target: cell }   // target ∈ shapeCells(from the current cell); targetsOf non-empty
   | { t: 'wait',   unit }
@@ -287,7 +289,16 @@ Event =
   | { t: 'faint', unit }
   | { t: 'wait',  unit }
   | { t: 'over',  winner }
+  // (rules 3) | { t: 'self', unit, move } | { t: 'guard', unit, kind } | { t: 'guarded', unit } | { t: 'screen', unit, kind } | { t: 'endure', unit, why }
+  //          | { t: 'intimidate', unit, target, blocked? } | { t: 'double', unit } | { t: 'hits', unit, n } | { t: 'equip', unit, move }
+  //          | { t: 'cant', unit, why: 'slp' | 'frz' | 'flinch' | 'par' | 'recharge' | 'focus', counter? } | { t: 'confhit', unit }
+  //          | 'move' events carry canto: true for the walk after acting; 'hit' events carry immune / later / protect when they apply
 ```
+**Rules version 3 unit fields** (all absent / 0 in a version-2 state, so older states hash as before): `canto` (MOV left after acting), `used`
+(actions taken: Fake Out), `chain` (Rollout / Fury Cutter), `lock` (recharge), `guard` ('guard' | 'protect' | 'endure'), `screen`, `ctr` (the
+EQUIPPED counter move), `hurt` (damaged since its side's phase: Focus Punch), `ff` (Flash Fire), `intim` (foes its Intimidate has met), `lastSx`;
+every unit (any version) also carries `ability` / `abilityId` (units.js abilityOf: the ROM slot's);
+state `later` (Future Sight hits pending).
 
 **SimError codes:** `over`, `not-your-phase`, `no-unit`, `fainted`, `already-acted`, `already-moved`, `not-moved`, `unreachable`, `move-off`, `no-pp`, `bad-target`, `no-targets`, and *(CORE build)* `bad-command` for an unknown `t`. They are checked in this order: `over`, then `no-unit`, `fainted`, `not-your-phase`, `already-acted`, then the per-command codes. A fight with a missing move index is `move-off`.
 

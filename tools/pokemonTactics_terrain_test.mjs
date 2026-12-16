@@ -53,7 +53,10 @@ for (const [cls, eD, eA] of [['grass', 0, 0], ['sand', 0, 0], ['water', 0, 0], [
   if (flyer) {
     const s = withClass('grass', 0, 0, flyer), fl = s.units.find((u) => u.id === flyer.id), a2 = s.units.find((u) => u.side !== flyer.side);
     const mv2 = a2.moves.find((m) => m.kind === 'damage').id;
-    c.eq(J(combat.forecast(a2, fl, mv2, s)), J(combat.forecast(a2, fl, mv2)), 'a Flying unit on tall grass gets no terrain bonus (' + G.kit.pack.species[fl.species].name + ')');
+    // (rules version 3) compared with the same state on plain ground, not with no state: with a state the forecast also counts the rules-version-3
+    // modifiers (a both-foes move that will hit two units does 3/4 to each), which have nothing to do with the terrain
+    const g0 = withClass('ground', 0, 0, flyer), fl0 = g0.units.find((u) => u.id === flyer.id), a20 = g0.units.find((u) => u.id === a2.id);
+    c.eq(J(combat.forecast(a2, fl, mv2, s)), J(combat.forecast(a20, fl0, mv2, g0)), 'a Flying unit on tall grass gets no terrain bonus (' + G.kit.pack.species[fl.species].name + ')');
   } else c.ok(false, 'a Flying unit exists in the quick battle');
   // a sure-hit move (accuracy 0) still never misses
   const sureId = pack.moves.findIndex((m) => m && m.accuracy === 0 && m.power > 0 && m.category !== 2);

@@ -50,17 +50,18 @@ export function planFor(game, s, uid) {
       for (const tc of shapeCells(s, uid, k, stop)) {
         const sc = scoreCandidate(s, u, k, stop, tc, combat);
         if (!sc || (sc.exp <= 0 && sc.ko === 0)) continue;
-        if (!best || sc.score > best.score) best = { score: sc.score, stop, k, tc };
+        if (!best || sc.score > best.score) best = { score: sc.score, stop, k, tc, exp: sc.exp };
       }
     }
   }
   for (const stop of stops) {
     for (let k = 0; k < u.moves.length; k++) {
       const mv = u.moves[k];
-      if (mv.kind !== 'status' || !(mv.pp > 0)) continue;
+      if (!(mv.kind === 'status' || (!s.plain && mv.kind === 'foeStat')) || !(mv.pp > 0)) continue;   // (rules version 3: stat drops too, as the foe AI)
       for (const tc of shapeCells(s, uid, k, stop)) {
         const sc = scoreStatus(s, u, k, stop, tc, combat);
-        if (sc && (!best || sc.score > best.score)) best = { score: sc.score, stop, k, tc };
+        const bar = best && mv.kind === 'foeStat' && Number.isInteger(best.exp) ? Math.max(best.score, best.exp) : best ? best.score : -Infinity;   // (as foe_ai.js)
+        if (sc && (!best || sc.score > bar)) best = { score: sc.score, stop, k, tc };
       }
     }
   }
