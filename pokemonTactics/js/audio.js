@@ -18,7 +18,8 @@
 //                          screen (model.js's queued 'over' step), never when the last command is entered: the attack, drain and faint come first
 //   a lost stage           'defeat' (391, the ROM's only sad fanfare: music_map.js marks it a design choice), then 'result_lose' (the Arena's RESULT_PLAN)
 //   BAG / TRAINER / items  keep the song of the screen they open from (the world map's, the title's, the victory music)
-//   EXP screen             the level-up fanfare (947) when someone grew, the evolved fanfare (950) when someone evolved, then the victory music
+//   EXP screen             the level-up fanfare (947) when someone grew, then the victory music (no one evolves here: [tr3-f:F89])
+//   PROMOTION              the evolution song while the forms flash, the evolved fanfare (950) when the evolution completes
 //                          (both, and the heal fanfare, play to their END whatever screen comes next -- then that screen's song)
 //   Pokemon Center         'pokecenter' (400) after the heal fanfare (946)
 //   cries                  a unit that faints, on the first frame of its faint ANIMATION (the Arena's 'faint' cry + SE se_faint, as the Arena's onFaint),
@@ -132,8 +133,8 @@ export function songFor(c, plan0) {
     case 'story': case 'recruit': case 'loot': return T(victoryKey(battleClasses()));
     case 'gain': {
       const rows = (c.gain && c.gain.rows) || [], v = victoryKey(battleClasses());
-      if (rows.some((r) => r.evolved)) return T('evolved', v);
-      if (rows.some((r) => r.up)) return T('levelup', v);
+      // [tr3-f:F89] the EXP screen only levels: the level-up fanfare (the evolved fanfare belongs to the PROMOTION screen below, when one is taken)
+      if (rows.some((r) => r.up || r.levelled)) return T('levelup', v);
       return T(v);
     }
     // [track-b] begin -- the rank-ups: the victory music goes on; PROMOTION: the ROM's evolution song while the forms flash, its 'evolved' fanfare when

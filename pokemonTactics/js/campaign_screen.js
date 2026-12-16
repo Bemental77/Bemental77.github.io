@@ -115,7 +115,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const nf = h.fitFont(c.name, w - 34 - lvw, ['small', 'smallNarrow']);
     h.text(f, nf, h.fitText(nf, c.name, w - 34 - lvw), x + 32, y - 3);
     if (c.exp) h.text(f, 'smallNarrow', c.exp, x + 32, y + 7);
-    if (c.mark) h.textRight(f, 'smallNarrow', c.mark, x + w - 3, y + 7, TEXT.red);
+    // [tr3-f:F141] the mark (LV UP) in the ROM text palette's white on its dark shadow: it stands out on the teal panel (red on teal did not read)
+    if (c.mark) h.textRight(f, 'smallNarrow', c.mark, x + w - 3, y + 7, TEXT.white, TEXT.dark);
   }
   function grid(f, v) {
     const G = v.grid;
@@ -478,14 +479,14 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         else header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
         if (v.count) { ui.drawWindow(f, 114, 6, 52, 14); h.textCentre(f, 'smallNarrow', v.count, 140, 7); }
         grid(f, v);
-        if (v.split) {       // the EXP screen's breakdown: a ROM window, one row per member, KO and ASSIST columns
-          const S = v.split, n = S.rows.length + 1, c1 = S.x + 120, c2 = S.x + 182;
+        if (v.split) {       // the EXP screen's breakdown: a ROM window, one row per member; [tr3-f:F141] four labelled columns (KOs, KO EXP, ASSISTS, ASSIST EXP)
+          const S = v.split, n = S.rows.length + 1;
           ui.drawWindow(f, S.x, S.y, S.w, n * S.pitch);
-          h.textCentre(f, 'smallNarrow', S.head[0], c1, S.y - 2); h.textCentre(f, 'smallNarrow', S.head[1], c2, S.y - 2);
+          S.head.forEach((t, k) => h.textCentre(f, 'smallNarrow', t, S.x + S.cols[k], S.y - 2, TEXT.dark, TEXT.shadow));
           S.rows.forEach((r, i) => {
             const y = S.y + (i + 1) * S.pitch - 2;
-            h.text(f, h.fitFont(r.name, 90, ['small', 'smallNarrow']), h.fitText('smallNarrow', r.name, 90), S.x + 2, y);
-            h.textCentre(f, 'smallNarrow', r.ko, c1, y); h.textCentre(f, 'smallNarrow', r.assist, c2, y);
+            h.text(f, h.fitFont(r.name, S.name, ['small', 'smallNarrow']), h.fitText('smallNarrow', r.name, S.name), S.x + 2, y);
+            r.cols.forEach((t, k) => h.textCentre(f, 'smallNarrow', t, S.x + S.cols[k], y));
           });
         }
         break;

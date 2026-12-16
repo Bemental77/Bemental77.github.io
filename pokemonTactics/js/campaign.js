@@ -75,7 +75,7 @@ export const CGEOM = Object.freeze({
   swap: Object.freeze({ x: 172, y: 136, w: 62, h: 18 }),
   grid: Object.freeze({ x: 4, y: 28, w: 114, h: 20, pitch: 21, cols: 2, rows: 6 }),
   chip: Object.freeze({ x: 172, y: 6, w: 62, h: 18 }),
-  split: Object.freeze({ x: 4, y: 76, w: 232, pitch: 14 }),                                  // the EXP screen's KO / ASSIST breakdown (under a 2-row grid)
+  split: Object.freeze({ x: 4, y: 76, w: 232, pitch: 14, name: 62, cols: Object.freeze([80, 114, 154, 202]) }),   // the EXP screen's KO / ASSIST breakdown (under a 2-row grid); [tr3-f:F141] name width, column centres
   prof: Object.freeze({ x: 102, y: 24, w: 134, pitch: 16 }),
   bagList: Object.freeze({ x: 8, y: 28, w: 152, h: 78, pitch: 13, rows: 6 }),         // (items track) the BAG screen's list, its detail window
   bagSide: Object.freeze({ x: 172, y: 28, w: 60, h: 78 }),
@@ -314,12 +314,12 @@ export function createCampaign(host) {
     const rows = [];
     b.deploy.forEach((ri, k) => {
       const before = c.run.roster[ri];
-      const r = gainExp(pack, before, exp[k], { hold: true });   // [track-b:promote] the evolution is OFFERED after the battle (scene 'promote')
+      const r = gainExp(pack, before, exp[k], { hold: true });   // [track-b:promote] the evolution is OFFERED after the battle (scene 'promote'); [tr3-f:F89] so a row never carries an evolution
       const m = r.member;
       delete m.hp;
       if (endHp[k] !== null && endHp[k] < STATS(m).maxHp) m.hp = endHp[k];
       c.run.roster[ri] = m;
-      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], ko: split[k].ko, koN: split[k].koN, assist: split[k].assist, assistN: split[k].assistN, up: r.levels.length > 0, evolved: r.evolved.length > 0, learned: r.learned, ri, levelled: r.levels.length > 0 });
+      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], ko: split[k].ko, koN: split[k].koN, assist: split[k].assist, assistN: split[k].assistN, up: r.levels.length > 0, learned: r.learned, ri, levelled: r.levels.length > 0 });
     });
     c.gain = { rows };
     // (items track) the stage's items: the bag as the battle left it (medicines spent), each deployed member's held item as it ended (a berry eaten is
@@ -1093,14 +1093,21 @@ export function createCampaign(host) {
       }
       case 'gain': {
         v.header = c.battle && c.battle.kind === 'wild' ? word('wildBattle') : word('story');
-        v.cells = c.gain.rows.map((r) => ({ species: r.species, name: name(r.species), level: r.level, exp: word('expGain', { n: r.exp }), mark: r.evolved ? word('evolved') : r.promo ? word('canEvolve') /* [track-b:promote] */ : r.up ? word('lvUp') : '' }));
+        // [tr3-f:F89] begin -- the EXP screen only LEVELS: a row that grew says LV UP (and the level-up fanfare plays, audio.js songFor 'gain'). An
+        // evolution is never taken here (gainExp { hold }): it is OFFERED on the PROMOTION screen next, which alone shows the evolution scene and plays the
+        // evolved fanfare -- so the row says LV UP, and NEXT reads EVOLVE when A leads to that offer.
+        v.cells = c.gain.rows.map((r) => ({ species: r.species, name: name(r.species), level: r.level, exp: word('expGain', { n: r.exp }), mark: r.up || r.levelled ? word('lvUp') : '' }));
         v.grid = CGEOM.grid; v.cursor = -1;
-        v.chip = { label: word('next'), ...CGEOM.chip };
-        // the breakdown under the grid: per member, the EXP of the foes it knocked out (KO) and its shares of the foes it fought (ASSIST)
+        v.chip = { label: c.promo && c.promo.q && c.promo.q.length ? word('canEvolve') : word('next'), ...CGEOM.chip };
+        // [tr3-f:F89] end
+        // [tr3-f:F141] begin -- the breakdown under the grid, every number labelled: per member, the foes it knocked out (KOs) and their EXP (KO EXP), the
+        // foes it fought that another unit knocked out (ASSISTS) and its shares of them (ASSIST EXP)
         if (c.gain.rows.some((r) => r.ko !== undefined)) {
-          const part = (n, k) => (k > 0 ? word('expPart', { n, k }) : '-');
-          v.split = { head: [word('expKo'), word('expAssist')], rows: c.gain.rows.map((r) => ({ name: name(r.species), ko: part(r.ko | 0, r.koN | 0), assist: part(r.assist | 0, r.assistN | 0) })), ...CGEOM.split };
+          const ex = (n) => (n > 0 ? word('expPlus', { n }) : '0');
+          v.split = { head: [word('expKoN'), word('expKoExp'), word('expAssistN'), word('expAssistExp')],
+            rows: c.gain.rows.map((r) => ({ name: name(r.species), cols: [String(r.koN | 0), ex(r.ko | 0), String(r.assistN | 0), ex(r.assist | 0)] })), ...CGEOM.split };
         }
+        // [tr3-f:F141] end
         return v;
       }
       case 'bag': return bagView(c, v);
