@@ -153,10 +153,10 @@ if (found) {
   c.eq(d.target && d.target.cells[d.target.i], f.cell, 'the forecast is aimed at the tapped foe');
   const before = T.commands(d).length, fired = settle(T.press(d, 'a').model), cmds = T.commands(fired);
   c.ok(cmds.length === before + 1 && cmds[cmds.length - 1].t === 'fight' && cmds[cmds.length - 1].unit === u.id, 'A on the forecast: one fight command, no move command', J(cmds.slice(-2)));
-  // B steps back: target, moves, action, select; the unit is where it was
-  let b = d; const chain = [];
-  for (let i = 0; i < 4; i++) { b = settle(T.press(b, 'b').model); chain.push(b.mode); }
-  c.eq(chain, ['target', 'moves', 'action', 'select'], 'B steps back through target, moves, action, select');
+  // B from a TAPPED forecast goes back to the unit in ONE step (F147: it used to walk target, moves, action, select -- four presses for one tap);
+  // the unit is where it was
+  let b = settle(T.press(d, 'b').model);
+  c.eq(b.mode, 'select', 'B from a tapped forecast: back to the chosen unit in one step');
   c.eq(b.sim.units.find((x) => x.id === u.id).cell, u.cell, 'and the unit stands where it began');
   // keys: A on the unit, cursor on the foe, A
   let k = T.press({ ...m, cursor: u.cell }, 'a').model; k = T.press({ ...k, cursor: f.cell }, 'a').model;

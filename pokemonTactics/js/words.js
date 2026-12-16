@@ -250,6 +250,30 @@ export const WORDS = Object.freeze({
   mxAmbush: 'AMBUSH!',
   mxFogHint: 'FOES HIDE OUTSIDE YOUR SIGHT',
   // [mapx:words] end
+  // the controls pass (2026-12-16): the forecast of a stat move, the reasons beside a greyed row, the map menu's UNITS / MAP / SHOW-HIDE DANGER rows,
+  // the enemy phase's shortcut
+  txPlus: '+{n}',
+  txEffect: 'EFFECT',
+  txHpFull: 'HP FULL',
+  txNoMedicine: 'NO MEDICINE',
+  txRewindNone: 'NO MOVE YET',
+  txRewindEmpty: 'NONE LEFT',
+  txUnits: 'UNITS',
+  txMap: 'MAP',
+  txDangerShow: 'SHOW DANGER',
+  txDangerHide: 'HIDE DANGER',
+  txHoldB: 'HOLD B: FAST',
+});
+
+/** THE PAGE'S OWN WORDS UNDER THE PICTURE (DOM text, not drawn on the picture): the device hint line and the Controls panel's row names. {A}-style
+ *  holes take the glyph of that action on the device in use (input.glyph, so a rebinding shows); boot.js fills them. */
+export const HINTS = Object.freeze({
+  keys: '{A} on a unit: choose it · {A} on a foe: its range (your unit chosen: attack it) · {A} twice on an empty cell or {START}: map menu · {X} or {R}: a unit\'s stats · {L}: next ready unit · {SELECT}: all foes\' reach · in the forecast {L} / {R}: other moves · hold {B} in the enemy phase: fast',
+  touch: 'tap a unit: choose it · tap a foe: its range (your unit chosen: attack it) · hold a unit: its stats · drag the map: look around · tap an empty cell twice or MENU: map menu · tap the move name in the forecast: other moves',
+  mouse: 'click a unit: choose it · click a foe: its range (your unit chosen: attack it) · hold the button on a unit: its stats · drag or wheel: look around · click an empty cell twice: map menu · click the move name in the forecast: other moves',
+  battle: '{A} on an empty cell or {START}: END TURN or FORFEIT · {A} on a foe: its range (your unit chosen: attack it) · {L}: next ready unit · {R}: a unit\'s stats',
+  // the Controls panel rows, named for what they do HERE (the shared panel names them for the Arena: Previous tab, Filter ...)
+  ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Map menu', select: 'Enemy danger zone', a: 'Choose', b: 'Back (hold: fast enemy phase)' }),
 });
 
 const used = new Set();

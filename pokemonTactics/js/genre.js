@@ -28,8 +28,12 @@ export const GX = Object.freeze({
   rewind: Object.freeze({ x: 32, y: 8, w: 176, h: 30 }),
   objBanner: Object.freeze({ x: 24, y: 52, w: 192, h: 34 }),
   strip: Object.freeze({ x: 4, y: 2, pitch: 18 }),
+  units: Object.freeze({ x: 8, y: 8, w: 224, h: 144, top: 14, pitch: 14, rows: 9 }),   // the UNITS list (Fire Emblem's Unit menu)
 });
-const HOLD_START = 30;                     // frames START is held DOWN (the input layer's isDown: A, B and START never repeat) to end the turn unasked
+// START held this many frames ON THE END TURN PROMPT (the press itself made while the prompt was already up) answers YES. It used to end the turn from the
+// map menu too, counting from the very press that OPENED the menu: a thumb resting on MENU for half a second ended turn 1 with every unit unmoved and
+// skipped the "N READY. END TURN?" question (README rule G2). Never with SELECT also held (the controller-reset chord, Start + Select 2 s).
+const HOLD_START = 30;
 
 export function createGenre(env, api) {
   const { ME, VS } = api;
@@ -39,7 +43,7 @@ export function createGenre(env, api) {
   const typesOf = env.combat && env.combat.typesOf ? env.combat.typesOf : () => [];
 
   function fresh(m) {
-    m.gx = { speed: speedOf(env.speed || DEFAULT_SPEED), danger: false, dk: null, dc: null, wheel: TW.fresh(), confirm: null, rw: null, fastUntil: 0, timeUp: 0, log: null, hold: 0 };
+    m.gx = { speed: speedOf(env.speed || DEFAULT_SPEED), danger: false, dk: null, dc: null, wheel: TW.fresh(), confirm: null, rw: null, fastUntil: 0, timeUp: 0, log: null, hold: 0, holdOk: false, list: 0 };
   }
   const gx = (m) => { if (!m.gx) fresh(m); return m.gx; };
   /** The timing table at this moment: the setting, or 4x while B is held in the enemy phase (SKIP stays SKIP). */
@@ -63,8 +67,9 @@ export function createGenre(env, api) {
   /* ---- the map menu ---- */
   function mapRows(m, base) {
     if (VS) return base;
-    const g = gx(m), rows = [base.find((r) => r.id === 'end'), { id: 'gxStatus', label: word('status'), disabled: false }];
-    rows.push({ id: 'gxDanger', label: word(g.danger ? 'txDangerOn' : 'txDangerOff'), disabled: false });     // (touch has no SELECT: the same toggle)
+    const g = gx(m), rows = [base.find((r) => r.id === 'end'), { id: 'gxUnits', label: word('txUnits'), disabled: false }, { id: 'gxStatus', label: word('status'), disabled: false }];
+    rows.push({ id: 'gxMap', label: word('txMap'), disabled: false });                                     // the whole stage at a glance
+    rows.push({ id: 'gxDanger', label: word(g.danger ? 'txDangerHide' : 'txDangerShow'), disabled: false });   // what choosing it DOES (touch has no SELECT: the same toggle)
     rows.push({ id: 'gxRewind', label: word('txRewind', { n: g.wheel.charges }), disabled: !(g.wheel.charges > 0 && TW.depth(g.wheel) > 0) });
     rows.push({ id: 'gxSpeed', label: speedLabel(g.speed), disabled: false });
     if (env.campaign) rows.push({ id: 'gxRetreat', label: word('txRetreat'), disabled: false });
@@ -81,6 +86,8 @@ export function createGenre(env, api) {
       return false;
     }
     if (id === 'gxStatus') { m.mode = 'gxPanel'; m.menu = null; return true; }
+    if (id === 'gxUnits') { g.list = 0; m.mode = 'gxUnits'; m.menu = null; return true; }
+    if (id === 'gxMap') { m.mode = 'gxMap'; m.menu = null; return true; }
     if (id === 'gxDanger') { g.danger = !g.danger; g.dk = null; refreshDanger(m); fx.push({ type: 'danger', on: g.danger }); m.mode = 'free'; m.menu = null; return true; }
     if (id === 'gxSpeed') { g.speed = nextSpeed(g.speed, 1); fx.push({ type: 'speed', value: g.speed }); return true; }
     if (id === 'gxRetreat') { g.confirm = { what: 'retreat', cur: 1 }; m.mode = 'gxConfirm'; m.menu = null; return true; }
@@ -101,6 +108,15 @@ export function createGenre(env, api) {
     api.syncShown(m, true);
     refreshDanger(m);
   }
+  /** Why REWIND is greyed (beside the row, after it was chosen): no action of yours yet this phase, or no rewinds left. */
+  function rewindWhy(m) { const g = gx(m); return [word('txRewind', { n: g.wheel.charges }), word(g.wheel.charges > 0 ? 'txRewindNone' : 'txRewindEmpty')]; }
+  /** The UNITS list's rows: yours, then the foes, each alive one with its HP, status, held item and whether it has acted. */
+  const listUnits = (m) => m.sim.units.filter((u) => u.alive).sort((a, b) => (a.side === ME ? 0 : 1) - (b.side === ME ? 0 : 1));
+  /** Close the UNITS list / the MAP onto a unit or cell: the cursor there, the camera centred on it (cell < 0: back to the map menu). */
+  function closeOnto(m, cell, backTo) {
+    if (cell >= 0) { m.cursor = cell; m.camFree = false; const p = { x: cell % W, y: (cell / W) | 0 }; m.cam = api.centre(p.x, p.y); m.camGoal = m.cam; m.mode = 'free'; m.menu = null; return; }
+    m.mode = 'mapmenu'; m.menu = { cursor: api.mapRows(m).findIndex((r) => r.id === backTo) };
+  }
   function cancelRewind(m) { const g = gx(m); m.sim = JSON.parse(g.rw.base); g.rw = null; api.syncShown(m, true); m.mode = 'mapmenu'; m.menu = { cursor: api.mapRows(m).findIndex((r) => r.id === 'gxRewind') }; }
 
   /** Input before model.js's own (true = taken). `early` runs before the busy / phase checks: a B tap in the enemy phase gives FAST_HOLD frames of 4x
@@ -111,6 +127,22 @@ export function createGenre(env, api) {
   }
   function press(m, action, fx) {
     const g = gx(m);
+    if (action === 'start') g.holdOk = m.mode === 'gxConfirm' && !!g.confirm && g.confirm.what === 'end';   // only a press made ON the END TURN prompt may be held to answer it
+    if (m.mode === 'gxUnits') {
+      const L = listUnits(m), n = L.length;
+      if (action === 'up' || action === 'down') { g.list = (g.list + n + (action === 'up' ? -1 : 1)) % n; return true; }
+      if (action === 'a') { const u = L[g.list]; closeOnto(m, u ? u.cell : -1, 'gxUnits'); return true; }
+      if (action === 'x' || action === 'r') { const u = L[g.list]; if (u) { m.status = { unit: u.id, back: 'gxUnits', menu: null }; m.mode = 'status'; } return true; }
+      if (action === 'b' || action === 'start') { closeOnto(m, -1, 'gxUnits'); return true; }
+      return true;
+    }
+    if (m.mode === 'gxMap') {
+      const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[action];
+      if (d) { const x = (m.cursor % W) + d[0], y = ((m.cursor / W) | 0) + d[1]; if (x >= 0 && y >= 0 && x < W && y < api.H) m.cursor = y * W + x; return true; }
+      if (action === 'a') { closeOnto(m, m.cursor, 'gxMap'); return true; }
+      if (action === 'b' || action === 'start' || action === 'select') { closeOnto(m, -1, 'gxMap'); return true; }
+      return true;
+    }
     if (m.mode === 'gxPanel') { if (action === 'a' || action === 'b' || action === 'start' || action === 'x') { m.mode = 'mapmenu'; m.menu = { cursor: api.mapRows(m).findIndex((r) => r.id === 'gxStatus') }; } return true; }
     if (m.mode === 'gxConfirm') {
       const C = g.confirm;
@@ -137,6 +169,20 @@ export function createGenre(env, api) {
   function pointer(m, ev, fx) {
     const g = gx(m), click = ev.kind === 'click';
     if (m.mode === 'gxPanel') { if (click) press(m, 'b', fx); return true; }
+    if (m.mode === 'gxUnits') {                    // a row: that unit (the cursor and camera go to it); off the list: back to the map menu
+      const U = GX.units, L = listUnits(m), first = Math.max(0, Math.min(g.list - U.rows + 1, L.length - U.rows));
+      const i = ev.x >= U.x && ev.x < U.x + U.w && ev.y >= U.y + U.top && ev.y < U.y + U.top + U.rows * U.pitch ? first + Math.floor((ev.y - U.y - U.top) / U.pitch) : -1;
+      if (i >= 0 && i < L.length) { g.list = i; if (click) closeOnto(m, L[i].cell, 'gxUnits'); }
+      else if (click && !(ev.x >= U.x - 6 && ev.x < U.x + U.w + 6 && ev.y >= U.y - 6 && ev.y < U.y + U.h + 6)) closeOnto(m, -1, 'gxUnits');
+      return true;
+    }
+    if (m.mode === 'gxMap') {                      // a tap on the overview: that cell (the cursor and camera go there); off the map: back
+      const o = overviewGeom(m), cx = Math.floor((ev.x - o.x) / o.cell), cy = Math.floor((ev.y - o.y) / o.cell);
+      const on = cx >= 0 && cy >= 0 && cx < W && cy < api.H;
+      if (on) m.cursor = cy * W + cx;
+      if (click) closeOnto(m, on ? cy * W + cx : -1, 'gxMap');
+      return true;
+    }
     if (m.mode === 'gxRewind') {                   // a tap ON the scrubber rewinds; a tap to its left / right steps (a stray tap spends nothing)
       if (!click) return true;
       const R = GX.rewind, on = ev.x >= R.x && ev.x < R.x + R.w && ev.y >= R.y && ev.y < R.y + R.h;
@@ -189,17 +235,18 @@ export function createGenre(env, api) {
     }
   }
 
-  /** Per frame: the held keys (B held in the enemy phase: 4x while it is down; START held HOLD_START frames on the map menu or the END TURN prompt:
-   *  the turn ends unasked), the danger cache, TIME UP (a campaign stage past its turn limit ends as a retreat).
+  /** Per frame: the held keys (B held in the enemy phase: 4x while it is down; START pressed ON the END TURN prompt and held HOLD_START frames: YES),
+   *  the danger cache, TIME UP (a campaign stage past its turn limit ends as a retreat).
    *  held: { b, start } from the input layer's isDown (boot.js), or null. */
   function tick(m, fx, held) {
     const g = gx(m);
     if (m.scene !== 'map' || !m.sim) return;
-    const hb = !!(held && held.b), hs = !!(held && held.start);
+    const hb = !!(held && held.b), hs = !!(held && held.start) && !(held && held.select);
     if (hb && m.sim.phase !== ME && !VS) g.fastUntil = Math.max(g.fastUntil, m.tick + 2);
     g.hold = hs ? (g.hold | 0) + 1 : 0;
-    if (g.hold === HOLD_START && !VS && !api.busy(m) && m.sim.phase === ME && !m.sim.over && (m.mode === 'mapmenu' || (m.mode === 'gxConfirm' && g.confirm && g.confirm.what === 'end'))) {
-      g.confirm = null; api.endTurn(m);
+    if (!hs) g.holdOk = false;
+    if (g.hold === HOLD_START && g.holdOk && !VS && !api.busy(m) && m.sim.phase === ME && !m.sim.over && m.mode === 'gxConfirm' && g.confirm && g.confirm.what === 'end') {
+      g.confirm = null; g.holdOk = false; api.endTurn(m);
     }
     refreshDanger(m);
     if (limit && !g.timeUp && !api.busy(m) && m.sim.phase === ME && !m.sim.over && m.sim.turn > limit && LIMITED.includes(kindOf(m.sim.objective))) {
@@ -220,6 +267,11 @@ export function createGenre(env, api) {
   }
   const saveOf = (m) => (m && m.gx ? { danger: !!m.gx.danger, rewinds: m.gx.wheel.charges, gr: m.sim && m.sim.plain ? 1 : RULES_VERSION, ft: m.sim && Array.isArray(m.sim.feat) ? m.sim.feat.slice() : [] /* [rules:features] */ } : null);   // gr: the rules it is played under (model.js resume)
 
+  /** The MAP overview: the whole stage at 8 px a cell (4 when it would not fit), centred on the picture. */
+  function overviewGeom(m) {
+    const H = api.H, cell = W * 8 <= 240 && H * 8 <= 160 ? 8 : 4;
+    return { cell, x: Math.floor((240 - W * cell) / 2), y: Math.floor((160 - H * cell) / 2), w: W * cell, h: H * cell };
+  }
   /* ---- the view ---- */
   /** The turn count shown: of a survive / defend objective's own turns, else of the stage's limit (none: the plain TURN n). */
   function turnWord(s, t) { const ob = s.objective, k = kindOf(ob); const b = k === 'survive' || k === 'defend' ? ob.turns | 0 : limit; return b ? word('txTurn', { a: t, b }) : word('turn', { n: t }); }
@@ -277,6 +329,19 @@ export function createGenre(env, api) {
         mx: [s.fog ? word('mxFog') : '', nextWave(s) ? word('mxWaveAt', { n: nextWave(s).turn }) : ''].filter(Boolean) /* [mapx:genre] the fog and the next wave */ };
       delete v.turnTag; v.cursor = null; delete v.info;
     }
+    if (m.mode === 'gxUnits') {
+      const U = GX.units, L = listUnits(m), first = Math.max(0, Math.min(g.list - U.rows + 1, L.length - U.rows));
+      out.units = { ...U, head: [word('txUnits'), word('txAlly', { n: L.filter((u) => u.side === ME).length }), word('txFoe', { n: L.filter((u) => u.side !== ME).length })],
+        rows: L.slice(first, first + U.rows).map((u) => ({ species: u.species, name: env.speciesName(u.species), level: u.level, hp: u.hp, maxHp: u.maxHp, st: u.st | 0, item: u.item > 0 ? u.item : 0, side: u.side === ME ? 0 : 1, done: u.side === s.phase && !!u.acted })),
+        cursor: g.list - first };
+      delete v.turnTag; v.cursor = null; delete v.info;
+    }
+    if (m.mode === 'gxMap') {
+      out.overview = { ...overviewGeom(m), w0: W, h0: api.H, cursor: m.cursor, cam: { x: m.cam.x, y: m.cam.y }, units: s.units.filter((u) => u.alive).map((u) => ({ cell: u.cell, species: u.species, side: u.side === ME ? 0 : 1, done: u.side === s.phase && !!u.acted })), on: ((m.tick >> 4) & 1) === 0 };
+      delete v.turnTag; v.cursor = null; delete v.info; delete v.overlay;
+    }
+    // the enemy phase teaches its own shortcut: the turn box says HOLD B: FAST half the time (B held plays it at 4x; tempo.js)
+    if (!VS && s.phase !== ME && !s.over && v.turnTag && g.speed !== 'skip' && ((m.tick >> 6) & 1) === 1) v.turnTag.lines = [v.turnTag.lines[0], word('txHoldB')];
     if (v.status && m.status) { const u = s.units.find((x) => x.id === m.status.unit); if (u && u.side !== ME && !VS) out.ai = word({ charge: 'txAiCharge', hold: 'txAiHold', zone: 'txAiZone', guard: 'txAiGuard', boss: 'txAiBoss' }[tagOf(u, env.aiTags)]); }
     // a 7-row map menu (the campaign's) on the right runs into the turn box below it: the box steps aside (STATUS shows the turn)
     if (!VS && m.mode === 'mapmenu' && v.menu && v.menu.rows.length > 6 && v.menu.x >= 120 && v.turnTag) delete v.turnTag;
@@ -285,5 +350,5 @@ export function createGenre(env, api) {
     v.mode = m.mode;
   }
 
-  return { fresh, T, mapRows, mapPick, pressEarly, press, pointer, beforeCmd, afterEvents, anim, tick, onNewGame, restore, saveOf, view, refreshDanger, limit };
+  return { fresh, T, mapRows, mapPick, pressEarly, press, pointer, beforeCmd, afterEvents, anim, tick, onNewGame, restore, saveOf, view, refreshDanger, limit, rewindWhy };
 }

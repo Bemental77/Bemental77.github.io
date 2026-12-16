@@ -16,7 +16,7 @@ const settleC = (cc) => { const T = G.C.stage(cc).game.tactics; for (let i = 0; 
   const before = J(cc.run.roster);
   cc = G.press(cc, 'start').model;
   const v = G.C.view(cc).inner;
-  c.eq(J(v.menu.rows.map((r) => r.id)), J(['end', 'gxStatus', 'gxDanger', 'gxRewind', 'gxSpeed', 'gxRetreat', 'back']), 'the campaign map menu: END TURN / STATUS / DANGER / REWIND / SPEED / RETREAT / BACK');
+  c.eq(J(v.menu.rows.map((r) => r.id)), J(['end', 'gxUnits', 'gxStatus', 'gxMap', 'gxDanger', 'gxRewind', 'gxSpeed', 'gxRetreat', 'back']), 'the campaign map menu: END TURN / UNITS / STATUS / MAP / DANGER / REWIND / SPEED / RETREAT / BACK');
   c.eq(v.menu.rows[v.menu.cursor].id, 'back', 'it opens on BACK');
   cc = G.press(cc, 'up').model;
   let r = G.press(cc, 'a'); cc = r.model;
@@ -36,12 +36,12 @@ const settleC = (cc) => { const T = G.C.stage(cc).game.tactics; for (let i = 0; 
   const rec = G.C.saveRecord(cc);
   c.ok(rec && rec.record.battle === null, '... the battle is cleared from the save');
 }
-/* 1b. the 7-row campaign menu opening on the right does not run into the turn box (Violet Gym: the cursor starts on the left) */
+/* 1b. the 9-row campaign menu opening on the right does not run into the turn box (Violet Gym: the cursor starts on the left) */
 {
   let cc = settleC(campaignStage('violet-gym', { seed: 2 }));
   cc = G.press(cc, 'start').model;
   const v = G.C.view(cc).inner;
-  c.ok(v.menu.rows.length === 7 && v.menu.x >= 120 && !v.turnTag, 'Violet Gym: the 7-row menu on the right; the turn box steps aside', J({ n: v.menu.rows.length, x: v.menu.x, tag: !!v.turnTag }));
+  c.ok(v.menu.rows.length === 9 && v.menu.x >= 120 && !v.turnTag && v.menu.y >= 0 && v.menu.y + 9 * v.menu.pitch <= 160, 'Violet Gym: the 9-row menu (inside the picture) on the right; the turn box steps aside', J({ n: v.menu.rows.length, x: v.menu.x, tag: !!v.turnTag }));
   const f = G.render(cc); gold.check(c, 'campaign-mapmenu', frameHash(f)); console.log('png', png(f, 'campaign_mapmenu_gym'));
 }
 /* 2. the playtest's Sprout Tower 2F seeds 2 and 3 at L9: they finish by turn 30 or reach TIME UP; neither hangs */
@@ -68,7 +68,7 @@ for (const seed of [2, 3]) {
   c.ok(shot, 'TIME UP is shown at the start of turn 31');
   c.ok(cc.scene === 'world', 'TIME UP ends the stage as a retreat (back on the world map)');
 }
-/* 4. END TURN with ready units asks; with none it does not; START held 30 frames skips the question */
+/* 4. END TURN with ready units asks; with none it does not; START held 30 frames ON THE PROMPT answers it; held anywhere else it never ends the turn (F145) */
 {
   const T = quick.tactics;
   let m = settle(T, T.begin(6));
@@ -96,12 +96,21 @@ for (const seed of [2, 3]) {
   m0.cursor = 0; m0 = T.press(m0, 'start').model; m0.menu.cursor = T.view(m0).menu.rows.findIndex((x) => x.id === 'end');
   const r0 = T.press(m0, 'a').model;
   c.ok(r0.mode !== 'gxConfirm' && r0.sim.phase === 1, '0 ready units: END TURN does not ask');
-  // START HELD DOWN (the input layer: A, B and START never repeat, so a hold is one press + the key down each frame, model tick's `held`):
-  // 30 frames end the turn without the question
+  // START HELD DOWN (the input layer: A, B and START never repeat, so a hold is one press + the key down each frame, model tick's `held`).
+  // F145: the press that OPENS the map menu, held -- a thumb resting on MENU -- must never end the turn (it used to after 30 frames, with every unit
+  // unmoved and no question asked). One second and more of holding: still the map menu, still turn 1, phase 0.
   let mh = settle(T, T.begin(6));
   mh = T.press(mh, 'start').model;
-  for (let f = 0; f < 34; f++) mh = T.tick(mh, { start: true }).model;
-  c.ok(mh.sim.phase === 1 || mh.log.some((x) => x.t === 'end'), 'START held down 30 frames: the turn ends with no prompt', mh.mode);
+  for (let f = 0; f < 120; f++) mh = T.tick(mh, { start: true }).model;
+  c.ok(mh.sim.phase === 0 && mh.sim.turn === 1 && !mh.log.some((x) => x.t === 'end') && mh.mode === 'mapmenu', 'MENU held 2 s on turn 1: the turn does NOT end (phase stays 0, the map menu stays)', J({ phase: mh.sim.phase, mode: mh.mode }));
+  // the same hold, then released, then A on END TURN: the question is asked as usual
+  mh = T.tick(mh, null).model; mh.menu.cursor = T.view(mh).menu.rows.findIndex((x) => x.id === 'end'); mh = T.press(mh, 'a').model;
+  c.eq(mh.mode, 'gxConfirm', '... and END TURN afterwards still asks');
+  // the controller-reset chord (Start + Select held) never answers the prompt either
+  let mc = settle(T, T.begin(6));
+  mc = T.press(mc, 'start').model; mc.menu.cursor = T.view(mc).menu.rows.findIndex((x) => x.id === 'end'); mc = T.press(mc, 'a').model; mc = T.press(mc, 'start').model;
+  for (let f = 0; f < 60; f++) mc = T.tick(mc, { start: true, select: true }).model;
+  c.ok(mc.sim.phase === 0 && mc.mode === 'gxConfirm', 'START + SELECT held on the prompt: nothing ends (the reset chord)', J({ phase: mc.sim.phase, mode: mc.mode }));
   // held 29 frames only: nothing
   let m29 = settle(T, T.begin(6));
   m29 = T.press(m29, 'start').model;
@@ -115,11 +124,18 @@ for (const seed of [2, 3]) {
   if (mq.mode !== 'mapmenu') mq = T.press(mq, 'start').model;
   mq.menu.cursor = T.view(mq).menu.rows.findIndex((x) => x.id === 'end'); mq = T.press(mq, 'a').model;
   c.eq(mq.mode, 'gxConfirm', 'after the taps, END TURN still asks');
-  // START held on the prompt itself: also ends it
+  // START pressed ON the prompt and held: answers it (the shortcut stays, behind the question)
   let mp = settle(T, T.begin(6));
   mp = T.press(mp, 'start').model; mp.menu.cursor = T.view(mp).menu.rows.findIndex((x) => x.id === 'end'); mp = T.press(mp, 'a').model;
+  c.eq(mp.mode, 'gxConfirm', 'END TURN: the prompt');
+  mp = T.press(mp, 'start').model;
   for (let f = 0; f < 31; f++) mp = T.tick(mp, { start: true }).model;
-  c.ok(mp.sim.phase === 1 || mp.log.some((x) => x.t === 'end'), 'START held down on the END TURN prompt: the turn ends', mp.mode);
+  c.ok(mp.sim.phase === 1 || mp.log.some((x) => x.t === 'end'), 'START pressed and held down ON the END TURN prompt: the turn ends', mp.mode);
+  // a START held from the map menu INTO the prompt (pressed before the prompt was up) does not answer it
+  let mx = settle(T, T.begin(6));
+  mx = T.press(mx, 'start').model; mx.menu.cursor = T.view(mx).menu.rows.findIndex((x) => x.id === 'end'); mx = T.press(mx, 'a').model;
+  for (let f = 0; f < 60; f++) mx = T.tick(mx, { start: true }).model;
+  c.ok(mx.sim.phase === 0 && mx.mode === 'gxConfirm', 'START held since before the prompt: the prompt stays (only a press made on it counts)', J({ phase: mx.sim.phase, mode: mx.mode }));
   // separate START taps with other buttons between them: the question is still asked
   let mt = settle(T, T.begin(6));
   for (let k = 0; k < 6; k++) { mt = T.press(mt, 'start').model; for (let f = 0; f < 8; f++) mt = T.tick(mt).model; mt = T.press(mt, 'b').model; }

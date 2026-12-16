@@ -30,7 +30,7 @@ import { reach, pathTo, shapeCells, targetsOf, strikes, unitById, unitAt, movOf 
 import { createState, step as simStep, hash as simHash, featOn } from './sim.js';   // [rules:break] (featOn)
 import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
-import { follow, centre, glide, CELL, VIEW_W, VIEW_H } from './camera.js';
+import { follow, centre, glide, clamp, CELL, VIEW_W, VIEW_H } from './camera.js';
 import { word } from './words.js';
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
@@ -48,8 +48,9 @@ export const GEOM = Object.freeze({
   titleMenu: Object.freeze({ x: 84, y: 76, w: 72, pitch: 16 }),
   actionL: Object.freeze({ x: 10, y: 10, w: 64, pitch: 16 }),
   actionR: Object.freeze({ x: 166, y: 10, w: 64, pitch: 16 }),
-  moves: Object.freeze({ x: 8, y: 108, w: 128, h: 46, pitch: 11 }),
-  movesTop: Object.freeze({ x: 8, y: 8, w: 128, h: 46, pitch: 11 }),
+  // the move list: pitch 16 like every other menu (it was 11: a 18 CSS px row on a 390 px phone, under half Apple's 44 pt; 16 is 26 px there)
+  moves: Object.freeze({ x: 8, y: 90, w: 128, h: 64, pitch: 16 }),
+  movesTop: Object.freeze({ x: 8, y: 8, w: 128, h: 64, pitch: 16 }),
   moveInfo: Object.freeze({ dx: 142, w: 90 }),
   info: Object.freeze({ w: 100, h: 26 }),
   forecastTop: Object.freeze({ x: 8, y: 8, w: 224, h: 62 }),
@@ -58,7 +59,13 @@ export const GEOM = Object.freeze({
   banner: Object.freeze({ x: 60, y: 52, w: 120, h: 34 }),
   duel: Object.freeze({ y: 6, w: 108, h: 26 }),
   resultMenu: Object.freeze({ x: 160, y: 66, w: 64, pitch: 16 }),
+  why: Object.freeze({ w: 64, h: 26 }),                // under a greyed FIGHT: NO TARGET + the reach of the unit's moves
 });
+/** INPUT: the A that closes the last text box locks A (and a tap) for this many frames (~250 ms), so a mashed A never falls through into a menu. */
+export const LOCK_AFTER_TEXT = 15;
+/** A tap within this many logical px of a cell's edge counts for the neighbouring cell when only the neighbour can be chosen (a 16 px cell is 26
+ *  CSS px on a 390 px phone; the slack makes it ~39). */
+export const SNAP_PX = 4;
 export const TIMING = Object.freeze({ walkPerCell: 8, bump: 12, emote: 18, msgHold: 80, hold: 48, faint: 30, banner: 72, blink: 16, idle: 16 });
 const EMOTE_EXCLAIM = 0;          // world_rom.js emotes[0] is the ROM's "!" icon
 
@@ -93,7 +100,7 @@ export function createTactics(env) {
   const FOE_NO = 2 - ME;                                  // VERSUS: the other player's number (PLAYER 1 = the host = side 0)
   const rel = (side) => (side === ME ? 0 : 1);          // the side as the screen draws it: 0 = this player's, 1 = the other's
   // [genre:core] begin -- the tactics-genre layer (genre.js): danger zone, speed, Turnwheel, RETREAT / TIME UP, objective, prompts, panels
-  const G = createGenre(env, { ME, VS, TIMING, busy: (m) => busy(m), syncShown: (m) => syncShown(m), readyUnits: (m) => readyUnits(m), endTurn: (m) => endTurn(m), mapRows: (m) => mapMenuRows(m) });
+  const G = createGenre(env, { ME, VS, TIMING, busy: (m) => busy(m), syncShown: (m) => syncShown(m), readyUnits: (m) => readyUnits(m), endTurn: (m) => endTurn(m), mapRows: (m) => mapMenuRows(m), H: VH, centre: (x, y) => centre(x, y, W, VH) });
   const T = (m) => G.T(m);                                  // [genre:tempo] the accessor: TIMING scaled by the battle speed (tempo.js)
   // [genre:core] end
   const X = createMapx(env, { ME, VS, xy, CELL });          // [mapx:model]
@@ -131,6 +138,57 @@ export function createTactics(env) {
     if (!ids.length) return null;
     const pick = combat.pickCounter(def, att, ids);
     return pick === null || pick === undefined ? null : pick;
+  }
+  /** What one use of u's move k aimed at cell tc is worth: the forecast's mean damage (capped at the HP left) times its hit chance, over every unit
+   *  the aim catches (an ally caught counts against it). */
+  function worth(s, u, k, tc) {
+    const mv = u.moves[k];
+    let v = 0;
+    for (const id of targetsOf(s, u.id, k, u.cell, tc)) {
+      const d = unitById(s, id);
+      if (!d || !d.alive) continue;
+      const f = combat.forecast(u, d, mv.id, s);
+      const e = (Math.min(d.hp, (f.min + f.max) / 2) * f.hitPct) / 100;
+      v += d.side === u.side ? -e : e;
+    }
+    return v;
+  }
+  /** The moves of u (where it stands) that can reach unit fid, each with the aim cell to use: `prefer` when it still reaches, else the unit's own cell, else the first. */
+  function movesOnto(s, u, fid, prefer) {
+    const out = [], fc = unitById(s, fid).cell;
+    u.moves.forEach((mv, k) => {
+      if (!mv || mv.kind === 'off' || mv.kind === 'selfStat' || !(mv.pp > 0)) return;
+      const cells = targetCells(s, u, k).filter((tc) => targetsOf(s, u.id, k, u.cell, tc).indexOf(fid) >= 0);
+      if (cells.length) out.push({ k, tc: cells.indexOf(prefer) >= 0 ? prefer : cells.indexOf(fc) >= 0 ? fc : cells[0] });
+    });
+    return out;
+  }
+  /** The move list's first cursor (Pokemon's FIGHT opens on the last move used; FE's list on the equipped weapon): the move this unit used last if it
+   *  still has a target, else its damaging move worth the most, else the first move with a target. Never a status move by accident of menu order. */
+  function defaultMove(m, u) {
+    const last = m.lastMove ? m.lastMove[u.id] : undefined;
+    if (Number.isInteger(last) && hasTargets(m.sim, u, last, u.cell)) return last;
+    let best = -1, bw = -Infinity;
+    u.moves.forEach((mv, k) => {
+      if (mv.kind !== 'damage' || !hasTargets(m.sim, u, k, u.cell)) return;
+      for (const tc of targetCells(m.sim, u, k)) { const w = worth(m.sim, u, k, tc); if (w > bw) { bw = w; best = k; } }
+    });
+    if (best >= 0) return best;
+    return Math.max(0, u.moves.findIndex((_, k) => hasTargets(m.sim, u, k, u.cell)));
+  }
+  /** The reach of u's usable moves as the move list words it (RANGE 1 / RANGE 1-2), or null when none can be used. */
+  function reachWord(u) {
+    const use = u.moves.filter((mv) => mv && mv.kind !== 'off' && mv.kind !== 'selfStat' && mv.pp > 0);
+    if (!use.length) return null;
+    return use.some((mv) => mv.target !== 11 && !mv.contact) ? word('rangeSpan', { a: 1, b: 2 }) : word('range', { n: 1 });
+  }
+  const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
+  /** A stat move's effect as the forecast shows it: per stat its ROM name and the stage change it would really make on `on` (clamped at +-6). */
+  function stageRows(ch, on) {
+    return STAGE_KEYS.filter((k) => ch && Number.isInteger(ch[k]) && ch[k] !== 0).map((k) => {
+      const now = (on.stages && on.stages[k]) | 0, to = Math.max(-6, Math.min(6, now + ch[k]));
+      return { label: env.msg('stat.' + k, {}), n: to - now, want: ch[k] };
+    });
   }
 
   /* ------------------------------------------------------------------------------------------------ the shown units */
@@ -450,6 +508,7 @@ export function createTactics(env) {
         if (a.t === 0 && a.side === ME) {
           const first = m.sim.units.find((u) => u.side === ME && u.alive);
           if (first) m.cursor = first.cell;
+          m.camFree = false;                                             // the new phase: the camera follows the cursor to the first unit again
         }
         a.t++;
         if (a.t >= TIMING.banner) done();
@@ -477,11 +536,25 @@ export function createTactics(env) {
   }
 
   /* ------------------------------------------------------------------------------------------------ menus */
+  const BLOCKED = Object.freeze({ type: 'blocked' });             // a refused choice: the page plays the ROM's error buzz (se_error, SE_FAILURE)
   function actionRows(m) {
     const u = unitById(m.sim, m.sel.unit);
     const rows = [{ id: 'fight', label: word('fight'), disabled: !canFight(m.sim, u) }, { id: 'status', label: word('status'), disabled: false }, { id: 'wait', label: word('wait'), disabled: false }];
     if (m.sim.bag) rows.splice(2, 0, { id: 'item', label: word('item'), disabled: !itemRows(m).some((r) => !r.disabled) });   // (items track) ITEM: a bag medicine
     return rows;
+  }
+  /** The action menu's first cursor: FIGHT when it can; a unit that MOVED and cannot fight: WAIT (Fire Emblem's); a unit that has not moved and cannot
+   *  fight: STATUS -- so an A mashed through a text box can never spend a unit that was not even moved (the owner lost turn 1 that way). */
+  function actionDefault(m) {
+    const rows = actionRows(m), u = unitById(m.sim, m.sel.unit);
+    const id = !rows[0].disabled ? 'fight' : (m.sel.moved || u.moved) ? 'wait' : 'status';
+    return Math.max(0, rows.findIndex((r) => r.id === id));
+  }
+  /** The next row up / down that can be chosen (a greyed row is skipped, as Fire Emblem lists only what can be used); wraps. */
+  function stepRow(rows, cur, dir) {
+    const n = rows.length;
+    for (let k = 1; k <= n; k++) { const i = (((cur + dir * k) % n) + n) % n; if (!rows[i].disabled) return i; }
+    return cur;
   }
   /** (items track) The bag's in-battle medicines (an HP medicine the ROM gives an HP amount), each greyed while the unit's HP is full. */
   function itemRows(m) {
@@ -498,22 +571,71 @@ export function createTactics(env) {
     const u = unitById(m.sim, m.sel.unit);
     return u.moves.map((mv, k) => ({ id: k, label: env.moveName(mv.id), disabled: !hasTargets(m.sim, u, k, u.cell), pp: mv.pp, maxPp: mv.maxPp, kind: mv.kind }));
   }
-  /** Which side of the picture a unit stands on (the action menu goes on the other). */
+  /** A cell's top-left on the picture. */
   const screenOf = (m, cell) => { const p = xy(cell); return { x: p.x * CELL - m.cam.x, y: p.y * CELL - m.cam.y }; };
-  function actionGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.x >= VIEW_W / 2 ? GEOM.actionL : GEOM.actionR; }
-  function mapMenuGeom(m) { const s = screenOf(m, m.cursor); return s.x >= VIEW_W / 2 ? GEOM.actionL : GEOM.actionR; }
+  /** How many of `cells` a window (its interior g, height h, the ROM ring 6 px around it) would cover: a unit's cell and the 16 px of sprite above it. */
+  function covered(m, g, h, cells) {
+    const x0 = g.x - 6, y0 = g.y - 6, x1 = g.x + g.w + 6, y1 = g.y + h + 6;
+    let n = 0;
+    for (const c of cells) { if (c < 0) continue; const s = screenOf(m, c); if (s.x + CELL > x0 && s.x < x1 && s.y + CELL > y0 && s.y - CELL < y1) n++; }
+    return n;
+  }
+  const liveCells = (m) => m.sim.units.filter((u) => u.alive).map((u) => u.cell);
+  /** A side menu for `cell`: on the half of the picture away from it (Fire Emblem's), unless that covers more units than the other side would. */
+  function sideMenu(m, cell, n) {
+    const first = screenOf(m, cell).x >= VIEW_W / 2 ? GEOM.actionL : GEOM.actionR, other = first === GEOM.actionL ? GEOM.actionR : GEOM.actionL;
+    const h = n * 16, cells = liveCells(m);
+    return covered(m, other, h, [cell]) === 0 && covered(m, other, h, cells) < covered(m, first, h, cells) ? other : first;
+  }
+  function actionGeom(m) { return sideMenu(m, unitById(m.sim, m.sel.unit).cell, actionRows(m).length); }
+  function mapMenuGeom(m) { return sideMenu(m, m.cursor, mapMenuRows(m).length); }
   function movesGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.y >= VIEW_H / 2 ? GEOM.movesTop : GEOM.moves; }
-  function forecastGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.y >= 72 ? GEOM.forecastTop : GEOM.forecastBottom; }
+  /** The forecast: on the half away from the attacker (by its row), unless the other half covers fewer of the two units it is about. */
+  function forecastGeom(m) {
+    const u = unitById(m.sim, m.sel.unit), pref = screenOf(m, u.cell).y >= 72 ? GEOM.forecastTop : GEOM.forecastBottom, alt = pref === GEOM.forecastTop ? GEOM.forecastBottom : GEOM.forecastTop;
+    const tc = m.target ? m.target.cells[m.target.i] : u.cell, cells = [u.cell, tc];
+    return covered(m, alt, alt.h, cells) < covered(m, pref, pref.h, cells) ? alt : pref;
+  }
   // FIGHT / BACK sit at the picture's far edge on the forecast's own side (bottom edge under a top forecast, top edge over a bottom one): the
   // forecast is placed away from the attacker, so the chips are too, and they never sit on the two units between them
   function forecastChips(g) {
     const y = g === GEOM.forecastTop ? VIEW_H - 4 - GEOM.chipH : 4;
-    return [{ id: 'fight', x: 120 - 8 - GEOM.chipW, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: 120 + 8, y, w: GEOM.chipW, h: GEOM.chipH }];
+    return [{ id: 'fight', x: 120 - 16 - GEOM.chipW, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: 120 + 16, y, w: GEOM.chipW, h: GEOM.chipH }];
   }
+  /** Between FIGHT and BACK: which of the moves that reach this unit is shown ("1/3"); a tap on it (or L / R) tries the next. */
+  function choiceBox(g) { const c = forecastChips(g)[0]; return { x: 120 - 14, y: c.y, w: 28, h: GEOM.chipH }; }
   function rowAt(g, n, x, y) {
     const p = g.pitch || 16;
-    if (x < g.x - 6 || x >= g.x + g.w + 6 || y < g.y || y >= g.y + n * p) return -1;
-    return Math.floor((y - g.y) / p);
+    if (x < g.x - 6 || x >= g.x + g.w + 6 || y < g.y - 3 || y >= g.y + n * p + 3) return -1;      // the whole row, frame to frame, is the target
+    return Math.max(0, Math.min(n - 1, Math.floor((y - g.y) / p)));
+  }
+  const inBox = (x, y, bx, by, bw, bh) => x >= bx && x < bx + bw && y >= by && y < by + bh;
+  /** Is (x, y) on one of the open menu's own windows (the rows, the move list's info box, the reason box)? */
+  function onMenu(m, g, n, x, y) {
+    if (inBox(x, y, g.x - 6, g.y - 6, g.w + 12, n * (g.pitch || 16) + 12)) return true;
+    if ((m.mode === 'moves' || m.mode === 'items') && inBox(x, y, g.x + 134 - 6, g.y - 6, 90 + 12, g.h + 12)) return true;
+    const w = menuWhy(m, g);
+    return !!(w && inBox(x, y, w.x - 6, w.y - 6, GEOM.why.w + 12, GEOM.why.h + 12));
+  }
+  /** Why a row cannot be chosen, in a small window beside the menu at that row (FIGHT with no foe in reach: always; another row: after it was refused). */
+  function menuWhy(m, g) {
+    if (m.mode !== 'action' && m.mode !== 'mapmenu') return null;
+    let lines = null, row = 0;
+    if (m.mode === 'action') {
+      const u = unitById(m.sim, m.sel.unit), rows = actionRows(m);
+      if (rows[0].disabled) { const r = reachWord(u); lines = r ? [word('noTarget'), r] : [word('noTarget')]; row = 0; }
+    }
+    if (m.menu && m.menu.why) { lines = m.menu.why.lines; row = m.menu.why.row; }
+    if (!lines) return null;
+    const x = g.x < VIEW_W / 2 ? g.x + g.w + 14 : g.x - 14 - GEOM.why.w;
+    return { x, y: Math.min(VIEW_H - 8 - GEOM.why.h, g.y + row * (g.pitch || 16)), w: GEOM.why.w, h: GEOM.why.h, lines };
+  }
+  /** A greyed row was chosen: say why beside it (the FIGHT reason is always shown, so only the others need this). */
+  function refuseRow(m, r, i) {
+    let lines = null;
+    if (r.id === 'gxRewind') lines = G.rewindWhy(m);
+    else if (r.id === 'item') lines = [word('item'), itemRows(m).length ? word('txHpFull') : word('txNoMedicine')];   // full HP, or no medicine in the bag
+    if (lines) m.menu.why = { lines, row: i };
   }
 
   /* ------------------------------------------------------------------------------------------------ the map's own controls */
@@ -526,7 +648,7 @@ export function createTactics(env) {
   function selectAt(m, cell) {
     const u0 = unitAt(m.sim, cell), u = u0 && X.hidden(m).has(u0.id) ? null : u0;   // [mapx:model] a foe you cannot see is not there for you
     if (u && u.side === ME && order.canAct(m.sim, u.id) && m.sim.phase === ME) {
-      if (u.moved) { m.sel = { unit: u.id, stops: [u.cell], strike: strikeArea(m.sim, u, [u.cell]), moved: true }; m.mode = 'action'; m.menu = { cursor: 0 }; return 'select'; }
+      if (u.moved) { m.sel = { unit: u.id, stops: [u.cell], strike: strikeArea(m.sim, u, [u.cell]), moved: true }; m.mode = 'action'; m.menu = { cursor: actionDefault(m) }; return 'select'; }
       const stops = reach(m.sim, u.id).stops;
       m.sel = { unit: u.id, stops, strike: strikeArea(m.sim, u, stops), moved: false };
       m.mode = 'select';
@@ -540,51 +662,55 @@ export function createTactics(env) {
     if (m.sel.stops.indexOf(cell) < 0) return false;
     const u = unitById(m.sim, m.sel.unit);
     if (cell !== u.cell) { apply(m, { t: 'move', unit: u.id, to: cell }); m.sel.moved = true; }
-    m.mode = 'action'; m.menu = { cursor: canFight(m.sim, unitById(m.sim, u.id)) ? 0 : actionRows(m).findIndex((r) => r.id === 'wait') };   // FIGHT, else WAIT
+    m.mode = 'action'; m.menu = { cursor: actionDefault(m) };
     return true;
   }
-  /** FE direct attack: a foe tapped (or A on it) while a unit is selected and not yet moved -> the cheapest stop that reaches it (the unit's own cell
-   *  first, then path cost, then the lower cell), the move there, and the forecast of the first damaging (else status) move, in moves-menu order,
-   *  that hits that foe from it. B steps back through target, moves, action and the move itself, as the menu path does. false: nothing reaches it. */
+  /** FE direct attack: a foe tapped (or A on it) while a unit is selected and not yet moved -> the cheapest stop (the unit's own cell first, then path
+   *  cost, then the lower cell) from which a damaging move reaches it (else any move), the move there, and the forecast of the move worth the most
+   *  against it (expected damage: the forecast's mean times its hit chance; a status move only when no damaging move reaches). In the forecast L / R
+   *  try the other moves that reach it; B (or BACK) goes straight back to the unit chosen where it began, in ONE step. false: nothing reaches it. */
   function directAttack(m, cell) {
     const foe = unitAt(m.sim, cell);
     if (!foe || foe.side === ME || !m.sel || m.sel.moved) return false;
     const u = unitById(m.sim, m.sel.unit), r = reach(m.sim, u.id);
     const stops = m.sel.stops.slice().sort((a, b) => (a === u.cell ? -1 : b === u.cell ? 1 : r.cost[a] - r.cost[b] || a - b));
-    // passes: a damaging move aimed AT the foe, a damaging move whose spread catches it, then the same two for status moves
-    for (const [kind, direct] of [['damage', true], ['damage', false], ['status', true], ['status', false]]) for (const stop of stops) for (let k = 0; k < u.moves.length; k++) {
-      const mv = u.moves[k];
-      if (!mv || mv.kind !== kind || !(mv.pp > 0)) continue;
-      const hits = shapeCells(m.sim, u.id, k, stop).filter((c) => targetsOf(m.sim, u.id, k, stop, c).indexOf(foe.id) >= 0);
-      const tc = hits.indexOf(foe.cell) >= 0 ? foe.cell : direct ? undefined : hits[0];
-      if (tc === undefined) continue;
-      confirmStop(m, stop);
-      if (!chooseMove(m, k)) return true;
-      m.target.i = Math.max(0, m.target.cells.indexOf(tc));
-      confirmTarget(m, m.target.cells[m.target.i]);
-      return true;
+    const reachesFrom = (stop, kinds) => u.moves.some((mv, k) => mv && kinds.indexOf(mv.kind) >= 0 && mv.pp > 0 && shapeCells(m.sim, u.id, k, stop).some((c) => targetsOf(m.sim, u.id, k, stop, c).indexOf(foe.id) >= 0));
+    let stop = stops.find((st) => reachesFrom(st, ['damage']));
+    if (stop === undefined) stop = stops.find((st) => reachesFrom(st, ['damage', 'status', 'foeStat']));
+    if (stop === undefined) return false;
+    confirmStop(m, stop);
+    const u2 = unitById(m.sim, u.id);
+    let best = null;
+    for (const o of movesOnto(m.sim, u2, foe.id, foe.cell)) {
+      const dmg = u2.moves[o.k].kind === 'damage', w = dmg ? worth(m.sim, u2, o.k, o.tc) : -1;
+      if (!best || (dmg && !best.dmg) || (dmg === best.dmg && w > best.w)) best = { ...o, dmg, w };
     }
-    return false;
+    if (!best || !chooseMove(m, best.k)) return true;
+    m.target.i = Math.max(0, m.target.cells.indexOf(best.tc));
+    m.target.direct = true;
+    confirmTarget(m, m.target.cells[m.target.i]);
+    return true;
   }
   /** The unit STATUS screen (Fire Emblem / Final Fantasy Tactics): full stats, stages, MOV and moves of any unit; A or B (or a tap) returns. */
   function openStatus(m, id) { m.status = { unit: id, back: m.mode, menu: m.menu }; m.mode = 'status'; }
   function closeStatus(m) { const st = m.status; m.status = null; m.mode = st ? st.back : 'free'; m.menu = st ? st.menu : null; }
-  function chooseAction(m, id) {
+  function chooseAction(m, id, fx) {
     const u = unitById(m.sim, m.sel.unit);
     if (id === 'wait') { apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
     if (id === 'status') { openStatus(m, u.id); return; }
-    if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) return; m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
+    if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) { if (fx) fx.push(BLOCKED); return; } m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
     if (id === 'fight') {
-      if (!canFight(m.sim, u)) return;
-      const first = u.moves.findIndex((_, k) => hasTargets(m.sim, u, k, u.cell));
-      m.mode = 'moves'; m.menu = { cursor: Math.max(0, first) };
+      if (!canFight(m.sim, u)) { if (fx) fx.push(BLOCKED); return; }
+      m.mode = 'moves'; m.menu = { cursor: defaultMove(m, u) };
     }
   }
+  /** A move chosen in the list -> where to aim it (a self move: straight to its forecast, the unit's own cell the only aim). Every move, a stat or
+   *  status move too, ends at a forecast that needs one more A (FFT's "Execute?", FE's forecast): nothing fires from the list or from the aim. */
   function chooseMove(m, k) {
     const u = unitById(m.sim, m.sel.unit);
     if (!hasTargets(m.sim, u, k, u.cell)) return false;
+    if (u.moves[k].kind === 'selfStat') { m.target = { move: k, cells: [u.cell], i: 0, self: true }; m.cursor = u.cell; m.mode = 'forecast'; m.menu = { cursor: 0 }; return true; }
     const cells = targetCells(m.sim, u, k);
-    if (u.moves[k].kind === 'selfStat') { apply(m, { t: 'fight', unit: u.id, move: k, target: u.cell }); afterAct(m); return true; }
     m.target = { move: k, cells, i: 0 };
     m.cursor = cells[0];
     m.mode = 'target';
@@ -594,20 +720,43 @@ export function createTactics(env) {
     if (m.target.cells.indexOf(cell) < 0) return false;
     m.target.i = m.target.cells.indexOf(cell);
     m.cursor = cell;
-    if (unitById(m.sim, m.sel.unit).moves[m.target.move].kind === 'foeStat') { fight(m); return true; }   // nothing to forecast: no damage, no counter
     m.mode = 'forecast';
     m.menu = { cursor: 0 };
     return true;
   }
+  /** In the forecast: the next (dir 1) or previous move that also reaches the unit aimed at (Fire Emblem: the weapon is changed IN the forecast). */
+  function cycleMove(m, dir) {
+    if (!m.target || m.target.self) return false;
+    const s = m.sim, u = unitById(s, m.sel.unit), tc = m.target.cells[m.target.i];
+    const tids = targetsOf(s, u.id, m.target.move, u.cell, tc), fid = tids.find((id) => unitById(s, id).side !== u.side) || tids[0];
+    if (!fid) return false;
+    const opts = movesOnto(s, u, fid, tc);
+    if (opts.length < 2) return false;
+    const at = Math.max(0, opts.findIndex((o) => o.k === m.target.move)), o = opts[(at + dir + opts.length) % opts.length];
+    const cells = targetCells(s, u, o.k);
+    m.target = { ...m.target, move: o.k, cells, i: Math.max(0, cells.indexOf(o.tc)) };
+    m.cursor = m.target.cells[m.target.i];
+    return true;
+  }
+  /** How many moves reach the unit the forecast is aimed at, and which of them this is (the forecast's "1/3"), or null when it is the only one. */
+  function moveChoice(m) {
+    if (!m.target || m.target.self) return null;
+    const s = m.sim, u = unitById(s, m.sel.unit), tids = targetsOf(s, u.id, m.target.move, u.cell, m.target.cells[m.target.i]);
+    const fid = tids.find((id) => unitById(s, id).side !== u.side) || tids[0];
+    if (!fid) return null;
+    const opts = movesOnto(s, u, fid, -1);
+    return opts.length > 1 ? { a: Math.max(0, opts.findIndex((o) => o.k === m.target.move)) + 1, b: opts.length } : null;
+  }
   function fight(m) {
     const u = unitById(m.sim, m.sel.unit);
+    m.lastMove = { ...(m.lastMove || {}), [u.id]: m.target.move };
     apply(m, { t: 'fight', unit: u.id, move: m.target.move, target: m.target.cells[m.target.i] });
     afterAct(m);
   }
-  function useRow(m, r) { if (!r || r.disabled) return; apply(m, { t: 'item', unit: m.sel.unit, item: r.id }); afterAct(m); }
+  function useRow(m, r, fx) { if (!r || r.disabled) { if (fx) fx.push(BLOCKED); return; } apply(m, { t: 'item', unit: m.sel.unit, item: r.id }); afterAct(m); }
   function afterAct(m) {
     const id = m.sel && m.sel.unit;
-    m.mode = 'free'; m.menu = null; m.target = null;
+    m.mode = 'free'; m.menu = null; m.target = null; m.camFree = false;
     const u = id ? unitById(m.sim, id) : null;
     if (u && u.alive) m.cursor = u.cell;
     m.sel = null;
@@ -628,25 +777,30 @@ export function createTactics(env) {
     }
     return r[0];
   }
+  /** Back to the unit chosen, with its reach, where it began (the move undone): the action menu's B, and a direct attack's forecast B. */
+  function backToUnit(m) {
+    const u = unitById(m.sim, m.sel.unit);
+    if (u.moved && u.amb) { m.target = null; m.mode = 'action'; m.menu = { cursor: actionDefault(m) }; return true; }   // [mapx:model] an ambushed unit stays where the foe stopped it
+    if (u.moved) apply(m, { t: 'cancel', unit: u.id });
+    const u2 = unitById(m.sim, m.sel.unit);
+    const stops = reach(m.sim, u2.id).stops;
+    m.sel = { unit: u2.id, stops, strike: strikeArea(m.sim, u2, stops), moved: false };
+    m.cursor = u2.cell; m.menu = null; m.target = null; m.mode = 'select';
+    return true;
+  }
   function back(m) {
     switch (m.mode) {
       case 'select': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.sel = null; m.mode = 'free'; return true; }
       case 'peek': m.peek = null; m.mode = 'free'; return true;
       case 'mapmenu': m.menu = null; m.mode = 'free'; return true;
-      case 'action': {
-        const u = unitById(m.sim, m.sel.unit);
-        if (u.moved && u.amb) return true;                                   // [mapx:model] an ambushed unit stays where the foe stopped it
-        if (u.moved) apply(m, { t: 'cancel', unit: u.id });
-        const u2 = unitById(m.sim, m.sel.unit);
-        const stops = reach(m.sim, u2.id).stops;
-        m.sel = { unit: u2.id, stops, strike: strikeArea(m.sim, u2, stops), moved: false };
-        m.cursor = u2.cell; m.menu = null; m.mode = 'select';
-        return true;
-      }
+      case 'action': return backToUnit(m);
       case 'moves': m.mode = 'action'; m.menu = { cursor: 0 }; return true;
       case 'items': m.mode = 'action'; m.menu = { cursor: actionRows(m).findIndex((r) => r.id === 'item') }; return true;
       case 'target': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'moves'; m.menu = { cursor: m.target.move }; m.target = null; return true; }
-      case 'forecast': m.mode = 'target'; m.cursor = m.target.cells[m.target.i]; m.menu = null; return true;
+      case 'forecast':
+        if (m.target.direct) return backToUnit(m);                                     // a tapped foe: one step back to the unit, not through screens never seen
+        if (m.target.self) { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'moves'; m.menu = { cursor: m.target.move }; m.target = null; return true; }
+        m.mode = 'target'; m.cursor = m.target.cells[m.target.i]; m.menu = null; return true;
       default: return false;
     }
   }
@@ -656,11 +810,16 @@ export function createTactics(env) {
   function skipAnim(m) {
     const a = m.cur || m.queue[0];
     if (!a) return false;
-    if (a.k === 'msg') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).msgHold; return true; }
-    if (a.k === 'banner' || a.k === 'gxObjective') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).banner; return true; }   // [genre:core] (gxObjective)
-    if (a.k === 'hold') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).hold; return true; }
-    return false;
+    let took = true;
+    if (a.k === 'msg') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).msgHold; }
+    else if (a.k === 'banner' || a.k === 'gxObjective') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).banner; }   // [genre:core] (gxObjective)
+    else if (a.k === 'hold') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).hold; }
+    else took = false;
+    // the press that closes the LAST box locks A for a moment: a mashed A ends the text, never falls through into a menu (Pokemon's text boxes eat it)
+    if (took && !m.queue.length) m.lockUntil = (m.tick + LOCK_AFTER_TEXT) >>> 0;
+    return took;
   }
+  const locked = (m) => !!(m.lockUntil && m.tick < m.lockUntil);
   function press(m0, action) {
     const m = clone(m0), fx = [];
     const out = () => ({ model: m, effects: fx });
@@ -688,27 +847,31 @@ export function createTactics(env) {
       return out();
     }
     // the map
-    G.pressEarly(m, action);                                          // [genre:tempo] B held in the enemy phase: 4x; START held: end the turn
+    G.pressEarly(m, action);                                          // [genre:tempo] B held in the enemy phase: 4x
     if (busy(m)) { if (action === 'a' || action === 'b') skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
-    if (G.press(m, action, fx)) return out();                         // [genre:core] the danger toggle, SPEED, REWIND, the prompts, the STATUS panel
-    if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m); return out(); }
+    if ((action === 'a' || action === 'start') && locked(m)) return out();
+    m.camFree = false; m.tapCell = -1;                                // a key or a pad button: the camera follows the cursor again
+    if (m.menu && m.menu.why) delete m.menu.why;
+    if (G.press(m, action, fx)) return out();                         // [genre:core] the danger toggle, SPEED, REWIND, the prompts, the panels
+    if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'r' || action === 'select') closeStatus(m); return out(); }
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
     switch (m.mode) {
       case 'free': case 'select': case 'peek':
         if (dirs[action]) { moveCursor(m, ...dirs[action]); return out(); }
         if (action === 'a') {
           if (m.mode === 'free') selectAt(m, m.cursor);
-          else if (m.mode === 'select') { if (!confirmStop(m, m.cursor)) directAttack(m, m.cursor); }
+          else if (m.mode === 'select') { if (!confirmStop(m, m.cursor) && !directAttack(m, m.cursor)) fx.push(BLOCKED); }
           else { const pu = m.peek && unitById(m.sim, m.peek.unit); if (pu && pu.cell === m.cursor) openStatus(m, pu.id); else { m.peek = null; m.mode = 'free'; } }
           return out();
         }
         if (action === 'b') { back(m); return out(); }
-        if (action === 'x' || action === 'select') { const cu = unitAt(m.sim, m.cursor); if (cu) openStatus(m, cu.id); return out(); }
-        if (action === 'l' || action === 'r') {
+        // INFO (C / the X button / the pad's INFO) and R on a unit (Fire Emblem GBA's R): the STATUS screen of the unit under the cursor
+        if (action === 'x' || action === 'select' || (action === 'r' && unitAt(m.sim, m.cursor))) { const cu = unitAt(m.sim, m.cursor); if (cu) openStatus(m, cu.id); else fx.push(BLOCKED); return out(); }
+        if (action === 'l' || action === 'r') {                         // L (and R on an empty cell): the next unit that can still act (FE's L)
           if (m.mode === 'select') back(m); else if (m.mode === 'peek') { m.peek = null; m.mode = 'free'; }
           const c = unitAt(m.sim, m.cursor);
-          const nx = nextReady(m, c && c.side === ME ? c.id : null, action === 'l' ? -1 : 1);
+          const nx = nextReady(m, c && c.side === ME ? c.id : null, 1);
           if (nx) m.cursor = nx.cell;
           return out();
         }
@@ -716,11 +879,11 @@ export function createTactics(env) {
         return out();
       case 'action': case 'mapmenu': {
         const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows(m);
-        if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
+        if (action === 'up' || action === 'down') { m.menu.cursor = stepRow(rows, m.menu.cursor, action === 'up' ? -1 : 1); return out(); }
         if (action === 'a') {
           const r = rows[m.menu.cursor];
-          if (r.disabled) return out();
-          if (m.mode === 'action') chooseAction(m, r.id); else mapMenuPick(m, r.id, fx);
+          if (r.disabled) { fx.push(BLOCKED); refuseRow(m, r, m.menu.cursor); return out(); }
+          if (m.mode === 'action') chooseAction(m, r.id, fx); else mapMenuPick(m, r.id, fx);
           return out();
         }
         if (action === 'b') back(m);
@@ -729,14 +892,14 @@ export function createTactics(env) {
       case 'moves': {
         const rows = moveRows(m);
         if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
-        if (action === 'a') { chooseMove(m, m.menu.cursor); return out(); }
+        if (action === 'a') { if (!chooseMove(m, m.menu.cursor)) fx.push(BLOCKED); return out(); }
         if (action === 'b') back(m);
         return out();
       }
       case 'items': {                                                           // (items track) the bag's medicines
         const rows = itemRows(m);
         if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
-        if (action === 'a') { useRow(m, rows[m.menu.cursor]); return out(); }
+        if (action === 'a') { useRow(m, rows[m.menu.cursor], fx); return out(); }
         if (action === 'b') back(m);
         return out();
       }
@@ -746,10 +909,12 @@ export function createTactics(env) {
         if (action === 'left' || action === 'up') { m.target.i = (m.target.i + n - 1) % n; m.cursor = m.target.cells[m.target.i]; return out(); }
         if (action === 'a') { confirmTarget(m, m.target.cells[m.target.i]); return out(); }
         if (action === 'b') back(m);
+        if (action === 'x' || action === 'r') { const cu = unitAt(m.sim, m.cursor); if (cu) openStatus(m, cu.id); }
         return out();
       }
       case 'forecast':
         if (action === 'left' || action === 'right') { m.menu.cursor = m.menu.cursor ? 0 : 1; return out(); }
+        if (action === 'l' || action === 'r' || action === 'up' || action === 'down') { if (!cycleMove(m, action === 'l' || action === 'up' ? -1 : 1)) fx.push(BLOCKED); return out(); }
         if (action === 'a') { if (m.menu.cursor === 0) fight(m); else back(m); return out(); }
         if (action === 'b') back(m);
         return out();
@@ -757,21 +922,61 @@ export function createTactics(env) {
     }
   }
 
-  /** A logical point on the picture -> the map cell under it (or -1). */
-  function cellAt(m, x, y) {
-    const mx = Math.floor((x + m.cam.x) / CELL), my = Math.floor((y + m.cam.y) / CELL);
+  /** A logical point on the picture -> the map cell under it (or -1), through camera `cam` (the live one unless a press latched another). */
+  function cellAt(m, x, y, cam = m.cam) {
+    const mx = Math.floor((x + cam.x) / CELL), my = Math.floor((y + cam.y) / CELL);
     return inside(mx, my) ? my * W + mx : -1;
   }
+  /** cellAt with a generous edge: when the cell under the point is not one `ok` accepts, a point within SNAP_PX of an edge goes to the neighbour
+   *  across it if `ok` accepts that one (the side edges first, then the corner's diagonal). */
+  function snapCell(m, x, y, cam, ok) {
+    const c = cellAt(m, x, y, cam);
+    if (c >= 0 && ok(c)) return c;
+    const px = x + cam.x, py = y + cam.y, cx = Math.floor(px / CELL), cy = Math.floor(py / CELL), fx = px - cx * CELL, fy = py - cy * CELL;
+    const dx = fx < SNAP_PX ? -1 : fx >= CELL - SNAP_PX ? 1 : 0, dy = fy < SNAP_PX ? -1 : fy >= CELL - SNAP_PX ? 1 : 0;
+    for (const [ax, ay] of [[dx, 0], [0, dy], [dx, dy]]) {
+      if ((!ax && !ay) || !inside(cx + ax, cy + ay)) continue;
+      const n = (cy + ay) * W + cx + ax;
+      if (ok(n)) return n;
+    }
+    return c;
+  }
+  /** The view moved by the player (a drag past the click slop, the mouse wheel): the camera, clamped, and it stays there until a key moves the cursor. */
+  function panBy(m, dx, dy) {
+    m.cam = clamp({ x: m.cam.x - dx, y: m.cam.y - dy }, W, H);
+    m.camGoal = m.cam; m.camFree = true;
+  }
+  /**
+   * The pointer (boot.js turns the input layer's events into these; logical 240x160 picture coordinates):
+   *   down {x, y}     a finger / button went down: the press is LATCHED -- the cell a later click picks is read through the camera of THIS moment, and
+   *                   the camera holds still until it is let go (it used to glide toward the cursor between finger-down and finger-up, so a tap near
+   *                   the picture's edge landed one or two cells off). It also previews the cursor, as a move does.
+   *   move {x, y}     the mouse pointing: the cursor follows it; the camera does not (no scrolling under a hovering mouse)
+   *   click {x, y}    chosen (the input layer: down and up within its slop)
+   *   long {x, y}     held still (boot.js, 500 ms): the STATUS screen of the unit under it
+   *   pan {dx, dy}    the view dragged (logical px) or wheeled          release   the press ended without a click (a drag, a long press)
+   */
   function pointer(m0, ev) {
     const m = clone(m0), fx = [];
     const out = () => ({ model: m, effects: fx });
-    if (!ev || !Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return out();
-    const click = ev.kind === 'click';
+    if (!ev) return out();
+    const kind = ev.kind;
+    if (kind === 'release' || kind === 'cancel') { m.press = null; return out(); }
+    if (kind === 'pan') {
+      if (m.scene === 'map' && m.sim && !busy(m) && ['free', 'select', 'peek', 'target'].indexOf(m.mode) >= 0) panBy(m, Number(ev.dx) || 0, Number(ev.dy) || 0);
+      return out();
+    }
+    if (!Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return out();
+    const latch = kind !== 'down' && m.press ? m.press : null;
+    if (kind === 'down') m.press = { x: ev.x, y: ev.y, cam: { ...m.cam }, t: m.tick };
+    if (kind === 'click' || kind === 'long') m.press = null;
+    const cam = latch ? latch.cam : m.cam;
+    const click = kind === 'click';
     const menuPick = (g, rows, set, choose) => {
       const i = rowAt(g, rows.length, ev.x, ev.y);
       if (i < 0) return false;
       set(i);
-      if (click && !rows[i].disabled) choose(rows[i], i);
+      if (click) { if (rows[i].disabled) fx.push(BLOCKED); else choose(rows[i], i); }
       return true;
     };
     if (m.scene === 'title') {
@@ -784,48 +989,83 @@ export function createTactics(env) {
     }
     if (busy(m)) { if (click) skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
+    if (click && locked(m)) return out();
+    if (click && m.menu && m.menu.why) delete m.menu.why;
     if (G.pointer(m, ev, fx)) return out();                           // [genre:core]
     if (m.mode === 'status') { if (click) closeStatus(m); return out(); }
+    if (kind === 'long') {                                            // a held finger on a unit: its STATUS (Fire Emblem Heroes: touch and hold)
+      const c = cellAt(m, ev.x, ev.y, cam), u = c >= 0 ? unitAt(m.sim, c) : null;
+      if (u && ['free', 'select', 'peek', 'target'].indexOf(m.mode) >= 0) openStatus(m, u.id);
+      return out();
+    }
+    const point = kind === 'move';                                     // a hovering mouse only points: no snapping, no choice
     switch (m.mode) {
-      case 'free': case 'select': case 'peek': case 'target': {
-        const c = cellAt(m, ev.x, ev.y);
+      case 'free': {
+        const c = point ? cellAt(m, ev.x, ev.y, cam) : snapCell(m, ev.x, ev.y, cam, (x) => !!unitAt(m.sim, x));
         if (c < 0) return out();
-        if (m.mode === 'target') {
-          if (m.target.cells.indexOf(c) >= 0) { m.target.i = m.target.cells.indexOf(c); m.cursor = c; if (click) confirmTarget(m, c); }
-          return out();
-        }
-        m.cursor = c;
+        m.cursor = c; m.camFree = true;
         if (!click) return out();
-        if (m.mode === 'free') selectAt(m, c);
-        else if (m.mode === 'select') {
-          // a click off the reach: on another of your units that can still act, select it at once; anywhere else, cancel the selection
-          if (!confirmStop(m, c) && !directAttack(m, c)) { const u = unitAt(m.sim, c); back(m); if (u && u.side === ME && order.canAct(m.sim, u.id)) selectAt(m, c); }
-        }
-        else { const pu = m.peek && unitById(m.sim, m.peek.unit); if (pu && pu.cell === c) openStatus(m, pu.id); else { m.peek = null; m.mode = 'free'; } }
+        // a unit: choose it (or peek a foe); an EMPTY cell: the first tap only puts the cursor there (its terrain shows), a second tap on the same
+        // cell opens the map menu -- looking at a cell on a phone no longer pops a menu up
+        if (unitAt(m.sim, c) || m.tapCell === c) { m.tapCell = -1; selectAt(m, c); } else m.tapCell = c;
+        return out();
+      }
+      case 'select': {
+        const ok = (x) => { if (m.sel.stops.indexOf(x) >= 0) return true; const u = unitAt(m.sim, x); return !!u && (u.side === ME ? order.canAct(m.sim, u.id) : m.sel.strike.indexOf(x) >= 0); };
+        const c = point ? cellAt(m, ev.x, ev.y, cam) : snapCell(m, ev.x, ev.y, cam, ok);
+        if (c < 0) return out();
+        m.cursor = c; m.camFree = true;
+        if (!click) return out();
+        // off the reach: another unit (yours that can act: choose it; a foe out of reach: its range), anywhere else cancels the selection
+        if (!confirmStop(m, c) && !directAttack(m, c)) { const u = unitAt(m.sim, c); back(m); if (u) { m.cursor = c; selectAt(m, c); } }
+        return out();
+      }
+      case 'peek': {
+        const c = point ? cellAt(m, ev.x, ev.y, cam) : snapCell(m, ev.x, ev.y, cam, (x) => !!unitAt(m.sim, x));
+        if (c < 0) return out();
+        m.cursor = c; m.camFree = true;
+        if (!click) return out();
+        const pu = m.peek && unitById(m.sim, m.peek.unit);
+        if (pu && pu.cell === c) { openStatus(m, pu.id); return out(); }
+        m.peek = null; m.mode = 'free';
+        if (unitAt(m.sim, c)) selectAt(m, c);
+        return out();
+      }
+      case 'target': {
+        const g = forecastGeom(m);
+        if (inBox(ev.x, ev.y, g.x - 6, g.y - 6, g.w + 12, g.h + 12)) { if (click) confirmTarget(m, m.target.cells[m.target.i]); return out(); }   // the live forecast: its numbers, confirmed
+        const c = point ? cellAt(m, ev.x, ev.y, cam) : snapCell(m, ev.x, ev.y, cam, (x) => m.target.cells.indexOf(x) >= 0);
+        if (c >= 0 && m.target.cells.indexOf(c) >= 0) { m.target.i = m.target.cells.indexOf(c); m.cursor = c; m.camFree = true; if (click) confirmTarget(m, c); return out(); }
+        if (click) back(m);                                             // a tap off every aim: one step back, as B
         return out();
       }
       case 'action': case 'mapmenu': {
         const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows(m);
-        const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m);
-        menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'action') chooseAction(m, r.id); else mapMenuPick(m, r.id, fx); });
+        const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m), was = m.mode;
+        if (menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'action') chooseAction(m, r.id, fx); else mapMenuPick(m, r.id, fx); })) {
+          if (click && m.mode === was && m.menu && rows[m.menu.cursor] && rows[m.menu.cursor].disabled) refuseRow(m, rows[m.menu.cursor], m.menu.cursor);
+          return out();
+        }
+        if (click && !onMenu(m, g, rows.length, ev.x, ev.y)) back(m);     // a tap off the menu: one step back, as B
         return out();
       }
-      case 'moves': {
-        const rows = moveRows(m);
-        menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r, i) => { chooseMove(m, i); });
-        return out();
-      }
-      case 'items': {
-        const rows = itemRows(m);
-        menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r) => { useRow(m, r); });
+      case 'moves': case 'items': {
+        const rows = m.mode === 'moves' ? moveRows(m) : itemRows(m), g = movesGeom(m);
+        if (menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r, i) => { if (m.mode === 'moves') chooseMove(m, i); else useRow(m, r, fx); })) return out();
+        if (click && !onMenu(m, g, rows.length, ev.x, ev.y)) back(m);
         return out();
       }
       case 'forecast': {
-        const chips = forecastChips(forecastGeom(m));
+        const g = forecastGeom(m), chips = forecastChips(g);
         const hit = chips.findIndex((c) => ev.x >= c.x && ev.x < c.x + c.w && ev.y >= c.y && ev.y < c.y + c.h);
-        if (hit < 0) return out();
-        m.menu.cursor = hit;
-        if (click) { if (hit === 0) fight(m); else back(m); }
+        if (hit >= 0) { m.menu.cursor = hit; if (click) { if (hit === 0) fight(m); else back(m); } return out(); }
+        if (!click) return out();
+        const cb = choiceBox(g);
+        if (inBox(ev.x, ev.y, g.x - 6, g.y - 6, g.w + 12, 18) || inBox(ev.x, ev.y, cb.x, cb.y, cb.w, cb.h)) { if (!cycleMove(m, 1)) fx.push(BLOCKED); return out(); }   // the move's name, or the 1/3 between the chips: the next move that reaches it
+        if (inBox(ev.x, ev.y, g.x - 6, g.y - 6, g.w + 12, g.h + 12)) return out();
+        const c = m.target.self ? -1 : snapCell(m, ev.x, ev.y, cam, (x) => m.target.cells.indexOf(x) >= 0);
+        if (c >= 0 && m.target.cells.indexOf(c) >= 0) { m.target.i = m.target.cells.indexOf(c); m.cursor = c; return out(); }   // another aim of the same move
+        back(m);
         return out();
       }
       default: return out();
@@ -847,7 +1087,11 @@ export function createTactics(env) {
       let goal;
       if (m.focus && m.focus.centre) goal = centre(Math.floor((m.focus.x + 8) / CELL), Math.floor((m.focus.y + 8) / CELL), W, H);
       else if (m.focus) goal = follow(m.cam, Math.floor((m.focus.x + 8) / CELL), Math.floor((m.focus.y + 8) / CELL), W, H);
+      // a finger or button held down on the picture: the board holds still under it (a tap reads its cell through this camera); the view moved by the
+      // player (drag, wheel) or a pointing mouse: it stays where it is; else it follows the cursor the keys move
+      else if (m.press || m.camFree) goal = m.cam;
       else { const p = xy(m.cursor); goal = follow(m.camGoal || m.cam, p.x, p.y, W, H); }
+      if (m.press && (m.tick - m.press.t) >>> 0 > 900) m.press = null;   // a press never let go (a lost pointerup) lets the camera go after 15 s
       m.camGoal = goal;
       m.cam = glide(m.cam, goal);
       delete m.focus;
@@ -896,12 +1140,16 @@ export function createTactics(env) {
       v.overlay = { kind: 'attack', on, layers: [{ cells: m.target.cells.filter((c) => hit.indexOf(c) < 0), shade: 'attack', on }, { cells: hit, shade: 'attack', on: true }] };
     }
     // the unit window: the unit under the cursor
-    if (idle && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek' || m.mode === 'target')) {
+    if (idle && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek')) {
       const u = unitAt(s, m.cursor);
       if (u) { const sc = screenOf(m, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1 }; }
     }
-    if (idle && m.mode === 'action') v.menu = { rows: actionRows(m), cursor: m.menu.cursor, ...actionGeom(m) };
-    if (idle && m.mode === 'mapmenu') v.menu = { rows: mapMenuRows(m), cursor: m.menu.cursor, ...mapMenuGeom(m) };
+    if (idle && (m.mode === 'action' || m.mode === 'mapmenu')) {
+      const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m);
+      v.menu = { rows: m.mode === 'action' ? actionRows(m) : mapMenuRows(m), cursor: m.menu.cursor, ...g };
+      const why = menuWhy(m, g);
+      if (why) v.menu.why = why;                                       // why a row is greyed: FIGHT with no foe in reach (NO TARGET + the reach), a refused row
+    }
     if (idle && m.mode === 'moves') {
       const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor];
       const range = mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 });
@@ -912,30 +1160,44 @@ export function createTactics(env) {
       const rows = itemRows(m), cur = rows[m.menu.cursor];
       v.items = { ...movesGeom(m), rows: rows.map((r) => ({ ...r, countText: word('times', { n: r.count }) })), cursor: m.menu.cursor, item: cur ? cur.id : 0, desc: cur && env.items ? env.items.info(cur.id).desc : '' };
     }
-    if (idle && m.mode === 'forecast') {
+    // the forecast: live while the aim is chosen (FE GBA shows it as you cycle targets; FFT shows the ability and its hit %), then confirmed with FIGHT /
+    // BACK. EVERY move has one: a damaging move (damage, hit, crit, the counter), a status move (its hit and the ROM icon of what it gives), a stat
+    // move (its hit -- terrain AVO included -- and the stage change, in the ROM's stat word: Defense -1), a self move (the stage change on the unit)
+    if (idle && (m.mode === 'forecast' || m.mode === 'target')) {
       const u = unitById(s, m.sel.unit), k = m.target.move, tc = m.target.cells[m.target.i];
-      const tids = targetsOf(s, u.id, k, u.cell, tc), d = unitById(s, tids[0]), mk = u.moves[k];
+      const tids = targetsOf(s, u.id, k, u.cell, tc), d = unitById(s, tids[0]) || u, mk = u.moves[k];
+      const stat = mk.kind === 'status', foeSt = mk.kind === 'foeStat', selfSt = mk.kind === 'selfStat';
       // a status move: no damage and no counter; HIT is its accuracy (0 when it would fail: the target already has it, or its type blocks it), and the
       // forecast shows the ROM status icon of what it gives
-      const stat = mk.kind === 'status';
       const fails = stat && (mk.inflict ? (d.st | 0) !== 0 || (d.immune || []).indexOf(mk.inflict) >= 0 : mk.conf ? d.conf > 0 : false);
       // [genre:terrain] the defender's terrain AVO comes off a status move's HIT as off any other (terr: what it took off)
       const sAcc = stat && !fails ? combat.accuracy(u, d, mk.id, s) : 0, sTerr = stat && !fails ? Math.max(0, combat.accuracy(u, d, mk.id) - sAcc) : 0;
-      const f = stat ? { min: 0, max: 0, hitPct: sAcc, critOdds: 0, terrain: sTerr ? { def: 0, avo: sTerr } : null } : combat.forecast(u, d, u.moves[k].id, s);   // [genre:terrain]
-      const cid = !stat && (u.moves[k].target === 1 || u.moves[k].target === 6) ? counterOf(s, u, d) : null;
+      let f;
+      if (stat) f = { min: 0, max: 0, hitPct: sAcc, critOdds: 0, terrain: sTerr ? { def: 0, avo: sTerr } : null };
+      else if (foeSt) { const ff = combat.forecast(u, d, mk.id, s); f = { min: 0, max: 0, hitPct: ff.hitPct, critOdds: 0, terrain: ff.terrain || null }; }   // sim.js rolls exactly this hitPct
+      else if (selfSt) f = { min: 0, max: 0, hitPct: null, critOdds: 0, terrain: null };                                // a self move cannot miss
+      else f = combat.forecast(u, d, mk.id, s);                                                                          // [genre:terrain]
+      const plain = !stat && !foeSt && !selfSt;
+      const cid = plain && (mk.target === 1 || mk.target === 6) ? counterOf(s, u, d) : null;
       const cf = cid !== null ? combat.forecast(d, u, cid, s) : null;         // [genre:terrain]
-      const g = forecastGeom(m);
+      const effect = foeSt || selfSt ? { right: foeSt, rows: stageRows(foeSt ? mk.foe : mk.self, foeSt ? d : u).slice(0, 2).map((r) => ({ label: r.label, text: r.n > 0 ? word('txPlus', { n: r.n }) : r.n < 0 ? word('txMinus', { n: -r.n }) : word('none') })) } : null;
+      const g = forecastGeom(m), ch = moveChoice(m);
+      const labels = [word('hp'), effect ? word('txEffect') : word('dmg'), word('hit'), word('crit')];
+      if (effect && effect.rows.length > 1) labels[3] = '';
       v.forecast = {
-        ...g, move: env.moveName(u.moves[k].id), count: tids.length, times: tids.length > 1 ? word('times', { n: tids.length }) : null, labels: [word('hp'), word('dmg'), word('hit'), word('crit')],
-        left: { ...unitInfo(m, u, u.hp), dmg: stat ? null : [f.min, f.max], hit: f.hitPct, crit: stat ? null : Math.floor(100 / f.critOdds), terr: f.terrain ? f.terrain.avo : 0 },   // [genre:terrain] (terr)
+        ...g, move: env.moveName(mk.id), count: tids.length, times: tids.length > 1 && !selfSt ? word('times', { n: tids.length }) : null, labels,
+        choice: ch && m.mode === 'forecast' ? { text: word('count', ch), ...choiceBox(g) } : null,                     // "1/3": L / R (or a tap on it / the name) try the others
+        left: { ...unitInfo(m, u, u.hp), dmg: plain ? [f.min, f.max] : null, hit: f.hitPct, crit: plain ? Math.floor(100 / f.critOdds) : null, terr: f.terrain ? f.terrain.avo : 0 },   // [genre:terrain] (terr)
         inflict: stat && mk.inflict ? mk.inflict : 0,
-        right: { ...unitInfo(m, d, d.hp), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0 },   // [genre:terrain] (terr)
+        effect,
+        right: selfSt ? null : { ...unitInfo(m, d, d.hp), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0 },   // [genre:terrain] (terr)
         // [rules:break] a hit that lands BREAKS the defender (sim.js breaks): its counter is shown, marked BREAK (it comes only on a miss)
-        brk: cid !== null && f.max > 0 && featOn(s, 'break') && combat.typeMult && combat.typeMult(u, d, u.moves[k].id) > 0x1000 ? word('txBreak') : null,
-        chips: forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })),
+        brk: cid !== null && f.max > 0 && featOn(s, 'break') && combat.typeMult && combat.typeMult(u, d, mk.id) > 0x1000 ? word('txBreak') : null,
+        chips: m.mode === 'forecast' ? forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })) : [],
+        live: m.mode === 'target',
       };
       // [track-b:support] begin -- each side's support bonus now (support.js: HIT and AVO from ranked partners within range), drawn beside its HP
-      v.forecast.left.sup = supportOf(s, u).hit; v.forecast.right.sup = supportOf(s, d).hit;
+      v.forecast.left.sup = supportOf(s, u).hit; if (v.forecast.right) v.forecast.right.sup = supportOf(s, d).hit;   /* (a self move has no right side) */
       // [track-b:support] end
     }
     // the exchange: both units' HP while a fight is shown
