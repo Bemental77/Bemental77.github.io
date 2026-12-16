@@ -18,6 +18,9 @@
 // tile numbers), 32 colours; a pixel value v draws colour v - 112 (the palette's place in BG palette memory, inferred from the values used, 113..138).
 // The visible map is the tilemap's top-left 30x20 tiles. A section's box is gRegionMapEntries[section] = { x, y, w, h } (8 bytes each, +4 the name
 // pointer), drawn at ((x + 1) * 8, (y + 1) * 8), w * 8 by h * 8 pixels (measured by overlay).
+// A zone on the second ROM (region.rom 'uv', FireRed's layouts) has its own region map: world.regionMap.codec 'frlg' (world_frlg.js frlgRegionPicture:
+// LZ77 4bpp tiles + an LZ77 text tilemap + the palette the map code loads), its nodes' boxes from FireRed's section grid (world.sections.grid,
+// frlgSectionBoxes), its roads from the zone world's own map connections (world.connections), its wild tables at FireRed's 20-byte stride.
 // NOTHING ROM-DERIVED IS WRITTEN HERE: offsets and ids come from story.manifest.json; names, boxes, pixels and wild tables are decoded at run time.
 // Pure ES module: no DOM, no clock, no storage.
 
@@ -25,6 +28,7 @@ import { decompressAny, smolTilemapDecode, readPalette, paletteToRGBA } from '..
 import { WORLD_OFFSETS } from '../../pokemonarena/js/world_rom.js';
 import { sectionName, regionManifest } from './story.js';
 import { nextSeed } from './model.js';
+import { frlgRegionPicture, frlgSectionBoxes } from './world_frlg.js';
 
 export class WorldError extends Error { constructor(msg, code) { super(msg); this.name = 'WorldError'; this.code = code; } }
 
@@ -177,7 +181,10 @@ export function loadRegion(rom, world, sm0, story) {
   if (!W) throw new WorldError('story manifest: no world section', 'schema');
   const stitched = W.picture && W.picture.kind === 'stitched' ? stitchedPicture(rom, world, W.picture) : null;
   if (!stitched && !W.regionMap) throw new WorldError('story manifest: the world has no picture', 'picture');
-  const picture = stitched ? stitched.picture : regionPicture(rom, W.regionMap);
+  const frlg = !stitched && W.regionMap.codec === 'frlg';
+  const picture = stitched ? stitched.picture : frlg ? frlgRegionPicture(rom, W.regionMap) : regionPicture(rom, W.regionMap);
+  const frBoxes = frlg ? frlgSectionBoxes(rom, W.sections) : null;
+  const connections = world.connections ? (g, n) => world.connections(g, n) : (g, n) => connectionsOf(rom, g, n);
   /** (stitched) a node's box: its first picture map's rectangle, else an 8x8 box at the mean place of the warps into its maps (see stitchedPicture) */
   const stitchedBox = (e) => {
     for (const [g, n] of e.maps) { const r = stitched.rects.get(g + '.' + n); if (r) return { x: r.x, y: r.y, w: r.w, h: r.h }; }
@@ -208,7 +215,13 @@ export function loadRegion(rom, world, sm0, story) {
     let box;
     let pin = false;
     if (stitched) { box = stitchedBox(e); pin = !!box.pin; delete box.pin; }
-    else {
+    else if (frlg) {
+      // SITE CHOICE (RULES.md "Zones"): a node may name its box in section-grid cells, `gridBox: [x, y, w, h]`, where the ROM's section box would
+      // share its centre with another node's (Route 2's three cells around the Viridian Forest cell: the forest is drawn over its middle one)
+      const S = W.sections, b = Array.isArray(e.gridBox) ? { x: (e.gridBox[0] + S.ox) * 8, y: (e.gridBox[1] + S.oy) * 8, w: e.gridBox[2] * 8, h: e.gridBox[3] * 8 } : frBoxes.get(section);
+      if (!b || !(b.w >= 8 && b.h >= 8 && b.x >= 0 && b.y >= 0 && b.x + b.w <= SCREEN.w && b.y + b.h <= SCREEN.h)) throw new WorldError('node ' + e.id + ': section ' + section + ' is not on the visible map', 'section');
+      box = { x: b.x, y: b.y, w: b.w, h: b.h };
+    } else {
       const o = W.sections.offset + section * W.sections.stride;
       const x = rom[o], y = rom[o + 1], w = rom[o + 2], h = rom[o + 3];
       if (!(w >= 1 && h >= 1 && (x + 1 + w) * 8 <= SCREEN.w && (y + 1 + h) * 8 <= SCREEN.h)) throw new WorldError('node ' + e.id + ': section ' + section + ' is not on the visible map', 'section');
@@ -235,7 +248,7 @@ export function loadRegion(rom, world, sm0, story) {
   const adj = nodes.map(() => new Set());
   nodes.forEach((nd, i) => {
     for (const [g, n] of nd.maps) {
-      const dests = [...connectionsOf(rom, g, n).filter((c) => c.dir >= 1 && c.dir <= 4).map((c) => c.group + '.' + c.num), ...world.map(g, n).events.warps.map((wp) => wp.destGroup + '.' + wp.destNum)];
+      const dests = [...connections(g, n).filter((c) => c.dir >= 1 && c.dir <= 4).map((c) => c.group + '.' + c.num), ...world.map(g, n).events.warps.map((wp) => wp.destGroup + '.' + wp.destNum)];
       for (const d of dests) { const j = owner.get(d); if (j !== undefined && j !== i) { adj[i].add(j); adj[j].add(i); } }
     }
   });

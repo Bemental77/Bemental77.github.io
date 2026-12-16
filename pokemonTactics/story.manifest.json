@@ -3,7 +3,7 @@
   "version": 1,
   "deploy": 4,
   "sectionNames": { "offset": 15899480, "first": 196, "stride": 8 },
-  "order": ["johto", "kanto"],
+  "order": ["johto", "kanto-uv", "kanto"],
   "regions": {
     "johto": {
       "starters": {
@@ -101,7 +101,188 @@
         ]
       }
     },
+    "kanto-uv": {
+      "rom": "uv",
+      "sectionNames": { "offset": 4136108, "first": 88, "stride": 4 },
+      "starters": { "level": 5, "species": [1, 4, 7], "setvarAt": [1481650, 1482165, 1482111] },
+      "rival": { "forStarter": [1, 4, 7], "trainer": [328, 326, 327], "script": [1479716, 1479596, 1479839], "introAt": 1479461 },
+      "rivals": {
+        "lab": { "trainer": [328, 326, 327], "script": [1479716, 1479596, 1479839], "introAt": 1479461 },
+        "route22": { "trainer": [331, 329, 330], "script": [1475467, 1475437, 1475452], "introAt": 1475307 },
+        "cerulean": { "trainer": [334, 332, 333], "script": [1467800, 1467778, 1467789], "introAt": 1467620 }
+      },
+      "stages": [
+        {
+          "id": "lab-rival",
+          "map": { "group": 4, "num": 3 },
+          "rect": { "x": 0, "y": 0, "w": 13, "h": 14 },
+          "entryWarp": 0,
+          "trainers": [
+            { "id": 0, "rival": "lab", "object": 8 }
+          ]
+        },
+        {
+          "id": "route22-rival",
+          "map": { "group": 3, "num": 41 },
+          "rect": { "x": 14, "y": 2, "w": 28, "h": 17 },
+          "entryCell": [39, 16],
+          "trainers": [
+            { "id": 0, "rival": "route22", "object": 1 }
+          ]
+        },
+        {
+          "id": "forest-east",
+          "map": { "group": 1, "num": 0 },
+          "rect": { "x": 34, "y": 25, "w": 18, "h": 26 },
+          "entryCell": [43, 49],
+          "trainers": [
+            { "id": 102, "object": 3, "script": 1443185 },
+            { "id": 103, "object": 4, "script": 1443208 }
+          ]
+        },
+        {
+          "id": "forest-north",
+          "map": { "group": 1, "num": 0 },
+          "rect": { "x": 2, "y": 4, "w": 24, "h": 26 },
+          "entryCell": [14, 28],
+          "trainers": [
+            { "id": 104, "object": 5, "script": 1443231 },
+            { "id": 532, "object": 10, "script": 1443277 }
+          ]
+        },
+        {
+          "id": "pewter-liam",
+          "map": { "group": 6, "num": 2 },
+          "rect": { "x": 0, "y": 0, "w": 13, "h": 16 },
+          "entryWarp": 1,
+          "trainers": [
+            { "id": 142, "object": 2, "script": 1484350 }
+          ]
+        },
+        {
+          "id": "pewter-brock",
+          "map": { "group": 6, "num": 2 },
+          "rect": { "x": 0, "y": 0, "w": 13, "h": 16 },
+          "entryWarp": 1,
+          "trainers": [
+            { "id": 414, "object": 1, "script": 1484192 }
+          ]
+        },
+        {
+          "id": "route3-west",
+          "map": { "group": 3, "num": 21 },
+          "rect": { "x": 0, "y": 2, "w": 28, "h": 15 },
+          "entryCell": [1, 10],
+          "trainers": [
+            { "id": 105, "object": 8, "script": 1741893 },
+            { "id": 89, "object": 9, "script": 1741769 },
+            { "id": 116, "object": 7, "script": 1742079 }
+          ]
+        },
+        {
+          "id": "route3-east",
+          "map": { "group": 3, "num": 21 },
+          "rect": { "x": 22, "y": 2, "w": 28, "h": 16 },
+          "entryCell": [24, 14],
+          "trainers": [
+            { "id": 117, "object": 4, "script": 1742141 },
+            { "id": 107, "object": 3, "script": 1742017 },
+            { "id": 90, "object": 6, "script": 1741831 }
+          ]
+        },
+        {
+          "id": "mtmoon-1f",
+          "map": { "group": 1, "num": 1 },
+          "rect": { "x": 2, "y": 8, "w": 20, "h": 24 },
+          "entryCell": [12, 30],
+          "trainers": [
+            { "id": 108, "object": 5, "script": 1443434 },
+            { "id": 91, "object": 6, "script": 1443342 },
+            { "id": 181, "object": 7, "script": 1443319 }
+          ]
+        },
+        {
+          "id": "mtmoon-b2f",
+          "map": { "group": 1, "num": 3 },
+          "rect": { "x": 6, "y": 8, "w": 20, "h": 24 },
+          "entryWarp": 2,
+          "trainers": [
+            { "id": 351, "object": 5, "script": 1443812 },
+            { "id": 352, "object": 7, "script": 1443835 },
+            { "id": 170, "object": 3, "script": 1443567 }
+          ]
+        },
+        {
+          "id": "cerulean-rival",
+          "map": { "group": 3, "num": 3 },
+          "rect": { "x": 12, "y": 0, "w": 24, "h": 18 },
+          "entryCell": [23, 13],
+          "trainers": [
+            { "id": 0, "rival": "cerulean", "object": 8 }
+          ]
+        },
+        {
+          "id": "nugget-bridge",
+          "map": { "group": 3, "num": 43 },
+          "rect": { "x": 3, "y": 14, "w": 14, "h": 22 },
+          "entryCell": [11, 35],
+          "trainers": [
+            { "id": 92, "object": 4, "script": 1742327 },
+            { "id": 122, "object": 3, "script": 1742451 },
+            { "id": 144, "object": 2, "script": 1742637 }
+          ]
+        },
+        {
+          "id": "cerulean-gym",
+          "map": { "group": 7, "num": 5 },
+          "rect": { "x": 0, "y": 0, "w": 17, "h": 20 },
+          "entryWarp": 1,
+          "trainers": [
+            { "id": 234, "object": 1, "script": 1485659 },
+            { "id": 150, "object": 2, "script": 1485636 }
+          ]
+        },
+        {
+          "id": "cerulean-misty",
+          "map": { "group": 7, "num": 5 },
+          "rect": { "x": 0, "y": 0, "w": 17, "h": 20 },
+          "entryWarp": 1,
+          "trainers": [
+            { "id": 415, "object": 3, "script": 1485486 }
+          ]
+        }
+      ],
+      "world": {
+        "regionMap": { "codec": "frlg", "tiles": 4126236, "tilemap": 4130972, "palette": 4125404, "banks": 4, "mapTiles": 30 },
+        "sections": { "grid": 4138128, "w": 22, "h": 15, "layers": 2, "none": 197, "ox": 4, "oy": 4 },
+        "wild": { "offset": 7551424, "stride": 20, "max": 200, "landSlots": 12 },
+        "start": "pallet",
+        "nodes": [
+          { "id": "pallet", "kind": "town", "need": 0, "maps": [[3, 0], [4, 3]], "stages": ["lab-rival"] },
+          { "id": "route1", "kind": "route", "need": 1, "maps": [[3, 19]], "wild": [3, 19],
+            "field": { "map": { "group": 3, "num": 19 }, "rect": { "x": 2, "y": 21, "w": 20, "h": 15 }, "player": [12, 35], "foe": [10, 22] } },
+          { "id": "viridian", "kind": "town", "need": 1, "maps": [[3, 1]], "center": 1 },
+          { "id": "route22", "kind": "route", "need": 1, "maps": [[3, 41]], "stages": ["route22-rival"], "wild": [3, 41],
+            "field": { "map": { "group": 3, "num": 41 }, "rect": { "x": 14, "y": 2, "w": 28, "h": 17 }, "player": [39, 16], "foe": [20, 10] } },
+          { "id": "route2", "kind": "route", "need": 2, "maps": [[3, 20]], "gridBox": [4, 7, 1, 1], "wild": [3, 20],
+            "field": { "map": { "group": 3, "num": 20 }, "rect": { "x": 2, "y": 52, "w": 12, "h": 26 }, "player": [7, 76], "foe": [9, 57] } },
+          { "id": "viridian-forest", "kind": "dungeon", "need": 2, "maps": [[1, 0], [15, 0], [15, 3]], "stages": ["forest-east", "forest-north"], "wild": [1, 0],
+            "field": { "map": { "group": 1, "num": 0 }, "rect": { "x": 34, "y": 25, "w": 18, "h": 26 }, "player": [43, 49], "foe": [48, 35] } },
+          { "id": "pewter", "kind": "town", "need": 4, "maps": [[3, 2], [6, 2]], "center": 1, "stages": ["pewter-liam", "pewter-brock"] },
+          { "id": "route3", "kind": "route", "need": 6, "maps": [[3, 21]], "stages": ["route3-west", "route3-east"], "wild": [3, 21],
+            "field": { "map": { "group": 3, "num": 21 }, "rect": { "x": 0, "y": 2, "w": 28, "h": 15 }, "player": [1, 10], "foe": [14, 9] } },
+          { "id": "route4", "kind": "route", "need": 8, "maps": [[3, 22]], "wild": [3, 22],
+            "field": { "map": { "group": 3, "num": 22 }, "rect": { "x": 3, "y": 4, "w": 19, "h": 15 }, "player": [10, 17], "foe": [12, 6] } },
+          { "id": "mt-moon", "kind": "dungeon", "need": 8, "maps": [[1, 1], [1, 2], [1, 3]], "stages": ["mtmoon-1f", "mtmoon-b2f"], "wild": [1, 1],
+            "field": { "map": { "group": 1, "num": 1 }, "rect": { "x": 2, "y": 2, "w": 20, "h": 17 }, "player": [10, 18], "foe": [8, 5] } },
+          { "id": "cerulean", "kind": "town", "need": 10, "maps": [[3, 3], [7, 5]], "center": 1, "stages": ["cerulean-rival", "cerulean-gym", "cerulean-misty"] },
+          { "id": "route24", "kind": "route", "need": 11, "maps": [[3, 43]], "stages": ["nugget-bridge"], "wild": [3, 43],
+            "field": { "map": { "group": 3, "num": 43 }, "rect": { "x": 3, "y": 3, "w": 21, "h": 10 }, "player": [8, 12], "foe": [15, 8] } }
+        ]
+      }
+    },
     "kanto": {
+      "hidden": true,
       "starters": { "level": 5, "species": [1, 4, 7], "source": "site" },
       "stages": [
         {

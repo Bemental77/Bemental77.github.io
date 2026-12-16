@@ -2,8 +2,9 @@
 // Johto block the old manifest moved byte for byte, so Johto loads EXACTLY as before), the save schema 4 (run.region) and its migration, the CHOOSE A
 // STARTING ZONE screen (keys + touch), Kanto from the ROM (its starters, its stitched world picture made of the ROM's own overworld maps, its nodes and
 // roads, its stages with scaled ROM trainers, its borrowed wild tables, its map music), the screens' goldens (pokemonTactics/zones.golden.json: FNV-1a
-// hashes only); then (TACTICS_BROWSER=1) a headless muted Chrome journey: NEW GAME -> KANTO -> a starter -> the Kanto world -> the first Kanto battle,
-// and NEW GAME -> JOHTO -> the Johto world as before.
+// hashes only); then (TACTICS_BROWSER=1) a headless muted Chrome journey: NEW GAME -> the zone list (JOHTO, KANTO) and NEW GAME -> JOHTO -> the Johto
+// world as before. KANTO is now the Ultra Violet zone ('kanto-uv', tools/pokemonTactics_uv_test.mjs has its checks and its browser journey); the
+// SoulGold stand-in Kanto ('kanto') is HIDDEN: never listed, still loaded, so a run saved in it CONTINUEs (sections 2-4 below play it through a save).
 //
 //   node tools/pokemonTactics_zones_test.mjs                  check
 //   node tools/pokemonTactics_zones_test.mjs --update         rewrite zones.golden.json (after LOOKING at the contact sheets in TACTICS_OUT/zones)
@@ -36,10 +37,12 @@ const frames = {};
 const snap = (m, n) => { const r = G.render(m); frames[n] = fnv(r.rgba); writePNG(path.join(shots, n + '.png'), 480, 320, scaleRGBA(240, 160, r.rgba, 2).rgba); return r; };
 
 /* ------------------------------------------------------------------------------------------------ 1. the manifest: schema 2, Johto unchanged */
-c.eq([storyManifest.schema, storyManifest.order], [2, ['johto', 'kanto']], 'the story manifest is schema 2 with the zones in order: Johto, Kanto');
-c.eq(S.regionIds(storyManifest), ['johto', 'kanto'], 'regionIds reads the zone order');
-c.eq(G.order, ['johto', 'kanto'], 'both zones load from the ROM (no zone is left out)');
+c.eq([storyManifest.schema, storyManifest.order], [2, ['johto', 'kanto-uv', 'kanto']], 'the story manifest is schema 2 with the zones in order: Johto, Kanto (Ultra Violet), the hidden SoulGold Kanto');
+c.eq(S.regionIds(storyManifest), ['johto', 'kanto-uv', 'kanto'], 'regionIds reads the zone order');
+c.eq(G.order, ['johto', 'kanto'], 'the SoulGold zones load from the ROM (the Ultra Violet zone waits for its ROM)');
 c.eq(G.regionErrors, {}, 'no zone failed to load');
+c.eq([G.zones(), G.romsWanted()], [[{ id: 'johto', ready: true }, { id: 'kanto-uv', ready: false }], ['uv']], 'the zone list: JOHTO and KANTO (waiting for Ultra Violet); the hidden SoulGold Kanto is not listed');
+c.eq([storyManifest.regions.kanto.hidden, G.regions.kanto.hidden], [true, true], 'the SoulGold stand-in Kanto is flagged hidden (kept for saves)');
 let old = null;
 try { old = JSON.parse(execFileSync('git', ['show', 'fa7806ff:pokemonTactics/story.manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (_e) { old = null; }
 if (old) {
@@ -71,10 +74,12 @@ if (old) {
   const broken = JSON.parse(JSON.stringify(storyManifest)); broken.regions.kanto.stages[0].trainers[0].script += 1;
   const G3 = buildCampaignGame({ rom, manifest, storyManifest: broken, textManifest, kit: G.kit });
   c.eq([G3.order, Object.keys(G3.regionErrors)], [['johto'], ['kanto']], 'a zone that does not load from the ROM is left out of the picker (never shown disabled)');
-  c.eq(G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene, 'starter', 'and with one zone left the picker is skipped');
+  c.eq(G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene, 'zone', 'the picker still lists KANTO (Ultra Violet) while its ROM may come');
+  G3.failRom('uv');
+  c.eq([G3.zones(), G3.romsWanted(), G3.C.press(G3.C.init({ seed: 1 }), 'a').model.scene], [[{ id: 'johto', ready: true }], [], 'starter'], 'Ultra Violet unavailable: its zone is hidden, and with one zone left the picker is skipped');
 }
 
-/* ------------------------------------------------------------------------------------------------ 2. Kanto from the ROM */
+/* ------------------------------------------------------------------------------------------------ 2. the hidden SoulGold Kanto (kept for saves) */
 const K = G.regions.kanto, KM = storyManifest.regions.kanto, KN = K.region.nodes;
 const kidx = (id) => KN.findIndex((n) => n.id === id);
 {
@@ -197,36 +202,30 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
   c.eq([res.scene, res.run.region, C.stage(res) && C.stage(res).game.entry.id], ['battle', 'kanto', K.story.stages[2].id], 'CONTINUE resumes the Kanto battle in Kanto');
 }
 
-/* ------------------------------------------------------------------------------------------------ 4. CHOOSE A STARTING ZONE (keys + touch), a Kanto run */
+/* ------------------------------------------------------------------------------------------------ 4. CHOOSE A STARTING ZONE (keys + touch), a (saved) SoulGold Kanto run */
 let firstKanto = null;
 {
   let m = C.init({ seed: 1 });
   snap(m, 'title');
-  m = C.press(m, 'a').model;
+  const opened = C.press(m, 'a'); m = opened.model;
   let v = C.view(m);
-  c.eq([m.scene, v.header, v.zones.map((z) => z.id), v.zones.map((z) => z.label)], ['zone', WORDS.chooseZone, ['johto', 'kanto'], [WORDS.zoneJohto, WORDS.zoneKanto]], 'NEW GAME opens CHOOSE A STARTING ZONE: JOHTO, KANTO (site words)');
-  c.eq(v.zones.map((z) => z.sub), [G.regions.johto.region.nodes[G.regions.johto.region.start].name, KN[K.region.start].name], 'each zone row shows its start town\'s ROM name');
+  c.eq([m.scene, v.header, v.zones.map((z) => z.id), v.zones.map((z) => z.label)], ['zone', WORDS.chooseZone, ['johto', 'kanto-uv'], [WORDS.zoneJohto, WORDS.zoneKanto]], 'NEW GAME opens CHOOSE A STARTING ZONE: JOHTO, KANTO (site words)');
+  c.ok(opened.effects.some((e) => e.type === 'zoneList'), 'opening the zone list asks for the zones\' ROMs (effect zoneList: the page fetches Ultra Violet)');
+  c.eq(v.zones.map((z) => [z.sub, z.ready]), [[G.regions.johto.region.nodes[G.regions.johto.region.start].name, true], [WORDS.zoneLoading, false]], 'JOHTO shows its start town\'s ROM name; KANTO shows LOADING... until Ultra Violet arrives');
   snap(m, 'zone-johto');
   m = C.press(m, 'down').model; v = C.view(m);
-  c.eq([v.preview, v.zones[1].on], ['kanto', true], 'down moves to KANTO and its world picture is previewed');
-  snap(m, 'zone-kanto');
+  c.eq([v.preview, v.zones[1].on], [null, true], 'down moves to KANTO; nothing to preview while its ROM is on the way');
+  snap(m, 'zone-kanto-loading');
   c.eq(C.press(m, 'b').model.scene, 'title', 'B on the zone list goes back to the title');
-  const mk = C.press(m, 'a'); m = mk.model;
-  c.eq([m.scene, m.zone, C.view(m).starters.map((s) => s.species)], ['starter', 'kanto', K.story.starters.map((s) => s.species)], 'A on KANTO opens the starter choice with the Kanto starters');
-  c.ok(mk.effects.some((e) => e.type === 'zone' && e.region === 'kanto'), 'choosing a zone is reported (effect zone)');
-  snap(m, 'kanto-starter');
-  c.eq([C.press(m, 'b').model.scene, C.press(m, 'b').model.cur], ['zone', 1], 'B on the starters goes back to the zone list, on the zone you chose');
-  // touch: tap the KANTO row
-  let t = C.press(C.init({ seed: 1 }), 'a').model;
-  const kr = C.view(t).hits[1];
-  t = C.pointer(t, { kind: 'click', x: kr.x + kr.w / 2, y: kr.y + kr.h / 2 }).model;
-  c.eq([t.scene, t.zone], ['starter', 'kanto'], 'a tap on the KANTO row picks Kanto');
+  const mk = C.press(m, 'a');
+  c.eq([mk.model.scene, mk.effects.map((e) => e.type)], ['zone', ['zoneList']], 'A on a KANTO still loading stays on the list (and asks for the ROM again)');
   const jr = C.view(C.press(C.init({ seed: 1 }), 'a').model).hits[0];
   const tj = C.pointer(C.press(C.init({ seed: 1 }), 'a').model, { kind: 'click', x: jr.x + 4, y: jr.y + 4 }).model;
   c.eq([tj.scene, tj.zone, C.view(tj).starters.map((s) => s.species)], ['starter', 'johto', G.regions.johto.story.starters.map((s) => s.species)], 'a tap on the JOHTO row picks Johto and its starters');
-  // the Kanto run
-  m = C.press(C.press(m, 'a').model, 'a').model;
-  c.eq([m.scene, m.run.region, m.run.at, m.run.starter], ['world', 'kanto', 'pallet', K.story.starters[1].species], 'YES starts a Kanto run on the Kanto world map at Pallet Town');
+  // a SoulGold Kanto run saved before Ultra Violet came: CONTINUE plays it on (the hidden zone)
+  const legacy = P.decodeSave(pack, P.encodeSave({ starter: K.story.starters[1].species, roster: [{ species: K.story.starters[1].species, level: 5, exp: 0, held: 0 }], cleared: 0, at: 'pallet', bag: {}, region: 'kanto' }, null, 1), G.story.stages.length, G.saveWorld);
+  m = C.press(C.init({ seed: 1, saved: legacy }), 'a').model;
+  c.eq([m.scene, m.run.region, m.run.at, m.run.starter], ['world', 'kanto', 'pallet', K.story.starters[1].species], 'CONTINUE of a saved SoulGold Kanto run opens its world map at Pallet Town');
   v = C.view(m);
   c.eq([v.region, v.header], ['kanto', KN[K.region.start].name], 'the world view is Kanto\'s (header: Pallet Town)');
   snap(m, 'kanto-world');
@@ -313,51 +312,25 @@ async function browserJourney(page) {
   await ev(`${H}.pause(true)`);
   await key('a');
   let cv = await ev(`${H}.cview()`);
-  c.eq([cv.scene, cv.zones && cv.zones.map((z) => z.id)], ['zone', ['johto', 'kanto']], 'browser: NEW GAME (keys) opens CHOOSE A STARTING ZONE with Johto and Kanto');
+  c.eq([cv.scene, cv.zones && cv.zones.map((z) => z.id)], ['zone', ['johto', 'kanto-uv']], 'browser: NEW GAME (keys) opens CHOOSE A STARTING ZONE with Johto and Kanto');
   await ev(`${H}.tick(1)`); await shot('b01_zone');
-  await key('down');
-  await ev(`${H}.tick(1)`); await shot('b02_zone_kanto');
-  // touch: tap the KANTO row
-  const hit = cv.hits[1];
-  await tapAt(hit.x + hit.w / 2, hit.y + hit.h / 2);
-  cv = await ev(`${H}.cview()`);
-  c.eq([cv.scene, (await camp()).zone], ['starter', 'kanto'], 'browser: a tap on KANTO opens the Kanto starters');
-  await ev(`${H}.tick(1)`); await shot('b03_kanto_starter');
-  await key('a'); await key('a');
-  cv = await ev(`${H}.cview()`);
-  const run = (await camp()).run;
-  c.eq([cv.scene, run.region, run.at], ['world', 'kanto', 'pallet'], 'browser: the Kanto run opens on the Kanto world map at Pallet Town');
-  await ev(`${H}.tick(1)`); await shot('b04_kanto_world');
-  const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-  c.eq(saved && [saved.v, saved.run.region], [4, 'kanto'], 'browser: the autosave is schema 4 with run.region kanto');
-  const f = KN[kidx('viridian-forest')];
-  await tapAt(f.cx, f.cy);
-  for (let i = 0; i < 60 && (await ev(`!!${H}.campaign().walk`)); i++) await ev(`${H}.tick(10)`);
-  cv = await ev(`${H}.cview()`);
-  c.eq([cv.scene, (await camp()).run.at, !!cv.menu], ['world', 'viridian-forest', true], 'browser: a tap on Viridian Forest walks there and opens its menu');
-  await ev(`${H}.tick(1)`); await shot('b05_forest_menu');
-  await key('a');
-  c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: Kanto stage 1 -> deploy');
-  for (let i = 0; i < 8 && (await ev(`${H}.campaign().cur`)) !== (await ev(`${H}.campaign().run.roster.length`)); i++) await key('right');
-  await key('a');
-  const cm = await camp();
-  c.eq([cm.scene, cm.battle && cm.battle.stage, cm.run.region], ['battle', 0, 'kanto'], 'browser: BEGIN starts the first Kanto battle');
-  await ev(`${H}.tick(40)`); await shot('b06_kanto_battle');
   const said = await ev(`${H}.said()`);
   c.ok(said.includes(WORDS.chooseZone) && said.includes(WORDS.zoneKanto), 'browser: the zone words were drawn in the picture');
-  // reload: CONTINUE resumes in Kanto
+  // a stored SoulGold Kanto run (the hidden zone) still CONTINUEs after a reload
+  const legacy = P.encodeSave({ starter: 4, roster: [{ species: 4, level: 5, exp: 0, held: 0 }], cleared: 0, at: 'pallet', bag: {}, region: 'kanto' }, null, 1);
+  await ev(`localStorage.setItem('tactics.campaign.v1', ${JSON.stringify(legacy)})`);
   await boot(BASE + '/pokemonTactics/?seed=1');
   await ev(`${H}.pause(true)`);
-  const rows = (await ev(`${H}.cview()`)).title.menu.rows.map((r) => r.id);
-  c.eq(rows[0], 'continue', 'browser: after a reload the title offers CONTINUE');
+  c.eq((await ev(`${H}.cview()`)).title.menu.rows.map((r) => r.id)[0], 'continue', 'browser: a stored SoulGold Kanto run offers CONTINUE');
   await key('a');
   const cc = await camp();
-  c.eq([cc.scene, cc.run.region], ['battle', 'kanto'], 'browser: CONTINUE resumes the Kanto battle');
+  c.eq([cc.scene, cc.run.region, cc.run.at], ['world', 'kanto', 'pallet'], 'browser: CONTINUE resumes the SoulGold Kanto run');
+  await ev(`${H}.tick(1)`); await shot('b04_kanto_world');
   // Johto unchanged: a fresh profile, NEW GAME -> JOHTO -> the starter -> New Bark Town
   await ev(`localStorage.clear()`);
   await boot(BASE + '/pokemonTactics/?seed=1');
   await ev(`${H}.pause(true)`);
-  await key('a'); await key('a');
+  await key('a'); await ev(`${H}.tick(1)`); await key('a');
   c.eq([(await camp()).scene, (await camp()).zone], ['starter', 'johto'], 'browser: NEW GAME -> JOHTO opens the Johto starters');
   await key('a'); await key('a');
   const jr = (await camp()).run;

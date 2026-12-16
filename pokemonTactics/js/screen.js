@@ -125,7 +125,7 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     const nx = x + 26;
     const right = compact ? u.hp + '/' + u.maxHp : '{LV}' + u.level;
     h.textRight(f, compact ? 'smallNarrow' : 'small', right, x + w - 1, y - 3);
-    const nameMax = w - 26 - h.width('small', right) - 3;
+    const nameMax = w - 26 - h.width(compact ? 'smallNarrow' : 'small', right) - 3;     // measured in the font it is drawn in
     const nf = h.width('small', u.name) <= nameMax ? 'small' : 'smallNarrow';
     h.text(f, nf, h.fitText(nf, u.name, nameMax), nx, y - 3);
     const end = hpRow(f, nx, y + 15, u.hp, u.maxHp);

@@ -134,10 +134,15 @@ async function main() {
   function readSave() {
     try { const s = JSON.parse(get(SAVE_KEY) || 'null'); return s && s.v === 1 && Number.isInteger(s.seed) && Array.isArray(s.commands) && s.commands.length ? s : null; } catch (_e) { return null; }
   }
+  /** the zone a stored campaign record names (null: none or unreadable) */
+  const savedZone = (raw) => { try { const s = JSON.parse(raw); return s && s.run && typeof s.run.region === 'string' ? s.run.region : null; } catch (_e) { return null; } };
   function readCampaign() {
     const raw = get(CAMP_KEY);
     if (!raw) return null;
-    const s = decodeSave(game.pack, raw, G.story.stages.length, G.saveWorld);
+    const z = savedZone(raw);
+    // a run in a zone of the second ROM whose ROM did not arrive: the record is KEPT (never moved aside) and the title offers no CONTINUE this visit
+    if (z && G.romFor(z) === 'uv' && !G.regions[z]) { hook.uvSaveBlocked = true; return null; }
+    const s = decodeSave(G.packFor(z), raw, G.story.stages.length, G.saveWorld);
     if (!s) { put(CAMP_KEY + '.bad', raw); drop(CAMP_KEY); hook.badSave = true; }
     return s;
   }
@@ -190,6 +195,7 @@ async function main() {
     model = st ? st.model : null;
     T = st ? st.game.tactics : game.tactics;
     for (const e of r.effects || []) {
+      if (e.type === 'zoneList') ensureUv();
       if (e.type === 'controls') openControls();
       if (e.type === 'versus') openVersus();
       if (e.type === 'sound') openSound();
@@ -376,11 +382,32 @@ async function main() {
   const json = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(url + ': HTTP ' + r.status); return r.json(); };
 
   let manifest0 = null;
+  /* ---- THE SECOND ROM (Pokemon Ultra Violet: the Kanto zone, RULES.md "Zones") ----
+   * fetched from this site like SoulGold (rom_frlg.js loadUvRom: the pinned length, header and SHA-256; kept in Cache Storage) only when it is
+   * needed: when CHOOSE A STARTING ZONE opens (campaign effect 'zoneList') or when the stored run is in its zone. It joins the game with
+   * G.addRom('uv'); if it cannot be had, G.failRom('uv') hides the zone (hook.uv says why) and everything else plays on. */
+  let uvLoad = null;
+  function ensureUv(onProgress = null) {
+    if (uvLoad) return uvLoad;
+    if (!G || !G.romsWanted().includes('uv')) return Promise.resolve(true);
+    hook.uv = { state: 'loading' };
+    uvLoad = import('./rom_frlg.js').then((F) => F.loadUvRom({ onProgress: (got, total) => { hook.uv.got = got; hook.uv.total = total; if (onProgress) onProgress(got, total); } }))
+      .then((r) => {
+        const ids = G.addRom('uv', r.bytes);
+        hook.uv = { state: 'ready', sha256: r.sha256, cached: !!r.cached, zones: ids, errors: { ...G.regionErrors } };
+        if (els.status.textContent && !/Ultra Violet/.test(els.status.textContent)) els.status.textContent += ' Kanto: Pokemon Ultra Violet verified (SHA-256 ' + r.sha256.slice(0, 8) + '...).';
+        if (audio && audioMod0) { try { audio.setRom({ bytes: bytes0, pack: G.kit.pack, plan: audioMod0.buildSongPlan({ rom: bytes0, G, manifest: manifest0 }) }); } catch (_e) { /* the music plan of the new zone: silent on failure */ } }
+        return true;
+      }, (e) => { G.failRom('uv'); hook.uv = { state: 'failed', kind: (e && e.kind) || null, error: String((e && e.message) || e) }; console.warn('[tactics] Ultra Violet is unavailable; the Kanto zone is hidden:', e); return false; });
+    return uvLoad;
+  }
+  let audioMod0 = null, bytes0 = null;
   async function start({ bytes, sha256, cached, verify }) {
     try {
       const [manifest, storyManifest, textManifest] = await Promise.all([json(new URL('../stage.manifest.json', import.meta.url)), json(new URL('../story.manifest.json', import.meta.url)), json(new URL('../../pokemonarena/text_manifest.json', import.meta.url)).catch(() => null)]);
-      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest }); manifest0 = manifest;
+      G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest }); manifest0 = manifest; bytes0 = bytes;
       game = G.quick; C = G.C; T = game.tactics;
+      { const z = savedZone(get(CAMP_KEY)); if (z && G.romFor(z) === 'uv') { els.bootText.textContent = 'Loading Pokemon Ultra Violet (your run is in Kanto)...'; await ensureUv((got, total) => { els.bar.value = got / total; els.bootText.textContent = 'Loading Ultra Violet  ' + mbs(got) + ' / ' + mbs(total) + ' MB'; }); } }
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       camp = C.init({ seed, saved: readCampaign(), quick: readSave() });
@@ -418,6 +445,7 @@ async function main() {
       const a = audioMod.createTacticsAudio({ soundMod, mapMod, input, storage: audioMod.tacticsStorage(store), enableDomNav: nav.enableDomNav,
         onPanelOpen: () => { dialogOpen = true; }, onPanelClose: () => { dialogOpen = false; } });
       a.setRom({ bytes, pack: G.kit.pack, plan: audioMod.buildSongPlan({ rom: bytes, G, manifest }) });
+      audioMod0 = audioMod;
       audio = a; hook.sound = a.sys;
     } catch (e) { console.warn('[tactics] the sound could not start; the game plays silent:', e); hook.soundError = String(e && e.message ? e.message : e); }
   }

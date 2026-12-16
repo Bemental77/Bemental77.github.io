@@ -97,9 +97,17 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   // (zones, schema 2) the zone ids and their order; per zone (the paths below are read with '.regions.<id>' taken out): a site starter flag, a stage's
   // entry cell and level band (site choices, RULES.md "Zones"), a stitched world picture (its kind, root map and maps: numbers only)
   '.order', '.order[]', '.regions', '.starters.source', '.stages[].entryCell', '.stages[].entryCell[]', '.stages[].levels', '.stages[].levels[]',
-  '.world.picture', '.world.picture.kind', '.world.picture.root', '.world.picture.root[]', '.world.picture.maps', '.world.picture.maps[][]'];
+  '.world.picture', '.world.picture.kind', '.world.picture.root', '.world.picture.root[]', '.world.picture.maps', '.world.picture.maps[][]',
+  // (zones on the second ROM, rom 'uv': Kanto from Ultra Violet) the ROM it reads, its own section-name table, the lab script's setvar offsets, the
+  // rival meetings (an id -> three trainer ids, their trainerbattle offsets and an intro offset), a trainer's meeting id, a hidden flag (the old
+  // SoulGold Kanto, kept for saves), FireRed's region map (a codec flag, offsets, palette banks), its section grid and a node's grid-cell box
+  '.rom', '.hidden', '.starters.setvarAt', '.starters.setvarAt[]', '.rivals', '.rivals.<id>', '.rivals.<id>.trainer', '.rivals.<id>.trainer[]', '.rivals.<id>.script',
+  '.rivals.<id>.script[]', '.rivals.<id>.introAt', '.stages[].trainers[].rival', '.world.regionMap.codec', '.world.regionMap.banks', '.world.sections.grid',
+  '.world.sections.w', '.world.sections.h', '.world.sections.layers', '.world.sections.none', '.world.sections.ox', '.world.sections.oy', '.world.nodes[].gridBox',
+  '.world.nodes[].gridBox[]'];
 const zoneIds = storyM.schema === 2 ? Object.keys(storyM.regions) : [];
-const unzone = (p) => { const m = /^\.regions\.([a-z0-9-]+)(\..*)?$/.exec(p); return m && zoneIds.includes(m[1]) ? (m[2] || '.regions') : p; };
+const unzone0 = (p) => { const m = /^\.regions\.([a-z0-9-]+)(\..*)?$/.exec(p); return m && zoneIds.includes(m[1]) ? (m[2] || '.regions') : p; };
+const unzone = (p) => unzone0(p).replace(/^\.rivals\.[a-z0-9-]+/, '.rivals.<id>');
 const sSeen = new Set(), sStrings = [];
 (function walk(o, p) {
   if (Array.isArray(o)) { if (!o.length || typeof o[0] !== 'object') sSeen.add(unzone(p) + '[]'); for (const x of o) walk(x, p + '[]'); return; }
@@ -107,8 +115,10 @@ const sSeen = new Set(), sStrings = [];
   if (typeof o === 'string') sStrings.push([unzone(p), o]);
 })(storyM, '');
 c.eq([...sSeen].filter((k) => SKEYS.indexOf(k) < 0), [], 'story.manifest.json carries only whitelisted keys');
-const SIDS = ['.stages[].id', '.world.start', '.world.nodes[].id', '.world.nodes[].stages[]', '.order[]'];
-const SENUM = { '.world.nodes[].kind': ['town', 'route', 'dungeon'], '.starters.source': ['site'], '.world.picture.kind': ['stitched'] };
+const SIDS = ['.stages[].id', '.world.start', '.world.nodes[].id', '.world.nodes[].stages[]', '.order[]', '.stages[].trainers[].rival'];
+const SENUM = { '.world.nodes[].kind': ['town', 'route', 'dungeon'], '.starters.source': ['site'], '.world.picture.kind': ['stitched'], '.rom': ['uv'], '.world.regionMap.codec': ['frlg'] };
+// a trainer's rival meeting names one of its zone's meetings
+for (const id of zoneIds) for (const st of storyM.regions[id].stages || []) for (const t of st.trainers) if (t.rival !== undefined) c.ok(!!(storyM.regions[id].rivals && storyM.regions[id].rivals[t.rival]), 'zone ' + id + ' stage ' + st.id + ': rival meeting ' + t.rival + ' exists');
 c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (SENUM[p] && SENUM[p].includes(v)))), [], 'story.manifest.json strings are only ids (zone / stage / node ids, a node kind, the site-starter and stitched-picture flags): no names, no story text, no parties');
 const zonesM = storyM.schema === 2 ? storyM.order.map((id) => storyM.regions[id]) : [storyM];
 c.ok(zonesM.every((Z) => Z.world.nodes.every((n) => (n.stages || []).every((id) => Z.stages.some((x) => x.id === id))) && Z.world.nodes.some((n) => n.id === Z.world.start)), 'every id a zone\'s world names is a stage / node id of that zone');

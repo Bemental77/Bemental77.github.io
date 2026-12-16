@@ -21,6 +21,8 @@ import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
 import { replay } from './sim.js';
 import { createItemKit } from './items.js';
+import { loadFrlgPack, createFrlgUi } from './rom_frlg.js';
+import { loadFrlgWorld } from './world_frlg.js';
 
 /** The ROM pieces every stage shares (decoded once). */
 export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
@@ -29,14 +31,29 @@ export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
   return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id) }) };
 }
 
+/**
+ * The kit of a zone on the SECOND ROM (Pokemon Ultra Violet, FireRed's layouts): its pack (rom_frlg.js loadFrlgPack: this ROM's species, moves,
+ * learnsets, type chart, numbered as this ROM numbers them), its world (world_frlg.js), its Pokemon pictures (createFrlgUi over SoulGold's battle UI)
+ * and a combat over that pack. The battle engine, the window art, the fonts, the battle messages and the items stay SoulGold's (kit.text / art /
+ * items): RULES.md "Zones". One zone is one ROM: no unit of this kit is ever a SoulGold species.
+ */
+export function buildUvKit(kit, uv) {
+  const pack = loadFrlgPack(uv, kit.pack);
+  return { ...kit, rom: uv, sgRom: kit.rom, pack, world: loadFrlgWorld(uv, kit.world), ui: createFrlgUi(uv, kit.ui, pack), zoneRom: 'uv',
+    combat: createCombat(pack, { pocketOf: (id) => kit.items.pocketOf(id) }) };
+}
+/** A ROM line with the player's name where FireRed's script names the player ({FD}{01}, rom_frlg.js frlgText's '{PLAYER}'). */
+export const fillPlayer = (s, name) => (typeof s === 'string' ? s.split('{PLAYER}').join(name) : s);
+
 function envFor(kit, stage, units, foeName, extra = {}) {
   const pack = kit.pack, text = kit.text, ui = kit.ui;
   const uniq = (xs) => [...new Set(xs)];
   return {
     stage: { w: stage.raw.w, h: stage.raw.h, raw: stage.raw, anchors: stage.anchors },
     units, combat: kit.combat,
-    speciesName: (id) => pack.species[id].name,
-    moveName: (id) => pack.moves[id].name,
+    // (zones) a zone on the second ROM names its Pokemon and moves as that ROM does (label); `name` is the engine's key (SoulGold's spelling)
+    speciesName: (id) => pack.species[id].label || pack.species[id].name,
+    moveName: (id) => pack.moves[id].label || pack.moves[id].name,
     itemName: (id) => (pack.items[id] ? pack.items[id].name : ''),
     moveType: (id) => pack.moves[id].type,
     speciesTypes: (id) => uniq(pack.species[id].types),
@@ -108,7 +125,7 @@ export function buildWildStage(kit, { field, foes, members, bag = null }) {
   // (items track) a wild Pokemon may carry its species' ROM held item (common 50 % / rare 5 %), rolled by sim.createState on the stage seed
   for (const u of foeUnits) { const sp = pack.species[u.species]; u.wild = { common: sp && sp.heldItems ? sp.heldItems.common | 0 : 0, rare: sp && sp.heldItems ? sp.heldItems.rare | 0 : 0 }; }
   const units = [...memberUnits(pack, members), ...foeUnits];
-  const env = envFor(kit, stage, units, pack.species[foes[0].species].name, { intro: [], campaign: true, noChallenge: true, bag: bag ? { ...bag } : null });
+  const env = envFor(kit, stage, units, (pack.species[foes[0].species].label || pack.species[foes[0].species].name), { intro: [], campaign: true, noChallenge: true, bag: bag ? { ...bag } : null });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items });
   return {

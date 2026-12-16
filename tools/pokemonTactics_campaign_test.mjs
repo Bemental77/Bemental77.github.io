@@ -263,7 +263,7 @@ async function browserJourney(page) {
   await shot('b01_title');
   await key('a');
   cv = await page.eval(`${H}.cview()`);
-  c.eq([cv.scene, cv.zones && cv.zones.map((z) => z.id)], ['zone', ['johto', 'kanto']], 'browser: NEW GAME opens CHOOSE A STARTING ZONE (Johto, Kanto)');
+  c.eq([cv.scene, cv.zones && cv.zones.map((z) => z.id)], ['zone', ['johto', 'kanto-uv']], 'browser: NEW GAME opens CHOOSE A STARTING ZONE (Johto, Kanto from Ultra Violet)');
   await key('a');                                            // JOHTO
   cv = await page.eval(`${H}.cview()`);
   c.eq(cv.scene, 'starter', 'browser: JOHTO opens the starter choice');

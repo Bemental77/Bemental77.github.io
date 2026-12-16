@@ -15,10 +15,16 @@
 // Sprout Tower -> Violet Gym). Each stage's map, trainers and lines are the ROM's: the trainers' intro / defeat lines are the pointers of the ROM's own
 // trainerbattle command (opcode 0x5C: opponent u16 at +3, intro pointer at +5, defeat pointer at +9); a trainer whose battle has no intro pointer (the
 // rival, the Elder, the leader) takes the message its script shows just before the battle (a loadword 0 command, opcode 0x0F 0x00, at `introAt`).
+// A ZONE ON THE SECOND ROM (region.rom 'uv': Pokemon Ultra Violet, FireRed's layouts, rom_frlg.js) is read the same way through FireRed's formats:
+// its starters are the three species Oak's lab script sets (a setvar 0x4002 command, opcode 0x16, at each `setvarAt`); its trainers and lines are
+// FireRed's (readFrlgTrainer / frlgTrainerLines: the rival's name, {FD}{06}, is the rival trainer's ROM name; the player's, {FD}{01}, stays the
+// token '{PLAYER}' for game.js to fill in); a trainer `{ id: 0, rival: key }` is the rival of region.rivals[key] for the run's starter (FireRed has
+// one rival battle per meeting, each with three trainer ids).
 // NOTHING ROM-DERIVED IS WRITTEN HERE: offsets and opcodes only. Pure ES module: no DOM, no clock, no storage.
 
 import { decodeText } from '../../pokemonarena/js/charset.js';
 import { readTrainer } from './trainers_rom.js';
+import { readFrlgTrainer, frlgTrainerLines, OP as FROP } from './rom_frlg.js';
 
 export class StoryError extends Error { constructor(msg, code) { super(msg); this.name = 'StoryError'; this.code = code; } }
 
@@ -122,9 +128,13 @@ export function loadStory(rom, pack, world, sm0, regionId = DEFAULT_REGION) {
   const sm = regionManifest(sm0, regionId);
   const st = sm.starters;
   if (!st || !Array.isArray(st.species) || !st.species.length) throw new StoryError('region ' + regionId + ': no starters', 'starter');
+  const frlg = sm.rom === 'uv';
   const starters = st.species.map((species, i) => {
     // SITE CHOICE (RULES.md "Zones"): a region whose ROM has no starter event names its starters with source "site"; the species are still the ROM's
-    if (st.source !== 'site') {
+    if (Array.isArray(st.setvarAt)) {
+      const o = st.setvarAt[i];
+      if (rom[o] !== FROP.setvar || u16(rom, o + 1) !== 0x4002 || u16(rom, o + 3) !== species) throw new StoryError('the lab script does not set species ' + species + ' at ' + o, 'starter');
+    } else if (st.source !== 'site') {
       const o = st.showAt[i];
       if (rom[o] !== OP.showmonpic || u16(rom, o + 1) !== species) throw new StoryError('the lab script does not show species ' + species + ' at ' + o, 'starter');
     }
@@ -132,15 +142,26 @@ export function loadStory(rom, pack, world, sm0, regionId = DEFAULT_REGION) {
     return { species, level: st.level };
   });
   const R = sm.rival || { forStarter: [], trainer: [], script: [], introAt: 0 };
-  const rivalFor = (starter) => { const k = R.forStarter.indexOf(starter); if (k < 0) throw new StoryError('no rival for starter ' + starter, 'rival'); return { id: R.trainer[k], script: R.script[k] }; };
+  const rivalFor = (starter, key = null) => {
+    const k = R.forStarter.indexOf(starter);
+    if (k < 0) throw new StoryError('no rival for starter ' + starter, 'rival');
+    if (key === null) return { id: R.trainer[k], script: R.script[k], introAt: R.introAt };
+    const M = sm.rivals && sm.rivals[key];
+    if (!M) throw new StoryError('no rival meeting ' + key, 'rival');
+    return { id: M.trainer[k], script: M.script[k], introAt: M.introAt || 0 };
+  };
+  const read = frlg ? (tid) => readFrlgTrainer(rom, pack, tid) : (tid) => readTrainer(rom, pack, tid);
+  let rivalName = '';
+  if (frlg && sm.rivals) { const first = Object.values(sm.rivals)[0], t = first && read(first.trainer[0]); rivalName = t ? t.name : ''; }
+  const lines = frlg ? (tid, script, introAt) => frlgTrainerLines(rom, tid, script, introAt, rivalName) : (tid, script, introAt) => trainerLines(rom, tid, script, introAt);
   const maps = world.maps();
   const memo = new Map();
   const trainerOf = (tid, script, introAt) => {
     const key = tid + ':' + script;
     if (!memo.has(key)) {
-      const trainer = readTrainer(rom, pack, tid);
+      const trainer = read(tid);
       if (!trainer) throw new StoryError('trainer ' + tid + ' is not in the ROM', 'no-trainer');
-      memo.set(key, { id: tid, trainer, ...trainerLines(rom, tid, script, introAt) });
+      memo.set(key, { id: tid, trainer, ...lines(tid, script, introAt) });
     }
     return memo.get(key);
   };
@@ -155,7 +176,7 @@ export function loadStory(rom, pack, world, sm0, regionId = DEFAULT_REGION) {
       /** The stage's trainers for a run that chose `starter` (trainer id 0 in the manifest = the rival for that starter). */
       trainers: (starter) => {
         const list = entry.trainers.map((t) => {
-          if (t.id === 0) { const r = rivalFor(starter); return trainerOf(r.id, r.script, t.introAt || R.introAt); }
+          if (t.id === 0) { const r = rivalFor(starter, t.rival || null); return trainerOf(r.id, r.script, t.introAt || r.introAt); }
           return trainerOf(t.id, t.script, t.introAt || 0);
         });
         if (!entry.levels) return list;
@@ -165,5 +186,5 @@ export function loadStory(rom, pack, world, sm0, regionId = DEFAULT_REGION) {
       },
     };
   });
-  return { region: regionId, starters, rivalFor: (s) => rivalFor(s).id, stages, deploy: sm.deploy | 0 || 4, version: sm.version | 0 };
+  return { region: regionId, rom: sm.rom || null, starters, rivalFor: (s) => rivalFor(s).id, stages, deploy: sm.deploy | 0 || 4, version: sm.version | 0 };
 }
