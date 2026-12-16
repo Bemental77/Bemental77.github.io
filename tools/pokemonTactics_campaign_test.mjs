@@ -246,7 +246,11 @@ function playJourney(seed, starterIdx) {
   return m;
 }
 let journeySeed = null, journeyStarter = null, won = null;
-for (let seed = 1; seed <= 12 && !won; seed++) for (let k = 0; k < 3 && !won; k++) { const m = playJourney(seed, k); if (m.scene !== 'lost' && m.run.cleared === 1) { won = m; journeySeed = seed; journeyStarter = k; } }
+// (rules version 3) Cherrygrove is SURVIVE 3 TURNS: a win may come with the rival still standing (no knock-out, no EXP); the journey wants one where he
+// was knocked out, so the KO-er's EXP is checked (koWin: the battle's last state has every foe down)
+const koWin = (m) => !!(m.inner && m.inner.sim && m.inner.sim.units.filter((u) => u.side === 1).every((u) => !u.alive));
+let anyWin = null;
+for (let seed = 1; seed <= 12 && !won; seed++) for (let k = 0; k < 3 && !won; k++) { const m = playJourney(seed, k); if (m.scene !== 'lost' && m.run.cleared === 1) { if (!anyWin) anyWin = m; if (koWin(m)) { won = m; journeySeed = seed; journeyStarter = k; } } }
 c.ok(!!won, 'a Node journey clears stage 1 (seed ' + journeySeed + ', starter #' + journeyStarter + ')');
 if (won) {
   let m = won;

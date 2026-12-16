@@ -6,7 +6,7 @@ export const ORDERS = Object.freeze(['fe']);
 export function turnOrder(kind = 'fe') {
   if (kind !== 'fe') throw new Error('turnOrder: unknown kind ' + kind);
   const canAct = (state, unitId) => {
-    for (const u of state.units) if (u.id === unitId) return u.side === state.phase && u.alive && !u.acted;
+    for (const u of state.units) if (u.id === unitId) return u.side === state.phase && u.alive && (!u.acted || (!state.plain && (u.canto | 0) > 0));   // (rules version 3: a unit that acted may still move -- sim.js 'move', act then move)
     return false;
   };
   return Object.freeze({

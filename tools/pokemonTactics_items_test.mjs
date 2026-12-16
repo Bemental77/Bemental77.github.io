@@ -143,7 +143,9 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
     if (h && h.hit) fs1 = rr;
   }
   const sashEv = fs1 && fs1.events.find((e) => e.t === 'item' && e.kind === 'sash');
-  c.ok(sashEv && sashEv.hp === 1 && fs1.state.units.find((u) => u.id === 'F0').alive && fs1.state.units.find((u) => u.id === 'F0').item === 0, 'Focus Sash: a L60 hit on a full-HP holder leaves it at 1 HP, the sash used up', J(sashEv));
+  // (rules version 3) the L60 attacker is fast enough for a FOLLOW-UP strike, which lands on the 1 HP the sash left (as a multi-hit move breaks a sash)
+  const fsF0 = fs1 && fs1.state.units.find((u) => u.id === 'F0'), doubled = fs1 && fs1.events.some((e) => e.t === 'double' && e.unit === 'P0');
+  c.ok(sashEv && sashEv.hp === 1 && fsF0.item === 0 && (fsF0.alive || doubled), 'Focus Sash: a L60 hit on a full-HP holder leaves it at 1 HP, the sash used up (a follow-up strike may then finish it)', J({ sashEv, doubled, alive: fsF0 && fsF0.alive }));
   // Life Orb: the attacker loses max HP / 10 after a hit that dealt damage
   let lo = null;
   for (let seed = 1; seed < 30 && !lo; seed++) {

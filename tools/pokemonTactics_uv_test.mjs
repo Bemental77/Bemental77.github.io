@@ -25,6 +25,7 @@ const manifest = rd(tfile('stage.manifest.json')), storyManifest = rd(tfile('sto
 const F = await tmod('rom_frlg.js');
 const WF = await tmod('world_frlg.js');
 const W = await tmod('world.js');
+const TR = await tmod('terrain.js');
 const P = await tmod('progress.js');
 const A = await tmod('audio.js');
 const { memberUnits, levelUpMoves } = await tmod('units.js');
@@ -38,6 +39,18 @@ const GOLDEN = tfile('uv.golden.json');
 const frames = {};
 const snap = (m, n) => { const r = G.render(m); frames[n] = fnv(r.rgba); writePNG(path.join(shots, n + '.png'), 480, 320, scaleRGBA(240, 160, r.rgba, 2).rgba); return r; };
 const UM = storyManifest.regions['kanto-uv'];
+
+/** (F71) Every foe of a story stage can be met on foot: from the player's first unit, by the ROM step rule (terrain.js stepTo: ledges one way,
+ *  heights, walls), some cell next to the foe is reachable, and so is a SEIZE / DEFEND mark. -> the stuck foe ids (and 'mark'). */
+function stuckOf(sim) {
+  const t = sim.terrain, p = sim.units.find((u) => u.side === 0), seen = new Set([p.cell]), q = [p.cell];
+  while (q.length) { const x = q.shift(); for (const d of TR.DIRS) { const r = TR.stepTo(t, p, x, d); if (r && !seen.has(r.to)) { seen.add(r.to); q.push(r.to); } } }
+  const near = (c) => seen.has(c) || TR.DIRS.some((d) => seen.has(TR.neighbor(t.w, t.h, c, d)));
+  const out = sim.units.filter((u) => u.side === 1 && u.alive && !near(u.cell)).map((u) => u.id);
+  if (sim.objective && Number.isInteger(sim.objective.cell) && !seen.has(sim.objective.cell)) out.push('mark');
+  return out;
+}
+
 
 /* ------------------------------------------------------------------------------------------------ 1. the ROM: pinned, verified */
 {
@@ -169,9 +182,10 @@ const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findInde
     }
     const g = K.stageGame(i, 4, [{ species: 4, level: 5, exp: 0, held: 0 }], {});
     const foes = g.units.filter((u) => u.side === 1);
-    c.eq(foes.map((u) => [u.species, u.level]), st.trainers(4).flatMap((t) => t.trainer.party.map((p) => [p.species, p.level])), 'stage ' + st.id + ': the foes are the ROM parties, ROM species and levels, in order');
+    c.eq(foes.map((u) => [u.species, u.level]), st.trainers(4).flatMap((t) => t.trainer.party.map((p) => [p.species, p.level])).slice(0, st.entry.foeCap || Infinity), 'stage ' + st.id + ': the foes are the ROM parties, ROM species and levels, in order' + (st.entry.foeCap ? ' (the first ' + st.entry.foeCap + ': foeCap)' : ''));
     c.ok(g.units.every((u) => !!K.pack.species[u.species] && u.moves.every((mv) => mv.id >= 1 && mv.id < F.FRLG.moves.count)), 'stage ' + st.id + ': every unit is an Ultra Violet species knowing Ultra Violet moves');
     c.ok(st.name.length > 0 && st.name === st.name.toUpperCase(), 'stage ' + st.id + ': its ROM section name decodes (' + st.name + ')');
+    c.eq(stuckOf(g.tactics.begin(1).sim), [], 'stage ' + st.id + ': every foe (and the objective mark) can be met on foot from the deploy (ROM steps, ledges one way)');
     c.ok(!g.env.intro.some((x) => /\{PLAYER\}|\{F[A-F]\}/.test(x.text)), 'stage ' + st.id + ': no buffer token is left in the lines the battle shows');
   }
   // the roads and the unlocks

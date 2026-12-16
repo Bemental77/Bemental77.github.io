@@ -10,7 +10,7 @@ const c = makeCounter('pokemonTactics danger');
 const UPDATE = process.argv.includes('--update');
 const gold = goldens(UPDATE);
 const { dangerOf, dangerCells, edges } = await tmod('danger.js');
-const { reach, movOf } = await tmod('reach.js');
+const { reach, movOf, rangeOf } = await tmod('reach.js');
 
 /* 1. the union is the OR of every foe's own range, on every state of a played quick battle */
 {
@@ -40,7 +40,8 @@ const { reach, movOf } = await tmod('reach.js');
   let cut = 0;
   for (const u of s.units.filter((x) => x.side === 1)) {
     const d = dangerOf(s, u.id), stops = reach(s, u.id).stops;
-    const range = Math.max(0, ...u.moves.filter((m) => m.kind === 'damage' && m.pp > 0).map((m) => (m.contact || m.target === 11 ? 1 : 2)));
+    // (rules version 3) each move's own reach (reach.js rangeOf: contact 1, damaging 1-2, status / stat drop / sound 1-3); danger.js counts damage and status moves
+    const range = Math.max(0, ...u.moves.filter((m) => (m.kind === 'damage' || m.kind === 'status') && m.pp > 0).map((m) => (m.target === 11 ? 1 : s.plain ? (m.contact ? 1 : 2) : rangeOf(m)[1])));
     const man = (a, b) => Math.abs((a % W) - (b % W)) + Math.abs(((a / W) | 0) - ((b / W) | 0));
     c.ok(d.every((x) => stops.includes(x) || stops.some((st) => man(st, x) <= range)), 'sprout2 ' + u.id + ': every danger cell is a stop or within ' + range + ' of one');
     c.ok(d.every((x) => t.cls[x] !== 'wall' && t.cls[x] !== 'ledge'), 'sprout2 ' + u.id + ': no wall or ledge cell is in it');

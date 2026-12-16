@@ -31,9 +31,15 @@ export function tagOf(u, tags) {
   return TAGS.includes(t) ? t : 'charge';
 }
 
+/** (rules version 3) a ZONE party wakes on its own at this turn even if nobody came near (default WAKE_TURN; a stage's tags may carry `wake`), so a
+ *  stage never stalls to TIME UP with a party asleep out of sight. */
+export const WAKE_TURN = 4;
 export function awake(state, u, tags) {
   const group = state.units.filter((x) => x.side === u.side && (x.trainer | 0) === (u.trainer | 0) && !x.extra && !x.wild && tagOf(x, tags) === 'zone');
   if (group.some((x) => !x.alive || x.hp < x.maxHp)) return true;
+  if (!state.plain && state.turn >= (tags && Number.isInteger(tags.wake) && tags.wake > 0 ? tags.wake : WAKE_TURN)) return true;
+  // (rules version 3) the objective boss's party wakes the whole stage once the boss is hurt
+  if (!state.plain && state.objective && state.objective.kind === 'boss') { const b = state.units.find((x) => x.id === state.objective.unit); if (b && (!b.alive || b.hp < b.maxHp)) return true; }
   const foes = state.units.filter((x) => x.side !== u.side && x.alive && x.cell >= 0).map((x) => x.cell);
   if (!foes.length) return false;
   for (const g of group) {
@@ -80,6 +86,9 @@ export function stance(state, u, tags) {
   const tag = tagOf(u, tags);
   if (tag === 'hold') return { tag, mode: 'hold' };
   if (tag === 'zone') return { tag, mode: awake(state, u, tags) || stranded(state, u) >= 0 ? 'charge' : 'hold' };
+  // (rules version 3) BOSS: holds its ground near its spot (within 1 cell, Fire Emblem's throne) but strikes anything it can reach from there and
+  // never retreats; mode 'boss' is 'guard' for the stops and 'charge' for the tie-breaks (focus fire)
+  if (tag === 'boss' && !state.plain) return { tag, mode: Number.isInteger(u.anchor) && u.anchor >= 0 ? 'boss' : 'hold' };
   if (tag === 'guard' || tag === 'boss') {
     if (Number.isInteger(u.anchor) && u.anchor >= 0 && u.hp * 3 < u.maxHp) return { tag, mode: 'retreat' };
     return { tag, mode: Number.isInteger(u.anchor) && u.anchor >= 0 ? 'guard' : 'hold' };
@@ -96,7 +105,7 @@ export function filterStops(state, u, stops, st) {
     for (const c of stops) { const d = dist(state, c, u.anchor); if (d < bd) { bd = d; best = c; } }
     return [best];
   }
-  const lim = Math.max(1, here);                                  // guard: within 1 of the anchor (or no farther than now, if it starts farther)
+  const lim = Math.max(1, here);                                  // guard / boss: within 1 of the anchor (or no farther than now, if it starts farther)
   const out = stops.filter((c) => dist(state, c, u.anchor) <= lim);
   return out.length ? out : [u.cell];
 }
@@ -104,7 +113,11 @@ export function filterStops(state, u, stops, st) {
 export function better(state, u, cand, best, st) {
   if (!best) return true;
   if (cand.score !== best.score) return cand.score > best.score;
-  if (st.mode !== 'charge') return false;
+  // (rules version 3) an equal score: the stop fewer of your units can strike next phase, then the better terrain (DEF + AVO), then (below) focus
+  // fire; the lower cell keeps the tie (the loops run in cell order). Fire Emblem Heroes' documented tie-breaks, threat first.
+  if (Number.isInteger(cand.threat) && Number.isInteger(best.threat) && cand.threat !== best.threat) return cand.threat < best.threat;
+  if (Number.isInteger(cand.cover) && Number.isInteger(best.cover) && cand.cover !== best.cover) return cand.cover > best.cover;
+  if (st.mode !== 'charge' && st.mode !== 'boss') return false;
   const info = (c) => {
     const id = targetsOf(state, u.id, c.k, c.stop, c.tc)[0], t = id ? unitById(state, id) : null;
     return t ? { hurt: t.hp < t.maxHp ? 1 : 0, left: t.hp - Math.floor((c.exp | 0) / 100) } : { hurt: 0, left: Infinity };
@@ -116,6 +129,7 @@ export function better(state, u, cand, best, st) {
 
 export function idle(state, u, st) {
   if (st.mode === 'charge') return null;
+  if (st.mode === 'boss') return [{ t: 'wait', unit: u.id }];
   const stops = st.mode === 'hold' || u.moved ? [u.cell] : null;
   if (stops) return [{ t: 'wait', unit: u.id }];
   return null;                                                    // guard / retreat: the caller walks to the filtered stop nearest the anchor

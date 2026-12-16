@@ -26,6 +26,12 @@ mean for a player. Names, numbers and lines that the ROM holds are not copied he
 3. When all your units have acted (or you choose END TURN from the map menu: A on an empty cell, or Start), the **enemy phase** runs. The leader's
    units act one at a time.
 4. The turn number goes up when the phase returns to you.
+5. **Act, then move (rules version 3; Fire Emblem's Canto, site choice).** A unit that FIGHTS or uses an item before it moves keeps its whole MOV
+   and may walk afterwards; a unit that moved first and then acted keeps **Canter 2** if it is a Flying type or its base Speed is 100 or more
+   (nothing otherwise); U-turn always keeps the whole MOV. Its reach opens at once after the action; A on its own cell or B is WAIT. That second
+   walk ends the unit. So a unit can stand still and attack again next turn, or strike and step back out of reach.
+6. **GUARD (rules version 3).** A unit may GUARD instead of fighting: until its side's next phase it takes 2/3 damage. **EQUIP** (no action) sets
+   which move it COUNTERS with (`equip` command; FFT's "equip", the counter move it chooses).
 
 A on a foe shows its range: where it can stop (darkened) and the cells it could attack from there (blinking).
 
@@ -43,7 +49,8 @@ its own move, and a counter only follows when its target is still standing. The 
 
 ## Moving: MOV and terrain (site choices)
 
-- **MOV** = 4, +1 if the species' base Speed is 100 or more, -1 if it is 50 or less, +1 if it is Flying type.
+- **MOV** = 4, +1 if the species' base Speed is 100 or more, -1 if it is 50 or less, +1 if it is Flying type. **Speed stages (rules version 3):**
+  +1 MOV for every 2 stages up (Agility +2 = +1 MOV), -1 MOV per stage down (String Shot), never below 1.
 - Each step costs: floor 1, tall grass 2, sand 2, water 1. Walls cannot be entered.
 - Water can only be entered by Flying types, Water types and Pokemon that can learn the ROM's water-crossing move (move 57).
 - A ledge can be jumped in its own direction only. The jump costs the landing cell's cost + 1.
@@ -55,23 +62,45 @@ its own move, and a counter only follows when its target is still standing. The 
 ## Fighting
 
 - **Damage, type matchups, STAB and stat stages** come from the Arena's battle engine (`previewDamage` over the ROM's own tables), one hit at a time.
-- **Accuracy and critical-hit chance (site choice).** They use the move's own accuracy (with the accuracy / evasion stages) and the move's own
-  critical-hit stage only. Abilities, items and weather do not change them in M1.
+- **Accuracy and critical-hit chance.** They use the move's own accuracy (with the accuracy / evasion stages) and the move's own critical-hit
+  stage; **rules version 3:** the engine's own ability and item hooks too (Compound Eyes, Keen Eye, Hustle, No Guard, Sand Veil ...), and a one-hit
+  KO move misses a target of higher level (the ROM rule). Weather does not exist on the grid.
+- **Abilities (rules version 3; the engine's hooks, `pokemonarena/js/engine_abilities.js`, on the ROM's ability slot of each unit).** Type
+  immunities from abilities (Levitate; Volt / Water Absorb heal 1/4; Flash Fire is fed and powers up the holder's Fire moves); contact abilities
+  (Static, Poison Point, Flame Body, Effect Spore, Rough Skin) on every contact hit, counters included; Intimidate at the start of its side's phase,
+  once on each foe within 2 cells; Sturdy / Endure; Inner Focus (no flinch), Shield Dust (no secondary), Serene Grace (double chance), Rock Head (no
+  recoil); status and confusion immunities (Limber, Insomnia, Vital Spirit, Immunity, Water Veil, Magma Armor, Own Tempo). The forecast shows an
+  immune target as 0 damage. Thunder Wave fails on a Ground type and a powder move on a Grass type as in the engine.
 - **Secondary effects, drain, recoil, status moves and berries** work: see "Status" below.
-- **Range (site choice).** A contact move hits an adjacent cell (range 1). A non-contact move hits range 1-2. A move that in the ROM hits "all
-  adjacent Pokemon" (target code 11) hits every unit next to the user, **your own included**. A move that in the ROM hits "both foes" (code 6)
-  hits the target and every foe next to it. Each target takes the full damage of one hit (no spread penalty).
-- **Moves that are off in M1 (site choice), shown greyed:**
-  - status moves other than raising your own stats, lowering a foe's stats, giving a major status or confusing (healing, screens, weather and the rest);
-  - damaging moves that are more than one plain hit: the user faints, a charge turn, a semi-invulnerable turn, a recharge or rampage turn, a crash
-    on a miss, two or more strikes, a delayed or a switching hit (`units.js` `offReason`). They wait for M2.
+- **Range (site choice).** A contact move hits an adjacent cell (range 1). A non-contact damaging move hits range 1-2. **Rules version 3:** a
+  status move, a stat-drop move (Leer, Growl, String Shot ...) and a sound move reach 1-3 (`reach.js rangeOf`; the move panel and STATUS show it).
+  A move that in the ROM hits "all adjacent Pokemon" (target code 11) hits every unit next to the user, **your own included**. A move that in the
+  ROM hits "both foes" (code 6) hits the target and every foe next to it; **rules version 3:** at 3/4 damage each when it hits more than one (the
+  engine's spread rule).
+- **Moves (rules version 3).** Every damaging move kind of the ROM now runs on the grid (`units.js gridKind`, `sim.js attack / afterUse`) except
+  Counter, Mirror Coat, Metal Burst, Bide and Nature Power; the support moves with no grid rule yet (weather, entry hazards, Substitute, Leech
+  Seed, Safeguard, Haze, Whirlwind / Roar, Baton Pass and the like: 99 of the Gen I-IV moves) stay greyed. The kinds:
+  multi-strike (2-5 by the engine's 35/35/15/15 odds, Double Kick 2, Triple Kick 3), recharge (Hyper Beam: the user's next phase is lost), rampage
+  (Thrash: one strike, then the user is confused), charge and semi-invulnerable moves (Solar Beam, Sky Attack, Dig, Fly: the strike lands now and
+  the user loses its next phase, the charge turn moved after the hit), the user faints (Self-Destruct, Explosion), crash on a miss (Jump Kick: 1/2
+  of the user's HP), Fake Out (the unit's first action of the battle only), Future Sight / Doom Desire (rolled now, lands at the start of the user's side's next phase),
+  U-turn (keeps the user's whole MOV), Focus Punch (fails if the user was hurt since its own phase), Sucker Punch (fails if the target cannot strike
+  back), one-hit KO moves (the ROM accuracy rule), Present (the engine's 40 / 80 / 120 or heal 1/4), Magnitude (the engine's draw). Self moves:
+  Recover-type heal (the ROM fraction), Rest, Protect / Detect (blocks every attack until its side's next phase; a second in a row fails), Endure,
+  Reflect / Light Screen (halve physical / special damage on the user until its side's next phase). A battle saved under version 2 keeps version 2's
+  greyed list (`units.js LEGACY_OFF_KINDS`).
 
   A greyed damaging move that is only out of range says NO TARGET in the move panel. Moves that raise the user's own stats work and use the ROM's
   stage changes.
 - **PP.** Each use costs 1 PP, however many units it hits. A move with no PP cannot be used.
 - **Counter (Fire Emblem rule, site choice).** After a single-target or both-foes attack, the unit attacked strikes back once if it is still standing
-  and has a damaging move that reaches the attacker from where it stands. It picks its best such move. A counter cannot be countered, and costs 1 PP.
-  All-adjacent moves (code 11) get no counter.
+  and has a damaging move that reaches the attacker from where it stands. It picks its best such move (or the move it EQUIPPED). A counter cannot be
+  countered, and costs 1 PP. All-adjacent moves (code 11) get no counter. **Rules version 3:** an asleep or frozen unit does not counter (a "fast
+  asleep" line, no draw); a paralysed one is stopped 1 in 4 and a confused one hits itself 33 in 100, both on the battle's own random stream; a unit
+  that FLINCHED loses its counter, not its next phase.
+- **Follow-up (rules version 3; Fire Emblem's doubling).** When the attacker's effective Speed (stages, paralysis) is at least 1.5 times the
+  defender's, it strikes again after the counter; when the DEFENDER is that much faster, it counters twice. One extra strike at most, only on a
+  single-target move that is not a recharge, charge, crash or U-turn move.
 - **The forecast** shows HP, the damage range (lowest roll to highest roll, no critical hit), the hit chance and the critical-hit chance for your
   attack and for the counter, before you confirm. A move that will hit more than one unit shows x2, x3 ... next to its name, and every unit it will
   hit stays dark on the map while you aim.
@@ -83,9 +112,9 @@ its own move, and a counter only follows when its target is still standing. The 
 |---|---|---|
 | Which moves | a damaging move's secondary effects (status, confusion, flinch, Tri Attack, stat changes) at the ROM's own chance; drain and recoil at the engine's percent; a status move aimed at foes (target code 1 or 6) that gives a major status (sleep, poison, toxic, burn, paralysis), confuses, or lowers stats | ROM move table through the engine (`engine_data.js` ADDITIONAL / EFFECTS / MOVE_ARGS) |
 | Status numbers | sleep 1-3 turns, freeze thaws 1 in 5, paralysis stops 1 in 4, poison 1/8, toxic n/16 growing, burn and frostbite 1/16, confusion 2-5 turns hitting itself 33 in 100 with a 40-power typeless hit; burn halves physical and frostbite special damage | the engine's values (`engine_data.js` E), copied into `status.js` |
-| Who is immune | Fire to burn; Ice to freeze and frostbite; Poison and Steel to poison; Electric to paralysis; a unit with a status cannot take another | engine `setStatus` (abilities, weather and terrain are not modelled) |
+| Who is immune | Fire to burn; Ice to freeze and frostbite; Poison and Steel to poison; Electric to paralysis; a unit with a status cannot take another; rules version 3: the abilities above | engine `setStatus` and the ability hooks (weather and terrain are not modelled) |
 | WHEN (site choice) | the ROM checks status at each move attempt; here a phase is that attempt. At the start of a side's phase, each of its units in order: poison / burn / frostbite take HP, then sleep, freeze, flinch, confusion and paralysis decide whether it may act this phase. A unit that may not is marked done (greyed) and the cursor skips it. A side none of whose units may act passes straight on | **site choice** |
-| Flinch (site choice) | a flinch costs the target its next phase; a counter hit never flinches | **site choice** |
+| Flinch (site choice) | rules version 3: a flinch cancels the target's counter to that attack; version 2: it cost the target its next phase | **site choice** |
 | Status moves (site choice) | aimed like a damaging move of the same target code; accuracy per target; no damage, so no counter | **site choice** |
 | Berries | a foe's ROM held berry: Oran-type (its ROM amount) and Sitrus (1/4) at half HP or less, the status cures, Persim and Lum; eaten once | ROM item hold effects (`engine_items.js` HOLD) |
 | After a battle (site choice) | status and confusion end with the battle; only HP is carried | **site choice** |
@@ -103,6 +132,13 @@ poison 25, confusion 30, 6 per stage of a drop while the stat is above -2), and 
 walks toward the nearest of your units, nearest by its OWN walk (a ledge it cannot climb back is not a way to you), and waits. The enemy draws no random
 numbers of its own. Only the battle rolls are random.
 
+**Rules version 3 (Fire Emblem / FFT's documented AI):** the knock-out bonus is scaled by the chance of the knock-out (hit chance x the share of
+rolls that kill), and a stop where the counter is expected to KILL the attacker costs its whole HP pool, so a foe no longer walks into a counter that
+kills it; an attack worth nothing or less is not taken. Stat drops (Leer, Growl) are used like status moves, and self moves (Harden, Recover,
+Protect ...) where the unit stands. Equal scores go to the stop fewer of your units can strike next phase, then the better terrain (DEF + AVO), then
+focus fire. A unit below a third of its HP with nothing worth doing pulls back to the safest stop; after acting, a unit with MOV left steps to the
+safest stop it can reach.
+
 ### Foe AI tags (genre track; site choices)
 
 Each story trainer's party carries one tag (`story.manifest.json` `trainers[].ai`, default ZONE). A wild Pokemon, an extra wild Pokemon and every foe of the
@@ -112,8 +148,9 @@ quick battle are CHARGE (the rule above). The STATUS screen of a foe names its t
 |---|---|
 | CHARGE | the rule above; on an equal score it hits a unit already hurt, then the one left with the lowest HP (focus fire) |
 | HOLD | never moves; attacks what is in reach from where it stands |
-| ZONE | the trainer's party sleeps (HOLD) until one of your units stands in a cell any of them could hit, or one of them is hurt; then it CHARGES. A party with no walk to any of your units at all (Sprout Tower 2F's two halves) does not wait: it walks to the cell of its own floor nearest you |
-| GUARD / BOSS | stays within 1 cell (or its starting distance) of the trainer's spot; fights what comes; below a third of its HP it falls back to the spot. The objective boss is BOSS |
+| ZONE | the trainer's party sleeps (HOLD) until one of your units stands in a cell any of them could hit, or one of them is hurt; then it CHARGES. Rules version 3: it also wakes on turn 4 by itself (`ai_tags.js WAKE_TURN`), and the whole stage wakes once the objective boss is hurt. A party with no walk to any of your units at all does not wait: it walks to the cell of its own floor nearest you |
+| GUARD | stays within 1 cell (or its starting distance) of the trainer's spot; fights what comes; below a third of its HP it falls back to the spot |
+| BOSS | as GUARD, but (rules version 3) it never falls back, always fights what it can reach, and focus-fires. The objective boss is BOSS |
 
 The tags choose among the same (stop, move, target) candidates; they draw no random numbers, so a replay is unchanged.
 
@@ -302,14 +339,20 @@ miss ignores AVO. Elevation 0 and 15 are the ROM's "any level" and never count a
 | Objective | Win | Lose |
 |---|---|---|
 | ROUT (default; old saves) | every foe down | every unit of yours down |
-| DEFEAT (boss) | the trainer's last Pokemon (the BOSS) down; the others may still stand | routed |
+| DEFEAT (boss) | the trainer's STRONGEST Pokemon (the highest level, ties to the later one: the BOSS) down; the others may still stand | routed |
 | SURVIVE n TURNS | the start of your phase on turn n+1 | routed |
 | HOLD THE MARK n TURNS (defend) | as SURVIVE | routed, or a foe on the mark when a phase ends |
 | SEIZE | a unit of yours ends its action on the mark | routed |
 
 The objective is shown as a banner when the battle opens and on STATUS (map menu), with the turn count, ALLY n, FOE n and every unit by Speed.
 Story content: Violet Gym and Sprout Tower 3F are DEFEAT (Falkner's Pidgeotto; Sage Li's Bellsprout); Route 31 is SURVIVE 6 TURNS with 2 extra wild
-Pokemon from the route's ROM land table; Route 30 fields 4 foes. VERSUS and the quick battle are ROUT.
+Pokemon from the route's ROM land table; Route 30 fields 4 foes. Cherrygrove (the rival, a lone starter against his) is SURVIVE 3 TURNS against a
+CHARGING rival: the opening lesson is to last (step back, Leer, trade on your terms), not to win a coin-flip duel; beating him still wins. Sprout Tower 2F is SEIZE the ladder up (the stage starts at the west ladder, the
+floor the ROM joins to it, against the sage there and 2 extra wild Pokemon; the walled-off centre floor is not part of it). Kanto: Brock and Misty are
+DEFEAT; Route 3 west is HOLD THE MARK 7 TURNS (the gate you came in by); Mt. Moon 1F is SEIZE the ladder down (from the B1F ladder, the three
+trainers of the floor it joins); Mt. Moon B2F is DEFEAT (the trainer at the fossils, ROM trainer 170); Nugget Bridge is SEIZE its north end; Viridian Forest east
+fields 4 foes. Every story stage has a CHARGE party (or charging wild Pokemon). Every stage's foes can be walked to from where you start
+(`tools/pokemonTactics_ai_test.mjs` for Johto and `tools/pokemonTactics_uv_test.mjs` for Kanto check it on the ROM). VERSUS and the quick battle are ROUT.
 
 ### Turn limit, TIME UP and RETREAT
 
@@ -317,7 +360,11 @@ A campaign ROUT, DEFEAT or SEIZE stage has a limit of 30 turns. When turn 31 sta
 the map menu (campaign only) asks first (NO is the default) and leaves the stage. A retreat costs nothing and gains nothing: the roster comes back as it
 went in (EXP earned in that battle included: a retreat is like a loss's BACK), the stage stays uncleared, and the battle is removed from the save.
 
-### Saves from before these rules (rules version 2)
+### Saves from before these rules (rules version 2, rules version 3)
+
+**Rules version 3** (`sim.js RULES_VERSION = 3`: act-then-move, follow-ups, the counter status gate, flinch, abilities, every move kind, GUARD / EQUIP,
+MOV from Speed stages, ranges 1-3, the version-3 AI) applies to battles begun under it. A battle saved under version 2 resumes as `plain` (version 1
+rules, as below): the existing mechanism, so its command log may not replay exactly under the old rules and is then dropped as below.
 
 These rules, together with the status layer ("Status": conditions, secondary effects, drain / recoil, status moves), are combat rules version 2
 (`sim.js RULES_VERSION`). A battle save records the version it is played under (`battle.genre.gr`, quick save

@@ -23,8 +23,9 @@
           "map": { "group": 0, "num": 1 },
           "rect": { "x": 34, "y": 4, "w": 28, "h": 20 },
           "entryWarp": 1,
+          "objective": { "kind": "survive", "turns": 3 },
           "trainers": [
-            { "id": 0, "coord": 3, "script": 0, "introAt": 3615628 }
+            { "id": 0, "coord": 3, "script": 0, "introAt": 3615628, "ai": "charge" }
           ]
         },
         {
@@ -54,10 +55,11 @@
           "id": "sprout2",
           "map": { "group": 24, "num": 3 },
           "rect": { "x": 0, "y": 0, "w": 21, "h": 18 },
-          "entryWarp": 3,
+          "entryWarp": 0,
+          "objective": { "kind": "seize", "cell": [10, 16] },
+          "extraWild": 2,
           "trainers": [
-            { "id": 491, "object": 1, "script": 3760275 },
-            { "id": 222, "object": 2, "script": 3760226 }
+            { "id": 491, "object": 1, "script": 3760275, "ai": "guard" }
           ]
         },
         {
@@ -80,7 +82,7 @@
           "entryWarp": 0,
           "objective": { "kind": "boss", "trainer": 2 },
           "trainers": [
-            { "id": 9, "object": 3, "script": 3844810 },
+            { "id": 9, "object": 3, "script": 3844810, "ai": "charge" },
             { "id": 358, "object": 2, "script": 3844859 },
             { "id": 19, "object": 1, "script": 3844927, "introAt": 3844919, "ai": "boss" }
           ]
@@ -123,7 +125,7 @@
           "rect": { "x": 0, "y": 0, "w": 13, "h": 14 },
           "entryWarp": 0,
           "trainers": [
-            { "id": 0, "rival": "lab", "object": 8 }
+            { "id": 0, "rival": "lab", "object": 8, "ai": "charge" }
           ]
         },
         {
@@ -131,8 +133,9 @@
           "map": { "group": 1, "num": 0 },
           "rect": { "x": 34, "y": 25, "w": 18, "h": 26 },
           "entryCell": [43, 49],
+          "foeCap": 4,
           "trainers": [
-            { "id": 102, "object": 3, "script": 1443185 },
+            { "id": 102, "object": 3, "script": 1443185, "ai": "charge" },
             { "id": 103, "object": 4, "script": 1443208 }
           ]
         },
@@ -142,7 +145,7 @@
           "rect": { "x": 2, "y": 4, "w": 24, "h": 26 },
           "entryCell": [14, 28],
           "trainers": [
-            { "id": 104, "object": 5, "script": 1443231 },
+            { "id": 104, "object": 5, "script": 1443231, "ai": "charge" },
             { "id": 532, "object": 10, "script": 1443277 }
           ]
         },
@@ -152,7 +155,7 @@
           "rect": { "x": 0, "y": 0, "w": 13, "h": 16 },
           "entryWarp": 1,
           "trainers": [
-            { "id": 142, "object": 2, "script": 1484350 }
+            { "id": 142, "object": 2, "script": 1484350, "ai": "charge" }
           ]
         },
         {
@@ -160,8 +163,9 @@
           "map": { "group": 6, "num": 2 },
           "rect": { "x": 0, "y": 0, "w": 13, "h": 16 },
           "entryWarp": 1,
+          "objective": { "kind": "boss", "trainer": 0 },
           "trainers": [
-            { "id": 414, "object": 1, "script": 1484192 }
+            { "id": 414, "object": 1, "script": 1484192, "ai": "boss" }
           ]
         },
         {
@@ -170,7 +174,7 @@
           "rect": { "x": 14, "y": 2, "w": 28, "h": 17 },
           "entryCell": [39, 16],
           "trainers": [
-            { "id": 0, "rival": "route22", "object": 1 }
+            { "id": 0, "rival": "route22", "object": 1, "ai": "charge" }
           ]
         },
         {
@@ -178,19 +182,20 @@
           "map": { "group": 3, "num": 21 },
           "rect": { "x": 0, "y": 2, "w": 28, "h": 15 },
           "entryCell": [1, 10],
+          "objective": { "kind": "defend", "cell": [1, 10], "turns": 7 },
           "trainers": [
-            { "id": 105, "object": 8, "script": 1741893 },
-            { "id": 89, "object": 9, "script": 1741769 },
-            { "id": 116, "object": 7, "script": 1742079 }
+            { "id": 105, "object": 8, "script": 1741893, "ai": "charge" },
+            { "id": 89, "object": 9, "script": 1741769, "ai": "charge" },
+            { "id": 116, "object": 7, "script": 1742079, "ai": "charge" }
           ]
         },
         {
           "id": "route3-east",
           "map": { "group": 3, "num": 21 },
           "rect": { "x": 22, "y": 2, "w": 28, "h": 16 },
-          "entryCell": [24, 14],
+          "entryCell": [22, 4],
           "trainers": [
-            { "id": 117, "object": 4, "script": 1742141 },
+            { "id": 117, "object": 4, "script": 1742141, "ai": "charge" },
             { "id": 107, "object": 3, "script": 1742017 },
             { "id": 90, "object": 6, "script": 1741831 }
           ]
@@ -198,23 +203,24 @@
         {
           "id": "mtmoon-1f",
           "map": { "group": 1, "num": 1 },
-          "rect": { "x": 2, "y": 8, "w": 20, "h": 24 },
-          "entryCell": [12, 30],
+          "rect": { "x": 2, "y": 2, "w": 34, "h": 20 },
+          "entryWarp": 1,
+          "objective": { "kind": "seize", "cell": [5, 6] },
           "trainers": [
-            { "id": 108, "object": 5, "script": 1443434 },
+            { "id": 120, "object": 4, "script": 1443365, "ai": "charge" },
             { "id": 91, "object": 6, "script": 1443342 },
-            { "id": 181, "object": 7, "script": 1443319 }
+            { "id": 181, "object": 7, "script": 1443319, "ai": "guard" }
           ]
         },
         {
           "id": "mtmoon-b2f",
           "map": { "group": 1, "num": 3 },
-          "rect": { "x": 6, "y": 8, "w": 20, "h": 24 },
-          "entryWarp": 2,
+          "rect": { "x": 2, "y": 3, "w": 20, "h": 20 },
+          "entryWarp": 3,
+          "objective": { "kind": "boss", "trainer": 1 },
           "trainers": [
-            { "id": 351, "object": 5, "script": 1443812 },
-            { "id": 352, "object": 7, "script": 1443835 },
-            { "id": 170, "object": 3, "script": 1443567 }
+            { "id": 351, "object": 5, "script": 1443812, "ai": "charge" },
+            { "id": 170, "object": 3, "script": 1443567, "ai": "boss" }
           ]
         },
         {
@@ -223,7 +229,7 @@
           "rect": { "x": 12, "y": 0, "w": 24, "h": 18 },
           "entryCell": [23, 13],
           "trainers": [
-            { "id": 0, "rival": "cerulean", "object": 8 }
+            { "id": 0, "rival": "cerulean", "object": 8, "ai": "charge" }
           ]
         },
         {
@@ -231,8 +237,9 @@
           "map": { "group": 3, "num": 43 },
           "rect": { "x": 3, "y": 14, "w": 14, "h": 22 },
           "entryCell": [11, 35],
+          "objective": { "kind": "seize", "cell": [10, 14] },
           "trainers": [
-            { "id": 92, "object": 4, "script": 1742327 },
+            { "id": 92, "object": 4, "script": 1742327, "ai": "charge" },
             { "id": 122, "object": 3, "script": 1742451 },
             { "id": 144, "object": 2, "script": 1742637 }
           ]
@@ -243,7 +250,7 @@
           "rect": { "x": 0, "y": 0, "w": 17, "h": 20 },
           "entryWarp": 1,
           "trainers": [
-            { "id": 234, "object": 1, "script": 1485659 },
+            { "id": 234, "object": 1, "script": 1485659, "ai": "charge" },
             { "id": 150, "object": 2, "script": 1485636 }
           ]
         },
@@ -252,8 +259,9 @@
           "map": { "group": 7, "num": 5 },
           "rect": { "x": 0, "y": 0, "w": 17, "h": 20 },
           "entryWarp": 1,
+          "objective": { "kind": "boss", "trainer": 0 },
           "trainers": [
-            { "id": 415, "object": 3, "script": 1485486 }
+            { "id": 415, "object": 3, "script": 1485486, "ai": "boss" }
           ]
         }
       ],

@@ -11,6 +11,7 @@ const { step } = await tmod('sim.js');
 const { createFoeAi } = await tmod('foe_ai.js');
 const { stance, awake, stranded, tagOf } = await tmod('ai_tags.js');
 const { dangerOf } = await tmod('danger.js');
+const TR = await tmod('terrain.js');
 const combat = quick.combat;
 const man = (W, a, b) => Math.abs((a % W) - (b % W)) + Math.abs(((a / W) | 0) - ((b / W) | 0));
 
@@ -26,6 +27,20 @@ function fifty(st, tags, turns = 50) {
   return { log, states, end: st };
 }
 const stageState = (id, seed = 1) => campaignStage(id, { seed, level: 9 }).inner.sim;
+
+/** (F71) Every foe of a story stage can be met on foot: from the player's first unit, by the ROM step rule (terrain.js stepTo: ledges one way,
+ *  heights, walls), some cell next to the foe is reachable, and so is a SEIZE / DEFEND mark. -> the stuck foe ids (and 'mark'). */
+function stuckOf(sim) {
+  const t = sim.terrain, p = sim.units.find((u) => u.side === 0), seen = new Set([p.cell]), q = [p.cell];
+  while (q.length) { const x = q.shift(); for (const d of TR.DIRS) { const r = TR.stepTo(t, p, x, d); if (r && !seen.has(r.to)) { seen.add(r.to); q.push(r.to); } } }
+  const near = (c) => seen.has(c) || TR.DIRS.some((d) => seen.has(TR.neighbor(t.w, t.h, c, d)));
+  const out = sim.units.filter((u) => u.side === 1 && u.alive && !near(u.cell)).map((u) => u.id);
+  if (sim.objective && Number.isInteger(sim.objective.cell) && !seen.has(sim.objective.cell)) out.push('mark');
+  return out;
+}
+/* 0. (F71) every Johto story stage's foes and mark can be walked to from where you start */
+for (const st of G.story.stages) { const stuck = stuckOf(stageState(st.id)); c.eq(stuck, [], 'stage ' + st.id + ': every foe (and the objective mark) can be met on foot from the deploy'); }
+
 
 /* 1. HOLD never moves over 50 turns (Route 30, every trainer HOLD) */
 {
@@ -73,13 +88,15 @@ const stageState = (id, seed = 1) => campaignStage(id, { seed, level: 9 }).inner
   c.ok(worst <= 0, 'BOSS: over 50 turns no unit of Falkner\'s leaves 1 cell of its anchor (worst overshoot ' + worst + ')');
   c.eq(tagOf(boss[0], tags), 'boss', 'the tag reads boss');
 }
-/* 4. a stranded foe (no path to you) walks to the nearest cell of its own floor (the Sprout Tower 2F deadlock) */
+/* 4. a stranded foe (no path to you) walks to the nearest cell of its own floor (the old Sprout Tower 2F deadlock: the stage now starts at the
+   west ladder with the west sage only, RULES.md "Zones"; the test puts one of his party on the walled-off centre floor, where Sage Nico stood) */
 {
-  const st = stageState('sprout2', 2);
-  const nico = st.units.filter((u) => u.side === 1 && u.trainer === 1);
+  const st = JSON.parse(JSON.stringify(stageState('sprout2', 2)));
+  const W0 = st.terrain.w, nico = [st.units.find((u) => u.side === 1 && u.trainer === 0)];
+  nico[0].cell = 3 * W0 + 14;                                       // map (14, 3): the centre floor, no path to the west column
   const goal = stranded(st, nico[0]);
-  c.ok(goal >= 0, 'Sprout 2F: Sage Nico\'s group has no path to you (stranded), goal cell ' + goal);
-  const tags = { trainers: ['zone', 'zone'] };
+  c.ok(goal >= 0, 'Sprout 2F: a foe on the centre floor has no path to you (stranded), goal cell ' + goal);
+  const tags = { trainers: ['zone'] };
   c.ok(stance(st, nico[0], tags).mode === 'charge', 'a stranded ZONE foe does not wait to be found');
   const W = st.terrain.w, before = man(W, nico[0].cell, goal);
   const r = fifty(st, tags, 4);

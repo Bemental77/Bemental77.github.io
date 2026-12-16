@@ -16,8 +16,10 @@
 // Accuracy mirrors engine_exec.js checkAccuracy without abilities, items or weather. Pure ES module: no DOM, no clock, no storage.
 
 import { createBattle, E } from '../../pokemonarena/js/engine.js';
-import { applyAccStage } from '../../pokemonarena/js/engine_calc.js';
-import { STAT_STAGE_RATIOS } from '../../pokemonarena/js/engine_data.js';
+import { applyAccStage, pokeMod, chain } from '../../pokemonarena/js/engine_calc.js';
+import { STAT_STAGE_RATIOS, EFFECTS, T as TY } from '../../pokemonarena/js/engine_data.js';
+import { MOVE_KINDS } from '../../pokemonarena/js/engine_moves.js';
+import { targetsOf } from './reach.js';
 import { resolveRuleset } from '../../pokemonarena/js/rules.js';
 import { moveValue } from '../../pokemonarena/js/ai.js';
 import { itemReason } from '../../pokemonarena/js/engine_support.js';
@@ -50,6 +52,7 @@ export function createCombat(pack, host = null) {
     for (const k of STAGE_KEYS) sg[k] = unit.stages && Number.isInteger(unit.stages[k]) ? unit.stages[k] : 0;
     mon.sg = sg;
     mon.s = Number.isInteger(unit.st) ? unit.st : 0;
+    if (mon.v) mon.v.ff = unit.ff ? 1 : 0;                  // (rules version 3) Flash Fire's boost, once a Fire move fed it
   }
   function prepared(att, def) {
     const b = battleFor(att, def);
@@ -62,12 +65,99 @@ export function createCombat(pack, host = null) {
     if (!mv) throw new RangeError('unknown move ' + String(moveId));
     return mv;
   }
-  /** The accuracy check's percentage after stages, or 100 when the move cannot miss (accuracy 0) or the staged value reaches 100. Never below 1. */
-  function hitPctOf(mv, att, def) {
+  /** The accuracy check's percentage (engine_exec.js checkAccuracy, as a percent instead of a draw): 100 when the move cannot miss, else the move's
+   *  accuracy at the accuracy / evasion stages (Keen Eye ignores a raised evasion), then the ability and item modifiers (Compound Eyes, Hustle,
+   *  Sand Veil's 'evade' hook ...), never below 1. OHKO moves: 0 against a higher level, else 30 + the level difference (ohkoHit). No weather on the
+   *  grid. With no battle (`b` null, the rules of version 2) only the stages apply, as before. */
+  function hitPctOf(mv, att, def, b = null) {
+    const ef = EFFECTS[mv.effect], K = ef ? MOVE_KINDS[ef.kind] : null;
+    if (b && K && K.ohko) {
+      if (def.level > att.level) return 0;
+      const base = mv.type === TY.ICE && !(pack.species[att.species] && pack.species[att.species].types.includes(TY.ICE)) ? 20 : 30;
+      return Math.max(1, Math.min(100, base + att.level - def.level));
+    }
     if (mv.accuracy === 0 || mv.accuracy === undefined) return 100;
-    const acc = applyAccStage(mv.accuracy, ((att.stages && att.stages.acc) || 0) - ((def.stages && def.stages.eva) || 0));
+    let aStage = (att.stages && att.stages.acc) || 0, eStage = (def.stages && def.stages.eva) || 0;
+    if (!b) { const acc0 = applyAccStage(mv.accuracy, aStage - eStage); return acc0 >= 100 ? 100 : Math.max(1, acc0); }
+    const sb = b.scratch(), user = sb.act(0), t = sb.act(1);
+    const c = sb.makeCtx(0, mv, ef, K || {}, {});
+    { const sh = sb.abFn(user, 'sureHit'); if (sh && sh(sb, c)) return 100; }
+    if (sb.abFn(user, 'noGuard') || sb.abFn(t, 'noGuard')) return 100;
+    if (sb.abFn(user, 'ignoreEva')) eStage = eStage > 0 ? 0 : eStage;
+    if (sb.abFn(t, 'unaware', true)) aStage = 0;
+    if (sb.abFn(user, 'unaware')) eStage = 0;
+    let acc = applyAccStage(K && K.acc ? K.acc(c) : mv.accuracy, aStage - eStage);
+    const mods = [];
+    const af = sb.abFn(user, 'acc'); if (af) { const r = af(sb, c); if (r) mods.push(r); }
+    const efn = sb.abFn(t, 'evade', true); if (efn) { const r = efn(sb, c); if (r) mods.push(r); }
+    const ia = sb.itFn(user, 'acc'); if (ia) { const r = ia(sb, c); if (r) mods.push(r); }
+    const ie = sb.itFn(t, 'evade'); if (ie) { const r = ie(sb, c); if (r) mods.push(r); }
+    if (mods.length) acc = pokeMod(acc, chain(mods));
     return acc >= 100 ? 100 : Math.max(1, acc);
   }
+  /** ONE hit's damage, as engine.js previewDamage computes it, plus what rules version 3 needs from the real hit (engine_exec.js runDamage):
+   *    o.roll / o.crit   as previewDamage;   o.bp   a power already drawn (Magnitude, Present);   o.hit   the strike index (Triple Kick's power)
+   *    o.chain           Rollout / Fury Cutter: how many times in a row the unit has used it
+   *  and the target's ABILITY immunities in runDamage's order (the 'immune' hook -- Levitate, Volt / Water Absorb, Flash Fire, Wonder Guard,
+   *  Soundproof --, then 'firstHit', then the powder rule). -> { d, immune: null | 'ability' | 'powder', sb (the scratch battle the hook ran on) } */
+  function calc(b, moveId, o) {
+    const mv = pack.moves[moveId], ef = EFFECTS[mv.effect], K = ef ? MOVE_KINDS[ef.kind] : null;
+    if (!K || !K.dmg) return { d: b.previewDamage(0, moveId, { roll: o.roll, crit: o.crit }), immune: null };
+    const sb = b.scratch();
+    const user = sb.act(0), target = sb.act(1);
+    if (user.hp <= 0 || target.hp <= 0) return { d: 0, immune: null };
+    if (o.chain > 0) { if (ef.kind === 'furycutter') user.v.fc = o.chain; else if (ef.kind === 'rollout') user.v.roll = { mv: moveId, n: o.chain }; }
+    const c = sb.makeCtx(0, mv, ef, K, {});
+    c.crit = !!o.crit; c.roll = Number.isInteger(o.roll) ? o.roll : 0;
+    const tc = sb.abFn(user, 'moveType');
+    if (tc) { const nt = tc(sb, user, c); if (nt !== undefined && nt !== c.type) { c.type = nt.type !== undefined ? nt.type : nt; if (nt.boost) c.typeBoost = nt.boost; } }
+    if (K.type) { const nt = K.type(c); if (nt !== undefined) c.type = nt; }
+    if (K.cat) { const nc = K.cat(c); if (nc !== undefined) c.cat = nc; }
+    if (o.bp > 0) c.bp = o.bp; else if (K.previewPrep) K.previewPrep(c); else if (K.prep) K.prep(c);
+    if (c.skip) return { d: 0, immune: null };
+    if (K.perHit) K.perHit(c, o.hit | 0);
+    let ee = sb.typeEff(c.type, target, c);
+    c.effInfo = ee; c.eff = ee.prod;
+    if (ee.prod === 0) { const f0 = sb.abFn(target, 'immune', true); return { d: 0, immune: f0 && f0(sb, c) ? 'ability' : null, sb }; }
+    const imf = sb.abFn(target, 'immune', true);
+    if (imf && imf(sb, c)) return { d: 0, immune: 'ability', sb };
+    if (mv.power > 0) { const fh = sb.abFn(target, 'firstHit', true); if (fh && fh(sb, c)) return { d: 0, immune: 'ability', sb }; }
+    if (mv.flags.powder && (sb.hasType(target, TY.GRASS) || sb.abFn(target, 'overcoat', true) || sb.itFn(target, 'goggles'))) return { d: 0, immune: 'powder', sb };
+    if (K.damage) { const f = K.previewDamage ? K.previewDamage(c) : K.damage(c); return { d: f >= 0 ? f : 0, immune: null }; }
+    let d = sb.calcDamage(c);
+    if (K.survive1 && d >= target.hp) d = target.hp - 1;
+    return { d, immune: null };
+  }
+  /** What an absorbing ability did on the scratch battle (Volt / Water Absorb heal, Flash Fire's flag, Lightning Rod / Motor Drive / Sap Sipper's
+   *  stage): { hp, stages, ff } or null. */
+  function absorbOf(def, sb) {
+    if (!sb) return null;
+    const m = sb.act(1), stages = {};
+    let moved = false;
+    for (const k of STAGE_KEYS) { const was = (def.stages && def.stages[k]) | 0; if ((m.sg[k] | 0) !== was) { stages[k] = m.sg[k] | 0; moved = true; } }
+    const ff = !!(m.v && m.v.ff) && !def.ff;
+    if (m.hp === def.hp && !moved && !ff) return null;
+    return { hp: Math.max(0, Math.min(def.maxHp, m.hp)), stages: moved ? stages : null, ff };
+  }
+  /** Rules version 3 modifiers on a hit's damage: a SCREEN on the defender (Reflect: physical, Light Screen: special, Aurora Veil: both) halves it;
+   *  a unit on GUARD takes 2/3; a both-foes move (code 6) that will hit more than one unit does 3/4 to each (the ROM's doubles spread rule). */
+  function modsOf(att, def, mv, state) {
+    if (!state || state.plain) return 1;
+    let f = 1;
+    const sc = def.scr;
+    if (sc && mv.category !== 2) { const cat = mv.category; if ((sc[2] | 0) > 0 || (sc[cat] | 0) > 0) f *= 0.5; }
+    if (def.guard === 'guard') f *= 2 / 3;                                                 // GUARD (sim.js): 2/3 damage until its next phase
+    if (mv.target === 6) {
+      const k = att.moves ? att.moves.findIndex((x) => x.id === mv.id) : -1;
+      if (k >= 0 && state.units && state.units.some((x) => x.id === att.id)) {
+        const n = targetsOf(state, att.id, k, att.cell, def.cell).length;
+        if (n > 1) f *= 0.75;
+      }
+    }
+    return f;
+  }
+  const v3 = (state) => !!(state && state.terrain && !state.plain);
+  const chainOf = (att, mv) => (att.chain && att.chain.mv === mv.id ? att.chain.n | 0 : 0);
   // the crit stage: the move's own, plus the attacker's held item (Scope Lens, Leek, Lucky Punch: the engine's critBoost hook)
   function critOddsOf(mv, b) {
     let st = mv.critStage | 0;
@@ -82,18 +172,51 @@ export function createCombat(pack, host = null) {
   // [genre:terrain] end
   function forecast(att, def, moveId, state = null) {
     const mv = moveOf(moveId), b = prepared(att, def);
-    const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
-    return applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) }, fxOf(state, att, def), sure(mv));   // [genre:terrain] (applyFx)
+    if (!v3(state)) {                                                                       // the rules of versions 1-2 (and no state): as before
+      const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
+      return applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b) }, fxOf(state, att, def), sure(mv));   // [genre:terrain] (applyFx)
+    }
+    const chainN = chainOf(att, mv), f = modsOf(att, def, mv, state);
+    const first = calc(b, moveId, { roll: 0, crit: false, chain: chainN });
+    if (first.immune) return { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: critOddsOf(mv, b), immune: first.immune };
+    const pv = (roll, crit) => Math.floor(calc(b, moveId, { roll, crit, chain: chainN }).d * f);
+    const out = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def, b), critOdds: critOddsOf(mv, b) }, fxOf(state, att, def), sure(mv) || hitPctOf(mv, att, def, b) === 0);
+    if (hitPctOf(mv, att, def, b) === 0) out.hitPct = 0;                                    // (an OHKO move on a higher level: it cannot hit)
+    return out;
   }
 
-  function resolve(att, def, moveId, rand, state = null) {
+  /** -> { hit, crit, roll, damage, immune?, absorb?, heal? }. Rules version 3 (a state that is not plain): the ability immunity first (no draw), then
+   *  accuracy, then a random power (Magnitude, Present: the engine's own tables), then the crit and the roll. `o.hit` = the strike index. */
+  function resolve(att, def, moveId, rand, state = null, o = null) {
     const fx = fxOf(state, att, def);                                                       // [genre:terrain]
-    const mv = moveOf(moveId), hitPct = fx && !sure(mv) ? Math.max(0, Math.min(100, hitPctOf(mv, att, def) - fx.avo)) : hitPctOf(mv, att, def);   // [genre:terrain]
-    if (hitPct < 100 && !(rand(100) < hitPct)) return { hit: false, crit: false, roll: -1, damage: 0 };
-    const b = prepared(att, def);
-    const crit = rand(critOddsOf(mv, b)) === 0;
+    const mv = moveOf(moveId);
+    if (!v3(state)) {
+      const hitPct = fx && !sure(mv) ? Math.max(0, Math.min(100, hitPctOf(mv, att, def) - fx.avo)) : hitPctOf(mv, att, def);   // [genre:terrain]
+      if (hitPct < 100 && !(rand(100) < hitPct)) return { hit: false, crit: false, roll: -1, damage: 0 };
+      const b = prepared(att, def);
+      const crit = rand(critOddsOf(mv, b)) === 0;
+      const roll = rand(16);
+      return { hit: true, crit, roll, damage: fxDamage(b.previewDamage(0, moveId, { roll, crit }), fx) };   // [genre:terrain] (fxDamage)
+    }
+    const b = prepared(att, def), chainN = chainOf(att, mv), hitIdx = o && o.hit ? o.hit | 0 : 0;
+    const probe = calc(b, moveId, { roll: 0, crit: false, chain: chainN, hit: hitIdx });
+    if (probe.immune) return { hit: true, crit: false, roll: -1, damage: 0, immune: probe.immune, absorb: absorbOf(def, probe.sb) };
+    const h0 = hitPctOf(mv, att, def, b);
+    const hitPct = fx && !sure(mv) && h0 > 0 ? Math.max(0, Math.min(100, h0 - fx.avo)) : h0;
+    if (!(o && o.noAcc) && (hitPct <= 0 || (hitPct < 100 && !(rand(100) < hitPct)))) return { hit: false, crit: false, roll: -1, damage: 0 };   // (o.noAcc: a later strike of a multi-strike move: one accuracy check, as the ROM)
+    const ef = EFFECTS[mv.effect];
+    let bp = 0;
+    if (ef && ef.kind === 'magnitude') { const r = rand(100); const lv = r < 5 ? 4 : r < 15 ? 5 : r < 35 ? 6 : r < 65 ? 7 : r < 85 ? 8 : r < 95 ? 9 : 10; bp = [10, 30, 50, 70, 90, 110, 150][lv - 4]; }
+    if (ef && ef.kind === 'present') {
+      const r = rand(100);
+      if (r >= 80) return { hit: true, crit: false, roll: -1, damage: 0, heal: Math.max(1, Math.floor(def.maxHp / 4)) };   // (Present heals the target 1/4)
+      bp = r < 40 ? 40 : r < 70 ? 80 : 120;
+    }
+    const K = ef ? MOVE_KINDS[ef.kind] : null;
+    const crit = K && K.noCrit ? false : rand(critOddsOf(mv, b)) === 0;
     const roll = rand(16);
-    return { hit: true, crit, roll, damage: fxDamage(b.previewDamage(0, moveId, { roll, crit }), fx) };   // [genre:terrain] (fxDamage)
+    const d = calc(b, moveId, { roll, crit, chain: chainN, bp, hit: hitIdx }).d;
+    return { hit: true, crit, roll, damage: fxDamage(Math.floor(d * modsOf(att, def, mv, state)), fx) };   // [genre:terrain] (fxDamage)
   }
 
   const abName = (id) => (pack.abilities[id] ? pack.abilities[id].name : '');
@@ -168,7 +291,7 @@ export function createCombat(pack, host = null) {
 
   /** [genre:terrain] with the sim state, the defender's terrain AVO comes off a status move's HIT too (as off a damaging or a foeStat move's) */
   function accuracy(att, def, moveId, state = null) {
-    const mv = moveOf(moveId), fx = fxOf(state, att, def), h = hitPctOf(mv, att, def);
+    const mv = moveOf(moveId), fx = fxOf(state, att, def), h = v3(state) ? hitPctOf(mv, att, def, prepared(att, def)) : hitPctOf(mv, att, def);
     return fx && !sure(mv) ? Math.max(0, Math.min(100, h - fx.avo)) : h;
   }
   /** engine.js canMove's confusion hit: floor(floor(floor(2L/5+2) * 40 * A / D) / 50) + 2 with the unit's own staged Attack and Defense, then the roll
@@ -182,5 +305,58 @@ export function createCombat(pack, host = null) {
     return Math.max(1, d);
   }
 
-  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */ };
+  /* ---- rules version 3: the ROM engine's ABILITY hooks on the grid (RULES.md "Abilities"). Each runs on a scratch copy of the pair's battle;
+   *  the ones that are random draw through `rand` (sim.js rand on state.rng), so a replay draws the same numbers. ---- */
+  /** The defender's hit reaction after a damaging hit that dealt `dealt` (Static, Poison Point, Flame Body, Effect Spore, Rough Skin on CONTACT;
+   *  Weak Armor, Stamina, Justified ...): -> { att: { st, hp, stages }, def: { stages } } (only what changed) or null. */
+  function onHit(att, def, moveId, dealt, rand) {
+    const b = prepared(att, def).scratch();
+    b.rand = rand;
+    const um = b.act(0), dm = b.act(1);
+    const f = b.abFn(dm, 'onHit', true);
+    if (!f) return null;
+    const mv = moveOf(moveId), ef = EFFECTS[mv.effect], K = (ef && MOVE_KINDS[ef.kind]) || {};
+    const c = b.makeCtx(0, mv, ef, K, {});
+    f(b, c, dealt);
+    const diff = (unit, m) => {
+      const out = {};
+      if ((m.s | 0) !== ((unit.st | 0))) out.st = m.s | 0;
+      if (m.hp !== unit.hp) out.hp = Math.max(0, m.hp);
+      const sg = {}; let moved = false;
+      for (const k of STAGE_KEYS) { const was = (unit.stages && unit.stages[k]) | 0; if ((m.sg[k] | 0) !== was) { sg[k] = m.sg[k] | 0; moved = true; } }
+      if (moved) out.stages = sg;
+      return Object.keys(out).length ? out : null;
+    };
+    const a = diff(att, um), d = diff(def, dm);
+    return a || d ? { att: a, def: d } : null;
+  }
+  /** Intimidate (and any other 'onStart' entry ability that lowers the foe: the engine's own hook) of `holder` on `foe`: -> { stages } or null;
+   *  the foe's own ability may block it (Own Tempo, Inner Focus, Oblivious, Clear Body ...). */
+  function intimidate(holder, foe) {
+    if (holder.ability !== 'Intimidate') return null;
+    const b = prepared(holder, foe).scratch();
+    const hm = b.act(0), fm = b.act(1), f = b.abFn(hm, 'onStart');
+    if (!f) return null;
+    f(b, hm);
+    const stages = {}; let moved = false;
+    for (const k of STAGE_KEYS) { const was = (foe.stages && foe.stages[k]) | 0; if ((fm.sg[k] | 0) !== was) { stages[k] = fm.sg[k] | 0; moved = true; } }
+    return moved ? { stages } : { stages: null, blocked: true };
+  }
+  /** The flags status.js afterHit and sim.js read: the defender's Shield Dust / Inner Focus / Sturdy, the attacker's Serene Grace / Rock Head. */
+  function abilityFlags(att, def) {
+    const b = prepared(att, def), um = b.act(0), dm = b.act(1);
+    return { shieldDust: !!b.abFn(dm, 'shieldDust', true), innerFocus: !!b.abFn(dm, 'innerFocus', true), sturdy: !!b.abFn(dm, 'sturdy', true),
+      serene: !!b.abFn(um, 'serene'), rockHead: !!b.abFn(um, 'rockHead') };
+  }
+  /** A status move's own immunity (engine_moves.js status.use): a POWDER move on a Grass type (or Overcoat), an Electric status move on a target its
+   *  type cannot touch (Thunder Wave on a Ground type). -> 'immune' or null. */
+  function statusImmune(att, def, moveId) {
+    const mv = moveOf(moveId), b = prepared(att, def), t = b.act(1);
+    if (mv.flags && mv.flags.powder && (b.hasType(t, TY.GRASS) || b.abFn(t, 'overcoat', true) || b.itFn(t, 'goggles'))) return 'immune';
+    if (mv.type === TY.ELECTRIC && b.typeEff(TY.ELECTRIC, t, null).prod === 0) return 'immune';
+    return null;
+  }
+
+  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */,
+    onHit, intimidate, abilityFlags, statusImmune };
 }

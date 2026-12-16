@@ -4,13 +4,16 @@
 // sim.js has already cloned (it mutates units in place) and draws only through `R(n)` (sim.js rand on state.rng), so a replay draws the same numbers.
 //
 // Unit fields (sim.js createState fills the defaults): st (engine ST code, 0 = none), sc (sleep turns left / toxic counter), conf (confusion turns
-// left, 0 = none), flinch (1 = loses its next phase), immune (ST codes its types block), item + berry (units.js berryOf; null once eaten).
+// left, 0 = none), flinch (rules version 3: 1 = loses its counter to the attack that flinched it, cleared once that attack is over; version 2:
+// loses its next phase), immune (ST codes its types and, rules version 3, its ability block; -1 = confusion), item + berry (units.js berryOf).
 //
 // When things happen (site choices: the ROM checks status at each move attempt; a phase is the tactics analogue of that attempt):
 //   * at the START of a side's phase (upkeep, units in slot order): poison / toxic / burn / frostbite take HP, then sleep, freeze, flinch,
 //     confusion and paralysis decide whether the unit may act this phase (a unit that may not is marked acted, as in the ROM's lost turn);
 //   * a damaging hit: the target's berry, then the move's secondary effects at their ROM chances, then drain and recoil on the user;
-//     a counter hit never flinches (it is a reaction, not a first move);
+//     a counter hit never flinches (it is a reaction, not a first move); (rules version 3) the defender's Shield Dust / Inner Focus and the
+//     user's Serene Grace / Rock Head (combat.js abilityFlags) apply;
+//   * (rules version 3) the counter: counterBlock says whether sleep, freeze or a flinch stops it; doubles says who strikes a second time;
 //   * a status move (units.js kind 'status'): accuracy per target, then the status / confusion / stat drop; no counter answers it.
 
 export const ST = Object.freeze({ NONE: 0, SLP: 1, PSN: 2, BRN: 3, FRZ: 4, PAR: 5, TOX: 6, FBT: 7 });
@@ -91,6 +94,7 @@ export function setStatus(t, st, R, events, by) {
 }
 export function confuse(t, R, events, by) {
   if (!t.alive || t.conf > 0) return false;
+  if (t.immune && t.immune.indexOf(-1) >= 0) { events.push({ t: 'fail', unit: t.id, why: 'immune', st: -1 }); return false; }   // (Own Tempo: units.js abilityBlocks)
   t.conf = SE.confMin + R(SE.confSpan);
   events.push({ t: 'confuse', unit: t.id, by });
   berryCure(t, events);
@@ -106,19 +110,22 @@ export function stages(t, fields, move, by, events) {
   }
 }
 
-/** After a damaging hit that connected (sim.js strike): the target's berry, the secondary effects, then drain and recoil on the user. */
-export function afterHit(att, def, m, dealt, counter, R, events) {
+/** After a damaging hit that connected (sim.js strike): the target's berry, the secondary effects, then drain and recoil on the user.
+ *  `ab` (rules version 3, from combat.js's engine ability hooks): { shieldDust (the target takes no secondary effect), innerFocus (it cannot
+ *  flinch), serene (the user's chances double), rockHead (the user takes no recoil) }. */
+export function afterHit(att, def, m, dealt, counter, R, events, ab = null) {
   if (def.alive) berryHp(def, events);
   if (def.alive && m.fx) {
     for (const fx of m.fx) {
       const self = fx.k === 'stat' && !!fx.self;
       if (self ? !att.alive : !def.alive) continue;
-      const chance = fx.chance === 0 ? 100 : fx.chance;
+      if (!self && ab && ab.shieldDust) continue;
+      const chance = fx.chance === 0 ? 100 : ab && ab.serene ? Math.min(100, fx.chance * 2) : fx.chance;
       if (chance < 100 && R(100) >= chance) continue;
       if (fx.k === 'status') setStatus(def, fx.s, R, events, att.id);
       else if (fx.k === 'tri') { const r = R(3); setStatus(def, r === 0 ? ST.BRN : r === 1 ? ST.PAR : ST.FBT, R, events, att.id); }
       else if (fx.k === 'confuse') confuse(def, R, events, att.id);
-      else if (fx.k === 'flinch') { if (!counter && def.side !== att.side) def.flinch = 1; }
+      else if (fx.k === 'flinch') { if (!counter && def.side !== att.side && !(ab && ab.innerFocus)) def.flinch = 1; }
       else if (fx.k === 'stat') stages(self ? att : def, self ? fx.self : fx.foe, m.id, att.id, events);
     }
   }
@@ -127,7 +134,7 @@ export function afterHit(att, def, m, dealt, counter, R, events) {
     att.hp += n;
     events.push({ t: 'heal', unit: att.id, why: 'drain', from: def.id, amount: n, hp: att.hp });
   }
-  if (att.alive && m.recoil && dealt > 0) lose(att, Math.max(1, Math.floor(dealt * m.recoil / 100)), { t: 'recoil', unit: att.id }, events);
+  if (att.alive && m.recoil && dealt > 0 && !(ab && ab.rockHead)) lose(att, Math.max(1, Math.floor(dealt * m.recoil / 100)), { t: 'recoil', unit: att.id }, events);
 }
 
 /** A status move (kind 'status') on its targets: per target the fail check, then accuracy (a draw only under 100), then the effect. */
@@ -135,7 +142,10 @@ export function useStatus(u, m, targets, combat, R, events) {
   events.push({ t: 'smove', unit: u.id, target: targets[0].id, move: m.id, pp: m.pp });   // ('use' is the bag ITEM event)
   for (const d of targets) {
     if (!d.alive) continue;
-    const why = m.inflict ? statusBlock(d, m.inflict) : m.conf && d.conf > 0 ? 'already' : null;
+    // the move's own immunity first (rules version 3: combat.statusImmune, the ROM engine's check -- a powder move on a Grass type, an Electric
+    // status move on a Ground type), then the target's status / ability immunity
+    const imm = combat.statusImmune ? combat.statusImmune(u, d, m.id) : null;
+    const why = imm ? 'immune' : m.inflict ? statusBlock(d, m.inflict) : m.conf && d.conf > 0 ? 'already' : m.conf && d.immune && d.immune.indexOf(-1) >= 0 ? 'immune' : null;
     if (why) { events.push({ t: 'fail', unit: d.id, why, st: m.inflict || -1 }); continue; }
     if (m.foe && STAGE_KEYS.every((k) => !(k in m.foe) || (d.stages[k] | 0) <= -6)) { stages(d, m.foe, m.id, u.id, events); continue; }
     const hit = combat.accuracy ? combat.accuracy(u, d, m.id) : 100;
@@ -180,4 +190,24 @@ export function upkeep(s, side, combat, R, events) {
     }
     if (u.st === ST.PAR && R(SE.paraFullChance) === 0) { cant('par'); continue; }
   }
+}
+
+/* ---- rules version 3: Speed in the exchange, and who may strike back (RULES.md "Speed" and "Counter") ---- */
+/** The stage ratio of a battle stat (engine_data.js STAT_STAGE_RATIOS: (2+s)/2 up, 2/(2-s) down). */
+export function stageMul(v, s) { const g = s < -6 ? -6 : s > 6 ? 6 : s | 0; return g >= 0 ? Math.floor((v * (2 + g)) / 2) : Math.floor((v * 2) / (2 - g)); }
+/** The unit's effective Speed: its Speed stat at its Speed stage, quartered while paralysed (the ROM's Gen III rule). */
+export function effSpe(u) {
+  const v = stageMul((u.stats && u.stats.spe) | 0, (u.stages && u.stages.spe) | 0);
+  return u.st === ST.PAR ? Math.floor(v / 4) : v;
+}
+/** FOLLOW-UP (Fire Emblem's double attack, site choice): a unit whose effective Speed is at least 1.5 times the other's (and higher) strikes twice in
+ *  the exchange -- its attack, or its counter, once more after the counter. */
+export function doubles(a, d) { const x = effSpe(a), y = effSpe(d); return x > y && x * 2 >= y * 3; }
+/** Why `u` cannot strike back at all ('slp' | 'frz' | 'flinch'), or null: asleep and frozen units never counter; a unit flinched by the attack it
+ *  is answering loses that counter (the attacker moved first, as a flinch needs). Paralysis (1 in 4) and confusion (its self-hit) are rolled. */
+export function counterBlock(u) {
+  if (u.st === ST.SLP) return 'slp';
+  if (u.st === ST.FRZ) return 'frz';
+  if (u.flinch) return 'flinch';
+  return null;
 }

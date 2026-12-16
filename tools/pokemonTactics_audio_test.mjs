@@ -98,7 +98,8 @@ if (JR) {
   const early = JR.frames.filter((f) => (f.scene === 'battle' || f.scene === 'quick') && f.inner !== 'result' && /^(victory|defeat)/.test(f.song || ''));
   c.eq(early.length, 0, 'no frame plays the victory / defeat music while the battle is still on screen', J(early.slice(0, 3)));
   const faintCries = JR.frames.filter((f) => f.cries.some((x) => x.mode === 'faint'));
-  c.ok(faintCries.length >= 2 && faintCries.every((f) => f.cur === 'faint'), 'every faint cry sounds on the first frame of the faint ANIMATION (' + faintCries.length + ' faints), not when the command is entered', J(faintCries.slice(0, 3)));
+  // (rules version 3: Cherrygrove is SURVIVE 3 TURNS, so the rival may still stand at the win; the wild battle always ends in a faint)
+  c.ok(faintCries.length >= 1 && faintCries.every((f) => f.cur === 'faint'), 'every faint cry sounds on the first frame of the faint ANIMATION (' + faintCries.length + ' faints), not when the command is entered', J(faintCries.slice(0, 3)));
   const hits = JR.frames.filter((f) => f.hit);
   c.ok(hits.length >= 3 && hits.every((f) => f.cur === 'drain'), 'a landed hit plays the battle script\'s effectiveness SE at the start of its HP drain (' + hits.length + ' hits)', J(hits.slice(0, 3)));
   c.ok(hits.every((f) => ['se_hit_normal', 'se_hit_super', 'se_hit_weak'].includes(f.hit)), 'the hit sounds are the Arena\'s ROM SE keys', J([...new Set(hits.map((f) => f.hit))]));

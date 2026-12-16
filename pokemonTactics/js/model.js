@@ -26,8 +26,8 @@
 //   measure(font, s) -> px             // ROM font widths (message wrapping)
 // }
 
-import { reach, pathTo, shapeCells, targetsOf, strikes, unitById, unitAt, movOf } from './reach.js';
-import { createState, step as simStep, hash as simHash } from './sim.js';
+import { reach, pathTo, shapeCells, targetsOf, strikes, unitById, unitAt, movOf, rangeOf } from './reach.js';
+import { createState, step as simStep, hash as simHash, counterMoves } from './sim.js';
 import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
 import { follow, centre, glide, CELL, VIEW_W, VIEW_H } from './camera.js';
@@ -69,7 +69,8 @@ const HURT_KEY = Object.freeze({ 2: 'psn', 3: 'brn', 6: 'psn', 7: 'frb' });
 const CURE_KEY = Object.freeze({ 1: 'slp', 2: 'psn', 3: 'brn', 4: 'frz', 5: 'par', 6: 'psn', 7: 'frb' });
 const ALREADY_KEY = Object.freeze({ 1: 'slp', 2: 'psn', 3: 'brn', 5: 'par', 6: 'psn', [-1]: 'conf' });
 const FNT = 8;                                    // (not an engine status: the ROM icon strip's FNT row, shown for a fainted unit)
-const STATUS_EVENTS = new Set(['status', 'confuse', 'fail', 'miss', 'heal', 'recoil', 'cure', 'hurt', 'cant', 'wake', 'thaw', 'confend', 'confhit']);
+const STATUS_EVENTS = new Set(['status', 'confuse', 'fail', 'miss', 'heal', 'recoil', 'cure', 'hurt', 'cant', 'wake', 'thaw', 'confend', 'confhit',
+  'self', 'guard', 'guarded', 'endure', 'intimidate', 'hits', 'screen']);   // (rules version 3: sim.js's new events, shown with the ROM's own lines)
 const UPKEEP_EVENTS = new Set(['hurt', 'cant', 'wake', 'thaw', 'confend', 'confhit']);
 
 export function nextSeed(seed) { return (Math.imul(seed >>> 0, 0x41C64E6D) + 0x6073) >>> 0; }
@@ -104,15 +105,17 @@ export function createTactics(env) {
     if (!m || m.kind === 'off' || !(m.pp > 0)) return false;
     return shapeCells(s, u.id, k, from).some((tc) => targetsOf(s, u.id, k, from, tc).length > 0);
   }
-  const canFight = (s, u) => u.moves.some((_, k) => hasTargets(s, u, k, u.cell));
+  const canFight = (s, u) => !u.acted && u.moves.some((_, k) => hasTargets(s, u, k, u.cell));   // (an acted unit that kept MOV may only move or wait)
   function targetCells(s, u, k) { return shapeCells(s, u.id, k, u.cell).filter((tc) => targetsOf(s, u.id, k, u.cell, tc).length > 0); }
   /** Every cell (a unit could stand on) that one of u's usable damaging moves can strike from one of `stops`, the stops themselves left out:
    *  the attack ring drawn around a reach (Fire Emblem's), for your units and for a foe's peek. Code 11 strikes the four cells around the stop. */
+  /** The move's range words (reach.js rangeOf; a version-1 battle: contact 1, else 1-2). */
+  function rangeWord(s, mv) { const [a, b] = s && s.plain ? [1, mv.contact ? 1 : 2] : rangeOf(mv); return a === b ? word('range', { n: a }) : word('rangeSpan', { a, b }); }
   function strikeArea(s, u, stops) {
     const inStops = new Set(stops), seen = new Set();
     for (const stop of stops) {
       u.moves.forEach((mv, k) => {
-        if ((mv.kind !== 'damage' && mv.kind !== 'status') || !(mv.pp > 0)) return;
+        if ((mv.kind !== 'damage' && mv.kind !== 'status' && mv.kind !== 'foeStat') || !(mv.pp > 0)) return;   // (rules version 3: Leer / Growl's reach is drawn too)
         const p = xy(stop);
         const cells = mv.target === 11 ? [[0, 1], [0, -1], [-1, 0], [1, 0]].filter(([dx, dy]) => inside(p.x + dx, p.y + dy)).map(([dx, dy]) => (p.y + dy) * W + p.x + dx) : shapeCells(s, u.id, k, stop);
         for (const c of cells) if (!inStops.has(c) && env.stage.raw.c[c] === 0) seen.add(c);
@@ -123,9 +126,9 @@ export function createTactics(env) {
   /** The FE counter the defender would answer with, as sim.js decides it (CONTRACT.md §8), or null. */
   function counterOf(s, att, def) {
     if (!def || !def.alive || def.side === att.side) return null;
-    const ids = [];
-    def.moves.forEach((pm, j) => { if (pm.kind === 'damage' && pm.pp > 0 && strikes(s, def.id, j, def.cell, att.cell)) ids.push(pm.id); });
+    const ids = counterMoves(s, def, att);                         // (rules version 3: none while asleep, frozen; the "counter with" choice)
     if (!ids.length) return null;
+    if (ids.length === 1 && !s.plain && Number.isInteger(def.ctr)) return ids[0];
     const pick = combat.pickCounter(def, att, ids);
     return pick === null || pick === undefined ? null : pick;
   }
@@ -320,9 +323,19 @@ export function createTactics(env) {
       case 'heal':
         bar(e.hp);
         if (e.why === 'berry') say('heal.berry', { subj, item: env.itemName(e.item) });
+        else if (e.why === 'move') say('heal.move', { subj });
+        else if (e.why === 'ability') say('heal.absorb', { subj, ability: u.ability || '' });
         else { const from = m.sim.units.find((x) => x.id === e.from); say('drained', { subj: from ? subjOf(from) : subj }); }
         break;
-      case 'recoil': bar(e.hp); say('recoil', { subj }); break;
+      case 'recoil': bar(e.hp); say(e.why === 'crash' ? 'crashed' : 'recoil', { subj }); break;
+      // (rules version 3) the new events, each with the ROM's own line
+      case 'self': say('used', { subj, b3: env.moveName(e.move) }); break;
+      case 'guard': if (e.kind === 'protect') say('protected', { subj }); else if (e.kind === 'endure') say('braced', { subj }); break;
+      case 'guarded': say('protected', { subj }); break;
+      case 'endure': say(e.why === 'sturdy' ? 'ab.sturdy' : 'endured', { subj, ability: u.ability || '' }); break;
+      case 'intimidate': { const f = m.sim.units.find((x) => x.id === e.target); say(e.blocked ? 'immune' : 'ab.intimidate', { subj, ability: u.ability || '', other: f ? otherOf(f) : '' }); break; }
+      case 'hits': say('multihit', { b1: String(e.n) }); break;
+      case 'screen': say(e.kind === 1 ? 'scr.light' : 'scr.reflect', { teamLow: u.side === ME ? env.msg('side.you.low', {}) : lowerFirst(env.msg('pfx.foe.cap', {}).trim()) }); break;
       case 'cure':
         m.queue.push({ k: 'st', unit: e.unit, st: e.st >= 0 ? 0 : -1 });
         say(e.st < 0 ? 'cure.conf' : 'cure.' + CURE_KEY[e.st], { subj, item: env.itemName(e.item) });
@@ -509,6 +522,7 @@ export function createTactics(env) {
   function selectAt(m, cell) {
     const u = unitAt(m.sim, cell);
     if (u && u.side === ME && order.canAct(m.sim, u.id) && m.sim.phase === ME) {
+      if (u.acted) { const stops = reach(m.sim, u.id).stops; m.sel = { unit: u.id, stops, strike: [], moved: false, canto: true }; m.mode = 'select'; return 'select'; }   // (act, then move: the MOV it kept)
       if (u.moved) { m.sel = { unit: u.id, stops: [u.cell], strike: strikeArea(m.sim, u, [u.cell]), moved: true }; m.mode = 'action'; m.menu = { cursor: 0 }; return 'select'; }
       const stops = reach(m.sim, u.id).stops;
       m.sel = { unit: u.id, stops, strike: strikeArea(m.sim, u, stops), moved: false };
@@ -522,6 +536,7 @@ export function createTactics(env) {
   function confirmStop(m, cell) {
     if (m.sel.stops.indexOf(cell) < 0) return false;
     const u = unitById(m.sim, m.sel.unit);
+    if (u.acted) { apply(m, cell !== u.cell ? { t: 'move', unit: u.id, to: cell } : { t: 'wait', unit: u.id }); afterAct(m); return true; }   // (the move after acting ends the unit; its own cell = WAIT)
     if (cell !== u.cell) { apply(m, { t: 'move', unit: u.id, to: cell }); m.sel.moved = true; }
     m.mode = 'action'; m.menu = { cursor: canFight(m.sim, unitById(m.sim, u.id)) ? 0 : actionRows(m).findIndex((r) => r.id === 'wait') };   // FIGHT, else WAIT
     return true;
@@ -594,7 +609,11 @@ export function createTactics(env) {
     const u = id ? unitById(m.sim, id) : null;
     if (u && u.alive) m.cursor = u.cell;
     m.sel = null;
-    if (m.sim && !m.sim.over && m.sim.phase === ME) { const nx = nextReady(m, id, 1); if (nx) m.cursor = nx.cell; }
+    if (m.sim && !m.sim.over && m.sim.phase === ME) {
+      // (rules version 3) a unit that acted and kept MOV: its reach opens at once (Fire Emblem's Canto prompt); A on its own cell, or B, = WAIT
+      if (u && u.alive && u.acted && order.canAct(m.sim, u.id)) { m.sel = { unit: u.id, stops: reach(m.sim, u.id).stops, strike: [], moved: false, canto: true }; m.mode = 'select'; m.cursor = u.cell; return; }
+      const nx = nextReady(m, id, 1); if (nx) m.cursor = nx.cell;
+    }
   }
   /** Your units that can still act this phase, in unit order. */
   function readyUnits(m) { return m.sim ? m.sim.units.filter((u) => u.side === ME && order.canAct(m.sim, u.id)) : []; }
@@ -613,7 +632,11 @@ export function createTactics(env) {
   }
   function back(m) {
     switch (m.mode) {
-      case 'select': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.sel = null; m.mode = 'free'; return true; }
+      case 'select': {
+        const u = unitById(m.sim, m.sel.unit);
+        if (m.sel.canto && u.acted) { apply(m, { t: 'wait', unit: u.id }); afterAct(m); return true; }   // (B after acting: stay, WAIT)
+        m.cursor = u.cell; m.sel = null; m.mode = 'free'; return true;
+      }
       case 'peek': m.peek = null; m.mode = 'free'; return true;
       case 'mapmenu': m.menu = null; m.mode = 'free'; return true;
       case 'action': {
@@ -886,7 +909,7 @@ export function createTactics(env) {
     if (idle && m.mode === 'mapmenu') v.menu = { rows: mapMenuRows(m), cursor: m.menu.cursor, ...mapMenuGeom(m) };
     if (idle && m.mode === 'moves') {
       const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor];
-      const range = mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 });
+      const range = mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : rangeWord(s, mv);
       const why = cur.disabled && (mv.kind === 'damage' || mv.kind === 'foeStat' || mv.kind === 'status') && mv.pp > 0 ? word('noTarget') : null;          // a greyed damaging move: nothing in range
       v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range, why };
     }
@@ -900,7 +923,7 @@ export function createTactics(env) {
       // a status move: no damage and no counter; HIT is its accuracy (0 when it would fail: the target already has it, or its type blocks it), and the
       // forecast shows the ROM status icon of what it gives
       const stat = mk.kind === 'status';
-      const fails = stat && (mk.inflict ? (d.st | 0) !== 0 || (d.immune || []).indexOf(mk.inflict) >= 0 : mk.conf ? d.conf > 0 : false);
+      const fails = stat && ((!s.plain && combat.statusImmune && combat.statusImmune(u, d, mk.id)) || (mk.inflict ? (d.st | 0) !== 0 || (d.immune || []).indexOf(mk.inflict) >= 0 : mk.conf ? d.conf > 0 || (d.immune || []).indexOf(-1) >= 0 : false));
       // [genre:terrain] the defender's terrain AVO comes off a status move's HIT as off any other (terr: what it took off)
       const sAcc = stat && !fails ? combat.accuracy(u, d, mk.id, s) : 0, sTerr = stat && !fails ? Math.max(0, combat.accuracy(u, d, mk.id) - sAcc) : 0;
       const f = stat ? { min: 0, max: 0, hitPct: sAcc, critOdds: 0, terrain: sTerr ? { def: 0, avo: sTerr } : null } : combat.forecast(u, d, u.moves[k].id, s);   // [genre:terrain]
@@ -927,7 +950,7 @@ export function createTactics(env) {
         stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => ({ label: env.msg('stat.' + k, {}), value: u.stats[k], stage: (u.stages && u.stages[k]) | 0 })),
         extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: env.msg('stat.' + k, {}), stage: u.stages[k] })),
         moves: u.moves.map((mv) => ({ name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
-          range: mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 }) })) };
+          range: mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : rangeWord(s, mv) })) };
       if (v.status) v.status.held = u.item > 0 ? { id: u.item, name: env.itemName ? env.itemName(u.item) : '' } : { id: 0, name: word('none') };   // (items track) the HELD row
     }
     // one unit's own window while the start of a phase is read about it (poison, sleep, confusion ...)

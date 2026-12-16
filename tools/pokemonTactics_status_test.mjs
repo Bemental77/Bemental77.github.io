@@ -31,6 +31,8 @@ const toward = (m, cell) => { for (let i = 0; i < 80 && m.cursor !== cell; i++) 
 
 /** END TURN from the map menu, as a person does: START, the END TURN row, A; (genre) with units still ready it asks first: YES. */
 function endTurnByMenu(m) {
+  // (rules version 3) a unit that acted and kept MOV has its reach open: B is its WAIT, then the map menu opens
+  for (let i = 0; i < 4 && T.view(m).mode !== 'free' && T.view(m).mode !== 'mapmenu'; i++) { m = T.press(m, 'b').model; for (let k = 0; k < 400 && T.view(m).mode === 'busy'; k++) m = T.tick(m).model; }
   m = T.press(m, 'start').model; if (T.view(m).mode !== 'mapmenu') { m = T.press(m, 'b').model; m = T.press(m, 'start').model; }
   m.menu.cursor = T.view(m).menu.rows.findIndex((r) => r.id === 'end'); m = T.press(m, 'a').model;
   if (m.mode === 'gxConfirm') { m = T.press(m, 'up').model; m = T.press(m, 'a').model; }

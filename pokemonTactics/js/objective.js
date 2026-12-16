@@ -8,7 +8,8 @@
 //     defend   a side-1 unit stands on `cell` when a phase ends -> side 1 wins; the start of player phase turns+1 -> side 0 wins
 //     survive  the start of player phase turns+1                                                    -> side 0 wins
 //     (rout, and the loss when every side-0 unit is down, stay sim.js's own rule for every kind)
-//   resolve(spec, units)  a manifest objective -> the sim one: { kind:'boss', trainer: k } names trainer k's LAST party member (its ace) by unit id;
+//   resolve(spec, units)  a manifest objective -> the sim one: { kind:'boss', trainer: k } names trainer k's STRONGEST party member (the highest level,
+//                         ties to the later one: its ace) by unit id;
 //                         a seize / defend `cell` given as [x, y] on the stage is turned into a cell index by the caller (game.js).
 //   label(obj, bossName) -> [{ key, vars }]  the words of the objective line (words.js tx*; the boss's ROM name is drawn beside txBoss)
 //   TURN_LIMIT  the default stage turn limit (RULES.md); a stage may carry its own `turnLimit`.
@@ -45,7 +46,10 @@ export function resolve(spec, units, cellOf) {
   if (spec.kind === 'boss') {
     const mine = units.filter((u) => u.side === 1 && (u.trainer | 0) === (spec.trainer | 0) && !u.extra);
     if (!mine.length) throw new Error('objective: no unit for boss trainer ' + spec.trainer);
-    out.unit = mine[mine.length - 1].id;
+    // the boss is the party's STRONGEST member: the highest level, ties to the later one (the ace); a party of equals keeps its last member
+    let ace = mine[0];
+    for (const u of mine) if ((u.level | 0) >= (ace.level | 0)) ace = u;
+    out.unit = ace.id;
   }
   if (spec.kind === 'seize' || spec.kind === 'defend') {
     const c = Array.isArray(spec.cell) ? cellOf(spec.cell[0], spec.cell[1]) : spec.cell;
