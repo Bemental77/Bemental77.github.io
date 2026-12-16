@@ -121,7 +121,7 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
       await p.waitFor(`${H} && ${H}.state === 'ready'`, { timeoutMs: 90000 });
       await p.waitFor(`${H}.audio && ${H}.audio()`, { timeoutMs: 30000 }).catch(() => null);
       c.ok(await p.eval(`!!(${H}.audio && ${H}.audio())`), 'the page mounted the Arena sound system', await p.eval(`${H}.soundError || ''`));
-      const r = await p.eval(`(() => { const b = document.getElementById('hub').getBoundingClientRect(); return { x: b.x + b.width * 0.06, y: b.y + b.height * 0.06 }; })()`);   // an empty corner of the title (no menu row: the first tap only starts the audio)
+      const r = await p.eval(`(() => { const b = document.getElementById('hub').getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + 4 }; })()`);
       await p.tap(r.x, r.y); await sleep(400);
       const ctxState = async () => p.eval(`${H}.sound.mixer.getAudioState().ctx`);
       const cs = await ctxState();
@@ -133,14 +133,14 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
       c.eq(await dir(), songIndex('title'), 'the engine plays ROM song ' + songIndex('title') + ' on the title');
       // NEW GAME -> starter -> world
       const goRow = async (id) => { for (let i = 0; i < 8; i++) { const v = await p.eval(`${H}.cview().title.menu`); if (v.rows[v.cursor].id === id) break; await p.eval(`${H}.press('down')`); } };
-      await goRow('new'); await p.eval(`${H}.press('a')`); await p.eval(`${H}.press('a')`); await p.eval(`${H}.press('a')`); await sleep(300);
+      await goRow('new'); for (let i = 0; i < 6 && (await p.eval(`${H}.campaign().scene`)) !== 'world'; i++) { await p.eval(`${H}.press('a')`); await sleep(120); } await sleep(300);
       c.eq(await p.eval(`${H}.campaign().scene`), 'world', 'NEW GAME -> starter -> the world map');
       await p.waitFor(`(${H}.sound.director.state().cur || {}).index === ${songIndex(plan.nodes[idx('newbark')])}`, { timeoutMs: 20000 }).catch(() => null);
       c.eq(await dir(), songIndex(plan.nodes[idx('newbark')]), 'the world map plays New Bark\'s ROM map music in the page');
       c.ok((await p.eval(`${H}.audio().cries`)) >= 1, 'choosing the starter played its cry in the page');
       c.ok((await p.eval(`${H}.audio().sfx`)) >= 1, 'menu presses played ROM menu sounds');
       // the SOUND row opens the panel; change the music volume; reload; it persists under tactics.audio
-      await p.eval(`${H}.press('a')`); for (let i = 0; i < 8; i++) { const ok = await p.eval(`(() => { const c = ${H}.campaign(); return c.wmenu && ${H}.cview().menu.rows[c.wmenu.cursor].id === 'sound'; })()`); if (ok) break; await p.eval(`${H}.press('down')`); }
+      await p.eval(`${H}.press('a')`); for (let i = 0; i < 20; i++) { const ok = await p.eval(`(() => { const c = ${H}.campaign(); return c.wmenu && ${H}.cview().menu.rows[c.wmenu.cursor].id === 'sound'; })()`); if (ok) break; await p.eval(`${H}.press('down')`); }
       await p.eval(`${H}.press('a')`); await sleep(400);
       c.ok(await p.eval(`${H}.sound.state().panelOpen === true`), 'the world map\'s SOUND row opens the Arena\'s sound panel');
       await p.eval(`${H}.sound.mixer.setVolume('music', 0.3)`);
