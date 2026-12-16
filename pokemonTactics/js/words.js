@@ -18,7 +18,8 @@ export const WORDS = Object.freeze({
   playerPhase: 'PLAYER PHASE',
   enemyPhase: 'ENEMY PHASE',
   turn: 'TURN {n}',
-  readyCount: 'PLAYER {a}/{b}',
+  readyCount: 'READY {a}/{b}',           // your units that can still act this phase / your units (labelled: F28)
+  foesTag: 'FOES {n}',                    // the turn tag: foes still standing
   enemy: 'ENEMY',
   fight: 'FIGHT',
   wait: 'WAIT',
@@ -39,6 +40,36 @@ export const WORDS = Object.freeze({
   times: 'x{n}',
   none: '--',
   noTarget: 'NO TARGET',
+  noPp: 'NO PP',
+  offMove: 'UNAVAILABLE',                 // a move this game does not run yet (units.js offReason): greyed, and says so
+  // the map + forecast readouts (C2 map/HUD): arrows are the ROM font's own {UP} {DOWN} {LEFT} {RIGHT} glyphs
+  foeRange: 'FOE RANGE',
+  hpAfter: '{a}{RIGHT}{b}',
+  noCounter: 'NO COUNTER',
+  friendlyFire: 'FRIENDLY FIRE',
+  arrowL: '{LEFT}',
+  arrowR: '{RIGHT}',
+  effUp: '{UP}',
+  effDown: '{DOWN}',
+  effNone: 'x0',
+  stageUp: '{UP}',
+  stageDown: '{DOWN}',
+  stageUpN: '{UP}{n}',
+  stageDownN: '{DOWN}{n}',
+  next: 'NEXT',
+  pageOf: '{LEFT}{a}/{b}{RIGHT}',
+  ability: 'ABILITY',
+  nature: 'NATURE',
+  exp: 'EXP',
+  toNextN: 'NEXT {n}',
+  expPts: '{n}',
+  pow: 'POW',
+  acc: 'ACC',
+  powVal: 'POW {n}',
+  accVal: 'ACC {n}',
+  accNever: 'ACC --',
+  powNone: 'POW --',
+  moveCount: 'MOVES',
   // the campaign (story v1)
   newGame: 'NEW GAME',
   quick: 'QUICK BATTLE',
@@ -60,14 +91,15 @@ export const WORDS = Object.freeze({
   deploy: 'DEPLOY {a}/{b}',
   begin: 'BEGIN',
   expGain: '+{n} EXP',
-  expKo: 'KO',                            // the EXP screen's breakdown: EXP from the foes this member knocked out
-  expAssist: 'ASSIST',                    // ... and its shares of the foes it fought that another unit knocked out
-  expPart: '{n} ({k})',                   // EXP (foes)
+  // [tr3-f:F141] the EXP screen's breakdown: four labelled columns (the counts of foes, the EXP each brought); [tr3-f:F89] no EVOLVED word: the EXP screen never evolves
+  expKoN: 'KOs',                          // foes this member knocked out
+  expKoExp: 'KO EXP',                     // the EXP those knock-outs gave it
+  expAssistN: 'ASSISTS',                  // foes it fought that another unit knocked out
+  expAssistExp: 'ASSIST EXP',             // its shares of their EXP
+  expPlus: '+{n}',
   lvUp: 'LV UP',
-  evolved: 'EVOLVED',
   recruit: 'RECRUIT ONE',
   skip: 'SKIP',
-  next: 'NEXT',
   saved: 'SAVED',
   // the world map
   wild: 'WILD POK{E}MON',
@@ -130,6 +162,9 @@ export const WORDS = Object.freeze({
   desync: 'OUT OF SYNC',
   desyncAt: 'COMMAND {n}',
   refused: 'TEAM REFUSED',
+  refusedRules: 'OTHER GAME VERSION',          // a VERSUS peer on another rule set (RULES_VERSION / feature key): not the team's fault
+  refusedRules2: 'RELOAD BOTH PAGES',
+  refusedRom: 'OTHER ROM',
   noRoom: 'COULD NOT JOIN',
   player1: 'PLAYER 1',
   player2: 'PLAYER 2',
@@ -138,6 +173,8 @@ export const WORDS = Object.freeze({
   vsTurnOf: "PLAYER {n}'S TURN",
   vsForfeit: 'FORFEIT',
   vsForfeitAsk: 'FORFEIT THE MATCH?',
+  vsEven: 'BOTH SIDES PLAY {n} POK{E}MON.',          // (F104) the squads differed in size: each side plays its first n
+  vsEvenWhy: 'THE SQUADS WERE {a} AND {b}.',
   vsForfeited: 'PLAYER {n} FORFEITED.',
   vsWinner: 'PLAYER {n} WINS!',
   rematch: 'REMATCH',
@@ -188,14 +225,76 @@ export const WORDS = Object.freeze({
   txRetreat: 'RETREAT',
   txRetreatAsk: 'RETREAT?',
   // [genre:words] end
+  // the saves, the title and the campaign screens (saves track)
+  resumeQuick: 'RESUME QUICK BATTLE',     // the title row of a suspended quick battle (its own row: CONTINUE is the campaign's only)
+  options: 'OPTIONS',
+  exportSave: 'EXPORT SAVE',
+  importSave: 'IMPORT SAVE',
+  eraseJohto: 'YOUR JOHTO RUN WILL BE ERASED.',
+  eraseKanto: 'YOUR KANTO RUN WILL BE ERASED.',
+  eraseOk: 'START A NEW GAME?',
+  playTime: 'TIME {a}:{b}',
+  playTime0: 'TIME {a}:0{b}',
+  saving: 'SAVING...',
+  noStorage: 'THIS BROWSER IS NOT KEEPING SAVES',
+  notSavedNote: 'PROGRESS IS NOT BEING SAVED',
+  badRun: 'THE SAVED RUN COULD NOT BE LOADED.',
+  badQuick: 'THE QUICK BATTLE COULD NOT BE LOADED.',
+  setAside: 'IT WAS KEPT ASIDE (EXPORT SAVE).',
+  stageChanged: 'THIS STAGE CHANGED SINCE IT WAS SAVED.',
+  battleSetAside: 'THE BATTLE WAS SET ASIDE.',
+  imported: 'SAVE IMPORTED.',
+  importBad: 'THAT FILE IS NOT A TACTICS SAVE.',
+  exported: 'SAVE FILE WRITTEN.',
+  oldKept: 'THE RUNS IT REPLACED WERE KEPT ASIDE.',
+  otherTab: 'THIS GAME IS OPEN IN ANOTHER TAB.',
+  playHere: 'A: PLAY HERE (THE OTHER TAB STOPS)',
+  zoneTap: 'CHOOSE TO LOAD',             // a zone on the second ROM before its download starts (highlighting the row starts it)
+  zonePct: 'LOADING {n}%',
+  nextGoal: 'NEXT',
+  plusN: '+{n}',
+  foeCount: 'FOES {n}',
+  box: 'BOX',
+  boxPage: 'BOX {a}/{b}',
+  depositHint: 'A: PUT IN THE BOX',
+  withdrawHint: 'A: TAKE INTO THE PARTY',
+  releaseHint: 'SELECT: RELEASE',
+  releaseAsk: 'RELEASE THIS POK{E}MON?',
+  lastOne: 'THE PARTY NEEDS ONE POK{E}MON',
+  boxFull: 'THE BOX IS FULL',
+  partyFull: 'THE PARTY IS FULL.',
+  sentToBox: 'IT WAS SENT TO THE BOX.',
+  toBox: 'A RECRUIT GOES TO THE BOX',
+  moveWhere: 'MOVE TO WHERE?',
+  deployIn: 'IN',
+  deployOut: 'OUT',
+  pageInfo: 'INFO',
+  pageMoves: 'MOVES',
+  typeLabel: 'TYPE',
+  expPoints: 'EXP. POINTS',
+  toNext: 'NEXT LV.',
+  power: 'POW',
+  accuracy: 'ACC',
+  noItems: 'NO ITEMS',
+  bagEmpty: 'THE BAG IS EMPTY.',
+  // battle presentation (tfix-4): the map's hit marks, the end-of-stage banner, the loss summary, the animation setting
+  miss: 'MISS',                           // over a unit that dodged (Fire Emblem's / FFT's map mark)
+  victory: 'VICTORY',                     // the end-of-stage banner and the EXP screen's header (FE's map-clear banner)
+  foesLeft: 'FOES LEFT {n}',              // the loss summary (F80)
+  rivalName: 'RIVAL',                     // the rival's name when the ROM's own spelling of it cannot be read (the ROM writes it as a placeholder)
+  txAnimOn: 'ANIM ON',                    // the ROM move animations as a cut-in (FE's battle animations ON)
+  txAnimMap: 'ANIM MAP',                  // on the map only: the strike, the blink, the number, and the move's ROM sounds
+  txAnimOff: 'ANIM OFF',                  // on the map only, the move's ROM sounds off (the hit sound stays)
+  txTickOn: 'CLICK ON',                   // the map cursor's tick sound
+  txTickOff: 'CLICK OFF',
   // [genre:words] begin -- (continued)
   txTimeUp: 'TIME UP',
   txEndReady: '{n} READY. END TURN?',
-  txAiCharge: 'AI CHARGE',
-  txAiHold: 'AI HOLD',
-  txAiZone: 'AI ZONE',
-  txAiGuard: 'AI GUARD',
-  txAiBoss: 'AI BOSS',
+  txAiCharge: 'CHARGES AT YOU',          // the foe's AI tag (ai_tags.js) in plain words on its STATUS screen
+  txAiHold: 'NEVER MOVES',               // ai_tags.js 'hold': attacks only from where it stands
+  txAiZone: 'WAITS TILL PROVOKED',       // 'zone': its group wakes when one is hurt or you step into its reach
+  txAiGuard: 'STAYS AT ITS POST',         // 'guard': within 1 cell of its start
+  txAiBoss: 'LEADER: STAYS AT POST',
   // [genre:words] end
   // [story:words] begin -- the story mode's own words (story_mode.js); every line a ROM character says is the ROM's
   chapterNo: 'CHAPTER {n}',              // the chapter card's label over the ROM section name (FFT)
@@ -240,6 +339,19 @@ export const WORDS = Object.freeze({
   supUp: 'RANK UP',
   supPts: '{a}/{b}',
   supMark: 'SUP+{n}',
+  // [fh:words] begin -- FFT facing + height (facing.js)
+  fhFaceDown: 'FACE DOWN',
+  fhFaceUp: 'FACE UP',
+  fhFaceLeft: 'FACE LEFT',
+  fhFaceRight: 'FACE RIGHT',
+  fhFaceHint: 'ARROWS TO TURN',                // the facing select opened from the keys
+  fhFaceHintPtr: 'TAP OR CLICK TO TURN',        // ... from a tap or a click
+  fhBack: 'BACK+{n}',
+  fhSide: 'SIDE+{n}',
+  fhHigh: 'HI+{n}%',
+  fhHeight: '{n}h',
+  fhAny: '-h',
+  // [fh:words] end
   noSupports: 'NO SUPPORTS YET',
   rankC: 'C',
   rankB: 'B',
@@ -253,6 +365,73 @@ export const WORDS = Object.freeze({
   mxAmbush: 'AMBUSH!',
   mxFogHint: 'FOES HIDE OUTSIDE YOUR SIGHT',
   // [mapx:words] end
+  // the controls pass (2026-12-16): the forecast of a stat move, the reasons beside a greyed row, the map menu's UNITS / MAP / SHOW-HIDE DANGER rows,
+  // the enemy phase's shortcut
+  txPlus: '+{n}',
+  txEffect: 'EFFECT',
+  txHpFull: 'HP FULL',
+  txNoMedicine: 'NO MEDICINE',
+  txRewindNone: 'NO MOVE YET',
+  txRewindEmpty: 'NONE LEFT',
+  txUnits: 'UNITS',
+  txMap: 'MAP',
+  txDangerShow: 'SHOW DANGER',
+  txDangerHide: 'HIDE DANGER',
+  txHoldB: 'HOLD B: FAST',
+  // [catch] begin -- catching (RULES.md "Catching"): the THROW row, the catch forecast, the catches screen, the PC box
+  cThrow: 'THROW',
+  cCatch: 'CATCH',
+  cPct: '{n}%',
+  cUnder1: 'UNDER 1%',
+  cSure: 'SURE',
+  cTimes: 'x{a}.{b}',
+  cPlus: '+{n}%',
+  cBall: 'BALL',
+  cStatus: 'STATUS',
+  cPin: 'PIN',
+  cTrainerMon: 'A TRAINER',
+  cBarred: 'CANNOT BE CAUGHT',
+  cNoCatch: 'OUT OF REACH',
+  cCaught: 'CAUGHT',
+  cToParty: 'TO PARTY',
+  cToBox: 'TO BOX',
+  cNickname: 'NICKNAME?',
+  cNickAsk: 'GIVE A NICKNAME?',
+  cBox: 'BOX',
+  cBoxCount: 'BOX {a}/{b}',
+  cBoxEmpty: 'THE BOX IS EMPTY',
+  cBoxFull: 'THE BOX IS FULL',
+  cPartyLast: 'THE LAST ONE STAYS',
+  cPartyFull: 'THE PARTY IS FULL',
+  cWithdrawAsk: 'WITHDRAW?',     // [catch-fix] the PC asks before a move
+  cDepositAsk: 'DEPOSIT?',
+  cSwapAsk: 'SWAP?',
+  // [catch] end
+  // [mart] begin -- the POKe MART row of a town's menu (the shop's own words are the ROM's: mart.js SHOP_TEXT)
+  mart: 'POK{E} MART',
+  // [mart] end
+  // [cx:words] begin -- charge time and rescue (rule features 'charge', 'rescue'); move and species names beside them are the ROM's
+  cxRescue: 'RESCUE',
+  cxDrop: 'DROP',
+  cxCanHit: 'CAN HIT',
+  cxNoReach: 'OUT OF REACH',
+  cxTimes: 'x{n}',
+  cxNextTurn: 'STRIKES NEXT TURN',
+  cxRecharge: 'THEN RECHARGES',
+  cxCharge: 'CHARGE',
+  cxCarrying: 'CARRYING',
+  // [cx:words] end
+});
+
+/** THE PAGE'S OWN WORDS UNDER THE PICTURE (DOM text, not drawn on the picture): the device hint line and the Controls panel's row names. {A}-style
+ *  holes take the glyph of that action on the device in use (input.glyph, so a rebinding shows); boot.js fills them. */
+export const HINTS = Object.freeze({
+  keys: '{A} on a unit: choose it · {A} on a foe: its range (your unit chosen: attack it) · {A} twice on an empty cell or {START}: map menu · {X} or {R}: a unit\'s stats · {L}: next ready unit · {SELECT}: all foes\' reach · in the forecast {L} / {R}: other moves · hold {B} in the enemy phase: fast',
+  touch: 'tap a unit: choose it · tap a foe: its range (your unit chosen: attack it) · hold a unit: its stats · drag the map: look around · tap an empty cell twice or MENU: map menu · tap the move name in the forecast: other moves',
+  mouse: 'click a unit: choose it · click a foe: its range (your unit chosen: attack it) · hold the button on a unit: its stats · drag or wheel: look around · click an empty cell twice: map menu · click the move name in the forecast: other moves',
+  battle: '{A} on an empty cell or {START}: END TURN or FORFEIT · {A} on a foe: its range (your unit chosen: attack it) · {L}: next ready unit · {R}: a unit\'s stats',
+  // the Controls panel rows, named for what they do HERE (the shared panel names them for the Arena: Previous tab, Filter ...)
+  ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Map menu', select: 'Enemy danger zone', a: 'Choose', b: 'Back (hold: fast enemy phase)' }),
 });
 
 const used = new Set();

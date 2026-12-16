@@ -253,7 +253,7 @@ Stage = {
 
 ```js
 export const SIM_VERSION = 1;
-export const RULES_VERSION = 2;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js). The versus hello's `sim` is this number
+export const RULES_VERSION = 3;              // (genre) the combat rules: 2 = terrain bonuses + objectives + the status layer (status.js); 3 = 2 + the named rule features. (Integrated v1: the act-then-move rules below are the FEATURE 'act', actOn(state).) Was: 3 = act-then-move, follow-ups, abilities, every move kind, GUARD / EQUIP (RULES.md). The versus hello's `sim` is this number
 export function createState({ seed, raw, anchors, units, order = 'fe', objective = null, plain = false }) -> State   // (genre) objective: see below; plain: rules 1 (state.plain = 1, no terrain bonus, no status layer: status / drain / recoil moves 'off', no afterHit, no upkeep)
 export function step(state, command, combat) -> { state, events }   // pure: never mutates its input; throws SimError on an illegal command
 export function hash(state) -> string        // 8 hex: FNV-1a 32 over canonicalJSON(state)
@@ -273,7 +273,9 @@ State = {
                           // (genre) absent = rout, so every older state / save hashes exactly as before (objective.js)
 }
 Command =
-  | { t: 'move',   unit, to: cell }                  // to ∈ reach(...).stops; once per phase; not after acting
+  | { t: 'move',   unit, to: cell }                  // to ∈ reach(...).stops; once per phase; (rules 3) once more after acting while unit.canto > 0, which ends the unit
+  | { t: 'guard',  unit }                            // (rules 3) the unit's action: 2/3 damage taken until its side's next phase
+  | { t: 'equip',  unit, move: moveIndex | null }    // (rules 3) no action: the move it counters with (unit.ctr)
   | { t: 'cancel', unit }                            // undo the move (moved && !acted)
   | { t: 'fight',  unit, move: moveIndex, target: cell }   // target ∈ shapeCells(from the current cell); targetsOf non-empty
   | { t: 'wait',   unit }
@@ -287,7 +289,16 @@ Event =
   | { t: 'faint', unit }
   | { t: 'wait',  unit }
   | { t: 'over',  winner }
+  // (rules 3) | { t: 'self', unit, move } | { t: 'guard', unit, kind } | { t: 'guarded', unit } | { t: 'screen', unit, kind } | { t: 'endure', unit, why }
+  //          | { t: 'intimidate', unit, target, blocked? } | { t: 'double', unit } | { t: 'hits', unit, n } | { t: 'equip', unit, move }
+  //          | { t: 'cant', unit, why: 'slp' | 'frz' | 'flinch' | 'par' | 'recharge' | 'focus', counter? } | { t: 'confhit', unit }
+  //          | 'move' events carry canto: true for the walk after acting; 'hit' events carry immune / later / protect when they apply
 ```
+**Rules version 3 unit fields** (all absent / 0 in a version-2 state, so older states hash as before): `canto` (MOV left after acting), `used`
+(actions taken: Fake Out), `chain` (Rollout / Fury Cutter), `lock` (recharge), `guard` ('guard' | 'protect' | 'endure'), `screen`, `ctr` (the
+EQUIPPED counter move), `hurt` (damaged since its side's phase: Focus Punch), `ff` (Flash Fire), `intim` (foes its Intimidate has met), `lastSx`;
+every unit (any version) also carries `ability` / `abilityId` (units.js abilityOf: the ROM slot's);
+state `later` (Future Sight hits pending).
 
 **SimError codes:** `over`, `not-your-phase`, `no-unit`, `fainted`, `already-acted`, `already-moved`, `not-moved`, `unreachable`, `move-off`, `no-pp`, `bad-target`, `no-targets`, and *(CORE build)* `bad-command` for an unknown `t`. They are checked in this order: `over`, then `no-unit`, `fainted`, `not-your-phase`, `already-acted`, then the per-command codes. A fight with a missing move index is `move-off`.
 
@@ -298,6 +309,26 @@ Event =
 - `step` checks the objective (objective.js `check`) after each command (before the rout check, only while side 0 has units) and after a phase change.
 - A save's `genre.gr` is the rules version it is played under; a save with none resumes `plain` (model.js resume; a campaign story battle also gets
   the old unit list: game.js buildCampaignStage `plain`). A campaign battle that throws on replay is dropped (effect `battleDropped`), the run kept.
+
+**The rule feature `catch`** *(catch track; RULES.md "Catching"; one name in `RULE_FEATURES`, see "Rule features")*. `createState({ ..., feat, dex, barred, dark })`:
+- Without `'catch'` in `feat` the state is byte-identical to the build before the feature (same keys, same hash: aa3e93df with no features,
+  a116f4f1 with prod's `['break', 'curve', 'mapx', 'sup']`); `dex`, `barred` and `dark` are ignored. A battle saved before it (its `genre.ft`
+  has no `'catch'`) resumes without THROW and still ends with RECRUIT ONE.
+- With `'catch'` (not plain): `state.dex` (the caught species among the wild units, reserve waves included, sorted) and `state.barred` (the
+  species among them that cannot be caught) only when non-empty; `state.dark = 1` only when true (a Dusk Ball's dark map).
+- Command `{ t: 'throw', unit, item, target }` (`bad-command` unless `featOn(state, 'catch')`); the unit's action. Errors in order after the
+  common ones: `no-item` (no bag, or none of `item` in it), `item-off` (not a ball: `combat.ball(item) < 0`), `bad-target`, `not-wild` (a
+  trainer's Pokemon), `out-of-range` (Manhattan distance not 1..2), `barred`. The ball is spent. Event
+  `{ t: 'throw', unit, target, item, ball, odds, shakes, caught }`; a catch sets the target `alive: false, cell: -1, caught: true` and pushes
+  `state.caught[] { species, level, hp, maxHp, held, ball, item, by, unit }`. It is not a faint (no EXP); the rout check follows.
+- Wild flight: at the start of each wild phase, a wild unit at 1/4 HP or less with no player unit adjacent flees on `rand(2) === 0`
+  (event `{ t: 'flee', unit, cell }`; `alive: false, cell: -1, fled: true`).
+- Combat adds `ball(itemId) -> ballId | -1` (the ROM item record +6, pocket 3) and `catchInfo(unit) -> { rate, types, baseSpe }`.
+- campaign: `stageGame(i, starter, members, bag, plain, feat, cx)` / `wildGame(node, foes, members, bag, plain, feat, cx)` take
+  `cx = { dex, barred, dungeon }`; a battle record keeps `battle.dex` (the dex it began with). After a win under `'catch'` the catches join
+  (pc.js); a loss or a RETREAT keeps the catches and the bag as the battle left it.
+- VERSUS: no bag (`state.bag` absent), so `throw` and `item` raise `no-item`; `'catch'` is in the hello's `feat` key, so a build without
+  it is refused (and refuses this one).
 - REWIND (turnwheel.js) is UI only: it restores a `canonicalJSON` snapshot taken before the FIRST command of a unit action and cuts the model's command log to its length then;
   `replay` of the cut log rebuilds the same state. foe_ai.js reads AI tags (ai_tags.js) but draws no random numbers.
 
@@ -455,7 +486,7 @@ Extra exports beyond the signatures above (all pure):
 - `foe_ai.js` approach: reversed-graph distance (§9).
 - `sim.js` createState: a unit's spawn cell is the first BFS cell with no unit directly above or below it, else the first BFS cell (`create-state`, mutant S26).
 - `units.js` `offReason(mv)`: a damaging move whose mechanics are more than one plain hit is `kind: 'off'` (effect kinds in `OFF_EFFECT_KINDS`, `strikeCount > 1`, raw byte 5 bit 0 (2-5 hits) or bit 1 (the user faints), an ADDITIONAL `recharge` / `rampage`). No M1 move changes kind (`rom_test` F6-F7, F25-F26).
-- `model.js` / `screen.js`: overlay layers (reach steady, attack ring blinking, aim cells blinking, hit cells steady), darkening by the GBA's BLDY on the 5-bit value (`screen.js` `bldy`), a hold after every HP drain with no line after it, the exchange windows kept open into a counter, ROM stat words and adverbs, the ROM no-effect line, the camera stopping above the map's last open row, the cursor unit drawn on top, foes' windows on the right, the intro camera on the foe, FIGHT/BACK chips at the picture's edge, NO TARGET in the move panel, the target count in the forecast.
+- `model.js` / `screen.js`: overlay layers, all steady (reach blue, attack ring red, a foe's reach purple + deep-red ring, aim cells red, hit cells deep red), TINTED by the GBA's alpha blend on the 5-bit values toward ROM colours (`screen.js` `TINT`, `blend`; acted units still BLDY `bldy`), `overlay.path` (the route arrow), the side mark + HP gauge under every unit (`units[].hp/maxHp/stg`), the turn tag's corner (`turnTag.place/left`, model.js `TURN_TAG`), STATUS pages (`status.page/pages/mv`, model.js `STATUS_PAGES`, `STATUS_TAB`), the forecast's `left.move/after/eff`, `right.counter/after/eff`, `list`/`warn` for spread moves and its geometry (`forecastGeom`: 70 px + 11 per listed unit, `top`), `msgOpts` ({ more, tick, who, top }), a hold after every HP drain with no line after it, the exchange windows kept open into a counter, ROM stat words and adverbs, the ROM no-effect line, the camera stopping above the map's last open row, the cursor unit drawn on top, foes' windows on the right, the intro camera on the foe, FIGHT/BACK chips at the picture's edge, NO TARGET in the move panel, the target count in the forecast.
 
 ## 13. Campaign additions (story v1)
 
@@ -549,7 +580,7 @@ phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups
 ## Track C (map systems) under the integrated rules versioning
 
 (Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
-['break', 'curve', 'mapx', 'sup']` (sim.js `RULE_FEATURES` is that list; `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8), then `charge`, `fh` and `rescue` (round 3, tr3-d); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
 `gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
 when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
 - Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
@@ -559,3 +590,99 @@ when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes wi
   `already-moved`. Win rule: side 0 wins a rout only when `alive[1] === 0 && pending(state) === 0`.
 - Code of each track sits in fenced blocks (`// [mapx:...] begin/end` or a trailing `/* [mapx:...] */`) and new modules (`fog.js`, `waves.js`,
   `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js`).
+
+## MART track (money, POKe MART, field items, the ITEM action under the rule feature `items3`), 2026-12-16
+<!-- [mart] begin -->
+**Rule feature `items3`** (one name in `rules_features.js RULES_FEATURES`; `featOn(state, 'items3')` is the only test). sim.js case `'item'`:
+`featOn(s, 'items3') ? item_use.js useItem3(s, u, cmd, combat, events, fail) : useItem(...)` (a state without it plays the old HP-only, on-yourself item).
+
+```js
+// command (items3): { t: 'item', unit, item, target?, move?, cell? }   target: the user (absent) or an adjacent ally (a fainted one for a revive);
+//                    move: the move slot an Ether restores; cell: optional revive cell (else the first free neighbour in DIRS order)
+ERROR_CODES += 'no-effect'                            // (with 'no-item', 'item-off', 'bad-target')
+combat.itemEffect(itemId) -> null | { use, hp, cure, conf, revive: 0|'half'|'full', stages: {stat: n}, focus, mist, pp: n|'full', ppOne, escape, ball, levelUp }
+                                                      // game.js host.effectOf = items.js info(id).effect (items.js effectOf: the ROM effect bytes)
+item_use.js: gridEffect(combat, id), itemTargets(s, u, id, combat) -> unit ids, reviveCell(s, u, t, want), useItem3(...)
+events: { t: 'use', unit, item, target, from, hp } { t: 'cure', unit, st, item, bag: true } { t: 'stat', ..., item, want } { t: 'focus', unit, item }
+        { t: 'pp', unit, item, move, from, pp } { t: 'revive', unit, by, item, cell, hp } { t: 'escape', unit, item } then { t: 'over', winner: -1 }
+state: unit.focus (Dire Hit: crit stages, combat.js critOddsOf(mv, b, att)); s.over = { winner: -1, fled: true } after an escape item
+```
+
+**model.js** modes `itemTarget` (who: rows of unit ids with HP) and `itemMove` (an Ether's move: rows with PP), both in the items window; the
+`revive` event queues `look` + `appear` (the unit shown again on its cell).
+
+**money.js** `startMoney(rom, 'sg'|'uv')`, `classMoney`, `trainerPrize`, `prizeOf(rom, zoneRom, trainers)`, `sellPrice`, `addMoney`, `MONEY_MAX`.
+**mart.js** `MART_ROM` (zones, nodes, rooms, clerk script offsets), `stockOf(ctx, zone, node, progress)`, `buy` / `sell` (pure: `{ run, ok, why, bonus }`),
+`openMart(stock, greet)`, `martPress(st, run, action, kit, text)` -> `{ st, run, fx, close }`, `martView(...)`, `romFill(rom, at, vals, codes)`
+(a ROM string with its `{FD0n}` buffers filled), `SHOP_TEXT` / `FIELD_TEXT` (SoulGold string offsets), `FIELD_USE` (field-use function pointers).
+**mart_screen.js** `createMartScreen({ ui, h, items, TEXT }).draw(f, view, world)`; `SHOP_GFX`, `shopFrame(rom)`.
+
+**campaign.js** host `shop` = `{ text, field, stock, prize, startMoney, greet, bye, room }` (campaign_game.js builds it); scene `'mart'`
+(`c.shop = { node, st }`; view `v.mart` = martView + `msgLines`, `v.room`); a town node's menu row `'mart'`; `run.center` set at a Center; Repel in
+`arrive()`; field items in the BAG (`B.use` member pick, `B.say` a ROM line); `c.prize` paid in `cleared()` on every won trainer stage (a replay too); `keepBag(c)` on a loss,
+retreat or flee under `items3` (the live battle's bag plus every non-escape `item` command handed back). After a loss / retreat / flee with catches the
+CAUGHT scene shows them (`c.caughtUi.after` = `'lost'` | `'world'`, `.wmsg` the map line kept for after). The PC asks before a move (`c.pcUi.ask = { cur }`).
+The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` / `takeItem`); the story NEW GAME's run carries the schema-6 fields. Effects: `martBuy`, `martSell`, `martBye`, `escapeRope`, `repel`, `repelOff`, `rareCandy`, `fieldHeal`, `fled` (the prize is a ROM page after the defeat lines, `c.prize`).
+
+**progress.js** `SAVE_SCHEMA` 6 (schema 5 = the story's `run.story`; 6 adds `run.money`, `run.box`, `member.nick`, `run.dex`, `run.repel`, `run.center`), `migrateCatch(save, zoneWorld)` v5 -> v6 (a v4 save goes through `migrateStory` first);
+`saveWorld(...).startMoney`.
+<!-- [mart] end -->
+## Track D: facing + height (rule feature `fh`, 2026-12-16)
+
+`fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']`); every rule asks `facing.js fhOn(state)`
+(= `state.feat` holds `fh` and the state is not `plain`). Code sits in `// [fh:...]` fences and in new modules (`facing.js`, `facing_view.js`,
+`facing_screen.js`). RULES.md "Track D" has the numbers.
+
+- **State.** `unit.face` = 0..3 (DIRS order: down, up, left, right), on every unit (and every reinforcement) of an `fh` state; `unit.ff` = the face
+  before the unit's walk (for `cancel`). Absent without `fh`, so every older state hashes as before.
+- **Commands.** `{ t: 'wait', unit, face? }`: `face` an integer 0..3 turns the unit (else SimError `bad-command`); absent keeps its face; ignored
+  without `fh`. The wait event carries `face` when it was given. `move` sets the face from the walk's last step (`facing.js pathFace`), `cancel`
+  restores it, `fight` turns the attacker toward `cmd.target` (not for a target on its own cell), a counter turns the counter-striker toward its
+  attacker. No draw is added or removed anywhere.
+- **reach.js.** Under `fh`: `reach` is `facing.js reachFh` (Dijkstra over (cell, carried height), queue order (cost, cell, carried), climb cost
+  `HEIGHT.climb` per level); the result carries `fh: { best, sp }` and `pathTo` follows it. `shapeCells` asks `cellRange` per cell (ranged 1-3 / 1-1,
+  contact blocked across a 2-level gap). Without `fh` both are the old code, unchanged.
+- **combat.js.** `fxOf` = `fhFx(state, att, def, terrain+support fx)`: SIDE `avo -= 10`, BACK `avo -= 20 + terrain AVO`, `crit = 1`; attacker
+  higher `avo -= 10`, `def -= 10` (damage x1.1). `forecast` returns `terrain` = the terrain's own part and `fh: { rel, hit, crit, high, dmg }` when
+  facing or height changed the numbers; `critOddsOf` takes the extra stage. `resolve` reads the same fx: forecast and resolve agree exactly.
+- **foe_ai.js.** `nextCommands` adds `face: nearestFoeFace(...)` to each WAIT under `fh`; `counterExp` forecasts the counter on the unit turned to
+  its target. `createFoeAi` returns the same object it calls (`nextCommands0` is the old body).
+- **model.js.** Mode `'face'` (`m.fh = { unit, dir }`) between WAIT and the command; `view.fh = { back, on, lines, win, chips }`; the forecast's
+  `left/right.fhMark` / `.hiMark`; `view.gx.terrain.hgt`. `syncShown` sets each sprite's `dir` from its face.
+## Charge time and rescue (rule features `charge`, `rescue`)
+
+`js/rules_features.js RULES_FEATURES = ['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']`; `RULES_VERSION` stays 3. Code is fenced
+`// [cx:...]`; new modules `charge.js` (ROM classification), `charge_sim.js` and `rescue.js` (pure sim helpers), `cx_view.js`, `cx_screen.js`.
+
+- **charge.js**: `chargeSpec(pack, moveId)` -> `{ chg: 'charge'|'air'|'ground'|'water', cself? } | { rch: 1 } | null`; `reachMult(pack, moveId, sinv)`
+  -> 0 / 1 / 2; `reachList(pack, sinv)`. SoulGold records use `EFFECTS[effect].kind`, ADDITIONAL `recharge` and the flags byte (`bytes[8]`);
+  Ultra Violet records (`rom: 'uv'`) use their own FireRed effect id `effect3` (rom_frlg.js) under the decomp's rules (cited in the header).
+- **units.js** `chargeMoveMeta(pack, id)`: the move as playable (`kind: 'damage'`) plus the spec. `createState(opts, combat)`: under `charge`, every
+  `'off'` move `combat.chargeMeta(id)` knows becomes playable (`{ ..., chg | rch, cself? }`); without the feature (or without `combat`) nothing changes.
+- **combat.js** adds `chargeMeta(id)`, `invOf(moveId, sinv)`, `weightOf(species)` (the ROM Pokedex weight, hg; UV from `gPokedexEntries`); forecast on a
+  semi-invulnerable defender returns `sinv: { kind, mult }` with min/max/crit multiplied (0: hitPct 0); `accuracy` is 0 when out of reach; HIT is
+  halved for a carrier (`rescue.js carryHit`), Speed too (`initiative.js speedOf`).
+- **State keys** (absent unless used, so other states hash as before): `unit.chg = { k, id, cell }` (a declared charge), `unit.sinv = 'air'|'ground'|'water'`,
+  `unit.rch = 1` (recharge next turn), `unit.held = carriedId`, `unit.by = carrierId` (the carried unit: `cell -1`).
+- **Commands**: `{ t: 'rescue', unit, to: allyCell, face? }`, `{ t: 'drop', unit, to: cell, face? }` (`bad-command` without `rescue`, or a `face`
+  without `fh` / not 0..3; `bad-target` when illegal, including a step a walker could not take; the unit's action; `face` turns the carrier as WAIT's
+  does). A carried unit given any command: SimError `carried`. Versus `CMD_T` carries both.
+- **Every faint path sets a carried unit down**: `strike` calls `rescue.js carrierDown` directly; `status.js faintIf` and `sim.js itemHook` write
+  `unit.fellAt` (the carrier's cell) and `rescue.js settle` (run by `step` after each command and by `upkeepLoop` after the upkeep and the releases,
+  under `rescue`) sets the unit down and deletes `fellAt` in the same step, so no saved state holds it. `carrierDown` lands on the nearest free cell
+  the carried unit can stand on.
+- **Events**: `{ t:'charge', unit, move, cell, sinv?, pp }` (+ `stat` for Skull Bash); at the side's phase start after upkeep: `{ t:'recharge', unit }`,
+  `{ t:'release', unit, move, cell, none? }` then its `hit`s (never countered), `{ t:'chargeLost', unit, move }`; `hit` with `hit:false, avoid: sinv`
+  (no draw) for a move that cannot reach; `{ t:'rescue', unit, target, from }`, `{ t:'unload', unit, target, cell, fell? }`.
+- **foe_ai.js** `chargeThreat(state, u, cell, combat)`; candidates with no reachable target are not attacks; charge / recharge pricing; `approach`
+  avoids telegraphed cells. **model.js** hooks `// [cx:model]` (action rows `cxRescue` / `cxDrop`, mode `cxPick`, steps `cxHide` / `cxShow`, the
+  `avoid` line, `resync(m)` for tests); view `v.cx = { zones, strip, stripMarks, down, reach, dangerTags, carry, pick, ghost, infoCarry }`; in the enemy
+  phase `v.gx.strip` gets the player's pending charges appended (`{ id, species, cx: 1 }`, indices in `v.cx.stripMarks`).
+- **With `act` (integrated v1).** Under `charge` a two-turn / recharge move (units.js `CHARGE_OFF`, the legacy codes `semiinvuln`, `solarbeam`,
+  `twoturn`, `recharge`) is charge time (`chg` / `rch`), never the `act` grid kind of the same name: `chargeMoveMeta` gives it no `gk`, and
+  `charge_sim.js upgradeMoves` also converts a move whose `gk` is one of those. `act`'s per-move ranges (`reach.js rangeOf`) are the base of `fh`'s
+  height rule (`facing.js cellRange(s, u, m, from, to, base)`; a ranged move from higher ground reaches base + `HEIGHT.rangeUp`); `reachFh` takes
+  `act`'s Canto budget. `critOddsOf(mv, b, att, extra)`: Dire Hit (`att.focus`, `items3`) plus a back attack's stage (`fh`). A unit with `chg` / `sinv`
+  gives no counter (`counterMoves` returns none), and the `act` follow-up never repeats a `chg` / `rch` move.
+- **Counters** under `charge`: none from a unit with `chg` / `sinv`, none against a declared charge, and no `chg` / `rch` move is a counter (sim.js,
+  model.js counterOf, foe_ai.js counterExp agree).

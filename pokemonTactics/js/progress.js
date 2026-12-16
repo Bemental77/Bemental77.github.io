@@ -8,14 +8,22 @@
 //   gainExp(pack, member, exp)              -> { member, levels: [new levels], evolved: [{ from, to, level }], learned: [move ids] }
 //   newMember(pack, species, level)         a member at the start of its level
 //   evolutionAt(pack, species, level)       the ROM evolution a member at `level` takes (plain level-up evolution, method 1, no condition) or null
-//   SAVE: encodeSave(run, battle) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 4 = the world map (run.at,
-//         member hp, story/wild battles) + items (run.bag, battle.bag, each member's held item) + the zone (run.region: 'johto', 'kanto', ...);
+//   SAVE: encodeSave(run, battle, at, after) / decodeSave(pack, text, storyLen, world) -> the run or null (never throws), schema 4 = the world map
+//         (run.at, member hp, story/wild battles) + items (run.bag, battle.bag, each member's held item) + the zone (run.region: 'johto', 'kanto', ...);
 //         schemas 1, 2 and 3 are MIGRATED on load (an empty bag, nothing held; the zone 'johto', the only one before the zones), never refused;
 //         schema 5 = THE STORY: run.story = { [zone]: { v: 1, vars: { hexKey: u16 }, flags: base64 bitset, seen: [beat ids], chapter, log: [[scriptAddr,
 //         textAddr]], at, done, carded, items, chapterId } } (packStory / unpackStory: the model keeps the open shape, story_mode.js); a schema-4 save
 //         becomes schema 5 with run.story = {} (pure, never refused): the campaign settles the zone's story from run.cleared on Continue (story_mode.js
-//         settle: the ROM's own scripts run headless); schema 6 = Kanto's stage order with the Route 22 rival before the forest, Johto's
-//         friend battle as stage 0 (REORDER_6, migrateOrder: a schema-5 run renumbered)
+//         settle: the ROM's own scripts run headless);
+//         schema 6 = schema 5 + [mart] run.money, run.box (the PC), member.nick, run.dex { seen, caught }, run.repel, run.center (migrateCatch;
+//         world.startMoney: the zone ROM's own);
+//         schema 7 = STAGE IDS (run.last = the id of the last story stage cleared; battle.stageId + battle.sum, the stage's manifest checksum: a save
+//         keeps its progress when a stage is inserted or reordered, and a battle whose stage changed is set aside, never replayed on another map) + the
+//         play time (run.time, frames) + the BOX (run.box, members kept out of the party) + the finished stage's rewards still to show (after: the
+//         result screens, so a reload never goes back into a battle that is over); a schema-6 save becomes schema 7 unchanged (stages by index, as
+//         they were: the ids are optional). The chain: 1 -> 2 -> 3 -> 4 -> 5 (story) -> 6 (migrateCatch) -> 7 (migrateStages) -> 8 (migrateOrder)
+//         schema 8 = Kanto's stage order with the Route 22 rival before the forest, Johto's friend battle as stage 0 (REORDER_8, migrateOrder: a
+//         schema-7 run renumbered; then byIds puts it back on its stages by id)
 //
 //   expSplit(events, poolOf, n)             THE KNOCK-OUT SPLIT (RULES.md "EXP"): each fainted foe's ROM EXP shared among every player unit that fought it,
 //                                           the KO-er taking a kill bonus of half -> per player unit { exp, ko, koN, assist, assistN }
@@ -25,22 +33,31 @@
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 6;
-export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6]);
-/** Schema 6 = THE ROUTE 22 RIVAL WHERE THE ROM PUTS HIM: Kanto's (kanto-uv) stage order became lab, Route 22, forest east, forest north, Liam, Brock, ...
- *  (it was lab, forest east, forest north, Liam, Brock, Route 22). A schema-5 record of that zone is renumbered: old stage i -> stage[i] (i < 6), and a
+export const SAVE_SCHEMA = 8;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track); 8 = the Route 22 / Johto friend stage order (story track)
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]);
+/** Schema 8 = THE ROUTE 22 RIVAL WHERE THE ROM PUTS HIM: Kanto's (kanto-uv) stage order became lab, Route 22, forest east, forest north, Liam, Brock, ...
+ *  (it was lab, forest east, forest north, Liam, Brock, Route 22). A schema-7 record of that zone is renumbered: old stage i -> stage[i] (i < 6), and a
  *  run that had won old k = 2..5 stages (past the lab, not yet Route 22) counts the Route 22 rival as won (cleared[k]) -- it is behind such a run in the
  *  ROM's order -- and its story state is settled again on Continue (story_mode.js settle). Every other zone and every k >= 6 is unchanged. */
-// schema 5 -> 6, per region: `stage` = an old stage index's new index, `cleared` = an old count's new count (beyond the tables: unchanged, or
+// schema 7 -> 8, per region: `stage` = an old stage index's new index, `cleared` = an old count's new count (beyond the tables: unchanged, or
 // + `shift`), `drop` = new stage indexes whose field changed (a battle saved in one is not resumed: its command log would not replay), `unless` = a
 // beat id: a run whose story has not seen it keeps its count and story (Johto: a run saved before its friend's battle meets that battle, now stage 0)
-export const REORDER_6 = Object.freeze({
+export const REORDER_8 = Object.freeze({
   'kanto-uv': Object.freeze({ stage: Object.freeze([0, 2, 3, 4, 5, 1]), cleared: Object.freeze([0, 1, 3, 4, 5, 6]), drop: Object.freeze([7, 8, 9]) }),
   johto: Object.freeze({ shift: 1, unless: 'friend' }),
 });
 export const STORY_FLAGS = 0x1000;          // the flag ids a story bitset holds (FireRed / Emerald: 0x000-0x8FF used; room to spare)
+// [mart] begin -- schema 6's limits: the bag's money cap (the series' 999999), the ROM PC's size (14 boxes x 30), a nickname's length (the ROM's 10)
+export const MONEY_CAP = 999999;
+export const BOX_MAX = 420;
+export const NICK_MAX = 10;
+export const REPEL_MAX = 5;
+// [mart] end
 export const DEFAULT_REGION = 'johto';
 export const MAX_ROSTER = 12;
+export const MAX_BOX = BOX_MAX;            // (integrated v1) the saves track's BOX and the [catch] PC are ONE box (run.box): the ROM PC's 420 (was the saves track's 36)
+/** FNV-1a 32 of a string: the stage checksum a battle save carries (the stage's manifest block, so a changed stage is never replayed). */
+export function sumOf(s) { let h = 0x811c9dc5; const t = String(s); for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); }
 
 export function expAt(pack, species, level) {
   const sp = pack.species[species];
@@ -169,8 +186,40 @@ const okItem = (pack, id) => isInt(id, 1, 65535) && !!(pack.items && pack.items[
 function okMember(pack, m) {
   return m && typeof m === 'object' && isInt(m.species, 1, 65535) && !!pack.species[m.species] && isInt(m.level, 1, 100) && isInt(m.exp, 0, 0x7fffffff)
     && (m.hp === undefined || isInt(m.hp, 1, 9999))
-    && (m.held === undefined || m.held === 0 || okItem(pack, m.held));
+    && (m.held === undefined || m.held === 0 || okItem(pack, m.held))
+    && (m.nick === undefined || (typeof m.nick === 'string' && m.nick.length >= 1 && m.nick.length <= NICK_MAX));   // [mart] schema 6
 }
+// [mart] begin -- schema 6: a dex list is sorted, unique ROM species; a box is at most BOX_MAX members
+const okSpeciesList = (pack, a) => Array.isArray(a) && a.every((x, i) => isInt(x, 1, 65535) && !!pack.species[x] && (i === 0 || x > a[i - 1]));
+export function validDex(pack, d) { return !!d && typeof d === 'object' && !Array.isArray(d) && okSpeciesList(pack, d.seen) && okSpeciesList(pack, d.caught); }
+function okCatchFields(pack, run, world) {
+  if (run.money !== undefined && !isInt(run.money, 0, MONEY_CAP)) return false;
+  if (run.box !== undefined && !(Array.isArray(run.box) && run.box.length <= BOX_MAX && run.box.every((m) => okMember(pack, m)))) return false;
+  if (run.dex !== undefined && !validDex(pack, run.dex)) return false;
+  if (run.repel !== undefined && !isInt(run.repel, 0, REPEL_MAX)) return false;
+  if (run.center !== undefined && (typeof run.center !== 'string' || (world && !world.ids.includes(run.center)))) return false;
+  return true;
+}
+/** The species a dex list holds, sorted and unique. */
+export const dexList = (xs) => [...new Set((xs || []).filter((x) => Number.isInteger(x) && x > 0))].sort((a, b) => a - b);
+/** A schema-5 record in the schema-6 shape ([mart]; was 4 -> 5 on its own track): money = the zone ROM's starting money (world.startMoney; 0 when no world says), an empty PC box, the dex =
+ *  the starter and the roster's species (seen and caught), no Repel steps, the last Center = the zone's start node. Pure. `zw(run)` -> the zone's world. */
+export function migrateCatch(s, zw = () => null) {
+  if (!s || typeof s !== 'object' || s.v !== 5) return s;   // (integrated: the mart's fields came after the story's schema 5, so they are schema 6)
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = 6;
+  const r = out.run;
+  if (r && typeof r === 'object') {
+    const W = zw(r);
+    if (r.money === undefined) r.money = W && Number.isInteger(W.startMoney) ? W.startMoney : 0;
+    if (r.box === undefined) r.box = [];
+    if (r.dex === undefined) { const sp = dexList([r.starter, ...(Array.isArray(r.roster) ? r.roster.map((m) => m && m.species) : [])]); r.dex = { seen: sp, caught: sp.slice() }; }
+    if (r.repel === undefined) r.repel = 0;
+    if (r.center === undefined && W && typeof W.start === 'string') r.center = W.start;
+  }
+  return out;
+}
+// [mart] end
 /** A bag: { [itemId]: count 1..999 }, every id a ROM item. */
 export function validBag(pack, bag) {
   if (!bag || typeof bag !== 'object' || Array.isArray(bag)) return false;
@@ -195,6 +244,9 @@ export function validRun(pack, run, storyLen0, world0 = null) {
   if (!isInt(run.cleared, 0, storyLen)) return false;
   if (world && !world.ids.includes(run.at)) return false;
   if (run.bag !== undefined && !validBag(pack, run.bag)) return false;          // (no bag yet: an empty one)
+  if (!okCatchFields(pack, run, world)) return false;                          // [mart] schema 6 (run.box: the PC, at most BOX_MAX = MAX_BOX)
+  if (run.time !== undefined && !isInt(run.time, 0, 0x7fffffff)) return false;  // (schema 7) the play time in frames
+  if (run.last !== undefined && run.last !== null && typeof run.last !== 'string') return false;
   return true;
 }
 function validBattle(pack, run, b, storyLen0, world0) {
@@ -213,9 +265,29 @@ function validBattle(pack, run, b, storyLen0, world0) {
   }
   return b.kind === 'story' && isInt(b.stage, 0, storyLen - 1) && b.stage <= run.cleared;
 }
-export function encodeSave(run, battle = null, at = 0) {
+export function encodeSave(run, battle = null, at = 0, after = null) {
   const r = run && run.story && typeof run.story === 'object' ? { ...run, story: Object.fromEntries(Object.entries(run.story).map(([z, S]) => [z, packStory(S)])) } : run;
-  return JSON.stringify({ v: SAVE_SCHEMA, kind: 'tactics.campaign', run: r, battle, at });
+  return JSON.stringify(after ? { v: SAVE_SCHEMA, kind: 'tactics.campaign', run: r, battle, at, after } : { v: SAVE_SCHEMA, kind: 'tactics.campaign', run: r, battle, at });
+}
+const AFTER_SCENES = ['story', 'gain', 'loot', 'bond', 'promote', 'recruit'];
+const isStr = (x, max = 400) => typeof x === 'string' && x.length <= max;
+/** (schema 7) the finished stage's result screens still to show: { scene, kind, stage, node, pages, gain, loot, recruit } (every field range-checked). */
+export function validAfter(pack, a, world, roster = null) {
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return false;
+  if (!AFTER_SCENES.includes(a.scene) || (a.kind !== 'story' && a.kind !== 'wild') || !isInt(a.stage, -1, 999)) return false;
+  if (world && !world.ids.includes(a.node)) return false;
+  if (a.pages !== null && !(a.pages && Array.isArray(a.pages.lines) && a.pages.lines.length <= 64 && a.pages.lines.every((pg) => Array.isArray(pg) && pg.length <= 4 && pg.every((l) => isStr(l)))
+    && isInt(a.pages.i, 0, 64) && AFTER_SCENES.includes(a.pages.then))) return false;
+  if (!(a.gain && Array.isArray(a.gain.rows) && a.gain.rows.length <= 6 && a.gain.rows.every((r) => r && isInt(r.species, 1, 65535) && !!pack.species[r.species] && isInt(r.level, 1, 100) && isInt(r.exp, 0, 0x7fffffff)))) return false;
+  if (a.loot !== null && !(a.loot && Array.isArray(a.loot.items) && a.loot.items.length <= 64 && a.loot.items.every((it) => it && okItem(pack, it.id) && (it.src === 'drop' || it.src === 'spoils')))) return false;
+  if (a.recruit !== null && !(a.recruit && Array.isArray(a.recruit.options) && a.recruit.options.length <= 24 && a.recruit.options.every((o) => o && isInt(o.species, 1, 65535) && !!pack.species[o.species] && isInt(o.level, 1, 100)) && isInt(a.recruit.cursor, 0, 24))) return false;
+  if (a.ow !== undefined && a.ow !== 0 && a.ow !== 1) return false;
+  const n = roster ? roster.length : MAX_ROSTER, ri = (x) => isInt(x, 0, n - 1);
+  // [track-b] the support rank-ups (pairs of roster slots) and the evolutions still to offer (roster slot + the ROM forms it may take)
+  if (a.bond !== undefined && a.bond !== null && !(a.bond && Array.isArray(a.bond.ups) && a.bond.ups.length <= 64 && a.bond.ups.every((u) => u && ri(u.a) && ri(u.b) && isInt(u.rank, 1, 9)))) return false;
+  if (a.promo !== undefined && a.promo !== null && !(a.promo && Array.isArray(a.promo.q) && a.promo.q.length >= 1 && a.promo.q.length <= 6 && a.promo.q.every((e) => e && ri(e.ri) && Array.isArray(e.opts) && e.opts.length >= 1 && e.opts.length <= 8
+    && e.opts.every((o) => o && isInt(o.target, 1, 65535) && !!pack.species[o.target] && typeof o.how === 'string' && (o.item === undefined || okItem(pack, o.item)) && (o.held === undefined || okItem(pack, o.held)))))) return false;
+  return true;
 }
 
 /* ---- THE STORY STATE (schema 5) ---- */
@@ -271,15 +343,18 @@ export function migrateStory(s) {
   if (out.run && typeof out.run === 'object' && (out.run.story === undefined || typeof out.run.story !== 'object' || out.run.story === null)) out.run.story = {};
   return out;
 }
-/** A schema-5 record in the schema-6 shape (REORDER_6: Kanto's Route 22 rival before the forest). Pure, never refused. */
+/** A schema-7 record in the schema-8 shape (REORDER_8: Kanto's Route 22 rival before the forest). Pure, never refused. */
 export function migrateOrder(s) {
-  if (!s || typeof s !== 'object' || s.v !== 5) return s;
+  if (!s || typeof s !== 'object' || s.v !== 7) return s;
   const out = JSON.parse(JSON.stringify(s));
-  out.v = 6;
-  const run = out.run, R = run && typeof run === 'object' ? REORDER_6[run.region] : null;
+  out.v = 8;
+  const run = out.run, R = run && typeof run === 'object' ? REORDER_8[run.region] : null;
   if (!R) return out;
   const k = run.cleared, st = run.story && typeof run.story === 'object' ? run.story[run.region] : null;
   const before = R.unless && st && typeof st === 'object' && !(Array.isArray(st.seen) && st.seen.includes(R.unless));
+  // the count is renumbered here by the tables (or kept: Johto before the friend); run.last is dropped so byIds (after the chain) does not set it
+  // again from the id: a run that won old 6 (the Route 22 rival after Brock: run.last 'route22-rival') would fall back to 2 (the rival is stage 1)
+  delete run.last;
   if (Number.isInteger(k) && k >= 0 && !before) {
     run.cleared = R.cleared && k < R.cleared.length ? R.cleared[k] : k + (R.shift | 0);
     if (run.cleared !== k && st) delete run.story[run.region];
@@ -295,8 +370,8 @@ export function migrateOrder(s) {
 export function migrateSave(s, world) {
   if (!s || typeof s !== 'object' || s.v !== 1 || s.kind !== 'tactics.campaign' || !s.run || typeof s.run !== 'object') return null;
   const cleared = s.run.cleared;
-  // a schema-1 run is Johto's and counts in the schema-1..5 order: its stage i is stage i + shift now (schema 6: the friend's battle is stage 0)
-  const sh = REORDER_6.johto.shift | 0;
+  // a schema-1 run is Johto's and counts in the schema-1..5 order: its stage i is stage i + shift now (schema 8: the friend's battle is stage 0)
+  const sh = REORDER_8.johto.shift | 0;
   const at = Number.isInteger(cleared) && cleared > 0 ? world.nodeOfStage(cleared - 1 + sh) : world.start;
   const run = { ...s.run, at };
   let battle = null;
@@ -322,12 +397,36 @@ export function migrateItems(s) {
 export function migrateRegion(s) {
   if (!s || typeof s !== 'object' || s.v !== 3) return s;
   const out = JSON.parse(JSON.stringify(s));
-  out.v = 4;
+  out.v = 4;                                                                    // (then migrateStory: 5, [mart] migrateCatch: 6, migrateStages: 7, migrateOrder: 8)
   if (out.run && typeof out.run === 'object' && out.run.region === undefined) out.run.region = DEFAULT_REGION;
   return out;
 }
-/** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 2, or schema 1
- *  migrated). Never throws. `world` as validRun (required for schema 2). */
+/** A schema-6 record in the schema-7 shape: nothing to change (stages by index are what schema 6 meant; schema 7's ids are optional). Pure. */
+export function migrateStages(s) {
+  if (!s || typeof s !== 'object' || s.v !== 6) return s;
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = 7;
+  return out;
+}
+/** (schema 7) THE STAGE IDS: the zone's stage ids now (world.regions[zone].stageIds / .sums, or world.stageIds / .sums) put a saved run back on the
+ *  stages it played. run.last (the last stage cleared) sets run.cleared by its id wherever that stage now sits; a battle's stageId moves its index the
+ *  same way; a battle whose stage is gone or whose checksum differs is SET ASIDE (-> dropped: 'stage-changed'), never replayed on another map. */
+function byIds(s, storyLen0, world0) {
+  const z = zoneWorld(s.run, storyLen0, world0), W = z.ok ? z.W : null, ids = W && Array.isArray(W.stageIds) ? W.stageIds : null;
+  let dropped = null;
+  if (!ids) return { dropped };
+  if (typeof s.run.last === 'string') { const k = ids.indexOf(s.run.last); if (k >= 0) s.run.cleared = k + 1; }
+  const b = s.battle;
+  if (b && typeof b === 'object' && b.kind === 'story' && typeof b.stageId === 'string') {
+    const k = ids.indexOf(b.stageId);
+    if (k < 0 || (typeof b.sum === 'string' && Array.isArray(W.sums) && W.sums[k] !== b.sum)) { s.battle = null; dropped = 'stage-changed'; }
+    else b.stage = k;
+  }
+  return { dropped };
+}
+/** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 8, or schemas 1-7
+ *  migrated). Never throws. `world` as validRun (required for schema 2). -> { run, battle, at, migrated, after, dropped }: after = the result screens
+ *  still to show (or null); dropped = why a saved battle was set aside ('stage-changed') or null. */
 export function decodeSave(pack, text, storyLen, world) {
   let s;
   try { s = JSON.parse(text); } catch (_e) { return null; }
@@ -337,17 +436,23 @@ export function decodeSave(pack, text, storyLen, world) {
   if (s && s.v === 2) { s = migrateItems(s); migrated = true; }
   if (s && s.v === 3) { s = migrateRegion(s); migrated = true; }
   if (s && s.v === 4) { s = migrateStory(s); migrated = true; }
-  if (s && s.v === 5) { s = migrateOrder(s); migrated = true; }
-  if (!s || s.v !== SAVE_SCHEMA) return null;
+  if (s && s.v === 5) { try { s = migrateCatch(s, (run) => { const z = zoneWorld(run, storyLen, world); return z.ok ? z.W : null; }); } catch (_e) { return null; } migrated = true; }   // [mart] 5 -> 6
+  if (s && s.v === 6) { s = migrateStages(s); migrated = true; }                                                                                                                         // 6 -> 7
+  if (s && s.v === 7) { s = migrateOrder(s); migrated = true; }                                                                                                                         // 7 -> 8
+  if (!s || s.v !== SAVE_SCHEMA || !s.run || typeof s.run !== 'object') return null;
   // the story: each zone's state unpacked; one that does not read is dropped (settled again on Continue), never the save. A run saved with no story
   // key (a zone with no story file) loads without one, as it was saved.
-  if (s.run && typeof s.run === 'object' && s.run.story !== undefined) {
+  if (s.run.story !== undefined) {
     const st = s.run.story && typeof s.run.story === 'object' && !Array.isArray(s.run.story) ? s.run.story : {};
     s.run.story = {};
     for (const z of Object.keys(st)) { const S = unpackStory(st[z]); if (S) s.run.story[z] = S; }
   }
+  let dropped = null;
+  try { dropped = byIds(s, storyLen, world).dropped; } catch (_e) { return null; }
   if (s.battle && typeof s.battle === 'object' && s.battle.bag !== undefined && !validBag(pack, s.battle.bag)) return null;
   if (!validRun(pack, s.run, storyLen, world)) return null;
   if (s.battle && !validBattle(pack, s.run, s.battle, storyLen, world)) return null;
-  return { run: s.run, battle: s.battle || null, at: Number.isFinite(s.at) ? s.at : 0, migrated };
+  const zw = zoneWorld(s.run, storyLen, world);
+  const after = s.after && !s.battle && validAfter(pack, s.after, zw.ok ? zw.W : null, s.run.roster) ? s.after : null;
+  return { run: s.run, battle: s.battle || null, at: Number.isFinite(s.at) ? s.at : 0, migrated, after, dropped };
 }

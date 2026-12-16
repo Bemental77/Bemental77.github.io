@@ -18,28 +18,75 @@ import { resolveRuleset, battleStats, engineSupports } from '../../pokemonarena/
 import { learnableMoves } from '../../pokemonarena/js/tables.js';
 import { EFFECTS, ADDITIONAL, compileData, T } from '../../pokemonarena/js/engine_data.js';
 import { ST } from './status.js';
+import { ABILITIES } from '../../pokemonarena/js/engine_abilities.js';
+import { chargeSpec } from './charge.js';   // [cx:charge]
 
 export const SURF_MOVE = 57;
 export const PLAYER_IV = 31;          // site choice (CONTRACT.md §4): the Arena's famous sets use 31
 const STAGES0 = () => ({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0, eva: 0 });
 const STAT6 = (v) => ({ hp: v, atk: v, def: v, spa: v, spd: v, spe: v });
-const DAMAGE_TARGETS = [1, 6, 11];
-/** Damaging moves whose ROM mechanics are more than one previewDamage hit with no effect on the user (a charge turn, a semi-invulnerable turn,
- *  recoil, draining, a crash, a self-KO, a recharge or rampage turn, several strikes, a delayed or switching hit). M1 resolves a move as ONE
- *  previewDamage hit, so these would be played wrong; they are 'off' (greyed) until M2 runs them. Site choice (RULES.md). */
-export const OFF_EFFECT_KINDS = Object.freeze(['semiinvuln', 'solarbeam', 'twoturn', 'crash', 'mindblown', 'skydrop', 'futuresight', 'uturn',
-  'finalgambit', 'triplekick', 'popbomb']);
-/** Why a damaging move is 'off' in M1, or null. Engine facts used: bytes[5] bit 0 = 2-5 hits, bit 1 = the user faints (engine_exec.js hitsOf,
- *  the Explosion rule); ADDITIONAL k 'recharge' / 'rampage'. */
-export function offReason(mv) {
+const DAMAGE_TARGETS = [1, 5, 6, 11];          // (5 = "a random foe": Thrash, Outrage, Petal Dance -- aimed on the grid as a single-target move, code 1)
+/** Damaging moves whose ROM mechanics are more than one previewDamage hit. Rules version 3 gives each a GRID version (sim.js; RULES.md "Moves"), so
+ *  this list is what is still 'off': none of the engine kinds below has a grid rule yet. Site choice (RULES.md). */
+export const OFF_EFFECT_KINDS = Object.freeze([]);
+// [cx:charge] begin -- under rule feature 'charge' these 'off' reasons play as FFT charge time (charge.js): the move is a 'damage' move with chg / rch
+export const CHARGE_OFF = Object.freeze(['semiinvuln', 'solarbeam', 'twoturn', 'recharge']);   // (integrated v1) the LEGACY offReason codes (offReason(mv, true)); under 'charge' these play as charge time, not as the 'act' grid kind (gk)
+/** The MoveMeta a two-turn or recharge move has under rule feature 'charge' ({ ...damage meta, chg | rch, cself? }), or null (not one, or not run). */
+export function chargeMoveMeta(pack, moveId) {
+  const spec = chargeSpec(pack, moveId);
+  if (!spec) return null;
+  const m = moveMeta(pack, moveId, { charge: true });
+  return m.kind === 'damage' ? { ...m, ...spec } : null;
+}
+// [cx:charge] end
+/** The grid version of each damaging move kind that is more than one plain hit (RULES.md "Moves", site choices):
+ *    multihit / triplekick / popbomb  N strikes in one exchange (shown xN), N drawn by the engine's own 35/35/15/15 rule or the ROM strike count
+ *    recharge / twoturn / solarbeam / semiinvuln / skydrop   the hit lands NOW and the user is LOCKED (loses) its next phase: the charge or the
+ *                                     recharge turn, as flinch costs a phase
+ *    rampage     the hit, then the user is confused (the ROM's end-of-rampage fatigue)
+ *    crash       a miss costs the user 1/2 of its max HP (engine 'crash' onMiss)
+ *    mindblown   the user loses 1/2 of its max HP after using it (Mind Blown, Steel Beam)
+ *    selfko / finalgambit   the user faints after the move (Explosion, Self-Destruct, Final Gambit)
+ *    uturn       hit-and-run: the user keeps its whole MOV after the hit (the switch, on a grid)
+ *    futuresight the damage is rolled now and lands at the start of the user's side's NEXT phase on that target
+ *    firstturn   Fake Out: only the user's first action of the battle
+ *    ohko        hits only a target of the same or lower level, at 30 + (level difference) percent
+ *    suckerpunch hits only a target that can strike back at the user (it is "about to attack")
+ *    focuspunch  fails if the user took damage since its own last phase (it lost its focus)
+ *    rollout / furycutter   a CHAIN: each consecutive use by the same unit doubles the power (the engine's own power rule)
+ *  -> { kind: string } or null for a plain hit. */
+export function gridKind(mv) {
   const ef = EFFECTS[mv.effect];
-  if (ef && OFF_EFFECT_KINDS.includes(ef.kind)) return ef.kind;
+  const k = ef ? ef.kind : '';
+  if (['triplekick', 'popbomb', 'recharge', 'twoturn', 'solarbeam', 'semiinvuln', 'skydrop', 'rampage', 'crash', 'mindblown', 'finalgambit', 'uturn', 'futuresight',
+    'firstturn', 'ohko', 'suckerpunch', 'focuspunch', 'rollout', 'furycutter'].includes(k)) return k;
   if (mv.strikeCount > 1 || (mv.bytes && (mv.bytes[5] & 1))) return 'multihit';
   if (mv.bytes && (mv.bytes[5] & 2)) return 'selfko';
   for (const a of mv.additional || []) { const ad = ADDITIONAL[a.effect]; if (ad && (ad.k === 'recharge' || ad.k === 'rampage')) return ad.k; }
   return null;
 }
-
+/** Why a damaging move is 'off', or null. Rules version 3 runs every engine kind on the grid (gridKind), so only a kind in OFF_EFFECT_KINDS is off.
+ *  `legacy` = the rules of versions 1-2 (a saved battle): the old list (several strikes, a self-KO, a charge, recharge, rampage turn ... were off). */
+export const LEGACY_OFF_KINDS = Object.freeze(['semiinvuln', 'solarbeam', 'twoturn', 'crash', 'mindblown', 'skydrop', 'futuresight', 'uturn',
+  'finalgambit', 'triplekick', 'popbomb']);
+export function offReason(mv, legacy = false) {
+  const ef = EFFECTS[mv.effect];
+  const list = legacy ? LEGACY_OFF_KINDS : OFF_EFFECT_KINDS;
+  if (ef && list.includes(ef.kind)) return ef.kind;
+  if (!legacy) return null;
+  if (mv.strikeCount > 1 || (mv.bytes && (mv.bytes[5] & 1))) return 'multihit';
+  if (mv.bytes && (mv.bytes[5] & 2)) return 'selfko';
+  for (const a of mv.additional || []) { const ad = ADDITIONAL[a.effect]; if (ad && (ad.k === 'recharge' || ad.k === 'rampage')) return ad.k; }
+  return null;
+}
+/** The self-targeted status moves the grid runs as kind 'selfStat' with a `sx` (self effect) field (RULES.md "Moves", site choices):
+ *    heal    Recover, Soft-Boiled, Roost, Synthesis ... : the ROM fraction of max HP (1/2; Life Dew 1/4); no weather on the grid
+ *    rest    full HP, then asleep 2 phases (the ROM's Rest)
+ *    protect Protect, Detect and the other guards: until the user's next phase, the first attack aimed at it does nothing (and draws no counter)
+ *    endure  until the user's next phase, a hit that would knock it out leaves it at 1 HP
+ *    screen  Reflect / Light Screen / Aurora Veil: the user and every ally within 2 cells take half damage from physical / special / both hits
+ *            until the end of the user side's second phase from now */
+const SELF_FX = { heal: 'heal', rest: 'rest', protect: 'protect', endure: 'endure', screen: 'screen' };
 /** The ruleset Tactics battles run under: a JSON copy of the Arena's standard one, id 'tactics-m1', level.battle = null. */
 export function tacticsRuleset() {
   const R = JSON.parse(JSON.stringify(resolveRuleset('arena-gen3-standard')));
@@ -60,7 +107,7 @@ export function levelUpMoves(pack, species, level) {
 }
 
 /** What Tactics knows about one move (CONTRACT.md §4 `kind` rule). */
-export function moveMeta(pack, moveId) {
+export function moveMeta(pack, moveId, opts = null) {   // [cx:charge] opts.charge: the two-turn / recharge kinds play (rule feature 'charge')
   const mv = pack.moves[moveId];
   if (!mv) throw new RangeError('unknown move ' + String(moveId));
   const ef = EFFECTS[mv.effect];
@@ -69,6 +116,12 @@ export function moveMeta(pack, moveId) {
   const supported = engineSupports(pack).moves.has(moveId);
   if (mv.category !== 2 && DAMAGE_TARGETS.includes(mv.target) && supported) {
     kind = offReason(mv) ? 'off' : 'damage';
+    // [cx:charge] (integrated v1) under rule feature 'charge' (opts.charge) a two-turn / recharge move is FFT charge time (chg / rch, charge.js), so it
+    // carries no 'act' grid kind: the charge rule, not the act lock, plays it
+    const chargeKind = !!(opts && opts.charge && CHARGE_OFF.includes(offReason(mv, true)));
+    const gk = kind === 'damage' && !chargeKind ? gridKind(mv) : null;
+    if (gk) extra.gk = gk;
+    if (gk === 'multihit' || gk === 'triplekick' || gk === 'popbomb') extra.hits = mv.strikeCount > 1 ? [mv.strikeCount, mv.strikeCount] : gk === 'triplekick' ? [3, 3] : gk === 'popbomb' ? [10, 10] : [2, 5];
     if (kind === 'damage') {
       const args = compileData(pack).args;
       if (ef && ef.kind === 'drain' && Number.isInteger(args.drain[moveId])) extra.drain = args.drain[moveId];
@@ -78,6 +131,11 @@ export function moveMeta(pack, moveId) {
       if (fx.length) extra.fx = fx;
     }
   } else if (mv.target === 7 && ef && ef.kind === 'stats' && ef.self) { kind = 'selfStat'; self = { ...ef.self }; }
+  else if (mv.target === 7 && ef && SELF_FX[ef.kind] && supported) {
+    kind = 'selfStat'; self = {}; extra.sx = SELF_FX[ef.kind];
+    if (ef.kind === 'heal') extra.frac = ef.w === 'quarter' ? 4 : 2;
+    if (ef.kind === 'screen') extra.screen = ef.screen === 'reflect' ? 0 : ef.screen === 'light' ? 1 : 2;
+  }
   // a status move that only changes the TARGET's stat stages (Leer, Growl, Tail Whip, Sand Attack, Smokescreen, String Shot, Screech, Charm...): kind
   // 'foeStat', aimed like a non-contact move at a foe; sim.js applies the stages after the ROM accuracy check
   else if (mv.category === 2 && (mv.target === 1 || mv.target === 6) && ef && ef.kind === 'stats' && ef.foe && !ef.self) { kind = 'foeStat'; foe = { ...ef.foe }; }
@@ -86,7 +144,10 @@ export function moveMeta(pack, moveId) {
     if (ef.kind === 'status' && STATUS_OK.includes(args.statusType[moveId])) { kind = 'status'; extra.inflict = args.statusType[moveId]; }
     else if (ef.kind === 'confuse') { kind = 'status'; extra.conf = true; }
   }
-  return { id: moveId, pp: mv.pp, maxPp: mv.pp, target: mv.target, contact: !!(mv.flags && mv.flags.contact), kind, self, foe, ...extra };
+  const target = mv.target === 5 ? 1 : mv.target;                            // (a random foe: aimed as a single target)
+  if (mv.target === 5) extra.rnd = 1;                                          // [act] (sim.js legacyMoves: 'off' in a battle without the rule feature 'act')
+  if (mv.flags && mv.flags.sound) extra.sound = true;                          // (reach.js rangeOf: a sound move carries 1-3)
+  return { id: moveId, pp: mv.pp, maxPp: mv.pp, target, contact: !!(mv.flags && mv.flags.contact), kind, self, foe, ...extra };
 }
 
 const STATUS_OK = [ST.SLP, ST.PSN, ST.BRN, ST.PAR, ST.TOX];
@@ -136,6 +197,25 @@ export function berryOf(pack, itemId) {
   return null;
 }
 
+/** The unit's ability, as the engine's battles give it (engine.js: species.abilities[rec.abilitySlot] || 0) -> { ability: ROM name or '', abilityId }. */
+export function abilityOf(pack, species, slot) {
+  const sp = pack.species[species];
+  const list = (sp && sp.abilities) || [];
+  const id = list[slot | 0] || 0;
+  return { abilityId: id, ability: id && pack.abilities[id] ? pack.abilities[id].name : '' };
+}
+/** The status codes (and -1 = confusion) the unit's ABILITY blocks: the engine's own statusImmune / confuseImmune hooks (Limber, Insomnia, Vital
+ *  Spirit, Immunity, Magma Armor, Water Veil, Own Tempo ...), asked with no weather (the grid has none). */
+export function abilityBlocks(name) {
+  const h = name && ABILITIES[name];
+  if (!h) return [];
+  const out = [];
+  const b = { wx: () => 0, terrain: () => 0, terrainActs: () => false };
+  if (h.statusImmune) for (const st of [ST.SLP, ST.PSN, ST.BRN, ST.FRZ, ST.PAR, ST.TOX, ST.FBT]) { try { if (h.statusImmune(b, {}, st)) out.push(st); } catch (e) { /* a hook that needs a battle: not modelled */ } }
+  if (h.confuseImmune) out.push(-1);
+  return out;
+}
+
 const typeIdOf = (pack, name) => { const t = pack.types.find((x) => x && x.name === name); return t ? t.id : -1; };
 const genderFor = (sp) => (sp.genderRatio === 255 ? '-' : sp.genderRatio === 254 ? 'F' : 'M');          // (as tower_sets.js genderFor)
 
@@ -154,7 +234,9 @@ function makeUnit(pack, side, slot, rec) {
     stats: { atk: st.atk, def: st.def, spa: st.spa, spd: st.spd, spe: st.spe },
     stages: STAGES0(),
     moves: rec.moves.map((m) => moveMeta(pack, m.id)),
-    immune: statusBlocks(pack, rec.species),
+    immune: [...new Set([...statusBlocks(pack, rec.species), ...abilityBlocks(abilityOf(pack, rec.species, rec.abilitySlot).ability)])],
+    immune0: statusBlocks(pack, rec.species),   // [act] the type-only blocks: a battle without the rule feature 'act' (sim.js legacyMoves); createState removes it
+    ...abilityOf(pack, rec.species, rec.abilitySlot),
     item: rec.heldItem | 0, berry: cureBerry(berryOf(pack, rec.heldItem | 0)),
     rec,
     item: rec.heldItem | 0,             // (items track) the item the unit CARRIES now (0 = none): what it holds in battle and what a foe drops (items.js)
@@ -194,7 +276,7 @@ export function memberUnits(pack, members) {
     if (!sp) throw new RangeError('unknown species ' + String(mb.species));
     const moves = levelUpMoves(pack, mb.species, mb.level);
     if (!moves.length) throw new RangeError('species ' + mb.species + ' knows no move at L' + mb.level);
-    const rec = { species: mb.species, level: mb.level, nature: 0, abilitySlot: 0, heldItem: mb.held | 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(PLAYER_IV), gender: genderFor(sp) };
+    const rec = { species: mb.species, level: mb.level, nature: 0, abilitySlot: Number.isInteger(mb.abilitySlot) ? mb.abilitySlot : 0, heldItem: mb.held | 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(PLAYER_IV), gender: genderFor(sp) };
     const u = makeUnit(pack, 0, slot, rec);
     if (Number.isInteger(mb.hp)) u.hp = Math.max(1, Math.min(u.maxHp, mb.hp));       // the HP the member carries on the world map (absent = full)
     if (Array.isArray(mb.bond) && mb.bond.length) u.bond = mb.bond.map(([l, r]) => ['P' + l, r]);   // [track-b:support] the ranks this battle began with (support.js)

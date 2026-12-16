@@ -154,7 +154,7 @@ c.ok(made.ok, 'the Arena\'s trainer_store.js makes a trainer', J(made));
   m = C.press(m, 'b').model;
   c.eq([m.scene, !!m.wmenu], ['world', true], 'B goes back to the town menu');
   // the battle intro: the trainer's front figure beside the first PLAYER PHASE banner
-  // (save schema 6) stage 1 is the friend's battle at New Bark: count it won, so Cherrygrove's first row is its stage (the rival)
+  // (save schema 8) stage 1 is the friend's battle at New Bark: count it won, so Cherrygrove's first row is its stage (the rival)
   m = { ...m, run: { ...m.run, cleared: 1 }, wmenu: { cursor: 0 } };
   m = C.press(m, 'a').model;
   c.eq(m.scene, 'deploy', 'stage 2 (the rival, Cherrygrove) -> deploy');
@@ -176,6 +176,8 @@ c.ok(made.ok, 'the Arena\'s trainer_store.js makes a trainer', J(made));
   const entryWords = new Set();
   { const e = (await mod('textentry.js')).createTextEntry({ id: 'x', title: WORDS.yourName, value: '', max: 10, charset: 'name' }); for (const p of [e.view(), (e.press('select'), e.view())]) { for (const row of p.rows) for (const k of row) entryWords.add(k); for (const k of p.fn) entryWords.add(k.label); entryWords.add(p.hint); } }
   const pack = G.kit.pack, romNames = new Set([...pack.species.filter(Boolean).map((s) => s.name), ...G.region.nodes.map((n) => n.name), ...G.story.stages.map((s) => s.name)]);
+  // (saves track) the map's NEXT window names the stage's last ROM trainer (class + name) and the words.js +N for the others
+  for (const st of G.story.stages) for (const s0 of G.story.starters) { const ts = st.trainers(s0.species), t = ts[ts.length - 1]; if (!t) continue; const nm = [t.trainer.className, t.trainer.name].filter(Boolean).join(' '); romNames.add(nm); romNames.add(nm + ' +' + (ts.length - 1)); }
   const odd = said.filter((s) => !(isLedgerText(s) || romNames.has(s) || entryWords.has(s) || ['ARENAMADE', 'Tacty', '{CURSOR}', '{LEFT}', '{RIGHT}', '{UP}', '{LV}'].includes(s) || /^\d+\/\d+$/.test(s) || /^\d+$/.test(s) || /^[A-Za-z]$/.test(s)));
   c.eq(odd, [], 'the trainer screens draw only ROM words, ledger words, the player\'s name and the Arena text entry\'s own (' + said.length + ' strings)');
 }

@@ -57,7 +57,7 @@ for (let k = 0; k <= N; k++) {
   c.ok(B.done(B.chapterOf('mt-moon'), S10), 'cleared 10: Mt. Moon is done on the ROM\'s own flag (0x232: a fossil taken)');
   c.ok(['cerulean-rival', 'nugget-bridge', 'cerulean-gym', 'cerulean-misty'].every((sid) => B.stageGate(sid, S10) === 'cerulean'), 'cleared 10: every Cerulean stage is held back while Cerulean is played');
 }
-// 3. a v4 save at cleared 3 continued (migrated to schema 6: lab, Route 22 counted, both forest stages -> 4): the story is settled, CONTINUE opens
+// 3. a v4 save at cleared 3 continued (migrated to schema 8: lab, Route 22 counted, both forest stages -> 4): the story is settled, CONTINUE opens
 //    Pewter's chapter (card, then the overworld); the gym leader first is refused
 const run = { starter: 4, roster: [P.newMember(R.pack, 4, 40)], cleared: 3, at: 'viridian-forest', bag: {}, region: ZONE };
 const dec = P.decodeSave(R.pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run, battle: null, at: 1 }), G.story.stages.length, G.saveWorld);

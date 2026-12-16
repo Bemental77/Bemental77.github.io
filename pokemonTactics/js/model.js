@@ -26,11 +26,11 @@
 //   measure(font, s) -> px             // ROM font widths (message wrapping)
 // }
 
-import { reach, pathTo, shapeCells, targetsOf, strikes, unitById, unitAt, movOf } from './reach.js';
-import { createState, step as simStep, hash as simHash, featOn } from './sim.js';   // [rules:break] (featOn)
+import { reach, pathTo, shapeCells, targetsOf, strikes, unitById, unitAt, movOf, rangeOf } from './reach.js';
+import { createState, step as simStep, hash as simHash, featOn, counterMoves, actOn } from './sim.js';   // [rules:break] (featOn) [act] (actOn)
 import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
-import { follow, centre, glide, CELL, VIEW_W, VIEW_H } from './camera.js';
+import { follow, centre, glide, clamp, CELL, VIEW_W, VIEW_H } from './camera.js';
 import { word } from './words.js';
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
@@ -39,6 +39,12 @@ import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';   // [rule
 import { supportOf } from './support.js';   // [track-b:support]
 // [genre:core] end
 import { createMapx } from './mapx_view.js';   // [mapx:model] fog of war, reinforcements (Track C)
+// [catch] begin
+import { forecast as catchForecast, inThrowRange, isWild } from './catch.js';
+// [catch] end
+import { itemTargets, gridEffect } from './item_use.js';          // [items3] the ITEM action under the rule feature 'items3'
+import { createFacingView } from './facing_view.js';   // [fh:model] FFT facing + height: the facing select at WAIT, the sprite's direction, the marks
+import { createCx } from './cx_view.js';       // [cx:model] charge time and rescue (rule features 'charge', 'rescue')
 
 export const MODEL_VERSION = 1;
 
@@ -48,19 +54,44 @@ export const GEOM = Object.freeze({
   titleMenu: Object.freeze({ x: 84, y: 76, w: 72, pitch: 16 }),
   actionL: Object.freeze({ x: 10, y: 10, w: 64, pitch: 16 }),
   actionR: Object.freeze({ x: 166, y: 10, w: 64, pitch: 16 }),
-  moves: Object.freeze({ x: 8, y: 108, w: 128, h: 46, pitch: 11 }),
-  movesTop: Object.freeze({ x: 8, y: 8, w: 128, h: 46, pitch: 11 }),
+  // the move list: pitch 16 like every other menu (it was 11: a 18 CSS px row on a 390 px phone, under half Apple's 44 pt; 16 is 26 px there)
+  moves: Object.freeze({ x: 8, y: 90, w: 128, h: 64, pitch: 16 }),
+  movesTop: Object.freeze({ x: 8, y: 8, w: 128, h: 64, pitch: 16 }),
   moveInfo: Object.freeze({ dx: 142, w: 90 }),
   info: Object.freeze({ w: 100, h: 26 }),
-  forecastTop: Object.freeze({ x: 8, y: 8, w: 224, h: 62 }),
-  forecastBottom: Object.freeze({ x: 8, y: 90, w: 224, h: 62 }),
+  forecastTop: Object.freeze({ x: 8, y: 8, w: 224, h: 70 }),
+  forecastBottom: Object.freeze({ x: 8, y: 82, w: 224, h: 70 }),
   chipW: 64, chipH: 16,
   banner: Object.freeze({ x: 60, y: 52, w: 120, h: 34 }),
   duel: Object.freeze({ y: 6, w: 108, h: 26 }),
   resultMenu: Object.freeze({ x: 160, y: 66, w: 64, pitch: 16 }),
+  why: Object.freeze({ w: 64, h: 26 }),                // under a greyed FIGHT: NO TARGET + the reach of the unit's moves
 });
-export const TIMING = Object.freeze({ walkPerCell: 8, bump: 12, emote: 18, msgHold: 80, hold: 48, faint: 30, banner: 72, blink: 16, idle: 16 });
+/** INPUT: the A that closes the last text box locks A (and a tap) for this many frames (~250 ms), so a mashed A never falls through into a menu. */
+export const LOCK_AFTER_TEXT = 15;
+/** A tap within this many logical px of a cell's edge counts for the neighbouring cell when only the neighbour can be chosen (a 16 px cell is 26
+ *  CSS px on a 390 px phone; the slack makes it ~39). */
+export const SNAP_PX = 4;
+export const STATUS_PAGES = 3;
+/** The turn tag's interior (screen.js drawTurnTag): TURN n + FOES k on the first line, READY a/b (or ENEMY / FOE RANGE) on the second. */
+export const TURN_TAG = Object.freeze({ w: 84, h: 26 });
+/** The STATUS screen's page arrows (screen.js drawStatusScreen draws {LEFT}n/3{RIGHT} here): a tap at x >= x and y < y turns the page. */
+export const STATUS_TAB = Object.freeze({ x: 176, y: 24, mid: 204 });
+// strike: the attack motion on the map (out to the contact frame at STRIKE_CONTACT of it, back to the tile after it); flash: the struck unit's blink; pop: how
+// long a damage number / MISS tag stays up; shake: a critical or super-effective hit's screen shake; clear: the VICTORY / defeat banner; sendout: one
+// unit coming out of its ball; faint: the faint slide (tempo.js keeps it and clear from shrinking below a floor); cps: letters a frame (the ROM's FAST
+// text speed is one letter a frame; tempo.js multiplies it by the battle speed)
+export const TIMING = Object.freeze({ walkPerCell: 8, bump: 12, emote: 18, msgHold: 80, hold: 48, faint: 48, banner: 72, blink: 16, idle: 16, strike: 20, flash: 16, pop: 56, shake: 12, clear: 150, sendout: 16, cps: 1 });
+/** The fraction of a strike at which it connects (the hit sound, the drain, the blink and the number start on that frame). */
+export const STRIKE_CONTACT = 0.45;
+/** The strike's frame of contact for a strike of L frames. */
+export const contactFrame = (L) => Math.max(1, Math.round((L - 1) * STRIKE_CONTACT));
+/** [catch] the throw's frames: the flight, the drop into place, each wobble, the hold after the last one; a wild Pokemon's flight off the map. */
+export const CATCH_T = Object.freeze({ fly: 20, drop: 8, wobble: 24, settle: 20, flee: 30 });
 const EMOTE_EXCLAIM = 0;          // world_rom.js emotes[0] is the ROM's "!" icon
+export const FADE_MAX = 12;       // a lost stage's map fades to this BLDY coefficient (16 = black): the units stay just visible behind the result
+/** A ROM string's glyphs: a {TOKEN} is one glyph. */
+export function glyphs(s) { const out = []; const t = String(s); for (let i = 0; i < t.length; i++) { if (t[i] === '{') { const j = t.indexOf('}', i); if (j > i) { out.push(t.slice(i, j + 1)); i = j; continue; } } out.push(t[i]); } return out; }
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const DIR_OF = (dx, dy) => (dx > 0 ? 'right' : dx < 0 ? 'left' : dy < 0 ? 'up' : 'down');
@@ -71,7 +102,8 @@ const HURT_KEY = Object.freeze({ 2: 'psn', 3: 'brn', 6: 'psn', 7: 'frb' });
 const CURE_KEY = Object.freeze({ 1: 'slp', 2: 'psn', 3: 'brn', 4: 'frz', 5: 'par', 6: 'psn', 7: 'frb' });
 const ALREADY_KEY = Object.freeze({ 1: 'slp', 2: 'psn', 3: 'brn', 5: 'par', 6: 'psn', [-1]: 'conf' });
 const FNT = 8;                                    // (not an engine status: the ROM icon strip's FNT row, shown for a fainted unit)
-const STATUS_EVENTS = new Set(['status', 'confuse', 'fail', 'miss', 'heal', 'recoil', 'cure', 'hurt', 'cant', 'wake', 'thaw', 'confend', 'confhit']);
+const STATUS_EVENTS = new Set(['status', 'confuse', 'fail', 'miss', 'heal', 'recoil', 'cure', 'hurt', 'cant', 'wake', 'thaw', 'confend', 'confhit',
+  'self', 'guard', 'guarded', 'endure', 'intimidate', 'hits', 'screen']);   // (rules version 3: sim.js's new events, shown with the ROM's own lines)
 const UPKEEP_EVENTS = new Set(['hurt', 'cant', 'wake', 'thaw', 'confend', 'confhit']);
 
 export function nextSeed(seed) { return (Math.imul(seed >>> 0, 0x41C64E6D) + 0x6073) >>> 0; }
@@ -93,29 +125,33 @@ export function createTactics(env) {
   const FOE_NO = 2 - ME;                                  // VERSUS: the other player's number (PLAYER 1 = the host = side 0)
   const rel = (side) => (side === ME ? 0 : 1);          // the side as the screen draws it: 0 = this player's, 1 = the other's
   // [genre:core] begin -- the tactics-genre layer (genre.js): danger zone, speed, Turnwheel, RETREAT / TIME UP, objective, prompts, panels
-  const G = createGenre(env, { ME, VS, TIMING, busy: (m) => busy(m), syncShown: (m) => syncShown(m), readyUnits: (m) => readyUnits(m), endTurn: (m) => endTurn(m), mapRows: (m) => mapMenuRows(m) });
+  const G = createGenre(env, { ME, VS, TIMING, busy: (m) => busy(m), syncShown: (m) => syncShown(m), readyUnits: (m) => readyUnits(m), endTurn: (m) => endTurn(m), mapRows: (m) => mapMenuRows(m), H: VH, centre: (x, y) => centre(x, y, W, VH) });
   const T = (m) => G.T(m);                                  // [genre:tempo] the accessor: TIMING scaled by the battle speed (tempo.js)
   // [genre:core] end
   const X = createMapx(env, { ME, VS, xy, CELL });          // [mapx:model]
+  const F = createFacingView(env, { ME, W, CELL, GEOM, VIEW_H, apply: (m, c) => apply(m, c), afterAct: (m) => afterAct(m), actionRows: (m) => actionRows(m), screenOf: (m, c) => screenOf(m, c) });   // [fh:model]
 
   /* ------------------------------------------------------------------------------------------------ helpers over a sim state */
   const nameOf = (u) => env.speciesName(u.species);
   const subjOf = (u) => (u.side !== ME ? env.msg('pfx.foe.cap', {}) + nameOf(u) : nameOf(u));
   const otherOf = (u) => (u.side !== ME ? lowerFirst(env.msg('pfx.foe.cap', {})) + nameOf(u) : nameOf(u));      // (scene.js monName(side, false))
+  const CXV = createCx(env, { ME, VS, xy, CELL, msgSteps: (t) => msgSteps(t), subjOf: (u) => subjOf(u), apply: (m, c) => apply(m, c), afterAct: (m) => afterAct(m), actionRows: (m) => actionRows(m), hidden: (m) => X.hidden(m), face: (m, u, c) => F.wait(m, u, c) });   // [cx:model] ([fh] RESCUE / DROP end with the facing select)
   function hasTargets(s, u, k, from) {
     const m = u.moves[k];
     if (!m || m.kind === 'off' || !(m.pp > 0)) return false;
     return shapeCells(s, u.id, k, from).some((tc) => targetsOf(s, u.id, k, from, tc).length > 0);
   }
-  const canFight = (s, u) => u.moves.some((_, k) => hasTargets(s, u, k, u.cell));
+  const canFight = (s, u) => !u.acted && u.moves.some((_, k) => hasTargets(s, u, k, u.cell));   // (an acted unit that kept MOV may only move or wait)
   function targetCells(s, u, k) { return shapeCells(s, u.id, k, u.cell).filter((tc) => targetsOf(s, u.id, k, u.cell, tc).length > 0); }
   /** Every cell (a unit could stand on) that one of u's usable damaging moves can strike from one of `stops`, the stops themselves left out:
    *  the attack ring drawn around a reach (Fire Emblem's), for your units and for a foe's peek. Code 11 strikes the four cells around the stop. */
+  /** The move's range words (reach.js rangeOf; a version-1 battle: contact 1, else 1-2). */
+  function rangeWord(s, mv) { if (mv.kind === 'selfStat') return word('self'); if (mv.target === 11) return word('around'); const [a, b] = !actOn(s) ? [1, mv.contact ? 1 : 2] : rangeOf(mv); return a === b ? word('range', { n: a }) : word('rangeSpan', { a, b }); }   // (tfix-2: SELF / AROUND here too)
   function strikeArea(s, u, stops) {
     const inStops = new Set(stops), seen = new Set();
     for (const stop of stops) {
       u.moves.forEach((mv, k) => {
-        if ((mv.kind !== 'damage' && mv.kind !== 'status') || !(mv.pp > 0)) return;
+        if ((mv.kind !== 'damage' && mv.kind !== 'status' && mv.kind !== 'foeStat') || !(mv.pp > 0)) return;   // (rules version 3: Leer / Growl's reach is drawn too)
         const p = xy(stop);
         const cells = mv.target === 11 ? [[0, 1], [0, -1], [-1, 0], [1, 0]].filter(([dx, dy]) => inside(p.x + dx, p.y + dy)).map(([dx, dy]) => (p.y + dy) * W + p.x + dx) : shapeCells(s, u.id, k, stop);
         for (const c of cells) if (!inStops.has(c) && env.stage.raw.c[c] === 0) seen.add(c);
@@ -126,11 +162,62 @@ export function createTactics(env) {
   /** The FE counter the defender would answer with, as sim.js decides it (CONTRACT.md §8), or null. */
   function counterOf(s, att, def) {
     if (!def || !def.alive || def.side === att.side) return null;
-    const ids = [];
-    def.moves.forEach((pm, j) => { if (pm.kind === 'damage' && pm.pp > 0 && strikes(s, def.id, j, def.cell, att.cell)) ids.push(pm.id); });
+    const ids = counterMoves(s, def, att);                         // (rules version 3: none while asleep, frozen; the "counter with" choice)
     if (!ids.length) return null;
+    if (ids.length === 1 && actOn(s) && Number.isInteger(def.ctr)) return ids[0];
     const pick = combat.pickCounter(def, att, ids);
     return pick === null || pick === undefined ? null : pick;
+  }
+  /** What one use of u's move k aimed at cell tc is worth: the forecast's mean damage (capped at the HP left) times its hit chance, over every unit
+   *  the aim catches (an ally caught counts against it). */
+  function worth(s, u, k, tc) {
+    const mv = u.moves[k];
+    let v = 0;
+    for (const id of targetsOf(s, u.id, k, u.cell, tc)) {
+      const d = unitById(s, id);
+      if (!d || !d.alive) continue;
+      const f = combat.forecast(u, d, mv.id, s);
+      const e = (Math.min(d.hp, (f.min + f.max) / 2) * f.hitPct) / 100;
+      v += d.side === u.side ? -e : e;
+    }
+    return v;
+  }
+  /** The moves of u (where it stands) that can reach unit fid, each with the aim cell to use: `prefer` when it still reaches, else the unit's own cell, else the first. */
+  function movesOnto(s, u, fid, prefer) {
+    const out = [], fc = unitById(s, fid).cell;
+    u.moves.forEach((mv, k) => {
+      if (!mv || mv.kind === 'off' || mv.kind === 'selfStat' || !(mv.pp > 0)) return;
+      const cells = targetCells(s, u, k).filter((tc) => targetsOf(s, u.id, k, u.cell, tc).indexOf(fid) >= 0);
+      if (cells.length) out.push({ k, tc: cells.indexOf(prefer) >= 0 ? prefer : cells.indexOf(fc) >= 0 ? fc : cells[0] });
+    });
+    return out;
+  }
+  /** The move list's first cursor (Pokemon's FIGHT opens on the last move used; FE's list on the equipped weapon): the move this unit used last if it
+   *  still has a target, else its damaging move worth the most, else the first move with a target. Never a status move by accident of menu order. */
+  function defaultMove(m, u) {
+    const last = m.lastMove ? m.lastMove[u.id] : undefined;
+    if (Number.isInteger(last) && hasTargets(m.sim, u, last, u.cell)) return last;
+    let best = -1, bw = -Infinity;
+    u.moves.forEach((mv, k) => {
+      if (mv.kind !== 'damage' || !hasTargets(m.sim, u, k, u.cell)) return;
+      for (const tc of targetCells(m.sim, u, k)) { const w = worth(m.sim, u, k, tc); if (w > bw) { bw = w; best = k; } }
+    });
+    if (best >= 0) return best;
+    return Math.max(0, u.moves.findIndex((_, k) => hasTargets(m.sim, u, k, u.cell)));
+  }
+  /** The reach of u's usable moves as the move list words it (RANGE 1 / RANGE 1-2), or null when none can be used. */
+  function reachWord(u) {
+    const use = u.moves.filter((mv) => mv && mv.kind !== 'off' && mv.kind !== 'selfStat' && mv.pp > 0);
+    if (!use.length) return null;
+    return use.some((mv) => mv.target !== 11 && !mv.contact) ? word('rangeSpan', { a: 1, b: 2 }) : word('range', { n: 1 });
+  }
+  const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
+  /** A stat move's effect as the forecast shows it: per stat its ROM name and the stage change it would really make on `on` (clamped at +-6). */
+  function stageRows(ch, on) {
+    return STAGE_KEYS.filter((k) => ch && Number.isInteger(ch[k]) && ch[k] !== 0).map((k) => {
+      const now = (on.stages && on.stages[k]) | 0, to = Math.max(-6, Math.min(6, now + ch[k]));
+      return { label: env.msg('stat.' + k, {}), n: to - now, want: ch[k] };
+    });
   }
 
   /* ------------------------------------------------------------------------------------------------ the shown units */
@@ -140,9 +227,12 @@ export function createTactics(env) {
       const old = m.shown && m.shown[u.id];
       const c = u.alive ? u.cell : (old ? old.cell : -1);
       const p = c >= 0 ? xy(c) : { x: 0, y: 0 };
-      shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: 'down', step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
+      shown[u.id] = { cell: c, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, dir: F.dir(m.sim, u) /* [fh:model] its face ('down' without facing) */, step: 0, hp: u.hp, visible: u.alive, emote: null, walking: false, st: u.st | 0 };
+      if (old && old.pop && u.alive) shown[u.id].pop = old.pop;            // a damage number still rising finishes its rise
     }
     m.shown = shown;
+    CXV.shown(m);                                                      // [cx:model] a carried unit is off the map
+    m.shake = 0;
   }
 
   /* ------------------------------------------------------------------------------------------------ init */
@@ -155,28 +245,46 @@ export function createTactics(env) {
     return RULE_FEATURES.slice();
   }
   // [rules:features] end
-  function newGame(m, seed, plain = false, feat = featFor(null)) {   // [rules:features] (feat)
+  function newGame(m, seed, plain = false, feat = featFor(null), skipIntro = false) {   // [rules:features] (feat)  (tfix-4: skipIntro)
     m.scene = 'map';
     m.seed = seed >>> 0;
-    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat, fog: env.fog || null, waves: env.waves || null /* [mapx:model] */ });   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
+    m.sim = createState({ seed: m.seed, raw: env.stage.raw, anchors: env.stage.anchors, units: env.units, bag: env.bag || null, objective: env.objective || null, plain: !!(env.plain || plain), feat, fog: env.fog || null, waves: env.waves || null /* [mapx:model] */,
+      dex: env.dex || null, barred: env.barred || null, dark: !!env.dark /* [catch] read only under the feature 'catch' */ }, combat /* [cx:model] the ROM's charge moves */);   // [rules:features] (feat)   // [genre:objective] (objective, plain: a pre-version-2 save)
     m.log = [];
     m.shown = null; syncShown(m);
     m.queue = []; m.cur = null; m.aiPending = [];
     m.mode = 'free'; m.sel = null; m.menu = null; m.target = null; m.peek = null; m.duel = null; m.solo = null; m.result = null; m.look = null;
+    m.ball = null;                                                    // [catch] the ball in flight (view.ball)
     const first = m.sim.units.find((u) => u.side === ME && u.alive);
     const foes = m.sim.units.filter((u) => u.side !== ME && u.alive), lastT = Math.max(0, ...foes.map((u) => u.trainer | 0));
     const leader = env.campaign ? foes.find((u) => (u.trainer | 0) === lastT) : foes[0];
     m.cursor = first ? first.cell : 0;
     const c = xy(m.cursor);
     m.cam = centre(c.x, c.y, W, H); m.camGoal = m.cam;
-    // a campaign stage first reads each trainer's own ROM intro line, the camera on that trainer (env.intro: [{ cell: its anchor, text }])
-    for (const it of env.intro || []) {
-      const at = m.sim.units.find((u) => u.side === 1 && u.anchor === it.cell);
-      m.queue.push({ k: 'look', cell: at ? at.cell : it.cell });
-      m.queue.push(...msgSteps(it.text));
+    m.intro = true; m.shownPhase = null; m.sid = 0; m.fade = 0;
+    // a campaign stage first reads each trainer's own ROM intro line, the camera on that trainer (env.intro: [{ cell: its anchor, text }]). F166: a RETRY
+    // (skipIntro) has read them already: it goes straight to the send-out and the banner
+    if (!skipIntro) {
+      for (const it of env.intro || []) {
+        const at = m.sim.units.find((u) => u.side === 1 && u.anchor === it.cell);
+        m.queue.push({ k: 'look', cell: at ? at.cell : it.cell });
+        m.queue.push(...msgSteps(it.text).map((st) => (it.who ? { ...st, who: it.who } : st)));   // who: the speaker's ROM class + name (the name plate)
+      }
+      if (leader) m.queue.push({ k: 'look', cell: leader.cell });           // the camera pans to the foe while the challenge is read, back at the banner
+      if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })).map((st) => ({ ...st, who: env.foeWho || env.foeName })));     // (a wild battle has no trainer to challenge)
+      // FE's opening pan: a stage with no trainer line (a wild battle) still shows where the foes stand before the first banner, then the camera
+      // comes back to your lead unit (the banner clears the look)
+      else if (foes.length) { const fc = foes.reduce((a, u) => a + xy(u.cell).x, 0) / foes.length, fr = foes.reduce((a, u) => a + xy(u.cell).y, 0) / foes.length; m.queue.push({ k: 'look', cell: Math.round(fr) * W + Math.round(fc) }, { k: 'hold', t: 0 }); }
     }
-    if (leader) m.queue.push({ k: 'look', cell: leader.cell });           // the camera pans to the foe while the challenge is read, back at the banner
-    if (!env.noChallenge) m.queue.push(...msgSteps(env.msg('foe.challenge', { foeName: env.foeName })));     // (a wild battle has no trainer to challenge)
+    // F164 / F92: THE SEND-OUT. Nobody stands on the map until sent out: the foes first (a trainer's come out of the ROM's Poke Ball with the ball-open
+    // sound and each one's cry; a wild one simply appears with its cry, as "A wild X appeared!"), then your squad out of their balls. VERSUS shows the
+    // squads as they stand (both machines open on the banner).
+    if (!VS) {
+      const fogged = X.hidden(m), foes0 = m.sim.units.filter((u) => u.side !== ME && u.alive && !fogged.has(u.id)), mine0 = m.sim.units.filter((u) => u.side === ME && u.alive);
+      for (const u of [...foes0, ...mine0]) m.shown[u.id].visible = false;    // (a foe in the fog of war is not sent out where you can see it)
+      if (foes0.length) m.queue.push({ k: 'look', cell: foes0[0].cell }, { k: 'sendout', units: foes0.map((u) => u.id), ball: !env.noChallenge, t: 0 });
+      if (mine0.length) m.queue.push({ k: 'look', cell: mine0[0].cell }, { k: 'sendout', units: mine0.map((u) => u.id), ball: true, t: 0 });
+    }
     m.queue.push({ k: 'banner', side: 0, turn: 1, t: 0 });
     G.onNewGame(m);                                                    // [genre:core] the objective banner, m.gx
     X.onNewGame(m);                                                    // [mapx:model] FOG OF WAR / REINFORCEMENTS TURN n
@@ -188,7 +296,7 @@ export function createTactics(env) {
     for (const cmd of save.commands) { m.sim = simStep(m.sim, cmd, combat).state; m.log.push(cmd); }
     G.restore(m, save);                                               // [genre:core] the danger toggle and the Turnwheel charges the save kept
     m.shown = null; syncShown(m);
-    m.queue = []; m.cur = null; m.aiPending = []; m.solo = null;
+    m.queue = []; m.cur = null; m.aiPending = []; m.solo = null; m.intro = false;
     if (!m.sim.over) {
       const r = m.sim.units.find((u) => u.side === ME && order.canAct(m.sim, u.id)) || m.sim.units.find((u) => u.side === ME && u.alive);
       if (r) { m.cursor = r.cell; const c = xy(r.cell); m.cam = centre(c.x, c.y, W, H); m.camGoal = m.cam; }
@@ -229,6 +337,7 @@ export function createTactics(env) {
     let inDuel = false, pair = '', solo = false;
     for (const e of events) {
       if (X.events(m, e)) continue;                                            // [mapx:model] an arrival, an ambushed walk
+      if (CXV.events(m, e)) { if (e.t === 'charge' || e.t === 'release' || e.t === 'rescue') { inDuel = false; pair = ''; } continue; }   // [cx:model]
       if (e.t === 'move') m.queue.push({ k: 'walk', unit: e.unit, path: e.path, t: 0 });
       else if (e.t === 'cancel') m.queue.push({ k: 'snap', unit: e.unit, to: e.to });
       else if (e.t === 'hit' || e.t === 'smove') {
@@ -238,14 +347,21 @@ export function createTactics(env) {
         const key = [e.unit, e.target].sort().join('|');
         const keep = inDuel && key === pair;
         if (inDuel && !keep) m.queue.push({ k: 'endDuel' });
-        m.queue.push({ k: 'bump', unit: e.unit, target: e.target, t: 0 });          // (new windows come after the bump, so the ROM '!' over the attacker is not under them)
+        // HGSS's order (F160): the windows, "X used Y!" (the ROM '!' over the attacker while it is read), THEN the strike, and the hit sound + the HP drain
+        // on the strike's CONTACT frame. The strike ends at contact; the attacker's way back to its tile runs on under the drain (fxTick)
         if (!keep) m.queue.push({ k: 'duel', a: e.unit, d: e.target });
         inDuel = true; pair = key;
-        m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) })));
+        const used = msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) }));
+        if (used.length) { used[0].emote = e.unit; used[0].face = e.target; }
+        m.queue.push(...used);
+        const smove = e.t === 'smove' || !!e.status, hit = e.t === 'smove' ? true : !!e.hit;
+        const ef = d ? env.eff(e.move, d) : 0x1000;
+        const dmg = !smove && hit && units[e.target] ? Math.max(0, units[e.target].hp - e.hp) : 0;
+        m.sid = (m.sid | 0) + 1;
+        m.queue.push({ k: 'strike', sid: m.sid, unit: e.unit, target: e.target, move: e.move, hit, smove, eff: ef, crit: !!e.crit, dmg, t: 0 });
         if (e.t === 'smove') continue;
-        if (!e.hit) { m.queue.push(...msgSteps(env.msg('miss', { subj: subjOf(a) }))); continue; }
+        if (!e.hit) { m.queue.push(...msgSteps(e.avoid ? env.msg('avoid', { subj: subjOf(d) }) : env.msg('miss', { subj: subjOf(a) }))); continue; }   // [cx:model] (avoid: a semi-invulnerable target)
         if (e.status) continue;                                                 // a stat move: its 'stat' events say what happened
-        const ef = env.eff(e.move, d);
         m.queue.push({ k: 'drain', unit: e.target, from: units[e.target].hp, to: e.hp, t: 0, eff: ef });     // (sound) eff: the hit sound at the drain's start (audio.js)
         units[e.target] = { ...units[e.target], hp: e.hp };
         const after = [];
@@ -263,6 +379,7 @@ export function createTactics(env) {
         const u = m.sim.units.find((x) => x.id === e.unit);
         // the ROM's own lines and words (battle_text.js), chosen as scene.js does: rose / fell with the ROM adverb for 2 and 3+ stages, and when the
         // stage did not move, "won't go any higher / lower" by the sign of the move's own stage change
+        m.queue.push({ k: 'statfx', unit: e.unit, stat: e.stat, delta: e.delta | 0 });     // (sound / animation) the ROM's stat-change sound before its line (audio.js, anim.js)
         const st = env.msg('stat.' + e.stat, {}), n = Math.abs(e.delta);
         const src = e.by ? m.sim.units.find((x) => x.id === e.by) : u;
         const mv = src && src.moves.find((x) => x.id === e.move), ch = mv && (e.by ? mv.foe : mv.self), want = Number.isInteger(e.want) ? e.want : ch && Number.isInteger(ch[e.stat]) ? ch[e.stat] : 0;
@@ -271,8 +388,12 @@ export function createTactics(env) {
         else if (e.delta < 0) line = env.msg('stat.down', { subj: subjOf(u), b1: st, b2: n >= 3 ? env.msg('adv.severely', {}) : n === 2 ? env.msg('adv.harshly', {}) : '' });
         else line = env.msg(want < 0 ? 'stat.min' : 'stat.max', { subj: subjOf(u), b1: st });
         m.queue.push(...msgSteps(line));
-      } else if (e.t === 'item' || e.t === 'use' || e.t === 'drop') {
+      } else if (e.t === 'item' || e.t === 'use' || e.t === 'drop' || e.t === 'focus' || e.t === 'pp' || e.t === 'revive' || e.t === 'escape') {   // [items3] (focus, pp, revive, escape)
         enqueueItem(m, e, units);                                               // (items track)
+      } else if (e.t === 'throw' || e.t === 'flee') {                           // [catch]
+        if (solo) { m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 }); solo = false; }
+        if (inDuel) { m.queue.push({ k: 'endDuel' }); inDuel = false; }
+        enqueueCatch(m, e, units);
       } else if (STATUS_EVENTS.has(e.t)) {
         const u = m.sim.units.find((x) => x.id === e.unit);
         // the start of a phase (upkeep): no exchange is open, so the camera goes to the unit and its own window opens while its lines are read
@@ -287,6 +408,8 @@ export function createTactics(env) {
       } else if (e.t === 'over') {
         m.queue.push({ k: 'endDuel' });
         inDuel = false;
+        // F83: the stage's end is a MOMENT before the result: the VICTORY banner (or the defeat fade) over the map, with its music, held CLEAR frames
+        if (!VS) m.queue.push({ k: 'clear', winner: e.winner, t: 0 });
         m.queue.push({ k: 'over', winner: e.winner });
       } else if (e.t === 'wait') m.queue.push({ k: 'endDuel' });
       else if (e.t === 'break') m.queue.push(...msgSteps(word('txBreakCue')));   // [rules:break] the cue: the primary target cannot counter
@@ -295,6 +418,23 @@ export function createTactics(env) {
     if (inDuel) m.queue.push({ k: 'endDuel' });
   }
 
+  // [catch] begin -- what a THROW and a wild Pokemon's flight SHOW: the ball (the ROM's ball sprite, catch_art.js) flying from the thrower in an arc
+  // and wobbling once per shake (Emerald shows at most 3), the ROM's lines by the shake count, and a caught Pokemon leaving the board
+  const CATCH_SAY = ['broke', 'appeared', 'almost', 'close'];
+  const catchLine = (k, mon) => (env.catchText && env.catchText[k] ? env.catchText[k].replace(/\{(39|0)\}/g, mon) : '');
+  function enqueueCatch(m, e, units) {
+    const u = m.sim.units.find((x) => x.id === e.unit);
+    if (e.t === 'flee') {
+      m.queue.push({ k: 'look', cell: e.cell }, { k: 'flee', unit: e.unit, t: 0 });
+      m.queue.push(...msgSteps(catchLine('fled', nameOf(u))), { k: 'look', cell: -1 });
+      return;
+    }
+    const t = m.sim.units.find((x) => x.id === e.target);
+    m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(u), b3: env.itemName(e.item) })));
+    m.queue.push({ k: 'ball', unit: e.unit, target: e.target, ball: e.ball, shakes: e.shakes, caught: !!e.caught, t: 0 });
+    m.queue.push(...msgSteps(e.caught ? catchLine('gotcha', nameOf(t)) : catchLine(CATCH_SAY[Math.min(3, e.shakes)], nameOf(t))));
+  }
+  // [catch] end
   /** (items track) what a held item, a bag medicine or a drop SHOWS: the ROM's own battle lines (battle_text.js), and the HP bar moving. */
   function enqueueItem(m, e, units) {
     const u = m.sim.units.find((x) => x.id === e.unit);
@@ -306,12 +446,27 @@ export function createTactics(env) {
       return;
     }
     if (e.t === 'use') {
+      // (tfix-4) the camera on the unit and its window up (as an upkeep event's), so the HP it gets back is seen filling
+      m.queue.push({ k: 'look', cell: u && u.cell >= 0 ? u.cell : -1 }, { k: 'solo', unit: e.unit });
+      m.queue.push({ k: 'useItem', unit: e.unit, item: e.item });              // (sound) the ROM's item-use SE (audio.js)
       m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(u), b3: itemName })));
-      m.queue.push({ k: 'drain', unit: e.unit, from: e.from, to: e.hp, t: 0 });
-      units[e.unit] = { ...units[e.unit], hp: e.hp };
-      m.queue.push(...msgSteps(env.msg('heal.move', { subj: subjOf(u) })));
+      // [items3] begin -- rule feature 'items3': the item may go to an ally next to the user (e.target) and may heal nothing (a cure, an X item: their own events follow)
+      const tid = e.target || e.unit, t = m.sim.units.find((x) => x.id === tid) || u;
+      if (!(e.hp > e.from)) { m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 }); return; }
+      if (tid !== e.unit) m.queue.push({ k: 'look', cell: t && t.cell >= 0 ? t.cell : -1 }, { k: 'solo', unit: tid });   // (integrated v1) the ally that gets the HP, its window up
+      m.queue.push({ k: 'drain', unit: tid, from: e.from, to: e.hp, t: 0 });
+      units[tid] = { ...units[tid], hp: e.hp };
+      m.queue.push(...msgSteps(env.msg('heal.move', { subj: subjOf(t) })));
+      // [items3] end
+      m.queue.push({ k: 'solo', unit: null }, { k: 'look', cell: -1 });   // (tfix-4)
       return;
     }
+    // [items3] begin -- the rules-3 item events: Dire Hit (Focus Energy's ROM line), a PP item (the ROM's Leppa line), a revive, an escape item
+    if (e.t === 'focus') { m.queue.push(...msgSteps(env.msg('vol.focus', { subj: subjOf(u) }))); return; }
+    if (e.t === 'pp') { const t = m.sim.units.find((x) => x.id === e.unit); m.queue.push(...msgSteps(env.msg('item.leppa', { subj: subjOf(t), b1: env.moveName(t.moves[e.move].id), item: itemName }))); return; }
+    if (e.t === 'revive') { const by = m.sim.units.find((x) => x.id === e.by); m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(by), b3: itemName })), ...msgSteps(env.msg('revive', { b1: nameOf(u) }))); m.queue.push({ k: 'look', cell: e.cell }, { k: 'appear', unit: e.unit, cell: e.cell, hp: e.hp }); units[e.unit] = { ...units[e.unit], hp: e.hp }; return; }
+    if (e.t === 'escape') { m.queue.push(...msgSteps(env.msg('used', { subj: subjOf(u), b3: itemName }))); return; }
+    // [items3] end
     if (e.hp !== e.from) { m.queue.push({ k: 'drain', unit: e.unit, from: e.from, to: e.hp, t: 0 }); units[e.unit] = { ...units[e.unit], hp: e.hp }; }
     let line;
     if (e.kind === 'sash') line = env.msg('sash', { subj: subjOf(u), item: itemName });
@@ -336,9 +491,19 @@ export function createTactics(env) {
       case 'heal':
         bar(e.hp);
         if (e.why === 'berry') say('heal.berry', { subj, item: env.itemName(e.item) });
+        else if (e.why === 'move') say('heal.move', { subj });
+        else if (e.why === 'ability') say('heal.absorb', { subj, ability: u.ability || '' });
         else { const from = m.sim.units.find((x) => x.id === e.from); say('drained', { subj: from ? subjOf(from) : subj }); }
         break;
-      case 'recoil': bar(e.hp); say('recoil', { subj }); break;
+      case 'recoil': bar(e.hp); say(e.why === 'crash' ? 'crashed' : 'recoil', { subj }); break;
+      // (rules version 3) the new events, each with the ROM's own line
+      case 'self': say('used', { subj, b3: env.moveName(e.move) }); break;
+      case 'guard': if (e.kind === 'protect') say('protected', { subj }); else if (e.kind === 'endure') say('braced', { subj }); break;
+      case 'guarded': say('protected', { subj }); break;
+      case 'endure': say(e.why === 'sturdy' ? 'ab.sturdy' : 'endured', { subj, ability: u.ability || '' }); break;
+      case 'intimidate': { const f = m.sim.units.find((x) => x.id === e.target); say(e.blocked ? 'immune' : 'ab.intimidate', { subj, ability: u.ability || '', other: f ? otherOf(f) : '' }); break; }
+      case 'hits': say('multihit', { b1: String(e.n) }); break;
+      case 'screen': say(e.kind === 1 ? 'scr.light' : 'scr.reflect', { teamLow: u.side === ME ? env.msg('side.you.low', {}) : lowerFirst(env.msg('pfx.foe.cap', {}).trim()) }); break;
       case 'cure':
         m.queue.push({ k: 'st', unit: e.unit, st: e.st >= 0 ? 0 : -1 });
         say(e.st < 0 ? 'cure.conf' : 'cure.' + CURE_KEY[e.st], { subj, item: env.itemName(e.item) });
@@ -367,15 +532,34 @@ export function createTactics(env) {
 
   /* ------------------------------------------------------------------------------------------------ one animation step per tick */
   const busy = (m) => !!(m.cur || m.queue.length);
+  /** The frame a typed message's last letter appears on. */
+  function typeEnd(a, TIMING) { const n = a.lines.reduce((k, ln) => k + glyphs(ln).length, 0); return Math.ceil(n / Math.max(1, TIMING.cps || 999)); }
+  /** Per frame, whatever step runs: the attacker's way back to its tile, the blink, the sidestep, the rising number, the shake, the ball. */
+  function fxTick(m) {
+    const S = m.shown;
+    if (!S) return;
+    for (const id of Object.keys(S)) {
+      const sh = S[id];
+      if (sh.ret > 0) { sh.ox = Math.round((sh.ox * (sh.ret - 1)) / sh.ret); sh.oy = Math.round((sh.oy * (sh.ret - 1)) / sh.ret); sh.ret--; }
+      if (sh.flash > 0) { sh.flash--; if (!sh.flash) sh.flashKind = null; }
+      if (sh.dodge) { const d = sh.dodge, k = d.t < d.n / 2 ? Math.min(3, d.t + 1) : Math.max(0, Math.round((3 * (d.n - d.t)) / Math.max(1, d.n / 2))); sh.ox = d.dx * k; sh.oy = d.dy * k; d.t++; if (d.t >= d.n) { sh.dodge = null; sh.ox = 0; sh.oy = 0; } }
+      if (sh.pop) { sh.pop.t++; if (sh.pop.t >= T(m).pop) sh.pop = null; }
+      if (sh.ball) { sh.ball.t++; if (sh.ball.t >= sh.ball.n) sh.ball = null; }
+    }
+    if (m.shake > 0) m.shake--;
+  }
   function runAnim(m) {
+    m.hitAt = null;
     if (!m.cur && m.queue.length) m.cur = m.queue.shift();
     const a = m.cur;
     if (!a) return;
+    if (a.k === 'banner') { m.intro = false; m.shownPhase = a.side; }      // the stage has opened; the phase on screen (audio.js: the phase music)
     const S = m.shown;
     const done = () => { m.cur = null; };
     if (G.anim(m, a)) { if (!busy(m)) syncShown(m); return; }        // [genre:tempo] SKIP in the enemy phase; the objective / TIME UP banners
     const TIMING = T(m);                                              // [genre:tempo] every TIMING read below is the scaled one
     if (X.anim(m, a, TIMING)) { if (!busy(m)) syncShown(m); return; }  // [mapx:model]
+    if (CXV.anim(m, a)) { if (!busy(m)) syncShown(m); return; }         // [cx:model]
     switch (a.k) {
       case 'walk': {
         const sh = S[a.unit], seg = Math.floor(a.t / TIMING.walkPerCell), path = a.path;
@@ -406,22 +590,73 @@ export function createTactics(env) {
       case 'solo': m.solo = a.unit; done(); break;
       case 'st': if (a.st >= 0) S[a.unit].st = a.st; done(); break;
       case 'endDuel': m.duel = null; done(); break;
-      case 'bump': {
-        const sa = S[a.unit], sd = S[a.target];
+      case 'bump': done(); break;                                       // (a step of an older queue: the strike replaced it)
+      case 'strike': {
+        // THE STRIKE (F160 / F161 / F82 / F162): the attacker lunges out toward the target over the first STRIKE_CONTACT of the step and connects on
+        // contactFrame(L): the target blinks and its damage number rises (a miss: it sidesteps and MISS rises), a critical or super-effective hit shakes
+        // the picture; the step ENDS there, so the hit sound and the HP drain start on the contact frame. The way back to the tile runs on (fxTick).
+        // The curve is SAMPLED over the step's own length, so at every speed the lunge has an out, a contact and a way back (never cut off mid-air).
+        // a.cut: the ROM move animation already played as a cut-in (anim.js, cutDone): straight to the contact.
+        const sa = S[a.unit], sd = S[a.target], L = Math.max(2, TIMING.strike), C = contactFrame(L);
+        if (!sa || !sd) { done(); break; }
         const dx = Math.sign(sd.x - sa.x), dy = Math.sign(sd.y - sa.y);
-        if (a.t === 0) { sa.dir = Math.abs(sd.x - sa.x) >= Math.abs(sd.y - sa.y) ? DIR_OF(dx, 0) : DIR_OF(0, dy); }
-        const off = [0, 1, 2, 3, 4, 4, 4, 3, 2, 1, 0, 0][Math.min(11, a.t)];
-        const horiz = sa.dir === 'left' || sa.dir === 'right';
-        sa.ox = horiz ? dx * off : 0; sa.oy = horiz ? 0 : dy * off;
-        sa.emote = a.t < TIMING.emote ? { e: EMOTE_EXCLAIM, f: (a.t >> 3) & 1 } : null;
+        // frame 0: the attacker turns to its target and stands (the page may start the ROM cut-in on it: anim.js, T.strikeNow)
+        if (a.t === 0 && !a.cut) { sa.dir = Math.abs(sd.x - sa.x) >= Math.abs(sd.y - sa.y) ? (dx ? DIR_OF(dx, 0) : sa.dir) : DIR_OF(0, dy); sa.ox = 0; sa.oy = 0; m.focus = { x: sa.x, y: sa.y }; a.t = 1; break; }
+        const horiz = sa.dir === 'left' || sa.dir === 'right', p = Math.min(1, a.t / C);
+        if (a.cut) { sa.ox = 0; sa.oy = 0; }
+        else if (a.smove) { sa.ox = 0; sa.oy = -Math.round(3 * Math.sin(Math.PI * p)); }        // a status move: a hop in place (it reaches the target by its effect)
+        else { const off = Math.round(4 * (1 - (1 - p) * (1 - p))); sa.ox = horiz ? dx * off : 0; sa.oy = horiz ? 0 : dy * off; }
         m.focus = { x: sa.x, y: sa.y };
+        if (a.t >= C || a.cut) {
+          const back = Math.max(1, L - C);
+          if (!a.smove) {
+            sa.ret = back;
+            if (a.hit) {
+              sd.flash = TIMING.flash;
+              sd.pop = { text: String(a.dmg | 0), kind: a.crit ? 'crit' : a.eff > 0x1000 ? 'super' : a.eff < 0x1000 && a.eff > 0 ? 'weak' : a.eff === 0 ? 'immune' : 'dmg', t: 0 };
+              if (a.crit || a.eff > 0x1000) m.shake = TIMING.shake;
+            } else {
+              sd.dodge = { t: 0, n: TIMING.flash, dx: horiz ? 0 : 1, dy: horiz ? 1 : 0 };
+              sd.pop = { text: word('miss'), kind: 'miss', t: 0 };
+            }
+          } else { sa.oy = 0; }
+          m.hitAt = { unit: a.target, from: a.unit, sid: a.sid, hit: !!a.hit, smove: !!a.smove };      // (sound) audio.js: the contact frame
+          done(); break;
+        }
         a.t++;
-        if (a.t >= TIMING.emote) { sa.ox = 0; sa.oy = 0; sa.emote = null; done(); }
         break;
       }
-      case 'msg': {
+      case 'sendout': {
+        // the units of one side come out one after another, SENDOUT/2 frames apart: a ball opens (ball) or the wild Pokemon just appears, then a white
+        // flash fades off it (the ROM's send-out silhouette); its cry and the ball-open sound play on that frame (audio.js)
+        // a trainer's: the ROM ball drops onto the cell and opens (BALL frames), THEN the Pokemon comes out of it
+        const gap = Math.max(1, TIMING.sendout >> 1), B = a.ball ? Math.max(2, TIMING.sendout >> 1) : 0;
+        for (let i = 0; i < a.units.length; i++) {
+          const sh = S[a.units[i]]; if (!sh) continue;
+          const at = i * gap;
+          if (B && a.t === at) sh.ball = { t: 0, n: B };
+          if (a.t === at + B) { sh.visible = true; sh.flash = TIMING.sendout; sh.flashKind = 'out'; }
+        }
+        // the camera watches the side come out: centred on the middle of its units (not the cursor, which would send the foes out off screen)
+        if (a.t === 0) {
+          const ps = a.units.map((id) => S[id]).filter(Boolean).map((sh) => ({ x: Math.round(sh.x / CELL), y: Math.round(sh.y / CELL) }));
+          if (ps.length) { const mx = Math.round((Math.min(...ps.map((p) => p.x)) + Math.max(...ps.map((p) => p.x))) / 2), my = Math.round((Math.min(...ps.map((p) => p.y)) + Math.max(...ps.map((p) => p.y))) / 2); m.look = my * W + mx; }
+        }
         a.t++;
-        if (a.t >= TIMING.msgHold) done();
+        if (a.t >= (a.units.length - 1) * gap + B + TIMING.sendout) done();
+        break;
+      }
+      case 'statfx': done(); break;                                      // (sound / animation only: audio.js, anim.js)
+      case 'useItem': done(); break;                                     // (sound only)
+      case 'msg': {
+        // TYPED (F93): the lines appear letter by letter at the ROM's FAST text speed (a letter a frame at 1x, more at the faster speeds), then hold
+        if (a.t === 0 && a.emote && S[a.emote]) {
+          const sa = S[a.emote], sd = a.face && S[a.face];
+          if (sd) { const dx = Math.sign(sd.x - sa.x), dy = Math.sign(sd.y - sa.y); sa.dir = Math.abs(sd.x - sa.x) >= Math.abs(sd.y - sa.y) ? (dx ? DIR_OF(dx, 0) : sa.dir) : DIR_OF(0, dy); }
+        }
+        if (a.emote && S[a.emote]) { S[a.emote].emote = { e: EMOTE_EXCLAIM, f: (a.t >> 3) & 1 }; m.focus = { x: S[a.emote].x, y: S[a.emote].y }; }
+        a.t++;
+        if (a.t >= typeEnd(a, TIMING) + TIMING.msgHold) { if (a.emote && S[a.emote]) S[a.emote].emote = null; done(); }
         break;
       }
       case 'hold': {
@@ -430,6 +665,7 @@ export function createTactics(env) {
         break;
       }
       case 'look': m.look = a.cell; done(); break;
+      case 'appear': { const p = xy(a.cell); S[a.unit] = { ...S[a.unit], cell: a.cell, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, hp: a.hp, visible: true, st: 0 }; done(); break; }   // [items3] a revived unit stands up next to its reviver
       case 'drain': {
         const sh = S[a.unit];
         if (!a.st) a.st = hpBarInit(m.sim.units.find((u) => u.id === a.unit).maxHp, a.from, a.to);
@@ -438,23 +674,75 @@ export function createTactics(env) {
         break;
       }
       case 'faint': {
+        // F87: the ROM's faint (system animations faintFoe / faintPlayer): the Pokemon SLIDES DOWN out of its place, cut at the line it stood on, while its
+        // cry plays; FAINT_FLOOR frames at the least at any speed (tempo.js)
         const sh = S[a.unit];
-        if (a.t === 0) sh.st = FNT;                 // the ROM's FNT icon in the window (screen.js), as the ROM's party menu marks a fainted Pokemon
+        if (a.t === 0) { sh.st = FNT; sh.ox = 0; sh.oy = 0; sh.flash = 0; }           // the ROM's FNT icon in the window (screen.js), as the ROM's party menu marks a fainted Pokemon
         a.t++;
-        sh.visible = a.t < TIMING.faint ? ((a.t >> 2) & 1) === 0 : false;
-        if (a.t >= TIMING.faint) { sh.visible = false; done(); }
+        const hold = Math.max(1, TIMING.faint >> 3);                                 // a beat before it drops
+        sh.sink = Math.max(0, Math.min(32, Math.round(((a.t - hold) * 32) / Math.max(1, TIMING.faint - hold))));
+        if (a.t >= TIMING.faint) { sh.visible = false; sh.sink = 0; done(); }
+        break;
+      }
+      case 'clear': {
+        // F83 / F33 / F90: the stage's end, held over the map. A win: the VICTORY banner with the ROM's own "You defeated X!" line under it (the victory
+        // music starts on its first frame: audio.js). A loss: the map fades to black by the GBA's brightness decrease (screen.js BLDY) while the defeat
+        // fanfare plays. A skips it (after the first quarter, so a press meant for the last message does not eat it).
+        if (a.t === 0) { m.look = null; m.duel = null; m.solo = null; }
+        a.t++;
+        if (a.winner !== ME) m.fade = Math.min(FADE_MAX, Math.round((a.t * FADE_MAX) / Math.max(1, TIMING.clear >> 1)));
+        if (a.t >= TIMING.clear) done();
         break;
       }
       case 'banner': {
         if (a.t === 0) m.look = null;
         if (a.t === 0 && a.side === ME) {
-          const first = m.sim.units.find((u) => u.side === ME && u.alive);
-          if (first) m.cursor = first.cell;
+          const first = m.sim.units.find((u) => u.side === ME && u.alive && u.cell >= 0 /* [cx:model] not a carried one */);
+          if (first) { m.cursor = first.cell; m.look = first.cell; }      // the camera CENTRES your lead unit while the banner shows (whole sprite in view)
+          m.camFree = false;                                             // the new phase: the camera follows the cursor to the first unit again
         }
         a.t++;
-        if (a.t >= TIMING.banner) done();
+        if (a.t >= TIMING.banner) { if (a.side === ME) m.look = null; done(); }
         break;
       }
+      // [catch] begin -- the ball: BALL_FLY ticks of flight (an arc from the thrower to the target), then per shake a wobble, then the result:
+      // caught = the ball stays shut and the Pokemon is gone; else the ball opens (its half-open ROM frame) and the Pokemon is back
+      case 'ball': {
+        const sa = S[a.unit], sd = S[a.target], C = CATCH_T, wob = Math.min(3, a.shakes);
+        const fly = C.fly, end = fly + C.drop + wob * C.wobble + C.settle;
+        if (a.t === 0) sa.dir = Math.abs(sd.x - sa.x) >= Math.abs(sd.y - sa.y) ? DIR_OF(Math.sign(sd.x - sa.x), 0) : DIR_OF(0, Math.sign(sd.y - sa.y));
+        const t = a.t;
+        if (t < fly) {
+          const f = (t + 1) / fly;
+          m.ball = { ball: a.ball, frame: 0, x: Math.round(sa.x + (sd.x - sa.x) * f), y: Math.round(sa.y + (sd.y - sa.y) * f - 24 * 4 * f * (1 - f)) - 6 };
+          if (t === 0) m.ball.sfx = 'se_ball_throw';
+        } else {
+          if (t === fly) sd.visible = false;                                    // the Pokemon is drawn into the ball
+          const k = t - fly - C.drop, w = k >= 0 && k < wob * C.wobble ? (k / C.wobble) | 0 : -1, in1 = k >= 0 ? k % C.wobble : 0;
+          const dx = w >= 0 && in1 < C.wobble / 2 ? [0, -1, -2, -1, 0, 1, 2, 1][(in1 >> 1) & 7] : 0;
+          const settled = t >= fly + C.drop + wob * C.wobble;
+          const open = settled && !a.caught;
+          m.ball = { ball: a.ball, frame: open ? 1 : 0, x: sd.x + dx, y: sd.y - (t < fly + C.drop ? Math.max(0, 6 - (t - fly)) : 0) };
+          if (t === fly + C.drop - 1) m.ball.sfx = 'se_ball_bounce';
+          if (w >= 0 && in1 === 0) m.ball.sfx = 'se_ball_wobble';               // [catch-fix] the ROM's SE_BALL (audio.js plays it by its song-table index)
+          if (open) { sd.visible = true; if (t === fly + C.drop + wob * C.wobble) m.ball.sfx = 'se_ball_open'; }
+          else if (settled && a.caught && t === fly + C.drop + wob * C.wobble) m.ball.sfx = 'se_ball_click';   // [catch-fix] caught: SE_RG_BALL_CLICK, then the caught fanfare
+        }
+        m.focus = { x: sd.x, y: sd.y, centre: true };
+        a.t++;
+        if (a.t >= end) { m.ball = null; if (a.caught) sd.visible = false; else sd.visible = true; done(); }
+        break;
+      }
+      case 'flee': {
+        const sh = S[a.unit];
+        if (a.t === 0) { sh.dir = 'up'; }
+        a.t++;
+        sh.oy = -Math.min(16, a.t);
+        sh.visible = ((a.t >> 2) & 1) === 0 && a.t < CATCH_T.flee;
+        if (a.t >= CATCH_T.flee) { sh.visible = false; sh.oy = 0; done(); }
+        break;
+      }
+      // [catch] end
       case 'over': {
         m.result = { winner: a.winner, cursor: 0 };
         m.scene = 'result';
@@ -477,18 +765,118 @@ export function createTactics(env) {
   }
 
   /* ------------------------------------------------------------------------------------------------ menus */
+  const BLOCKED = Object.freeze({ type: 'blocked' });             // a refused choice: the page plays the ROM's error buzz (se_error, SE_FAILURE)
   function actionRows(m) {
     const u = unitById(m.sim, m.sel.unit);
     const rows = [{ id: 'fight', label: word('fight'), disabled: !canFight(m.sim, u) }, { id: 'status', label: word('status'), disabled: false }, { id: 'wait', label: word('wait'), disabled: false }];
     if (m.sim.bag) rows.splice(2, 0, { id: 'item', label: word('item'), disabled: !itemRows(m).some((r) => !r.disabled) });   // (items track) ITEM: a bag medicine
-    return rows;
+    // [catch] THROW (the rule feature 'catch', a stage with a bag): greyed with no ball in the bag or no wild Pokemon 1..2 cells away
+    if (m.sim.bag && featOn(m.sim, 'catch')) rows.splice(rows.findIndex((r) => r.id === 'item') + 1, 0, { id: 'throw', label: word('cThrow'), disabled: !ballRows(m).length || !throwCells(m, u).some((c) => isWild(unitAt(m.sim, c))) });
+    return CXV.rows(m, u, rows);                                      // [cx:model] RESCUE / DROP
   }
+  /** The action menu's first cursor: FIGHT when it can; a unit that MOVED and cannot fight: WAIT (Fire Emblem's); a unit that has not moved and cannot
+   *  fight: STATUS -- so an A mashed through a text box can never spend a unit that was not even moved (the owner lost turn 1 that way). */
+  function actionDefault(m) {
+    const rows = actionRows(m), u = unitById(m.sim, m.sel.unit);
+    const id = !rows[0].disabled ? 'fight' : (m.sel.moved || u.moved) ? 'wait' : 'status';
+    return Math.max(0, rows.findIndex((r) => r.id === id));
+  }
+  /** The next row up / down that can be chosen (a greyed row is skipped, as Fire Emblem lists only what can be used); wraps. */
+  function stepRow(rows, cur, dir) {
+    const n = rows.length;
+    for (let k = 1; k <= n; k++) { const i = (((cur + dir * k) % n) + n) % n; if (!rows[i].disabled) return i; }
+    return cur;
+  }
+  // [catch] begin -- the bag's Poke Balls (combat.ball: the ROM ball id), and the foes a throw can reach (wild or not: a trainer's blocks the ball)
+  function ballRows(m) {
+    const bag = m.sim.bag || {};
+    return Object.keys(bag).map(Number).filter((id) => (bag[id] | 0) > 0 && combat.ball && combat.ball(id) >= 0).sort((a, b) => a - b)
+      .map((id) => ({ id, label: env.itemName(id), count: bag[id] | 0, disabled: false }));
+  }
+  function throwCells(m, u) { const hid = X.hidden(m); return m.sim.units.filter((x) => x.alive && x.side !== u.side && x.cell >= 0 && !hid.has(x.id) /* [mapx:model] a foe you cannot see */ && inThrowRange(u.cell, x.cell, W)).map((x) => x.cell).sort((a, b) => a - b); }
+  function chooseBall(m, r) {
+    if (!r) return;
+    const u = unitById(m.sim, m.sel.unit), cells = throwCells(m, u);
+    if (!cells.length) return;
+    const first = Math.max(0, cells.findIndex((c) => isWild(unitAt(m.sim, c))));
+    m.target = { ball: r.id, cells, i: first, back: m.menu ? m.menu.cursor : 0 };
+    m.cursor = cells[first]; m.mode = 'throwTarget'; m.menu = null;
+  }
+  /** A at the aimed foe: a wild one is thrown at (the sim's THROW); a trainer's blocks the ball (the ROM's lines; nothing is spent: a site choice,
+   *  canon Gen III spends it); a barred one (a starter family) cannot be thrown at. */
+  function throwAt(m) {
+    const u = unitById(m.sim, m.sel.unit), t = unitAt(m.sim, m.target.cells[m.target.i]);
+    if (!t) return;
+    if (!isWild(t)) { m.queue.push(...msgSteps(catchLine('blocked', '')), ...msgSteps(catchLine('thief', ''))); return; }
+    const f = catchForecast(m.sim, u, t, m.target.ball, combat);
+    if (!f.ok) return;
+    apply(m, { t: 'throw', unit: u.id, item: m.target.ball, target: t.id });
+    afterAct(m);
+  }
+  /** The catch forecast (Fire Emblem's combat forecast, for a ball): the exact chance and its parts. */
+  function catchCast(m) {
+    const s = m.sim, u = unitById(s, m.sel.unit), t = unitAt(s, m.target.cells[m.target.i]);
+    if (!t) return null;
+    const g = forecastGeom(m), ballName = env.itemName(m.target.ball);
+    const base = { ...g, ball: m.target.ball, ballName, target: unitInfo(m, t, t.hp), thrower: unitInfo(m, u, u.hp) };
+    if (!isWild(t)) return { ...base, grey: word('cTrainerMon'), rows: [] };
+    const f = catchForecast(s, u, t, m.target.ball, combat);
+    if (!f.ok) return { ...base, grey: word(f.why === 'barred' ? 'cBarred' : 'cNoCatch'), rows: [] };
+    const tenth = (x) => ({ a: (x / 10) | 0, b: x % 10 });
+    const stM = (t.st | 0) === 1 || (t.st | 0) === 4 ? 20 : (t.st | 0) > 0 ? 15 : 10;
+    const rows = [
+      { label: word('hp'), value: t.hp + '/' + t.maxHp },
+      { label: word('cBall'), value: f.mul === 'master' ? word('cSure') : word('cTimes', tenth(f.mul)) },
+      { label: word('cStatus'), value: word('cTimes', tenth(stM)), st: t.st | 0 },
+      { label: word('cPin'), value: word('cPlus', { n: 20 * Math.min(4, f.pins) }) },
+    ];
+    const ch = f.chance;
+    const pct = ch.certain ? word('cPct', { n: 100 }) : ch.under1 ? word('cUnder1') : word('cPct', { n: Math.min(99, ch.pct) });
+    return { ...base, rows, chance: pct, chanceLabel: word('cCatch') };
+  }
+  // [catch] end
   /** (items track) The bag's in-battle medicines (an HP medicine the ROM gives an HP amount), each greyed while the unit's HP is full. */
   function itemRows(m) {
+    if (featOn(m.sim, 'items3')) return itemRows3(m);                                   // [items3]
     const u = unitById(m.sim, m.sel.unit), bag = m.sim.bag || {};
     return Object.keys(bag).map(Number).filter((id) => (bag[id] | 0) > 0 && combat.medicine && combat.medicine(id) > 0).sort((a, b) => a - b)
       .map((id) => ({ id, label: env.itemName(id), count: bag[id] | 0, disabled: u.hp >= u.maxHp }));
   }
+  // [items3] begin -- rule feature 'items3': every bag item with an effect on the grid (item_use.js), greyed when no one in reach can use it; then WHO (the user, an
+  // ally next to it, a fainted ally for a revive) and, for an Ether, WHICH MOVE
+  function itemRows3(m) {
+    const u = unitById(m.sim, m.sel.unit), bag = m.sim.bag || {};
+    return Object.keys(bag).map(Number).filter((id) => (bag[id] | 0) > 0 && gridEffect(combat, id)).sort((a, b) => a - b)
+      .map((id) => ({ id, label: env.itemName(id), count: bag[id] | 0, disabled: !itemTargets(m.sim, u, id, combat).length }));
+  }
+  function itemTargetRows(m) {
+    return m.itemSel.targets.map((id) => { const t = unitById(m.sim, id); return { id, label: nameOf(t), count: 0, countText: word('hpOf', { a: t.alive ? t.hp : 0, b: t.maxHp }), disabled: false }; });
+  }
+  function itemMoveRows(m) {
+    const t = unitById(m.sim, m.itemSel.target);
+    return t.moves.map((mv, k) => ({ id: k, label: env.moveName(mv.id), count: 0, countText: word('count', { a: mv.pp, b: mv.maxPp }), disabled: !(mv.pp < mv.maxPp) }));
+  }
+  function pickItem3(m, r) {
+    const u = unitById(m.sim, m.sel.unit), targets = itemTargets(m.sim, u, r.id, combat), e = gridEffect(combat, r.id);
+    if (!targets.length) return;
+    m.itemSel = { item: r.id, targets, target: null, ppOne: !!(e && e.pp && e.ppOne) };
+    if (targets.length === 1 && targets[0] === u.id && !m.itemSel.ppOne) { useItem3m(m, u.id, undefined); return; }
+    if (targets.length === 1 && m.itemSel.ppOne) { m.itemSel.target = targets[0]; m.mode = 'itemMove'; m.menu = { cursor: Math.max(0, itemMoveRows(m).findIndex((x) => !x.disabled)) }; return; }
+    m.mode = 'itemTarget'; m.menu = { cursor: 0 };
+  }
+  function pickItemTarget(m, r) {
+    if (!r || r.disabled) return;
+    if (m.itemSel.ppOne) { m.itemSel.target = r.id; m.mode = 'itemMove'; m.menu = { cursor: Math.max(0, itemMoveRows(m).findIndex((x) => !x.disabled)) }; return; }
+    useItem3m(m, r.id, undefined);
+  }
+  function useItem3m(m, target, move) {
+    const it = m.itemSel.item; m.itemSel = null;
+    const cmd = { t: 'item', unit: m.sel.unit, item: it };
+    if (target !== m.sel.unit) cmd.target = target;
+    if (Number.isInteger(move)) cmd.move = move;
+    apply(m, cmd); afterAct(m);
+  }
+  // [items3] end
   // VERSUS adds FORFEIT (versus.js asks to confirm it: the row only raises a { type: 'forfeit' } effect)
   const mapMenuRows = (m) => G.mapRows(m, [{ id: 'end', label: word('endTurn'), disabled: false }, ...(VS ? [{ id: 'forfeit', label: word('vsForfeit'), disabled: false }] : []), { id: 'back', label: word('back'), disabled: false }]);   // [genre:menu] (G.mapRows)
   function mapMenuPick(m, id, fx) { if (G.mapPick(m, id, fx)) return; /* [genre:menu] */ if (id === 'end') endTurn(m); else if (id === 'forfeit') { back(m); fx.push({ type: 'forfeit' }); } else back(m); }
@@ -498,22 +886,80 @@ export function createTactics(env) {
     const u = unitById(m.sim, m.sel.unit);
     return u.moves.map((mv, k) => ({ id: k, label: env.moveName(mv.id), disabled: !hasTargets(m.sim, u, k, u.cell), pp: mv.pp, maxPp: mv.maxPp, kind: mv.kind }));
   }
-  /** Which side of the picture a unit stands on (the action menu goes on the other). */
+  /** A cell's top-left on the picture. */
   const screenOf = (m, cell) => { const p = xy(cell); return { x: p.x * CELL - m.cam.x, y: p.y * CELL - m.cam.y }; };
-  function actionGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.x >= VIEW_W / 2 ? GEOM.actionL : GEOM.actionR; }
-  function mapMenuGeom(m) { const s = screenOf(m, m.cursor); return s.x >= VIEW_W / 2 ? GEOM.actionL : GEOM.actionR; }
+  /** How many of `cells` a window (its interior g, height h, the ROM ring 6 px around it) would cover: a unit's cell and the 16 px of sprite above it. */
+  function covered(m, g, h, cells) {
+    const x0 = g.x - 6, y0 = g.y - 6, x1 = g.x + g.w + 6, y1 = g.y + h + 6;
+    let n = 0;
+    for (const c of cells) { if (c < 0) continue; const s = screenOf(m, c); if (s.x + CELL > x0 && s.x < x1 && s.y + CELL > y0 && s.y - CELL < y1) n++; }
+    return n;
+  }
+  const liveCells = (m) => m.sim.units.filter((u) => u.alive).map((u) => u.cell);
+  /** A side menu for `cell`: on the half of the picture away from it (Fire Emblem's), unless that covers more units than the other side would. */
+  function sideMenu(m, cell, n) {
+    const first = screenOf(m, cell).x >= VIEW_W / 2 ? GEOM.actionL : GEOM.actionR, other = first === GEOM.actionL ? GEOM.actionR : GEOM.actionL;
+    const h = n * 16, cells = liveCells(m);
+    return covered(m, other, h, [cell]) === 0 && covered(m, other, h, cells) < covered(m, first, h, cells) ? other : first;
+  }
+  function actionGeom(m) { return sideMenu(m, unitById(m.sim, m.sel.unit).cell, actionRows(m).length); }
+  function mapMenuGeom(m) { return sideMenu(m, m.cursor, mapMenuRows(m).length); }
   function movesGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.y >= VIEW_H / 2 ? GEOM.movesTop : GEOM.moves; }
-  function forecastGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.y >= 72 ? GEOM.forecastTop : GEOM.forecastBottom; }
+  /** The forecast window: 70 px tall, plus one 11-px row per unit a spread move hits (and a FRIENDLY FIRE row when one is yours). It goes to the
+   *  half of the screen that leaves the TARGET's sprite (then the attacker's) uncovered; on a tie, the old rule (attacker low -> window on top). */
+  function forecastGeom(m) {
+    const s = m.sim, u = unitById(s, m.sel.unit);
+    const tc = m.target ? m.target.cells[m.target.i] : u.cell;
+    const tids = m.target ? targetsOf(s, u.id, m.target.move, u.cell, tc) : [];
+    const rows = tids.length > 1 ? tids.length + (tids.some((id) => unitById(s, id).side === ME) ? 1 : 0) : 0;
+    const h = GEOM.forecastTop.h + rows * 11;
+    const su = screenOf(m, u.cell), st = screenOf(m, tc);
+    const topEnd = GEOM.forecastTop.y + h + 6, botStart = VIEW_H - 8 - h - 6;
+    const covers = (top, p) => (top ? p.y - 16 < topEnd : p.y + CELL > botStart) ? 1 : 0;     // a 32x32 follower: its cell plus 16 px above
+    const score = (top) => covers(top, st) * 2 + covers(top, su);
+    const top = score(true) !== score(false) ? score(true) < score(false) : su.y >= 72;
+    return { x: GEOM.forecastTop.x, y: top ? GEOM.forecastTop.y : VIEW_H - 8 - h, w: GEOM.forecastTop.w, h, top };
+  }
   // FIGHT / BACK sit at the picture's far edge on the forecast's own side (bottom edge under a top forecast, top edge over a bottom one): the
   // forecast is placed away from the attacker, so the chips are too, and they never sit on the two units between them
   function forecastChips(g) {
-    const y = g === GEOM.forecastTop ? VIEW_H - 4 - GEOM.chipH : 4;
-    return [{ id: 'fight', x: 120 - 8 - GEOM.chipW, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: 120 + 8, y, w: GEOM.chipW, h: GEOM.chipH }];
+    const y = g.top ? VIEW_H - 4 - GEOM.chipH : 4;
+    return [{ id: 'fight', x: 120 - 16 - GEOM.chipW, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: 120 + 16, y, w: GEOM.chipW, h: GEOM.chipH }];   // (32 px apart: the 1/3 move-choice box sits between them)
   }
+  /** Between FIGHT and BACK: which of the moves that reach this unit is shown ("1/3"); a tap on it (or L / R) tries the next. */
+  function choiceBox(g) { const c = forecastChips(g)[0]; return { x: 120 - 14, y: c.y, w: 28, h: GEOM.chipH }; }
   function rowAt(g, n, x, y) {
     const p = g.pitch || 16;
-    if (x < g.x - 6 || x >= g.x + g.w + 6 || y < g.y || y >= g.y + n * p) return -1;
-    return Math.floor((y - g.y) / p);
+    if (x < g.x - 6 || x >= g.x + g.w + 6 || y < g.y - 3 || y >= g.y + n * p + 3) return -1;      // the whole row, frame to frame, is the target
+    return Math.max(0, Math.min(n - 1, Math.floor((y - g.y) / p)));
+  }
+  const inBox = (x, y, bx, by, bw, bh) => x >= bx && x < bx + bw && y >= by && y < by + bh;
+  /** Is (x, y) on one of the open menu's own windows (the rows, the move list's info box, the reason box)? */
+  function onMenu(m, g, n, x, y) {
+    if (inBox(x, y, g.x - 6, g.y - 6, g.w + 12, n * (g.pitch || 16) + 12)) return true;
+    if ((m.mode === 'moves' || m.mode === 'items') && inBox(x, y, g.x + 134 - 6, g.y - 6, 90 + 12, g.h + 12)) return true;
+    const w = menuWhy(m, g);
+    return !!(w && inBox(x, y, w.x - 6, w.y - 6, GEOM.why.w + 12, GEOM.why.h + 12));
+  }
+  /** Why a row cannot be chosen, in a small window beside the menu at that row (FIGHT with no foe in reach: always; another row: after it was refused). */
+  function menuWhy(m, g) {
+    if (m.mode !== 'action' && m.mode !== 'mapmenu') return null;
+    let lines = null, row = 0;
+    if (m.mode === 'action') {
+      const u = unitById(m.sim, m.sel.unit), rows = actionRows(m);
+      if (rows[0].disabled) { const r = reachWord(u); lines = r ? [word('noTarget'), r] : [word('noTarget')]; row = 0; }
+    }
+    if (m.menu && m.menu.why) { lines = m.menu.why.lines; row = m.menu.why.row; }
+    if (!lines) return null;
+    const x = g.x < VIEW_W / 2 ? g.x + g.w + 14 : g.x - 14 - GEOM.why.w;
+    return { x, y: Math.min(VIEW_H - 8 - GEOM.why.h, g.y + row * (g.pitch || 16)), w: GEOM.why.w, h: GEOM.why.h, lines };
+  }
+  /** A greyed row was chosen: say why beside it (the FIGHT reason is always shown, so only the others need this). */
+  function refuseRow(m, r, i) {
+    let lines = null;
+    if (r.id === 'gxRewind') lines = G.rewindWhy(m);
+    else if (r.id === 'item') lines = [word('item'), itemRows(m).length ? word('txHpFull') : word('txNoMedicine')];   // full HP, or no medicine in the bag
+    if (lines) m.menu.why = { lines, row: i };
   }
 
   /* ------------------------------------------------------------------------------------------------ the map's own controls */
@@ -526,7 +972,8 @@ export function createTactics(env) {
   function selectAt(m, cell) {
     const u0 = unitAt(m.sim, cell), u = u0 && X.hidden(m).has(u0.id) ? null : u0;   // [mapx:model] a foe you cannot see is not there for you
     if (u && u.side === ME && order.canAct(m.sim, u.id) && m.sim.phase === ME) {
-      if (u.moved) { m.sel = { unit: u.id, stops: [u.cell], strike: strikeArea(m.sim, u, [u.cell]), moved: true }; m.mode = 'action'; m.menu = { cursor: 0 }; return 'select'; }
+      if (u.acted) { const stops = reach(m.sim, u.id).stops; m.sel = { unit: u.id, stops, strike: [], moved: false, canto: true }; m.mode = 'select'; return 'select'; }   // (act, then move: the MOV it kept)
+      if (u.moved) { m.sel = { unit: u.id, stops: [u.cell], strike: strikeArea(m.sim, u, [u.cell]), moved: true }; m.mode = 'action'; m.menu = { cursor: actionDefault(m) }; return 'select'; }
       const stops = reach(m.sim, u.id).stops;
       m.sel = { unit: u.id, stops, strike: strikeArea(m.sim, u, stops), moved: false };
       m.mode = 'select';
@@ -539,52 +986,65 @@ export function createTactics(env) {
   function confirmStop(m, cell) {
     if (m.sel.stops.indexOf(cell) < 0) return false;
     const u = unitById(m.sim, m.sel.unit);
+    if (u.acted) { apply(m, cell !== u.cell ? { t: 'move', unit: u.id, to: cell } : { t: 'wait', unit: u.id }); afterAct(m); return true; }   // (the move after acting ends the unit; its own cell = WAIT)
     if (cell !== u.cell) { apply(m, { t: 'move', unit: u.id, to: cell }); m.sel.moved = true; }
-    m.mode = 'action'; m.menu = { cursor: canFight(m.sim, unitById(m.sim, u.id)) ? 0 : actionRows(m).findIndex((r) => r.id === 'wait') };   // FIGHT, else WAIT
+    m.mode = 'action'; m.menu = { cursor: actionDefault(m) };
     return true;
   }
-  /** FE direct attack: a foe tapped (or A on it) while a unit is selected and not yet moved -> the cheapest stop that reaches it (the unit's own cell
-   *  first, then path cost, then the lower cell), the move there, and the forecast of the first damaging (else status) move, in moves-menu order,
-   *  that hits that foe from it. B steps back through target, moves, action and the move itself, as the menu path does. false: nothing reaches it. */
+  /** FE direct attack: a foe tapped (or A on it) while a unit is selected and not yet moved -> the cheapest stop (the unit's own cell first, then path
+   *  cost, then the lower cell) from which a damaging move reaches it (else any move), the move there, and the forecast of the move worth the most
+   *  against it (expected damage: the forecast's mean times its hit chance; a status move only when no damaging move reaches). In the forecast L / R
+   *  try the other moves that reach it; B (or BACK) goes straight back to the unit chosen where it began, in ONE step. false: nothing reaches it. */
   function directAttack(m, cell) {
     const foe = unitAt(m.sim, cell);
     if (!foe || foe.side === ME || !m.sel || m.sel.moved) return false;
     const u = unitById(m.sim, m.sel.unit), r = reach(m.sim, u.id);
     const stops = m.sel.stops.slice().sort((a, b) => (a === u.cell ? -1 : b === u.cell ? 1 : r.cost[a] - r.cost[b] || a - b));
-    // passes: a damaging move aimed AT the foe, a damaging move whose spread catches it, then the same two for status moves
-    for (const [kind, direct] of [['damage', true], ['damage', false], ['status', true], ['status', false]]) for (const stop of stops) for (let k = 0; k < u.moves.length; k++) {
-      const mv = u.moves[k];
-      if (!mv || mv.kind !== kind || !(mv.pp > 0)) continue;
-      const hits = shapeCells(m.sim, u.id, k, stop).filter((c) => targetsOf(m.sim, u.id, k, stop, c).indexOf(foe.id) >= 0);
-      const tc = hits.indexOf(foe.cell) >= 0 ? foe.cell : direct ? undefined : hits[0];
-      if (tc === undefined) continue;
-      confirmStop(m, stop);
-      if (!chooseMove(m, k)) return true;
-      m.target.i = Math.max(0, m.target.cells.indexOf(tc));
-      confirmTarget(m, m.target.cells[m.target.i]);
-      return true;
+    const later = (mv) => !!(mv && (mv.chg || mv.rch));               // [cx:model] a charge / recharge move only when nothing else reaches
+    const reachesFrom = (stop, kinds, now) => u.moves.some((mv, k) => mv && kinds.indexOf(mv.kind) >= 0 && mv.pp > 0 && (!now || !later(mv)) && shapeCells(m.sim, u.id, k, stop).some((c) => targetsOf(m.sim, u.id, k, stop, c).indexOf(foe.id) >= 0));
+    let stop;
+    for (const now of [true, false]) {                                // [cx:model] (now: no charge / recharge move)
+      if (stop === undefined) stop = stops.find((st) => reachesFrom(st, ['damage'], now));
+      if (stop === undefined) stop = stops.find((st) => reachesFrom(st, ['damage', 'status', 'foeStat'], now));
     }
-    return false;
+    if (stop === undefined) return false;
+    confirmStop(m, stop);
+    const u2 = unitById(m.sim, u.id);
+    let best = null;
+    for (const o of movesOnto(m.sim, u2, foe.id, foe.cell)) {
+      const dmg = u2.moves[o.k].kind === 'damage', w = dmg ? worth(m.sim, u2, o.k, o.tc) : -1, now = !later(u2.moves[o.k]);   // [cx:model] (now)
+      if (!best || (now && !best.now) || (now === best.now && ((dmg && !best.dmg) || (dmg === best.dmg && w > best.w)))) best = { ...o, dmg, w, now };
+    }
+    if (!best || !chooseMove(m, best.k)) return true;
+    m.target.i = Math.max(0, m.target.cells.indexOf(best.tc));
+    m.target.direct = true;
+    confirmTarget(m, m.target.cells[m.target.i]);
+    return true;
   }
   /** The unit STATUS screen (Fire Emblem / Final Fantasy Tactics): full stats, stages, MOV and moves of any unit; A or B (or a tap) returns. */
-  function openStatus(m, id) { m.status = { unit: id, back: m.mode, menu: m.menu }; m.mode = 'status'; }
+  function openStatus(m, id) { m.status = { unit: id, back: m.mode, menu: m.menu, page: 0, mv: 0 }; m.mode = 'status'; }
+  /** STATUS has three pages (stats / ability, nature + EXP / moves): LEFT / RIGHT or L / R turn them; UP / DOWN pick a move on the moves page. */
+  function statusPage(m, d) { const st = m.status; st.page = (((st.page | 0) + d) % STATUS_PAGES + STATUS_PAGES) % STATUS_PAGES; }
   function closeStatus(m) { const st = m.status; m.status = null; m.mode = st ? st.back : 'free'; m.menu = st ? st.menu : null; }
-  function chooseAction(m, id) {
+  function chooseAction(m, id, fx) {
+    if (CXV.choose(m, id)) return;                                    // [cx:model]
     const u = unitById(m.sim, m.sel.unit);
-    if (id === 'wait') { apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
+    if (id === 'wait') { if (F.wait(m, u)) return; /* [fh:model] FFT's facing select */ apply(m, { t: 'wait', unit: u.id }); afterAct(m); return; }
     if (id === 'status') { openStatus(m, u.id); return; }
-    if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) return; m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
+    if (id === 'item') { const rows = itemRows(m); if (!rows.some((r) => !r.disabled)) { if (fx) fx.push(BLOCKED); return; } m.mode = 'items'; m.menu = { cursor: Math.max(0, rows.findIndex((r) => !r.disabled)) }; return; }
+    if (id === 'throw') { if (!ballRows(m).length) { if (fx) fx.push(BLOCKED); return; } m.mode = 'balls'; m.menu = { cursor: 0 }; return; }   // [catch]
     if (id === 'fight') {
-      if (!canFight(m.sim, u)) return;
-      const first = u.moves.findIndex((_, k) => hasTargets(m.sim, u, k, u.cell));
-      m.mode = 'moves'; m.menu = { cursor: Math.max(0, first) };
+      if (!canFight(m.sim, u)) { if (fx) fx.push(BLOCKED); return; }
+      m.mode = 'moves'; m.menu = { cursor: defaultMove(m, u) };
     }
   }
+  /** A move chosen in the list -> where to aim it (a self move: straight to its forecast, the unit's own cell the only aim). Every move, a stat or
+   *  status move too, ends at a forecast that needs one more A (FFT's "Execute?", FE's forecast): nothing fires from the list or from the aim. */
   function chooseMove(m, k) {
     const u = unitById(m.sim, m.sel.unit);
     if (!hasTargets(m.sim, u, k, u.cell)) return false;
+    if (u.moves[k].kind === 'selfStat') { m.target = { move: k, cells: [u.cell], i: 0, self: true }; m.cursor = u.cell; m.mode = 'forecast'; m.menu = { cursor: 0 }; return true; }
     const cells = targetCells(m.sim, u, k);
-    if (u.moves[k].kind === 'selfStat') { apply(m, { t: 'fight', unit: u.id, move: k, target: u.cell }); afterAct(m); return true; }
     m.target = { move: k, cells, i: 0 };
     m.cursor = cells[0];
     m.mode = 'target';
@@ -594,24 +1054,51 @@ export function createTactics(env) {
     if (m.target.cells.indexOf(cell) < 0) return false;
     m.target.i = m.target.cells.indexOf(cell);
     m.cursor = cell;
-    if (unitById(m.sim, m.sel.unit).moves[m.target.move].kind === 'foeStat') { fight(m); return true; }   // nothing to forecast: no damage, no counter
     m.mode = 'forecast';
     m.menu = { cursor: 0 };
     return true;
   }
+  /** In the forecast: the next (dir 1) or previous move that also reaches the unit aimed at (Fire Emblem: the weapon is changed IN the forecast). */
+  function cycleMove(m, dir) {
+    if (!m.target || m.target.self) return false;
+    const s = m.sim, u = unitById(s, m.sel.unit), tc = m.target.cells[m.target.i];
+    const tids = targetsOf(s, u.id, m.target.move, u.cell, tc), fid = tids.find((id) => unitById(s, id).side !== u.side) || tids[0];
+    if (!fid) return false;
+    const opts = movesOnto(s, u, fid, tc);
+    if (opts.length < 2) return false;
+    const at = Math.max(0, opts.findIndex((o) => o.k === m.target.move)), o = opts[(at + dir + opts.length) % opts.length];
+    const cells = targetCells(s, u, o.k);
+    m.target = { ...m.target, move: o.k, cells, i: Math.max(0, cells.indexOf(o.tc)) };
+    m.cursor = m.target.cells[m.target.i];
+    return true;
+  }
+  /** How many moves reach the unit the forecast is aimed at, and which of them this is (the forecast's "1/3"), or null when it is the only one. */
+  function moveChoice(m) {
+    if (!m.target || m.target.self) return null;
+    const s = m.sim, u = unitById(s, m.sel.unit), tids = targetsOf(s, u.id, m.target.move, u.cell, m.target.cells[m.target.i]);
+    const fid = tids.find((id) => unitById(s, id).side !== u.side) || tids[0];
+    if (!fid) return null;
+    const opts = movesOnto(s, u, fid, -1);
+    return opts.length > 1 ? { a: Math.max(0, opts.findIndex((o) => o.k === m.target.move)) + 1, b: opts.length } : null;
+  }
   function fight(m) {
     const u = unitById(m.sim, m.sel.unit);
+    m.lastMove = { ...(m.lastMove || {}), [u.id]: m.target.move };
     apply(m, { t: 'fight', unit: u.id, move: m.target.move, target: m.target.cells[m.target.i] });
     afterAct(m);
   }
-  function useRow(m, r) { if (!r || r.disabled) return; apply(m, { t: 'item', unit: m.sel.unit, item: r.id }); afterAct(m); }
+  function useRow(m, r, fx) { if (!r || r.disabled) { if (fx) fx.push(BLOCKED); return; } if (featOn(m.sim, 'items3')) { pickItem3(m, r); return; } /* [items3] */ apply(m, { t: 'item', unit: m.sel.unit, item: r.id }); afterAct(m); }
   function afterAct(m) {
     const id = m.sel && m.sel.unit;
-    m.mode = 'free'; m.menu = null; m.target = null;
+    m.mode = 'free'; m.menu = null; m.target = null; m.camFree = false;
     const u = id ? unitById(m.sim, id) : null;
     if (u && u.alive) m.cursor = u.cell;
     m.sel = null;
-    if (m.sim && !m.sim.over && m.sim.phase === ME) { const nx = nextReady(m, id, 1); if (nx) m.cursor = nx.cell; }
+    if (m.sim && !m.sim.over && m.sim.phase === ME) {
+      // (rules version 3) a unit that acted and kept MOV: its reach opens at once (Fire Emblem's Canto prompt); A on its own cell, or B, = WAIT
+      if (u && u.alive && u.acted && order.canAct(m.sim, u.id)) { m.sel = { unit: u.id, stops: reach(m.sim, u.id).stops, strike: [], moved: false, canto: true }; m.mode = 'select'; m.cursor = u.cell; return; }
+      const nx = nextReady(m, id, 1); if (nx) m.cursor = nx.cell;
+    }
   }
   /** Your units that can still act this phase, in unit order. */
   function readyUnits(m) { return m.sim ? m.sim.units.filter((u) => u.side === ME && order.canAct(m.sim, u.id)) : []; }
@@ -628,41 +1115,69 @@ export function createTactics(env) {
     }
     return r[0];
   }
+  /** Back to the unit chosen, with its reach, where it began (the move undone): the action menu's B, and a direct attack's forecast B. */
+  function backToUnit(m) {
+    const u = unitById(m.sim, m.sel.unit);
+    if (u.moved && u.amb) { m.target = null; m.mode = 'action'; m.menu = { cursor: actionDefault(m) }; return true; }   // [mapx:model] an ambushed unit stays where the foe stopped it
+    if (u.moved) apply(m, { t: 'cancel', unit: u.id });
+    const u2 = unitById(m.sim, m.sel.unit);
+    const stops = reach(m.sim, u2.id).stops;
+    m.sel = { unit: u2.id, stops, strike: strikeArea(m.sim, u2, stops), moved: false };
+    m.cursor = u2.cell; m.menu = null; m.target = null; m.mode = 'select';
+    return true;
+  }
   function back(m) {
     switch (m.mode) {
-      case 'select': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.sel = null; m.mode = 'free'; return true; }
+      case 'select': {
+        const u = unitById(m.sim, m.sel.unit);
+        if (m.sel.canto && u.acted) { apply(m, { t: 'wait', unit: u.id }); afterAct(m); return true; }   // (B after acting: stay, WAIT)
+        m.cursor = u.cell; m.sel = null; m.mode = 'free'; return true;
+      }
       case 'peek': m.peek = null; m.mode = 'free'; return true;
       case 'mapmenu': m.menu = null; m.mode = 'free'; return true;
-      case 'action': {
-        const u = unitById(m.sim, m.sel.unit);
-        if (u.moved && u.amb) return true;                                   // [mapx:model] an ambushed unit stays where the foe stopped it
-        if (u.moved) apply(m, { t: 'cancel', unit: u.id });
-        const u2 = unitById(m.sim, m.sel.unit);
-        const stops = reach(m.sim, u2.id).stops;
-        m.sel = { unit: u2.id, stops, strike: strikeArea(m.sim, u2, stops), moved: false };
-        m.cursor = u2.cell; m.menu = null; m.mode = 'select';
-        return true;
-      }
+      case 'action': return backToUnit(m);
       case 'moves': m.mode = 'action'; m.menu = { cursor: 0 }; return true;
       case 'items': m.mode = 'action'; m.menu = { cursor: actionRows(m).findIndex((r) => r.id === 'item') }; return true;
+      case 'balls': m.mode = 'action'; m.menu = { cursor: actionRows(m).findIndex((r) => r.id === 'throw') }; return true;   // [catch]
+      case 'throwTarget': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'balls'; m.menu = { cursor: m.target.back | 0 }; m.target = null; return true; }   // [catch]
+      case 'itemTarget': { const it = m.itemSel ? m.itemSel.item : 0; m.itemSel = null; m.mode = 'items'; m.menu = { cursor: Math.max(0, itemRows(m).findIndex((r) => r.id === it)) }; return true; }   // [items3]
+      case 'itemMove': { if (m.itemSel.targets.length > 1) { m.mode = 'itemTarget'; m.menu = { cursor: Math.max(0, m.itemSel.targets.indexOf(m.itemSel.target)) }; m.itemSel.target = null; } else { const it = m.itemSel.item; m.itemSel = null; m.mode = 'items'; m.menu = { cursor: Math.max(0, itemRows(m).findIndex((r) => r.id === it)) }; } return true; }   // [items3]
       case 'target': { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'moves'; m.menu = { cursor: m.target.move }; m.target = null; return true; }
-      case 'forecast': m.mode = 'target'; m.cursor = m.target.cells[m.target.i]; m.menu = null; return true;
+      case 'forecast':
+        if (m.target.direct) return backToUnit(m);                                     // a tapped foe: one step back to the unit, not through screens never seen
+        if (m.target.self) { const u = unitById(m.sim, m.sel.unit); m.cursor = u.cell; m.mode = 'moves'; m.menu = { cursor: m.target.move }; m.target = null; return true; }
+        m.mode = 'target'; m.cursor = m.target.cells[m.target.i]; m.menu = null; return true;
+      case 'cxPick': return CXV.back(m);                              // [cx:model]
       default: return false;
     }
   }
   function endTurn(m) { m.menu = null; m.mode = 'free'; apply(m, { t: 'end' }); }
 
   /* ------------------------------------------------------------------------------------------------ input */
+  /** the stage's opening at once: every unit out, the camera back, the queue from the first banner on */
+  function skipIntro(m) {
+    for (const u of m.sim.units) if (u.alive && m.shown[u.id]) { m.shown[u.id].visible = true; m.shown[u.id].ball = null; m.shown[u.id].flash = 0; }
+    const k = m.queue.findIndex((x) => x.k === 'banner');
+    if (!(m.cur && m.cur.k === 'banner')) { m.cur = null; m.queue = k >= 0 ? m.queue.slice(k) : []; }
+    m.look = null;
+  }
   function skipAnim(m) {
     const a = m.cur || m.queue[0];
     if (!a) return false;
-    if (a.k === 'msg') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).msgHold; return true; }
-    if (a.k === 'banner' || a.k === 'gxObjective') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).banner; return true; }   // [genre:core] (gxObjective)
-    if (a.k === 'hold') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).hold; return true; }
+    // a typed message: the first press shows the whole line, the next moves on (as the ROM's text printer). The press that closes the LAST box locks
+    // A for a moment: a mashed A ends the text, never falls through into a menu (Pokemon's text boxes eat it)
+    const lockIfLast = () => { if (!m.queue.length) m.lockUntil = (m.tick + LOCK_AFTER_TEXT) >>> 0; };
+    if (a.k === 'msg') { if (!m.cur) m.cur = m.queue.shift(); const e = typeEnd(m.cur, T(m)), closing = m.cur.t >= e; m.cur.t = closing ? e + T(m).msgHold : e; if (closing) lockIfLast(); return true; }
+    if (a.k === 'clear') { if (m.cur === a && a.t >= (T(m).clear >> 2)) { a.t = T(m).clear; if (a.winner !== ME) m.fade = FADE_MAX; } return true; }
+    if (a.k === 'sendout') { if (!m.cur) m.cur = m.queue.shift(); const g = Math.max(1, T(m).sendout >> 1), B = m.cur.ball ? Math.max(2, T(m).sendout >> 1) : 0; for (const id of m.cur.units) if (m.shown[id]) { m.shown[id].visible = true; m.shown[id].ball = null; } m.cur.t = (m.cur.units.length - 1) * g + B + T(m).sendout; return true; }
+    if (a.k === 'banner' || a.k === 'gxObjective') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).banner; lockIfLast(); return true; }   // [genre:core] (gxObjective)
+    if (a.k === 'hold') { if (!m.cur) m.cur = m.queue.shift(); m.cur.t = T(m).hold; lockIfLast(); return true; }
     return false;
   }
+  const locked = (m) => !!(m.lockUntil && m.tick < m.lockUntil);
   function press(m0, action) {
     const m = clone(m0), fx = [];
+    F.via(false);                                                     // [fh:model] keys: the facing select says ARROWS
     const out = () => ({ model: m, effects: fx });
     if (m.scene === 'title') {
       const rows = titleRows(m);
@@ -689,26 +1204,41 @@ export function createTactics(env) {
     }
     // the map
     G.pressEarly(m, action);                                          // [genre:tempo] B held in the enemy phase: 4x; START held: end the turn
+    // F166: START while the stage opens (the trainers' lines, the send-out) skips the whole opening, straight to the first phase banner
+    if (busy(m) && action === 'start' && m.intro) { skipIntro(m); return out(); }
     if (busy(m)) { if (action === 'a' || action === 'b') skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
+    if ((action === 'a' || action === 'start') && locked(m)) return out();
+    m.camFree = false; m.tapCell = -1;                                // a key or a pad button: the camera follows the cursor again
+    if (m.menu && m.menu.why) delete m.menu.why;
     if (G.press(m, action, fx)) return out();                         // [genre:core] the danger toggle, SPEED, REWIND, the prompts, the STATUS panel
-    if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m); return out(); }
+    if (m.mode === 'status') {
+      if (action === 'a' || action === 'b' || action === 'x' || action === 'select') closeStatus(m);
+      else if (action === 'left' || action === 'l') statusPage(m, -1);
+      else if (action === 'r' && (m.status.page | 0) === STATUS_PAGES - 1) closeStatus(m);   // (integrated: tfix-0's F48 R closes the STATUS, from its last page)
+      else if (action === 'right' || action === 'r') statusPage(m, 1);
+      else if ((action === 'up' || action === 'down') && (m.status.page | 0) === 2) { const u = unitById(m.sim, m.status.unit), n = u ? u.moves.length : 1; m.status.mv = (((m.status.mv | 0) + (action === 'up' ? -1 : 1)) % n + n) % n; }
+      return out();
+    }
+    if (F.press(m, action)) return out();                             // [fh:model] the facing select
     const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    if (CXV.press(m, action)) return out();                           // [cx:model] the RESCUE / DROP cell pick
     switch (m.mode) {
       case 'free': case 'select': case 'peek':
         if (dirs[action]) { moveCursor(m, ...dirs[action]); return out(); }
         if (action === 'a') {
           if (m.mode === 'free') selectAt(m, m.cursor);
-          else if (m.mode === 'select') { if (!confirmStop(m, m.cursor)) directAttack(m, m.cursor); }
+          else if (m.mode === 'select') { if (!confirmStop(m, m.cursor) && !directAttack(m, m.cursor)) fx.push(BLOCKED); }
           else { const pu = m.peek && unitById(m.sim, m.peek.unit); if (pu && pu.cell === m.cursor) openStatus(m, pu.id); else { m.peek = null; m.mode = 'free'; } }
           return out();
         }
         if (action === 'b') { back(m); return out(); }
-        if (action === 'x' || action === 'select') { const cu = unitAt(m.sim, m.cursor); if (cu) openStatus(m, cu.id); return out(); }
-        if (action === 'l' || action === 'r') {
+        // INFO (C / the X button / the pad's INFO) and R on a unit (Fire Emblem GBA's R): the STATUS screen of the unit under the cursor
+        if (action === 'x' || action === 'select' || (action === 'r' && unitAt(m.sim, m.cursor))) { const cu = unitAt(m.sim, m.cursor); if (cu) openStatus(m, cu.id); else fx.push(BLOCKED); return out(); }
+        if (action === 'l' || action === 'r') {                         // L (and R on an empty cell): the next unit that can still act (FE's L)
           if (m.mode === 'select') back(m); else if (m.mode === 'peek') { m.peek = null; m.mode = 'free'; }
           const c = unitAt(m.sim, m.cursor);
-          const nx = nextReady(m, c && c.side === ME ? c.id : null, action === 'l' ? -1 : 1);
+          const nx = nextReady(m, c && c.side === ME ? c.id : null, 1);
           if (nx) m.cursor = nx.cell;
           return out();
         }
@@ -716,11 +1246,11 @@ export function createTactics(env) {
         return out();
       case 'action': case 'mapmenu': {
         const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows(m);
-        if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
+        if (action === 'up' || action === 'down') { m.menu.cursor = stepRow(rows, m.menu.cursor, action === 'up' ? -1 : 1); return out(); }
         if (action === 'a') {
           const r = rows[m.menu.cursor];
-          if (r.disabled) return out();
-          if (m.mode === 'action') chooseAction(m, r.id); else mapMenuPick(m, r.id, fx);
+          if (r.disabled) { fx.push(BLOCKED); refuseRow(m, r, m.menu.cursor); return out(); }
+          if (m.mode === 'action') chooseAction(m, r.id, fx); else mapMenuPick(m, r.id, fx);
           return out();
         }
         if (action === 'b') back(m);
@@ -729,14 +1259,39 @@ export function createTactics(env) {
       case 'moves': {
         const rows = moveRows(m);
         if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
-        if (action === 'a') { chooseMove(m, m.menu.cursor); return out(); }
+        if (action === 'a') { if (!chooseMove(m, m.menu.cursor)) fx.push(BLOCKED); return out(); }
         if (action === 'b') back(m);
         return out();
       }
       case 'items': {                                                           // (items track) the bag's medicines
         const rows = itemRows(m);
         if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
-        if (action === 'a') { useRow(m, rows[m.menu.cursor]); return out(); }
+        if (action === 'a') { useRow(m, rows[m.menu.cursor], fx); return out(); }
+        if (action === 'b') back(m);
+        return out();
+      }
+      // [catch] begin
+      case 'balls': {
+        const rows = ballRows(m);
+        if (!rows.length) { back(m); return out(); }
+        if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
+        if (action === 'a') { chooseBall(m, rows[m.menu.cursor]); return out(); }
+        if (action === 'b') back(m);
+        return out();
+      }
+      case 'throwTarget': {
+        const n = m.target.cells.length;
+        if (action === 'right' || action === 'down') { m.target.i = (m.target.i + 1) % n; m.cursor = m.target.cells[m.target.i]; return out(); }
+        if (action === 'left' || action === 'up') { m.target.i = (m.target.i + n - 1) % n; m.cursor = m.target.cells[m.target.i]; return out(); }
+        if (action === 'a') { throwAt(m); return out(); }
+        if (action === 'b') back(m);
+        return out();
+      }
+      // [catch] end
+      case 'itemTarget': case 'itemMove': {                                     // [items3] who gets it; which move an Ether restores
+        const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m);
+        if (action === 'up' || action === 'down') { m.menu.cursor = (m.menu.cursor + rows.length + (action === 'up' ? -1 : 1)) % rows.length; return out(); }
+        if (action === 'a') { const r = rows[m.menu.cursor]; if (m.mode === 'itemTarget') pickItemTarget(m, r); else if (r && !r.disabled) useItem3m(m, m.itemSel.target, r.id); return out(); }
         if (action === 'b') back(m);
         return out();
       }
@@ -746,10 +1301,12 @@ export function createTactics(env) {
         if (action === 'left' || action === 'up') { m.target.i = (m.target.i + n - 1) % n; m.cursor = m.target.cells[m.target.i]; return out(); }
         if (action === 'a') { confirmTarget(m, m.target.cells[m.target.i]); return out(); }
         if (action === 'b') back(m);
+        if (action === 'x' || action === 'r') { const cu = unitAt(m.sim, m.cursor); if (cu) openStatus(m, cu.id); }
         return out();
       }
       case 'forecast':
         if (action === 'left' || action === 'right') { m.menu.cursor = m.menu.cursor ? 0 : 1; return out(); }
+        if (action === 'l' || action === 'r' || action === 'up' || action === 'down') { if (!cycleMove(m, action === 'l' || action === 'up' ? -1 : 1)) fx.push(BLOCKED); return out(); }
         if (action === 'a') { if (m.menu.cursor === 0) fight(m); else back(m); return out(); }
         if (action === 'b') back(m);
         return out();
@@ -757,21 +1314,62 @@ export function createTactics(env) {
     }
   }
 
-  /** A logical point on the picture -> the map cell under it (or -1). */
-  function cellAt(m, x, y) {
-    const mx = Math.floor((x + m.cam.x) / CELL), my = Math.floor((y + m.cam.y) / CELL);
+  /** A logical point on the picture -> the map cell under it (or -1), through camera `cam` (the live one unless a press latched another). */
+  function cellAt(m, x, y, cam = m.cam) {
+    const mx = Math.floor((x + cam.x) / CELL), my = Math.floor((y + cam.y) / CELL);
     return inside(mx, my) ? my * W + mx : -1;
   }
+  /** cellAt with a generous edge: when the cell under the point is not one `ok` accepts, a point within SNAP_PX of an edge goes to the neighbour
+   *  across it if `ok` accepts that one (the side edges first, then the corner's diagonal). */
+  function snapCell(m, x, y, cam, ok) {
+    const c = cellAt(m, x, y, cam);
+    if (c >= 0 && ok(c)) return c;
+    const px = x + cam.x, py = y + cam.y, cx = Math.floor(px / CELL), cy = Math.floor(py / CELL), fx = px - cx * CELL, fy = py - cy * CELL;
+    const dx = fx < SNAP_PX ? -1 : fx >= CELL - SNAP_PX ? 1 : 0, dy = fy < SNAP_PX ? -1 : fy >= CELL - SNAP_PX ? 1 : 0;
+    for (const [ax, ay] of [[dx, 0], [0, dy], [dx, dy]]) {
+      if ((!ax && !ay) || !inside(cx + ax, cy + ay)) continue;
+      const n = (cy + ay) * W + cx + ax;
+      if (ok(n)) return n;
+    }
+    return c;
+  }
+  /** The view moved by the player (a drag past the click slop, the mouse wheel): the camera, clamped, and it stays there until a key moves the cursor. */
+  function panBy(m, dx, dy) {
+    m.cam = clamp({ x: m.cam.x - dx, y: m.cam.y - dy }, W, H);
+    m.camGoal = m.cam; m.camFree = true;
+  }
+  /**
+   * The pointer (boot.js turns the input layer's events into these; logical 240x160 picture coordinates):
+   *   down {x, y}     a finger / button went down: the press is LATCHED -- the cell a later click picks is read through the camera of THIS moment, and
+   *                   the camera holds still until it is let go (it used to glide toward the cursor between finger-down and finger-up, so a tap near
+   *                   the picture's edge landed one or two cells off). It also previews the cursor, as a move does.
+   *   move {x, y}     the mouse pointing: the cursor follows it; the camera does not (no scrolling under a hovering mouse)
+   *   click {x, y}    chosen (the input layer: down and up within its slop)
+   *   long {x, y}     held still (boot.js, 500 ms): the STATUS screen of the unit under it
+   *   pan {dx, dy}    the view dragged (logical px) or wheeled          release   the press ended without a click (a drag, a long press)
+   */
   function pointer(m0, ev) {
     const m = clone(m0), fx = [];
+    F.via(true);                                                      // [fh:model] a tap or click: the facing select says so
     const out = () => ({ model: m, effects: fx });
-    if (!ev || !Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return out();
-    const click = ev.kind === 'click';
+    if (!ev) return out();
+    const kind = ev.kind;
+    if (kind === 'release' || kind === 'cancel') { m.press = null; return out(); }
+    if (kind === 'pan') {
+      if (m.scene === 'map' && m.sim && !busy(m) && ['free', 'select', 'peek', 'target'].indexOf(m.mode) >= 0) panBy(m, Number(ev.dx) || 0, Number(ev.dy) || 0);
+      return out();
+    }
+    if (!Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return out();
+    const latch = kind !== 'down' && m.press ? m.press : null;
+    if (kind === 'down') m.press = { x: ev.x, y: ev.y, cam: { ...m.cam }, t: m.tick };
+    if (kind === 'click' || kind === 'long') m.press = null;
+    const cam = latch ? latch.cam : m.cam;
+    const click = kind === 'click';
     const menuPick = (g, rows, set, choose) => {
       const i = rowAt(g, rows.length, ev.x, ev.y);
       if (i < 0) return false;
       set(i);
-      if (click && !rows[i].disabled) choose(rows[i], i);
+      if (click) { if (rows[i].disabled) fx.push(BLOCKED); else choose(rows[i], i); }
       return true;
     };
     if (m.scene === 'title') {
@@ -784,48 +1382,107 @@ export function createTactics(env) {
     }
     if (busy(m)) { if (click) skipAnim(m); return out(); }
     if (m.sim.over || m.sim.phase !== ME) return out();
+    if (click && locked(m)) return out();
+    if (click && m.menu && m.menu.why) delete m.menu.why;
     if (G.pointer(m, ev, fx)) return out();                           // [genre:core]
-    if (m.mode === 'status') { if (click) closeStatus(m); return out(); }
+    if (m.mode === 'status') {                                         // a tap on the page arrows (top right) turns the page; anywhere else closes
+      if (click) { if (ev.x >= STATUS_TAB.x && ev.y < STATUS_TAB.y) statusPage(m, ev.x >= STATUS_TAB.mid ? 1 : -1); else closeStatus(m); }
+      return out();
+    }
+    if (F.pointer(m, ev, cellAt)) return out();                       // [fh:model] the facing select
+    if (CXV.pointer(m, ev, cellAt(m, ev.x, ev.y))) return out();      // [cx:model]
+    if (kind === 'long') {                                            // a held finger on a unit: its STATUS (Fire Emblem Heroes: touch and hold)
+      const c = cellAt(m, ev.x, ev.y, cam), u = c >= 0 ? unitAt(m.sim, c) : null;
+      if (u && ['free', 'select', 'peek', 'target'].indexOf(m.mode) >= 0) openStatus(m, u.id);
+      return out();
+    }
+    const point = kind === 'move';                                     // a hovering mouse only points: no snapping, no choice
     switch (m.mode) {
-      case 'free': case 'select': case 'peek': case 'target': {
-        const c = cellAt(m, ev.x, ev.y);
+      case 'free': {
+        const c = point ? cellAt(m, ev.x, ev.y, cam) : snapCell(m, ev.x, ev.y, cam, (x) => !!unitAt(m.sim, x));
         if (c < 0) return out();
-        if (m.mode === 'target') {
-          if (m.target.cells.indexOf(c) >= 0) { m.target.i = m.target.cells.indexOf(c); m.cursor = c; if (click) confirmTarget(m, c); }
-          return out();
-        }
-        m.cursor = c;
+        m.cursor = c; m.camFree = true;
         if (!click) return out();
-        if (m.mode === 'free') selectAt(m, c);
-        else if (m.mode === 'select') {
-          // a click off the reach: on another of your units that can still act, select it at once; anywhere else, cancel the selection
-          if (!confirmStop(m, c) && !directAttack(m, c)) { const u = unitAt(m.sim, c); back(m); if (u && u.side === ME && order.canAct(m.sim, u.id)) selectAt(m, c); }
-        }
-        else { const pu = m.peek && unitById(m.sim, m.peek.unit); if (pu && pu.cell === c) openStatus(m, pu.id); else { m.peek = null; m.mode = 'free'; } }
+        // a unit: choose it (or peek a foe); an EMPTY cell: the first tap only puts the cursor there (its terrain shows), a second tap on the same
+        // cell opens the map menu -- looking at a cell on a phone no longer pops a menu up
+        if (unitAt(m.sim, c) || m.tapCell === c) { m.tapCell = -1; selectAt(m, c); } else m.tapCell = c;
+        return out();
+      }
+      case 'select': {
+        const ok = (x) => { if (m.sel.stops.indexOf(x) >= 0) return true; const u = unitAt(m.sim, x); return !!u && (u.side === ME ? order.canAct(m.sim, u.id) : m.sel.strike.indexOf(x) >= 0); };
+        const c = point ? cellAt(m, ev.x, ev.y, cam) : snapCell(m, ev.x, ev.y, cam, ok);
+        if (c < 0) return out();
+        m.cursor = c; m.camFree = true;
+        if (!click) return out();
+        // off the reach: another unit (yours that can act: choose it; a foe out of reach: its range), anywhere else cancels the selection
+        if (!confirmStop(m, c) && !directAttack(m, c)) { const u = unitAt(m.sim, c); back(m); if (u) { m.cursor = c; selectAt(m, c); } }
+        return out();
+      }
+      case 'peek': {
+        const c = point ? cellAt(m, ev.x, ev.y, cam) : snapCell(m, ev.x, ev.y, cam, (x) => !!unitAt(m.sim, x));
+        if (c < 0) return out();
+        m.cursor = c; m.camFree = true;
+        if (!click) return out();
+        const pu = m.peek && unitById(m.sim, m.peek.unit);
+        if (pu && pu.cell === c) { openStatus(m, pu.id); return out(); }
+        m.peek = null; m.mode = 'free';
+        if (unitAt(m.sim, c)) selectAt(m, c);
+        return out();
+      }
+      case 'target': {
+        const g = forecastGeom(m);
+        if (inBox(ev.x, ev.y, g.x - 6, g.y - 6, g.w + 12, g.h + 12)) { if (click) confirmTarget(m, m.target.cells[m.target.i]); return out(); }   // the live forecast: its numbers, confirmed
+        const c = point ? cellAt(m, ev.x, ev.y, cam) : snapCell(m, ev.x, ev.y, cam, (x) => m.target.cells.indexOf(x) >= 0);
+        if (c >= 0 && m.target.cells.indexOf(c) >= 0) { m.target.i = m.target.cells.indexOf(c); m.cursor = c; m.camFree = true; if (click) confirmTarget(m, c); return out(); }
+        if (click) back(m);                                             // a tap off every aim: one step back, as B
         return out();
       }
       case 'action': case 'mapmenu': {
         const rows = m.mode === 'action' ? actionRows(m) : mapMenuRows(m);
-        const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m);
-        menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'action') chooseAction(m, r.id); else mapMenuPick(m, r.id, fx); });
+        const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m), was = m.mode;
+        if (menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'action') chooseAction(m, r.id, fx); else mapMenuPick(m, r.id, fx); })) {
+          if (click && m.mode === was && m.menu && rows[m.menu.cursor] && rows[m.menu.cursor].disabled) refuseRow(m, rows[m.menu.cursor], m.menu.cursor);
+          return out();
+        }
+        if (click && !onMenu(m, g, rows.length, ev.x, ev.y)) back(m);     // a tap off the menu: one step back, as B
         return out();
       }
-      case 'moves': {
-        const rows = moveRows(m);
-        menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r, i) => { chooseMove(m, i); });
+      case 'moves': case 'items': {
+        const rows = m.mode === 'moves' ? moveRows(m) : itemRows(m), g = movesGeom(m);
+        if (menuPick(g, rows, (i) => { m.menu.cursor = i; }, (r, i) => { if (m.mode === 'moves') chooseMove(m, i); else useRow(m, r, fx); })) return out();
+        if (click && !onMenu(m, g, rows.length, ev.x, ev.y)) back(m);
         return out();
       }
-      case 'items': {
-        const rows = itemRows(m);
-        menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r) => { useRow(m, r); });
+      // [catch] begin -- the ball list (the ITEM list's window) and the aim: a tap on a foe in reach aims at it, a second tap (or a click) throws
+      case 'balls': {
+        const rows = ballRows(m);
+        menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r) => { chooseBall(m, r); });
+        return out();
+      }
+      case 'throwTarget': {
+        const c = cellAt(m, ev.x, ev.y), at = m.target.cells.indexOf(c);
+        if (at < 0) { if (click) back(m); return out(); }
+        m.target.i = at; m.cursor = c;
+        if (click) throwAt(m);
+        return out();
+      }
+      // [catch] end
+      case 'itemTarget': case 'itemMove': {                                     // [items3]
+        const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m);
+        menuPick(movesGeom(m), rows, (i) => { m.menu.cursor = i; }, (r) => { if (m.mode === 'itemTarget') pickItemTarget(m, r); else if (!r.disabled) useItem3m(m, m.itemSel.target, r.id); });
         return out();
       }
       case 'forecast': {
-        const chips = forecastChips(forecastGeom(m));
+        const g = forecastGeom(m), chips = forecastChips(g);
         const hit = chips.findIndex((c) => ev.x >= c.x && ev.x < c.x + c.w && ev.y >= c.y && ev.y < c.y + c.h);
-        if (hit < 0) return out();
-        m.menu.cursor = hit;
-        if (click) { if (hit === 0) fight(m); else back(m); }
+        if (hit >= 0) { m.menu.cursor = hit; if (click) { if (hit === 0) fight(m); else back(m); } return out(); }
+        if (!click) return out();
+        const cb = choiceBox(g);
+        if (inBox(ev.x, ev.y, g.x - 6, g.y - 6, g.w + 12, 18) || inBox(ev.x, ev.y, cb.x, cb.y, cb.w, cb.h)) { if (!cycleMove(m, 1)) fx.push(BLOCKED); return out(); }   // the move's name, or the 1/3 between the chips: the next move that reaches it
+        if (inBox(ev.x, ev.y, g.x - 6, g.y - 6, g.w + 12, g.h + 12)) return out();
+        const c = m.target.self ? -1 : snapCell(m, ev.x, ev.y, cam, (x) => m.target.cells.indexOf(x) >= 0);
+        if (c >= 0 && m.target.cells.indexOf(c) >= 0) { m.target.i = m.target.cells.indexOf(c); m.cursor = c; return out(); }   // another aim of the same move
+        back(m);
         return out();
       }
       default: return out();
@@ -838,7 +1495,8 @@ export function createTactics(env) {
     m.tick = (m.tick + 1) >>> 0;
     if (m.scene === 'map' || m.scene === 'result') {
       m.focus = null;
-      if (busy(m)) runAnim(m);
+      fxTick(m);
+      if (busy(m)) runAnim(m); else m.hitAt = null;
       if (m.duel && m.shown[m.duel.a] && m.shown[m.duel.d]) { const A = m.shown[m.duel.a], D = m.shown[m.duel.d]; m.focus = { x: (A.x + D.x) >> 1, y: (A.y + D.y) >> 1, centre: true }; }
       else if (m.scene === 'map') enemyStep(m);
       if (m.scene === 'map') G.tick(m, fx, held);                     // [genre:core] the held keys, the danger cache, TIME UP
@@ -847,7 +1505,11 @@ export function createTactics(env) {
       let goal;
       if (m.focus && m.focus.centre) goal = centre(Math.floor((m.focus.x + 8) / CELL), Math.floor((m.focus.y + 8) / CELL), W, H);
       else if (m.focus) goal = follow(m.cam, Math.floor((m.focus.x + 8) / CELL), Math.floor((m.focus.y + 8) / CELL), W, H);
+      // a finger or button held down on the picture: the board holds still under it (a tap reads its cell through this camera); the view moved by the
+      // player (drag, wheel) or a pointing mouse: it stays where it is; else it follows the cursor the keys move
+      else if (m.press || m.camFree) goal = m.cam;
       else { const p = xy(m.cursor); goal = follow(m.camGoal || m.cam, p.x, p.y, W, H); }
+      if (m.press && (m.tick - m.press.t) >>> 0 > 900) m.press = null;   // a press never let go (a lost pointerup) lets the camera go after 15 s
       m.camGoal = goal;
       m.cam = glide(m.cam, goal);
       delete m.focus;
@@ -856,10 +1518,29 @@ export function createTactics(env) {
   }
 
   /* ------------------------------------------------------------------------------------------------ the view */
+  /** A unit's stat stages in one mark: 1 = only raised, -1 = only lowered, 2 = both, 0 = none (the map and the unit window show {UP} / {DOWN}). */
+  function stageMark(u) {
+    let up = false, dn = false;
+    for (const k of ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']) { const v = (u.stages && u.stages[k]) | 0; if (v > 0) up = true; if (v < 0) dn = true; }
+    return up && dn ? 2 : up ? 1 : dn ? -1 : 0;
+  }
   function unitInfo(m, u, hp) {
     const sh = m.shown && m.shown[u.id];
-    return { id: u.id, side: rel(u.side), species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species), st: sh ? sh.st | 0 : u.st | 0 };
+    return { id: u.id, side: rel(u.side), species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species), st: sh ? sh.st | 0 : u.st | 0, stg: stageMark(u) };
   }
+  /** Why a move is greyed (or null): a move this game does not run yet, no PP left, nothing in range. */
+  function whyOff(s, u, k, from) {
+    const mv = u.moves[k];
+    if (!mv) return null;
+    if (mv.kind === 'off') return word('offMove');
+    if (!(mv.pp > 0)) return word('noPp');
+    if (mv.kind !== 'selfStat' && from >= 0 && !hasTargets(s, u, k, from)) return word('noTarget');
+    return null;
+  }
+  /** A move's ROM record for the windows: power, accuracy (0 = never misses), category (0 physical, 1 special, 2 status). */
+  function moveFacts(id) { const d = env.moveData ? env.moveData(id) : null; return d ? { power: d.power, acc: d.accuracy, cat: d.category, desc: d.desc } : { power: 0, acc: 0, cat: 2, desc: '' }; }
+  /** The stat a stage gives (the Gen III stage ratio: (2+n)/2 up, 2/(2-n) down). */
+  const staged = (v, n) => (n >= 0 ? Math.floor((v * (2 + n)) / 2) : Math.floor((v * 2) / (2 - n)));
   function view(m) {
     const v = { scene: m.scene, tick: m.tick };
     if (m.scene === 'title') {
@@ -877,66 +1558,136 @@ export function createTactics(env) {
       const sh = m.shown[u.id];
       const ready = u.alive && u.side === s.phase && !u.acted && !s.over;
       const idleStep = ready && !sh.walking ? (((m.tick / TIMING.idle) | 0) & 1) : sh.step;
-      return { id: u.id, side: rel(u.side), species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id),
-        item: u.side !== ME && u.alive && u.item > 0 ? u.item : 0, st: sh.st | 0 };          // (items track) a foe that carries an item: the ROM item icon over it (a drop)
+      const out = { id: u.id, side: rel(u.side), species: u.species, x: sh.x + sh.ox, y: sh.y + sh.oy, dir: sh.dir, step: sh.walking ? sh.step : idleStep, visible: sh.visible, dim: u.alive && u.acted && u.side === s.phase && !busy(m), emote: sh.emote, top: !!(topUnit && topUnit.id === u.id),
+        item: u.side !== ME && u.alive && u.item > 0 ? u.item : 0, st: sh.st | 0,          // (items track) a foe that carries an item: the ROM item icon over it (a drop)
+        hp: sh.hp, maxHp: u.maxHp, stg: u.alive ? stageMark(u) : 0 };                     // the side-coloured HP gauge under every unit, and its stage arrow
+      // the hit blink (every other 2 frames white), the send-out silhouette (white fading off), the faint slide, the ball, the rising number / MISS
+      if (sh.flash > 0) out.flash = sh.flashKind === 'out' ? Math.round((16 * sh.flash) / Math.max(1, T(m).sendout)) : ((sh.flash >> 1) & 1) ? 16 : 0;
+      if (sh.sink) out.sink = sh.sink;
+      if (sh.ball) out.ball = { frame: sh.ball.t < (sh.ball.n >> 1) ? 0 : 1, t: sh.ball.t, n: sh.ball.n };
+      if (sh.pop) { const P = T(m).pop; out.pop = { text: sh.pop.text, kind: sh.pop.kind, dy: Math.min(10, Math.round((sh.pop.t * 14) / Math.max(1, P))) }; }
+      return out;
     });
+    // aiming: every unit the chosen aim does NOT hit (and is not the attacker) is drawn dimmed, so the one(s) the cursor frames stand out
+    if (idle0 && (m.mode === 'target' || m.mode === 'forecast') && m.target && m.sel) {
+      const au = unitById(s, m.sel.unit), hitIds = targetsOf(s, au.id, m.target.move, au.cell, m.target.cells[m.target.i]);
+      for (const vu of v.units) if (vu.id !== au.id && hitIds.indexOf(vu.id) < 0) vu.dim = true;
+    }
+    if (m.shake > 0) v.shake = { dx: ((m.shake >> 1) & 1) ? 2 : -2, dy: (m.shake & 1) ? 1 : 0 };
+    if (m.fade) v.fade = m.fade;
     const idle = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
-    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1) } : null;
-    // the range overlay: LAYERS of cells, each drawn at its own depth (screen.js SHADE) on the frames where it is on. The reach (or a foe's reach)
-    // is steady; the attack ring around it blinks (where the unit could strike from some stop). Aiming: the cells a move can be aimed at blink, the
-    // cells of every unit the chosen aim would hit stay dark. `on` is the blinking layer's state.
+    v.cursor = idle && m.mode !== 'action' && m.mode !== 'mapmenu' && m.mode !== 'moves' && m.mode !== 'items' && m.mode !== 'balls' /* [catch] */ && m.mode !== 'itemTarget' && m.mode !== 'itemMove' /* [items3] */ && m.mode !== 'face' /* [fh:model] */ ? { cell: m.cursor, x: (m.cursor % W) * CELL, y: ((m.cursor / W) | 0) * CELL, pulse: ((m.tick >> 4) & 1), unit: !!unitAt(s, m.cursor) } : null;
+    // the range overlay: LAYERS of cells, each TINTED by the GBA's alpha blend toward one ROM colour (screen.js TINT): your reach blue, the attack
+    // ring red, a foe's reach (peek) purple with its attack ring red, the aim cells red and the cells a chosen aim hits deep red. Every layer is
+    // steady (no blink: a screenshot mid-blink read as a checkerboard). `path`: the route the selected unit would walk to the cursor (FE's arrow).
     v.overlay = null;
     if (idle && (m.mode === 'select' || m.mode === 'peek')) {
-      const o = m.mode === 'select' ? m.sel : m.peek;
-      v.overlay = { kind: m.mode === 'select' ? 'reach' : 'peek', on: blinkOn, layers: [{ cells: o.stops.slice(), shade: m.mode === 'select' ? 'reach' : 'peek', on: true }, { cells: (o.strike || []).slice(), shade: 'strike', on: blinkOn }] };
+      const o = m.mode === 'select' ? m.sel : m.peek, mine = m.mode === 'select';
+      v.overlay = { kind: mine ? 'reach' : 'peek', on: true, layers: [{ cells: o.stops.slice(), shade: mine ? 'reach' : 'peek', on: true }, { cells: (o.strike || []).slice(), shade: mine ? 'strike' : 'peekStrike', on: true }] };
+      if (mine && !o.moved && o.stops.indexOf(m.cursor) >= 0) { const su = unitById(s, o.unit); if (su && m.cursor !== su.cell) v.overlay.path = pathTo(reach(s, su.id), m.cursor); }
     } else if (idle && (m.mode === 'target' || m.mode === 'forecast')) {
       const u = unitById(s, m.sel.unit), tc = m.target.cells[m.target.i];
       const hit = targetsOf(s, u.id, m.target.move, u.cell, tc).map((id) => unitById(s, id).cell);
-      const on = ((m.tick >> 3) & 1) === 0;
-      v.overlay = { kind: 'attack', on, layers: [{ cells: m.target.cells.filter((c) => hit.indexOf(c) < 0), shade: 'attack', on }, { cells: hit, shade: 'attack', on: true }] };
+      v.overlay = { kind: 'attack', on: true, layers: [{ cells: m.target.cells.filter((c) => hit.indexOf(c) < 0), shade: 'attack', on: true }, { cells: hit, shade: 'hit', on: true }] };
+    }
+    // [catch] the aim of a throw: the foes in reach blink, the aimed one stays dark
+    if (idle && m.mode === 'throwTarget' && m.target) {
+      const on = ((m.tick >> 3) & 1) === 0, tc = m.target.cells[m.target.i];
+      v.overlay = { kind: 'attack', on, layers: [{ cells: m.target.cells.filter((c) => c !== tc), shade: 'attack', on }, { cells: [tc], shade: 'attack', on: true }] };
     }
     // the unit window: the unit under the cursor
-    if (idle && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek' || m.mode === 'target')) {
+    if (idle && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek')) {
       const u = unitAt(s, m.cursor);
-      if (u) { const sc = screenOf(m, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1 }; }
+      if (u) { const sc = screenOf(m, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1, item: u.item > 0 ? u.item : 0 }; }   // item: the held item's ROM icon beside the badges (the map's drop marker, named)
     }
-    if (idle && m.mode === 'action') v.menu = { rows: actionRows(m), cursor: m.menu.cursor, ...actionGeom(m) };
-    if (idle && m.mode === 'mapmenu') v.menu = { rows: mapMenuRows(m), cursor: m.menu.cursor, ...mapMenuGeom(m) };
+    if (idle && (m.mode === 'action' || m.mode === 'mapmenu')) {
+      const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m);
+      v.menu = { rows: m.mode === 'action' ? actionRows(m) : mapMenuRows(m), cursor: m.menu.cursor, ...g };
+      const why = menuWhy(m, g);
+      if (why) v.menu.why = why;                                       // why a row is greyed: FIGHT with no foe in reach (NO TARGET + the reach), a refused row
+    }
     if (idle && m.mode === 'moves') {
-      const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor];
-      const range = mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 });
-      const why = cur.disabled && (mv.kind === 'damage' || mv.kind === 'foeStat' || mv.kind === 'status') && mv.pp > 0 ? word('noTarget') : null;          // a greyed damaging move: nothing in range
-      v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range, why };
+      const u = unitById(s, m.sel.unit), rows = moveRows(m), cur = rows[m.menu.cursor], mv = u.moves[m.menu.cursor], mf = moveFacts(mv.id);
+      const why = cur.disabled ? whyOff(s, u, m.menu.cursor, u.cell) : null;                  // every greyed move says why (UNAVAILABLE / NO PP / NO TARGET)
+      // the detail pane: the ROM type badge and category icon, POW / ACC (the ROM move record), the range, the reason; the tab names who chooses
+      v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range: rangeWord(s, mv), why,
+        cat: mf.cat, pow: mf.power > 1 ? word('powVal', { n: mf.power }) : word('powNone'), acc: mf.acc > 0 ? word('accVal', { n: mf.acc }) : word('accNever'),
+        who: { species: u.species, name: nameOf(u) } };
     }
     if (idle && m.mode === 'items') {
       const rows = itemRows(m), cur = rows[m.menu.cursor];
       v.items = { ...movesGeom(m), rows: rows.map((r) => ({ ...r, countText: word('times', { n: r.count }) })), cursor: m.menu.cursor, item: cur ? cur.id : 0, desc: cur && env.items ? env.items.info(cur.id).desc : '' };
     }
-    if (idle && m.mode === 'forecast') {
+    // [catch] begin -- the ball list (drawn as the ITEM list: ROM icons, names, counts, the ROM description) and the catch forecast
+    if (idle && m.mode === 'balls') {
+      const rows = ballRows(m), cur = rows[m.menu.cursor];
+      v.items = { ...movesGeom(m), rows: rows.map((r) => ({ ...r, countText: word('times', { n: r.count }) })), cursor: m.menu.cursor, item: cur ? cur.id : 0, desc: cur && env.items ? env.items.info(cur.id).desc : '' };
+    }
+    if (idle && m.mode === 'throwTarget' && m.target) { const cc = catchCast(m); if (cc) v.catchCast = cc; }
+    if (m.ball) v.ball = { ...m.ball };
+    // [catch] end
+    if (idle && (m.mode === 'itemTarget' || m.mode === 'itemMove') && m.itemSel) {     // [items3] the same window: the targets (HP) or the moves (PP)
+      const rows = m.mode === 'itemTarget' ? itemTargetRows(m) : itemMoveRows(m), it = m.itemSel.item;
+      v.items = { ...movesGeom(m), rows, cursor: m.menu.cursor, item: it, desc: env.items ? env.items.info(it).desc : '' };
+    }
+    // the forecast: live while the aim is chosen (FE GBA shows it as you cycle targets; FFT shows the ability and its hit %), then confirmed with FIGHT /
+    // BACK. EVERY move has one: a damaging move (damage, hit, crit, the counter), a status move (its hit and the ROM icon of what it gives), a stat
+    // move (its hit -- terrain AVO included -- and the stage change, in the ROM's stat word: Defense -1), a self move (the stage change on the unit)
+    if (idle && (m.mode === 'forecast' || m.mode === 'target')) {
       const u = unitById(s, m.sel.unit), k = m.target.move, tc = m.target.cells[m.target.i];
-      const tids = targetsOf(s, u.id, k, u.cell, tc), d = unitById(s, tids[0]), mk = u.moves[k];
+      const tids = targetsOf(s, u.id, k, u.cell, tc), mk = u.moves[k];
+      // the defender panel holds a FOE: a spread move that also catches your own unit lists it below, never as "the enemy"; a self move: the unit itself
+      const d = unitById(s, tids.find((id) => unitById(s, id).side !== u.side) || tids[0]) || u;
+      const stat = mk.kind === 'status', foeSt = mk.kind === 'foeStat', selfSt = mk.kind === 'selfStat';
       // a status move: no damage and no counter; HIT is its accuracy (0 when it would fail: the target already has it, or its type blocks it), and the
       // forecast shows the ROM status icon of what it gives
-      const stat = mk.kind === 'status';
-      const fails = stat && (mk.inflict ? (d.st | 0) !== 0 || (d.immune || []).indexOf(mk.inflict) >= 0 : mk.conf ? d.conf > 0 : false);
+      const fails = stat && ((actOn(s) && combat.statusImmune && combat.statusImmune(u, d, mk.id)) || (mk.inflict ? (d.st | 0) !== 0 || (d.immune || []).indexOf(mk.inflict) >= 0 : mk.conf ? d.conf > 0 || (d.immune || []).indexOf(-1) >= 0 : false));
       // [genre:terrain] the defender's terrain AVO comes off a status move's HIT as off any other (terr: what it took off)
       const sAcc = stat && !fails ? combat.accuracy(u, d, mk.id, s) : 0, sTerr = stat && !fails ? Math.max(0, combat.accuracy(u, d, mk.id) - sAcc) : 0;
-      const f = stat ? { min: 0, max: 0, hitPct: sAcc, critOdds: 0, terrain: sTerr ? { def: 0, avo: sTerr } : null } : combat.forecast(u, d, u.moves[k].id, s);   // [genre:terrain]
-      const cid = !stat && (u.moves[k].target === 1 || u.moves[k].target === 6) ? counterOf(s, u, d) : null;
-      const cf = cid !== null ? combat.forecast(d, u, cid, s) : null;         // [genre:terrain]
-      const g = forecastGeom(m);
+      let f;
+      if (stat) f = { min: 0, max: 0, hitPct: sAcc, critOdds: 0, terrain: sTerr ? { def: 0, avo: sTerr } : null };
+      else if (foeSt) { const ff = combat.forecast(u, d, mk.id, s); f = { min: 0, max: 0, hitPct: ff.hitPct, critOdds: 0, terrain: ff.terrain || null }; }   // sim.js rolls exactly this hitPct
+      else if (selfSt) f = { min: 0, max: 0, hitPct: null, critOdds: 0, terrain: null };                                // a self move cannot miss
+      else f = combat.forecast(u, d, mk.id, s);                                                                          // [genre:terrain]
+      const plain = !stat && !foeSt && !selfSt;
+      const cid = plain && (mk.target === 1 || mk.target === 6) && !(mk.chg && featOn(s, 'charge')) /* [cx:model] a declared charge draws no counter */ ? counterOf(s, u, d) : null;
+      const cf = cid !== null ? combat.forecast(d, F.turned(s, u, tc), cid, s) : null;         // [genre:terrain] [fh:model] (the attacker turned to its target)
+      // (integrated: tfix-0's stage forecast + the act rules' self heals) a Recover / Rest-type self move: the HP it gives, in the HP row's word
+      const healN = selfSt && (mk.sx === 'heal' || mk.sx === 'rest') ? (mk.sx === 'rest' ? u.maxHp - u.hp : Math.min(u.maxHp - u.hp, Math.max(1, Math.floor(u.maxHp / (mk.frac || 2))))) : -1;
+      const effect = foeSt || selfSt ? { right: foeSt, rows: healN >= 0 ? [{ label: word('hp'), text: healN > 0 ? word('txPlus', { n: healN }) : word('none') }] : stageRows(foeSt ? mk.foe : mk.self, foeSt ? d : u).slice(0, 2).map((r) => ({ label: r.label, text: r.n > 0 ? word('txPlus', { n: r.n }) : r.n < 0 ? word('txMinus', { n: -r.n }) : word('none') })) } : null;
+      const g = forecastGeom(m), ch = moveChoice(m);
+      const labels = [word('hp'), effect ? word('txEffect') : word('dmg'), word('hit'), word('crit')];
+      if (effect && effect.rows.length > 1) labels[3] = '';
+      // the ROM type chart's verdict as an arrow (FE's weapon-triangle arrows): {UP} super effective, {DOWN} not very effective, x0 no effect
+      const effWord = (mid, unit) => { if (!env.eff) return null; const e = env.eff(mid, unit); return e === 0 ? word('effNone') : e > 0x1000 ? word('effUp') : e < 0x1000 ? word('effDown') : null; };
+      const hitOn = plain ? f.max : 0;                                         // the most one hit takes off (each unit a spread move catches takes one)
+      const back = cf ? cf.max : 0;
       v.forecast = {
-        ...g, move: env.moveName(u.moves[k].id), count: tids.length, times: tids.length > 1 ? word('times', { n: tids.length }) : null, labels: [word('hp'), word('dmg'), word('hit'), word('crit')],
-        left: { ...unitInfo(m, u, u.hp), dmg: stat ? null : [f.min, f.max], hit: f.hitPct, crit: stat ? null : Math.floor(100 / f.critOdds), terr: f.terrain ? f.terrain.avo : 0 },   // [genre:terrain] (terr)
+        ...g, move: env.moveName(mk.id), count: tids.length, times: tids.length > 1 && !selfSt ? word('times', { n: tids.length }) : null, labels,
+        choice: ch && m.mode === 'forecast' ? { text: word('count', ch), ...choiceBox(g) } : null,                     // "1/3": L / R (or a tap on it / the name) try the others
+        left: { ...unitInfo(m, u, u.hp), move: env.moveName(mk.id), after: Math.max(0, u.hp - back), dmg: plain ? [f.min, f.max] : null, hit: f.hitPct, crit: plain ? Math.floor(100 / f.critOdds) : null, terr: f.terrain ? f.terrain.avo : 0,   // [genre:terrain] (terr)
+          eff: plain ? effWord(mk.id, d) : null },
         inflict: stat && mk.inflict ? mk.inflict : 0,
-        right: { ...unitInfo(m, d, d.hp), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0 },   // [genre:terrain] (terr)
+        effect,
+        right: selfSt ? null : { ...unitInfo(m, d, d.hp), after: Math.max(0, d.hp - hitOn), dmg: cf ? [cf.min, cf.max] : null, hit: cf ? cf.hitPct : null, crit: cf ? Math.floor(100 / cf.critOdds) : null, counter: cid !== null ? env.moveName(cid) : null, terr: cf && cf.terrain ? cf.terrain.avo : 0,   // [genre:terrain] (terr)
+          eff: cid !== null ? effWord(cid, u) : null, noCounter: word('noCounter') },   // (a status or stat move is never countered: NO COUNTER too)
         // [rules:break] a hit that lands BREAKS the defender (sim.js breaks): its counter is shown, marked BREAK (it comes only on a miss)
-        brk: cid !== null && f.max > 0 && featOn(s, 'break') && combat.typeMult && combat.typeMult(u, d, u.moves[k].id) > 0x1000 ? word('txBreak') : null,
-        chips: forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })),
+        brk: cid !== null && f.max > 0 && featOn(s, 'break') && combat.typeMult && combat.typeMult(u, d, mk.id) > 0x1000 ? word('txBreak') : null,
+        chips: m.mode === 'forecast' ? forecastChips(g).map((c, i) => ({ ...c, label: word(i === 0 ? 'fight' : 'back'), on: m.menu.cursor === i })) : [],
+        live: m.mode === 'target',
       };
+      // a spread move: one row per unit it hits (HP -> HP after, DMG), yours in red, and a FRIENDLY FIRE line when one of them is yours
+      if (tids.length > 1 && !selfSt) {
+        v.forecast.list = tids.map((id) => {
+          const t = unitById(s, id), tf = plain ? combat.forecast(u, t, mk.id, s) : null;
+          return { id, species: t.species, name: nameOf(t), side: rel(t.side), ally: t.side === u.side, hp: t.hp, after: Math.max(0, t.hp - (tf ? tf.max : 0)), dmg: tf ? [tf.min, tf.max] : null };
+        });
+        if (v.forecast.list.some((r) => r.ally)) v.forecast.warn = word('friendlyFire');
+      }
       // [track-b:support] begin -- each side's support bonus now (support.js: HIT and AVO from ranked partners within range), drawn beside its HP
-      v.forecast.left.sup = supportOf(s, u).hit; v.forecast.right.sup = supportOf(s, d).hit;
+      v.forecast.left.sup = supportOf(s, u).hit; if (v.forecast.right) v.forecast.right.sup = supportOf(s, d).hit;   /* (a self move has no right side) */
       // [track-b:support] end
+      F.forecast(m, v.forecast, stat ? null : f, cf);                 // [fh:model] BACK+20 / SIDE+10 / HI+10%
     }
     // the exchange: both units' HP while a fight is shown
     if (m.duel) {
@@ -946,24 +1697,69 @@ export function createTactics(env) {
     }
     if (!busy(m) && m.mode === 'status' && m.status) {
       const u = unitById(s, m.status.unit);
-      if (u) v.status = { ...unitInfo(m, u, u.hp), mov: movOf(u),
-        stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => ({ label: env.msg('stat.' + k, {}), value: u.stats[k], stage: (u.stages && u.stages[k]) | 0 })),
-        extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: env.msg('stat.' + k, {}), stage: u.stages[k] })),
-        moves: u.moves.map((mv) => ({ name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
-          range: mv.kind === 'selfStat' ? word('self') : mv.target === 11 ? word('around') : mv.contact ? word('range', { n: 1 }) : word('rangeSpan', { a: 1, b: 2 }) })) };
-      if (v.status) v.status.held = u.item > 0 ? { id: u.item, name: env.itemName ? env.itemName(u.item) : '' } : { id: 0, name: word('none') };   // (items track) the HELD row
+      // page 0: the stats AS THEY STAND (the stage applied: `value`; the unstaged stat: `base`), page 1: the ROM ability + its description, the ROM
+      // nature (the stat it raises / lowers) and EXP (the ROM growth table: to next level, the ROM EXP bar), page 2: every move with the ROM
+      // record (category, POW, ACC, PP, range, description) and why a greyed one is greyed
+      if (u) {
+        const rec = u.rec || {}, ab = env.abilityOf ? env.abilityOf(u.species, rec.abilitySlot | 0) : null, na = env.natureOf ? env.natureOf(rec.nature | 0) : null;
+        const statLabel = (k) => env.msg('stat.' + k, {});
+        let exp = null;
+        if (u.side === ME && !VS && env.expAt) {
+          const lo = env.expAt(u.species, u.level), hi = u.level < 100 ? env.expAt(u.species, u.level + 1) : null;
+          const mexp = env.memberExp && Number.isInteger(env.memberExp[u.slot]) ? env.memberExp[u.slot] : lo;
+          if (lo !== null) { const cur = Math.max(lo, mexp | 0); exp = { pts: cur, next: hi !== null ? Math.max(0, hi - cur) : 0, into: cur - lo, span: hi !== null ? hi - lo : 0 }; }
+        }
+        v.status = { ...unitInfo(m, u, u.hp), mov: movOf(u), page: m.status.page | 0, pages: STATUS_PAGES, mv: m.status.mv | 0,
+          stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => { const st = (u.stages && u.stages[k]) | 0; return { key: k, label: statLabel(k), value: staged(u.stats[k], st), base: u.stats[k], stage: st }; }),
+          extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: statLabel(k), stage: u.stages[k] })),
+          ability: ab ? { label: word('ability'), name: ab.name, desc: ab.desc } : null,
+          nature: na ? { label: word('nature'), name: na.name, up: na.up !== na.down ? statLabel(na.up) : null, down: na.up !== na.down ? statLabel(na.down) : null } : null,
+          exp: exp ? { label: word('exp'), pts: exp.pts, next: word('toNextN', { n: exp.next }), into: exp.into, span: exp.span } : null,
+          moves: u.moves.map((mv, k) => { const mf = moveFacts(mv.id); return { name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
+            range: rangeWord(s, mv), cat: mf.cat, pow: mf.power > 1 ? String(mf.power) : word('none'), acc: mf.acc > 0 ? String(mf.acc) : word('none'), desc: mf.desc,
+            why: mv.kind === 'off' ? word('offMove') : !(mv.pp > 0) ? word('noPp') : null }; }),
+          labels: { pow: word('pow'), acc: word('acc') } };
+        v.status.held = u.item > 0 ? { id: u.item, name: env.itemName ? env.itemName(u.item) : '' } : { id: 0, name: word('none') };   // (items track) the HELD row
+      }
     }
     // one unit's own window while the start of a phase is read about it (poison, sleep, confusion ...)
     if (m.solo && !m.duel) { const u = unitById(s, m.solo); if (u && m.shown[u.id]) v.solo = unitInfo(m, u, m.shown[u.id].hp); }
     const a = m.cur || null;
-    if (m.scene === 'map' && !s.over && !v.status && !(a && a.k === 'banner') && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !(a && a.k === 'msg')) {
-      const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length;
-      const up = (v.info && v.info.place === 'top') || (v.cursor && v.cursor.y - m.cam.y < 40) || (v.menu && v.menu.y < 40 && v.menu.x > 120);
-      v.turnTag = { side: rel(s.phase), place: up ? 'bottom' : 'top', lines: VS
-        ? (s.phase === ME ? [word('vsYourTurn'), word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
-        : [word('turn', { n: s.turn }), s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy')] };
+    if (m.scene === 'map' && !s.over && !v.status && !(a && (a.k === 'banner' || a.k === 'clear' || a.k === 'sendout')) && !m.intro /* (tfix-4) */ && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !v.catchCast /* [catch] */ && !(a && a.k === 'msg')) {
+      const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length, foes = s.units.filter((u) => u.side !== ME && u.alive).length;
+      // THE TURN TAG goes to the corner that covers nothing you are looking at (FE's corner windows): the cursor's cell, the selected unit (its
+      // 32x32 sprite), the unit window and an open menu. Order tried: top-right, bottom-right, top-left, bottom-left.
+      const T = TURN_TAG, keep = [];
+      const cellBox = (c) => { const p = screenOf(m, c); return { x: p.x, y: p.y - 16, w: CELL, h: CELL + 16 }; };
+      if (v.cursor) keep.push(cellBox(m.cursor));
+      if (m.sel) { const su = unitById(s, m.sel.unit); if (su && su.cell >= 0) keep.push(cellBox(su.cell)); }
+      if (v.info) { const span = 132 + 8 + v.info.types.length * 34; keep.push({ x: v.info.side === 1 ? VIEW_W - 2 - span : 2, y: (v.info.place === 'top' ? 10 : VIEW_H - 36) - 6, w: span, h: 38 }); }   // the window + its type badges
+      if (v.menu) keep.push({ x: v.menu.x - 6, y: v.menu.y - 6, w: v.menu.w + 12, h: v.menu.rows.length * (v.menu.pitch || 16) + 12 });
+      const box = (left, top) => ({ x: left ? 8 - 6 : VIEW_W - 8 - T.w - 6, y: (top ? 10 : VIEW_H - 10 - T.h) - 6, w: T.w + 12, h: T.h + 12 });
+      const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+      const order4 = [[false, true], [false, false], [true, true], [true, false]];
+      const at = order4.find(([l, t]) => !keep.some((k) => hits(box(l, t), k))) || order4.find(([l, t]) => !(v.cursor && hits(box(l, t), keep[0]))) || order4[0];
+      const peekLine = m.mode === 'peek' && idle ? word('foeRange') : null;      // a foe's reach on show: the tag says whose range it is
+      v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], w: T.w, foes: word('foesTag', { n: foes }), peek: !!peekLine, lines: VS
+        ? (s.phase === ME ? [word('vsYourTurn'), peekLine || word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
+        : [word('turn', { n: s.turn }), peekLine || (s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy'))] };
     }
-    if (a && a.k === 'msg') v.msg = a.lines.slice();
+    if (a && a.k === 'msg') {
+      // the letters typed so far (F93); a {TOKEN} appears whole
+      let left = Math.max(0, Math.min(1e9, Math.floor(a.t * (T(m).cps || 999)))), typed = [];
+      for (const ln of a.lines) { const g = glyphs(ln); typed.push(g.slice(0, left).join('')); left = Math.max(0, left - g.length); }
+      v.msg = typed;
+      v.msgFull = a.lines.slice();
+      // who is speaking (a trainer's ROM class + name, on a plate over the box), the ROM's "more" arrow while the box waits, and the box at the TOP
+      // of the picture when the speaker stands where the bottom box would cover them
+      v.msgOpts = { more: a.t >= typeEnd(a, T(m)) /* (integrated v1) once the line is typed */, tick: m.tick };
+      if (a.who) v.msgOpts.who = a.who;
+      if (m.look !== null && m.look !== undefined && m.look >= 0) { const g = m.camGoal || m.cam, p = xy(m.look); if (p.y * CELL - g.y + CELL > 112 - 4) v.msgOpts.top = true; }   // (the camera's GOAL: no flip while it glides)
+    }
+    if (a && a.k === 'clear') {
+      v.clear = { winner: rel(a.winner), t: a.t };
+      if (a.winner === ME) v.clear.lines = [word('victory'), ...(msgSteps(env.msg('result.win', { foeName: env.foeName }))[0] || { lines: [] }).lines];
+    }
     if (a && a.k === 'banner') v.banner = { lines: [VS ? (a.side === ME ? word('vsYourTurn') : word('vsTurnOf', { n: FOE_NO })) : word(a.side === ME ? 'playerPhase' : 'enemyPhase'), word('turn', { n: a.turn })], side: rel(a.side) };
     if (m.scene === 'result' && m.result) {
       v.result = { winner: m.result.winner, lines: msgSteps(env.msg(m.result.winner === ME ? 'result.win' : 'result.lose', { foeName: env.foeName }))[0].lines, menu: { rows: resultRows(), cursor: m.result.cursor, ...GEOM.resultMenu } };
@@ -971,19 +1767,23 @@ export function createTactics(env) {
     v.mode = busy(m) ? 'busy' : m.mode;
     G.view(m, v);                                                     // [genre:core] v.gx: danger, terrain window, strip, banners, prompts, panel
     X.view(m, v);                                                     // [mapx:model] v.mx: the fog, the wave marks, its banners; hidden foes left out
+    F.view(m, v);                                                     // [fh:model] v.fh: the facing select; the terrain window's height
+    CXV.view(m, v);                                                   // [cx:model] v.cx: charge areas, the charge strip, carried units, the pick
     return v;
   }
 
   /** A game already on the map (the campaign skips this stage's own title): a new game on `seed`, or `save` ({ seed, commands }) resumed. */
-  function begin(seed, save = null) {
+  function begin(seed, save = null, opts = null) {
     const m = init(seed);
-    if (save && Number.isInteger(save.seed) && Array.isArray(save.commands) && save.commands.length) resume(m, save); else { newGame(m, seed); if (save) G.restore(m, save); /* [genre:core] */ }
+    if (save && Number.isInteger(save.seed) && Array.isArray(save.commands) && save.commands.length) resume(m, save); else { newGame(m, seed, false, featFor(null), !!(opts && opts.skipIntro)); if (save) G.restore(m, save); /* [genre:core] */ }
     m.games = 1;
     return m;
   }
 
   return {
     init, begin, press, pointer, tick, view,
+    /** [cx:model] (tests) the shown units rebuilt from m.sim after a test placed units by hand. */
+    resync: (m0) => { const m = clone(m0); m.shown = null; syncShown(m); return m; },
     /** The sim commands played so far (for sim.replay). */
     commands: (m) => (m.log || []).slice(),
     /** sim.hash of the live state ('' before a game). */
@@ -1001,11 +1801,17 @@ export function createTactics(env) {
     },
     me: ME,
     cellAt, GEOM,
+    /** The ROM move animation of the current strike played as a cut-in (anim.js): the strike goes straight to its contact frame. */
+    cutDone: (m0, sid) => { const m = clone(m0); if (m.cur && m.cur.k === 'strike' && m.cur.sid === sid) m.cur.cut = 1; return m; },
+    /** The current strike that has not started yet (anim.js asks whether to play its ROM move animation): { sid, move, unit, target, hit, smove } or null. */
+    strikeNow: (m) => (m && m.cur && m.cur.k === 'strike' && m.cur.t <= 1 && !m.cur.cut ? { sid: m.cur.sid, move: m.cur.move, unit: m.cur.unit, target: m.cur.target, hit: m.cur.hit, smove: m.cur.smove } : null),
     genreSave: (m) => G.saveOf(m),                                   // [genre:core] what a campaign save keeps of m.gx
     setSpeed: (m0, sp) => { const m = clone(m0); if (!m.gx) G.fresh(m); m.gx.speed = sp; return m; },   // [genre:tempo]
+    /** (tfix-4) the presentation settings kept by the page: anim 'on' | 'map' | 'off', tick (the map cursor's sound) true / false */
+    setPrefs: (m0, p) => { const m = clone(m0); if (!m.gx) G.fresh(m); if (p && p.anim) m.gx.anim = p.anim; if (p && typeof p.tick === 'boolean') m.gx.tick = p.tick; return m; },
     // [track-b:prep] begin -- PREPARATIONS' map (campaign.js): the stage exactly as FIGHT will begin it on `seed` (the same units on the same cells), on
     // the map with nothing queued (no intro, no banner): the cursor, the unit window and the STATUS screen of any unit, read-only
-    preview: (seed) => { const m = init(seed); newGame(m, seed); m.queue = []; m.cur = null; m.games = 1; return m; },
+    preview: (seed) => { const m = init(seed); newGame(m, seed); m.queue = []; m.cur = null; m.games = 1; m.shown = null; syncShown(m); return m; },   // (tfix-4) everyone shown: the send-out is FIGHT's
     // [track-b:prep] end
   };
 }

@@ -88,7 +88,7 @@ console.log('  (replays where the split differs from KO-er-only: ' + shared + ' 
     P('a'); if (m.scene === 'zone') P('a'); if (m.scene === 'fmode') P('a'); /* [integrate] CASUAL */ P('a'); P('a');                  // NEW GAME (JOHTO), the first starter, YES
     const st0 = m.run.roster[0];
     m.run.roster = [st0, ...G.story.starters.slice(1).map((x) => newMember(G.kit.pack, x.species, st0.level)), newMember(G.kit.pack, G.story.starters[0].species, st0.level)];
-    // (save schema 6) stage 1 is the friend's battle at New Bark, where the run starts (one Pokemon, as the Cherrygrove rival's was)
+    // (save schema 8) stage 1 is the friend's battle at New Bark, where the run starts (one Pokemon, as the Cherrygrove rival's was)
     P('a'); if (m.wmenu) P('a');                                               // New Bark's menu, on stage 1 -> DEPLOY (the first four are in)
     for (let i = 0; i < 20 && m.cur !== m.run.roster.length; i++) P('right');
     P('a');                                                                    // BEGIN
@@ -104,7 +104,7 @@ console.log('  (replays where the split differs from KO-er-only: ' + shared + ' 
     c.ok(rows.every((r) => r.exp === r.ko + r.assist && r.ko >= 0 && r.assist >= 0), 'each EXP row = KO + ASSIST', J(rows));
     c.ok(rows.some((r) => r.assist > 0), 'someone earned ASSIST EXP without the knock-out', J(rows));
     const v = C.view(best.m);
-    c.ok(v.split && v.split.rows.length === 4 && v.split.head.length === 2, 'the EXP screen carries the KO / ASSIST breakdown', J(v.split));
+    c.ok(v.split && v.split.rows.length === 4 && J(v.split.head) === J(['KOs', 'KO EXP', 'ASSISTS', 'ASSIST EXP']) && v.split.rows.every((r, k) => r.cols[1] === (rows[k].ko ? '+' + rows[k].ko : '0') && r.cols[3] === (rows[k].assist ? '+' + rows[k].assist : '0')), 'the EXP screen carries the KO / ASSIST breakdown, four labelled columns (tr3-f F141)', J(v.split));
     const { writePNG, scaleRGBA } = await import('./arena_png.mjs');
     const out = path.join(outDir('inplace'), 'gain_split.png');
     writePNG(out, 480, 320, scaleRGBA(240, 160, G.render(best.m).rgba, 2).rgba);
@@ -129,7 +129,7 @@ function adjacentStart(seed, maxTurns = 14) {
     if (mine.every((u) => !u.acted && !u.moved)) for (const u of mine) { const f = foes.find((x) => dist(u.cell, x.cell) === 1); if (f) return { m, u, f, tap, W }; }
     const u = mine.find((x) => !x.acted); if (!u) continue;
     let r = tap(tap(m, u.cell), u.cell); const v = T.view(r);
-    r.menu.cursor = v.menu.rows.findIndex((x) => x.id === 'wait'); m = settle(T.press(r, 'a').model);
+    r.menu.cursor = v.menu.rows.findIndex((x) => x.id === 'wait'); r = T.press(r, 'a').model; if (r.mode === 'face') r = T.press(r, 'a').model; /* [fh] */ m = settle(r);
   }
   return null;
 }
@@ -152,10 +152,10 @@ if (found) {
   c.eq(d.target && d.target.cells[d.target.i], f.cell, 'the forecast is aimed at the tapped foe');
   const before = T.commands(d).length, fired = settle(T.press(d, 'a').model), cmds = T.commands(fired);
   c.ok(cmds.length === before + 1 && cmds[cmds.length - 1].t === 'fight' && cmds[cmds.length - 1].unit === u.id, 'A on the forecast: one fight command, no move command', J(cmds.slice(-2)));
-  // B steps back: target, moves, action, select; the unit is where it was
-  let b = d; const chain = [];
-  for (let i = 0; i < 4; i++) { b = settle(T.press(b, 'b').model); chain.push(b.mode); }
-  c.eq(chain, ['target', 'moves', 'action', 'select'], 'B steps back through target, moves, action, select');
+  // B from a TAPPED forecast goes back to the unit in ONE step (F147: it used to walk target, moves, action, select -- four presses for one tap);
+  // the unit is where it was
+  let b = settle(T.press(d, 'b').model);
+  c.eq(b.mode, 'select', 'B from a tapped forecast: back to the chosen unit in one step');
   c.eq(b.sim.units.find((x) => x.id === u.id).cell, u.cell, 'and the unit stands where it began');
   // keys: A on the unit, cursor on the foe, A
   let k = T.press({ ...m, cursor: u.cell }, 'a').model; k = T.press({ ...k, cursor: f.cell }, 'a').model;
@@ -201,6 +201,7 @@ if (process.env.TACTICS_BROWSER && found) {
         }
         if (m.mode === 'select') { const u = m.units.find((x) => x.id === m.sel.unit); await page.eval(`${H}.pointer({kind:'click', x: ${(u.cell % m.W) * 16 - m.cam.x + 8}, y: ${((u.cell / m.W) | 0) * 16 - m.cam.y + 8}})`); continue; }
         if (m.mode === 'action') { const i = v.menu.rows.findIndex((r) => r.id === 'wait'); await page.eval(`${H}.pointer({kind:'click', x: ${v.menu.x + 8}, y: ${v.menu.y + i * (v.menu.pitch || 16) + 6}})`); continue; }
+        if (m.mode === 'face') { const ch = v.fh && v.fh.chips.find((x) => x.id === 'wait'); if (ch) await page.eval(`${H}.pointer({kind:'click', x: ${ch.x + 8}, y: ${ch.y + 8}})`); else await sleep(60); continue; }   // [fh] FFT's facing select: its WAIT chip
         await sleep(60);
       }
       c.ok(!!tgt, 'phone: a player phase starts with a unit next to a foe', J(tgt));

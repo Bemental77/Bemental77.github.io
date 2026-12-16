@@ -254,7 +254,7 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
       if (d.c.scene === 'lost') { if (tries === maxRetries) return 'lost'; d.press('a'); continue; }
       break;
     }
-    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'promote', 'bond'].includes(d.c.scene); i++) d.press('a');   // (+ prod's PROMOTION and SUPPORTS reward scenes)
+    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'promote', 'bond', 'caught'].includes(d.c.scene); i++) d.press('a');   // (+ prod's PROMOTION and SUPPORTS reward scenes; (integrated v1) the catches' CAUGHT screen)
     if (d.fx.slice(fx0).some((e) => e.type === 'retreated')) return 'retreated';      // TIME UP (turn 31) or RETREAT: the stage was not won
     return d.c.scene === 'ow' || d.c.scene === 'card' || d.c.scene === 'world' ? 'won' : 'stuck:' + d.c.scene;
   };

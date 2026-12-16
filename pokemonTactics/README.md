@@ -20,14 +20,16 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
 | `js/rom_frlg.js` | THE SECOND ROM (Pokemon Ultra Violet, FireRed's layouts) for the Kanto zone: the pinned fetch + check + Cache Storage, its pack in the Arena engine's shape (species, moves, learnsets, type chart, numbered as Ultra Violet numbers them; abilities / items bridged to SoulGold's by name), FireRed trainers and script text, party icons and battle pictures |
 | `js/world_frlg.js` | Ultra Violet's overworld in world_rom.js's shape (maps, tilesets, 2-layer metatiles, people, Centers, connections) + FireRed's region map picture and section grid |
-| `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 6 = the story state, Kanto's Route 22 rival before the forest and Johto's friend as stage 0; schemas 1-5 migrated on load, `decodeSave` never throws) |
-| `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title, starter, WORLD MAP, node menu, Pokemon Center, party + member card, deploy, story text, EXP, recruit, wild battles), its ROM-drawn screens, and the wiring |
+| `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 8 = schema 7 (schema 6 = schema 5's story state + the MART fields: money, the PC box, nicknames, the dex, Repel, the last Center) + stages by id + manifest sums, play time, the result screens as `after`) + the story track's stage order (Kanto's Route 22 rival before the forest, Johto's friend as stage 0); schemas 1-7 migrated on load, `decodeSave` never throws) |
+| `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title + OPTIONS + CONTINUE's summary, the erase question, starter, WORLD MAP, scrolling node menu + stage preview + NEXT, Pokemon Center, BOX, PC, POKe MART, party + the INFO / MOVES summary, deploy, story text, EXP, recruit / catches, wild battles, the other-tab screen), its ROM-drawn screens, and the wiring |
 | `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
 | `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
 | `js/boot.js` | page glue: ROM load + error screen, the 59.7275 Hz clock, input, fullscreen, Controls panel, live region, the test hook `window.__tacticsHub` |
 | `js/game.js` | builds one stage from the ROM: pack, world, ROM art, battle text, units, combat, the model and the renderer (the same in Node and Chrome) |
 | `js/model.js` | the state machine: `press` / `pointer` / `tick` / `view`, pure (a model in, a new model + effects out). Holds the sim state, the animation queue, the cursor, menus, camera |
 | `js/screen.js` | the renderer: `render(view)` -> a 240x160 RGBA frame, drawn only from ROM assets |
+| `js/anim.js` | the ROM move animations: the Arena's animator (`pokemonarena/js/move_anim.js`, unchanged) played as a Fire Emblem-style cut-in (ANIM ON), for its sounds only (MAP), or not at all (OFF); status animations for their sound (RULES.md "The battle presentation") |
+| `js/romlines.js` | ROM lines the battle text table lacks (grew to Lv. / learned / forgot / caught / whited out) and the rival's name, at pinned offsets, checked and searched for, composed at run time |
 | `js/frame.js` | the frame buffer and text helpers (the Arena hub's Frame, copied) |
 | `js/camera.js` | camera follow / centre / glide in 16 px cells |
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
@@ -47,6 +49,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 
 | `js/curve.js`, `js/fainting.js` | (track A) the early-stage difficulty curve (rules feature `curve`) and the CLASSIC / CASUAL fainting modes; BREAK is sim.js `breaks` (rules feature `break`); the feature scheme is CONTRACT.md "Rule features" |
 | `js/support.js`, `js/promote.js` | track B: SUPPORTS (pair points, ranks, the HIT / AVO bonus through the sim) and EVOLUTION AS PROMOTION (which ROM evolution is offered when, the ROM's evolution lines, the scene's timeline); PREPARATIONS' MAP lives in campaign.js (RULES.md "Track B") |
+| `js/facing.js`, `js/facing_view.js`, `js/facing_screen.js` | track D: FFT FACING + HEIGHT (rules feature `fh`): side / back HIT, high ground, height-dependent reach, climbing cost; the facing select at WAIT, the forecast marks, the terrain window's height (RULES.md "Track D") |
 | `prep.golden.json` | FNV-1a 32 hashes of the PREPARATIONS / PROMOTION / SUPPORTS frames (`tools/pokemonTactics_prep_test.mjs --update`) |
 | `js/fog.js`, `waves.js`, `mapx_stage.js`, `mapx_view.js`, `mapx_screen.js`, `rules_features.js` | Track C, the map systems (RULES.md "Track C"), hooked in by fenced `[mapx:...]` blocks: fog of war (sight, hidden foes, the ambush stop), reinforcement waves (arrival, the warning mark, the rout that waits for them), a stage's `fog` / `reinforce` from `story.manifest.json`, and the rule-feature list saves and versus check |
 | `genre.golden.json` | FNV-1a 32 hashes of the genre frames (the `tools/pokemonTactics_*_test.mjs` below, `--update`) |
@@ -55,7 +58,9 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 
 - Units are each Pokemon's **overworld follower sprite** (`world.ow.walker(GFX.MON | species)`, 32x32, with its ROM walk frames). Their **party icons**
   are used in the windows (unit window, forecast, exchange).
-- Reach and attack range dim the map's own pixels in those cells, blinking (the GBA's brightness blend). No colour is painted on.
+- Reach (blue), attack range (red), a foe's reach (purple) and the danger zone (red) TINT the map's own pixels with the GBA's alpha blend toward a
+  ROM colour (the Water / Poison type badges' colours, the ROM text red), steady. Every unit has a side mark (a blue / red blend at its feet) and a
+  14x4 HP gauge in the ROM HP bar's fill colour. RULES.md "How it looks" has every rule.
 - Windows, fonts, HP bars, type badges, the "!" emote, messages: the ROM's own (via `battle_ui.js`, `editor_art.js`, `battle_text.js`).
 
 ## Controls
@@ -87,11 +92,16 @@ given phone is not measured.
 | F1: a pressed button glows well past its own edge | Apple: a press state "they can see even when their finger is covering the control"; buttons fire on touch-down (Apple sample: `minimumPressDuration = 0`) | https://developer.apple.com/design/human-interface-guidelines/game-controls |
 | Portrait is the main case | Hoober: of two-handed users, 90 % held the phone upright | https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php |
 
-Not done, and why: haptics (iOS Safari has no `navigator.vibrate`, and Delta makes it a setting, so it needs a toggle); action labels in place of
-L / R (Apple advises against controller letters, but the game's own text says L / R); a single sliding d-pad region with extended edges (Delta's one
-`up|down|left|right` mapping and `extendedEdges`): the four arms are separate buttons bound by the Arena's shared `input.js` `bindPad`, which
-captures the pointer per button, so a thumb sliding from one arm to another keeps the first direction; that needs a change to the shared input
-layer. Small landscape phones in the normal layout still get a small picture (568x320: 192x128; 667x375: 291x194), because the two 164 px pad
+Done in the controls pass (2026-12-16): **the d-pad rolls** -- page-local in `boot.js` wireDpad, not the shared layer: the four arms are one control,
+the direction is the angle of the touch from the pad's centre (a dead zone in the middle keeps the held one), read on every move, so a thumb slides
+LEFT -> UP without lifting; presses go through `input.press` / `release` with a per-pointer token, so repeats, `isDown` and the hints are the pad's.
+**Haptics**: a 40 ms vibration when a choice is refused (with the ROM's error sound), a toggle in the Controls panel ("Vibrate when a choice is
+refused", `tactics.vibrate`, on by default), shown only where `navigator.vibrate` exists (not iOS Safari). The Controls panel's rows are renamed for
+this game (`words.js` HINTS.ctl: INFO is "Unit stats (INFO)", L "Next ready unit", MENU "Map menu" -- the shared panel names them for the Arena), the
+fullscreen button hands the keyboard back to the picture, and the hint line names the stats key, the long press and the drag. L / R keep their
+letters (the game's own text says L / R); their buttons read "L ▶" (next ready unit) and "R STATS".
+
+Not done, and why: small landscape phones in the normal layout still get a small picture (568x320: 192x128; 667x375: 291x194), because the two 164 px pad
 columns take the width; fullscreen does not help there either, since the picture is width-limited.
 
 ## The trainer (shared with the Pokemon Arena account)
@@ -108,7 +118,7 @@ shows hold no player-name buffer (no 0xFD byte in any of them, checked against t
 
 ## Sound
 
-The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, the MP2K engine playing the ROM's own song table, the cries, the SOUND panel, the O mute key, the "tap for sound" prompt) is mounted unchanged by `js/audio.js`, which only decides which ROM song each scene plays. Sound starts at the first tap, click or key. SOUND on the title and in the world map menu opens the panel (master / music / effects volume, mute, soundtrack); the settings live in `localStorage['tactics.audio']` (the Arena keeps its own `arena.audio`).
+The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, the MP2K engine playing the ROM's own song table, the cries, the SOUND panel, the O mute key, the "tap for sound" prompt) is mounted unchanged by `js/audio.js`, which only decides which ROM song each scene plays. Sound starts at the first tap, click or key. SOUND in the title's OPTIONS and in the world map menu opens the panel (master / music / effects volume, mute, soundtrack); the settings live in `localStorage['tactics.audio']` (the Arena keeps its own `arena.audio`).
 
 | Scene | Song (SoulGold song-table index, read from the ROM at run time) | Rule |
 |---|---|---|
@@ -121,7 +131,31 @@ The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, 
 | Lost | 391 (the ROM's only sad fanfare; a design choice) | music_map.js `defeat` |
 | Pokemon Center | heal fanfare 946, then 400 MUS-POKE-CENTER | sFanfares, name table |
 
-Cries: a unit that faints, a Pokemon that joins (starter, recruit). Menu sounds: the ROM's cursor / select / back SE in menus (not for the map cursor). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only).
+Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CLICK is on (the map menu). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only).
+
+**The battle presentation's sounds (tfix-4)** are found BY NAME in the ROM's own song-name tables (the SoulGold build keeps the sound-test names: 269
+SE names from song 1 at 0x4CC990, 210 music names from song 349 at 0x4CCDC4; `audio.js romSongNames`), so no number is written in the code:
+
+| Moment | Sound | Where it comes from |
+|---|---|---|
+| The trainers' lines and the send-out | the trainer's own ENCOUNTER music (the rival: 860) | trainer row +29 (low 7 bits) -> the u16 table at 0x447620 |
+| The enemy phase | the FireRed/LeafGreen arrangement of the battle song (MUS-RG-VS-WILD / -TRAINER / -GYM-LEADER / -CHAMPION; the rival MUS-VS-RIVAL, a villain MUS-VS-AQUA-MAGMA) | name table; FE's phase music (site choice) |
+| The last foe of a trainer stage (of 2+) | the leader's battle song | site choice (FE's boss music) |
+| A phase banner | SE-MUGSHOT | name table |
+| A step onto a cell / over a ledge | SE-BRIDGE-WALK / SE-LEDGE | name table |
+| A miss | se_flee | music_map.js |
+| A stat up / down | SE-M-STAT-INCREASE / -DECREASE | name table |
+| An item used, a save | se_use_item, se_save | music_map.js |
+| Low HP | se_lowhp once when one of your units' drain ends in the red (0 < HP <= max / 5, the Arena's isLowHp); stopped when the exchange ends | the ROM's HandleLowHpMusicChanges rule |
+| The send-out | se_ball_open + the cry (a wild one: the cry) | music_map.js, cries |
+| The VICTORY banner | the victory music (or the defeat fanfare) starts with it | |
+| The EXP bars | SE-EXP as they start, SE-EXP-MAX on each level; the level-up fanfare on the level-up page | music_map.js |
+| A recruit | se_ball_throw, then MUS-CAUGHT as a fanfare (it plays to its end) | name table |
+| The spoils | the item fanfare, then the victory music | music_map.js `item` |
+| A move | its ROM battle animation's own sounds and cries (ANIM ON / MAP) | the animator |
+
+These are SoulGold songs: with the Ultra Violet soundtrack the music falls back to the scene's own key and the named SEs are silent. Test:
+`node tools/pokemonTactics_present_test.mjs` (`TACTICS_BROWSER=1` adds the page: the animator loads, a strike plays its cut-in, A ends it).
 
 ## Tests
 
@@ -176,9 +210,13 @@ TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_t
 The genre track (RULES.md "Genre track"), one at a time:
 
 ```bash
+node tools/pokemonTactics_saves_test.mjs       # the saves track: one run per zone (the erase question), schema 5 (stage ids, sums, 4->5), the result screens survive a reload, play time + CONTINUE summary, title rows, node menu, summary pages, BOX, one selection rule + contrast, versus equal squads + seat token
+TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_saves_test.mjs      # + the page: .bad backups x3, the in-picture notes, a refused write, persist(), EXPORT / IMPORT, two tabs (one owns the save), the A-swallow
 node tools/pokemonTactics_danger_test.mjs      # danger cells = the union of every foe's reach + strike; SELECT / DANGER row; kept in the save
 node tools/pokemonTactics_tempo_test.mjs       # SPEED 1x / 2x / 4x / SKIP change frames only (same end state); SKIP enemy phase <= 25 % of 1x
-node tools/pokemonTactics_retreat_test.mjs     # RETREAT, TIME UP at turn 31, Sprout 2F no longer deadlocks, the END TURN prompt and START held
+node tools/pokemonTactics_present_test.mjs     # the battle presentation: attack order, strike / number / miss / faint / VICTORY, typing, send-out, EXP screen, loss, sounds, ROM cut-ins
+node tools/pokemonTactics_retreat_test.mjs     # RETREAT, TIME UP at turn 31, Sprout 2F no longer deadlocks, the END TURN prompt and START held (only a press made on the prompt; MENU held never ends the turn)
+node tools/pokemonTactics_input_test.mjs       # the controls pass at model level: the press latch, every move's forecast, L / R in it, refusals, lockout, snap, pan, UNITS / MAP
 node tools/pokemonTactics_terrain_test.mjs     # terrain DEF / AVO: the forecast is exactly what resolve does over 200 seeds per class
 node tools/pokemonTactics_objective_test.mjs   # ROUT / DEFEAT / SURVIVE / HOLD THE MARK / SEIZE: a win and a loss each; banner; STATUS
 node tools/pokemonTactics_ai_test.mjs          # AI tags: HOLD never moves, ZONE wakes on entry, BOSS stays home, stranded foes walk, focus fire

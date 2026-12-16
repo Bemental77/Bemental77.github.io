@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const SRC = path.join(ROOT, 'pokemonTactics', 'js');
-const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js', 'status.js', 'objective.js', 'ai_tags.js', 'danger.js', 'fog.js', 'waves.js', 'rules_features.js'];   // [mapx] fog.js + waves.js + rules_features.js (sim.js / reach.js / danger.js import them)   // (drops.js: items track; status.js: the status layer)   // [genre] objective.js (sim.js's objective check), ai_tags.js + danger.js (foe_ai.js's tags)
+const CORE = ['terrain.js', 'reach.js', 'turn.js', 'sim.js', 'foe_ai.js', 'drops.js', 'status.js', 'objective.js', 'ai_tags.js', 'danger.js', 'fog.js', 'waves.js', 'rules_features.js', 'terrain_fx.js', 'catch.js' /* [catch] sim.js's THROW and flight */, 'item_use.js', 'facing.js' /* [fh] reach.js / sim.js / foe_ai.js import it */, 'charge_sim.js', 'rescue.js' /* [cx] sim.js imports them */];   // [items3] item_use.js (sim.js imports it)   // [mapx] fog.js + waves.js + rules_features.js; (terrain_fx.js: the AI's terrain tie-break, rule feature 'act')
 const argv = process.argv.slice(2);
 const NO_MUTANTS = argv.includes('--no-mutants');
 const ONLY = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
@@ -53,7 +53,9 @@ const open = (w, h) => grid(Array.from({ length: h }, () => '.'.repeat(w)));
 
 // Move ids used with the fake Combat. forecast numbers are fixed per id.
 const MV = { TACKLE: 1, GUN: 2, LEAF: 3, QUAKE: 4, HARDEN: 5, GROWL: 6, BIG: 7, SURE: 8, MISS: 9, BITE: 10,
-  STING: 11, FANG: 12, SAP: 13, RAM: 14, POWDER: 15, WAVE: 16, LEER: 17, RAY: 18, STING30: 19 };
+  STING: 11, FANG: 12, SAP: 13, RAM: 14, POWDER: 15, WAVE: 16, LEER: 17, RAY: 18, STING30: 19,
+  // rules version 3 (grid kinds, self effects, a sound move)
+  MULTI: 20, BEAM: 21, BOOM: 22, JUMP: 23, FAKE: 24, PROTECT: 25, RECOVER: 26, FUTURE: 27, UTURN: 28, FOCUS: 29, SUCKER: 30, ENDURE: 31, SHOUT: 32 };
 const FC = {
   1: { min: 8, max: 10, critMin: 12, critMax: 15, hitPct: 100, critOdds: 24 },
   2: { min: 5, max: 7, critMin: 8, critMax: 10, hitPct: 90, critOdds: 24 },
@@ -74,6 +76,19 @@ const FC = {
   17: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: 24 },
   18: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: 24 },
   19: { min: 6, max: 6, critMin: 6, critMax: 6, hitPct: 100, critOdds: 24 },
+  20: { min: 3, max: 3, critMin: 3, critMax: 3, hitPct: 100, critOdds: 24 },
+  21: { min: 20, max: 20, critMin: 20, critMax: 20, hitPct: 100, critOdds: 24 },
+  22: { min: 30, max: 30, critMin: 30, critMax: 30, hitPct: 100, critOdds: 24 },
+  23: { min: 9, max: 9, critMin: 9, critMax: 9, hitPct: 0, critOdds: 24 },
+  24: { min: 4, max: 4, critMin: 4, critMax: 4, hitPct: 100, critOdds: 24 },
+  25: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: 24 },
+  26: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: 24 },
+  27: { min: 12, max: 12, critMin: 12, critMax: 12, hitPct: 100, critOdds: 24 },
+  28: { min: 5, max: 5, critMin: 5, critMax: 5, hitPct: 100, critOdds: 24 },
+  29: { min: 15, max: 15, critMin: 15, critMax: 15, hitPct: 100, critOdds: 24 },
+  30: { min: 7, max: 7, critMin: 7, critMax: 7, hitPct: 100, critOdds: 24 },
+  31: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: 24 },
+  32: { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: 24 },
 };
 const META = {
   1: { target: 1, contact: true, kind: 'damage' },
@@ -95,11 +110,24 @@ const META = {
   17: { target: 6, contact: false, kind: 'status', foe: { def: -1 } },
   18: { target: 1, contact: false, kind: 'status', conf: true },
   19: { target: 1, contact: true, kind: 'damage', fx: [{ k: 'status', s: 2, chance: 30 }, { k: 'stat', self: { atk: 1 }, chance: 0 }] },
+  20: { target: 1, contact: true, kind: 'damage', gk: 'multihit', hits: [2, 5] },
+  21: { target: 1, contact: false, kind: 'damage', gk: 'recharge' },
+  22: { target: 11, contact: false, kind: 'damage', gk: 'selfko' },
+  23: { target: 1, contact: true, kind: 'damage', gk: 'crash' },
+  24: { target: 1, contact: true, kind: 'damage', gk: 'firstturn', fx: [{ k: 'flinch', chance: 0 }] },
+  25: { target: 7, contact: false, kind: 'selfStat', self: {}, sx: 'protect' },
+  26: { target: 7, contact: false, kind: 'selfStat', self: {}, sx: 'heal', frac: 2 },
+  27: { target: 1, contact: false, kind: 'damage', gk: 'futuresight' },
+  28: { target: 1, contact: true, kind: 'damage', gk: 'uturn' },
+  29: { target: 1, contact: true, kind: 'damage', gk: 'focuspunch' },
+  30: { target: 1, contact: true, kind: 'damage', gk: 'suckerpunch' },
+  31: { target: 7, contact: false, kind: 'selfStat', self: {}, sx: 'endure' },
+  32: { target: 1, contact: false, kind: 'foeStat', foe: { atk: -1 }, sound: true },
 };
 function mv(id, over = {}) {
   const m = META[id];
   const extra = {};
-  for (const k of ['fx', 'drain', 'recoil', 'inflict', 'conf', 'foe']) if (m[k] !== undefined) extra[k] = JSON.parse(JSON.stringify(m[k]));
+  for (const k of ['fx', 'drain', 'recoil', 'inflict', 'conf', 'foe', 'gk', 'hits', 'sx', 'frac', 'sound']) if (m[k] !== undefined) extra[k] = JSON.parse(JSON.stringify(m[k]));
   return { id, pp: 10, maxPp: 10, target: m.target, contact: m.contact, kind: m.kind, self: m.self ? { ...m.self } : null, ...extra, ...over };
 }
 function unit(id, opts = {}) {
@@ -155,7 +183,7 @@ function fakeCombat() {
 /** A state with units placed by hand (cells override createState's spawn). */
 function stateWith(M, raw, units, cells, seed = 1) {
   // createState on an open grid of the same size (so spawning cannot fail), then the real terrain and hand-placed cells
-  const st = M.sim.createState({ seed, raw: open(raw.w, raw.h), anchors: { 0: 0, 1: raw.w * raw.h - 1 }, units });
+  const st = M.sim.createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed, raw: open(raw.w, raw.h), anchors: { 0: 0, 1: raw.w * raw.h - 1 }, units });
   st.terrain = M.terrain.classifyGrid(raw);
   for (const u of st.units) if (cells[u.id] !== undefined) { u.cell = cells[u.id]; u.elev = u.cell >= 0 ? st.terrain.e[u.cell] : 0; }
   return st;
@@ -171,6 +199,7 @@ function buildChecks(M) {
   const C = [];
   const add = (name, fn) => C.push([name, fn]);
   const { terrain: T, reach: R, turn: TU, sim: S, ai: A } = M;
+  const G = M.ai_tags, O = M.objective;
 
   // ---------------------------------------------------------------- terrain
   add('terrain-classes', () => {
@@ -388,7 +417,7 @@ function buildChecks(M) {
   add('create-state', () => {
     const units = [unit('P0'), unit('P1'), unit('P2'), unit('F0'), unit('F1'), unit('F2')];
     const before = J(units);
-    const st = S.createState({ seed: 0x1234567, raw: open(5, 5), anchors: { 0: 12, 1: 17 }, units });
+    const st = S.createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 0x1234567, raw: open(5, 5), anchors: { 0: 12, 1: 17 }, units });
     const cells = st.units.map((u) => u.cell);
     // anchors 12 (2,2) and 17 (2,3): BFS order, skipping a cell with a unit directly above or below it (17 sits under 12, so the foes start on row 4)
     const ok = eq(cells, [12, 11, 13, 22, 21, 23]) && st.rng === 0x1234567 && st.seed === 0x1234567 && st.turn === 1 && st.phase === 0 && st.over === null
@@ -618,12 +647,13 @@ function buildChecks(M) {
     const play = (seed) => {
       const cb = fakeCombat();
       const ai = A.createFoeAi({ seed: 5 });
-      let st = S.createState({ seed, raw, anchors: { 0: 58, 1: 4 }, units: mk() });
+      let st = S.createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed, raw, anchors: { 0: 58, 1: 4 }, units: mk() });
       const commands = [];
       const run = (c) => { const r = S.step(st, c, cb); st = r.state; commands.push(c); };
       for (let guard = 0; guard < 5000 && !st.over; guard++) {
         if (st.phase === 1) { for (const c of ai.nextCommands(st, cb)) { if (st.over) break; run(c); } continue; }
-        const u = st.units.find((x) => x.side === 0 && x.alive && !x.acted);
+        const u = st.units.find((x) => x.side === 0 && x.alive && (!x.acted || (x.canto | 0) > 0));
+        if (u.acted) { run({ t: 'wait', unit: u.id }); continue; }            // (rules version 3: a unit that acted where it stood keeps its MOV; it waits)
         // the scripted player: move toward the nearest foe as far as reach allows, then fight with move 0 if a target exists
         const r = R.reach(st, u.id);
         const foes = st.units.filter((x) => x.side === 1 && x.alive);
@@ -638,10 +668,10 @@ function buildChecks(M) {
     };
     const g = play(0xC0FFEE);
     if (!g.st.over) return 'game did not finish';
-    const r1 = S.replay({ seed: 0xC0FFEE, raw, anchors: { 0: 58, 1: 4 }, units: mk(), commands: g.commands }, fakeCombat());
-    const r2 = S.replay({ seed: 0xC0FFEE, raw, anchors: { 0: 58, 1: 4 }, units: mk(), commands: g.commands }, fakeCombat());
-    const r3 = S.replay({ seed: 0xC0FFEF, raw, anchors: { 0: 58, 1: 4 }, units: mk(), commands: g.commands.slice(0, 4) }, fakeCombat());
-    const r4 = S.replay({ seed: 0xC0FFEE, raw, anchors: { 0: 58, 1: 4 }, units: mk(), commands: g.commands.slice(0, 4) }, fakeCombat());
+    const r1 = S.replay({ feat: ['act'], seed: 0xC0FFEE, raw, anchors: { 0: 58, 1: 4 }, units: mk(), commands: g.commands }, fakeCombat());
+    const r2 = S.replay({ feat: ['act'], seed: 0xC0FFEE, raw, anchors: { 0: 58, 1: 4 }, units: mk(), commands: g.commands }, fakeCombat());
+    const r3 = S.replay({ feat: ['act'], seed: 0xC0FFEF, raw, anchors: { 0: 58, 1: 4 }, units: mk(), commands: g.commands.slice(0, 4) }, fakeCombat());
+    const r4 = S.replay({ feat: ['act'], seed: 0xC0FFEE, raw, anchors: { 0: 58, 1: 4 }, units: mk(), commands: g.commands.slice(0, 4) }, fakeCombat());
     const ok = r1.hash === r2.hash && r1.hash === S.hash(g.st) && eq(r1.events, r2.events) && r3.hash !== r4.hash && g.commands.length > 10
       && r1.events.some((e) => e.t === 'hit' && e.counter) && r1.events.some((e) => e.t === 'phase');
     return ok || J({ h1: r1.hash, h2: r2.hash, live: S.hash(g.st), n: g.commands.length });
@@ -656,8 +686,10 @@ function buildChecks(M) {
     const b = A.scoreCandidate(st, U(st, 'F0'), 1, 12, 13, cb);   // GUN on P1 (hp 7): exp floor(12*90/2)=540, KO 50*90
     const c = A.scoreCandidate(st, U(st, 'F0'), 0, 12, 7, cb);    // empty cell
     const d = A.scoreCandidate(st, U(st, 'F0'), 0, 12, 17, cb);   // TACKLE on P2 (hp 5): exp 900 >= 500, so no counter estimate; KO 5000
-    return (eq(a, { score: 0, exp: 900, ko: 0, counter: 900 }) && eq(b, { score: 540 + 4500, exp: 540, ko: 4500, counter: 0 }) && c === null
-      && eq(d, { score: 5900, exp: 900, ko: 5000, counter: 0 })) || J({ a, b, c, d });
+    // (rules version 3) the KO bonus is max(50, target max HP) x hit chance x the share of rolls that kill: GUN 5..7 on hp 7 kills 1 roll in 3
+    // -> 50 x 90 / 3 = 1500; TACKLE 8..10 on hp 5 always kills -> 5000. `death`: P0's counter (8..10) cannot knock F0 (100 HP) out -> 0
+    return (eq(a, { score: 0, exp: 900, ko: 0, counter: 900, death: 0 }) && eq(b, { score: 540 + 1500, exp: 540, ko: 1500, counter: 0, death: 0 }) && c === null
+      && eq(d, { score: 5900, exp: 900, ko: 5000, counter: 0, death: 0 })) || J({ a, b, c, d });
   });
   add('ai-ko-bonus', () => {
     const cb = fakeCombat();
@@ -681,7 +713,7 @@ function buildChecks(M) {
     const st = foeTurn(stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.QUAKE], baseSpe: 40 }), unit('F1', { moves: [MV.GROWL] })], { P0: 17, F0: 12, F1: 7 }), cb);
     const cmds = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
     const okScore = A.scoreCandidate(st, U(st, 'F0'), 0, 12, 12, cb);
-    return (eq(okScore, { score: 0, exp: 0, ko: 0, counter: 0 }) && eq(cmds, [{ t: 'move', unit: 'F0', to: 16 }, { t: 'fight', unit: 'F0', move: 0, target: 16 }])) || J({ cmds, okScore });
+    return (eq(okScore, { score: 0, exp: 0, ko: 0, counter: 0, death: 0 }) && eq(cmds, [{ t: 'move', unit: 'F0', to: 16 }, { t: 'fight', unit: 'F0', move: 0, target: 16 }])) || J({ cmds, okScore });
   });
   add('ai-tie-break', () => {
     const cb = fakeCombat();
@@ -730,17 +762,239 @@ function buildChecks(M) {
     const ca = a.nextCommands(st, cb), cbb = b.nextCommands(st, cb);
     return (eq(ca, cbb) && a.rng.state() === s0 && J(st) === before && cb.log.resolves.length === 0 && ca.length > 0) || J({ ca, cbb });
   });
-  add('ai-no-selfstat', () => {
+  add('ai-selfstat', () => {
+    // (rules version 3) a foe whose only move raises its own stat (Kakuna, Metapod: Harden) uses it where it stands until the stat is +2, then walks
     const cb = fakeCombat();
     const st = foeTurn(stateWith(M, open(9, 1), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.HARDEN] })], { P0: 8, F0: 0 }), cb);
-    const cmds = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
-    return eq(cmds, [{ t: 'move', unit: 'F0', to: 4 }, { t: 'wait', unit: 'F0' }]) || J(cmds);
+    const a = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
+    const st2 = JSON.parse(JSON.stringify(st)); U(st2, 'F0').stages.def = 2;
+    const b = A.createFoeAi({ seed: 1 }).nextCommands(st2, cb);
+    return (eq(a, [{ t: 'fight', unit: 'F0', move: 0, target: 0 }]) && eq(b, [{ t: 'move', unit: 'F0', to: 4 }, { t: 'wait', unit: 'F0' }])) || J({ a, b });
   });
   add('ai-skips-no-pp', () => {
     const cb = fakeCombat();
     const st = foeTurn(stateWith(M, open(5, 5), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [mv(MV.BIG, { pp: 0 }), MV.TACKLE], baseSpe: 40 })], { P0: 13, F0: 12 }), cb);
     const cmds = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
     return eq(cmds, [{ t: 'move', unit: 'F0', to: 8 }, { t: 'fight', unit: 'F0', move: 1, target: 13 }]) || J(cmds);
+  });
+
+  // ---------------------------------------------------------------- rules version 3 (RULES.md "A turn", "Speed", "Counter", "Moves")
+  add('act-then-move', () => {
+    const cb = fakeCombat();
+    // P0 acts where it stands: it keeps its whole MOV (4), may move after, and that move ends it; a second move is refused
+    const st = stateWith(M, open(7, 7), [unit('P0', { moves: [MV.TACKLE] }), unit('P1', { moves: [MV.TACKLE] }), unit('P2', { moves: [MV.TACKLE], flying: true }), unit('F0', { moves: [MV.GROWL] }), unit('F1', { moves: [MV.GROWL] })], { P0: 24, P1: 0, P2: 6, F0: 25, F1: 48 });
+    const a = fight(st, 'P0', 0, 25, cb);
+    const p0 = U(a.state, 'P0');
+    const okA = p0.acted && p0.canto === 4 && R.reach(a.state, 'P0').stops.includes(20) && !R.reach(a.state, 'P0').stops.includes(19 - 7 - 7);
+    const b = S.step(a.state, { t: 'move', unit: 'P0', to: 10 }, cb);
+    const okB = U(b.state, 'P0').cell === 10 && U(b.state, 'P0').canto === 0 && b.events.some((e) => e.t === 'move' && e.canto) && throwsCode(() => S.step(b.state, { t: 'move', unit: 'P0', to: 17 }, cb), 'already-acted') === true;
+    // P1 moves, then acts: no MOV left (not a flier, base Speed below 100); the flier P2 moves, acts, and keeps Canter 2
+    const c = S.step(S.step(b.state, { t: 'move', unit: 'P1', to: 1 }, cb).state, { t: 'wait', unit: 'P1' }, cb);
+    const d1 = S.step(c.state, { t: 'move', unit: 'P2', to: 5 }, cb);
+    const okC = U(c.state, 'P1').canto === 0;
+    const d2 = S.step(d1.state, { t: 'wait', unit: 'P2' }, cb);
+    const okD = d2.state.phase === 1;
+    // a flier that moved then fought: Canter 2
+    const st2 = stateWith(M, open(7, 7), [unit('P0', { moves: [MV.TACKLE], flying: true }), unit('P1'), unit('F0', { moves: [MV.GROWL] })], { P0: 22, P1: 0, F0: 25 });
+    const e = fight(S.step(st2, { t: 'move', unit: 'P0', to: 24 }, cb).state, 'P0', 0, 25, cb);
+    const okE = U(e.state, 'P0').canto === 2 && Math.max(...R.reach(e.state, 'P0').stops.map((x) => Math.abs((x % 7) - 3) + Math.abs(((x / 7) | 0) - 3))) === 2;
+    // the rules of version 1 (plain): no MOV after acting
+    const st3 = stateWith(M, open(7, 7), [unit('P0', { moves: [MV.TACKLE] }), unit('F0', { moves: [MV.GROWL] })], { P0: 24, F0: 25 }); st3.plain = 1;
+    const f = fight(st3, 'P0', 0, 25, cb);
+    const okF = !U(f.state, 'P0').canto && f.state.phase === 1;
+    return (okA && okB && okC && okD && okE && okF) || J({ okA, okB, okC, okD, okE, okF, ev: e.events });
+  });
+  add('counter-status-gate', () => {
+    // asleep / frozen: no counter (a 'cant' line, no draw); paralysis stops it 1 in 4 and confusion hits itself 33 in 100, on state.rng
+    const out = [];
+    for (const st0 of [1, 4]) {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.TACKLE] }), unit('P1'), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 });
+      U(st, 'F0').st = st0; U(st, 'F0').sc = 3;
+      const r = fight(st, 'P0', 0, 13, cb);
+      out.push(!r.events.some((e) => e.t === 'hit' && e.counter) && r.events.some((e) => e.t === 'cant' && e.unit === 'F0' && e.counter) && eq(cb.log.draws, [24, 16]));
+    }
+    let par = [0, 0], conf = [0, 0];
+    for (const seed of Array.from({ length: 160 }, (_, i) => Math.imul(i + 3, 0x2545F491) >>> 0)) {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.TACKLE] }), unit('P1'), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 }, seed);
+      U(st, 'F0').st = 5;
+      const r = fight(st, 'P0', 0, 13, cb);
+      const d = drawsOf(seed, [24, 16, 4]);
+      const stopped = r.events.some((e) => e.t === 'cant' && e.why === 'par');
+      if (stopped !== (d[2] === 0)) return 'par seed ' + seed + ' ' + J(r.events);
+      par[stopped ? 1 : 0]++;
+      const cb2 = fakeCombat();
+      const s2 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.TACKLE] }), unit('P1'), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 }, seed);
+      U(s2, 'F0').conf = 3;
+      const r2 = fight(s2, 'P0', 0, 13, cb2);
+      const d2 = drawsOf(seed, [24, 16, 100]);
+      const self = r2.events.some((e) => e.t === 'confhit' && e.unit === 'F0');
+      if (self !== (d2[2] < 33) || self === r2.events.some((e) => e.t === 'hit' && e.counter)) return 'conf seed ' + seed;
+      conf[self ? 1 : 0]++;
+    }
+    return (out.every(Boolean) && par[0] > 0 && par[1] > 0 && conf[0] > 0 && conf[1] > 0) || J({ out, par, conf });
+  });
+  add('follow-up', () => {
+    // effective Speed at least 1.5x the other's: the attacker strikes again after the counter; a faster defender counters twice
+    const cb = fakeCombat();
+    const fast = (id, o = {}) => { const u = unit(id, o); u.stats.spe = 15; return u; };
+    const st = stateWith(M, open(5, 5), [fast('P0', { moves: [MV.TACKLE] }), unit('P1'), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 });
+    const a = fight(st, 'P0', 0, 13, cb).events.filter((e) => e.t === 'hit').map((e) => e.unit + (e.counter ? 'c' : ''));
+    const st2 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.TACKLE] }), unit('P1'), fast('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 });
+    const b = fight(st2, 'P0', 0, 13, fakeCombat()).events.filter((e) => e.t === 'hit').map((e) => e.unit + (e.counter ? 'c' : ''));
+    const st3 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.TACKLE] }), unit('P1'), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 });
+    U(st3, 'P0').stats.spe = 14;                                         // 14 < 15: no follow-up
+    const c = fight(st3, 'P0', 0, 13, fakeCombat()).events.filter((e) => e.t === 'hit').length;
+    // a Speed stage counts: +1 stage x1.5 makes 10 -> 15
+    const st4 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.TACKLE] }), unit('P1'), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 });
+    U(st4, 'P0').stages.spe = 1;
+    const d = fight(st4, 'P0', 0, 13, fakeCombat()).events.filter((e) => e.t === 'hit').length;
+    return (eq(a, ['P0', 'F0c', 'P0']) && eq(b, ['P0', 'F0c', 'F0c']) && c === 2 && d === 3) || J({ a, b, c, d });
+  });
+  add('mov-stages', () => {
+    const u = unit('P0');
+    const at = (sg) => R.movOf({ ...u, stages: { ...u.stages, spe: sg } }, { plain: 0, feat: ['act'] /* [act] */ });
+    const r = [at(0), at(1), at(2), at(4), at(-1), at(-2), at(-6)];
+    const plain = R.movOf({ ...u, stages: { ...u.stages, spe: 2 } }, { plain: 1 });
+    return (eq(r, [4, 4, 5, 6, 3, 2, 1]) && plain === 4) || J({ r, plain });
+  });
+  add('ranges-v3', () => {
+    const st = stateWith(M, open(9, 9), [unit('P0', { moves: [MV.SHOUT, MV.GUN, MV.TACKLE] }), unit('F0')], { P0: 40, F0: 0 });
+    const far = (k) => Math.max(...R.shapeCells(st, 'P0', k, 40).map((c) => Math.abs((c % 9) - 4) + Math.abs(((c / 9) | 0) - 4)));
+    const a = [far(0), far(1), far(2)];
+    const st2 = JSON.parse(JSON.stringify(st)); st2.plain = 1;
+    const b = Math.max(...R.shapeCells(st2, 'P0', 0, 40).map((c) => Math.abs((c % 9) - 4) + Math.abs(((c / 9) | 0) - 4)));
+    return (eq(a, [3, 2, 1]) && b === 2 && eq(R.rangeOf({ kind: 'status', contact: false }), [1, 3])) || J({ a, b });
+  });
+  add('grid-moves', () => {
+    const res = {};
+    // multi-strike: N from the engine's 35/35/15/15 draw (first), then each strike's crit + roll; one 'hits' event
+    {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.MULTI] }), unit('P1'), unit('F0', { moves: [MV.GROWL] })], { P0: 12, P1: 0, F0: 13 }, 7);
+      const r = fight(st, 'P0', 0, 13, cb);
+      const d = lcg(7)(100), n = d < 35 ? 2 : d < 70 ? 3 : d < 85 ? 4 : 5;
+      res.multi = r.events.filter((e) => e.t === 'hit').length === n && r.events.some((e) => e.t === 'hits' && e.n === n) && U(r.state, 'F0').hp === 100 - 3 * n;
+    }
+    // recharge: the user loses its next phase
+    {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.BEAM] }), unit('F0', { moves: [MV.GROWL] })], { P0: 12, F0: 13 });
+      let r = fight(st, 'P0', 0, 13, cb);
+      r = S.step(r.state, { t: 'wait', unit: 'P0' }, cb);
+      r = S.step(r.state, { t: 'end' }, cb);
+      res.recharge = r.events.some((e) => e.t === 'cant' && e.unit === 'P0' && e.why === 'recharge') && !U(r.state, 'P0').lock;
+    }
+    // self-KO, crash on a miss
+    {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.BOOM] }), unit('P1'), unit('F0', { moves: [MV.GROWL] })], { P0: 12, P1: 0, F0: 13 });
+      const r = fight(st, 'P0', 0, 12, cb);
+      res.selfko = !U(r.state, 'P0').alive && U(r.state, 'F0').hp === 70;
+      const st2 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.JUMP] }), unit('P1'), unit('F0', { moves: [MV.GROWL] })], { P0: 12, P1: 0, F0: 13 });
+      const r2 = fight(st2, 'P0', 0, 13, fakeCombat());
+      res.crash = U(r2.state, 'P0').hp === 50 && r2.events.some((e) => e.t === 'recoil' && e.why === 'crash');
+    }
+    // Fake Out: the first action only; Protect blocks the attack and its counter; a second Protect in a row fails
+    {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.FAKE, MV.TACKLE] }), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, F0: 13 });
+      const before = R.shapeCells(st, 'P0', 0, 12).length;
+      const r = fight(st, 'P0', 0, 13, cb);
+      res.fakeout = before > 0 && R.shapeCells(r.state, 'P0', 0, 12).length === 0 && R.shapeCells(r.state, 'P0', 1, 12).length > 0 && !r.events.some((e) => e.t === 'hit' && e.counter);
+      const st2 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.PROTECT, MV.TACKLE] }), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, F0: 13 });
+      let p = fight(st2, 'P0', 0, 12, cb);
+      p = S.step(p.state, { t: 'wait', unit: 'P0' }, cb);
+      const hit = S.step(p.state, { t: 'fight', unit: 'F0', move: 0, target: 12 }, cb);
+      res.protect = U(hit.state, 'P0').hp === 100 && hit.events.some((e) => e.t === 'guarded') && !hit.events.some((e) => e.t === 'hit' && e.counter);
+      let q = S.step(S.step(hit.state, { t: 'wait', unit: 'F0' }, cb).state, { t: 'end' }, cb);
+      q = S.step(q.state, { t: 'end' }, cb);   // (back to the player: the guard has worn off)
+      res.protectOff = !U(q.state, 'P0').guard;
+      const again = fight(q.state, 'P0', 0, 12, cb);                   // (its last action was Protect: a second one in a row fails)
+      res.protect2 = again.events.some((e) => e.t === 'fail' && e.unit === 'P0') && !U(again.state, 'P0').guard;
+    }
+    // heal; Endure
+    {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { hp: 30, maxHp: 100, moves: [MV.RECOVER] }), unit('F0')], { P0: 12, F0: 0 });
+      const r = fight(st, 'P0', 0, 12, cb);
+      res.heal = U(r.state, 'P0').hp === 80;
+      const st2 = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.BIG] }), unit('P1'), unit('F0', { hp: 20, moves: [MV.GROWL] })], { P0: 12, P1: 0, F0: 13 });
+      U(st2, 'F0').guard = 'endure';
+      const r2 = fight(st2, 'P0', 0, 13, cb);
+      res.endure = U(r2.state, 'F0').hp === 1 && r2.events.some((e) => e.t === 'endure');
+    }
+    // Future Sight: rolled now, lands at the start of the user's side's next phase
+    {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.FUTURE] }), unit('F0', { moves: [MV.GROWL] })], { P0: 12, F0: 14 });
+      let r = fight(st, 'P0', 0, 14, cb);
+      const now = U(r.state, 'F0').hp;
+      r = S.step(r.state, { t: 'wait', unit: 'P0' }, cb);
+      r = S.step(r.state, { t: 'end' }, cb);
+      res.future = now === 100 && U(r.state, 'F0').hp === 88 && r.events.some((e) => e.t === 'hit' && e.later);
+    }
+    // U-turn: after moving AND hitting, the user keeps its whole MOV
+    {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(7, 7), [unit('P0', { moves: [MV.UTURN] }), unit('F0', { moves: [MV.GROWL] })], { P0: 22, F0: 25 });
+      const r = fight(S.step(st, { t: 'move', unit: 'P0', to: 24 }, cb).state, 'P0', 0, 25, cb);
+      res.uturn = U(r.state, 'P0').canto === 4;
+    }
+    // Focus Punch fails once the user took damage since its own phase; Sucker Punch fails on a target that cannot strike back
+    {
+      const cb = fakeCombat();
+      const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.FOCUS, MV.SUCKER] }), unit('P1'), unit('F0', { moves: [MV.GROWL] })], { P0: 12, P1: 0, F0: 13 });
+      U(st, 'P0').hurt = 1;
+      const r = fight(st, 'P0', 0, 13, cb);
+      const r2 = fight(stateWith(M, open(5, 5), [unit('P0', { moves: [MV.FOCUS, MV.SUCKER] }), unit('P1'), unit('F0', { moves: [MV.GROWL] })], { P0: 12, P1: 0, F0: 13 }), 'P0', 1, 13, cb);
+      const r3 = fight(stateWith(M, open(5, 5), [unit('P0', { moves: [MV.FOCUS, MV.SUCKER] }), unit('P1'), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 }), 'P0', 1, 13, cb);
+      res.focus = U(r.state, 'F0').hp === 100 && r.events.some((e) => e.t === 'cant' && e.why === 'focus');
+      res.sucker = U(r2.state, 'F0').hp === 100 && U(r3.state, 'F0').hp === 93;
+    }
+    return Object.values(res).every(Boolean) || J(res);
+  });
+  add('guard-equip', () => {
+    const cb = fakeCombat();
+    const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.TACKLE, MV.GUN] }), unit('P1'), unit('F0', { moves: [MV.TACKLE] })], { P0: 12, P1: 0, F0: 13 });
+    const g = S.step(st, { t: 'guard', unit: 'P0' }, cb);
+    const okG = U(g.state, 'P0').guard === 'guard' && U(g.state, 'P0').acted && !U(g.state, 'P0').canto;
+    // "counter with": P0 strikes back with GUN (move 1) though TACKLE scores higher; equipping is not an action
+    const e = S.step(st, { t: 'equip', unit: 'P0', move: 1 }, cb);
+    const okE = !U(e.state, 'P0').acted && U(e.state, 'P0').ctr === 1;
+    let f = S.step(S.step(e.state, { t: 'end' }, cb).state, { t: 'fight', unit: 'F0', move: 0, target: 12 }, cb);
+    const ctr = f.events.find((x) => x.t === 'hit' && x.counter);
+    const plainSt = JSON.parse(JSON.stringify(st)); plainSt.plain = 1;
+    return (okG && okE && ctr && ctr.move === MV.GUN && throwsCode(() => S.step(plainSt, { t: 'guard', unit: 'P0' }, cb), 'bad-command') === true) || J({ okG, okE, ev: f.events });
+  });
+  add('ai-death-term', () => {
+    // F0 (10 HP) next to P0 whose counter BIG (50..60) would knock it out: it does not attack; below a third of its HP it pulls back out of reach
+    const cb = fakeCombat();
+    const st = foeTurn(stateWith(M, open(15, 1), [unit('P0', { moves: [MV.BIG] }), unit('F0', { hp: 10, maxHp: 40, moves: [MV.TACKLE], baseSpe: 100, flying: true })], { P0: 3, F0: 4 }), cb);
+    const cmds = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
+    const sc = A.scoreCandidate(st, U(st, 'F0'), 0, 4, 3, cb);
+    // P0 (MOV 4, contact) strikes up to cell 8; F0 (MOV 6) reaches 10: it pulls back to 9
+    return (sc.death > 0 && sc.score < 0 && eq(cmds, [{ t: 'move', unit: 'F0', to: 9 }, { t: 'wait', unit: 'F0' }])) || J({ cmds, sc });
+  });
+  add('ai-stat-drop', () => {
+    // a foe whose only move lowers a stat (Leer, Growl, String Shot) uses it (version 2 never did)
+    const cb = fakeCombat();
+    const st = foeTurn(stateWith(M, open(9, 1), [unit('P0', { moves: [MV.GROWL] }), unit('F0', { moves: [MV.SHOUT] })], { P0: 2, F0: 6 }), cb);
+    const cmds = A.createFoeAi({ seed: 1 }).nextCommands(st, cb);
+    return (cmds.some((c) => c.t === 'fight' && c.move === 0)) || J(cmds);
+  });
+  add('zone-wake-boss', () => {
+    // a ZONE party far from everyone wakes by itself on turn 4; the boss is the party's highest level (ties: the later member)
+    const st = stateWith(M, open(30, 1), [unit('P0', { moves: [MV.TACKLE] }), unit('F0', { moves: [MV.TACKLE] })], { P0: 0, F0: 29 });
+    U(st, 'F0').trainer = 0;
+    const tags = { trainers: ['zone'] };
+    const t1 = G.stance(st, U(st, 'F0'), tags).mode;
+    const st4 = JSON.parse(JSON.stringify(st)); st4.turn = 4;
+    const t4 = G.stance(st4, U(st4, 'F0'), tags).mode;
+    const us = [{ side: 1, trainer: 0, id: 'F0', level: 9 }, { side: 1, trainer: 0, id: 'F1', level: 12 }, { side: 1, trainer: 0, id: 'F2', level: 12 }, { side: 1, trainer: 0, id: 'F3', level: 7 }];
+    const boss = O.resolve({ kind: 'boss', trainer: 0 }, us).unit;
+    return (t1 === 'hold' && t4 === 'charge' && boss === 'F2') || J({ t1, t4, boss });
   });
 
   // ---------------------------------------------------------------- status.js (secondary effects, status moves, upkeep, berries)
@@ -810,14 +1064,17 @@ function buildChecks(M) {
     return (eq(stat, [['F0', 'def', -1, 'P0'], ['F1', 'def', -1, 'P0']]) && cb.log.draws.length === 0 && !r.events.some((e) => e.t === 'hit')) || J(r.events);
   });
   add('flinch', () => {
-    // FANG always flinches the foe it hits (F0 loses its next phase); F0's counter FANG never flinches P0
+    // (rules version 3) FANG always flinches the foe it hits: the flinch costs F0 the COUNTER of that exchange (the attacker moved first), never
+    // its next phase; a counter hit never flinches
     const cb = fakeCombat();
     const st = stateWith(M, open(5, 5), [unit('P0', { moves: [MV.FANG] }), unit('F0', { moves: [MV.FANG] })], { P0: 12, F0: 13 });
     const r = fight(st, 'P0', 0, 13, cb);
     const counter = r.events.some((e) => e.t === 'hit' && e.counter);
-    const ph = r.events.filter((e) => e.t === 'phase').map((e) => [e.side, e.turn]);
-    const cant = r.events.filter((e) => e.t === 'cant').map((e) => [e.unit, e.why]);
-    return (counter && U(r.state, 'P0').flinch === 0 && U(r.state, 'F0').flinch === 0 && eq(cant, [['F0', 'flinch']]) && eq(ph, [[1, 1], [0, 2]]) && r.state.phase === 0) || J(r.events);
+    const cant = r.events.filter((e) => e.t === 'cant').map((e) => [e.unit, e.why, !!e.counter]);
+    const w = S.step(r.state, { t: 'wait', unit: 'P0' }, cb);                 // (P0 acted where it stood: it keeps its MOV until it waits)
+    const ph = w.events.filter((e) => e.t === 'phase').map((e) => [e.side, e.turn]);
+    const cant2 = w.events.filter((e) => e.t === 'cant');
+    return (!counter && U(r.state, 'F0').flinch === 0 && eq(cant, [['F0', 'flinch', true]]) && r.state.phase === 0 && eq(ph, [[1, 1]]) && !cant2.length && w.state.phase === 1) || J({ ev: r.events, w: w.events });
   });
   add('upkeep-sleep', () => {
     const cb = fakeCombat();
@@ -934,7 +1191,7 @@ function buildChecks(M) {
     const mk = () => [unit('P0', { moves: [pp(MV.POWDER), pp(MV.STING30)] }), unit('P1', { moves: [pp(MV.SAP)] }), unit('F0', { moves: [pp(MV.FANG), pp(MV.WAVE)] }), unit('F1', { moves: [pp(MV.RAY), pp(MV.TACKLE)] })];
     const cb = fakeCombat();
     const ai = A.createFoeAi({ seed: 3 });
-    let st = S.createState({ seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk() });
+    let st = S.createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk() });
     const commands = [];
     const run = (c) => { st = S.step(st, c, cb).state; commands.push(c); };
     for (let guard = 0; guard < 3000 && !st.over; guard++) {
@@ -945,8 +1202,8 @@ function buildChecks(M) {
       for (let k = 0; k < u.moves.length && !did; k++) for (const tc of R.shapeCells(st, u.id, k, u.cell)) if (R.targetsOf(st, u.id, k, u.cell, tc).length) { run({ t: 'fight', unit: u.id, move: (k + st.turn) % u.moves.length === k ? k : k, target: tc }); did = true; break; }
       if (!did) { const r = R.reach(st, u.id); const foe = st.units.find((x) => x.side === 1 && x.alive); let best = u.cell; const d = (c) => Math.abs((c % 7) - (foe.cell % 7)) + Math.abs(((c / 7) | 0) - ((foe.cell / 7) | 0)); for (const c of r.stops) if (d(c) < d(best)) best = c; if (best !== u.cell) run({ t: 'move', unit: u.id, to: best }); run({ t: 'wait', unit: u.id }); }
     }
-    const r1 = S.replay({ seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk(), commands }, fakeCombat());
-    const r2 = S.replay({ seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk(), commands }, fakeCombat());
+    const r1 = S.replay({ feat: ['act'], seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk(), commands }, fakeCombat());
+    const r2 = S.replay({ feat: ['act'], seed: 0xBEEF, raw, anchors: { 0: 0, 1: 34 }, units: mk(), commands }, fakeCombat());
     const kinds = new Set(r1.events.map((e) => e.t));
     return (st.over && r1.hash === r2.hash && r1.hash === S.hash(st) && eq(r1.events, r2.events) && kinds.has('status') && kinds.has('smove')) || J({ over: st.over, n: commands.length, kinds: [...kinds] });
   });
@@ -992,59 +1249,72 @@ export const MUTANTS = [
   ['R07 an ally cell is a stop', 'reach.js', 'if (cost[i] >= 0 && !occ[i]) stops.push(i);', 'if (cost[i] >= 0) stops.push(i);', 'ally-pass-through'],
   ['R08 equal-cost relaxation overwrites prev', 'reach.js', 'if (cost[s.to] < 0 || nc < cost[s.to]) { cost[s.to] = nc; prev[s.to] = cur; }', 'if (cost[s.to] < 0 || nc <= cost[s.to]) { cost[s.to] = nc; prev[s.to] = cur; }', 'reach-tie-prev'],
   ['R09 queue ignores cost (index order)', 'reach.js', '(cur < 0 || cost[i] < cost[cur])) cur = i;   // (cost, cell) order', '(cur < 0)) cur = i;', 'reach-matches-reference'],
-  ['R10 contact moves reach 2', 'reach.js', 'const lo = 1, hi = m.contact ? 1 : 2;', 'const lo = 1, hi = 2;', 'shape-cells'],
+  ['R10 contact moves reach 2', 'reach.js', '  if (m.contact) return [1, 1];', '', 'shape-cells'],
+  ['V01 no MOV after acting (act-then-move off)', 'sim.js', "u.canto = !u.alive || s.over ? 0 : pivot || !u.moved ? movOf(u, s) : canterOf(u);", 'u.canto = 0;', 'act-then-move'],
+  ['V02 a sleeping unit still counters', 'status.js', "  if (u.st === ST.SLP) return 'slp';", '', 'counter-status-gate'],
+  ['V03 paralysis never stops a counter', 'sim.js', "if (p.st === ST.PAR && rand(s, 4) === 0)", 'if (false)', 'counter-status-gate'],
+  ['V04 no follow-up hit', 'status.js', 'return x > y && x * 2 >= y * 3;', 'return false;', 'follow-up'],
+  ['V05 Speed stages do not move MOV', 'reach.js', '  if (sg > 0) m += Math.floor(sg / 2);', '', 'mov-stages'],
+  ['V06 stat-drop moves reach only 2', 'reach.js', "if (m.kind === 'status' || m.kind === 'foeStat' || m.sound) return [1, 3];", "if (m.sound) return [1, 3];", 'ranges-v3'],
+  ['V07 multi-strike moves strike once', 'sim.js', '  if (!m.hits) return 1;', '  return 1;', 'grid-moves'],
+  ['V08 Protect does nothing', 'sim.js', "if (actOn(s) && def.guard === 'protect' && def.side !== u.side) {", 'if (false) {', 'grid-moves'],
+  ['V09 the AI walks into a counter that kills it', 'foe_ai.js', 'if (v3) death = Math.floor(r.kill * (u.maxHp + u.hp) * 100);', '', 'ai-death-term'],
+  ['V10 the AI never uses stat drops', 'foe_ai.js', "if (!(sm.kind === 'status' || (v3 && sm.kind === 'foeStat')) || sm.pp <= 0) continue;", "if (sm.kind !== 'status' || sm.pp <= 0) continue;", 'ai-stat-drop'],
+  ['V11 zone parties never wake on their own', 'ai_tags.js', "  if (actOn(state) && state.turn >= (tags && Number.isInteger(tags.wake) && tags.wake > 0 ? tags.wake : WAKE_TURN)) return true;", '', 'zone-wake-boss'],
+  ['V12 the boss is the last party member', 'objective.js', 'for (const u of mine) if ((u.level | 0) >= (ace.level | 0)) ace = u;', 'ace = mine[mine.length - 1];', 'zone-wake-boss'],
+  ['V13 the counter-with choice is ignored', 'sim.js', 'if (actOn(s) && Number.isInteger(p.ctr) && p.moves[p.ctr] && ids.indexOf(p.moves[p.ctr].id) >= 0) return [p.moves[p.ctr].id];', '', 'guard-equip'],
   ['R11 code 6 splash is around the user, not the primary', 'reach.js', 'const o = foeAt(neighbor(w, h, targetCell, dir)); if (o) out.push(o.id);', 'const o = foeAt(neighbor(w, h, fromCell, dir)); if (o) out.push(o.id);', 'targets-order'],
   ['R12 code 11 spares allies', 'reach.js', 'if (o && o.id !== unitId) out.push(o.id); }', 'if (o && o.id !== unitId && o.side !== u.side) out.push(o.id); }', 'friendly-fire'],
   ['R13 spawn returns taken cells', 'reach.js', 'if (canStand(terrain, unitLike, c) && !tk.has(c)) out.push(c);', 'if (canStand(terrain, unitLike, c)) out.push(c);', 'spawn-order'],
   ['R14 code 11 never strikes for a counter', 'reach.js', 'if (m.target === 11) return manhattan(state.terrain.w, fromCell, cell) === 1;', 'if (m.target === 11) return false;', 'counter-code11-reach'],
   ['R15 spawn BFS in reversed direction order', 'reach.js', "    for (const dir of DIRS) {\n      const nb = neighbor(terrain.w, terrain.h, c, dir);", "    for (const dir of DIRS.slice().reverse()) {\n      const nb = neighbor(terrain.w, terrain.h, c, dir);", 'spawn-order'],
   ['U01 the turn grows every phase', 'turn.js', 'return { phase, turn: phase === 0 ? state.turn + 1 : state.turn };', 'return { phase, turn: state.turn + 1 };', 'phase-cycle'],
-  ['U02 an acted unit can still act', 'turn.js', 'return u.side === state.phase && u.alive && !u.acted;', 'return u.side === state.phase && u.alive;', 'phase-cycle'],
+  ['U02 an acted unit can still act', 'turn.js', 'return u.side === state.phase && u.alive && (!u.acted || (actOn(state) && (u.canto | 0) > 0));', 'return u.side === state.phase && u.alive;', 'phase-cycle'],
   ['S01 RNG increment 0x6073 -> 0x6071', 'sim.js', 'const s = (Math.imul(state.rng, 0x41C64E6D) + 0x6073) >>> 0;', 'const s = (Math.imul(state.rng, 0x41C64E6D) + 0x6071) >>> 0;', 'rng-engine-lcg'],
   ['S02 RNG state is not written back', 'sim.js', '  state.rng = s;\n', '\n', 'draw-order'],
   ['S03 damage is not capped at HP', 'sim.js', 'Math.min(Math.max(0, r.damage | 0), def.hp)', 'Math.max(0, r.damage | 0)', 'damage-cap-faint'],
   ['S04 a fainted unit keeps its cell', 'sim.js', 'def.hp = 0; def.alive = false; def.cell = -1;', 'def.hp = 0; def.alive = false;', 'damage-cap-faint'],
-  ['S05 PP is spent per target', 'sim.js', '    total += strike(s, u, def, m.id, false, combat, events);', '    m.pp -= 1; total += strike(s, u, def, m.id, false, combat, events);', 'pp-once-per-use'],
-  ['S06 code 11 moves are countered', 'sim.js', 'if (m.target !== 1 && m.target !== 6) return;', 'if (m.target !== 1 && m.target !== 6 && m.target !== 11) return;', 'no-counter-code11'],
-  ['S07 the counter ignores range', 'sim.js', "if (pm.kind === 'damage' && pm.pp > 0 && strikes(s, p.id, j, p.cell, u.cell)) ids.push(pm.id);", "if (pm.kind === 'damage' && pm.pp > 0) ids.push(pm.id);", 'counter-range'],
-  ['S08 the counter costs no PP', 'sim.js', '  pm.pp -= 1;\n  const back = strike(s, p, u, pick, true, combat, events);', '  const back = strike(s, p, u, pick, true, combat, events);', 'counter-pp'],
-  ['S09 the counter comes from the last target', 'sim.js', 'const p = unitById(s, tids[0]);', 'const p = unitById(s, tids[tids.length - 1]);', 'counter-primary-only'],
-  ['S10 a fainted primary still counters', 'sim.js', 'if (!p || !p.alive || p.side === u.side || !u.alive) return;', 'if (!p || p.side === u.side || !u.alive) return;', 'no-counter-when-fainted'],
+  ['S05 PP is spent per target', 'sim.js', '      const dealt = strike(s, u, def, m.id, counter, combat, events,', '      m.pp -= 1; const dealt = strike(s, u, def, m.id, counter, combat, events,', 'pp-once-per-use'],
+  ['S06 code 11 moves are countered', 'sim.js', 'if (m.target !== 1 && m.target !== 6) { clearFlinch(s); return; }', 'if (m.target !== 1 && m.target !== 6 && m.target !== 11) { clearFlinch(s); return; }', 'no-counter-code11'],
+  ['S07 the counter ignores range', 'sim.js', " /* [cx:sim] a two-turn or recharge move is no counter */ && strikes(s, p.id, j, p.cell, u.cell)) ids.push(pm.id);", " /* [cx:sim] a two-turn or recharge move is no counter */) ids.push(pm.id);", 'counter-range'],   // [cx] snippet after the charge-feature clause
+  ['S08 the counter costs no PP', 'sim.js', "  pm.pp -= 1;\n  const back = strike(s, p, u, pick, true, combat, events, !actOn(s) ? null : { hit: 0 });", "  const back = strike(s, p, u, pick, true, combat, events, !actOn(s) ? null : { hit: 0 });", 'counter-pp'],
+  ['S09 the counter comes from the last target', 'sim.js', '  const p = unitById(s, tids[0]);\n  if (!p || p.side', '  const p = unitById(s, tids[tids.length - 1]);\n  if (!p || p.side', 'counter-primary-only'],
+  ['S10 a fainted primary still counters', 'sim.js', '  if (!p || !p.alive || !u || !u.alive || p.side === u.side) return [];', '  if (!p || !u || !u.alive || p.side === u.side) return [];', 'no-counter-when-fainted'],
   ['S11 player victory awards the foe', 'sim.js', 'if (alive[1] === 0 && !pending(s) /* [mapx:sim] foes still to come */) s.over = { winner: 0 };', 'if (alive[1] === 0 && !pending(s) /* [mapx:sim] foes still to come */) s.over = { winner: 1 };', 'win-lose'],
   ['S12 commands run after the stage is over', 'sim.js', "if (s.over) throw new SimError('over');", '', 'win-lose'],
-  ['S13 the new phase side is not reset', 'sim.js', 'for (const u of s.units) if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1; }', 'for (const u of s.units) if (u.side !== s.phase) { u.moved = false; u.acted = false; u.from = -1; }', 'phase-cycle'],
+  ['S13 the new phase side is not reset', 'sim.js', '    if (u.side === s.phase) { u.moved = false; u.acted = false; u.from = -1;', '    if (u.side !== s.phase) { u.moved = false; u.acted = false; u.from = -1;', 'phase-cycle'],
   ['S14 stat stages are not clamped', 'sim.js', 'function clampStage(v) { return v < -6 ? -6 : v > 6 ? 6 : v; }', 'function clampStage(v) { return v; }', 'selfstat'],
   ['S15 stat events in a different order', 'sim.js', "STAT_ORDER = Object.freeze(['atk', 'def',", "STAT_ORDER = Object.freeze(['def', 'atk',", 'selfstat'],
   ['S16 canonical JSON keeps insertion order', 'sim.js', 'const keys = Object.keys(v).filter((k) => v[k] !== undefined).sort();', 'const keys = Object.keys(v).filter((k) => v[k] !== undefined);', 'hash-canonical'],
   ['S17 FNV prime 0x01000193 -> 0x01000197', 'sim.js', 'h = Math.imul(h, 0x01000193) >>> 0;', 'h = Math.imul(h, 0x01000197) >>> 0;', 'hash-vector'],
   ['S18 step mutates its input', 'sim.js', '  const s = clone(state);\n  const events = [];', '  const s = state;\n  const events = [];', 'step-pure'],
   ['S19 cancel does not move the unit back', 'sim.js', 'u.cell = u.from; u.elev', 'u.cell = u.cell; u.elev', 'move-cancel'],
-  ['S20 a unit may move twice', 'sim.js', "if (u.moved) throw new SimError('already-moved', u.id);", '', 'move-cancel'],
+  ['S20 a unit may move twice', 'sim.js', "if (u.moved && !after) throw new SimError('already-moved', u.id);", '', 'move-cancel'],
   ['S21 end makes acted units wait again', 'sim.js', 'if (!order.canAct(s, u.id)) continue;', 'if (u.side !== s.phase || !u.alive) continue;', 'end-command'],
   ['S22 the foe side spawns first', 'sim.js', 'for (const side of [0, 1]) {', 'for (const side of [1, 0]) {', 'create-state'],
-  ['S24 the counter happens before the other targets', 'sim.js', "  for (const tid of tids) {\n    const def = unitById(s, tid);\n    if (!def || !def.alive) continue;\n    total += strike(s, u, def, m.id, false, combat, events);\n  }\n", "  for (const tid of tids.slice(0, 1)) {\n    const def = unitById(s, tid);\n    if (!def || !def.alive) continue;\n    total += strike(s, u, def, m.id, false, combat, events);\n  }\n", 'counter-primary-only'],
+  ['S24 the counter happens before the other targets', 'sim.js', '  const first = attack(s, u, m, tids, combat, events, false);', '  const first = attack(s, u, m, tids.slice(0, 1), combat, events, false);', 'counter-primary-only'],
   ['S25 a counter can KO-trigger no game over', 'sim.js', 'else if (alive[0] === 0) s.over = { winner: 1 };', '', 'counter-faints-attacker'],
   ['A01 no KO bonus', 'foe_ai.js', 'if (f.max >= t.hp) ko += 50 * f.hitPct;', '', 'ai-ko-bonus'],
-  ['A02 the counter is not subtracted', 'foe_ai.js', 'return { score: exp + ko - counter, exp, ko, counter };', 'return { score: exp + ko, exp, ko, counter };', 'ai-counter-penalty'],
+  ['A02 the counter is not subtracted', 'foe_ai.js', 'return { score: exp + ko - counter - death, exp, ko, counter, death };', 'return { score: exp + ko - death, exp, ko, counter, death };', 'ai-counter-penalty'],
   ['A03 friendly fire counts as damage dealt', 'foe_ai.js', 'if (t.side === u.side) exp -= e;', 'if (t.side === u.side) exp += e;', 'ai-friendly-fire'],
   ['A04 ties go to the last candidate', 'ai_tags.js', '  return a.left < b.left;', '  return a.left <= b.left;', 'ai-tie-break'],   // [genre:ai] the tie-break moved into ai_tags.js better()
   ['A05 approach ties go to the higher cell', 'foe_ai.js', 'if (best < 0 || dist[c] < dist[best]) best = c;', 'if (best < 0 || dist[c] <= dist[best]) best = c;', 'ai-approach'],
   ['A06 expected damage uses max only', 'foe_ai.js', 'const expOf = (f) => Math.floor((f.min + f.max) * f.hitPct / 2);', 'const expOf = (f) => Math.floor(f.max * f.hitPct);', 'ai-score-exact'],
   ['A07 the AI draws from its stream', 'foe_ai.js', 'const u = ready[0];', 'const u = ready[0]; rng(7);', 'ai-rng-untouched'],
-  ['A08 the AI uses selfStat moves', 'foe_ai.js', "          if (m.kind !== 'damage' || !(m.pp > 0)) continue;", "          if (m.kind === 'off' || !(m.pp > 0)) continue;", 'ai-no-selfstat'],
+  ['A08 the AI never uses selfStat moves', 'foe_ai.js', '          const sc = scoreSelf(state, u, k, here > 0);', '          const sc = null;', 'ai-selfstat'],
   ['A09 the AI uses moves with no PP', 'foe_ai.js', "          if (m.kind !== 'damage' || !(m.pp > 0)) continue;", "          if (m.kind !== 'damage') continue;", 'ai-skips-no-pp'],
-  ['A10 the counter estimate is always made', 'foe_ai.js', 'if (primaryExp < p.hp * 100) counter = counterExp(state, p, u, stop, combat);', 'counter = counterExp(state, p, u, stop, combat);', 'ai-score-exact'],
+  ['A10 the counter estimate is always made', 'foe_ai.js', "    if (primaryExp < p.hp * 100 && !((p.chg || p.sinv) && featOn(state, 'charge'))) {", "    if (!((p.chg || p.sinv) && featOn(state, 'charge'))) {", 'ai-score-exact'],   // [cx] (the charge clause kept)
   ['A12 approach measures the players\' walk (forward steps from the players), not the foe\'s', 'foe_ai.js', 'if (s) rev[s.to].push([a, s.cost]);', 'if (s) rev[a].push([s.to, s.cost]);', 'ai-approach-ledge'],
   ['S26 spawns may stack vertically', 'sim.js', 'u.cell = free === undefined ? got[0] : free;', 'u.cell = got[0];', 'create-state'],
   ['A11 the AI acts outside its phase', 'foe_ai.js', 'if (state.over || state.phase !== FOE_SIDE) return [];', 'if (state.over) return [];', 'ai-end'],
   ['X01 sleep lasts one turn longer', 'status.js', 'SE.sleepMin + R(SE.sleepSpan)', 'SE.sleepMin + 1 + R(SE.sleepSpan)', 'status-move'],
   ['X02 poison takes 1/16', 'status.js', 'psnDiv: 8,', 'psnDiv: 16,', 'upkeep-residual'],
   ['X03 the toxic counter does not grow', 'status.js', 'u.sc = Math.min(15, u.sc + 1);', 'u.sc = Math.min(15, u.sc);', 'upkeep-residual'],
-  ['X04 a counter hit flinches', 'status.js', 'if (!counter && def.side !== att.side) def.flinch = 1;', 'if (def.side !== att.side) def.flinch = 1;', 'flinch'],
+  ['X04 a flinch does not stop the counter', 'status.js', "  if (u.flinch) return 'flinch';", '', 'flinch'],
   ['X05 the ROM chance is ignored', 'status.js', 'if (chance < 100 && R(100) >= chance) continue;', 'if (chance < 100 && R(100) >= 100) continue;', 'sec-status'],
   ['X06 type immunity is ignored', 'status.js', "if (t.immune && t.immune.indexOf(st) >= 0) return 'immune';", '', 'status-move-fails'],
   ['X07 drain heals the whole damage', 'status.js', 'Math.floor(dealt * m.drain / 100)', 'Math.floor(dealt * m.drain / 50)', 'drain-recoil'],
-  ['X08 no recoil', 'status.js', 'if (att.alive && m.recoil && dealt > 0) lose(', 'if (false) lose(', 'drain-recoil'],
+  ['X08 no recoil', 'status.js', 'if (att.alive && m.recoil && dealt > 0 && !(ab && ab.rockHead)) lose(', 'if (false) lose(', 'drain-recoil'],
   ['X09 the berry waits for a quarter HP', 'status.js', 'u.hp * 2 > u.maxHp) return;', 'u.hp * 4 > u.maxHp) return;', 'berries'],
   ['X10 paralysis stops 3 in 4', 'status.js', 'R(SE.paraFullChance) === 0', 'R(SE.paraFullChance) !== 0', 'upkeep-para-conf'],
   ['X11 confusion hits itself half the time', 'status.js', 'R(100) < SE.confSelfHitPct', 'R(100) < 50', 'upkeep-para-conf'],
@@ -1055,7 +1325,7 @@ export const MUTANTS = [
   ['X16 status moves are played as hits', 'sim.js', "if (m.kind === 'status') {", 'if (false) {', 'status-move'],
   ['X17 cure berries do nothing', 'status.js', 'if (u.st && b.cures && b.cures.indexOf(u.st) >= 0) {', 'if (false) {', 'berries'],
   ['X18 stat-drop moves do nothing', 'status.js', 'else if (m.foe) stages(d, m.foe, m.id, u.id, events);', '', 'status-move-stats'],
-  ['A13 the AI never uses status moves', 'foe_ai.js', "if (sm.kind !== 'status' || sm.pp <= 0) continue;", 'continue;', 'ai-status'],
+  ['A13 the AI never uses status moves', 'foe_ai.js', "if (!(sm.kind === 'status' || (v3 && sm.kind === 'foeStat')) || sm.pp <= 0) continue;", 'continue;', 'ai-status'],
   ['A14 the AI statuses a target that has one', 'foe_ai.js', 'if (!statusBlock(t, m.inflict)) w =', 'if (true) w =', 'ai-status'],
 ];
 

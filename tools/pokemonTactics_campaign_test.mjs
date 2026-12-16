@@ -21,7 +21,8 @@ const { expAt, expGain, gainExp, evolutionAt, newMember, encodeSave, decodeSave,
 const { levelUpMoves } = await tmod('units.js');
 const { step } = await tmod('sim.js');
 const { createFoeAi } = await tmod('foe_ai.js');
-const { WORDS, isLedgerText } = await tmod('words.js');
+const { WORDS, isLedgerText, word } = await tmod('words.js');
+const { pcLines } = await tmod('catch_art.js');   // [catch]
 const G = buildCampaignGame({ rom, manifest, storyManifest, textManifest });
 const SMJ = (await tmod('story.js')).regionManifest(storyManifest, 'johto');       // (zones) the Johto zone as a schema-1 manifest
 const { story, C } = G, pack = G.kit.pack, SW = G.saveWorld;
@@ -43,7 +44,7 @@ c.ok(story.starters.every((s) => pack.species[s.species] && pack.species[s.speci
   c.eq(found.map((f) => f.dest), R.script, 'and each jumps to its trainerbattle command (the manifest offsets)');
   R.script.forEach((o, k) => c.eq([rom[o], u16(o + 3)], [0x5c, R.trainer[k]], 'trainerbattle at ' + o + ' fights trainer ' + R.trainer[k]));
 }
-// (save schema 6) Johto's stage 0 is the friend's battle at New Bark; the rival is Cherrygrove's stage, CG; every later stage is one further on
+// (save schema 8) Johto's stage 0 is the friend's battle at New Bark; the rival is Cherrygrove's stage, CG; every later stage is one further on
 const CG = story.stages.findIndex((st) => st.id === 'cherrygrove');
 c.eq([story.stages[0].id, CG], ['newbark-friend', 1], 'Johto: stage 0 is the friend\'s battle at New Bark, the rival\'s Cherrygrove is stage ' + (CG + 1));
 const wonFriend = (m) => ({ ...m, run: { ...m.run, cleared: Math.max(m.run.cleared, CG) } });   // the classic journeys below begin with the friend's stage won (it is fought in pokemonTactics_story_johto_test)
@@ -204,14 +205,17 @@ for (const [i, st] of story.stages.entries()) {
   c.eq([0, 1, 2, 3].map((i) => reds(f, at(i).x, at(i).y, GR.w, GR.h)), [0, 0, 0, 0], 'DEPLOY: no other cell is ringed');
   const greyOf = (rgba, i) => { const o = ((at(i).y + 10) * 240 + at(i).x + 60) * 4; return [rgba[o], rgba[o + 1], rgba[o + 2]].join(','); };
   const dp2 = JSON.parse(JSON.stringify(dp)); dp2.cur = 0; const f2 = G.render(dp2).rgba;
-  c.eq(greyOf(f, 4), greyOf(f2, 4), 'DEPLOY: a left-out member keeps its grey fill under the cursor (the cursor no longer hides in / out)');
-  c.ok(greyOf(f2, 0) !== greyOf(f2, 4), 'DEPLOY: in and out members have different fills');
+  // ONE SELECTION RULE (F30): the cursor's cell is the only one with the 'sel' fill; IN / OUT is a WORD on the cell, never a fill
+  c.ok(greyOf(f, 4) !== greyOf(f2, 4), 'DEPLOY: the cell under the cursor has its own fill (the highlight), whatever its state', [greyOf(f, 4), greyOf(f2, 4)]);
+  c.eq(greyOf(f2, 1), greyOf(f2, 4), 'DEPLOY: an IN member and an OUT member away from the cursor share one fill (the state is not a colour)');
+  const dv = C.view(dp2).cells;
+  c.eq(dv.map((x) => x.tag), [0, 1, 2, 3, 4].map((i) => word(i < 4 ? 'deployIn' : 'deployOut')), 'DEPLOY: each cell says IN or OUT in words');
   const begin = JSON.parse(JSON.stringify(dp)); begin.cur = 5; const fb = G.render(begin).rgba;
   c.ok(reds(fb, CH.x, CH.y, CH.w, CH.h) > 0 && reds(f, CH.x, CH.y, CH.w, CH.h) === 0, 'DEPLOY: BEGIN under the cursor is ringed, and not otherwise');
   const rc = JSON.parse(JSON.stringify(w)); Object.assign(rc, { scene: 'recruit', battle: null, recruit: { options: [{ species: 16, level: 4 }, { species: 19, level: 3 }], cursor: 1 } });
   const fr = G.render(rc).rgba;
   c.ok(reds(fr, at(1).x, at(1).y, GR.w, GR.h) > 0 && reds(fr, at(0).x, at(0).y, GR.w, GR.h) === 0 && reds(fr, CH.x, CH.y, CH.w, CH.h) === 0, 'RECRUIT: only the option under the cursor is ringed');
-  c.eq(greyOf(fr, 0), greyOf(f2, 0), 'RECRUIT: an option not under the cursor is drawn choosable (the normal fill), not grey');
+  c.eq(greyOf(fr, 0), greyOf(f2, 1), 'RECRUIT: an option not under the cursor has the normal fill (the same as any cell away from the cursor)');
   // the EXP screen and the items screen have no grid cursor: NEXT is the only thing A presses, so it is drawn selected (it used to look unselected)
   const gn = JSON.parse(JSON.stringify(w)); Object.assign(gn, { scene: 'gain', battle: null, gain: { rows: [{ species: story.starters[0].species, level: 9, exp: 40, up: true }] } });
   const fg = G.render(gn).rgba;
@@ -253,7 +257,11 @@ function playJourney(seed, starterIdx) {
   return m;
 }
 let journeySeed = null, journeyStarter = null, won = null;
-for (let seed = 1; seed <= 12 && !won; seed++) for (let k = 0; k < 3 && !won; k++) { const m = playJourney(seed, k); if (m.scene !== 'lost' && m.run.cleared === CG + 1) { won = m; journeySeed = seed; journeyStarter = k; } }
+// (rules version 3) Cherrygrove is SURVIVE 3 TURNS: a win may come with the rival still standing (no knock-out, no EXP); the journey wants one where he
+// was knocked out, so the KO-er's EXP is checked (koWin: the battle's last state has every foe down)
+const koWin = (m) => !!(m.inner && m.inner.sim && m.inner.sim.units.filter((u) => u.side === 1).every((u) => !u.alive));
+let anyWin = null;
+for (let seed = 1; seed <= 12 && !won; seed++) for (let k = 0; k < 3 && !won; k++) { const m = playJourney(seed, k); if (m.scene !== 'lost' && m.run.cleared === CG + 1) { if (!anyWin) anyWin = m; if (koWin(m)) { won = m; journeySeed = seed; journeyStarter = k; } } }
 c.ok(!!won, 'a Node journey clears stage 1 (seed ' + journeySeed + ', starter #' + journeyStarter + ')');
 if (won) {
   let m = won;
@@ -314,12 +322,28 @@ if (won) {
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mv of pack.moves) if (mv && mv.name) names.add(mv.name);
   for (const it of pack.items) if (it && it.name) names.add(it.name);          // (items track) ROM item names (the stage's drops and spoils)
   for (const st of story.stages) names.add(st.name);
+  for (const s of Object.values(pcLines(G.kit.rom))) names.add(s);                      // [catch] the PC's ROM menu lines (catch_art.js pcLines)
+  // a stage's menu title (F64): its last trainer's ROM class + ROM name, and the words.js +N for the others
+  for (const st of story.stages) for (const s0 of story.starters) { const ts = st.trainers(s0.species), t = ts[ts.length - 1]; if (!t) continue; const nm = [t.trainer.className, t.trainer.name].filter(Boolean).join(' '); names.add(nm); names.add(nm + ' ' + word('plusN', { n: ts.length - 1 })); }
   for (const id of G.order) for (const n of G.regions[id].region.nodes) names.add(n.name);     // (zones) every zone's ROM node names (the zone picker shows each start town)
+  // (C2) the speaker plate: each story trainer's ROM class and ROM name (trainers_rom.js), drawn as two ROM strings
+  for (const st of story.stages) for (const s of story.starters) for (const t of st.trainers(s.species)) if (t.trainer) { names.add(t.trainer.className); names.add(t.trainer.name); }
   const lines = story.stages.flatMap((st) => story.starters.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
-  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
-  const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
+  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR|UP|DOWN)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);   // [mart] (UP, DOWN: the scrolling node menu's ROM arrow glyphs)
+  // [mart] the ROM's shop / field lines (mart.js SHOP_TEXT, FIELD_TEXT) with their buffers filled (a number, a name)
+  const { romFill, SHOP_TEXT, FIELD_TEXT } = await tmod('mart.js');
+  const romLineMart = (s) => [...Object.values(SHOP_TEXT), ...Object.values(FIELD_TEXT)].some((at) => { const t = romFill(rom, at, ['\u0001', '\u0001', '\u0001'], { 0: '\u0001', 1: '\u0001' }).replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ').trim(); return t && new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\u0001/g, '.+') + '$').test(s.replace(/\s+/g, ' ').trim()); });
+  // (tfix-4) the ROM's own battle lines the EXP screen and the loss screen print: the stat names (battle_text 'stat.*') and the level-up / learned /
+  // forgot / white-out lines (romlines.js), recognised by their ROM template (the placeholders filled with any ROM name or number)
+  for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) names.add(G.kit.text.compose('stat.' + k, {}));
+  const RL = G.kit.lines, esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tmpl = [RL.grew('\u0001', '\u0002'), RL.learned('\u0001', '\u0002'), RL.forgot('\u0001', '\u0002'), RL.whiteout('\u0001')].filter(Boolean)
+    .flatMap((t) => t.split(/\\p|\n/)).map((t) => new RegExp('^' + esc(t.trim()).replace(/\u0001|\u0002/g, '(.+)') + '$'));
+  const romLine0 = (s) => tmpl.some((re) => { const m = re.exec(s.trim()); return m && m.slice(1).every((x) => names.has(x) || /^\d+$/.test(x) || isLedgerText(x)); });
+  const romLine = (s) => romLineMart(s) || romLine0(s);   // (integrated v1) [mart]'s shop lines + tfix-4's EXP / loss lines
+  const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || romLine(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the campaign screens drew is a ROM name, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
-  for (const k of ['newGame', 'quick', 'choose', 'thisOne', 'yes', 'no', 'story', 'cleared', 'deploy', 'begin', 'expGain', 'lvUp', 'evolved', 'recruit', 'skip', 'next']) {
+  for (const k of ['newGame', 'quick', 'choose', 'thisOne', 'yes', 'no', 'story', 'cleared', 'deploy', 'begin', 'expGain', 'lvUp', 'expKoN', 'expKoExp', 'expAssistN', 'expAssistExp', 'expPlus', 'canEvolve', 'recruit', 'skip', 'next']) {
     const s = WORDS[k].replace(/\{[a-z]\}/g, '1'); c.eq(G.kit.ui.safeText(s), s, 'campaign ledger word is in the ROM font: ' + k);
   }
 }
@@ -344,7 +368,7 @@ async function browserJourney(page) {
   await boot(BASE + '/pokemonTactics/?story=0&seed=' + journeySeed);
   await page.eval(`${H}.pause(true)`);
   let cv = await page.eval(`${H}.cview()`);
-  c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'controls', 'gxSpeed', 'sound'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, CONTROLS');
+  c.eq(cv.title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'options'], 'browser: a fresh title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, OPTIONS');
   await shot('b01_title');
   await key('a');
   cv = await page.eval(`${H}.cview()`);

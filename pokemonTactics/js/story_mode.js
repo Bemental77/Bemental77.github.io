@@ -32,6 +32,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   // ids, one per starter -- story.js rivalFor), else the trainer itself
   const idsOf = (t) => (t.rival ? manifest.rivals[t.rival].trainer : t.id === 0 && manifest.rival ? manifest.rival.trainer : [t.id, ...(Array.isArray(t.also) ? t.also : [])]);   // `also`: the same battle's other ROM trainer (SoulGold's friend: 866 / 867 by the player's gender)
   manifest.stages.forEach((s, i) => { for (const t of s.trainers || []) for (const tid of idsOf(t)) if (!trainerStage.has(tid)) trainerStage.set(tid, i); });
+  // (integrated v1) a stage's `storyTrainers`: ROM trainers whose overworld battle hands off to the stage although its battle map does not field them
+  // (Sprout Tower 2F: rules v3 fields Sage 491 alone -- the SEIZE stage -- while the story's alt trigger, object 2, is Sage 222)
+  manifest.stages.forEach((s, i) => { for (const tid of s.storyTrainers || []) if (!trainerStage.has(tid)) trainerStage.set(tid, i); });
   const stageTrainers = (i) => (manifest.stages[i].trainers || []).flatMap(idsOf);
   // trainers whose scripted battle has no stage (beat file `noStage`, none today: SoulGold's friend has its stage since schema 6): the ROM's script goes on as if won
   const noStage = new Set(beatFile.noStage || []);
@@ -59,8 +62,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         if (!cur) return op === 'check' ? 0 : 1;
         const S = cur.S; S.items = S.items || {};
         const k = String(item), have = S.items[k] | 0;
-        if (op === 'add') { if (!cur.replay) S.items[k] = have + (n | 0); return 1; }
-        if (op === 'remove') { if (!cur.replay) { S.items[k] = Math.max(0, have - (n | 0)); if (!S.items[k]) delete S.items[k]; } return 1; }
+        if (op === 'add') { if (!cur.replay) { S.items[k] = have + (n | 0); if (cur0.giveItem) cur0.giveItem(item | 0, n | 0); } return 1; }   // [catch-fix] giveItem: the run's bag
+        if (op === 'remove') { if (!cur.replay) { S.items[k] = Math.max(0, have - (n | 0)); if (!S.items[k]) delete S.items[k]; if (cur0.takeItem) cur0.takeItem(item | 0, n | 0); } return 1; }
         if (op === 'check') return have >= (n | 0) ? 1 : 0;
         return 1;                                                   // room in the bag: always
       },

@@ -52,7 +52,7 @@ export function supportOf(state, u) {
 }
 
 /** The points one battle earned. events: the whole battle's sim events in order; cells0: each unit id's starting cell; deploy: roster indices by
- *  slot; W: the map width. A unit's cell follows its move / cancel events; a fainted unit stops counting. */
+ *  slot; W: the map width. A unit's cell follows its move / cancel / rescue / unload events; a fainted unit stops counting. */
 export function pointsOf(events, cells0, deploy, W) {
   const cell = { ...cells0 }, earned = {};
   const near = (a, b) => cell[a] >= 0 && cell[b] >= 0 && Math.abs((cell[a] % W) - (cell[b] % W)) + Math.abs(((cell[a] / W) | 0) - ((cell[b] / W) | 0)) === 1;
@@ -61,6 +61,8 @@ export function pointsOf(events, cells0, deploy, W) {
     if (e.t === 'move') cell[e.unit] = e.to;
     else if (e.t === 'cancel') cell[e.unit] = e.to;
     else if (e.t === 'faint') cell[e.unit] = -1;
+    else if (e.t === 'rescue') cell[e.target] = -1;            // [cx:support] a carried unit is off the map: it stands beside no one
+    else if (e.t === 'unload') cell[e.target] = e.cell;        // [cx:support] set down (DROP, or its carrier fell): it stands there now
     else if (e.t === 'hit' && !e.counter && !e.status && e.damage > 0 && e.unit && e.unit[0] === 'P') {
       const k = Number(e.unit.slice(1));
       for (let l = 0; l < slots.length; l++) {

@@ -9,7 +9,12 @@
 // Pure ES module (browser + Node): no DOM, no timers. Every pixel drawn through these helpers comes from the ROM through `ui` (battle_ui.js
 // createBattleUi): the fonts, the window ring, the message box, the party-menu chips. The only colours named are ui.TEXT (the ROM text palette).
 
+import { drawGlyphs } from '../../pokemonarena/js/uiassets.js';   // [mart] the money sign's glyph
+
 export const SCREEN_W = 240, SCREEN_H = 160;
+/** [mart] The ROM font's money sign: Generation III character 0xB7, the "$" of the ROM's shop and prize strings (mart.js romFill writes it as "$";
+ *  the Arena's text encoder has no ASCII for it, so text() draws it as its own glyph). */
+export const GLYPH_DOLLAR = 0xb7;
 
 // (every coordinate is taken as a WHOLE pixel: a half pixel -- the centre of an odd-width chip -- would otherwise address the buffer two channels off and smear the colours)
 export class Frame {
@@ -56,16 +61,58 @@ export function makeHelpers(ui, say = () => {}) {
   const TEXT = ui.TEXT, A = ui.assets, R = ui.R;
   const textbox = A.get('textbox.message');
   const boxRGBA = A.rgba(textbox, { transparent0: false });
-  const text = (f, font, s, x, y, fg, sh) => { say(String(s)); f.blitRoles(A.drawText(font, ui.safeText(String(s))), x, y, fg || TEXT.dark, sh === undefined ? TEXT.shadow : sh); };
-  const width = (font, s) => ui.measure(font, String(s));
+  // [mart] begin -- a string holding "$" is drawn piecewise: the pieces in the ROM font, the money sign as glyph 0xB7 of the same font
+  const dollar = (font) => { const F = A.font(font); return { bm: drawGlyphs(F, [GLYPH_DOLLAR]), adv: F.width(GLYPH_DOLLAR) + F.info.letterSpacing }; };
+  const width = (font, s) => { s = String(s); return s.indexOf('$') < 0 ? ui.measure(font, s) : s.split('$').reduce((a, p, i) => a + (i ? dollar(font).adv : 0) + (p ? ui.measure(font, p) : 0), 0); };
+  const text = (f, font, s, x, y, fg, sh) => {
+    s = String(s); say(s);
+    const draw = (p, X) => f.blitRoles(A.drawText(font, ui.safeText(p)), X, y, fg || TEXT.dark, sh === undefined ? TEXT.shadow : sh);
+    if (s.indexOf('$') < 0) { draw(s, x); return; }
+    let X = x;
+    s.split('$').forEach((p, i) => {
+      if (i) { const d = dollar(font); f.blitRoles(d.bm, X, y, fg || TEXT.dark, sh === undefined ? TEXT.shadow : sh); X += d.adv; }
+      if (p) { draw(p, X); X += ui.measure(font, p); }
+    });
+  };
+  // [mart] end
   const textRight = (f, font, s, rx, y, fg, sh) => text(f, font, s, rx - width(font, s), y, fg, sh);
   const textCentre = (f, font, s, cx, y, fg, sh) => text(f, font, s, cx - Math.floor(width(font, s) / 2), y, fg, sh);
-  const fitFont = (s, maxPx, fonts = ['normal', 'narrow', 'smallNarrow']) => ui.fitFont(String(s), maxPx, fonts);
+  const fitFont = (s, maxPx, fonts = ['normal', 'narrow', 'smallNarrow']) => (String(s).indexOf('$') < 0 ? ui.fitFont(String(s), maxPx, fonts) : fonts.find((fo) => width(fo, s) <= maxPx) || fonts[fonts.length - 1]);   // [mart] ("$")
   const fitText = (font, s, maxPx) => { let t = ui.safeText(String(s)); while (t.length > 0 && width(font, t) > maxPx) t = t.slice(0, -1); return t; };
-  function drawMessage(f, lines) {
-    f.blit(240, 48, boxRGBA, 0, 112);
-    f.rect(R.msg.x, R.msg.y, R.msg.w, R.msg.h, TEXT.white);
-    (lines || []).forEach((ln, i) => { if (ln) text(f, fitFont(ln, R.msg.w - 4), ln, R.msg.x + 2, R.msg.y + 1 + i * 16); });
+  // THE ROM's "more text" ARROW (the battle message box's: 8x8 4bpp at ROM 0xf2c688, index 2 = the dark text colour, the rest its BGR555 0x000e red;
+  // the same bytes and rule as battle_ui.js arrowRGBA, which the Arena does not export) and its bob
+  const ARROW_BOB = [0, 0, 0, 0, 0, -1, -1, -1, -1, 0, 0, 0, 0, 0, 1, 1, 1, 1];
+  const arrow = (() => {
+    const rom = ui.rom; if (!rom || rom.length < 0xf2c688 + 32) return null;
+    const out = new Uint8Array(8 * 8 * 4), fill = [14 << 3 | 14 >> 2, 0, 0];
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      const b = rom[0xf2c688 + y * 4 + (x >> 1)], v = (x & 1) ? b >> 4 : b & 15, d = (y * 8 + x) * 4;
+      if (v === 0) continue;
+      const col = v === 2 ? TEXT.dark : fill; out[d] = col[0]; out[d + 1] = col[1]; out[d + 2] = col[2]; out[d + 3] = 255;
+    }
+    return out;
+  })();
+  /** opts: { more: the ROM arrow after the last line (the box waits for A), tick, who: the speaker's name on a ROM window plate over the box,
+   *  top: the box at the TOP of the picture (the speaker stands where the bottom box would cover them) }. */
+  function drawMessage(f, lines, opts = null) {
+    const o = opts || {}, by = o.top ? 0 : 112, dy = by - 112;
+    f.blit(240, 48, boxRGBA, 0, by);
+    f.rect(R.msg.x, R.msg.y + dy, R.msg.w, R.msg.h, TEXT.white);
+    const ls = lines || [];
+    ls.forEach((ln, i) => { if (ln) text(f, fitFont(ln, R.msg.w - 4), ln, R.msg.x + 2, R.msg.y + dy + 1 + i * 16); });
+    if (o.more && arrow) {
+      let li = -1; for (let i = ls.length - 1; i >= 0; i--) if (ls[i]) { li = i; break; }
+      if (li >= 0) f.blit(8, 8, arrow, Math.min(R.msg.x + R.msg.w - 9, R.msg.x + 2 + width(fitFont(ls[li], R.msg.w - 4), ls[li]) + 1), R.msg.y + dy + 1 + li * 16 + 4 + ARROW_BOB[((o.tick | 0) % 18 + 18) % 18]);
+    }
+    if (o.who) {
+      // who: a string, or [ROM class, ROM name] drawn as two ROM strings side by side
+      const parts = (Array.isArray(o.who) ? o.who : [o.who]).filter(Boolean).map(String);
+      const all = parts.join(' '), nf = fitFont(all, 150), gap = 4;
+      const w = Math.min(160, parts.reduce((a, p, i) => a + width(nf, p) + (i ? gap : 0), 0) + 6), py = o.top ? 48 + 8 : 112 - 6 - 14;
+      ui.drawWindow(f, 8, py, w, 14);
+      let x = 11;
+      for (const p of parts) { const t = fitText(nf, p, 156 - (x - 11)); if (!t) break; text(f, nf, t, x, py - 1, TEXT.dark); x += width(nf, t) + gap; }
+    }
   }
   // THE SELECTION RING: the ROM's own SELECTED button -- the party menu's CANCEL in palette bank 2 (ui.partyArt().cancel.selected, 56x16; its box is
   // x 3..55, y 0..15 of that cut): a 2-px ring in palette index 13 (red in bank 2). Only the ring pixels are kept, 9-sliced (4-px corners) onto any

@@ -116,7 +116,7 @@ function opening(d, pick, shot) {
     c.ok(fo && fo.vis && fo.gfx < 330 && spr && spr.width > 0, 'the friend is drawn: graphics id ' + (fo && fo.gfx) + ' from var 0x4010, a ' + (spr && spr.width) + 'x' + (spr && spr.height) + ' sprite', J(fo) + ' ' + J(spr && spr.width ? 'ok' : spr));
     c.eq(mo && mo.gfx, W.map(0, 0).events.objects.find((q) => q.localId === 11).gfx, 'her Marill keeps its own id (a follower id past the 16 vars is not a var)');
   }
-  // the friend's battle is handed to its own stage (stage 0, schema 6: it used to be passed as won with nothing shown); a won battle goes on in the ROM's script
+  // the friend's battle is handed to its own stage (stage 0, schema 8: it used to be passed as won with nothing shown); a won battle goes on in the ROM's script
   c.eq(d.c.scene, 'deploy', 'the friend\'s battle opens its stage\'s deploy screen');
   const fr = d.fx.find((e) => e.type === 'storyBattle');
   c.eq(fr && [fr.trainer, R.story.stages[fr.stage].id], [867, 'newbark-friend'], 'the friend (ROM trainer 867 for this player) is handed to stage newbark-friend', J(fr));
@@ -222,7 +222,9 @@ for (let k = 0; k < R.story.stages.length; k++) {
         await page.setViewport(390, 844, { mobile: true, dpr: 2 });
         const H = 'window.__tacticsHub', ev = (s) => page.eval(s);
         const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=7'); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); c.eq(st, 'ready', 'browser: the page boots', await ev(`${H}.error`)); await sleep(300); };
-        await boot(); await ev('localStorage.clear()'); await boot();
+        // (v2 merge) the battle-animation setting OFF (tactics.anim): v1's ROM move cut-ins (the page's anim.js, not in the Node driver) hold the stage
+        // while they play, so the recorded keys would land on a stage the recording never saw
+        await boot(); await ev("localStorage.clear(); localStorage.setItem('tactics.anim', 'off'); true"); await boot();
         await ev(`${H}.pause(true)`);
         // the page's loop ran frames on the title before the pause; the recording starts at C.init's tick 0. c.tick is the animation clock only
         // (the icon bob, the marker hop: campaign.js view), so it is set to the recording's start for the frame hashes to compare
@@ -242,7 +244,7 @@ for (let k = 0; k < R.story.stages.length; k++) {
         c.eq(await ev(`${H}.campaign().run && ${H}.campaign().run.starter`), 158, 'browser: the run\'s starter is the one taken from the case');
         c.ok((await ev(`${H}.audio && ${H}.audio() ? ${H}.audio().cries : -1`)) >= 1, 'browser: taking the starter played its cry in the page', await ev(`${H}.audio && ${H}.audio() ? JSON.stringify(${H}.audio().log.filter((e) => e.op === 'cry')) : 'no audio'`));
         const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-        c.ok(saved && saved.v === 6 && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 6)', saved && J(Object.keys(saved.run.story || {})));
+        c.ok(saved && saved.v === 8 /* (integrated v1 + v2) 5 = the story, 6 = + the MART fields, 7 = the saves track, 8 = the story track's stage order */ && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 8)', saved && J(Object.keys(saved.run.story || {})));
       });
     } catch (e) {
       c.ok(false, 'the browser journey ran to the end', String((e && e.stack) || e));

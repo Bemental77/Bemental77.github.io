@@ -19,23 +19,44 @@ mean for a player. Names, numbers and lines that the ROM holds are not copied he
 
 ## A turn
 
-1. **Player phase.** Choose any of your units that has not acted. Its reach (the cells it can stop on) is darkened, and the cells it could attack
-   from one of those stops blink darker around it. Pick a cell; the unit walks there.
+1. **Player phase.** Choose any of your units that has not acted. Its reach (the cells it can stop on) is tinted blue, and the cells it could
+   attack from one of those stops are tinted red around it (both steady). With the cursor on a stop, a white arrow shows the route the unit will
+   walk (Fire Emblem's movement arrow). Pick a cell; the unit walks there.
 2. **Action.** FIGHT (pick a move, pick a target, read the forecast, confirm) or WAIT. B goes back one step. B after moving puts the unit back where it
-   started, until it has acted.
-3. When all your units have acted (or you choose END TURN from the map menu: A on an empty cell, or Start), the **enemy phase** runs. The leader's
+   started, until it has acted. The menu opens on FIGHT when a foe is in reach, else on WAIT after a walk, else on STATUS; a greyed row is skipped by
+   the cursor, and choosing it (a tap) is refused with the ROM's error sound and a box beside the menu saying why (FIGHT: NO TARGET and the reach of
+   the unit's moves; REWIND: NO MOVE YET or NONE LEFT). The move list opens on the move this unit used last, else on its damaging move with the most
+   expected damage (average damage times hit chance) on any foe in reach.
+3. When all your units have acted (or you choose END TURN from the map menu: Start, or A twice on an empty cell -- the first A or tap there only
+   moves the cursor), the **enemy phase** runs. The leader's
    units act one at a time.
 4. The turn number goes up when the phase returns to you.
+5. **Act, then move (rules version 3; Fire Emblem's Canto, site choice).** A unit that FIGHTS or uses an item before it moves keeps its whole MOV
+   and may walk afterwards; a unit that moved first and then acted keeps **Canter 2** if it is a Flying type or its base Speed is 100 or more
+   (nothing otherwise); U-turn always keeps the whole MOV. Its reach opens at once after the action; A on its own cell or B is WAIT. That second
+   walk ends the unit. So a unit can stand still and attack again next turn, or strike and step back out of reach.
+6. **GUARD (rules version 3).** A unit may GUARD instead of fighting: until its side's next phase it takes 2/3 damage. **EQUIP** (no action) sets
+   which move it COUNTERS with (`equip` command; FFT's "equip", the counter move it chooses).
 
-A on a foe shows its range: where it can stop (darkened) and the cells it could attack from there (blinking).
+A on a foe shows its range: where it can stop (tinted purple, never your blue) and the cells it could attack from there (deep red); the turn tag
+says FOE RANGE while it shows. R (or INFO, or a long press on a unit)
+shows the STATUS of the unit under the cursor; L puts the cursor on the next ready unit.
+
+**Every move has a forecast (site choice; FE GBA / FFT).** While you aim, the forecast is shown live with the move's name; A (or a tap on the foe)
+opens it with FIGHT / BACK, and FIGHT fires. A damaging move shows HP, damage, hit and crit for both sides; a status move its hit chance (terrain
+AVO included) and the ROM icon of what it gives; a move that lowers a foe's stat its hit chance (terrain AVO included: the exact `hitPct` the sim
+rolls) and, on the foe's side, the stat in the ROM's own word with the stage change (Defense -1; NONE at the limit); a move that raises the user's
+own stat shows the change on the user and cannot miss. When more than one of the unit's moves reaches that foe, the box between FIGHT and BACK says
+which (2/3); L / R, UP / DOWN or a tap on it (or on the move's name) shows the next. A tapped foe's forecast opens on the move with the most
+expected damage, and B from it goes straight back to the chosen unit.
 
 **Attacking where it stands / attacking a foe directly (site choice, Fire Emblem's).** A unit's own cell is always one of its stops (`reach.js`), so
 it can act without moving: choose the unit, then choose its own cell again (A, or a second tap) for the action menu. And with a unit chosen that
-has not moved yet, choosing a FOE (a tap on it, or A with the cursor on it) attacks it: the unit takes the stop that reaches the foe that costs
-least (its own cell first, then the path cost, then the lower cell number), walks there if that is not its own cell, and the forecast opens with
-the first move in its move list that hits that foe (a damaging move aimed at it, then a damaging move whose spread catches it, then the same two
-for status moves; a move that only lowers stats is never chosen this way, so nothing fires without a forecast). B steps back through the target,
-the moves, the action menu and the walk, as the menu path does. When nothing reaches the foe, the old behaviour stays (a tap cancels the
+has not moved yet, choosing a FOE (a tap on it, or A with the cursor on it) attacks it: the unit takes the cheapest stop from which a damaging
+move reaches the foe (else any move that hits it; its own cell first, then the path cost, then the lower cell number), walks there if that is not
+its own cell, and the forecast opens with its damaging move with the most expected damage on that foe (else the first move that hits it); nothing
+fires without the forecast's FIGHT. B goes back to the chosen unit in one step (the
+walk undone). When nothing reaches the foe, the old behaviour stays (a tap cancels the
 selection; A does nothing). No new command: the sim sees the usual `move` + `fight` (`model.js` directAttack), so replays and saves are untouched.
 
 **Win** when every foe unit has fainted. **Lose** when every one of yours has. (In M1 both sides cannot empty at once: a unit never takes damage from
@@ -43,7 +64,8 @@ its own move, and a counter only follows when its target is still standing. The 
 
 ## Moving: MOV and terrain (site choices)
 
-- **MOV** = 4, +1 if the species' base Speed is 100 or more, -1 if it is 50 or less, +1 if it is Flying type.
+- **MOV** = 4, +1 if the species' base Speed is 100 or more, -1 if it is 50 or less, +1 if it is Flying type. **Speed stages (rules version 3):**
+  +1 MOV for every 2 stages up (Agility +2 = +1 MOV), -1 MOV per stage down (String Shot), never below 1.
 - Each step costs: floor 1, tall grass 2, sand 2, water 1. Walls cannot be entered.
 - Water can only be entered by Flying types, Water types and Pokemon that can learn the ROM's water-crossing move (move 57).
 - A ledge can be jumped in its own direction only. The jump costs the landing cell's cost + 1.
@@ -55,26 +77,52 @@ its own move, and a counter only follows when its target is still standing. The 
 ## Fighting
 
 - **Damage, type matchups, STAB and stat stages** come from the Arena's battle engine (`previewDamage` over the ROM's own tables), one hit at a time.
-- **Accuracy and critical-hit chance (site choice).** They use the move's own accuracy (with the accuracy / evasion stages) and the move's own
-  critical-hit stage only. Abilities, items and weather do not change them in M1.
+- **Accuracy and critical-hit chance.** They use the move's own accuracy (with the accuracy / evasion stages) and the move's own critical-hit
+  stage; **rules version 3:** the engine's own ability and item hooks too (Compound Eyes, Keen Eye, Hustle, No Guard, Sand Veil ...), and a one-hit
+  KO move misses a target of higher level (the ROM rule). Weather does not exist on the grid.
+- **Abilities (rules version 3; the engine's hooks, `pokemonarena/js/engine_abilities.js`, on the ROM's ability slot of each unit).** Type
+  immunities from abilities (Levitate; Volt / Water Absorb heal 1/4; Flash Fire is fed and powers up the holder's Fire moves); contact abilities
+  (Static, Poison Point, Flame Body, Effect Spore, Rough Skin) on every contact hit, counters included; Intimidate at the start of its side's phase,
+  once on each foe within 2 cells; Sturdy / Endure; Inner Focus (no flinch), Shield Dust (no secondary), Serene Grace (double chance), Rock Head (no
+  recoil); status and confusion immunities (Limber, Insomnia, Vital Spirit, Immunity, Water Veil, Magma Armor, Own Tempo). The forecast shows an
+  immune target as 0 damage. Thunder Wave fails on a Ground type and a powder move on a Grass type as in the engine.
 - **Secondary effects, drain, recoil, status moves and berries** work: see "Status" below.
-- **Range (site choice).** A contact move hits an adjacent cell (range 1). A non-contact move hits range 1-2. A move that in the ROM hits "all
-  adjacent Pokemon" (target code 11) hits every unit next to the user, **your own included**. A move that in the ROM hits "both foes" (code 6)
-  hits the target and every foe next to it. Each target takes the full damage of one hit (no spread penalty).
-- **Moves that are off in M1 (site choice), shown greyed:**
-  - status moves other than raising your own stats, lowering a foe's stats, giving a major status or confusing (healing, screens, weather and the rest);
-  - damaging moves that are more than one plain hit: the user faints, a charge turn, a semi-invulnerable turn, a recharge or rampage turn, a crash
-    on a miss, two or more strikes, a delayed or a switching hit (`units.js` `offReason`). They wait for M2.
+- **Range (site choice).** A contact move hits an adjacent cell (range 1). A non-contact damaging move hits range 1-2. **Rules version 3:** a
+  status move, a stat-drop move (Leer, Growl, String Shot ...) and a sound move reach 1-3 (`reach.js rangeOf`; the move panel and STATUS show it).
+  A move that in the ROM hits "all adjacent Pokemon" (target code 11) hits every unit next to the user, **your own included**. A move that in the
+  ROM hits "both foes" (code 6) hits the target and every foe next to it; **rules version 3:** at 3/4 damage each when it hits more than one (the
+  engine's spread rule).
+- **Moves (rules version 3).** Every damaging move kind of the ROM now runs on the grid (`units.js gridKind`, `sim.js attack / afterUse`) except
+  Counter, Mirror Coat, Metal Burst, Bide and Nature Power; the support moves with no grid rule yet (weather, entry hazards, Substitute, Leech
+  Seed, Safeguard, Haze, Whirlwind / Roar, Baton Pass and the like: 99 of the Gen I-IV moves) stay greyed. The kinds:
+  multi-strike (2-5 by the engine's 35/35/15/15 odds, Double Kick 2, Triple Kick 3), recharge (Hyper Beam: the user's next phase is lost), rampage
+  (Thrash: one strike, then the user is confused), charge and semi-invulnerable moves (Solar Beam, Sky Attack, Dig, Fly: the strike lands now and
+  the user loses its next phase, the charge turn moved after the hit), the user faints (Self-Destruct, Explosion), crash on a miss (Jump Kick: 1/2
+  of the user's HP), Fake Out (the unit's first action of the battle only), Future Sight / Doom Desire (rolled now, lands at the start of the user's side's next phase),
+  U-turn (keeps the user's whole MOV), Focus Punch (fails if the user was hurt since its own phase), Sucker Punch (fails if the target cannot strike
+  back), one-hit KO moves (the ROM accuracy rule), Present (the engine's 40 / 80 / 120 or heal 1/4), Magnitude (the engine's draw). Self moves:
+  Recover-type heal (the ROM fraction), Rest, Protect / Detect (blocks every attack until its side's next phase; a second in a row fails), Endure,
+  Reflect / Light Screen (halve physical / special damage on the user until its side's next phase). A battle saved under version 2 keeps version 2's
+  greyed list (`units.js LEGACY_OFF_KINDS`).
 
   A greyed damaging move that is only out of range says NO TARGET in the move panel. Moves that raise the user's own stats work and use the ROM's
   stage changes.
 - **PP.** Each use costs 1 PP, however many units it hits. A move with no PP cannot be used.
 - **Counter (Fire Emblem rule, site choice).** After a single-target or both-foes attack, the unit attacked strikes back once if it is still standing
-  and has a damaging move that reaches the attacker from where it stands. It picks its best such move. A counter cannot be countered, and costs 1 PP.
-  All-adjacent moves (code 11) get no counter.
-- **The forecast** shows HP, the damage range (lowest roll to highest roll, no critical hit), the hit chance and the critical-hit chance for your
-  attack and for the counter, before you confirm. A move that will hit more than one unit shows x2, x3 ... next to its name, and every unit it will
-  hit stays dark on the map while you aim.
+  and has a damaging move that reaches the attacker from where it stands. It picks its best such move (or the move it EQUIPPED). A counter cannot be
+  countered, and costs 1 PP. All-adjacent moves (code 11) get no counter. **Rules version 3:** an asleep or frozen unit does not counter (a "fast
+  asleep" line, no draw); a paralysed one is stopped 1 in 4 and a confused one hits itself 33 in 100, both on the battle's own random stream; a unit
+  that FLINCHED loses its counter, not its next phase.
+- **Follow-up (rules version 3; Fire Emblem's doubling).** When the attacker's effective Speed (stages, paralysis) is at least 1.5 times the
+  defender's, it strikes again after the counter; when the DEFENDER is that much faster, it counters twice. One extra strike at most, only on a
+  single-target move that is not a recharge, charge, crash or U-turn move.
+- **The forecast** shows, for your unit and the defender: the move each uses (your move; the counter the defender will use, or NO COUNTER), HP as
+  "now {RIGHT} after" (the HP left if the highest roll lands; red when that is 0), the damage range (lowest roll to highest roll, no critical hit)
+  with the ROM type chart's verdict as an arrow ({UP} super effective, {DOWN} not very effective, x0 no effect), the hit chance and the
+  critical-hit chance, before you confirm. The defender panel always holds a FOE. A move that will hit more than one unit shows x2, x3 ... in your
+  DMG row and lists every unit it will hit under the forecast (HP now {RIGHT} after, damage); your own units in that list are red and a FRIENDLY
+  FIRE line warns. While you aim, every unit the aim does not hit is drawn dimmed. FIGHT and BACK: the chosen chip is the ROM's selected panel with
+  the ROM ring and arrow; the other is the plain panel under the GBA's brightness decrease, so the two never look alike.
 - A unit at 0 HP faints and leaves the map.
 
 ## Status (`status.js`)
@@ -83,9 +131,9 @@ its own move, and a counter only follows when its target is still standing. The 
 |---|---|---|
 | Which moves | a damaging move's secondary effects (status, confusion, flinch, Tri Attack, stat changes) at the ROM's own chance; drain and recoil at the engine's percent; a status move aimed at foes (target code 1 or 6) that gives a major status (sleep, poison, toxic, burn, paralysis), confuses, or lowers stats | ROM move table through the engine (`engine_data.js` ADDITIONAL / EFFECTS / MOVE_ARGS) |
 | Status numbers | sleep 1-3 turns, freeze thaws 1 in 5, paralysis stops 1 in 4, poison 1/8, toxic n/16 growing, burn and frostbite 1/16, confusion 2-5 turns hitting itself 33 in 100 with a 40-power typeless hit; burn halves physical and frostbite special damage | the engine's values (`engine_data.js` E), copied into `status.js` |
-| Who is immune | Fire to burn; Ice to freeze and frostbite; Poison and Steel to poison; Electric to paralysis; a unit with a status cannot take another | engine `setStatus` (abilities, weather and terrain are not modelled) |
+| Who is immune | Fire to burn; Ice to freeze and frostbite; Poison and Steel to poison; Electric to paralysis; a unit with a status cannot take another; rules version 3: the abilities above | engine `setStatus` and the ability hooks (weather and terrain are not modelled) |
 | WHEN (site choice) | the ROM checks status at each move attempt; here a phase is that attempt. At the start of a side's phase, each of its units in order: poison / burn / frostbite take HP, then sleep, freeze, flinch, confusion and paralysis decide whether it may act this phase. A unit that may not is marked done (greyed) and the cursor skips it. A side none of whose units may act passes straight on | **site choice** |
-| Flinch (site choice) | a flinch costs the target its next phase; a counter hit never flinches | **site choice** |
+| Flinch (site choice) | rules version 3: a flinch cancels the target's counter to that attack; version 2: it cost the target its next phase | **site choice** |
 | Status moves (site choice) | aimed like a damaging move of the same target code; accuracy per target; no damage, so no counter | **site choice** |
 | Berries | a foe's ROM held berry: Oran-type (its ROM amount) and Sitrus (1/4) at half HP or less, the status cures, Persim and Lum; eaten once | ROM item hold effects (`engine_items.js` HOLD) |
 | After a battle (site choice) | status and confusion end with the battle; only HP is carried | **site choice** |
@@ -103,17 +151,26 @@ poison 25, confusion 30, 6 per stage of a drop while the stat is above -2), and 
 walks toward the nearest of your units, nearest by its OWN walk (a ledge it cannot climb back is not a way to you), and waits. The enemy draws no random
 numbers of its own. Only the battle rolls are random.
 
+**Rules version 3 (Fire Emblem / FFT's documented AI):** the knock-out bonus is scaled by the chance of the knock-out (hit chance x the share of
+rolls that kill), and a stop where the counter is expected to KILL the attacker costs its whole HP pool, so a foe no longer walks into a counter that
+kills it; an attack worth nothing or less is not taken. Stat drops (Leer, Growl) are used like status moves, and self moves (Harden, Recover,
+Protect ...) where the unit stands. Equal scores go to the stop fewer of your units can strike next phase, then the better terrain (DEF + AVO), then
+focus fire. A unit below a third of its HP with nothing worth doing pulls back to the safest stop; after acting, a unit with MOV left steps to the
+safest stop it can reach.
+
 ### Foe AI tags (genre track; site choices)
 
 Each story trainer's party carries one tag (`story.manifest.json` `trainers[].ai`, default ZONE). A wild Pokemon, an extra wild Pokemon and every foe of the
-quick battle are CHARGE (the rule above). The STATUS screen of a foe names its tag (AI CHARGE / HOLD / ZONE / GUARD / BOSS).
+quick battle are CHARGE (the rule above). Page 2 of a foe's STATUS screen says its tag in plain words: CHARGES AT YOU (charge), NEVER MOVES
+(hold), WAITS TILL PROVOKED (zone), STAYS AT ITS POST (guard), LEADER: STAYS AT POST (boss).
 
 | Tag | Behaviour |
 |---|---|
 | CHARGE | the rule above; on an equal score it hits a unit already hurt, then the one left with the lowest HP (focus fire) |
 | HOLD | never moves; attacks what is in reach from where it stands |
-| ZONE | the trainer's party sleeps (HOLD) until one of your units stands in a cell any of them could hit, or one of them is hurt; then it CHARGES. A party with no walk to any of your units at all (Sprout Tower 2F's two halves) does not wait: it walks to the cell of its own floor nearest you |
-| GUARD / BOSS | stays within 1 cell (or its starting distance) of the trainer's spot; fights what comes; below a third of its HP it falls back to the spot. The objective boss is BOSS |
+| ZONE | the trainer's party sleeps (HOLD) until one of your units stands in a cell any of them could hit, or one of them is hurt; then it CHARGES. Rules version 3: it also wakes on turn 4 by itself (`ai_tags.js WAKE_TURN`), and the whole stage wakes once the objective boss is hurt. A party with no walk to any of your units at all does not wait: it walks to the cell of its own floor nearest you |
+| GUARD | stays within 1 cell (or its starting distance) of the trainer's spot; fights what comes; below a third of its HP it falls back to the spot |
+| BOSS | as GUARD, but (rules version 3) it never falls back, always fights what it can reach, and focus-fires. The objective boss is BOSS |
 
 The tags choose among the same (stop, move, target) candidates; they draw no random numbers, so a replay is unchanged.
 
@@ -132,15 +189,87 @@ taking a different action, not for re-rolling the same one.
   **overworld follower sprite**, 32x32, with its ROM walk frames), the party icons in the windows, the ROM's window frame, fonts, HP bar, type badges,
   the "!" emote, the battle background and front sprite on the title, and every battle message (the ROM's own lines, filled with ROM names and ROM
   words: the stat names and the adverbs are the ROM's too).
-- **The ranges** are shown by darkening the map's own pixels the way the GBA's brightness-decrease blend (BLDY) does: each colour is taken back to the
-  ROM's 5-bit value and lowered by the hardware's rule, so every pixel is a colour the GBA itself would show for that ROM pixel (the screen test checks
-  every pixel of every key frame). Reach: EVY 8 of 16, steady. The attack ring around a reach and the cells a move can be aimed at: EVY 12, blinking.
-  The cells a chosen aim hits: EVY 12, steady. A foe's range: its stops EVY 8 steady, its attack ring blinking. Units that have acted: EVY 6. No
-  colour is painted on. **Pending the owner's ruling**: plan §6.3's default is to blink the cell's own metatile with no darkening.
-- The cursor is the four corners of the ROM's window frame. The unit under the cursor is drawn on top of the others.
-- Your units' window opens on the left, a foe's on the right.
+- **The ranges** are TINTED with the GBA's alpha blend (BLDALPHA): each cell's own ROM pixels and one ROM colour, both taken to their 5-bit
+  values, are mixed by the hardware's rule `min(31, (pixel * EVA + colour * EVB) >> 4)`, so every pixel is still a colour the GBA itself would show
+  (the screen test checks every pixel of every key frame). The colours are the ROM's: blue = the Water type badge's blue, purple = the Poison
+  badge's, red = the ROM text palette's red. Your reach: blue (EVA 8 / EVB 8). Its attack ring: red (9 / 7). A foe's reach: purple (8 / 8), its
+  attack ring deep red (7 / 9). Aiming: the cells a move can be aimed at red (10 / 6), the cells a chosen aim hits deep red (5 / 11). The danger
+  zone: red (12 / 4) with a 2-px red edge. All steady: nothing blinks (a picture taken mid-blink read as a checkerboard). Units that have acted:
+  the brightness decrease (BLDY) at EVY 6. **Owner's ruling still pending (plan §6.3)**: the old default darkened with BLDY only and blinked; this
+  is the owner's own request ("difficult to tell what is selected") answered with Fire Emblem's blue / red, and it reverts by setting
+  `screen.js TINT` back.
+- **The side mark** (Fire Emblem blue / red, Three Houses' bar under the unit): under every unit the cell's pixels at its feet are blended toward
+  its side's colour (yours blue, a foe red) in an ellipse, and a 14x4 HP gauge sits at its feet: a frame in the side colour around the ROM HP bar's
+  own fill colour (green / yellow / red by the ROM rule). Two Totodiles on opposite sides never look alike. A unit with raised or lowered stats
+  shows the ROM font's {UP} / {DOWN} beside its gauge (blue up, red down); a unit's status icon sits at its sprite's top-left.
+- The cursor is the four corners of the ROM's window frame, each with a 1-px halo in the ROM's white (it reads on dark tiles and on the tints),
+  and the ROM font's {DOWN} arrow bobbing over the cell (over the unit's head when one stands there). The unit under the cursor is drawn on top.
+- Your units' window opens on the left, a foe's on the right. Its name row carries the ROM status icon and the stage arrows; the HP numbers sit
+  beside the bar, which narrows by a tile when the numbers have 3 digits. A unit holding an item shows that item's ROM icon under its type badges.
+- **The turn tag** reads TURN n and FOES k (foes still standing), then READY a/b (your units that can still act / your units), ENEMY in the enemy
+  phase, or FOE RANGE. It goes to the corner (top-right, bottom-right, top-left, bottom-left, in that order) that covers neither the cursor's cell
+  nor the selected unit nor the unit window with its type badges nor an open menu. The terrain window counts the ROM frame drawn 6 px outside every
+  window when it looks for a free corner, so it never covers a type badge.
+- **The STATUS screen** has three pages (LEFT / RIGHT, L / R, or a tap on the page arrows at its top right; R on the last page closes it, as R opened it; UP / DOWN pick a move on page 3):
+  1. the ROM front sprite, name, level, HP, types, status, MOV, the held item, the five stats as they stand (the stage applied by the Gen III ratio
+     (2+n)/2 or 2/(2-n), the number blue when raised and red when lowered, with {UP}n / {DOWN}n), and every move with its range and PP;
+  2. the ROM ability (name and the ROM's long description), the ROM nature (the stat it raises in blue, lowers in red), and for your units EXP,
+     EXP to the next level (the ROM growth-rate table) and the ROM EXP bar; for a foe, its AI tag in plain words;
+  3. every move: the ROM type badge, name, the ROM category icon (physical / special / status), POW, ACC (-- for a move that never misses or has no
+     fixed power) and PP; the chosen move's range, the ROM description, and why a greyed move is greyed (UNAVAILABLE: a move this game does not run
+     yet; NO PP).
+- **The move list** names the unit choosing (its ROM icon and name on a tab), and its detail pane shows the ROM type badge and category icon,
+  POW and ACC, the range, and why a greyed move is greyed (UNAVAILABLE, NO PP, NO TARGET). PP is in the list only.
+- **Messages** carry the ROM's "more text" arrow (the battle box's own, from the ROM) while they wait, and a name plate (a ROM window with the
+  trainer's ROM class and name) when a trainer speaks: the intro lines, the challenge, and the defeat lines after a story battle. When the speaker
+  stands where the bottom box would cover them, the box is drawn at the top of the picture.
+- **Phase banners** go to the band (middle, top or bottom) that covers the fewest units. While your PLAYER PHASE banner shows, the camera centres
+  your lead unit; a wild battle (no trainer line) first pans to where the foes stand.
+- In the enemy phase a strip at the top-left says NEXT, shows the foes still to act in order (the ROM menu icons at half size), underlines the next
+  one in red and names it.
+- The map menu's STATUS panel lists every unit in Speed order with its name, {LV}, HP (red at a quarter or less) and Speed.
 - Idle units face the camera. While the leader's challenge is read, the camera shows his side of the map.
 - After every hit the HP bar's final value stays on screen for a moment (A skips it); the two windows stay open from an attack into its counter.
+
+### The battle presentation (tfix-4; site choices on ROM pictures, sounds and lines)
+
+- **An attack, in order** (HGSS's order): the two windows open; the ROM line "X used Y!" types itself in with the ROM "!" over the attacker, who turns
+  to its target; then the **strike**: the attacker lunges toward the target and connects at 45 % of the step (`STRIKE_CONTACT`); on that frame the
+  target blinks (the GBA brightness increase, BLDY on the 5-bit colour, so the pixels stay GBA colours), its **damage number** rises over it in the
+  ROM font (white in the ROM's dark text colour; a critical or super-effective number in the ROM red), a critical or super-effective hit **shakes**
+  the picture, and the hit sound and the HP drain start. The attacker eases back to its tile under the drain. The lunge curve is sampled over the
+  step's own length, so it reaches exactly 4 px and returns to 0 px at every speed. A status move is a hop in place.
+- **A miss**: the target sidesteps, **MISS** rises over it, and the dodge sound plays on the contact frame; then the ROM's miss line.
+- **The ROM move animation** (ANIM, the battle map menu; stored as `tactics.anim`): **ON** (the default) plays the move's own ROM battle animation as
+  a **cut-in** (Fire Emblem's battle animations): the ROM battle background, both Pokemon drawn by the animation itself, the two ROM healthboxes and
+  "X used Y!" in the ROM message box, with the script's own sounds and cries (Growl plays the user's cry). It uses the Pokemon Arena's animator
+  (`pokemonarena/js/move_anim.js`, unchanged), and only for an animation its coverage marks playable; anything else, and every strike until the
+  animator has loaded, plays on the map. A, B or START ends a cut-in; the strike then lands at once. **MAP**: no cut-in, the move's ROM sounds
+  still play. **OFF**: no move sounds. Never in SKIP speed or VERSUS. A status condition taking hold plays its ROM status animation's sound.
+- **A faint**: the Pokemon slides down out of its place (cut at the line it stood on), at least `FAINT_FLOOR` (40) frames at any speed but SKIP.
+- **The stage's end** is held over the map before the result: a win shows the **VICTORY** banner with the ROM's own "You defeated X!" line under it
+  (the victory music starts with it), a loss fades the map toward black (BLDY) under the defeat fanfare. At least `CLEAR_FLOOR` (90) frames; A ends
+  it after its first quarter.
+- **Text** types itself in at the ROM's fast text speed (one letter a frame) times the battle speed (2 at 2x, 4 at 4x, the whole line in SKIP). The
+  first A shows the whole line, the next moves on.
+- **The send-out**: nobody stands on the map before it. The foes come out one after another, a trainer's out of the ROM Poke Ball (the ball drops onto
+  the cell and opens; the ball-open sound and the Pokemon's cry), a wild one simply appears with its cry; then your squad out of their balls. The camera
+  watches each side come out, centred on the middle of its units. RETRY
+  skips the trainers' lines (it starts at the send-out); START while a stage opens skips the whole opening, straight to the first phase banner.
+- **An item used** in battle: the camera goes to the unit and its HP window opens, so the HP it gets back is seen filling, under the
+  ROM item-use sound.
+- **Names**: a trainer whose ROM name is a placeholder (the rival's "???" / {FD}{06}) is named as the ROM's own rival dialogue names him (read at run
+  time, `romlines.js`), else RIVAL; the ROM's PKMN ligature in a class name ("{PK}{MN} Trainer") is spelled out "Pokemon" as the ROM's dialogue does.
+- **The EXP screen** says **VICTORY** and the turns the stage took. Each member's ROM EXP bar (the SoulGold healthbox's own, cut out of the Arena's
+  battle UI picture) fills from the EXP it had to the EXP it has, the level counting up as each bar fills (SE-EXP, then SE-EXP-MAX at a level); A
+  finishes the fill. Then a page per member that grew: the ROM's "X grew to Lv. N!" with a window of each stat's new value and its rise (FE's
+  level-up screen) under the level-up fanfare, then the ROM's "X forgot A..." / "X learned B!" for each move that changed. The evolution scene and
+  the choice of the move to forget are other tracks' (see the README).
+- **A lost stage**: the map goes to black and the ROM's white-out lines ("PLAYER is out of usable Pokemon!" / "PLAYER whited out!"), one page an A;
+  then the ROM's "You lost to X!" (wrapped to the width left of RETRY / BACK), a summary window (the stage, the turn it ended on, the foes still
+  standing) and RETRY / BACK.
+- **Cries**: a unit sent out, a fainting unit, a STATUS card, a member card, the recruit card under the cursor, the starter at its YES / NO prompt, a
+  Pokemon that joins.
 - The camera stops above the map's last row that holds an open cell (on this map, the black wall row under the door).
 - The few words that are not in the ROM (POKeMON TACTICS, PLAYER PHASE, TURN 1, FIGHT, WAIT, END TURN, RANGE 1-2, NO TARGET, the forecast's HP / DMG /
   HIT / CRIT, ...) are listed in `js/words.js` and drawn in the ROM font.
@@ -159,7 +288,7 @@ when a save exists (the newer of the campaign save and the quick battle's suspen
 | Stage names | the ROM's own map-section names (the town / route name the game shows), read through the ROM's section-name table | ROM |
 | Story text | each trainer's ROM intro line (its `trainerbattle` intro pointer, or the message its script shows just before the battle) at the start, the camera on that trainer; each trainer's ROM defeat line after the win. A name the game fills in at run time (the player's) is left out of a line | ROM |
 | Deploy | up to 4 of your roster, chosen before each stage (default: the first 4) | **site choice** |
-| EXP | each foe that faints pays its ROM EXP P = floor(floor(yield x L / 7) x 3 / 2) (the Gen III trainer-battle formula with the ROM's EXP yield of the foe's species and the foe's level) **once, shared**: every one of your units that fought it (any event between the two in the battle: a hit, a counter, a miss, a status move, a status or stat change it caused, or a hit the foe aimed at it; fainted units included, since they are back after the stage) is a participant; the KO-er (the unit whose hit is the event right before the faint, or, for a faint from poison / burn, the unit that gave the status) takes a kill bonus of floor(P / 2); the rest is split equally among all participants, the KO-er included, the remainder to the KO-er (no KO-er: to the lowest-numbered participant). A lone KO-er gets all of P, as before. A foe that never faints pays nothing, so hitting or buffing for EXP cannot be farmed. The EXP screen shows each member's KO and ASSIST EXP (foes in brackets) | ROM tables + ROM split (Gen III `getexp`: the EXP divided among the Pokemon that fought, pokeemerald `battle_script_commands.c` Cmd_getexp) + **site choice** (the kill bonus, Fire Emblem's; participation on the grid; fainted units share) (`progress.js` expSplit) |
+| EXP | each foe that faints pays its ROM EXP P = floor(floor(yield x L / 7) x 3 / 2) (the Gen III trainer-battle formula with the ROM's EXP yield of the foe's species and the foe's level) **once, shared**: every one of your units that fought it (any event between the two in the battle: a hit, a counter, a miss, a status move, a status or stat change it caused, or a hit the foe aimed at it; fainted units included, since they are back after the stage) is a participant; the KO-er (the unit whose hit is the event right before the faint, or, for a faint from poison / burn, the unit that gave the status) takes a kill bonus of floor(P / 2); the rest is split equally among all participants, the KO-er included, the remainder to the KO-er (no KO-er: to the lowest-numbered participant). A lone KO-er gets all of P, as before. A foe that never faints pays nothing, so hitting or buffing for EXP cannot be farmed. The EXP screen shows each member's breakdown in four labelled columns: KOs (foes it knocked out), KO EXP, ASSISTS (foes it fought that another unit knocked out), ASSIST EXP; KO EXP + ASSIST EXP = its EXP. A member that grew says LV UP and the level-up fanfare (947) plays; no one evolves on the EXP screen (see Promotion) | ROM tables + ROM split (Gen III `getexp`: the EXP divided among the Pokemon that fought, pokeemerald `battle_script_commands.c` Cmd_getexp) + **site choice** (the kill bonus, Fire Emblem's; participation on the grid; fainted units share) (`progress.js` expSplit) |
 | Exp. Share / Lucky Egg | not on the grid: their hold effects (ROM 25 / 39) are not in `items.js` GRID_HOLD, so a member cannot hold either in a battle, and the split above has no Exp. Share term | **site choice** |
 | Level-up | the ROM growth-rate table of the species (`pack.exp`); several levels at once if the EXP allows | ROM |
 | Moves | a member always knows the last four level-up moves of its level (the ROM learnset): the newest four are learned automatically | ROM + **site choice** |
@@ -196,14 +325,14 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 | Wild EXP | floor(yield x L / 7), the Gen III wild formula (no trainer bonus) | ROM tables |
 | Wild recruit | after a won wild battle, one of the wild Pokemon you beat may join (or SKIP); at most 12. No starter-family species (the three starters and their ROM evolutions) is ever offered, since HGSS gives exactly one starter | **site choice** |
 | Running | B on a wild battle's deploy screen runs away (back on the map) | **site choice** |
-| HP between battles | **changed from story v1**: after a won battle each member keeps the HP it ended with (a fainted one keeps 1 HP), and a level-up does not heal. The **Pokemon Center** restores everyone (the town's own ROM Center map, its nurse and people, is drawn behind the message). Losing a battle changes nothing | **site choice** |
+| HP between battles | **changed from story v1**: after a won battle each member keeps the HP it ended with (a fainted one keeps 1 HP), and a level-up does not heal. The **Pokemon Center** restores everyone (the town's own ROM Center map, its nurse and people, is drawn behind the message). Losing a battle changes nothing (except, with the rule feature `catch`, its catches and the bag: "Catching") | **site choice** |
 | Party | the roster with HP; A on a member shows its card (the ROM front sprite, level, HP, the five stats under the ROM's own stat words, the moves with PP); SWAP then another member swaps the two (the order is the deploy screen's default) | **site choice** |
-| Mart | not in world v1 (deferred: no items in battle yet) | -- |
+| Mart | <!-- [mart] --> a town with a POKé MART in the ROM has a **MART** row on its menu (Johto: Cherrygrove, Violet; Kanto (Ultra Violet): Viridian, Pewter, Cerulean). BUY / SELL / QUIT with the ROM's own shop: its stock, prices, lines and windows; see "Money, Marts, items" | ROM + **site choice** |
 
 **The save** (schema 3 = these world fields + the items fields below; see Items) (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
 `{ kind: 'story', stage, node, ... }` or `{ kind: 'wild', stage: -1, node, foes: [{ species, level }], ... }`. A schema-1 save is **migrated on
 load**: you stand on the node of the last stage you cleared (New Bark when none), a battle in progress becomes a story battle on its stage's node, and
-everyone is at full HP; it is written back as schema 2 (and then through schema 6, whose friend's battle at New Bark is stage 0: the old
+everyone is at full HP; it is written back as schema 2 (and then through schema 8, whose friend's battle at New Bark is stage 0: the old
 stage i is stage i + 1, the count one more). CONTINUE returns to the world map at the saved node (or into the battle in progress).
 
 ## Zones: choose a starting zone (Johto, Kanto)
@@ -230,7 +359,7 @@ trainers, lines, Pokemon pictures, maps, tilesets, region map and wild tables ar
 | Kanto stages | the FireRed walkthrough: Oak's lab (the rival) -> Route 22 (the rival, where the ROM puts him: his coord event fires once the Pokedex is given, var 0x4054 = 1) -> Viridian Forest (Rick + Doug; Sammy + Charlie) -> Pewter Gym (Camper Liam, then Brock) -> Route 3 (Colton, Ben, Janice; Sally, James, Calvin) -> Mt. Moon (Josh, Marcos; a Rocket grunt + Super Nerd Miguel) -> Cerulean City (the rival) -> Nugget Bridge (Timmy, Reli, Ethan) -> Cerulean Gym (Luis, Diana, then Misty). Every trainer, party, level and line is the ROM's: NO level band and no scaling, except the Route 22 rival at L4 under the difficulty curve (see "Difficulty curve": he now comes right after the lab) (Brock is Geodude 12 / Onix 14, Misty Staryu 18 / Starmie 21). Mt. Moon 1F's Bug Catcher Kent and B2F's second Rocket grunt (trainer 352) are not in a stage: each stage's rectangle is split in two by cave walls, and they stand in the half with no walk to the other foes (measured: a unit's reach flooded from the deploy cell); they answer NO BATTLE HERE | ROM + **site choice** (which trainers share a stage) |
 | Kanto deploy cells | Route 3 east, Mt. Moon 1F and B2F start the player on a cell this site picked (`entryCell`) from which every foe of the stage can be walked to (Route 3 east's old cell was shut in by one-way ledges: 21 of 448 cells reachable, no foe) | **site choice** |
 | Kanto player anchor | a route with no ROM warp in its rectangle starts you at a map cell this site picked (`entryCell`), on the side you walk in from | **site choice** |
-| Kanto world picture | Ultra Violet's own region map: its LZ77 tiles and 30x20 tilemap with the palette the town-map code loads (code ref 0x0C02EC). A node's box is its map section's box in FireRed's section grid (towns and routes in layer 0, Viridian Forest and Mt. Moon in the dungeon layer), drawn 4 cells right and 4 down (measured by overlay: each town's dot sits in its box). Route 2's three cells surround the forest's cell, so Route 2's box is its south cell (`gridBox`) | ROM + **site choice** (Route 2's box) |
+| Kanto world picture | Ultra Violet's own region map: its LZ77 tiles and 30x20 tilemap with the palette the town-map code loads (code ref 0x0C02EC). A node's box is its map section's box in FireRed's section grid (towns and routes in layer 0, Viridian Forest and Mt. Moon in the dungeon layer), drawn 4 cells right and 4 down (measured by overlay: each town's dot sits in its box). The town map's black backdrop and white rule at the picture's edges (where FireRed draws its own frame) are filled with the map's own edge tiles repeated, in whole 8-px tiles (the first plain tile within 4 inward, so the corner button is not repeated): the world map covers the whole 240x160 (`fillFrame`, world_frlg.js). Route 2's three cells surround the forest's cell, so Route 2's box is its south cell (`gridBox`) | ROM + **site choice** (Route 2's box) |
 | Kanto roads, unlocks, Centers | the roads are Ultra Violet's map connections and warps (the forest through its two gates); Viridian, Pewter and Cerulean have their ROM Centers. A new run is in Pallet Town until the lab battle is won; then Route 1, Viridian, Route 22, Route 2 and Viridian Forest open together, Pewter once the forest is cleared, and each later node when the stage before it is cleared | ROM + **site choice** (the unlock counts) |
 | Kanto wild Pokemon | each route's own Ultra Violet land table (Route 1 Pidgey / Rattata 2-5, Route 22, Route 2, Viridian Forest, Route 3, Mt. Moon, Route 4, Route 24), fought on that route's map (a rectangle and two cells this site picked) | ROM + **site choice** (the field) |
 | Kanto music | each place plays its Ultra Violet map header's music when the SOUND panel's soundtrack is Ultra Violet; with the SoulGold soundtrack (the Arena's sound system plays one ROM's songs at a time) it plays SoulGold's song of the same Kanto place (HGSS Kanto music, from the hidden zone below), else the town theme. Battles: FireRed's trainer classes mapped to the rule's roles (Leader 84, Elite Four 87, Champion 90, the rival 81 / 89, Team Rocket 85), each soundtrack its own song for that role. Cries: the SoulGold Pokemon of the same species (none for a Pokemon SoulGold lacks) | ROM + **site choice** (the fallback, the class roles) |
@@ -241,9 +370,31 @@ Route 3 -> Route 4 -> Cerulean with level bands (the ROM levels mapped linearly 
 Pokemon of that level can be, moves re-derived); its world picture stitched from SoulGold's Kanto overworld maps (SoulGold has one region map, Johto's);
 its wild tables borrowed from Johto routes; its music SoulGold's map headers.
 
-**The save** is **schema 4**: `run.region` names the zone (`'johto'`, `'kanto-uv'`, or the hidden `'kanto'`); `run.at` and a battle in progress are
+**The save** was **schema 4**: `run.region` names the zone (`'johto'`, `'kanto-uv'`, or the hidden `'kanto'`); `run.at` and a battle in progress are
 checked against THAT zone's nodes and story length, and the roster against THAT zone's ROM (a Kanto save is checked against Ultra Violet's species). A
-schema-1/2/3 save is migrated to Johto (the only zone there was). One save slot holds one run: a NEW GAME in any zone replaces it.
+schema-1/2/3 save is migrated to Johto (the only zone there was). ~~One save slot holds one run: a NEW GAME in any zone replaces it.~~ Replaced by
+**one run per zone** (the saves track, below).
+
+## Saves, the title and the campaign screens (saves track; site choices)
+
+| Rule | Value |
+|---|---|
+| Title | at most 7 rows (`campaign.js TITLE_MAX`), 16 px apart and never under 14 (the ROM font is 13 tall): CONTINUE (when a run is saved), NEW GAME, the held run's zone (when one is held), QUICK BATTLE (RESUME QUICK BATTLE when one is suspended: its own row, so a suspended quick battle never hides CONTINUE), VERSUS, TRAINER, OPTIONS. OPTIONS holds CONTROLS, SPEED, SOUND, EXPORT SAVE, IMPORT SAVE, BACK |
+| CONTINUE's summary | beside the menu while CONTINUE (or the held run's row) is under the cursor: the zone, the place you stand on, STORY a/b, TIME h:mm (the run's play time: frames on the map, menus and battles, not the title) and the party's ROM icons |
+| One run per zone | NEW GAME in the zone of a saved run asks YOUR JOHTO (KANTO) RUN WILL BE ERASED. / START A NEW GAME? on NO. A run in another zone is never erased: it moves to the held slot (`tactics.campaign.v1.held`). A replaced run is kept aside, never deleted (`.old`, `.old.2`, `.old.3`) |
+| Schema 7 (integrated v1: 5 = the story, 6 = the MART / catch fields, so the saves track's fields are 7) | `run.last` = the id of the last cleared stage (cleared is restored from it, so a reordered story keeps your progress); a story battle carries `stageId` and `sum` (FNV-1a of the stage's manifest entry): a battle whose stage changed is set aside (CONTINUE says THIS STAGE CHANGED SINCE IT WAS SAVED. / THE BATTLE WAS SET ASIDE.) and the run still loads. Optional `run.time` (play-time frames), `run.box` (at most 36), `after` (below). A schema-4 save is migrated |
+| After a battle | the rewards (EXP, levels, items, a cleared stage) go into the run the moment the battle ends; the result screens (story lines, EXP, items, recruit) are saved as `after`, so a reload comes back to the same screen with the same rewards, never into the finished battle. A WON / LOST is counted once per battle id (`tactics.stats.last`) |
+| Refused saves | a save that fails its checks is kept aside as `.bad` (then `.bad.2`, `.bad.3`: the newest three) and the title says THE SAVED RUN COULD NOT BE LOADED. / IT WAS KEPT ASIDE (EXPORT SAVE). A write the browser refuses says NOT SAVED / THIS BROWSER IS NOT KEEPING SAVES on SAVE, and PROGRESS IS NOT BEING SAVED otherwise, in the picture |
+| Keeping saves | after the first save the page asks `navigator.storage.persist()`. EXPORT SAVE downloads every `tactics.*` save (backups included) as one JSON file; IMPORT SAVE reads one back (the runs it replaces are kept aside first) |
+| One tab | the last tab opened (or the one where A: PLAY HERE was pressed) owns the save (BroadcastChannel `tactics.owner` + the storage event); another tab shows THIS GAME IS OPEN IN ANOTHER TAB. and writes nothing |
+| The A that ends a battle | for 300 ms after a battle ends (its story lines, the loss, or the map after a retreat appear), and again as each result screen appears (EXP, items, supports, promotion, RECRUIT), an A or START from a real key, pad or click is ignored. RECRUIT opens on SKIP, DEPLOY on BEGIN, and arriving at a stage opens its menu (one A = DEPLOY, never the battle) |
+| One selection rule | the cursor's panel is the only highlighted one (the ROM `sel` fill + the ROM red ring); a state is a word on the panel (DEPLOY: IN / OUT; PARTY: SWAP, and the header asks MOVE TO WHERE?). The dark ROM text measures >= 4.5:1 on both fills (`pokemonTactics_saves_test.mjs`) |
+| The node menu | at most 7 rows, scrolling with the ROM {UP} / {DOWN} arrows; a stage row is its number (right-aligned) and its own title: the stage's last ROM trainer (class + name) and +N for the others. The stage under the cursor is previewed: the place, the objective (and its boss), FOES n and their level range |
+| The map | the squares that are no node of this game are dimmed (BLDY EVY 9); NEXT shows where the story waits and whom |
+| Summary | PARTY -> a member: INFO (ROM type badges, held item, ROM ability name + its ROM short text, nature, EXP. POINTS, NEXT LV., the five stats) and MOVES (LEFT / RIGHT; each move's ROM type badge and category icon, PP, POW, ACC; the ROM description of the move under the cursor). L / R: the next member. Its top row: the page name, SWAP (INFO only), SUPPORT, the other page's tab (nothing is drawn over the stats or the move text). Nature and ability are the record rule's (nature 0, ability slot 0) |
+| RECRUIT | shows the candidate under the cursor: its ROM types, HP, stats and the moves it would know |
+| BOX | at a Pokemon Center: the one PC box `run.box` it shares with the [catch] PC row (420 places, the ROM PC's 14 x 30; was 36 before integrated v1); A on a party member boxes it (never the last one), A on a boxed one takes it back, SELECT releases (asked, on NO). A recruit with a full party (12) goes to the box (THE PARTY IS FULL. / IT WAS SENT TO THE BOX.) |
+| Other screens | an empty BAG says NO ITEMS; a zone whose ROM has not arrived says CHOOSE TO LOAD, then LOADING n%; a wild DEPLOY names each wild Pokemon and its level; the starters show their ROM type badges and level under their name window |
 
 ## Items and drops (items track)
 
@@ -258,7 +409,7 @@ offsets and rules only.
 | Drops | a foe that carries an item shows the ROM item icon (half size) over its sprite. Knocked out, it DROPS the item into the stage's loot (`state.loot`) whoever knocked it out; an item it used up first (an eaten berry) is gone | **site choice** (Fire Emblem) |
 | Wild Pokemon | a wild unit's held item is its species' ROM held items, common at 50 %, rare at 5 % (both slots the same item: always), rolled when the stage begins on the stage seed's own draw (`drops.js`; the sim's rng is not advanced), so the marker is known before any fight | ROM data + Gen III rule |
 | Spoils | a won stage also gives, for every foe knocked out, its species' ROM wild held item at the same 50 % / 5 % rates (seeded by the battle) | **site choice** over ROM data |
-| The stage's end | the loot and the spoils go into the BAG; the bag as the battle left it (medicines spent) and each deployed member's held item as it ended (a berry eaten is gone) are kept. A lost stage changes nothing | **site choice** |
+| The stage's end | the loot and the spoils go into the BAG; the bag as the battle left it (medicines spent) and each deployed member's held item as it ended (a berry eaten is gone) are kept. A lost stage changes nothing (with the rule feature `catch`: its catches and the bag as it left it are kept, "Catching"; under the rule feature `items3` the bag stays as the battle left it, except that an item used on a Pokemon comes back, since the roster does: "Money, Marts, items") | **site choice** |
 | The ITEM action | in a campaign stage, a unit may spend its action on an HP medicine from the bag (Potion 20, Super Potion 60, Hyper Potion 120, Max Potion all: the ROM's holdEffectParam, checked against the ROM descriptions), on itself (Fire Emblem's Vulnerary). Greyed at full HP | ROM amounts + **site choice** |
 | The BAG | from the story map (the BAG chip, or R / Select / X): the ROM pockets in the order Medicine, Berries, Battle items, Items, Balls, TMs, Mega stones, Key items; A on an item that works held -> choose who holds it (what that member held goes back to the bag); TAKE -> a member's held item back to the bag | **site choice** |
 | Messages | the ROM's own battle lines: "... restored its health using its ...!" (a berry), "... restored a little HP using its ...!" (Leftovers, Shell Bell), "... hung on using its ...!" (Focus Sash), "... was hurt by the ...!" (Life Orb), "... used ...!" + "...'s HP was restored." (a medicine), "... obtained ...." (a drop) | ROM |
@@ -266,6 +417,90 @@ offsets and rules only.
 **The save, schema 2**: as schema 1 plus `run.bag = { [itemId]: count 1..999 }`, `run.roster[i].held` and, for a battle in progress, `battle.bag`
 (the bag the stage began with, so the replay is exact). A schema-1 save is MIGRATED on load (an empty bag, nothing held), not refused. A bag with an id
 that is not a ROM item, a count outside 1..999, or a held item that is not a ROM item fails the save's checks.
+
+## Catching (rule feature `catch`; catch track)
+
+Pokemon are caught with Poke Balls, as in the games. RECRUIT ONE is retired: a battle played with the rule feature `catch` offers no recruit (a battle saved before it, its `genre.ft`
+without `catch`, still ends with one).
+
+- **THROW** is in the action menu after ITEM whenever the battle has a bag. It is greyed when the bag holds no ball or no wild Pokemon is within reach of
+  the unit's cell. THROW -> the bag's balls (ROM names, counts, the ROM description and the ROM ball sprite) -> aim at a wild Pokemon 1 or 2 cells away
+  (Manhattan) -> A. It is the unit's action. A ball thrown at a trainer's Pokemon is not spent: the ROM's "The Trainer blocked your Poke Ball!" and
+  "Don't be a thief!" are shown and the unit can still act. A starter family's Pokemon cannot be caught (CANNOT BE CAUGHT).
+- **The formula is Generation III / IV** (inferred from the published formula; not traced in the ROM's code):
+  `a = floor(rate x ball / 10)` (the species' ROM catch rate; Level and Fast Ball cap it at 255),
+  `odds = floor(a x (3 maxHp - 2 hp) / (3 maxHp))`, then sleep or freeze x2, any other status x1.5 (floor), then **PIN** (site choice: +20 % for
+  each player unit next to the target, at most 4), at least 1. Odds above 254 catch at once; otherwise
+  `Y = floor(1048560 / isqrt(isqrt(floor(16711680 / odds))))` and up to four checks `rand(65536) < Y` (the shakes). The forecast's CATCH % is
+  `(Y / 65536)^4` rounded down (never shown as 100 unless sure; above 0 but under 1 reads UNDER 1%).
+- **Balls** (x10 of the rate; ids from the ROM item record): Poke 10, Great 15, Ultra 20, Safari 15, Master sure; Net 30 on Water or Bug; Dive 35 when the
+  target stands on water; Nest `max(10, 40 - level)` under level 40; Repeat 30 for a species already caught; Timer `min(40, turn + 10)`;
+  Quick 40 on turn 1; Dusk 35 on a dark map (an underground map, or an indoor dungeon map such as Sprout Tower); Level 80 / 40 / 20 / 10 by the
+  thrower's level against the target's (x4 / x2 / x1 / 1); Fast 40 for base Speed 100 or more; every other ball 10. Heal Ball: the catch comes
+  with full HP.
+- **On screen:** "<unit> used <ball>!", the ROM ball flies in an arc, drops, wobbles once per shake, then the ROM line for the count: 0 "Oh no! The
+  Pokemon broke free!", 1 "Aww! It appeared to be caught!", 2 "Aargh! Almost had it!", 3 "Gah! It was so close, too!", caught "Gotcha! ... was caught!".
+  Sounds: the ROM's ball throw, bounce and open effects through the shared sound table; the wobble (SE 23 SE_BALL), the click when it stays shut
+  (SE 254 SE_RG_BALL_CLICK) and the caught fanfare (song 531 MUS_RG_CAUGHT_INTRO, then the battle music again) are played by their SoulGold
+  song-table index (the ROM's own SE / MUS name tables name them). With the Ultra Violet soundtrack the wobble is the bounce and the click and
+  fanfare are silent (that ROM's numbering is not decoded).
+- **Flight (site choice):** at the start of each wild phase, a wild Pokemon at 1/4 HP or less with no player unit next to it flees on a coin flip
+  (ROM line "The wild ... fled!"). Pinning it stops the flight.
+- **After the battle:** a catch gives no EXP. CAUGHT lists each catch, TO PARTY while the party has room (12), else TO BOX; GIVE A NICKNAME? (the
+  cursor starts on NO) opens the text entry (10 characters). Catches are kept even after a loss, a RETREAT or an escape item, and CAUGHT shows them
+  then too (then RETRY / BACK, or the map). Thrown balls stay thrown; an item used on a Pokemon in a battle that is lost or left comes back to the bag,
+  because the roster comes back as it went in. EXP, loot and money only on a win.
+- **The PC** is a row at every town with a Pokemon Center (the ROM's "Move Pokemon"): the box (up to 420), withdraw, deposit, and a swap when the party is
+  full. Each move asks first (WITHDRAW? / DEPOSIT? / SWAP?, YES / NO); an emptied box stays on screen (THE BOX IS EMPTY) until the player switches. The run keeps a dex (`run.dex`: seen and caught species): every foe of a battle is seen when it starts.
+- **VERSUS** has no bag: no THROW, no ITEM. The feature list is in the hello, so a build without `catch` and a build with it refuse each other.
+
+## Money, Marts, items (MART track; rule feature `items3`)
+
+<!-- [mart] begin -->
+Every list, price, line and picture here is read from the ROMs at run time (`js/money.js`, `js/mart.js`, `js/mart_screen.js`, `js/item_use.js`,
+`js/items.js effectOf`); the code holds offsets, ids and rules only. **Items are SoulGold's everywhere**: an Ultra Violet mart's list is mapped to the
+SoulGold item of the same name (`pack.bridge.itemIds`), and its prices are SoulGold's.
+
+| Rule | What | Source |
+|---|---|---|
+| Starting money | a new run starts with the zone ROM's own starting money (the Thumb literal the new-game code loads: SoulGold 3000, Ultra Violet 3000) | ROM |
+| Prize money | a won **trainer** stage pays, for each ROM trainer on it, 4 x the level of that trainer's last party Pokemon x its trainer class's money byte (summed over the stage's trainers) (SoulGold: the class table's money byte, 0 read as 5; Ultra Violet: `gTrainerMoneyTable`, an unlisted class the table's last entry), the ROM's own formula. Paid on **every** win of a trainer stage, a replay of a cleared stage too (the series' rematches pay again), so money and Poke Balls never run out for good; shown as the ROM line "You got $N for winning!" after the defeat lines | ROM formula + **site choice** (replays pay) |
+| No other money | a wild battle pays nothing; a lost battle does **not** halve your money | **site choice** |
+| Cap | money is 0..999999 (the series' cap) | series rule |
+| The stock | the ROM mart script's own list (opcode `0x86`): a town's main clerk sells the ROM's badge-tier list for the badges you hold (Johto: Falkner = the Violet gym stage; Kanto: Brock, Misty), and a specialty clerk his own list. Cherrygrove's clerk sells only Potion and Antidote until the first stage is cleared (the ROM's early list, **inferred** from the script's flag test); TMs and key items are never sold | ROM + **site choice** (badges = stages) |
+| BUY | a quantity 1..99 at the ROM price, refused with the ROM's lines when you cannot pay ("You don't have enough money.") or the bag cannot hold it ("You can't carry any more items."). Buying 10 or more Poke Balls in one go adds a **Premier Ball** (the series' rule, with the ROM's line) | ROM lines + series rule |
+| SELL | any bag item that has a price, for floor(price / 2) each (the series' half price, **inferred**, not read from this ROM's code) | series rule |
+| Field items (the BAG) | **Escape Rope** on a route / dungeon node: back to the last Pokemon Center you used (`run.center`; the zone's start before any), no encounter roll. **Repel**: the next param / 50 node arrivals (Repel 2, Super 4, Max 5; refused while one is active) skip a wild battle whose every Pokemon is below your lead's level (the series: a wild Pokemon of the lead's level still appears; from memory of pokeemerald `IsWildLevelAllowedByRepel`, not re-read), counting only arrivals on a node where a wild Pokemon can appear (a town uses none), then the ROM line "...'s effect wore off..." **Rare Candy**: +1 level (its evolution is offered as after a battle). **HP medicine** on a member's carried HP. Anything else says the ROM's "It won't have any effect." | ROM lines + **site choice** |
+
+**The ITEM action (rule feature `items3`).** A battle played under the feature `items3` (every new battle: CONTRACT.md "Rule features") widens the ITEM
+action. A unit spends its action on one bag item, on **itself or an ally next to it** (a fainted ally for a revive). Each item does what its ROM
+effect bytes say (`items.js effectOf`, the 44-byte record's effect pointer):
+
+| Item | On the grid | Source |
+|---|---|---|
+| HP medicines | the ROM amount (Potion 20 ... Max Potion all; Full Restore all + every status); greyed at full HP | ROM |
+| Status cures | the ROM cure bits (Antidote poison, Paralyze Heal, Awake, Burn Heal, Ice Heal, Full Heal, the confusion bit); "no effect" on a unit without that status | ROM |
+| Revive / Max Revive | a fainted ally stands up on a free cell next to the user with half / all HP, its stages and status cleared, done for the turn | ROM amounts + **site choice** (the cell) |
+| X items | +the ROM stages to the ROM stat, at most +6 | ROM |
+| Dire Hit | the unit's crit odds as Focus Energy (+2 stages, **inferred**: the ROM byte only marks "focus"); Guard Spec. has no grid rule (not offered) | ROM + **site choice** |
+| PP items | Ether / Max Ether one chosen move (10 / all), Elixir / Max Elixir every move | ROM |
+| Poke Doll, Fluffy Tail, Poke Toy | when every foe on the stage (and every reinforcement still to come) is wild: the battle ends, "You got away safely!", back on the map where it was fought (the result `{ winner: -1, fled: true }`) | ROM effect + **site choice** |
+| Balls | not offered by the ITEM action: a ball is thrown with THROW ("Catching") | -- |
+
+Errors the sim refuses with: `no-item` (none in the bag; a VERSUS battle has no bag), `item-off` (no grid effect), `no-effect` (nothing it would do),
+`bad-target` (not you or an adjacent ally, a living target for a revive, no free cell, no move chosen for an Ether).
+
+**A loss keeps the bag.** Under `items3` a stage that is lost, retreated from or fled from keeps the bag **as the battle left it** (what was used is
+spent); without the feature (an old battle) losing changes nothing, as before.
+
+**The save, schema 6**: as schema 5 (the story) plus `run.money` (0..999999), `run.box` (the PC: at most 420), `member.nick` (at most 10 characters), `run.dex =
+{ seen, caught }` (sorted, unique, known species), `run.repel` (0..5) and `run.center` (a node id). A schema-5 save (and an older one, through 5) is MIGRATED on load: the zone ROM's
+starting money, an empty box, the dex = the roster's species, no Repel, the zone's start as the last Center.
+
+Inferred, not read from code: Cherrygrove's early-list condition, the half-price sell, Dire Hit's +2, the Premier Ball rule (series rule, ROM line), the HP byte 252 = a quarter of max HP (Sitrus Berry; 255 = all, 254 = half).
+
+A town with a PC and a MART has ten menu rows: the menu shows eight and scrolls with the cursor (the ROM's {UP} / {DOWN} arrows mark the rest).
+<!-- [mart] end -->
 
 ## Versus (two players, one link)
 
@@ -277,6 +512,8 @@ that is not a ROM item, a count outside 1..999, or a held item that is not a ROM
 | Levels | **every unit fights at L50** (the Arena's level), nature 0, ability slot 0, no item, IV 31, EV 0, whatever its level in the campaign or the Arena | **site choice** |
 | Moves | an Arena team keeps the moves it has that the species can know at L50 (ROM level-up <= 50, TM/HM, tutor, egg); a campaign or rental member knows its last four L50 level-up moves. Both machines judge BOTH squads with the same check (`versus_rules.js judgeTeam`: 1-4 Pokemon, national dex 1-493, 1-4 distinct legal moves, nothing else in the record); an illegal squad is refused | ROM + **site choice** |
 | Map | the host picks one of the ROM stage maps: Violet Gym (the quick battle's) or any campaign stage. The host (side 0) starts at the map's entry warp and moves first; the guest (side 1) starts at the stage's trainer | **site choice** |
+| Squad size | both squads are cut to the smaller one's size when the match starts (each side keeps its first members); the battle then opens saying so on both pages (BOTH SIDES PLAY n POKEMON. / THE SQUADS WERE a AND b.) until the first key or tap, which still acts | **site choice** |
+| Seat token | the guest sends a random token in every hello; the host keeps it with the match (and its record). Once a match has a token, a hello with another token is refused (`bad`, why `seat`), so a third party with the room code cannot take the guest's seat; a rejoin from the guest's own record carries the token | **site choice** |
 | Seed | commit / reveal: the host sends SHA-256 of its number, the guest sends its number, the host reveals; seed = FNV-1a of both. Neither player can pick the dice | **site choice** |
 | Lockstep | only the side whose phase it is can act. Every sim command is sent with the sender's `sim.hash` after it; the receiver steps the same command through the same `sim.js` and answers with its own hash. A different hash, or an illegal command, stops the match as OUT OF SYNC (shown in the picture) | **site choice** |
 | Disconnect | LINK LOST is shown in the picture; the match is kept in `tactics.versus.v1` (seed, map, squads, every command). Opening the same link again (or reloading) replays the command list and must land on the other machine's hash; commands made while the link was down are sent when it comes back | **site choice** |
@@ -304,22 +541,38 @@ miss ignores AVO. Elevation 0 and 15 are the ROM's "any level" and never count a
 | Objective | Win | Lose |
 |---|---|---|
 | ROUT (default; old saves) | every foe down | every unit of yours down |
-| DEFEAT (boss) | the trainer's last Pokemon (the BOSS) down; the others may still stand | routed |
+| DEFEAT (boss) | the trainer's STRONGEST Pokemon (the highest level, ties to the later one: the BOSS) down; the others may still stand | routed |
 | SURVIVE n TURNS | the start of your phase on turn n+1 | routed |
 | HOLD THE MARK n TURNS (defend) | as SURVIVE | routed, or a foe on the mark when a phase ends |
 | SEIZE | a unit of yours ends its action on the mark | routed |
 
 The objective is shown as a banner when the battle opens and on STATUS (map menu), with the turn count, ALLY n, FOE n and every unit by Speed.
 Story content: Violet Gym and Sprout Tower 3F are DEFEAT (Falkner's Pidgeotto; Sage Li's Bellsprout); Route 31 is SURVIVE 6 TURNS with 2 extra wild
-Pokemon from the route's ROM land table; Route 30 fields 4 foes. VERSUS and the quick battle are ROUT.
+Pokemon from the route's ROM land table; Route 30 fields 4 foes. Cherrygrove (the rival, a lone starter against his) is SURVIVE 3 TURNS against a
+CHARGING rival: the opening lesson is to last (step back, Leer, trade on your terms), not to win a coin-flip duel; beating him still wins. Sprout Tower 2F is SEIZE the ladder up (the stage starts at the west ladder, the
+floor the ROM joins to it, against the sage there and 2 extra wild Pokemon; the walled-off centre floor is not part of it). Kanto: Brock and Misty are
+DEFEAT; Route 3 west is HOLD THE MARK 7 TURNS (the gate you came in by); Mt. Moon 1F is SEIZE the ladder down (from the B1F ladder, the three
+trainers of the floor it joins); Mt. Moon B2F is DEFEAT (the trainer at the fossils, ROM trainer 170); Nugget Bridge is SEIZE its north end; Viridian Forest east
+fields 4 foes. Every story stage has a CHARGE party (or charging wild Pokemon). Every stage's foes can be walked to from where you start
+(`tools/pokemonTactics_ai_test.mjs` for Johto and `tools/pokemonTactics_uv_test.mjs` for Kanto check it on the ROM). VERSUS and the quick battle are ROUT.
 
 ### Turn limit, TIME UP and RETREAT
 
 A campaign ROUT, DEFEAT or SEIZE stage has a limit of 30 turns. When turn 31 starts, TIME UP is shown and the stage is left as a retreat. RETREAT on
-the map menu (campaign only) asks first (NO is the default) and leaves the stage. A retreat costs nothing and gains nothing: the roster comes back as it
-went in (EXP earned in that battle included: a retreat is like a loss's BACK), the stage stays uncleared, and the battle is removed from the save.
+the map menu (campaign and quick battle; VERSUS has FORFEIT) asks first (NO is the default) and leaves the stage. A retreat costs nothing and gains nothing: the roster comes back as it
+went in (EXP earned in that battle included: a retreat is like a loss's BACK), the stage stays uncleared, and the battle is removed from the save. In the
+quick battle RETREAT returns to the title and erases its suspend save.
 
-### Saves from before these rules (rules version 2)
+### Saves from before these rules (rules version 2, rules version 3)
+
+**Rules version 3** (act-then-move, follow-ups, the counter status gate, flinch, abilities, every move kind, GUARD / EQUIP, MOV from Speed stages,
+ranges 1-3, the version-3 AI) applies to battles begun under it. **Integrated build (v1):** these rules were written as `RULES_VERSION` 3 on a base
+where the shipped build's version 3 already meant "version 2 plus a named feature set" (CONTRACT.md "Rule features"), so they are the rule FEATURE
+**`act`** (`rules_features.js actOn`): every new battle plays them; a battle saved before them (its `genre.ft` has no `act`) resumes under the rules
+it was played with (`sim.js legacyMoves`: the old 'off' move kinds, no grid move kinds, no ability immunities); a battle saved before the genre
+rules resumes as `plain` (version 1 rules, as below). Everywhere this file says "rules version 3" for these rules, read "rule feature `act`".
+
+(The rule feature `catch` adds catching, above: a battle saved without it in `genre.ft` resumes with no THROW and ends with RECRUIT ONE.)
 
 These rules, together with the status layer ("Status": conditions, secondary effects, drain / recoil, status moves), are combat rules version 2
 (`sim.js RULES_VERSION`). A battle save records the version it is played under (`battle.genre.gr`, quick save
@@ -329,12 +582,28 @@ effect, no upkeep), so its command log replays exactly; it keeps those rules unt
 be replayed at all costs only that battle: CONTINUE puts you on the map where it was fought, with the run as it was before the battle. VERSUS sends the
 rules version in its hello (`sim`), so builds of other rules refuse each other, and a match saved by another version is not replayed.
 
+### The map menu, the view and the pointer
+
+The map menu (Start, or A twice on an empty cell) holds END TURN, UNITS (every unit alive, yours first, with HP, status, held item; an acted unit
+greyed; A or a tap: the map there; INFO or R: its STATUS), STATUS, MAP (the whole stage at 8 px a cell from the stage's own ROM map, each unit its
+ROM icon, the picture's view framed; A or a tap: the map there), SHOW DANGER / HIDE DANGER, REWIND, SPEED, (campaign) RETREAT, BACK. It opens on
+BACK.
+
+A finger or mouse button pressed on the picture is latched where it went down: the cell is read through the view of that moment and the view
+holds still until it is let go. A hovering mouse moves the cursor and never scrolls the view. A drag past the click slop, or the mouse wheel,
+scrolls the view; the view then stays where it was put until a key moves the cursor. A tap within 4 px of a cell's edge goes to the neighbouring
+cell when that one is a choice and the one under the finger is not. A tap off a menu, or off every target, steps back once (as B). Move and item
+rows are 16 px tall and the whole row is a target. For a quarter of a second after the last text box closes, A and Start are ignored (a mashed A
+ends the text and never falls into the menu behind it). The game pauses behind the Controls and SOUND panels (not in VERSUS, which is live).
+
 ### Battle speed
 
 SPEED (title menu and map menu): 1x, 2x (the default), 4x, SKIP. It changes only how long the pictures take, never the game: the same seed and
 commands end in the same state at every speed. SKIP in the enemy phase: walks jump, messages go to one line, the duel shows its end. B held in the
 enemy phase plays it at 4x for as long as it is held (A, B and START never repeat in the input layer, so the page reads the held key each frame);
-one tap gives half a second.
+one tap gives half a second. The enemy phase's turn box says HOLD B: FAST every other second. A faint, the VICTORY banner, a strike and a damage number keep a floor of frames at every speed but SKIP (40, 90, 8
+and 32: `tempo.js`), so a faster speed never cuts them into a flicker; the letters of a message come in faster with the speed instead of the hold
+shrinking. The map menu also holds **ANIM** (ON / MAP / OFF, above) and **CLICK** (the map cursor's tick, ON by default; `tactics.cursorSe`).
 
 ### REWIND (the turnwheel)
 
@@ -344,10 +613,11 @@ touch, a tap on the scrubber rewinds and a tap left or right of it steps. 3 rewi
 
 ### END TURN with units still ready; danger zone; initiative
 
-END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first); holding START DOWN for half a second (30 frames) on the map menu or on that question ends the turn without it. Separate START taps
-never end the turn. SELECT shows every cell any foe
-could hit next phase (darkened, outlined in red); the setting is kept in the save. In the enemy phase a strip at the top shows the foes still to act,
-in the order they will act; the one that acts next is underlined in red.
+END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first); START pressed ON that question and held half a second (30
+frames) answers YES. A START held from before the question, or held on the map menu (a thumb resting on MENU), never ends the turn, nor does
+Start + Select held (the controller reset). Separate START taps never end the turn. SELECT shows every cell any foe
+could hit next phase (tinted red, outlined with a 2-px red edge); the setting is kept in the save. In the enemy phase a strip at the top shows NEXT and the foes still to act,
+in the order they will act; the one that acts next is underlined in red and named.
 
 ## The story (Kanto, Ultra Violet: `story_mode.js`; site choices unless marked ROM)
 
@@ -390,10 +660,10 @@ in the order they will act; the one that acts next is underlined in red.
   and at a battle); START when nothing runs opens the menu (CHRONICLE, PARTY, SAVE, WORLD MAP, TITLE); SELECT opens the Chronicle.
 - THE CHRONICLE: EVENTS lists every beat seen, named by its first ROM line; A plays it again from the moment it began (nothing it does is kept).
   LOG lists the last 200 ROM messages shown. The save keeps ADDRESSES only; the text is decoded from the ROM each time.
-- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 6 (progress.js). A run saved before the
+- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 8 (progress.js). A run saved before the
   story (schemas 1-4) is SETTLED on CONTINUE: the ROM beat scripts before its next stage run headless, so it plays on from the right chapter.
-  Schema 6 moved the Route 22 rival from after Brock to before the forest: a schema 5 Kanto run's count of stages won is mapped onto the new
-  order (progress.js REORDER_6: a run that had won a forest stage counts the Route 22 rival, passed on the old road, as won, so no stage it won is
+  Schema 8 moved the Route 22 rival from after Brock to before the forest: a schema 7 (or older) Kanto run's count of stages won is mapped onto the new
+  order (progress.js REORDER_8, then the stage ids of run.last: a run that had won a forest stage counts the Route 22 rival, passed on the old road, as won, so no stage it won is
   lost: old 2 -> 3 .. Brock 5 -> 6) and its story state is settled again from that count; a battle saved in Route 3 east or Mt. Moon (their fields
   changed) is not resumed. Johto's friend battle became stage 0: a Johto run is renumbered + 1, unless its saved story had not reached the friend.
 - A TRAINER'S APPROACH: a ROM trainer who will battle shows the ROM's intro line in the field before the deploy screen (a refused one does not).
@@ -418,7 +688,7 @@ in the order they will act; the one that acts next is underlined in red.
 - THE STARTER CASE: the ROM script calls the hack's starter screen; the site shows the three ROM species names in a list window and the ROM
   picture of the highlighted one (**site choice**: the hack's own screen is native code, not a script), then the ROM vars are set as the script
   reads them and the run is made.
-- The friend's battle in New Bark is stage 0, `newbark-friend` (schema 6; ROM trainer 867, or 866 by the player's gender, `also` in the manifest:
+- The friend's battle in New Bark is stage 0, `newbark-friend` (schema 8; ROM trainer 867, or 866 by the player's gender, `also` in the manifest:
   the friend's Marill L4, the ROM's scripted type-3 battle, so no intro box): the friend is New Bark object 10, the player starts at a map cell
   this site picked (`entryCell`). Won, the ROM's script goes on (its defeat line, the friend leaves). The rival's
   name is the ROM trainer table's: the name-entry special the police scene calls does nothing (no name-entry screen).
@@ -455,7 +725,7 @@ by tools/pokemonTactics_difficulty_test.mjs with a Center visit before each try 
 Cyndaquil, Totodile), seed 2 cleared 5/6 for all three. Every run lost the Violet Gym; the Totodile run on seed 1 ran out of time on Sprout Tower 2F
 (the scripted player does not seek out foes that hold their zone).
 What a run has: ONE Pokemon at Route 30 (the rival's party is all starter family: no recruit from Cherrygrove), recruits at their trainers' levels.
-Since save schema 6 (the story track) the friend's battle at New Bark (Marill L4, no curve patch) comes before Cherrygrove, and the recruit rule
+Since save schema 8 (the story track) the friend's battle at New Bark (Marill L4, no curve patch) comes before Cherrygrove, and the recruit rule
 offers the friend's Marill after it, so a run may reach Route 30 with TWO Pokemon; the counts above (x/6) were measured before that stage existed.
 Fire Emblem's early chapters (the research in the track brief) are won by a careful player with every unit alive: few enemies per player unit, enemies a
 level or two below the lord. The ROM itself makes the player fight Route 30's trainers one at a time.
@@ -467,6 +737,13 @@ level or two below the lord. The ROM itself makes the player fight Route 30's tr
 | Sprout Tower 3F | L8-10 (Li L10) | `levels [7,9]` (Li L9) | 2/12 -> 9/12 for the roster a run has there (L10/5/6/6); `foeCap` cannot be used (it would cut the boss) |
 | Route 31, Violet Gym | ROM | unchanged | the gym is the act's test: 0/12 for the L13/6/6/6/9 roster (a player levels up first: stages can be replayed for EXP, wild battles) |
 
+**Under the rules feature `act`** (act-then-move, counters, follow-ups; a curve patch's `act` overrides apply only to a battle whose feature list holds
+`act`, so a battle saved before keeps the patch it was played with). Measured when the act rules met the curve (the v1 merge, seed 1, the difficulty
+test): with the patches above, Chikorita and Totodile lost Route 30 on all 4 tries (cleared 1/6); foes at L3-4, L3, `foeCap 2` or both trainers `hold`
+still lost 4/4. The `act` overrides: Route 30 `levels [2,3]` (the ROM's own low end; won by all three starters in 12-18 turns) and Route 31 `levels [2,3]` for
+its trainer, its two wild Pokemon kept (at ROM levels, SURVIVE 6: Totodile L6 + its L3 recruit fell on turn 6, 4/4). With both: seed 1 cleared 3/6, 5/6,
+4/6 (Totodile lost Route 31 once, then won).
+
 Kanto (Ultra Violet), zone `kanto-uv`: the story track moved the Route 22 rival from after Brock to right after the lab (the old man's chapter
 requires it), where a run has ONE Pokemon, its starter at about L6. Measured with the story driver (tools/pokemonTactics_story_walk.mjs, the
 chapter walked and the battle fought once, no retry), 3 starters x seeds 1-4: at the ROM's L9 0/12, at L5 0/12 (Pidgey's Sand-Attack, learned at
@@ -474,6 +751,7 @@ L5, walls a lone starter), at L4 11/12; tools/pokemonTactics_difficulty_test.mjs
 | Stage | ROM | Curve | Why (measured) |
 |---|---|---|---|
 | Route 22 (the rival) | Pidgey L9 + the rival's starter L9 vs your starter ~L6 alone | `levels [4,4]` | 0/12 -> 11/12 first tries |
+| Route 22 under `act` (the v1 merge) | the same, the rival CHARGING (`ai`) | `act: levels [2,2]` | `levels [4,4]` under `act`: 4/12; L3: 6/12; L2: 10/12 (Bulbasaur lost seeds 1 and 3) |
 
 ## Track B: preparations, promotion, supports (site choices unless marked ROM)
 
@@ -489,7 +767,8 @@ begins the battle, B (or BACK) returns to the grid. Changing who is deployed on 
 
 ### Promotion (evolution)
 
-Levelling no longer evolves a member on its own. After a won battle, every member that levelled up and meets a ROM evolution (the species' own
+Levelling no longer evolves a member on its own: the EXP screen only shows LV UP with the level-up fanfare, and its NEXT reads EVOLVE when an offer
+follows; the evolution scene, the evolution song and the evolved fanfare happen on the PROMOTION screen alone. After a won battle, every member that levelled up and meets a ROM evolution (the species' own
 evolution list in the ROM) under the rule below is OFFERED it, after the items and the support rank-ups, in a PROMOTION scene: CHOOSE A FORM when more
 than one form is offered (Tyrogue, Eevee, Slowpoke holding its item at 37, Gloom with both stones in the bag ...; B or CANCEL: no
 evolution), then the evolution scene: the ROM's line "What? ... is evolving!" (ROM), the old form's ROM cry, the ROM's evolution song (377), the ROM front
@@ -514,7 +793,7 @@ Two party members build **support points** in the run (per pair; kept in the sav
 damaging hit a member makes (not a counter, not a miss) with a partner standing next to it (4-neighbour) gives that pair 1 point, at most **4 per
 pair per battle**, only in a won battle. **C at 5 points, B at 15, A at 30.** After the battle a SUPPORTS screen names every pair whose rank went up.
 **The bonus:** while a ranked partner stands within **3 tiles** (Manhattan), the unit gets **+5 HIT and +5 AVO (C), +10 (B), +15 (A)** per partner,
-at most **+20** in all. The forecast shows each side's SUP+n beside its HP (the bonus is already in its HIT and in the other side's HIT). The member card
+at most **+20** in all. The forecast shows each side's SUP+n in orange on its HIT row, after any terrain mark, or beside its HP when the HIT row has no room left before the HIT label (the bonus is already in its HIT and in the other side's HIT). The member card
 has a SUPPORT chip (X): every partner with points, its rank and the points to the next rank. The ranks a battle begins with are written onto its
 deployed members, so a saved battle replays with the ranks it began with. VERSUS teams have no supports.
 ## Track C: map systems -- reinforcements and fog of war (site choices; rule feature `mapx`)
@@ -548,6 +827,104 @@ deployed members, so a saved battle replays with the ranks it began with. VERSUS
 - Placed: **Sprout Tower 2F and 3F** (the tower is dark) and **Mt. Moon 1F** (Ultra Violet), sight 2.
 
 ### Saves and versus
-- A battle's save records `genre.ft`, the rule features it plays (one list for every track: `break`, `curve`, `mapx`, `sup`). A save with no
+- A battle's save records `genre.ft`, the rule features it plays (one list for every track: `break`, `charge`, `curve`, `fh`, `mapx`, `rescue`, `sup`). A save with no
   `ft` (made before these features) resumes **without fog and without waves** (its old unit list). The versus hello and the saved match carry
   `feat` (the feature key); peers whose features differ refuse each other (as different `sim` versions do).
+
+## Track D: FACING and HEIGHT, Final Fantasy Tactics' (site choices adapted from FFT; rule feature `fh`, `facing.js`)
+
+What FFT does, from the research this track was given: a unit's evasion counts fully only against attacks from its FRONT; from the side part of it
+is gone and from the BACK none of it works (a War of the Lions walkthrough: class evade is "effective only against attacks from the FRONT", shield
+evade works "from the front and side" but "NOT from the back"; a forum post disagrees about the shield from behind, so the exact FFT table is
+unresolved). FFT's own height numbers were NOT verified by that research, so every number below is this site's, chosen for Pokemon accuracy.
+
+### Facing
+- Every unit has a face: down, up, left or right. Its ROM overworld sprite looks that way on the map.
+- A battle starts with every unit looking at the nearest unit of the other side. A walk leaves it facing along its last step (a cancelled walk puts
+  the face back). An attack turns the attacker toward its target before it strikes. A unit that counters turns toward its attacker. An item does not
+  turn it.
+- **WAIT opens the facing select** (FFT's; its hint names the input that opened it: ARROWS TO TURN from the keys, TAP OR CLICK TO TURN from a tap or
+  a click): the unit turns with the arrows or with a tap on any cell (it looks toward the tap), the ROM cursor sits on
+  the cell it faces and the cell behind it blinks dark (where a back attack would come from). A, the WAIT chip, or a tap on the unit itself ends its
+  turn facing that way; B or the BACK chip returns to the action menu. The foes' AI ends each WAIT facing the nearest unit of yours.
+- Where the attacker stands, seen from the defender: FRONT when it is more ahead than aside, BACK when more behind than aside, else SIDE (an exact
+  diagonal is the side).
+
+| From the | HIT | Defender's terrain AVO | Critical-hit stage |
+|---|---|---|---|
+| front | - | counts | - |
+| side | +10 | counts | - |
+| back | +20 | does not count | +1 |
+
+A move that cannot miss still cannot miss (HIT stays 100); its back attack still gets the crit stage. The forecast marks the bonus beside the
+attacker's CRIT (`BACK+20`, `SIDE+10`). The attacker turns to its target before it strikes, so a counter from straight ahead comes at its
+front; from an exact diagonal (a range-2 move) its turned face leaves the counter at its side, and the counter gets `SIDE+10` (the forecast shows it).
+Combined with BREAK: a super-effective hit from behind leaves the target unable to counter and still looking away, so a second unit gets the back too.
+
+### Height
+The ROM's own elevation of each metatile (0..15) is the height; 0 and 15 are the ROM's "any level" (stairs, ramps) and never count as higher or
+lower. Water is height 1, low ground.
+- **High ground.** An attacker standing higher than its target: +10 HIT and +10 % damage (floored, at least 1), marked `HI+10%` beside the attacker's
+  DMG. (A defender standing higher already gets DEF 10 / AVO 10: "Terrain bonuses".)
+- **Reach.** A ranged (non-contact) move from higher ground reaches 1 tile farther (1-3); aimed at a cell 2 or more levels above the user it reaches
+  only 1. A contact move cannot reach a cell 2 or more levels above or below the user, unless the user is a Flying type.
+- **Climbing.** Each level climbed costs 1 more movement: the unit carries the last real height it stood on across "any level" cells, so stairs
+  from 3 up to 4 cost the steps plus 1. Going down costs nothing extra. Flying units climb for free; a unit coming out of water climbs for free.
+- The terrain window shows the cell's height (`3h`, `-h` for "any level").
+- The enemy AI scores every stop with the same forecast (so it prefers a back, a side and high ground), walks with the same climbing costs and aims
+  with the same reach.
+
+### Saves and versus
+`fh` is one name in the rule feature list (CONTRACT.md "Rule features"). A battle saved without it resumes with no faces, no height bonus, no climb
+cost and the old reach, byte-identical. A VERSUS peer without `fh` is refused (its feature key differs).
+## Charge time and rescue (rule features `charge` and `rescue`; CONTRACT.md "Charge time and rescue")
+
+### Charge time (Final Fantasy Tactics; the moves and their reach are the ROM's)
+- **Which moves** (charge.js, from each ROM's own move records, keyed by ROM move ids): the two-turn moves charge -- Razor Wind, Solar Beam,
+  Skull Bash, Sky Attack (SoulGold effect kinds `twoturn` / `solarbeam`; Ultra Violet's FireRed effect ids 39 / 151 / 145 / 75). Fly and Bounce
+  put the user **in the air**, Dig **underground**, Dive **underwater** (the semi-invulnerable effect; which state is the move id, as
+  `battle_script_commands.c:8618-8650` sets it). The recharge moves (Hyper Beam, Blast Burn, Hydro Cannon, Frenzy Plant, Giga Impact: SoulGold's
+  ADDITIONAL `recharge`; UV's effect 80) make the user **skip its next turn**.
+- **Declaring**: FIGHT, the move, the target cell, as for any move; the forecast says **STRIKES NEXT TURN**. The move's PP is spent now (the ROM
+  spends PP on the first turn; the release spends none), no random draw happens, the unit's turn ends, and the ROM's first-turn line is read
+  ("Noctowl became cloaked in a harsh light!", "flew up high!", "burrowed its way under the ground!" ...). Skull Bash raises the user's Defense now.
+- **The telegraph**: the aimed cells (the move's own area) are shaded on the map and framed, blinking -- orange for yours, red for a foe's -- and
+  the CHARGE strip at the top lists every charging Pokemon (its ROM icon and the ROM name of its move). In the enemy phase the initiative strip
+  (the foes' turn list) ends with your charges, each underlined orange: FFT's turn list shows a charge as a turn of its own.
+- **The release**: at the start of the unit's next phase (after status upkeep), the move strikes **whoever stands in the aimed cells then** --
+  FFT's panel target: a target that walked out is missed ("used X!", then the ROM's miss line). That is the unit's whole turn. A unit stopped by
+  its status at that moment (asleep, frozen, fully paralysed) **loses** the charge. A charging unit never counters, a declared charge draws
+  no counter, and a two-turn or recharge move is never used AS a counter (the ROM cannot fire it at once); the forecast shows `--` there.
+- **Semi-invulnerable** (in the air / underground / underwater, from the declare to the release): moves cannot reach it -- they miss with the
+  ROM's "avoided the attack!" and no draw -- except the ones the ROM lets through, with the ROM's factor:
+  - **Kanto (Ultra Violet, the FireRed engine; pret/pokefirered `data/battle_scripts_1.s`)**: in the air Gust x2 (1888-1891), Twister x2
+    (1822-1825), Thunder x1 (1916-1918), Sky Uppercut x1 (2704-2705); underground Earthquake x2 (1830-1843) and Magnitude x2 (1679-1687);
+    underwater Surf x2 (239-243) and Whirlpool x2 (829-833). Fissure does **not** reach Dig there (`battle_script_commands.c:1024`).
+  - **Johto (the SoulGold hack's engine)**: the moves whose ROM flags byte marks them as hitting that state, doubled where the engine doubles
+    them -- the same list, plus the hack's later moves (Smack Down, Hurricane, Thousand Arrows in the air) and **Fissure x1 underground**.
+  - A unit in the air is drawn a little high; one underground or underwater is not drawn (its cell is marked). The forecast on such a target says
+    **CAN HIT** <its move> **x2** (or x1) with the multiplied damage, or **OUT OF REACH** <its move> with HIT 0. The danger zone leaves out your
+    semi-invulnerable unit unless a foe can reach it this phase (then the factor is shown over it), and holds the foes' telegraphed cells.
+- **The enemy**: it does not swing at a Pokemon it cannot reach, expects no counter from a charging Pokemon and half the HIT from a carrier, steps out of (never into) your telegraphed cells, prices a charge at half its
+  damage (the target may walk away) and a recharge move at two thirds.
+
+### Rescue (Fire Emblem's Rescue / Drop; weights are the ROMs' Pokedex weights)
+- **RESCUE** (the action menu, after FIGHT): pick up an adjacent ally that **weighs less** than the unit (the ROM Pokedex weight stands in for
+  FE's Con / Aid). The carried Pokemon leaves the map: it cannot be targeted and cannot act. The carrier's turn ends.
+- **The carrier** has its **Speed and HIT halved** (FE halves the rescuer's Skl and Spd; Skl is FE's hit stat), MOV unchanged.
+- **DROP** (a later turn): set the carried Pokemon on a free cell beside the carrier (one it can stand on). It counts as having acted that turn
+  and acts again on the next. With facing on it faces the way it was set down (away from the carrier).
+- RESCUE and DROP cross only a **legal step**: the carrier could step onto the ally's cell, and the carried Pokemon could step from the carrier's
+  cell onto the drop cell (no wall, no height a walker cannot climb).
+- With facing on, RESCUE and DROP end the turn with **the facing select** (as WAIT does; its chip says RESCUE / DROP, B returns to the action menu).
+- **A carrier that faints, however it faints** (a hit, poison, burn, recoil, a confused self-hit, an item), sets its load down where it fell; on a
+  cell the carried Pokemon cannot stand on (water, for one that cannot swim), on the **nearest free cell it can stand on** (Manhattan distance, then
+  the lower cell), as Fire Emblem puts a rescued unit on the nearest tile it may occupy.
+- **Supports**: a carried Pokemon stands beside no one; a dropped one stands where it was set down (`support.js pointsOf` follows `rescue` and
+  `unload`).
+- The move list says when a move charges: **STRIKES NEXT TURN** (or **THEN RECHARGES**) under its range, as FFT lists charge time with the ability.
+
+### Saves and versus
+- `charge` and `rescue` are names in the one feature list. A battle saved before them resumes under its own rules: the two-turn moves stay
+  greyed and there is no RESCUE. Versus peers whose feature lists differ refuse each other, and the notice says OTHER GAME VERSION / RELOAD BOTH
+  PAGES (not TEAM REFUSED, which is kept for a team that breaks the rules); a peer on another ROM gets OTHER ROM.

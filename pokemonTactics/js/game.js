@@ -21,18 +21,28 @@ import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
 import { replay, RULE_FEATURES } from './sim.js';   // [rules:features] (RULE_FEATURES)
 import { createItemKit } from './items.js';
+import { romLines } from './romlines.js';
+import { word } from './words.js';
 // [genre:stage] begin
 import { applyStage } from './genre_stage.js';
 // [genre:stage] end
 import { applyMapx } from './mapx_stage.js';   // [mapx:stage]
 import { loadFrlgPack, createFrlgUi } from './rom_frlg.js';
 import { loadFrlgWorld } from './world_frlg.js';
+// [catch] begin
+import { RULES_VERSION } from './sim.js';
+import { ballIdOf, createBallArt, catchLines } from './catch_art.js';
+/** A map the Dusk Ball counts as dark: the ROM map type UNDERGROUND (4: Mt. Moon), or INDOOR (8) on a dungeon node (Sprout Tower) -- RULES.md "Catching". */
+export const darkMap = (mapType, dungeon) => mapType === 4 || (mapType === 8 && !!dungeon);
+const mapTypeOf = (world, stage) => { try { return world.map(stage.map.group, stage.map.num).mapType | 0; } catch (_e) { return 0; } };
+// [catch] end
 
 /** The ROM pieces every stage shares (decoded once). */
 export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
   const p = pack || loadPack(rom, { verify: 'header', dexText: false });
   const items = createItemKit(rom, p);           // (items track) ROM item names, descriptions, pockets, icons
-  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id) }) };
+  return { rom, pack: p, world: loadWorld(rom), ui: ui || createBattleUi(rom), art: createArtKit(rom), text: loadBattleText(rom, textManifest), items, combat: createCombat(p, { pocketOf: (id) => items.pocketOf(id), ballOf: (id) => ballIdOf(rom, id) /* [catch] */, effectOf: (id) => { const i = items.info(id); return i ? i.effect : null; } /* [items3] */ }),
+    balls: createBallArt(rom), catchText: catchLines(rom) /* [catch] SoulGold's in every zone */, lines: romLines(rom) /* (tfix-4) */ };
 }
 
 /**
@@ -44,10 +54,23 @@ export function buildKit({ rom, textManifest = null, pack = null, ui = null }) {
 export function buildUvKit(kit, uv) {
   const pack = loadFrlgPack(uv, kit.pack);
   return { ...kit, rom: uv, sgRom: kit.rom, pack, world: loadFrlgWorld(uv, kit.world), ui: createFrlgUi(uv, kit.ui, pack), zoneRom: 'uv',
-    combat: createCombat(pack, { pocketOf: (id) => kit.items.pocketOf(id) }) };
+    combat: createCombat(pack, { pocketOf: (id) => kit.items.pocketOf(id), ballOf: (id) => ballIdOf(kit.rom, id) /* [catch] the bag is SoulGold's */, effectOf: (id) => { const i = kit.items.info(id); return i ? i.effect : null; } /* [items3] */ }) };
 }
 /** A ROM line with the player's name where FireRed's script names the player ({FD}{01}, rom_frlg.js frlgText's '{PLAYER}'). */
 export const fillPlayer = (s, name) => (typeof s === 'string' ? s.split('{PLAYER}').join(name) : s);
+
+/**
+ * F35: the name a trainer is called by in the battle lines. Two ROM spellings are not shown as they are: the PKMN ligature ({PK}{MN}: two 8-px mini
+ * glyphs that read as noise at the message box's size) is spelled out the way the ROM's own dialogue spells it, "Pokemon" (with the ROM's e-acute);
+ * and the rival, whose ROM trainer name is a placeholder ("???" or the {FD}{06} rival-name code the game fills in at run time), takes the name the
+ * ROM's own rival dialogue uses (romlines.js L.rival), else words.js 'rivalName'.
+ */
+export function foeNameOf(kit, t) {
+  const cls = String(t.className || '').split('{PK}{MN}').join('Pok\u00e9mon');
+  let nm = String(t.name || '');
+  if (!nm || /^\?+$/.test(nm) || nm.includes('{FD}') || /^\{[^}]*\}\S?$/.test(nm)) nm = (kit.lines && kit.lines.rival) || word('rivalName');
+  return (cls ? cls + ' ' : '') + nm;
+}
 
 function envFor(kit, stage, units, foeName, extra = {}) {
   const pack = kit.pack, text = kit.text, ui = kit.ui;
@@ -58,6 +81,7 @@ function envFor(kit, stage, units, foeName, extra = {}) {
     // (zones) a zone on the second ROM names its Pokemon and moves as that ROM does (label); `name` is the engine's key (SoulGold's spelling)
     speciesName: (id) => pack.species[id].label || pack.species[id].name,
     moveName: (id) => pack.moves[id].label || pack.moves[id].name,
+    moveKey: (id) => pack.moves[id].name,                                 // [cx:env] the engine's key (charge.js' ROM first-turn line is chosen by it)
     itemName: (id) => (pack.items[id] ? pack.items[id].name : ''),
     moveType: (id) => pack.moves[id].type,
     speciesTypes: (id) => uniq(pack.species[id].types),
@@ -68,8 +92,15 @@ function envFor(kit, stage, units, foeName, extra = {}) {
       return m;
     },
     msg: (key, roles) => text.compose(key, roles),
+    // (C2 unit info) the ROM records the STATUS screen reads: a move's power / accuracy / category / description, a unit's ability and nature, the
+    // growth-rate EXP table. All decoded from the pack (tables.js); null when this ROM's pack lacks the record
+    moveData: (id) => { const mv = pack.moves[id]; return mv ? { power: mv.power | 0, accuracy: mv.accuracy | 0, category: mv.category | 0, desc: String(mv.desc || '') } : null; },
+    abilityOf: (species, slot) => { const sp = pack.species[species], ab = pack.abilities && sp && sp.abilities ? pack.abilities[sp.abilities[slot | 0] || sp.abilities[0]] : null; return ab && ab.name ? { name: ab.name, desc: String(ab.long || ab.short || '') } : null; },
+    natureOf: (id) => { const n = pack.natures ? pack.natures[id | 0] : null; return n ? { name: n.name, up: n.up, down: n.down } : null; },
+    expAt: (species, level) => { const sp = pack.species[species], row = sp && pack.exp ? pack.exp[sp.growthRate] : null; return row && Number.isInteger(row[level]) ? row[level] : null; },
     itemName: (id) => (pack.items[id] ? pack.items[id].name : ''),       // (items track) ROM item names
     items: kit.items,
+    catchText: kit.catchText,                                            // [catch] the ROM's catch lines
     foeName,
     measure: (font, s) => ui.measure(font, s),
     msgPx: ui.R.msg.w - 4,
@@ -85,9 +116,9 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
   const trainer = readTrainer(kit.rom, pack, stage.trainer);
   if (!trainer) throw new Error('stage ' + entry.id + ': trainer ' + stage.trainer + ' is not in the ROM');
   const units = [...squadUnits(pack, stage.squad), ...foeUnits(pack, trainer)];
-  const env = envFor(kit, stage, units, trainer.className + ' ' + trainer.name);
+  const env = envFor(kit, stage, units, foeNameOf(kit, trainer), { foeWho: [trainer.className, trainer.name] });
   const tactics = createTactics(env);
-  const screen = createScreen({ ui, world, art, stage, items: kit.items });
+  const screen = createScreen({ ui, world, art, stage, items: kit.items, balls: kit.balls /* [catch] */ });
   return {
     kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen,
     /** sim.replay of this stage: the same seed and commands give the same hash in Node and in the browser. */
@@ -100,7 +131,7 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
  * The trainers' ROM intro lines are read at the start (the camera on each trainer in turn); the leader (the last trainer) is the one named in the
  * ROM's challenge and result lines.
  */
-export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false, feat = RULE_FEATURES, mapx = null }) {   // [rules:features] feat: the battle's rules features   // [mapx:stage] mapx: { wild } (mapx_stage.js) or null: no fog, no waves   // [genre:stage] plain: a battle saved before the genre rules
+export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false, feat = RULE_FEATURES, mapx = null, dex = null, barred = null, dungeon = false }) {   // [rules:features] feat: the battle's rules features   // [mapx:stage] mapx: { wild } (mapx_stage.js) or null: no fog, no waves   // [genre:stage] plain: a battle saved before the genre rules   // [catch] (dex, barred, dungeon)
   const { pack, world, ui, art, combat } = kit;
   const stage = loadCampaignStage(world, entry);
   // [genre:stage] begin -- the manifest's objective, AI tags, turn limit, foe cap and extra wild Pokemon (genre_stage.js)
@@ -112,13 +143,14 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   const units = mx.units;
   // [mapx:stage] end
   const lead = trainers[trainers.length - 1].trainer;
-  const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: mx.late.includes(i) ? '' : t.intro })).filter((x) => x.text);
-  const env = envFor(kit, stage, units, lead.className + ' ' + lead.name, { intro, campaign: true, bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */, fog: mx.fog, waves: mx.waves, mapxOff: !mapx || !!plain /* [mapx:stage] */, feat: plain ? [] : feat.slice() /* [rules:features] */ });
+  const intro = trainers.map((t, i) => ({ cell: stage.trainerAnchors[i], text: mx.late.includes(i) ? '' : t.intro, who: [t.trainer.className, t.trainer.name] })).filter((x) => x.text);   // who: the speaker's ROM class + name (the message's name plate)
+  const env = envFor(kit, stage, units, foeNameOf(kit, lead), { intro, foeWho: [lead.className, lead.name], campaign: true, memberExp: members.map((mb) => mb.exp | 0), bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */, fog: mx.fog, waves: mx.waves, mapxOff: !mapx || !!plain /* [mapx:stage] */, feat: plain ? [] : feat.slice() /* [rules:features] */,
+    dex: dex ? dex.slice() : null, barred: barred ? barred.slice() : null, dark: darkMap(mapTypeOf(world, stage), dungeon) /* [catch] */ });
   const tactics = createTactics(env);
-  const screen = createScreen({ ui, world, art, stage, items: kit.items });
+  const screen = createScreen({ ui, world, art, stage, items: kit.items, balls: kit.balls /* [catch] */ });
   return {
     kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag,
-    replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective, plain: env.plain /* [genre:objective] */, feat /* [rules:features] */, fog: env.fog, waves: env.waves /* [mapx:stage] */ }, combat),
+    replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective, plain: env.plain /* [genre:objective] */, feat /* [rules:features] */, fog: env.fog, waves: env.waves /* [mapx:stage] */, dex: env.dex, barred: env.barred, dark: env.dark /* [catch] */ }, combat),
   };
 }
 
@@ -127,7 +159,7 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
  * IVs WILD_IV, nature 0, no item, the last four ROM level-up moves) and the deployed members. No trainer: no challenge line and no defeat line; the
  * ROM's result lines name the first wild Pokemon.
  */
-export function buildWildStage(kit, { field, foes, members, bag = null, plain = false, feat = RULE_FEATURES }) {   // [rules:features] (feat)   // [genre:stage] plain: a battle saved before the genre rules
+export function buildWildStage(kit, { field, foes, members, bag = null, plain = false, feat = RULE_FEATURES, dex = null, barred = null, dungeon = false }) {   // [rules:features] (feat)   // [genre:stage] plain: a battle saved before the genre rules   // [catch] (dex, barred, dungeon)
   const { pack, world, ui, art, combat } = kit;
   const stage = loadFieldStage(world, field);
   const six = (v) => ({ hp: v, atk: v, def: v, spa: v, spd: v, spe: v });
@@ -136,11 +168,12 @@ export function buildWildStage(kit, { field, foes, members, bag = null, plain = 
   // (items track) a wild Pokemon may carry its species' ROM held item (common 50 % / rare 5 %), rolled by sim.createState on the stage seed
   for (const u of foeUnits) { const sp = pack.species[u.species]; u.wild = { common: sp && sp.heldItems ? sp.heldItems.common | 0 : 0, rare: sp && sp.heldItems ? sp.heldItems.rare | 0 : 0 }; }
   const units = [...memberUnits(pack, members), ...foeUnits];
-  const env = envFor(kit, stage, units, (pack.species[foes[0].species].label || pack.species[foes[0].species].name), { intro: [], campaign: true, noChallenge: true, bag: bag ? { ...bag } : null, plain: !!plain /* [genre:stage] */, feat: plain ? [] : feat.slice() /* [rules:features] */ });
+  const env = envFor(kit, stage, units, (pack.species[foes[0].species].label || pack.species[foes[0].species].name), { intro: [], campaign: true, memberExp: members.map((mb) => mb.exp | 0), noChallenge: true, bag: bag ? { ...bag } : null, plain: !!plain /* [genre:stage] */, feat: plain ? [] : feat.slice() /* [rules:features] */,
+    dex: dex ? dex.slice() : null, barred: barred ? barred.slice() : null, dark: darkMap(mapTypeOf(world, stage), dungeon) /* [catch] */ });
   const tactics = createTactics(env);
-  const screen = createScreen({ ui, world, art, stage, items: kit.items });
+  const screen = createScreen({ ui, world, art, stage, items: kit.items, balls: kit.balls /* [catch] */ });
   return {
     kit, entry: { id: field.id }, stage, trainers: [], wild: foes.map((f) => ({ ...f })), units, combat, env, tactics, screen, bag: env.bag,
-    replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, plain: env.plain /* [genre:stage] */, feat /* [rules:features] */ }, combat),
+    replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, plain: env.plain /* [genre:stage] */, feat /* [rules:features] */, dex: env.dex, barred: env.barred, dark: env.dark /* [catch] */ }, combat),
   };
 }

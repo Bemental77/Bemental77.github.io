@@ -370,10 +370,10 @@ async function browserJourney(page) {
   const H = 'window.__tacticsHub';
   const ev = (x) => page.eval(x);
   const shot = async (n) => { for (const d of SHOTS) await page.screenshot(path.join(d, 'browser_' + n + '.png')); };
-  await page.navigate(BASE + '/pokemonTactics/?story=0&seed=5');   // ?story=0: the classic world-map campaign (the default NEW GAME is the walked story)
+  await page.navigate(BASE + '/pokemonTactics/?story=0&seed=5' /* (integrated v1) the world-map campaign: Johto opens on its story otherwise (boot.js ?story=0) */);
   let st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 });
   await ev('localStorage.clear()');
-  await page.navigate(BASE + '/pokemonTactics/?story=0&seed=5');   // ?story=0: the classic world-map campaign (the default NEW GAME is the walked story)
+  await page.navigate(BASE + '/pokemonTactics/?story=0&seed=5' /* (integrated v1) the world-map campaign: Johto opens on its story otherwise (boot.js ?story=0) */);
   st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 });
   c.eq(st, 'ready', 'browser: the page boots to ready');
   await ev(`${H}.pause(true)`);

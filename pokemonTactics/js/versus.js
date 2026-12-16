@@ -42,7 +42,7 @@
 // Pure ES module apart from that state: no DOM, no clock, no storage, no network.
 
 import { word } from './words.js';
-import { RULES_VERSION, RULE_FEATURES, featKey } from './sim.js';   // [rules:features] the hello's `feat` = featKey(RULE_FEATURES): a peer on other features is refused   // [genre:versus] the handshake's `sim` is the combat RULES version (2: terrain), so a build of rules 1 refuses it and is refused
+import { RULES_VERSION, RULE_FEATURES, featKey } from './sim.js';   // [rules:features] the hello's `feat` = featKey(RULE_FEATURES): a peer on other features is refused   // [genre:versus] the handshake's `sim` is the combat RULES version (2: terrain), so a build of rules 1 refuses it and is refused   // [catch] 'catch' is in the key; a match has no bag, so no THROW and no ITEM
 import { VS_MAX, VS_VERSION, cleanMon, judgeTeam, mixSeed, sha256hex } from './versus_rules.js';
 import { buildVersusStage, versusMaps } from './versus_game.js';
 import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
@@ -71,8 +71,8 @@ export function createVersus(host) {
     salt: null, ended: null, resCur: 0, confirm: null, wantRematch: false, peerRematch: false,
   };
   const HEAD = () => pageOf().mons.length + 2;          // the squad header's cursor stop (LEFT / RIGHT change the page there)
-  const CMD_T = new Set(['move', 'cancel', 'fight', 'wait', 'end']);
-  const CMD_K = new Set(['t', 'unit', 'to', 'move', 'target']);
+  const CMD_T = new Set(['move', 'cancel', 'fight', 'wait', 'end', 'rescue', 'drop' /* [cx:versus] rule feature 'rescue' (both peers play the same features) */]);
+  const CMD_K = new Set(['t', 'unit', 'to', 'move', 'target', 'face' /* [fh:versus] WAIT's facing (sim.js) */]);
   const smallInt = (v) => Number.isInteger(v) && v >= 0 && v < 65536;
   /** A command from the peer has the shape of a sim.js command (the sim then judges whether it is legal). */
   function cmdShape(c) {
@@ -80,6 +80,7 @@ export function createVersus(host) {
     for (const k of Object.keys(c)) if (!CMD_K.has(k)) return false;
     if (c.unit !== undefined && !(typeof c.unit === 'string' && c.unit.length <= 8)) return false;
     for (const k of ['to', 'move', 'target']) if (c[k] !== undefined && !smallInt(c[k])) return false;
+    if (c.face !== undefined && !(c.t === 'wait' && Number.isInteger(c.face) && c.face >= 0 && c.face < 4)) return false;   // [fh:versus]
     return true;
   }
   const sameJson = (x, y) => JSON.stringify(x) === JSON.stringify(y);
@@ -93,12 +94,27 @@ export function createVersus(host) {
   const names = () => [word('player1'), word('player2')];
   const meSide = () => (S.role === 'host' ? 0 : 1);
 
+  /* ---- the seat token (F170): the guest's random token, sent in every hello and kept in both records; once a match has a token, a hello with
+   *      another one is refused ('bad', why 'seat') and cannot take the guest's seat (a stranger with the room code cannot replace the player) ---- */
+  const TOK_RE = /^[0-9a-f]{16}$/;
+  S.tok = null;
+  const newTok = () => hex8(host.rng()) + hex8(host.rng());
+  /* ---- equal squads (F104): a match starts with both squads cut to the smaller one's size (each side keeps its first members, in its order) ---- */
+  //      ... and when the two differed, the battle opens with a note saying so (S.even: both counts; the first key or tap closes it and still acts), never a silent cut
+  const equalTeams = (teams) => {
+    const k = Math.min(teams[0].length, teams[1].length);
+    S.even = teams[0].length !== teams[1].length ? { n: k, a: teams[0].length, b: teams[1].length } : null;
+    return [teams[0].slice(0, k), teams[1].slice(0, k)];
+  };
   /* ---- the address: a guest's link joins (after the squad), a reload resumes ---- */
   if (host.room) {
     S.room = String(host.room).toUpperCase(); S.role = host.role === 'host' ? 'host' : 'guest'; S.viaLink = true;
     if (host.resume && host.resume.room === S.room && host.resume.role === S.role && host.resume.rules === RULES_VERSION /* [genre:versus] a match saved under other rules does not replay */ && (host.resume.feat || '') === featKey(RULE_FEATURES) /* [rules:features] */) {
       try { startMatch(host.resume.seed, host.resume.map, host.resume.teams, host.resume.cmds); S.team = host.resume.teams[meSide()]; S.scene = 'battle'; } catch (_e) { S.match = null; game = null; inner = null; }
+      const t = typeof host.resume.tok === 'string' && TOK_RE.test(host.resume.tok) ? host.resume.tok : null;
+      if (S.match) { if (S.role === 'host') S.match.tok = t; else S.tok = t; }
     }
+    if (S.role === 'guest' && !S.tok) S.tok = newTok();
     if (!S.match) { S.scene = 'squad'; S.cur = 0; }
   }
   /** The effects to run when the page comes up with an address (the room, or a rejoin). */
@@ -113,7 +129,7 @@ export function createVersus(host) {
     if (!map) throw new Error('no map ' + mapIdx);
     game = buildVersusStage(G.kit, { stage: map.load(), teams, names: names(), me: meSide() });
     inner = game.tactics.begin(seed >>> 0, cmds.length ? { seed: seed >>> 0, commands: cmds } : null);
-    S.match = { seed: seed >>> 0, map: mapIdx, teams: clone(teams), names: names() };
+    S.match = { seed: seed >>> 0, map: mapIdx, teams: clone(teams), names: names(), tok: S.role === 'host' && S.peer && S.peer.tok ? S.peer.tok : null };
     S.hashes = [];
     for (let i = 0; i < cmds.length; i++) S.hashes.push(i === cmds.length - 1 ? T().hash(inner) : game.replay(seed, cmds.slice(0, i + 1)).hash);
     S.scene = 'battle'; S.error = null;
@@ -121,7 +137,7 @@ export function createVersus(host) {
   const cmdsOf = () => (inner ? T().commands(inner) : []);
   function record() {
     if (!S.match) return [];
-    return [{ type: 'record', rec: { v: 1, rules: RULES_VERSION /* [genre:versus] */, feat: featKey(RULE_FEATURES) /* [rules:features] */, room: S.room, role: S.role, seed: S.match.seed, map: S.match.map, teams: S.match.teams, cmds: cmdsOf() } }];
+    return [{ type: 'record', rec: { v: 1, rules: RULES_VERSION /* [genre:versus] */, feat: featKey(RULE_FEATURES) /* [rules:features] */, room: S.room, role: S.role, seed: S.match.seed, map: S.match.map, teams: S.match.teams, cmds: cmdsOf(), tok: (S.role === 'host' ? S.match.tok : S.tok) || null } }];
   }
   function desync(n, why) { if (!S.error) S.error = { kind: 'desync', n, why: why || '' }; }
   /** After a local press: every new command is sent with the hash after it. */
@@ -159,6 +175,7 @@ export function createVersus(host) {
         Object.assign(o, { c: S.c, map: S.mapIdx });
       }
     } else if (S.match) Object.assign(o, { inMatch: true, n: cmdsOf().length });
+    if (S.role === 'guest') { if (!S.tok) S.tok = newTok(); o.tok = S.tok; }
     return msg('hello', o);
   }
   function fail(lines) { S.notice = { lines, cur: 0 }; S.scene = 'notice'; return [{ type: 'close' }]; }
@@ -175,14 +192,19 @@ export function createVersus(host) {
     try { if (JSON.stringify(m).length > 256 * 1024) return fx; } catch (_e) { return fx; }
     switch (m.k) {
       case 'hello': {
-        if (m.sim !== RULES_VERSION /* [genre:versus] */ || (typeof m.feat === 'string' ? m.feat : '') !== featKey(RULE_FEATURES) /* [rules:features] */ || (host.romSha && m.rom && m.rom !== host.romSha)) return fail([word('refused')]);
+        if (m.sim !== RULES_VERSION /* [genre:versus] */ || (typeof m.feat === 'string' ? m.feat : '') !== featKey(RULE_FEATURES) /* [rules:features] */) return fail([word('refusedRules'), word('refusedRules2')]);   // (the rule set, not the team)
+        if (host.romSha && m.rom && m.rom !== host.romSha) return fail([word('refusedRom')]);
         const j = judgeTeam(pack, m.team);
         if (!j.ok) { fx.push(msg('bad', { why: j.why })); return [...fx, ...fail([word('refused')])]; }
         if (m.map !== undefined && !mapOk(m.map)) return fail([word('refused')]);
         const c = typeof m.c === 'string' && /^[0-9a-f]{64}$/.test(m.c) ? m.c : null;
+        const tok = typeof m.tok === 'string' && TOK_RE.test(m.tok) ? m.tok : null;
+        // (F170) the guest's seat: a match that has a token takes a hello only with that token; the seated guest is not replaced
+        if (S.role === 'host' && S.match && S.match.tok && tok !== S.match.tok) { fx.push(msg('bad', { why: 'seat', to: tok || '' })); return fx; }
+        if (S.role === 'host' && S.match && !S.match.tok && tok) { S.match.tok = tok; fx.push(...record()); }
         // a NEW commitment after this guest already sent its number: a fresh number (the host committed to c before it could see it)
         if (S.role === 'guest' && !S.match && S.b !== null && S.peer && S.peer.c && c && c !== S.peer.c) S.b = null;
-        S.peer = { team: clone(m.team), c, map: Number.isInteger(m.map) ? m.map : 0, inMatch: !!m.inMatch };
+        S.peer = { team: clone(m.team), c, map: Number.isInteger(m.map) ? m.map : 0, inMatch: !!m.inMatch, tok };
         if (!S.helloSent) { S.helloSent = true; fx.push(helloMsg()); }
         if (S.role === 'host') {
           if (S.match) fx.push(msg('resume', { seed: S.match.seed, map: S.match.map, teams: S.match.teams, cmds: cmdsOf(), h: T().hash(inner) }));
@@ -195,14 +217,14 @@ export function createVersus(host) {
       case 'seedb': {
         if (S.role !== 'host' || !S.peer || !Number.isInteger(m.b)) return fx;
         if (S.a === null) return fx;
-        if (!S.match) { S.b = m.b >>> 0; startMatch(mixSeed(S.a, S.b), S.mapIdx, [S.team, S.peer.team]); fx.push(...record()); }
+        if (!S.match) { S.b = m.b >>> 0; startMatch(mixSeed(S.a, S.b), S.mapIdx, equalTeams([S.team, S.peer.team])); fx.push(...record()); }
         fx.push(msg('seedr', { a: S.a, s: S.salt, h: game.replay(S.match.seed, []).hash }));
         return fx;
       }
       case 'seedr': {
         if (S.role !== 'guest' || !S.peer || S.match || S.b === null) return fx;
         if (!Number.isInteger(m.a) || typeof m.s !== 'string' || !/^[0-9a-f]{32}$/.test(m.s) || commitOf(m.a, m.s) !== S.peer.c) return fail([word('desync')]);
-        try { startMatch(mixSeed(m.a, S.b), S.peer.map, [S.peer.team, S.team]); } catch (_e) { return fail([word('desync')]); }
+        try { startMatch(mixSeed(m.a, S.b), S.peer.map, equalTeams([S.peer.team, S.team])); } catch (_e) { return fail([word('desync')]); }
         if (game.replay(S.match.seed, []).hash !== m.h) desync(0, 'start');
         fx.push(...record());
         return fx;
@@ -229,7 +251,8 @@ export function createVersus(host) {
           // a rejoin carries THIS match: the same seed, map and squads (a resume cannot swap the match or this side's squad)
           if (S.match.seed !== (m.seed >>> 0) || S.match.map !== m.map || !sameJson(S.match.teams, m.teams)) { desync(cmdsOf().length, 'resume'); return fx; }
         } else {
-          if (S.team && !sameJson(S.team, m.teams[1])) return fail([word('refused')]);
+          // (F104) the squads are equal in size, and this side's is its own squad's first members
+          if (m.teams[0].length !== m.teams[1].length || (S.team && !sameJson(S.team.slice(0, m.teams[1].length), m.teams[1]))) return fail([word('refused')]);
           try { startMatch(m.seed, m.map, m.teams, m.cmds); } catch (e) { return fail([word('desync')]); }
           if (T().hash(inner) !== m.h) desync(m.cmds.length, 'resume');
           S.team = clone(m.teams[1]);
@@ -242,7 +265,10 @@ export function createVersus(host) {
         else if (T().hash(inner) !== m.h) desync(have, 'resume');
         return fx;
       }
-      case 'bad': return fail([word('refused')]);
+      case 'bad': {
+        if (m.why === 'seat' && m.to !== (S.tok || '')) return fx;        // a refusal addressed to another seat token (a room may relay to everyone)
+        return fail([word('refused')]);
+      }
       case 'forfeit': {
         if (!S.match || over() || S.error) return fx;
         S.ended = { winner: meSide(), loser: 1 - meSide() }; S.confirm = null; S.resCur = 0;
@@ -374,6 +400,7 @@ export function createVersus(host) {
       case 'notice': { if (a === 'a' || a === 'b') { const fx = leave(); S.scene = 'menu'; S.notice = null; S.match = null; game = null; inner = null; S.cur = 0; return fx.filter((e) => e.type !== 'exit'); } return []; }
       case 'battle': {
         if (S.error) { if (a === 'a') { const fx = leave(); reset(); return fx; } return []; }
+        S.even = null;                                   // (F104) the squads-evened note: the first key closes it (and still acts: the note eats no input)
         if (over()) {
           if (ud) { S.resCur = (S.resCur + 1) % 2; return []; }
           if (a !== 'a') return [];
@@ -397,12 +424,13 @@ export function createVersus(host) {
   }
   function reset() {
     S.scene = 'menu'; S.match = null; S.error = null; game = null; inner = null; S.cur = 0; S.a = null; S.b = null; S.c = null; S.salt = null; S.peer = null; S.room = null;
-    S.ended = null; S.confirm = null; S.resCur = 0; S.wantRematch = false; S.peerRematch = false;
+    S.ended = null; S.confirm = null; S.resCur = 0; S.wantRematch = false; S.peerRematch = false; S.even = null;
   }
   function hitAt(v, ev) { return (v.hits || []).find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h); }
   function pointer(ev) {
     if (!ev || !Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return [];
     if (S.scene === 'entry') return entry.pointer(ev) || [];
+    if (S.scene === 'battle' && S.even && ev.kind === 'click') S.even = null;   // (F104) a tap closes the squads-evened note (and still acts)
     if (S.scene === 'battle' && !S.error && !over() && S.confirm === null) {
       const r = T().pointer(inner, ev); inner = r.model;
       if (r.effects.some((e) => e.type === 'forfeit')) S.confirm = 1;
@@ -481,7 +509,8 @@ export function createVersus(host) {
           const yn = [{ id: 'yes', label: word('yes') }, { id: 'no', label: word('no') }];
           v.overlay = { lines: [word('vsForfeitAsk')], bad: false, menu: { rows: yn, cursor: S.confirm, ...VGEOM.notice } };
           v.hits = rowsHits(VGEOM.notice, 2);
-        } else if (!S.link && !v.inner.result) v.overlay = { lines: [word('linkLost'), S.role === 'host' ? word('linkWait') : word('linkBack')], bad: false };
+        } else if (S.even && !v.inner.result) v.overlay = { lines: [word('vsEven', { n: S.even.n }), word('vsEvenWhy', { a: S.even.a, b: S.even.b })], bad: false };   // (F104)
+        else if (!S.link && !v.inner.result) v.overlay = { lines: [word('linkLost'), S.role === 'host' ? word('linkWait') : word('linkBack')], bad: false };
         if (v.inner.result && S.peerRematch && !S.wantRematch && !S.error) v.inner.result.lines = [word('rematchAsked', { n: 2 - meSide() })];
         v.mode = v.inner.mode;
         return v;
@@ -500,8 +529,8 @@ export function createVersus(host) {
     /** JSON for the tests: the scene, the role, the room, the match (seed, commands, hashes), the error. */
     state: () => ({ scene: S.scene, role: S.role, room: S.room, link: S.link, team: S.team, page: S.page, pages: S.pages.map((p) => ({ kind: p.kind, name: p.name, n: p.mons.length })),
       sel: S.sel.filter((x) => x.p === S.page).map((x) => x.i), picks: S.sel.map((x) => [x.p, x.i]), cur: S.cur, ended: S.ended, confirm: S.confirm, rematch: { me: S.wantRematch, peer: S.peerRematch },
-      match: S.match ? { seed: S.match.seed, map: S.match.map, teams: S.match.teams, cmds: cmdsOf(), hashes: S.hashes.slice(), hash: T().hash(inner), over: inner && inner.sim ? inner.sim.over : null, phase: inner && inner.sim ? inner.sim.phase : null } : null,
-      error: S.error, me: S.role ? meSide() : null }),
+      match: S.match ? { seed: S.match.seed, map: S.match.map, teams: S.match.teams, cmds: cmdsOf(), hashes: S.hashes.slice(), hash: T().hash(inner), over: inner && inner.sim ? inner.sim.over : null, phase: inner && inner.sim ? inner.sim.phase : null, tok: S.match.tok || null } : null,
+      error: S.error, me: S.role ? meSide() : null, tok: S.tok }),
     model: () => inner,
     tactics: () => (game ? game.tactics : null),
     combat: () => G.kit.combat,

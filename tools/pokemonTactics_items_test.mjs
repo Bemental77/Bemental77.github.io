@@ -80,8 +80,8 @@ function png(name, rgba) { for (const d of SHOTS) { fs.mkdirSync(d, { recursive:
   const st0 = G.quick.stage;
   const wild = wildUnits(pack, [{ species: zig, level: 5 }, { species: zig, level: 5 }, { species: zig, level: 5 }, { species: zig, level: 5 }]);
   const mine = memberUnits(pack, [newMember(pack, 152, 20)]);
-  const seeds = []; for (let s = 1; s <= 40; s++) { const st = createState({ seed: s, raw: st0.raw, anchors: st0.anchors, units: [...mine, ...wild] }); seeds.push(st.units.filter((u) => u.side === 1).map((u) => u.item)); if (s === 1) c.eq(st.rng, 1, 'rolling the wild items does not advance state.rng'); }
-  const again = createState({ seed: 9, raw: st0.raw, anchors: st0.anchors, units: [...mine, ...wild] }).units.filter((u) => u.side === 1).map((u) => u.item);
+  const seeds = []; for (let s = 1; s <= 40; s++) { const st = createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: s, raw: st0.raw, anchors: st0.anchors, units: [...mine, ...wild] }); seeds.push(st.units.filter((u) => u.side === 1).map((u) => u.item)); if (s === 1) c.eq(st.rng, 1, 'rolling the wild items does not advance state.rng'); }
+  const again = createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 9, raw: st0.raw, anchors: st0.anchors, units: [...mine, ...wild] }).units.filter((u) => u.side === 1).map((u) => u.item);
   c.eq(again, seeds[8], 'a wild unit\'s held item is deterministic per seed');
   const flat = seeds.flat();
   c.ok(flat.includes(ID.Potion) && flat.includes(0), 'over 40 seeds the wild Zigzagoons sometimes hold a Potion and sometimes nothing', J(flat.slice(0, 20)));
@@ -100,7 +100,7 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   // a berry after a hit: Oran Berry on the foe, P0 hits it to between 1 HP and half: +10 (its ROM param), used up, the ROM line event
   const run = (item, seed) => {
     const { units } = arena([newMember(pack, 155, 9)], (u) => ({ ...u, item: u.slot === 0 ? item : 0, hp: u.slot === 0 ? Math.ceil(u.maxHp * 0.6) : u.hp }));
-    let s = createState({ seed, raw: st0.raw, anchors: st0.anchors, units });
+    let s = createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed, raw: st0.raw, anchors: st0.anchors, units });
     const p = s.units.find((u) => u.id === 'P0'), f = s.units.find((u) => u.id === 'F0');
     s.units.find((u) => u.id === 'P0').cell = f.cell + 1; s.units.find((u) => u.id === 'P0').elev = s.terrain.e[f.cell + 1];
     const k = p.moves.findIndex((m) => m.kind === 'damage' && m.contact);
@@ -122,7 +122,7 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   c.eq(combat.itemOnHp({ ...f0, item: ID['Sitrus Berry'], hp: f0.maxHp }), null, 'Sitrus Berry at full HP: nothing');
   // Leftovers at the start of the holder's phase
   const lu = arena([newMember(pack, 155, 9)], (u) => ({ ...u, item: u.slot === 1 ? ID.Leftovers : 0, hp: u.slot === 1 ? 3 : u.hp })).units;
-  let s = createState({ seed: 3, raw: st0.raw, anchors: st0.anchors, units: lu });
+  let s = createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 3, raw: st0.raw, anchors: st0.anchors, units: lu });
   const r = step(s, { t: 'end' }, combat);
   const F1 = r.state.units.find((u) => u.id === 'F1'), lev = r.events.find((e) => e.t === 'item' && e.unit === 'F1');
   c.eq(lev && [lev.kind, lev.from, lev.hp, lev.consumed, F1.item], ['turn', 3, 3 + Math.floor(F1.maxHp / 16), false, ID.Leftovers], 'Leftovers: + max HP / 16 at the start of its side\'s phase, kept');
@@ -136,18 +136,20 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   const big = memberUnits(pack, [newMember(pack, 155, 60)]);
   let fs1 = null;
   for (let seed = 1; seed < 30 && !fs1; seed++) {
-    const ss = createState({ seed, raw: st0.raw, anchors: st0.anchors, units: [...big, ...foeUnits(pack, falkner).map((u) => ({ ...u, item: u.slot === 0 ? ID['Focus Sash'] : 0 }))] });
+    const ss = createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed, raw: st0.raw, anchors: st0.anchors, units: [...big, ...foeUnits(pack, falkner).map((u) => ({ ...u, item: u.slot === 0 ? ID['Focus Sash'] : 0 }))] });
     const f = ss.units.find((u) => u.id === 'F0'); ss.units[0].cell = f.cell + 1;
     const k = ss.units[0].moves.findIndex((m) => m.kind === 'damage' && m.contact);
     const rr = step(ss, { t: 'fight', unit: 'P0', move: k, target: f.cell }, combat), h = firstHit(rr.events, 'F0');
     if (h && h.hit) fs1 = rr;
   }
   const sashEv = fs1 && fs1.events.find((e) => e.t === 'item' && e.kind === 'sash');
-  c.ok(sashEv && sashEv.hp === 1 && fs1.state.units.find((u) => u.id === 'F0').alive && fs1.state.units.find((u) => u.id === 'F0').item === 0, 'Focus Sash: a L60 hit on a full-HP holder leaves it at 1 HP, the sash used up', J(sashEv));
+  // (rules version 3) the L60 attacker is fast enough for a FOLLOW-UP strike, which lands on the 1 HP the sash left (as a multi-hit move breaks a sash)
+  const fsF0 = fs1 && fs1.state.units.find((u) => u.id === 'F0'), doubled = fs1 && fs1.events.some((e) => e.t === 'double' && e.unit === 'P0');
+  c.ok(sashEv && sashEv.hp === 1 && fsF0.item === 0 && (fsF0.alive || doubled), 'Focus Sash: a L60 hit on a full-HP holder leaves it at 1 HP, the sash used up (a follow-up strike may then finish it)', J({ sashEv, doubled, alive: fsF0 && fsF0.alive }));
   // Life Orb: the attacker loses max HP / 10 after a hit that dealt damage
   let lo = null;
   for (let seed = 1; seed < 30 && !lo; seed++) {
-    const ss = createState({ seed, raw: st0.raw, anchors: st0.anchors, units: [...memberUnits(pack, [{ ...newMember(pack, 155, 12), held: ID['Life Orb'] }]), ...foeUnits(pack, falkner)] });
+    const ss = createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed, raw: st0.raw, anchors: st0.anchors, units: [...memberUnits(pack, [{ ...newMember(pack, 155, 12), held: ID['Life Orb'] }]), ...foeUnits(pack, falkner)] });
     const f = ss.units.find((u) => u.id === 'F0'); ss.units[0].cell = f.cell + 1;
     const k = ss.units[0].moves.findIndex((m) => m.kind === 'damage' && m.contact);
     const rr = step(ss, { t: 'fight', unit: 'P0', move: k, target: f.cell }, combat);
@@ -158,7 +160,7 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   // a foe's DROP: a L60 member knocks out the Oran Berry carrier in one hit -> loot
   let dropRun = null;
   for (let seed = 1; seed < 30 && !dropRun; seed++) {
-    const ss = createState({ seed, raw: st0.raw, anchors: st0.anchors, units: [...big, ...foeUnits(pack, falkner)] });
+    const ss = createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed, raw: st0.raw, anchors: st0.anchors, units: [...big, ...foeUnits(pack, falkner)] });
     const f = ss.units.find((u) => u.item === ID['Oran Berry']); ss.units[0].cell = f.cell + 1;
     const k = ss.units[0].moves.findIndex((m) => m.kind === 'damage' && m.contact);
     const rr = step(ss, { t: 'fight', unit: 'P0', move: k, target: f.cell }, combat);
@@ -171,18 +173,18 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   }
   // the ITEM command: a Potion from the bag on the unit itself
   const bagUnits = memberUnits(pack, [newMember(pack, 155, 12)]).map((u) => ({ ...u, hp: 5 }));
-  let sb = createState({ seed: 4, raw: st0.raw, anchors: st0.anchors, units: [...bagUnits, ...foeUnits(pack, falkner)], bag: { [ID.Potion]: 2, [ID['Oran Berry']]: 1 } });
+  let sb = createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 4, raw: st0.raw, anchors: st0.anchors, units: [...bagUnits, ...foeUnits(pack, falkner)], bag: { [ID.Potion]: 2, [ID['Oran Berry']]: 1 } });
   const ru = step(sb, { t: 'item', unit: 'P0', item: ID.Potion }, combat);
   c.eq([ru.state.units[0].hp, ru.state.bag[ID.Potion], ru.state.units[0].acted, ru.events[0].t], [Math.min(ru.state.units[0].maxHp, 25), 1, true, 'use'], 'ITEM Potion: +20 HP (ROM), one Potion spent, the unit has acted');
   const code = (f) => { try { f(); return 'none'; } catch (e) { return e instanceof SimError ? e.code : String(e); } };
   c.eq([code(() => step(sb, { t: 'item', unit: 'P0', item: ID['Oran Berry'] }, combat)), code(() => step(sb, { t: 'item', unit: 'P0', item: ID['Hyper Potion'] }, combat)),
-    code(() => step(createState({ seed: 4, raw: st0.raw, anchors: st0.anchors, units: [...memberUnits(pack, [newMember(pack, 155, 12)]), ...foeUnits(pack, falkner)], bag: { [ID.Potion]: 1 } }), { t: 'item', unit: 'P0', item: ID.Potion }, combat)),
-    code(() => step(createState({ seed: 4, raw: st0.raw, anchors: st0.anchors, units: bagUnits }), { t: 'item', unit: 'P0', item: ID.Potion }, combat))],
+    code(() => step(createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 4, raw: st0.raw, anchors: st0.anchors, units: [...memberUnits(pack, [newMember(pack, 155, 12)]), ...foeUnits(pack, falkner)], bag: { [ID.Potion]: 1 } }), { t: 'item', unit: 'P0', item: ID.Potion }, combat)),
+    code(() => step(createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 4, raw: st0.raw, anchors: st0.anchors, units: bagUnits }), { t: 'item', unit: 'P0', item: ID.Potion }, combat))],
   ['item-off', 'no-item', 'full-hp', 'no-item'], 'ITEM refused: a berry is not a medicine, an item not in the bag, full HP, no bag at all');
   // replay: the same seed, bag and commands give the same hash (items and all)
   const cmds = [{ t: 'item', unit: 'P0', item: ID.Potion }, { t: 'end' }];
-  const h1 = replay({ seed: 4, raw: st0.raw, anchors: st0.anchors, units: [...bagUnits, ...foeUnits(pack, falkner)], bag: { [ID.Potion]: 2 }, commands: cmds }, combat).hash;
-  const h2 = replay({ seed: 4, raw: st0.raw, anchors: st0.anchors, units: [...bagUnits, ...foeUnits(pack, falkner)], bag: { [ID.Potion]: 2 }, commands: cmds }, combat).hash;
+  const h1 = replay({ feat: ['act'], seed: 4, raw: st0.raw, anchors: st0.anchors, units: [...bagUnits, ...foeUnits(pack, falkner)], bag: { [ID.Potion]: 2 }, commands: cmds }, combat).hash;
+  const h2 = replay({ feat: ['act'], seed: 4, raw: st0.raw, anchors: st0.anchors, units: [...bagUnits, ...foeUnits(pack, falkner)], bag: { [ID.Potion]: 2 }, commands: cmds }, combat).hash;
   c.ok(h1 === h2 && h1.length === 8, 'replay with a bag is deterministic', h1 + ' ' + h2);
   // the quick battle still plays to a win with the ROM's items live (Falkner's Pidgeotto eats or drops its berry)
   const T = G.quick.tactics, p = makePlayer(G.quick);
@@ -215,7 +217,7 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   const run = { starter: 152, roster: [{ ...newMember(pack, 152, 6), held: ID['Oran Berry'] }], cleared: 1, at: 'route30', bag: { [ID.Potion]: 3 } };
   const battle = { kind: 'story', stage: 1, node: 'route30', deploy: [0], roster: [run.roster[0]], seed: 77, bag: { [ID.Potion]: 3 }, commands: [{ t: 'end' }] };
   const back = decodeSave(pack, encodeSave(run, battle, 5), N);
-  c.eq(SAVE_SCHEMA, 6, 'the campaign save is schema 6 (world map + items + the zone, run.region + the story, run.story + the story\'s stage order)');
+  c.eq(SAVE_SCHEMA, 8, 'the campaign save is schema 8 (world map + items + the zone, run.region + the story, run.story; [mart] 6: money, box, dex, Repel, the last Center; 7: the saves track: stage ids, play time, the result screens; 8: the story track\'s stage order)');   // (integrated v1 + v2: story 5, mart 6, saves 7, order 8)
   c.eq(back && [back.run, back.battle], [run, battle], 'schema 3 round trip: the bag and the held items come back');
   const v1 = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { starter: 152, roster: [{ species: 152, level: 6, exp: 300 }], cleared: 1 }, battle: { stage: 1, deploy: [0], roster: [{ species: 152, level: 6, exp: 300 }], seed: 5, commands: [] }, at: 3 });
   const mig = decodeSave(pack, v1, N, G.saveWorld);
@@ -276,7 +278,9 @@ if (gym) {
   c.eq([m.run.roster[0].held, m.run.bag[ID['Oran Berry']] | 0, m.bagUi.mode], [ID['Oran Berry'], 0, 'list'], 'A on member 1: it holds the Oran Berry, the bag no longer has it');
   const potionRow = bagList(m.run.bag, K).findIndex((r) => r.id === ID.Potion);
   m.bagUi.cur = potionRow; m = C.press(m, 'a').model;
-  c.eq([m.bagUi.mode, C.view(m).msg], ['list', [WORDS.noEffect]], 'A on a Potion: it cannot be held (NO EFFECT), nothing changes');
+  c.eq([m.bagUi.mode, m.bagUi.use, m.run.bag[ID.Potion]], ['member', true, 1], 'A on a Potion: [mart] a field medicine -- choose who it heals (it cannot be held), nothing spent yet');   // [mart] (was: NO EFFECT)
+  m = C.press(m, 'b').model;
+  c.eq(m.bagUi.mode, 'list', 'B: back to the list');                                  // [mart]
   m = C.press(m, 'b').model;
   c.eq(m.scene, 'world', 'B leaves the BAG');
   // save -> reload -> still held, and the next stage starts with the member holding it
@@ -284,7 +288,10 @@ if (gym) {
   const back = decodeSave(pack, encodeSave(rec.record.run, rec.record.battle, 9), N);
   let m2 = C.press(C.init({ seed: 3, saved: back }), 'a').model;
   c.eq([m2.scene, m2.run.roster[0].held], ['world', ID['Oran Berry']], 'reload: CONTINUE, member 1 still holds the Oran Berry');
-  if (!m2.wmenu) m2 = C.press(m2, 'a').model; m2 = C.press(m2, 'a').model; while (m2.cur !== m2.run.roster.length) m2 = C.press(m2, 'right').model; m2 = C.press(m2, 'a').model;
+  if (!m2.wmenu) m2 = C.press(m2, 'a').model;
+  // (F97) with no story battle waiting here the menu opens on BACK: the cursor up to the cleared Gym (a replay), then A -> DEPLOY
+  for (let i = 0; i < 12 && C.menuRows(m2, m2.wsel)[m2.wmenu.cursor].id !== 'stage'; i++) m2 = C.press(m2, 'up').model;
+  m2 = C.press(m2, 'a').model; c.eq(m2.scene, 'deploy', 'the replay opens DEPLOY'); for (let i = 0; i < 20 && m2.cur !== m2.run.roster.length; i++) m2 = C.press(m2, 'right').model; m2 = C.press(m2, 'a').model;
   const P0 = C.stage(m2).model.sim.units.find((u) => u.id === 'P0');
   c.eq(P0.item, ID['Oran Berry'], 'the next stage: P0 holds the Oran Berry in the sim');
   c.eq(C.stage(m2).model.sim.bag, { [ID.Potion]: 1 }, 'and the stage\'s bag is the run\'s bag');
@@ -336,11 +343,11 @@ function take(name, rgba) { frames[name] = fnv(rgba); png(name, rgba); }
   b.inner.sim.units.find((u) => u.id === 'P0').hp = 7;
   b = C.press(b, 'a').model; b = C.press(b, 'a').model;
   const rows = C.view(b).inner.menu.rows;
-  c.eq(rows.map((r) => r.id), ['fight', 'status', 'item', 'wait'], 'the action menu has ITEM (the campaign has a bag)');
+  c.eq(rows.map((r) => r.id), ['fight', 'cxRescue', 'status', 'item', 'throw', 'wait'], 'the action menu has ITEM (the campaign has a bag), THROW (rules 3) and RESCUE');   // [catch] THROW [cx] + RESCUE (rule feature 'rescue': P0 stands beside a lighter ally)
   take('action-item', G.render(b).rgba);
   while (C.view(b).inner.menu.rows[C.view(b).inner.menu.cursor].id !== 'item') b = C.press(b, 'down').model;
   b = C.press(b, 'a').model; take('items-menu', G.render(b).rgba);
-  c.eq(C.view(b).inner.items && C.view(b).inner.items.rows.map((r) => r.id), [ID.Potion], 'the ITEM list: the bag\'s HP medicines');
+  c.eq(C.view(b).inner.items && C.view(b).inner.items.rows.map((r) => r.id), Object.keys(b.inner.sim.bag).map(Number).filter((id) => combat.itemEffect(id) && (combat.itemEffect(id).hp || combat.itemEffect(id).cure)).sort((x, y) => x - y), 'the ITEM list: [mart] under items3 every bag item with a grid effect (the Potion and the berries\' ROM HP effects)');   // [mart] (was: the HP medicines only)
   b = C.press(b, 'a').model;
   let sawUse = null;
   for (let i = 0; i < 600 && T().busy(b.inner); i++) { const v = C.view(b); if (!sawUse && v.inner.msg && /Potion/.test(v.inner.msg.join(' '))) { sawUse = v; take('item-used-message', G.render(b).rgba); } b = C.tick(b).model; }

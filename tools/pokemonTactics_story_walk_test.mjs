@@ -36,9 +36,9 @@ function fight(again) {
 const stageOrder = [];
 const watch = () => { for (const e of ev('storyBattle')) if (!stageOrder.includes(e.stage)) stageOrder.push(e.stage); };
 
-// a run that has won the lab battle (schema 6), its story settled on CONTINUE: the old man's chapter
+// a run that has won the lab battle (schema 8), its story settled on CONTINUE: the old man's chapter
 const run = { starter: 4, roster: [4, 25, 16].map((s) => P.newMember(R.pack, s, 30)), cleared: 1, at: 'viridian', bag: {}, region: ZONE };
-d.c = G.C.init({ seed: 7, saved: P.decodeSave(R.pack, J({ v: 6, kind: 'tactics.campaign', run, battle: null, at: 1 }), G.story.stages.length, G.saveWorld) });
+d.c = G.C.init({ seed: 7, saved: P.decodeSave(R.pack, J({ v: P.SAVE_SCHEMA, kind: 'tactics.campaign', run, battle: null, at: 1 }), G.story.stages.length, G.saveWorld) });
 d.press('a');
 c.eq([d.c.scene, d.S().chapterId], ['card', 'old-man'], 'CONTINUE after the lab: the old man\'s chapter card (the parcel and the Pokedex settled)');
 d.card();

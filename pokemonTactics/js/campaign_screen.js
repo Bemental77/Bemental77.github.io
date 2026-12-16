@@ -27,10 +27,14 @@ import { FW } from './world_frlg.js';
 // [track-b:promote] begin
 import { frameAt } from './promote.js';
 // [track-b:promote] end
+import { hpBarColor, hpFillPixels } from '../../pokemonarena/js/battle_ui.js';
+import { createMartScreen } from './mart_screen.js';                 // [mart]
 
-export const WORLD_SHADE = Object.freeze({ locked: 8 });     // BLDY EVY of a node the story has not reached yet
+// BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
+// bright, the rest of the region steps back, as FE / FFT show only reachable places)
+export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -100,10 +104,11 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     });
   }
   function cell(f, x, y, w, hh, c, sel, tick) {
-    // a party-menu panel (the ROM's): the FILL is the state (in DEPLOY a member left out is 'grey'), the ROM selection RING is the cursor -- so a
-    // left-out member under the cursor still reads as left out
-    ui.panel(f, x, y, w, hh, c.on === false ? 'grey' : 'normal', true);
+    // ONE SELECTION RULE (F30): the cursor's panel is the only highlighted one (the ROM's 'sel' panel + the ROM selection RING + the icon's bob); a
+    // state (IN / OUT on DEPLOY, SWAP on PARTY) is a word on the panel, never a fill colour
+    ui.panel(f, x, y, w, hh, sel ? 'sel' : 'normal', true);
     if (sel) h.ring(f, x, y, w, hh);
+    if (c.tag) h.textRight(f, 'smallNarrow', c.tag, x + w - 3, y + 7, c.out ? TEXT.red : TEXT.dark);
     if (c.item) {                                       // (items track) an item cell (the stage's drops and spoils): the ROM item icon, name, where from
       const ic = items && items.icon(c.item); if (ic) f.blit(ic.width, ic.height, ic.rgba, x + 4, y - 2);
       h.text(f, h.fitFont(c.name, w - 34, ['small', 'smallNarrow']), h.fitText('smallNarrow', c.name, w - 34), x + 32, y - 3);
@@ -117,7 +122,25 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const nf = h.fitFont(c.name, w - 34 - lvw, ['small', 'smallNarrow']);
     h.text(f, nf, h.fitText(nf, c.name, w - 34 - lvw), x + 32, y - 3);
     if (c.exp) h.text(f, 'smallNarrow', c.exp, x + 32, y + 7);
-    if (c.mark) h.textRight(f, 'smallNarrow', c.mark, x + w - 3, y + 7, TEXT.red);
+    // [tr3-f:F141] the mark (LV UP) in the ROM text palette's white on its dark shadow: it stands out on the teal panel (red on teal did not read)
+    if (c.mark) h.textRight(f, 'smallNarrow', c.mark, x + w - 3, y + 7, TEXT.white, TEXT.dark);
+    if (c.bar !== undefined) { const b = expBar(c.bar); if (b) f.blit(b.width, b.height, b.rgba, x + w - 68, y + hh - 9); }      // the ROM EXP bar filling
+  }
+  /* (tfix-4) THE ROM EXP BAR (F84): the SoulGold player healthbox's own 64-px EXP bar, drawn by the Arena's battle UI at `px` pixels filled and cut
+   * out of its picture (battle_ui.js draws it at playerBoxTL + (expX, expY)); one cut a fill level, kept. */
+  const expBars = new Map();
+  function expBar(px) {
+    px = Math.max(0, Math.min(64, px | 0));
+    let b = expBars.get(px);
+    if (b) return b;
+    const U = ui0.render && ui0.LAYOUT ? ui0 : null;
+    if (!U) return null;
+    const L = U.LAYOUT, tl = L.playerBoxTL, x0 = tl[0] + L.player.expX, y0 = tl[1] + L.player.expY;
+    const r = U.render({ env: 0, player: { species: 1, level: 1, hp: 1, maxHp: 1, exp: { into: px, span: 64 }, name: ' ', visible: false, showBox: true }, box: null });
+    const o = new Uint8Array(64 * 8 * 4);
+    for (let y = 0; y < 8; y++) o.set(r.rgba.subarray(((y0 + y) * SCREEN_W + x0) * 4, ((y0 + y) * SCREEN_W + x0 + 64) * 4), y * 64 * 4);
+    b = { width: 64, height: 8, rgba: o }; expBars.set(px, b);
+    return b;
   }
   function grid(f, v) {
     const G = v.grid;
@@ -146,6 +169,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     return s;
   }
   const entryScreen = createTextEntryScreen(ui, h);
+  const martScreen = createMartScreen({ ui: ui0, h, items, TEXT });          // [mart] the POKe MART (SoulGold's shop art in every zone)
   const corners = (() => {
     const f = new Frame(); f.rgba.fill(0);
     ui.drawWindow(f, 6, 6, 16, 16);
@@ -170,8 +194,30 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     ring(b.x - 1, b.y - 1, b.x + b.w, b.y + b.h, 0);
     ring(b.x, b.y, b.x + b.w - 1, b.y + b.h - 1, open ? 248 : 120);
   }
+  /** Every pixel of the region picture outside this game's node boxes (a 1-px margin kept) stepped back by BLDY (F38 / F63). */
+  function dimOff(f, nodes, evy) {
+    const keep = new Uint8Array(SCREEN_W * SCREEN_H);
+    for (const n of nodes) { const b = n.box; for (let y = Math.max(0, b.y - 1); y < Math.min(SCREEN_H, b.y + b.h + 1); y++) for (let x = Math.max(0, b.x - 1); x < Math.min(SCREEN_W, b.x + b.w + 1); x++) keep[y * SCREEN_W + x] = 1; }
+    for (let i = 0; i < keep.length; i++) if (!keep[i]) { const o = i * 4; f.rgba[o] = bldy(f.rgba[o], evy); f.rgba[o + 1] = bldy(f.rgba[o + 1], evy); f.rgba[o + 2] = bldy(f.rgba[o + 2], evy); }
+  }
+  /** NEXT: where the story waits, as a window in the corner the next node is not in (F38 / F63). */
+  function nextBox(f, v) {
+    const n = v.next, w = 104, hh = 26, tgt = v.nodes[n.node];
+    const spots = [{ x: SCREEN_W - 6 - w, y: 6 }, { x: SCREEN_W - 6 - w, y: SCREEN_H - 6 - hh }, { x: 6, y: SCREEN_H - 6 - hh }];
+    const hitsNode = (sp) => v.nodes.some((nd) => nd.open && nd.box.x < sp.x + w + 4 && nd.box.x + nd.box.w > sp.x - 4 && nd.box.y < sp.y + hh + 4 && nd.box.y + nd.box.h > sp.y - 4);
+    const marker = (sp) => v.marker && v.marker.x > sp.x - 8 && v.marker.x < sp.x + w + 8 && v.marker.y > sp.y - 8 && v.marker.y < sp.y + hh + 24;
+    const sp = spots.find((q) => !hitsNode(q) && !marker(q)) || spots.find((q) => !(tgt && tgt.box.x < q.x + w && tgt.box.x + tgt.box.w > q.x && tgt.box.y < q.y + hh && tgt.box.y + tgt.box.h > q.y)) || spots[0];
+    ui.drawWindow(f, sp.x, sp.y, w, hh);
+    const lw = h.width('smallNarrow', n.label) + 4;
+    h.text(f, 'smallNarrow', n.label, sp.x + 1, sp.y - 2, TEXT.red);
+    const pf = h.fitFont(n.place, w - lw - 2, ['small', 'smallNarrow']);
+    h.text(f, pf, h.fitText(pf, n.place, w - lw - 2), sp.x + lw, sp.y - 2);
+    const tf = h.fitFont(n.title, w - 2, ['small', 'smallNarrow']);
+    h.text(f, tf, h.fitText(tf, n.title, w - 2), sp.x + 1, sp.y + 10);
+  }
   function worldMap(f, v) {
     f.rgba.set(regionOfView(v).picture.rgba);
+    dimOff(f, v.nodes, WORLD_SHADE.off);
     for (const n of v.nodes) if (!n.open) shade(f, n.box, WORLD_SHADE.locked);
     for (const n of v.nodes) if (n.pin) pinRing(f, n.box, n.open);     // a node with no map on the picture (Kanto's forest, Mt. Moon): its box, ringed
     const em = world.emotes[0];
@@ -184,6 +230,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const mk = v.marker, s = walker(mk.species, mk.dir, mk.step, mk.look || null);
     blitFlip(f, s, mk.x - (s.width >> 1), Math.min(mk.y - s.height + 6, SCREEN_H - s.height));     // never cut off by the bottom edge
     header(f, v.header, 8, 120);
+    if (v.next) nextBox(f, v);
   }
   const centerPics = new Map();
   function centerRoom(f, c) {
@@ -200,27 +247,61 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     }
     f.rgba.set(pic);
   }
+  /** THE SUMMARY (F21), HGSS's pages in the ROM's windows. INFO: the front sprite, name, level; TYPE (the ROM badges), ITEM (the ROM icon and name),
+   *  ABILITY (the ROM name and its ROM short description), NATURE, EXP. POINTS and to NEXT LV.; the stats under the ROM's stat words. MOVES: one move
+   *  per row (the ROM type badge and category icon, name, PP, power, accuracy) and the ROM description of the move under the cursor below. */
   function memberCard(f, v) {
-    const m = v.member;
+    const m = v.member, L = m.labels;
     bg(f, 0);
-    header(f, v.header, 8, 156);
-    ui.drawWindow(f, 10, 30, 64, 64);
+    header(f, v.header, 4, 48);
+    if (v.tab) h.chip(f, v.tab, v.tab.label, false);
+    if (v.page === 1) {
+      const top = 26, P = 18;
+      ui.drawWindow(f, 6, top, 228, 14 + m.moves.length * P);
+      h.text(f, 'smallNarrow', '{PP}', 132, top - 2); h.textRight(f, 'smallNarrow', L.pow, 194, top - 2); h.textRight(f, 'smallNarrow', L.acc, 229, top - 2);
+      m.moves.forEach((mv, i) => {
+        const y = top + 14 + i * P;
+        if (i === v.mv) h.text(f, 'normal', '{CURSOR}', 7, y);
+        if (art) { const b = art.typeBadge(mv.type); f.blit(b.width, b.height, b.rgba, 16, y + 1); const ci = art.categoryIcon(mv.cat); f.blit(ci.width, ci.height, ci.rgba, 48, y + 1); }
+        const nf = h.fitFont(mv.name, 62, ['small', 'smallNarrow']);
+        h.text(f, nf, h.fitText(nf, mv.name, 62), 66, y - 1);
+        h.textRight(f, 'smallNarrow', mv.pp + '/' + mv.maxPp, 158, y - 1);
+        h.textRight(f, 'smallNarrow', mv.power > 1 ? String(mv.power) : L.none, 194, y - 1);
+        h.textRight(f, 'smallNarrow', mv.acc > 0 ? String(mv.acc) : L.none, 229, y - 1);
+      });
+      if (v.msg && v.msg.length) h.drawMessage(f, v.msg);
+      return;
+    }
+    ui.drawWindow(f, 8, 28, 64, 64);
     let sp = null; try { sp = ui.sprite(m.species, 'foe', { frame: (v.tick >> 5) & 1 }); } catch (_e) { sp = null; }
-    if (sp) f.blit(64, 64, sp.rgba, 10, 30 + sp.yOffset - sp.elevation);
-    ui.drawWindow(f, 10, 100, 64, 22);
-    h.text(f, h.fitFont(m.name, 62), h.fitText(h.fitFont(m.name, 62), m.name, 62), 11, 98);
-    h.text(f, 'small', '{LV}' + m.level, 11, 110);
-    ui.drawWindow(f, 88, 30, 142, 82);
-    const rows = [{ label: m.hpLabel, value: m.hp + '/' + m.maxHp }, ...m.stats.map((s) => ({ label: s.label, value: String(s.value) }))];
-    rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, 80, ['small', 'smallNarrow']), r.label, 90, 28 + i * 13); h.textRight(f, 'small', r.value, 228, 28 + i * 13); });
-    ui.drawWindow(f, 6, 130, 158, 26);
-    m.moves.slice(0, 4).forEach((mv, k) => {
-      const x = 8 + (k % 2) * 78, y = 127 + (k >> 1) * 13;
-      const nf = h.fitFont(mv.name, 50, ['smallNarrow']);
-      h.text(f, nf, h.fitText(nf, mv.name, 50), x, y);
-      h.textRight(f, 'smallNarrow', mv.pp + '/' + mv.maxPp, x + 76, y);
+    if (sp) f.blit(64, 64, sp.rgba, 8, 28 + sp.yOffset - sp.elevation);
+    ui.drawWindow(f, 8, 96, 64, 22);
+    h.text(f, h.fitFont(m.name, 62), h.fitText(h.fitFont(m.name, 62), m.name, 62), 9, 93);
+    h.text(f, 'small', '{LV}' + m.level, 9, 105);
+    h.textRight(f, 'smallNarrow', m.hpLabel + ' ' + m.hp + '/' + m.maxHp, 71, 105);
+    // the facts: label | value, 12 px a row
+    const X = 80, VX = 138, RW = 232 - VX;
+    ui.drawWindow(f, X, 28, 152, 88);
+    const row = (i, label, draw) => { const y = 26 + i * 12; h.text(f, 'smallNarrow', label, X + 1, y); draw(y); };
+    row(0, L.type, (y) => { if (art) m.types.forEach((t, k) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, VX + k * 33, y + 1); }); });
+    row(1.5, L.item, (y) => {
+      if (m.held) { const ic = items ? items.mini(m.held.id) : null; if (ic) f.blit(ic.width, ic.height, ic.rgba, VX, y + 3); const nf = h.fitFont(m.held.name, RW - 16, ['small', 'smallNarrow']); h.text(f, nf, h.fitText(nf, m.held.name, RW - 16), VX + 16, y); }
+      else h.text(f, 'small', L.none, VX, y, ui.COL.line);
     });
-    h.chip(f, v.chip, v.chip.label, true);
+    row(2.5, L.ability, (y) => { const an = m.ability ? m.ability.name : L.none, af = h.fitFont(an, RW, ['small', 'smallNarrow']); h.text(f, af, h.fitText(af, an, RW), VX, y); });
+    if (m.ability && m.ability.desc) { const df = h.fitFont(m.ability.desc, 148, ['smallNarrow']); h.text(f, df, h.fitText(df, m.ability.desc, 148), X + 2, 26 + 3.5 * 12); }
+    row(4.5, L.nature, (y) => { h.text(f, 'small', m.nature || L.none, VX, y); });
+    row(5.5, L.exp, (y) => { h.textRight(f, 'small', String(m.exp), 229, y); });
+    row(6.5, L.next, (y) => { h.textRight(f, 'small', String(m.toNext), 229, y); });
+    // the stats, two rows of three, under the ROM's stat words
+    ui.drawWindow(f, 6, 124, 228, 28);
+    m.stats.forEach((st, i) => {
+      const x = 8 + (i % 3) * 76, y = 121 + ((i / 3) | 0) * 13;
+      const lf = h.fitFont(st.label, 50, ['small', 'smallNarrow']);
+      h.text(f, lf, h.fitText(lf, st.label, 50), x, y);
+      h.textRight(f, 'small', String(st.value), x + 70, y);
+    });
+    if (v.chip) h.chip(f, v.chip, v.chip.label, true);
   }
 
   function profile(f, v) {
@@ -257,6 +338,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (it.name) { ui.drawWindow(f, 6, 106, 64, 14); const nf = h.fitFont(it.name, 62); h.textCentre(f, nf, h.fitText(nf, it.name, 62), 38, 105); }
   }
 
+  function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */
   function prepMap(f, v) {
     if (v.inner && v.inner.status) return;                       // a unit's STATUS screen fills the picture
@@ -309,7 +391,15 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   function render(v, stageScreen, entry = null) {
     useView(v);
     if (entry) { const f = new Frame(); entryScreen.draw(f, entry, v.tick | 0); return full(f.rgba); }
-    if (v.scene === 'title') return titleScreen.render({ scene: 'title', tick: v.tick, title: v.title });
+    if (v.scene === 'title' || v.scene === 'options') {
+      const r = titleScreen.render({ scene: 'title', tick: v.tick, title: v.title });
+      if (!v.title.summary && !v.msg && !v.ask) return r;
+      const f = new Frame(); f.rgba.set(r.rgba);
+      if (v.title.summary) summaryBox(f, v.title.summary, v.tick | 0);
+      if (v.msg) h.drawMessage(f, v.msg);
+      if (v.ask) askBox(f, v.ask);
+      return full(f.rgba);
+    }
     if ((v.scene === 'battle' || v.scene === 'quick') && stageScreen) {
       const r = stageScreen.render(v.inner);
       if (!v.intro) return r;
@@ -319,16 +409,17 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (v.inner && stageScreen) { const r = stageScreen.render(v.inner); f.rgba.set(r.rgba); }
     switch (v.scene) {
       case 'ow': case 'card': case 'chron': story(f, v); break;
+      case 'away': { bg(f, 0); h.drawMessage(f, v.msg); break; }
       case 'zone': {                                                        // CHOOSE A STARTING ZONE: the zones, the highlighted one's world picture + starters
         bg(f, 0);
         header(f, v.header, 8, 224);
         const Z = v.zoneGeom;
         for (const z of v.zones) {
           ui.panel(f, Z.x, z.y, Z.w, Z.pitch - 4, z.on ? 'sel' : 'normal', true);
-          h.text(f, h.fitFont(z.label, Z.w - 14), z.label, Z.x + 12, z.y - 3, z.on ? TEXT.red : TEXT.dark);
+          h.text(f, h.fitFont(z.label, Z.w - 14), z.label, Z.x + 12, z.y, z.on ? TEXT.red : TEXT.dark);       // inside its row (F143)
           const sf = h.fitFont(z.sub, Z.w - 14, ['small', 'smallNarrow']);
-          h.text(f, sf, h.fitText(sf, z.sub, Z.w - 14), Z.x + 12, z.y + 9);
-          if (z.on) h.text(f, 'normal', '{CURSOR}', Z.x + 2, z.y - 3);
+          h.text(f, sf, h.fitText(sf, z.sub, Z.w - 14), Z.x + 12, z.y + 11);
+          if (z.on) h.text(f, 'normal', '{CURSOR}', Z.x + 2, z.y);
         }
         const p = v.preview ? preview(v.preview) : null, px = Z.x + Z.w + 8, py = Z.y - 2, PW = 120, PH = 80;
         ui.drawWindow(f, px, py, PW, PH);
@@ -356,10 +447,15 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         bg(f, 0);
         header(f, v.header, 8, 224);
         for (const s of v.starters) {
+          // the sprite in its box, the name in its own window under it (never over the feet), then the ROM type badges and the level (F142)
           if (s.on) { ui.panel(f, s.x - 6, s.y - 6, s.w + 12, s.h + 12, 'sel', true); h.ring(f, s.x - 6, s.y - 6, s.w + 12, s.h + 12); } else ui.drawWindow(f, s.x, s.y, s.w, s.h);
           let sp = null; try { sp = ui.sprite(s.species, 'foe', { frame: s.on ? ((v.tick >> 5) & 1) : 0 }); } catch (_e) { sp = null; }
-          if (sp) f.blit(64, 64, sp.rgba, s.x, s.y - 4 + sp.yOffset - sp.elevation);
-          h.textCentre(f, h.fitFont(s.name, s.w), s.name, s.x + s.w / 2, s.y + 54, s.on ? TEXT.red : TEXT.dark);
+          if (sp) f.blit(64, 64, sp.rgba, s.x - 2, s.y + sp.yOffset - sp.elevation);
+          const ny = s.y + s.h + 10;
+          ui.drawWindow(f, s.x, ny, s.w, 14);
+          h.textCentre(f, h.fitFont(s.name, s.w), h.fitText(h.fitFont(s.name, s.w), s.name, s.w), s.x + s.w / 2, ny - 1, s.on ? TEXT.red : TEXT.dark);
+          if (art && s.types) { const bw = 32 * s.types.length; s.types.forEach((t, k) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, s.x + s.w / 2 - bw / 2 + k * 32, ny + 18); }); }
+          if (s.lv) h.textCentre(f, 'small', s.lv, s.x + s.w / 2, ny + 34);
         }
         if (v.msg) h.drawMessage(f, v.msg);
         if (v.menu) menu(f, v.menu);
@@ -368,18 +464,32 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       case 'world': {
         worldMap(f, v);
         if (v.menu) {
+          // a node's menu: at most g.rows rows on the picture (the rest scroll, the ROM {UP} / {DOWN} arrows say so); a stage row is its number in a
+          // 2-digit field, its own title (the stage's ROM trainer), CLEAR (F64)
           const g = v.menu;
           ui.drawWindow(f, g.x, g.y, g.w, v.menu.rows.length * g.pitch);
           v.menu.rows.forEach((r, i) => {
             const y = g.y + i * g.pitch + 1;
             if (r.id === 'stage') {
-              h.text(f, 'normal', r.no, g.x + 12, y);
-              const lw = g.w - 24 - (r.clear ? 22 : 0), lf = h.fitFont(r.label, lw);
-              h.text(f, lf, h.fitText(lf, r.label, lw), g.x + 22, y);
-              if (r.clear) h.textRight(f, 'smallNarrow', r.clear, g.x + g.w - 1, y + 2, TEXT.red);
+              // [catch-fix] the label never runs under CLEAR: when the whole name and CLEAR do not both fit, the name is kept whole and the cleared
+              // stage's number is drawn in CLEAR's red instead (a ROM name is never cut)
+              const full = g.w - 28, cw = r.clear ? 24 : 0, lf0 = h.fitFont(r.label, full - cw, ['small', 'smallNarrow']), both = !r.clear || h.width(lf0, r.label) <= full - cw;
+              h.textRight(f, 'small', r.no, g.x + 24, y + 1, r.clear && !both ? TEXT.red : undefined);
+              const lw = both ? full - cw : full, lf = h.fitFont(r.label, lw, ['small', 'smallNarrow']);
+              h.text(f, lf, h.fitText(lf, r.label, lw), g.x + 27, y + 1);
+              if (r.clear && both) h.textRight(f, 'smallNarrow', r.clear, g.x + g.w - 1, y + 2, TEXT.red);
             } else { const lf = h.fitFont(r.label, g.w - 14); h.text(f, lf, h.fitText(lf, r.label, g.w - 14), g.x + 12, y); }
             if (i === g.cursor) h.text(f, 'normal', '{CURSOR}', g.x + 2, y);
           });
+          if (g.up) h.text(f, 'small', '{UP}', g.x + g.w - 9, g.y - 4);
+          if (g.down) h.text(f, 'small', '{DOWN}', g.x + g.w - 9, g.y + v.menu.rows.length * g.pitch - 9);
+        }
+        if (v.preview) {
+          // the stage under the cursor: where, the objective, how many foes and their levels
+          const P = v.preview, lines = [P.place, P.boss ? P.goal + ' ' + P.boss : P.goal];
+          ui.drawWindow(f, P.x, P.y, P.w, P.h);
+          lines.forEach((ln, i) => { const lf = h.fitFont(ln, P.w - 2, ['small', 'smallNarrow']); h.text(f, lf, h.fitText(lf, ln, P.w - 2), P.x + 1, P.y - 2 + i * 13, i === 0 ? TEXT.red : TEXT.dark); });
+          h.text(f, 'small', P.foes, P.x + 1, P.y + 24); h.textRight(f, 'small', P.levels, P.x + P.w - 2, P.y + 24);
         }
         if (v.msg) h.drawMessage(f, v.msg);
         break;
@@ -397,6 +507,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       case 'prepmap': prepMap(f, v); break;
       case 'promote': promote(f, v); break;
       // [track-b] end
+      case 'mart': martScreen.draw(f, v, world); break;                 // [mart] the zone's own mart room under SoulGold's shop frame
       case 'profile': profile(f, v); break;
       case 'hub': {
         bg(f, 0);
@@ -433,6 +544,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
             h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, r.grey ? ui.COL.line : TEXT.dark);
             if (on) h.text(f, 'small', '{CURSOR}', L.x + 1, y - 3);
           });
+          if (L.empty) h.textCentre(f, 'small', L.empty, L.x + L.w / 2, L.y + L.h / 2 - 8, ui.COL.line);      // (F37) an empty bag says so
           const S = v.side;
           ui.drawWindow(f, S.x, S.y, S.w, S.h);
           const big = items && S.item ? items.icon(S.item) : null;
@@ -443,36 +555,101 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.msg) h.drawMessage(f, v.msg);
         break;
       }
-      case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: {
+      case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: case 'box': case 'caught': case 'pc': /* [catch] */ {
         bg(f, 0);
-        if (v.foes) {        // a wild battle: the header holds the wild Pokemon's party icons
-          ui.drawWindow(f, 8, 6, 98, 14);
-          v.foes.forEach((m, i) => ui.drawIcon(f, m.species, 6 + i * 25, 6, { bob: ((v.tick >> 4) + i) & 1, clip: [2, 22], centerIn: [4, 22] }));
-        } else if (v.prepChips) for (const ch of v.prepChips) h.chip(f, ch, ch.label, ch.on);   // [track-b:prep] PREPARATIONS: MAP, ITEMS (the stage name is on the MAP)
-        else header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
+        if (v.prepChips) for (const ch of v.prepChips) h.chip(f, ch, ch.label, ch.on);   // [track-b:prep] PREPARATIONS: MAP, ITEMS (the stage name is on the MAP)
+        else header(f, v.header, 8, v.count ? 98 : 156);
         if (v.count) { ui.drawWindow(f, 114, 6, 52, 14); h.textCentre(f, 'smallNarrow', v.count, 140, 7); }
+        if (v.headRight) h.textRight(f, 'small', v.headRight, 8 + 156 - 4, 7);      // the EXP screen: the turns the stage took, in the VICTORY header
+        if (v.phase === 'lv') {                // a level-up page: the member, its stat window, the ROM line
+          const G = v.grid, k = v.cells.findIndex((c) => c.on !== false);
+          if (k >= 0) cell(f, G.x, G.y, G.w, G.h, v.cells[k], false, v.tick | 0);
+          if (v.lvPanel) {
+            const P = v.lvPanel, n = P.rows.length;
+            ui.drawWindow(f, P.x, P.y, P.w, n * P.pitch + 2);
+            P.rows.forEach((r, i) => {
+              const y = P.y + i * P.pitch - 2;
+              h.text(f, h.fitFont(r.label, 50, ['small', 'smallNarrow']), h.fitText('smallNarrow', r.label, 50), P.x + 2, y);
+              h.textRight(f, 'small', String(r.value), P.x + 76, y);
+              if (r.rise) h.textRight(f, 'small', '+' + r.rise, P.x + P.w - 3, y, TEXT.red);
+            });
+          }
+          if (v.chip) h.chip(f, v.chip, v.chip.label, true);
+          if (v.msg) h.drawMessage(f, v.msg);
+          break;
+        }
         grid(f, v);
-        if (v.split) {       // the EXP screen's breakdown: a ROM window, one row per member, KO and ASSIST columns
-          const S = v.split, n = S.rows.length + 1, c1 = S.x + 120, c2 = S.x + 182;
+        if (v.foes) {        // a wild battle (F69 / F103): what you are about to fight, each wild Pokemon's ROM icon, name and level, under the squad
+          const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch, y = Math.max(gy + 2, SCREEN_H - 34), W = Math.floor(232 / Math.max(1, v.foes.length));
+          if (y + 30 <= SCREEN_H) {
+            ui.drawWindow(f, 4, y, 232, 28);
+            v.foes.forEach((m, i) => {
+              const x = 4 + i * W;
+              ui.drawIcon(f, m.species, x - 2, y - 2, { bob: ((v.tick >> 4) + i) & 1, clip: [y - 2, y + 28], centerIn: [y - 2, y + 28] });
+              const nf = h.fitFont(m.name, W - 28, ['small', 'smallNarrow']);
+              h.text(f, nf, h.fitText(nf, m.name, W - 28), x + 28, y - 3);
+              h.text(f, 'small', m.lv, x + 28, y + 9);
+            });
+          }
+        }
+        if (v.detail) {      // RECRUIT (F42): the candidate's ROM types, HP and stats, and the moves it would know
+          const D = v.detail;
+          ui.drawWindow(f, D.x, D.y, D.w, D.h);
+          if (art) D.types.forEach((t, k) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, D.x + 56 + k * 33, D.y - 1); });       // beside HP, clear of the stat rows
+          h.text(f, 'smallNarrow', D.hpLabel, D.x + 1, D.y - 2); h.textRight(f, 'small', String(D.hp), D.x + 46, D.y - 2);
+          D.stats.forEach((st, i) => {
+            const x = D.x + 2 + (i % 3) * 76, y = D.y + 10 + ((i / 3) | 0) * 12;
+            const lf = h.fitFont(st.label, 50, ['small', 'smallNarrow']);
+            h.text(f, lf, h.fitText(lf, st.label, 50), x, y); h.textRight(f, 'small', String(st.value), x + 70, y);
+          });
+          const mvs = D.moves.join('  '), mf = h.fitFont(mvs, D.w - 2, ['small', 'smallNarrow']);
+          h.text(f, mf, h.fitText(mf, mvs, D.w - 2), D.x + 1, D.y + 34);
+        }
+        if (v.full) { const y = SCREEN_H - 18; ui.drawWindow(f, 4, y, 232, 14); h.textCentre(f, 'smallNarrow', v.full.join('  '), 120, y + 1, TEXT.red); }
+        if (v.msg && v.scene !== 'caught' && v.scene !== 'pc' /* [catch] its own, below */ && (v.cells.length <= 8 || v.scene !== 'box')) h.drawMessage(f, v.msg);
+        if (v.split) {       // the EXP screen's breakdown: a ROM window, one row per member; [tr3-f:F141] four labelled columns (KOs, KO EXP, ASSISTS, ASSIST EXP)
+          const S = v.split, n = S.rows.length + 1;
           ui.drawWindow(f, S.x, S.y, S.w, n * S.pitch);
-          h.textCentre(f, 'smallNarrow', S.head[0], c1, S.y - 2); h.textCentre(f, 'smallNarrow', S.head[1], c2, S.y - 2);
+          S.head.forEach((t, k) => h.textCentre(f, 'smallNarrow', t, S.x + S.cols[k], S.y - 2, TEXT.dark, TEXT.shadow));
           S.rows.forEach((r, i) => {
             const y = S.y + (i + 1) * S.pitch - 2;
-            h.text(f, h.fitFont(r.name, 90, ['small', 'smallNarrow']), h.fitText('smallNarrow', r.name, 90), S.x + 2, y);
-            h.textCentre(f, 'smallNarrow', r.ko, c1, y); h.textCentre(f, 'smallNarrow', r.assist, c2, y);
+            h.text(f, h.fitFont(r.name, S.name, ['small', 'smallNarrow']), h.fitText('smallNarrow', r.name, S.name), S.x + 2, y);
+            r.cols.forEach((t, k) => h.textCentre(f, 'smallNarrow', t, S.x + S.cols[k], y));
           });
         }
+        if (v.scene === 'caught' || v.scene === 'pc') { if (v.msg) h.drawMessage(f, v.msg); if (v.menu) menu(f, v.menu); }   // [catch] NICKNAME? / the PC's notes
         break;
       }
       case 'story': case 'lost': {
         if (!v.inner) bg(f, 0);
-        if (v.msg) h.drawMessage(f, v.msg);
+        if (v.fade) fadeFrame(f, v.fade);
+        if (v.summary) {                       // the loss summary (F80): the stage, the turn, the foes left
+          const S = v.summary; ui.drawWindow(f, S.x, S.y, S.w, S.h);
+          // one line a row; a row of several pieces (TURN n, FOES LEFT n) is spread across the window, each piece drawn on its own
+          S.lines.forEach((ln, i) => {
+            const parts = Array.isArray(ln) ? ln : [ln], cw = (S.w - 4) / parts.length;
+            parts.forEach((t, k) => { const ft = h.fitFont(t, cw); h.textCentre(f, ft, h.fitText(ft, t, cw), S.x + 2 + cw * k + cw / 2, S.y - 1 + i * 14); });
+          });
+        }
+        if (v.msg) h.drawMessage(f, v.msg, v.msgOpts || null);          // (C2) a defeat line: the speaker's plate and the ROM "more" arrow
         if (v.menu) menu(f, v.menu);
         break;
       }
       default: bg(f, 0);
     }
+    if (v.ask) askBox(f, v.ask);
     return full(f.rgba);
+  }
+  /** A NO / YES question: the lines in the ROM message box, the two rows in a ROM window above its right end. */
+  function askBox(f, a) { h.drawMessage(f, a.lines); menu(f, a.menu); }
+  /** CONTINUE's summary (F155): the zone, the place, the story so far, the play time and the party's ROM icons. */
+  function summaryBox(f, s, tick) {
+    ui.drawWindow(f, s.x, s.y, s.w, s.h);
+    const zui = (regions && regions[s.region] && regions[s.region].ui) || ui0;
+    const lines = [s.zone, s.place, s.story, s.time].filter(Boolean);
+    lines.forEach((ln, i) => { const lf = h.fitFont(ln, s.w - 4, ['small', 'smallNarrow']); h.text(f, lf, h.fitText(lf, ln, s.w - 4), s.x + 2, s.y - 2 + i * 12, i === 0 ? TEXT.red : TEXT.dark); });
+    const iy = s.y + s.h - 26;
+    s.party.forEach((sp, i) => zui.drawIcon(f, sp, s.x - 4 + i * 20, iy, { bob: ((tick >> 4) + i) & 1, clip: [iy, s.y + s.h + 2], centerIn: [iy, s.y + s.h + 2] }));
   }
   return {
     render,

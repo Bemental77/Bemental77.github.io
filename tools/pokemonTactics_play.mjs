@@ -20,6 +20,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tm = (n) => import(pathToFileURL(path.join(root, 'pokemonTactics', 'js', n)).href);
 const { reach, shapeCells, targetsOf, unitById } = await tm('reach.js');
 const { DIRS, stepTo } = await tm('terrain.js');
+const { nearestFoeFace } = await tm('facing.js');   // [fh]
 
 /** [genre] What it costs unit u to walk from each cell to a cell next to a foe, by u's own steps (stepTo over the reversed step graph, as foe_ai.js
  *  approach does): a person walks AROUND a wall, so the plan does too (a straight-line distance walked the squad into the Violet Gym's dead ends). */
@@ -50,17 +51,18 @@ export function planFor(game, s, uid) {
       for (const tc of shapeCells(s, uid, k, stop)) {
         const sc = scoreCandidate(s, u, k, stop, tc, combat);
         if (!sc || (sc.exp <= 0 && sc.ko === 0)) continue;
-        if (!best || sc.score > best.score) best = { score: sc.score, stop, k, tc };
+        if (!best || sc.score > best.score) best = { score: sc.score, stop, k, tc, exp: sc.exp };
       }
     }
   }
   for (const stop of stops) {
     for (let k = 0; k < u.moves.length; k++) {
       const mv = u.moves[k];
-      if (mv.kind !== 'status' || !(mv.pp > 0)) continue;
+      if (!(mv.kind === 'status' || (!s.plain && mv.kind === 'foeStat')) || !(mv.pp > 0)) continue;   // (rules version 3: stat drops too, as the foe AI)
       for (const tc of shapeCells(s, uid, k, stop)) {
         const sc = scoreStatus(s, u, k, stop, tc, combat);
-        if (sc && (!best || sc.score > best.score)) best = { score: sc.score, stop, k, tc };
+        const bar = best && mv.kind === 'foeStat' && Number.isInteger(best.exp) ? Math.max(best.score, best.exp) : best ? best.score : -Infinity;   // (as foe_ai.js)
+        if (sc && (!best || sc.score > bar)) best = { score: sc.score, stop, k, tc };
       }
     }
   }
@@ -101,7 +103,8 @@ export function makePlayer(game) {
         const u = unitById(s, plan.unit);
         return toward(m.cursor, u.cell, W) || 'a';
       }
-      case 'select': return toward(m.cursor, plan.stop, W) || 'a';
+      case 'select': if (m.sel && m.sel.canto && (!plan || plan.unit !== m.sel.unit)) return 'b';   // (integrated v1) a unit left in Canto by something this player did not plan (a THROW through the menus): B = WAIT
+        return toward(m.cursor, plan.stop, W) || 'a';
       case 'action': {
         // rows are found by id (FIGHT / STATUS / WAIT), never by position
         const rowOf = (id) => v.menu.rows.findIndex((r) => r.id === id);
@@ -113,6 +116,7 @@ export function makePlayer(game) {
       case 'moves': return v.moves.cursor === plan.k ? 'a' : (v.moves.cursor < plan.k ? 'down' : 'up');
       case 'target': return m.cursor === plan.tc ? 'a' : 'right';
       case 'forecast': return v.forecast.chips[0].on ? 'a' : 'left';
+      case 'face': { const want = nearestFoeFace(s, unitById(s, m.fh.unit), unitById(s, m.fh.unit).cell); return m.fh.dir === want ? 'a' : DIRS[want]; }   // [fh] FFT's facing select: look at the nearest foe (the AI's own rule), then WAIT
       default: return 'b';
     }
   }

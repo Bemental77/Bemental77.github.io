@@ -142,7 +142,7 @@ const stage = F.loadStage(world, entry);
     t.eq([cp, cf], [P, Fo], 'D7 CORE reach.spawnCells agrees with this file\'s spawn BFS');
     // createState takes, per unit, the first BFS cell with no unit directly above or below (a 32x32 follower would hide the unit north of it)
     const SIM = await tmod('sim.js');
-    const st = SIM.createState({ seed: 1, raw: stage.raw, anchors: stage.anchors, units: [...sq, ...foes] });
+    const st = SIM.createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 1, raw: stage.raw, anchors: stage.anchors, units: [...sq, ...foes] });
     const cells = st.units.map((u) => u.cell);
     t.eq(st.units.map((u) => xy(u.cell)), [[9, 19], [8, 19], [10, 19], [9, 4], [8, 4], [10, 4]], 'D8 createState spawns: players (9,19) (8,19) (10,19), foes (9,4) (8,4) (10,4)');
     t.ok(cells.every((c) => !cells.includes(c - W) && !cells.includes(c + W)), 'D9 no unit starts directly above or below another', J(cells));
@@ -186,7 +186,7 @@ const foes = U.foeUnits(pack, trainer);
   const names = (u) => u.moves.map((m) => pack.moves[m.id].name);
   t.eq(squad.map((u) => u.moves.map((m) => m.id)), [[45, 75, 77, 235], [43, 52, 108, 98], [43, 55, 99, 44]], 'F5 squad moves = last four level-up moves at L12 (ids)');
   t.eq(sha1s(squad.map(names)), 'bcb5cd978d98de2cd63497fd034db7a972b28cb2', 'F5b the squad move names (SHA-1)');
-  t.eq(squad.map((u) => u.moves.map((m) => m.kind)), [['foeStat', 'damage', 'status', 'off'], ['foeStat', 'damage', 'foeStat', 'damage'], ['foeStat', 'damage', 'damage', 'damage']], 'F6 squad move kinds (Growl / Leer / Smokescreen are foeStat, Poison Powder is status: they lower the target stat)');
+  t.eq(squad.map((u) => u.moves.map((m) => m.kind)), [['foeStat', 'damage', 'status', 'selfStat'], ['foeStat', 'damage', 'foeStat', 'damage'], ['foeStat', 'damage', 'damage', 'damage']], 'F6 squad move kinds (Growl / Leer / Smokescreen are foeStat, Poison Powder is status: they lower the target stat; rules version 3: Synthesis is a selfStat heal)');
   t.eq(foes.map((u) => u.moves.map((m) => m.kind)), [['damage', 'damage', 'damage'], ['damage', 'damage', 'selfStat'], ['damage', 'damage', 'damage']], 'F7 foe move kinds (Harden selfStat)');
   t.eq(foes[1].moves[2].self, { def: 1 }, 'F8 Harden self { def: 1 }');
   t.eq(squad[0].moves[1].target, 6, 'F9 Razor Leaf target code 6');
@@ -205,17 +205,20 @@ const foes = U.foeUnits(pack, trainer);
   const bare = U.foeUnits(pack, { ...trainer, party: [{ ...trainer.party[0], moves: [] }] });
   t.eq(bare[0].moves.map((m) => m.id), U.levelUpMoves(pack, 16, 11), 'F21 no ROM moves -> levelUpMoves');
   t.eq(U.tacticsRuleset().level.battle, null, 'F22 tacticsRuleset level.battle null');
-  // moves whose mechanics are more than one plain hit are 'off' in M1 (units.js offReason): self-KO 153 120, semi-invulnerable 19 91, charge 76,
-  // recharge 63, two strikes 24, 2-5 strikes 31; plain hits 33 52 89 (code 11) 57 (code 11) stay 'damage'. Recoil (38) and drain (202) run now (status.js).
+  // rules version 3: moves whose mechanics are more than one plain hit run with their grid kind (units.js gridKind): self-KO 153 120, semi-invulnerable
+  // 19 91, charge 76, recharge 63, two strikes 24, 2-5 strikes 31 (a battle saved under version 2 still greys them: offReason(mv, true)).
   const kinds = (ids) => ids.map((id) => U.moveMeta(pack, id).kind);
-  t.eq(kinds([153, 120, 19, 91, 76, 63, 24, 31]), Array(8).fill('off'), 'F25 special-mechanic moves are off', J([153, 120, 19, 91, 76, 63, 24, 31].map((id) => U.offReason(pack.moves[id]))));
+  t.eq([153, 120, 19, 91, 76, 63, 24, 31].map((id) => [U.moveMeta(pack, id).kind, U.moveMeta(pack, id).gk, U.moveMeta(pack, id).hits || null]),
+    [['damage', 'selfko', null], ['damage', 'selfko', null], ['damage', 'semiinvuln', null], ['damage', 'semiinvuln', null], ['damage', 'solarbeam', null], ['damage', 'recharge', null], ['damage', 'multihit', [2, 2]], ['damage', 'multihit', [2, 5]]],
+    'F25 special-mechanic moves run with their grid kind (rules version 3)');
+  t.ok([153, 120, 19, 91, 76, 63, 24, 31].every((id) => U.offReason(pack.moves[id], true) !== null), 'F25b and a version-2 battle still greys every one of them (offReason legacy)');
   // the status layer's move data, read from the ROM through the engine's tables (ids only here; the ROM names are checked by hash below)
   const mm = (id) => U.moveMeta(pack, id);
   t.eq([mm(38).kind, mm(38).recoil, mm(36).recoil, mm(202).kind, mm(202).drain, mm(71).drain], ['damage', 33, 25, 'damage', 50, 50], 'F27 recoil and drain percents (Double-Edge 33, Take Down 25, Giga Drain / Absorb 50)');
   t.eq([mm(52).fx, mm(44).fx, mm(40).fx], [[{ k: 'status', s: 3, chance: 10 }], [{ k: 'flinch', chance: 30 }], [{ k: 'status', s: 2, chance: 30 }]], 'F28 secondary effects at their ROM chances (Ember burn 10, Bite flinch 30, Poison Sting poison 30)');
   t.eq([mm(77).inflict, mm(79).inflict, mm(86).inflict, mm(92).inflict, mm(261).inflict, mm(48).conf, mm(109).conf, mm(45).foe, mm(43).foe, mm(81).foe],
     [2, 1, 5, 6, 3, true, true, { atk: -1 }, { def: -1 }, { spe: -2 }], 'F29 status moves (Poison Powder, Sleep Powder, Thunder Wave, Toxic, Will-O-Wisp, Supersonic, Confuse Ray, Growl, Leer, String Shot)');
-  t.eq([mm(45).target, mm(86).target, mm(45).kind, mm(86).kind, mm(235).kind], [6, 1, 'foeStat', 'status', 'off'], 'F30 status move targets and kinds (Growl is foeStat) (self-heal Synthesis stays off)');
+  t.eq([mm(45).target, mm(86).target, mm(45).kind, mm(86).kind, mm(235).kind], [6, 1, 'foeStat', 'status', 'selfStat'], 'F30 status move targets and kinds (Growl is foeStat) (rules version 3: the self-heal Synthesis is a selfStat heal)');
   t.eq([U.berryOf(pack, 520), U.berryOf(pack, 523), U.berryOf(pack, 514), U.berryOf(pack, 522), U.berryOf(pack, 521), U.berryOf(pack, 0)],
     [{ heal: 10 }, { quarter: true }, { cures: [5] }, { cures: [1, 2, 3, 4, 5, 6, 7], conf: true }, { conf: true }, null], 'F31 berries by the ROM hold effect (Oran 10, Sitrus 1/4, Cheri, Lum, Persim)');
   t.eq([U.statusBlocks(pack, 155), U.statusBlocks(pack, 16), U.statusBlocks(pack, 81), U.statusBlocks(pack, 23)], [[3], [], [2, 6, 5], [2, 6]], 'F32 type status immunities (Fire burn; Electric/Steel paralysis + poison; Poison poison)');
@@ -310,7 +313,7 @@ const combat = C.createCombat(pack);
     // players pass every phase; the CORE AI plays the enemy phases until a fight has happened and a few turns more (or the stage ends)
     const run = () => {
       const cb = C.createCombat(pack);
-      let state = real.S.createState({ seed: 1234, raw: stage.raw, anchors: stage.anchors, units: JSON.parse(J([...squad, ...foes])) });
+      let state = real.S.createState({ feat: ['act'] /* [act] the rule feature these rules are */, seed: 1234, raw: stage.raw, anchors: stage.anchors, units: JSON.parse(J([...squad, ...foes])) });
       const ai = real.A.createFoeAi({ seed: 99 }), cmds = [], hits = [];
       let out;
       for (let turn = 0; turn < 8 && !state.over; turn++) {

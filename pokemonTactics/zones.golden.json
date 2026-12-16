@@ -14,36 +14,48 @@
   },
   "johtoIntended": {
     "title": {
-      "hash": "4a1b0622",
-      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture; and (genre track 68ba9345) the SPEED row between CONTROLS and SOUND: seven rows at pitch 13, the window's border still inside the picture"
+      "hash": "4be7d3af",
+      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture; and (genre track 68ba9345) the SPEED row between CONTROLS and SOUND: seven rows at pitch 13, the window's border still inside the picture; then (saves track, F98) CONTROLS / SPEED / SOUND move under one OPTIONS row so the menu never tightens under the font's height (pitch 16, border inside the picture)"
     },
     "starter": {
-      "hash": "0e8648fd",
-      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+      "hash": "a0eae596",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then (saves track, F142) each name sits below its sprite box with the ROM type badges and the level under it"
     },
     "starter-right": {
-      "hash": "cbea07c9",
-      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+      "hash": "aa750f07",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then (saves track, F142) names below the sprites, type badges and level"
     },
     "starter-confirm": {
-      "hash": "1506dff7",
-      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214)"
+      "hash": "e4fd2107",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then (saves track, F142) names below the sprites, type badges and level; the YES / NO window above the message box's right end"
     },
     "deploy": {
-      "hash": "ca0bd8ce",
-      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then PREPARATIONS (track B): MAP and ITEMS chips beside BEGIN take the place of the stage-name header (the stage name moves to the MAP screen)"
+      "hash": "b4d10cb4",
+      "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then PREPARATIONS (track B): MAP and ITEMS chips beside BEGIN take the place of the stage-name header (the stage name moves to the MAP screen); then (saves track, F30 / F31) the cursor row is the only highlighted panel, deployed / benched are the words IN / OUT, and DEPLOY opens on BEGIN (F97)"
     },
     "cherrygrove-menu": {
-      "hash": "fb4e9abb",
-      "why": "(story track, schema 6) Johto's stage 0 is the friend's battle at New Bark, so Cherrygrove's stage row reads 2 CHERRYGROVE CITY (was 1); the frame is otherwise the one before (looked at: the same menu rows, the same map)"
+      "hash": "b2953fe9",
+      "why": "catch + mart integrated: Cherrygrove's menu gains the PC row (the ROM's \"Move Pokémon\", catch track) after POKEMON CENTER and the POKe MART row ([mart]): ten rows, so the window shows eight at the normal pitch and scrolls, a {DOWN} mark at its foot (campaign.js WMENU_ROWS; looked at: rows 1 Cherrygrove City .. SAVE, the arrow; scrolled to the end: Move Pokémon .. TITLE with the {UP} mark) (integrated v1 + catch: looked at again, the same frame) || saves track (F64 / F144 / F66): the node menu scrolls at 7 rows with the ROM {DOWN} arrow, a stage row is its number + ROM trainer title, the stage under the cursor is previewed (place, objective, foes, levels), the Center has a BOX row || integrated v1 (tfix-3 + catch + mart): the node menu scrolls at tfix-3's 7 rows and holds BOX (the one PC box) and Move Pokémon (the PC) and POKé MART; looked at: 1 Trainer ???, POKéMON CENTER, BOX, Move Pokémon, POKé MART, TRAINER, PARTY, the {DOWN} arrow"
+    },
+    "battle": {
+      "hash": "2569b6dd",
+      "why": "owner: \"Where the fuck is all the story?\" / audit F62+F127 -- the rival's intro line now carries a name plate (his ROM class and name) and the ROM \"more\" arrow, and every unit has its side mark and HP gauge (F25/F28: nothing told your units from the foes) (kept in the v1 merge: tfix-2's entry, LOOKED at again -- the rival's intro with the plate \"Trainer ???\" above the message, vs the plate-less frame of prod) || tfix-4 battle presentation (F164 / F93): nobody stands on the map before the send-out (the rival's Pokemon is not drawn yet while his first line is read), and the line types itself in at the ROM's text speed (looked at against the frame the code before drew: only the hidden unit and the dots typed so far differ) || [fh] FFT facing (track D, rule feature fh): each unit's ROM overworld sprite looks the way it faces -- at the start of a battle, toward the nearest unit of the other side (facing.js fillFaces) -- instead of always down; with the sprite direction forced down the frame is the code before the zones' exactly (checked 2026-12-16) || integrated v1 after tr3-d (fh / charge / rescue): looked at -- the rival's plate 'Trainer ???' above his typed ROM line with the more arrow, nobody on the map yet; the exact pixel change against the earlier hash was not isolated"
+    },
+    "world": {
+      "hash": "cc7c7e32",
+      "why": "saves track (F38 / F63): the ROM squares that are no node of this game are stepped back by BLDY, and a NEXT window names the next stage and its trainer"
+    },
+    "walking": {
+      "hash": "6cb3e0c7",
+      "why": "saves track (F38 / F63): the squares that are no node stepped back by BLDY; the NEXT window"
     }
   },
   "frames": {
-    "title": "4a1b0622",
-    "zone-johto": "6e8cdbf0",
-    "zone-kanto-loading": "32c0d130",
-    "kanto-world": "b8a9cef5",
-    "kanto-forest-menu": "19c2c820",
-    "johto-world": "72ae49a3"
+    "title": "4be7d3af",
+    "zone-johto": "7974a5cc",
+    "zone-kanto-loading": "bb4a3dd4",
+    "kanto-world": "7f5bb990",
+    "kanto-forest-menu": "32465636",
+    "johto-world": "5fb66f9e"
   }
 }

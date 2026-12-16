@@ -19,7 +19,8 @@ const manifest = rd(tfile('stage.manifest.json')), storyManifest = rd(tfile('sto
 const { buildCampaignGame } = await tmod('campaign_game.js');
 const W = await tmod('world.js');
 const { encodeSave, decodeSave, newMember, expGain, SAVE_SCHEMA } = await tmod('progress.js');
-const { WORDS, isLedgerText } = await tmod('words.js');
+const { WORDS, isLedgerText, word } = await tmod('words.js');
+const { pcLines } = await tmod('catch_art.js');   // [catch]
 const { classifyGrid, stepTo } = await tmod('terrain.js');
 const { spawnCells } = await tmod('reach.js');
 const { loadFieldStage } = await tmod('field.js');
@@ -155,7 +156,7 @@ function journey(seed, starterIdx) {
   m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;   /* [trackA:fainting] CASUAL */     // (zones) NEW GAME -> JOHTO
   while (m.cur !== starterIdx) m = C.press(m, 'right').model; m = C.press(C.press(m, 'a').model, 'a').model;
   log.world0 = m;
-  // (save schema 6) stage 0 is the friend's battle, waiting here at New Bark: A opens New Bark's menu on it
+  // (save schema 8) stage 0 is the friend's battle, waiting here at New Bark: A opens New Bark's menu on it
   m = C.press(m, 'a').model; if (m.wmenu) m = C.press(m, 'a').model; log.friendDeploy = m;   // A: New Bark's menu, A: its stage row
   if (m.scene !== 'deploy') return null;
   m = fight(begin(m));
@@ -168,15 +169,18 @@ function journey(seed, starterIdx) {
   m = fight(begin(m));
   if (m.scene === 'lost') return null;
   while (m.scene === 'story') m = C.press(m, 'a').model;
-  m = C.press(m, 'a').model; if (m.scene === 'recruit') m = C.press(m, 'a').model;
+  for (let i = 0; i < 40 && m.scene === 'gain'; i++) m = C.press(m, 'a').model;      // (tfix-4) the EXP bars fill, the level-up pages, NEXT
+  if (m.scene === 'recruit') m = C.press(m, 'a').model;
   log.back = m;
   m = walkTo(m, 'route30'); log.r30 = m;
   m = menuTo(m, 'wild'); log.wildDeploy = m;
   m = fight(begin(m));
   if (m.scene !== 'gain' && m.scene !== 'story') return null;
+  // (v2 merge) the journey wants a wild battle won by a KNOCK-OUT (a wild Pokemon at 1/4 HP may flee instead: no EXP), as the campaign test's koWin
+  if (!(m.inner && m.inner.sim && m.inner.sim.units.some((u) => u.side === 1 && u.hp <= 0 && !u.caught))) return null;
   log.wildGain = m;
-  m = C.press(m, 'a').model; log.wildRecruit = m;
-  if (m.scene === 'recruit') m = C.press(m, 'a').model;
+  for (let i = 0; i < 40 && m.scene === 'gain'; i++) m = C.press(m, 'a').model; log.wildRecruit = m;
+  if (m.scene === 'recruit') { c.eq(m.recruit.cursor, m.recruit.options.length, 'F97: RECRUIT opens on SKIP'); m = C.press(m, 'left').model; while (m.recruit.cursor > 0) m = C.press(m, 'left').model; m = C.press(m, 'a').model; }   // the cursor to the first wild Pokemon, then A
   log.afterWild = m;
   return log;
 }
@@ -209,8 +213,9 @@ if (J1) {
     c.eq(J1.wildRecruit.recruit.options.map((o) => o.species), [...new Set(wd.pending.foes.map((f) => f.species + ':' + f.level))].map((k) => Number(k.split(':')[0])), 'the recruit choice is the wild Pokemon you beat');
     c.eq(J1.afterWild.run.roster.length, J1.wildRecruit.run.roster.length + 1, 'taking one adds it to the roster');
     c.eq(J1.afterWild.run.roster[J1.afterWild.run.roster.length - 1].species, J1.wildRecruit.recruit.options[0].species, 'the recruit is the chosen wild Pokemon');
-  } else c.ok(false, 'the wild win offers a recruit', J1.wildRecruit.scene);
+  } else c.ok((J1.wildGain.inner.sim.feat || []).includes('catch') && J1.wildRecruit.scene !== 'recruit', "the wild win offers a recruit (no feature 'catch') / none with 'catch', where catching replaces it", J1.wildRecruit.scene);   // [catch]
   let m = J1.afterWild;
+  if (m.run.roster.length < 2) m = { ...m, run: { ...m.run, roster: [...m.run.roster, newMember(pack, 16, 5)] } };   // [catch] rules 3 recruits nothing: a second member (as a catch would add) for the PARTY checks below
   c.eq([m.scene, m.run.at], ['world', 'route30'], 'after the wild battle: back on the map at Route 30');
   // HP carried: a member that took damage keeps it; the Center restores it
   const hurt = m.run.roster.filter((x) => Number.isInteger(x.hp)).length;
@@ -239,7 +244,8 @@ if (J1) {
   c.eq(m.run.roster.map((x) => x.species), [order0[1], order0[0], ...order0.slice(2)], 'A on another member swaps the two (Fire Emblem preparations)');
   m = C.press(m, 'b').model; c.eq([m.scene, !!m.wmenu], ['world', true], 'B leaves the party back to the town menu');
   // SAVE + the save record
-  m = menuTo(m, 'save'); c.eq(m.wmsg, [WORDS.saved], 'SAVE shows SAVED');
+  m = menuTo(m, 'save'); c.eq(m.wmsg, [WORDS.saving], 'SAVE says SAVING... until the page has written it (F102)');
+  c.eq(C.saveResult(m, true).wmsg, [WORDS.saved], 'SAVE shows SAVED once the write succeeded'); c.eq(C.saveResult(m, false).wmsg, [WORDS.notSaved, WORDS.noStorage], 'a refused write: NOT SAVED + why (F102)'); m = C.saveResult(m, true);
   const rec = C.saveRecord(m);
   c.ok(rec && rec.key === 'campaign' && rec.record.run.at === 'cherrygrove' && rec.record.battle === null, 'the save record holds the run at Cherrygrove');
   const back = decodeSave(pack, encodeSave(rec.record.run, null, 3), story.stages.length, SW);
@@ -256,8 +262,13 @@ if (J1) {
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const mvv of pack.moves) if (mvv && mvv.name) names.add(mvv.name);
   for (const s of story.stages) names.add(s.name); for (const n of NODES) names.add(n.name);
   for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) names.add(G.kit.text.compose('stat.' + k, {}));
+  for (const t of Object.values(pcLines(G.kit.rom))) names.add(t);                     // [catch] the PC row is the ROM's "Move Pokemon"
+  // (saves track) the summary's ROM ability name + short text and ROM nature names; a stage row's title: its last ROM trainer (class + name) + the words.js +N
+  for (const a of pack.abilities || []) if (a) { names.add(a.name); names.add(String(a.short || '').replace(/\n/g, ' ')); }
+  for (const n of pack.natures || []) if (n) names.add(n.name);
+  for (const st of story.stages) for (const s0 of story.starters) { const ts = st.trainers(s0.species), t = ts[ts.length - 1]; if (!t) continue; const nm = [t.trainer.className, t.trainer.name].filter(Boolean).join(' '); names.add(nm); names.add(nm + ' ' + word('plusN', { n: ts.length - 1 })); }
   const lines = story.stages.flatMap((st) => ST.flatMap((s) => st.trainers(s.species).flatMap((t) => [t.intro, t.defeat]))).join(' ').replace(/\\p|\n/g, ' ').replace(/\s+/g, ' ');
-  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
+  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR|UP|DOWN)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);   // [mart] (UP, DOWN: the scrolling node menu's ROM arrow glyphs)
   const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || lines.includes(s.replace(/\s+/g, ' ').trim())));
   c.eq(bad, [], 'every string the world screens drew is a ROM name, a ROM stat word, a ROM story line, a words.js entry or a token (' + said.length + ' strings)');
   for (const k of ['wild', 'wildBattle', 'center', 'party', 'save', 'swap', 'healed', 'hpOf']) { const s = WORDS[k].replace(/\{[a-z]\}/g, '1'); c.eq(G.kit.ui.safeText(s), s, 'world ledger word is in the ROM font: ' + k); }
@@ -292,8 +303,8 @@ if (J1) {
   const v1 = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: r1, battle: null, at: 7 });
   const m1 = decodeSave(pack, v1, N, SW);
   c.ok(m1 && m1.migrated, 'a schema-1 save is migrated, not refused');
-  c.eq(m1 && m1.run.at, NODES[W.nodeOfStage(region, 3)].id, 'migration puts the run at the node of the last stage cleared (old stage 3, Route 31: stage 4 since schema 6)');
-  c.eq(m1 && [m1.run.roster, m1.run.cleared, m1.at], [r1.roster, 4, 7], 'migration keeps the roster, the progress (3 old stages = 4: the friend\'s battle is stage 1 since schema 6) and the time');
+  c.eq(m1 && m1.run.at, NODES[W.nodeOfStage(region, 3)].id, 'migration puts the run at the node of the last stage cleared (old stage 3, Route 31: stage 4 since schema 8)');
+  c.eq(m1 && [m1.run.roster, m1.run.cleared, m1.at], [r1.roster, 4, 7], 'migration keeps the roster, the progress (3 old stages = 4: the friend\'s battle is stage 1 since schema 8) and the time');
   const v1b = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { ...r1, cleared: 0 }, battle: null });
   c.eq(decodeSave(pack, v1b, N, SW).run.at, 'newbark', 'a schema-1 save with nothing cleared starts at New Bark');
   const bat1 = { stage: 2, deploy: [0], roster: [r1.roster[0]], seed: 5, commands: [{ t: 'end' }] };
@@ -375,7 +386,7 @@ async function browserJourney(page) {
   let cv = await ev(`${H}.cview()`);
   c.eq([cv.scene, (await camp()).run.at], ['world', 'newbark'], 'browser: the new run opens on the world map at New Bark');
   await ev(`${H}.tick(1)`); await shot('b01_world');
-  // (save schema 6) the friend's battle waits at New Bark: A (New Bark's menu), A (its stage row) -> its deploy screen -> BEGIN -> won
+  // (save schema 8) the friend's battle waits at New Bark: A (New Bark's menu), A (its stage row) -> its deploy screen -> BEGIN -> won
   await key('a'); if ((await ev(`${H}.cview()`)).scene === 'world') await key('a');
   c.eq((await ev(`${H}.cview()`)).scene, 'deploy', 'browser: A at New Bark -> the friend\'s stage, deploy screen');
   for (let i = 0; i < 8 && (await ev(`${H}.campaign().cur`)) !== (await ev(`${H}.campaign().run.roster.length`)); i++) await key('right');
@@ -414,8 +425,8 @@ async function browserJourney(page) {
   cv = await ev(`${H}.cview()`);
   c.ok(cv.scene === 'gain' || cv.scene === 'story', 'browser: the wild battle is won', cv.scene);
   await shot('b07_wild_gain');
-  await key('a');
-  if ((await ev(`${H}.campaign().scene`)) === 'recruit') { await ev(`${H}.tick(1)`); await shot('b08_wild_recruit'); await key('a'); }
+  for (let i = 0; i < 30 && ['story', 'gain'].includes(await ev(`${H}.campaign().scene`)); i++) { await sleep(350); await key('a'); }   // (tfix-4) A fills the EXP bars, then each level-up page; (F97) each after the 300-ms swallow
+  if ((await ev(`${H}.campaign().scene`)) === 'recruit') { await ev(`${H}.tick(1)`); await shot('b08_wild_recruit'); await sleep(350); await key('a'); }   // (F97) a real A in the first 300 ms of a result screen is swallowed
   c.eq([(await camp()).scene, (await camp()).run.at], ['world', 'route30'], 'browser: back on the map at Route 30 after the wild battle');
   await tapNode('cherrygrove');
   await menuRow('center');

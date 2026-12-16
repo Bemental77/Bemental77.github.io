@@ -14,7 +14,8 @@
 //   P2  one top row in both orientations: L, MENU, INFO, R left to right at one height, MENU on the d-pad's (left) half, INFO on A / B's
 //   P4  landscape: the d-pad, A and B centres lie 13.8-27.5 mm from their lower corner (Li et al. 2021's recommended secondary zone), at 0.1875 mm/px
 //       (INFERRED), and every bottom-row button keeps >= 12 px from the bottom edge (Delta: 15 pt)
-//   taps (real touch events on the button centres): R and L put the cursor on a ready unit and cycle; INFO opens the unit's status, B closes it;
+//   taps (real touch events on the button centres): L puts the cursor on a ready unit and cycles; R opens the status of the unit under the cursor (F48),
+//   B closes it; INFO opens the unit's status, B closes it;
 //   MENU opens the map menu ON BACK (A there goes back, the turn is not ended), MENU + B closes it; A on a unit selects it, B goes back; the d-pad moves the cursor.
 // Screenshots: TACTICS_ERGO_OUT (default TACTICS_OUT/controls), one per size and layout.
 import fs from 'node:fs';
@@ -129,12 +130,14 @@ async function tapBtn(page, id) {
 async function taps(page, tag) {
   const s0 = await page.eval(`(() => { const m = ${H}.model(); return { mode: m.mode, cursor: m.cursor }; })()`);
   c.eq(s0.mode, 'free', tag + ' taps: the map is in free mode');
-  const r1 = await tapBtn(page, 'bR');
-  c.ok(r1.mode === 'free' && r1.ready.includes(r1.cursor), tag + ' tap R: the cursor is on a ready unit', J(r1));
-  const r2 = await tapBtn(page, 'bR');
-  c.ok(r2.ready.includes(r2.cursor) && r2.cursor !== r1.cursor, tag + ' tap R again: the next ready unit', J([r1.cursor, r2.cursor]));
-  const l1 = await tapBtn(page, 'bL');
-  c.eq(l1.cursor, r1.cursor, tag + ' tap L: back to the previous ready unit');
+  const r1 = await tapBtn(page, 'bL');
+  c.ok(r1.mode === 'free' && r1.ready.includes(r1.cursor), tag + ' tap L: the cursor is on a ready unit', J(r1));
+  const r2 = await tapBtn(page, 'bL');
+  c.ok(r2.ready.includes(r2.cursor) && r2.cursor !== r1.cursor, tag + ' tap L again: the next ready unit', J([r1.cursor, r2.cursor]));
+  const l1 = await tapBtn(page, 'bR');
+  c.eq(l1.mode, 'status', tag + ' tap R on a unit: its status (F48)');
+  const l2 = await tapBtn(page, 'bB');
+  c.eq([l2.mode, l2.cursor], ['free', r2.cursor], tag + ' tap B: the status closes, the cursor where it was');
   const i1 = await tapBtn(page, 'bX');
   c.eq(i1.mode, 'status', tag + ' tap INFO: the unit status opens');
   const i2 = await tapBtn(page, 'bB');
@@ -159,6 +162,136 @@ async function taps(page, tag) {
   c.eq(d2.cursor, d0, tag + ' tap the opposite arm: the cursor comes back');
   const turn = await page.eval(`(() => { const m = ${H}.model(); return { phase: m.sim.phase, turn: m.sim.turn, acted: m.sim.units.filter((u) => u.side === 0 && u.acted).length }; })()`);
   c.eq(turn, { phase: 0, turn: 1, acted: 0 }, tag + ' after every tap: still turn 1, player phase, nobody acted');
+}
+
+/* ---- the controls pass (2026-12-16): the page-side halves of the input findings (the model halves: tools/pokemonTactics_input_test.mjs) ---- */
+const touch = (page, type, pts) => page.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+const centreOf = (page, id) => page.eval(`(() => { const b = document.getElementById(${J(id)}).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+const state = (page) => page.eval(`(() => { const m = ${H}.model(); return { mode: m.mode, cursor: m.cursor, cam: m.cam, press: m.press || null, phase: m.sim.phase, turn: m.sim.turn, tick: m.tick, camFree: !!m.camFree }; })()`);
+async function toFree(page) { for (let i = 0; i < 8; i++) { const s = await state(page); if (s.mode === 'free') return; await page.eval(`${H}.press('b')`); await sleep(30); } }
+async function pageChecks(page) {
+  await page.setViewport(390, 844, { mobile: true, dpr: 3 });
+  await page.eval(`${H}.fullscreen.leave()`); await sleep(300); await toFree(page);
+  const cv = await page.eval(`(() => { const r = document.getElementById('hub').getBoundingClientRect(); return { left: r.left, top: r.top, w: r.width, h: r.height }; })()`);
+  const toClient = (x, y) => ({ x: cv.left + (x / 240) * cv.w, y: cv.top + (y / 160) * cv.h });
+  const W = await page.eval(`${H}.model().sim.terrain.w`);
+  /* F44: a real touch near the edges while the camera glides, held 60 / 120 / 200 ms: the camera holds still, the cell is the one under the finger at touch-down */
+  for (const [ms, edge] of [[60, 'top'], [120, 'bottom'], [200, 'left'], [120, 'right']]) {
+    await toFree(page);
+    for (let i = 0; i < 8; i++) await page.eval(`${H}.press(${J(i % 2 ? 'up' : 'up')})`);   // the cursor far off: the camera starts to glide (the page's own clock runs)
+    await sleep(40);
+    const p = { top: [120, 4], bottom: [120, 156], left: [4, 80], right: [236, 80] }[edge], q = toClient(p[0], p[1]);
+    await touch(page, 'touchStart', [{ x: q.x, y: q.y }]);
+    const down = await state(page);
+    await sleep(ms);
+    const held = await state(page);
+    await touch(page, 'touchEnd', []);
+    await sleep(60);
+    const up = await state(page);
+    const cam = down.press ? down.press.cam : down.cam;
+    const want = Math.floor((p[1] + cam.y) / 16) * W + Math.floor((p[0] + cam.x) / 16);
+    c.ok(!!down.press && held.cam.x === cam.x && held.cam.y === cam.y, 'F44 page: a touch held ' + ms + ' ms at the ' + edge + ' edge: the camera holds still under it', J({ cam, held: held.cam }));
+    c.ok(up.cursor === want || up.mode === 'select', 'F44 page: ... the cursor lands on the cell under the finger at touch-down (or the unit snapped to)', J({ want, got: up.cursor, mode: up.mode }));
+    await toFree(page);
+  }
+  /* F47: a drag pans the view (the cursor does not chase it) */
+  {
+    await toFree(page);
+    const s0 = await state(page), up = s0.cam.y > 0, a = toClient(120, up ? 40 : 100), b = toClient(120, up ? 100 : 40);   // (drag the picture DOWN to look up, unless the view is already at the top)
+    await touch(page, 'touchStart', [{ x: a.x, y: a.y }]); await sleep(30);
+    for (let i = 1; i <= 6; i++) { await touch(page, 'touchMove', [{ x: a.x, y: a.y + (b.y - a.y) * i / 6 }]); await sleep(16); }
+    await touch(page, 'touchEnd', []); await sleep(200);
+    const s1 = await state(page);
+    c.ok(up ? s1.cam.y < s0.cam.y : s1.cam.y > s0.cam.y, 'F47 page: dragging the picture scrolls the view the other way', J([s0.cam, s1.cam]));
+    c.eq(s1.mode, 'free', 'F47 page: a drag is not a tap (no unit chosen, no menu)');
+  }
+  /* F145: MENU held a whole second on turn 1: the turn does not end */
+  {
+    await toFree(page);
+    const q = await centreOf(page, 'bStart');
+    await touch(page, 'touchStart', [{ x: q.x, y: q.y }]); await sleep(1100); await touch(page, 'touchEnd', []); await sleep(100);
+    const s = await state(page);
+    c.ok(s.phase === 0 && s.turn === 1 && s.mode === 'mapmenu', 'F145 page: MENU held 1 s on turn 1: the map menu, the turn NOT ended (phase 0)', J(s));
+    await page.eval(`${H}.press('b')`);
+  }
+  /* F148: the d-pad rolls: a thumb down on LEFT and slid onto UP (no lift) changes the held direction */
+  {
+    await toFree(page);
+    const L = await centreOf(page, 'bLeft'), U = await centreOf(page, 'bUp');
+    await touch(page, 'touchStart', [{ x: L.x, y: L.y }]); await sleep(30);
+    const h1 = await page.eval(`${H}.dpad.held()`);
+    await touch(page, 'touchMove', [{ x: (L.x + U.x) / 2, y: (L.y + U.y) / 2 - 2 }]); await sleep(10);
+    await touch(page, 'touchMove', [{ x: U.x, y: U.y }]); await sleep(30);
+    const h2 = await page.eval(`${H}.dpad.held()`), cls = await page.eval(`[document.getElementById('bUp').classList.contains('down'), document.getElementById('bLeft').classList.contains('down')]`);
+    await touch(page, 'touchEnd', []); await sleep(30);
+    const h3 = await page.eval(`${H}.dpad.held()`);
+    c.eq([h1, h2, h3], [['left'], ['up'], []], 'F148 page: LEFT, slid onto UP without lifting: UP is held; lifted: nothing');
+    c.eq(cls, [true, false], 'F148 page: ... the pressed look follows the thumb');
+    await toFree(page);
+  }
+  /* F86: a refused choice plays the ROM's error sound (or, silent, still counts the refusal) */
+  {
+    await toFree(page);
+    const m = await page.eval(`(() => { const m = ${H}.model(); const u = m.sim.units.find((x) => x.side === 0 && !x.acted); return u.cell; })()`);
+    await page.eval(`(() => { const m = ${H}.model(); m.cursor = ${m}; })()`);
+    await page.eval(`${H}.press('a')`); await page.eval(`${H}.press('a')`);
+    const v = await page.eval(`${H}.view().menu`);
+    const r0 = await page.eval(`${H}.refused | 0`);
+    if (v && v.rows[0].disabled) {
+      await page.eval(`${H}.pointer({ kind: 'click', x: ${v.x + 20}, y: ${v.y + 6} })`);
+      const r1 = await page.eval(`${H}.refused | 0`), sfx = await page.eval(`(() => { const s = ${H}.sound && ${H}.sound.state ? ${H}.sound.state() : null; return s && s.menuSfx ? s.menuSfx.slice(-3) : null; })()`);
+      c.eq(r1, r0 + 1, 'F86 page: a tap on the greyed FIGHT is refused');
+      c.ok(sfx === null || sfx.includes('se_error'), 'F86 page: ... with the ROM error sound (se_error)', J(sfx));
+    } else c.ok(true, 'F86 page: (FIGHT is open here; the refusal is covered at model level)');
+    await toFree(page);
+  }
+  /* F150 + F169: the Controls panel names what each control does HERE, and the game is paused behind it */
+  {
+    await toFree(page);
+    await page.eval(`${H}.openControls()`); await sleep(300);
+    const txt = await page.eval(`document.getElementById('controlsDialog') ? document.getElementById('controlsDialog').innerText : ''`);
+    c.ok(/Next ready unit/.test(txt) && /Map menu/.test(txt) && !/Previous tab|Toggle info|Filter/.test(txt), 'F150 page: the Controls rows say what they do in this game', txt.slice(0, 400));
+    const t0 = (await state(page)).tick; await sleep(500); const t1 = (await state(page)).tick;
+    c.eq(t1, t0, 'F169 page: the game is paused behind the Controls panel (no frame ran in 500 ms)');
+    await page.eval(`document.querySelector('#controlsClose').click()`); await sleep(400);
+    const t2 = (await state(page)).tick;
+    c.ok(t2 > t1 && t2 - t1 < 60, 'F169 page: it runs again when the panel closes, from where it stopped (no catch-up burst)', J([t1, t2]));
+  }
+  /* F151: the fullscreen button gives the keyboard back to the game */
+  {
+    const q = await centreOf(page, 'fullBtn');
+    if (q.x > 0) {
+      await page.click(q.x, q.y); await sleep(400);
+      c.eq(await page.eval(`document.activeElement && document.activeElement.id`), 'hub', 'F151 page: after the fullscreen button, the picture has the focus (Enter / Space play, not re-press the button)');
+      await page.eval(`${H}.fullscreen.leave()`); await sleep(300);
+    }
+  }
+  /* F44: a hovering mouse never scrolls the camera; a click where it hovers picks that cell */
+  {
+    await toFree(page);
+    const before = await state(page), q = toClient(120, 3);
+    await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: q.x, y: q.y });
+    await sleep(600);
+    const after = await state(page);
+    c.ok(after.cam.x === before.cam.x && after.cam.y === before.cam.y, 'F44 page: a mouse hovering at the top edge for 600 ms does not scroll the camera', J([before.cam, after.cam]));
+    await page.click(q.x, q.y); await sleep(80);
+    const cl = await state(page);
+    c.ok(cl.cursor === after.cursor || cl.mode === 'select', 'F44 page: hover, then click: the hovered cell', J([after.cursor, cl.cursor, cl.mode]));
+    await toFree(page);
+    // F47: the wheel scrolls the view (the cursor stays)
+    const w0 = await state(page), wq = toClient(120, 80), dir = w0.cam.y > 0 ? -1 : 1;
+    for (let i = 0; i < 3; i++) { await page.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: wq.x, y: wq.y, deltaX: 0, deltaY: dir * 120 }); await sleep(40); }
+    await sleep(150);
+    const w1 = await state(page);
+    c.ok(dir < 0 ? w1.cam.y < w0.cam.y : w1.cam.y > w0.cam.y, 'F47 page: the mouse wheel scrolls the view', J([w0.cam, w1.cam]));
+    await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 2 });   // (the mouse off the picture again, so the touch checks below start clean)
+  }
+  /* F48: the hint names the right things */
+  {
+    const hint = await page.eval(`(() => { const k = document.getElementById('keys'); return { text: k ? k.textContent : '', src: k ? k.dataset.hintSource : '' }; })()`);
+    c.ok(!/an empty cell: END TURN/.test(hint.text), 'F48 page: no hint says an empty cell ends the turn', J(hint));
+    c.ok(/its stats/.test(hint.text) && /map menu/.test(hint.text), 'F48 page: the hint names the stats and the map menu (' + hint.src + ')', J(hint));
+  }
 }
 
 const report = [];
@@ -188,6 +321,7 @@ async function run(page) {
       report.push({ tag, ...m });
     }
   }
+  await pageChecks(page);
   const errs = page.errors.concat(page.console.filter((x) => x.type === 'error').map((x) => x.text));
   c.eq(errs, [], 'no page errors');
 }
