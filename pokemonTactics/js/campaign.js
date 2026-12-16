@@ -46,6 +46,11 @@ import { wildHeld, dropDraw } from './drops.js';
 import { speedOf, nextSpeed } from './tempo.js';
 import { RULES_VERSION } from './sim.js';
 // [genre:campaign] end
+// [track-b] begin -- PREPARATIONS (the deploy screen's MAP / ITEMS, scene 'prepmap'), PROMOTION (scene 'promote'), SUPPORTS (scene 'bond', the member card)
+import { rulesTag, RULES_FEATURES } from './sim.js';
+import { pairKey, rankOf, bondsFor, pointsOf, addPoints, remapSwap, cleanSup, SUPPORT, RANK_WORD } from './support.js';
+import { optionsAt, optionsFor, evoItems, romLines, EVO_END } from './promote.js';
+// [track-b] end
 
 /* (items track) THE STAGE-CLEAR REWARD, a site rule (RULES.md "Items"): every foe knocked out also yields its species' ROM wild held item at the ROM's
  * wild rates (common 50 %, rare 5 %: drops.js wildHeld), drawn from the battle seed's own draw (SPOILS_SALT keeps it apart from a wild unit's roll). */
@@ -66,6 +71,12 @@ export const CGEOM = Object.freeze({
   bagList: Object.freeze({ x: 8, y: 28, w: 152, h: 78, pitch: 13, rows: 6 }),         // (items track) the BAG screen's list, its detail window
   bagSide: Object.freeze({ x: 172, y: 28, w: 60, h: 78 }),
   zone: Object.freeze({ x: 6, y: 30, w: 100, pitch: 30 }),                    // CHOOSE A STARTING ZONE: the list; the preview is drawn right of it
+  // [track-b] begin -- PREPARATIONS' chips (a story battle's deploy screen: MAP, ITEMS beside BEGIN), the map peek's BACK, the member card's SUPPORT
+  prepMap: Object.freeze({ x: 8, y: 6, w: 50, h: 18 }),
+  prepItems: Object.freeze({ x: 62, y: 6, w: 48, h: 18 }),
+  prepBack: Object.freeze({ x: 172, y: 28, w: 62, h: 18 }),
+  supChip: Object.freeze({ x: 172, y: 116, w: 62, h: 18 }),
+  // [track-b] end
 });
 /** The words.js key of each zone's name (site words: the ROM has no zone name as a label; RULES.md "Zones"). */
 export const ZONE_WORD = Object.freeze({ johto: 'zoneJohto', kanto: 'zoneKanto', 'kanto-uv': 'zoneKanto' });
@@ -144,7 +155,8 @@ export function createCampaign(host) {
     return { speed: speedOf(speed) /* [genre:tempo] */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
-      zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null };
+      zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null,
+      prep: null, promo: null, bond: null /* [track-b] */ };
   }
 
   /* ---- the world map ---- */
@@ -223,10 +235,18 @@ export function createCampaign(host) {
   }
 
   /* ---- the stage ---- */
-  function startBattle(c, p, deploy, seed) {
+  /** [track-b] The battle record of pending p with these deployed members on this seed: what FIGHT begins and what PREPARATIONS' map shows (the same
+   *  record, so the peek is the battle). The support ranks (support.js) ride on the deployed members (member.bond, by slot). */
+  function battleOf(c, p, deploy, seed) {
     const roster = deploy.map((i) => clone(c.run.roster[i]));
-    c.battle = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}) };
-    if (p.kind === 'wild') c.battle.foes = clone(p.foes);
+    if (RULES_FEATURES.includes('sup')) bondsFor(c.run.sup, deploy).forEach((bd, k) => { if (bd.length) roster[k].bond = bd; });
+    const b = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}) };
+    if (p.kind === 'wild') b.foes = clone(p.foes);
+    return b;
+  }
+  function startBattle(c, p, deploy, seed) {
+    c.battle = battleOf(c, p, deploy, seed);          // [track-b]
+    c.prep = null;
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed);
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
     c.scene = 'battle'; c.lost = null; c.pending = null;
@@ -236,6 +256,7 @@ export function createCampaign(host) {
   function resumeBattle(c, b) {
     c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
+    if (!String(b.rf || '').split(',').includes('sup')) for (const m of c.battle.roster) delete m.bond;   // [track-b:support] saved before supports: none
     if (!(b.genre && b.genre.gr >= RULES_VERSION) && Array.isArray(b.commands) && b.commands.length) c.battle.plain = 1;   // [genre:campaign] saved before the genre rules: the old stage
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands, genre: b.genre || null /* [genre:core] */ });
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.setSpeed(c.inner, speedOf(c.speed));   // [genre:tempo]
@@ -261,12 +282,12 @@ export function createCampaign(host) {
     const rows = [];
     b.deploy.forEach((ri, k) => {
       const before = c.run.roster[ri];
-      const r = gainExp(pack, before, exp[k]);
+      const r = gainExp(pack, before, exp[k], { hold: true });   // [track-b:promote] the evolution is OFFERED after the battle (scene 'promote')
       const m = r.member;
       delete m.hp;
       if (endHp[k] !== null && endHp[k] < STATS(m).maxHp) m.hp = endHp[k];
       c.run.roster[ri] = m;
-      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], up: r.levels.length > 0, evolved: r.evolved.length > 0, learned: r.learned });
+      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], up: r.levels.length > 0, evolved: r.evolved.length > 0, learned: r.learned, ri, levelled: r.levels.length > 0 });
     });
     c.gain = { rows };
     // (items track) the stage's items: the bag as the battle left it (medicines spent), each deployed member's held item as it ended (a berry eaten is
@@ -280,6 +301,20 @@ export function createCampaign(host) {
       if (id > 0 && pack.items[id]) { c.run.bag = bagAdd(c.run.bag, id, 1); got.push({ id, src: 'spoils' }); }
     });
     c.loot = got.length ? { items: got } : null;
+    // [track-b:promote] begin -- every member that levelled up and meets a ROM evolution's site rule (promote.js) is offered it, in deploy order
+    const q = [];
+    for (const r of rows) { if (!r.levelled) continue; const o = optionsAt(pack, c.run.roster[r.ri], c.run.bag); if (o.length) { q.push({ ri: r.ri, opts: o }); r.promo = true; } }
+    c.promo = q.length ? { q, from: 'gain', phase: 'idle', cur: 0, t: 0, pick: null } : null;
+    // [track-b:promote] end
+    // [track-b:support] begin -- the points this battle earned (support.js pointsOf: a hit with a partner next to the attacker), the rank-ups
+    if (RULES_FEATURES.includes('sup') && b.deploy.length > 1 && rp.state && rp.state.terrain) {
+      const st0 = g.replay(b.seed, []).state, cells0 = {};
+      for (const u of st0.units) cells0[u.id] = u.cell;
+      const add = addPoints(c.run.sup, pointsOf(ev, cells0, b.deploy, rp.state.terrain.w));
+      c.run.sup = add.sup;
+      c.bond = add.ups.length ? { ups: add.ups } : null;
+    } else c.bond = null;
+    // [track-b:support] end
     const opts = c.run.roster.length < MAX_ROSTER ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
     c.recruit = opts.length ? { options: opts, cursor: 0 } : null;
     const defeat = wild ? '' : g.trainers.map((t) => t.defeat).filter(Boolean).join('\\p');
@@ -290,10 +325,92 @@ export function createCampaign(host) {
   }
   function finishStage(c) {
     const at = c.battle ? c.battle.node : c.run.at;
-    c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null; c.loot = null;
+    c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null; c.loot = null; c.promo = null; c.bond = null;   // [track-b]
     c.run.at = at;
     toWorld(c);
   }
+  /* ---- [track-b] the rewards after the EXP screen, in order: the items, the support rank-ups, the promotions, the recruit; then the world map ---- */
+  function nextReward(c, fx) {
+    if (c.loot) { c.scene = 'loot'; return; }
+    if (c.bond) { c.scene = 'bond'; return; }
+    if (c.promo && c.promo.q.length) { openPromo(c, fx); return; }
+    c.promo = null;
+    if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = 0; return; }
+    finishStage(c); fx.push({ type: 'stageClear' });
+  }
+  /* ---- [track-b:promote] the PROMOTION scene: a branch choice when there is more than one form, the ROM's evolution scene, CANCEL with B ---- */
+  function openPromo(c, fx) {
+    const P = c.promo, e = P.q[0];
+    c.scene = 'promote'; P.cur = 0; P.t = 0;
+    if (e.opts.length > 1) { P.phase = 'choose'; P.pick = null; }
+    else { P.phase = 'anim'; P.pick = clone(e.opts[0]); fx.push({ type: 'evolving', species: c.run.roster[e.ri].species }); }
+  }
+  function promoNext(c, fx) {
+    const P = c.promo;
+    P.q.shift(); P.pick = null; P.phase = 'idle';
+    if (P.q.length) { openPromo(c, fx); return; }
+    if (P.from === 'bag') { c.promo = null; c.scene = 'bag'; return; }
+    c.promo = null; nextReward(c, fx);
+  }
+  function promoApply(c, fx) {
+    const P = c.promo, e = P.q[0], m = c.run.roster[e.ri], o = P.pick;
+    const from = m.species;
+    m.species = o.target;
+    if (o.how === 'item' && o.item > 0) { c.run.bag[o.item] = (c.run.bag[o.item] | 0) - 1; if (c.run.bag[o.item] <= 0) delete c.run.bag[o.item]; }
+    if (o.held && (m.held | 0) === o.held) m.held = 0;                  // the held item the evolution names is used up (the ROM's trade-with-item)
+    P.phase = 'done'; P.from0 = from;
+    fx.push({ type: 'evolved', species: o.target, from });
+  }
+  function promoPress(c, action, fx) {
+    const P = c.promo, e = P.q[0], n = e.opts.length, G = CGEOM.grid;
+    const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
+    if (P.phase === 'choose') {
+      if (ud) { P.cur = Math.max(0, Math.min(n, P.cur + ud * G.cols)); return; }
+      if (lr) { P.cur = Math.max(0, Math.min(n, P.cur + lr)); return; }
+      if (action === 'b' || ((action === 'a' || action === 'start') && P.cur === n)) { fx.push({ type: 'evoCancel' }); promoNext(c, fx); return; }
+      if (action === 'a' || action === 'start') { P.pick = clone(e.opts[P.cur]); P.phase = 'anim'; P.t = 0; fx.push({ type: 'evolving', species: c.run.roster[e.ri].species }); }
+      return;
+    }
+    // B stops it (the ROM's cancel); A / START skips the flashing to the end (the site's SKIP, as the battle's: the evolution completes)
+    if (P.phase === 'anim') { if (action === 'b') { P.phase = 'stopped'; fx.push({ type: 'evoStop' }); } else if (action === 'a' || action === 'start') { P.t = EVO_END; promoApply(c, fx); } return; }
+    if (action === 'a' || action === 'b' || action === 'start') promoNext(c, fx);
+  }
+  // [track-b:promote] end
+
+  /* ---- [track-b:prep] PREPARATIONS' MAP: the stage exactly as FIGHT will begin it (the same record, on the seed FIGHT will draw), read-only: the cursor,
+   * any unit's window and STATUS (X), the danger zone (SELECT); A on one of your units then on another swaps their starting places (the deploy order:
+   * sim.js places units on the deploy tiles in slot order); START = FIGHT; B = back to the deploy grid ---- */
+  function openPrep(c, fx) {
+    const seed = nextSeed(c.seed);                                       // = stageSeed(c) at FIGHT: the peek is the battle
+    c.prep = { b: battleOf(c, c.pending, c.deploy, seed), hold: -1, seed };
+    c.inner = stageGameOf(c.prep.b, c.run.starter).tactics.preview(seed);
+    c.scene = 'prepmap';
+    fx.push({ type: 'prepMap' });
+  }
+  function closePrep(c) { c.prep = null; c.inner = null; c.scene = 'deploy'; }
+  function prepPress(c, action, fx) {
+    const P = c.prep, T = stageGameOf(P.b, c.run.starter).tactics, m = c.inner;
+    if (m.mode === 'status') { if (action === 'a' || action === 'b' || action === 'x' || action === 'select') c.inner = T.press(m, 'b').model; return; }
+    if (['up', 'down', 'left', 'right', 'l', 'r', 'select'].includes(action)) { c.inner = T.press(m, action).model; return; }
+    if (action === 'x') { c.inner = T.press(m, 'x').model; return; }
+    if (action === 'start') { closePrep(c); beginSelected(c); fx.push({ type: 'start', mode: 'campaign', stage: c.battle.stage, kind: c.battle.kind }); return; }
+    if (action === 'b') { if (P.hold >= 0) P.hold = -1; else closePrep(c); return; }
+    if (action !== 'a') return;
+    const u = m.sim.units.find((x) => x.alive && x.cell === m.cursor);
+    if (!u) { P.hold = -1; return; }
+    if (u.side !== 0) { P.hold = -1; c.inner = T.press(m, 'x').model; return; }        // a foe: its STATUS
+    const k = Number(u.id.slice(1));
+    if (P.hold < 0) { P.hold = k; return; }
+    if (P.hold === k) { P.hold = -1; return; }
+    const d = c.deploy, t = d[P.hold]; d[P.hold] = d[k]; d[k] = t;
+    P.hold = -1;
+    P.b = battleOf(c, c.pending, c.deploy, P.seed);
+    const nm = stageGameOf(P.b, c.run.starter).tactics.preview(P.seed);
+    nm.cursor = m.cursor; nm.cam = m.cam; nm.camGoal = m.camGoal;
+    c.inner = nm;
+    fx.push({ type: 'formation' });
+  }
+
   function toDeploy(c, p) {
     c.pending = p; c.scene = 'deploy'; c.wmenu = null;
     c.deploy = c.run.roster.map((_, i) => i).slice(0, Math.min(DEPLOY, c.run.roster.length));
@@ -361,7 +478,9 @@ export function createCampaign(host) {
   /* ---- (items track) the BAG: the run's items (ROM icons, names, descriptions) and EQUIP / TAKE onto the roster (Fire Emblem's preparations) ---- */
   const kit = host.items;
   function bagRows(c) { return bagList(c.run.bag || {}, kit); }
-  function openBag(c) { if (!c.run.bag) c.run.bag = {}; c.scene = 'bag'; c.bagUi = { cur: 0, top: 0, mode: 'list', pick: 0, mcur: 0, note: null }; }
+  function openBag(c, from = 'world') { if (!c.run.bag) c.run.bag = {}; c.scene = 'bag'; c.bagUi = { cur: 0, top: 0, mode: 'list', pick: 0, mcur: 0, note: null, from }; }   // [track-b:prep] from: 'deploy' = PREPARATIONS' ITEMS
+  /** [track-b:promote] an item some member of the roster evolves with (the BAG's USE on a member: promote.js optionsFor) */
+  const evoItem = (c, id) => c.run.roster.some((m) => evoItems(pack, m.species).includes(id));
   function bagPress(c, action, fx, out) {
     const B = c.bagUi, rows = bagRows(c), n = rows.length, total = n + 1;              // the last cell is TAKE (a held item back into the bag)
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
@@ -369,10 +488,10 @@ export function createCampaign(host) {
     if (B.mode === 'list') {
       if (ud) { B.cur = Math.max(0, Math.min(total - 1, B.cur + ud)); }
       else if (lr) { B.cur = lr > 0 ? n : Math.min(B.cur, Math.max(0, n - 1)); }
-      else if (action === 'b') { c.bagUi = null; toWorld(c, true); return out(); }
+      else if (action === 'b') { const from = B.from; c.bagUi = null; if (from === 'deploy') { c.scene = 'deploy'; return out(); } toWorld(c, true); return out(); }   // [track-b:prep]
       else if (action === 'a') {
         if (B.cur === n) { B.mode = 'member'; B.pick = 0; B.mcur = 0; }
-        else if (rows[B.cur] && kit.info(rows[B.cur].id).hold) { B.mode = 'member'; B.pick = rows[B.cur].id; B.mcur = 0; }
+        else if (rows[B.cur] && (kit.info(rows[B.cur].id).hold || evoItem(c, rows[B.cur].id) /* [track-b:promote] */)) { B.mode = 'member'; B.pick = rows[B.cur].id; B.mcur = 0; }
         else B.note = 'noEffect';
       }
       B.cur = Math.max(0, Math.min(total - 1, B.cur));
@@ -385,6 +504,10 @@ export function createCampaign(host) {
     if (lr) { B.mcur = Math.max(0, Math.min(m - 1, B.mcur + lr)); return out(); }
     if (action === 'b') { B.mode = 'list'; return out(); }
     if (action === 'a') {
+      // [track-b:promote] an evolution item used on a member it evolves: the PROMOTION scene (the item is used up when the evolution completes)
+      const evo = B.pick ? optionsFor(pack, c.run.roster[B.mcur], B.pick) : [];
+      if (evo.length) { B.mode = 'list'; c.promo = { q: [{ ri: B.mcur, opts: evo }], from: 'bag', phase: 'idle', cur: 0, t: 0, pick: null }; openPromo(c, fx); return out(); }
+      if (B.pick && !kit.info(B.pick).hold) { B.note = 'noEffect'; return out(); }
       const r = B.pick ? equip(c.run, B.mcur, B.pick, kit) : unequip(c.run, B.mcur);
       if (r.ok) { c.run = r.run; fx.push({ type: B.pick ? 'equip' : 'unequip', member: B.mcur, item: B.pick || 0 }); B.mode = 'list'; const k = bagRows(c).length; B.cur = Math.min(B.cur, k); B.top = Math.max(0, Math.min(B.top, k - 1)); }
       else B.note = r.why === 'nothing-held' ? 'noneHeld' : 'noEffect';
@@ -447,6 +570,7 @@ export function createCampaign(host) {
           }
           try {
             c.run = clone(c.saved.run);
+            if (c.run.sup !== undefined) c.run.sup = cleanSup(c.run.sup, Array.isArray(c.run.roster) ? c.run.roster.length : 0);   // [track-b:support]
             if (!c.run.region || !REG[c.run.region]) c.run.region = ORD()[0];
             use(c);
             if (!c.run.at) c.run.at = NODES[region.start].id;
@@ -501,7 +625,7 @@ export function createCampaign(host) {
         if (action !== 'a' && action !== 'start') return out();
         if (P.cur === n) { toWorld(c, true); return out(); }
         if (P.hold >= 0) {
-          if (P.hold !== P.cur) { const r = c.run.roster, t = r[P.hold]; r[P.hold] = r[P.cur]; r[P.cur] = t; fx.push({ type: 'swap' }); }
+          if (P.hold !== P.cur) { const r = c.run.roster, t = r[P.hold]; r[P.hold] = r[P.cur]; r[P.cur] = t; if (c.run.sup) c.run.sup = remapSwap(c.run.sup, P.hold, P.cur) /* [track-b:support] */; fx.push({ type: 'swap' }); }
           P.hold = -1; return out();
         }
         c.scene = 'member'; c.member = { i: P.cur }; return out();
@@ -509,12 +633,29 @@ export function createCampaign(host) {
       case 'member': {
         const n = c.run.roster.length;
         if (lr) { c.member.i = (c.member.i + n + lr) % n; c.party.cur = c.member.i; return out(); }
+        // [track-b:support] X / SELECT (or the SUPPORT chip): the member's supports; B or X again: back to the card
+        if (action === 'x' || action === 'select') { c.member.sup = !c.member.sup; return out(); }
+        if (c.member.sup && (action === 'b' || action === 'a' || action === 'start')) { c.member.sup = false; return out(); }
         if (action === 'b') { c.scene = 'party'; return out(); }
         if (action === 'a' || action === 'start') { c.party.hold = c.member.i; c.party.cur = c.member.i; c.scene = 'party'; return out(); }
         return out();
       }
       case 'deploy': {
         const n = deployCount(c), G = CGEOM.grid, total = n + 1;           // the last cell is BEGIN
+        // [track-b:prep] begin -- PREPARATIONS (a story battle): MAP (n + 1) and ITEMS (n + 2) are chips beside BEGIN (n), in the order MAP ITEMS BEGIN on
+        // the picture; R / L opens the MAP, X / SELECT the ITEMS
+        if (c.pending && c.pending.kind === 'story') {
+          const row = [n + 1, n + 2, n];
+          if (action === 'r' || action === 'l') { openPrep(c, fx); return out(); }
+          if (action === 'x' || action === 'select') { openBag(c, 'deploy'); return out(); }
+          if (c.cur > n) {
+            if (lr) { c.cur = row[Math.max(0, Math.min(2, row.indexOf(c.cur) + lr))]; return out(); }
+            if (action === 'up') { c.cur = n - 1; return out(); }
+            if (action === 'down') return out();
+            if (action === 'a') { if (c.cur === n + 1) openPrep(c, fx); else openBag(c, 'deploy'); return out(); }
+          } else if (c.cur === n && action === 'left') { c.cur = n + 2; return out(); }
+        }
+        // [track-b:prep] end
         if (ud) { c.cur = Math.max(0, Math.min(total - 1, c.cur + ud * G.cols)); if (c.cur >= total) c.cur = total - 1; return out(); }
         if (lr) { c.cur = Math.max(0, Math.min(total - 1, c.cur + lr)); return out(); }
         if (action === 'b') { const story0 = c.pending && c.pending.kind === 'story'; toWorld(c, story0); return out(); }
@@ -533,16 +674,18 @@ export function createCampaign(host) {
         return out();
       }
       case 'gain': {
-        if (action === 'a' || action === 'b' || action === 'start') {
-          if (c.loot) c.scene = 'loot';
-          else if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = 0; } else { finishStage(c); fx.push({ type: 'stageClear' }); }
-        }
+        if (action === 'a' || action === 'b' || action === 'start') nextReward(c, fx);   // [track-b] the items, the rank-ups, the promotions, the recruit
         return out();
       }
       case 'loot': {                                                    // (items track) what the stage gave: drops and spoils, into the bag
-        if (action === 'a' || action === 'b' || action === 'start') { c.loot = null; if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = 0; } else { finishStage(c); fx.push({ type: 'stageClear' }); } }
+        if (action === 'a' || action === 'b' || action === 'start') { c.loot = null; nextReward(c, fx); }   // [track-b]
         return out();
       }
+      // [track-b] begin
+      case 'bond': { if (action === 'a' || action === 'b' || action === 'start') { c.bond = null; nextReward(c, fx); } return out(); }
+      case 'promote': promoPress(c, action, fx); return out();
+      case 'prepmap': prepPress(c, action, fx); return out();
+      // [track-b] end
       case 'bag': return bagPress(c, action, fx, out);
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
@@ -570,6 +713,7 @@ export function createCampaign(host) {
   }
   function innerGame(c) {
     if (c.scene === 'quick') return host.quick;
+    if (c.scene === 'prepmap' && c.prep && c.prep.b) return stageGameOf(c.prep.b, c.run.starter);   // [track-b:prep] the map peek's stage
     if ((c.scene === 'battle' || c.scene === 'lost' || c.scene === 'story' || c.scene === 'gain' || c.scene === 'loot' || c.scene === 'recruit') && c.battle) return stageGameOf(c.battle, c.run.starter);
     return null;
   }
@@ -596,6 +740,21 @@ export function createCampaign(host) {
   function pointer(c0, ev) {
     if (!ev || !Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return { model: c0, effects: [] };
     if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); return inner(c, [], (T, m) => T.pointer(m, ev)); }
+    // [track-b] begin -- the map peek: FIGHT / BACK chips, else a tap on a cell puts the cursor there (a click = A); the evolution scene / its lines: a tap = A
+    if (c0.scene === 'prepmap') {
+      const v0 = view(c0), click = ev.kind === 'click';
+      const ch = (v0.hits || []).find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
+      if (ch) return click ? press(c0, ch.i === 0 ? 'start' : 'b') : { model: c0, effects: [] };
+      const c = clone(c0), g = innerGame(c);
+      if (c.inner.mode === 'status') return click ? press(c0, 'b') : { model: c0, effects: [] };
+      const cell = g.tactics.cellAt(c.inner, ev.x, ev.y);
+      if (!Number.isInteger(cell) || cell < 0) return { model: c0, effects: [] };
+      c.inner.cursor = cell;
+      return click ? press(c, 'a') : { model: c, effects: [] };
+    }
+    if ((c0.scene === 'promote' && c0.promo && c0.promo.phase !== 'choose') || c0.scene === 'bond') return ev.kind === 'click' ? press(c0, 'a') : { model: c0, effects: [] };
+    if (c0.scene === 'member' && c0.member && c0.member.sup) return ev.kind === 'click' ? press(c0, 'b') : { model: c0, effects: [] };
+    // [track-b] end
     const v = view(c0), click = ev.kind === 'click';
     if (c0.scene === 'story' || c0.scene === 'gain' || c0.scene === 'center' || c0.scene === 'loot') return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'world' && (c0.wmsg || c0.walk)) return click ? press(c0, 'a') : { model: c0, effects: [] };
@@ -619,7 +778,8 @@ export function createCampaign(host) {
     else if (c.scene === 'world') { if (hit.kind === 'row') c.wmenu.cursor = hit.i; else if (hit.kind === 'node') { if (c.wmenu) return click ? press(c0, 'b') : { model: c0, effects: [] }; c.wsel = hit.i; } }
     else if (c.scene === 'party') c.party.cur = hit.i;
     else if (c.scene === 'profile') { c.prof.row = hit.i; if (click && hit.arrow) return press(c, hit.arrow); }
-    else if (c.scene === 'member') { /* the SWAP chip */ }
+    else if (c.scene === 'member') { if (hit.i === 1) return click ? press(c, 'x') : { model: c, effects: [] }; /* [track-b:support] the SUPPORT chip; i 0: the SWAP chip */ }
+    else if (c.scene === 'promote') c.promo.cur = hit.i;          // [track-b:promote] the branch choice
     else if (c.scene === 'bag') { if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i; }
     else c.cur = hit.i;
     if (!click) return { model: c, effects: c.scene === 'zone' && LIST()[c.cur] && !LIST()[c.cur].ready ? [{ type: 'zoneList' }] : [] };
@@ -629,6 +789,10 @@ export function createCampaign(host) {
   function tick(c0, held = null) {                                   // [genre:campaign] held: the keys down this frame, for the battle (model.js tick)
     if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); c.tick = (c.tick + 1) >>> 0; return inner(c, [], (T, m) => T.tick(m, held)); }
     const c = clone(c0), fx = []; c.tick = (c.tick + 1) >>> 0;
+    // [track-b] begin -- the evolution scene runs on ticks; the map peek's cursor pulses
+    if (c.scene === 'promote' && c.promo && c.promo.phase === 'anim') { c.promo.t++; if (c.promo.t >= EVO_END) promoApply(c, fx); }
+    if (c.scene === 'prepmap' && c.inner) { const g = innerGame(c); if (g) c.inner = g.tactics.tick(c.inner).model; }
+    // [track-b] end
     if (c.scene === 'world' && c.walk) {
       c.walk.t++;
       if (c.walk.t >= WALK_T) { c.walk.t = 0; c.walk.seg++; if (c.walk.seg >= c.walk.path.length - 1) arrive(c, fx); }
@@ -753,23 +917,91 @@ export function createCampaign(host) {
           moves: st.moves.map((mv) => ({ id: mv.id, name: pack.moves[mv.id].label || pack.moves[mv.id].name, pp: mv.pp, maxPp: mv.maxPp })) };
         v.chip = { label: word('swap'), ...CGEOM.swap };
         v.hits = [{ i: 0, ...CGEOM.swap }];
+        // [track-b:support] the SUPPORT chip, and the member's supports page (X): every partner with points, its rank and the points to the next
+        v.supChip = { label: word('support'), ...CGEOM.supChip };
+        v.hits.push({ i: 1, ...CGEOM.supChip });
+        if (c.member.sup) {
+          const sup = c.run.sup || {}, me = c.member.i, top = SUPPORT.ranks[SUPPORT.ranks.length - 1];
+          const cells = [];
+          c.run.roster.forEach((o, j) => {
+            if (j === me) return;
+            const pts = sup[pairKey(me, j)] | 0;
+            if (!pts) return;
+            const r = rankOf(pts), nx = r + 1 < SUPPORT.ranks.length ? SUPPORT.ranks[r + 1] : top;
+            cells.push({ species: o.species, name: name(o.species), level: o.level, exp: word('supPts', { a: pts, b: nx }), mark: r ? word(RANK_WORD[r]) : '' });
+          });
+          v.supPage = { header: word('supports'), name: name(m.species), cells, grid: CGEOM.grid, empty: cells.length ? null : [word('noSupports')] };
+          v.hits = [{ i: 1, ...CGEOM.chip }];
+          v.supPage.chip = { label: word('back'), ...CGEOM.chip };
+        }
         return v;
       }
+      // [track-b] begin
+      case 'prepmap': {
+        const g = innerGame(c), P = c.prep;
+        v.inner = g.tactics.view(c.inner);
+        delete v.inner.turnTag;
+        v.header = c.pending && c.pending.kind === 'story' ? story.stages[c.pending.stage].name : word('wildBattle');
+        v.chips = [{ id: 'fight', label: word('fight'), ...CGEOM.chip, on: false }, { id: 'back', label: word('back'), ...CGEOM.prepBack, on: false }];
+        v.hits = v.chips.map((ch, i) => ({ kind: 'chip', i, x: ch.x, y: ch.y, w: ch.w, h: ch.h }));
+        if (P.hold >= 0) {
+          const u = c.inner.sim.units.find((x) => x.id === 'P' + P.hold);
+          if (u && u.alive) v.hold = { cell: u.cell, x: (u.cell % c.inner.sim.terrain.w) * 16 - c.inner.cam.x, y: ((u.cell / c.inner.sim.terrain.w) | 0) * 16 - c.inner.cam.y };
+          v.msg = [word('swapWith')];
+        }
+        v.formation = word('formation');
+        return v;
+      }
+      case 'promote': {
+        const P = c.promo, e = P.q[0], m = c.run.roster[e.ri], L = host.evoLines || null;
+        v.header = word('promotion');
+        v.promo = { phase: P.phase, t: P.t, from: P.phase === 'done' ? P.from0 : m.species, to: P.pick ? P.pick.target : null, level: m.level };
+        const fromName = name(v.promo.from);
+        if (P.phase === 'choose') {
+          v.header = word('chooseForm');
+          v.cells = e.opts.map((o) => ({ species: o.target, name: name(o.target), level: m.level, on: true, exp: o.how === 'item' && kit ? kit.info(o.item).name : '' }));
+          v.grid = CGEOM.grid; v.cursor = P.cur;
+          v.chip = { label: word('cancel'), ...CGEOM.chip };
+          v.hits = gridHits(v.cells.length, true);
+          v.promo.show = e.opts[Math.min(P.cur, e.opts.length - 1)].target;
+        }
+        const line = (t) => (t ? pagesOf(t)[0] || [] : []);
+        if (L) {
+          if (P.phase === 'choose' || P.phase === 'anim') v.msg = line(L.evolving(fromName));
+          else if (P.phase === 'done') v.msg = line(L.done(fromName, name(m.species)));
+          else if (P.phase === 'stopped') v.msg = line(L.stopped(fromName));
+        }
+        return v;
+      }
+      case 'bond': {
+        v.header = word('supports');
+        v.cells = c.bond.ups.map((u) => { const a = c.run.roster[u.a], b = c.run.roster[u.b]; return { species: a.species, name: name(a.species), level: a.level, exp: name(b.species), mark: word(RANK_WORD[u.rank]), partner: b.species }; });
+        v.grid = CGEOM.grid; v.cursor = -1;
+        v.chip = { label: word('next'), ...CGEOM.chip };
+        return v;
+      }
+      // [track-b] end
       case 'deploy': {
         const p = c.pending;
         v.header = p.kind === 'wild' ? word('wildBattle') : story.stages[p.stage].name;
         v.kind = p.kind;
         if (p.kind === 'wild') v.foes = p.foes.map((f) => ({ species: f.species, name: name(f.species), level: f.level }));
         v.count = word('deploy', { a: c.deploy.length, b: Math.min(DEPLOY, c.run.roster.length) });
-        v.cells = c.run.roster.map((m, i) => memberView(m, { on: c.deploy.indexOf(i) >= 0 }));
+        v.cells = c.run.roster.map((m, i) => memberView(m, { on: c.deploy.indexOf(i) >= 0, held: m.held | 0 /* [track-b:prep] */ }));
         v.chip = { label: word('begin'), ...CGEOM.chip };
         v.cursor = c.cur; v.grid = CGEOM.grid;
         v.hits = gridHits(v.cells.length, true);
+        // [track-b:prep] PREPARATIONS: MAP and ITEMS beside BEGIN (a story battle); the stage name moves to the MAP screen's header
+        if (p.kind === 'story') {
+          const n = v.cells.length;
+          v.prepChips = [{ id: 'map', label: word('prepMap'), ...CGEOM.prepMap, on: c.cur === n + 1 }, { id: 'items', label: word('prepItems'), ...CGEOM.prepItems, on: c.cur === n + 2 }];
+          v.hits.push({ i: n + 1, ...CGEOM.prepMap }, { i: n + 2, ...CGEOM.prepItems });
+        }
         return v;
       }
       case 'gain': {
         v.header = c.battle && c.battle.kind === 'wild' ? word('wildBattle') : word('story');
-        v.cells = c.gain.rows.map((r) => ({ species: r.species, name: name(r.species), level: r.level, exp: word('expGain', { n: r.exp }), mark: r.evolved ? word('evolved') : r.up ? word('lvUp') : '' }));
+        v.cells = c.gain.rows.map((r) => ({ species: r.species, name: name(r.species), level: r.level, exp: word('expGain', { n: r.exp }), mark: r.evolved ? word('evolved') : r.promo ? word('canEvolve') /* [track-b:promote] */ : r.up ? word('lvUp') : '' }));
         v.grid = CGEOM.grid; v.cursor = -1;
         v.chip = { label: word('next'), ...CGEOM.chip };
         return v;
@@ -834,6 +1066,7 @@ export function createCampaign(host) {
       const b = c.battle;
       battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
       const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
+      battle.rf = rulesTag();                                       // [track-b:rules] the feature flags it is played under (sim.js RULES_FEATURES)
       if (b.kind === 'wild') battle.foes = clone(b.foes);
     }
     if (!['battle', 'world', 'deploy', 'title', 'party', 'member', 'center', 'profile', 'bag'].includes(c.scene)) return null;     // mid-reward: the save waits for the map

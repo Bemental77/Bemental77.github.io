@@ -194,6 +194,25 @@ export const WORDS = Object.freeze({
   txAiGuard: 'AI GUARD',
   txAiBoss: 'AI BOSS',
   // [genre:words] end
+  // [track-b:words] begin -- PREPARATIONS, PROMOTION, SUPPORTS (RULES.md)
+  prepMap: 'MAP',
+  prepItems: 'ITEMS',
+  formation: 'FORMATION',
+  swapWith: 'SWAP WITH?',
+  promotion: 'PROMOTION',
+  chooseForm: 'CHOOSE A FORM',
+  cancel: 'CANCEL',
+  canEvolve: 'EVOLVE',
+  supports: 'SUPPORTS',
+  support: 'SUPPORT',
+  supUp: 'RANK UP',
+  supPts: '{a}/{b}',
+  supMark: 'SUP+{n}',
+  noSupports: 'NO SUPPORTS YET',
+  rankC: 'C',
+  rankB: 'B',
+  rankA: 'A',
+  // [track-b:words] end
 });
 
 const used = new Set();

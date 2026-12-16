@@ -336,3 +336,46 @@ END TURN while a unit of yours has not acted asks "n READY. END TURN?" (NO first
 never end the turn. SELECT shows every cell any foe
 could hit next phase (darkened, outlined in red); the setting is kept in the save. In the enemy phase a strip at the top shows the foes still to act,
 in the order they will act; the one that acts next is underlined in red.
+
+## Track B: preparations, promotion, supports (site choices unless marked ROM)
+
+### Preparations (before a story battle)
+
+A story battle's deploy screen is Fire Emblem's PREPARATIONS: the members to deploy (the grid, as before), and beside BEGIN two chips, **MAP** (R / L)
+and **ITEMS** (X / SELECT). MAP shows the stage exactly as BEGIN will start it: the battle record is built the same way and on the seed BEGIN will draw,
+so every unit stands on the cell it will begin on (the test checks the two are equal). On the MAP the cursor moves, the unit window reads any unit, A on
+a foe (or X on anything) opens its STATUS screen, SELECT shows the danger zone; A on one of your units and A on another swaps their starting places
+(the deploy order: sim.js places your units on the deploy tiles in slot order, so slot k keeps its tile and the members change places). START or FIGHT
+begins the battle, B (or BACK) returns to the grid. Changing who is deployed on the grid resets the formation to roster order. ITEMS is the BAG
+(equip / take / use), and B returns to PREPARATIONS. A wild battle keeps the plain deploy screen.
+
+### Promotion (evolution)
+
+Levelling no longer evolves a member on its own. After a won battle, every member that levelled up and meets a ROM evolution (the species' own
+evolution list in the ROM) under the rule below is OFFERED it, after the items and the support rank-ups, in a PROMOTION scene: CHOOSE A FORM when more
+than one form is offered (Tyrogue, Eevee, Slowpoke holding its item at 37, Gloom with both stones in the bag ...; B or CANCEL: no
+evolution), then the evolution scene: the ROM's line "What? ... is evolving!" (ROM), the old form's ROM cry, the ROM's evolution song (377), the ROM front
+sprite fading to white and the two forms flashing back and forth, slow then fast, the new form coming out of the white, its ROM cry, the ROM's
+"Congratulations! Your ... evolved into ...!" and the ROM's evolved fanfare (950). **B during the flashing stops it** with the ROM's "Huh? ... stopped
+evolving!" and the member stays as it was (as in the ROM). A or START skips the flashing to the end (the site's SKIP).
+
+Which evolution is offered when (promote.js; SoulGold method numbers, the Kanto zone's FireRed methods mapped the same way):
+- **LEVEL** (a level-up evolution with a level): at every level-up at or above that level. Its other ROM conditions (Tyrogue's Attack vs Defense,
+  gender ...) are not checked: every form the level allows is offered and the player chooses.
+- **FRIEND** (a level-up evolution with no level: friendship, time of day, a known move, a place, beauty): at every level-up at or above **level 20**.
+  A held-item condition in the ROM entry is kept (the member must hold that item, which is used up).
+- **TRADE**: with a held item in the ROM entry, at a level-up while holding it (the item is used up); without one, at every level-up at or above
+  **level 36** (there is no second player to trade with).
+- **ITEM** (the stones): using the item on the member from the BAG opens the scene (the item is used up only if the evolution completes); at a level-up
+  an item evolution whose item the bag holds is offered too.
+- A cancelled level / friend / trade evolution is offered again at the member's next level-up (the ROM's rule).
+
+### Supports
+
+Two party members build **support points** in the run (per pair; kept in the save as `run.sup`, the party SWAP moves them with the members). Each
+damaging hit a member makes (not a counter, not a miss) with a partner standing next to it (4-neighbour) gives that pair 1 point, at most **4 per
+pair per battle**, only in a won battle. **C at 5 points, B at 15, A at 30.** After the battle a SUPPORTS screen names every pair whose rank went up.
+**The bonus:** while a ranked partner stands within **3 tiles** (Manhattan), the unit gets **+5 HIT and +5 AVO (C), +10 (B), +15 (A)** per partner,
+at most **+20** in all. The forecast shows each side's SUP+n beside its HP (the bonus is already in its HIT and in the other side's HIT). The member card
+has a SUPPORT chip (X): every partner with points, its rank and the points to the next rank. The ranks a battle begins with are written onto its
+deployed members, so a saved battle replays with the ranks it began with. VERSUS teams have no supports.

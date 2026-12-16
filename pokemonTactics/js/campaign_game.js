@@ -23,6 +23,7 @@
 import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildUvKit, fillPlayer } from './game.js';
 import { loadStory, regionIds, regionManifest } from './story.js';
 import { loadRegion } from './world.js';
+import { romLines } from './promote.js';   // [track-b:promote] the ROM's evolution lines
 import { memberUnits } from './units.js';
 import { createCampaign } from './campaign.js';
 import { createCampaignScreen } from './campaign_screen.js';
@@ -76,7 +77,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   /** the zones the CHOOSE A STARTING ZONE list shows, in the manifest's order: loaded or still waiting for their ROM; never a hidden one, a failed
    *  ROM's or one that threw */
   const zones = () => all.filter((id) => !hiddenOf(id) && !failed.has(romOf(id)) && !(id in regionErrors)).map((id) => ({ id, ready: !!regions[id] })).filter((z) => z.ready || !kits[romOf(z.id)]);
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
+  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r),
     setPlayer: (name) => { playerName = name || word('playerDefault'); } });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items });
   const slot = createEntrySlot();

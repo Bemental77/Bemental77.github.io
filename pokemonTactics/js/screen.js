@@ -269,6 +269,14 @@ export function createScreen({ ui, world, art, stage, items = null }) {
     fc.labels.forEach((lb, i) => h.textCentre(f, 'small', lb, mid, fc.y + 14 + i * 12 - 3, TEXT.dark));
     for (const c of fc.chips) h.chip(f, c, c.label, c.on);
     gs.forecastMark(f, fc);                                   // [genre:screen] the terrain's +AVO beside HIT
+    // [track-b:support] begin -- a side's support bonus (support.js) beside its HP: SUP+n (n is its HIT and its AVO bonus)
+    for (const [u, right] of [[fc.left, false], [fc.right, true]]) {
+      if (!u || !(u.sup > 0)) continue;
+      const s = word('supMark', { n: u.sup }), y = fc.y + 14 - 3;
+      if (right) h.textRight(f, 'smallNarrow', s, fc.x + fc.w - 40 - h.width('small', String(u.hp)) - 3, y + 1, TEXT.red);
+      else h.text(f, 'smallNarrow', s, fc.x + 40 + h.width('small', String(u.hp)) + 3, y + 1, TEXT.red);
+    }
+    // [track-b:support] end
   }
   function drawDuel(f, d) {
     const w = 100;

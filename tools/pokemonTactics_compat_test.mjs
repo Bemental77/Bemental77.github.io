@@ -106,7 +106,15 @@ for (const [stageId, seed] of [['route30', 1], ['route31', 2]]) {
   c.ok(Gs.state().scene === 'notice' && fx1.some((e) => e.type === 'close') && !Gs.state().match, 'versus: a hello of rules 1 (an old build) is refused and the link closed', J({ scene: Gs.state().scene }));
   const old = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
   c.ok(!old.state().match, 'versus: a match saved by the old build (no rules) is not replayed');
-  const cur = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, rules: RULES_VERSION, room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
+  // [track-b:rules] the record carries the feature tag too (sim.js rulesTag); the same rules version with another tag is not replayed
+  const { rulesTag } = await tmod('sim.js');
+  const otherTag = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, rules: RULES_VERSION, rf: '', room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
+  c.ok(!otherTag.state().match, 'versus: a match saved under other feature flags (rf) is not replayed');
+  const Gt = mk(); Gt.press('down'); Gt.press('a'); Gt.press('a'); Gt.press('start'); Gt.net({ k: 'up' });
+  const fxT = Gt.net({ k: 'msg', msg: M('hello', { ...hello, rf: '' }) });
+  c.ok(Gt.state().scene === 'notice' && fxT.some((e) => e.type === 'close'), 'versus: a hello of the same rules version with other feature flags is refused');
+  c.eq(hello && hello.rf, rulesTag(), 'versus: the hello carries the feature tag');
+  const cur = mk({ room: 'ABCDE', role: 'host', resume: { v: 1, rules: RULES_VERSION, rf: rulesTag(), room: 'ABCDE', role: 'host', seed: 5, map: 0, teams: [[{ species: 6, moves: [] }], [{ species: 6, moves: [] }]], cmds: [] } });
   c.ok(!!cur.state().match, 'versus (control): a match saved by this build is replayed');
 }
 c.finish();

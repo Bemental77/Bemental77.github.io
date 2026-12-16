@@ -35,6 +35,8 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
 | `js/genre.js` / `js/genre_screen.js` | the tactics-genre layer (RULES.md "Genre track"), hooked into model.js / screen.js by fenced `[genre:...]` blocks: map menu rows (STATUS, DANGER, REWIND, SPEED, RETREAT), the END TURN prompt, the turnwheel scrubber, TIME UP, the danger zone, terrain window, initiative strip, objective banner and STATUS panel |
 | `js/terrain_fx.js`, `objective.js`, `ai_tags.js`, `danger.js`, `turnwheel.js`, `initiative.js`, `tempo.js`, `genre_stage.js` | pure rules for it: terrain DEF / AVO, chapter objectives, foe AI tags, the danger cells, the rewind stack, the next actors / Speed order, the battle speeds, a stage's objective / extra wild Pokemon / foe cap from `story.manifest.json` |
+| `js/support.js`, `js/promote.js` | track B: SUPPORTS (pair points, ranks, the HIT / AVO bonus through the sim) and EVOLUTION AS PROMOTION (which ROM evolution is offered when, the ROM's evolution lines, the scene's timeline); PREPARATIONS' MAP lives in campaign.js (RULES.md "Track B") |
+| `prep.golden.json` | FNV-1a 32 hashes of the PREPARATIONS / PROMOTION / SUPPORTS frames (`tools/pokemonTactics_prep_test.mjs --update`) |
 | `genre.golden.json` | FNV-1a 32 hashes of the genre frames (the `tools/pokemonTactics_*_test.mjs` below, `--update`) |
 
 ## How it looks
@@ -114,6 +116,8 @@ Cries: a unit that faints, a Pokemon that joins (starter, recruit). Menu sounds:
 Items and drops (held items, the BAG, a foe's drop, the spoils, the ITEM action): see RULES.md "Items and drops". Tests:
 `node tools/pokemonTactics_items_test.mjs` (Node + the screen goldens in items.golden.json), `TACTICS_BROWSER=1` adds the browser journey.
 
+
+Preparations, promotion, supports: `node tools/pokemonTactics_prep_test.mjs` (Node + prep.golden.json), `TACTICS_BROWSER=1` adds the page journey.
 
 Run from the repo root, one at a time:
 

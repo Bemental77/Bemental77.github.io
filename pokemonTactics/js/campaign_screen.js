@@ -22,6 +22,9 @@ import { lookPaint } from '../../pokemonarena/js/look_paint.js';
 import { trainerFront } from '../../pokemonarena/js/speciesgfx.js';
 import { bitmapToRGBA } from '../../pokemonarena/js/gfxcodec.js';
 import { createTextEntryScreen } from '../../pokemonarena/js/textentry_screen.js';
+// [track-b:promote] begin
+import { frameAt } from './promote.js';
+// [track-b:promote] end
 
 export const WORLD_SHADE = Object.freeze({ locked: 8 });     // BLDY EVY of a node the story has not reached yet
 
@@ -216,6 +219,55 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (it.name) { ui.drawWindow(f, 6, 106, 64, 14); const nf = h.fitFont(it.name, 62); h.textCentre(f, nf, h.fitText(nf, it.name, 62), 38, 105); }
   }
 
+  /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */
+  function prepMap(f, v) {
+    if (v.inner && v.inner.status) return;                       // a unit's STATUS screen fills the picture
+    const hw = 156;
+    ui.drawWindow(f, 8, 6, hw, 14);
+    const t = v.formation + ' ' + v.header, tf = h.fitFont(t, hw - 4, ['normal', 'narrow', 'small', 'smallNarrow']);
+    h.text(f, tf, h.fitText(tf, t, hw - 4), 10, 5);
+    if (!v.inner || !v.inner.status) for (const ch of v.chips) h.chip(f, ch, ch.label, ch.on);
+    if (v.hold) { h.ring(f, v.hold.x, v.hold.y, 16, 16); h.ring(f, v.hold.x + 1, v.hold.y + 1, 14, 14); }
+    if (v.msg) h.drawMessage(f, v.msg);
+  }
+  /** a ROM front sprite blended toward white by w/16 (the ROM's evolution scene fades its palette to white and back) */
+  function whiten(sp, w) {
+    if (!w) return sp.rgba;
+    const o = new Uint8Array(sp.rgba.length);
+    for (let i = 0; i < o.length; i += 4) {
+      o[i + 3] = sp.rgba[i + 3];
+      for (let k = 0; k < 3; k++) { const c5 = sp.rgba[i + k] >> 3; o[i + k] = Math.min(255, ((c5 + (((31 - c5) * w) >> 4)) << 3) | ((c5 + (((31 - c5) * w) >> 4)) >> 2)); }
+    }
+    return o;
+  }
+  function front64(species, frame) { try { return ui.sprite(species, 'foe', { frame }); } catch (_e) { return null; } }
+  function promote(f, v) {
+    const P = v.promo;
+    bg(f, 0);
+    if (P.phase === 'choose') {
+      header(f, v.header, 8, 156);
+      grid(f, v);
+      if (v.msg) h.drawMessage(f, v.msg);
+      return;
+    }
+    header(f, v.header, 8, 156);
+    const fr = P.phase === 'anim' ? frameAt(P.t) : { form: P.phase === 'done' ? 'to' : 'from', white: 0 };
+    const sp = fr.form === 'to' && P.to ? P.to : P.from;
+    // on the battle background itself (no window: the white flash must read against the field, as the ROM's against its dark backdrop)
+    const s = front64(sp, P.phase === 'done' ? ((v.tick >> 5) & 1) : 0);
+    if (s) f.blit(64, 64, whiten(s, fr.white), 88, 40 + s.yOffset - s.elevation);
+    if (v.msg) h.drawMessage(f, v.msg);
+  }
+  function supPage(f, v) {
+    const S = v.supPage;
+    bg(f, 0);
+    const t = S.header + ' ' + S.name, tf = h.fitFont(t, 152, ['normal', 'narrow', 'small']);
+    ui.drawWindow(f, 8, 6, 156, 14); h.text(f, tf, h.fitText(tf, t, 152), 10, 5);
+    grid(f, { ...v, cells: S.cells, grid: S.grid, cursor: -1, chip: S.chip });
+    if (S.empty) h.drawMessage(f, S.empty);
+  }
+  // [track-b] end
+
   function render(v, stageScreen, entry = null) {
     useView(v);
     if (entry) { const f = new Frame(); entryScreen.draw(f, entry, v.tick | 0); return full(f.rgba); }
@@ -288,7 +340,11 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         h.drawMessage(f, v.msg);
         break;
       }
-      case 'member': memberCard(f, v); break;
+      case 'member': if (v.supPage) supPage(f, v); else { memberCard(f, v); if (v.supChip) h.chip(f, v.supChip, v.supChip.label, false); } break;   // [track-b:support]
+      // [track-b] begin
+      case 'prepmap': prepMap(f, v); break;
+      case 'promote': promote(f, v); break;
+      // [track-b] end
       case 'profile': profile(f, v); break;
       case 'hub': {
         bg(f, 0);
@@ -335,12 +391,13 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.msg) h.drawMessage(f, v.msg);
         break;
       }
-      case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': {
+      case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: {
         bg(f, 0);
         if (v.foes) {        // a wild battle: the header holds the wild Pokemon's party icons
           ui.drawWindow(f, 8, 6, 98, 14);
           v.foes.forEach((m, i) => ui.drawIcon(f, m.species, 6 + i * 25, 6, { bob: ((v.tick >> 4) + i) & 1, clip: [2, 22], centerIn: [4, 22] }));
-        } else header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
+        } else if (v.prepChips) for (const ch of v.prepChips) h.chip(f, ch, ch.label, ch.on);   // [track-b:prep] PREPARATIONS: MAP, ITEMS (the stage name is on the MAP)
+        else header(f, v.header, 8, v.scene === 'deploy' ? 98 : 156);
         if (v.count) { ui.drawWindow(f, 114, 6, 52, 14); h.textCentre(f, 'smallNarrow', v.count, 140, 7); }
         grid(f, v);
         break;

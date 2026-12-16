@@ -14,6 +14,14 @@ import { check as objectiveCheck } from './objective.js';
  *  bonuses, no status layer): a battle saved before version 2 replays under the rules it was played with. */
 export const RULES_VERSION = 2;
 // [genre:objective] end
+// [track-b:rules] begin
+/** FEATURE FLAGS layered on RULES_VERSION (CONTRACT.md "Rules versioning"): each names one rule set a build plays on top of version 2, so builds
+ *  developed in parallel combine by UNION instead of renumbering. 'sup' = supports (support.js: a ranked pair's HIT / AVO within 3 tiles). A
+ *  campaign battle save carries the tag it began under (battle.rf); the versus hello carries it too, and two builds whose tags differ refuse each other. */
+export const RULES_FEATURES = Object.freeze(['sup']);
+/** The canonical tag of a feature list: sorted, comma-joined ('' = none). */
+export const rulesTag = (features = RULES_FEATURES) => [...features].sort().join(',');
+// [track-b:rules] end
 import { statusDefaults, afterHit, useStatus, upkeep } from './status.js';
 
 export const SIM_VERSION = 1;

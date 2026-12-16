@@ -484,3 +484,32 @@ Extra exports beyond the signatures above (all pure):
 - **combat.js**: `createCombat(pack, { pocketOf })`; the units' `item` is written into the engine mon (`it`) when it works on the grid (`items.js heldOf`),
   so the forecast and the hit include it; the crit stage includes the item's `critBoost`; the item hooks run on `Battle.scratch()` copies.
 - **items.js / bag.js / drops.js**: see their headers. **progress.js**: `SAVE_SCHEMA = 2`, `migrateSave`, `validBag`.
+
+## Track B (preparations, promotion, supports) and the rules versioning scheme
+
+**Rules versioning (for builds developed in parallel).** `RULES_VERSION` stays the BASE number (2). Rules added on top of it are **feature flags**:
+`sim.js` exports `RULES_FEATURES` (a list of short ids; this track adds `'sup'`) and `rulesTag(features?)` = the sorted ids joined by commas.
+- A campaign battle save carries `battle.rf = rulesTag()`; resuming a save enables only the features its tag names (a save without `'sup'` resumes
+  with no support bonds). A feature must be INERT on a state that does not use it (supports: no `bond` on any unit = the exact old numbers and hashes),
+  so old saves and old goldens replay unchanged.
+- The VERSUS hello carries `rf: rulesTag()` beside `sim: RULES_VERSION`; a peer whose `sim` OR `rf` differs is refused, and a saved match replays only
+  under the same `rules` and `rf`.
+- **To combine tracks A + B + C:** take the UNION of the feature ids into one `RULES_FEATURES` (e.g. `['break', 'fog', 'reinf', 'sup']`), keep
+  `RULES_VERSION = 2`, and gate each feature on its own data (or on `state.rf` if a feature has no data of its own). Never renumber for a feature.
+
+**sim / combat (supports).** `Unit.bond?: [[partnerId, rank 1..3], ...]` (units.js `memberUnits` copies `member.bond = [[slot, rank]]`).
+`support.js supportOf(state, unit)` -> `{ hit, avo, n }`. `combat.js` adds it through the same AVO path as the terrain: `avo = terrain AVO + defender's
+support AVO - attacker's support HIT` (forecast, resolve and accuracy agree; no new draws); `forecast(...)` returns `terrain: { def, avo }` = the
+terrain's own part and `support: { hit, avo }` when a bonus applies. Under `state.plain` there is none.
+
+**model.js** `tactics.preview(seed)`: the stage as `begin(seed)` starts it, on the map, nothing queued (PREPARATIONS' MAP). The forecast view's
+`left.sup` / `right.sup` = each side's support HIT now.
+
+**progress.js** `gainExp(pack, member, exp, { hold: true })`: levels and learned moves, no evolution (the campaign offers it). **promote.js**:
+`optionsAt(pack, member, bag?)`, `optionsFor(pack, member, itemId)`, `evoItems`, `romLines(rom)` (the ROM's evolution lines, found by anchor at run
+time), `frameAt(t)`, `EVO_T` / `EVO_END`.
+
+**campaign.js** scenes: `prepmap` (c.prep = { b, hold, seed }; c.inner = the preview), `promote` (c.promo = { q: [{ ri, opts }], from: 'gain'|'bag',
+phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups: [{ a, b, rank }] }). After the EXP screen: loot -> bond -> promote
+-> recruit -> the world map. Effects: `prepMap`, `formation`, `evolving`, `evolved`, `evoStop`, `evoCancel`. The deploy view of a story battle has
+`prepChips` (MAP = cursor n + 1, ITEMS = n + 2; BEGIN stays n at CGEOM.chip). The member view has `supChip` and, with X, `supPage`.
