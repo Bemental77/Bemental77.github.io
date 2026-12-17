@@ -3,6 +3,7 @@
 //
 //   const d = createDirector({ mixer, songFor, loadMusic, romFor, soundtrack: () => mixer.soundtrack() });
 //   d.set('hub')                     // the background song for a screen (a music_map key)
+//   d.set(key, then, { group })      // (keep) songs of one group take turns: each picks up where it was left (a tactics battle's phase songs)
 //   d.battle('hard')                 // 'battle_hard'
 //   d.result('win' | 'lose' | 'draw') // the victory / defeat fanfare, then the result music when a fanfare that ends has ended
 //   d.playSfx('se_select', { pan })  // a sound effect by music_map key        d.playEffectIndex(index, pan)  // by song-table index (the animator)
@@ -124,10 +125,12 @@ export function createDirector(opts = {}) {
       return;
     }
     try {
-      music.play(r.song.index, { fadeInMs: FADE.fadeInMs, crossfadeMs: FADE.crossfadeMs });
+      // (keep) two songs of one group take turns (a tactics battle's two phase songs): each picks up where it was left, never starts over
+      const keep = !!(want.group && D.cur && D.cur.group === want.group && !D.paused);
+      music.play(r.song.index, { fadeInMs: FADE.fadeInMs, crossfadeMs: FADE.crossfadeMs, keep });
       D.plays++; D.paused = false;
-      D.cur = { key: want.key, usedKey: r.key, index: r.song.index, soundtrack: st, jingle: !!r.song.jingle, loops: !!r.song.loops, label: r.song.label || '' };
-      note(D.log, { op: 'play', key: want.key, usedKey: r.key, index: r.song.index, soundtrack: st, jingle: !!r.song.jingle });
+      D.cur = { key: want.key, usedKey: r.key, index: r.song.index, soundtrack: st, jingle: !!r.song.jingle, loops: !!r.song.loops, label: r.song.label || '', group: want.group || null };
+      note(D.log, { op: 'play', key: want.key, usedKey: r.key, index: r.song.index, soundtrack: st, jingle: !!r.song.jingle, ...(keep ? { keep: true } : {}) });
     } catch (e) { fail('play', e); D.cur = null; }
   }
   function pauseNow() {
@@ -146,10 +149,11 @@ export function createDirector(opts = {}) {
   }
 
   /* ---- the screens' API ---- */
-  function set(key, then) {
+  function set(key, then, opts) {
     if (typeof key !== 'string' || !key) throw new Error('set(key): key must be a non-empty string');
-    const same = D.want && D.want.key === key && D.want.then === then;
-    D.want = { key, then };
+    const group = opts && typeof opts.group === 'string' && opts.group ? opts.group : null;   // (keep) songs that take turns: see syncInner
+    const same = D.want && D.want.key === key && D.want.then === then && (D.want.group || null) === group;
+    D.want = group ? { key, then, group } : { key, then };
     note(D.log, { op: 'want', key, then: then || null, same: !!same });
     if (!same || D.paused || !D.cur) sync();
   }

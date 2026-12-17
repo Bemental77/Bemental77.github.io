@@ -7,6 +7,7 @@
 //   const music = await createMusic({ ctx, destination: musicBus, fxDestination: fxBus, rom, soundtrack: 'soulgold', onEnded, onError });
 //   music.play(802, { fadeInMs: 400, crossfadeMs: 600 });     // song-table index; crossfades from the current song
 //   music.playEffect(34, { pan: 0, volume: 1 });              // a sound effect on its own player, routed to fxDestination
+//   music.play(508, { keep: true });                          // (keep) the song left is kept paused; play(802, { keep: true }) then picks it up where it was
 //   music.stop({ fadeOutMs: 600 });  music.pause();  music.resume();  music.dispose();
 //   music.state();   // { index, playing, loops, positionMs, paused, underruns, effects, ... }
 //
@@ -133,6 +134,7 @@ const LOOKAHEAD_SECONDS = 1.0;
 const START_DELAY_SECONDS = 0.05;
 const PUMP_MS = 100;
 const MAX_EFFECTS = 8;
+const MAX_KEPT = 2;          // (keep) songs kept paused for play(index, { keep: true })
 
 /**
  * One playing song (BGM or SE): its engine, a gain node, and the queue of scheduled buffers.
@@ -314,23 +316,46 @@ export async function createMusic({ ctx, destination, fxDestination, rom, soundt
       } catch (e) { fail(e); effects.delete(v); v.dispose(now, 0); for (const [p, en] of players) if (en.voice === v) players.delete(p); }
     }
     // a voice that is fading out keeps being fed until its fade is over, so a long fade never runs dry
-    fading = fading.filter((v) => { if (v.fadeUntil <= now) { v.dispose(now, 0); return false; } try { v.pump(now); } catch (e) { fail(e); v.dispose(now, 0); return false; } return true; });
+    // (keep) a voice that faded out with `keep` is paused where it is, to be picked up again by play(index, { keep: true })
+    fading = fading.filter((v) => { if (v.fadeUntil <= now) { if (v.keepAfterFade && !paused) keepVoice(v, now); else v.dispose(now, 0); return false; } try { v.pump(now); } catch (e) { fail(e); v.dispose(now, 0); return false; } return true; });
   }
   function ensureTimer() { if (!timer) timer = T.setInterval(tick, PUMP_MS); }
+  // (keep) THE SONGS KEPT FOR LATER: a pair of songs that take turns (a tactics battle's player-phase and enemy-phase songs) each pick up where they
+  // were left instead of starting over at every turn. At most MAX_KEPT are kept (the oldest goes); play() without keep, stop() and dispose() drop them.
+  const kept = new Map();   // song index -> paused Voice
+  function keepVoice(v, now) {
+    v.keepAfterFade = false;
+    const old = kept.get(v.index); if (old && old !== v) old.dispose(now, 0);
+    kept.delete(v.index);
+    try { v.pause(now); } catch (e) { fail(e); v.dispose(now, 0); return; }
+    kept.set(v.index, v);
+    while (kept.size > MAX_KEPT) { const [k, o] = kept.entries().next().value; kept.delete(k); o.dispose(now, 0); }
+  }
+  function dropKept(now) { for (const v of kept.values()) v.dispose(now, 0); kept.clear(); for (const v of fading) v.keepAfterFade = false; }
 
   const music = {
     /** Start song `index` on the BGM player, crossfading from the current one. Never throws: failures go to onError. */
-    play(index, { fadeInMs = 400, crossfadeMs = 600 } = {}) {
+    play(index, { fadeInMs = 400, crossfadeMs = 600, keep = false } = {}) {
       if (disposed) return false;
-      let voice;
-      try {
-        const h = r.song(index);
-        if (h.empty) { fail(new Mp2kError('empty-song', `song ${index} has no tracks`, { index })); return false; }
-        voice = new Voice(owner, index, h, destination, { reverbFallback: lastReverb });
-      } catch (e) { fail(e); return false; }
       const now = ctx.currentTime;
-      if (bgm) { const old = bgm; old.fadeUntil = now + crossfadeMs / 1000 + 0.05; old.fadeTo(0, crossfadeMs, now); fading.push(old); }
+      if (!keep) dropKept(now);
+      // (keep) the song asked for was kept (or is still fading out after its turn): it goes on from there
+      let voice = null, back = false;
+      if (keep) {
+        const f = fading.find((v) => v.index === index && v.keepAfterFade && !v.disposed);
+        if (f) { fading = fading.filter((v) => v !== f); f.keepAfterFade = false; voice = f; }
+        else if (kept.has(index)) { voice = kept.get(index); kept.delete(index); back = true; }
+      }
+      if (!voice) {
+        try {
+          const h = r.song(index);
+          if (h.empty) { fail(new Mp2kError('empty-song', `song ${index} has no tracks`, { index })); return false; }
+          voice = new Voice(owner, index, h, destination, { reverbFallback: lastReverb });
+        } catch (e) { fail(e); return false; }
+      }
+      if (bgm) { const old = bgm; old.fadeUntil = now + crossfadeMs / 1000 + 0.05; old.fadeTo(0, crossfadeMs, now); old.keepAfterFade = !!keep && !old.finished; fading.push(old); }
       bgm = voice;
+      if (back) { paused = false; try { voice.resume(now); } catch (e) { fail(e); bgm = null; voice.dispose(now, 0); return false; } voice.fadeTo(voice.level, fadeInMs, now); ensureTimer(); return true; }
       if (voice.header.reverbSet) lastReverb = voice.header.reverb;
       voice.fadeTo(voice.level, fadeInMs, now);
       paused = false;
@@ -343,6 +368,7 @@ export async function createMusic({ ctx, destination, fxDestination, rom, soundt
       if (disposed || !bgm) return;
       const now = ctx.currentTime;
       const v = bgm; bgm = null; paused = false;
+      dropKept(now);
       v.fadeUntil = now + fadeOutMs / 1000 + 0.05;
       v.fadeTo(0, fadeOutMs, now);
       fading.push(v);
@@ -368,6 +394,7 @@ export async function createMusic({ ctx, destination, fxDestination, rom, soundt
       if (timer) { T.clearInterval(timer); timer = null; }
       if (bgm) bgm.dispose(now, 0);
       for (const v of fading) v.dispose(now, 0);
+      for (const v of kept.values()) v.dispose(now, 0); kept.clear();
       for (const v of effects) v.dispose(now, 0);
       bgm = null; fading = []; effects.clear(); players.clear();
     },
@@ -379,7 +406,7 @@ export async function createMusic({ ctx, destination, fxDestination, rom, soundt
         playing: !!v && !paused && !(v.finished && now >= v.endTime && v.endTime > 0),
         loops: v ? safeLoops(v) : false,
         positionMs: v ? v.positionMs(now) : 0,
-        paused, underruns: owner.underruns, effects: effects.size, crossfading: fading.length,
+        paused, underruns: owner.underruns, effects: effects.size, kept: [...kept.keys()], crossfading: fading.length,
         soundtrack: st, bufferRate, bufferedMs: v ? Math.max(0, Math.round((v.nextStart - now) * 1000)) : 0, disposed,
       };
     },

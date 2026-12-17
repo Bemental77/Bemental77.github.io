@@ -15,9 +15,12 @@
 // 1.1.1 = a tap on the picture that only moves the cursor no longer plays the select beep (the owner's friend, a fresh profile: "it makes a noise
 // every time they press a button"); a tap that picks something, and every key and pad button, keep their ROM sounds.
 // 1.1.2 = the story never enters a kept place the player cannot walk from (Cerulean's water, the owner's save).
+// 1.1.3 = the Brock battle glitches (the owner, on a busy PC: "overlapping sprites, the selection arrow was all wonky and music skipped"): the battle
+// song and its enemy-phase arrangement each pick up where they were left instead of starting over at every phase; a late frame catches up at most
+// 4 ticks (it was 8: the units and the cursor leapt); the ticks of one frame write the save once.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.2';
+export const GAME_VERSION = '1.1.3';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
