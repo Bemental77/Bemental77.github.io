@@ -17,10 +17,17 @@ import { createTown, newStory, inArea, FADE_STEPS } from './town.js';
 import { loadBeats } from './beats.js';
 import { flagSet, varRaw } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
+import { decodeText } from '../../pokemonarena/js/charset.js';
+import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine } from './wild_ow.js';   // [ow-wild]
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
-export const OW_MENU = Object.freeze(['chronicle', 'party', 'save', 'world', 'title']);
+export const OW_MENU = Object.freeze(['chronicle', 'party', 'bag', 'save', 'world', 'title']);   // [ow-wild] + BAG (Repel, Escape Rope, medicine in the overworld)
+/** [ow-wild] the wild battle's intro on the overworld (frames): the ROM's two grey blinks (battle_transition.c CreateIntroTask(0, 0, 2, 2, 2): to
+ *  RGB(11,11,11) and back, 2 steps of 16 a frame, twice = 32), then the transition (site length), then the wild Pokemon with its cry and the ROM line */
+export const WILD_INTRO = Object.freeze({ blink: 32, wipe: 44, appear: 30 });
+const OUTDOORS = [1, 2, 3, 5, 6];      // IsMapTypeOutdoors (pokefirered overworld.c): TOWN, CITY, ROUTE, UNDERWATER, OCEAN_ROUTE
+const UNDERGROUND = 4;
 export const CARD_MIN = 30;          // ticks a chapter card stands before A dismisses it (site choice)
 
 /** bufferstdstring's text: the ROM offset its std string table (ops.stdStrings, an engine pointer table) holds for index v, or 0 (no table / out of range). */
@@ -45,6 +52,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   // trainers whose scripted battle has no stage (beat file `noStage`: SoulGold's friend in New Bark): the ROM's script goes on as if won
   const noStage = new Set(beatFile.noStage || []);
   const starters = manifest.starters || null;
+  const engine = beatFile.engine === 'emer' ? 'emer' : 'frlg';            // [ow-wild] the ROM engine's wild-encounter rule (wild_ow.js)
+  const WILD = manifest.world && manifest.world.wild ? manifest.world.wild : null;
 
   // the hooks see the model of the call in progress (set by each entry point; never kept between calls)
   let cur = null;
@@ -246,6 +255,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         fx.push({ type: 'storyBattle', stage: i, trainer: e.tb.trainer });
         return;
       }
+      if (e.type === 'stepped') { if (owStep(c, e, api, fx)) return; continue; }   // [ow-wild]
+      if (e.type === 'map') { owMapChanged(c, e); continue; }                    // [ow-wild] the escape warp
       if (e.type === 'heal') api.heal();
       else if (e.type === 'menu') c.owMenu = { cur: 0 };
       else if (e.type === 'chronicle') openChron(c, 'ow');
@@ -280,6 +291,70 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       c.ow = null;
       card(c, a, 'world');
     }
+  }
+
+  /* ---- [ow-wild] WILD POKEMON IN THE OVERWORLD (wild_ow.js: the ROM's tables and step rule) ---- */
+  const wildOf = (S, c) => { if (!validWild(S.wild)) S.wild = { ...newWildState((((c && c.seed) | 0) ^ 0x6f77) >>> 0 || 1), ...(S.wild && S.wild.esc ? { esc: S.wild.esc } : {}) }; return S.wild; };
+  const lead = (run) => (run.roster.find((m) => !Number.isInteger(m.hp) || m.hp > 0) || run.roster[0]);
+  /** the header flag the Escape Rope reads (pokefirered MapHeader +0x19 bit 0 allowEscaping; expansion +0x1A bit 1, the bitfield after allowCycling) */
+  function allowEscaping(mp) {
+    const ptrOf = (o) => { const p = (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0; return p >= 0x08000000 && p - 0x08000000 < rom.length ? p - 0x08000000 : -1; };
+    const arr = ptrOf(ops.mapGroups + 4 * mp.group), h = arr < 0 ? -1 : ptrOf(arr + 4 * mp.num);
+    if (h < 0) return false;
+    return engine === 'frlg' ? !!(rom[h + 0x19] & 1) : !!(rom[h + 0x1a] & 2);
+  }
+  const mapType = (mp) => { try { return world.map(mp.group, mp.num).mapType | 0; } catch (_e) { return 0; } };
+  /** UpdateEscapeWarp (pokefirered overworld.c): leaving an outdoor map for one that is not, the escape warp is where you stood outside */
+  function owMapChanged(c, e) {
+    const S = cur.S; if (!S || c.replay || !S.at || !S.at.map) return;
+    if (OUTDOORS.includes(mapType(S.at.map)) && !OUTDOORS.includes(mapType(e.map))) { const W = wildOf(S, c); W.esc = { map: { ...S.at.map }, x: S.at.x, y: S.at.y }; }
+  }
+  function canEscape(c) { const S = SOf(c); return !!(c.ow && S && allowEscaping(c.ow.map) && S.wild && S.wild.esc && inArea(c.ow.area, S.wild.esc.map)); }
+  function escape(c, api, fx) {
+    const S = SOf(c); bind(c, api, fx);
+    const e = S.wild.esc;
+    c.ow = town.enter(S, { map: { ...e.map }, x: e.x, y: e.y, dir: 'down' }, { area: c.ow.area, fadeIn: false });   // the ROM line shows over the place you are taken to
+    c.ow.events = []; c.owMenu = null;
+    S.at = { map: { ...e.map }, x: e.x, y: e.y, dir: 'down' };
+  }
+  /** one completed step: the Repel's steps (the ROM's VAR_REPEL_STEP_COUNT, here run.repel x 50 steps), then the ROM's wild check; -> true when a
+   *  wild battle begins (its intro: c.owWild) */
+  function owStep(c, e, api, fx) {
+    if (c.replay || !c.run || !WILD || !c.run.roster.length || town.running(c.ow)) return false;
+    const S = cur.S, W = wildOf(S, c);
+    if (c.run.repel > 0) {
+      W.rs = (W.rs | 0) + 1;
+      if (W.rs >= 50) { W.rs = 0; c.run.repel--; if (c.run.repel === 0) { const t = api.repelOffText ? api.repelOffText() : ''; if (t) c.owNote = { text: t, lines: api.lines ? api.lines(t) : [t] }; fx.push({ type: 'repelOff', ow: true }); W.prev = e.beh | 0; return false; } }
+    }
+    const m = world.map(e.map.group, e.map.num), kind = tileKind(engine, m, e.x, e.y);
+    const tod = engine === 'emer' ? timeOfDay(api.hour ? api.hour() : 12) : 0;
+    const h = wildHeader(rom, WILD, e.map.group, e.map.num, tod);
+    const enc = stepCheck(engine, W, h, { kind, beh: e.beh, mode: api.encMode ? api.encMode() : 'rom', repel: c.run.repel | 0, lead: lead(c.run).level });
+    if (!enc) return false;
+    const owf = owField(world, e.map, e.x, e.y, kind, engine);
+    if (!owf) return false;
+    c.ow.player.walk = null;                                          // the step the held key began this frame stops: the battle starts here
+    const ld = lead(c.run).level, cave = mapType(e.map) === UNDERGROUND;
+    // GetWildBattleTransition (pokefirered battle_setup.c): by the map (cave / normal) and whether the wild Pokemon is under the lead's level
+    c.owWild = { phase: 'blink', t: 0, species: enc.species, level: enc.level, area: enc.area, slot: enc.slot, owf, seed: W.r >>> 0, fx: cave ? (enc.level < ld ? 'clock' : 'grid') : (enc.level < ld ? 'slice' : 'bars'),
+      tod: h ? h.tod : 0, line: WILD.text ? wildLine(rom, WILD.text, speciesName(enc.species), decodeText) : '' };
+    c.owWildTab = { table: enc.table, odds: enc.odds.slice() };
+    fx.push({ type: 'owWild', species: enc.species, level: enc.level, area: enc.area, map: { ...e.map }, x: e.x, y: e.y, region: id });
+    return true;
+  }
+  function wildTick(c, api, fx) {
+    const w = c.owWild; w.t++;
+    if (w.phase === 'blink' && w.t >= WILD_INTRO.blink) { w.phase = 'wipe'; w.t = 0; }
+    else if (w.phase === 'wipe' && w.t >= WILD_INTRO.wipe) { w.phase = 'appear'; w.t = 0; fx.push({ type: 'owAudio', kind: 'cry', id: w.species, region: id }); }
+  }
+  function wildPress(c, action, api, fx) {
+    const w = c.owWild;
+    if (w.phase !== 'appear' || w.t < WILD_INTRO.appear || !(action === 'a' || action === 'b' || action === 'start')) return;
+    const T = c.owWildTab; c.owWild = null; c.owWildTab = null;
+    const S = SOf(c);
+    S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir };   // after the battle: back on this tile
+    const foes = api.wildBattle({ first: { species: w.species, level: w.level }, table: T.table, odds: T.odds, owf: w.owf, seed: w.seed });
+    fx.push({ type: 'wild', ow: true, foes: foes.map((f) => f.species) });
   }
 
   /* ---- the Chronicle ---- */
@@ -319,6 +394,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   /* ---- entry points ---- */
   function press(c, action, api, fx) {
     const S = bind(c, api, fx);
+    if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
     if (c.scene === 'card') { if ((action === 'a' || action === 'start' || action === 'b') && c.card.t >= CARD_MIN) { const then = c.card.then; c.card = null; if (then === 'world') api.toWorld(false); else c.scene = 'ow'; } return; }
     if (c.scene === 'chron') { chronPress(c, action, api, fx); return; }
     if (c.owNote) { if (action === 'a' || action === 'b' || action === 'start') c.owNote = null; return; }
@@ -330,6 +406,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       const r = rows[c.owMenu.cur]; c.owMenu = null;
       if (r === 'chronicle') openChron(c, 'ow');
       else if (r === 'party' && c.run) { c.scene = 'party'; c.party = { cur: 0, hold: -1, from: 'ow' }; }
+      else if (r === 'bag' && c.run && api.openBag) api.openBag();      // [ow-wild]
       else if (r === 'save' && c.run) { c.owNote = { text: api.word('saved') }; fx.push({ type: 'save' }); }
       else if (r === 'world' && c.run) { S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir }; c.ow = null; api.toWorld(true); }
       else if (r === 'title') { c.ow = null; c.scene = 'title'; c.cur = 0; if (c.run) c.saved = { run: clone(c.run), battle: null, at: 0 }; c.pre = null; }
@@ -343,6 +420,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   function tick(c, held, api, fx) {
     const S = bind(c, api, fx);
     if (c.scene === 'card') { c.card.t++; return; }
+    if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
     handle(c, town.tick(c.ow, S, held), api, fx);
     if (c.replay && c.ow && !town.running(c.ow) && !c.ow.pending && c.ow.fade.level === 0) replayEnd(c);
@@ -375,7 +453,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       if (v.ow.choice && v.ow.choice.kind === 'yesno') v.ow.choice.labels = [api.word('yes'), api.word('no')];
       if (v.ow.choice && v.ow.choice.kind === 'starter') { v.ow.choice.labels = v.ow.choice.values.map((sp) => speciesName(sp)); v.ow.monpic = { species: v.ow.choice.values[v.ow.choice.cur], x: 10, y: 3 }; }
       if (c.owMenu) v.owMenu = { rows: menuRows(c).map((r) => ({ id: r, label: api.word('ow_' + r) })), cursor: c.owMenu.cur };
-      if (c.owNote) v.owNote = c.owNote.text;
+      if (c.owNote) v.owNote = c.owNote.lines || [c.owNote.text];
+      if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
       v.replaying = !!c.replay;
     }
@@ -387,5 +466,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx,
-    state: SOf, stops: () => stops.slice(), owIdle: (c) => !!c.ow && !town.running(c.ow) && !c.ow.pending && !c.replay && !c.owBattle, FADE_STEPS };
+    state: SOf, stops: () => stops.slice(), owIdle: (c) => !!c.ow && !town.running(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */ };
 }

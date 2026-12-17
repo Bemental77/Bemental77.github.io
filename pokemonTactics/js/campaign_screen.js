@@ -64,7 +64,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (v.scene === 'card' && v.card) A.card(f, v.card);
     if (v.scene === 'ow') {
       if (v.owMenu) { const rows = v.owMenu.rows, x = 156, w = 80; ui.drawWindow(f, x, 8, w, rows.length * 16); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, 9 + i * 16); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, 9 + i * 16); }); }
-      if (v.owNote) h.drawMessage(f, [v.owNote]);
+      if (v.owNote) h.drawMessage(f, Array.isArray(v.owNote) ? v.owNote : [v.owNote]);
+      if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -331,6 +332,43 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (it.name) { ui.drawWindow(f, 6, 106, 64, 14); const nf = h.fitFont(it.name, 62); h.textCentre(f, nf, h.fitText(nf, it.name, 62), 38, 105); }
   }
 
+  /* [ow-wild] THE WILD BATTLE'S START on the overworld. blink: the ROM's intro (battle_transition.c CreateIntroTask(0, 0, 2, 2, 2): the palettes
+   * blended toward RGB(11,11,11) two steps a frame to 16 and back, twice). wipe: the transition GetWildBattleTransition picks (pokefirered
+   * battle_setup.c: a cave CLOCKWISE_WIPE / GRID_SQUARES, elsewhere SLICE / WHITE_BARS_FADE, the first when the wild Pokemon is under your lead's
+   * level), drawn here after the ROM's names (its own code draws them: these are the site's renditions). appear: the ROM front picture slides in
+   * on black, its cry plays (story_mode.js), the ROM's line in the message box. */
+  const GRAY = (11 << 3) | (11 >> 2);
+  function wildIntro(f, w, tick) {
+    const px = f.rgba;
+    if (w.phase === 'blink') {
+      const k = w.t % 16, b = k < 8 ? (k + 1) * 2 : Math.max(0, 16 - (k - 7) * 2);
+      for (let i = 0; i < px.length; i += 4) for (let q = 0; q < 3; q++) px[i + q] = px[i + q] + (((GRAY - px[i + q]) * b) >> 4);
+      return;
+    }
+    if (w.phase === 'wipe') {
+      const p = Math.min(1, (w.t + 1) / 40), W = 240, H = 160, src = Uint8Array.from(px);
+      const black = (x, y) => { const i = (y * W + x) * 4; px[i] = 0; px[i + 1] = 0; px[i + 2] = 0; };
+      if (w.fx === 'slice') {                                     // every other line slides left, the others right; black is left behind
+        const d = Math.round(p * p * W * 1.1);
+        for (let y = 0; y < H; y++) { const s = (y & 1) ? d : -d; for (let x = 0; x < W; x++) { const sx = x - s, o = (y * W + x) * 4; if (sx < 0 || sx >= W) { px[o] = 0; px[o + 1] = 0; px[o + 2] = 0; } else { const si = (y * W + sx) * 4; px[o] = src[si]; px[o + 1] = src[si + 1]; px[o + 2] = src[si + 2]; } } }
+      } else if (w.fx === 'bars') {                               // bands of the picture flash white one after another, then all fade to black
+        for (let y = 0; y < H; y++) { const band = (y >> 4), on = p * 14 - band * 0.6, wv = Math.max(0, Math.min(1, on)), fade = Math.max(0, Math.min(1, p * 2 - 1));
+          for (let x = 0; x < W; x++) { const o = (y * W + x) * 4; for (let q = 0; q < 3; q++) px[o + q] = Math.round((px[o + q] + (255 - px[o + q]) * wv) * (1 - fade)); } }
+      } else if (w.fx === 'clock') {                              // a hand sweeps clockwise from twelve o'clock round the centre, black behind it
+        const a = p * Math.PI * 2;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let ang = Math.atan2(x - W / 2, -(y - H / 2)); if (ang < 0) ang += Math.PI * 2; if (ang <= a) black(x, y); }
+      } else {                                                     // grid: 16x16 squares go black, one after another, in a fixed order
+        const n = Math.floor(p * 150);
+        for (let k = 0; k < n; k++) { const cell = (k * 37) % 150, cx = (cell % 15) * 16, cy = ((cell / 15) | 0) * 16; for (let y = cy; y < cy + 16; y++) for (let x = cx; x < cx + 16; x++) black(x, y); }
+      }
+      return;
+    }
+    // appear
+    f.rect(0, 0, 240, 160, [0, 0, 0]);
+    const fr = front64(w.species, 0);
+    if (fr) { const x = Math.round(88 + Math.max(0, 1 - w.t / 16) * 152); f.blit(64, 64, fr.rgba, x, 28 + fr.yOffset - fr.elevation); }
+    if (w.t >= 16) h.drawMessage(f, w.lines || [w.line], { more: !!w.ready, tick });
+  }
   function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */
   function prepMap(f, v) {

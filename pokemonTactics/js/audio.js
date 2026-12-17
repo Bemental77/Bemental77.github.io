@@ -189,6 +189,7 @@ export function songFor(c, plan0) {
     case 'world': case 'party': case 'member': case 'pc' /* [catch] */: return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
+      if (c.scene === 'ow' && c.owWild) return T(battleKey([]));   // [ow-wild] the ROM starts the wild battle song with the transition (CreateBattleStartTask)
       if (!(c.ow && c.ow.music > 0)) return T('town');
       const z = c.run ? c.run.region : c.zone;
       return z === 'johto' ? T(songKey(c.ow.music)) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');
@@ -201,7 +202,7 @@ export function songFor(c, plan0) {
       // -- the very key the battle then asks for, so BEGIN continues it with no restart (the director: same index = no change). It used to play the
       // battle map's header music here (Oak's lab after the rival's encounter music: owner, "no battle music right when first rival battle starts").
       const p = c.pending;
-      if (p && p.kind === 'wild') return T(battleKey([]));
+      if (p && p.kind === 'wild') return T(battleKey([]));   // [ow-wild] an overworld encounter (p.owf) too: the wild battle song goes on from the transition
       if (p && Number.isInteger(p.stage) && c.run) return T(battleKey(plan.stageClasses(p.stage, c.run.starter)));
       return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : null;
     }

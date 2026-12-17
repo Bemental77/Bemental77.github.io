@@ -43,6 +43,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/story_contract.js` | the pinned interface between the story engine and an engine table / beat file (OpsTable, createVm, Beat, Chapter, Cond, BeatFile) + the conformance checks |
 | `js/script_ops_frlg.js` | FireRed's field-script command set (0x00-0xD5), movement codes, trainerbattle layouts, text codes, map-script table address: the engine table for Ultra Violet |
 | `js/script_vm.js` | the field-script interpreter: runs the ROM's own event scripts against a story state of ROM vars and flags (plain JSON), every visible effect through a host |
+| `js/wild_ow.js` | [ow-wild] the story overworld's wild Pokemon: the ROM wild headers (both engines, SoulGold's time of day), the cell's encounter type, the FireRed / Emerald step rules and Repel, the extra wild Pokemon, the battle field cut round the player, the ROM line |
 | `js/town.js` | the overworld: the ROM maps walked (collision, ledges, connections, warps, doors), the ROM's people, coord / object / sign / map-script triggers, messages, choices, fades, skip, headless runs |
 | `js/scene_screen.js` / `js/scene.js` | the ROM message box's screens (the typewriter); the overworld drawn from the ROM (maps with their connected maps, people and their walk frames, emotes, fades, the Pokemon picture, the yes / no box) and the chapter card |
 | `js/beats.js` / `js/story_mode.js` / `js/chronicle.js` | the chapters and their gates; the story mode inside the campaign (NEW GAME into the overworld, battle hand-off to the stages, chapter cards, world-map STORY rows, settle / migration); the Chronicle (EVENTS replay, LOG) |
@@ -195,6 +196,7 @@ TACTICS_PORT=9300 TACTICS_CDP=10500 node tools/pokemonTactics_controls_test.mjs 
 node tools/pokemonTactics_versus_test.mjs      # VERSUS protocol + lobby in Node: a modified peer refused, forfeit, rematch, squad header
 node tools/pokemonTactics_campaign_test.mjs    # the campaign: ROM story, progression math, save + corruption, stage sanity, a Node journey
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_campaign_test.mjs   # + phone journey: new game, starter, stage 1, reload, CONTINUE, mid-stage reload
+node tools/pokemonTactics_owwild_test.mjs      # [ow-wild] overworld wild Pokemon: ROM headers both zones, seeded replay, ROM / LESS / OFF, Repel, the start, deploy, THROW -> party + dex, back on the tile, schema 8, Escape Rope
 node tools/pokemonTactics_world_test.mjs       # the world map: region picture, nodes, roads, unlock order, ROM wild tables, wild battle + recruit, Center, party, save v2 + migration
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_world_test.mjs      # + phone journey: world map, Cherrygrove, a wild battle on Route 30, Center, reload, CONTINUE
 node tools/pokemonTactics_zones_test.mjs       # the zones: schema-2 manifest (Johto deep-equal + 9 frames vs the pre-zones code), save v4, CHOOSE A STARTING ZONE, Kanto from the ROM (zones.golden.json)

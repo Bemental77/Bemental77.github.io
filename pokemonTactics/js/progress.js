@@ -31,8 +31,9 @@
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 7;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track)
-export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7]);
+export const SAVE_SCHEMA = 8;   // [ow-wild] 8 = a wild battle may be an overworld encounter (battle.owf) and a story state may keep its wild-step state (S.wild)
+//                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track)
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]);
 export const STORY_FLAGS = 0x1000;          // the flag ids a story bitset holds (FireRed / Emerald: 0x000-0x8FF used; room to spare)
 // [mart] begin -- schema 6's limits: the bag's money cap (the series' 999999), the ROM PC's size (14 boxes x 30), a nickname's length (the ROM's 10)
 export const MONEY_CAP = 999999;
@@ -247,7 +248,8 @@ function validBattle(pack, run, b, storyLen0, world0) {
   if (!Array.isArray(b.roster) || b.roster.length !== b.deploy.length || !b.roster.every((m) => okMember(pack, m))) return false;
   if (world && !world.ids.includes(b.node)) return false;
   if (b.kind === 'wild') {
-    if (b.stage !== -1 || (world && !world.wild(b.node))) return false;
+    if (b.owf !== undefined && !validOwField(b.owf)) return false;                       // [ow-wild] schema 8
+    if (b.stage !== -1 || (world && !b.owf && !world.wild(b.node))) return false;
     return Array.isArray(b.foes) && b.foes.length >= 1 && b.foes.length <= 6 && b.foes.every((f) => f && isInt(f.species, 1, 65535) && !!pack.species[f.species] && isInt(f.level, 1, 100));
   }
   return b.kind === 'story' && isInt(b.stage, 0, storyLen - 1) && b.stage <= run.cleared;
@@ -306,7 +308,7 @@ export function packStory(S) {
   for (const k of Object.keys(S.flags || {})) { const f = +k; if (S.flags[k] && f >= 0 && f < STORY_FLAGS) bytes[f >> 3] |= 1 << (f & 7); }
   const vars = {}; for (const k of Object.keys(S.vars || {})) { const v = S.vars[k] & 0xffff; if (v) vars[(+k).toString(16)] = v; }
   const out = { v: 1, vars, flags: bitsToB64(bytes), seen: (S.seen || []).slice(), chapter: S.chapter | 0, log: (S.log || []).map((e) => [e[0] | 0, e[1] | 0]) };
-  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng']) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
+  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'wild' /* [ow-wild] */]) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
   return out;
 }
 /** A saved story state back in the model's shape, or null when it is not one (the run keeps going: its story is settled again). Pure. */
@@ -320,7 +322,8 @@ export function unpackStory(P) {
   const log = Array.isArray(P.log) ? P.log.filter((e) => Array.isArray(e) && e.length === 2 && e.every(Number.isInteger)) : [];
   return { vars, flags, rng: Number.isInteger(P.rng) ? P.rng : 1, seen: P.seen.slice(), log, snaps: {}, chapter: P.chapter | 0, done: Array.isArray(P.done) ? P.done.filter((x) => typeof x === 'string') : [],
     carded: Array.isArray(P.carded) ? P.carded.filter((x) => typeof x === 'string') : [], items: P.items && typeof P.items === 'object' ? { ...P.items } : {},
-    at: P.at && typeof P.at === 'object' ? P.at : null, chapterId: typeof P.chapterId === 'string' ? P.chapterId : null };
+    at: P.at && typeof P.at === 'object' ? P.at : null, chapterId: typeof P.chapterId === 'string' ? P.chapterId : null,
+    ...(validWild(P.wild) ? { wild: JSON.parse(JSON.stringify(P.wild)) } : {}) /* [ow-wild] a bad one starts fresh */ };
 }
 /** A schema-4 record in the schema-5 shape: no story state yet (run.story = {}: the campaign settles it from run.cleared). Pure, never refused. */
 export function migrateStory(s) {
@@ -367,8 +370,30 @@ export function migrateRegion(s) {
 export function migrateStages(s) {
   if (!s || typeof s !== 'object' || s.v !== 6) return s;
   const out = JSON.parse(JSON.stringify(s));
-  out.v = SAVE_SCHEMA;
+  out.v = 7;
   return out;
+}
+/** [ow-wild] A schema-7 record in the schema-8 shape: nothing to change (no battle of schema 7 is an overworld encounter; a story state without
+ *  S.wild starts the wild-step state fresh, story_mode.js wildOf). Pure. */
+export function migrateOwWild(s) {
+  if (!s || typeof s !== 'object' || s.v !== 7) return s;
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = 8;
+  return out;
+}
+/** [ow-wild] a saved S.wild (wild_ow.js newWildState + the escape warp), checked */
+export function validWild(x) {
+  const n = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+  const esc = x && x.esc;
+  const escOk = esc === undefined || (!!esc && typeof esc === 'object' && !!esc.map && n(esc.map.group, 0, 255) && n(esc.map.num, 0, 255) && n(esc.x, 0, 255) && n(esc.y, 0, 255));
+  return !!x && typeof x === 'object' && n(x.r, 0, 0xffffffff) && n(x.w, 0, 0xffffffff) && n(x.buff, 0, 0xffff) && n(x.steps, 0, 255) && n(x.prev, -1, 0xffff) && n(x.imm, 0, 4 /* wild_ow.js EMER_IMMUNE */) && n(x.rs, 0, 49) && escOk;
+}
+
+/** [ow-wild] an overworld encounter's field: { map: { group, num }, rect: { x, y, w, h }, player: [x, y], foe: [x, y] } (both cells inside the rect) */
+export function validOwField(f) {
+  const n = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi, inR = (p, r) => Array.isArray(p) && p.length === 2 && n(p[0], r.x, r.x + r.w - 1) && n(p[1], r.y, r.y + r.h - 1);
+  return !!f && typeof f === 'object' && !!f.map && n(f.map.group, 0, 255) && n(f.map.num, 0, 255) && !!f.rect && n(f.rect.x, 0, 255) && n(f.rect.y, 0, 255) && n(f.rect.w, 1, 64) && n(f.rect.h, 1, 64)
+    && inR(f.player, f.rect) && inR(f.foe, f.rect);
 }
 /** (schema 7) THE STAGE IDS: the zone's stage ids now (world.regions[zone].stageIds / .sums, or world.stageIds / .sums) put a saved run back on the
  *  stages it played. run.last (the last stage cleared) sets run.cleared by its id wherever that stage now sits; a battle's stageId moves its index the
@@ -399,7 +424,9 @@ export function decodeSave(pack, text, storyLen, world) {
   if (s && s.v === 3) { s = migrateRegion(s); migrated = true; }
   if (s && s.v === 4) { s = migrateStory(s); migrated = true; }
   if (s && s.v === 5) { try { s = migrateCatch(s, (run) => { const z = zoneWorld(run, storyLen, world); return z.ok ? z.W : null; }); } catch (_e) { return null; } migrated = true; }   // [mart] 5 -> 6
-  if (s && s.v === 6) { s = migrateStages(s); migrated = true; }                                                                                                                         // 6 -> 7
+  if (s && s.v === 6) { s = migrateStages(s); migrated = true; } 
+  if (s && s.v === 7) { s = migrateOwWild(s); migrated = true; }    // [ow-wild] 7 -> 8
+                                                                                                                          // 6 -> 7
   if (!s || s.v !== SAVE_SCHEMA || !s.run || typeof s.run !== 'object') return null;
   // the story: each zone's state unpacked; one that does not read is dropped (settled again on Continue), never the save. A run saved with no story
   // key (a zone with no story file) loads without one, as it was saved.

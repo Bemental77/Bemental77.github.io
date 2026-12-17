@@ -89,7 +89,7 @@ const SKEYS = ['.schema', '.version', '.deploy', '.sectionNames', '.sectionNames
   // ROM maps (group, num), story stage ids, wild-table map, Center flag and its wild battle's field (a rect + two map cells). Numbers only, + ids.
   '.world', '.world.regionMap', '.world.regionMap.tiles', '.world.regionMap.tilemap', '.world.regionMap.palette', '.world.regionMap.colors', '.world.regionMap.palBase',
   '.world.regionMap.mapTiles', '.world.sections', '.world.sections.offset', '.world.sections.stride', '.world.wild', '.world.wild.offset', '.world.wild.stride',
-  '.world.wild.max', '.world.wild.landSlots', '.world.start', '.world.nodes', '.world.nodes[].id', '.world.nodes[].kind', '.world.nodes[].need', '.world.nodes[].maps',
+  '.world.wild.max', '.world.wild.landSlots', '.world.wild.text' /* [ow-wild] the ROM line's address */, '.world.start', '.world.nodes', '.world.nodes[].id', '.world.nodes[].kind', '.world.nodes[].need', '.world.nodes[].maps',
   '.world.nodes[].maps[][]', '.world.nodes[].wild', '.world.nodes[].wild[]', '.world.nodes[].field', '.world.nodes[].field.map', '.world.nodes[].field.map.group',
   '.world.nodes[].field.map.num', '.world.nodes[].field.rect', '.world.nodes[].field.rect.x', '.world.nodes[].field.rect.y', '.world.nodes[].field.rect.w',
   '.world.nodes[].field.rect.h', '.world.nodes[].field.player', '.world.nodes[].field.player[]', '.world.nodes[].field.foe', '.world.nodes[].field.foe[]',
