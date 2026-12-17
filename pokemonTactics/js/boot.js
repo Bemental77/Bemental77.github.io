@@ -30,6 +30,7 @@ import { decodeSave, encodeSave } from './progress.js';
 import { fallbacks, HINTS, word } from './words.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
+import { createPresenter, keyOf } from './present.js';
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
 const STEP_MS = 1000 / GBA_FPS;
@@ -60,6 +61,7 @@ async function main() {
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
+  const pres = createPresenter();                            // present.js: every screen change fades / wipes as the ROM's do (no cuts)
   let audio = null, anim = null, lastAction = null;          // SOUND (audio.js: the Arena's sound system, the ROM's songs); null until it loads, and the game runs without it
   const mbs = (n) => (n / 1048576).toFixed(1);
 
@@ -438,8 +440,10 @@ async function main() {
    * from a real key, pad or click for SWALLOW_MS after it appears, so the A still being mashed for the battle's last message cannot skip a line,
    * pick a recruit or open a menu. (The test hook's press is not a real input and is never swallowed.) */
   const swallowed = (a) => { if ((a === 'a' || a === 'start') && !vsOn() && nowMs() < swallowUntil) { hook.swallowed = (hook.swallowed | 0) + 1; return true; } return false; };
-  const realPress = (a) => { if (!swallowed(a)) press(a); };
-  const realPointer = (ev) => { if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
+  // present.js: while a screen change plays (a fade, the battle transition) no real input is taken -- the ROM locks the controls during its fades
+  const presBusy = () => !vsOn() && pres.busy();
+  const realPress = (a) => { if (presBusy()) return; if (!swallowed(a)) press(a); };
+  const realPointer = (ev) => { if (presBusy()) return; if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
   const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.active()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
   const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
   // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
@@ -447,10 +451,12 @@ async function main() {
 
   /* ---- drawing ---- */
   const img = new ImageData(SCREEN_W, SCREEN_H);
-  let lastSpoken = '', renders = 0;
+  let lastSpoken = '', renders = 0, presKey = null;
   function draw() {
     const cut = !vsOn() && anim && anim.active() ? anim.render() : null;          // (tfix-4) the ROM move animation's cut-in
-    const f = cut || (vsOn() ? vs.render() : G.render(camp));
+    const raw = cut || (vsOn() ? vs.render() : G.render(camp));
+    if (!vsOn() && camp) presKey = keyOf(camp, !!cut);
+    const f = vsOn() || !camp ? raw : pres.frame(raw, presKey, () => C.battleInfo(camp));   // present.js: the fade / battle transition
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
     if (audio) { try { if (vsOn()) { const V = vs.V(); if (V) audio.updateVersus(V.state(), V.view()); } else audio.update(camp); } catch (e) { loopFault('sound', e); } }
     if (!vsOn()) speak(C.view(camp));
@@ -643,6 +649,14 @@ async function main() {
     }
     run(G.tick(camp, held));
   }
+  // ONE TICK OF THE CLOCK: the presenter moves one frame; while the OLD screen is still leaving (present.js holding()) the game does not run -- the
+  // ROM's fade-out finishes before the next screen starts
+  function clockTick(held) {
+    if (vsOn()) { vsRun(() => vs.tick(), null); return; }
+    if (pres.holding()) { pres.step(); return; }
+    stageTick(pres.busy() ? null : held); pres.step();                 // (the new screen fading in takes no held key either: the ROM's fade locks the field)
+    if (camp && keyOf(camp, !!(anim && anim.active())) !== presKey) draw();   // the screen changed this tick: the presenter starts its transition now
+  }
   function runLoop() {
     let last = performance.now(), acc = 0;
     const loop = (now) => {
@@ -652,7 +666,7 @@ async function main() {
         // the game PAUSES behind the Controls and SOUND panels (Fire Emblem / FFT / HGSS menus are modal: nothing plays out unseen -- a whole enemy
         // phase used to resolve behind them); the clock restarts from zero when they close, so no time jumps. A VERSUS match is live: it keeps running.
         const halted = dialogOpen && !vsOn();
-        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vsRun(() => vs.tick(), null); else stageTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; clockTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
         else acc = 0;
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
@@ -673,7 +687,7 @@ async function main() {
       cview: () => C.view(camp),
       press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
-      tick: (n = 1, held = null) => { for (let i = 0; i < n; i++) { if (vsOn()) vsRun(() => vs.tick(), null); else stageTick(held || heldNow() /* [genre:tempo] */); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
+      tick: (n = 1, held = null) => { for (let i = 0; i < n; i++) { clockTick(held || heldNow() /* [genre:tempo] */); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
       type: (input) => { typeText(input); return G.entry(); },
       entry: () => G.entry(),
       me: () => camp.me,
@@ -686,6 +700,7 @@ async function main() {
       commands: () => (model ? T.commands(model) : []),
       replayHash: () => { const st = C.stage(camp); return st && model.sim ? st.game.replay(model.seed, T.commands(model), model.sim.feat || [] /* [rules:features] */).hash : ''; },
       frameHash: () => fnv(G.render(camp).rgba),
+      present: () => pres.state(),                                     // present.js: the transition on screen and the last ones played
       stageId: () => { const st = C.stage(camp); return st ? st.game.entry.id : null; },
       saves: () => ({ campaign: get(CAMP_KEY), quick: get(SAVE_KEY) }),
       // the saves track: real-input press / click (the A-swallow applies), the backup file's text, an import, the other-tab claim

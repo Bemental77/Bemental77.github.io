@@ -468,6 +468,16 @@ export function createCampaign(host) {
     if (RULE_FEATURES.includes('catch')) b.dex = dexOf(c.run).caught;   // [catch] the dex as it is now (the Repeat Ball)
     return b;
   }
+  /** (present.js) the battle about to start, for its ROM battle transition: trainer or wild, and the LEAD's level on each side (battle_setup.c
+   *  GetSumOfEnemyPartyLevel / GetSumOfPlayerPartyLevel with one Pokemon) -> { battle, foeLv, myLv } | null */
+  function battleInfo(c) {
+    const p = c && (c.pending || c.battle); if (!p || !c.run) return null;
+    try {
+      const b = c.battle && !c.pending ? c.battle : battleOf(c, p, c.deploy && c.deploy.length ? c.deploy : [0], 0), g = stageGameOf(b, c.run.starter);
+      const lead = (side) => { const u = g.units.find((x) => x.side === side); return u ? u.level | 0 : 0; };
+      return { battle: p.kind === 'wild' ? 'wild' : 'trainer', foeLv: lead(1), myLv: lead(0) };
+    } catch (_e) { return { battle: p.kind === 'wild' ? 'wild' : 'trainer', foeLv: 0, myLv: 0 }; }
+  }
   function startBattle(c, p, deploy, seed, opts = null) {   // (tfix-4) opts.skipIntro: a RETRY starts at the send-out (F166)
     c.battle = battleOf(c, p, deploy, seed);          // [track-b]
     c.prep = null;
@@ -1922,5 +1932,5 @@ export function createCampaign(host) {
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
     nodeOfStage: (i, id = ORD()[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORD()[0]].region, i), setMe, setName, saved, PROF_ROWS,
-    setNick: zoned(setNickOf) /* [catch] */ };
+    setNick: zoned(setNickOf) /* [catch] */, battleInfo: zoned(battleInfo) /* present.js */ };
 }

@@ -95,6 +95,8 @@ async function desktopArm(page) {
   // OPTIONS (down x4, A) -> CONTROLS (its first row, A)
   await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.down); await sleep(80); await page.press(...KEY.a); await sleep(80);
   c.eq(await page.eval(`${H}.campaign().scene`), 'options', 'the title OPTIONS row opens OPTIONS');
+  // (present.js) the title -> OPTIONS fade takes no input while it plays, as the ROM's: wait for it to end
+  await page.waitFor(`!${H}.present || !${H}.present().kind`, { timeoutMs: 5000 }).catch(() => false);
   await page.press(...KEY.a);
   await page.waitFor(`${H}.dialogOpen()`, { timeoutMs: 10000 }).catch(() => false);
   c.ok(await page.eval(`${H}.dialogOpen() && !document.getElementById('controlsDialog').hidden`), 'OPTIONS > CONTROLS opens the Controls panel');
@@ -103,6 +105,7 @@ async function desktopArm(page) {
   c.ok(!(await page.eval(`${H}.dialogOpen()`)), 'Escape closes the Controls panel');
   await page.eval(`document.getElementById('hub').focus()`);
   await page.press(...KEY.b); await sleep(80);                                   // B: OPTIONS -> the title, the cursor on OPTIONS
+  await page.waitFor(`!${H}.present || !${H}.present().kind`, { timeoutMs: 5000 }).catch(() => false);   // (present.js) the fade back to the title
   await page.press(...KEY.up); await sleep(80); await page.press(...KEY.up); await sleep(80); await page.press(...KEY.up); await sleep(80);
   c.eq((await page.eval(`${H}.cview()`)).title.menu.cursor, 1, 'the cursor is on QUICK BATTLE');
   await page.press(...KEY.a); await sleep(80);
