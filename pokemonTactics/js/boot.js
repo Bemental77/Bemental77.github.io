@@ -442,7 +442,8 @@ async function main() {
    * pick a recruit or open a menu. (The test hook's press is not a real input and is never swallowed.) */
   const swallowed = (a) => { if ((a === 'a' || a === 'start') && !vsOn() && nowMs() < swallowUntil) { hook.swallowed = (hook.swallowed | 0) + 1; return true; } return false; };
   // present.js: while a screen change plays (a fade, the battle transition) no real input is taken -- the ROM locks the controls during its fades
-  const presBusy = () => !vsOn() && pres.busy();
+  // (a test that has stopped the clock -- the hook's pause -- drives every frame itself: no transition can play out then, so none is started or blocks)
+  const presBusy = () => !vsOn() && !hook.paused && pres.busy();
   const realPress = (a) => { if (presBusy()) return; if (!swallowed(a)) press(a); };
   const realPointer = (ev) => { if (presBusy()) return; if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
   const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.active()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
@@ -457,6 +458,7 @@ async function main() {
     const cut = !vsOn() && anim && anim.active() ? anim.render() : null;          // (tfix-4) the ROM move animation's cut-in
     const raw = cut || (vsOn() ? vs.render() : G.render(camp));
     if (!vsOn() && camp) presKey = keyOf(camp, !!cut);
+    if (hook.paused && !vsOn() && camp) pres.reset();             // the clock stopped by the test hook: the picture as it is (see presBusy)
     const f = vsOn() || !camp ? raw : pres.frame(raw, presKey, () => C.battleInfo(camp));   // present.js: the fade / battle transition
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
     if (audio) { try { if (vsOn()) { const V = vs.V(); if (V) audio.updateVersus(V.state(), V.view()); } else audio.update(camp); } catch (e) { loopFault('sound', e); } }
@@ -654,6 +656,7 @@ async function main() {
   // ROM's fade-out finishes before the next screen starts
   function clockTick(held) {
     if (vsOn()) { vsRun(() => vs.tick(), null); return; }
+    if (hook.paused) { stageTick(held); return; }                     // the test hook drives the clock: no transition (see presBusy)
     if (pres.holding()) { pres.step(); return; }
     stageTick(pres.busy() ? null : held); pres.step();                 // (the new screen fading in takes no held key either: the ROM's fade locks the field)
     if (camp && keyOf(camp, !!(anim && anim.active())) !== presKey) draw();   // the screen changed this tick: the presenter starts its transition now

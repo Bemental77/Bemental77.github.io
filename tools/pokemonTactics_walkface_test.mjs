@@ -162,6 +162,7 @@ for (const [tag, look] of [['kanto_marker_look', true], ['kanto_marker_mon', fal
   for (const [tag, ow, id] of [['Kanto Pokemon (party icon)', WK.ow, GFX.MON | 4], ['Johto Pokemon (follower)', WJ.ow, GFX.MON | 155], ['Johto person', WJ.ow, 0]]) {
     let r = null, l = null; try { r = ow.walker(id, 'right', 0); l = ow.walker(id, 'left', 0); } catch (e) { c.ok(false, tag + ': walker', e.message); continue; }
     if (r.flipX) c.ok(same(r, mirror(l)), tag + ': ow.walker(right).rgba is already the mirrored WEST picture (flipX only says where it came from)');
+    else if (tag.startsWith('Kanto Pokemon')) c.ok(same(r, mirror(l)), tag + ': ow.walker(right).rgba is the party icon already mirrored (flipX false: nothing left for a caller to flip)');
     else c.ok(true, tag + ': EAST has its own picture in this ROM');
   }
 }
