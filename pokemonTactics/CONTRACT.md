@@ -560,6 +560,17 @@ before the state exists, setting each wild unit's `anchor` to a cell 2..4 walkin
 the squad cells are computed exactly as `createState` places side 0, so `createState` spawns each wild unit on its anchor). `key` = the field id and the drawn
 foes, so the cells follow the encounter, not the battle seed. Without `'near'` in `feat` (a battle saved before it, or plain) the wild units keep the
 field's foe cell: same units, same hash (`tools/pokemonTactics_wildnear_test.mjs` pins origin/prod's hashes). Trainer stages are untouched.
+
+**The rule feature `meet`** *([meet:stage]; RULES.md "Where a trainer battle starts")*. No sim rule reads it: `game.js buildCampaignStage` calls
+`meet.js meetStage({ raw, anchors, units, feat, objective })` after `applyStage` / `applyMapx` and before the state exists. It returns copies of the
+units with each side-0 unit's `anchor` set to its DEPLOY TILE (by slot), and in DEFEND mode the nearest trainer party's `anchor` moved; `anchors[0]`
+becomes the first tile's cell. `mode`: `'kept'` (the ROM entry already opens in the band), `'you'` (the deploy area walks up from the entry),
+`'foe'` (DEFEND: that party walks up from its ROM object), `'none'` (no side 0, or no strict tiles: built as before). The band is `MEET = { min: 3,
+max: 4, man: 4, far: 16 }`: GAP (`gapOf`: least ground-walker cost, `reach.js`, from a tile to a free cell beside a foe) in min..max, every tile at
+Manhattan >= man from every foe; else the least GAP up to `far` that keeps `man`. The tiles are `placeCells` = `createState`'s own spread, so the
+state's cells equal `meet.tiles` slot by slot. The stage game exposes `meet: { mode, gap, tiles, cell, trainer }` (or null). Without `'meet'` in
+`feat` (a save from before it, or `plain`) nothing is called: same units, same hash (`tools/pokemonTactics_meet_test.mjs` pins origin/prod 2506cd06's
+hashes for every trainer stage and resumes a mid-battle save byte-identical). Wild stages, the quick battle and versus do not call it.
 ## Track B (preparations, promotion, supports) and the rules versioning scheme
 
 **Rules versioning (integrated).** Track B's flag `'sup'` is one name in the single `RULE_FEATURES` list above ("Rule features"); `RULES_FEATURES`

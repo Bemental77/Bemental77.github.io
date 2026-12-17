@@ -16,9 +16,11 @@
 //            (rescue.js: state unit.held / by, commands 'rescue' / 'drop')   [cx:features]
 //   'near'   [wild:near] a wild battle's Pokemon start 2..4 walking steps from the squad, in the ROM's tall grass where there is some (wild_near.js;
 //            game.js buildWildStage sets their anchors). No sim rule reads it: a battle saved without it keeps the field's foe cell
+//   'meet'   [meet:stage] a TRAINER battle opens a short walk apart: your deploy tiles walk up to the trainers (a DEFEND stage: the nearest party walks
+//            up to you), the GAP to a cell next to a foe 3..4, no tile within 3 cells of a foe (meet.js; game.js buildCampaignStage). No sim rule reads it
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['act', 'break', 'catch', 'charge', 'curve', 'fh' /* [fh:rules] */, 'items3', 'mapx', 'near' /* [wild:near] */, 'rescue', 'sup']);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'break', 'catch', 'charge', 'curve', 'fh' /* [fh:rules] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'sup']);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
 
 /** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
 export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }

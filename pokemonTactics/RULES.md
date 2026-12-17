@@ -308,6 +308,31 @@ the middle of a stage resumes in the middle, the same sim hash); after a stage, 
 or fails any check (`progress.js decodeSave`: schema, kind, every species known, levels 1-100, the battle's stage not past the progress, its deploy
 indexes in range, its commands a list) is never loaded: it is moved to `tactics.campaign.v1.bad` and the title offers no CONTINUE for it.
 
+## Where a trainer battle starts (rule feature `meet`; site choice)
+
+<!-- [meet:stage] --> The owner: "yeah starting trainer battles all the waayyyy fucking far away is not really cool", then "some area yes, we need a
+place to battle for sure". So a TRAINER battle (every story stage: the rivals, the gyms, the route and tower trainers, Johto and Kanto) opens with the
+two sides a short walk apart, with open ground between them to move, flank and use height and facing on, crossed in one or two turns
+(`meet.js`, called by `game.js buildCampaignStage`).
+
+| | | Source |
+|---|---|---|
+| The GAP | the least walking cost from any of your deploy tiles to a free cell next to a foe, for a plain ground walker: the ROM step rule ("Moving": walls, one-way ledges, heights, no water, tall grass and sand 2 a step) and, under the feature `fh`, the climbing cost; foes block | **site choice** |
+| Minimum gap | **GAP 3** and **no deploy tile within 3 cells of a foe** (Manhattan distance 4 or more): at least three cells of open ground between the sides. No unit starts next to a foe, and you still move first with no foe able to hit you before you act | **site choice** |
+| Maximum distance | **GAP 4**: a MOV 4 unit on the nearest tile walks next to the nearest foe and strikes on turn 1; a MOV 3 unit on turn 2. Only the nearest foe is this close: the rest of the trainer parties stay where the map puts them, so the battle still spreads over the map | **site choice** |
+| Where the map forbids it | Kanto, Viridian Forest (DOUG): every cell around the trainer is the ROM's tall grass (2 a step), so 4 cells apart is a GAP of 6, crossed in 2 turns. The stage opens at the least GAP the map allows (searched up to 16) | ROM map |
+| How (most stages) | **you walk up**: your deploy area moves along the map from the stage's own ROM entry (its warp or entry cell) to the first cell, in walking order from that entry, whose deploy tiles open in the band. The trainers stay on their ROM objects (their sprites where the map has them), as when a ROM trainer sees you and you meet. A stage whose entry already opens in the band keeps it | ROM positions + **site choice** |
+| How (DEFEND) | a DEFEND stage starts you on the mark you hold, so you stay: the trainer whose party is the nearest walk away walks up instead, its party starting around the first cell, in walking order from its ROM object, that opens in the band (its intro line is read with the camera on it there). Kanto on Ultra Violet: Route 3 west | **site choice** |
+| Always kept | every foe (and the SEIZE / DEFEND mark) that could be reached on foot from your first tile before still can be; no foe starts on a deploy tile or on the mark; the deploy tiles are found exactly as the start spreads units (breadth-first, no unit directly above or below another) | **site choice** |
+| Deterministic | the opening is a function of the stage alone (its ROM map, its trainers' cells, how many you deploy): not of the battle seed, and not of who is deployed (slot k always starts on tile k) | **site choice** |
+| Saves | a battle saved before the feature (its feature list has no `meet`) is built on the old opening, so its replay and its CONTINUE are unchanged | **site choice** |
+| The foes' AI | unchanged. A ZONE party ("Foe AI tags") sleeps until one of your units stands in a cell it could hit, so a ZONE party that now starts with one of your units inside its reach is awake from the first enemy phase (Route 30: the nearest party is; the farther one is not); one that does not still sleeps until you come | **site choice** |
+| Not moved | wild battles (their own rule, `near`: "Wild placement"), the title's QUICK BATTLE (its own one-stage builder, `game.js buildGame`: still the M1 opening, a GAP of 20) and VERSUS (its own builder, both peers on the map's two anchors) | |
+
+Before and after (seed 1, the zone's three starters + one, `tools/pokemonTactics_meet_test.mjs` prints the table): before, the GAP was 2 to 74 (the
+first strike on turn 1 to 19; Sprout Tower 3F opened only 3 cells from a foe); after, 3 or 4 on every stage but Viridian Forest DOUG (6), the first
+strike on turn 1 (19 stages) or turn 2 (9: a MOV 3 unit on the nearest tile, or DOUG).
+
 ## The world map (world v1)
 
 Between battles you are on **the world map**: the game's own region (fly) map, decoded from the ROM, with a node for each place of the story so far.
@@ -903,3 +928,4 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.0.1**: the owner's phone playtest fixes: facing right when walking right, the first rival battle's music from its start, fades
   in place of flashes and cuts between screens and boxes, a Pokemon turning to its chosen facing; the version on the start screen.
 - **v1.0.2**: wild Pokemon start 2 to 4 walking steps from the squad ("Wild placement", rule feature `near`).
+  Trainer battles open a short walk apart, a GAP of 3 to 4 between the sides ("Where a trainer battle starts", rule feature `meet`).

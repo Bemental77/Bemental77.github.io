@@ -4,17 +4,17 @@
  "frames": {
   "bond": "1bd07aa6",
   "bond-screen": "1e697240",
-  "forecast-support": "9eddba99",
+  "forecast-support": "3246f421",
   "member-card-support-chip": "56c7e2c4",
   "member-supports": "64b3991c",
   "prep-deploy": "7bf17992",
   "prep-deploy-map-chip": "91f9d349",
   "prep-items": "19e76d73",
-  "prep-map": "cee1d536",
-  "prep-map-danger": "32336361",
-  "prep-map-foe-status": "2ec08adf",
-  "prep-map-hold": "b746ca7e",
-  "prep-map-swapped": "951462f4",
+  "prep-map": "53fc9039",
+  "prep-map-danger": "871ddeaf",
+  "prep-map-foe-status": "fa2c13e8",
+  "prep-map-hold": "e5a49bd3",
+  "prep-map-swapped": "f0b43f3b",
   "promote-anim-flash": "c255e9b8",
   "promote-anim-start": "29063a33",
   "promote-choose": "46573270",
@@ -23,6 +23,6 @@
   "promote-gain": "9d34ff18",
   "promote-stone": "d06c4c66",
   "promote-stopped": "8661e095",
-  "won-gain": "ce7f7188"
+  "won-gain": "fffbf53d"
  }
 }
