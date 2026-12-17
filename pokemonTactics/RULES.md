@@ -452,6 +452,27 @@ without `catch`, still ends with one).
   full. Each move asks first (WITHDRAW? / DEPOSIT? / SWAP?, YES / NO); an emptied box stays on screen (THE BOX IS EMPTY) until the player switches. The run keeps a dex (`run.dex`: seen and caught species): every foe of a battle is seen when it starts.
 - **VERSUS** has no bag: no THROW, no ITEM. The feature list is in the hello, so a build without `catch` and a build with it refuse each other.
 
+## Teaching the catch (teach track, 2026-12-16; presentation only: no rule feature, no save change)
+
+The owner's playtest: Poke Balls bought and "couldn't use them", "when am I supposed to catch pokemon?". Before this track the old man's catching
+demonstration in Viridian City was skipped (his script's tutorial-battle special did nothing: his line offering to show how was followed at once by
+his line asking whether that was educational), the BAG greyed a Poke Ball with NO EFFECT, and nothing said where wild Pokemon live.
+
+| What | Rule | Source |
+|---|---|---|
+| The old man's demonstration | When the story reaches the old man (chapter 4), his ROM script's `special 0x9D` (pokefirered StartOldManTutorialBattle) plays the demonstration in the overworld, then his script goes on (the TEACHY TV). The Pokemon and its level are read from that routine's own code (`catch_demo.js demoMon`: the `special` command's handler loads the specials table; entry 0x9D's routine creates the Pokemon with `movs r1, #species` / `movs r2, #level`): Ultra Violet's is the same as FireRed's. Nothing it shows changes the story state | ROM code + ROM script |
+| What it shows | the wild Pokemon's ROM picture in the ROM picture window (64x64, up-left of the player) and its cry; the ROM battle lines: the wild Pokemon appeared (A), what will the old man do, the old man used the ball (these two go on by themselves, as the old man chooses), the ROM Poke Ball thrown from the old man in the battle's own arc (model.js CATCH_T frames), into the window, the Pokemon drawn into it, three wobbles, the click (the tutorial's catch is certain), the caught line (A) and the song that line starts (its own {PLAY_BGM}) | ROM lines / sprites / sounds + **site choice** (drawn over the overworld, not on a battle screen; the window's place) |
+| The lines | Ultra Violet's battle strings with their own buffer codes (6 = the Pokemon, 0x16 = the item); the ball named is item 4 (FireRed's POKe BALL, the tutorial controller's constant: INFERRED). The caught line used is the one with no button prompt (`STRINGID_GOTCHAPKMNCAUGHT2`, the one the tutorial prints: INFERRED from pokefirered) | ROM |
+| Music and sounds | while the demonstration runs: the wild-battle song this site plays in every wild battle; the ball's throw, bounce, wobble (SE_BALL) and click (SE_RG_BALL_CLICK) as THROW plays them; after it, the map's song again | ROM + **site choice** (the battle song key) |
+| Controls | A advances a printed line; holding B runs it 4x (the scene rule); START ends it at once (the scene skip) with the same story state; a headless run (settle / migration / a world-map clear) passes through it | **site choice** (the scene rules) |
+| Johto | the SoulGold hack keeps no tutorial battle: its Route 29 catching lesson (the beat `catch-tutorial`) is the ROM's talk, played as it is (checked by walking its script: no special, no battle) | ROM |
+| Where wild Pokemon live: the world map | every node with a ROM wild table is marked with the ground its wild Pokemon stand on (the metatile of its wild field's foe start, from that ROM map, at half size in a 1-px frame of the ROM window's line colour: tall grass on a route, the cave floor in Mt. Moon). The node under the map cursor, when open, shows WILD POKeMON (site word) with the table's Pokemon (ROM icons, each once, in slot order, the commonest first) and their ROM levels, in the first corner that covers no open node, the marker or the NEXT box | ROM tables / pictures + **site choice** |
+| The node menu | the cursor on WILD POKeMON shows the same Pokemon and levels, the arrival chance (ON ARRIVAL n%: `encounterChance`, RULES "World map") and how to catch (WEAKEN, THEN THROW) | ROM + **site words** |
+| The overworld | for 150 frames (`OW_WILD_T`) after a story map with a ROM wild table is entered, while nothing runs, the same box shows who lives there and CATCH THEM ON THE WORLD MAP (the story's maps have no wild battles of their own) | **site choice** |
+| The BAG | a Poke Ball (the ROM's Balls pocket) is listed with its count and not greyed; its tag is THROW (was NO EFFECT); A on it says USE THROW IN A WILD BATTLE | **site words** |
+| The Mart | the buy list shows the ROM's "In Bag: n" for the item under the cursor (as before; checked by the teach test) | ROM |
+| THROW greyed in a battle | A on it says why beside it: NO BALLS, NO WILD ONES (a trainer's Pokemon cannot be caught), or WITHIN 2 CELLS (the throw range) | **site words** |
+
 ## Money, Marts, items (MART track; rule feature `items3`)
 
 <!-- [mart] begin -->

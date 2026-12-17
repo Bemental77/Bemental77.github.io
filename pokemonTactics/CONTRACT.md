@@ -686,3 +686,23 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
   gives no counter (`counterMoves` returns none), and the `act` follow-up never repeats a `chg` / `rch` move.
 - **Counters** under `charge`: none from a unit with `chg` / `sinv`, none against a declared charge, and no `chg` / `rch` move is a counter (sim.js,
   model.js counterOf, foe_ai.js counterExp agree).
+
+## Teach track (the catching demonstration, where wild Pokemon live), 2026-12-16
+
+Presentation only: no rule feature, no save schema change (RULES.md "Teaching the catch").
+
+- `story_contract.js` OpsTable gains an optional `catchDemo: { special, specialCmd, ball, bufMon, bufItem, bgmCode, text: { appeared, what, used, gotcha } }`
+  (ROM offsets and ids only). `script_ops_frlg.js` has it (special 0x9D = `catchDemo`); `script_ops_emer.js` does not (the SoulGold hack has no tutorial battle).
+- `catch_demo.js` (pure): `demoMon(rom, ops) -> { species, level, fn, table } | null` (read from the ROM code), `caughtSong(rom, ops, addr)`, `demoStart`,
+  `demoFrame`, `demoPress`, `demoOver`, `demoBall`, `DEMO_STEPS`, `DEMO_T` (equal to model.js `CATCH_T`; the teach test checks it).
+- `story_mode.js` host `special('catchDemo')` returns the wait `{ kind: 'demo', species, level, item, song, text }` (0 when `demoMon` is null: the special is skipped as before).
+- `town.js`: a new wait kind `'demo'`, over when `ow.demo` is null. `ow.demo` is JSON (the step, the timeline counters, the saved music). START (skip), a
+  headless run and leaving the area clear it. `view.ow.demo = { species, mon, win, ball, step }`; `view.ow.msg.waiting` is also true on the demonstration's
+  printed `appear` / `gotcha` lines. `DEMO_WIN` is the picture window.
+- `textScreens(rom, ops, addr, { buf })`: `buf` maps a buffer code to a string (the battle lines' Pokemon and item); a trailing empty box is dropped.
+- `campaign.js` view: world nodes carry `wild: true` when they have a ROM wild table and a wild field; `v.wildHere` (the map cursor on an open wild node, no menu),
+  `v.wildPrev` (the node menu's cursor on WILD POKeMON), `v.owWild` (the overworld, `OW_WILD_T` frames after entering a map with a wild node): each
+  `{ x, y, w, h, mons, levels, label?, hint?, rows }`. CGEOM gains `wildPrev`, `owWild`, `wildHere`. The bag view: a Balls-pocket item has `grey: false`,
+  side tag `cThrow`, and A sets the note `ballHint`.
+- `model.js` `refuseRow`: a greyed THROW gets `menu.why = { lines: [cThrow, cNoBall | cNoWild | cTooFar] }`.
+- `audio.js`: `songFor` 'ow' plays the wild-battle song while a demonstration runs (until its caught line); `demoSoundBetween(a, b)`; `catchSfx(key, fanfare)`.

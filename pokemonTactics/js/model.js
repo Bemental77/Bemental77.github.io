@@ -959,6 +959,8 @@ export function createTactics(env) {
     let lines = null;
     if (r.id === 'gxRewind') lines = G.rewindWhy(m);
     else if (r.id === 'item') lines = [word('item'), itemRows(m).length ? word('txHpFull') : word('txNoMedicine')];   // full HP, or no medicine in the bag
+    // [teach] THROW greyed: no ball in the bag, no wild Pokemon on this map (a trainer's cannot be caught), or none 1..2 cells from the unit
+    else if (r.id === 'throw') lines = [word('cThrow'), !ballRows(m).length ? word('cNoBall') : !m.sim.units.some((x) => x.alive && x.cell >= 0 && isWild(x)) ? word('cNoWild') : word('cTooFar')];
     if (lines) m.menu.why = { lines, row: i };
   }
 

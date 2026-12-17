@@ -185,6 +185,9 @@ export function songFor(c, plan0) {
     case 'world': case 'party': case 'member': case 'bag': case 'pc' /* [catch] */: return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
+      // [teach] the catching demonstration is the ROM's tutorial BATTLE: the wild battle's song (the site's wild battle key, as every wild battle here)
+      // until its caught line starts the ROM's own song (town.js sets ow.music from that line's {PLAY_BGM})
+      if (c.ow && c.ow.demo && c.ow.demo.step < 4) return T('battle_easy');
       if (!(c.ow && c.ow.music > 0)) return T('town');
       const z = c.run ? c.run.region : c.zone;
       return z === 'johto' ? T(songKey(c.ow.music)) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');
@@ -354,6 +357,11 @@ export function catchSoundBetween(ma, mb) {
  *  254 SE_RG_BALL_CLICK, 531 MUS_RG_CAUGHT_INTRO). With another soundtrack in use the wobble falls back to the Arena's se_ball_bounce, and the click
  *  and fanfare are silent (that soundtrack's numbering is not decoded). */
 export const ROM_SE = Object.freeze({ se_ball_wobble: 23, se_ball_click: 254 });
+/** [teach] PURE: the sound the catching demonstration's ball asks for between two campaign models (town.js ow.demo: sfx + the frame it was set). */
+export function demoSoundBetween(a, b) {
+  const da = a && a.ow && a.ow.demo, db = b && b.ow && b.ow.demo;
+  return db && db.sfx && !(da && da.sfxAt === db.sfxAt) ? db.sfx : null;
+}
 export const CAUGHT_FANFARE = 531;
 export const isFanfareKey = isFanfare;                                     // (integrated v1) one test for both key kinds
 // [catch] end
@@ -462,12 +470,12 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
   // [catch-fix] a catch sound: the ROM's own by its song-table index on the SoulGold soundtrack; the caught click also starts the ROM's caught fanfare,
   // which then hands back to the song that was playing (the fanfare is kept to its end by want()'s fanfare rule)
   const soundtrack = () => { try { return sys.mixer.soundtrack(); } catch (_e) { return null; } };
-  function catchSfx(key) {
+  function catchSfx(key, fanfare = true) {
     if (!(key in ROM_SE)) { sfx(key); return; }
     if (soundtrack() !== 'soulgold') { if (key === 'se_ball_wobble') sfx('se_ball_bounce'); else note({ op: 'sfx', key, played: false, why: 'soundtrack' }); return; }
     try { sys.director.playEffectIndex(ROM_SE[key], 0); } catch (_e) { /* a sound must never break the game */ }
     A.sfx++; note({ op: 'sfx', key, index: ROM_SE[key] });
-    if (key === 'se_ball_click') {
+    if (key === 'se_ball_click' && fanfare) {
       const d = sys.director.state(), back = d.want && !isFanfareKey(d.want.key) ? d.want.key : null;
       try { sys.director.set('jingle:' + CAUGHT_FANFARE, back || undefined); } catch (_e) { /* ignore */ }
       note({ op: 'jingle', key: 'jingle:' + CAUGHT_FANFARE, then: back });
@@ -511,7 +519,8 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
       for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'cry' && e.id > 0) { const zz = A.plan && A.plan.zones ? A.plan.zones[e.region] : null; const sp = zz && zz.cry ? zz.cry(e.id) : e.id; if (sp) cry(sp, 'normal'); }
       const h = hitSoundBetween(before && before.inner, after && after.inner);
       if (h) sfx(h);
-      const cs = catchSoundBetween(before && before.inner, after && after.inner); if (cs) catchSfx(cs);   // [catch] [catch-fix] the ROM's own wobble / click / fanfare
+      const cs = catchSoundBetween(before && before.inner, after && after.inner); if (cs) catchSfx(cs);
+      const ds = demoSoundBetween(before, after); if (ds) catchSfx(ds, false);   // [teach] the catching demonstration's ball (its caught song is the line's own)   // [catch] [catch-fix] the ROM's own wobble / click / fanfare
       const z = after && after.run && A.plan && A.plan.zones ? A.plan.zones[after.run.region] : null;      // a zone on the second ROM: its SoulGold twin's cry
       const cryOf = z && z.cry ? z.cry : null;
       const ib = before && before.inner, ia = after && after.inner;

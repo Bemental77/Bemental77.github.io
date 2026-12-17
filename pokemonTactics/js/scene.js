@@ -1,7 +1,7 @@
 // pokemonTactics/js/scene.js -- THE ACTOR STAGE: town.js's view drawn from the ROM. The ROM map (world.renderView: its two layers, the border
 // beyond its edge), the people on it in their ROM overworld pictures and walk frames, the player (the Arena trainer's ROM look, else the ROM hero),
 // the ROM emote bubble, fades (the GBA's brightness blend), the ROM Pokemon picture a script shows (showmonpic), the ROM message box with the ROM
-// line as the script prints it, the yes / no window, and the FFT-style chapter card.
+// line as the script prints it, the yes / no window, the FFT-style chapter card, and [teach] the catching demonstration (town.js view.demo).
 //
 //   const S = createSceneArt({ ui, h, world, sgWorld, rom, ops, lookPaint });   // h = frame.js helpers
 //   S.draw(f, view, { look })        a town.js view onto a frame.js Frame
@@ -55,7 +55,7 @@ export function frlgPerson(uv, W, gfx, dir, step) {
   return { width, height, rgba };
 }
 
-export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg = null, lookPaint = null }) {
+export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg = null, lookPaint = null, ball = null /* [teach] (frame) -> the ROM Poke Ball sprite */ }) {
   const TEXT = ui.TEXT;
   const cache = new Map();
   function person(gfx, dir, step) {
@@ -137,6 +137,13 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
       ui.drawWindow(f, x, y, 64, 64);
       let sp = null; try { sp = ui.sprite(v.monpic.species, 'foe', { frame: 0 }); } catch (_e) { sp = null; }
       if (sp) f.blit(64, 64, sp.rgba, x, y + sp.yOffset - sp.elevation);
+    }
+    if (v.demo) {
+      // [teach] the catching demonstration: the wild Pokemon in the ROM picture window until the ball takes it, then the ROM ball (in flight, wobbling, shut)
+      const D = v.demo, W = D.win;
+      ui.drawWindow(f, W.x, W.y, W.w, W.h);
+      if (D.mon) { let sp = null; try { sp = ui.sprite(D.species, 'foe', { frame: 0 }); } catch (_e) { sp = null; } if (sp) f.blit(64, 64, sp.rgba, W.x, W.y + sp.yOffset - sp.elevation); }
+      if (D.ball && ball) { let b = null; try { b = ball(D.ball.frame | 0); } catch (_e) { b = null; } if (b) f.blit(b.w || 16, b.h || 16, b.rgba, D.ball.x, D.ball.y); }
     }
     if (v.msg) {
       const lines = screenAt(v.msg.screen, v.msg.shown);

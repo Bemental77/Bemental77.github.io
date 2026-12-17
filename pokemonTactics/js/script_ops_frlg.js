@@ -122,7 +122,16 @@ export const OPS_FRLG = Object.freeze({
   mapGroups: 0x72af04,                         // gMapGroups (world_frlg.js FW.mapGroups: the hack's table)
   /** The specials the beat path calls, by meaning (the rest return 0 and are reported once): 0x00 HealPlayerParty and 0x9E the nickname screen are
    *  pokefirered's gSpecials order (INFERRED); 0xD4 is read by Oak's later Pokedex check into 0x8005 / 0x8006 (meaning INFERRED: the Pokedex count). */
-  specials: Object.freeze({ 0x00: 'heal', 0x9e: 'nickname', 0xd4: 'dexCount', 0x174: 'none', 0x16f: 'none' }),
+  specials: Object.freeze({ 0x00: 'heal', 0x9e: 'nickname', 0xd4: 'dexCount', 0x174: 'none', 0x16f: 'none', 0x9d: 'catchDemo' }),
+  /** [teach] THE CATCHING DEMONSTRATION: special 0x9D is the old man's tutorial battle (MEASURED on this ROM: the `special` command (0x25)'s handler
+   *  loads gSpecials 0x15FD60; entry 0x9D's routine at 0x7F888 creates its Pokemon with movs r1 / movs r2 and sets battle type 0x200, pokefirered's
+   *  StartOldManTutorialBattle; catch_demo.js demoMon reads the species and level from that code at run time). The battle's ROM lines (file
+   *  offsets, found by decoding the battle string table at 0x3FE2xx and the intro string the code loads at 0xD7420): the wild-appeared line (B_DEF),
+   *  the old man's what-will-he-do line, the item-used line (B_LAST_ITEM; table entry 0x3FE314), the caught line with {PLAY_BGM}{PAUSE} (entry
+   *  0x3FE33C, the variant with no button prompt -- the one the tutorial prints: INFERRED from pokefirered). Their buffer codes: 6 the wild Pokemon,
+   *  0x16 the item. The ball the old man throws: item 4 (FireRed's ITEM_POKE_BALL; the tutorial controller's constant, INFERRED). */
+  catchDemo: Object.freeze({ special: 0x9d, specialCmd: 0x25, ball: 4, bufMon: 6, bufItem: 0x16, bgmCode: 0x0b,
+    text: Object.freeze({ appeared: 0x3fd284, what: 0x3fe6fa, used: 0x3fd65c, gotcha: 0x3fd7c0 }) }),
   objectGfxVarBase: 240, gfxVar0: 0x4010,      // a graphics id 240..255 is the value of var 0x4010 + (id - 240) (FireRed OBJ_EVENT_GFX_VAR_0)
   counterBehavior: 0x80,                       // MB_COUNTER: talk across it (INFERRED: pokefirered metatile_behaviors.h)
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x19, 0x1a],

@@ -15,6 +15,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | File | What it is |
 |---|---|
 | `index.html` | the page: the Arena's skeleton (header Home / Fullscreen / Controls, touch pad, status and hint lines, live region, Controls panel, ROM error screen) and one canvas |
+| `js/catch_demo.js` | the ROM's catching demonstration (FireRed's old man): its Pokemon read from the tutorial routine's code, its timeline (lines, throw, wobbles, the caught song), the ball's arc; played by `town.js` on the special's wait (RULES.md "Teaching the catch") |
 | `js/world.js` | the world map from the ROM: the region map picture (tiles, tilemap, palette), its nodes (the ROM's map sections and their boxes), the roads (ROM map connections + warps), each route's ROM wild table, the wild draw, the unlock order |
 | `story.manifest.json` | the campaign (story v1) + its `world` section (region-map / section / wild-table offsets; each node's id, kind, unlock count, ROM maps, stages, wild map, Center flag, wild-battle field): the starters' lab-script offsets, the rival's three trainerbattle offsets, the map-section name table, and each stage's map, rectangle, warp and trainers (ids, object / step-trigger indexes, script offsets). Numbers only |
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
@@ -169,6 +170,7 @@ THE STORY (Kanto, Ultra Violet; RULES.md "The story"). Each needs `gba/gbaWasm/r
 node tools/pokemonTactics_story_decode_test.mjs      # the engine table and beat file against the contract; every beat script statically walked + run headless
 node tools/pokemonTactics_story_lines_test.mjs       # each beat's ROM lines vs story.lines.golden.json (SHA-1 only; TACTICS_UPDATE=1 rewrites)
 node tools/pokemonTactics_story_gate_test.mjs        # chapters in order on the ROM vars, stage gates, NOT YET, the world map's STORY "!"
+node tools/pokemonTactics_teach_test.mjs             # the old man's catching demonstration (ROM code, lines, sounds, START), where wild Pokemon live, the BAG's balls, THROW's reason
 node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
 node tools/pokemonTactics_story_johto_test.mjs       # JOHTO: the Emerald table + Johto beat file vs the contract, every beat script walked, New Bark .. Falkner played (PNGs), 3 starters, Johto saves k=0..6

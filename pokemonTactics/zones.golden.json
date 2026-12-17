@@ -34,28 +34,28 @@
       "why": "owner: \"it's difficult to tell what is selected with the blue choice decisions\" -- the selected card / row now carries the ROM red selection ring (campaign_screen.js, polish ccf21214); then PREPARATIONS (track B): MAP and ITEMS chips beside BEGIN take the place of the stage-name header (the stage name moves to the MAP screen); then (saves track, F30 / F31) the cursor row is the only highlighted panel, deployed / benched are the words IN / OUT, and DEPLOY opens on BEGIN (F97)"
     },
     "cherrygrove-menu": {
-      "hash": "237c529a",
-      "why": "catch + mart integrated: Cherrygrove's menu gains the PC row (the ROM's \"Move Pokémon\", catch track) after POKEMON CENTER and the POKe MART row ([mart]): ten rows, so the window shows eight at the normal pitch and scrolls, a {DOWN} mark at its foot (campaign.js WMENU_ROWS; looked at: rows 1 Cherrygrove City .. SAVE, the arrow; scrolled to the end: Move Pokémon .. TITLE with the {UP} mark) (integrated v1 + catch: looked at again, the same frame) || saves track (F64 / F144 / F66): the node menu scrolls at 7 rows with the ROM {DOWN} arrow, a stage row is its number + ROM trainer title, the stage under the cursor is previewed (place, objective, foes, levels), the Center has a BOX row || integrated v1 (tfix-3 + catch + mart): the node menu scrolls at tfix-3's 7 rows and holds BOX (the one PC box) and Move Pokémon (the PC) and POKé MART; looked at: 1 Trainer ???, POKéMON CENTER, BOX, Move Pokémon, POKé MART, TRAINER, PARTY, the {DOWN} arrow"
+      "hash": "5a2d85d2",
+      "why": "catch + mart integrated: Cherrygrove's menu gains the PC row (the ROM's \"Move Pokémon\", catch track) after POKEMON CENTER and the POKe MART row ([mart]): ten rows, so the window shows eight at the normal pitch and scrolls, a {DOWN} mark at its foot (campaign.js WMENU_ROWS; looked at: rows 1 Cherrygrove City .. SAVE, the arrow; scrolled to the end: Move Pokémon .. TITLE with the {UP} mark) (integrated v1 + catch: looked at again, the same frame) || saves track (F64 / F144 / F66): the node menu scrolls at 7 rows with the ROM {DOWN} arrow, a stage row is its number + ROM trainer title, the stage under the cursor is previewed (place, objective, foes, levels), the Center has a BOX row || integrated v1 (tfix-3 + catch + mart): the node menu scrolls at tfix-3's 7 rows and holds BOX (the one PC box) and Move Pokémon (the PC) and POKé MART; looked at: 1 Trainer ???, POKéMON CENTER, BOX, Move Pokémon, POKé MART, TRAINER, PARTY, the {DOWN} arrow || teach track: an open node with a ROM wild table is marked with the ground its wild Pokemon stand on (Route 29: tall grass, 8x8 in a 1-px frame); looked at, the only pixels changed are that 10x10 square (diffed against the frame drawn by prod's campaign_screen.js)"
     },
     "battle": {
       "hash": "2569b6dd",
       "why": "owner: \"Where the fuck is all the story?\" / audit F62+F127 -- the rival's intro line now carries a name plate (his ROM class and name) and the ROM \"more\" arrow, and every unit has its side mark and HP gauge (F25/F28: nothing told your units from the foes) (kept in the v1 merge: tfix-2's entry, LOOKED at again -- the rival's intro with the plate \"Trainer ???\" above the message, vs the plate-less frame of prod) || tfix-4 battle presentation (F164 / F93): nobody stands on the map before the send-out (the rival's Pokemon is not drawn yet while his first line is read), and the line types itself in at the ROM's text speed (looked at against the frame the code before drew: only the hidden unit and the dots typed so far differ) || [fh] FFT facing (track D, rule feature fh): each unit's ROM overworld sprite looks the way it faces -- at the start of a battle, toward the nearest unit of the other side (facing.js fillFaces) -- instead of always down; with the sprite direction forced down the frame is the code before the zones' exactly (checked 2026-12-16) || integrated v1 after tr3-d (fh / charge / rescue): looked at -- the rival's plate 'Trainer ???' above his typed ROM line with the more arrow, nobody on the map yet; the exact pixel change against the earlier hash was not isolated"
     },
     "world": {
-      "hash": "cc7c7e32",
-      "why": "saves track (F38 / F63): the ROM squares that are no node of this game are stepped back by BLDY, and a NEXT window names the next stage and its trainer"
+      "hash": "67e772d6",
+      "why": "saves track (F38 / F63): the ROM squares that are no node of this game are stepped back by BLDY, and a NEXT window names the next stage and its trainer || teach track: an open node with a ROM wild table is marked with the ground its wild Pokemon stand on (Route 29: tall grass, 8x8 in a 1-px frame); looked at, the only pixels changed are that 10x10 square (diffed against the frame drawn by prod's campaign_screen.js)"
     },
     "walking": {
-      "hash": "6cb3e0c7",
-      "why": "saves track (F38 / F63): the squares that are no node stepped back by BLDY; the NEXT window"
+      "hash": "6ee766db",
+      "why": "saves track (F38 / F63): the squares that are no node stepped back by BLDY; the NEXT window || teach track: an open node with a ROM wild table is marked with the ground its wild Pokemon stand on (Route 29: tall grass, 8x8 in a 1-px frame); looked at, the only pixels changed are that 10x10 square (diffed against the frame drawn by prod's campaign_screen.js)"
     }
   },
   "frames": {
     "title": "4be7d3af",
     "zone-johto": "7974a5cc",
     "zone-kanto-loading": "bb4a3dd4",
-    "kanto-world": "7f5bb990",
+    "kanto-world": "ee8e5b2a",
     "kanto-forest-menu": "32465636",
-    "johto-world": "887db675"
+    "johto-world": "2ee82a9d"
   }
 }

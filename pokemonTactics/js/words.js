@@ -375,6 +375,15 @@ export const WORDS = Object.freeze({
   txDangerShow: 'SHOW DANGER',
   txDangerHide: 'HIDE DANGER',
   txHoldB: 'HOLD B: FAST',
+  // [teach] begin -- where and how to catch (RULES.md "Teaching the catch"): the world map's WILD POKeMON box, the BAG's Poke Balls
+  wildChance: 'ON ARRIVAL {n}%',
+  wildHint: 'WEAKEN, THEN THROW',
+  ballHint: 'USE THROW IN A WILD BATTLE',
+  owWildHint: 'CATCH THEM ON THE WORLD MAP',
+  cNoBall: 'NO BALLS',
+  cNoWild: 'NO WILD ONES',
+  cTooFar: 'WITHIN 2 CELLS',
+  // [teach] end
   // [catch] begin -- catching (RULES.md "Catching"): the THROW row, the catch forecast, the catches screen, the PC box
   cThrow: 'THROW',
   cCatch: 'CATCH',
