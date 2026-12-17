@@ -3,7 +3,8 @@
 //
 // WHO IT IS FOR. A computer with a mouse and keyboard: the touch pad is off (boot.js touchPad false) and the page is in its full layout (body[data-full="1"],
 // screenfit.js createFullscreen) and not laid out as a phone held sideways. Then body[data-pcfull="1"] is set and:
-//   * THE PICTURE (pcFullScale). The whole screen is the room: no header, no hint lines, a black surround, the picture centred. The scale is a WHOLE number of
+//   * THE PICTURE (pcFullScale). the fill patch: it FILLS the screen's limiting side (the exact fit, nearest neighbour) -- the whole-number rule below was v1.0.2's.
+//     The whole screen is the room: no header, no hint lines, a black surround, the picture centred. The scale WAS a WHOLE number of
 //     device pixels per source pixel (every GBA pixel the same size: k x k, nearest neighbour), the largest that fits: k = floor(min(W / 240, H / 160)) in device
 //     pixels. That is kept while it covers at least PC_WHOLE_MIN (80 %) of the screen's limiting side, which every whole scale from 4 up always does
 //     (k / (k + 1) >= 0.8): 1920x1080 -> 6x (1440x960), 1366x768 -> 4x (960x640), 2560x1440 -> 9x (2160x1440, the full height), 1280x720 -> 4x (960x640).
@@ -31,12 +32,18 @@ export const IDLE_MS = 2000;          // the overlay and the mouse cursor hide t
  * -> { k, cssW, cssH, whole, left, top }  k = device pixels per source pixel; left / top = the picture's corner in css px, on a whole device pixel.
  */
 export function pcFullScale({ vw, vh, dpr = 1 }) {
+  // (the fill patch, the owner: "why isnt full screen actually full screen?") the picture FILLS the screen's limiting side: the exact fit, not the whole scale
+  // under it (1920x1080 and 2560x1080: 6.75x = 1620x1080, the full height). It is drawn nearest neighbour (image-rendering: pixelated), so a source
+  // pixel is k or k + 1 device pixels and never blurred; a room smaller than the picture keeps screenfit.js fitScale's 1:1 floor.
   const d = dpr > 0 ? dpr : 1;
   const exact = Math.min((vw * d) / SCREEN_W, (vh * d) / SCREEN_H);
-  const whole = Math.floor(exact + 1e-9);
   let s;
-  if (whole >= 1 && whole / exact >= PC_WHOLE_MIN) s = { k: whole, cssW: (SCREEN_W * whole) / d, cssH: (SCREEN_H * whole) / d, whole: true };
-  else s = fitScale({ availW: vw, availH: vh, dpr: d });
+  if (!(exact >= 1)) s = fitScale({ availW: vw, availH: vh, dpr: d });
+  else {
+    const devW = Math.min(Math.round(vw * d), Math.floor(SCREEN_W * exact + 1e-6)), devH = Math.min(Math.round(vh * d), Math.round((devW * SCREEN_H) / SCREEN_W));
+    const k = devW / SCREEN_W;
+    s = { k, cssW: devW / d, cssH: devH / d, whole: Math.abs(k - Math.round(k)) < 1e-9 };
+  }
   const snap = (v) => Math.max(0, Math.round(v * d) / d);
   return { ...s, left: snap((vw - s.cssW) / 2), top: snap((vh - s.cssH) / 2) };
 }

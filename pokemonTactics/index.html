@@ -117,7 +117,10 @@
     body[data-pcfull="1"] #keys, body[data-pcfull="1"] #romStatus, body[data-pcfull="1"] #note, body[data-pcfull="1"] #fullExit { display: none; }
     body[data-pcfull="1"] #play { position: fixed; inset: 0; display: block; }
     body[data-pcfull="1"] #screenWrap { position: absolute; inset: 0; margin: 0; width: auto; max-width: none; display: flex; align-items: center; justify-content: center; background: #000; }
-    body[data-pcfull="1"] canvas#hub { position: absolute; margin: 0; }
+    /* the page's Export save / Import save (the save-link patch): a wide window only; a phone has OPTIONS > EXPORT SAVE / IMPORT SAVE and opens a save link directly */
+    @media (max-width: 760px) { #exportBtn, #importBtn { display: none; } }
+    body[data-pcfull="1"] #exportBtn, body[data-pcfull="1"] #importBtn { display: none; }
+    body[data-pcfull="1"] canvas#hub { position: absolute; margin: 0; image-rendering: pixelated; image-rendering: crisp-edges; }
     /* the picture is the only thing on the screen and always has the keyboard here: no focus ring drawn over its edge (the overlay's buttons keep theirs) */
     body[data-pcfull="1"] canvas#hub:focus-visible { outline: none; }
     body[data-pcfull="1"] #top {
@@ -138,6 +141,8 @@
     <button id="fullBtn" class="textbtn iconbtn" type="button" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen"><svg class="ic ic-enter" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg><svg class="ic ic-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
     <div class="tools">
       <button id="controlsBtn" class="textbtn" type="button" title="Keyboard, controller and touch settings">Controls</button>
+      <button id="exportBtn" class="textbtn" type="button" title="Export your save: a file, plus a link that carries it (text it to yourself to play on another device)">Export save</button>
+      <button id="importBtn" class="textbtn" type="button" title="Import a save file">Import save</button>
     </div>
     <!-- the audio bar (mute + master volume, the SOUND panel's Master): the Arena's js/audiobar.js fills this in once the sound is up (boot.js) -->
     <div id="audioBar" class="audiobar" data-page="tactics" data-pending="1"></div>

@@ -32,23 +32,22 @@ const { DEFAULT_KEYS, MUTE_KEY } = await mod('input.js');
 
 /* ------------------------------------------------------------------------------------------------ Node */
 const SIZES = [
-  { name: '1920x1080', w: 1920, h: 1080, dpr: 1, k: 6 },
-  { name: '1366x768', w: 1366, h: 768, dpr: 1, k: 4 },
+  { name: '1920x1080', w: 1920, h: 1080, dpr: 1, k: 6.75 },
+  { name: '2560x1080', w: 2560, h: 1080, dpr: 1, k: 6.75 },
+  { name: '1366x768', w: 1366, h: 768, dpr: 1, k: 4.8 },
   { name: '2560x1440', w: 2560, h: 1440, dpr: 1, k: 9 },
-  { name: '1280x720', w: 1280, h: 720, dpr: 1, k: 4 },
-  { name: '1536x864@1.25', w: 1536, h: 864, dpr: 1.25, k: 6 },
+  { name: '1280x720', w: 1280, h: 720, dpr: 1, k: 4.5 },
+  { name: '1536x864@1.25', w: 1536, h: 864, dpr: 1.25, k: 6.75 },
 ];
 for (const s of SIZES) {
   const r = pcFullScale({ vw: s.w, vh: s.h, dpr: s.dpr });
-  c.eq([r.k, r.whole], [s.k, true], 'pcFullScale ' + s.name + ': the largest whole scale, ' + s.k + 'x', J(r));
+  c.eq(r.k, s.k, 'pcFullScale ' + s.name + ': the picture FILLS the screen (v1.0.3, the owner: "why isnt full screen actually full screen?"), ' + s.k + 'x', J(r));
+  c.ok(Math.abs(r.cssH - s.h) < 1 / s.dpr + 1e-6 || Math.abs(r.cssW - s.w) < 1 / s.dpr + 1e-6, 'pcFullScale ' + s.name + ': it touches the limiting side of the screen', J(r));
   c.ok(r.cssW <= s.w && r.cssH <= s.h, 'pcFullScale ' + s.name + ': the picture fits the screen', J(r));
   c.ok(Number.isInteger(+(r.left * s.dpr).toFixed(6)) && Number.isInteger(+(r.top * s.dpr).toFixed(6)), 'pcFullScale ' + s.name + ': its corner is on a whole device pixel', J(r));
   c.ok(Math.abs(r.left - (s.w - r.cssW) / 2) <= 1 / s.dpr && Math.abs(r.top - (s.h - r.cssH) / 2) <= 1 / s.dpr, 'pcFullScale ' + s.name + ': centred', J(r));
 }
-// every whole scale from 4x up covers >= PC_WHOLE_MIN of the limiting side, so a PC screen always gets a whole scale
-for (let k = 4; k <= 16; k++) c.ok(k / (k + 1 - 1e-9) >= PC_WHOLE_MIN, 'a whole scale of ' + k + 'x always covers >= ' + PC_WHOLE_MIN + ' of the room');
-{ const r = pcFullScale({ vw: 700, vh: 450, dpr: 1 }); c.ok(!r.whole && Math.abs(r.cssH - 450) < 1e-6, 'pcFullScale 700x450 (whole 2x would leave 29 % empty): the picture fills the room (screenfit.js fitScale)', J(r)); }
-{ const r = pcFullScale({ vw: 760, vh: 500, dpr: 1 }); c.eq([r.k, r.whole], [3, true], 'pcFullScale 760x500: 3x (whole, 96 % of the height)', J(r)); }
+{ const r = pcFullScale({ vw: 700, vh: 450, dpr: 1 }); c.ok(Math.abs(r.cssH - 450) < 1e-6, 'pcFullScale 700x450: the picture fills the room', J(r)); }
 const ev = (code, key, mods = {}) => ({ code, key, ctrlKey: false, metaKey: false, altKey: false, ...mods });
 c.eq(pageKeyOf(ev('KeyF', 'f')), 'full', 'pageKeyOf: F = fullscreen');
 c.eq(pageKeyOf(ev('KeyF', 'F', { shiftKey: true })), 'full', 'pageKeyOf: Shift+F = fullscreen too');
@@ -218,12 +217,13 @@ async function desktopArm(page) {
       c.eq([png.w, png.h], [Math.round(s.w * s.dpr), Math.round(s.h * s.dpr)], s.name + ': the screenshot is in device pixels');
       // (the canvas has the keyboard: its focus ring is not drawn in PC fullscreen, so the whole picture, edges included, is compared)
       c.eq(await page.eval(`[document.activeElement.id, getComputedStyle(document.getElementById('hub')).outlineStyle]`), ['hub', 'none'], s.name + ': the canvas has the keyboard and no focus ring over the picture');
-      let bad = 0, n = 0; const k = want.k, x0 = Math.round(want.left * s.dpr), y0 = Math.round(want.top * s.dpr), R = 0;
-      for (let y = R; y < 160 * k - R; y++) for (let x = R; x < 240 * k - R; x++) {
-        const si = ((y0 + y) * png.w + (x0 + x)) * 4, fi = ((y / k | 0) * 240 + (x / k | 0)) * 4; n++;
-        if (Math.abs(png.rgba[si] - frame[fi]) > 2 || Math.abs(png.rgba[si + 1] - frame[fi + 1]) > 2 || Math.abs(png.rgba[si + 2] - frame[fi + 2]) > 2) bad++;
+      let bad = 0, n = 0; const k = want.k, x0 = Math.round(want.left * s.dpr), y0 = Math.round(want.top * s.dpr), R = 0, W = Math.round(240 * k), Hh = Math.round(160 * k);
+      const near = (si, fx, fy) => { for (const dy of [0, -1, 1]) for (const dx of [0, -1, 1]) { const X = fx + dx, Y = fy + dy; if (X < 0 || Y < 0 || X > 239 || Y > 159) continue; const fi = (Y * 240 + X) * 4; if (Math.abs(png.rgba[si] - frame[fi]) <= 2 && Math.abs(png.rgba[si + 1] - frame[fi + 1]) <= 2 && Math.abs(png.rgba[si + 2] - frame[fi + 2]) <= 2) return true; } return false; };
+      for (let y = R; y < Hh - R; y++) for (let x = R; x < W - R; x++) {
+        const si = ((y0 + y) * png.w + (x0 + x)) * 4; n++;
+        if (!near(si, Math.min(239, Math.floor(x / k)), Math.min(159, Math.floor(y / k)))) bad++;
       }
-      const edge = [[x0 - 1, y0 + 5], [x0 + 240 * k, y0 + 5]].filter(([x]) => x >= 0 && x < png.w).map(([x, y]) => Array.from(png.rgba.subarray((y * png.w + x) * 4, (y * png.w + x) * 4 + 3)));
+      const edge = [[x0 - 1, y0 + 5], [x0 + W, y0 + 5]].filter(([x]) => x >= 0 && x < png.w).map(([x, y]) => Array.from(png.rgba.subarray((y * png.w + x) * 4, (y * png.w + x) * 4 + 3)));
       c.eq(bad, 0, s.name + ': on screen every source pixel is one ' + k + 'x' + k + ' block of its own colour (' + n + ' device pixels compared with the canvas frame)');
       c.ok(edge.every((p) => p[0] === 0 && p[1] === 0 && p[2] === 0), s.name + ': black right beside the picture', J(edge));
     }

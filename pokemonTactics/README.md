@@ -286,6 +286,10 @@ checks both and that no other file of the game writes the number.
 - **v1.0.1**: the owner's first phone playtest fixes (2026-12-16): the player faces right when walking right; the battle music starts
   when the first rival battle starts; screens and boxes change with the ROM's fades instead of flashing or cutting; a Pokemon turns to
   the facing chosen for it. The version is shown on the start screen from this release on.
+- **v1.0.3** (2026-12-16): PC fullscreen FILLS the screen (the owner: "why isnt full screen actually full screen?"): the exact fit of the screen's height or width, drawn
+  nearest neighbour (2560x1080 and 1920x1080: 1620x1080), not the whole-number scale under it; and EXPORT SAVE also gives a SAVE LINK ("or when exporting - it
+  can provide a link"): the save rides inside the link's #fragment (deflated, never sent to the server), shared from a phone's share sheet or copied on a PC; opening
+  it on any device loads that save (the runs it replaces are kept aside). Export save / Import save buttons in the page bar on a wide window.
 - **v1.0.2**: wild Pokemon start near the squad (2026-12-16; the owner: "boy the wild pokemon sure start very far away"): in a wild
   battle each wild Pokemon starts 2 to 4 walking steps from the nearest squad cell, never next to it, preferring the ROM's tall grass
   (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).
