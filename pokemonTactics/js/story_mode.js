@@ -428,6 +428,27 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (!w || !m.inside(w.x, w.y + 1) || m.collision[(w.y + 1) * m.width + w.x]) return null;
     return { map: mp, x: w.x, y: w.y + 1, dir: 'down' };
   }
+  /** (the water fix, the owner: "Hitting story button in cerulean city before beating the rival spawns you in the water... it has be soft locked now") a
+   *  saved place the player could not walk from: no map, outside it, a wall that is no warp (a door the player stands in after a warp is one), water
+   *  the story cannot SURF on yet (town.js blockedAt's rule), or a tile shut in by those with no warp and no map edge to leave by. -> true when it is */
+  function stuckAt(S, at) {
+    if (!at || !at.map || !Number.isInteger(at.x) || !Number.isInteger(at.y)) return true;
+    let m = null; try { m = world.map(at.map.group, at.map.num); } catch (_e) { m = null; }
+    if (!m || !m.inside(at.x, at.y)) return true;
+    const water = ops.waterBehaviors || [], surf = !!(ops.surfItem && S && S.items && (S.items[String(ops.surfItem)] | 0) > 0);
+    const warp = new Set(((m.events && m.events.warps) || []).map((w) => w.x + ',' + w.y));
+    const shut = (x, y) => { const i = y * m.width + x; return (m.collision[i] && !warp.has(x + ',' + y)) || (water.includes(m.behavior[i]) && !(surf && m.behavior[i] !== ops.waterfallBehavior)); };
+    if (shut(at.x, at.y)) return true;
+    const seen = new Set([at.x + ',' + at.y]), q = [[at.x, at.y]];
+    while (q.length) {
+      const [x, y] = q.shift();
+      if (warp.has(x + ',' + y) || x === 0 || y === 0 || x === m.width - 1 || y === m.height - 1 || seen.size > 8) return false;
+      for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (seen.has(k) || !m.inside(nx, ny) || shut(nx, ny)) continue; seen.add(k); q.push([nx, ny]); }
+    }
+    return true;
+  }
+  /** the first of `places` the player can walk from (stuckAt) -> a copy, or null */
+  const firstFree = (S, ...places) => { for (const p of places) if (p && !stuckAt(S, p)) return clone(p); return null; };
   function enterNode(c, nodeId, api, fx, { atNode = false, chapter: chapterId = null } = {}) {
     const S = SOf(c); repair(c, api, fx); bind(c, api, fx);   // (merge: the Pewter fix) every won stage's ROM post-battle script run once
     // [story:parts] a side chapter named by the STORY row: walked from its start; the world map again when its `until` holds (progress)
@@ -445,7 +466,13 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (!a || !a.walk) return false;
     // only for a chapter with no start of its own (a chapter's designed start, e.g. Violet's gate with its EXP. SHARE scene, is never bypassed)
     const here = atNode && !a.start && S.at && inArea(a.area, S.at.map) && !(nodeOf(nodeId) || { maps: [] }).maps.some((q) => q[0] === S.at.map.group && q[1] === S.at.map.num) ? nodeSpot(a, nodeId) : null;
-    const at = here || (S.at && inArea(a.area, S.at.map) ? S.at : a.start || S.at || beatFile.start);
+    let at = here || (S.at && inArea(a.area, S.at.map) ? S.at : a.start || S.at || beatFile.start);
+    // (the water fix) a saved place the player cannot walk from (water: the Cerulean report) is never entered: the chapter's own start, else the town's
+    // spot, else the file's start -- and the save is mended there, so a run already stuck that way walks again on its next STORY / CONTINUE
+    if (stuckAt(S, at)) {
+      const to = firstFree(S, a.start, nodeSpot(a, nodeId), beatFile.start);
+      if (to) { fx.push({ type: 'storyUnstuck', from: clone(at), to: clone(to), chapter: a.id }); at = to; S.at = clone(to); }
+    }
     enterAt(c, at, a);
     c.scene = 'ow';
     if (!(S.carded || []).includes(a.id)) card(c, a, 'ow');            // a chapter's first steps open on its card
