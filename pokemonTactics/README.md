@@ -291,6 +291,9 @@ checks both and that no other file of the game writes the number.
   (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).
   Also in v1.0.2: a volume control one click away in the page bar (mute + master slider, the same setting as the SOUND panel) and a
   better fullscreen on a PC (the owner: "having the volume slider handy and full screen can be improved on pc").
+- **v1.0.3**: every boss battle is a ROUT (2026-12-16; the owner: "all pokemon need to die... duh"): the story stages that were DEFEAT
+  (Falkner, Sage Li, Brock, the Mt. Moon fossil trainer, Misty) are won only when every foe is down (rule feature `rout`, RULES.md
+  "Objectives"; a battle saved before it keeps its DEFEAT). Test: `node tools/pokemonTactics_blockers_test.mjs`.
 
 ## v1
 

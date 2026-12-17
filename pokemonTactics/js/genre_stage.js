@@ -7,12 +7,12 @@
 //   trainers[i].ai   'charge' | 'hold' | 'zone' | 'guard' | 'boss' (ai_tags.js); default 'zone' for a story trainer
 //
 //   extraFoes(entry, region, stageIdx)                                   -> [{ species, level }] (world.js drawWild) or []
-//   applyStage(pack, { entry, trainers, units, stage, extra })           -> { units, objective, aiTags, turnLimit, bossName }
+//   applyStage(pack, { entry, trainers, units, stage, extra, feat })         -> { units, objective, aiTags, turnLimit, bossName }
 // Pure ES module. NOTHING ROM-DERIVED IS WRITTEN HERE.
 
 import { drawWild, nodeOfStage } from './world.js';
 import { wildUnits } from './units.js';
-import { resolve } from './objective.js';
+import { resolve, specOf } from './objective.js';
 import { fnv1a } from './sim.js';
 
 export function extraFoes(entry, region, stageIdx) {
@@ -23,7 +23,7 @@ export function extraFoes(entry, region, stageIdx) {
   return drawWild(node.wild, parseInt(fnv1a('extraWild:' + entry.id), 16) >>> 0, n).foes.map((f) => ({ species: f.species, level: f.level }));
 }
 
-export function applyStage(pack, { entry, trainers, units, stage, extra = [] }) {
+export function applyStage(pack, { entry, trainers, units, stage, extra = [], feat = null }) {   // [blockers:rout] feat: the battle's rule features
   let out = units.slice();
   if (Number.isInteger(entry.foeCap) && entry.foeCap > 0) {
     let k = 0;
@@ -35,8 +35,9 @@ export function applyStage(pack, { entry, trainers, units, stage, extra = [] }) 
     for (const u of wildUnits(pack, extra, anchor)) { u.slot = first + (u.slot | 0); u.id = 'F' + u.slot; u.trainer = trainers.length; u.extra = true; out.push(u); }
   }
   const W = stage.raw.w;
-  const objective = resolve(entry.objective || null, out, (x, y) => (y - stage.rect.y) * W + (x - stage.rect.x));
+  const spec = specOf(entry.objective || null, feat);   // [blockers:rout] a DEFEAT stage is a ROUT under the rule feature 'rout'
+  const objective = resolve(spec, out, (x, y) => (y - stage.rect.y) * W + (x - stage.rect.x));
   const aiTags = { trainers: (entry.trainers || []).map((t) => t.ai || 'zone') };
-  const bossTrainer = objective && objective.kind === 'boss' ? trainers[entry.objective.trainer | 0] : null;
+  const bossTrainer = objective && objective.kind === 'boss' ? trainers[spec.trainer | 0] : null;
   return { units: out, objective, aiTags, turnLimit: Number.isInteger(entry.turnLimit) && entry.turnLimit > 0 ? entry.turnLimit : null, bossName: bossTrainer ? bossTrainer.trainer.name : null };
 }

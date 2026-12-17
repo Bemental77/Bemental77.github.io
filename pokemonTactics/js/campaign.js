@@ -60,6 +60,7 @@ import { word as wordOf } from './words.js';
 import { speedOf, nextSpeed } from './tempo.js';
 import { animOf } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
+import { specOf } from './objective.js';   // [blockers:rout]
 // [trackA:fainting] begin
 import { FAINT_MODES, DEFAULT_MODE, fallenOf, leave } from './fainting.js';
 // [trackA:fainting] end
@@ -321,7 +322,7 @@ export function createCampaign(host) {
     if (Number.isInteger(e.foeCap) && e.foeCap > 0) mons = mons.slice(0, e.foeCap);
     let extra = []; try { extra = extraWild(e, s); } catch (_e) { extra = []; }
     for (const x of extra) mons.push(x.level);
-    const lo = Math.min(...mons), hi = Math.max(...mons), ob = e.objective || null, k = ob && ob.kind;
+    const lo = Math.min(...mons), hi = Math.max(...mons), ob = specOf(e.objective || null, RULE_FEATURES) /* [blockers:rout] a new battle's objective */, k = ob && ob.kind;
     const goal = k === 'boss' ? word('txBoss') : k === 'seize' ? word('txSeize') : k === 'defend' ? word('txDefend', { n: ob.turns | 0 }) : k === 'survive' ? word('txSurvive', { n: ob.turns | 0 }) : word('txRout');
     const boss = k === 'boss' && ts[ob.trainer | 0] ? ts[ob.trainer | 0].trainer.name : '';
     return { place: st.name, goal, boss, foes: word('foeCount', { n: mons.length }), levels: mons.length ? (lo === hi ? '{LV}' + lo : '{LV}' + lo + '-' + hi) : '' };

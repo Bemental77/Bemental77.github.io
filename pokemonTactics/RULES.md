@@ -540,13 +540,17 @@ miss ignores AVO. Elevation 0 and 15 are the ROM's "any level" and never count a
 | Objective | Win | Lose |
 |---|---|---|
 | ROUT (default; old saves) | every foe down | every unit of yours down |
-| DEFEAT (boss) | the trainer's STRONGEST Pokemon (the highest level, ties to the later one: the BOSS) down; the others may still stand | routed |
+| DEFEAT (boss; only a battle saved before v1.0.3) | the trainer's STRONGEST Pokemon (the highest level, ties to the later one: the BOSS) down; the others may still stand | routed |
 | SURVIVE n TURNS | the start of your phase on turn n+1 | routed |
 | HOLD THE MARK n TURNS (defend) | as SURVIVE | routed, or a foe on the mark when a phase ends |
 | SEIZE | a unit of yours ends its action on the mark | routed |
 
 The objective is shown as a banner when the battle opens and on STATUS (map menu), with the turn count, ALLY n, FOE n and every unit by Speed.
-Story content: Violet Gym and Sprout Tower 3F are DEFEAT (Falkner's Pidgeotto; Sage Li's Bellsprout); Route 31 is SURVIVE 6 TURNS with 2 extra wild
+**Every boss battle is a ROUT (v1.0.3, rule feature `rout`; the owner: "all pokemon need to die... duh").** The stages the manifest marks DEFEAT
+(Violet Gym / Falkner, Sprout Tower 3F / Sage Li, Pewter Gym / Brock, Mt. Moon B2F / the fossil trainer, Cerulean Gym / Misty) are won only when
+every foe is down; STATUS and the opening banner say DEFEAT ALL FOES. DEFEAT stays in the engine (objective.js `boss`) ONLY for a battle saved
+before `rout`, which resumes and replays under the objective it began with. No new battle uses it.
+Story content (the manifest's objectives; DEFEAT is played as ROUT, above): Violet Gym and Sprout Tower 3F are DEFEAT (Falkner's Pidgeotto; Sage Li's Bellsprout); Route 31 is SURVIVE 6 TURNS with 2 extra wild
 Pokemon from the route's ROM land table; Route 30 fields 4 foes. Cherrygrove (the rival, a lone starter against his) is SURVIVE 3 TURNS against a
 CHARGING rival: the opening lesson is to last (step back, Leer, trade on your terms), not to win a coin-flip duel; beating him still wins. Sprout Tower 2F is SEIZE the ladder up (the stage starts at the west ladder, the
 floor the ROM joins to it, against the sage there and 2 extra wild Pokemon; the walled-off centre floor is not part of it). Kanto: Brock and Misty are
@@ -903,3 +907,4 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.0.1**: the owner's phone playtest fixes: facing right when walking right, the first rival battle's music from its start, fades
   in place of flashes and cuts between screens and boxes, a Pokemon turning to its chosen facing; the version on the start screen.
 - **v1.0.2**: wild Pokemon start 2 to 4 walking steps from the squad ("Wild placement", rule feature `near`).
+- **v1.0.3**: every boss stage is a ROUT, every foe down ("Objectives", rule feature `rout`).

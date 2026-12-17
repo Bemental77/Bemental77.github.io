@@ -138,7 +138,7 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   const stage = loadCampaignStage(world, entry);
   // [genre:stage] begin -- the manifest's objective, AI tags, turn limit, foe cap and extra wild Pokemon (genre_stage.js)
   const raw0 = [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)];
-  const gx = plain ? { units: raw0, objective: null, aiTags: null, turnLimit: null, bossName: null, plain: true } : applyStage(pack, { entry, trainers, stage, extra, units: raw0 });   // (plain: the old unit list, so its command log replays)
+  const gx = plain ? { units: raw0, objective: null, aiTags: null, turnLimit: null, bossName: null, plain: true } : applyStage(pack, { entry, trainers, stage, extra, units: raw0, feat /* [blockers:rout] */ });   // (plain: the old unit list, so its command log replays)
   // [genre:stage] end
   // [mapx:stage] begin -- fog of war and the reinforcement waves (mapx_stage.js); a wave trainer reads no intro (it is not on the map yet)
   const mx = mapx && !plain ? applyMapx(pack, world, { entry, stage, units: gx.units, trainers, wild: mapx.wild || [] }) : { units: gx.units, fog: null, waves: null, late: [] };
