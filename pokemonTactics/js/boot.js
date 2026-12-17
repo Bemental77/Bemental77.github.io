@@ -27,7 +27,8 @@ import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
-import { fallbacks, HINTS, word } from './words.js';
+import { fallbacks, HINTS, word, versionLabel } from './words.js';
+import { GAME_VERSION } from './version.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
 import { createPresenter, keyOf } from './present.js';
@@ -57,7 +58,7 @@ async function main() {
   const $ = (id) => document.getElementById(id);
   const canvas = $('hub'), ctx = canvas.getContext('2d', { alpha: false });
   const els = { boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
-  const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null };
+  const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null, version: GAME_VERSION };
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
@@ -792,7 +793,7 @@ async function main() {
     els.boot.hidden = true; els.err.hidden = true; canvas.hidden = false;
     document.body.dataset.state = 'ready';
     if (errNav) { try { errNav.disable(); } catch (_e) { /* ignore */ } }
-    els.status.textContent = 'ROM verified: Pokemon SoulGold v1.1.1 (SHA-256 ' + sha256.slice(0, 8) + '...). Everything on screen is drawn from it; nothing is uploaded.';
+    els.status.textContent = 'Pokemon Tactics ' + versionLabel() + '. ROM verified: Pokemon SoulGold v1.1.1 (SHA-256 ' + sha256.slice(0, 8) + '...). Everything on screen is drawn from it; nothing is uploaded.';
     if (hook.uv && hook.uv.state === 'ready') els.status.textContent += ' Kanto: Pokemon Ultra Violet verified (SHA-256 ' + hook.uv.sha256.slice(0, 8) + '...).';   // it arrived during the boot (a stored Kanto run)
     if (hook.uvSaveBlocked) {     // a Kanto run is kept but cannot be played: say so on the page (#note, under the picture) and why
       const msg = 'Your Kanto run is saved and kept, but it needs Pokemon Ultra Violet, which could not be loaded this visit. A NEW GAME will not replace it; reload to try again.';

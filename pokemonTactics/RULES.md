@@ -892,3 +892,12 @@ cost and the old reach, byte-identical. A VERSUS peer without `fh` is refused (i
 - `charge` and `rescue` are names in the one feature list. A battle saved before them resumes under its own rules: the two-turn moves stay
   greyed and there is no RESCUE. Versus peers whose feature lists differ refuse each other, and the notice says OTHER GAME VERSION / RELOAD BOTH
   PAGES (not TEAM REFUSED, which is kept for a team that breaks the rules); a peer on another ROM gets OTHER ROM.
+
+## Versions
+
+`js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
+bottom-right corner (ROM font, words.js `version`) and the page's line under the picture names it.
+
+- **v1**: the first live release (2026-12-16): catching, the Kanto and Johto story chapters.
+- **v1.0.1**: the owner's phone playtest fixes: facing right when walking right, the first rival battle's music from its start, fades
+  in place of flashes and cuts between screens and boxes, a Pokemon turning to its chosen facing; the version on the start screen.
