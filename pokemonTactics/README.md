@@ -289,6 +289,8 @@ checks both and that no other file of the game writes the number.
 - **v1.0.2**: wild Pokemon start near the squad (2026-12-16; the owner: "boy the wild pokemon sure start very far away"): in a wild
   battle each wild Pokemon starts 2 to 4 walking steps from the nearest squad cell, never next to it, preferring the ROM's tall grass
   (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).
+  Also in v1.0.2: a volume control one click away in the page bar (mute + master slider, the same setting as the SOUND panel) and a
+  better fullscreen on a PC (the owner: "having the volume slider handy and full screen can be improved on pc").
 
 ## v1
 
