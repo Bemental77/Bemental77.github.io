@@ -124,21 +124,21 @@ The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, 
 |---|---|---|
 | Title, starter | 413 MUS-TITLE | music_map.js `title` |
 | World map, party | the node's map music: u16 at +16 of its first map's ROM header (New Bark 811, Route 29 818, Cherrygrove 812, Routes 30/31 819, Violet 813, Sprout Tower 844) | pokeemerald MapHeader.music |
-| Preparations | the battle map's header music (Violet Gym 837) | same |
+| Preparations (deploy, its MAP and ITEMS) | the battle's own song (next row): the ROM starts it with the battle transition, so it plays from the first frame of the battle start and BEGIN goes on with it (no restart) | pokefirered / pokeemerald BattleSetup_Start* -> PlayMapChosenOrBattleBGM |
 | Battle | GetBattleBGM by trainer class: wild 887, rival (50) 890, Leader / Elite Four (32 / 31) 889, Champion (38) 895, Rocket (68 / 80) 891, others 888 | ROM code @0x081EFBEC |
 | Win | Leader 354, others (and a wild win, INFERRED) 899 | victory handler @0x0808B810 |
 | EXP | level-up fanfare 947 / evolved 950, then the victory music | sFanfares |
 | Lost | 391 (the ROM's only sad fanfare; a design choice) | music_map.js `defeat` |
 | Pokemon Center | heal fanfare 946, then 400 MUS-POKE-CENTER | sFanfares, name table |
 
-Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CLICK is on (the map menu). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only).
+Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CLICK is on (the map menu). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only). The battle song from the first frame of the battle start (every story stage, both zones, the lab rival played through, a world-map start): `node tools/pokemonTactics_battle_music_test.mjs`.
 
 **The battle presentation's sounds (tfix-4)** are found BY NAME in the ROM's own song-name tables (the SoulGold build keeps the sound-test names: 269
 SE names from song 1 at 0x4CC990, 210 music names from song 349 at 0x4CCDC4; `audio.js romSongNames`), so no number is written in the code:
 
 | Moment | Sound | Where it comes from |
 |---|---|---|
-| The trainers' lines and the send-out | the trainer's own ENCOUNTER music (the rival: 860) | trainer row +29 (low 7 bits) -> the u16 table at 0x447620 |
+| The trainers' lines and the send-out | the battle song goes on (the ROM never goes back from the battle song to the trainer's ENCOUNTER music; the story's own scripts play that on the overworld before the hand-off) | ob-music; the encounter table (trainer row +29 -> 0x447620) is still read |
 | The enemy phase | the FireRed/LeafGreen arrangement of the battle song (MUS-RG-VS-WILD / -TRAINER / -GYM-LEADER / -CHAMPION; the rival MUS-VS-RIVAL, a villain MUS-VS-AQUA-MAGMA) | name table; FE's phase music (site choice) |
 | The last foe of a trainer stage (of 2+) | the leader's battle song | site choice (FE's boss music) |
 | A phase banner | SE-MUGSHOT | name table |
