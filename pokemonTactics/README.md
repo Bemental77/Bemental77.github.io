@@ -33,6 +33,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/anim.js` | the ROM move animations: the Arena's animator (`pokemonarena/js/move_anim.js`, unchanged) played as a Fire Emblem-style cut-in (ANIM ON), for its sounds only (MAP), or not at all (OFF); status animations for their sound (RULES.md "The battle presentation") |
 | `js/romlines.js` | ROM lines the battle text table lacks (grew to Lv. / learned / forgot / caught / whited out) and the rival's name, at pinned offsets, checked and searched for, composed at run time |
 | `js/frame.js` | the frame buffer and text helpers (the Arena hub's Frame, copied) |
+| `js/place.js` | ONE PLACEMENT SYSTEM for every box on the battle map and the formation map (README "Boxes on the map"): where each box goes, and the see-through blend of a box over a unit |
 | `js/camera.js` | camera follow / centre / glide in 16 px cells |
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
 | `js/debug_report.js` / `js/debug_ui.js` | THE DEBUG REPORT (README "Debug report"): the rings the page fills (faults, console lines, input, frames), the report's fields, the battle's replay record; the buttons, the download and the copy (the site's `lib/debugreport.js` for its device / audio / input text and its copy window) |
@@ -70,6 +71,51 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
   ROM colour (the Water / Poison type badges' colours, the ROM text red), steady. Every unit has a side mark (a blue / red blend at its feet) and a
   14x4 HP gauge in the ROM HP bar's fill colour. RULES.md "How it looks" has every rule.
 - Windows, fonts, HP bars, type badges, the "!" emote, messages: the ROM's own (via `battle_ui.js`, `editor_art.js`, `battle_text.js`).
+
+### Boxes on the map
+
+The owner (a phone screenshot of Pewter Gym's FORMATION): "Swapping is overlapping shit, sometimes in the battle the map gets covered by ui
+menu stuff too, it should be transparent when pokemon are behind ui in battle". `js/place.js` places every box drawn over the map -- in battle
+and on PREPARATIONS' map -- in one pass (`layout`, called last by model.js `view` and again by campaign.js for the formation's own boxes):
+
+- **(a) No box over another.** Boxes are placed one at a time in a fixed priority; a box only takes a slot that touches no box placed before
+  it (the ROM window ring, the type badges, the held item and the tabs count as the box). Priority: the boxes the input reads where they are
+  (action / map menu, move / item list, forecast with FIGHT / BACK, catch forecast, facing select's chips, rewind, YES / NO, result), the
+  message box, the formation's FIGHT / BACK column and title line, the banners (phase, objective, REINFORCEMENTS, VICTORY), the exchange's
+  HP windows, the unit window, the initiative strips (NEXT, CHARGE), the turn tag (with the quest tracker's goal row), the terrain window.
+- **(b) Never over what you are looking at.** A slot that would cover the cursor (its ROM ring corners and the {DOWN} arrow over it), the
+  selected unit, the aimed cell and every cell the aim hits, the two units of an exchange or the unit a formation swap holds is skipped, so
+  the box jumps to the other corner or side first (Fire Emblem's info windows); among the free slots the one covering the fewest units wins
+  -- counted where the camera is GOING (`v.camGoal`), so a unit scrolling under a corner while the camera glides never makes a box swap
+  corners and back. When a box would still have to cover something kept, the boxes placed before it try their other slots (`layout`'s
+  search: one box moved, then two) and the layout covering the LEAST of what is kept wins, measured by area (a 4-px clip is not a whole
+  unit). Slots: the unit window -- the four corners, two middle rows, then any row (2 px apart) down either side; the turn tag -- the four corners, then just inside a top or bottom strip; the terrain window -- the four corners,
+  else not drawn; a banner -- five bands; the exchange -- top, bottom, one window over the other down either side, middle rows; the formation's
+  FIGHT / BACK -- the four corners; its title line (FORMATION + the stage, or SWAP WITH? while a unit is held: the 48-px message box covered the
+  deploy rows) -- as wide as its words, the corners and beside the column; the message box -- the speaker's side, else the other (the whole
+  layout is tried both ways and the side leaving fewer boxes out of place wins). The lists the input reads stay where model.js puts them --
+  the half away from the unit (sideMenu, movesGeom, forecastGeom) -- now chosen through the same rule: the move list drops its who-chooses tab
+  when that tab is what would cover the unit, and FIGHT / BACK under the forecast take the first of six rows (far edge centred / left / right,
+  then beside the window), then any row between the window and the far edge, then FIGHT over BACK in a column down either edge -- the first
+  clear of the target, the attacker (both at their sprite's width), every unit the aim hits and the cursor with its arrow.
+- **(b'') The exchange is framed first.** The camera glides to where the message box and the exchange's two HP windows fit clear of both
+  units (`exchangeCam`: centred on the two, else the nearest camera that leaves room), and the exchange's steps wait until it is there; its
+  windows and its message open on a picture they do not cover.
+- **(c) See-through.** A box with ANY unit (ally or foe) or the cursor under it is blended with the map under it: its FILL (the ROM window's
+  white, the message box's white, a party-menu chip's panel shade, FIGHT / BACK's unchosen shade: the colours read off the ROM's own drawing
+  of each, where they cover a fifth of the box's interior) becomes the GBA alpha blend 8/16 fill + 8/16 map (`SEE`), inside the window's
+  interior only; the ROM ring, the words and their shadow, the icons, the badges and the HP bars stay opaque, so the text reads as before. When no slot is free a box may relax: the exchange's windows and the banners are always
+  drawn (over a kept unit if they must, see-through); the facing select's window too; the unit window, the terrain window, the turn tag and
+  the formation's title line are left out instead (the unit window only when no layout of the boxes before it leaves it a slot).
+- **(d)** The formation map: the map is not moved out from under FIGHT / BACK (Pewter Gym is 208 px wide, the column needs 74 of the 240), so
+  the column follows (b) and (c).
+
+Test: `node tools/pokemonTactics_uiclear_test.mjs` (judges what the screens DRAW, not place.js: every ROM window / chip / message box recorded
+with the function that drew it; the cursor swept over every cell of Pewter Gym's and two Johto stages' formation maps -- free and with a unit
+held for SWAP WITH? -- and of six battle maps in free and select mode, then every step of a scripted battle on each, to the end of its last
+exchange and the result; fails on 1.0.5). The independent verify's tests: `node tools/pokemonTactics_uiclear_cases_test.mjs` (its failing cases
+on their own: the camera-glide flash, the exchange's boxes over its units, FIGHT / BACK over the attacker, the formation's unit window over the
+cursor) and `node tools/pokemonTactics_uiclear_break_test.mjs` (every story stage, every formation map with each unit held; `BREAK_QUICK=1`).
 
 ## Controls
 
@@ -190,6 +236,62 @@ letters (the game's own text says L / R); their buttons read "L ▶" (next ready
 
 Not done, and why: small landscape phones in the normal layout still get a small picture (568x320: 192x128; 667x375: 291x194), because the two 164 px pad
 columns take the width; fullscreen does not help there either, since the picture is width-limited.
+
+## Touch controls: the layout editor
+
+The owner: "Need to be able to customize where the controls are on mobile, resize, etc". `js/padlayout.js` (page UI; its words are `words.js`
+HINTS.padEdit; nothing is drawn on the picture). The rules above stay the STANDARD layout, unchanged: a player who never opens the editor gets exactly it.
+
+- **Reached**: Controls > **Edit touch controls** (the row shows only while the touch pad does; a PC has no pad and no row), or a **long press (600 ms)
+  on an empty spot** of the page (beside the pad: not a button, the picture, the header or a panel). The game is paused behind it and ignores every
+  input, as behind the Controls panel; a tap on a control there chooses its box and never reaches the game.
+- **Edit**: every control is a box: L, MENU, INFO, R STATS, the **d-pad as ONE control**, B, A, and **the picture**. Drag a box to move it; resize the
+  chosen one by its round corner handle, a two-finger **pinch** (one finger on it) or its **Size** slider (50-200 % of the standard size; the picture
+  30-100 % of the largest 3:2 box that fits, kept to a whole number of device pixels per GBA pixel by screenfit.js's SNAP rule); **All sizes**
+  (60-160 %); **Opacity** (20-100 %); the picture's **Top / Middle / Bottom** (Bottom: 8 px above the highest control under it, which removes the empty band
+  under an upright picture); **Snap** to an 8 px grid with yellow align guides (another control's centre line / top / bottom, the screen's centre line,
+  and the mirror of a control's partner: L / R, MENU / INFO, d-pad / A); **Reset** (the standard layout), **Cancel**, **Done**. The panel sits where it
+  covers no control (between the columns when held sideways), folds to one row, and moves top / bottom; only its middle scrolls, so its title row
+  and Reset / Cancel / Done stay on screen however short the screen is.
+- **Play-safety rules** (each refused change says why, on the panel): R1 no control can be hidden. Each one is somewhere the only touch route to
+  something: L / R turn the box's pages (`campaign.js`, box paging takes L or R only), INFO is Release in the box (SELECT or X only; SELECT is not on
+  the pad), and MENU is START, which some screens take with no other route that was checked. Opacity makes them fainter instead. (Hide was in the first
+  build and was taken out after the verify found the box cases.) R2 every control lies wholly inside the safe area. R3 no two controls overlap or come
+  within 4 px (the fullscreen exit, speaker and Debug corner buttons count): a control dropped onto another moves to the nearest free spot, and with none it goes
+  back. A SAVED layout that does not fit the screen it is loaded on (made on a bigger one, or the browser's bar took room) is drawn smaller, every
+  size times the same factor down to 0.3 (never under R4), until nothing overlaps; if nothing fits, the standard layout is drawn. The record is not
+  changed by that. R4 nothing under 44 x 44 px, each d-pad arm
+  included (WCAG 2.5.5, Apple 44 pt). R5 opacity never under 20 %, and a pressed control is drawn fully opaque. Controls MAY lie over the picture.
+- **Hit areas are the drawn buttons**: the real `<button>`s are moved (`position: fixed`), so after Done a tap, the rolling d-pad and multi-touch (the
+  d-pad held while A is tapped) work exactly where they are drawn. The ROM line under the picture follows it and gives way to a control put over it.
+- **Storage** (localStorage, per device): `tactics.padlayout` = `{ "v": 1, "portrait": Layout | null, "landscape": Layout | null }` (null = standard),
+  Layout = `{ g, o, items: { dpad | a | b | l | r | menu | info: { x, y, s } }, pic: { x, y, k } }`. **Portrait and landscape are separate**, by
+  the screen's shape (wider than tall = landscape; so a tablet held sideways has its own layout, though the stylesheet lays it out as upright):
+  the editor edits the current one; Done replaces only the orientation(s) edited (the record is read again first) and keeps in memory exactly what
+  it wrote (rounded), so the layout drawn after Done is the one a reload draws; the layout is restored on load and on every rotation. **Done with
+  no change writes nothing** (a newer version's record stays; only a record no version can read is removed). **Scaling rule**: x / y are each control's CENTRE as a fraction of the safe area (the viewport less the safe-area insets, the
+  header while it shows, and 4 px), so they stretch with another screen; sizes are multiples of the standard size ON THIS PHONE (a thumb does not
+  change with the screen), never pixels; then R2 / R3 are applied. **Migration rule**: v1 is the first version; a record with another `v` (or none) or
+  that does not parse is not read (the standard layout is used) and stays until Done writes v1; unknown fields are ignored, missing or out-of-range ones
+  take the standard value, so a later version may add fields; a v2 must convert v1, never drop it.
+- **Taken from** (checked in each one's source or docs, 2026-12-16): **PPSSPP**'s "Edit touch control layout" (`UI/TouchControlLayoutScreen.cpp`:
+  drag to move, a per-control scale clamped 0.5-3, Snap to a grid with centre guides, Reset, positions saved as fractions of the layout bounds, a
+  visibility screen per control); **Azahar / Citra Android** (`strings.xml`: Edit Layout, Adjust Scale, Global Scale, Adjust Opacity, Toggle Controls,
+  Reset Overlay, Done; `InputOverlay.kt` keys saved positions with a `-Portrait` suffix, so portrait and landscape are separate. It saves pixels; this
+  page saves fractions, PPSSPP's way); **RetroArch** (`input_overlay_opacity` / `input_overlay_scale`, overlay descriptors in normalized 0-1
+  coordinates); **Delta** skins (a portrait and a landscape representation, each placing the game screen with an `outputFrame`: the picture's place is
+  part of the layout; the d-pad is one control). Neither PPSSPP (a single-finger Resize mode) nor Citra (sliders) resizes by pinching; the pinch here
+  is this page's addition, beside the corner handle and the slider. Lemuroid was not checked.
+- Tests: `tools/pokemonTactics_padedit_test.mjs` (Node: migration, cleaning, the scaling rule, settling a pile, the 44 px floor, freeSpot, snap / guides.
+  Phone, at 390x844 and 412x915, portrait and landscape: the standard layout untouched, the editor from the Controls panel, presses swallowed and the
+  game paused, a real drag / corner resize / pinch / slider, All sizes, Opacity, no Hide (R1), picture Top / Middle / Bottom, Done ->
+  stored, a tap on the moved A / the resized d-pad reaches the game, multi-touch, every control on screen and none overlapping, elementFromPoint at each
+  centre is that button, rotation and reload restore each orientation; the long press, Cancel, a drop onto another control, the fold, Reset + Done,
+  fullscreen both ways, a 390x844 layout on 412x915, a mouse drops the pad and the layout. PC: a stored layout changes nothing), and the verify's
+  `tools/pokemonTactics_padedit_break_test.mjs` (360x640 to a 768x1024 tablet, upright and sideways, notch insets; drags past every edge and onto
+  other controls, smallest / largest sizes, rapid taps while editing, real taps at the centre and 2 px inside each edge, the rolling d-pad,
+  multi-touch, rotation mid-edit and mid-drag, corrupt / old / newer records, a big layout on a small screen, the tablet held sideways, the
+  picture's SNAP rule, the header buttons and Controls panel, a d-pad held while the editor opens).
 
 ## The trainer (shared with the Pokemon Arena account)
 
@@ -401,7 +503,32 @@ checks both and that no other file of the game writes the number.
   - START / MENU while walking in story mode: the step finishes, then the menu opens. Test: `node tools/pokemonTactics_menuwalk_test.mjs`.
   - The Debug report (README "Debug report"): one local JSON file to send after a freeze or a glitch, and a Node replay tool. Test: `node tools/pokemonTactics_debug_test.mjs`.
   - PC fullscreen: Esc leaves the kept layout, the click that folds the speaker is not a game press; the fill rule of v1.0.3 is unchanged.
-- **v1.1.0** (2026-12-17): the full product, the next minor after v1.0.6. Save schema 10, one chain: 8 = the story track's stage order
+- **v1.0.7** (2026-12-17): customize the touch controls: move, resize, opacity, per orientation (the owner: "Need to be able to customize where
+  the controls are on mobile, resize, etc"). Controls > Edit touch controls, or a long press on an empty spot beside the pad: drag a button, resize
+  it (corner handle, pinch, Size), All sizes, Opacity, and the picture's place and size (Bottom closes the empty band between the picture and the
+  pad); portrait and landscape each keep their own layout. See "Touch controls: the layout editor". Tests:
+  `node tools/pokemonTactics_padedit_test.mjs`, `node tools/pokemonTactics_padedit_break_test.mjs`.
+- **v1.0.8** (2026-12-17): in the campaign the number of Pokemon you may deploy follows your badges (the owner: "The amount of pokemon you are
+  allowed to have out is based on badges, maybe it goes to 5 pokemon out at a time after misty, maybe later, maybe just part of the campaign"):
+  4, and 5 once you hold Misty's Cascade Badge (Johto: the 2nd badge, Bugsy's Hive Badge, the equivalent point; the Johto story does not reach
+  it yet). ONE table, `js/deploy_limit.js DEPLOY_BY_BADGES`; a wild battle in the campaign fields as many wild Pokemon as you may deploy, so 5
+  after Misty. Quick battle, VERSUS, the Tower, the Trainer Center and online keep 4. The deploy grid reads n/5, PREPARATIONS swaps any two of
+  the 5, the EXP screen shows 5 bars (its KO / ASSIST breakdown on a page of its own). Rule feature `deploy5` (RULES.md "The deploy limit"); a
+  battle saved before it keeps the members it was saved with, and no older save is refused. Tests: `node tools/pokemonTactics_deploy5_test.mjs`,
+  `node tools/pokemonTactics_deploy5_verify_test.mjs`.
+- **v1.0.9**: the quest tracker's fixes (an independent verify of v1.0.5, `tools/pokemonTactics_tracker_break_test.mjs`):
+  VICTORY says how the battle was REALLY won -- any stage won by downing every foe before its own rule was met says ALL FOES DEFEATED (Route 3
+  west won at turn 5 with no foe left had said HELD THE MARK 7 TURNS); the tracker's turn line is the opening banner's, TURN n/30 (the turn limit
+  before TIME UP) on DEFEAT ALL FOES and REACH THE MARK stages; the turn tag keeps clear of the mark and of the units of the action being played (a
+  walk's whole path, a strike's attacker and target), in the foe's phase its top corners sit under the NEXT strip, and in your phase it never
+  covers the unit window's type badges. Tests: `node tools/pokemonTactics_tracker_break_test.mjs`, `node tools/pokemonTactics_tracker_test.mjs`.
+- **v1.0.10** (2026-12-17): the boxes over the map (the owner: "Swapping is overlapping shit, sometimes in the battle the map gets covered by ui
+  menu stuff too, it should be transparent when pokemon are behind ui in battle"). ONE placement system, `js/place.js` (see "Boxes on the map"),
+  for the battle and the formation map: no two boxes overlap; the formation's swap prompt (SWAP WITH?) is the title line's words, not a 48-px
+  message box over the bottom rows; the cursor, the selected unit, the aim and the two Pokemon of an exchange are kept clear (the camera frames
+  the exchange first), and a box that still sits over a Pokemon is drawn see-through (GBA BLDALPHA on the ROM fill colours). Tests:
+  `node tools/pokemonTactics_uiclear_test.mjs`, `node tools/pokemonTactics_uiclear_cases_test.mjs`, `node tools/pokemonTactics_uiclear_break_test.mjs`.
+- **v1.1.0** (2026-12-17): the full product, the next minor after v1.0.10 (it holds v1.0.7-v1.0.10 above). Save schema 10, one chain: 8 = the story track's stage order
   (`migrateOrder`), 9 = the overworld encounters (`migrateOwWild`), 10 = the member's own fields (`migrateGenes`); every live version's saves
   (schemas 1-7) load. Rule features added: `ballblock`, `carry`, `curve2`, `genes`, `held`, `sexp`, `struggle` (a battle saved before them keeps its list).
   - THE WHOLE STORY: Johto from Route 32 to the Hall of Fame (Route 32 .. Jasmine, the Rockets' span Mahogany .. Dragon's Den, the League part)

@@ -17,6 +17,7 @@
 
 import { Frame, makeHelpers, SCREEN_W, SCREEN_H } from './frame.js';
 import { bldy, statusIconsOf } from './screen.js';
+import { seeThrough } from './place.js';   // [uiclear]
 import { GFX } from '../../pokemonarena/js/world_rom.js';
 import { lookPaint } from '../../pokemonarena/js/look_paint.js';
 import { trainerFront } from '../../pokemonarena/js/speciesgfx.js';
@@ -445,15 +446,19 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   }
   function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */
-  function prepMap(f, v) {
+  function prepMap(f, v, base, fills) {
     if (v.inner && v.inner.status) return;                       // a unit's STATUS screen fills the picture
-    const hw = 156;
-    ui.drawWindow(f, 8, 6, hw, 14);
-    const t = v.formation + ' ' + v.header, tf = h.fitFont(t, hw - 4, ['normal', 'narrow', 'small', 'smallNarrow']);
-    h.text(f, tf, h.fitText(tf, t, hw - 4), 10, 5);
-    if (!v.inner || !v.inner.status) for (const ch of v.chips) h.chip(f, ch, ch.label, ch.on);
     if (v.hold) { h.ring(f, v.hold.x, v.hold.y, 16, 16); h.ring(f, v.hold.x + 1, v.hold.y + 1, 14, 14); }
-    if (v.msg) h.drawMessage(f, v.msg);
+    // [uiclear] the title line (or SWAP WITH? while a unit is held) and FIGHT / BACK where place.js put them (campaign.js prepPlace); see-through
+    // over a unit or the cursor (rule c)
+    const H = v.head;
+    if (H) {
+      ui.drawWindow(f, H.x, H.y, H.w, H.h);
+      const tf = h.fitFont(H.text, H.w - 4, ['normal', 'narrow', 'small', 'smallNarrow']);
+      h.text(f, tf, h.fitText(tf, H.text, H.w - 4), H.x + 2, H.y - 1);
+    }
+    for (const ch of v.chips) h.chip(f, ch, ch.label, ch.on);
+    if (base) seeThrough(f, base, v.boxes, 'outer', fills);
   }
   /** a ROM front sprite blended toward white by w/16 (the ROM's evolution scene fades its palette to white and back) */
   function whiten(sp, w) {
@@ -528,7 +533,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       const f = new Frame(); f.rgba.set(r.rgba); battleIntro(f, v.intro); return full(f.rgba);
     }
     let f = new Frame();
-    if (v.inner && stageScreen) { const r = stageScreen.render(v.inner); f.rgba.set(r.rgba); }
+    let innerBase = null, fillsNow = null;                                         // [uiclear] the map before any box (screen.js render: .base), for the see-through
+    if (v.inner && stageScreen) { const r = stageScreen.render(v.inner); f.rgba.set(r.rgba); innerBase = r.base || null; fillsNow = stageScreen.fills ? stageScreen.fills() : null; }
     switch (v.scene) {
       case 'ow': case 'card': case 'chron': story(f, v); break;
       case 'away': { bg(f, 0); h.drawMessage(f, v.msg); break; }
@@ -627,7 +633,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       }
       case 'member': if (v.supPage) supPage(f, v); else { memberCard(f, v); if (v.supChip) h.chip(f, v.supChip, v.supChip.label, false); } break;   // [track-b:support]
       // [track-b] begin
-      case 'prepmap': prepMap(f, v); break;
+      case 'prepmap': prepMap(f, v, innerBase, fillsNow); break;
       case 'promote': promote(f, v); break;
       // [track-b] end
       case 'mart': martScreen.draw(f, v, world); break;                 // [mart] the zone's own mart room under SoulGold's shop frame
@@ -706,8 +712,20 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         }
         grid(f, v);
         if (v.foes) {        // a wild battle (F69 / F103): what you are about to fight, each wild Pokemon's ROM icon, name and level, under the squad
-          const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch, y = Math.max(gy + 2, SCREEN_H - 34), W = Math.floor(232 / Math.max(1, v.foes.length));
-          if (y + 30 <= SCREEN_H) {
+          const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch;
+          // [deploy5] more than 4 wild Pokemon (5 after Misty): two rows of 3 when they fit under the squad, so every name reads (one row of 5 leaves 18 px a name)
+          const two = v.foes.length > 4 && Math.max(gy + 2, SCREEN_H - 62) + 58 <= SCREEN_H, per = two ? 3 : v.foes.length;
+          const y = Math.max(gy + 2, SCREEN_H - (two ? 62 : 34)), W = Math.floor(232 / Math.max(1, per));
+          if (two) {
+            ui.drawWindow(f, 4, y, 232, 56);
+            v.foes.forEach((m, i) => {
+              const x = 4 + (i % per) * W, yy = y + ((i / per) | 0) * 28;
+              ui.drawIcon(f, m.species, x - 2, yy - 2, { bob: ((v.tick >> 4) + i) & 1, clip: [yy - 2, yy + 28], centerIn: [yy - 2, yy + 28] });
+              const nf = h.fitFont(m.name, W - 28, ['small', 'smallNarrow']);
+              h.text(f, nf, h.fitText(nf, m.name, W - 28), x + 28, yy - 3);
+              h.text(f, 'small', m.lv, x + 28, yy + 9);
+            });
+          } else if (y + 30 <= SCREEN_H) {
             ui.drawWindow(f, 4, y, 232, 28);
             v.foes.forEach((m, i) => {
               const x = 4 + i * W;

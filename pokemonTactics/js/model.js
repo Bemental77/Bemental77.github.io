@@ -32,6 +32,7 @@ import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
 import { follow, centre, glide, clamp, CELL, VIEW_W, VIEW_H } from './camera.js';
 import { word, versionLabel } from './words.js';
+import { layout, choose, listRects, exchangeCam } from './place.js';   // [uiclear] one placement system for every box on the map
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
 import { createGenre } from './genre.js';
@@ -558,11 +559,22 @@ export function createTactics(env) {
   }
   // (present) steps that take no time: a frame between two steps that only holds one of these is not a frame of its own in the picture (view below)
   const INSTANT = new Set(['look', 'duel', 'solo', 'snap', 'bump', 'appear', 'st', 'endDuel', 'statfx', 'useItem']);
+  /** [uiclear] Where the camera frames the exchange (place.js exchangeCam, rule b''): centred on the two units, else the nearest camera from which
+   *  the message box and the two HP windows fit clear of both. null: no exchange. */
+  function duelGoal(m) {
+    if (!m.duel || !m.shown || !m.shown[m.duel.a] || !m.shown[m.duel.d]) return null;
+    const A = m.shown[m.duel.a], D = m.shown[m.duel.d];
+    const c0 = centre(Math.floor((((A.x + D.x) >> 1) + 8) / CELL), Math.floor((((A.y + D.y) >> 1) + 8) / CELL), W, H);
+    return exchangeCam(c0, { x: A.x, y: A.y }, { x: D.x, y: D.y }, W, H, clamp);
+  }
+  /** [uiclear] An exchange whose camera is still on its way: its steps wait, and its windows and message box are not drawn yet. */
+  function duelWaits(m) { const g = duelGoal(m); return !!(g && (m.cam.x !== g.x || m.cam.y !== g.y)); }
   function runAnim(m) {
     m.hitAt = null;
     if (!m.cur && m.queue.length) m.cur = m.queue.shift();
     const a = m.cur;
     if (!a) return;
+    if (duelWaits(m) && a.k !== 'endDuel') return;                  // [uiclear] the exchange waits for the camera to frame it (its windows are hidden till then)
     if (a.k === 'banner') { m.intro = false; m.shownPhase = a.side; }      // the stage has opened; the phase on screen (audio.js: the phase music)
     const S = m.shown;
     const done = () => { m.cur = null; };
@@ -954,7 +966,14 @@ export function createTactics(env) {
     if (click) { if (rows[k].disabled) fx.push(BLOCKED); else choose(rows[k], k); }
     return true;
   }
-  function movesGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.y >= VIEW_H / 2 ? GEOM.movesTop : GEOM.moves; }
+  /** [uiclear] The move / item list: the half away from the selected unit -- unless that half's list (its detail pane and the tab under or over
+   *  it included: place.js listRects) still covers the unit and the other half's does not (place.js rule b). */
+  function movesGeom(m) {
+    const u = unitById(m.sim, m.sel.unit), s = screenOf(m, u.cell), first = s.y >= VIEW_H / 2 ? GEOM.movesTop : GEOM.moves, other = first === GEOM.moves ? GEOM.movesTop : GEOM.moves;
+    const keep = [{ x: s.x, y: s.y - CELL, w: CELL, h: 2 * CELL }], tab = m.mode === 'moves';
+    const c = choose([first, other].map((g) => ({ rects: listRects(g, tab), set: g })), [], keep, []) || (tab && choose([first, other].map((g) => ({ rects: listRects(g, false), set: { ...g, noTab: true } })), [], keep, []));
+    return c ? c.set : first;                                          // noTab: the who-chooses tab would cover the unit itself (it is lit on the map)
+  }
   /** The forecast window: 70 px tall, plus one 11-px row per unit a spread move hits (and a FRIENDLY FIRE row when one is yours). It goes to the
    *  half of the screen that leaves the TARGET's sprite (then the attacker's) uncovered; on a tie, the old rule (attacker low -> window on top). */
   function forecastGeom(m) {
@@ -967,17 +986,40 @@ export function createTactics(env) {
     const topEnd = GEOM.forecastTop.y + h + 6, botStart = VIEW_H - 8 - h - 6;
     const covers = (top, p) => (top ? p.y - 16 < topEnd : p.y + CELL > botStart) ? 1 : 0;     // a 32x32 follower: its cell plus 16 px above
     const score = (top) => covers(top, st) * 2 + covers(top, su);
-    const top = score(true) !== score(false) ? score(true) < score(false) : su.y >= 72;
-    return { x: GEOM.forecastTop.x, y: top ? GEOM.forecastTop.y : VIEW_H - 8 - h, w: GEOM.forecastTop.w, h, top };
+    const top0 = score(true) !== score(false) ? score(true) < score(false) : su.y >= 72;
+    // [uiclear] FIGHT / BACK (and the 1/3 box between them): the picture's far edge on the forecast's own side, centred, else shifted left or right,
+    // else right beside the forecast window -- the first row that covers neither the target, the attacker nor a unit the aim hits (place.js rule b)
+    // (the target's and the attacker's whole follower width, and the cursor with its arrow over the target's head)
+    const rectOf = (c) => { const p = screenOf(m, c); return { x: p.x - 6, y: p.y - CELL, w: CELL + 12, h: 2 * CELL }; };
+    const aim = [tc, ...tids.map((id) => unitById(s, id).cell)].filter((c) => c >= 0).map(rectOf), keep = [...aim, rectOf(u.cell)];
+    { const p = screenOf(m, m.cursor), t0 = p.y - (unitAt(s, m.cursor) ? 30 : 16) - 1; keep.push({ x: p.x - 4, y: t0, w: CELL + 8, h: p.y + CELL + 4 - t0 }); }
+    const rowW = 2 * GEOM.chipW + 32, colW = GEOM.chipW + 30, colH = 2 * GEOM.chipH + 4;
+    const chipsFor = (top) => {
+      const y = top ? GEOM.forecastTop.y : VIEW_H - 8 - h;
+      const far = top ? VIEW_H - 4 - GEOM.chipH : 4, near = top ? y + h + 18 : y - 26;
+      const cands = []; for (const cy of [far, near]) for (const x0 of [120 - rowW / 2, 8, VIEW_W - 8 - rowW]) cands.push({ rects: [{ x: x0, y: cy - 4, w: rowW, h: GEOM.chipH + 8 }], set: { x0, y: cy } });
+      // then any row between the forecast and the far edge, then FIGHT over BACK in a column anywhere there (the 1/n box beside FIGHT)
+      const lo = top ? y + h + 18 : 4, hi = top ? VIEW_H - 4 - GEOM.chipH : y - 26;
+      for (let cy = lo; cy <= hi; cy += 4) for (let x0 = 8; x0 <= VIEW_W - 8 - rowW; x0 += 8) cands.push({ tier: 1, rects: [{ x: x0, y: cy - 4, w: rowW, h: GEOM.chipH + 8 }], set: { x0, y: cy } });
+      for (let cy = lo; cy <= (top ? VIEW_H - 4 - colH : y - 10 - colH); cy += 4) for (let x0 = 8; x0 <= VIEW_W - 8 - colW; x0 += 8) cands.push({ tier: 2, rects: [{ x: x0, y: cy - 4, w: colW, h: colH + 8 }], set: { x0, y: cy, col: true } });
+      const fw = [{ rects: [{ x: GEOM.forecastTop.x - 6, y: y - 6, w: GEOM.forecastTop.w + 12, h: h + 12 }] }];
+      return { y, c: choose(cands, fw, keep, []), relaxed: () => choose(cands, fw, keep, [], 1) || cands[0] };
+    };
+    // the forecast's own side first; when no place there leaves FIGHT / BACK clear of the units, the other side if one there does
+    let top = top0, g = chipsFor(top);
+    if (!g.c) { const o = chipsFor(!top0); if (o.c) { top = !top0; g = o; } }
+    const y = g.y, c = g.c || g.relaxed();                            // (none clear on either side: the least of them covered)
+    return { x: GEOM.forecastTop.x, y, w: GEOM.forecastTop.w, h, top, chipX: c.set.x0, chipY: c.set.y, chipCol: !!c.set.col };
   }
   // FIGHT / BACK sit at the picture's far edge on the forecast's own side (bottom edge under a top forecast, top edge over a bottom one): the
   // forecast is placed away from the attacker, so the chips are too, and they never sit on the two units between them
   function forecastChips(g) {
-    const y = g.top ? VIEW_H - 4 - GEOM.chipH : 4;
-    return [{ id: 'fight', x: 120 - 16 - GEOM.chipW, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: 120 + 16, y, w: GEOM.chipW, h: GEOM.chipH }];   // (32 px apart: the 1/3 move-choice box sits between them)
+    const y = Number.isFinite(g.chipY) ? g.chipY : g.top ? VIEW_H - 4 - GEOM.chipH : 4, x0 = Number.isFinite(g.chipX) ? g.chipX : 120 - 16 - GEOM.chipW;
+    if (g.chipCol) return [{ id: 'fight', x: x0, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: x0, y: y + GEOM.chipH + 4, w: GEOM.chipW, h: GEOM.chipH }];   // [uiclear] a column: BACK under FIGHT
+    return [{ id: 'fight', x: x0, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: x0 + GEOM.chipW + 32, y, w: GEOM.chipW, h: GEOM.chipH }];   // (32 px apart: the 1/3 move-choice box sits between them)
   }
   /** Between FIGHT and BACK: which of the moves that reach this unit is shown ("1/3"); a tap on it (or L / R) tries the next. */
-  function choiceBox(g) { const c = forecastChips(g)[0]; return { x: 120 - 14, y: c.y, w: 28, h: GEOM.chipH }; }
+  function choiceBox(g) { const c = forecastChips(g)[0]; return { x: c.x + GEOM.chipW + 2, y: c.y, w: 28, h: GEOM.chipH }; }
   function rowAt(g, n, x, y) {
     const p = g.pitch || 16;
     if (x < g.x - 6 || x >= g.x + g.w + 6 || y < g.y - 3 || y >= g.y + n * p + 3) return -1;      // the whole row, frame to frame, is the target
@@ -1552,13 +1594,15 @@ export function createTactics(env) {
       m.focus = null;
       fxTick(m);
       if (busy(m)) runAnim(m); else m.hitAt = null;
-      if (m.duel && m.shown[m.duel.a] && m.shown[m.duel.d]) { const A = m.shown[m.duel.a], D = m.shown[m.duel.d]; m.focus = { x: (A.x + D.x) >> 1, y: (A.y + D.y) >> 1, centre: true }; }
+      const dg = duelGoal(m);
+      if (dg) m.focus = { cam: dg };                                  // [uiclear] the exchange: framed so its windows fit clear of both units
       else if (m.scene === 'map') enemyStep(m);
       if (m.scene === 'map') G.tick(m, fx, held);                     // [genre:core] the held keys, the danger cache, TIME UP
       if (!m.focus && m.look !== null && m.look !== undefined && m.look >= 0) { const p = xy(m.look); m.focus = { x: p.x * CELL, y: p.y * CELL, centre: true }; }
       // the camera: the walking / acting unit while something is shown, else the cursor
       let goal;
-      if (m.focus && m.focus.centre) goal = centre(Math.floor((m.focus.x + 8) / CELL), Math.floor((m.focus.y + 8) / CELL), W, H);
+      if (m.focus && m.focus.cam) goal = m.focus.cam;
+      else if (m.focus && m.focus.centre) goal = centre(Math.floor((m.focus.x + 8) / CELL), Math.floor((m.focus.y + 8) / CELL), W, H);
       else if (m.focus) goal = follow(m.cam, Math.floor((m.focus.x + 8) / CELL), Math.floor((m.focus.y + 8) / CELL), W, H);
       // a finger or button held down on the picture: the board holds still under it (a tap reads its cell through this camera); the view moved by the
       // player (drag, wheel) or a pointing mouse: it stays where it is; else it follows the cursor the keys move
@@ -1608,10 +1652,11 @@ export function createTactics(env) {
         if (!INSTANT.has(st.k)) { next = st; break; }
         if (st.k === 'duel') duel = { a: st.a, d: st.d }; else if (st.k === 'endDuel') duel = null; else if (st.k === 'solo') solo = st.unit;
       }
+      if (next && next.k === 'clear') { duel = null; solo = null; }   // [uiclear] (the stage's end closes the exchange on its first frame: drawn so here too)
       if (next) {
         const keep = { cur: m.cur, duel: m.duel, solo: m.solo };
-        m.cur = next; m.duel = duel; m.solo = solo;
-        try { return view0(m); } finally { m.cur = keep.cur; m.duel = keep.duel; m.solo = keep.solo; }
+        m.cur = next; m.duel = duel; m.solo = solo; m.duelWas = keep.duel;   // [uiclear] (the exchange just shown: its units kept clear on this frame too)
+        try { return view0(m); } finally { m.cur = keep.cur; m.duel = keep.duel; m.solo = keep.solo; delete m.duelWas; }
       }
     }
     return view0(m);
@@ -1625,6 +1670,7 @@ export function createTactics(env) {
     const s = m.sim;
     v.map = { w: W, h: H };
     v.cam = { x: m.cam.x, y: m.cam.y };
+    if (m.camGoal && (m.camGoal.x !== m.cam.x || m.camGoal.y !== m.cam.y)) v.camGoal = { x: m.camGoal.x, y: m.camGoal.y };   // [uiclear] where it is gliding (place.js rule b')
     v.phase = s.phase; v.turn = s.turn;
     const blinkOn = ((m.tick / TIMING.blink) | 0) % 2 === 0;
     const idle0 = !busy(m) && m.scene === 'map' && s.phase === ME && !s.over;
@@ -1673,7 +1719,7 @@ export function createTactics(env) {
     // the unit window: the unit under the cursor
     if (idle && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek')) {
       const u = unitAt(s, m.cursor);
-      if (u) { const sc = screenOf(m, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1, item: u.item > 0 ? u.item : 0 }; }   // item: the held item's ROM icon beside the badges (the map's drop marker, named)
+      if (u) { const sc = screenOf({ cam: m.camGoal || m.cam }, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1, item: u.item > 0 ? u.item : 0 }; }   // item: the held item's ROM icon beside the badges (the map's drop marker, named); [uiclear] its side read where the camera is going (no flip mid-glide)
     }
     if (idle && (m.mode === 'action' || m.mode === 'mapmenu')) {
       const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m);
@@ -1687,7 +1733,7 @@ export function createTactics(env) {
       // the detail pane: the ROM type badge and category icon, POW / ACC (the ROM move record), the range, the reason; the tab names who chooses
       v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range: rangeWord(s, mv), why,
         cat: mf.cat, pow: mf.power > 1 ? word('powVal', { n: mf.power }) : word('powNone'), acc: mf.acc > 0 ? word('accVal', { n: mf.acc }) : word('accNever'),
-        who: { species: u.species, name: nameOf(u) } };
+        who: !movesGeom(m).noTab ? { species: u.species, name: nameOf(u) } : null };
     }
     if (idle && m.mode === 'items') {
       const rows = itemRows(m), cur = rows[m.menu.cursor];
@@ -1768,7 +1814,8 @@ export function createTactics(env) {
       F.forecast(m, v.forecast, stat ? null : f, cf);                 // [fh:model] BACK+20 / SIDE+10 / HI+10%
     }
     // the exchange: both units' HP while a fight is shown
-    if (m.duel) {
+    const waits = duelWaits(m);                                       // [uiclear] the camera still framing the exchange: no window, no message box yet
+    if (m.duel && !waits) {
       const a = unitById(s, m.duel.a), d = unitById(s, m.duel.d);
       const L = a.side === ME ? a : d, R = a.side === ME ? d : a;
       v.duel = { left: unitInfo(m, L, m.shown[L.id].hp), right: unitInfo(m, R, m.shown[R.id].hp) };
@@ -1803,29 +1850,51 @@ export function createTactics(env) {
     // one unit's own window while the start of a phase is read about it (poison, sleep, confusion ...)
     if (m.solo && !m.duel) { const u = unitById(s, m.solo); if (u && m.shown[u.id]) v.solo = unitInfo(m, u, m.shown[u.id].hp); }
     const a = m.cur;
-    if (m.scene === 'map' && !s.over && !v.status && !(a && (a.k === 'banner' || a.k === 'clear' || a.k === 'sendout')) && !m.intro /* (tfix-4) */ && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !v.catchCast /* [catch] */ && !(a && a.k === 'msg')) {
+    if (m.scene === 'map' && !s.over && !v.status && !(a && (a.k === 'banner' || a.k === 'clear' || a.k === 'sendout')) && !m.intro /* (tfix-4) */ && !m.duel /* [uiclear] (also while the camera frames it) */ && !v.solo && !v.forecast && !v.moves && !v.items && !v.catchCast /* [catch] */ && !(a && a.k === 'msg')) {
       const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length, foes = s.units.filter((u) => u.side !== ME && u.alive).length;
       // THE TURN TAG goes to the corner that covers nothing you are looking at (FE's corner windows): the cursor's cell, the selected unit (its
       // 32x32 sprite), the unit window and an open menu. Order tried: top-right, bottom-right, top-left, bottom-left.
       const trk = G.tracker(m), T = trk ? { w: TURN_TAG.w, h: TURN_TAG.h + TURN_TAG.goal } : TURN_TAG, keep = [];   // [tracker] the goal row makes the tag taller
-      const cellBox = (c) => { const p = screenOf(m, c); return { x: p.x, y: p.y - 16, w: CELL, h: CELL + 16 }; };
-      if (v.cursor) keep.push(cellBox(m.cursor));
+      const cellBox = (c) => { const p = screenOf({ cam: m.camGoal || m.cam }, c); return { x: p.x, y: p.y - 16, w: CELL, h: CELL + 16 }; };   // [uiclear] (where the camera is going)
+      if (v.cursor) keep.push({ ...cellBox(m.cursor), win: true });   // (win: the cursor and the windows, never covered -- see the fallback below)
       if (m.sel) { const su = unitById(s, m.sel.unit); if (su && su.cell >= 0) keep.push(cellBox(su.cell)); }
-      if (v.info) { const span = 132 + 8 + v.info.types.length * 34; keep.push({ x: v.info.side === 1 ? VIEW_W - 2 - span : 2, y: (v.info.place === 'top' ? 10 : VIEW_H - 36) - 6, w: span, h: 38 }); }   // the window + its type badges
-      if (v.menu) keep.push({ x: v.menu.x - 6, y: v.menu.y - 6, w: v.menu.w + 12, h: v.menu.rows.length * (v.menu.pitch || 16) + 12 });
-      if (!VS && s.phase !== ME) keep.push({ x: 0, y: 0, w: VIEW_W, h: 26 });   // [tracker] the enemy phase's initiative strip (genre_screen.js: a window at y 4, 16 high + its frame) holds the top edge
-      if (v.menu && v.menu.why) { const w = v.menu.why; keep.push({ x: w.x - 6, y: w.y - 6, w: w.w + 12, h: w.h + 12 }); }   // the reason box beside the menu (NO TARGET + the reach)
-      const box = (left, top) => ({ x: left ? 8 - 6 : VIEW_W - 8 - T.w - 6, y: (top ? 10 : VIEW_H - 10 - T.h) - 6, w: T.w + 12, h: T.h + 12 });
+      if (v.info) { const span = 132 + 8 + v.info.types.length * 34; keep.push({ x: v.info.side === 1 ? VIEW_W - 2 - span : 2, y: (v.info.place === 'top' ? 10 : VIEW_H - 36) - 6, w: span, h: 38, win: true }); }   // the window + its type badges
+      if (v.menu) keep.push({ x: v.menu.x - 6, y: v.menu.y - 6, w: v.menu.w + 12, h: v.menu.rows.length * (v.menu.pitch || 16) + 12, win: true });
+      if (!VS && s.phase !== ME) keep.push({ x: 0, y: 0, w: VIEW_W, h: 26, win: true });   // [tracker] the enemy phase's initiative strip (genre_screen.js: a window at y 4, 16 high + its frame) holds the top edge
+      if (v.menu && v.menu.why) { const w = v.menu.why; keep.push({ x: w.x - 6, y: w.y - 6, w: w.w + 12, h: w.h + 12, win: true }); }   // the reason box beside the menu (NO TARGET + the reach)
+      // [tracker] begin -- also kept clear: the mark to reach / hold (the goal the tracker names), and the units of the action being played: a walk's whole
+      // path (so the tag does not hop corners mid-walk) and the walker as drawn, a strike's attacker and target, a faint / drain / stat change's unit.
+      const ob = s.objective;
+      if (ob && (ob.kind === 'seize' || ob.kind === 'defend') && Number.isInteger(ob.cell) && ob.cell >= 0) { const p = screenOf(m, ob.cell); keep.push({ x: p.x, y: p.y, w: CELL, h: CELL }); }
+      if (a && a.k === 'walk' && Array.isArray(a.path)) for (const c of a.path) if (c >= 0) keep.push(cellBox(c));
+      if (a && ['strike', 'walk', 'faint', 'drain', 'statfx', 'snap', 'hold'].includes(a.k)) {
+        for (const id of [a.unit, a.target]) {
+          const vu = id != null && v.units ? v.units.find((x) => x.id === id) : null;
+          if (vu && vu.visible) keep.push({ x: vu.x - m.cam.x, y: vu.y - m.cam.y - 8, w: CELL, h: CELL + 8 });
+          const su = id != null ? unitById(s, id) : null;
+          if (su && su.cell >= 0) keep.push(cellBox(su.cell));
+          if (a.k === 'snap' && Number.isInteger(a.to) && a.to >= 0) keep.push(cellBox(a.to));
+        }
+      }
+      // [tracker] end
+      // [tracker] in the enemy phase the top corners sit just under the initiative strip (its window + frame end at y 26: the tag's frame starts there)
+      const foeTop = !VS && s.phase !== ME, topY = foeTop ? 26 + 6 : 10;
+      const box = (left, top) => ({ x: left ? 8 - 6 : VIEW_W - 8 - T.w - 6, y: (top ? topY : VIEW_H - 10 - T.h) - 6, w: T.w + 12, h: T.h + 12 });
       const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
       const order4 = [[false, true], [false, false], [true, true], [true, false]];
-      const at = order4.find(([l, t]) => !keep.some((k) => hits(box(l, t), k))) || order4.find(([l, t]) => !(v.cursor && hits(box(l, t), keep[0]))) || order4[0];
+      // [tracker] no free corner: your phase settles for one off the cursor and every window (the unit window + its type badges, a menu); failing that,
+      // or in the enemy phase, the tag is left off this frame (it never covers the cursor, a window, the foe that is acting, its target or the
+      // mark) and is back the moment a corner frees
+      const freeOf = (list) => order4.find(([l, t]) => !list.some((k) => hits(box(l, t), k)));
+      const at = freeOf(keep) || (foeTop ? null : freeOf(keep.filter((k) => k.win))) || null;
       const peekLine = m.mode === 'peek' && idle ? word('foeRange') : null;      // a foe's reach on show: the tag says whose range it is
-      v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], w: T.w, foes: word('foesTag', { n: foes }), peek: !!peekLine, lines: VS
+      if (at) v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], y: at[1] ? topY : VIEW_H - 10 - T.h, w: T.w, foes: word('foesTag', { n: foes }), peek: !!peekLine, lines: VS
         ? (s.phase === ME ? [word('vsYourTurn'), peekLine || word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
         : [trk ? trk.turn : word('turn', { n: s.turn }), peekLine || (s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy'))] };
-      if (trk) { v.turnTag.goal = trk.goal; v.turnTag.h = T.h; }                // [tracker] the objective, over the TURN (a/b) and FOES line
+      if (v.turnTag) { v.turnTag.topY = topY; v.turnTag.avoid = keep.filter((k) => !k.win).map((k) => ({ x: k.x, y: k.y, w: k.w, h: k.h })); }   // [uiclear] place.js keeps the tag off these too (the mark, the acting units)
+      if (trk && v.turnTag) { v.turnTag.goal = trk.goal; v.turnTag.h = T.h; }                // [tracker] the objective, over the TURN (a/b) and FOES line
     }
-    if (a && a.k === 'msg') {
+    if (a && a.k === 'msg' && !waits) {
       // the letters typed so far (F93); a {TOKEN} appears whole
       let left = Math.max(0, Math.min(1e9, Math.floor(a.t * (T(m).cps || 999)))), typed = [];
       for (const ln of a.lines) { const g = glyphs(ln); typed.push(g.slice(0, left).join('')); left = Math.max(0, left - g.length); }
@@ -1850,7 +1919,25 @@ export function createTactics(env) {
     X.view(m, v);                                                     // [mapx:model] v.mx: the fog, the wave marks, its banners; hidden foes left out
     F.view(m, v);                                                     // [fh:model] v.fh: the facing select; the terrain window's height
     CXV.view(m, v);                                                   // [cx:model] v.cx: charge areas, the charge strip, carried units, the pick
+    if (m.scene === 'map' || m.scene === 'result') layout(v, { keep: keepCells(m, v) });   // [uiclear] ONE placement system: every box on the map (place.js), the result's too
     return v;
+  }
+  /** [uiclear] The cells a box must never cover (place.js rule b; the cursor is read from the view): the selected unit, the aim and every cell it
+   *  hits, the two units of an exchange, the unit read about at the start of a phase. */
+  function keepCells(m, v) {
+    const s = m.sim, out = [];
+    const cellOf = (id) => { const u = unitById(s, id); return u && u.alive !== false && u.cell >= 0 ? u.cell : -1; };
+    if (m.sel && !busy(m) && m.mode !== 'free' && m.mode !== 'peek') out.push(cellOf(m.sel.unit));
+    if (!busy(m) && m.sel && m.target && (m.mode === 'target' || m.mode === 'forecast')) {
+      const u = unitById(s, m.sel.unit), tc = m.target.cells[m.target.i];
+      out.push(tc);
+      if (u) for (const id of targetsOf(s, u.id, m.target.move, u.cell, tc)) out.push(cellOf(id));
+    }
+    if (!busy(m) && m.mode === 'throwTarget' && m.target) out.push(m.target.cells[m.target.i]);
+    if (m.duel) out.push({ cell: cellOf(m.duel.a), wide: true }, { cell: cellOf(m.duel.d), wide: true });   // (the whole follower's width)
+    if (m.solo && v.solo) out.push({ cell: cellOf(m.solo), wide: true });
+    if (m.duelWas && m.duelWas !== m.duel) for (const id of [m.duelWas.a, m.duelWas.d]) if (!m.duel || (id !== m.duel.a && id !== m.duel.d)) out.push({ cell: cellOf(id), wide: true });
+    return out;
   }
 
   /** A game already on the map (the campaign skips this stage's own title): a new game on `seed`, or `save` ({ seed, commands }) resumed. */

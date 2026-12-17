@@ -559,6 +559,20 @@ export const HINTS = Object.freeze({
   // the page's own keys (pcfull.js: not game actions, so the Controls panel lists them instead of offering a row to rebind) and the volume key's toast
   page: Object.freeze({ keys: 'Page keys: F fullscreen (Esc leaves it) \u00b7 Minus / Equals: volume down / up \u00b7 O mute. A key you bind to a game action stays that action\'s.', volume: 'Volume {P}%', muted: ' (muted: O)' }),
   ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Menu', select: 'Chronicle / foes\' reach', a: 'Choose / talk', b: 'Back (hold: faster)' }),
+  // THE TOUCH-CONTROLS EDITOR (js/padlayout.js): page UI over the picture, never drawn on it. {N} = a control's name, {O} = portrait / landscape.
+  padEdit: Object.freeze({
+    open: 'Edit touch controls',
+    openHelp: 'Move and resize the on-screen buttons, make them more see-through, and move the picture. Each way you hold the phone keeps its own layout. Shortcut: hold an empty spot beside the buttons.',
+    title: 'Edit controls ({O})', portrait: 'portrait', landscape: 'landscape',
+    help: 'Drag a button to move it. Drag its round corner, pinch it, or use Size to resize it.',
+    selected: '{N}', none: 'Tap a button to choose it',
+    size: 'Size', allSize: 'All sizes', opacity: 'Opacity',
+    picture: 'Picture', top: 'Top', middle: 'Middle', bottom: 'Bottom', snap: 'Snap',
+    fold: 'Fewer', unfold: 'More', dock: 'Move panel', reset: 'Reset', cancel: 'Cancel', done: 'Done',
+    nudged: 'No room there: {N} moved to the nearest free spot.', putBack: 'No free spot for {N}: put back.', tooBig: 'No room for that size.',
+    resetDone: 'Back to the standard layout for {O}. Done keeps it.',
+    names: Object.freeze({ dpad: 'D-pad', a: 'A', b: 'B', l: 'L', r: 'R STATS', menu: 'MENU', info: 'INFO', picture: 'Picture' }),
+  }),
   // THE KEYS LIST (ctrlhelp.js; boot.js paints it beside the picture on a PC, under it otherwise): one action a line, per screen, in the words of the
   // device class in use. A row is [keys, words]: keys is an action ('a', 'start' ...), 'move' (the four directions), 'updown' or 'lr' (two of them).
   help: Object.freeze({

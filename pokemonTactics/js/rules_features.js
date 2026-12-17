@@ -13,7 +13,7 @@
 //            BattleScript_TrainerBallBlock, and the bag's BattleUseFunc_PokeBallEtc RemoveBagItem first): the ball is spent and the thrower's action is
 //            spent ('finishaction'); nothing else happens. A battle saved without it keeps the old site rule (the lines only, nothing spent)
 //   'curve2' (merge v1.1.0) the difficulty curve's patches added in v1.1.0 (curve.js `since`): Ultra Violet's Route 22 rival, now right after the lab,
-//            at L4 (L2 under 'act'). A battle saved before (no 'curve2' in its list: v1.0.6's Route 22 rival at the ROM's L9) keeps its levels, so its
+//            at L4 (L1 under 'act'; RULES.md "Difficulty curve"). A battle saved before (no 'curve2' in its list: v1.0.6's Route 22 rival at the ROM's L9) keeps its levels, so its
 //            command log replays
 //   'items3' the wider ITEM action (item_use.js: an adjacent ally, cures, Revive, X items, Dire Hit, PP items, escape items; a loss keeps the bag)
 //   'mapx'   map systems (Track C): REINFORCEMENTS (waves.js, state.reserve) and FOG OF WAR (fog.js, state.fog + the ambush stop)
@@ -32,13 +32,16 @@
 //   'sexp'     the stage's EXP: action EXP once per unit per phase, the Gen V level scaling, nothing for a unit down at the end (progress.js stageExp)
 //   'near'   [wild:near] a wild battle's Pokemon start 2..4 walking steps from the squad, in the ROM's tall grass where there is some (wild_near.js;
 //            game.js buildWildStage sets their anchors). No sim rule reads it: a battle saved without it keeps the field's foe cell
+//   'deploy5' [deploy5] the campaign's deploy limit follows the badges you hold (deploy_limit.js: 4, and 5 once Misty's badge is held; a wild
+//            battle fields as many wild Pokemon). No sim rule reads it: it acts on the deploy screen, before a battle exists, and a battle saved
+//            before it keeps the members (and wild Pokemon) it was saved with
 //   'meet'   [meet:stage] a TRAINER battle opens a short walk apart: your deploy tiles walk up to the trainers (a DEFEND stage: the nearest party walks
 //            up to you), the GAP to a cell next to a foe 3..4, no tile within 3 cells of a foe (meet.js; game.js buildCampaignStage). No sim rule reads it
 //   'win'    [win:stage] a TRAINER battle is fought on a window of the ROM map cut around where its trainers stand (win.js; game.js
 //            buildCampaignStage), you coming in on the side of the stage's ROM entry. No sim rule reads it: a battle saved without it keeps the stage's rect
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['act', 'ballblock' /* [ballblock] */, 'break', 'carry' /* [t5] */, 'catch', 'charge', 'curve', 'curve2' /* (merge v1.1.0) */, 'fh' /* [fh:rules] */, 'genes' /* [t5] */, 'held' /* [t5] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sexp' /* [t5] */, 'struggle' /* [t5] */, 'sup', 'win' /* [win:stage] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'ballblock' /* [ballblock] */, 'break', 'carry' /* [t5] */, 'catch', 'charge', 'curve', 'curve2' /* (merge v1.1.0) */, 'deploy5' /* [deploy5] */, 'fh' /* [fh:rules] */, 'genes' /* [t5] */, 'held' /* [t5] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sexp' /* [t5] */, 'struggle' /* [t5] */, 'sup', 'win' /* [win:stage] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
 
 /** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
 export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }

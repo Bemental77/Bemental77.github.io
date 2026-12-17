@@ -40,6 +40,7 @@ import { createGenreScreen } from './genre_screen.js';
 import { createMapxScreen } from './mapx_screen.js';   // [mapx:screen]
 import { createFacingScreen } from './facing_screen.js';   // [fh:screen] the facing select, the forecast's BACK / SIDE / HIGH marks, the height
 import { createCxScreen } from './cx_screen.js';       // [cx:screen] charge time and rescue
+import { seeThrough, fillColours } from './place.js';               // [uiclear] one placement system: a box over a unit is drawn see-through
 
 export const CELL = 16;
 /** BLDY EVY (0..16, the GBA brightness-decrease coefficient) per overlay layer and for an acted unit. */
@@ -335,7 +336,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
   }
   function drawClear(f, c) {
     if (!c.lines) return;
-    const g = { x: 32, y: 44, w: 176, h: 16 * Math.min(3, c.lines.length) + 2 };
+    const g = { x: 32, y: Number.isFinite(c.y) ? c.y : 44, w: 176, h: 16 * Math.min(3, c.lines.length) + 2 };
     ui.drawWindow(f, g.x, g.y, g.w, g.h);
     h.textCentre(f, 'normal', c.lines[0], g.x + g.w / 2, g.y + 1, TEXT.red);
     c.lines.slice(1, 3).forEach((ln, i) => { const ft = h.fitFont(ln, g.w - 4); h.textCentre(f, ft, ln, g.x + g.w / 2, g.y + 17 + i * 16); });
@@ -410,7 +411,9 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
 
   function drawInfo(f, info) {
     // your units' window opens on the left, a foe's on the right; the map's side mark (blue / red) says the same on the map
-    const w = windowW(info, false, 120), foe = info.side === 1, x = foe ? SCREEN_W - 8 - w : 8, y = info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
+    // [uiclear] place.js puts it (x, y, dock): Fire Emblem's corners away from the cursor, never on another box; the badges go on the inner side
+    // (merge v1.1.0) + the story's 3-digit HP widening (windowW): place.js sizes the window at 120, so a wider one docked right grows leftward
+    const w = windowW(info, false, 120), foe = info.dock ? info.dock === 'right' : info.side === 1, x = Number.isFinite(info.x) ? (foe ? info.x - (w - 120) : info.x) : foe ? SCREEN_W - 8 - w : 8, y = Number.isFinite(info.y) ? info.y : info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
     unitWindow(f, x, y, w, info, info.bob);
     // the Pokemon's types: the ROM's type badges, beside the window (on its inner side)
     info.types.forEach((t, i) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, foe ? x - 8 - (i + 1) * 34 + 2 : x + w + 8 + i * 34, y + 5); });
@@ -615,12 +618,14 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
   // [catch] end
   function drawDuel(f, d) {
     const w = 100;
-    unitWindow(f, 10, 8, w, d.left, 0, true);
-    unitWindow(f, SCREEN_W - 10 - w, 8, w, d.right, 0, true);
+    const at = d.at || [[10, 8], [SCREEN_W - 10 - w, 8]];   // [uiclear] place.js: over the top edge, else the bottom, else down one side, never on the two units
+    unitWindow(f, at[0][0], at[0][1], w, d.left, 0, true);
+    unitWindow(f, at[1][0], at[1][1], w, d.right, 0, true);
   }
   function drawSolo(f, u) {
     const w = windowW(u, true, 100);
-    unitWindow(f, u.side === 0 ? 10 : SCREEN_W - 10 - w, 8, w, u, 0, true);
+    const at = u.at || [u.side === 0 ? 10 : SCREEN_W - 10 - w, 8];   // [uiclear] place.js
+    unitWindow(f, at[0], at[1], w, u, 0, true);
   }
   /** A banner's band: the middle, the top or the bottom of the picture, whichever covers the fewest units (FE keeps the map readable). */
   function bannerY(v, hh) {
@@ -631,7 +636,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     return best;
   }
   function drawBanner(f, b, v) {
-    const g = { x: 60, y: bannerY(v, 34), w: 120, h: 34 };
+    const g = { x: 60, y: Number.isFinite(b.y) ? b.y : bannerY(v, 34), w: 120, h: 34 };
     ui.drawWindow(f, g.x, g.y, g.w, g.h);
     h.textCentre(f, 'normal', b.lines[0], g.x + g.w / 2, g.y + 1, b.side === 0 ? TEXT.dark : TEXT.red);
     h.textCentre(f, 'normal', b.lines[1], g.x + g.w / 2, g.y + 17);
@@ -639,7 +644,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
   // the turn tag (Fire Emblem's phase/turn box): TURN n and FOES k, then READY a/b (ENEMY, or FOE RANGE while a foe's reach shows). model.js puts it
   // in the corner that covers neither the cursor nor the selected unit nor an open window.
   function drawTurnTag(f, t) {
-    const w = t.w || 84, th = t.h || 26, x0 = t.left ? 8 : SCREEN_W - 8 - w, y0 = t.place === 'top' ? 10 : SCREEN_H - 10 - th;
+    const w = t.w || 84, th = t.h || 26, x0 = t.left ? 8 : SCREEN_W - 8 - w, y0 = Number.isFinite(t.y) ? t.y /* [tracker] under the enemy phase's strip; [uiclear] place.js */ : t.place === 'top' ? 10 : SCREEN_H - 10 - th;
     ui.drawWindow(f, x0, y0, w, th);
     // [tracker] the quest tracker: the objective on its own row over TURN / FOES (genre.js tracker), in the ROM's blue
     if (t.goal) { h.textCentre(f, h.fitFont(t.goal, w - 2, ['small', 'smallNarrow']), t.goal, x0 + w / 2, y0 - 3, COL.blue); }
@@ -753,11 +758,15 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     if (t.version) h.textRight(f, 'smallNarrow', t.version, SCREEN_W - 4, SCREEN_H - 15, COL.line);
   }
 
+  let fillSet = null;
+  const fills = () => fillSet || (fillSet = fillColours(ui, h, Frame, [(f, c) => choiceChip(f, { ...c, label: '', on: false })]));   // [uiclear] the ROM boxes' fill colours, read once off their own drawing
   function render(view) {
     const f = new Frame();
     if (view.scene === 'title') { drawTitle(f, view.title, view.tick | 0); return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba }; }
     drawMap(f, view);
     if (view.ball) drawBall(f, view);                         // [catch]
+    // [uiclear] the map before any box: a box with a unit or the cursor under it is blended with it at the end (place.js seeThrough, rule c)
+    const base = view.boxes && view.boxes.some((b) => b.see) ? f.rgba.slice() : null;
     if (view.turnTag) drawTurnTag(f, view.turnTag);
     if (view.info) drawInfo(f, view.info);
     if (view.duel) drawDuel(f, view.duel);
@@ -776,7 +785,8 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     cs.over(f, view);                                         // [cx:screen] the CHARGE strip, the forecast's reach line, CARRYING
     if (view.msg) h.drawMessage(f, view.msg, view.msgOpts);
     if (view.result) { h.drawMessage(f, view.result.lines); drawMenu(f, view.result.menu); }
-    return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba };
+    if (base) seeThrough(f, base, view.boxes, 'inner', fills());   // [uiclear]
+    return { width: SCREEN_W, height: SCREEN_H, rgba: f.rgba, base };
   }
 
   return {
@@ -786,5 +796,6 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     /** Every string drawn since the last call (and forget them). */
     said() { const out = [...saidSet]; saidSet.clear(); return out; },
     helpers: h,
+    fills,                                                          // [uiclear] (campaign_screen.js: the formation's boxes blend the same fills)
   };
 }

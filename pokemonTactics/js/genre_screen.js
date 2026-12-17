@@ -52,7 +52,7 @@ export function createGenreScreen({ ui, h, items = null, statusIcon = null, over
   }
 
   function banner(f, b, v) {
-    const g = { x: 24, y: bannerY && v ? bannerY(v, 34) : 52, w: 192, h: 34 };
+    const g = { x: 24, y: Number.isFinite(b.y) ? b.y : bannerY && v ? bannerY(v, 34) : 52, w: 192, h: 34 };   // [uiclear] b.y: place.js
     ui.drawWindow(f, g.x, g.y, g.w, g.h);
     if (b.boss) {
       // DEFEAT + the boss's ROM name, two strings side by side, centred together
@@ -151,14 +151,15 @@ export function createGenreScreen({ ui, h, items = null, statusIcon = null, over
   function over(f, v) {
     const G = v.gx; if (!G) return;
     if (G.overview) { drawOverview(f, G.overview); return; }
-    if (G.strip && G.strip.length && !v.duel && !v.banner && !G.banner) {
+    if (G.strip && G.strip.length && !v.duel && !v.banner && !G.banner && !G.stripHide) {
       // FFT's AT list, small: NEXT, the foes in the order they act (the ROM menu icons at half size), the first one named
-      const lab = word('next'), lw = h.width('smallNarrow', lab) + 3, nm = G.strip[0].name || '', nw = nm ? Math.min(60, h.width('smallNarrow', nm)) + 4 : 0;
-      ui.drawWindow(f, 6, 4, lw + G.strip.length * 18 - 2 + nw, 16);
-      h.text(f, 'smallNarrow', lab, 6, 0, TEXT.red);
-      G.strip.forEach((s, i) => { const ic = halfIcon(s.species); f.blit(16, 16, ic.rgba, 6 + lw + i * 18, 4); });
-      f.rect(6 + lw, 21, 16, 2, TEXT.red);                               // the foe that acts next (initiative.js: the AI's next unit)
-      if (nm) h.text(f, 'smallNarrow', h.fitText('smallNarrow', nm, 60), 6 + lw + G.strip.length * 18 + 2, 0, TEXT.dark);
+      // [uiclear] at the top edge, or the bottom one when the top is taken (place.js: G.stripY)
+      const lab = word('next'), lw = h.width('smallNarrow', lab) + 3, nm = G.strip[0].name || '', nw = nm ? Math.min(60, h.width('smallNarrow', nm)) + 4 : 0, sy = Number.isFinite(G.stripY) ? G.stripY : 4;
+      ui.drawWindow(f, 6, sy, lw + G.strip.length * 18 - 2 + nw, 16);
+      h.text(f, 'smallNarrow', lab, 6, sy - 4, TEXT.red);
+      G.strip.forEach((s, i) => { const ic = halfIcon(s.species); f.blit(16, 16, ic.rgba, 6 + lw + i * 18, sy); });
+      f.rect(6 + lw, sy + 17, 16, 2, TEXT.red);                          // the foe that acts next (initiative.js: the AI's next unit)
+      if (nm) h.text(f, 'smallNarrow', h.fitText('smallNarrow', nm, 60), 6 + lw + G.strip.length * 18 + 2, sy - 4, TEXT.dark);
     }
     if (G.terrain) {
       const t = G.terrain;

@@ -46,10 +46,10 @@ export function createCxScreen({ ui, h, halfIcon }) {
   function over(f, v) {
     const X = v.cx; if (!X) return;
     const quiet = !v.duel && !v.banner && !v.msg && !v.menu && !v.moves && !v.items && !v.status && !v.forecast && !v.solo && !(v.gx && (v.gx.panel || v.gx.confirm || v.gx.rewind || v.gx.banner)) && !(v.mx && v.mx.banner);
-    if (X.strip && X.strip.length && quiet) {
+    if (X.strip && X.strip.length && quiet && !X.stripHide) {
       const P = 78, n = Math.min(3, X.strip.length), w = n * P + 2;
       const y = v.gx && v.gx.strip && v.gx.strip.length ? 26 : 4;
-      const yy = v.info && v.info.place === 'top' && v.info.side === 0 ? 160 - 4 - 16 : y;   // (the unit window on the top left: the strip goes down)
+      const yy = Number.isFinite(X.stripY) ? X.stripY : v.info && v.info.place === 'top' && v.info.side === 0 ? 160 - 4 - 16 : y;   // (the unit window on the top left: the strip goes down) [uiclear] place.js: X.stripY
       ui.drawWindow(f, 6, yy, w, 16);
       X.strip.slice(0, n).forEach((s, i) => {
         const x0 = 6 + i * P, ic = halfIcon(s.species);
@@ -59,9 +59,9 @@ export function createCxScreen({ ui, h, halfIcon }) {
       });
     }
     // the initiative strip's charge entries (genre_screen.js draws the icons): an orange underline under each, as the CHARGE strip marks them
-    if (X.stripMarks && v.gx && v.gx.strip && v.gx.strip.length && !v.duel && !v.banner && !v.gx.banner) for (const i of X.stripMarks) f.rect(6 + i * 18, 4 + 17, 16, 1, TEXT.orange);
+    if (X.stripMarks && v.gx && v.gx.strip && v.gx.strip.length && !v.duel && !v.banner && !v.gx.banner && !v.gx.stripHide) for (const i of X.stripMarks) f.rect(6 + i * 18, (Number.isFinite(v.gx.stripY) ? v.gx.stripY : 4) + 17, 16, 1, TEXT.orange);
     if (X.reach && v.forecast) {
-      const g = { x: 44, w: 152, h: 16 }, y = X.reach.top ? v.forecast.y + v.forecast.h + 10 : v.forecast.y - 10 - g.h;
+      const g = { x: 44, w: 152, h: 16 }, y = Number.isFinite(X.reach.y) ? X.reach.y : X.reach.top ? v.forecast.y + v.forecast.h + 10 : v.forecast.y - 10 - g.h;   // [uiclear] y: place.js
       const font = 'small', ww = rowWidth(X.reach.words, font);
       ui.drawWindow(f, g.x, y, g.w, g.h);
       const cols = X.reach.charge ? [TEXT.dark] : X.reach.hit ? [TEXT.red, TEXT.dark, TEXT.red] : [TEXT.dark, TEXT.dark];
@@ -69,7 +69,7 @@ export function createCxScreen({ ui, h, halfIcon }) {
     }
     if (X.infoCarry && v.info) {
       const font = 'smallNarrow', ww = rowWidth(X.infoCarry.words, font) + 4;
-      const foe = X.infoCarry.side === 1, x = foe ? 240 - 8 - ww : 8, y = X.infoCarry.place === 'top' ? 10 + 26 + 8 : 160 - 10 - 26 - 8 - 12;
+      const foe = X.infoCarry.side === 1, x = foe ? 240 - 8 - ww : 8, y = Number.isFinite(X.infoCarry.y) ? X.infoCarry.y : X.infoCarry.place === 'top' ? 10 + 26 + 8 : 160 - 10 - 26 - 8 - 12;   // [uiclear] y: place.js
       ui.drawWindow(f, x, y, ww, 12);
       words(f, X.infoCarry.words, x + 2, y - 3, font, [TEXT.dark, TEXT.dark]);
     }
