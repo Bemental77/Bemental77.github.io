@@ -5,7 +5,7 @@
 //   TACTICS_BASE=https://caseybement.com TACTICS_BROWSER=1 node tools/...        the same page checks against a deployed site (no local server)
 //
 // Checks:
-//   ONE SOURCE   pokemonTactics/js/version.js exports GAME_VERSION (three whole numbers, '1.1.0' for this release; '1.0.2' before it) and is the ONLY file of the game's
+//   ONE SOURCE   pokemonTactics/js/version.js exports GAME_VERSION (three whole numbers, '1.1.1' for this release; '1.0.2' before it) and is the ONLY file of the game's
 //                code (pokemonTactics/**.js / .html / .json, pokemonTactics.html) that writes the number; words.js holds the label ('v' + the holes).
 //   THE TITLE    the start screen's view carries exactly 'v' + GAME_VERSION, and the renderer DRAWS it (said()) in the ROM font (a ledger entry), on the
 //                Johto title, the Johto + Kanto title, CONTINUE with a Johto run and with a Kanto run (the summary open), and the quick battle's title.
@@ -27,7 +27,7 @@ let V = null;
 try { V = await tmod('version.js'); } catch (e) { c.ok(false, 'pokemonTactics/js/version.js exists and loads', String(e && e.message)); }
 const GAME_VERSION = V ? V.GAME_VERSION : null;
 c.ok(typeof GAME_VERSION === 'string' && /^\d+\.\d+\.\d+$/.test(GAME_VERSION), 'GAME_VERSION is three whole numbers', J(GAME_VERSION));
-c.eq(GAME_VERSION, '1.1.0', 'this release is v1.1.0 (the next minor after v1.0.10: the full product -- the whole story, the overworld release, the Teachy TV, the Mart\'s music, the Pokemon\'s own genes / moves / held items / badges)');
+c.eq(GAME_VERSION, '1.1.1', 'this release is v1.1.1 (the patch after v1.1.0: a tap that only moves the cursor is no longer the select beep)');
 const W0 = await tmod('words.js');
 const LABEL = 'v' + GAME_VERSION;
 c.ok(typeof W0.versionLabel === 'function' && W0.versionLabel() === LABEL, "words.js versionLabel() is exactly 'v' + GAME_VERSION", J(W0.versionLabel && W0.versionLabel()));
@@ -40,7 +40,8 @@ c.ok(W0.isLedgerText(LABEL), 'the drawn label is a ledger entry (the rule audit 
   const rel = (p) => path.relative(root, p).replace(/\\/g, '/');
   const esc = String(GAME_VERSION).replace(/\./g, '\\.');
   const re = new RegExp('(^|[^0-9.])' + esc + '($|[^0-9.])');
-  const holders = files.filter((f) => fs.existsSync(f) && re.test(fs.readFileSync(f, 'utf8'))).map(rel);
+  // the ROM the game reads is "Pokemon SoulGold v1.1.1" (the ROM hack's own version, not the game's): that name is not the game's number
+  const holders = files.filter((f) => fs.existsSync(f) && re.test(fs.readFileSync(f, 'utf8').replace(/SoulGold v1\.1\.1/g, 'SoulGold (its own version)'))).map(rel);
   c.eq(holders, ['pokemonTactics/js/version.js'], 'version.js is the only file of the game\'s code that writes the number ' + GAME_VERSION);
 }
 
