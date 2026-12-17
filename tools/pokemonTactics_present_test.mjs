@@ -22,6 +22,7 @@
 //   the sounds: phase banner, walking, the map cursor (and its setting), a stat change, an item, low HP, a save, a recruit, the spoils [F88/F91]
 //   the cries: a STATUS card, a member card, a recruit card, the starter at YES / NO [F165/F92]
 //   the ROM move animation: a cut-in with the animator's own picture and sounds (ON), sounds only (MAP), none (OFF); Growl plays a cry [F81/F163]
+//   (the HP the cut-in's boxes show and their drain: tools/pokemonTactics_hpanim_test.mjs)
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeCounter, readRom, tmod, tfile, root, J, startServer, stopServer, reapLeaks, BASE, CDP0, sleep, fnv, outDir } from './pokemonTactics_lib.mjs';
@@ -349,7 +350,7 @@ for (const sp of ['1x', '4x']) {
     for (let i = 0; i < 200000; i++) {
       const r = TA.frame(m, T, setting);
       if (r) { m = r; ended++; c.ok(m.cur && m.cur.k === 'strike' && m.cur.cut === 1, setting + ': when the cut-in ends the strike goes straight to its contact'); if (ended >= 2) break; }
-      if (TA.active()) { cutFrames++; if (cutFrames === 30) { cut0 = TA.render().rgba; map0 = quick.screen.render(T.view(m)).rgba; if (setting === 'on') png(cut0, 'cutin-30'); } if (setting === 'on' && cutFrames === 12) png(TA.render().rgba, 'cutin-12'); continue; }
+      if (TA.holds()) { cutFrames++; if (cutFrames === 30) { cut0 = TA.render(m, T).rgba; map0 = quick.screen.render(T.view(m)).rgba; if (setting === 'on') png(cut0, 'cutin-30'); } if (setting === 'on' && cutFrames === 12) png(TA.render(m, T).rgba, 'cutin-12'); continue; }   // (hpanim) the animation holds the stage; after it the scene stays while the stage runs
       const k = p.next(m); if (k === null) break; m = k === 'tick' ? T.tick(m).model : T.press(m, k).model;
       if (setting !== 'on' && TA.state().bgRuns >= 2 && !TA.active()) { for (let j = 0; j < 120; j++) { TA.frame(m, T, setting); } break; }
       if (setting === 'off' && i > 20000) break;
@@ -370,9 +371,11 @@ for (const sp of ['1x', '4x']) {
   const TA = AN.createTacticsAnim({ ui: quick.kit.ui }); TA.setAnimator(animator);
   const p = makePlayer(quick); let m = T.begin(1);
   for (let i = 0; i < 100000 && !TA.active(); i++) { TA.frame(m, T, 'on'); if (TA.active()) break; const k = p.next(m); if (k === null) break; m = k === 'tick' ? T.tick(m).model : T.press(m, k).model; }
-  c.ok(TA.active() && TA.skip(), 'A during a cut-in ends it');
+  c.ok(TA.active() && TA.skip(), 'A during a cut-in ends its animation');
   const r = TA.frame(m, T, 'on');
-  c.ok(r && !TA.active() && r.cur.cut === 1, '... and the stage takes over at the contact frame');
+  c.ok(r && TA.active() && !TA.holds() && r.cur.cut === 1, '... and the stage takes over at the contact frame (hpanim: the battle scene stays up for the drain)');
+  { let mm = r, n = 0; for (; n < 4000 && TA.active(); n++) { const r2 = TA.frame(mm, T, 'on'); if (r2) mm = r2; if (TA.holds()) continue; const k = p.next(mm); if (k === null) break; mm = k === 'tick' ? T.tick(mm).model : T.press(mm, k).model; }
+    c.ok(!TA.active(), '... and the scene closes back to the map when the exchange ends (' + n + ' frames)'); }
 }
 
 /* ---------------------------------------------------------------- 5. the page (muted headless Chrome) */
@@ -401,7 +404,9 @@ if (process.env.TACTICS_BROWSER === '1') {
       c.ok(cutSeen, 'browser: a strike in the quick battle plays its ROM cut-in');
       c.ok(canvasCut && canvasMap && canvasCut !== canvasMap, 'browser: the canvas shows the cut-in, not the map', J([canvasCut, canvasMap]));
       await p.eval(`${H}.press('a')`); await p.eval(`${H}.tick(2)`);
-      c.ok(!(await p.eval(`${H}.anim().active`)), 'browser: A ends the cut-in');
+      c.ok(!(await p.eval(`${H}.anim().holds`)), 'browser: A ends the cut-in\'s animation (hpanim: the scene stays for the drain)');
+      for (let i = 0; i < 200 && (await p.eval(`${H}.anim().active`)); i++) await p.eval(`${H}.tick(5)`);   // (the exchange's lines read themselves out)
+      c.ok(!(await p.eval(`${H}.anim().active`)), 'browser: ... and the scene closes back to the map when the exchange ends');
       c.ok((await p.eval(`${H}.anim().sounds`)) >= 1, 'browser: the cut-in delivered its ROM sounds to the page');
     });
   } finally { stopServer(srv); await reapLeaks(); }
