@@ -652,6 +652,10 @@ in the order they will act; the one that acts next is underlined in red and name
 - INPUT: A advances / talks / reads, holding B fast-forwards a scene (text at once, everything 4x) and runs when walking; START skips the scene (the
   script runs on with every wait done at once -- every var, flag, item and Pokemon still happens -- and stops at a choice, which the player answers,
   and at a battle); START when nothing runs opens the menu (CHRONICLE, PARTY, SAVE, WORLD MAP, TITLE); SELECT opens the Chronicle.
+  START (P, a pad's START, the phone's MENU, a held direction or not) WHILE WALKING (1.0.3) is kept: the step finishes, then the menu opens and the
+  held direction waits for it (ROM: pokefirered field_control_avatar.c -- START is taken on a tile, after the map's ON_FRAME scripts and the
+  step's coord event / warp). A step that starts a ROM script, a warp or a fade drops it; during a script's textbox START skips the scene; during
+  a fade nothing is kept. B from PARTY or the Chronicle comes back to the menu on that row; a tap on a row picks it, a tap off the menu closes it.
 - THE CHRONICLE: EVENTS lists every beat seen, named by its first ROM line; A plays it again from the moment it began (nothing it does is kept).
   LOG lists the last 200 ROM messages shown. The save keeps ADDRESSES only; the text is decoded from the ROM each time.
 - SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 5 (progress.js). A run saved before the
