@@ -114,7 +114,7 @@ const savedOf = (m) => { const r = C.saveRecord(m); return decodeSave(pack, enco
   const r = C.saveRecord(m).record;
   const raw = JSON.parse(encodeSave(r.run, null, 1));
   c.eq(raw.v, SAVE_SCHEMA, 'F172: the save is schema ' + SAVE_SCHEMA);
-  c.eq(SAVE_SCHEMA, 7, 'F172: schema 7 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens)');
+  c.eq(SAVE_SCHEMA, 8, 'F172: schema 8 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens; 8 = [ow-sight] a trainer battle)');
   for (const v of [4, 5, 6]) {
     const old = JSON.parse(JSON.stringify(raw)); old.v = v; delete old.run.last; delete old.run.time; delete old.run.box;
     const dv = decodeSave(pack, JSON.stringify(old), story.stages.length, SW);

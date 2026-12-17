@@ -11,7 +11,7 @@ const G = await buildStoryGame();
 if (!G) { console.log('SKIP: no Ultra Violet ROM'); c.finish(); process.exit(0); }
 const P = await tmod('progress.js');
 const R = G.regions[ZONE], M = R.storyMode, pack = R.pack, N = G.story.stages.length;
-c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [7, [1, 2, 3, 4, 5, 6, 7]], 'the save schema is 7 (5 = the story, 6 = + the MART fields, 7 = the saves track: stage ids, play time, the result screens); schemas 1-7 are read');
+c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [8, [1, 2, 3, 4, 5, 6, 7, 8]], 'the save schema is 8 (5 = the story, 6 = + the MART fields, 7 = the saves track: stage ids, play time, the result screens, 8 = [ow-sight] a trainer battle); schemas 1-8 are read');
 // 1. every older schema loads (Johto: the first zone, as each schema was written)
 const jrun = { starter: G.story.starters[0].species, roster: [P.newMember(G.kit.pack, G.story.starters[0].species, 5)], cleared: 0 };
 const fixtures = {
@@ -37,7 +37,7 @@ c.eq([back.vars, back.flags, back.seen, back.done, back.chapterId, back.at], [S0
 // 3. schema 5 round trip through encodeSave / decodeSave (the model keeps the open shape; the save the packed one)
 const krun = { starter: 7, roster: [P.newMember(pack, 7, 20)], cleared: 5, at: 'pewter', bag: {}, region: ZONE, story: { [ZONE]: S0 } };
 const text = P.encodeSave(krun, null, 9);
-c.eq(JSON.parse(text).v, 7, 'encodeSave writes schema 7 (integrated v1: 6 = the MART fields, 7 = the saves track)');
+c.eq(JSON.parse(text).v, 8, 'encodeSave writes schema 8 (integrated v1: 6 = the MART fields, 7 = the saves track, 8 = [ow-sight] trainer battles)');
 c.ok(typeof JSON.parse(text).run.story[ZONE].flags === 'string', 'the saved story is packed');
 const d5 = P.decodeSave(pack, text, R.story.stages.length, G.saveWorld);
 c.ok(!!d5 && !d5.migrated, 'a schema-6 save loads as it is');

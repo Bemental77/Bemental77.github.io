@@ -167,7 +167,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'trainerbattle': {
         const t = a[0];
         if (flagGet(st, ops.trainerFlag(t.trainer))) { R.pc = t.next; return null; }          // already beaten: the lines after the command
-        host.battle(t);
+        host.battle(t, pc);                                                                  // pc: the command's own offset (its lines are read from it)
         return wait({ kind: 'battle', tb: t, trainer: t.trainer });
       }
       case 'dotrainerbattle': return null;

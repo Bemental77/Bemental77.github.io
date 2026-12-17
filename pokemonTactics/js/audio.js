@@ -128,7 +128,10 @@ export function buildSongPlan({ rom, G, manifest = null }) {
       if (!encMemo.has(k)) { let n = 0; try { const t = story.stages[i].trainers(starter)[0]; n = t ? encounterSong(rom, t.id) : 0; } catch (_e) { n = 0; } encMemo.set(k, n); }
       return encMemo.get(k);
     };
-    return { nodes, fieldSong, stageMap, stageClasses, stageEnc, cry, starters: story.starters.map((x) => x.species), ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
+    // (ow-sight) a ROM trainer fought where it stands (battle kind 'trainer'): its class, and (SoulGold zones) its encounter song, as a stage's
+    const trainerClasses = (spec) => { let k = -1; try { k = story.trainerAt(spec.id, spec.at).trainer.classId; } catch (_e) { k = -1; } return Number.isInteger(k) && k >= 0 ? [uv ? UV_CLASS[k] || 0 : k] : []; };
+    const trainerEnc = (spec) => (uv || !spec ? 0 : encounterSong(rom, spec.id));
+    return { nodes, fieldSong, stageMap, stageClasses, stageEnc, trainerClasses, trainerEnc, cry, starters: story.starters.map((x) => x.species), ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
   };
   let quickClasses = [];
   try { const qm = manifest; const tid = qm && qm.stages ? qm.stages[0].trainer : null; const t = Number.isInteger(tid) ? readTrainer(rom, pack, tid) : null; if (t) quickClasses = [t.classId]; } catch (_e) { quickClasses = []; }
@@ -174,7 +177,8 @@ const T = (key, then = null) => ({ key, then });
 export function songFor(c, plan0) {
   if (!c) return null;
   const plan = c.run && plan0.zones && plan0.zones[c.run.region] ? { ...plan0, ...plan0.zones[c.run.region] } : plan0;
-  const battleClasses = () => (c.battle && c.battle.kind !== 'wild' && Number.isInteger(c.battle.stage) && c.run ? plan.stageClasses(c.battle.stage, c.run.starter) : []);
+  const battleClasses = () => (c.battle && c.battle.kind === 'trainer' && c.battle.trainer && plan.trainerClasses ? plan.trainerClasses(c.battle.trainer)   // (ow-sight)
+    : c.battle && c.battle.kind !== 'wild' && Number.isInteger(c.battle.stage) && c.battle.stage >= 0 && c.run ? plan.stageClasses(c.battle.stage, c.run.starter) : []);
   // the PRESENTED end (model.js's queued 'over' step: m.scene 'result', m.result.winner), NOT sim.over -- that is set the moment the last command is
   // applied, before its attack, HP drain, faint and "fainted!" line are shown, and the victory music must not run ahead of the picture
   // (tfix-4) ... or the VICTORY / defeat banner (the 'clear' step) that comes before it: the music of the end starts with the banner
@@ -194,13 +198,16 @@ export function songFor(c, plan0) {
     case 'deploy': {
       const p = c.pending;
       if (p && p.kind === 'wild') return T(plan.fieldSong[plan.nodeIndex(p.node)] || plan.nodes[plan.nodeIndex(p.node)]);
+      if (p && p.kind === 'trainer' && c.ow && c.ow.mapMusic > 0) { const z = c.run ? c.run.region : c.zone; return T(z === 'kanto-uv' ? uvKey(c.ow.mapMusic, 'town') : songKey(c.ow.mapMusic)); }   // (ow-sight) the map it is fought on
       if (p && Number.isInteger(p.stage)) return T(plan.stageMap[p.stage]);
       return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : null;
     }
     case 'battle': {
       const cls = battleClasses(), o = overOf(c.inner);
       if (o) return o.winner === 0 ? T(victoryKey(cls)) : T('defeat', 'result_lose');
-      return T(stageBattleSong(c.inner, battleKey(cls), plan, c.battle && c.battle.kind !== 'wild' && c.run && Number.isInteger(c.battle.stage) && plan.stageEnc ? plan.stageEnc(c.battle.stage, c.run.starter) : 0, !!(c.battle && c.battle.kind === 'wild')));
+      const enc = c.battle && c.battle.kind === 'trainer' ? (plan.trainerEnc ? plan.trainerEnc(c.battle.trainer) : 0)   // (ow-sight)
+        : c.battle && c.battle.kind !== 'wild' && c.run && Number.isInteger(c.battle.stage) && c.battle.stage >= 0 && plan.stageEnc ? plan.stageEnc(c.battle.stage, c.run.starter) : 0;
+      return T(stageBattleSong(c.inner, battleKey(cls), plan, enc, !!(c.battle && c.battle.kind === 'wild')));
     }
     case 'story': case 'recruit': case 'caught' /* [catch] */: return T(victoryKey(battleClasses()));
     case 'loot': return T('item', victoryKey(battleClasses()));            // the spoils: the ROM's item fanfare, then the victory music

@@ -686,3 +686,19 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
   gives no counter (`counterMoves` returns none), and the `act` follow-up never repeats a `chg` / `rch` move.
 - **Counters** under `charge`: none from a unit with `chg` / `sinv`, none against a declared charge, and no `chg` / `rch` move is a counter (sim.js,
   model.js counterOf, foe_ai.js counterExp agree).
+
+## Trainers who spot you (ow-sight, 2026-12-16; RULES.md "Trainers who spot you")
+
+- **Not a rule feature.** `RULE_FEATURES` is unchanged: the battle a trainer starts is an ordinary campaign battle under the build's features, and a
+  versus hello is unaffected. What changed is the overworld (`town.js` `spotCheck` / `sightStep`, hooks `canSpot(tb, o)` and `encounterMusic(tid)`)
+  and a new campaign battle kind. An old save resumes as before: schema 1-7 saves hold no `trainer` battle, and a battle in one resumes under its
+  own saved `genre.ft`.
+- **Battle kind `'trainer'`** (campaign.js / progress.js schema 8): `pending` / `battle` = `{ kind: 'trainer', stage: -1, node, trainer: spec }`,
+  spec = story_mode.js `trainerSpec` `{ id, at, map: { group, num }, obj, rect: { x, y, w, h }, player: [x, y], foe: [x, y] }` (`validTrainerSpec`).
+  game.js `buildTrainerStage(kit, { spec, trainer, members, bag, plain, feat, ... })` builds it from the map rect (`loadFieldStage`); campaign_game.js
+  `regions[id].trainerGame(spec, ...)`. Won: `cleared` / `stageCleared` untouched; `storyMode.trainerBeaten(c, tid)` sets the ROM flag.
+- **town.js API**: `town.busy(ow)` (a script OR a sight approach runs; the driver and the autosave wait on it), `town.sightDistance(ow, o, dir)`,
+  `town.sightBattle(o)`; objects carry `tt` (trainer type), `range`, `z` (elevation). `host.battle(tb, at)` now receives the `trainerbattle`
+  command's own offset (script_vm.js) so the battle reads the ROM lines from it (story.js `trainerAt`).
+- **rom_frlg.js** `uvEncounterSong(rom, tid)` / `encounterTable(rom)`: PlayTrainerEncounterMusic's switch decoded from the Ultra Violet ROM's code.
+

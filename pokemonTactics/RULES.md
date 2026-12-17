@@ -632,7 +632,8 @@ in the order they will act; the one that acts next is underlined in red and name
 - A chapter played in the overworld is a FREE-ROAM AREA (its maps); walking out of it is a bump. A chapter of world-map stages is played on the
   world map; the node where the story waits is marked "!" and its menu offers STORY.
 - NOTHING SKIPS PAST STORY: a world-map stage a chapter names in `gates` is not offered until that chapter is done; a ROM trainer in the overworld
-  whose campaign stage comes later than the next one in order is refused (NOT YET), one with no campaign stage too (NO BATTLE HERE).
+  whose campaign stage comes later than the next one in order is refused (NOT YET); one with no campaign stage is fought where it stands (below,
+  "Trainers who spot you"; before ow-sight it was refused: NO BATTLE HERE).
 - THE BATTLE HAND-OFF: a ROM trainerbattle in the overworld opens the deploy screen of that trainer's stage (`story.manifest.json` trainers; a rival's
   three starter variants all map to the rival's stage). Won: the stage's rewards, then back in the overworld where the ROM script goes on. Lost and
   BACK: the script goes on as the ROM's does after a loss (the lab rival's battle continues; others end). Deploy BACK / RETREAT: the script ends,
@@ -650,6 +651,39 @@ in the order they will act; the one that acts next is underlined in red and name
 - Interpreter choices: a special the table does not list does nothing and answers 0; an unknown multichoice answers its default; a door animation
   is 16 frames; story items (key items, gifts) are kept in the story state (`checkitem` reads them), not in the battle BAG.
 
+
+## Trainers who spot you (ow-sight; ROM rules unless marked site choice; `town.js` "TRAINERS WHO SPOT YOU")
+
+- WHO LOOKS (ROM: pokefirered `trainer_see.c` CheckForTrainersWantingBattle): every map object whose ROM template has trainer type NORMAL (1) or
+  BURIED (3), a sight range above 0 and a `trainerbattle` script whose trainer flag is not set. A NORMAL trainer looks along its facing only;
+  any other looks all four ways. The check runs after each completed step and on every idle frame, before the map's ON_FRAME scripts (ROM order).
+- WHAT IT SEES (ROM: GetTrainerApproachDistance + CheckPathBetweenTrainerAndPlayer): the player on its row or column, in front of it, at most
+  `range` tiles away. Every tile between them must be free of collision, of an elevation mismatch and of any other object; the player's own tile
+  must hold only the player. A wall, a rock, a ledge's collision or another person in the line blocks it.
+- WHAT HAPPENS (ROM order): input stops, the trainer's ROM ENCOUNTER MUSIC starts (Ultra Violet: decoded from `PlayTrainerEncounterMusic`'s own
+  switch in the ROM, keyed by the trainer row's encounter-music byte; SoulGold: the ROM table the battle music already uses), a "!" stands over it
+  for 60 frames (the ROM emoticon: 4 + 4 + 52; the ROM plays NO sound with it, so neither does the site), it walks up to the tile next to the
+  player, the player turns to face it in SoulGold (the Emerald engine) and does not in Ultra Violet (pokefirered leaves that line commented out),
+  and the trainer's OWN object script runs, exactly as if the player had talked to it. FireRed only: a
+  trainer facing south more than 2 tiles away is shown first by scrolling the camera up to it and back (ROM: the FRLG camera object).
+- THE BATTLE: the same as talking. A trainer that is a story stage's opens that stage (one battle for the whole stage: a stage's trainers are never
+  fought twice, every one of them is flagged when it is won). Any other ROM trainer is fought WHERE IT STANDS (battle kind `trainer`): an 18 x 16
+  field of the map cut around the player and the trainer (**site choice**), the trainer's ROM party, its ROM intro line opening the battle, PREPARATIONS
+  first (MAP, ITEMS). Won: its ROM defeat line, its ROM prize money, its ROM trainer flag (never again: it neither spots nor battles; talking
+  gives its ROM after-battle line). No stage is cleared by it.
+- WHO DOES NOT LOOK (site choices): a trainer whose stage is later than the next one in order (it would be NOT YET), a stage trainer whose
+  stage's story battle beat still waits on an earlier beat (`requires`: on Sprout Tower 3F the Sages' lines cross the stairs, and the rival's
+  scene comes first, so they look only once it has played), the BeatFile's `noStage`
+  trainers (the friend's battle), any trainer before the run has a Pokemon, and every trainer during a Chronicle replay.
+- LOST / RETREAT / deploy BACK (**site choice**): the trainer's flag stays clear and it is CALM until the map is entered again (so it does not spot
+  the player in an endless loop where the battle left them); talking to it fights it again. A loss otherwise follows the existing loss rules.
+- Not modelled: the ROM's directional-impassable tiles (one-way ledges) in the sight line (the site's collision grid has no direction).
+- Where: every walked chapter area -- Kanto: Pewter's gym, Route 24 (Nugget Bridge and the grass), Route 25, Cerulean's gym; Johto: Route 30,
+  Sprout Tower, Violet's gym. Viridian Forest, Route 22 / 3, Mt. Moon and Johto's Route 31 are world-map chapters (no overworld walk), so their
+  trainers are fought as their stages; the sight rule itself reads any ROM map (tools/pokemonTactics_sight_test.mjs checks those maps too).
+- SAVES: schema 8 (progress.js) adds the `trainer` battle (`battle.trainer` = `{ id, at, map, obj, rect, player, foe }`, checked by `validTrainerSpec`);
+  a save of schema 1-7 is migrated (no field changes). Not a sim rule feature: the battle itself is played under the build's `RULE_FEATURES`
+  unchanged; only the overworld decides when it starts.
 
 ## The story (Johto, SoulGold: the same engine through the Emerald command table)
 

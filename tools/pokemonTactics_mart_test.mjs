@@ -1,5 +1,5 @@
 // tools/pokemonTactics_mart_test.mjs -- THE MART TRACK of pokemonTactics: money, the POKe MARTs, the field items, the wider ITEM action (rule feature
-// 'items3'), save schema 7 (progress.js SAVE_SCHEMA).
+// 'items3'), save schema 8 (progress.js SAVE_SCHEMA; 8 = [ow-sight]).
 //
 //   node tools/pokemonTactics_mart_test.mjs                    the Node checks + the screen goldens (pokemonTactics/mart.golden.json)
 //   node tools/pokemonTactics_mart_test.mjs --update           rewrite the goldens (FNV-1a 32 of the RGBA: no pixels are written into the repo)
@@ -225,10 +225,10 @@ const tryStep = (s, cmd) => { try { return step(s, cmd, combat); } catch (e) { i
   c.eq([!!gridEffect(combat, ID['Full Restore']), gridEffect(combat, ID.Repel), gridEffect(combat, ID['Rare Candy'])], [true, null, null], 'on the grid: Full Restore yes; Repel, Rare Candy no');
 }
 
-/* ------------------------------------------------------------------------------------------------ 5. the save, schema 7 (progress.js SAVE_SCHEMA) */
+/* ------------------------------------------------------------------------------------------------ 5. the save, schema 8 (progress.js SAVE_SCHEMA) */
 const N = G.story.stages.length, W = G.saveWorld;
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5), P.SAVE_SCHEMAS_READ.includes(6)], [7, true, true, true], 'SAVE_SCHEMA 7 (integrated v1: the story shipped schema 5, the MART fields are 6, the saves track 7); schemas 4, 5 and 6 still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5), P.SAVE_SCHEMAS_READ.includes(6)], [8, true, true, true], 'SAVE_SCHEMA 8 (integrated v1: the story shipped schema 5, the MART fields are 6, the saves track 7, [ow-sight] trainer battles 8); schemas 4, 5 and 6 still read');
   const run4 = { starter: 155, roster: [P.newMember(pack, 155, 9), P.newMember(pack, 16, 4)], cleared: 1, at: 'cherrygrove', bag: {}, region: 'johto' };
   const back = P.decodeSave(pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: run4, battle: null, at: 0 }), N, W);
   c.eq(back && [back.migrated, back.run.money, back.run.box, back.run.dex, back.run.repel, back.run.center], [true, 3000, [], { seen: [16, 155], caught: [16, 155] }, 0, 'newbark'],

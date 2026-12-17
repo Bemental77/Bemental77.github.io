@@ -31,8 +31,8 @@
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 7;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track)
-export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7]);
+export const SAVE_SCHEMA = 8;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track); 8 = (ow-sight) a battle / result screens of kind 'trainer'
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]);
 export const STORY_FLAGS = 0x1000;          // the flag ids a story bitset holds (FireRed / Emerald: 0x000-0x8FF used; room to spare)
 // [mart] begin -- schema 6's limits: the bag's money cap (the series' 999999), the ROM PC's size (14 boxes x 30), a nickname's length (the ROM's 10)
 export const MONEY_CAP = 999999;
@@ -164,6 +164,9 @@ export function wildRecruitOptions(foes, barred = new Set()) {
 //                                                 held: the ROM item it holds (0 / absent = nothing)
 //   Battle  { kind: 'story', stage, node, deploy, roster, seed, commands, bag }
 //         | { kind: 'wild', stage: -1, node, foes: [{ species, level }], deploy, roster, seed, commands, bag }
+//         | { kind: 'trainer', stage: -1, node, trainer: TrainerSpec, deploy, roster, seed, commands, bag }      (schema 8, ow-sight)
+//   TrainerSpec { id: ROM trainer id, at: its trainerbattle's file offset, map: { group, num }, obj: object local id (-1 none),
+//                 rect: { x, y, w, h } (the field, inside the map), player: [x, y], foe: [x, y] (map cells inside the rect) }
 //   bag     { [itemId]: count 1..999 }
 // schema 1 (story v1: no world map) is MIGRATED on load: run.at = the node of the last stage cleared (the start node when none), a battle becomes
 // kind 'story' at its stage's node, every member at full HP; then as schema 2.
@@ -236,6 +239,17 @@ export function validRun(pack, run, storyLen0, world0 = null) {
   if (run.last !== undefined && run.last !== null && typeof run.last !== 'string') return false;
   return true;
 }
+/** (schema 8, ow-sight) a trainer battle's TrainerSpec (see the shape above): every field range-checked; the map and the ROM are checked when the
+ *  battle is built (a spec that does not build is a battle that does not resume: campaign.js sets it aside like a changed stage). */
+export function validTrainerSpec(t) {
+  if (!t || typeof t !== 'object' || Array.isArray(t)) return false;
+  const cell = (q) => Array.isArray(q) && q.length === 2 && isInt(q[0], 0, 1023) && isInt(q[1], 0, 1023);
+  const r = t.rect;
+  if (!isInt(t.id, 1, 0xffff) || !isInt(t.at, 1, 0x7fffffff) || !t.map || !isInt(t.map.group, 0, 255) || !isInt(t.map.num, 0, 255) || !isInt(t.obj, -1, 255)) return false;
+  if (!r || !isInt(r.x, 0, 1023) || !isInt(r.y, 0, 1023) || !isInt(r.w, 1, 64) || !isInt(r.h, 1, 64) || !cell(t.player) || !cell(t.foe)) return false;
+  const inR = (q) => q[0] >= r.x && q[0] < r.x + r.w && q[1] >= r.y && q[1] < r.y + r.h;
+  return inR(t.player) && inR(t.foe) && !(t.player[0] === t.foe[0] && t.player[1] === t.foe[1]);
+}
 function validBattle(pack, run, b, storyLen0, world0) {
   if (b === null || b === undefined) return true;
   const z = zoneWorld(run, storyLen0, world0);
@@ -246,6 +260,7 @@ function validBattle(pack, run, b, storyLen0, world0) {
   if (!isInt(b.seed, 0, 0xffffffff) || !Array.isArray(b.commands) || !b.commands.every((c) => c && typeof c === 'object' && typeof c.t === 'string')) return false;
   if (!Array.isArray(b.roster) || b.roster.length !== b.deploy.length || !b.roster.every((m) => okMember(pack, m))) return false;
   if (world && !world.ids.includes(b.node)) return false;
+  if (b.kind === 'trainer') return b.stage === -1 && validTrainerSpec(b.trainer);     // (schema 8, ow-sight)
   if (b.kind === 'wild') {
     if (b.stage !== -1 || (world && !world.wild(b.node))) return false;
     return Array.isArray(b.foes) && b.foes.length >= 1 && b.foes.length <= 6 && b.foes.every((f) => f && isInt(f.species, 1, 65535) && !!pack.species[f.species] && isInt(f.level, 1, 100));
@@ -261,7 +276,7 @@ const isStr = (x, max = 400) => typeof x === 'string' && x.length <= max;
 /** (schema 7) the finished stage's result screens still to show: { scene, kind, stage, node, pages, gain, loot, recruit } (every field range-checked). */
 export function validAfter(pack, a, world, roster = null) {
   if (!a || typeof a !== 'object' || Array.isArray(a)) return false;
-  if (!AFTER_SCENES.includes(a.scene) || (a.kind !== 'story' && a.kind !== 'wild') || !isInt(a.stage, -1, 999)) return false;
+  if (!AFTER_SCENES.includes(a.scene) || (a.kind !== 'story' && a.kind !== 'wild' && a.kind !== 'trainer' /* schema 8 */) || !isInt(a.stage, -1, 999)) return false;
   if (world && !world.ids.includes(a.node)) return false;
   if (a.pages !== null && !(a.pages && Array.isArray(a.pages.lines) && a.pages.lines.length <= 64 && a.pages.lines.every((pg) => Array.isArray(pg) && pg.length <= 4 && pg.every((l) => isStr(l)))
     && isInt(a.pages.i, 0, 64) && AFTER_SCENES.includes(a.pages.then))) return false;
@@ -367,7 +382,15 @@ export function migrateRegion(s) {
 export function migrateStages(s) {
   if (!s || typeof s !== 'object' || s.v !== 6) return s;
   const out = JSON.parse(JSON.stringify(s));
-  out.v = SAVE_SCHEMA;
+  out.v = 7;
+  return out;
+}
+/** (ow-sight) A schema-7 record in the schema-8 shape: nothing to change (schema 8 only ADDS the battle / result-screen kind 'trainer', which no
+ *  schema-7 save can hold). Pure. */
+export function migrateTrainers(s) {
+  if (!s || typeof s !== 'object' || s.v !== 7) return s;
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = 8;
   return out;
 }
 /** (schema 7) THE STAGE IDS: the zone's stage ids now (world.regions[zone].stageIds / .sums, or world.stageIds / .sums) put a saved run back on the
@@ -386,7 +409,7 @@ function byIds(s, storyLen0, world0) {
   }
   return { dropped };
 }
-/** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 7, or schemas 1-6
+/** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 8, or schemas 1-7
  *  migrated). Never throws. `world` as validRun (required for schema 2). -> { run, battle, at, migrated, after, dropped }: after = the result screens
  *  still to show (or null); dropped = why a saved battle was set aside ('stage-changed') or null. */
 export function decodeSave(pack, text, storyLen, world) {
@@ -400,6 +423,7 @@ export function decodeSave(pack, text, storyLen, world) {
   if (s && s.v === 4) { s = migrateStory(s); migrated = true; }
   if (s && s.v === 5) { try { s = migrateCatch(s, (run) => { const z = zoneWorld(run, storyLen, world); return z.ok ? z.W : null; }); } catch (_e) { return null; } migrated = true; }   // [mart] 5 -> 6
   if (s && s.v === 6) { s = migrateStages(s); migrated = true; }                                                                                                                         // 6 -> 7
+  if (s && s.v === 7) { s = migrateTrainers(s); migrated = true; }                                                                                                                       // 7 -> 8 (ow-sight)
   if (!s || s.v !== SAVE_SCHEMA || !s.run || typeof s.run !== 'object') return null;
   // the story: each zone's state unpacked; one that does not read is dropped (settled again on Continue), never the save. A run saved with no story
   // key (a zone with no story file) loads without one, as it was saved.

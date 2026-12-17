@@ -8,9 +8,12 @@
 //   M.battleDone(c, result, api, fx)                           back from a handed-off battle: 'won' | 'lost' | 'refuse'
 //   M.stageCleared(c, stageIndex)                              a stage won (overworld or world map): its trainers' flags; from the world map, its boss
 //                                                              scene's effects (the ROM script after the battle, run headless)
+//                                                              (ow-sight) M.stageCleared(c, i, fromOw, fx): won in the overworld through another of the
+//                                                              stage's trainers (one who spotted the player), its battle beat runs headless too
 //   M.stageOpen(c, stageIndex) / M.storyRows(c, nodeId) / M.marks(c) / M.enterNode(c, nodeId, api, fx) / M.view(c) / M.settle(run) / M.state(c)
 //
-// api (campaign.js): { createRun(species, level, S), toDeploy(stageIndex), toWorld(openMenu), heal(), addMember(species, level), word }.
+// api (campaign.js): { createRun(species, level, S), toDeploy(stageIndex), toTrainer(spec) (ow-sight), toWorld(openMenu), heal(), addMember(species, level), word }.
+// (ow-sight) encounterMusic(trainerId) -> ROM song id, canFight(trainerId, scriptOffset) -> bool: the zone's trainer reader (campaign_game.js).
 // Everything in the model is plain JSON (campaign.js clones it on every press). NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module.
 
 import { createTown, newStory, inArea, FADE_STEPS } from './town.js';
@@ -29,7 +32,18 @@ export function stdAddr(rom, ops, v) {
   const o = ops.stdStrings + 4 * v, a = ((rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0) - 0x08000000;
   return a > 0 && a < rom.length ? a : 0;
 }
-export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null }) {
+/** (ow-sight) THE FIELD of a ROM trainer fought where it stands (site choice, RULES.md "Trainers who spot you"): a FIELD_W x FIELD_H window of the
+ *  map the trainer stands on (the whole map when it is smaller), centred between the player and the trainer, clamped to the map; the player's
+ *  units start at the player's tile, the trainer's at the tile the trainer stood on before it walked up (its object's position). */
+export const FIELD_W = 18, FIELD_H = 16;
+export function trainerField(m, p, f) {
+  const w = Math.min(m.width, FIELD_W), h = Math.min(m.height, FIELD_H);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const x = clamp(Math.round((p[0] + f[0] + 1) / 2 - w / 2), 0, m.width - w), y = clamp(Math.round((p[1] + f[1] + 1) / 2 - h / 2), 0, m.height - h);
+  const inR = (c) => c[0] >= x && c[0] < x + w && c[1] >= y && c[1] < y + h;
+  return inR(p) && inR(f) ? { x, y, w, h } : null;
+}
+export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, encounterMusic = () => 0, canFight = () => false }) {
   const B = loadBeats(beatFile);
   const stageIds = manifest.stages.map((s) => s.id);
   const stageIdx = (sid) => stageIds.indexOf(sid);
@@ -74,6 +88,16 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         return 1;                                                   // room in the bag: always
       },
       party: () => (cur && cur.c.run ? cur.c.run.roster.length : 0),
+      // (ow-sight) TRAINER SIGHT: a trainer whose story stage is open now spots the player (its stage is handed off); one outside the stages spots
+      // the player when its party and lines read (canFight); never in a replay, never before the run (no Pokemon yet), never a noStage trainer
+      canSpot: (tb, o) => {
+        if (!cur || cur.replay || !cur.c.run || !cur.c.ow) return false;
+        const tid = tb.trainer;
+        if (noStage.has(tid)) return false;
+        if (trainerStage.has(tid)) return trainerStage.get(tid) <= cur.c.run.cleared && storyReady(trainerStage.get(tid), cur.S);
+        return !!canFight(tid, o.script);
+      },
+      encounterMusic: (tid) => encounterMusic(tid) | 0,
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {
@@ -235,6 +259,16 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         const i = trainerStage.has(e.tb.trainer) ? trainerStage.get(e.tb.trainer) : -1;
         if (c.replay) { const r = town.battleDone(c.ow, S, 'won'); handle(c, r, api, fx); continue; }
         if (i < 0 && noStage.has(e.tb.trainer)) { const r = town.battleDone(c.ow, S, 'won'); fx.push({ type: 'storyNoStage', trainer: e.tb.trainer }); handle(c, r, api, fx); continue; }
+        // (ow-sight) a ROM trainer that is no stage's: fought where it stands (its ROM party and lines, a field cut around it), once (its ROM flag)
+        if (i < 0 && c.run && api.toTrainer) {
+          const spec = trainerSpec(c, e);
+          if (spec && canFight(spec.id, spec.at)) {
+            c.owBattle = { trainer: spec.id };
+            api.toTrainer(spec);
+            fx.push({ type: 'storyBattle', stage: -1, trainer: spec.id, kind: 'trainer' });
+            return;
+          }
+        }
         if (!c.run || i < 0 || i > c.run.cleared) {
           const r = town.battleDone(c.ow, S, 'refuse');
           c.owNote = { text: api.word(i < 0 ? 'storyNoStage' : 'storyLater') };
@@ -260,9 +294,29 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     cur.given = [];
     progress(c, api, fx);
   }
+  /** (ow-sight) site choice: a stage trainer spots the player only when its stage's story battle beat may run (every beat it `requires` seen), so
+   *  sight never runs a stage ahead of the story's own order (Sprout Tower 3F: the Sages' line crosses the stairs, the rival's scene comes first) */
+  function storyReady(si, S) {
+    const sid = stageIds[si], bs = B.beats.filter((b) => b.kind === 'battle' && b.stage === sid);
+    return !bs.length || !S || bs.some((b) => (b.requires || []).every((r) => (S.seen || []).includes(r)));
+  }
+  /** (ow-sight) the battle record's trainer of a trainerbattle event: { id, at (the command's offset), map, obj, rect, player, foe } or null */
+  function trainerSpec(c, e) {
+    const ow = c.ow; if (!ow || !(e.at > 0)) return null;
+    const m = world.map(ow.map.group, ow.map.num), o = ow.objs.find((q) => q.id === e.obj) || null;
+    const p = [ow.player.x, ow.player.y];
+    const DXY = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }, fd = DXY[ow.player.dir] || [0, 1];
+    let f = o ? [o.px, o.py] : [p[0] + fd[0], p[1] + fd[1]];
+    if (f[0] === p[0] && f[1] === p[1]) f = o ? [o.x, o.y] : f;
+    if (!m.inside(f[0], f[1]) || (f[0] === p[0] && f[1] === p[1])) return null;
+    const rect = trainerField(m, p, f);
+    return rect ? { id: e.tb.trainer, at: e.at, map: { group: ow.map.group, num: ow.map.num }, obj: o ? o.id : -1, rect, player: p, foe: f } : null;
+  }
+  /** (ow-sight) a trainer won where it stands: its ROM flag (the script's own trainerbattle sets it too when the overworld is still there) */
+  function trainerBeaten(c, tid) { const S = SOf(c); if (S && ops.trainerFlag) flagSet(S, ops.trainerFlag(tid), true); }
   /** after each step: a chapter whose ROM condition now holds is done; the next one's card shows (walked here, or on the world map) */
   function progress(c, api, fx) {
-    if (c.replay || !c.ow || town.running(c.ow) || c.scene !== 'ow') return;
+    if (c.replay || !c.ow || town.busy(c.ow) || c.scene !== 'ow') return;
     const S = SOf(c);
     if (!c.ow.player.walk && !c.ow.pending) S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir };
     for (const ch of B.chapters) if (!S.done.includes(ch.id) && B.done(ch, S)) S.done.push(ch.id);
@@ -352,12 +406,15 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     c.owBattle = null; c.scene = 'ow';
     handle(c, town.battleDone(c.ow, S, result), api, fx);
   }
-  function stageCleared(c, i, fromOw) {
+  function stageCleared(c, i, fromOw, fx = null) {
     const S = SOf(c); if (!S) return;
     bind(c, cur0, []);
     setStageFlags(S, i);
-    if (fromOw) return;
-    for (const b of B.beats) if (b.stage && stageIdx(b.stage) === i && b.kind === 'battle') runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i });
+    // won in the overworld: the script that handed it off goes on by itself. (ow-sight) When that was another of the stage's trainers (a gym trainer
+    // who spotted the player), the stage's own battle beat (the leader: the badge, the TM) has not run: it runs headless, as for a world-map win
+    const beats = B.beats.filter((b) => b.stage && stageIdx(b.stage) === i && b.kind === 'battle' && (!fromOw || (!S.seen.includes(b.id) && (b.requires || []).every((r) => S.seen.includes(r)))));
+    if (fromOw && !beats.length) return;
+    for (const b of beats) { runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i }); if (fromOw && fx) fx.push({ type: 'storyBeat', beat: b.id, headless: true }); }
     for (const ch of B.chapters) if (!S.done.includes(ch.id) && B.done(ch, S)) S.done.push(ch.id);
     const a = B.active(S); S.chapterId = a ? a.id : null; S.chapter = a ? B.chapters.indexOf(a) : B.chapters.length;
     if (a && a.start && !(S.at && inArea(a.area, S.at.map))) S.at = clone(a.start);
@@ -387,5 +444,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx,
-    state: SOf, stops: () => stops.slice(), owIdle: (c) => !!c.ow && !town.running(c.ow) && !c.ow.pending && !c.replay && !c.owBattle, FADE_STEPS };
+    state: SOf, stops: () => stops.slice(), owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle, FADE_STEPS, trainerBeaten, trainerSpec };
 }
