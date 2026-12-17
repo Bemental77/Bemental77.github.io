@@ -11,7 +11,8 @@
 //   inThrowRange(a, b, W)                -> Manhattan 1..2
 //   pinsOf(s, target, W)                 -> living player units next to the target (the thrower too, when it stands next to it)
 //   forecast(s, thrower, target, ballItem, combat)   -> { ok, why, ball, odds, mul, pins, hpPart, stPart, chance } (no draw)
-//   doThrow(s, u, cmd, combat, rand, events, SimError)   THE THROW (sim.js case 'throw')
+//   doThrow(s, u, cmd, combat, rand, events, SimError)   THE THROW (sim.js case 'throw'); [ballblock] at a trainer's Pokemon: the ROM's block
+//   blockOn(s)                           [ballblock] is the rule feature 'ballblock' on in state s
 //   fleeCheck(s, rand, events)           at the start of the wild side's phase: a wild unit at 1/4 HP or less with no player unit next to it flees on 1/2
 //
 // The formula (Emerald's Cmd_handleballthrow integer order; the expansion's; INFERRED from the decomp, not traced in this ROM's code):
@@ -134,6 +135,17 @@ export function doThrow(s, u, cmd, combat, rand, events, SimError) {
   const id = cmd.item;
   if (!s.bag || !Number.isInteger(id) || !((s.bag[id] | 0) > 0)) throw new SimError('no-item', u.id + ' item ' + id);
   const t = s.units.find((x) => x.id === cmd.target) || null;
+  // [ballblock] begin -- the rule feature 'ballblock': a trainer's Pokemon in reach blocks the ball (the ROM: the ball is spent, the turn is spent)
+  if (blockOn(s) && t && t.alive && t.side !== u.side && !isWild(t)) {
+    const ball = combat.ball ? combat.ball(id) : -1;
+    if (!(Number.isInteger(ball) && ball >= 0)) throw new SimError('item-off', u.id + ' item ' + id);
+    if (!inThrowRange(u.cell, t.cell, s.terrain.w)) throw new SimError('out-of-range', u.id + ' -> ' + String(cmd.target));
+    s.bag[id] = (s.bag[id] | 0) - 1;
+    if (s.bag[id] <= 0) delete s.bag[id];
+    events.push({ t: 'throw', unit: u.id, target: t.id, item: id, ball, odds: 0, shakes: 0, caught: false, blocked: true });
+    return;
+  }
+  // [ballblock] end
   const f = forecast(s, u, t, id, combat);
   if (!f.ok) throw new SimError(f.why === 'no-unit' ? 'bad-target' : f.why, u.id + ' -> ' + String(cmd.target));
   s.bag[id] = (s.bag[id] | 0) - 1;
@@ -149,6 +161,9 @@ export function doThrow(s, u, cmd, combat, rand, events, SimError) {
     t.st = 0; t.sc = 0; t.conf = 0; t.flinch = 0;
   }
 }
+
+/** [ballblock] the rule feature 'ballblock' is on in state `s` (a battle saved without it keeps the old rule: a trainer's Pokemon is not-wild). */
+export const blockOn = (s) => !!(s && Array.isArray(s.feat) && s.feat.indexOf('ballblock') >= 0);
 
 /** At the start of the wild side's (side 1) phase, in unit order: a wild unit at or below 1/4 HP with no player unit next to it flees on rand(2) = 0. */
 export function fleeCheck(s, rand, events) {

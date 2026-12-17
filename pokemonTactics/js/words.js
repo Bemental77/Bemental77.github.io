@@ -392,6 +392,8 @@ export const WORDS = Object.freeze({
   cTrainerMon: 'A TRAINER',
   cBarred: 'CANNOT BE CAUGHT',
   cNoCatch: 'OUT OF REACH',
+  cNoReach: 'NO POK{E}MON 1-2 TILES AWAY TO THROW AT.',   // [ballblock] a greyed ball in the ITEM list
+  cHintWild: 'BALLS: ITEM OR THROW. WILD POK{E}MON ONLY, 1-2 TILES AWAY.',   // [ballblock] the hint at a wild battle's start while nothing is caught yet (model.js)
   cCaught: 'CAUGHT',
   cToParty: 'TO PARTY',
   cToBox: 'TO BOX',

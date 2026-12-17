@@ -686,3 +686,16 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
   gives no counter (`counterMoves` returns none), and the `act` follow-up never repeats a `chg` / `rch` move.
 - **Counters** under `charge`: none from a unit with `chg` / `sinv`, none against a declared charge, and no `chg` / `rch` move is a counter (sim.js,
   model.js counterOf, foe_ai.js counterExp agree).
+
+## Rule feature `ballblock` (balls in battle, 2026-12-16)
+
+`ballblock` is one name in `js/rules_features.js RULES_FEATURES` (now `['act', 'ballblock', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx',
+'rescue', 'sup']`); `RULES_VERSION` stays 3; no save schema change (a battle saves its features in `genre.ft` as before). `catch.js blockOn(state)` is the
+only test. sim.js case `'throw'` (still needs `catch`): under `ballblock`, a target that is a living foe-side unit without `u.wild` and 1..2 cells away is
+BLOCKED -- the ball is taken from the bag, the thrower has acted, event `{ t: 'throw', unit, target, item, ball, odds: 0, shakes: 0, caught: false,
+blocked: true }`, no RNG draw; not a ball -> `item-off`, out of reach -> `out-of-range`. Without the feature the old rule stands (`not-wild`).
+model.js: the ITEM list appends the bag's balls (rows `{ id, label, count, ball: true, disabled }`) after its medicines, under both ITEM rule sets;
+`m.target.from` ('items' | 'balls') says where B from the aim goes back to; the list view carries `top` (the first row shown, `m.menu.top`). The
+model's step `{ k: 'ball', blocked: true }` draws the knocked-away ball and names `se_ball_block` (audio.js ROM_SE 134). `begin(seed, null,
+{ ballHint })` queues the site hint before the first banner of a wild battle with a ball in the bag and sets `m.ballHinted`; campaign.js asks for it
+while `c.ballHinted` (in memory only) is unset.
