@@ -64,23 +64,18 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
     let s = null;
     try {
       if (frlg) s = frlgPerson(rom, frlg, gfx, dir, step) || frlgPerson(rom, frlg, gfx, dir, 0);
-      else { const w = world.ow.walker(gfx, dir, step); s = w && w.flipX ? flip(w) : w; }
+      else s = world.ow.walker(gfx, dir, step);   // READY TO DRAW: world_rom.js already mirrors the EAST pictures (flipX only says so)
     } catch (_e) { s = null; }
     if (cache.size > 600) cache.delete(cache.keys().next().value);
     cache.set(k, s);
     return s;
-  }
-  function flip(s) {
-    const o = new Uint8Array(s.rgba.length);
-    for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) { const a = (y * s.width + x) * 4, b = (y * s.width + (s.width - 1 - x)) * 4; o[b] = s.rgba[a]; o[b + 1] = s.rgba[a + 1]; o[b + 2] = s.rgba[a + 2]; o[b + 3] = s.rgba[a + 3]; }
-    return { width: s.width, height: s.height, rgba: o };
   }
   const lookCache = new Map();
   function lookSprite(look, dir, step) {
     const k = look.gfx + ':' + look.paint + ':' + look.hair + ':' + dir + ':' + step;
     if (lookCache.has(k)) return lookCache.get(k);
     let s = null;
-    try { const w = lookPaint(sgWorld).walker(look.gfx, dir, step, { paint: look.paint, hair: look.hair }); s = w && w.flipX ? flip(w) : w; } catch (_e) { s = null; }
+    try { s = lookPaint(sgWorld).walker(look.gfx, dir, step, { paint: look.paint, hair: look.hair }); } catch (_e) { s = null; }   // ready to draw (above)
     if (lookCache.size > 64) lookCache.delete(lookCache.keys().next().value);
     lookCache.set(k, s);
     return s;

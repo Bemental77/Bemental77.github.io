@@ -271,7 +271,11 @@ export function loadFrlgWorld(uv, sgWorld = null) {
         if (!iconCache.has(key)) iconCache.set(key, frlgIcon(uv, sp, fr));
         const ic = iconCache.get(key);
         if (!ic) throw new FrlgWorldError('species ' + sp + ' has no party icon');
-        return { width: 32, height: 32, rgba: ic.rgba, flipX: dir === 'right', frame: fr };
+        if (dir !== 'right') return { width: 32, height: 32, rgba: ic.rgba, flipX: false, frame: fr };
+        // world_rom.js's contract: rgba is READY TO DRAW (already mirrored); flipX only says where it came from. Every caller blits it as it is.
+        const mk = key + ':r';
+        if (!iconCache.has(mk)) { const o = new Uint8Array(ic.rgba.length); for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const a = (y * 32 + x) * 4, b = (y * 32 + 31 - x) * 4; o[b] = ic.rgba[a]; o[b + 1] = ic.rgba[a + 1]; o[b + 2] = ic.rgba[a + 2]; o[b + 3] = ic.rgba[a + 3]; } iconCache.set(mk, { rgba: o }); }
+        return { width: 32, height: 32, rgba: iconCache.get(mk).rgba, flipX: true, frame: fr };
       }
       const f = personFrame(gfx, dir);
       if (!f) throw new FrlgWorldError('no overworld graphics ' + gfx);
