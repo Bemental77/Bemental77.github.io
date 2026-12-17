@@ -583,7 +583,7 @@ export function createTactics(env) {
       case 'snap': {
         const p = xy(a.to);
         Object.assign(S[a.unit], { cell: a.to, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, step: 0 });
-        S[a.unit].dir = 'down';
+        S[a.unit].dir = F.dir(m.sim, m.sim.units.find((x) => x.id === a.unit));   // [fh:model] as it stood (the sim put its face back); 'down' without facing
         done(); break;
       }
       case 'duel': m.duel = { a: a.a, d: a.d }; done(); break;
