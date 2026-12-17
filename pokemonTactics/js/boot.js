@@ -522,7 +522,7 @@ async function main() {
       audio.stepVersus(b, a, busy ? null : action, !!a.menu);
     } catch (e) { loopFault('sound', e); }
   }
-  const press = (a) => { if (vsOn()) { vsRun(() => vs.press(a), a); return; } if (!camp) return; if (anim && anim.active()) { if (a === 'a' || a === 'b' || a === 'start') anim.skip(); return; } lastAction = a; run(G.press(camp, a)); };
+  const press = (a) => { if (vsOn()) { vsRun(() => vs.press(a), a); return; } if (!camp) return; if (anim && anim.holds()) { if (a === 'a' || a === 'b' || a === 'start') anim.skip(); return; } lastAction = a;   /* (hpanim) after the animation A moves the exchange's lines on */ run(G.press(camp, a)); };
   /* (F97) A-SWALLOW: the screen a battle's end opens (its story lines, EXP, items, RECRUIT, the loss, or the map after a retreat) takes no A / START
    * from a real key, pad or click for SWALLOW_MS after it appears, so the A still being mashed for the battle's last message cannot skip a line,
    * pick a recruit or open a menu. (The test hook's press is not a real input and is never swallowed.) */
@@ -532,7 +532,7 @@ async function main() {
   const presBusy = () => !vsOn() && !hook.paused && pres.busy();
   const realPress = (a) => { if (presBusy()) return; if (!swallowed(a)) press(a); };
   const realPointer = (ev) => { if (presBusy()) return; if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
-  const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.active()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
+  const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.holds()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
   const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
   // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
   function openSound() { if (!audio || dialogOpen) return; audio.openPanel(() => focusCanvas()); }
@@ -541,7 +541,8 @@ async function main() {
   const img = new ImageData(SCREEN_W, SCREEN_H);
   let lastSpoken = '', renders = 0, presKey = null;
   function draw() {
-    const cut = !vsOn() && anim && anim.active() ? anim.render() : null;          // (tfix-4) the ROM move animation's cut-in
+    const cst = !vsOn() && anim && anim.active() && camp ? C.stage(camp) : null;
+    const cut = cst ? anim.render(cst.model, cst.game.tactics) : null;          // (tfix-4) the ROM move animation's cut-in ((hpanim) the HP on screen, this frame)
     const raw = cut || (vsOn() ? vs.render() : G.render(camp));
     if (!vsOn() && camp) presKey = keyOf(camp, !!cut);
     if (hook.paused && !vsOn() && camp) pres.reset();             // the clock stopped by the test hook: the picture as it is (see presBusy)
@@ -725,7 +726,7 @@ async function main() {
   const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start'), select: !!input.isDown('select'), dir: ['up', 'down', 'left', 'right'].find((d) => input.isDown(d)) || null /* (story) the overworld keeps walking */ } : null; } catch (_e) { return null; } };
   // [genre:tempo] end
   // (tfix-4) ONE STAGE FRAME: the ROM move animation decides first (anim.js: a cut-in holds the stage still while it plays; when it ends the strike
-  // lands at once), then the stage ticks
+  // goes to its contact frame), then the stage ticks -- (hpanim) under the battle scene, which stays up for the drain and the lines of the exchange
   function stageTick(held) {
     if (anim && camp && (camp.scene === 'battle' || camp.scene === 'quick') && camp.inner) {
       const st = C.stage(camp);
@@ -733,9 +734,9 @@ async function main() {
         let r = null;
         try { r = anim.frame(st.model, st.game.tactics, camp.anim || 'on'); } catch (e) { loopFault('anim', e); }
         if (r) { camp = { ...camp, inner: r }; model = r; }
-        if (anim.active()) return;
-      }
-    }
+        if (anim.holds()) return;                                    // (hpanim) after the animation the stage ticks under the battle scene
+      } else if (anim.active()) anim.reset();
+    } else if (anim && anim.active()) anim.reset();                 // (hpanim) the stage left while its battle scene was up: back to the screens
     run(G.tick(camp, held));
   }
   // ONE TICK OF THE CLOCK: the presenter moves one frame; while the OLD screen is still leaving (present.js holding()) the game does not run -- the
