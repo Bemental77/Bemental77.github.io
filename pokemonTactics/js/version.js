@@ -18,9 +18,11 @@
 // 1.1.3 = the Brock battle glitches (the owner, on a busy PC: "overlapping sprites, the selection arrow was all wonky and music skipped"): the battle
 // song and its enemy-phase arrangement each pick up where they were left instead of starting over at every phase; a late frame catches up at most
 // 4 ticks (it was 8: the units and the cursor leapt); the ticks of one frame write the save once.
+// 1.1.4 = every battle can be won: Lake of Rage, Dragon's Den and the Victory Road rival no longer open with foes nobody can reach (rule feature
+// 'afoot': your side opens on ground that meets them, or their party walks up onto yours).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.3';
+export const GAME_VERSION = '1.1.4';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
