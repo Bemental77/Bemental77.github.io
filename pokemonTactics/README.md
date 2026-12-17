@@ -300,6 +300,8 @@ checks both and that no other file of the game writes the number.
   it would move a story var forward, none back, or set a flag not set) has it run once (`S.post` records the stages done, so nothing runs twice).
   The story save also keeps the flags above its bitset (SoulGold's private trainer flags, 0x10000 + trainer), which were dropped before.
   Test: `node tools/pokemonTactics_story_pewter_test.mjs`.
+  The paths it covers: Brock won in the gym first try, after a loss and BACK, after a loss and RETRY, from the world map, with a reload
+  mid-battle and on the result screens, a save that lost his script, and a world-map replay over such a save; Misty and Falkner the same way.
 - **v1.0.2**: wild Pokemon start near the squad (2026-12-16; the owner: "boy the wild pokemon sure start very far away"): in a wild
   battle each wild Pokemon starts 2 to 4 walking steps from the nearest squad cell, never next to it, preferring the ROM's tall grass
   (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).
