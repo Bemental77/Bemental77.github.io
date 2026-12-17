@@ -29,7 +29,8 @@ import { applyStage } from './genre_stage.js';
 import { applyMapx } from './mapx_stage.js';   // [mapx:stage]
 import { applyNear } from './wild_near.js';   // [wild:near]
 import { hasFeature } from './rules_features.js';   // [wild:near]
-import { meetStage } from './meet.js';   // [meet:stage]
+import { meetStage, MEET } from './meet.js';   // [meet:stage]
+import { windowStage } from './win.js';   // [win:stage]
 import { loadFrlgPack, createFrlgUi } from './rom_frlg.js';
 import { loadFrlgWorld } from './world_frlg.js';
 // [catch] begin
@@ -136,20 +137,39 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
  */
 export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false, feat = RULE_FEATURES, mapx = null, dex = null, barred = null, dungeon = false }) {   // [rules:features] feat: the battle's rules features   // [mapx:stage] mapx: { wild } (mapx_stage.js) or null: no fog, no waves   // [genre:stage] plain: a battle saved before the genre rules   // [catch] (dex, barred, dungeon)
   const { pack, world, ui, art, combat } = kit;
-  let stage = loadCampaignStage(world, entry);   // [meet:stage] (let: the meeting may move your anchor)
-  // [genre:stage] begin -- the manifest's objective, AI tags, turn limit, foe cap and extra wild Pokemon (genre_stage.js)
-  const raw0 = [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)];
-  const gx = plain ? { units: raw0, objective: null, aiTags: null, turnLimit: null, bossName: null, plain: true } : applyStage(pack, { entry, trainers, stage, extra, units: raw0 });   // (plain: the old unit list, so its command log replays)
-  // [genre:stage] end
-  // [mapx:stage] begin -- fog of war and the reinforcement waves (mapx_stage.js); a wave trainer reads no intro (it is not on the map yet)
-  const mx = mapx && !plain ? applyMapx(pack, world, { entry, stage, units: gx.units, trainers, wild: mapx.wild || [] }) : { units: gx.units, fog: null, waves: null, late: [] };
-  // [mapx:stage] end
-  // [meet:stage] begin -- rule feature 'meet' (meet.js, RULES.md "Where a trainer battle starts"): the battle opens a short walk apart -- your
-  // deploy area walks up to the trainers (on a DEFEND stage the nearest trainer's party walks up to you); a battle saved without it is built as before
-  const mt = !plain && hasFeature(feat, 'meet') ? meetStage({ raw: stage.raw, anchors: stage.anchors, units: mx.units, feat, objective: gx.objective }) : null;
-  const units = mt ? mt.units : mx.units;
-  if (mt && mt.moved) stage = { ...stage, anchors: mt.anchors };
-  // [meet:stage] end
+  const stage0 = loadCampaignStage(world, entry);
+  /** the stage's units, objective, fog / waves and opening on one field (the ROM rect, or [win:stage] a window cut from it) */
+  const lay = (field) => {
+    let stage = field;
+    // [genre:stage] begin -- the manifest's objective, AI tags, turn limit, foe cap and extra wild Pokemon (genre_stage.js)
+    const raw0 = [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)];
+    const gx = plain ? { units: raw0, objective: null, aiTags: null, turnLimit: null, bossName: null, plain: true } : applyStage(pack, { entry, trainers, stage, extra, units: raw0 });   // (plain: the old unit list, so its command log replays)
+    // [genre:stage] end
+    // [mapx:stage] begin -- fog of war and the reinforcement waves (mapx_stage.js); a wave trainer reads no intro (it is not on the map yet)
+    const mx = mapx && !plain ? applyMapx(pack, world, { entry, stage, units: gx.units, trainers, wild: mapx.wild || [] }) : { units: gx.units, fog: null, waves: null, late: [] };
+    // [mapx:stage] end
+    // [meet:stage] begin -- rule feature 'meet' (meet.js, RULES.md "Where a trainer battle starts"): the battle opens a short walk apart -- your
+    // deploy area walks up to the trainers (on a DEFEND stage the nearest trainer's party walks up to you); a battle saved without it is built as before
+    const mt = !plain && hasFeature(feat, 'meet') ? meetStage({ raw: stage.raw, anchors: stage.anchors, units: mx.units, feat, objective: gx.objective }) : null;
+    if (mt && mt.moved) stage = { ...stage, anchors: mt.anchors };
+    // [meet:stage] end
+    return { stage, gx, mx, mt, units: mt ? mt.units : mx.units };
+  };
+  // [win:stage] begin -- rule feature 'win' (win.js, RULES.md "The ground a trainer battle is fought on"): the battle is fought on a window of the ROM
+  // map cut around where the trainers stand, you coming in on the side of the stage's ROM entry; the first window (in win.js's order) whose opening
+  // is as close as the whole rect's (meet's band, or the least GAP the map allows) and leaves no more foes out of walking reach is taken. A battle
+  // saved without 'win' keeps the stage's rect
+  const L0 = lay(stage0);
+  let L = L0, wn = null;
+  if (!plain && hasFeature(feat, 'win')) {
+    const far = L0.mt ? Math.max(MEET.max, L0.mt.gap) : Infinity;
+    let got = null;
+    wn = windowStage(stage0, entry, (cut) => { const l = lay(cut); const ok = !l.mt || (l.mt.gap >= MEET.min && l.mt.gap <= far && (!L0.mt || !L0.mt.stuck || !l.mt.stuck || (l.mt.stuck.foes <= L0.mt.stuck.foes && (l.mt.stuck.mark || !L0.mt.stuck.mark)))); if (ok) got = l; return ok; });
+    if (wn.win.mode === 'cut') L = got || lay(wn.stage);
+  }
+  // [win:stage] end
+  const { gx, mx, mt, units } = L;
+  let stage = L.stage;
   const lead = trainers[trainers.length - 1].trainer;
   const intro = trainers.map((t, i) => ({ cell: mt && mt.mode === 'foe' && mt.trainer === i ? mt.cell : stage.trainerAnchors[i] /* [meet:stage] a party that walked up is looked at where it stands */, text: mx.late.includes(i) ? '' : t.intro, who: [t.trainer.className, t.trainer.name] })).filter((x) => x.text);   // who: the speaker's ROM class + name (the message's name plate)
   const env = envFor(kit, stage, units, foeNameOf(kit, lead), { intro, foeWho: [lead.className, lead.name], campaign: true, memberExp: members.map((mb) => mb.exp | 0), bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */, fog: mx.fog, waves: mx.waves, mapxOff: !mapx || !!plain /* [mapx:stage] */, feat: plain ? [] : feat.slice() /* [rules:features] */,
@@ -157,7 +177,7 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items, balls: kit.balls /* [catch] */ });
   return {
-    kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag, meet: mt ? { mode: mt.mode, gap: mt.gap, tiles: mt.tiles.slice(), cell: Number.isInteger(mt.cell) ? mt.cell : -1, trainer: Number.isInteger(mt.trainer) ? mt.trainer : -1 } : null,   // [meet:stage]
+    kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag, win: wn ? { ...wn.win, from: { ...wn.win.from } } : null /* [win:stage] */, meet: mt ? { mode: mt.mode, gap: mt.gap, tiles: mt.tiles.slice(), cell: Number.isInteger(mt.cell) ? mt.cell : -1, trainer: Number.isInteger(mt.trainer) ? mt.trainer : -1 } : null,   // [meet:stage]
     replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective, plain: env.plain /* [genre:objective] */, feat /* [rules:features] */, fog: env.fog, waves: env.waves /* [mapx:stage] */, dex: env.dex, barred: env.barred, dark: env.dark /* [catch] */ }, combat),
   };
 }

@@ -333,6 +333,31 @@ Before and after (seed 1, the zone's three starters + one, `tools/pokemonTactics
 first strike on turn 1 to 19; Sprout Tower 3F opened only 3 cells from a foe); after, 3 or 4 on every stage but Viridian Forest DOUG (6), the first
 strike on turn 1 (19 stages) or turn 2 (9: a MOV 3 unit on the nearest tile, or DOUG).
 
+## The ground a trainer battle is fought on (rule feature `win`; site choice)
+
+<!-- [win:stage] --> The owner: "the trainer battle smaller location should be around where the trainer is from the ROM, locations vary from where they
+are kind of thing". So a TRAINER battle is fought on a WINDOW: a smaller piece of the stage's ROM map CUT AROUND WHERE ITS TRAINERS STAND in the ROM
+(their object events), so each trainer's battle is fought on the ground around that trainer (`win.js`, called by `game.js buildCampaignStage`).
+"Where a trainer battle starts" (`meet`) still holds inside it: open ground between the sides, crossed in one or two turns.
+
+| | | Source |
+|---|---|---|
+| What the window holds | every trainer on the map at the start, on its ROM cell (its sprite where the map has it), and the SEIZE / DEFEND mark, with 2 cells of ground around them where the stage's rect allows. A trainer who comes later as a REINFORCEMENT is not one of them: a reinforcement whose ROM door is outside the window comes in at the window cell nearest that door | ROM positions + **site choice** |
+| Size | **17 x 12 cells** (a little more than one 15 x 10 picture, so the camera still moves), grown to hold the trainers and the mark, **at most 20 x 14** (trainers far apart: below), never more than the stage's rect (a 13-wide gym stays 13 wide). Big enough for both parties: the most crowded cut stage, Sprout Tower 3F, starts 4 of yours and 7 foes on 17 x 14 = 238 cells | **site choice** |
+| Where | centred on the trainers, leaning up to 4 cells (and at most a quarter of its size) toward the stage's ROM entry -- the side you walk in from -- so the ground you meet them on is in it; kept inside the rect. When that window would cut a walk you need, the nearest other placement (then 20 x 14) that keeps it is taken | **site choice** |
+| Your side | you come in where your walk from the stage's ROM entry first enters the window (the entry itself when it is inside), on a piece of ground from which every trainer and the mark can be walked to inside the window; from there `meet` places your deploy tiles (3 to 4 walking steps from the nearest foe, none within 3 cells) | ROM entry + **site choice** |
+| Outside the window | **cut**: those cells are not part of the battle. They cannot be walked on, they are not drawn, and the camera (and the MAP overview) stops at the window's edge. The window's cells are the ROM's as they are: tiles, collision, heights, ledges, water, tall grass, gym walls | **site choice** |
+| Kept | every foe and the mark that could be walked to before still can be; the window opens as close as the whole map did (meet's band, or the least GAP the map allows), else the stage keeps its own rect | **site choice** |
+| Several trainers far apart | one window holds every trainer on the map at the start. When they do not fit in 20 x 14 even with one cell around them, the window on that axis is the smallest piece of the map holding them with 2 cells around them (Johto Route 30: 17 x 25 of its 18 x 36; Kanto Route 4: 17 x 17 of 26 x 17); the other axis keeps the rule above | **site choice** |
+| Deterministic | a function of the stage alone (its ROM map, its trainers, its entry, how many you deploy): not of the battle seed or of who is deployed | **site choice** |
+| Saves | a battle saved before the feature (its feature list has no `win`) is fought on the stage's own rect, so its replay and CONTINUE are unchanged | **site choice** |
+| Not cut | wild battles (`near`: "Wild placement"), the title's QUICK BATTLE and VERSUS (their own builders) | |
+
+Stages on their own rect (`tools/pokemonTactics_win_test.mjs` prints every stage's trainer cells, window, your cells and the foes'): Viridian
+Forest north on Ultra Violet (its two trainers stand 17 rows apart: no smaller piece of the forest holding both keeps your walk to both of them inside
+it) and Kanto Cerulean Gym MISTY (no window opens as close as the gym does: the pool's walkway, where you meet her party, and its island path join only
+at the door row). The other 26 trainer stages are cut.
+
 ## The world map (world v1)
 
 Between battles you are on **the world map**: the game's own region (fly) map, decoded from the ROM, with a node for each place of the story so far.
@@ -929,3 +954,4 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   in place of flashes and cuts between screens and boxes, a Pokemon turning to its chosen facing; the version on the start screen.
 - **v1.0.2**: wild Pokemon start 2 to 4 walking steps from the squad ("Wild placement", rule feature `near`).
   Trainer battles open a short walk apart, a GAP of 3 to 4 between the sides ("Where a trainer battle starts", rule feature `meet`).
+  Trainer battles are fought on a window of the map cut around the trainers ("The ground a trainer battle is fought on", rule feature `win`).

@@ -23,7 +23,7 @@ const G = await buildJohtoGame({ withUv });
 
 // the feature list of origin/prod 2506cd06 (before 'near' and 'meet'): what a battle saved there carries in genre.ft
 const PROD_FEAT = ['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup'];
-const OLD = RULE_FEATURES.filter((f) => f !== 'meet');
+const OLD = RULE_FEATURES.filter((f) => f !== 'meet' && f !== 'win');   // [win:stage] before = the build before meet (and before the window)
 // replay(1, []).hash of each trainer stage under PROD_FEAT, teams [[s0], [s0, s1, s2], [s2, s1, s0, s1]] (the zone's starters, member k at level 8 + k),
 // printed by origin/prod 2506cd06's own code (a git archive of it)
 const PROD_HASH = {
@@ -44,7 +44,7 @@ const MODE = { 'kanto-uv:route3-west': 'foe' };   // the DEFEND stage: the neare
 
 c.ok(RULE_FEATURES.includes('meet'), 'this build plays a new battle under the rule feature meet');
 c.eq(RULE_FEATURES.slice(), RULE_FEATURES.slice().sort(), 'the feature list stays sorted');
-c.eq(RULE_FEATURES.filter((f) => f !== 'meet' && f !== 'near'), PROD_FEAT, 'without meet and near the list is origin/prod\'s');
+c.eq(RULE_FEATURES.filter((f) => f !== 'meet' && f !== 'near' && f !== 'win'), PROD_FEAT, 'without meet and near the list is origin/prod\'s');
 c.ok(MEET.min >= 1 && MEET.min <= MEET.max && MEET.man >= 2, 'MEET is a band: ' + J(MEET));
 if (!withUv) console.log('NOTE: no Ultra Violet ROM at ' + UV_PATH + ': the Kanto zones are not checked');
 

@@ -15,6 +15,7 @@
 //                  first cell, in walking order from its ROM object, that opens in the band -- the trainer walks up to you, as a ROM trainer does
 //                  when it sees you
 //        Kept in every mode: every foe that could be met on foot (and the objective's mark) still can be, from your first tile; no foe on the mark.
+//        `stuck` = { foes, mark }: how many foes cannot be met on foot from your first tile, and can the mark be reached (win.js compares fields by it)
 //   gapOf(terrain, feat, cells, foeCells, budget) -> the GAP (a number), or -1 when it is more than `budget`
 //   placeCells(terrain, list, anchor0, taken, strict) -> the cells sim.js createState gives `list` (one side's units, slot order); strict: null
 //                                   when a unit would need the fallback (every candidate has a unit directly above or below it)
@@ -72,7 +73,7 @@ export function gapOf(terrain, feat, cells, foeCells, budget) {
 }
 
 /** Walking order from `from` for the ground walker (no units in the way): the cells it can stand on, by (cost, cell). */
-function walkOrder(terrain, feat, from) {
+export function walkOrder(terrain, feat, from) {
   const r = reach(walkState(terrain, feat, from, []), '_w', terrain.w * terrain.h * 4);
   const out = [];
   for (let c = 0; c < r.cost.length; c++) if (r.cost[c] >= 0 && canStand(terrain, GROUND, c)) out.push([c, r.cost[c]]);
@@ -104,7 +105,7 @@ export function meetStage({ raw, anchors, units, feat = [], objective = null }) 
   const finish = (mode, a0, o, foeList, extra = {}) => {
     const tile = new Map(mine.map((u, k) => [u, o.you[k]]));
     const out = units.map((u) => (u.side === 0 ? { ...u, anchor: tile.get(u) } : foeList.includes(u) ? u : { ...foeList.find((f) => f.id === u.id) }));
-    return { anchors: { 0: a0, 1: anchors[1] }, units: out, mode, gap: gapOf(terrain, feat, o.you, o.them, MEET.far), tiles: o.you.slice(), moved: mode !== 'kept', ...extra };
+    return { anchors: { 0: a0, 1: anchors[1] }, units: out, mode, gap: gapOf(terrain, feat, o.you, o.them, MEET.far), tiles: o.you.slice(), moved: mode !== 'kept', stuck: stuckOf(terrain, o.you[0], o.them, mark) /* [win:stage] */, ...extra };
   };
   if (!mine.length) return { anchors, units, mode: 'none', gap: -1, tiles: [], moved: false };
   const o0 = open(anchors[0], foes);

@@ -31,7 +31,7 @@ const stageState = (id, seed = 1) => campaignStage(id, { seed, level: 9 }).inner
 // 'asleep until you enter': under 'meet' you start a 3..4 walk from the nearest group, inside its danger cells, so that group is awake at once
 const { RULE_FEATURES } = await tmod('sim.js');
 const { newMember } = await tmod('progress.js');
-const romOpening = (id, seed = 1) => { const f = RULE_FEATURES.filter((x) => x !== 'meet'); return G.stageGame(G.story.stages.findIndex((s) => s.id === id), 152, [152, 155, 158].map((sp) => newMember(quick.kit.pack, sp, 9)), {}, false, f).replay(seed, [], f).state; };
+const romOpening = (id, seed = 1) => { const f = RULE_FEATURES.filter((x) => x !== 'meet' && x !== 'win'); return G.stageGame(G.story.stages.findIndex((s) => s.id === id), 152, [152, 155, 158].map((sp) => newMember(quick.kit.pack, sp, 9)), {}, false, f).replay(seed, [], f).state; };
 
 /** (F71) Every foe of a story stage can be met on foot: from the player's first unit, by the ROM step rule (terrain.js stepTo: ledges one way,
  *  heights, walls), some cell next to the foe is reachable, and so is a SEIZE / DEFEND mark. -> the stuck foe ids (and 'mark'). */
