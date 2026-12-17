@@ -30,6 +30,8 @@
 //     Johto beat test runs them).
 // NOTHING ROM-DERIVED IS WRITTEN HERE: opcodes, layouts and addresses only. Pure ES module.
 
+import { FIELD_FX } from './field_fx.js';
+
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
 const ptrOf = (b, o) => { const p = u32(b, o); return p >= 0x08000000 && p - 0x08000000 < b.length ? p - 0x08000000 : -1; };
@@ -146,5 +148,7 @@ export const OPS_EMER = Object.freeze({
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15],        // pond, interior deep, deep, waterfall, Sootopolis deep, ocean (puddles and shallow water are walked)
   ledges: Object.freeze({ 0x38: 'right', 0x39: 'left', 0x3a: 'up', 0x3b: 'down' }),
   playerGfx: 0,
+  fieldFx: FIELD_FX.emer,                      // the ground field effects' ROM tables and behaviours (field_fx.js: town.js draws the grass, footprints, splashes)
+  owInfoPointers: 0x4f1078, owInfoCount: 330,   // the graphics infos (pokemonarena world_rom.js WORLD_OFFSETS.owInfoPointers): +13 the tracks a person leaves (field_fx footprints)
 });
 export default OPS_EMER;

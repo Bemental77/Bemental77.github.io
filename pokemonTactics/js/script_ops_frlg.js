@@ -22,6 +22,8 @@
 //   - the trainer flags: FireRed's TRAINER_FLAGS_START 0x500 (INFERRED from the decomp; the stage-clear hook sets 0x500 + trainer id).
 // NOTHING ROM-DERIVED IS WRITTEN HERE: opcodes, layouts and addresses only. Pure ES module.
 
+import { FIELD_FX } from './field_fx.js';
+
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
 const ptrOf = (b, o) => { const p = u32(b, o); return p >= 0x08000000 && p - 0x08000000 < b.length ? p - 0x08000000 : -1; };
@@ -128,5 +130,7 @@ export const OPS_FRLG = Object.freeze({
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x19, 0x1a],
   ledges: Object.freeze({ 0x38: 'right', 0x39: 'left', 0x3a: 'up', 0x3b: 'down' }),
   playerGfx: 0,                                // FireRed's hero walker (graphics id 0)
+  fieldFx: FIELD_FX.frlg,                      // the ground field effects' ROM tables and behaviours (field_fx.js: town.js draws the grass, footprints, splashes)
+  owInfoPointers: 0x741100, owInfoCount: 158,   // the graphics infos (world_frlg.js FW.owInfoPointers): +13 the tracks a person leaves (field_fx footprints)
 });
 export default OPS_FRLG;

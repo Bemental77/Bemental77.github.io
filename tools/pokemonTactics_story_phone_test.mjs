@@ -22,6 +22,18 @@ d.press('select'); d.tick(); mark('chronicle_events');
 d.press('right'); d.tick(); mark('chronicle_log');
 d.press('b'); d.tick(); d.press('start'); d.tick(); mark('menu');
 d.press('b'); d.tick(30); mark('ow_lab_after');
+// (field effects) out of the lab, north to Route 1's tall grass: one step in it mid-rustle, then standing in it (the ROM grass over the feet)
+{
+  const W = G.regions[ZONE].world, ws = W.map(4, 3).events.warps;
+  d.door(ws.findIndex((w) => w.destGroup === 3 && w.destNum === 0)); d.exit('up');
+  c.eq(d.where(), '3.19 13,39', 'Node: Route 1, standing in its tall grass');
+  d.press('up'); d.tick(14);
+  c.ok(d.view().ow.fx.some((f) => f.obj === 4 && f.frame === 2), 'Node: the step into grass shows the ROM tall grass mid-rustle (frame 2)', J(d.view().ow.fx));
+  mark('route1_grass_rustle');
+  d.tick(60);
+  c.ok(d.view().ow.fx.some((f) => f.obj === 4 && f.frame === 0 && f.y === 38 * 16), 'Node: standing in the grass, its ROM frame 0 is over the feet', J(d.view().ow.fx));
+  mark('route1_grass_stand');
+}
 c.ok(r.ok, 'Node: the opening is played to the end of chapter 1 (the rival beaten, the run made)', J(r.log));
 c.eq(d.c.run && d.c.run.starter, 7, 'Node: the ball taken was Squirtle\'s (lab object 6)');
 c.eq(d.S().chapterId, 'parcel', 'Node: chapter 2 (the parcel) is next');
