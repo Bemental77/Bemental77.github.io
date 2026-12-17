@@ -166,6 +166,7 @@ async function main() {
   const LAST_KEY = 'tactics.stats.last';                                        // the id of the last battle counted WON / LOST (counted once)
   const SPEED_KEY = 'tactics.speed';                                             // [genre:tempo]
   const ANIM_KEY = 'tactics.anim', TICK_KEY = 'tactics.cursorSe';                 // (tfix-4) the battle-animation setting, the map cursor's sound
+  const ENC_KEY = 'tactics.encounters';                                         // [ow-wild] OPTIONS > ENCOUNTERS (rom / less / off)
   const store = (() => { try { const s = window.localStorage; s.getItem(SAVE_KEY); return s; } catch (_e) { return null; } })();
   const lastWritten = { quick: null, campaign: null };
   const get = (k) => { try { return store ? store.getItem(k) : null; } catch (_e) { return null; } };
@@ -212,7 +213,7 @@ async function main() {
     if (!h || !playable(h)) return;
     put(CAMP_KEY, h); if (a) put(HELD_KEY, a); else drop(HELD_KEY);
     lastWritten.campaign = null;
-    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: camp.speed /* [genre:tempo] the setting stays */ });
+    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: camp.speed, enc: camp.enc /* [ow-wild] */ /* [genre:tempo] the setting stays */ });
     applyMe();
     hook.swapped = (hook.swapped | 0) + 1;
   }
@@ -286,7 +287,7 @@ async function main() {
     ownerLost = false; hook.away = null;
     lastWritten.campaign = null; lastWritten.quick = null;
     arrangeSaves();
-    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: camp.speed });
+    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: camp.speed, enc: camp.enc /* [ow-wild] */ });
     applyMe();
     claim();
     hook.reclaimed = (hook.reclaimed | 0) + 1;
@@ -318,7 +319,7 @@ async function main() {
     if (keys[HELD_KEY] == null) drop(HELD_KEY);
     lastWritten.campaign = null; lastWritten.quick = null;
     arrangeSaves();
-    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: camp.speed, note: [word('imported'), word('oldKept')] });
+    camp = C.init({ seed: camp.seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: camp.speed, enc: camp.enc /* [ow-wild] */, note: [word('imported'), word('oldKept')] });
     applyMe(); claim();
     hook.imported = true;
     return true;
@@ -401,6 +402,7 @@ async function main() {
       if (e.type === 'saveTrainer') saveTrainer(e.draft);
       if (e.type === 'speed') put(SPEED_KEY, String(e.value));                    // [genre:tempo] the battle speed is kept
       if (e.type === 'anim') put(ANIM_KEY, String(e.value));
+      if (e.type === 'encounters') put(ENC_KEY, String(e.value));                // [ow-wild]
       if (e.type === 'tick') put(TICK_KEY, e.value === false ? '0' : '1');
       if (e.type === 'start' && anim) anim.reset();
       if ((e.type === 'won' || e.type === 'lost') && (camp.battle || camp.reward)) bump(e.type === 'won', e.id || null);
@@ -763,7 +765,7 @@ async function main() {
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       arrangeSaves();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) !== '0' /* (tfix-4) */, note: bootNote ? bootNote.map((k) => word(k)) : null });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) !== '0' /* (tfix-4) */, note: bootNote ? bootNote.map((k) => word(k)) : null });
       claim();
       model = null;
       makeHook(seed);

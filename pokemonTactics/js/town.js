@@ -26,8 +26,9 @@
 //   - A talks to the object faced (across a counter, metatile behaviour MB_COUNTER, to the one behind it), else reads the sign faced;
 //   - warps: stepping onto a warp tile, or pressing against the edge / a wall while standing on one; map connections at the map's edge;
 //   - collision: the map's collision bit, objects, water, elevations (0 and 15 meet every height), ledges jumped in their own direction.
-// SITE CHOICES (RULES.md "Story"): free roam is limited to the chapter's maps (a step off them does nothing); no wild Pokemon in the story's free
-// roam (they are the world map's WILD battles); B held in free roam runs (FireRed's running shoes come later in the ROM's own story).
+// SITE CHOICES (RULES.md "Story"): free roam is limited to the chapter's maps (a step off them does nothing); B held in free roam runs (FireRed's
+// running shoes come later in the ROM's own story). [ow-wild] A completed step reports { type: 'stepped' } (the story mode rolls the ROM's wild
+// encounter on it: wild_ow.js); the story's free roam was without wild Pokemon before that.
 // NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module: no DOM, no clock, no storage.
 
 import { createVm, newRec, varGet, varRaw, varSet, flagGet, flagSet, VAR } from './script_vm.js';
@@ -281,6 +282,8 @@ export function createTown(env) {
     const w = warpAt(ow, p.x, p.y);
     if (w && !ow.justWarped) { warpTo(ow, S, w); return; }
     ow.justWarped = false;
+    // [ow-wild] nothing started on the cell: the step is complete (the ROM checks wild Pokemon here: field_control_avatar.c, after the step scripts)
+    if (m.inside(p.x, p.y)) ow.events.push({ type: 'stepped', map: { ...ow.map }, x: p.x, y: p.y, beh: m.behavior[p.y * m.width + p.x] });
   }
   function interact(ow, S) {
     const p = ow.player, [dx, dy] = DXY[p.dir], m = mapOf(ow.map);

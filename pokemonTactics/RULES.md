@@ -642,10 +642,10 @@ in the order they will act; the one that acts next is underlined in red and name
 - The starter is the ball the player takes in Oak's lab (ROM script); the run is made at that moment.
 - INPUT: A advances / talks / reads, holding B fast-forwards a scene (text at once, everything 4x) and runs when walking; START skips the scene (the
   script runs on with every wait done at once -- every var, flag, item and Pokemon still happens -- and stops at a choice, which the player answers,
-  and at a battle); START when nothing runs opens the menu (CHRONICLE, PARTY, SAVE, WORLD MAP, TITLE); SELECT opens the Chronicle.
+  and at a battle); START when nothing runs opens the menu (CHRONICLE, PARTY, BAG, SAVE, WORLD MAP, TITLE); SELECT opens the Chronicle.
 - THE CHRONICLE: EVENTS lists every beat seen, named by its first ROM line; A plays it again from the moment it began (nothing it does is kept).
   LOG lists the last 200 ROM messages shown. The save keeps ADDRESSES only; the text is decoded from the ROM each time.
-- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 5 (progress.js). A run saved before the
+- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 5 (progress.js; 8 adds the wild-step state and an overworld encounter's battle field, [ow-wild]). A run saved before the
   story (schemas 1-4) is SETTLED on CONTINUE: the ROM beat scripts before its next stage run headless, so it plays on from the right chapter.
 - Interpreter choices: a special the table does not list does nothing and answers 0; an unknown multichoice answers its default; a door animation
   is 16 frames; story items (key items, gifts) are kept in the story state (`checkitem` reads them), not in the battle BAG.
@@ -668,6 +668,23 @@ in the order they will act; the one that acts next is underlined in red and name
 - The friend's battle in New Bark (trainers 866 / 867) has no stage of its own: it is passed as won (the BeatFile's `noStage`). The rival's
   name is the ROM trainer table's: the name-entry special the police scene calls does nothing (no name-entry screen).
 - Not drawn yet: the hack's speaker-name box (`callnative` 0x8154B81, **inferred**), the PokeNav call frame (shown as a message box).
+
+## Wild Pokemon in the story overworld (`wild_ow.js`, [ow-wild]; both zones; ROM unless marked site choice)
+
+| | | Source |
+|---|---|---|
+| Where | a cell whose ROM encounter type is land (tall grass, cave floors) or water. Ultra Violet (FireRed engine): the metatile attribute's encounter-type bits (24-26: 1 land, 2 water). SoulGold (Emerald engine): the cell's metatile behaviour is one of pokeemerald's `TILE_FLAG_HAS_ENCOUNTERS` behaviours (land 0x02 0x03 0x05 0x06 0x08 0x0B 0x24 0x25, water 0x10 0x11 0x12 0x15 0x22 0x2A) -- that list is **from the engine source**, it was not found in this ROM's code; checked against this ROM's maps (Route 29's grass is 0x02, Sprout Tower's floor 0x0B) | ROM (+ engine source) |
+| Which Pokemon | the map's own wild header (`story.manifest.json` world.wild): land / water tables, their ROM rate, slots and level ranges. SoulGold's 84-byte header has four time-of-day blocks; the device clock picks morning 4-9 (block 0), day 10-19 (block 1), night 20-3 (block 3) -- those bounds are pokeemerald-expansion's GEN_4 ones, **inferred** for this hack; an empty block uses block 0 | ROM |
+| The step rule, Ultra Violet | pokefirered `wild_encounter.c`: after each completed step (no script, no warp), on an encounter cell of a map with that table: the cooldown (minimum steps 8 - rate/10, 0 at rate 80+; under it only 5% of steps pass), a first step onto a new behaviour passes 60% of the time, then `(WildEncounterRandom % 1600) < rate x 16 + buff x 16 / 200` (its own second RNG, ISO_RANDOMIZE2); a failed roll adds the rate to the buff (none under a Repel) | ROM engine |
+| The step rule, SoulGold | pokeemerald `wild_encounter.c`: 4 steps of immunity after an encounter, the 60% new-behaviour roll, then `Random() % 2880 < rate x 16` | ROM engine |
+| Slot and level | the land odds 20/20/10/10/10/10/5/5/4/4/1/1, water 60/30/5/4/1 by `Random() % 100`; the level `min + Random() % (max - min + 1)` | ROM engine |
+| Repel | the BAG's Repel in the overworld turns on `run.repel` (as on the world map: 1 unit per 50 of the item's steps); each unit lasts **50 overworld steps** (**site choice**: the unit is the world map's). While it is on, a wild Pokemon under your first healthy member's level is refused (ROM rule). When the last unit ends the ROM's "...wore off" line shows | ROM rule + **site choice** (the step unit) |
+| ENCOUNTERS (OPTIONS) | ROM (the ROM's rate), LESS (half the rate), OFF (none). Stored on the device, not in the save. **Site choice** | **site choice** |
+| The start | the ROM's two grey blinks (pokefirered `battle_transition.c` CreateIntroTask: to RGB(11,11,11) and back, twice, 32 frames), then the transition the ROM picks (GetWildBattleTransition): on a cave map (map type underground) CLOCKWISE WIPE / GRID SQUARES, elsewhere SLICE / WHITE BARS, the first when the wild Pokemon is under your lead's level -- drawn by this site after the ROM's names (**site choice**: the ROM's own drawing code is not run), then the ROM front picture on black, its ROM cry, and the ROM line ("Wild X appeared!" in Ultra Violet, "You encountered a wild X!" in SoulGold) in the message box. The wild battle song (SoulGold song 887, as every wild battle here) starts with the blink, as the ROM's does | ROM + **site choice** (the drawing) |
+| The battle | A on the line opens the wild battle's DEPLOY, the same wild battle as the world map's (THROW catches, a win's EXP, the recruit offer, flee): the Pokemon met plus extra wild Pokemon drawn from the same ROM table with the same odds, as many as you may deploy (at most 4: the world map's rule). The FIELD is the ROM map you stand on, cut to at most 20 x 15 cells round you; you start on your own cell, the wild Pokemon on a cell you can walk to 4-9 steps away (the one nearest 6, preferring the same kind of cell) -- **site choice** | ROM + **site choice** |
+| After | won, lost, fled (Poke Doll) or run from DEPLOY (B): back on the same overworld tile. A loss changes nothing there (as the world map's wild battles) | **site choice** |
+| Escape Rope | in the overworld the BAG's Escape Rope works only where the map header allows escaping (FireRed header +0x19 bit 0; the expansion's +0x1A bit 1) and takes you to the escape point: the last tile you stood on outdoors before a warp to a map that is not outdoors (pokefirered UpdateEscapeWarp, **approximated** by that tile) | ROM |
+| Not modelled | surfing and fishing (the overworld has no Surf or rods yet: their tables are decoded, never rolled), Rock Smash, abilities, the Cleanse Tag, flutes, a lead's held items | -- |
 
 ## Track A: BREAK, fainting modes, the difficulty curve (2026-12-16; rules version 3, features `break` and `curve`: CONTRACT.md "Rule features")
 

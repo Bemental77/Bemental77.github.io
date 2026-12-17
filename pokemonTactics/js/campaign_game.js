@@ -98,6 +98,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         // [catch] cx = { dex, barred, dungeon } (campaign.js stageGameOf): the battle's dex snapshot, the starter families, a dungeon map (read only under 'catch')
         stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) }, ...(cx || {}) }); },
         wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, feat, ...(cx || {}) }),
+        // [ow-wild] a story-overworld encounter: the field cut round the player (wild_ow.js owField: { map, rect, player, foe })
+        owWildGame: (owf, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: { id: 'ow-' + owf.map.group + '.' + owf.map.num + '-' + owf.player.join('.'), ...owf }, foes, members, bag, plain, feat, ...(cx || {}), dungeon: true /* an indoor map with wild Pokemon (Sprout Tower) is a dungeon: game.js darkMap */ }),
       };
       const bf = beatFiles && beatFiles[id];
       if (bf && OPS[bf.engine] && (bf.rom || 'sg') === romOf(id)) {

@@ -185,6 +185,7 @@ export function songFor(c, plan0) {
     case 'world': case 'party': case 'member': case 'bag': case 'pc' /* [catch] */: return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
+      if (c.scene === 'ow' && c.owWild) return T(battleKey([]));   // [ow-wild] the ROM starts the wild battle song with the transition (CreateBattleStartTask)
       if (!(c.ow && c.ow.music > 0)) return T('town');
       const z = c.run ? c.run.region : c.zone;
       return z === 'johto' ? T(songKey(c.ow.music)) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');
@@ -193,6 +194,7 @@ export function songFor(c, plan0) {
     case 'prepmap':                                            // [track-b:prep] PREPARATIONS' map: the deploy screen's song
     case 'deploy': {
       const p = c.pending;
+      if (p && p.kind === 'wild' && p.owf) return T(battleKey([]));   // [ow-wild] an overworld encounter: the wild battle song goes on from the transition
       if (p && p.kind === 'wild') return T(plan.fieldSong[plan.nodeIndex(p.node)] || plan.nodes[plan.nodeIndex(p.node)]);
       if (p && Number.isInteger(p.stage)) return T(plan.stageMap[p.stage]);
       return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : null;

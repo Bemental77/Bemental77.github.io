@@ -39,7 +39,7 @@ if (process.env.TACTICS_BROWSER === '1') {
       const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=7'); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); c.eq(st, 'ready', 'browser: the page boots', await ev(`${H}.error`)); await sleep(300); };
       // ANIM MAP: the ROM move cut-ins (ANIM ON, the default) are the page's own presentation, played by the animator on its own clock -- Node has no
       // animator, so the replay compares the battles with the strike played on the map (the same model steps in both)
-      await boot(); await ev("localStorage.clear(); localStorage.setItem('tactics.anim', 'map')"); await boot();
+      await boot(); await ev("localStorage.clear(); localStorage.setItem('tactics.anim', 'map'); localStorage.setItem('tactics.encounters', 'off')"); await boot();   // [ow-wild] the Node recording walks with ENCOUNTERS: OFF
       await ev(`${H}.pause(true)`);
       // the recording's first two presses open the zone list and highlight KANTO (that fetches Ultra Violet: wait for it), then on as recorded
       const rec = d.rec;
@@ -61,7 +61,7 @@ if (process.env.TACTICS_BROWSER === '1') {
         await page.screenshot(path.join(shots, 'phone_' + k.name + '.png'));
       }
       const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-      c.ok(saved && saved.v === 7 && saved.run.story && typeof saved.run.story['kanto-uv'].flags === 'string', 'browser: the autosave is schema 7 (5 = the story, 6 = + the MART fields, 7 = the saves track) with the packed story');
+      c.ok(saved && saved.v === 8 && saved.run.story && typeof saved.run.story['kanto-uv'].flags === 'string', 'browser: the autosave is schema 8 (5 = the story, 6 = + the MART fields, 7 = the saves track, 8 = [ow-wild]) with the packed story');
       const words = await ev(`${H}.said()`);
       c.ok(words.some((s) => /TERRY/.test(s)), 'browser: the rival\'s ROM name was drawn');
     });

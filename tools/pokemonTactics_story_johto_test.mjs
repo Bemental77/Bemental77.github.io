@@ -200,7 +200,7 @@ for (let k = 0; k <= R.story.stages.length; k++) {
         await page.setViewport(390, 844, { mobile: true, dpr: 2 });
         const H = 'window.__tacticsHub', ev = (s) => page.eval(s);
         const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=7'); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); c.eq(st, 'ready', 'browser: the page boots', await ev(`${H}.error`)); await sleep(300); };
-        await boot(); await ev('localStorage.clear()'); await boot();
+        await boot(); await ev("localStorage.clear(); localStorage.setItem('tactics.encounters', 'off')"); await boot();   // [ow-wild] the Node recording walks with ENCOUNTERS: OFF
         await ev(`${H}.pause(true)`);
         c.eq(d.rec.slice(0, 2), [['p', 'a'], ['p', 'a']], 'the recording opens with NEW GAME, then JOHTO (the first zone)');
         let at = 0;
@@ -217,7 +217,7 @@ for (let k = 0; k <= R.story.stages.length; k++) {
         c.eq(await ev(`${H}.campaign().run && ${H}.campaign().run.starter`), 158, 'browser: the run\'s starter is the one taken from the case');
         c.ok((await ev(`${H}.audio && ${H}.audio() ? ${H}.audio().cries : -1`)) >= 1, 'browser: taking the starter played its cry in the page', await ev(`${H}.audio && ${H}.audio() ? JSON.stringify(${H}.audio().log.filter((e) => e.op === 'cry')) : 'no audio'`));
         const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-        c.ok(saved && saved.v === 7 /* (integrated v1) 5 = the story, 6 = + the MART fields, 7 = the saves track */ && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 5)', saved && J(Object.keys(saved.run.story || {})));
+        c.ok(saved && saved.v === 8 /* (integrated v1) 5 = the story, 6 = + the MART fields, 7 = the saves track, 8 = [ow-wild] */ && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 5)', saved && J(Object.keys(saved.run.story || {})));
       });
     } catch (e) {
       c.ok(false, 'the browser journey ran to the end', String((e && e.stack) || e));

@@ -101,7 +101,7 @@
       "world": {
         "regionMap": { "tiles": 15907496, "tilemap": 15906764, "palette": 15896144, "colors": 32, "palBase": 112, "mapTiles": 64 },
         "sections": { "offset": 15897908, "stride": 8 },
-        "wild": { "offset": 20976800, "stride": 84, "max": 160, "landSlots": 12 },
+        "wild": { "offset": 20976800, "stride": 84, "max": 160, "landSlots": 12, "text": 4440688 },
         "start": "newbark",
         "nodes": [
           { "id": "newbark", "kind": "town", "need": 0, "maps": [[0, 0]] },
@@ -282,7 +282,7 @@
       "world": {
         "regionMap": { "codec": "frlg", "tiles": 4126236, "tilemap": 4130972, "palette": 4125404, "banks": 4, "mapTiles": 30 },
         "sections": { "grid": 4138128, "w": 22, "h": 15, "layers": 2, "none": 197, "ox": 4, "oy": 4 },
-        "wild": { "offset": 7551424, "stride": 20, "max": 200, "landSlots": 12 },
+        "wild": { "offset": 7551424, "stride": 20, "max": 200, "landSlots": 12, "text": 4182660 },
         "start": "pallet",
         "nodes": [
           { "id": "pallet", "kind": "town", "need": 0, "maps": [[3, 0], [4, 3]], "stages": ["lab-rival"] },
@@ -398,7 +398,7 @@
         }
       ],
       "world": {
-        "wild": { "offset": 20976800, "stride": 84, "max": 160, "landSlots": 12 },
+        "wild": { "offset": 20976800, "stride": 84, "max": 160, "landSlots": 12, "text": 4440688 },
         "picture": { "kind": "stitched", "root": [23, 33], "maps": [[23, 33], [23, 43], [23, 34], [23, 44], [23, 35], [23, 45], [23, 46], [23, 36], [23, 64], [23, 47]] },
         "start": "pallet",
         "nodes": [

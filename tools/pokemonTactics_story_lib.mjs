@@ -34,9 +34,11 @@ export async function buildJohtoGame({ withUv = false } = {}) {
 
 const DXY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 /** A driver over one campaign model. Every step goes through G.press / G.tick (the game's own entry points). */
-export function makeDriver(G, seed = 7, zone = ZONE) {
+/** [ow-wild] enc: the OPTIONS ENCOUNTERS setting the run plays under. The story suites walk the story with ENCOUNTERS: OFF (a wild battle in the
+ *  grass is not what they check); pokemonTactics_owwild_test.mjs plays the overworld's wild Pokemon at the ROM's rate. */
+export function makeDriver(G, seed = 7, zone = ZONE, { enc = 'off' } = {}) {
   const M = G.regions[zone].storyMode, W = G.regions[zone].world;
-  const d = { c: G.C.init({ seed }), fx: [], frames: 0 };
+  const d = { c: G.C.init({ seed, enc }), fx: [], frames: 0 };
   const take = (r) => { d.c = r.model; for (const e of r.effects) d.fx.push(e); return r.effects; };
   const IDLE = { b: false, start: false, dir: null };                // what the page's input layer reads with no key down (boot.js heldNow)
   d.rec = null;                                                     // [['p', action] | ['t', n]]: the actions, to be replayed on the page

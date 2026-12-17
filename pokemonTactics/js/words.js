@@ -303,6 +303,7 @@ export const WORDS = Object.freeze({
   storyNoStage: 'NO BATTLE HERE',        // a ROM trainer with no campaign stage
   ow_chronicle: 'CHRONICLE',
   ow_party: 'PARTY',
+  ow_bag: 'BAG',                         // [ow-wild] the overworld menu's BAG (Repel, Escape Rope, medicine)
   ow_save: 'SAVE',
   ow_world: 'WORLD MAP',
   ow_title: 'TITLE',
@@ -310,6 +311,10 @@ export const WORDS = Object.freeze({
   chronLog: 'LOG',
   chronEmpty: 'NOTHING YET',
   // [story:words] end
+  // [ow-wild] OPTIONS > ENCOUNTERS: the story overworld's wild Pokemon at the ROM's rate, half of it (LESS), or none (site choice: RULES.md)
+  encRom: 'ENCOUNTERS: ROM',
+  encLess: 'ENCOUNTERS: LESS',
+  encOff: 'ENCOUNTERS: OFF',
   // [trackA:words] begin -- BREAK (sim.js feature 'break'), the CLASSIC / CASUAL fainting modes (fainting.js)
   txBreak: 'BREAK',
   txBreakCue: 'BREAK! NO COUNTER.',
