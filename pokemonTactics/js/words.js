@@ -449,6 +449,22 @@ export const HINTS = Object.freeze({
   // the page's own keys (pcfull.js: not game actions, so the Controls panel lists them instead of offering a row to rebind) and the volume key's toast
   page: Object.freeze({ keys: 'Page keys: F fullscreen \u00b7 - / = volume down / up \u00b7 O mute. A key you bind to a game action stays that action\'s.', volume: 'Volume {P}%', muted: ' (muted: O)' }),
   ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Map menu', select: 'Enemy danger zone', a: 'Choose', b: 'Back (hold: fast enemy phase)' }),
+  // THE TOUCH-CONTROLS EDITOR (js/padlayout.js): page UI over the picture, never drawn on it. {N} = a control's name, {O} = portrait / landscape.
+  padEdit: Object.freeze({
+    open: 'Edit touch controls',
+    openHelp: 'Move, resize, hide or show the on-screen buttons, and move the picture. Each way you hold the phone keeps its own layout. Shortcut: hold an empty spot beside the buttons.',
+    title: 'Edit controls ({O})', portrait: 'portrait', landscape: 'landscape',
+    help: 'Drag a button to move it. Drag its round corner, pinch it, or use Size to resize it.',
+    selected: '{N}', none: 'Tap a button to choose it',
+    hiddenRow: 'Hidden (tap to show):',
+    size: 'Size', allSize: 'All sizes', opacity: 'Opacity', show: 'Show', hide: 'Hide', hidden: 'hidden',
+    picture: 'Picture', top: 'Top', middle: 'Middle', bottom: 'Bottom', snap: 'Snap',
+    fold: 'Fewer', unfold: 'More', dock: 'Move panel', reset: 'Reset', cancel: 'Cancel', done: 'Done',
+    required: '{N} is always shown: the d-pad, A and B are needed to play.',
+    nudged: 'No room there: {N} moved to the nearest free spot.', putBack: 'No free spot for {N}: put back.', tooBig: 'No room for that size.',
+    resetDone: 'Back to the standard layout for {O}. Done keeps it.',
+    names: Object.freeze({ dpad: 'D-pad', a: 'A', b: 'B', l: 'L', r: 'R STATS', menu: 'MENU', info: 'INFO', picture: 'Picture' }),
+  }),
 });
 
 const used = new Set();

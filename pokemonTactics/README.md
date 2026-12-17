@@ -133,6 +133,51 @@ letters (the game's own text says L / R); their buttons read "L ▶" (next ready
 Not done, and why: small landscape phones in the normal layout still get a small picture (568x320: 192x128; 667x375: 291x194), because the two 164 px pad
 columns take the width; fullscreen does not help there either, since the picture is width-limited.
 
+## Touch controls: the layout editor
+
+The owner: "Need to be able to customize where the controls are on mobile, resize, etc". `js/padlayout.js` (page UI; its words are `words.js`
+HINTS.padEdit; nothing is drawn on the picture). The rules above stay the STANDARD layout, unchanged: a player who never opens the editor gets exactly it.
+
+- **Reached**: Controls > **Edit touch controls** (the row shows only while the touch pad does; a PC has no pad and no row), or a **long press (600 ms)
+  on an empty spot** of the page (beside the pad: not a button, the picture, the header or a panel). The game is paused behind it and ignores every
+  input, as behind the Controls panel; a tap on a control there chooses its box and never reaches the game.
+- **Edit**: every control is a box: L, MENU, INFO, R STATS, the **d-pad as ONE control**, B, A, and **the picture**. Drag a box to move it; resize the
+  chosen one by its round corner handle, a two-finger **pinch** (one finger on it) or its **Size** slider (50-200 % of the standard size; the picture
+  30-100 % of the largest 3:2 box that fits); **All sizes** (60-160 %); **Opacity** (20-100 %); **Hide / Show** per control (hidden ones are listed as
+  chips that show them again); the picture's **Top / Middle / Bottom** (Bottom: 8 px above the highest control under it, which removes the empty band
+  under an upright picture); **Snap** to an 8 px grid with yellow align guides (another control's centre line / top / bottom, the screen's centre line,
+  and the mirror of a control's partner: L / R, MENU / INFO, d-pad / A); **Reset** (the standard layout), **Cancel**, **Done**. The panel sits where it
+  covers no control (between the columns when held sideways), folds to one row, and moves top / bottom.
+- **Play-safety rules** (each refused change says why, on the panel): R1 the d-pad, A and B can never be hidden (with no keyboard they are the only way to
+  move a menu cursor, choose and go back); MENU, L, R and INFO can (the map menu also opens with A twice on an empty cell, a unit's stats with a hold on
+  it). R2 every control lies wholly inside the safe area. R3 no two shown controls overlap or come within 4 px (the fullscreen exit and speaker buttons
+  count): a control dropped onto another moves to the nearest free spot, and with none it goes back. R4 nothing under 44 x 44 px, each d-pad arm
+  included (WCAG 2.5.5, Apple 44 pt). R5 opacity never under 20 %, and a pressed control is drawn fully opaque. Controls MAY lie over the picture.
+- **Hit areas are the drawn buttons**: the real `<button>`s are moved (`position: fixed`), so after Done a tap, the rolling d-pad and multi-touch (the
+  d-pad held while A is tapped) work exactly where they are drawn. The ROM line under the picture follows it and gives way to a control put over it.
+- **Storage** (localStorage, per device): `tactics.padlayout` = `{ "v": 1, "portrait": Layout | null, "landscape": Layout | null }` (null = standard),
+  Layout = `{ g, o, items: { dpad | a | b | l | r | menu | info: { x, y, s, hide } }, pic: { x, y, k } }`. **Portrait and landscape are separate**:
+  the editor edits the current one; Done replaces only the orientation(s) edited (the record is read again first); the layout is restored on load and
+  on every rotation. **Scaling rule**: x / y are each control's CENTRE as a fraction of the safe area (the viewport less the safe-area insets, the
+  header while it shows, and 4 px), so they stretch with another screen; sizes are multiples of the standard size ON THIS PHONE (a thumb does not
+  change with the screen), never pixels; then R2 / R3 are applied. **Migration rule**: v1 is the first version; a record with another `v` (or none) or
+  that does not parse is not read (the standard layout is used) and stays until Done writes v1; unknown fields are ignored, missing or out-of-range ones
+  take the standard value, so a later version may add fields; a v2 must convert v1, never drop it.
+- **Taken from** (checked in each one's source or docs, 2026-12-16): **PPSSPP**'s "Edit touch control layout" (`UI/TouchControlLayoutScreen.cpp`:
+  drag to move, a per-control scale clamped 0.5-3, Snap to a grid with centre guides, Reset, positions saved as fractions of the layout bounds, a
+  visibility screen per control); **Azahar / Citra Android** (`strings.xml`: Edit Layout, Adjust Scale, Global Scale, Adjust Opacity, Toggle Controls,
+  Reset Overlay, Done; `InputOverlay.kt` keys saved positions with a `-Portrait` suffix, so portrait and landscape are separate. It saves pixels; this
+  page saves fractions, PPSSPP's way); **RetroArch** (`input_overlay_opacity` / `input_overlay_scale`, overlay descriptors in normalized 0-1
+  coordinates); **Delta** skins (a portrait and a landscape representation, each placing the game screen with an `outputFrame`: the picture's place is
+  part of the layout; the d-pad is one control). Neither PPSSPP (a single-finger Resize mode) nor Citra (sliders) resizes by pinching; the pinch here
+  is this page's addition, beside the corner handle and the slider. Lemuroid was not checked.
+- Tests: `tools/pokemonTactics_padedit_test.mjs` (Node: migration, cleaning, the scaling rule, settling a pile, the 44 px floor, freeSpot, snap / guides.
+  Phone, at 390x844 and 412x915, portrait and landscape: the standard layout untouched, the editor from the Controls panel, presses swallowed and the
+  game paused, a real drag / corner resize / pinch / slider, All sizes, Opacity, Hide and the R1 refusals, picture Top / Middle / Bottom, Done ->
+  stored, a tap on the moved A / the resized d-pad reaches the game, multi-touch, every control on screen and none overlapping, elementFromPoint at each
+  centre is that button, rotation and reload restore each orientation; the long press, Cancel, a drop onto another control, the hidden chips, the fold,
+  Reset + Done, fullscreen both ways, a 390x844 layout on 412x915, a mouse drops the pad and the layout. PC: a stored layout changes nothing).
+
 ## The trainer (shared with the Pokemon Arena account)
 
 Tactics opens the Arena's own profile store (`pokemonarena/js/store.js`, the same IndexedDB) and takes the ACTIVE Arena trainer as the player

@@ -33,6 +33,7 @@ import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trai
 import { roomFromQuery } from './versus_link.js';
 import { createPresenter, keyOf } from './present.js';
 import { pcFullScale, pageKeyOf, PAGE_KEY_CODES, createPcOverlay } from './pcfull.js';   // FULLSCREEN ON A PC + the page's own keys (volume, fullscreen)
+import { createPadLayout } from './padlayout.js';   // THE PLAYER'S OWN TOUCH-CONTROLS LAYOUT + its editor (Controls > Edit touch controls, or hold an empty spot)
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
 const STEP_MS = 1000 / GBA_FPS;
@@ -109,15 +110,22 @@ async function main() {
   const pcOverlay = createPcOverlay({ doc: document, win: window, top: els.top });
   let mixFns = null;                                                           // audio_mixer.js { toPercent, fromPercent, VOLUME_STEP }, once the sound is up
   const pcFullWanted = () => { const b = document.body.dataset; const de = document.documentElement; return b.full === '1' && !touchPad && b.state !== 'error' && !(de.clientWidth > window.innerHeight && window.innerHeight < 560); };
+  // THE TOUCH-CONTROLS LAYOUT (padlayout.js): every fit lays the STANDARD layout out (clear, then fitPicture), and then the player's own layout for this
+  // orientation, if one is saved, is put over it (apply). While the editor is open the game is paused and ignores input, as behind the Controls panel.
+  const padLayout = createPadLayout({ doc: document, win: window, storage: (() => { try { return window.localStorage; } catch (_e) { return null; } })(), words: HINTS.padEdit,
+    refit: () => fit(), blocked: () => dialogOpen,
+    onEditing: (on) => { dialogOpen = on; if (input) input.setEnabled(!on); if (!on) setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); } });
+  hook.padLayout = padLayout;
   function fit() {
     const pc = pcFullWanted(), body = document.body;
     if (pc) body.dataset.pcfull = '1'; else delete body.dataset.pcfull;          // first: the lines under the picture are measured as the layout they are in
+    padLayout.clear();
     hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: document.body.dataset.state === 'ready' ? (touchPad ? 44 : stackBelow(window, [els.status, els.keys])) : 0 });
     if (pc) {
       const s = pcFullScale({ vw: document.documentElement.clientWidth, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
       canvas.style.width = s.cssW + 'px'; canvas.style.height = s.cssH + 'px'; canvas.style.left = s.left + 'px'; canvas.style.top = s.top + 'px';
       hook.scale = s;
-    } else { canvas.style.left = ''; canvas.style.top = ''; }
+    } else { canvas.style.left = ''; canvas.style.top = ''; padLayout.apply(); }
     pcOverlay.on(pc);
   }
   window.addEventListener('resize', fit);
@@ -173,7 +181,7 @@ async function main() {
   let relabelObs = null;
   const ctlDlg = input ? createControlsDialog({
     input, enableDomNav: nav.enableDomNav, el: els.dialog,
-    onOpen: () => { dialogOpen = true; relabelControls(); addPageKeysRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
+    onOpen: () => { dialogOpen = true; relabelControls(); addPageKeysRow(); addPadEditRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
     onClose: () => { dialogOpen = false; if (relabelObs) relabelObs.disconnect(); setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); },
   }) : null;
   async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); }
@@ -191,6 +199,22 @@ async function main() {
     box.addEventListener('change', () => { try { window.localStorage.setItem(VIB_KEY, box.checked ? '1' : '0'); } catch (_e) { /* storage refused */ } });
     row.append(box, document.createTextNode(' Vibrate when a choice is refused'));
     host.parentNode.insertBefore(row, host.nextSibling);
+  }
+  // EDIT TOUCH CONTROLS (padlayout.js): a row at the top of the Controls panel while the touch pad shows (a PC has no pad, and no row). One tap
+  // closes the panel and opens the editor over the live page.
+  function addPadEditRow() {
+    if (!els.dialog) return;
+    let row = els.dialog.querySelector('#padEditRow');
+    if (!row) {
+      const host = els.dialog.querySelector('#controlsHost') || els.dialog;
+      row = document.createElement('div'); row.id = 'padEditRow';
+      const b = document.createElement('button'); b.type = 'button'; b.id = 'padEditBtn'; b.className = 'textbtn'; b.textContent = HINTS.padEdit.open;
+      const p = document.createElement('p'); p.className = 'dim'; p.textContent = HINTS.padEdit.openHelp;
+      b.addEventListener('click', () => { if (ctlDlg) ctlDlg.close(); setTimeout(() => padLayout.open(), 0); });
+      row.append(b, p);
+      host.parentNode.insertBefore(row, host);
+    }
+    row.hidden = !touchPad;
   }
   // THE PAGE KEYS in the Controls panel: they are not game actions (so they have no row to rebind); they yield to any key bound to one
   function addPageKeysRow() {
