@@ -72,10 +72,22 @@ const DXY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 /** A driver over one campaign model. Every step goes through G.press / G.tick (the game's own entry points). */
 /** [ow-wild] enc: the OPTIONS ENCOUNTERS setting the run plays under. The story suites walk the story with ENCOUNTERS: OFF (a wild battle in the
  *  grass is not what they check); pokemonTactics_owwild_test.mjs plays the overworld's wild Pokemon at the ROM's rate. */
+/** (merge: story + [t5] 'carry') a Center's heal of a roster member, as campaign.js healMember: HP, status and (a member with its own move list) every
+ *  move's PP. The story suites' "the player visits a Center between battles" heals with it: HP alone leaves spent PP and a carried status */
+export function centerHeal(G, zone, m) {
+  delete m.hp; delete m.st; delete m.sc;
+  const pack = (G.regions && G.regions[zone] && G.regions[zone].pack) || G.kit.pack;
+  if (Array.isArray(m.moves) && m.moves.length) m.pp = m.moves.map((id) => (pack.moves[id] ? pack.moves[id].pp | 0 : 0));
+}
 export function makeDriver(G, seed = 7, zone = ZONE, { enc = 'off' } = {}) {
   const M = G.regions[zone].storyMode, W = G.regions[zone].world;
-  const d = { c: G.C.init({ seed, enc }), fx: [], frames: 0 };
-  const take = (r) => { d.c = r.model; for (const e of r.effects) d.fx.push(e); return r.effects; };
+  const d = { fx: [], frames: 0 };
+  // (merge: story + [ow-wild]) a model a test puts in d.c itself (d.c = G.C.init({ seed, saved }): CONTINUE of a save, the walker's cont) plays under
+  // the driver's ENCOUNTERS setting too -- init's default is ROM, and a wild Pokemon met in the grass would stop a story walk mid-route. The game's own
+  // presses and ticks (take) keep whatever the model holds
+  let cur = G.C.init({ seed, enc });
+  Object.defineProperty(d, 'c', { enumerable: true, get: () => cur, set: (v) => { cur = v && typeof v === 'object' && v.enc !== enc ? { ...v, enc } : v; } });
+  const take = (r) => { cur = r.model; for (const e of r.effects) d.fx.push(e); return r.effects; };
   const IDLE = { b: false, start: false, dir: null };                // what the page's input layer reads with no key down (boot.js heldNow)
   d.rec = null;                                                     // [['p', action] | ['t', n]]: the actions, to be replayed on the page
   d.press = (a) => { if (d.rec) d.rec.push(['p', a]); return take(G.press(d.c, a)); };
@@ -299,7 +311,7 @@ export function makeDriver(G, seed = 7, zone = ZONE, { enc = 'off' } = {}) {
       if (d.c.scene === 'lost') { if (tries === maxRetries) return 'lost'; d.press('a'); continue; }
       break;
     }
-    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'promote', 'bond', 'caught'].includes(d.c.scene); i++) d.press('a');   // (+ prod's PROMOTION and SUPPORTS reward scenes; (integrated v1) the catches' CAUGHT screen)
+    for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'promote', 'bond', 'caught', 'learn' /* [t5] the learn prompt: A reads on, NO is the default */].includes(d.c.scene); i++) d.press('a');   // (+ prod's PROMOTION and SUPPORTS reward scenes; (integrated v1) the catches' CAUGHT screen)
     if (d.fx.slice(fx0).some((e) => e.type === 'retreated')) return 'retreated';      // TIME UP (turn 31) or RETREAT: the stage was not won
     return d.c.scene === 'ow' || d.c.scene === 'card' || d.c.scene === 'world' ? 'won' : 'stuck:' + d.c.scene;
   };

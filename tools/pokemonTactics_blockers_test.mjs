@@ -40,7 +40,7 @@ c.eq(specOf({ kind: 'survive', turns: 3 }, RULE_FEATURES), { kind: 'survive', tu
 // 2. Brock in the overworld, played to the end: the battle is won only when every foe is down
 {
   const K = G.regions[ZONE], iBrock = K.story.stages.findIndex((s) => s.id === 'pewter-brock');
-  const rec = (k, at, lv = 45) => P.decodeSave(K.pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: { starter: 4, roster: [P.newMember(K.pack, 4, lv), P.newMember(K.pack, 4, lv)], cleared: k, at, bag: {}, region: ZONE }, battle: null, at: 1 }), K.story.stages.length, G.saveWorld);
+  const rec = (k, at, lv = 45) => P.decodeSave(K.pack, JSON.stringify({ v: P.SAVE_SCHEMA /* (merge) today's stage order: a v4 save counts in the old one (migrateOrder) */, kind: 'tactics.campaign', run: { starter: 4, roster: [P.newMember(K.pack, 4, lv), P.newMember(K.pack, 4, lv)], cleared: k, at, bag: {}, region: ZONE }, battle: null, at: 1 }), K.story.stages.length, G.saveWorld);
   const d = makeDriver(G, 5);
   d.c = G.C.init({ seed: 5, saved: rec(iBrock, 'pewter') }); d.press('a'); d.card();
   const ws = K.world.map(3, 2).events.warps;

@@ -65,7 +65,8 @@ if (process.env.TACTICS_BROWSER === '1') {
       for (const run of runs) {
         await page.navigate(BASE + '/pokemonTactics/?seed=7');
         await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 });
-        await ev(`localStorage.clear(); localStorage.setItem('tactics.campaign.v1', ${J(J(run.save))}); 1`);
+        // (merge: [ow-wild]) OPTIONS > ENCOUNTERS: OFF, as the Node driver walks (pokemonTactics_story_lib.mjs makeDriver enc 'off')
+        await ev(`localStorage.clear(); localStorage.setItem('tactics.campaign.v1', ${J(J(run.save))}); localStorage.setItem('tactics.encounters', 'off'); 1`);
         await page.navigate(BASE + '/pokemonTactics/?seed=7');
         const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 });
         c.eq(st, 'ready', 'browser ' + run.ch + ': the page boots with the saved Kanto run', await ev(`${H}.error`));

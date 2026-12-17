@@ -103,13 +103,13 @@ const GJ = await buildJohtoGame({ withUv: !!GK });
   let m = C.init({ seed: 3 });
   m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;
   m = C.press(C.press(m, 'a').model, 'a').model;
-  const nd = NODES[idx('cherrygrove')];
+  const nd = NODES[idx('newbark')];   // (merge v1.1.0) the first stage is New Bark's friend battle now (schema 8: stage 0); Cherrygrove is stage 1
   m = C.pointer(m, { kind: 'click', x: nd.cx, y: nd.cy }).model; for (let i = 0; i < 400 && m.scene === 'world' && m.walk; i++) m = C.tick(m).model;
   const songs = [];
   const take = (x) => { const s = A.songFor(x, plan); songs.push(x.scene + ' ' + (s ? s.key : '-')); return x; };
   take(m);
   for (let i = 0; i < 6 && m.scene !== 'deploy'; i++) m = take(C.press(m, 'a').model);
-  c.eq(m.scene, 'deploy', 'the Cherrygrove stage is started from the world map', songs.join(' | '));
+  c.eq(m.scene, 'deploy', 'the first stage (New Bark: the friend) is started from the world map', songs.join(' | '));
   const dk = A.songFor(m, plan).key;
   while (m.cur !== m.run.roster.length) m = C.press(m, 'right').model;
   m = take(C.press(m, 'a').model);

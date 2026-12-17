@@ -112,7 +112,7 @@ if (process.env.TACTICS_BROWSER === '1') {
       const key = async (k) => { await page.press(...KEY[k]); await sleep(25); };
       const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=4'); const st = await page.waitFor(H + ' && ' + H + ".state !== 'boot' && " + H + '.state', { timeoutMs: 120000 }); c.eq(st, 'ready', 'browser: the page boots', await ev(H + '.error')); await sleep(300); };
       await boot();
-      const run = { starter: 155, roster: [P.newMember(pack, 155, 14), P.newMember(pack, 158, 14), P.newMember(pack, 152, 14)], cleared: 1, at: 'route29', bag: {}, region: 'johto' };
+      const run = { starter: 155, roster: [P.newMember(pack, 155, 14), P.newMember(pack, 158, 14), P.newMember(pack, 152, 14)], cleared: 2 /* (merge) today's order: the friend (stage 0) and Cherrygrove won */, at: 'route29', bag: {}, region: 'johto' };
       await ev("localStorage.clear(); localStorage.setItem('tactics.campaign.v1', " + J(P.encodeSave(run, null, 1)) + ')');
       await boot();
       await ev(H + '.pause(true)');

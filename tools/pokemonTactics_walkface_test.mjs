@@ -143,6 +143,9 @@ for (const [tag, look] of [['kanto_marker_look', true], ['kanto_marker_mon', fal
   const d = makeDriver(GK, 5); d.c = GK.C.init({ seed: 5, saved: rec(5, 'pewter') });
   if (look) d.c = GK.C.setMe(d.c, meFor(L.avatars[0]), { won: 0, lost: 0 });
   d.press('a'); d.card(); d.tick(20);
+  // (merge: story schema 8) 5 old stages won = 6: Mt. Moon's chapter is walked from Route 3, so CONTINUE opens the overworld; the world map is
+  // START -> WORLD MAP (as pokemonTactics_story_scene_test.mjs's world_story_mark)
+  if (d.c.scene === 'ow') { d.idle(); d.press('start'); const rows = d.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) d.press('down'); d.press('a'); if (d.c.wmenu) d.press('b'); d.tick(20); }
   const cw = d.c, v = GK.C.view(cw);
   if (!c.ok(!!v.marker && (!look || !!v.marker.look), tag + ': the world map shows the marker', J(v.marker))) continue;
   const L2 = DIRS.flatMap((dir) => [0, 1, 2].map((st) => markerPic(GK, cw, dir, st)));

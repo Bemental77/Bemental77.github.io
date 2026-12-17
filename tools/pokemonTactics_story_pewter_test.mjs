@@ -85,8 +85,10 @@ const ok = (name, r) => { c.ok(!r.guide && r.shoes && r.done, name + ': after Br
 // (c) lost to Brock, RETRY, won
 { const d = inGym(8, weak()); d.talk(1); begin(d); c.eq(play(d), 'lost', '(c) lost to Brock'); d.c.run.roster = strong(); d.c.battle.roster = strong(); lostPick(d, 0);
   c.eq(d.c.scene, 'battle', '(c) RETRY: the battle again'); c.eq(play(d), 'story', '(c) won on RETRY'); rewards(d); d.scene(); toPewter(d); ok('(c) lost, RETRY, won', eastExit(d)); }
+/** (merge) the START menu's WORLD row by its id (BAG and HOW TO PLAY moved it from the 4th row) */
+function toWorldRow(d) { for (let i = 0; i < 12; i++) { const v = d.view().owMenu; if (!v || v.rows[v.cur !== undefined ? v.cur : v.cursor] && v.rows[v.cur !== undefined ? v.cur : v.cursor].id === 'world') return; d.press('down'); } }
 // (d) Brock fought from the world map's stage row (Pewter: the stage is open while the chapter is walked)
-{ const d = inGym(9); d.travel(3, 2); d.idle(); d.press('start'); for (let i = 0; i < 3; i++) d.press('down'); d.press('a');
+{ const d = inGym(9); d.travel(3, 2); d.idle(); d.press('start'); toWorldRow(d); d.press('a');
   c.eq(d.c.scene, 'world', '(d) WORLD from the overworld menu');
   // (merge story) the story track gates Pewter's stages to its chapter (story.beats.kanto-uv.json `gates`: "nothing can skip past story"): no world-map row
   // while it is walked, so Brock is won only in the gym ((a)-(c)); a tree without the gate plays the world-map win
@@ -158,7 +160,7 @@ for (const z of [ZONE, JOHTO]) {
   const d = makeDriver(G, 14); d.c = G.C.init({ seed: 14, saved: dec }); d.press('a'); d.card();
   c.eq(d.S().chapterId, 'cerulean', '(h) the Cerulean chapter is being played');
   c.ok(!flagGet(d.S(), 0x821), '(h) no Cascade Badge yet');
-  d.idle(); d.press('start'); for (let i = 0; i < 3; i++) d.press('down'); d.press('a');
+  d.idle(); d.press('start'); toWorldRow(d); d.press('a');
   const gateH = B.stageGate('cerulean-misty', d.S());   // (merge story) Cerulean's stages are gated to its chapter on the story track, as Pewter's ((d))
   if (gateH) { c.eq(gateH, 'cerulean', '(h) Misty\'s stage is held back while Cerulean\'s chapter is walked'); c.ok(!d.node('cerulean', (r) => r.id === 'stage' && r.stage === MISTY), '(h) Cerulean offers no stage row for Misty while the chapter is walked'); }
   else {

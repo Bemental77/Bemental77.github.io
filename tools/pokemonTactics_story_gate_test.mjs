@@ -78,7 +78,7 @@ c.eq(d.door(gi), 'map', 'the gym door is walked through');
 // (ow-sight) the ROM: Liam's line of sight crosses the aisle to Brock, so walking up to Brock he spots the player first (his stage is the one in order)
 const atDoor = JSON.parse(JSON.stringify(d.c));
 d.talk(1);
-c.eq([d.c.scene, d.c.pending && d.c.pending.stage, d.fx.some((e) => e.type === 'storyBattle' && e.stage === 3)], ['deploy', 3, true], '(ow-sight) on the way to Brock, Liam spots the player and hands off his stage');
+c.eq([d.c.scene, d.c.pending && d.c.pending.stage, d.fx.some((e) => e.type === 'storyBattle' && e.stage === 4)], ['deploy', 4, true], '(ow-sight) on the way to Brock, Liam spots the player and hands off his stage (stage 4 in the schema-8 order: the Route 22 rival is stage 1)');
 d.c = atDoor; d.c.ow.calm.push(2);                                   // Liam held calm (as after a deploy BACK) so Brock is reached first
 d.talk(1);
 c.ok(d.c.scene === 'ow' && !d.c.owBattle, 'Brock before Liam: the overworld stays (NOT YET)', d.c.scene);

@@ -281,7 +281,7 @@ if (won) {
   // a REPLAY of Cherrygrove (its row stays in the menu once cleared) must not offer the rival's starter either: the roster stays one
   {
     let r = m; r = C.press(r, 'a').model;
-    const rows = C.menuRows(r, r.wsel); for (let i = 0; i < 12 && !(rows[r.wmenu.cursor].id === 'stage' && rows[r.wmenu.cursor].stage === CG); i++) r = C.press(r, 'down').model;
+    const rows = C.menuRows(r, r.wsel); for (let i = 0; i < rows.length && !(rows[r.wmenu.cursor].id === 'stage' && rows[r.wmenu.cursor].stage === CG); i++) /* (merge) every row once: 14 rows now */ r = C.press(r, 'down').model;
     r = C.press(r, 'a').model; for (let g = 0; g < 20 && r.cur !== r.run.roster.length; g++) r = C.press(r, 'right').model; r = C.press(r, 'a').model;
     const p = makePlayer(C.stage(r).game);
     for (let i = 0; i < 300000 && r.scene === 'battle'; i++) { const k = p.next(r.inner); if (k === null) break; r = k === 'tick' ? C.tick(r).model : C.press(r, k).model; }

@@ -19,15 +19,20 @@ export const CURVE = Object.freeze({
     sprout3: Object.freeze({ levels: [7, 9] }),         // ROM L8-10 -> L7-9 (Li's at L9): recruits join at their trainers' levels, below the starter
   }),
   'kanto-uv': Object.freeze({
-    'route22-rival': Object.freeze({ levels: [4, 4], act: { levels: [2, 2] } }),   // (v2 + v1 merge) under 'act' L2: at L4 4/12 first tries, at L3 6/12 (Bulbasaur and Charmander lose to the CHARGING rival's counters), at L2 10/12, same driver, same 12 runs. [v2] the rival's Pidgey and starter at L4 (ROM: L9) against a lone starter at ~L6 -- the stage now comes right after the lab (Route 22, before the forest), and at L5 Pidgey's Sand-Attack walls a lone starter (measured: L9 0/12, L5 0/12, L4 11/12 first tries, 3 starters x seeds 1-4)
+    'route22-rival': Object.freeze({ since: 'curve2', levels: [4, 4], act: { levels: [1, 1] } }),   // (v2 + v1 merge) under 'act' L2: at L4 4/12 first tries, at L3 6/12 (Bulbasaur and Charmander lose to the CHARGING rival's counters), at L2 10/12, same driver, same 12 runs. [v2] the rival's Pidgey and starter at L4 (ROM: L9) against a lone starter at ~L6 -- the stage now comes right after the lab (Route 22, before the forest), and at L5 Pidgey's Sand-Attack walls a lone starter (measured: L9 0/12, L5 0/12, L4 11/12 first tries, 3 starters x seeds 1-4)
+    // (merge v1.1.0) under the v1.1.0 rules (+ ballblock, carry, genes, held, meet, rout, sexp, struggle, win) L2 measured 9/12 first tries (Bulbasaur won
+    // 1 of 4: a 1-HP foe retreats out of reach until TIME UP); at L1 12/12, same driver (tools/pokemonTactics_difficulty_test.mjs). New in 1.1.0 ('curve2'): no saved battle has it.
   }),
 });
 
 const on = (feat) => Array.isArray(feat) && feat.indexOf('curve') >= 0;
 // (integrated v1) a patch may carry `act`: its overrides under the rules feature 'act' (act-then-move, rules_features.js). The curve was measured under
 // the rules before 'act'; a battle whose feat list lacks 'act' (every save from before) keeps the patch it was played with, so its command log replays.
+// (merge v1.1.0) a patch may carry `since`: the rule feature it came with. A battle whose feat list lacks it (saved before the patch existed) is
+// built without the patch, so its command log replays (v1.0.6 saved the Route 22 rival at the ROM's levels).
 const patchOf = (zone, entry, feat) => {
-  const p = (CURVE[zone] && entry && CURVE[zone][entry.id]) || null;
+  const p0 = (CURVE[zone] && entry && CURVE[zone][entry.id]) || null;
+  const p = p0 && p0.since && !(Array.isArray(feat) && feat.indexOf(p0.since) >= 0) ? null : p0;
   return p && p.act && Array.isArray(feat) && feat.indexOf('act') >= 0 ? { ...p, ...p.act } : p;
 };
 

@@ -24,11 +24,12 @@ const J = JSON.stringify;
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const SIDES = [['up', [0, 1]], ['down', [0, -1]], ['left', [1, 0]], ['right', [-1, 0]]];   // face `dir` from the tile at object + [dx, dy]
 
+import { centerHeal } from './pokemonTactics_story_lib.mjs';
 export function createAutoplay(G, d, zone, bf, { log: log0 = null, fieldScripts = [], onChapter = null, onCard = null, onBeat = null, onMsg = null, connections = () => [], heal = true } = {}) {
   const R = G.regions[zone], M = R.storyMode, W = R.world, rom = R.kit.rom, ops = M.ops;
   const lines = [];
   // heal: the party is healed before every fight (what a player does at the Centers the world map has; the story is under test, not the battles)
-  const fight = () => { if (heal && d.c.run) for (const m of d.c.run.roster) delete m.hp; return d.fight(); };
+  const fight = () => { if (heal && d.c.run) for (const m of d.c.run.roster) centerHeal(G, zone, m); return d.fight(); };   // (merge) + PP and status ([t5] 'carry')
   const log = (...a) => { const s = a.map((x) => (typeof x === 'string' ? x : J(x))).join(' '); lines.push(s); if (log0) log0(s); };
   const FIELD = new Set(fieldScripts.map((a) => (a | 0x08000000) >>> 0));
   const mk = () => (d.c.ow ? d.c.ow.map.group + '.' + d.c.ow.map.num : d.c.scene);

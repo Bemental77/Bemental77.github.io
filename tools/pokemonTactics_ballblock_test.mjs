@@ -214,7 +214,7 @@ function openItems(cm) { const rows = view(cm).menu.rows; cm.inner.menu.cursor =
   shot(G.render(cm), 'trainer-forecast');
   const backed = G.press(cm, 'b').model;
   c.eq([backed.inner.mode, backed.inner.menu && backed.inner.menu.cursor], ['items', bi], 'B from the aim: back to the ITEM list on the same ball');
-  const thrower = cm.inner.sel.unit, before = cm.inner.sim.bag[POKE];
+  const thrower = cm.inner.sel.unit, before = cm.inner.sim.bag[POKE], turn0 = cm.inner.sim.turn, othersActed = cm.inner.sim.units.filter((u) => u.side === 0 && u.alive && u.id !== thrower).every((u) => u.acted);
   sfxLog.length = 0;
   cm = G.press(cm, 'a').model;
   const balls = [];
@@ -227,7 +227,8 @@ function openItems(cm) { const rows = view(cm).menu.rows; cm.inner.menu.cursor =
   }
   if (balls.lineFrame) shot(balls.lineFrame, 'trainer-block-line');
   c.eq(cm.inner.sim.bag[POKE], before - 1, 'the Poke Ball is spent (as the ROM spends it)');
-  c.ok(cm.inner.sim.units.find((u) => u.id === thrower).acted, 'the thrower has acted');
+  // (merge v1.1.0) the first stage is the friend's now: its approach leaves the thrower the last unit to act, so its spent action ends the phase
+  c.ok(cm.inner.sim.units.find((u) => u.id === thrower).acted || (othersActed && cm.inner.sim.turn > turn0), 'the thrower has acted (the last of yours to act: the phase ended on it)', J({ turn0, turn: cm.inner.sim.turn, othersActed }));
   const said = balls.textSeen || [];
   const L1 = G.kit.catchText;
   const iBlock = said.findIndex((t) => t.includes('blocked')), iThief = said.findIndex((t) => t.includes('thief'));
@@ -335,7 +336,7 @@ function openItems(cm) { const rows = view(cm).menu.rows; cm.inner.menu.cursor =
     const settle = async () => { for (let i = 0; i < 400 && (await ev(H + '.campaign().scene')) === 'battle' && (await ev(H + '.view().busy || false')); i++) await ev(H + '.tick(6)'); await ev(H + '.tick(30)'); };
     const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=4'); const st = await page.waitFor(H + " && " + H + ".state !== 'boot' && " + H + '.state', { timeoutMs: 120000 }); c.eq(st, 'ready', 'phone: the page boots', await ev(H + '.error')); await sleep(300); };
     await boot();
-    const run = { starter: 155, roster: [newMember(pack, 155, 14), newMember(pack, 158, 14), newMember(pack, 152, 14)], cleared: 1, at: 'route29', bag: { [POT]: 1, [POKE]: 5 }, region: 'johto' };
+    const run = { starter: 155, roster: [newMember(pack, 155, 14), newMember(pack, 158, 14), newMember(pack, 152, 14)], cleared: 2 /* (merge) today's order: the friend (stage 0) and Cherrygrove won */, at: 'route29', bag: { [POT]: 1, [POKE]: 5 }, region: 'johto' };
     await ev("localStorage.clear(); localStorage.setItem('tactics.campaign.v1', " + J(P.encodeSave(run, null, 1)) + ')');
     await boot();
     await ev(H + '.pause(true)');

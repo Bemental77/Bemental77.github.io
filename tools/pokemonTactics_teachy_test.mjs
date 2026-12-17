@@ -334,7 +334,7 @@ if (process.env.TACTICS_BROWSER === '1') {
   const HK = 'window.__tacticsHub';
   const KEY = { up: ['ArrowUp', 'ArrowUp', 38], down: ['ArrowDown', 'ArrowDown', 40], left: ['ArrowLeft', 'ArrowLeft', 37], right: ['ArrowRight', 'ArrowRight', 39], a: ['m', 'KeyM', 77], b: ['n', 'KeyN', 78], start: ['p', 'KeyP', 80] };
   const saveK = P.encodeSave(kantoRun, null, 1);
-  const runJ = { starter: 155, roster: [P.newMember(G.regions.johto.pack, 155, 8)], cleared: 1, at: 'route29', bag: {}, region: 'johto' };
+  const runJ = { starter: 155, roster: [P.newMember(G.regions.johto.pack, 155, 8)], cleared: 2 /* (merge) today's order: the friend (stage 0) and Cherrygrove won */, at: 'route29', bag: {}, region: 'johto' };
   const saveJ = P.encodeSave(runJ, null, 1);
   async function journey(page, tag, mobile) {
     const ev = (x) => page.eval(x);
@@ -356,7 +356,7 @@ if (process.env.TACTICS_BROWSER === '1') {
       c.eq(st, 'ready', tag + ': the page boots with the stored run', await ev(HK + '.error'));
       await ev(HK + '.pause(true)');
       await key('a');                                                         // CONTINUE
-      for (let i = 0; i < 300; i++) { const m = await camp(); if ((m.scene === 'world' && !m.walk) || (m.scene === 'ow' && !(await ev(HK + '.cview().ow && ' + HK + '.cview().ow.msg')))) break; await ev(HK + '.tick(4)'); }
+      for (let i = 0; i < 300; i++) { const m = await camp(); if ((m.scene === 'world' && !m.walk) || (m.scene === 'ow' && !(await ev(HK + '.cview().ow && ' + HK + '.cview().ow.msg')) && m.ow && m.ow.fade.level === m.ow.fade.target /* (merge) CONTINUE's overworld fades in: START waits for it */)) break; await ev(HK + '.tick(4)'); }
     };
     /** the node menu's row `id` under the cursor (keys), then A */
     const nodeRow = async (id) => {
@@ -368,7 +368,9 @@ if (process.env.TACTICS_BROWSER === '1') {
     let m = await camp();
     c.ok(m.run && m.run.bag && m.run.bag[TVK] === 1, tag + ': the stored Kanto run has the TEACHY TV', J(m.run && m.run.bag));
     if (m.scene === 'ow') { await key('start'); const om = (await ev(HK + '.cview()')).owMenu; c.ok(om && om.rows.some((r) => r.id === 'bag'), tag + ': the overworld START menu has BAG'); await key('b'); }
-    if ((await camp()).scene === 'ow') { await ev(HK + ".campaign().scene = 'world'"); }   // (to the map: the node menu)
+    // (merge) to the map the player's way: START -> WORLD (the overworld is left, c.ow cleared; setting the scene alone kept c.ow, and every
+    // screen closed from the node menu went back into the overworld)
+    if ((await camp()).scene === 'ow') { await key('start'); for (let i = 0; i < 12; i++) { const om = (await ev(HK + '.cview()')).owMenu; if (!om || om.rows[om.cursor].id === 'world') break; await key('down'); } await key('a'); for (let i = 0; i < 100 && (await camp()).walk; i++) await ev(HK + '.tick(4)'); }
     await nodeRow('tv');
     await shot('01-node-menu');
     await key('a');

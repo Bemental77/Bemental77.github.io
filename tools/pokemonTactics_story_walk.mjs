@@ -9,7 +9,7 @@
 //   import { makeWalker } from './pokemonTactics_story_walk.mjs';
 //   const K = makeWalker(G);  const d = K.cont(cleared);  const r = K.playStory(d, { last: 'saffron' });   // r.ok, r.log, r.chapters
 import { tmod, J } from './pokemonTactics_lib.mjs';
-import { makeDriver, ZONE } from './pokemonTactics_story_lib.mjs';
+import { makeDriver, ZONE, centerHeal } from './pokemonTactics_story_lib.mjs';
 const P = await tmod('progress.js');
 const { mapConnections } = await tmod('town.js');
 const key = (m) => m.group + '.' + m.num;
@@ -172,7 +172,8 @@ export function makeWalker(G) {
     if ('mapScript' in t) { d.idle(); return d.c.scene === 'ow' ? d.scene() : d.c.scene; }
     return 'trigger?';
   }
-  function fight(d) { if (d.c.scene === 'deploy') for (const m of d.c.run.roster) delete m.hp; /* the player visits a Center between battles (RULES.md: HP is kept between battles; a Center restores it) */ let f = d.fight(); for (let i = 0; i < 300 && ['story', 'gain', 'loot', 'recruit', 'bond', 'promote'].includes(d.c.scene); i++) d.press('a'); if (f.startsWith('stuck')) f = ['ow', 'card', 'world'].includes(d.c.scene) ? 'won' : 'stuck:' + d.c.scene; return f; }
+  function fight(d) { if (d.c.scene === 'deploy') for (const m of d.c.run.roster) centerHeal(G, ZONE, m);   // (merge) + PP and status ([t5] 'carry')
+ /* the player visits a Center between battles (RULES.md: HP is kept between battles; a Center restores it) */ let f = d.fight(); for (let i = 0; i < 300 && ['story', 'gain', 'loot', 'recruit', 'bond', 'promote', 'learn'].includes(d.c.scene); i++) d.press('a'); if (f.startsWith('stuck')) f = ['ow', 'card', 'world'].includes(d.c.scene) ? 'won' : 'stuck:' + d.c.scene; return f; }
   function settleScene(d, log) {
     for (let i = 0; i < 12; i++) {
       if (d.c.scene === 'deploy') { log.push('fight ' + fight(d)); continue; }

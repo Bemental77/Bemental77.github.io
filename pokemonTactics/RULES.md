@@ -948,6 +948,9 @@ L5, walls a lone starter), at L4 11/12; tools/pokemonTactics_difficulty_test.mjs
 |---|---|---|---|
 | Route 22 (the rival) | Pidgey L9 + the rival's starter L9 vs your starter ~L6 alone | `levels [4,4]` | 0/12 -> 11/12 first tries |
 | Route 22 under `act` (the v1 merge) | the same, the rival CHARGING (`ai`) | `act: levels [2,2]` | `levels [4,4]` under `act`: 4/12; L3: 6/12; L2: 10/12 (Bulbasaur lost seeds 1 and 3) |
+| Route 22 under the v1.1.0 rules (the merge) | the same, with `ballblock`, `carry`, `genes`, `held`, `meet`, `rout`, `sexp`, `struggle`, `win` | `act: levels [1,1]` | L2: 9/12 (Bulbasaur won seed 2 only: a foe left on 1 HP retreats out of reach until TIME UP); L1: 12/12 |
+
+The Route 22 patch is new in v1.1.0, behind its own rule feature `curve2` (curve.js `since`): a battle whose feature list lacks `curve2` (every battle saved by v1.0.6 or before, where the Route 22 rival came after Brock) keeps the ROM's levels it was played with, so its command log replays.
 
 ## Track B: preparations, promotion, supports (site choices unless marked ROM)
 
@@ -1186,9 +1189,11 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.0.6**: trainer battles open a short walk apart, a GAP of 3 to 4 between the sides ("Where a trainer battle starts", rule feature `meet`),
   and are fought on a window of the map cut around the trainers ("The ground a trainer battle is fought on", rule feature `win`).
 
-- **v1.1.0**: the overworld release: Poke Balls under ITEM and the trainer's ball block (`ballblock`); wild encounters walking the story's
-  maps (ENCOUNTERS: ROM / LESS / OFF); trainers who spot you; the ROM's ground field effects; the catching demonstration and where wild
-  Pokemon live; save schema 9.
+- **v1.1.0**: the full product: the whole story (Johto to the Hall of Fame, Ultra Violet's Kanto to the Hall of Fame; "The story"); the
+  overworld: Poke Balls under ITEM and the trainer's ball block (`ballblock`), wild encounters walking the story's maps (ENCOUNTERS: ROM / LESS /
+  OFF), trainers who spot you, the ROM's ground field effects, the catching demonstration and where wild Pokemon live; the Teachy TV and HOW TO
+  PLAY; the Mart's ROM music; the Pokemon's own genes, moves, PP, status and held items (`struggle`, `held`, `carry`, `genes`, `sexp`; "Ported
+  from tfix-5"). Save schema 10 (8 the story track's stage order, 9 the overworld encounters, 10 the member's fields).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

@@ -226,7 +226,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     S.chapterId = null; S.at = clone(beatFile.start); S.items = {};
     return S;
   }
-  function setStageFlags(S, i) { for (const t of stageTrainers(i)) flagSet(S, ops.trainerFlag(t), true); }
+  // (merge v1.1.0: story x ow-sight) a won stage flags its `storyTrainers` too: their overworld battle IS the stage (Sprout Tower 2F's Sage 222 for
+  // sprout2), so once it is won they are beaten -- unflagged, trainer sight had Sage 222 spot the player and hand the won stage off again (a save
+  // that won it on the world map, or settled on CONTINUE). repair() runs this for every won stage on CONTINUE, so older saves get the flags too
+  function setStageFlags(S, i) { for (const t of stageTrainers(i).concat(manifest.stages[i] && manifest.stages[i].storyTrainers || [])) flagSet(S, ops.trainerFlag(t), true); }
 
   /* ---- THE ROM'S POST-BATTLE SCRIPT: ONCE, BY EVERY PATH (owner, v1.0.3: "I got the bolderbadge and the guyu blocking to cerulean is still bringin
    * me to brock") ---- A won trainerbattle goes on in the ROM's continue script (its cont pointer; a scripted battle of type 3 / 9: the script after
@@ -500,7 +503,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
           fx.push({ type: 'storyRefused', stage: i, trainer: e.tb.trainer });
           handle(c, r, api, fx); continue;
         }
-        c.owBattle = { stage: i };
+        c.owBattle = { stage: i, trainer: e.tb.trainer };   // (merge v1.1.0) + the trainer fought (stageCleared: its own beat is played)
         api.toDeploy(i);
         fx.push({ type: 'storyBattle', stage: i, trainer: e.tb.trainer });
         return;
@@ -735,7 +738,14 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       // won in the overworld: the script that handed it off goes on by itself with the result (battleDone; a reload: repair). (ow-sight) When that
       // was another of the stage's trainers (a gym trainer who spotted the player), the stage's own battle beat (the leader: the badge, the TM) has not
       // run: it runs headless, as for a world-map win, before the trainers' flags are set
-      const beats = B.beats.filter((b) => b.stage && stageIdx(b.stage) === i && b.kind === 'battle' && !S.seen.includes(b.id) && (b.requires || []).every((r) => S.seen.includes(r)));
+      const beats0 = B.beats.filter((b) => b.stage && stageIdx(b.stage) === i && b.kind === 'battle' && !S.seen.includes(b.id) && (b.requires || []).every((r) => S.seen.includes(r)));
+      // (merge v1.1.0: story x ow-sight) a battle beat whose own trainer (its trigger or alt object) IS the trainer fought is played by that battle,
+      // whatever script started it (the Cinnabar Gym's quiz machines start the room's trainer on a wrong answer): it is seen, not run again --
+      // measured (story_k3_test): run headless as well, the quiz's door did not open after the won battle and the next rooms stayed shut
+      const st = manifest.stages[i], fo = c.owBattle && c.owBattle.trainer, tObj = fo !== undefined && st && (st.trainers || []).find((t) => t && t.id === fo);
+      const own = (b) => !!tObj && [b.trigger].concat(b.alt || []).some((t) => t && t.object === tObj.object);
+      for (const b of beats0) if (own(b) && !S.seen.includes(b.id)) { S.seen.push(b.id); if (fx) fx.push({ type: 'storyBeat', beat: b.id, fought: true }); }
+      const beats = beats0.filter((b) => !own(b));
       if (!beats.length) { setStageFlags(S, i); return; }
       for (const b of beats) { runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i, run: c.run }); if (fx) fx.push({ type: 'storyBeat', beat: b.id, headless: true }); }
       markPost(S, i);

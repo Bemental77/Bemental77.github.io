@@ -269,13 +269,24 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
       await p.navigate(BASE + '/pokemonTactics/?seed=7');
       await p.waitFor(`${H} && ${H}.state === 'ready' && ${H}.audio && ${H}.audio()`, { timeoutMs: 90000 });
       await p.tap(r.x, r.y); await sleep(300);
-      await goRow('continue'); for (let i = 0; i < 6 && (await p.eval(`${H}.campaign().scene`)) !== 'world'; i++) { await p.eval(`${H}.press('a')`); await sleep(120); } await sleep(300);
-      c.eq(await p.eval(`${H}.campaign().scene`), 'world', 'CONTINUE (Johto, one stage won) -> the world map');
+      // (merge: story schema 8) the v4 save's one stage is two today (the friend's battle is stage 0): Route 30's chapter is walked, so CONTINUE opens
+      // the overworld (its card first); the world map is START -> WORLD MAP
+      await goRow('continue');
+      for (let i = 0; i < 40 && (await p.eval(`${H}.campaign().scene`)) !== 'world'; i++) {
+        const sc = await p.eval(`${H}.campaign().scene`);
+        if (sc === 'ow' && !(await p.eval(`!!${H}.campaign().owMenu`))) { const f = await p.eval(`(() => { const o = ${H}.campaign().ow; return o.fade.level === o.fade.target && !o.msg; })()`); if (f) await p.eval(`${H}.press('start')`); }
+        else if (sc === 'ow') { const ok = await p.eval(`(() => { const v = ${H}.cview().owMenu; return v.rows[v.cursor].id === 'world'; })()`); await p.eval(H + ".press('" + (ok ? 'a' : 'down') + "')"); }
+        else await p.eval(`${H}.press('a')`);
+        await sleep(120);
+      }
+      await sleep(300);
+      c.eq(await p.eval(`${H}.campaign().scene`), 'world', 'CONTINUE (Johto, one stage won in the v4 order) -> START -> WORLD MAP -> the world map');
       const nodeSong = songIndex(plan.nodes[await p.eval(`${H}.campaign().wsel`)]);
       await p.waitFor(`(${H}.sound.director.state().cur || {}).index === ${nodeSong}`, { timeoutMs: 20000 }).catch(() => null);
       c.eq(await dir(), nodeSong, 'the world map plays the node\'s ROM map music in the page');
       // the SOUND row opens the panel; change the music volume; reload; it persists under tactics.audio
-      await p.eval(`${H}.press('a')`); for (let i = 0; i < 20; i++) { const ok = await p.eval(`(() => { const c = ${H}.campaign(); return c.wmenu && ${H}.cview().menu.rows[c.wmenu.cursor].id === 'sound'; })()`); if (ok) break; await p.eval(`${H}.press('down')`); }
+      if (!(await p.eval(`!!${H}.campaign().wmenu`))) await p.eval(`${H}.press('a')`);   // (merge) START -> WORLD MAP opens the node menu itself
+      for (let i = 0; i < 20; i++) { const ok = await p.eval(`(() => { const c = ${H}.campaign(), v = ${H}.cview().menu; const r = c.wmenu && v && v.rows[c.wmenu.cursor - (v.top | 0)]; return !!r && r.id === 'sound'; })()`); if (ok) break; await p.eval(`${H}.press('down')`); }
       await p.eval(`${H}.press('a')`); await sleep(400);
       c.ok(await p.eval(`${H}.sound.state().panelOpen === true`), 'the world map\'s SOUND row opens the Arena\'s sound panel');
       await p.eval(`${H}.sound.mixer.setVolume('music', 0.3)`);

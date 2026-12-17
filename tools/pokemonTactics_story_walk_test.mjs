@@ -23,6 +23,8 @@ const sid = (i) => (R.story.stages[i] ? R.story.stages[i].id : String(i));
 // what the player sees: every message box (its ROM address and its lines), the cards, the scenes
 const boxes = [];
 const look = () => { const v = d.c.scene === 'ow' && d.c.ow ? d.view().ow : null; if (v && v.msg) { const k = v.msg.addr + '|' + v.msg.screen.lines.join('/'); if (!boxes.length || boxes[boxes.length - 1].k !== k) boxes.push({ k, addr: v.msg.addr, lines: v.msg.screen.lines.slice(), at: d.where() }); } };
+// (merge: story + ow-sight) a trainer that SPOTS the player while it walks up ends the walk in the hand-off: the talk reads the scene it ended in
+{ const talk0 = d.talk; d.talk = (...a) => { const r = talk0(...a); return r === 'scene' && d.c.scene !== 'ow' ? d.c.scene : r; }; }
 const t0 = d.tick, p0 = d.press;
 d.tick = (n = 1, held = null) => { for (let i = 0; i < n; i++) { t0(1, held); look(); } };
 d.press = (a) => { const r = p0(a); look(); return r; };
@@ -33,8 +35,19 @@ function fight(again) {
   for (let t = 0; t < 3; t++) { const r = d.fight(); if (r === 'won') return 'won'; if (r !== 'retreated' || !again) return r; d.scene(); again(); }
   return 'retreated';
 }
+/** (merge: story + ow-sight) do `act` (a walk, an exit, a talk); a trainer OUTSIDE the stages that spots the player on the way (battle kind
+ *  'trainer', RULES.md "Trainers who spot you") is fought where it stands, then `act` again. -> act's result */
+const sideTrainers = [];
+function past(act) {
+  for (let t = 0; t < 6; t++) {
+    const r = act();
+    if (!(d.c.scene === 'deploy' && d.c.pending && d.c.pending.kind === 'trainer')) return r;
+    sideTrainers.push(d.c.pending.trainer); const f = d.fight(); if (f !== 'won') return 'side-' + f; d.scene();
+  }
+  return 'side-trainers';
+}
 const stageOrder = [];
-const watch = () => { for (const e of ev('storyBattle')) if (!stageOrder.includes(e.stage)) stageOrder.push(e.stage); };
+const watch = () => { for (const e of ev('storyBattle')) if (e.stage >= 0 /* (merge) -1: a trainer outside the stages (ow-sight) */ && !stageOrder.includes(e.stage)) stageOrder.push(e.stage); };
 
 // a run that has won the lab battle (schema 8), its story settled on CONTINUE: the old man's chapter
 const run = { starter: 4, roster: [4, 25, 16].map((s) => P.newMember(R.pack, s, 30)), cleared: 1, at: 'viridian', bag: {}, region: ZONE };
@@ -69,9 +82,11 @@ c.eq(d.talk(3), 'deploy', 'the forest\'s first trainer hands off to his stage');
 c.eq(sid(d.c.pending.stage), 'forest-east', 'the stage is forest-east');
 c.eq(fight(() => d.talk(3)), 'won', 'forest-east won'); d.scene();
 d.fx.length = 0;
-d.talk(9);
-c.ok(ev('storyRefused').some((e) => e.stage === -1), 'a forest trainer with no stage: refused (NO BATTLE HERE), no hand-off', J(ev('storyRefused')));
-d.scene();
+// (merge: story + ow-sight) a forest trainer with no stage is no longer refused (NO BATTLE HERE): it is fought where it stands (battle kind
+// 'trainer', RULES.md "Trainers who spot you"), then the forest goes on
+c.eq(d.talk(9), 'deploy', 'a forest trainer with no stage: its battle is handed off where it stands (ow-sight), not refused');
+c.eq(d.c.pending && d.c.pending.kind, 'trainer', 'the battle is kind trainer (no stage)');
+c.eq(d.fight(), 'won', 'the forest trainer outside the stages won'); d.scene();
 c.eq(d.talk(5), 'deploy', 'the north trainer hands off to the second stage'); watch();
 c.eq(fight(() => d.talk(5)), 'won', 'forest-north won'); d.scene();
 c.eq([d.c.scene, d.S().chapterId], ['card', 'pewter'], 'both forest stages won: Pewter\'s chapter card, still in the forest');
@@ -109,14 +124,15 @@ c.ok(d.S().seen.includes('running-shoes'), 'the Running Shoes beat was seen');
 d.card();
 
 // 4. Route 3 and Mt. Moon, walked; Miguel's coord event refused before its stage, then fought; the fossil picked by the player
-c.eq(d.exit('right'), 'map', 'east onto Route 3');
-c.eq(d.talk(8), 'deploy', 'a Route 3 trainer (west) hands off to his stage'); watch();
+c.eq(past(() => d.exit('right')), 'map', 'east onto Route 3');
+c.eq(past(() => d.talk(8)), 'deploy', 'a Route 3 trainer (west) hands off to his stage'); watch();
 c.eq(fight(() => d.talk(8)), 'won', 'route3-west won'); d.scene();
-c.eq(d.talk(4), 'deploy', 'a Route 3 trainer (east) hands off to his stage'); watch();
+c.eq(past(() => d.talk(4)), 'deploy', 'a Route 3 trainer (east) hands off to his stage'); watch();
 c.eq(sid(d.c.pending.stage), 'route3-east', 'the stage is route3-east');
 c.eq(fight(() => d.talk(4)), 'won', 'route3-east won (its deploy cell is no longer shut in below the ledges)'); d.scene();
-c.eq(d.exit('up'), 'map', 'north onto Route 4');
-c.ok(d.travel(1, 1, 3), 'into Mt. Moon', d.where());
+c.eq(past(() => d.exit('up')), 'map', 'north onto Route 4');
+c.ok(past(() => d.travel(1, 1, 3)), 'into Mt. Moon', d.where());
+c.ok(true, '(merge: ow-sight) trainers outside the stages fought on the way: ' + J(sideTrainers));
 // Miguel before Mt. Moon 1F is won: his coord event is refused and the player is put back off the tile (the way past stays shut)
 {
   const snap = structuredClone(d.c), nfx = d.fx.length;

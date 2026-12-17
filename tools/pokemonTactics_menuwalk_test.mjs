@@ -36,7 +36,7 @@ const menu = () => !!d.c.owMenu;
 const P = () => d.c.ow.player;
 const at = () => [P().x, P().y];
 const map = () => d.c.ow.map.group + '.' + d.c.ow.map.num;
-const ROWS = ['chronicle', 'party', 'save', 'world', 'title'];
+const ROWS = ['chronicle', 'party', 'bag', 'save', 'world', 'title', 'howto'];   // (merge) + BAG ([ow-wild] / teachy) and HOW TO PLAY (teachy: a run with no TEACHY TV)
 const rowsNow = () => { const v = d.view().owMenu; return v ? v.rows.map((r) => r.id) : null; };
 /** the straight run of free tiles from the player in `dir` */
 const free = (dir) => { const [dx, dy] = DXY[dir]; let n = 0; for (let k = 1; k < 10; k++) { const p = d.path(P().x + dx * k, P().y + dy * k); if (p && p.length === k && p.every((s) => s === dir)) n = k; else break; } return n; };
@@ -47,7 +47,7 @@ c.ok(UP >= 4, 'the lab has a straight walk north to test on', UP);
 fresh(); d.press('start');
 CASE('idle', menu());
 c.ok(menu(), 'idle: START opens the menu');
-c.eq(rowsNow(), ROWS, 'the story menu\'s rows (a run is made): CHRONICLE, PARTY, SAVE, WORLD, TITLE');
+c.eq(rowsNow(), ROWS, 'the story menu\'s rows (a run is made): CHRONICLE, PARTY, BAG, SAVE, WORLD, TITLE, HOW TO PLAY');
 
 // 2-4. one step (a tapped direction), START on its first frame / halfway / its last frame: the step finishes, then the menu opens (no frame later)
 for (const [name, k] of [['step-first-frame', 0], ['step-middle', WALK_FRAMES >> 1], ['step-last-frame', WALK_FRAMES - 1]]) {
@@ -208,8 +208,9 @@ const pick = (id) => { const k = ROWS.indexOf(id); while (d.c.owMenu && d.c.owMe
   c.ok(d.c.scene === 'ow' && menu() && d.c.owMenu.cur === 1, 'PARTY -> B: back on the START menu, on PARTY (the ROM\'s START menu comes back after its POKeMON screen)', J({ s: d.c.scene, m: d.c.owMenu }));
   d.press('b'); c.ok(!menu() && d.c.scene === 'ow', 'B closes the menu');
   // a screen this menu does not open (the world map's BAG / BOX / TRAINER rows share toWorld's row argument): back on the field, no menu
-  for (const r of ['bag', 'box', 'trainer']) { fresh(); d.M.openMenu(d.c, r); c.ok(!menu(), 'back from ' + r + ' (not a story menu row): the field, no menu'); }
-  fresh(); d.M.openMenu(d.c, 'save'); c.ok(menu() && d.c.owMenu.cur === 2, 'back on a story menu row (SAVE): the menu, on it', J(d.c.owMenu));
+  for (const r of ['box', 'trainer']) { fresh(); d.M.openMenu(d.c, r); c.ok(!menu(), 'back from ' + r + ' (not a story menu row): the field, no menu'); }
+  fresh(); d.M.openMenu(d.c, 'bag'); c.ok(menu() && d.c.owMenu.cur === 2, '(merge) back from BAG (a story menu row since [ow-wild]): the menu, on it', J(d.c.owMenu));
+  fresh(); d.M.openMenu(d.c, 'save'); c.ok(menu() && d.c.owMenu.cur === 3, 'back on a story menu row (SAVE): the menu, on it', J(d.c.owMenu));
 }
 {
   openMid(); pick('save');
@@ -253,7 +254,7 @@ const pick = (id) => { const k = ROWS.indexOf(id); while (d.c.owMenu && d.c.owMe
   ptr({ kind: 'click', x: 20, y: 140 });
   CASE('pointer-tap-off', menu() === false && d.c.scene === 'ow');
   c.ok(!menu() && d.c.scene === 'ow', 'pointer: a tap off the menu closes it');
-  d.press('start'); ptr({ kind: 'click', ...rowAt(2) });
+  d.press('start'); ptr({ kind: 'click', ...rowAt(ROWS.indexOf('save')) });   // (merge) SAVE is row 3 since BAG
   c.ok(!!d.c.owNote, 'pointer: a tap on SAVE saves (the note)');
   ptr({ kind: 'click', x: 120, y: 140 });
   CASE('pointer-tap-note', !d.c.owNote);
@@ -279,7 +280,7 @@ if (process.env.TACTICS_BROWSER === '1') {
       c.eq(await p.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }), 'ready', 'browser: the page boots');
       await ev(`localStorage.clear()`);
       const goRow = async (id) => { for (let i = 0; i < 8; i++) { const v = await ev(`${H}.cview().title.menu`); if (v.rows[v.cursor].id === id) break; await ev(`${H}.press('down')`); } };
-      await goRow('new'); for (let i = 0; i < 10 && (await ev(`${H}.campaign().scene`)) !== 'ow'; i++) { await ev(`${H}.press('a')`); await sleep(150); }
+      await goRow('new'); for (let i = 0; i < 40 && (await ev(`${H}.campaign().scene`)) !== 'ow'; i++)   /* (merge) the story's chapter card holds CARD_MIN frames: more presses */ { await ev(`${H}.press('a')`); await sleep(150); }
       c.eq(await ev(`${H}.campaign().scene`), 'ow', 'browser: NEW GAME -> the story overworld (the bedroom)');
       await ev(`${H}.pause(true)`);
       for (let i = 0; i < 200 && (await ev(`(() => { const o = ${H}.campaign().ow; return o.fade.level !== o.fade.target || !!o.player.walk; })()`)); i++) await ev(`${H}.tick(1)`);

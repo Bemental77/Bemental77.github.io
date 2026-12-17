@@ -39,6 +39,8 @@ function standAt(zone, cleared, g, n, x, y, dir, { seed = 7, level = 40, pick = 
 }
 const obj = (d, id) => d.c.ow.objs.find((o) => o.id === id);
 const tickUntil = (d, f, max = 600) => { for (let i = 0; i < max; i++) { if (f()) return i; d.tick(); } return -1; };
+/** (merge: story intro-first) tick until the scene leaves the field, pressing A through a trainer's intro box shown there before its battle */
+const untilHandOff = (d, max = 400) => { for (let i = 0; i < max && d.c.scene === 'ow'; i++) { if (d.c.ow.msg && !d.c.ow.sight) d.press('a'); else d.tick(); } };
 /** put the player in object `id`'s line of sight (the farthest open tile it sees, along its facing) -> the approach distance, 0 when none */
 function placeInSight(d, M, id) {
   const o = obj(d, id), m = d.c.ow, DX = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[o.dir];
@@ -123,40 +125,43 @@ if (hasUv) {
 }
 
 /* ---- 3. SPOTTED: "!", the encounter music, the walk up, input locked, then the battle (a trainer that is no stage's) ---- */
+// (merge v1.1.0) Route 24's trainers are the story's stages now (k1k2: route24-south holds trainer 143, object 7): the trainer outside the stages is
+// Route 4's (3.22) object 2, trainer 119, at 75,3 facing right, sight range 4 (its ROM encounter id: female -> 284). The player stands 4 tiles
+// along its line at 79,3, facing up (not toward it)
 let won = null;
 if (hasUv) {
-  const { d, M, S } = standAt(ZONE, 11, 3, 43, 5, 18, 'left');
+  const { d, M, S } = standAt(ZONE, 11, 3, 22, 79, 3, 'up');
   const map0 = d.c.ow.mapMusic;
   d.tick();
   c.ok(!!d.c.ow.sight && d.fx.some((e) => e.type === 'storyBattle') === false, 'one frame with the player in its line: the trainer has spotted the player (sight running, no battle yet)');
-  c.eq([obj(d, 7).emote && obj(d, 7).emote.e, d.c.ow.music], ['!', 285], 'the "!" over it and its ROM encounter music (285) playing');
-  shot(d, 'uv_route24_spotted');
+  c.eq([obj(d, 2).emote && obj(d, 2).emote.e, d.c.ow.music], ['!', 284], 'the "!" over it and its ROM encounter music (284) playing');
+  shot(d, 'uv_route4_spotted');
   const p0 = [d.c.ow.player.x, d.c.ow.player.y];
   d.press('down'); d.press('a'); d.tick();
   c.eq([d.c.ow.player.x, d.c.ow.player.y, !!d.c.ow.player.walk], [...p0, false], 'while it comes, the player cannot move');
-  const exclEnd = tickUntil(d, () => !obj(d, 7).emote);
+  const exclEnd = tickUntil(d, () => !obj(d, 2).emote);
   c.ok(exclEnd >= 55 && exclEnd <= 60, 'the "!" stands 60 frames (the ROM emoticon: 4 + 4 + 52)', exclEnd);
-  tickUntil(d, () => obj(d, 7).y === 20, 40); d.tick(4);
-  shot(d, 'uv_route24_walking');
+  tickUntil(d, () => obj(d, 2).x === 77, 40); d.tick(4);
+  shot(d, 'uv_route4_walking');
   const n = tickUntil(d, () => d.c.scene !== 'ow', 200);
   c.ok(n >= 0 && d.c.scene === 'deploy', 'it walks up to the player and the battle is handed off (PREPARATIONS)', d.c.scene);
-  c.eq([d.c.ow.player.dir, obj(d, 7).x, obj(d, 7).y], ['left', 5, 19], 'it stopped beside the player; Ultra Violet does not turn the player (pokefirered: that line is commented out)');
+  c.eq([d.c.ow.player.dir, obj(d, 2).x, obj(d, 2).y], ['up', 78, 3], 'it stopped beside the player; Ultra Violet does not turn the player (pokefirered: that line is commented out)');
   const p = d.c.pending;
-  c.eq(p && [p.kind, p.trainer.id, p.trainer.obj, p.trainer.player, p.trainer.foe], ['trainer', 143, 7, [5, 18], [5, 21]], 'pending: a TRAINER battle with trainer 143 (object 7), the player at 5,18, the trainer from where it stood (5,21)');
-  c.ok(d.fx.some((e) => e.type === 'storyBattle' && e.kind === 'trainer' && e.trainer === 143), 'effect storyBattle (kind trainer, trainer 143)');
+  c.eq(p && [p.kind, p.trainer.id, p.trainer.obj, p.trainer.player, p.trainer.foe], ['trainer', 119, 2, [79, 3], [75, 3]], 'pending: a TRAINER battle with trainer 119 (object 2), the player at 79,3, the trainer from where it stood (75,3)');
+  c.ok(d.fx.some((e) => e.type === 'storyBattle' && e.kind === 'trainer' && e.trainer === 119), 'effect storyBattle (kind trainer, trainer 119)');
   const v = d.view();
   c.ok(typeof v.header === 'string' && v.header.length > 2 && !!v.prepChips, 'the deploy screen names the ROM trainer and offers PREPARATIONS\' MAP and ITEMS', J([v.header, !!v.prepChips]));
-  shot(d, 'uv_route24_deploy');
+  shot(d, 'uv_route4_deploy');
   // the battle: its ROM party and lines
   for (let g = 0; g < 20 && d.c.cur !== d.c.run.roster.length; g++) d.press('right');
   d.press('a');
   c.eq(d.c.scene, 'battle', 'BEGIN: the battle');
-  const st = G.C.stage(d.c), uv = G.regions[ZONE].kit.rom, tr = readFrlgTrainer(uv, G.regions[ZONE].pack, 143);
-  c.eq(st.game.units.filter((u) => u.side === 1).map((u) => [u.species, u.level]), tr.party.map((m) => [m.species, m.level]), 'the foes are trainer 143\'s ROM party', J(tr.party.map((m) => [m.species, m.level])));
-  const lines = frlgTrainerLines(uv, 143, p.trainer.at, 0, '');
+  const st = G.C.stage(d.c), uv = G.regions[ZONE].kit.rom, tr = readFrlgTrainer(uv, G.regions[ZONE].pack, 119);
+  c.eq(st.game.units.filter((u) => u.side === 1).map((u) => [u.species, u.level]), tr.party.map((m) => [m.species, m.level]), 'the foes are trainer 119\'s ROM party', J(tr.party.map((m) => [m.species, m.level])));
+  const lines = frlgTrainerLines(uv, 119, p.trainer.at, 0, '');
   c.ok(st.game.env.intro.length === 1 && st.game.env.intro[0].text === lines.intro.split('{PLAYER}').join(st.game.env.intro[0].text.includes('{PLAYER}') ? '{PLAYER}' : d.c.me && d.c.me.name || st.game.env.intro[0].text), 'its ROM intro line opens the battle (the camera on it)', J(st.game.env.intro.map((x) => x.text)));
   tickUntil(d, () => d.c.inner && d.c.inner.intro, 30); d.tick(20);
-  shot(d, 'uv_route24_battle_intro');
+  shot(d, 'uv_route4_battle_intro');
   const money0 = d.c.run.money | 0;
   // fight it (the suite's player)
   const r = fightOn(d);
@@ -164,34 +169,34 @@ if (hasUv) {
   c.ok(d.fx.some((e) => e.type === 'won' && e.kind === 'trainer'), 'effect won (kind trainer)');
   c.ok((d.c.run.money | 0) > money0, 'its ROM prize is paid', J([money0, d.c.run.money]));
   c.eq(d.c.run.cleared, 11, 'a trainer outside the stages clears no stage');
-  c.ok(flagGet(d.S(), M.ops.trainerFlag(143)), 'its ROM trainer flag is set: beaten for good');
+  c.ok(flagGet(d.S(), M.ops.trainerFlag(119)), 'its ROM trainer flag is set: beaten for good');
   c.eq([d.c.scene, d.c.ow && d.c.ow.music === map0], ['ow', true], 'back in the overworld, the map\'s music again');
-  shot(d, 'uv_route24_after');
+  shot(d, 'uv_route4_after');
   // no rematch: it never spots the player again, talking to it gives its after-battle line and no battle
-  d.c.ow.player.x = 5; d.c.ow.player.y = 17; d.tick(120);
+  { const t2 = obj(d, 2); d.c.ow.player.x = t2.x + 2; d.c.ow.player.y = t2.y; } d.tick(120);
   c.ok(!d.c.ow.sight && d.c.scene === 'ow', 'beaten: standing in its line again, it does not spot the player');
-  const tr7 = obj(d, 7); d.c.ow.player.x = tr7.x; d.c.ow.player.y = tr7.y - 1; d.c.ow.player.dir = 'down';
+  const tr7 = obj(d, 2); d.c.ow.player.x = tr7.x + 1; d.c.ow.player.y = tr7.y; d.c.ow.player.dir = 'left';
   const nb = d.fx.filter((e) => e.type === 'storyBattle').length;
   d.press('a'); d.tick(10);
   c.ok(d.c.scene === 'ow' && !!d.c.ow.msg && d.fx.filter((e) => e.type === 'storyBattle').length === nb, 'beaten: talking to it shows its ROM line after the battle, no battle', J(d.c.ow.msg && d.c.ow.msg.addr));
-  shot(d, 'uv_route24_after_talk');
+  shot(d, 'uv_route4_after_talk');
   won = d;
 }
 
 /* ---- 4. a trainer battle LOST: no flag, the trainer is calm where you stand (no endless re-spot), talking fights it again ---- */
 if (hasUv) {
-  const { d, M } = standAt(ZONE, 11, 3, 43, 11, 28, 'left', { level: 2 });
-  // trainer 123 is object 5 at 10,28 facing right: the player stands right beside it, in its line
+  const { d, M } = standAt(ZONE, 11, 3, 22, 76, 3, 'left', { level: 2 });
+  // (merge v1.1.0) trainer 119 is Route 4's object 2 at 75,3 facing right (Route 24's trainer 123 is a stage's now): the player stands right beside it, in its line
   d.tick(200);
-  c.eq([d.c.scene, d.c.pending && d.c.pending.trainer && d.c.pending.trainer.id], ['deploy', 123], 'Route 24 object 5 (trainer 123) spots the player beside it and the battle comes');
+  c.eq([d.c.scene, d.c.pending && d.c.pending.trainer && d.c.pending.trainer.id], ['deploy', 119], 'Route 4 object 2 (trainer 119) spots the player beside it and the battle comes');
   const r = concede(d);
   c.eq(r, 'lost', 'a level-2 party that only ends its turns loses', r);
-  shot(d, 'uv_route24_lost');
+  shot(d, 'uv_route4_lost');
   for (let i = 0; i < 12 && d.c.scene === 'lost' && !(d.view().menu); i++) d.press('a');
   d.press('down');                                     // BACK
   d.press('a');
   c.eq(d.c.scene, 'ow', 'BACK: the overworld again, where the battle was');
-  c.ok(!flagGet(d.S(), M.ops.trainerFlag(123)), 'lost: the trainer\'s flag is NOT set');
+  c.ok(!flagGet(d.S(), M.ops.trainerFlag(119)), 'lost: the trainer\'s flag is NOT set');
   d.tick(200);
   c.ok(!d.c.ow.sight && d.c.scene === 'ow', 'lost: the trainer stays calm where the player stands (no endless re-spot)');
   d.c.ow.player.dir = 'left';
@@ -201,15 +206,15 @@ if (hasUv) {
 
 /* ---- 5. the schema-8 save of a trainer battle; a schema-7 save still reads ---- */
 if (hasUv) {
-  const { d } = standAt(ZONE, 11, 3, 43, 5, 18, 'down');
+  const { d } = standAt(ZONE, 11, 3, 22, 79, 3, 'up');   // (merge v1.1.0) Route 4's trainer 119 (section 3)
   d.tick(200);
   for (let g = 0; g < 20 && d.c.cur !== d.c.run.roster.length; g++) d.press('right');
   d.press('a');
   d.tick(30);
   const rec = G.C.saveRecord(d.c);
-  c.ok(rec && rec.record && rec.record.battle && rec.record.battle.kind === 'trainer' && rec.record.battle.trainer.id === 143, 'mid-battle the save holds the trainer battle (kind trainer, its spec)', J(rec && rec.record && rec.record.battle && rec.record.battle.kind));
+  c.ok(rec && rec.record && rec.record.battle && rec.record.battle.kind === 'trainer' && rec.record.battle.trainer.id === 119, 'mid-battle the save holds the trainer battle (kind trainer, its spec)', J(rec && rec.record && rec.record.battle && rec.record.battle.kind));
   const text = P.encodeSave(rec.record.run, rec.record.battle, 1);
-  c.eq(JSON.parse(text).v, 8, 'encodeSave writes schema 8');
+  c.eq(JSON.parse(text).v, P.SAVE_SCHEMA, 'encodeSave writes today\'s schema (' + P.SAVE_SCHEMA + '; schema 8 brought the trainer battle)');
   const R = G.regions[ZONE], dec = P.decodeSave(R.pack, text, R.story.stages.length, G.saveWorld);
   c.ok(!!dec && dec.battle && dec.battle.kind === 'trainer', 'it decodes (schema 8)');
   const d2 = makeDriver(G, 9, ZONE); d2.c = G.C.init({ seed: 9, saved: dec }); d2.press('a');
@@ -224,7 +229,8 @@ if (hasUv) {
 
 /* ---- 6. a STAGE trainer spots the player only when its stage is open, and hands that stage off (no double battle) ---- */
 {
-  // SoulGold Route 30 (0.12): object 4 is trainer 775, a route30 trainer (stage 1); object 2 (Joey) is hidden by the ROM's own flag 885 here and
+  // SoulGold Route 30 (0.12): object 4 is trainer 775, a route30 trainer (stage 2 in the schema-8 order: the friend's battle is stage 0; a v4 save's
+  // cleared counts one more after migrateOrder); object 2 (Joey) is hidden by the ROM's own flag 885 here and
   // object 7 (trainer 497) has two objects standing in its line
   const a = standAt(JOHTO, 0, 0, 12, 0, 0, 'down');
   const ka = placeInSight(a.d, a.M, 4);
@@ -237,9 +243,9 @@ if (hasUv) {
   c.ok(kb > 0 && !!b.d.c.ow.sight && b.d.c.ow.sight.trainer === 775, 'Johto, cleared 1: trainer 775 spots the player', J([kb, b.d.c.ow.sight]));
   c.eq(b.d.c.ow.music, encounterSong(G.kit.rom, 775), 'with its ROM encounter music');
   shot(b.d, 'sg_route30_spotted');
-  tickUntil(b.d, () => b.d.c.scene !== 'ow', 400);
+  untilHandOff(b.d);
   c.eq(b.d.c.ow.player.dir, 'up', 'SoulGold (the Emerald engine) turns the player to face the trainer');
-  c.eq([b.d.c.scene, b.d.c.pending && b.d.c.pending.kind, b.d.c.pending && b.d.c.pending.stage], ['deploy', 'story', 1], 'and hands off ITS STAGE (route30, all three of its trainers), not a second battle');
+  c.eq([b.d.c.scene, b.d.c.pending && b.d.c.pending.kind, b.d.c.pending && b.d.c.pending.stage], ['deploy', 'story', 2], 'and hands off ITS STAGE (route30, all three of its trainers), not a second battle');
   const rb = fightOn(b.d);
   c.eq(rb, 'won', 'the route30 stage is won');
   c.ok([322, 497, 775].every((t) => flagGet(b.d.S(), b.M.ops.trainerFlag(t))), 'every trainer of the stage is beaten (flags 322, 497, 775): none of them spots or battles again');
@@ -257,11 +263,11 @@ if (hasUv) {
   c.ok(flagGet(sp.d.S(), sp.M.ops.trainerFlag(577)), 'his ROM flag (SoulGold\'s trainer flag range) is set');
   if (sp.d.c.scene === 'ow') { sp.d.c.ow.player.x = 1; sp.d.c.ow.player.y = 3; sp.d.tick(100); }
   c.ok(sp.d.c.scene === 'ow' && !sp.d.c.ow.sight, 'and he never spots the player again', sp.d.c.scene);
-  // Sprout Tower 2F (24.3): Sages 491 / 222 are stage sprout2's (stage 3): open at cleared 3
+  // Sprout Tower 2F (24.3): Sages 491 / 222 are stage sprout2's (stage 4): open at cleared 3 (v4) -> 4
   const s3 = standAt(JOHTO, 3, 24, 3, 0, 0, 'up');
   const k3 = placeInSight(s3.d, s3.M, 1);
-  s3.d.tick(200);
-  c.eq([k3 > 0, s3.d.c.scene, s3.d.c.pending && s3.d.c.pending.kind, s3.d.c.pending && s3.d.c.pending.stage], [true, 'deploy', 'story', 3], 'Sprout Tower: Sage 491 spots the player and hands off stage sprout2');
+  untilHandOff(s3.d, 200);
+  c.eq([k3 > 0, s3.d.c.scene, s3.d.c.pending && s3.d.c.pending.kind, s3.d.c.pending && s3.d.c.pending.stage], [true, 'deploy', 'story', 4], 'Sprout Tower: Sage 491 spots the player and hands off stage sprout2');
   // Sprout Tower 3F (24.4): the Sages are stage sprout3's, whose battle beat (Elder Li) waits on the rival's scene: before it they do not look
   const s4 = standAt(JOHTO, 4, 24, 4, 0, 0, 'up');
   s4.d.S().seen = s4.d.S().seen.filter((x) => x !== 'sprout-rival');      // (the settled run played it headless: as before it)
@@ -276,8 +282,8 @@ if (hasUv) {
   const gi = vg.d.c.ow.objs.filter((o) => o.tt === 1 && o.range > 0 && vg.M.town.sightBattle(o)).map((o) => o.id).find((id) => placeInSight(vg.d, vg.M, id) > 0);
   vg.d.tick(2);
   c.ok(gi !== undefined && !!vg.d.c.ow.sight, 'Violet Gym: gym trainer (object ' + gi + ') spots the player', J(vg.d.c.ow.sight));
-  tickUntil(vg.d, () => vg.d.c.scene !== 'ow', 400);
-  c.eq([vg.d.c.scene, vg.d.c.pending && vg.d.c.pending.stage], ['deploy', 5], 'and hands off Falkner\'s stage (violet-gym)');
+  untilHandOff(vg.d);
+  c.eq([vg.d.c.scene, vg.d.c.pending && vg.d.c.pending.stage], ['deploy', 6], 'and hands off Falkner\'s stage (violet-gym, stage 6)');
   const rv = fightOn(vg.d);
   c.eq(rv, 'won', 'the Violet Gym stage is won');
   c.ok(vg.d.fx.some((e) => e.type === 'storyBeat' && e.beat === 'falkner') && vg.d.S().seen.includes('falkner'), 'Falkner\'s battle beat ran (headless: the badge, the TM) though his gym trainer started the battle');

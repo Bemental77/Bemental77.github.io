@@ -551,6 +551,8 @@ Track A's names:
   foe_ai.js weights a breaking move's counter cost by its miss chance.
 - `curve` -- curve.js: the Johto campaign's early-stage tuning (foe cap, levels, AI tags of named stages), applied by campaign_game.js
   `stageGame` only when the battle's features hold `curve`.
+- `curve2` -- (v1.1.0) curve.js: a patch with `since: 'curve2'` (Ultra Violet's Route 22 rival, moved by save schema 8 to right after the lab)
+  applies only when the battle's features hold `curve2` as well; a battle saved by v1.0.6 or before keeps the levels it was played with.
 
 Not a battle rule, so not a feature: the CLASSIC / CASUAL fainting mode (fainting.js) is a property of the RUN (`run.faint`, absent = casual)
 and acts only after a stage is won (campaign.js `cleared`), after the replay.
@@ -614,7 +616,7 @@ phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups
 ## Track C (map systems) under the integrated rules versioning
 
 (Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
-['act', 'break', 'carry', 'catch', 'charge', 'curve', 'fh', 'genes', 'held', 'items3', 'mapx', 'rescue', 'sexp', 'struggle', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8), then `charge`, `fh` and `rescue` (round 3, tr3-d); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+['act', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8), then `charge`, `fh` and `rescue` (round 3, tr3-d); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
 `gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
 when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
 - Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
@@ -680,7 +682,7 @@ keeps it in `localStorage` `tactics.tips.v1`); effect `{ type: 'tv', kind, from 
 
 ## Track D: facing + height (rule feature `fh`, 2026-12-16)
 
-`fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'break', 'carry', 'catch', 'charge', 'curve', 'fh', 'genes', 'held', 'items3', 'mapx', 'rescue', 'sexp', 'struggle', 'sup']`); every rule asks `facing.js fhOn(state)`
+`fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']`); every rule asks `facing.js fhOn(state)`
 (= `state.feat` holds `fh` and the state is not `plain`). Code sits in `// [fh:...]` fences and in new modules (`facing.js`, `facing_view.js`,
 `facing_screen.js`). RULES.md "Track D" has the numbers.
 
@@ -702,7 +704,7 @@ keeps it in `localStorage` `tactics.tips.v1`); effect `{ type: 'tv', kind, from 
   `left/right.fhMark` / `.hiMark`; `view.gx.terrain.hgt`. `syncShown` sets each sprite's `dir` from its face.
 ## Charge time and rescue (rule features `charge`, `rescue`)
 
-`js/rules_features.js RULES_FEATURES = ['act', 'break', 'carry', 'catch', 'charge', 'curve', 'fh', 'genes', 'held', 'items3', 'mapx', 'rescue', 'sexp', 'struggle', 'sup']`; `RULES_VERSION` stays 3. Code is fenced
+`js/rules_features.js RULES_FEATURES = ['act', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']`; `RULES_VERSION` stays 3. Code is fenced
 `// [cx:...]`; new modules `charge.js` (ROM classification), `charge_sim.js` and `rescue.js` (pure sim helpers), `cx_view.js`, `cx_screen.js`.
 
 - **charge.js**: `chargeSpec(pack, moveId)` -> `{ chg: 'charge'|'air'|'ground'|'water', cself? } | { rch: 1 } | null`; `reachMult(pack, moveId, sinv)`

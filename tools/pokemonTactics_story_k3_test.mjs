@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { makeCounter, tmod, J, root, outDir, startServer, stopServer, reapLeaks, BASE, CDP0, sleep } from './pokemonTactics_lib.mjs';
-import { buildStoryGame, makeDriver, mergedStory, ZONE, UV_PATH } from './pokemonTactics_story_lib.mjs';
+import { buildStoryGame, makeDriver, mergedStory, ZONE, UV_PATH, centerHeal } from './pokemonTactics_story_lib.mjs';
 
 const c = makeCounter('story k3');
 const G = await buildStoryGame();
@@ -135,7 +135,7 @@ function startAt(S, cleared, { roster = [3, 6, 9, 65, 130, 149], level = 75, at 
   return d;
 }
 const fxs = (d) => d.fx.splice(0).map((e) => e.type + (e.chapter !== undefined && e.chapter !== null ? ':' + e.chapter : '') + (e.stage !== undefined ? ':' + e.stage : ''));
-const heal = (d) => { for (const m of d.c.run.roster) delete m.hp; };
+const heal = (d) => { for (const m of d.c.run.roster) centerHeal(G, ZONE, m); };   // (merge) + PP and status ([t5] 'carry')
 const stageRow = (d, node, id) => { heal(d); const r = d.node(node, (x) => x.id === 'stage' && x.stage === stageIx(id)); if (!r) return 'norow'; return d.fight(); };
 const storyRow = (d, node, chapter) => { const r = d.node(node, (x) => x.id === 'story' && (!chapter || x.chapter === chapter)); if (!r) return 'norow'; d.card(); return d.c.scene; };
 const fightIf = (d) => { if (d.c.scene !== 'deploy') return d.c.scene; heal(d); const f = d.fight(); d.scene(); d.card(); return f; };
@@ -352,7 +352,7 @@ function catchOw(d, ball = MASTER_BALL) {
     for (let i = 0; i < 40000 && d.c.scene === 'battle' && !d.c.inner.sim.over && (d.c.inner.sim.phase !== 0 || G.C.stage(d.c).game.tactics.busy(d.c.inner)); i++) d.tick();
   }
   for (let i = 0; i < 4000 && d.c.scene === 'battle'; i++) d.tick();
-  for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'promote', 'bond', 'caught'].includes(d.c.scene); i++) d.press('a');
+  for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'promote', 'bond', 'caught', 'learn'].includes(d.c.scene); i++) d.press('a');
   settleOw(d);
   return threw && (d.c.scene === 'ow' || d.c.scene === 'world') ? 'caught' : 'nocatch:' + d.c.scene;
 }

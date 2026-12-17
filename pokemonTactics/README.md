@@ -401,22 +401,41 @@ checks both and that no other file of the game writes the number.
   - START / MENU while walking in story mode: the step finishes, then the menu opens. Test: `node tools/pokemonTactics_menuwalk_test.mjs`.
   - The Debug report (README "Debug report"): one local JSON file to send after a freeze or a glitch, and a Node replay tool. Test: `node tools/pokemonTactics_debug_test.mjs`.
   - PC fullscreen: Esc leaves the kept layout, the click that folds the speaker is not a game press; the fill rule of v1.0.3 is unchanged.
-- **v1.1.0**: the overworld release, answering the owner's phone playtest ("I bought pokeballs and couldn't use them? ... When am I supposed
-  to catch pokemon? ... trainers who want to battle? Wild encounters?"):
-  - Poke Balls are listed under the battle's ITEM (after the medicines, the ROM bag's order) as well as THROW; a ball thrown at a trainer's
-    Pokemon is blocked as the ROM blocks it (rule feature `ballblock`; RULES.md "Catching").
-  - Wild encounters walking the story's ROM maps: tall grass and caves roll the ROM's own wild tables and step rule (both regions, SoulGold's
-    time of day), with the wild battle transition, the ROM picture, cry and line; Repel and Escape Rope from the overworld BAG; OPTIONS >
-    ENCOUNTERS: ROM / LESS / OFF (RULES.md "Wild Pokemon in the story overworld"). Save schema 9.
-  - Trainers who spot you: the ROM's trainer sight ("!", encounter music, the walk up), then the battle; any ROM trainer outside the stages is
-    fought where it stands (battle kind `trainer`; RULES.md "Trainers who spot you").
-  - Ground field effects: tall grass rustling round the player, people and trainers, footprints in sand, splashes and ripples, ledge
-    landings, decoded from each ROM's field-effect tables (RULES.md GROUND FIELD EFFECTS).
-  - The catch taught: the Viridian old man's ROM catching demonstration plays; the world map and the overworld show who lives where and how
-    they are met; a ball in the BAG says where it is used; a greyed THROW says why (RULES.md "Teaching the catch").
-  - One encounter path: an overworld wild battle and a sight battle share one battle field (`game.js owBattleField`, checked by
-    `progress.js validOwField`), and an overworld wild battle is the world map's wild battle (`buildWildStage`, the same extra wild Pokemon,
-    and v1.0.2's wild placement: they start 2 to 4 walking steps from the squad, rule feature `near`).
+- **v1.1.0** (2026-12-17): the full product, the next minor after v1.0.6. Save schema 10, one chain: 8 = the story track's stage order
+  (`migrateOrder`), 9 = the overworld encounters (`migrateOwWild`), 10 = the member's own fields (`migrateGenes`); every live version's saves
+  (schemas 1-7) load. Rule features added: `ballblock`, `carry`, `curve2`, `genes`, `held`, `sexp`, `struggle` (a battle saved before them keeps its list).
+  - THE WHOLE STORY: Johto from Route 32 to the Hall of Fame (Route 32 .. Jasmine, the Rockets' span Mahogany .. Dragon's Den, the League part)
+    and Ultra Violet's Kanto from Route 24 / 25 to the Hall of Fame with its own side chapters, each part merged by the one parts loader
+    (`js/story_parts.js`); a won story battle's ROM post-battle script runs once by every path (RULES.md "The story").
+    Tests: `node tools/pokemonTactics_story_johto2_test.mjs`, `..._story_rockets_test.mjs`, `..._story_league_test.mjs`,
+    `..._story_k1k2_test.mjs`, `..._story_k3_test.mjs`.
+  - THE TEACHY TV (RULES.md "The Teachy TV and HOW TO PLAY"): the old man's TEACHY TV in KEY ITEMS with the ROM's programs and the site's how-tos;
+    a run with no TEACHY TV (Johto; Kanto before the gift) has HOW TO PLAY. Test: `node tools/pokemonTactics_teachy_test.mjs`.
+  - SOUND: the POKe MART plays its own ROM map's music; story mode's overworld no longer rings SE-SELECT on every press.
+    Test: `node tools/pokemonTactics_martmusic_test.mjs`.
+  - THE POKEMON'S OWN (RULES.md "Ported from tfix-5"): Struggle, three more held items on the grid and Exp. Share / Lucky Egg / Everstone off it,
+    IVs / nature / gender / ability and EV yields, PP and status carried between battles, the learn-move ask, the Center's MOVE REMINDER, HOME
+    heal, BADGES on the trainer card, the stage's EXP. Test: `node tools/pokemonTactics_progress_test.mjs`.
+  - THE OVERWORLD, answering the owner's phone playtest ("I bought pokeballs and couldn't use them? ... When am I supposed
+    to catch pokemon? ... trainers who want to battle? Wild encounters?"):
+    - Poke Balls are listed under the battle's ITEM (after the medicines, the ROM bag's order) as well as THROW; a ball thrown at a trainer's
+      Pokemon is blocked as the ROM blocks it (rule feature `ballblock`; RULES.md "Catching").
+    - Wild encounters walking the story's ROM maps: tall grass and caves roll the ROM's own wild tables and step rule (both regions, SoulGold's
+      time of day), with the wild battle transition, the ROM picture, cry and line; Repel and Escape Rope from the overworld BAG; OPTIONS >
+      ENCOUNTERS: ROM / LESS / OFF (RULES.md "Wild Pokemon in the story overworld"). Save schema 9.
+    - Trainers who spot you: the ROM's trainer sight ("!", encounter music, the walk up), then the battle; any ROM trainer outside the stages is
+      fought where it stands (battle kind `trainer`; RULES.md "Trainers who spot you").
+    - Ground field effects: tall grass rustling round the player, people and trainers, footprints in sand, splashes and ripples, ledge
+      landings, decoded from each ROM's field-effect tables (RULES.md GROUND FIELD EFFECTS).
+    - The catch taught: the Viridian old man's ROM catching demonstration plays; the world map and the overworld show who lives where and how
+      they are met; a ball in the BAG says where it is used; a greyed THROW says why (RULES.md "Teaching the catch").
+    - One encounter path: an overworld wild battle and a sight battle share one battle field (`game.js owBattleField`, checked by
+      `progress.js validOwField`), and an overworld wild battle is the world map's wild battle (`buildWildStage`, the same extra wild Pokemon,
+      and v1.0.2's wild placement: they start 2 to 4 walking steps from the squad, rule feature `near`).
+  - FIXED AT THE MERGE: the Route 22 rival's curve patch (the story track's, measured again under the v1.1.0 rules: L1 under `act`, 12/12 first
+    tries; L2 was 9/12) is behind the new rule feature `curve2`, so a Route 22 battle saved by v1.0.6 replays with the levels it was played with;
+    meet.js places your squad from the nearest standable cell when a stage's entry cell is water (Bond Bridge east); a won stage's story trainers
+    get their ROM trainer flags (story_mode.js `setStageFlags`, also on CONTINUE), so Sprout Tower's Sage no longer spots you for a battle you won.
 
 ## v1
 

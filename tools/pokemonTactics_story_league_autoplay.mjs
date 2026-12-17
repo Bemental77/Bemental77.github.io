@@ -27,14 +27,15 @@ const J = JSON.stringify;
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const SIDES = [['up', [0, 1]], ['down', [0, -1]], ['left', [1, 0]], ['right', [-1, 0]]];   // face `dir` from the tile at object + [dx, dy]
 
+import { centerHeal } from './pokemonTactics_story_lib.mjs';
 export function createAutoplay(G, d, zone, bf, { log: log0 = null, fieldScripts = [], onChapter = null, onCard = null, onBeat = null, onMsg = null, connections = () => [], heal = true } = {}) {
   const R = G.regions[zone], M = R.storyMode, W = R.world, rom = R.kit.rom, ops = M.ops;
   const lines = [];
   // heal: the party is healed before every fight (what a player does at the Centers the world map has; the story is under test, not the battles)
   // [league] the reward screens after a win the driver does not step through (a support rank-up 'bond', a promotion) are played with A
-  const AFTER = ['story', 'gain', 'loot', 'recruit', 'bond', 'promote'];
+  const AFTER = ['story', 'gain', 'loot', 'recruit', 'bond', 'promote', 'learn' /* [t5] */];
   const fight = () => {
-    if (heal && d.c.run) for (const m of d.c.run.roster) delete m.hp;
+    if (heal && d.c.run) for (const m of d.c.run.roster) centerHeal(G, zone, m);   // (merge) + PP and status ([t5] 'carry')
     let r = d.fight();
     for (let i = 0; i < 400 && AFTER.includes(d.c.scene); i++) { d.tick(); d.press('a'); }
     if (String(r).startsWith('stuck') && ['ow', 'card', 'world'].includes(d.c.scene)) r = 'won';

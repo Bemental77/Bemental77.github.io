@@ -145,9 +145,9 @@ let quickReport = null;
   const G0 = buildPageGame({ story: false }).G, C = G0.C;
   let m = C.init({ seed: 3 }); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model;
   m = C.press(C.press(m, 'a').model, 'a').model;
-  const n = G0.region.nodes.find((x) => x.id === G0.story.stages[0].id);
+  const s0id = G0.story.stages[0].id, n = G0.region.nodes.find((x) => x.id === s0id || (x.stages || []).includes(s0id));   // (merge) stage 0 is New Bark's friend battle: its node is 'newbark'
   if (m.scene === 'world' && n) { m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model; for (let i = 0; i < 400 && m.scene === 'world' && m.walk; i++) m = C.tick(m).model; }
-  m = C.press(m, 'a').model; for (let g = 0; g < 20 && m.scene === 'deploy' && m.cur !== m.run.roster.length; g++) m = C.press(m, 'right').model; m = C.press(m, 'a').model;
+  for (let i = 0; i < 4 && m.scene !== 'deploy'; i++) m = C.press(m, 'a').model; for (let g = 0; g < 20 && m.scene === 'deploy' && m.cur !== m.run.roster.length; g++) m = C.press(m, 'right').model; m = C.press(m, 'a').model;
   c.eq(m.scene, 'battle', 'world: a campaign battle (stage 1) is running');
   if (m.scene === 'battle') {
     m = playSome(G0, m, 4);
