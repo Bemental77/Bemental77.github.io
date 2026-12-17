@@ -25,6 +25,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
 | `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
 | `js/boot.js` | page glue: ROM load + error screen, the 59.7275 Hz clock, input, fullscreen, Controls panel, live region, the test hook `window.__tacticsHub` |
+| `js/pcfull.js` | FULLSCREEN ON A PC (the whole-number scale rule `pcFullScale`, the overlay + idle cursor `createPcOverlay`) and the page keys (`pageKeyOf`: F fullscreen, - / = volume); README "Volume and fullscreen on a PC" |
 | `js/game.js` | builds one stage from the ROM: pack, world, ROM art, battle text, units, combat, the model and the renderer (the same in Node and Chrome) |
 | `js/model.js` | the state machine: `press` / `pointer` / `tick` / `view`, pure (a model in, a new model + effects out). Holds the sim state, the animation queue, the cursor, menus, camera |
 | `js/screen.js` | the renderer: `render(view)` -> a 240x160 RGBA frame, drawn only from ROM assets |
@@ -69,6 +70,33 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 Arrows / WASD move the cursor. M (or Z, Enter, Space) is A. N (or X, Backspace, Escape) is B. P is Start (the map menu). Click or tap a cell or a
 menu row to choose it. A click or tap also skips a message. Keys and controller buttons can be changed in the Controls panel. Bindings are stored
 under `tactics.bindings`.
+
+## Volume and fullscreen on a PC
+
+The owner: "having the volume slider handy and full screen can be improved on pc".
+
+- **The volume is one click away**: the Arena's audio bar (`pokemonarena/js/audiobar.js` + `audiobar.css`, unchanged) sits in the header between
+  Controls and Fullscreen: a speaker (mute; it shows the muted speaker and says Unmute (O)) and the MASTER slider with its percent. It drives the page's one
+  mixer, so it IS the SOUND panel's Master (one stored setting, `tactics.audio`; moving either moves the other at once; a reload keeps both). On a touch
+  screen or a window up to 600 px wide it is folded to one speaker button in the header's own row (a tap opens the slider under it, a tap elsewhere closes
+  it); the phone's picture, ROM line and pad do not move (measured: `tools/pokemonTactics_controls_test.mjs` prints the same geometry at all 24 phone /
+  tablet cells as before). A phone held sideways in fullscreen gets the Arena's floating speaker beside the exit button.
+- **Keys** (not game actions, so they are listed in the Controls panel instead of having a row to rebind): **F** fullscreen, **-** / **=** (or + and
+  the keypad's - / +) the master volume down / up by 5 %, **O** mute (the Arena's key). None is a default game key, and a key the player binds to a game
+  action stays that action's. Esc leaves the browser's fullscreen (the browser's own key; screenfit.js then drops the full layout. Not measured: headless
+  Chrome refuses the Fullscreen API, so the tests run the page's full layout, which is what the API's fullscreen shows at the screen's size).
+- **Fullscreen on a PC** (`body[data-pcfull="1"]`: no touch pad, the full layout, not a phone held sideways): the whole screen is the picture's, on black,
+  no header, no hint lines. THE RULE: the largest WHOLE number of device pixels per GBA pixel that fits, `k = floor(min(W / 240, H / 160))` in device
+  pixels, so every GBA pixel is a k x k block (nearest neighbour, never blurred), centred with its corner on a whole device pixel. A whole scale is kept
+  while it covers at least 80 % of the limiting side, which every scale from 4x up does; only a screen under 960 x 640 device pixels can fall below it,
+  and there the picture fills the room as the windowed page does (screenfit.js). Measured: 1920x1080 -> 6x (1440x960), 1366x768 -> 4x (960x640),
+  2560x1440 -> 9x (2160x1440), 1280x720 -> 4x (960x640), 1536x864 at 125 % -> 6x device (1152x768 css). The header becomes a small overlay at the top
+  right (mute, slider, exit) that shows on a mouse move and fades 2 s after the mouse stops (it stays while the pointer or the keyboard is on it); the
+  cursor hides with it. The game keeps the keyboard after entering and leaving. **No double-click** toggle: two clicks on an empty cell already open the
+  map menu, and two quick clicks on rows are two choices.
+- Tests: `tools/pokemonTactics_pcfs_test.mjs` (Node: the scale rule, the keys; desktop: header order, slider <-> SOUND panel both ways, mute icon, O,
+  - / =, a bound key yields, the Controls row, reload; at the five sizes: F in / out, the scale and corner, black, the SCREENSHOT equal to the frame blown up
+  k x k, the overlay on a mouse move / hover / idle, the cursor, the overlay's mute and exit; phone: the folded speaker, nothing else moves).
 
 ## Touch controls: research and decisions
 
@@ -259,6 +287,11 @@ checks both and that no other file of the game writes the number.
 - **v1.0.1**: the owner's first phone playtest fixes (2026-12-16): the player faces right when walking right; the battle music starts
   when the first rival battle starts; screens and boxes change with the ROM's fades instead of flashing or cutting; a Pokemon turns to
   the facing chosen for it. The version is shown on the start screen from this release on.
+- **v1.0.2**: wild Pokemon start near the squad (2026-12-16; the owner: "boy the wild pokemon sure start very far away"): in a wild
+  battle each wild Pokemon starts 2 to 4 walking steps from the nearest squad cell, never next to it, preferring the ROM's tall grass
+  (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).
+  Also in v1.0.2: a volume control one click away in the page bar (mute + master slider, the same setting as the SOUND panel) and a
+  better fullscreen on a PC (the owner: "having the volume slider handy and full screen can be improved on pc").
 
 ## v1
 
