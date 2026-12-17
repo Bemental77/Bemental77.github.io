@@ -174,6 +174,7 @@ node tools/pokemonTactics_story_decode_test.mjs      # the engine table and beat
 node tools/pokemonTactics_story_lines_test.mjs       # each beat's ROM lines vs story.lines.golden.json (SHA-1 only; TACTICS_UPDATE=1 rewrites)
 node tools/pokemonTactics_story_gate_test.mjs        # chapters in order on the ROM vars, stage gates, NOT YET, the world map's STORY "!"
 node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
+node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
 node tools/pokemonTactics_story_johto_test.mjs       # JOHTO: the Emerald table + Johto beat file vs the contract, every beat script walked, New Bark .. Falkner played (PNGs), 3 starters, Johto saves k=0..6
 node tools/pokemonTactics_story_migration_test.mjs   # save schema 5: schemas 1-4 load, story packing, CONTINUE settles a run of k stages

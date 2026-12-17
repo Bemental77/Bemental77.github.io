@@ -280,7 +280,7 @@ export function createCampaign(host) {
     if (c.ow && SM()) {                                               // the story: back into the overworld (a handed-off battle's result, PARTY)
       c.party = null; c.member = null; c.wmenu = null; c.pending = null; c.bagUi = null; c.wmsg = null;
       if (c.owBattle) { const res = c.owResult || 'refuse'; c.owResult = null; SM().battleDone(c, res, storyApi(c), FX); }
-      else c.scene = 'ow';
+      else { c.scene = 'ow'; if (typeof withMenu === 'string') SM().openMenu(c, withMenu); }   // (1.0.3) PARTY's B: back on the START menu, on PARTY
       return;
     }
     c.scene = 'world'; c.wsel = here(c); c.walk = null; c.wmsg = null; c.party = null; c.member = null; c.pending = null;
@@ -1404,6 +1404,15 @@ export function createCampaign(host) {
     if (c0.scene === 'member' && c0.member && c0.member.sup) return ev.kind === 'click' ? press(c0, 'b') : { model: c0, effects: [] };
     // [track-b] end
     const v = view(c0), click = ev.kind === 'click';
+    // (1.0.3) the overworld: a tap on a START menu row picks it (a hover moves the cursor), a tap off the menu closes it, a tap reads on past a note
+    if (c0.scene === 'ow') {
+      if (c0.owNote) return click ? press(c0, 'a') : { model: c0, effects: [] };
+      if (!c0.owMenu) return { model: c0, effects: [] };
+      const row = (v.hits || []).find((r) => r.kind === 'owrow' && ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
+      if (!row) return click ? press(c0, 'b') : { model: c0, effects: [] };
+      const c = clone(c0); c.owMenu.cur = row.i;
+      return click ? press(c, 'a') : { model: c, effects: [] };
+    }
     if (c0.scene === 'story' || c0.scene === 'gain' || c0.scene === 'center' || c0.scene === 'loot') return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'lost' && c0.lost && (c0.lost.page | 0) < lostPages(c0).length) return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'world' && (c0.wmsg || c0.walk)) return click ? press(c0, 'a') : { model: c0, effects: [] };
@@ -1913,6 +1922,7 @@ export function createCampaign(host) {
   function saveResult(c0, ok) {
     const c = clone(c0);
     if (c.scene === 'world' && c.wmsg && c.wmsg[0] === word('saving')) c.wmsg = ok ? [word('saved')] : [word('notSaved'), word('noStorage')];
+    if (c.scene === 'ow' && c.owNote && c.owNote.text === word('saved') && !ok) c.owNote = { text: [word('notSaved'), word('noStorage')] };   // (1.0.3) the START menu's SAVE
     return c;
   }
   /** A message over the title or the map (a save that could not be written or was set aside, an import): two lines. */
