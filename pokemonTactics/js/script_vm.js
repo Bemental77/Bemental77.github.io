@@ -149,7 +149,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'removeitem': result(host.item('remove', vg(a[0]), vg(a[1]))); return null;
       case 'checkitemspace': result(1); return null;
       case 'checkitem': result(host.item('check', vg(a[0]), vg(a[1]))); return null;
-      case 'checkitemtype': result(ops.itemPocket ? ops.itemPocket(rom, vg(a[0])) : 1); return null;
+      case 'checkitemtype': result(ops.itemPocket ? ops.itemPocket(rom, vg(a[0])) : 1); return null;   // (teachy) the item's ROM pocket (the item-get line names it)
       case 'addpcitem': result(1); return null;
       case 'checkpcitem': result(0); return null;
       case 'adddecoration': case 'removedecoration': case 'checkdecor': case 'checkdecorspace': result(0); return null;

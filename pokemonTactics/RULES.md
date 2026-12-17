@@ -1146,6 +1146,30 @@ have none of the new fields and play as they did).
 | Time of day (F23 / F67) | tfix-5's reading of the ROM (2026-12-16; carried over as written, not re-read for this port): the wild table's 84-byte record is the map id and four 20-byte blocks; 127 of its 138 maps fill only block 0. 11 maps also fill block 3 (taken to be night by the pokeemerald-expansion order morning / day / evening / night: **inferred**, the ROM's code was not read), and only 2 of those differ from block 0 (map 0.18: Houndour for Growlithe; map 24.1: Wobbuffet for Ursaring). None of the world map's wild nodes is one of the 11, so block 0 is the table every wild battle here would read at any hour: no clock is played | ROM (read) + **inferred** |
 | Saves and versus | `struggle`, `held`, `carry`, `genes`, `sexp` are names in the one feature list: a battle saved before them resumes under its own list (none of the five), and versus peers whose lists differ refuse each other (OTHER GAME VERSION) | **site choice** |
 
+## The Teachy TV and HOW TO PLAY (2026-12-16; owner: "was hard to find the teachy tv, and the directions were not in there")
+
+Where the directions are. None of this changes play: no rule feature, no save schema (the hints already shown are the browser's, `localStorage`
+`tactics.tips.v1`).
+
+| | Rule | Source |
+|---|---|---|
+| The gift | the old man in Viridian (Kanto) gives the TEACHY TV; the run's bag holds it as the kit item with its ROM name (Teachy TV, pocket 7: Key Items) | ROM script |
+| The item-get line | the std script's `checkitemtype` now answers the item's ROM pocket (byte +26 of the 44-byte item record; 2 = KEY ITEMS), so the line reads "PLAYER put the TEACHY TV in the KEY ITEMS POCKET." (it said ITEMS POCKET: the command answered 1 for every item) | ROM (record layout **inferred** from pokefirered; checked on this ROM by the test) |
+| The BAG | the TEACHY TV is listed with its ROM icon, name and description, not greyed; its side panel says USE and the ROM pocket name (SoulGold's pocket-name table `0xF445C0`: Items .. Key Items; shown for every item) | ROM names, **site** placement |
+| Where it is used | A on it in the BAG (from the world map: R / Select / X, or the node menu's BAG; from the story overworld: START, BAG); the world map's node menu also has a row with its ROM item name, beside PARTY and BAG | **site choice** |
+| The overworld START menu | CHRONICLE, PARTY, **BAG**, SAVE, WORLD MAP, TITLE (+ HOW TO PLAY when the run has no TEACHY TV) | **site choice** (BAG is the same row the overworld track adds) |
+| HOW TO PLAY | a run with no TEACHY TV (Johto always: SoulGold has none; Kanto before the old man) gets a HOW TO PLAY row instead, in the node menu and the overworld START menu: the site programs alone, on the campaign background with the ROM message box | **site choice** |
+| The TV screen | the ROM's own Teachy TV picture (Ultra Violet: tiles `0xE86240`, frame map `0xE86BE8`, screen map `0xE86D6C`, palettes `0xE86F98`, all LZ77, decoded at run time); the list in the ROM window ring on its screen, the ROM programs' lines in its dark message box | ROM |
+| The list | the ROM's own short list (`0x479340`): Teach me how to battle. / What are status problems? / What are type matchups? / I want to catch POKeMON., then a SITE GUIDE heading, the six site programs, then the ROM's CANCEL. The full list's other two programs (TMs, registering an item: `0x479308`) are left out (site choice: the short list's four are the ones this game's rules touch) | ROM + **site** |
+| A ROM program | its ROM text in order (the greeting, the program's intro, the POKe DUDE's lines -- the ROM lists a group's first line twice; it is shown once --, the outro), two lines a screen | ROM |
+| The scripted demo battles | **not reproduced**: the ROM programs' POKe DUDE battles (the scripted fight, the status and type examples, the catch) are not played; their lines are shown as text. The site's HOW TO CATCH shows this game's own THROW menu, ball list and aim instead | **site choice** |
+| The site programs | HOW TO CATCH, WHERE WILD POKeMON ARE, BATTLE BASICS, ITEMS & MART, RESCUE, CHARGE MOVES: this site's words (`js/words.js` `GUIDE_TEXT`), never in a ROM character's mouth; every page carries SITE GUIDE n/m, the list says NOT IN THE GAME: THIS SITE'S RULES on them. At most 5 lines of at most 192 px a page, in the ROM font | **site** |
+| HOW TO CATCH's demo pages | three real frames of a wild battle of the run's own zone (the first route with a wild table; the run's lead against that table's first Pokemon, the run's first ball), driven through the stage model's own input and drawn by its own screen: the action menu on THROW, the ball list, the aim with CATCH % | game's renderer |
+| Input | A, RIGHT, DOWN or a tap: the next page (after the last, the list again on the same row); LEFT / UP: the page before; B: the list; B on the list (or CANCEL / BACK): closed, back where it was opened | **site choice** |
+| THE HINT | the first time a zone's run has Poke Balls (bought, given by a script, any press or tick that takes the bag's balls from none to some), at the next quiet moment (the world map with nothing open, or the idle overworld) one line, marked as the site's: SITE TIP: TEACHY TV: HOW TO CATCH (SITE TIP: HOW TO PLAY: HOW TO CATCH with no TV: Johto, or Kanto when Oak's Poke Balls come before the old man's gift). Once per zone per browser | **site choice** |
+
+Test: `node tools/pokemonTactics_teachy_test.mjs` (`TACTICS_BROWSER=1` adds the page, phone and desktop).
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its

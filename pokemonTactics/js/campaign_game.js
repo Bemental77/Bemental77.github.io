@@ -47,6 +47,7 @@ import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
 import { waveWild } from './mapx_stage.js';   // [mapx:stage]
 import { pcLines } from './catch_art.js';   // [catch]
+import { createTeachyHost } from './teachy_game.js';   // (teachy) the TEACHY TV / HOW TO PLAY
 // [mart] begin
 import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode, badgesOf } from './mart.js';   // [t5] (badgesOf)
 import { prizeOf, startMoney } from './money.js';
@@ -169,8 +170,12 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     badges: (zone, progress) => badgesOf(zone, progress),   // [t5] (F19 / F59) the TRAINER card's BADGES: the zone's cleared gym-leader stages (mart.js)
   };
   // [mart] end
+  // (teachy) the TEACHY TV's ROM programs and picture (Ultra Violet), SoulGold's pocket names, the HOW TO CATCH demo frames, the hints already shown
+  const TV = createTeachyHost({ kit, uvKit: () => kits.uv || null, region: (id) => regions[id] || null, toKit: frlgToKit,
+    wildAt: (zone, field, foes, members, bag) => buildWildStage(regions[zone].kit, { field, foes, members, bag, feat: RULE_FEATURES }) });
   const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
-    setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */ });
+    setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
+    teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */ });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art });
   const slot = createEntrySlot();
   let done = null;
@@ -199,7 +204,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   // on a keyboard (G.setHelp); null = none (a touch screen, a controller, every Node test that does not ask for them)
   let help = null;
   const setHelp = (x) => { help = x && typeof x === 'object' ? { keys: x.keys && typeof x.keys === 'object' ? { a: String(x.keys.a || ''), start: String(x.keys.start || '') } : null, note: !!x.note } : null; };
-  const render = (c) => { const s = C.stage(c); return screen.render(C.view(c), s ? s.game.screen : null, slot.view(), help); };
+  const render = (c) => { const s = C.stage(c); return screen.render(TV.attach(c, C.view(c)) /* (teachy) */, s ? s.game.screen : null, slot.view(), help); };
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };
   /** progress.js decodeSave's world argument: the node ids, the start, each stage's node, which nodes hold wild battles. */
@@ -228,5 +233,5 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   return { kit, quick, story, region, regions, order, regionErrors, stageGame, wildGame, stats, saveWorld, C, screen, render, setHelp, help: () => help, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close(),
     /** (saves track) how much of a zone ROM has arrived (boot.js's download progress): the zone list shows it */
     romProgress: (romId, got, total) => { romPct[romId] = total > 0 ? Math.max(0, Math.min(99, Math.floor((got * 100) / total))) : 0; },
-    addRom, failRom: (romId) => { failed.add(romId); }, romsWanted, zones, packFor, romFor };
+    addRom, failRom: (romId) => { failed.add(romId); }, romsWanted, zones, packFor, romFor, teachyHost: TV /* (teachy) */ };
 }

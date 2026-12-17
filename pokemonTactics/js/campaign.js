@@ -59,6 +59,7 @@ import { POCKET } from './items.js';   // [teach] a Poke Ball in the BAG
 import { hpGain } from './item_use.js';   // [mart]
 import { wildHeld, dropDraw } from './drops.js';
 import { word as wordOf } from './words.js';
+import { newTv, tvPress, tvPointer, tvView } from './tv.js';   // (teachy) the TEACHY TV / HOW TO PLAY
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { animOf } from './genre.js';
@@ -167,6 +168,9 @@ export function createCampaign(host) {
       // [catch-fix] a ROM script's additem / removeitem (a gift: Oak's Poke Balls, a Potion) reaches the run's BAG too, not only the story state's own count
       giveItem(item, n) { if (SHOP && c.run && kit.info(item)) c.run.bag = bagAdd(c.run.bag, item, n | 0); },
       takeItem(item, n) { if (SHOP && c.run) { const b = bagTake(c.run.bag, item, Math.min(n | 0, (c.run.bag || {})[item] | 0)); if (b) c.run.bag = b; } },
+      // (teachy) the overworld's START menu: BAG (the TEACHY TV is used from it: openBag, the [ow-wild] row below), and HOW TO PLAY where the run has no TEACHY TV
+      openTv() { if (c.run) openTv(c, 'ow', FX); },
+      owRows(m) { return m && m.run && !tvRom(m) ? ['howto'] : []; },
       addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(RULE_FEATURES.includes('genes') ? rollMember(pack, species, level, (c.seed ^ c.run.roster.length * 0x9e3779b1) >>> 0) : newMember(pack, species, level)); },   // [t5] (genes)
       heal() { if (c.run) for (const m of c.run.roster) healMember(m); },   // [t5] HP, PP and status
       toDeploy(i) { toDeploy(c, { kind: 'story', stage: i, node: nodeOfStage(region, i) }); },
@@ -359,6 +363,7 @@ export function createCampaign(host) {
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
     if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
+    rows.push({ id: 'tv', label: tvRom(c) ? kit.info(tvRom(c).item).name : word('tvHowTo') });   // (teachy) the TEACHY TV (its ROM item name), else HOW TO PLAY
     rows.push({ id: 'party', label: word('party') }, { id: 'bag', label: word('bag') }, { id: 'save', label: word('save') }, { id: 'sound', label: word('sound') }, { id: 'title', label: word('toTitle') }, { id: 'back', label: word('back') });
     return rows;
   }
@@ -471,6 +476,7 @@ export function createCampaign(host) {
       else if (r.id === 'pc') { c.wmenu = null; openPc(c); }                                   // [catch]
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
+      else if (r.id === 'tv') openTv(c, 'world', fx);                                         // (teachy)
       // SAVE: the host writes now and answers C.saveResult (SAVED, or NOT SAVED and why): the message never claims a save that did not happen
       else if (r.id === 'save') { c.wmenu = null; c.wmsg = [word('saving')]; fx.push({ type: 'save' }); }
       else if (r.id === 'sound') { fx.push({ type: 'sound' }); }
@@ -1192,6 +1198,37 @@ export function createCampaign(host) {
     if (c.prof && !c.prof.busy && !c.prof.msg && JSON.stringify(c.prof.draft) === JSON.stringify(draftOf(c0.me, host.looks))) c.prof.draft = draftOf(c.me, host.looks);
     return c;
   }
+  // (teachy) begin -- THE TEACHY TV / HOW TO PLAY (tv.js, RULES.md "The Teachy TV and HOW TO PLAY"): the old man's gift is used from the BAG, the
+  // world map's node menu and (through the BAG) the overworld's START menu; a run without it gets HOW TO PLAY, the site's programs alone
+  /** the run's TEACHY TV: host.teachy() (the ROM's programs, read from Ultra Violet) when the run's bag holds its item, else null */
+  function tvRom(c) { const t = host.teachy ? host.teachy() : null; return t && c && c.run && ((c.run.bag || {})[t.item] | 0) > 0 ? t : null; }
+  const tvRomView = (c) => (c.tv && c.tv.kind === 'teachy' ? tvRom(c) : null);
+  function openTv(c, from, fx) { c.tv = newTv(tvRom(c) ? 'teachy' : 'howto', from); c.scene = 'tv'; c.wmenu = null; if (fx) fx.push({ type: 'tv', kind: c.tv.kind, from }); }
+  function closeTv(c) {
+    const from = c.tv.from; c.tv = null;
+    if (from === 'bag') { c.scene = 'bag'; return; }
+    if (from === 'ow' && c.ow) { c.scene = 'ow'; return; }
+    toWorld(c, 'tv');                                                   // back on the node menu, on its TEACHY TV / HOW TO PLAY row
+  }
+  function tvApply(c, r) { c.tv = r.tv; if (r.close) closeTv(c); }
+  /** THE FIRST BALLS (a site hint): the press / tap / tick that takes the run's Poke Balls from none to some (bought, given by a story script, a drop)
+   *  marks a hint, shown once per zone (host.tipSeen: the browser's record, boot.js) at the next quiet moment on the world map or the overworld */
+  const ballsIn = (c) => Object.entries((c && c.run && c.run.bag) || {}).reduce((a, [id, n]) => { const inf = kit.info(Number(id)); return a + (inf && inf.ball > 0 ? n | 0 : 0); }, 0);
+  const quiet = (c) => (c.scene === 'world' && !c.wmenu && !c.walk && !c.wmsg && !c.ask) || (c.scene === 'ow' && !!SM() && SM().owIdle(c) && !c.owNote && !c.owMenu);
+  function tipAfter(c0, r) {
+    const c = r && r.model;
+    if (!c || c === c0 || !c.run || !c0 || !c0.run) return r;
+    const k = 'balls:' + (c.run.region || RID), seen = (c.tips && c.tips[k]) || (host.tipSeen && host.tipSeen(k));
+    if (!c.tipPending && !seen && ballsIn(c0) === 0 && ballsIn(c) > 0) c.tipPending = k;
+    if (c.tipPending && quiet(c)) {
+      const line = word(tvRom(c) ? 'tipTv' : 'tipHowTo');
+      if (c.scene === 'world') c.wmsg = [line]; else c.owNote = { text: line };
+      c.tips = { ...(c.tips || {}), [c.tipPending]: 1 };
+      r.effects.push({ type: 'tip', key: c.tipPending }); c.tipPending = null;
+    }
+    return r;
+  }
+  // (teachy) end
   /* ---- (items track) the BAG: the run's items (ROM icons, names, descriptions) and EQUIP / TAKE onto the roster (Fire Emblem's preparations) ---- */
   const kit = host.items;
   function bagRows(c) { return bagList(c.run.bag || {}, kit); }
@@ -1203,6 +1240,7 @@ export function createCampaign(host) {
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
     B.note = null;
     if (B.say) { B.say = null; if (B.next) { const e = B.next; B.next = null; c.promo = { q: [e], from: 'bag', phase: 'idle', cur: 0, t: 0, pick: null }; openPromo(c, fx); } return out(); }   // [mart] a ROM line read: the next press closes it (a Rare Candy's level may offer its evolution)
+    if (B.mode === 'list' && action === 'a' && rows[B.cur] && tvRom(c) && rows[B.cur].id === tvRom(c).item && B.from !== 'deploy') { openTv(c, 'bag', fx); return out(); }   // (teachy) A on the TEACHY TV: watch it
     if (B.mode === 'list') {
       if (ud) { B.cur = Math.max(0, Math.min(total - 1, B.cur + ud)); }
       else if (lr) { B.cur = lr > 0 ? n : Math.min(B.cur, Math.max(0, n - 1)); }
@@ -1253,6 +1291,8 @@ export function createCampaign(host) {
     }
     if (B.note) v.msg = [word(B.note)];
     if (B.say) v.msg = B.say.slice();                                                           // [mart] a ROM line (field items)
+    // (teachy) the TEACHY TV is not greyed: A watches it (USE); the side panel names the ROM pocket of the item under the cursor (KEY ITEMS ...)
+    if (B.mode === 'list') { const t = tvRom(c), cur = rows[B.cur]; if (t && v.list) for (const r of v.list.rows) if (r.id === t.item) r.grey = false; if (cur && t && cur.id === t.item && v.side && B.from !== 'deploy') { v.side.grey = false; v.side.tag = word('tvUse'); } if (cur && v.side && host.pocketName) v.side.pocket = host.pocketName(kit.info(cur.id).pocket) || ''; }
     return v;
   }
   /** [teach] a Poke Ball (the ROM's Balls pocket): the BAG says THROW and how, not NO EFFECT */
@@ -1609,6 +1649,7 @@ export function createCampaign(host) {
       case 'caught': caughtPress(c, action, fx); return out();          // [catch]
       case 'pc': pcPress(c, action, fx); return out();                  // [catch]
       case 'mart': shopPress(c, action, fx); return out();                     // [mart]
+      case 'tv': tvApply(c, tvPress(c.tv, action, tvRomView(c))); return out();   // (teachy)
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
         if (ud) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + ud * G.cols)); return out(); }
@@ -1701,6 +1742,11 @@ export function createCampaign(host) {
       if (!row) return click ? press(c0, 'b') : { model: c0, effects: [] };
       const c = clone(c0); c.owMenu.cur = row.i;
       return click ? press(c, 'a') : { model: c, effects: [] };
+    }
+    if (c0.scene === 'tv' && c0.tv) {                                   // (teachy) a list row, or a page (the next page)
+      const hit = ((v.tv && v.tv.hits) || []).find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
+      if (!click || !hit) return { model: c0, effects: [] };
+      const c = clone(c0); FX = []; tvApply(c, tvPointer(c.tv, hit, tvRomView(c))); return { model: c, effects: FX };
     }
     if (c0.scene === 'story' || c0.scene === 'gain' || c0.scene === 'center' || c0.scene === 'loot') return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'lost' && c0.lost && (c0.lost.page | 0) < lostPages(c0).length) return click ? press(c0, 'a') : { model: c0, effects: [] };
@@ -2084,6 +2130,7 @@ export function createCampaign(host) {
       case 'bag': return bagView(c, v);
       case 'learn': return learnView(c, v);     // [t5]
       case 'remind': return remindView(c, v);   // [t5]
+      case 'tv': v.tv = tvView(c.tv, tvRomView(c)); return v;          // (teachy)
       // [catch] begin
       case 'caught': {
         const U = c.caughtUi, p = U.list[U.i];
@@ -2279,7 +2326,8 @@ export function createCampaign(host) {
   function stage(c) { const g = innerGame(c); return g && c.inner ? { game: g, model: c.inner } : null; }
 
   const zoned = (f) => (c, ...a) => { use(c); return f(c, ...a); };
-  return { init, press: zoned(press), pointer: zoned(pointer), tick: zoned(tick), view, saveRecord: zoned(saveRecord), stage: zoned(stage), titleRows, optionRows, menuRows: zoned(menuRows), CGEOM,
+  const tipped = (f) => zoned((c, ...a) => tipAfter(c, f(c, ...a)));   // (teachy) the first-ball hint
+  return { init, press: tipped(press), pointer: tipped(pointer), tick: tipped(tick), view, saveRecord: zoned(saveRecord), stage: zoned(stage), titleRows, optionRows, menuRows: zoned(menuRows), CGEOM,
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
     nodeOfStage: (i, id = ORD()[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORD()[0]].region, i), setMe, setName, saved, PROF_ROWS,

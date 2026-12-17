@@ -30,6 +30,7 @@ import { frameAt } from './promote.js';
 import { hpBarColor, hpFillPixels } from '../../pokemonarena/js/battle_ui.js';
 import { createMartScreen } from './mart_screen.js';                 // [mart]
 import { pictureHints } from './ctrlhelp.js';                        // [ctrlhelp] the key hints in the picture
+import { drawTv } from './tv_screen.js';                              // (teachy) the TEACHY TV / HOW TO PLAY
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
@@ -652,6 +653,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.chip) h.chip(f, v.chip, v.chip.label, false);                 // (items track) BAG
         break;
       }
+      case 'tv': drawTv(f, v.tv, { ui, h, bg: (fr) => bg(fr, 0) }); break;     // (teachy)
       case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
         bg(f, 0);
         header(f, v.header, 8, 150);
@@ -673,6 +675,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           if (big) f.blit(big.width, big.height, big.rgba, S.x + (S.w - 24) / 2, S.y + 4);
           else if (S.species) ui.drawIcon(f, S.species, S.x + (S.w - 32) / 2, S.y, { bob: (v.tick >> 4) & 1 });   // [t5] the member (learn / remind)
           if (S.tag) h.textCentre(f, h.fitFont(S.tag, S.w - 2, ['small', 'smallNarrow']), S.tag, S.x + S.w / 2, S.y + 34, S.grey ? ui.COL.line : TEXT.dark);
+          if (S.pocket) h.textCentre(f, h.fitFont(S.pocket, S.w - 2, ['small', 'smallNarrow']), h.fitText(h.fitFont(S.pocket, S.w - 2, ['small', 'smallNarrow']), S.pocket, S.w - 2), S.x + S.w / 2, S.y + 50, TEXT.dark);   // (teachy) the ROM pocket name
           if (v.chip) h.chip(f, v.chip, v.chip.label, v.chip.on);
         } else grid(f, v);
         if (v.msg) h.drawMessage(f, v.msg);

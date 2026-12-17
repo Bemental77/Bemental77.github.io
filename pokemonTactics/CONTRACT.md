@@ -663,6 +663,21 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
 **progress.js** `SAVE_SCHEMA` 6 (schema 5 = the story's `run.story`; 6 adds `run.money`, `run.box`, `member.nick`, `run.dex`, `run.repel`, `run.center`), `migrateCatch(save, zoneWorld)` v5 -> v6 (a v4 save goes through `migrateStory` first);
 `saveWorld(...).startMoney`.
 <!-- [mart] end -->
+## The Teachy TV and HOW TO PLAY (2026-12-16; RULES.md)
+
+**teachy.js** `TEACHY` (Ultra Violet offsets), `readTeachy(uv)` -> `{ titles, cancel, programs: [{ id, title, texts }], hello, gfx }` (throws
+`TeachyError` when a pointer, the list's ids or an LZ size is not as measured), `teachyPicture(t)` -> 240x160 RGBA, `SG_POCKET_NAMES`,
+`pocketNamesSg(sg)`. **teachy_game.js** `createTeachyHost({ kit, uvKit, region, toKit, wildAt })` -> `{ teachy(), picture(), pocketName(p), demo(run,
+kind), attach(c, v), tipSeen, markTip, loadTips, tips }` (campaign_game.js builds it; `G.teachyHost`). **tv.js** `tvRows`, `newTv(kind, from)`,
+`tvPress`, `tvPointer`, `tvView`, `pagesOf`, `TV_GEOM` (pure). **tv_screen.js** `drawTv(f, tv, { ui, h, bg })`.
+**words.js** `GUIDE_TEXT`, `GUIDE` (ledger keys `g_<id>`, `g_<id>_<page>_<line>`), `tv*`, `tipTv`, `tipHowTo`, `ow_howto`, `ow_bag`.
+
+**campaign.js** host `teachy` / `pocketName` / `tipSeen`; scene `'tv'` (`c.tv = { kind: 'teachy'|'howto', from: 'bag'|'world'|'ow', cur, top, prog,
+page }`, view `v.tv`); node-menu row `'tv'`; the BAG's A on the TV item opens it (`v.side.tag` USE, `v.side.pocket`); story api `openBag`, `openTv`,
+`owRows(c)`; `press` / `pointer` / `tick` add the first-ball hint (`c.tipPending`, `c.tips`; effect `{ type: 'tip', key: 'balls:<zone>' }`, boot.js
+keeps it in `localStorage` `tactics.tips.v1`); effect `{ type: 'tv', kind, from }`. **story_mode.js** `OW_MENU` + `'bag'`; the menu adds
+`owRows` (`'howto'`). **script_ops_frlg.js** `itemPocket(rom, id)`; **script_vm.js** `checkitemtype` answers it. No save change.
+
 ## Track D: facing + height (rule feature `fh`, 2026-12-16)
 
 `fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'break', 'carry', 'catch', 'charge', 'curve', 'fh', 'genes', 'held', 'items3', 'mapx', 'rescue', 'sexp', 'struggle', 'sup']`); every rule asks `facing.js fhOn(state)`

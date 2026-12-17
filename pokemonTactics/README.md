@@ -255,6 +255,9 @@ a world-map and a story battle); `TACTICS_BROWSER=1` adds the page (the button, 
 Items and drops (held items, the BAG, a foe's drop, the spoils, the ITEM action): see RULES.md "Items and drops". Tests:
 `node tools/pokemonTactics_items_test.mjs` (Node + the screen goldens in items.golden.json), `TACTICS_BROWSER=1` adds the browser journey.
 
+The Teachy TV and HOW TO PLAY (RULES.md): `node tools/pokemonTactics_teachy_test.mjs` (Node; needs the Ultra Violet ROM), `TACTICS_BROWSER=1`
+adds the page (phone + desktop). PNGs in `$TACTICS_OUT/teachy`.
+
 
 THE STORY (Kanto, Ultra Violet; RULES.md "The story"). Each needs `gba/gbaWasm/roms/pokemonUltraViolet.gba` (or `TACTICS_UV`):
 
