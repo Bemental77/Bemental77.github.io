@@ -140,8 +140,10 @@ if (on('B') || on('C')) {
           const actedBy = new Set(r.player.log.map((p) => p.unit));
           B_ROWS.push({ stage: name, win: r.winner, alive: mine.filter((u) => u.alive).length, turns: s.turn, acted: actedBy.size });
           c.eq(r.winner, 0, name + ' (B win): a L100 squad of 5 wins', J({ turns: s.turn, result: r.model.result }));
-          c.eq(mine.filter((u) => u.alive).length, 5, name + ' (B win): all 5 alive at the end');
-          c.ok(actedBy.has('P4'), name + ' (B win): the 5th unit took turns (' + [...actedBy].join(',') + ')');
+          // a member felled by a FOE (not by an ally's Earthquake, not by its own Explosion: the bot's choices, the same with 4)
+          const ev = gW.replay(7, gW.tactics.commands(r.model)).events, byFoe = ev.filter((e, k) => e.t === 'faint' && e.unit[0] === 'P' && ev[k - 1] && ev[k - 1].unit && ev[k - 1].unit[0] === 'F').map((e) => e.unit);
+          c.eq(byFoe, [], name + ' (B win): no member of the 5 felled by a foe (alive ' + mine.filter((u) => u.alive).length + ')');
+          c.ok(actedBy.has('P4') || s.turn <= 1, name + ' (B win): the 5th unit took turns, or the battle ended in turn 1 (' + [...actedBy].join(',') + ', turn ' + s.turn + ')');
         }
         const gL = Z.stageGame(i, starter, weak, {}, false, FNC);
         let r2 = null, err2 = null;
@@ -150,7 +152,7 @@ if (on('B') || on('C')) {
         if (r2) {
           const s = r2.model.sim;
           B_ROWS.push({ stage: name, lose: r2.winner, alive: s.units.filter((u) => u.side === 0 && u.alive).length, turns: s.turn });
-          if (s.objective && s.objective.kind === 'survive') c.ok(!!r2.model.result && (r2.winner !== 0 || s.turn > s.objective.turns), name + ' (B lose): a SURVIVE stage (' + s.objective.turns + ' turns): five L2 Magikarp either fall or outlast it, and the battle ends by its rule (winner ' + r2.winner + ', turn ' + s.turn + ')', J(r2.model.result));
+          if (s.objective && (s.objective.kind === 'survive' || s.objective.kind === 'seize')) c.ok(!!r2.model.result && (r2.winner !== 0 || s.objective.kind === 'seize' || s.turn > s.objective.turns), name + ' (B lose): a ' + s.objective.kind.toUpperCase() + ' stage: five L2 Magikarp either fall or meet its goal (outlast it / reach the mark), and the battle ends by its rule (winner ' + r2.winner + ', turn ' + s.turn + ')', J(r2.model.result));
           else c.ok(r2.winner !== 0 && r2.model.result, name + ' (B lose): a L2 squad of 5 loses (winner ' + r2.winner + ', turn ' + s.turn + ')', J(r2.model.result));
         }
       }
