@@ -95,7 +95,7 @@ const MEASURE = `(() => {
     const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 2, r.top + r.height / 2], [r.right - 2, r.top + r.height / 2], [r.left + r.width / 2, r.top + 2], [r.left + r.width / 2, r.bottom - 2]];
     out.hit[e.id] = pts.map(([x, y]) => { const t = document.elementFromPoint(x, y); return t ? (t.closest('.pbtn') ? t.closest('.pbtn').id : (t.id || t.tagName)) : null; });
   }
-  for (const s of ['#fullExit', '.audiobar.ab-float']) { const e = document.querySelector(s); if (e && getComputedStyle(e).display !== 'none') { const r = e.getBoundingClientRect(); if (r.width) out.keep.push({ s, left: r.left, top: r.top, w: r.width, h: r.height }); } }
+  for (const s of ['#fullExit', '.audiobar.ab-float', '#debugFull']) { const e = document.querySelector(s); if (e && getComputedStyle(e).display !== 'none') { const r = e.getBoundingClientRect(); if (r.width) out.keep.push({ s, left: r.left, top: r.top, w: r.width, h: r.height }); } }
   const cv = document.getElementById('hub').getBoundingClientRect(); out.pic = { left: cv.left, top: cv.top, w: cv.width, h: cv.height };
   return out;
 })()`;

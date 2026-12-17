@@ -39,6 +39,7 @@ const PAGES = [
   'n64_multiplayer.html', 'multiplayer.html', 'mp4-native.html',
   'magic.html',                      // Wagic by link: same stamp reason as the Arena (two players on different libs are told apart)
   'pokemonarena/battle.html',        // online play: two players on different builds are told apart by this stamp
+  'pokemonTactics/index.html',       // its Debug report puts lib/debugreport.js's text in the file: the collector the device ran must be the current one
 ];
 
 const CHECK = process.argv.includes('--check');

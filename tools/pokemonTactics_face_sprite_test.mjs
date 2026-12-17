@@ -158,7 +158,7 @@ for (const [zone, mk] of [['johto', () => campaignStage('route30', { seed: 9 })]
   for (let i = 0; i < 400000 && m.scene === 'battle'; i++) {
     const k = p.next(m.inner);
     m = (k === 'tick' || k === null ? G.tick(m) : G.press(m, k)).model;
-    if (m.scene !== 'battle' || i % 37) continue;
+    if (m.scene !== 'battle' || i % 17) continue;   // (every 17th frame: a trainer battle that opens a short walk apart (meet, win) is over sooner)
     const v = G.C.view(m).inner; if (!v || !v.units || !v.cam) continue;
     const fr = G.render(m);
     for (const u of v.units) {

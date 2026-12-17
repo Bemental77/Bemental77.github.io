@@ -31,7 +31,7 @@
 //   R1 no control can be hidden: each one is somewhere the only touch route to something (L / R: the box's later pages, campaign.js; INFO: Release
 //      in the box, campaign.js; MENU: START, which some screens take with no other route). Opacity is the way to make them fainter.
 //   R2 every control lies wholly inside the safe area.  R3 no two controls overlap, nor touch: >= 4 px between them (and the floating exit /
-//      speaker buttons of fullscreen count as controls). A drop onto another control moves it to the nearest free spot; with no free spot it goes back.
+//      speaker / Debug corner buttons of fullscreen count as controls). A drop onto another control moves it to the nearest free spot; with no free spot it goes back.
 //   R4 no control is smaller than 44 x 44 CSS px (each d-pad arm included): WCAG 2.5.5 / Apple's 44 pt. R5 opacity is never below 20 %, and a
 //      pressed control is drawn fully opaque. The controls may lie over the picture (the player's choice; the picture is not a control).
 //
@@ -321,10 +321,10 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
     const pt = Math.max(i.top, head ? head + 8 : 0);
     return { left, top: t, w: Math.max(0, rgt - left), h: Math.max(0, bot - t), vw, vh, dpr: win.devicePixelRatio || 1, pic: { left: i.left, top: pt, w: Math.max(0, vw - i.left - i.right), h: Math.max(0, vh - i.bottom - pt) } };
   }
-  // the floating fullscreen buttons (exit, speaker) are controls too (R3): nothing is put over them
+  // the floating fullscreen buttons (exit, speaker, the Debug corner of a phone held sideways) are controls too (R3): nothing is put over them
   function keepOutNow() {
     const out = [];
-    for (const e of [$('fullExit'), doc.querySelector('.audiobar.ab-float')]) if (e && vis(e)) { const r = e.getBoundingClientRect(); out.push({ left: r.left, top: r.top, w: r.width, h: r.height }); }
+    for (const e of [$('fullExit'), doc.querySelector('.audiobar.ab-float'), $('debugFull')]) if (e && vis(e)) { const r = e.getBoundingClientRect(); out.push({ left: r.left, top: r.top, w: r.width, h: r.height }); }
     return out;
   }
 

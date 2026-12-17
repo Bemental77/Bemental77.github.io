@@ -12,7 +12,12 @@
 // Import-safe in Node: nothing runs unless `document` exists.
 //
 // Test hook: window.__tacticsHub = { state: 'boot' | 'ready' | 'error', kind, error, seed, model(), view(), press(a), pointer(ev), tick(n), pause(v),
-//   hash(), commands(), replayHash(), frameHash(), canvasHash(), words(), said(), entry(), type(input), me(), account() }
+//   hash(), commands(), replayHash(), frameHash(), canvasHash(), words(), said(), entry(), type(input), me(), account(), debugParts(), debugRun() }
+//
+// THE DEBUG REPORT (debug_report.js, debug_ui.js): the Controls panel's "Debug report" button (and a Debug button where Controls is hidden: fullscreen held sideways, fullscreen on a PC)
+// downloads one JSON file: the version, the rules and their features, the save schema, the device, the scene, THE BATTLE (its seed and every command,
+// which tools/pokemonTactics_debug_replay.mjs replays in Node), the saves as stored, the last errors with their stacks, the recent input, the sound and
+// the frame timing. Nothing is sent anywhere; no ROM bytes are in it. The rings it reads are filled here (loopFault, the presses, the clock).
 //
 // THE ARENA ACCOUNT (account.js): the page opens the Arena's own profile store (pokemonarena/js/store.js, the same IndexedDB as /pokemonarena/) and
 // hands the active trainer to the campaign (C.setMe): the world-map marker, the battle intro's front figure, the TRAINER screen. SAVE there writes back
@@ -23,7 +28,7 @@ import { loadVerifiedRom } from '../../pokemonarena/js/romfetch.js';
 import { describeRomError, showRomError } from '../../pokemonarena/js/rom_error.js';
 import { fitPicture, createFullscreen, stackBelow } from '../../pokemonarena/js/screenfit.js';
 import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
-import { hintFor } from '../../pokemonarena/js/hints.js';
+import { deviceAfter, helpScreenOf, helpList, listText, guideRows, sideRoom, fullRoom } from './ctrlhelp.js';   // THE KEYS LIST + the Controls panel's guide
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
@@ -32,6 +37,10 @@ import { GAME_VERSION } from './version.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
 import { createPresenter, keyOf } from './present.js';
+import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';
+import { SAVE_SCHEMA, SAVE_SCHEMAS_READ } from './progress.js';
+import { createDebugLog, sceneOf, battleOf, safe } from './debug_report.js';
+import { createDebugUi } from './debug_ui.js';
 import { pcFullScale, pageKeyOf, PAGE_KEY_CODES, createPcOverlay } from './pcfull.js';   // FULLSCREEN ON A PC + the page's own keys (volume, fullscreen)
 import { createPadLayout } from './padlayout.js';   // THE PLAYER'S OWN TOUCH-CONTROLS LAYOUT + its editor (Controls > Edit touch controls, or hold an empty spot)
 
@@ -61,6 +70,7 @@ async function main() {
   const canvas = $('hub'), ctx = canvas.getContext('2d', { alpha: false });
   const els = { exportBtn: $('exportBtn'), importBtn: $('importBtn'), boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
   const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null, version: GAME_VERSION };
+  const dlog = createDebugLog({ now: () => performance.now() });           // THE DEBUG REPORT's rings (faults, console, input, frames)
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
@@ -70,7 +80,7 @@ async function main() {
 
   /* ---- VERSUS (versus_boot.js, loaded on first use): while it is open it owns the picture and the input; leaving returns to the title ---- */
   let vs = null, vsSha = '';
-  let hintMode = 'game', repaintHint = null;     // the hint under the picture: 'game' | VERSUS 'lobby' | VERSUS 'battle' (draw() repaints it on a change)
+  let hintMode = 'game';                         // the keys list's VERSUS mode: 'game' | VERSUS 'lobby' | VERSUS 'battle' (draw() follows it)
   const vsOn = () => !!(vs && vs.active());
   async function openVersus(at) {
     try {
@@ -110,6 +120,81 @@ async function main() {
   const pcOverlay = createPcOverlay({ doc: document, win: window, top: els.top });
   let mixFns = null;                                                           // audio_mixer.js { toPercent, fromPercent, VOLUME_STEP }, once the sound is up
   const pcFullWanted = () => { const b = document.body.dataset; const de = document.documentElement; return b.full === '1' && !touchPad && b.state !== 'error' && !(de.clientWidth > window.innerHeight && window.innerHeight < 560); };
+  /* ---- THE KEYS LIST (ctrlhelp.js): one action a line, the bound key as a key cap + plain words, for the SCREEN in use and the DEVICE CLASS in use
+   *      (keyboard / controller / touch; a mouse never changes it, so the list does not flip). On a PC window with room it is a panel BESIDE the picture
+   *      (body[data-keys="side"]; the picture never gets smaller than it was with the old line under it: ctrlhelp.js sideRoom), else it is under the picture
+   *      (data-keys="below"); in PC fullscreen it sits in the black margin when that is wide enough (fullRoom), else it is hidden ("off"). Its Hide / Keys
+   *      button is remembered (localStorage tactics.keyshelp). A touch screen keeps its layout (the pad is on, the line hidden, as before). ---- */
+  const KEYS_HIDE_KEY = 'tactics.keyshelp', NOTE_KEY = 'tactics.ctlnote';
+  const local = (() => { try { return window.localStorage; } catch (_e) { return null; } })();
+  const lget = (k) => { try { return local ? local.getItem(k) : null; } catch (_e) { return null; } };
+  const lput = (k, v) => { try { if (local) local.setItem(k, v); } catch (_e) { /* storage refused: it lasts this visit */ } };
+  // note: the title's once-only pointer to the Controls button (drawn in the picture); noteShown: it has been on the screen, so leaving the title retires it
+  const kh = { device: 'keyboard', screen: 'menu', hidden: lget(KEYS_HIDE_KEY) === '0', sig: '', list: null, note: lget(NOTE_KEY) !== '1', noteShown: false, helpSig: '' };
+  const khIo = {
+    glyph: (a, d) => { try { return input ? input.glyph(a, d) : ''; } catch (_e) { return ''; } },
+    codes: (a) => { try { return (input.bindings.get().keyboard || {})[a] || []; } catch (_e) { return []; } },
+    label: (c) => { try { return input.keyLabel(c); } catch (_e) { return c; } },
+  };
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
+  const capsEl = (caps) => { const s = mk('span', 'kh-caps'); caps.forEach((c, i) => { if (i) s.append(mk('span', 'kh-or', '/')); s.append(mk('kbd', null, c)); }); return s; };
+  function khPaint(force) {
+    const keysEl = els.keys; if (!keysEl) return;
+    const list = helpList(kh.screen, kh.device, khIo), sig = JSON.stringify([list, kh.hidden]);
+    if (!force && sig === kh.sig) return;
+    kh.sig = sig; kh.list = list;
+    const H = HINTS.help;
+    const tog = mk('button', 'kh-tog', kh.hidden ? H.show : H.hide);
+    tog.type = 'button'; tog.id = 'keysToggle'; tog.setAttribute('aria-expanded', kh.hidden ? 'false' : 'true'); tog.setAttribute('aria-label', kh.hidden ? H.showLabel : H.hideLabel); tog.title = tog.getAttribute('aria-label');
+    tog.addEventListener('click', (e) => { khHide(!kh.hidden); if (e.detail > 0) setTimeout(focusCanvas, 0); });
+    const head = mk('div', 'kh-head');
+    if (!kh.hidden) { const t = mk('span', 'kh-title', list.title); if (list.device !== 'keyboard') t.prepend(mk('span', 'kh-dev', list.head + ': ')); head.append(t); }
+    head.append(tog);
+    const parts = [head];
+    if (!kh.hidden) {
+      const ul = mk('ul', 'kh-list');
+      for (const r of list.rows) { const li = mk('li'); li.dataset.keys = r.keys; li.append(capsEl(r.caps), mk('span', 'kh-do', r.text)); ul.append(li); }
+      parts.push(ul);
+      if (list.mouse) parts.push(mk('p', 'kh-mouse', list.mouse));
+    }
+    keysEl.replaceChildren(...parts);
+    keysEl.dataset.device = list.device; keysEl.dataset.screen = list.screen; keysEl.dataset.hintSource = list.device;
+    keysEl.setAttribute('aria-label', (list.device === 'keyboard' ? list.head : list.head) + ': ' + list.title);
+  }
+  // THE TOUCH PAD'S NAMES (words.js HINTS.pad): each button's aria-label and title say what it does, starting with the word printed on it
+  for (const [btn, t] of Object.entries(HINTS.pad)) { const e = document.querySelector('.pbtn[data-btn="' + btn + '"]'); if (e) { e.setAttribute('aria-label', t); if (!/^(up|down|left|right)$/.test(btn)) e.title = t; } }
+  function khHide(v) { kh.hidden = !!v; lput(KEYS_HIDE_KEY, kh.hidden ? '0' : '1'); khPaint(); fit(); }
+  // the screen changed: the list follows (its height may change; nothing else moves: beside the picture it is its own column, under it it holds its height)
+  function khScreen(s) { if (s !== kh.screen) { kh.screen = s; khPaint(); } }
+  // a real change of device class (keyboard <-> controller <-> touch): the list in that device's words. No re-fit here: the pad's own switch (padTo) re-fits
+  // after its delay, and keyboard <-> controller lays out the same
+  function khDevice(d) { if (d !== kh.device) { kh.device = d; khPaint(); khApplyHelp(); } }
+  // THE KEY HINTS IN THE PICTURE (ctrlhelp.js pictureHints, drawn by campaign_screen.js): the bound A and START keys on a keyboard only; the title's note
+  function khApplyHelp() {
+    if (!G || typeof G.setHelp !== 'function') return;
+    const h = { keys: kh.device === 'keyboard' ? { a: khIo.glyph('a', 'keyboard'), start: khIo.glyph('start', 'keyboard') } : null, note: kh.note };
+    const sig = JSON.stringify(h); if (sig === kh.helpSig) return;
+    kh.helpSig = sig; G.setHelp(h);
+  }
+  function khPlace(mode) {
+    const b = document.body, k = els.keys; if (!k) return;
+    if (b.dataset.keys !== mode) b.dataset.keys = mode;
+    b.dataset.keyshide = kh.hidden ? '1' : '0';
+    const play = document.getElementById('play');
+    if (mode === 'side') { if (play && k.parentElement !== play) play.appendChild(k); }
+    else if (els.status && k.previousElementSibling !== els.status) els.status.after(k);
+    if (mode !== 'full') { k.style.left = ''; k.style.top = ''; k.style.width = ''; }
+  }
+  // the room beside the picture in a PC window (fitPicture's own measures: the body's gutters, the canvas border, the header, the status line)
+  function sideRoomNow() {
+    const de = document.documentElement, vw = de.clientWidth, vh = window.innerHeight;
+    if (vw > vh && vh < 560) return null;                                      // a phone held sideways (fitPicture's landscape)
+    const px = (v) => parseFloat(v) || 0, bs = window.getComputedStyle(document.body), cs = window.getComputedStyle(canvas);
+    const topH = els.top ? els.top.offsetHeight : 0;
+    const availW = vw - px(bs.paddingLeft) - px(bs.paddingRight) - px(cs.borderLeftWidth) - px(cs.borderRightWidth);
+    const availH = vh - (topH > 0 ? topH + 16 : 0) - stackBelow(window, [els.status]) - 12;
+    return sideRoom({ availW, availH, dpr: window.devicePixelRatio || 1 }, kh.hidden);
+  }
   // THE TOUCH-CONTROLS LAYOUT (padlayout.js): every fit lays the STANDARD layout out (clear, then fitPicture), and then the player's own layout for this
   // orientation, if one is saved, is put over it (apply). While the editor is open the game is paused and ignores input, as behind the Controls panel.
   const padLayout = createPadLayout({ doc: document, win: window, storage: (() => { try { return window.localStorage; } catch (_e) { return null; } })(), words: HINTS.padEdit,
@@ -119,12 +204,18 @@ async function main() {
   function fit() {
     const pc = pcFullWanted(), body = document.body;
     if (pc) body.dataset.pcfull = '1'; else delete body.dataset.pcfull;          // first: the lines under the picture are measured as the layout they are in
+    const ready = body.dataset.state === 'ready';
+    const side = ready && !pc && !touchPad && kh.device !== 'touch' ? sideRoomNow() : null, beside = !!(side && side.side);
+    khPlace(pc ? 'full' : beside ? 'side' : 'below');
     padLayout.clear();
-    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: document.body.dataset.state === 'ready' ? (touchPad ? 44 : stackBelow(window, [els.status, els.keys])) : 0 });
+    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: ready ? (touchPad ? 44 : stackBelow(window, beside ? [els.status] : [els.status, els.keys])) : 0 });
+    if (beside) { canvas.style.width = side.scale.cssW + 'px'; canvas.style.height = side.scale.cssH + 'px'; hook.scale = side.scale; }
     if (pc) {
-      const s = pcFullScale({ vw: document.documentElement.clientWidth, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
+      const vw = document.documentElement.clientWidth, s = pcFullScale({ vw, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
       canvas.style.width = s.cssW + 'px'; canvas.style.height = s.cssH + 'px'; canvas.style.left = s.left + 'px'; canvas.style.top = s.top + 'px';
       hook.scale = s;
+      const fr = ready && kh.device !== 'touch' ? fullRoom({ vw, picLeft: s.left, picW: s.cssW, picTop: s.top }, kh.hidden) : { show: false };
+      if (fr.show && els.keys) { khPlace('full'); els.keys.style.left = fr.left + 'px'; els.keys.style.top = fr.top + 'px'; els.keys.style.width = fr.width + 'px'; } else khPlace('off');
     } else { canvas.style.left = ''; canvas.style.top = ''; padLayout.apply(); }
     pcOverlay.on(pc);
   }
@@ -137,11 +228,14 @@ async function main() {
   for (const b of [$('fullBtn'), $('fullExit')]) if (b) b.addEventListener('click', () => setTimeout(focusCanvas, 0));
   document.addEventListener('fullscreenchange', () => setTimeout(fit, 120)); document.addEventListener('webkitfullscreenchange', () => setTimeout(fit, 120));
 
+  /* ---- THE DEBUG REPORT's buttons (the Controls panel's, the fullscreen corner's, the PC fullscreen overlay's): wired before the ROM loads, so a ROM error can be reported too ---- */
+  const dbg = createDebugUi({ doc: document, win: window, log: dlog, collect: () => collectDebug(), hook });
+  for (const id of ['debugBtn', 'debugFull', 'debugPc']) { const b = $(id); if (b) b.addEventListener('click', () => setTimeout(() => { if (!dbg.open()) focusCanvas(); }, 0)); }
   // THE PAGE'S OWN KEYS (pcfull.js pageKeyOf): F = fullscreen, - / = = master volume down / up (O = mute is the Arena sound system's). A key the player has
   // bound to a game action stays that action's; nothing here while a panel, a text entry or the Controls panel's key capture has the keyboard.
   window.addEventListener('keydown', (e) => {
     const what = pageKeyOf(e);
-    if (!what || e.defaultPrevented || dialogOpen || e.isComposing || e.keyCode === 229) return;
+    if (!what || e.defaultPrevented || dialogOpen || dbg.open() || e.isComposing || e.keyCode === 229) return;
     if (what === 'full' && e.repeat) return;
     try { if (typeof inputMod.isTextTarget === 'function' && e.target && e.target !== document.body && inputMod.isTextTarget(e.target)) return; } catch (_e) { /* ignore */ }
     if ((G && typeof G.entry === 'function' && G.entry()) || (vsOn() && vs.wantsText())) return;
@@ -161,11 +255,24 @@ async function main() {
     if (typeof audio.sys.toast === 'function') audio.sys.toast(HINTS.page.volume.replace('{P}', String(next)) + (mx.muted() ? HINTS.page.muted : ''));
     pcOverlay.poke();
   });
-  // the audio bar folded to its speaker button (a touch screen, a narrow window): a press outside it closes it again
+  // ESC LEAVES THE PC FULLSCREEN LAYOUT when the browser is not in its own fullscreen (then the browser did not take Esc itself): after a reload that kept
+  // the layout (screenfit.js remembers it for the tab, and the browser can re-enter its fullscreen only from a gesture, which Esc is not), or where the
+  // browser refused it. Taken in the capture phase, before the input layer reads Esc as B. Not while a panel, a text entry or a key capture has the keyboard.
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.repeat || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || dialogOpen) return;
+    const fs = hook.fullscreen;
+    if (document.body.dataset.pcfull !== '1' || !fs || !fs.on() || fs.real()) return;
+    if ((G && typeof G.entry === 'function' && G.entry()) || (vsOn() && vs.wantsText()) || (input && input.capturing)) return;
+    e.preventDefault(); e.stopPropagation();
+    fs.leave(); setTimeout(focusCanvas, 0);
+  }, true);
+  // the audio bar folded to its speaker button (a touch screen, a narrow window): a press outside it closes it again. A press on the PICTURE that closes it
+  // is only that: it does not also reach the game (it would choose a cell / a row the player never meant to)
   document.addEventListener('pointerdown', (e) => {
     const bar = document.getElementById('audioBar');
     if (!bar || !bar.classList.contains('ab-open') || bar.contains(e.target)) return;
     bar.classList.remove('ab-open'); const f = bar.querySelector('.ab-fold'); if (f) f.setAttribute('aria-expanded', 'false');
+    if (e.target === canvas) { e.preventDefault(); e.stopPropagation(); hook.foldSwallowed = (hook.foldSwallowed || 0) + 1; focusCanvas(); }
   }, true);
 
   /* ---- the Controls panel (the Arena's shared dialog) ---- */
@@ -181,10 +288,34 @@ async function main() {
   let relabelObs = null;
   const ctlDlg = input ? createControlsDialog({
     input, enableDomNav: nav.enableDomNav, el: els.dialog,
-    onOpen: () => { dialogOpen = true; relabelControls(); addPageKeysRow(); addPadEditRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
+    onOpen: () => { dialogOpen = true; relabelControls(); addGuide(); addPageKeysRow(); addPadEditRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); addGuide(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
     onClose: () => { dialogOpen = false; if (relabelObs) relabelObs.disconnect(); setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); },
   }) : null;
-  async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); }
+  async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); addGuide(); }
+  // THE GUIDE at the top of the Controls panel: every control grouped (Moving, Choosing, Menus, Battle, Sound & screen), what it does IN THIS GAME, with its
+  // keyboard keys as key caps (every bound one), its controller button and its touch button. Built from the live bindings each time the shared panel
+  // redraws itself (a rebinding redraws it, the observer above puts the guide back), so it always says the keys in force.
+  function addGuide() {
+    const host = els.dialog && els.dialog.querySelector('#controlsHost');
+    if (!host || host.querySelector('#ctlGuide')) return;
+    const G0 = HINTS.guide, sec = mk('section'); sec.id = 'ctlGuide'; sec.setAttribute('aria-labelledby', 'ctlGuideH');
+    const h3 = mk('h3', null, G0.title); h3.id = 'ctlGuideH'; sec.append(h3);
+    const dev = (name, node) => { const d = mk('span', 'kg-dev'); d.append(mk('span', null, name + ':'), node); return d; };
+    for (const grp of guideRows(khIo)) {
+      sec.append(mk('h4', null, grp.group));
+      for (const r of grp.rows) {
+        const row = mk('div', 'kg-row'); row.dataset.guide = r.keys;
+        const keys = mk('div', 'kg-keys');
+        if (r.kb.length) { const k = mk('span'); r.kb.forEach((c, i) => { if (i) k.append(' '); k.append(mk('kbd', null, c)); }); keys.append(dev(G0.cols[0], k)); }
+        if (r.pad.length) keys.append(dev(G0.cols[1], mk('span', 'kg-pad', r.pad.join(' / '))));
+        if (r.touch) keys.append(dev(G0.cols[2], mk('span', 'kg-pad', r.touch)));
+        row.append(mk('div', 'kg-do', r.text), keys);
+        sec.append(row);
+      }
+    }
+    sec.append(mk('p', null, G0.mouse), mk('p', null, G0.rebind));
+    host.prepend(sec);
+  }
   // VIBRATION (Android Chrome has navigator.vibrate; iOS Safari does not, and there the row is not shown): a short buzz when a choice is refused,
   // the same moment the ROM's error sound plays. A toggle in the Controls panel, kept in tactics.vibrate (on by default where it exists).
   const VIB_KEY = 'tactics.vibrate';
@@ -546,7 +677,7 @@ async function main() {
       audio.stepVersus(b, a, busy ? null : action, !!a.menu);
     } catch (e) { loopFault('sound', e); }
   }
-  const press = (a) => { if (vsOn()) { vsRun(() => vs.press(a), a); return; } if (!camp) return; if (anim && anim.active()) { if (a === 'a' || a === 'b' || a === 'start') anim.skip(); return; } lastAction = a; run(G.press(camp, a)); };
+  const press = (a) => { if (vsOn()) { vsRun(() => vs.press(a), a); return; } if (!camp) return; if (anim && anim.holds()) { if (a === 'a' || a === 'b' || a === 'start') anim.skip(); return; } lastAction = a;   /* (hpanim) after the animation A moves the exchange's lines on */ run(G.press(camp, a)); };
   /* (F97) A-SWALLOW: the screen a battle's end opens (its story lines, EXP, items, RECRUIT, the loss, or the map after a retreat) takes no A / START
    * from a real key, pad or click for SWALLOW_MS after it appears, so the A still being mashed for the battle's last message cannot skip a line,
    * pick a recruit or open a menu. (The test hook's press is not a real input and is never swallowed.) */
@@ -554,10 +685,12 @@ async function main() {
   // present.js: while a screen change plays (a fade, the battle transition) no real input is taken -- the ROM locks the controls during its fades
   // (a test that has stopped the clock -- the hook's pause -- drives every frame itself: no transition can play out then, so none is started or blocks)
   const presBusy = () => !vsOn() && !hook.paused && pres.busy();
-  const realPress = (a) => { if (presBusy()) return; if (!swallowed(a)) press(a); };
-  const realPointer = (ev) => { if (presBusy()) return; if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
-  const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.active()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
-  const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
+  // (THE DEBUG REPORT) every real press / tap is logged with the scene it met, and a dropped one says why (a fade playing, the A-swallow)
+  const sceneNow = () => (vsOn() ? 'versus' : camp ? camp.scene + (model && model.mode ? '/' + model.mode : '') : null);
+  const realPress = (a) => { const why = presBusy() ? 'fade' : swallowed(a) ? 'swallow' : null; dlog.input('press', why ? a + ' (dropped: ' + why + ')' : a, sceneNow()); if (!why) press(a); };
+  const realPointer = (ev) => { const why = presBusy() ? 'fade' : ev.kind === 'click' && swallowed('a') ? 'swallow' : null; dlog.input(ev.kind, (ev.x | 0) + ',' + (ev.y | 0) + (why ? ' (dropped: ' + why + ')' : ''), sceneNow()); if (!why) pointer(ev); };
+  const pointer = (ev) => { if (ev.kind !== 'click') dlog.input(ev.kind, Number.isFinite(ev.x) ? (ev.x | 0) + ',' + (ev.y | 0) : null, sceneNow()); if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.holds()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
+  const typeText = (input) => { dlog.input('type', input && input.key ? input.key : 'char', sceneNow()); if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
   // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
   function openSound() { if (!audio || dialogOpen) return; audio.openPanel(() => focusCanvas()); }
 
@@ -565,17 +698,22 @@ async function main() {
   const img = new ImageData(SCREEN_W, SCREEN_H);
   let lastSpoken = '', renders = 0, presKey = null;
   function draw() {
-    const cut = !vsOn() && anim && anim.active() ? anim.render() : null;          // (tfix-4) the ROM move animation's cut-in
+    const cst = !vsOn() && anim && anim.active() && camp ? C.stage(camp) : null;
+    const cut = cst ? anim.render(cst.model, cst.game.tactics) : null;          // (tfix-4) the ROM move animation's cut-in ((hpanim) the HP on screen, this frame)
     const raw = cut || (vsOn() ? vs.render() : G.render(camp));
     if (!vsOn() && camp) presKey = keyOf(camp, !!cut);
     if (hook.paused && !vsOn() && camp) pres.reset();             // the clock stopped by the test hook: the picture as it is (see presBusy)
     const f = vsOn() || !camp ? raw : pres.frame(raw, presKey, () => C.battleInfo(camp));   // present.js: the fade / battle transition
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
     if (audio) { try { if (vsOn()) { const V = vs.V(); if (V) audio.updateVersus(V.state(), V.view()); } else audio.update(camp); } catch (e) { loopFault('sound', e); } }
-    if (!vsOn()) speak(C.view(camp));
-    // VERSUS: the hint under the picture follows the lobby / match (the battle keys only in a match)
+    const cv = !vsOn() && camp ? C.view(camp) : null;
+    if (cv) speak(cv);
+    // THE KEYS LIST follows the screen (the story overworld, a scene, a menu, a battle, the loss screen; VERSUS: the lobby or the match)
     const vk = vsOn() && vs.V() ? (vs.V().state().scene === 'battle' ? 'battle' : 'lobby') : 'game';
-    if (vk !== hintMode) { hintMode = vk; if (repaintHint) repaintHint(); }
+    hintMode = vk;
+    khScreen(helpScreenOf(cv, vk));
+    // the title's once-only pointer to the Controls button: retired when the player leaves a title it was drawn on
+    if (kh.note && camp && !vsOn()) { if (camp.scene === 'title') kh.noteShown = true; else if (kh.noteShown) { kh.note = false; lput(NOTE_KEY, '1'); khApplyHelp(); } }
   }
   // a plain-text mirror of the picture for screen readers (the canvas itself has only a static label)
   function speak(v) {
@@ -622,35 +760,17 @@ async function main() {
     hook.input = input;
     let padTimer = null;
     const padTo = (on) => { touchPad = on; clearTimeout(padTimer); padTimer = setTimeout(() => { padTimer = null; fit(); }, 450); };
-    input.on('source', (e) => { if (e.source === 'touch' && !touchPad) padTo(true); else if (e.source === 'mouse' && touchPad) padTo(false); });
-    if (els.keys) {
-      // the Arena's device hint (hints.js hintFor, as its watchHints paints it), plus what this game adds: END TURN and a foe's range, in the
-      // words of the device the player last used (input.glyph follows rebinding)
-      const keysEl = els.keys, first = keysEl.textContent;
-      // (words.js HINTS: what each control does in THIS game, in the glyphs of the device in use; an empty cell opens the MAP MENU -- it never ended
-      // the turn, as this line used to say -- and the stats key is named)
-      const tail = (src) => {
-        const g = (a) => { try { return input.glyph(a, src) || a.toUpperCase(); } catch (_e) { return a.toUpperCase(); } };
-        const fill = (t) => t.replace(/\{(A|B|X|L|R|START|SELECT)\}/g, (_x, k) => g(k.toLowerCase()));
-        if (hintMode === 'lobby') return src === 'keyboard' || src === 'gamepad' ? 'UP to the page name, then LEFT / RIGHT (or ' + g('l') + ' / ' + g('r') + '): squad page \u00b7 ' + g('start') + ': READY' : 'tap the page name: next squad page';
-        if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return fill(HINTS.battle);
-        if (src === 'keyboard' || src === 'gamepad') return fill(HINTS.keys);
-        if (src === 'touch') return HINTS.touch;
-        if (src === 'mouse') return HINTS.mouse;
-        return '';
-      };
-      const paint = (src) => { const t = hintFor(input, src, { menu: false, pad: () => touchPad }), x = t ? tail(src) : ''; keysEl.textContent = t ? t + (x ? ' \u00b7 ' + x : '') : first; keysEl.dataset.hintSource = t ? src : ''; };
-      input.on('source', (e) => paint(e.source));
-      repaintHint = () => { if (input.sourceKnown) paint(input.lastSource); };
-      input.on('bindings', () => { if (input.sourceKnown) paint(input.lastSource); });
-    }
+    input.on('source', (e) => { dlog.input('source', e.source, sceneNow()); if (e.source === 'touch' && !touchPad) padTo(true); else if (e.source === 'mouse' && touchPad) padTo(false); });
+    // THE KEYS LIST follows the DEVICE CLASS (ctrlhelp.js deviceAfter: the mouse never changes it) and the live bindings
+    input.on('source', (e) => khDevice(deviceAfter(kh.device, e.source)));
+    input.on('bindings', () => { khPaint(); khApplyHelp(); });
     const toLocal = input.mapClientToLogical(canvas, SCREEN_W, SCREEN_H);
     input.registerPointerTarget(canvas, { toLocal });
     const ARMS = ['up', 'down', 'left', 'right'];
     for (const b of document.querySelectorAll('[data-btn]')) if (!ARMS.includes(b.dataset.btn)) input.bindPad(b, b.dataset.btn);
     wireDpad();
     input.on('action', (e) => {
-      if (!e.pressed || e.native || dialogOpen) return;
+      if (!e.pressed || e.native || dialogOpen || dbg.open()) return;
       realPress(e.action);
     });
     // THE PICTURE'S POINTER (model.js pointer): the press is latched where it went down (the cell is read through the camera of that moment and the
@@ -660,7 +780,7 @@ async function main() {
     let gest = null, eatClick = false;
     const inStage = () => !!(camp && (camp.scene === 'battle' || camp.scene === 'quick'));
     input.on('pointer', (e) => {
-      if (dialogOpen || e.el !== canvas) return;
+      if (dialogOpen || dbg.open() || e.el !== canvas) return;
       if (vsOn()) {
         if (!e.inside) return;
         if (e.kind === 'move' || (e.kind === 'down' && e.source === 'touch')) pointer({ kind: 'move', x: e.x, y: e.y });
@@ -744,12 +864,12 @@ async function main() {
   }
 
   /* ---- the clock: a fixed 59.7275 Hz step whatever the display rate; nothing that throws in a frame stops it ---- */
-  function loopFault(where, e) { const msg = where + ': ' + String(e && e.message ? e.message : e); if (hook.loopError !== msg) { hook.loopError = msg; console.error('[tactics] a frame failed (' + where + ')', e); } }
+  function loopFault(where, e) { try { dlog.fault(where, e); } catch (_e) { /* never in the way */ } const msg = where + ': ' + String(e && e.message ? e.message : e); if (hook.loopError !== msg) { hook.loopError = msg; console.error('[tactics] a frame failed (' + where + ')', e); } }
   // [genre:tempo] begin -- the keys held down this frame (A, B and START never repeat, so a hold is read here, not counted from presses)
   const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start'), select: !!input.isDown('select'), dir: ['up', 'down', 'left', 'right'].find((d) => input.isDown(d)) || null /* (story) the overworld keeps walking */ } : null; } catch (_e) { return null; } };
   // [genre:tempo] end
   // (tfix-4) ONE STAGE FRAME: the ROM move animation decides first (anim.js: a cut-in holds the stage still while it plays; when it ends the strike
-  // lands at once), then the stage ticks
+  // goes to its contact frame), then the stage ticks -- (hpanim) under the battle scene, which stays up for the drain and the lines of the exchange
   function stageTick(held) {
     if (anim && camp && (camp.scene === 'battle' || camp.scene === 'quick') && camp.inner) {
       const st = C.stage(camp);
@@ -757,9 +877,9 @@ async function main() {
         let r = null;
         try { r = anim.frame(st.model, st.game.tactics, camp.anim || 'on'); } catch (e) { loopFault('anim', e); }
         if (r) { camp = { ...camp, inner: r }; model = r; }
-        if (anim.active()) return;
-      }
-    }
+        if (anim.holds()) return;                                    // (hpanim) after the animation the stage ticks under the battle scene
+      } else if (anim.active()) anim.reset();
+    } else if (anim && anim.active()) anim.reset();                 // (hpanim) the stage left while its battle scene was up: back to the screens
     run(G.tick(camp, held));
   }
   // ONE TICK OF THE CLOCK: the presenter moves one frame; while the OLD screen is still leaving (present.js holding()) the game does not run -- the
@@ -775,18 +895,64 @@ async function main() {
     let last = performance.now(), acc = 0;
     const loop = (now) => {
       requestAnimationFrame(loop);
+      const gap = now - last; let n = 0;
       try {
-        const dt = Math.min(250, now - last); last = now;
+        const dt = Math.min(250, gap); last = now;
         // the game PAUSES behind the Controls and SOUND panels (Fire Emblem / FFT / HGSS menus are modal: nothing plays out unseen -- a whole enemy
-        // phase used to resolve behind them); the clock restarts from zero when they close, so no time jumps. A VERSUS match is live: it keeps running.
-        const halted = dialogOpen && !vsOn();
-        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; clockTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
+        // phase used to resolve behind them) and behind the debug report's window; the clock restarts from zero when they close, so no time jumps.
+        // A VERSUS match is live: it keeps running.
+        const halted = (dialogOpen || dbg.open()) && !vsOn();
+        if (!document.hidden && !hook.paused && !halted) { acc += dt; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; clockTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
         else acc = 0;
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
+      try { dlog.frame(now, gap, n, performance.now() - now); } catch (_e) { /* never in the way */ }
     };
     try { draw(); } catch (e) { loopFault('draw', e); }
     requestAnimationFrame(loop);
+  }
+
+  /* ---- THE DEBUG REPORT's content, taken at the press (debug_report.js REPORT_FIELDS; every part is guarded: one failing part never loses the file) ---- */
+  function collectDebug() {
+    const at = Date.now(), snap = dlog.snapshot(), ls = (() => { try { return window.localStorage; } catch (_e) { return null; } })();
+    const keysOf = (test) => { const o = {}; try { for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (test(k)) o[k] = ls.getItem(k); } } catch (_e) { /* storage blocked */ } return o; };
+    const isSave = (k) => /^tactics\.(campaign\.v1|suspend\.v1|stats\.)/.test(k);
+    const st = camp && C ? safe(() => C.stage(camp), null) : null;
+    const quickGame = camp && camp.scene === 'quick' && G ? G.quick : null;
+    const vv = window.visualViewport;
+    const mq = (q) => { try { return window.matchMedia(q).matches; } catch (_e) { return null; } };
+    return {
+      at,
+      game: { version: GAME_VERSION, rulesVersion: RULES_VERSION, genreRules: GENRE_RULES, features: RULE_FEATURES.slice(), saveSchema: SAVE_SCHEMA, saveSchemasRead: SAVE_SCHEMAS_READ.slice(),
+        state: hook.state, kind: hook.kind, error: hook.error, seed: hook.seed === undefined ? null : hook.seed, zones: G ? safe(() => C.order.slice(), null) : null,
+        regionErrors: G ? safe(() => ({ ...G.regionErrors }), null) : null, story: !/[?&]story=0\b/.test(location.search), accountReady: !!hook.accountReady, accountStatus: hook.accountStatus || null },
+      rom: { note: 'no ROM bytes: the SHA-256 of each ROM only', soulgold: hook.sha256 ? { sha256: hook.sha256, cached: !!(hook.rom && hook.rom.cached), verified: !!(hook.rom && hook.rom.verified) } : null,
+        uv: hook.uv ? { state: hook.uv.state, sha256: hook.uv.sha256 || null, cached: hook.uv.cached === undefined ? null : !!hook.uv.cached, error: hook.uv.error || null } : null, uvSaveBlocked: !!hook.uvSaveBlocked },
+      device: safe(() => ({ ua: navigator.userAgent, platform: navigator.platform || null, language: navigator.language || null, dpr: window.devicePixelRatio || 1,
+        viewport: { innerW: window.innerWidth, innerH: window.innerHeight, clientW: document.documentElement.clientWidth, clientH: document.documentElement.clientHeight,
+          visual: vv ? { w: Math.round(vv.width), h: Math.round(vv.height), scale: vv.scale } : null },
+        screen: { w: screen.width, h: screen.height, availW: screen.availWidth, availH: screen.availHeight, orientation: screen.orientation ? screen.orientation.type : null },
+        touchPoints: navigator.maxTouchPoints | 0, coarse: coarse(), hover: mq('(hover: hover)'), standalone: mq('(display-mode: standalone)'), cores: navigator.hardwareConcurrency || null,
+        memoryGB: navigator.deviceMemory || null, online: navigator.onLine })),
+      page: safe(() => ({ path: location.pathname, search: location.search, state: document.body.dataset.state, layout: document.body.dataset.layout, pad: document.body.dataset.pad, edge: document.body.dataset.edge || null,
+        fullscreen: { wanted: document.body.dataset.full === '1', real: !!(document.fullscreenElement || document.webkitFullscreenElement), element: (() => { const f = document.fullscreenElement || document.webkitFullscreenElement; return f ? f.tagName.toLowerCase() + (f.id ? '#' + f.id : '') : null; })() },
+        scale: hook.scale || null, canvasCss: [canvas.style.width, canvas.style.height], hidden: document.hidden, focus: document.hasFocus(), active: document.activeElement ? (document.activeElement.id || document.activeElement.tagName.toLowerCase()) : null,
+        dialogOpen, versus: vsOn(), paused: !!hook.paused, crossOriginIsolated: !!window.crossOriginIsolated, uptimeMs: Math.round(performance.now()), note: els.note && !els.note.hidden ? els.note.textContent : null })),
+      scene: safe(() => ({ ...sceneOf({ camp, C, model, T, versus: vsOn(), paused: !!hook.paused, dialogOpen, present: pres.state(), anim: anim ? anim.state() : null }),
+        renders, frameHash: camp && G ? safe(() => fnv(G.render(camp).rgba), null) : null, canvasHash: safe(() => fnv(ctx.getImageData(0, 0, SCREEN_W, SCREEN_H).data), null),
+        entryOpen: G ? !!safe(() => G.entry(), null) : false })),
+      battle: safe(() => battleOf({ camp, C, model, T, game: st ? st.game : quickGame })),
+      save: safe(() => ({ schema: SAVE_SCHEMA, keys: keysOf(isSave), now: camp && C ? safe(() => C.saveRecord(camp), null) : null,
+        written: { campaign: hook.campaignSaved | 0, quick: hook.saved | 0 }, failed: !!saveFailed, ownerLost: !!ownerLost, away: hook.away || null, persisted: hook.persisted === undefined ? null : hook.persisted, badSave: !!hook.badSave })),
+      settings: safe(() => ({ local: keysOf((k) => /^tactics\./.test(k) && !isSave(k)), session: (() => { try { return { [FULL_KEY]: session ? session.getItem(FULL_KEY) : null }; } catch (_e) { return null; } })(),
+        speed: camp ? camp.speed === undefined ? null : camp.speed : null, anim: camp ? camp.anim || null : null, tick: camp ? camp.tick === undefined ? null : camp.tick : null, vibrate: canVibrate ? vibrateOn() : null })),
+      errors: { faults: snap.faults, console: snap.console, loopError: hook.loopError || null, soundError: hook.soundError || null, animError: hook.animError || null, accountError: hook.accountError || null,
+        uvError: hook.uv && hook.uv.error ? hook.uv.error : null, site: safe(() => (window.DebugReport && window.DebugReport.errors ? window.DebugReport.errors.slice(-20) : null), null) },
+      input: { ...snap.input, source: input ? safe(() => (input.sourceKnown ? input.lastSource : null), null) : null, touchPad, held: heldNow(), dpad: hook.dpad ? safe(() => hook.dpad.held(), null) : null,
+        gamepads: safe(() => (navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean).map((g) => ({ id: g.id, mapping: g.mapping, connected: g.connected })) : []), null) },
+      audio: { ready: !!audio, state: audio ? safe(() => audio.state(), null) : null, error: hook.soundError || null, anim: anim ? safe(() => anim.state(), null) : null, animError: hook.animError || null },
+      timing: { ...snap.frames, gbaFps: GBA_FPS, stepMs: Math.round(STEP_MS * 1000) / 1000, renders, hidden: document.hidden, present: safe(() => pres.state(), null) },
+    };
   }
 
   /* ---- the test hook ---- */
@@ -799,7 +965,7 @@ async function main() {
       view: () => (model ? T.view(model) : C.view(camp)),
       campaign: () => camp,
       cview: () => C.view(camp),
-      press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
+      press: (a) => { dlog.input('press', a, sceneNow(), false); press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
       tick: (n = 1, held = null) => { for (let i = 0; i < n; i++) { clockTick(held || heldNow() /* [genre:tempo] */); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
       type: (input) => { typeText(input); return G.entry(); },
@@ -830,9 +996,14 @@ async function main() {
       dialogOpen: () => dialogOpen,
       openControls,
       pcfull: () => ({ on: document.body.dataset.pcfull === '1', ...pcOverlay.state(), scale: hook.scale }),
+      // THE KEYS LIST: what it shows and where (ctrlhelp.js), the key hints handed to the picture, and its Hide / Keys switch
+      keysHelp: () => ({ device: kh.device, screen: kh.screen, hidden: kh.hidden, mode: document.body.dataset.keys || '', room: sideRoomNow(), list: kh.list, text: kh.list ? listText(kh.list) : '', help: G && G.help ? G.help() : null, note: kh.note }),
+      setKeysHidden: (v) => khHide(v),
       audio: () => (audio ? audio.state() : null),
       anim: () => (anim ? anim.state() : null),
     });
+    hook.debugParts = () => collectDebug();                            // THE DEBUG REPORT (tests): the parts a press would take now
+    hook.debugRun = () => dbg.run().then((r) => ({ name: r.name, bytes: r.text.length }));
     Object.defineProperty(hook, 'renders', { get: () => renders, configurable: true });
   }
 
@@ -916,6 +1087,8 @@ async function main() {
       hook.note = msg;
     }
     touchPad = coarse();
+    kh.device = touchPad ? 'touch' : 'keyboard';                 // before any input: a touch screen's words, else the keyboard's (a PC player needs the keys first)
+    khPaint(true); khApplyHelp();
     fit();
     wireInput();
     hook.state = 'ready'; hook.kind = null; hook.error = null; hook.sha256 = sha256;

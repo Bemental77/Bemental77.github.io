@@ -308,6 +308,56 @@ the middle of a stage resumes in the middle, the same sim hash); after a stage, 
 or fails any check (`progress.js decodeSave`: schema, kind, every species known, levels 1-100, the battle's stage not past the progress, its deploy
 indexes in range, its commands a list) is never loaded: it is moved to `tactics.campaign.v1.bad` and the title offers no CONTINUE for it.
 
+## Where a trainer battle starts (rule feature `meet`; site choice)
+
+<!-- [meet:stage] --> The owner: "yeah starting trainer battles all the waayyyy fucking far away is not really cool", then "some area yes, we need a
+place to battle for sure". So a TRAINER battle (every story stage: the rivals, the gyms, the route and tower trainers, Johto and Kanto) opens with the
+two sides a short walk apart, with open ground between them to move, flank and use height and facing on, crossed in one or two turns
+(`meet.js`, called by `game.js buildCampaignStage`).
+
+| | | Source |
+|---|---|---|
+| The GAP | the least walking cost from any of your deploy tiles to a free cell next to a foe, for a plain ground walker: the ROM step rule ("Moving": walls, one-way ledges, heights, no water, tall grass and sand 2 a step) and, under the feature `fh`, the climbing cost; foes block | **site choice** |
+| Minimum gap | **GAP 3** and **no deploy tile within 3 cells of a foe** (Manhattan distance 4 or more): at least three cells of open ground between the sides. No unit starts next to a foe, and you still move first with no foe able to hit you before you act | **site choice** |
+| Maximum distance | **GAP 4**: a MOV 4 unit on the nearest tile walks next to the nearest foe and strikes on turn 1; a MOV 3 unit on turn 2. Only the nearest foe is this close: the rest of the trainer parties stay where the map puts them, so the battle still spreads over the map | **site choice** |
+| Where the map forbids it | Kanto, Viridian Forest (DOUG): every cell around the trainer is the ROM's tall grass (2 a step), so 4 cells apart is a GAP of 6, crossed in 2 turns. The stage opens at the least GAP the map allows (searched up to 16) | ROM map |
+| How (most stages) | **you walk up**: your deploy area moves along the map from the stage's own ROM entry (its warp or entry cell) to the first cell, in walking order from that entry, whose deploy tiles open in the band. The trainers stay on their ROM objects (their sprites where the map has them), as when a ROM trainer sees you and you meet. A stage whose entry already opens in the band keeps it | ROM positions + **site choice** |
+| How (DEFEND) | a DEFEND stage starts you on the mark you hold, so you stay: the trainer whose party is the nearest walk away walks up instead, its party starting around the first cell, in walking order from its ROM object, that opens in the band (its intro line is read with the camera on it there). Kanto on Ultra Violet: Route 3 west | **site choice** |
+| Always kept | every foe (and the SEIZE / DEFEND mark) that could be reached on foot from your first tile before still can be; no foe starts on a deploy tile or on the mark; the deploy tiles are found exactly as the start spreads units (breadth-first, no unit directly above or below another) | **site choice** |
+| Deterministic | the opening is a function of the stage alone (its ROM map, its trainers' cells, how many you deploy): not of the battle seed, and not of who is deployed (slot k always starts on tile k) | **site choice** |
+| Saves | a battle saved before the feature (its feature list has no `meet`) is built on the old opening, so its replay and its CONTINUE are unchanged | **site choice** |
+| The foes' AI | unchanged. A ZONE party ("Foe AI tags") sleeps until one of your units stands in a cell it could hit, so a ZONE party that now starts with one of your units inside its reach is awake from the first enemy phase (Route 30: the nearest party is; the farther one is not); one that does not still sleeps until you come | **site choice** |
+| Not moved | wild battles (their own rule, `near`: "Wild placement"), the title's QUICK BATTLE (its own one-stage builder, `game.js buildGame`: still the M1 opening, a GAP of 20) and VERSUS (its own builder, both peers on the map's two anchors) | |
+
+Before and after (seed 1, the zone's three starters + one, `tools/pokemonTactics_meet_test.mjs` prints the table): before, the GAP was 2 to 74 (the
+first strike on turn 1 to 19; Sprout Tower 3F opened only 3 cells from a foe); after, 3 or 4 on every stage but Viridian Forest DOUG (6), the first
+strike on turn 1 (19 stages) or turn 2 (9: a MOV 3 unit on the nearest tile, or DOUG).
+
+## The ground a trainer battle is fought on (rule feature `win`; site choice)
+
+<!-- [win:stage] --> The owner: "the trainer battle smaller location should be around where the trainer is from the ROM, locations vary from where they
+are kind of thing". So a TRAINER battle is fought on a WINDOW: a smaller piece of the stage's ROM map CUT AROUND WHERE ITS TRAINERS STAND in the ROM
+(their object events), so each trainer's battle is fought on the ground around that trainer (`win.js`, called by `game.js buildCampaignStage`).
+"Where a trainer battle starts" (`meet`) still holds inside it: open ground between the sides, crossed in one or two turns.
+
+| | | Source |
+|---|---|---|
+| What the window holds | every trainer on the map at the start, on its ROM cell (its sprite where the map has it), and the SEIZE / DEFEND mark, with 2 cells of ground around them where the stage's rect allows. A trainer who comes later as a REINFORCEMENT is not one of them: a reinforcement whose ROM door is outside the window comes in at the window cell nearest that door | ROM positions + **site choice** |
+| Size | **17 x 12 cells** (a little more than one 15 x 10 picture, so the camera still moves), grown to hold the trainers and the mark, **at most 20 x 14** (trainers far apart: below), never more than the stage's rect (a 13-wide gym stays 13 wide). Big enough for both parties: the most crowded cut stage, Sprout Tower 3F, starts 4 of yours and 7 foes on 17 x 14 = 238 cells | **site choice** |
+| Where | centred on the trainers, leaning up to 4 cells (and at most a quarter of its size) toward the stage's ROM entry -- the side you walk in from -- so the ground you meet them on is in it; kept inside the rect. When that window would cut a walk you need, the nearest other placement (then 20 x 14) that keeps it is taken | **site choice** |
+| Your side | you come in where your walk from the stage's ROM entry first enters the window (the entry itself when it is inside), on a piece of ground from which every trainer and the mark can be walked to inside the window; from there `meet` places your deploy tiles (3 to 4 walking steps from the nearest foe, none within 3 cells) | ROM entry + **site choice** |
+| Outside the window | **cut**: those cells are not part of the battle. They cannot be walked on, they are not drawn, and the camera (and the MAP overview) stops at the window's edge. The window's cells are the ROM's as they are: tiles, collision, heights, ledges, water, tall grass, gym walls | **site choice** |
+| Kept | every foe and the mark that could be walked to before still can be; the window opens as close as the whole map did (meet's band, or the least GAP the map allows), else the stage keeps its own rect | **site choice** |
+| Several trainers far apart | one window holds every trainer on the map at the start. When they do not fit in 20 x 14 even with one cell around them, the window on that axis is the smallest piece of the map holding them with 2 cells around them (Johto Route 30: 17 x 25 of its 18 x 36; Kanto Route 4: 17 x 17 of 26 x 17); the other axis keeps the rule above | **site choice** |
+| Deterministic | a function of the stage alone (its ROM map, its trainers, its entry, how many you deploy): not of the battle seed or of who is deployed | **site choice** |
+| Saves | a battle saved before the feature (its feature list has no `win`) is fought on the stage's own rect, so its replay and CONTINUE are unchanged | **site choice** |
+| Not cut | wild battles (`near`: "Wild placement"), the title's QUICK BATTLE and VERSUS (their own builders) | |
+
+Stages on their own rect (`tools/pokemonTactics_win_test.mjs` prints every stage's trainer cells, window, your cells and the foes'): Viridian
+Forest north on Ultra Violet (its two trainers stand 17 rows apart: no smaller piece of the forest holding both keeps your walk to both of them inside
+it) and Kanto Cerulean Gym MISTY (no window opens as close as the gym does: the pool's walkway, where you meet her party, and its island path join only
+at the door row). The other 26 trainer stages are cut.
+
 ## The world map (world v1)
 
 Between battles you are on **the world map**: the game's own region (fly) map, decoded from the ROM, with a node for each place of the story so far.
@@ -652,6 +702,10 @@ in the order they will act; the one that acts next is underlined in red and name
 - INPUT: A advances / talks / reads, holding B fast-forwards a scene (text at once, everything 4x) and runs when walking; START skips the scene (the
   script runs on with every wait done at once -- every var, flag, item and Pokemon still happens -- and stops at a choice, which the player answers,
   and at a battle); START when nothing runs opens the menu (CHRONICLE, PARTY, SAVE, WORLD MAP, TITLE); SELECT opens the Chronicle.
+  START (P, a pad's START, the phone's MENU, a held direction or not) WHILE WALKING (1.0.3) is kept: the step finishes, then the menu opens and the
+  held direction waits for it (ROM: pokefirered field_control_avatar.c -- START is taken on a tile, after the map's ON_FRAME scripts and the
+  step's coord event / warp). A step that starts a ROM script, a warp or a fade drops it; during a script's textbox START skips the scene; during
+  a fade nothing is kept. B from PARTY or the Chronicle comes back to the menu on that row; a tap on a row picks it, a tap off the menu closes it.
 - THE CHRONICLE: EVENTS lists every beat seen, named by its first ROM line; A plays it again from the moment it began (nothing it does is kept).
   LOG lists the last 200 ROM messages shown. The save keeps ADDRESSES only; the text is decoded from the ROM each time.
 - SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 5 (progress.js). A run saved before the
@@ -915,3 +969,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.0.4**: a won story battle runs its ROM post-battle script by every path (Pewter's gym guide after Brock; README.md "v1.0.4").
 - **v1.0.5**: every boss stage is a ROUT, every foe down ("Objectives", rule feature `rout`); the QUEST TRACKER: the goal and its progress on the
   turn tag in every phase, and VICTORY says why the battle was won ("Objectives").
+- **v1.0.6**: trainer battles open a short walk apart, a GAP of 3 to 4 between the sides ("Where a trainer battle starts", rule feature `meet`),
+  and are fought on a window of the map cut around the trainers ("The ground a trainer battle is fought on", rule feature `win`).
+- **v1.0.7**: customize the touch controls: move, resize, opacity, per orientation (page UI, README.md "Touch controls: the layout editor"; no
+  rule of the game changes).
