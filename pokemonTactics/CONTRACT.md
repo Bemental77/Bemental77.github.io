@@ -789,9 +789,9 @@ Presentation only: no rule feature, no save schema change (RULES.md "Teaching th
   headless run and leaving the area clear it. `view.ow.demo = { species, mon, win, ball, step }`; `view.ow.msg.waiting` is also true on the demonstration's
   printed `appear` / `gotcha` lines. `DEMO_WIN` is the picture window.
 - `textScreens(rom, ops, addr, { buf })`: `buf` maps a buffer code to a string (the battle lines' Pokemon and item); a trailing empty box is dropped.
-- `campaign.js` view: world nodes carry `wild: true` when they have a ROM wild table and a wild field; `v.wildHere` (the map cursor on an open wild node, no menu),
+- `campaign.js` view: world nodes carry `wild: true` when they have a ROM wild table and a wild field; (no `v.wildHere` since v1.1.5: the map cursor opens no box),
   `v.wildPrev` (the node menu's cursor on WILD POKeMON), `v.owWildBox` (the overworld, `OW_WILD_T` frames after entering a map with a wild node; named owWildBox since the integration, because `v.owWild` is the overworld encounter's intro; its hint is `owWildHintGrass` / `owWildHintCave` (a dungeon node) with ENCOUNTERS on, `owWildHint` (the world map) with them OFF): each
-  `{ x, y, w, h, mons, levels, label?, hint?, rows }`. CGEOM gains `wildPrev`, `owWild`, `wildHere`. The bag view: a Balls-pocket item has `grey: false`,
+  `{ x, y, w, h, mons, levels, label?, hint?, rows }`. CGEOM gains `wildPrev`, `owWild`. The bag view: a Balls-pocket item has `grey: false`,
   side tag `cThrow`, and A sets the note `ballHint`.
 - `model.js` `refuseRow`: a greyed THROW gets `menu.why = { lines: [cThrow, cNoBall | cNoWild | cTooFar] }`.
 - `audio.js`: `songFor` 'ow' plays the wild-battle song while a demonstration runs (until its caught line); `demoSoundBetween(a, b)`; `catchSfx(key, fanfare)`.

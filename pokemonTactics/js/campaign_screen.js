@@ -208,24 +208,6 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     for (let i = 0; i < keep.length; i++) if (!keep[i]) { const o = i * 4; f.rgba[o] = bldy(f.rgba[o], evy); f.rgba[o + 1] = bldy(f.rgba[o + 1], evy); f.rgba[o + 2] = bldy(f.rgba[o + 2], evy); }
   }
   /** NEXT: where the story waits, as a window in the corner the next node is not in (F38 / F63). */
-  /** [teach] where the WILD POKeMON box goes: a corner that covers no open node, not the marker, not the NEXT box (nextSpot) */
-  function wildSpot(v) {
-    const W = v.wildHere, w = W.w, hh = W.h, nx = v.next ? nextSpot(v) : null;
-    const spots = [{ x: 6, y: SCREEN_H - 6 - hh }, { x: SCREEN_W - 6 - w, y: SCREEN_H - 6 - hh }, { x: SCREEN_W - 6 - w, y: 26 }, { x: 6, y: 26 }];
-    const over = (sp, r) => r.x < sp.x + w + 4 && r.x + r.w > sp.x - 4 && r.y < sp.y + hh + 4 && r.y + r.h > sp.y - 4;
-    const ok = (sp) => !v.nodes.some((nd) => nd.open && over(sp, nd.box)) && !(v.marker && over(sp, { x: v.marker.x - 12, y: v.marker.y - 24, w: 24, h: 30 })) && !(nx && over(sp, nx));
-    const sp = spots.find(ok) || spots.find((q) => !(nx && over(q, nx))) || spots[0];
-    return { x: sp.x, y: sp.y };
-  }
-  /** the NEXT box's place: the first corner covering no open node and not the marker (else one not covering the node it names) */
-  function nextSpot(v) {
-    const n = v.next, w = 104, hh = 26, tgt = v.nodes[n.node];
-    const spots = [{ x: SCREEN_W - 6 - w, y: 6 }, { x: SCREEN_W - 6 - w, y: SCREEN_H - 6 - hh }, { x: 6, y: SCREEN_H - 6 - hh }];
-    const hitsNode = (sp) => v.nodes.some((nd) => nd.open && nd.box.x < sp.x + w + 4 && nd.box.x + nd.box.w > sp.x - 4 && nd.box.y < sp.y + hh + 4 && nd.box.y + nd.box.h > sp.y - 4);
-    const marker = (sp) => v.marker && v.marker.x > sp.x - 8 && v.marker.x < sp.x + w + 8 && v.marker.y > sp.y - 8 && v.marker.y < sp.y + hh + 24;
-    const sp = spots.find((q) => !hitsNode(q) && !marker(q)) || spots.find((q) => !(tgt && tgt.box.x < q.x + w && tgt.box.x + tgt.box.w > q.x && tgt.box.y < q.y + hh && tgt.box.y + tgt.box.h > q.y)) || spots[0];
-    return { x: sp.x, y: sp.y, w, h: hh };
-  }
   function nextBox(f, v) {
     const n = v.next, w = 104, hh = 26, tgt = v.nodes[n.node];
     const spots = [{ x: SCREEN_W - 6 - w, y: 6 }, { x: SCREEN_W - 6 - w, y: SCREEN_H - 6 - hh }, { x: 6, y: SCREEN_H - 6 - hh }];
@@ -256,7 +238,6 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const mk = v.marker, s = walker(mk.species, mk.dir, mk.step, mk.look || null);
     blitSprite(f, s, mk.x - (s.width >> 1), Math.min(mk.y - s.height + 6, SCREEN_H - s.height));     // never cut off by the bottom edge
     header(f, v.header, 8, 120);
-    if (v.wildHere) wildBox(f, { ...v.wildHere, ...wildSpot(v) }, v.tick | 0);   // [teach] the Pokemon living at the node under the cursor
     if (v.next) nextBox(f, v);
   }
   // [teach] begin -- WHERE WILD POKeMON LIVE. A node with a ROM wild table is marked with the ground its wild Pokemon stand on in its wild battle (the
@@ -289,7 +270,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   /** a WILD POKeMON box: its label (red) and the levels, the ROM icons of the table's Pokemon, then (the menu's) the hint */
   function wildBox(f, W, tick) {
     ui.drawWindow(f, W.x, W.y, W.w, W.h);
-    const room = W.w - h.width('small', W.levels) - 4, lf = h.fitFont(W.label, room, ['small', 'smallNarrow']);
+    const room = W.w - h.width('small', W.levels) - 6, lf = h.fitFont(W.label, room, ['small', 'smallNarrow']);
     h.text(f, lf, h.fitText(lf, W.label, room), W.x + 1, W.y - 2, TEXT.red);
     h.textRight(f, 'small', W.levels, W.x + W.w - 1, W.y - 2);
     const per = Math.max(1, Math.floor(W.w / 24)), rows = W.rows || 1;

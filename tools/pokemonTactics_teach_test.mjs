@@ -162,22 +162,35 @@ function worldAt(at, cleared) {
   c.eq(d.c.scene, 'world', 'the world map');
   c.eq(v.nodes.filter((n) => n.wild).map((n) => n.id), NODES.filter((n) => n.wild && n.field).map((n) => n.id), 'every node with a ROM wild table (and a wild field) is marked wild');
   png(d.render(), 'world-map-marks');
+  // v1.1.5 (the owner: "World map has terrible overlap of which wild pokemon are there, it should show that after choosing wild pokemon on that
+  // stage"): the map cursor opens no WILD POKeMON box; the node's menu shows it once its WILD POKeMON row is chosen
+  c.ok(NODES.every((_, i) => { d.c.wsel = i; return !d.view().wildHere; }), 'the map cursor opens no WILD POKeMON box on any node');
+  const ring = 6, menuOf = (v) => v.menu ? { x: v.menu.x - ring, y: v.menu.y - ring, w: v.menu.w + 2 * ring, h: v.menu.rows.length * v.menu.pitch + 2 * ring } : null;
+  const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
   for (const id of ['route1', 'viridian-forest', 'route24']) {
-    const i = NODES.findIndex((n) => n.id === id); d.c.wsel = i;
-    const w = d.view().wildHere, n = NODES[i], want = [...new Set(n.wild.slots.map((q) => q.species))];
-    if (!G.C.view(d.c).nodes[i].open) { c.ok(!w, id + ' (not open yet): no WILD box'); continue; }
-    c.eq(w && w.mons, want, id + ': the map cursor shows the ROM table\'s Pokemon, each once, in slot order');
+    const i = NODES.findIndex((n) => n.id === id), n = NODES[i], want = [...new Set(n.wild.slots.map((q) => q.species))];
+    d.c.wsel = i; d.c.wmenu = null;
+    if (!G.C.view(d.c).nodes[i].open) { c.ok(true, id + ' (not open yet)'); continue; }
+    d.c.run.at = id; d.c.wmenu = { cursor: 0, top: 0 };
+    const rows = G.C.menuRows(d.c, i), k = rows.findIndex((r) => r.id === 'wild');
+    for (let j = 0; j < k; j++) d.press('down');
+    const v = d.view(), w = v.wildPrev;
+    c.eq(d.c.wmenu && rows[d.c.wmenu.cursor] && rows[d.c.wmenu.cursor].id, 'wild', id + ': the menu\'s cursor is on WILD POKeMON');
+    c.ok(v.menu && v.menu.cursor >= 0 && v.menu.cursor < v.menu.rows.length, id + ': and that row is on screen');
+    c.eq(w && w.mons, want, id + ': choosing WILD POKeMON shows the ROM table\'s Pokemon, each once, in slot order');
     const lo = Math.min(...n.wild.slots.map((q) => q.min)), hi = Math.max(...n.wild.slots.map((q) => q.max));
     c.eq(w && w.levels, lo === hi ? '{LV}' + lo : '{LV}' + lo + '-' + hi, id + ': and their ROM levels');
-    c.ok(w && w.h >= 12 + 22 * Math.ceil(want.length / 5) && w.y + w.h <= 160 && w.x >= 0 && w.x + w.w <= 240, id + ': the box holds every one of them inside 240x160', J(w && [w.x, w.y, w.w, w.h]));
-    png(d.render(), 'world-cursor-' + id);
+    const per = w ? Math.floor(w.w / 24) : 0;
+    c.ok(w && per * w.rows >= Math.min(want.length, per * 3) && w.y - ring >= 0 && w.y + w.h + ring <= 160 && w.x - ring >= 0 && w.x + w.w + ring <= 240, id + ': the box holds its Pokemon inside 240x160, its ROM frame too', J(w && [w.x, w.y, w.w, w.h, w.rows]));
+    c.ok(w && !overlap({ x: w.x - ring, y: w.y - ring, w: w.w + 2 * ring, h: w.h + 2 * ring }, menuOf(v)), id + ': the box\'s frame is not over the menu\'s', J(w && [w.x, menuOf(v)]));
+    c.ok(!v.wildHere, id + ': and no second WILD box');
+    png(d.render(), 'world-menu-wild-' + id);
   }
-  const k = NODES.findIndex((n) => n.id === 'pallet'); d.c.wsel = k;
+  const k = NODES.findIndex((n) => n.id === 'pallet'); d.c.wsel = k; d.c.wmenu = null;
   c.ok(!d.view().wildHere, 'a town (no wild table): no WILD box');
   // the node menu: WILD POKeMON shows who, the chance, how
-  d.c.wsel = NODES.findIndex((n) => n.id === 'route1'); d.c.run.at = 'route1';
-  d.press('a'); if (!d.c.wmenu) d.press('a');
-  const rows = G.C.menuRows(d.c, d.c.wsel); d.c.wmenu.cursor = rows.findIndex((r) => r.id === 'wild');
+  d.c.wsel = NODES.findIndex((n) => n.id === 'route1'); d.c.run.at = 'route1'; d.c.wmenu = { cursor: 0, top: 0 };
+  { const rows = G.C.menuRows(d.c, d.c.wsel), k1 = rows.findIndex((r) => r.id === 'wild'); for (let j = 0; j < k1; j++) d.press('down'); }
   const wp = d.view().wildPrev, r1 = NODES[d.c.wsel];
   c.ok(!!wp, 'the cursor on WILD POKeMON opens its box');
   c.eq(wp && wp.mons, [...new Set(r1.wild.slots.map((q) => q.species))], 'it shows the route\'s ROM Pokemon');
