@@ -287,7 +287,7 @@ when a save exists (the newer of the campaign save and the quick battle's suspen
 | Each stage | a ROM map cut to a rectangle; the enemy army is every listed ROM trainer's whole party at its ROM levels, moves, IVs and EVs; each trainer's units start at that trainer's own ROM object (the rival, who has none, at the ROM step trigger that starts his battle); you start at one of the map's ROM warps | ROM (ids) + **site choice** (the rectangle, the warp, which trainers share a stage) |
 | Stage names | the ROM's own map-section names (the town / route name the game shows), read through the ROM's section-name table | ROM |
 | Story text | each trainer's ROM intro line (its `trainerbattle` intro pointer, or the message its script shows just before the battle) at the start, the camera on that trainer; each trainer's ROM defeat line after the win. A name the game fills in at run time (the player's) is left out of a line | ROM |
-| Deploy | up to 4 of your roster, chosen before each stage (default: the first 4) | **site choice** |
+| Deploy | up to the **deploy limit** of your roster, chosen before each stage (default: the first ones, as many as the limit). The limit is 4, and 5 once you hold the zone's 2nd badge (Kanto: Misty's; see "The deploy limit" below); the deploy screen reads IN / OUT and a counter n/limit | **site choice** (the owner: "based on badges") |
 | EXP | each foe that faints pays its ROM EXP P = floor(floor(yield x L / 7) x 3 / 2) (the Gen III trainer-battle formula with the ROM's EXP yield of the foe's species and the foe's level) **once, shared**: every one of your units that fought it (any event between the two in the battle: a hit, a counter, a miss, a status move, a status or stat change it caused, or a hit the foe aimed at it; fainted units included, since they are back after the stage) is a participant; the KO-er (the unit whose hit is the event right before the faint, or, for a faint from poison / burn, the unit that gave the status) takes a kill bonus of floor(P / 2); the rest is split equally among all participants, the KO-er included, the remainder to the KO-er (no KO-er: to the lowest-numbered participant). A lone KO-er gets all of P, as before. A foe that never faints pays nothing, so hitting or buffing for EXP cannot be farmed. The EXP screen shows each member's breakdown in four labelled columns: KOs (foes it knocked out), KO EXP, ASSISTS (foes it fought that another unit knocked out), ASSIST EXP; KO EXP + ASSIST EXP = its EXP. A member that grew says LV UP and the level-up fanfare (947) plays; no one evolves on the EXP screen (see Promotion) | ROM tables + ROM split (Gen III `getexp`: the EXP divided among the Pokemon that fought, pokeemerald `battle_script_commands.c` Cmd_getexp) + **site choice** (the kill bonus, Fire Emblem's; participation on the grid; fainted units share) (`progress.js` expSplit) |
 | Exp. Share / Lucky Egg | not on the grid: their hold effects (ROM 25 / 39) are not in `items.js` GRID_HOLD, so a member cannot hold either in a battle, and the split above has no Exp. Share term | **site choice** |
 | Level-up | the ROM growth-rate table of the species (`pack.exp`); several levels at once if the EXP allows | ROM |
@@ -306,7 +306,35 @@ there at this point; the stage rectangles and the player's warp are hand-picked;
 battle: null | { stage, deploy, roster, seed, commands }, at }`. It is written after every change: during a stage, after every sim command (a reload in
 the middle of a stage resumes in the middle, the same sim hash); after a stage, when the story map comes back (autosave). A save that does not parse
 or fails any check (`progress.js decodeSave`: schema, kind, every species known, levels 1-100, the battle's stage not past the progress, its deploy
-indexes in range, its commands a list) is never loaded: it is moved to `tactics.campaign.v1.bad` and the title offers no CONTINUE for it.
+indexes in range and no more of them than the run's deploy limit, its commands a list) is never loaded: it is moved to `tactics.campaign.v1.bad` and the title offers no CONTINUE for it.
+
+### The deploy limit (rule feature `deploy5`)
+
+The owner (2026-12-16): "The amount of pokemon you are allowed to have out is based on badges, maybe it goes to 5 pokemon out at a time after misty,
+maybe later, maybe just part of the campaign". In the CAMPAIGN (story stages and the world map's wild battles) how many members you may deploy is
+read from ONE table, `deploy_limit.js DEPLOY_BY_BADGES` (zone -> [badges held, limit] steps; a later step is one more pair):
+
+| Zone | 0-1 badges | 2+ badges | The 2nd badge |
+|---|---|---|---|
+| Kanto (Ultra Violet) | 4 | 5 | Misty's Cascade Badge (badge 1 is Brock's; the story's order is fixed, so 2 badges = Misty beaten). Her ROM post-battle script sets the badge flag 0x821 (FLAG_BADGE02_GET) whether she is beaten in the gym or from the world map |
+| Johto (SoulGold) | 4 | 5 | Bugsy's Hive Badge, the equivalent point. The Johto story ends at Violet Gym (Falkner, badge 1), so no Johto run reaches it yet: Johto stays at 4 |
+
+- **A badge** is a cleared gym-leader stage, the Mart's own rule ("Money, Marts, items": `mart.js badgesOf`, Johto: Violet Gym; Kanto: Pewter Gym, Cerulean Gym).
+- **Not the campaign**: the quick battle (its manifest squad), VERSUS (a team of at most 4), and everything outside Tactics do not read the table. The
+  hidden SoulGold Kanto zone has no row (4).
+- **Wild battles** keep their tie to the limit: after Misty a wild battle fields 5 wild Pokemon (if your roster has 5). The wild placement rule (`near`)
+  holds with 5 + 5 on every wild field (`tools/pokemonTactics_deploy5_test.mjs`).
+- **Where a 5th member starts**: the deploy tiles are not listed anywhere; they are derived from the ROM map (sim.js `createState`: the standable cells
+  around the stage's warp, in BFS order, the first with nobody directly above or below). Every Johto and Kanto stage has well over 5 (56 on Sprout
+  Tower 2F, the fewest). Under `deploy5` a member also never starts in a **walled pocket** -- a cell it cannot walk to from the start nor walk out of
+  onto the start's ground (`reach.js joinsStart`): the BFS of standable cells reached one on Route 31 (a walled-in cell beside the raised ground the 3rd member starts on),
+  where the 5th member now starts on the next cell. No squad of 1-4 on any stage or wild field starts anywhere else than before (the test checks it).
+- **Saves**: a battle keeps the members it was saved with; one saved before `deploy5` (4 members) loads, resumes and plays as before. A saved battle
+  with more members than the run's limit at load time (5 before the 2nd badge, 6 ever) is refused (`progress.js validBattle`); the limit never falls
+  and was 4 in every build before, so no older save is refused by it.
+- **Screens with 5**: the deploy grid (IN / OUT, DEPLOY n/5); PREPARATIONS' MAP and formation swap (any two of the 5); the EXP screen shows the 5 bars
+  on three rows, and the KO / ASSIST breakdown on its own page (one more A: the two do not fit the picture together past 4 members); a wild deploy
+  screen with 5 wild Pokemon lists them on two rows when they fit under your squad (a roster of up to 6).
 
 ## The world map (world v1)
 
@@ -321,7 +349,7 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 | Moving | the cursor jumps to the nearest open node in the direction pressed (arrows) or to the node tapped; A walks the marker there along the roads (A again skips the walk). The marker is your lead Pokemon's ROM follower sprite | **site choice** |
 | Arriving | at a node whose story battle waits, its menu opens on that battle. On a route with no story battle waiting, a **wild battle** may start: the chance is twice the ROM's land encounter rate (Route 29/30/31: 40%, Sprout Tower: 20%) | ROM rate + **site choice** (the x2) |
 | A node's menu (A on the node you stand on) | its story stages (replay a cleared one for EXP), WILD POKeMON (routes: fight a wild battle on purpose), POKeMON CENTER (towns with a ROM Center), PARTY, SAVE, TITLE | **site choice** |
-| Wild battles | as many wild Pokemon as you may deploy (at most 4), each drawn from the map's ROM land table (time-of-day block 0) with the engine's land-slot odds 20/20/10/10/10/10/5/5/4/4/1/1 (**inferred** from the engine source, not read from this ROM's code), at a level in its slot's ROM range; IVs 15, nature 0, no item, the last four ROM level-up moves. The field is the route's ROM map cut to a rectangle, you and the wild Pokemon each starting around a map cell this site picked (the wild Pokemon: see Wild placement) | ROM tables + **site choice** |
+| Wild battles | as many wild Pokemon as you may deploy (the deploy limit, and at most your roster: 4, or 5 after the 2nd badge), each drawn from the map's ROM land table (time-of-day block 0) with the engine's land-slot odds 20/20/10/10/10/10/5/5/4/4/1/1 (**inferred** from the engine source, not read from this ROM's code), at a level in its slot's ROM range; IVs 15, nature 0, no item, the last four ROM level-up moves. The field is the route's ROM map cut to a rectangle, you and the wild Pokemon each starting around a map cell this site picked (the wild Pokemon: see Wild placement) | ROM tables + **site choice** |
 | Wild placement | <!-- [wild:near] --> rule feature `near` (`wild_near.js`): a wild Pokemon appears where you walk, as an encounter does in the ROM, so the wild Pokemon start **near your squad**, not on the field's far cell: each 2 to 4 walking steps (a plain land walk: no water, a ledge only the way it drops) from the nearest cell your squad starts on, never next to one (Manhattan 2 or more) and never on one, on a land cell it can stand on, never directly above or below another unit. Among those cells it prefers, in order: no other wild Pokemon in the 8 cells around it; the ROM's tall grass (the encounter metatiles, behaviours 0x02 0x03 0x06 0x07; a cave has none, so its floor); no other wild Pokemon on its row or column. Ties go by a hash of the field and the drawn foes, so the same encounter always starts on the same cells. If no cell fits, the band widens one step at a time. A battle saved before the feature keeps the old cells, so its replay is unchanged. Story stages (trainer parties and their extra wild Pokemon) are not moved. Before: 7 to 34 steps away (mean 15.4 over the 12 wild fields); after: 2 to 4 (`tools/pokemonTactics_wildnear_table.mjs`) | ROM (the grass) + **site choice** (the 2-4 band, the order) |
 | Wild EXP | floor(yield x L / 7), the Gen III wild formula (no trainer bonus) | ROM tables |
 | Wild recruit | after a won wild battle, one of the wild Pokemon you beat may join (or SKIP); at most 12. No starter-family species (the three starters and their ROM evolutions) is ever offered, since HGSS gives exactly one starter | **site choice** |

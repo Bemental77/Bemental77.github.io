@@ -157,6 +157,28 @@ export function targetsOf(state, unitId, moveIndex, fromCell, targetCell) {
 
 /** BFS from anchor in DIRS order through cells standable for unitLike (elevation ignored). The anchor comes first if
  *  standable; cells in `taken` are walked through but not returned. Returns the first `count` cells. */
+/** [deploy5] the cells `u` can walk to from `from` (the plain step rule, terrain.js stepTo: ledges one way; no units in the way), as a 0/1 array. */
+export function walkable(terrain, u, from) {
+  const seen = new Uint8Array(terrain.w * terrain.h), q = [from];
+  seen[from] = 1;
+  for (let i = 0; i < q.length; i++) for (const dir of DIRS) { const s = stepTo(terrain, u, q[i], dir); if (s && !seen[s.to]) { seen[s.to] = 1; q.push(s.to); } }
+  return seen;
+}
+/** [deploy5] a start cell that joins the squad's ground: `from` is a cell `u` can walk to from the start (`home`), or it can walk onto one. A walled
+ *  pocket the standable-cell BFS reaches (spawnCells counts any standable neighbour) is neither. `area`: walkable(terrain, u, home), when known. */
+export function joinsStart(terrain, u, from, home, area = null) {
+  const F = area || walkable(terrain, u, home);
+  if (F[from]) return true;
+  const seen = new Uint8Array(F.length), q = [from];
+  seen[from] = 1;
+  for (let i = 0; i < q.length; i++) for (const dir of DIRS) {
+    const s = stepTo(terrain, u, q[i], dir);
+    if (!s || seen[s.to]) continue;
+    if (F[s.to]) return true;
+    seen[s.to] = 1; q.push(s.to);
+  }
+  return false;
+}
 export function spawnCells(terrain, unitLike, anchor, count, taken) {
   const tk = new Set(taken || []);
   const n = terrain.w * terrain.h;

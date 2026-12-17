@@ -1305,7 +1305,7 @@ export const MUTANTS = [
   ['A09 the AI uses moves with no PP', 'foe_ai.js', "          if (m.kind !== 'damage' || !(m.pp > 0)) continue;", "          if (m.kind !== 'damage') continue;", 'ai-skips-no-pp'],
   ['A10 the counter estimate is always made', 'foe_ai.js', "    if (primaryExp < p.hp * 100 && !((p.chg || p.sinv) && featOn(state, 'charge'))) {", "    if (!((p.chg || p.sinv) && featOn(state, 'charge'))) {", 'ai-score-exact'],   // [cx] (the charge clause kept)
   ['A12 approach measures the players\' walk (forward steps from the players), not the foe\'s', 'foe_ai.js', 'if (s) rev[s.to].push([a, s.cost]);', 'if (s) rev[a].push([s.to, s.cost]);', 'ai-approach-ledge'],
-  ['S26 spawns may stack vertically', 'sim.js', 'u.cell = free === undefined ? got[0] : free;', 'u.cell = got[0];', 'create-state'],
+  ['S26 spawns may stack vertically', 'sim.js', 'const free = got.find((c) => !stacked(c) && back(c));', 'const free = got.find((c) => back(c));', 'create-state'],   // [deploy5] the line moved (+ the walled-pocket rule)
   ['A11 the AI acts outside its phase', 'foe_ai.js', 'if (state.over || state.phase !== FOE_SIDE) return [];', 'if (state.over) return [];', 'ai-end'],
   ['X01 sleep lasts one turn longer', 'status.js', 'SE.sleepMin + R(SE.sleepSpan)', 'SE.sleepMin + 1 + R(SE.sleepSpan)', 'status-move'],
   ['X02 poison takes 1/16', 'status.js', 'psnDiv: 8,', 'psnDiv: 16,', 'upkeep-residual'],
