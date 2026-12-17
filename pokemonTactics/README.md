@@ -72,6 +72,22 @@ Arrows / WASD move the cursor. M (or Z, Enter, Space) is A. N (or X, Backspace, 
 menu row to choose it. A click or tap also skips a message. Keys and controller buttons can be changed in the Controls panel. Bindings are stored
 under `tactics.bindings`.
 
+**The keys list** (`js/ctrlhelp.js`, painted by `boot.js`; the owner: "what button do i hit on pc?" ... "like they can just be read handy on the side on
+pc" ... "they are on the bottom, they just read like shit and flip around"). It replaced the one run-on hint sentence under the picture:
+- one action a line, the BOUND key as a key cap + plain words (`P` Menu: party, save, map), written for the screen in use (story mode, a story
+  scene, reading, menus, the world map, battle, battle lost, VERSUS), in `js/words.js` HINTS.help;
+- written for a DEVICE CLASS (keyboard / controller / touch), not for the last input source: a mouse never changes it (the keyboard list stays and
+  carries one fixed mouse line), only a real switch of device class does; a rebinding shows at once;
+- WHERE (the rule): in a PC window with room, a panel BESIDE the picture (`body[data-keys="side"]`), only when the picture keeps at least the size it
+  had with the old line under it (`sideRoom`); otherwise under the picture (`below`, a block that holds its height); in PC fullscreen it sits in the
+  right-hand black margin when that is at least 180 px plus a 16 px gap each side (`full`), else it is hidden (`off`); on a touch screen the pad is on
+  and the list is hidden, as before. A Hide / Keys button folds it, remembered in `tactics.keyshelp`.
+- In the picture, in the ROM font, on a keyboard only: `P: MENU` in the story overworld, `M: NEXT` / `M: CHOOSE` on the loss screen (the bound keys);
+  once, on the title: CONTROLS: THE BUTTON AT THE TOP (`tactics.ctlnote` remembers it was seen).
+- The Controls panel opens with "What each button does": every action grouped (Moving, Choosing, Menus, Battle, Sound & screen), what it does in
+  this game, its keyboard keys (all bound ones), controller button and touch button, read from the live bindings. The shared Arena panel is unchanged;
+  the guide is added by this page. Test: `TACTICS_PORT=55300 TACTICS_CDP=55800 node tools/pokemonTactics_ctrlhelp_test.mjs`.
+
 ## Volume and fullscreen on a PC
 
 The owner: "having the volume slider handy and full screen can be improved on pc".

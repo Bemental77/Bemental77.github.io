@@ -200,7 +200,10 @@ c.ok(said.length > 30, 'the run drew a meaningful number of distinct strings', s
 c.eq(unaccounted, [], 'every drawn string is a ROM name, a ROM battle-text line, a words.js ledger entry or a number / glyph token');
 const usedWords = fallbacks();
 c.ok(usedWords.length > 5 && usedWords.every((k) => Object.prototype.hasOwnProperty.call(WORDS, k)), 'every words.js key drawn is in the ledger', J(usedWords));
-for (const [k, s] of Object.entries(WORDS)) c.eq(g.ui.safeText(String(s).replace(/\{[a-z]\}/g, '1')), String(s).replace(/\{[a-z]\}/g, '1'), 'ledger entry is in the ROM font: ' + k);
+// ({K} is a bound key's label, words.js KEY_LABEL: A-Z, 0-9 and a space -- every one of them is checked to be in the ROM font below)
+const fillHoles = (s) => String(s).replace(/\{[a-z]\}/g, '1').replace(/\{K\}/g, 'P');
+for (const [k, s] of Object.entries(WORDS)) c.eq(g.ui.safeText(fillHoles(s)), fillHoles(s), 'ledger entry is in the ROM font: ' + k);
+{ const keyChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 '; c.eq(g.ui.safeText(keyChars), keyChars, 'a key label ({K}: A-Z, 0-9, space) is in the ROM font'); }
 c.ok(composed.length > 10, 'ROM battle text was composed during the run', composed.length);
 
 /* ---- ROLES ---- */

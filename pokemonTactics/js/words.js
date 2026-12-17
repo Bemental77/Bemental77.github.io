@@ -436,19 +436,76 @@ export const WORDS = Object.freeze({
   cxCharge: 'CHARGE',
   cxCarrying: 'CARRYING',
   // [cx:words] end
+  // [ctrlhelp] begin -- the key hints drawn in the picture on a keyboard (ctrlhelp.js): {K} is the BOUND key's label (input.glyph, so a rebinding
+  // shows), filled by keyWord(); the once-only title note points at the header's Controls button
+  kbMenu: '{K}: MENU',
+  kbNext: '{K}: NEXT',
+  kbChoose: '{K}: CHOOSE',
+  ctlNote: 'CONTROLS: THE BUTTON AT THE TOP',
+  // [ctrlhelp] end
 });
 
-/** THE PAGE'S OWN WORDS UNDER THE PICTURE (DOM text, not drawn on the picture): the device hint line and the Controls panel's row names. {A}-style
- *  holes take the glyph of that action on the device in use (input.glyph, so a rebinding shows); boot.js fills them. */
+/** THE PAGE'S OWN WORDS AROUND THE PICTURE (DOM text, not drawn on the picture): the keys list (ctrlhelp.js), the Controls panel's guide and row names,
+ *  the touch pad's names. The keys in them come from the live bindings (input.glyph), so a rebinding shows. */
 export const HINTS = Object.freeze({
-  keys: '{A} on a unit: choose it · {A} on a foe: its range (your unit chosen: attack it) · {A} twice on an empty cell or {START}: map menu · {X} or {R}: a unit\'s stats · {L}: next ready unit · {SELECT}: all foes\' reach · in the forecast {L} / {R}: other moves · hold {B} in the enemy phase: fast',
-  touch: 'tap a unit: choose it · tap a foe: its range (your unit chosen: attack it) · hold a unit: its stats · drag the map: look around · tap an empty cell twice or MENU: map menu · tap the move name in the forecast: other moves',
-  mouse: 'click a unit: choose it · click a foe: its range (your unit chosen: attack it) · hold the button on a unit: its stats · drag or wheel: look around · click an empty cell twice: map menu · click the move name in the forecast: other moves',
-  battle: '{A} on an empty cell or {START}: END TURN or FORFEIT · {A} on a foe: its range (your unit chosen: attack it) · {L}: next ready unit · {R}: a unit\'s stats',
   // the Controls panel rows, named for what they do HERE (the shared panel names them for the Arena: Previous tab, Filter ...)
   // the page's own keys (pcfull.js: not game actions, so the Controls panel lists them instead of offering a row to rebind) and the volume key's toast
   page: Object.freeze({ keys: 'Page keys: F fullscreen \u00b7 - / = volume down / up \u00b7 O mute. A key you bind to a game action stays that action\'s.', volume: 'Volume {P}%', muted: ' (muted: O)' }),
-  ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Map menu', select: 'Enemy danger zone', a: 'Choose', b: 'Back (hold: fast enemy phase)' }),
+  ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Menu', select: 'Chronicle / foes\' reach', a: 'Choose / talk', b: 'Back (hold: faster)' }),
+  // THE KEYS LIST (ctrlhelp.js; boot.js paints it beside the picture on a PC, under it otherwise): one action a line, per screen, in the words of the
+  // device class in use. A row is [keys, words]: keys is an action ('a', 'start' ...), 'move' (the four directions), 'updown' or 'lr' (two of them).
+  help: Object.freeze({
+    hide: 'Hide', show: 'Keys', hideLabel: 'Hide the keys list', showLabel: 'Show the keys list',
+    head: Object.freeze({ keyboard: 'Keys', gamepad: 'Controller', touch: 'Touch' }),
+    screens: Object.freeze({ walk: 'Story mode', scene: 'Story: talking', text: 'Reading', menu: 'Menus', world: 'World map', battle: 'Battle', lost: 'Battle lost', lobby: 'Versus', vsbattle: 'Versus battle' }),
+    rows: Object.freeze({
+      walk: [['move', 'Walk'], ['a', 'Talk / check'], ['start', 'Menu: party, save, map'], ['select', 'Chronicle'], ['b', 'Hold: run']],
+      scene: [['a', 'Next'], ['b', 'Hold: faster'], ['updown', 'Pick an answer'], ['start', 'Skip the scene']],
+      text: [['a', 'Next']],
+      menu: [['move', 'Move the cursor'], ['a', 'Choose'], ['b', 'Back']],
+      world: [['move', 'Move the cursor'], ['a', 'Go / choose'], ['b', 'Back'], ['select', 'Bag']],
+      battle: [['move', 'Move the cursor'], ['a', 'Select a unit / act'], ['b', 'Back (hold: faster)'], ['start', 'Map menu: END TURN'], ['l', 'Next ready unit'], ['r', 'Unit stats'], ['select', 'All foes\' reach']],
+      lost: [['a', 'Next / choose'], ['updown', 'RETRY or BACK']],
+      lobby: [['move', 'Move'], ['a', 'Choose'], ['b', 'Back'], ['lr', 'Squad page'], ['start', 'READY']],
+      vsbattle: [['move', 'Move the cursor'], ['a', 'Select a unit / act'], ['b', 'Back'], ['start', 'END TURN / FORFEIT'], ['l', 'Next ready unit'], ['r', 'Unit stats']],
+    }),
+    // touch has no keys: the same screens in taps (the pad's buttons by their own names)
+    touch: Object.freeze({
+      walk: [['move', 'D-pad: walk'], ['a', 'A: talk / check'], ['start', 'MENU: party, save, map'], ['b', 'Hold B: run']],
+      scene: [['a', 'A: next'], ['b', 'Hold B: faster'], ['start', 'MENU: skip the scene']],
+      text: [['a', 'Tap or A: next']],
+      menu: [['a', 'Tap a row: choose it'], ['b', 'B: back']],
+      world: [['a', 'Tap a place: go there'], ['b', 'B: back']],
+      battle: [['a', 'Tap a unit: choose it'], ['r', 'Hold a unit: its stats'], ['move', 'Drag the map: look around'], ['start', 'MENU: map menu, END TURN']],
+      lost: [['a', 'Tap: next, then RETRY or BACK']],
+      lobby: [['a', 'Tap a row: choose it'], ['lr', 'Tap the page name: next squad page']],
+      vsbattle: [['a', 'Tap a unit: choose it'], ['start', 'MENU: END TURN / FORFEIT']],
+    }),
+    // ONE fixed line under the keyboard list: the mouse never changes the list
+    mouse: 'Mouse: click = choose, right-click = back, drag or wheel: look around',
+    gamepadMove: 'D-pad / stick',
+  }),
+  // THE CONTROLS PANEL'S GUIDE (boot.js, above the rebinding table): every control, what it does IN THIS GAME, grouped
+  guide: Object.freeze({
+    title: 'What each button does',
+    cols: Object.freeze(['Keyboard', 'Controller', 'Touch', 'What it does']),
+    groups: Object.freeze([
+      ['Moving', [['move', 'Walk in story mode; move the cursor in menus and battle'], ['b', 'Hold while walking: run']]],
+      ['Choosing', [['a', 'Confirm, talk, select a unit'], ['b', 'Back / cancel; hold to speed up text and the enemy turn']]],
+      ['Menus', [['start', 'The menu: the field menu in story mode (party, save, map), the map menu in battle (END TURN); skips a story scene'], ['select', 'Story mode: the Chronicle. Battle: all foes\' reach']]],
+      ['Battle', [['l', 'Next ready unit (in the forecast: the other moves)'], ['r', 'The stats of the unit under the cursor (an empty cell: next ready unit)'], ['x', 'INFO: a unit\'s stats'], ['y', 'Not used']]],
+      ['Sound & screen', [['page:mute', 'Mute / unmute'], ['page:vol', 'Volume down / up'], ['page:full', 'Fullscreen']]],
+    ]),
+    touch: Object.freeze({ move: 'D-pad', a: 'A', b: 'B', start: 'MENU', select: '', l: 'L', r: 'R STATS', x: 'INFO', y: '', 'page:mute': 'speaker', 'page:vol': 'speaker', 'page:full': 'corner button' }),
+    mouse: 'Mouse: click = A, right-click = B, drag or the wheel looks around the battle map, hold the button on a unit for its stats.',
+    rebind: 'The keys follow your changes in the table below.',
+  }),
+  // THE TOUCH PAD'S NAMES (aria-label and title of each pad button): each starts with the word on the button
+  pad: Object.freeze({
+    start: 'MENU: the menu (story mode: party, save, map; battle: the map menu, END TURN)', l: 'L: next ready unit', x: 'INFO: a unit\'s stats',
+    r: 'R STATS: the stats of the unit under the cursor', a: 'A: confirm, talk, select a unit', b: 'B: back (hold: faster)',
+    up: 'Up', down: 'Down', left: 'Left', right: 'Right',
+  }),
 });
 
 /** THE DEBUG REPORT's page words (the Controls panel's button, the fullscreen corner button and the PC fullscreen overlay's `corner`, the report window: debug_ui.js). Page chrome, not the
@@ -477,6 +534,18 @@ export function word(key, vars = {}) {
   });
 }
 
+/** KEY_LABEL: what a {K} hole may hold -- a key's label in the ROM font's letters (input.glyph: 'P', 'ENTER', 'PAGE UP', 'NUM ENTER'). */
+export const KEY_LABEL = /^[A-Z0-9][A-Z0-9 ]{0,9}$/;
+/** A ledger word with its key hole filled: keyWord('kbMenu', 'P') -> 'P: MENU'. The label is upper-cased; one the ROM font cannot set (a symbol key)
+ *  or that is too long gives null, and the caller draws no hint. */
+export function keyWord(key, label) {
+  if (!Object.prototype.hasOwnProperty.call(WORDS, key) || WORDS[key].indexOf('{K}') < 0) throw new Error('words.js: no key word ' + key);
+  const k = String(label || '').toUpperCase();
+  if (!KEY_LABEL.test(k)) return null;
+  used.add(key);
+  return WORDS[key].replace('{K}', k);
+}
+
 /** The ledger keys drawn since the last reset (sorted). */
 export function fallbacks() { return [...used].sort(); }
 export function resetFallbacks() { used.clear(); }
@@ -484,7 +553,7 @@ export function resetFallbacks() { used.clear(); }
 /** Does a drawn string come from the ledger? (any key, holes as digits). Used by the rule audit. */
 export function isLedgerText(s) {
   for (const v of Object.values(WORDS)) {
-    const re = new RegExp('^' + v.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&').replace(/\\\{[a-z]\\\}/g, '-?[0-9]+') + '$');
+    const re = new RegExp('^' + v.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&').replace(/\\\{[a-z]\\\}/g, '-?[0-9]+').replace(/\\\{K\\\}/g, '[A-Z0-9][A-Z0-9 ]{0,9}') + '$');
     if (re.test(s)) return true;
   }
   return false;
