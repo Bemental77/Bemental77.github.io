@@ -496,7 +496,7 @@ checks both and that no other file of the game writes the number.
     within 3 cells of a foe (rule feature `meet`, RULES.md "Where a trainer battle starts"); and they are fought on a WINDOW of the ROM map cut
     around where the trainers stand (17x12 up to 20x14, a far-apart pair gets the smallest piece holding them), so the battle no longer starts
     across a whole route (rule feature `win`, RULES.md "The ground a trainer battle is fought on"). A battle saved before either keeps its old field.
-    Tests: `node tools/pokemonTactics_meet_test.mjs`, `node tools/pokemonTactics_win_test.mjs`.
+    Tests: `node tools/pokemonTactics_meet_test.mjs`, `node tools/pokemonTactics_win_test.mjs`, `node tools/pokemonTactics_afoot_test.mjs` (rule feature `afoot`: every foe can be met).
   - The attack animation's HP boxes show the HP on screen before the strike and drain in the cut-in at the map's drain rate; the scene stays up for
     the drain, the lines, recoil, a drain move's heal and a faint, and a counter or the next hit opens its own cut-in. Test: `node tools/pokemonTactics_hpanim_test.mjs`.
   - THE KEYS LIST (README "The keys list"; the owner: "they are on the bottom, they just read like shit and flip around"): one action a line, per

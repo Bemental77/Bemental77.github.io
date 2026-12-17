@@ -623,7 +623,7 @@ phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups
 ## Track C (map systems) under the integrated rules versioning
 
 (Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
-['act', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8), then `charge`, `fh` and `rescue` (round 3, tr3-d); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+['act', 'afoot', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8), then `charge`, `fh` and `rescue` (round 3, tr3-d); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
 `gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
 when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
 - Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
@@ -689,7 +689,7 @@ keeps it in `localStorage` `tactics.tips.v1`); effect `{ type: 'tv', kind, from 
 
 ## Track D: facing + height (rule feature `fh`, 2026-12-16)
 
-`fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']`); every rule asks `facing.js fhOn(state)`
+`fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'afoot', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']`); every rule asks `facing.js fhOn(state)`
 (= `state.feat` holds `fh` and the state is not `plain`). Code sits in `// [fh:...]` fences and in new modules (`facing.js`, `facing_view.js`,
 `facing_screen.js`). RULES.md "Track D" has the numbers.
 
@@ -711,7 +711,7 @@ keeps it in `localStorage` `tactics.tips.v1`); effect `{ type: 'tv', kind, from 
   `left/right.fhMark` / `.hiMark`; `view.gx.terrain.hgt`. `syncShown` sets each sprite's `dir` from its face.
 ## Charge time and rescue (rule features `charge`, `rescue`)
 
-`js/rules_features.js RULES_FEATURES = ['act', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']`; `RULES_VERSION` stays 3. Code is fenced
+`js/rules_features.js RULES_FEATURES = ['act', 'afoot', 'ballblock', 'break', 'carry', 'catch', 'charge', 'curve', 'curve2', 'fh', 'genes', 'held', 'items3', 'mapx', 'meet', 'near', 'rescue', 'rout', 'sexp', 'struggle', 'sup', 'win']`; `RULES_VERSION` stays 3. Code is fenced
 `// [cx:...]`; new modules `charge.js` (ROM classification), `charge_sim.js` and `rescue.js` (pure sim helpers), `cx_view.js`, `cx_screen.js`.
 
 - **charge.js**: `chargeSpec(pack, moveId)` -> `{ chg: 'charge'|'air'|'ground'|'water', cself? } | { rch: 1 } | null`; `reachMult(pack, moveId, sinv)`
@@ -749,7 +749,7 @@ keeps it in `localStorage` `tactics.tips.v1`); effect `{ type: 'tv', kind, from 
 
 ## Rule feature `ballblock` (balls in battle, 2026-12-16)
 
-`ballblock` is one name in `js/rules_features.js RULES_FEATURES` (now `['act', 'ballblock', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx',
+`ballblock` is one name in `js/rules_features.js RULES_FEATURES` (now `['act', 'afoot', 'ballblock', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx',
 'rescue', 'sup']`); `RULES_VERSION` stays 3; no save schema change (a battle saves its features in `genre.ft` as before). `catch.js blockOn(state)` is the
 only test. sim.js case `'throw'` (still needs `catch`): under `ballblock`, a target that is a living foe-side unit without `u.wild` and 1..2 cells away is
 BLOCKED -- the ball is taken from the bag, the thrower has acted, event `{ t: 'throw', unit, target, item, ball, odds: 0, shakes: 0, caught: false,
