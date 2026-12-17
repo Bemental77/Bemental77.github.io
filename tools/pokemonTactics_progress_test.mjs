@@ -126,6 +126,18 @@ function besideP0(s, k) {
   const e = mk(['items3', 'struggle']); e.bag = { [ether]: 1 };
   r = step(e, { t: 'item', unit: 'P0', item: ether, target: 'P0', move: 0 }, combat);
   c.ok(!r.state.units[0].moves.some((mv) => mv.struggle) && r.state.units[0].moves[0].pp > 0, 'an Ether: PP back on a move, Struggle removed');
+  // [t5-fix] the Ether's move picker on the battle screen lists the moves the unit knows, never Struggle
+  {
+    const nm = P.newMember(pack, 155, 12), mv = P.movesOf(pack, nm);
+    const ge = G.stageGame(0, 155, [{ ...nm, moves: mv, pp: mv.map(() => 0) }], { [ether]: 1 }, false, RULES_FEATURES.slice()), T = ge.tactics;
+    let mm = T.begin(5);
+    const settle = () => { for (let i = 0; i < 3000; i++) { const vv = T.view(mm); if (vv.mode && vv.mode !== 'busy' && !vv.msg) break; mm = T.tick(mm).model; } };
+    settle(); mm = T.press(mm, 'a').model; settle(); mm = T.press(mm, 'a').model; settle();
+    let vv = T.view(mm);
+    for (let i = 0; i < 8 && vv.menu && vv.menu.rows[vv.menu.cursor].id !== 'item'; i++) { mm = T.press(mm, 'down').model; vv = T.view(mm); }
+    mm = T.press(mm, 'a').model; mm = T.press(mm, 'a').model; vv = T.view(mm);
+    c.eq([vv.mode, vv.items && vv.items.rows.map((x) => x.label)], ['itemMove', mv.map((id) => pack.moves[id].label || pack.moves[id].name)], '[t5-fix] the Ether picker on a unit with Struggle lists its own moves only (no Struggle row)', J(vv.items && vv.items.rows.map((x) => x.label)));
+  }
   // the battle screen: FIGHT goes straight to Struggle, and the move list never shows it
   const g = G.stageGame(0, 155, [{ ...P.newMember(pack, 155, 12), moves: P.movesOf(pack, P.newMember(pack, 155, 12)), pp: P.movesOf(pack, P.newMember(pack, 155, 12)).map(() => 0) }], {}, false, RULES_FEATURES.slice());
   const m0 = g.tactics.begin(5);
@@ -200,8 +212,18 @@ function besideP0(s, k) {
   c.ok(JSON.stringify(un.stats) !== JSON.stringify(uz.stats), 'a member\'s own nature reaches its stats');
   c.ok(G.stats({ ...a, iv: u0.iv || { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }).maxHp !== G.stats({ ...a, iv: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 } }).maxHp, 'the campaign\'s stats cache keys on the member\'s genes (not species:level only)');
   // EVs
-  const e1 = P.addEvs({ ev: { atk: 250 } }, { atk: 3, spe: 1 });
+  c.eq([P.EV_MAX, P.EV_TOTAL], [255, 510], '[t5-fix] the EV caps are the Gen III-V ones: 255 a stat, 510 in all');
+  const e1 = P.addEvs({ ev: { atk: P.EV_MAX - 1 } }, { atk: 3, spe: 1 });
   c.eq([e1.ev.atk, e1.ev.spe], [P.EV_MAX, 1], 'EVs: the ROM yield added, capped at EV_MAX a stat');
+  // [t5-fix] the EV yield goes to the units that FOUGHT the foe (foughtBy: the EXP split's participants), not to every unit that earned EXP
+  const fb = P.foughtBy([{ t: 'hit', unit: 'P0', target: 'F0' }, { t: 'hit', unit: 'F1', target: 'P2' }, { t: 'faint', unit: 'F0' }, { t: 'hit', unit: 'P1', target: 'F1' }, { t: 'faint', unit: 'F1' }], 3);
+  c.eq([[...fb.get('F0')].sort(), [...fb.get('F1')].sort()], [[0], [1, 2]], '[t5-fix] foughtBy: F0 fought by P0 only; F1 by P1 (the KO) and P2 (it hit P2)');
+  const fbS = P.foughtBy([{ t: 'status', unit: 'F0', by: 'P1', st: 2 }, { t: 'hurt', unit: 'F0' }, { t: 'faint', unit: 'F0' }], 2);
+  c.eq([...fbS.get('F0')], [1], '[t5-fix] foughtBy: a foe knocked out by a status counts the unit that gave it');
+  // [t5-fix] the status carried to the map: TOX leaves as PSN with no counter, a sleep keeps its turns
+  c.eq([P.carriedStatus(6, 15), P.carriedStatus(1, 3), P.carriedStatus(2, 4), P.carriedStatus(0, 0), P.carriedStatus(1, 0)], [{ st: 2 }, { st: 1, sc: 3 }, { st: 2 }, null, { st: 1 }], '[t5-fix] carriedStatus: TOX (sc 15) -> PSN, SLP keeps sc, PSN drops sc, none -> null');
+  const mu = (st, sc) => { const u = memberUnits(pack, [{ ...a, st, sc }])[0]; return [u.st, u.sc]; };
+  c.eq([mu(6, 15), mu(1, 3), mu(2, 9)], [[6, 1], [1, 3], [2, 0]], '[t5-fix] a member carrying TOX (a save from before the fix) starts its battle at counter 1, not 15; a sleep keeps its turns');
   const e2 = P.addEvs({ ev: { hp: 252, atk: 252, def: 5 } }, { spe: 3 });
   c.eq(e2.ev.spe, 1, 'EVs: capped at EV_TOTAL in all');
   // teach / reminder (non-empty: tfix-5's reminder read levelUp wrongly and returned nothing)
@@ -223,6 +245,9 @@ function besideP0(s, k) {
   const bad = (f, why) => c.eq(P.decodeSave(pack, P.encodeSave({ ...run, roster: [{ ...run.roster[0], ...f }] }, null, 1), G.story.stages.length, w), null, why);
   bad({ iv: { hp: 40 } }, 'an IV over 31 is refused');
   bad({ ev: { hp: 252, atk: 252, def: 10 } }, 'EVs over 510 in all are refused');
+  bad({ ev: { hp: 256 } }, '[t5-fix] an EV over 255 is refused');
+  const e255 = { ...run, roster: [{ ...run.roster[0], ev: { hp: 255 } }] };
+  c.ok(!!P.decodeSave(pack, P.encodeSave(e255, null, 1), G.story.stages.length, w), '[t5-fix] an EV of 255 (the Gen III-V cap) loads');
   bad({ nature: 25 }, 'a nature over 24 is refused');
   bad({ gender: 'X' }, 'an unknown gender is refused');
   bad({ moves: [1, 2, 3, 4, 5] }, 'five moves are refused');
@@ -312,10 +337,28 @@ const rg = G.region;
   const said = [];
   for (let i = 0; i < 8 && fl.learn && fl.learn.phase === 'ask'; i++) { said.push(...C.view(fl).msg); fl = C.press(fl, 'a').model; }
   const L = romLines(rom), nm = pack.species[152].name, mvn = pack.moves[want].name;
+  // [t5-fix] the ROM's "Should another move be forgotten...?" is asked over a NO / YES window, NO first
+  const vq = C.view(fl);
+  c.eq([fl.learn.phase, vq.ask && vq.ask.menu.rows.map((r) => r.id), vq.ask && vq.ask.menu.cursor], ['yn', ['no', 'yes'], 0], '[t5-fix] the replace question stands over a NO / YES window, the cursor on NO', J(vq.ask));
+  said.push(...(vq.ask ? vq.ask.lines : []));
   const flat = said.join(' ').replace(/\s+/g, ' ');
   c.ok([L.wantLearn(nm, mvn), L.fourMoves(nm), L.replaceAsk(mvn)].every((t) => flat.includes(t.replace(/\s+/g, ' '))), 'the prompt reads the three ROM lines in order', J(said));
+  const fno = C.press(clone(fl), 'a').model;
+  c.ok(fno.learn && fno.learn.phase === 'note' && C.view(fno).msg.join(' ').replace(/\s+/g, ' ').includes(L.notLearn(nm, mvn).replace(/\s+/g, ' ')) && J(fno.run.roster[0].moves) === J(before), '[t5-fix] NO: the ROM\'s "did not learn" line, the four kept', J(C.view(fno).msg));
+  const fbq = C.press(clone(fl), 'b').model;
+  c.ok(fbq.learn && fbq.learn.phase === 'note' && J(fbq.run.roster[0].moves) === J(before), '[t5-fix] B on the question: the same as NO');
+  const g2 = vq.ask.menu, fyes = C.pointer(clone(fl), { kind: 'click', x: g2.x + 4, y: g2.y + g2.pitch + 4 });
+  c.eq(fyes.model.learn && fyes.model.learn.phase, 'pick', '[t5-fix] a tap on YES opens the list');
+  fl = C.press(C.press(fl, 'down').model, 'a').model;                    // YES
   v = C.view(fl);
   c.eq([fl.learn.phase, v.list.rows.length, v.list.rows[4] && v.list.rows[4].count], ['pick', 5, WORDS.newMove], 'then its four moves and the new one (NEW) under the ROM\'s "which move" line');
+  c.eq(v.list.rows.slice(0, 4).map((r) => r.count), fl.run.roster[0].pp.map((n) => WORDS.ppN.replace('{n}', String(n))), '[t5-fix] each of the four shows the PP it has now');
+  // [t5-fix] a tap on another row only moves the cursor; a tap on the row under the cursor picks it
+  const hit1 = v.hits[1], tap = (x) => C.pointer(x, { kind: 'click', x: hit1.x + 4, y: hit1.y + 4 }).model;
+  const t1 = tap(clone(fl));
+  c.eq([t1.scene, t1.learn && t1.learn.phase, t1.learn && t1.learn.cur, J(t1.run.roster[0].moves) === J(before)], ['learn', 'pick', 1, true], '[t5-fix] one tap on the second move: the cursor goes there, nothing is forgotten');
+  const t2 = tap(t1);
+  c.eq([t2.run.roster[0].moves[1], t2.learn && t2.learn.phase], [want, 'note'], '[t5-fix] a second tap on it: forgotten, the new move learned');
   c.ok(v.msg.join(' ').replace(/\s+/g, ' ').includes(L.whichForget().replace(/\s+/g, ' ')), 'the list\'s line is the ROM\'s', J(v.msg));
   let fb = C.press(clone(fl), 'b').model;
   c.ok(C.view(fb).msg.join(' ').replace(/\s+/g, ' ').includes(L.notLearn(nm, mvn).replace(/\s+/g, ' ')) && J(fb.run.roster[0].moves) === J(before), 'B: the ROM\'s "did not learn" line, the four kept', J(C.view(fb).msg));
@@ -369,6 +412,18 @@ function playOut(m) {
     const rec = C.saveRecord(won);
     const back = rec && P.decodeSave(pack, JSON.stringify({ v: P.SAVE_SCHEMA, kind: 'tactics.campaign', ...rec.record }), G.story.stages.length, G.saveWorld);
     c.ok(back && J(back.run.roster[0].pp) === J(mb.pp), 'the save on the result screens keeps the carried PP', J(rec && rec.record.after && rec.record.after.scene));
+    // [t5-fix] the INFO card shows the PP the member carries (not the full PP of the stats cache) and a carried status
+    const card = C.summaryCard(won, mb);
+    c.eq(card.moves.map((x) => x.pp), mb.pp, '[t5-fix] the INFO card\'s PP is the PP the member carries', J([card.moves.map((x) => x.pp), mb.pp]));
+    const zero = { ...mb, pp: mb.pp.map(() => 0), st: 2 }, cz = C.summaryCard(won, zero);
+    c.eq([cz.moves.every((x) => x.pp === 0 && x.maxPp > 0), cz.st], [true, 2], '[t5-fix] a member carrying 0 PP and PSN: the card reads 0/max and the status');
+    const shot = (mbr) => { const x = clone(won); x.run.roster[0] = mbr; x.scene = 'member'; x.member = { i: 0, page: 0, mv: 0 }; x.ask = null; return G.render(x); };
+    const sA = shot({ ...mb, st: 2 }), sB = shot({ ...mb, st: 0 });
+    let diff = 0, outside = 0;
+    for (let y = 0; y < 160; y++) for (let x = 0; x < 240; x++) { const i = (y * 240 + x) * 4; if (sA.rgba[i] !== sB.rgba[i] || sA.rgba[i + 1] !== sB.rgba[i + 1] || sA.rgba[i + 2] !== sB.rgba[i + 2]) { if (x >= 10 && x < 42 && y >= 82 && y < 90) diff++; else outside++; } }
+    c.ok(diff > 0 && outside === 0, '[t5-fix] the INFO card draws the ROM status icon for a carried status (in the picture\'s corner, nothing else changes)', J({ diff, outside }));
+    let pa = clone(won); pa.scene = 'party'; pa.party = { cur: 0, hold: -1 }; pa.ask = null; pa.run.roster[0] = { ...mb, st: 2 };
+    c.eq(C.view(pa).cells[0].st, 2, '[t5-fix] PARTY: the cell carries the status (drawn as the ROM icon)');
   }
   // an OLD battle (saved before these features) resumes under its own rules: no carry, no genes on the EXP, the old split
   let bm = toStage1(seedK ? seedK[0] : 1, seedK ? seedK[1] : 0);
@@ -388,7 +443,7 @@ function playOut(m) {
     if (om.scene !== 'lost' && om.run.cleared === 1) {
       const mb = om.run.roster[0];
       c.eq([mb.moves, mb.pp, mb.ev, mb.st], [undefined, undefined, undefined, undefined], 'won under its old rules: no moves / PP / EVs / status written to the member');
-    } else c.ok(true, 'the old battle was not won on this seed (nothing to compare)');
+    } else c.ok(false, '[t5-fix] fixture: the old battle is won on this seed (so "nothing written" is checked)', J([om.scene, om.run.cleared]));
   } else c.ok(false, 'fixture: a saved battle with commands', J(sr && sr.record.battle && sr.record.battle.commands.length));
   // the learn prompt after a battle (an after record on 'learn', as a reload resumes it)
   const run = clone((won || bm).run);
@@ -401,6 +456,7 @@ function playOut(m) {
   lm = C.press(lm, 'a').model;
   c.eq([lm.scene, lm.learn && lm.learn.q[0].move], ['learn', nm], 'a reload on the learn prompt resumes it');
   for (let i = 0; i < 8 && lm.learn && lm.learn.phase === 'ask'; i++) lm = C.press(lm, 'a').model;
+  lm = C.press(C.press(lm, 'down').model, 'a').model;                    // [t5-fix] YES to the ROM's question
   lm = C.press(lm, 'a').model;                                            // the first move: forgotten
   c.eq(lm.run.roster[0].moves[0], nm, 'A on the first move: the new move in its place');
   for (let i = 0; i < 12 && lm.scene === 'learn'; i++) lm = C.press(lm, 'a').model;
@@ -420,7 +476,7 @@ function playOut(m) {
     let m = newRun(11); m = clone(m); m.scene = 'world'; m.run.cleared = n; m.run.at = 'cherrygrove'; m.wsel = cg; m.walk = null; m.wmsg = null; m.wmenu = null;
     m = C.press(m, 'a').model;
     const rows = C.menuRows(m, cg);
-    if (!rows.some((r) => r.id === 'trainer')) { c.ok(true, 'no TRAINER row without the Arena looks (host.looks): the card is checked in pokemonTactics_trainer_test'); break; }
+    if (!rows.some((r) => r.id === 'trainer')) { c.ok(false, '[t5-fix] fixture: the TRAINER row is on the town menu', J(rows.map((r) => r.id))); break; }
     m.wmenu.cursor = rows.findIndex((r) => r.id === 'trainer'); m = C.press(m, 'a').model;
     c.eq(C.view(m).stats[1], want, 'the TRAINER card shows ' + want + ' with ' + n + ' stages cleared');
   }

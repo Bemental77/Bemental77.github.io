@@ -49,7 +49,7 @@
 
 import { word } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp } from './progress.js';   // [t5] (rollMember .. stageExp)
+import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip, bagTake } from './bag.js';   // [mart] (bagTake)
@@ -540,8 +540,11 @@ export function createCampaign(host) {
     }
     const exp = split.map((x) => x.exp);
     const endHp = b.roster.map((_, k) => { const u = unitEnd(k); return u ? (u.alive && u.hp > 0 ? u.hp : 1) : null; });
-    // [t5] (rule feature 'genes') EVs: each foe knocked out (not caught) gives its species' ROM EV yield to each member that earned EXP in the stage
+    // [t5] (rule feature 'genes') EVs: each foe knocked out (not caught) gives its species' ROM EV yield; [t5-fix] only to the members that FOUGHT
+    // that foe (progress.js foughtBy) and earned EXP in the stage (a unit down at the end gets none), and under 'held' to an Exp. Share holder
     const koed = FT('genes') && rp.state ? g.units.filter((u) => u.side === 1 && rp.state.units.some((x) => x.id === u.id && !x.alive && !x.caught)) : [];
+    const fby = koed.length ? foughtBy(ev, b.roster.length) : new Map();
+    const evShare = (k) => FT('held') && holdOf(b.roster[k].held | 0) === 25;   // items.js HOLD.EXP_SHARE
     const rows = [], learn = [];
     b.deploy.forEach((ri, k) => {
       let before = c.run.roster[ri];
@@ -551,11 +554,14 @@ export function createCampaign(host) {
         before = clone(before);
         const own = u.moves.filter((mv) => !mv.struggle), ids = own.map((mv) => mv.id);
         if (ids.length >= 1 && ids.length <= 4 && new Set(ids).size === ids.length && ids.every((id) => !!pack.moves[id])) { before.moves = ids; before.pp = own.map((mv) => Math.max(0, mv.pp | 0)); }
-        if (u.alive && u.st > 0) { before.st = u.st | 0; before.sc = Math.max(0, Math.min(15, u.sc | 0)); if (!before.sc) delete before.sc; } else { delete before.st; delete before.sc; }
+        // [t5-fix] progress.js carriedStatus: badly poisoned leaves the battle as regular poison with no counter; a sleep keeps the turns it has left
+        delete before.st; delete before.sc;
+        const cs = u.alive ? carriedStatus(u.st, u.sc) : null;
+        if (cs) Object.assign(before, cs);
         delete before.hp;
         if (endHp[k] !== null && endHp[k] < STATS(before).maxHp) before.hp = endHp[k];
       }
-      if (exp[k] > 0) for (const f of koed) { const sp = pack.species[f.species]; if (sp && sp.evYield) before = addEvs(before, sp.evYield); }
+      if (exp[k] > 0) for (const f of koed) { if (!((fby.get(f.id) || new Set()).has(k) || evShare(k))) continue; const sp = pack.species[f.species]; if (sp && sp.evYield) before = addEvs(before, sp.evYield); }
       // [track-b:promote] the evolution is OFFERED after the battle (scene 'promote'); [tr3-f:F89] so a row never carries an evolution;
       // [t5] 'held': an Everstone holder does not evolve; 'carry': a level-up raises the HP it carries by what its max HP rose
       const r = gainExp(pack, before, exp[k], { hold: true, everstone: FT('held') && holdOf(before.held | 0) === 37, statsOf: FT('carry') ? STATS : null });
@@ -845,12 +851,15 @@ export function createCampaign(host) {
     const L = c.learn, e = L.q[0], m = c.run.roster[e.ri], nm = name(m.species), mv = moveName(e.move);
     c.scene = 'learn'; L.cur = 0;
     const txt = [romSay('wantLearn', nm, mv), romSay('fourMoves', nm), romSay('replaceAsk', mv)].filter(Boolean).join('\\p');
-    L.pages = txt ? pagesOf(txt) : []; L.i = 0;
-    L.phase = L.pages.length ? 'ask' : 'pick';
+    L.pages = txt ? pagesOf(txt) : []; L.i = 0; L.yn = 0;
+    // [t5-fix] the ROM's "Should another move be forgotten and replaced with M?" is a question: its last page stands over a NO / YES window (NO first)
+    L.phase = L.pages.length ? (L.pages.length > 1 ? 'ask' : 'yn') : 'pick';
   }
   function learnRows(c) {
-    const e = c.learn.q[0], m = c.run.roster[e.ri];
-    return [...movesOf(pack, m).map((id) => ({ id, name: moveName(id), tag: '' })), { id: e.move, name: moveName(e.move), tag: word('newMove') }];
+    const e = c.learn.q[0], m = c.run.roster[e.ri], own = movesOf(pack, m);
+    // [t5-fix] each move the member knows shows the PP it has now (its own pp: 'carry'; else full)
+    const ppNow = (id, k) => (Array.isArray(m.pp) && m.pp.length === own.length ? m.pp[k] | 0 : pack.moves[id] ? pack.moves[id].pp | 0 : 0);
+    return [...own.map((id, k) => ({ id, name: moveName(id), tag: word('ppN', { n: ppNow(id, k) }) })), { id: e.move, name: moveName(e.move), tag: word('newMove') }];
   }
   /** The prompt's last page read: the next move asked, or the scene it came from. */
   function learnDone(c, fx) {
@@ -872,9 +881,17 @@ export function createCampaign(host) {
     if (L.phase === 'ask' || L.phase === 'note') {
       if (!go) return;
       L.i++;
+      if (L.phase === 'ask' && L.i >= L.pages.length - 1) { L.i = L.pages.length - 1; L.phase = 'yn'; L.yn = 0; return; }   // [t5-fix] the question's page
       if (L.i < L.pages.length) return;
-      if (L.phase === 'ask') { L.phase = 'pick'; L.cur = 0; return; }
       learnDone(c, fx); return;
+    }
+    if (L.phase === 'yn') {                                               // [t5-fix] NO (or B): "X did not learn M."; YES: "Which move should be forgotten?"
+      if (action === 'up' || action === 'down') { L.yn = 1 - (L.yn | 0); return; }
+      if (!go) return;
+      if (action !== 'b' && (L.yn | 0) === 1) { L.phase = 'pick'; L.cur = 0; return; }
+      const e = L.q[0], nm = name(c.run.roster[e.ri].species);
+      fx.push({ type: 'learnSkip', member: e.ri, move: e.move });
+      learnNote(c, [romSay('notLearn', nm, moveName(e.move))].filter(Boolean), fx); return;
     }
     const rows = learnRows(c), ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
     if (ud) { L.cur = (L.cur + rows.length + ud) % rows.length; return; }
@@ -898,6 +915,12 @@ export function createCampaign(host) {
       v.list = m ? { ...G, top: 0, cursor: -1, rows: movesOf(pack, m).map((id) => ({ id: 0, name: moveName(id), count: '', grey: false })) } : { ...G, top: 0, cursor: -1, rows: [] };
       v.msg = (L.pages[L.i] || []).slice();
       v.hits = [];
+      if (L.phase === 'yn') {                                             // [t5-fix] the ROM question over the site's NO / YES window (askView's geometry)
+        const g = CGEOM.ask;
+        v.ask = { lines: v.msg, menu: { rows: [{ id: 'no', label: word('no') }, { id: 'yes', label: word('yes') }], cursor: L.yn | 0, ...g } };
+        delete v.msg; if (v.side) v.side.tag = '';                         // (the window stands over the side panel's LV line)
+        v.hits = [0, 1].map((i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+      }
       return v;
     }
     const m = c.run.roster[e.ri], rows = learnRows(c);
@@ -1586,7 +1609,7 @@ export function createCampaign(host) {
     if (c0.scene === 'profile' && (c0.prof.msg || c0.prof.busy)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'mart' && c0.shop.st.mode === 'msg') return click ? press(c0, 'a') : { model: c0, effects: [] };     // [mart] a ROM line: a tap reads on
     if (c0.scene === 'bag' && c0.bagUi && c0.bagUi.say) return click ? press(c0, 'a') : { model: c0, effects: [] };       // [mart] a field item's ROM line
-    if ((c0.scene === 'learn' && c0.learn && c0.learn.phase !== 'pick') || (c0.scene === 'remind' && c0.remind && c0.remind.note)) return click ? press(c0, 'a') : { model: c0, effects: [] };   // [t5] a ROM line: a tap reads on
+    if ((c0.scene === 'learn' && c0.learn && c0.learn.phase !== 'pick' && c0.learn.phase !== 'yn') || (c0.scene === 'remind' && c0.remind && c0.remind.note)) return click ? press(c0, 'a') : { model: c0, effects: [] };   // [t5] a ROM line: a tap reads on
     if ((c0.scene === 'title' && c0.note) || c0.scene === 'away') return click ? press(c0, 'a') : { model: c0, effects: [] };
     const under = (v.hits || []).filter((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
     // a node's tap area reaches 4 px past its box, so neighbours overlap: the first row hit wins, else the node whose box centre is nearest the tap
@@ -1606,8 +1629,15 @@ export function createCampaign(host) {
     else if (c.scene === 'options') c.opt = hit.i;
     else if (c.scene === 'box') c.box.cur = hit.i;
     else if (c.scene === 'recruit') c.recruit.cursor = hit.i;
-    else if (c.scene === 'learn') c.learn.cur = hit.i;                                                                    // [t5]
-    else if (c.scene === 'remind') { if (c.remind.mode === 'member') c.remind.mcur = hit.i; else c.remind.cur = hit.i; }   // [t5]
+    else if (c.scene === 'learn') {                                                                                       // [t5]
+      if (c.learn.phase === 'yn') { if (hit.kind !== 'ask') return { model: c0, effects: [] }; c.learn.yn = hit.i; }
+      // [t5-fix] a first tap on another move only moves the cursor to it; a tap on the one under the cursor picks it (a forget is never one stray tap)
+      else if (hit.i !== c.learn.cur) { c.learn.cur = hit.i; return { model: c, effects: [] }; }
+    }
+    else if (c.scene === 'remind') {                                                                                      // [t5]
+      if (c.remind.mode === 'member') c.remind.mcur = hit.i;
+      else if (hit.i !== c.remind.cur) { c.remind.cur = hit.i; return { model: c, effects: [] }; }   // [t5-fix] the same: a first tap selects
+    }
     else if (c.scene === 'caught') { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.caughtUi.cur = hit.i; }   // [catch]
     else if (c.scene === 'pc') { if (c.pcUi.ask) { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.pcUi.ask.cur = hit.i; } else if (hit.kind === 'yn') return { model: c0, effects: [] }; else c.pcUi.cur = hit.i; }   // [catch] [catch-fix] the move's YES / NO
     else if (c.scene === 'lost') c.lost.cur = hit.i;
@@ -1687,12 +1717,13 @@ export function createCampaign(host) {
     const nat = pack.natures && pack.natures[Number.isInteger(m.nature) ? m.nature : 0] ? pack.natures[Number.isInteger(m.nature) ? m.nature : 0] : null;
     const nextAt = m.level < 100 ? expAt(pack, m.species, m.level + 1) : 0;
     return {
-      species: m.species, name: name(m.species), level: m.level, hp: h.hp, maxHp: h.max, types: uniqT(m.species),
+      species: m.species, name: name(m.species), level: m.level, hp: h.hp, maxHp: h.max, types: uniqT(m.species), st: m.st > 0 ? m.st | 0 : 0 /* [t5-fix] a carried status */,
       held: m.held ? { id: m.held, name: host.items ? host.items.info(m.held).name : String(m.held) } : null,
       ability: ab ? { name: ab.name, desc: String(ab.short || '').replace(/\n/g, ' ') } : null, nature: nat ? nat.name : '',
       exp: m.exp | 0, toNext: m.level < 100 ? Math.max(0, nextAt - (m.exp | 0)) : 0,
       stats: statWords().map((s) => ({ ...s, value: st.stats[s.key] })),
-      moves: st.moves.map((mv) => { const md = pack.moves[mv.id]; return { id: mv.id, name: md.label || md.name, type: md.type, cat: md.category | 0, pp: mv.pp, maxPp: mv.maxPp, power: md.power | 0, acc: md.accuracy | 0 }; }),
+      // [t5-fix] the PP the member carries ('carry': its own pp, same length as its own moves), not the full PP of the stats cache
+      moves: st.moves.map((mv, k) => { const md = pack.moves[mv.id], pp = Array.isArray(m.pp) && Array.isArray(m.moves) && m.pp.length === st.moves.length ? Math.max(0, Math.min(mv.maxPp, m.pp[k] | 0)) : mv.pp; return { id: mv.id, name: md.label || md.name, type: md.type, cat: md.category | 0, pp, maxPp: mv.maxPp, power: md.power | 0, acc: md.accuracy | 0 }; }),
     };
   }
   const askView = (c, v) => {
@@ -1824,7 +1855,7 @@ export function createCampaign(host) {
       case 'party': {
         // ONE SELECTION RULE (F30): the cursor's panel is the only highlighted one; a member picked for SWAP is marked with a word, and the header asks
         v.header = c.party.hold >= 0 ? word('moveWhere') : word('party');
-        v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), held: m.held | 0, ...(i === c.party.hold ? { tag: word('swap') } : {}) }); });
+        v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), held: m.held | 0, ...(m.st > 0 ? { st: m.st | 0 } /* [t5-fix] a carried status */ : {}), ...(i === c.party.hold ? { tag: word('swap') } : {}) }); });
         v.chip = { label: word('back'), ...CGEOM.chip };
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
         v.hits = gridHits(v.cells.length, true);

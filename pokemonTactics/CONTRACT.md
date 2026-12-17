@@ -698,10 +698,14 @@ byte-identical to one built before it:
   `rand(s,100) < 10` draw only when the attacker holds it); sim.js case 'fight' `whiteHerb` (23, event `item` kind `herb`). items.js
   `TACTICS_HOLD` / `OFFGRID_HOLD` are never in `GRID_HOLD`. campaign.js: Exp. Share (25) / Lucky Egg (39) in `stageExp`, Everstone (37) in
   `gainExp({ everstone })` and the promotion queue.
-- `carry` -- campaign.js `cleared`: member.moves / member.pp from the unit's moves (Struggle excluded), member.st / sc (alive only),
-  `gainExp({ statsOf })` raises the carried HP; units.js `memberUnits` plays member.moves / pp / st / sc.
-- `genes` -- progress.js `rollMember(pack, species, level, seed)` (starter: the campaign seed; gifts, recruits, catches: the battle seed);
-  `addEvs` per foe knocked out; units.js plays member.iv / ev / nature / ability / gender; campaign_game.js `statsOf` keys on them.
+- `carry` -- campaign.js `cleared`: member.moves / member.pp from the unit's moves (Struggle excluded), member.st / sc (alive only; TOX (6)
+  leaves as PSN (2) with no counter, only SLP keeps its sc), `gainExp({ statsOf })` raises the carried HP; units.js `memberUnits` plays
+  member.moves / pp / st / sc (a TOX member, from a save made before that: sc starts at 1). campaign.js `summaryCard` shows member.pp and
+  member.st (the ROM status icon, screen.js `statusIconsOf`) on the INFO card; PARTY cells show the icon too.
+- `genes` -- progress.js `rollMember(pack, species, level, seed)` (starter: the campaign seed; story gifts: `c.seed ^ roster.length * 0x9e3779b1`
+  (campaign.js `addMember`); recruits: `battle.seed ^ (k + 1) * 0x9e3779b1`; catches: pc.js's seed); `addEvs` per foe knocked out, given only
+  to the members in `progress.js foughtBy(events, n)` for that foe (and an Exp. Share holder under `held`) that earned EXP; units.js plays
+  member.iv / ev / nature / ability / gender; campaign_game.js `statsOf` keys on them.
 - `sexp` -- progress.js `stageExp(events, info)` in place of `expSplit`.
-Member fields (all optional): `iv {hp..spe} 0..31`, `ev` (<= 252 each, <= 510 total), `nature 0..24`, `gender 'M'|'F'|'-'`, `ability 0..2`,
+Member fields (all optional): `iv {hp..spe} 0..31`, `ev` (<= 255 each, <= 510 total; `EV_MAX` was 252 before the review fixes), `nature 0..24`, `gender 'M'|'F'|'-'`, `ability 0..2`,
 `moves [1..4 distinct ROM ids]`, `pp [same length]`, `st 0..7`, `sc 0..15`. After record: optional `learn { q: [{ ri, move }] }`, scene `learn`.

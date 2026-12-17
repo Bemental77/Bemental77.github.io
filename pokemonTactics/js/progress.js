@@ -169,6 +169,34 @@ export function stageExp(events, info) {
   for (const k of down) if (k >= 0 && k < n) out[k] = zero();
   return out;
 }
+/**
+ * [t5-fix] WHO FOUGHT EACH FOE that fainted: the participants of expSplit / stageExp (any event between the two, the KO-er, the one whose status
+ * knocked it out) -> Map(foeId -> Set of player unit indexes). The EV yield goes to these (campaign.js cleared), not to every member that earned EXP.
+ */
+export function foughtBy(events, n) {
+  const pIdx = (id) => (typeof id === 'string' && id[0] === 'P' ? Number(id.slice(1)) : -1);
+  const isFoe = (id) => typeof id === 'string' && id[0] === 'F';
+  const fought = new Map(), statusBy = new Map(), out = new Map();
+  const note = (foe, pid) => { const k = pIdx(pid); if (!isFoe(foe) || !(k >= 0 && k < n)) return; let s = fought.get(foe); if (!s) fought.set(foe, (s = new Set())); s.add(k); };
+  let prev = null;
+  for (const e of events || []) {
+    if (e.t === 'faint' && isFoe(e.unit)) {
+      const F = e.unit, parts = new Set(fought.get(F) || []);
+      let koer = -1;
+      if (prev && prev.t === 'hit' && prev.target === F) koer = pIdx(prev.unit);
+      else if (prev && prev.t === 'hurt' && prev.unit === F && statusBy.has(F)) koer = pIdx(statusBy.get(F));
+      if (koer >= 0 && koer < n) parts.add(koer);
+      out.set(F, parts);
+      fought.delete(F); statusBy.delete(F);
+    } else if (e.t !== 'faint') {
+      if (e.target !== undefined) { note(e.target, e.unit); note(e.unit, e.target); }
+      if (e.by !== undefined && e.by !== null) note(e.unit, e.by);
+      if (e.t === 'status' && isFoe(e.unit) && pIdx(e.by) >= 0) statusBy.set(e.unit, e.by);
+    }
+    prev = e;
+  }
+  return out;
+}
 export function evolutionAt(pack, species, level) {
   const sp = pack.species[species];
   if (!sp) return null;
@@ -183,8 +211,9 @@ export function newMember(pack, species, level) { return { species, level, exp: 
 // fields, so schema 7 holds them unchanged (okMember checks each when present; a member without them plays exactly as before):
 //   iv {hp..spe} 0..31, ev {..} 0..EV_MAX (EV_TOTAL in all), nature 0..24, gender 'M' | 'F' | '-', ability 0..2 (the ROM ability slot),
 //   moves [1..4 ROM move ids] + pp [the same length] (its own list: learned, asked, forgotten, reminded), st / sc (a status carried between battles).
-/** EV caps: 252 a stat, 510 in all (the pokeemerald-expansion defaults; INFERRED, the ROM's code was not read for them). */
-export const EV_MAX = 252, EV_TOTAL = 510;
+/** EV caps: 255 a stat, 510 in all -- the Gen III-V caps (the games these ROMs are; Gen VI+ lowered a stat's cap to 252). INFERRED from the mainline
+ *  games, the ROM's code was not read for them. [t5-fix] was 252 (the pokeemerald-expansion default). */
+export const EV_MAX = 255, EV_TOTAL = 510;
 const STATK = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 const lcg = (x) => (Math.imul(x >>> 0, 0x41c64e6d) + 0x6073) >>> 0;
 function draws(seed) { let x = seed >>> 0; return (k) => { x = lcg(x); return ((x >>> 16) * k) >>> 16; }; }
@@ -204,6 +233,16 @@ export function rollMember(pack, species, level, seed) {
   const mv = levelUpMoves(pack, species, level);
   m.moves = mv.slice(); m.pp = mv.map((id) => maxPpOf(pack, id));
   return m;
+}
+/** [t5-fix] ('carry') the status a unit alive at a won battle's end takes to the map: badly poisoned (6) leaves as regular poison (2) with no counter
+ *  (the Gen III / IV rule: the counter is one battle's; INFERRED from the mainline games, not read from the ROM's code); a sleep (1) keeps the turns it
+ *  has left (0..15); any other status keeps no count. -> { st } / { st, sc } / null (no status). */
+export function carriedStatus(st, sc) {
+  st = st | 0;
+  if (!(st > 0)) return null;
+  if (st === 6) return { st: 2 };
+  const n = Math.max(0, Math.min(15, sc | 0));
+  return st === 1 && n > 0 ? { st, sc: n } : { st };
 }
 /** The moves a member knows: its own list, or the last four of its ROM level-up learnset (a member without one). */
 export function movesOf(pack, m) { return Array.isArray(m.moves) && m.moves.length ? m.moves.slice() : levelUpMoves(pack, m.species, m.level); }

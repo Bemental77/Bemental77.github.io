@@ -856,7 +856,7 @@ export function createTactics(env) {
   }
   function itemMoveRows(m) {
     const t = unitById(m.sim, m.itemSel.target);
-    return t.moves.map((mv, k) => ({ id: k, label: env.moveName(mv.id), count: 0, countText: word('count', { a: mv.pp, b: mv.maxPp }), disabled: !(mv.pp < mv.maxPp) }));
+    return t.moves.filter((mv) => !mv.struggle).map((mv, k) => ({ id: k, label: env.moveName(mv.id), count: 0, countText: word('count', { a: mv.pp, b: mv.maxPp }), disabled: !(mv.pp < mv.maxPp) }));   // [t5-fix] Struggle is not a move it knows (it is last: k stays its index)
   }
   function pickItem3(m, r) {
     const u = unitById(m.sim, m.sel.unit), targets = itemTargets(m.sim, u, r.id, combat), e = gridEffect(combat, r.id);

@@ -117,8 +117,14 @@ const savedOf = (m) => { const r = C.saveRecord(m); return decodeSave(pack, enco
   c.eq(SAVE_SCHEMA, 7, 'F172: schema 7 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens)');
   for (const v of [4, 5, 6]) {
     const old = JSON.parse(JSON.stringify(raw)); old.v = v; delete old.run.last; delete old.run.time; delete old.run.box;
+    // [t5-fix] a TRUE old member: none of the fields the t5 port added (a new-build run carries them; a save written before it cannot)
+    const T5F = ['iv', 'ev', 'nature', 'gender', 'ability', 'moves', 'pp', 'st', 'sc'];
+    old.run.roster = old.run.roster.map((x) => { const y = { ...x }; for (const f of T5F) delete y[f]; return y; });
     const dv = decodeSave(pack, JSON.stringify(old), story.stages.length, SW);
     c.ok(dv && dv.migrated && dv.run.cleared === old.run.cleared, 'F172: a schema-' + v + ' save still loads (migrated; its stages by index, as they were)', J(dv && [dv.migrated, dv.run.cleared]));
+    c.ok(dv && dv.run.roster.length === old.run.roster.length && dv.run.roster.every((x) => T5F.every((f) => x[f] === undefined)), '[t5-fix] F172: its members have none of the new fields and load as they were (schema ' + v + ')');
+    const cm = dv && C.press(C.init({ seed: 1, saved: { run: dv.run, battle: null, at: 0 } }), 'a').model;
+    c.ok(cm && (cm.scene === 'world' || cm.scene === 'ow') && cm.run.roster.every((x) => G.stats(x).maxHp > 0), '[t5-fix] F172: CONTINUE on that schema-' + v + ' save reaches the map, its members\' stats read', J(cm && cm.scene));
   }
   // a save whose last cleared stage is named by id: the index follows the id
   const run2 = cl(r.run); run2.cleared = 1; run2.last = story.stages[0].id;

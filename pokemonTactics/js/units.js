@@ -285,7 +285,7 @@ export function memberUnits(pack, members) {
     const u = makeUnit(pack, 0, slot, rec);
     if (Number.isInteger(mb.hp)) u.hp = Math.max(1, Math.min(u.maxHp, mb.hp));       // the HP the member carries on the world map (absent = full)
     if (own && Array.isArray(mb.pp) && mb.pp.length === u.moves.length) u.moves.forEach((mv, k) => { mv.pp = Math.max(0, Math.min(mv.maxPp, mb.pp[k] | 0)); });   // [t5] the PP it carries ('carry')
-    if (mb.st > 0) { u.st = mb.st | 0; u.sc = mb.sc | 0; }                          // [t5] a status carried between battles ('carry'; a Center / HOME clears it)
+    if (mb.st > 0) { u.st = mb.st | 0; u.sc = u.st === 6 /* TOX */ ? 1 : u.st === 1 /* SLP */ ? mb.sc | 0 : 0; }   // [t5] a status carried between battles ('carry'; a Center / HOME clears it); [t5-fix] a TOX counter starts again at 1, only a sleep keeps a count
     if (Array.isArray(mb.bond) && mb.bond.length) u.bond = mb.bond.map(([l, r]) => ['P' + l, r]);   // [track-b:support] the ranks this battle began with (support.js)
     return u;
   });
