@@ -249,6 +249,7 @@ export const WORDS = Object.freeze({
   imported: 'SAVE IMPORTED.',
   importBad: 'THAT FILE IS NOT A TACTICS SAVE.',
   exported: 'SAVE FILE WRITTEN.',
+  linkCopied: 'SAVE LINK COPIED: TEXT IT.',
   oldKept: 'THE RUNS IT REPLACED WERE KEPT ASIDE.',
   otherTab: 'THIS GAME IS OPEN IN ANOTHER TAB.',
   playHere: 'A: PLAY HERE (THE OTHER TAB STOPS)',

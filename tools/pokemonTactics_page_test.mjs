@@ -89,7 +89,7 @@ async function desktopArm(page) {
   c.eq(inv.svgs, [], 'DOM inventory: the only SVGs are the Fullscreen and speaker icons');
   c.eq(inv.bgImages, [], 'DOM inventory: no CSS background image');
   const visible = await page.eval(`[...document.querySelectorAll('#top button, #top a')].filter((e) => e.offsetParent !== null).map((e) => e.id || e.className)`);
-  c.eq(visible.sort(), ['abMute', 'controlsBtn', 'fullBtn', 'homeLink'].sort(), 'the header carries Home, Controls, the mute button (+ the volume slider) and Fullscreen only', J(visible));
+  c.eq(visible.sort(), ['abMute', 'controlsBtn', 'exportBtn', 'fullBtn', 'homeLink', 'importBtn'].sort(), 'the header (a wide window) carries Home, Controls, Export save, Import save, the mute button (+ the volume slider) and Fullscreen only', J(visible));
 
   // the title is the campaign's (NEW GAME, QUICK BATTLE, VERSUS, TRAINER, OPTIONS): the Controls panel from OPTIONS > CONTROLS: down x4, A, A -> open; B (Escape) closes
   c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'options'], 'the title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, OPTIONS (CONTROLS, SPEED, SOUND are in OPTIONS)');
