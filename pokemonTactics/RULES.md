@@ -953,5 +953,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.0.1**: the owner's phone playtest fixes: facing right when walking right, the first rival battle's music from its start, fades
   in place of flashes and cuts between screens and boxes, a Pokemon turning to its chosen facing; the version on the start screen.
 - **v1.0.2**: wild Pokemon start 2 to 4 walking steps from the squad ("Wild placement", rule feature `near`).
+- **v1.0.3**: the page only (README.md "Versions"): PC fullscreen fills the screen; EXPORT SAVE also gives a save link. No rule changed.
+- **next** (not yet released):
   Trainer battles open a short walk apart, a GAP of 3 to 4 between the sides ("Where a trainer battle starts", rule feature `meet`).
   Trainer battles are fought on a window of the map cut around the trainers ("The ground a trainer battle is fought on", rule feature `win`).
