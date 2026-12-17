@@ -14,9 +14,10 @@
 // music, the Pokemon's own genes / moves / held items / badges.
 // 1.1.1 = a tap on the picture that only moves the cursor no longer plays the select beep (the owner's friend, a fresh profile: "it makes a noise
 // every time they press a button"); a tap that picks something, and every key and pad button, keep their ROM sounds.
+// 1.1.2 = the story never enters a kept place the player cannot walk from (Cerulean's water, the owner's save).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.1';
+export const GAME_VERSION = '1.1.2';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

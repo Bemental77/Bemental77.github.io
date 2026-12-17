@@ -590,6 +590,7 @@ checks both and that no other file of the game writes the number.
   that only points is silent on the map and the cursor sound in a menu; a tap that picks something, and every key and pad button, keep their
   ROM sounds (menus: cursor / select / back; the overworld: the START menu, a message's next page, YES / NO). Test: `node tools/pokemonTactics_tapsound_test.mjs`.
 
+- **v1.1.2** (2026-12-17; the patch after v1.1.1, the tap-sound fix made the same day): the story never puts you where you cannot walk (the owner: "Hitting story button in cerulean city before beating the rival spawns you in the water... it has be soft locked now, I cannot fight the rival anymore"). STORY at a world-map town and CONTINUE enter the overworld at the place the story last kept; a save that kept Cerulean's old chapter start (3.3 (1,18), the river by Route 4, before the v2 fix moved it to (1,21)) landed the player on the water. Now a kept place on water the story cannot SURF on yet, in a wall that is no warp, off its map or shut in with no warp or edge (story_mode.js `stuckAt`) is replaced by the chapter's own start (else the town's spot, else the file's start) and the save is mended there, so a run already stuck that way walks to the rival again on its next STORY or CONTINUE. Test: `node tools/pokemonTactics_story_unstuck_test.mjs` (the owner's place, CONTINUE, kept places, every walked chapter of both zones).
 ## v1
 
 v1 (commit 73448c98, pushed to prod 2026-12-16) is the first live release with catching: THROW a Poké Ball at a wild foe unit
