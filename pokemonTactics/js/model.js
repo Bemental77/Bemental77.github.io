@@ -356,6 +356,7 @@ export function createTactics(env) {
         // on the strike's CONTACT frame. The strike ends at contact; the attacker's way back to its tile runs on under the drain (fxTick)
         if (!keep) m.queue.push({ k: 'duel', a: e.unit, d: e.target });
         inDuel = true; pair = key;
+        if (a && !e.counter && a.moves.some((x) => x.struggle && x.id === e.move)) m.queue.push(...msgSteps(env.msg('cant.struggle', { subj: subjOf(a) })));   // [t5] the ROM's line before Struggle
         const used = msgSteps(env.msg('used', { subj: subjOf(a), b3: env.moveName(e.move) }));
         if (used.length) { used[0].emote = e.unit; used[0].face = e.target; }
         m.queue.push(...used);
@@ -476,6 +477,7 @@ export function createTactics(env) {
     if (e.hp !== e.from) { m.queue.push({ k: 'drain', unit: e.unit, from: e.from, to: e.hp, t: 0 }); units[e.unit] = { ...units[e.unit], hp: e.hp }; }
     let line;
     if (e.kind === 'sash') line = env.msg('sash', { subj: subjOf(u), item: itemName });
+    else if (e.kind === 'herb') line = env.msg('herb', { subj: subjOf(u), item: itemName });   // [t5] White Herb (rule feature 'held')
     else if (e.hp < e.from) line = env.msg('hurt.barb', { subj: subjOf(u), item: itemName });
     else if (e.hp > e.from) line = env.msg(e.consumed ? 'heal.berry' : 'heal.leftovers', { subj: subjOf(u), item: itemName });
     if (line) m.queue.push(...msgSteps(line));
@@ -882,7 +884,7 @@ export function createTactics(env) {
   }
   function itemMoveRows(m) {
     const t = unitById(m.sim, m.itemSel.target);
-    return t.moves.map((mv, k) => ({ id: k, label: env.moveName(mv.id), count: 0, countText: word('count', { a: mv.pp, b: mv.maxPp }), disabled: !(mv.pp < mv.maxPp) }));
+    return t.moves.filter((mv) => !mv.struggle).map((mv, k) => ({ id: k, label: env.moveName(mv.id), count: 0, countText: word('count', { a: mv.pp, b: mv.maxPp }), disabled: !(mv.pp < mv.maxPp) }));   // [t5-fix] Struggle is not a move it knows (it is last: k stays its index)
   }
   function pickItem3(m, r) {
     const u = unitById(m.sim, m.sel.unit), targets = itemTargets(m.sim, u, r.id, combat), e = gridEffect(combat, r.id);
@@ -912,7 +914,7 @@ export function createTactics(env) {
   const resultRows = () => [{ id: 'retry', label: word('retry'), disabled: false }, { id: 'title', label: word('toTitle'), disabled: false }];
   function moveRows(m) {
     const u = unitById(m.sim, m.sel.unit);
-    return u.moves.map((mv, k) => ({ id: k, label: env.moveName(mv.id), disabled: !hasTargets(m.sim, u, k, u.cell), pp: mv.pp, maxPp: mv.maxPp, kind: mv.kind }));
+    return u.moves.filter((mv) => !mv.struggle).map((mv, k) => ({ id: k, label: env.moveName(mv.id), disabled: !hasTargets(m.sim, u, k, u.cell), pp: mv.pp, maxPp: mv.maxPp, kind: mv.kind }));   // [t5] (Struggle: FIGHT uses it directly; it is last, so k is its index)
   }
   /** A cell's top-left on the picture. */
   const screenOf = (m, cell) => { const p = xy(cell); return { x: p.x * CELL - m.cam.x, y: p.y * CELL - m.cam.y }; };
@@ -1086,6 +1088,8 @@ export function createTactics(env) {
     if (id === 'throw') { if (!ballRows(m).length) { if (fx) fx.push(BLOCKED); return; } m.mode = 'balls'; m.menu = { cursor: 0 }; return; }   // [catch]
     if (id === 'fight') {
       if (!canFight(m.sim, u)) { if (fx) fx.push(BLOCKED); return; }
+      const sk = u.moves.findIndex((mv) => mv.struggle);         // [t5] no PP left: FIGHT is Struggle, as in the games (no move list)
+      if (sk >= 0) { if (!chooseMove(m, sk) && fx) fx.push(BLOCKED); return; }
       m.mode = 'moves'; m.menu = { cursor: defaultMove(m, u) };
     }
   }
@@ -1789,7 +1793,7 @@ export function createTactics(env) {
           ability: ab ? { label: word('ability'), name: ab.name, desc: ab.desc } : null,
           nature: na ? { label: word('nature'), name: na.name, up: na.up !== na.down ? statLabel(na.up) : null, down: na.up !== na.down ? statLabel(na.down) : null } : null,
           exp: exp ? { label: word('exp'), pts: exp.pts, next: word('toNextN', { n: exp.next }), into: exp.into, span: exp.span } : null,
-          moves: u.moves.map((mv, k) => { const mf = moveFacts(mv.id); return { name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
+          moves: u.moves.filter((mv) => !mv.struggle).map((mv, k) => { /* [t5] (Struggle is the battle's, not a move it knows) */ const mf = moveFacts(mv.id); return { name: env.moveName(mv.id), type: env.moveType(mv.id), pp: mv.pp, maxPp: mv.maxPp, off: mv.kind === 'off',
             range: rangeWord(s, mv), cat: mf.cat, pow: mf.power > 1 ? String(mf.power) : word('none'), acc: mf.acc > 0 ? String(mf.acc) : word('none'), desc: mf.desc,
             why: mv.kind === 'off' ? word('offMove') : !(mv.pp > 0) ? word('noPp') : null }; }),
           labels: { pow: word('pow'), acc: word('acc') } };

@@ -112,6 +112,13 @@ export const WORDS = Object.freeze({
   save: 'SAVE',
   swap: 'SWAP',
   healed: 'YOUR POK{E}MON ARE HEALED',
+  home: 'HOME',                  // [t5] the start town heals as a Center does (no Center there)
+  reminder: 'MOVE REMINDER',     // [t5] a Center's Move Reminder
+  movesN: '{n} MOVES',
+  ppN: 'PP {n}',
+  noMoves: 'NO MOVE TO REMEMBER',
+  remindHint: 'A: REMEMBER  B: BACK',
+  newMove: 'NEW',
   hpOf: 'HP {a}/{b}',
   // the trainer (the Pokemon Arena account: name, look, colours, hair, front figure)
   trainer: 'TRAINER',
@@ -124,6 +131,8 @@ export const WORDS = Object.freeze({
   storyCount: 'STORY {a}/{b}',
   won: 'WON {n}',
   lost: 'LOST {n}',
+  badgeCount: 'BADGES {n}',      // [t5] (F19 / F59) the TRAINER card
+  wonLost: 'WON {a} LOST {b}',   // [t5]
   yourName: 'YOUR NAME?',
   notSaved: 'NOT SAVED',
   notKept: 'THIS BROWSER KEEPS NO SAVES',

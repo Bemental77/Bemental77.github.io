@@ -274,11 +274,18 @@ export function memberUnits(pack, members) {
   return members.map((mb, slot) => {
     const sp = pack.species[mb.species];
     if (!sp) throw new RangeError('unknown species ' + String(mb.species));
-    const moves = levelUpMoves(pack, mb.species, mb.level);
+    // [t5] a member's OWN moves, IVs, EVs, nature, gender and ability (progress.js rollMember / gainExp / teach); a member without them: the last four
+    // level-up moves of its level, IV 31, EV 0, nature 0, as before
+    const own = Array.isArray(mb.moves) && mb.moves.length > 0 && mb.moves.every((id) => !!pack.moves[id]);
+    const moves = own ? mb.moves.slice() : levelUpMoves(pack, mb.species, mb.level);
     if (!moves.length) throw new RangeError('species ' + mb.species + ' knows no move at L' + mb.level);
-    const rec = { species: mb.species, level: mb.level, nature: 0, abilitySlot: Number.isInteger(mb.abilitySlot) ? mb.abilitySlot : 0, heldItem: mb.held | 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(PLAYER_IV), gender: genderFor(sp) };
+    const iv = mb.iv ? { ...STAT6(PLAYER_IV), ...mb.iv } : STAT6(PLAYER_IV), ev = mb.ev ? { ...STAT6(0), ...mb.ev } : STAT6(0);
+    const slotA = Number.isInteger(mb.abilitySlot) ? mb.abilitySlot : Number.isInteger(mb.ability) ? mb.ability : 0;
+    const rec = { species: mb.species, level: mb.level, nature: Number.isInteger(mb.nature) ? mb.nature : 0, abilitySlot: slotA, heldItem: mb.held | 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev, iv, gender: mb.gender || genderFor(sp) };
     const u = makeUnit(pack, 0, slot, rec);
     if (Number.isInteger(mb.hp)) u.hp = Math.max(1, Math.min(u.maxHp, mb.hp));       // the HP the member carries on the world map (absent = full)
+    if (own && Array.isArray(mb.pp) && mb.pp.length === u.moves.length) u.moves.forEach((mv, k) => { mv.pp = Math.max(0, Math.min(mv.maxPp, mb.pp[k] | 0)); });   // [t5] the PP it carries ('carry')
+    if (mb.st > 0) { u.st = mb.st | 0; u.sc = u.st === 6 /* TOX */ ? 1 : u.st === 1 /* SLP */ ? mb.sc | 0 : 0; }   // [t5] a status carried between battles ('carry'; a Center / HOME clears it); [t5-fix] a TOX counter starts again at 1, only a sleep keeps a count
     if (Array.isArray(mb.bond) && mb.bond.length) u.bond = mb.bond.map(([l, r]) => ['P' + l, r]);   // [track-b:support] the ranks this battle began with (support.js)
     return u;
   });

@@ -614,7 +614,7 @@ phase: 'choose'|'anim'|'done'|'stopped', cur, t, pick }), `bond` (c.bond = { ups
 ## Track C (map systems) under the integrated rules versioning
 
 (Integrated A+B+C, 2026-12-16.) Track C's id `mapx` is one name in the ONE feature list, `js/rules_features.js RULES_FEATURES =
-['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8), then `charge`, `fh` and `rescue` (round 3, tr3-d); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
+['act', 'break', 'carry', 'catch', 'charge', 'curve', 'fh', 'genes', 'held', 'items3', 'mapx', 'rescue', 'sexp', 'struggle', 'sup']` (sim.js `RULE_FEATURES` is that list; integrated v1 added `act` (tfix-1's rules), `items3` (MART) and `catch` (the catch track, section 8), then `charge`, `fh` and `rescue` (round 3, tr3-d); `RULES_VERSION` = 3; see "Rule features" above). There is no separate
 `gf` / `rx` / `rf`: a save carries `genre.ft`, the versus hello and saved match carry `feat`. campaign_game.js `stageGame` builds fog and waves only
 when the battle's features hold `mapx`, so a version-2 save (no `ft`) resumes without fog and waves on its old unit list.
 - Track C's id: **`mapx`**. State keys it adds (only on a stage that uses them, so every other state hashes as before):
@@ -665,7 +665,7 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
 <!-- [mart] end -->
 ## Track D: facing + height (rule feature `fh`, 2026-12-16)
 
-`fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']`); every rule asks `facing.js fhOn(state)`
+`fh` is one name in `rules_features.js RULES_FEATURES` (with the other tracks, `['act', 'break', 'carry', 'catch', 'charge', 'curve', 'fh', 'genes', 'held', 'items3', 'mapx', 'rescue', 'sexp', 'struggle', 'sup']`); every rule asks `facing.js fhOn(state)`
 (= `state.feat` holds `fh` and the state is not `plain`). Code sits in `// [fh:...]` fences and in new modules (`facing.js`, `facing_view.js`,
 `facing_screen.js`). RULES.md "Track D" has the numbers.
 
@@ -687,7 +687,7 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
   `left/right.fhMark` / `.hiMark`; `view.gx.terrain.hgt`. `syncShown` sets each sprite's `dir` from its face.
 ## Charge time and rescue (rule features `charge`, `rescue`)
 
-`js/rules_features.js RULES_FEATURES = ['act', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx', 'rescue', 'sup']`; `RULES_VERSION` stays 3. Code is fenced
+`js/rules_features.js RULES_FEATURES = ['act', 'break', 'carry', 'catch', 'charge', 'curve', 'fh', 'genes', 'held', 'items3', 'mapx', 'rescue', 'sexp', 'struggle', 'sup']`; `RULES_VERSION` stays 3. Code is fenced
 `// [cx:...]`; new modules `charge.js` (ROM classification), `charge_sim.js` and `rescue.js` (pure sim helpers), `cx_view.js`, `cx_screen.js`.
 
 - **charge.js**: `chargeSpec(pack, moveId)` -> `{ chg: 'charge'|'air'|'ground'|'water', cself? } | { rch: 1 } | null`; `reachMult(pack, moveId, sinv)`
@@ -771,3 +771,26 @@ Presentation only: no rule feature, no save schema change (RULES.md "Teaching th
   side tag `cThrow`, and A sets the note `ballHint`.
 - `model.js` `refuseRow`: a greyed THROW gets `menu.why = { lines: [cThrow, cNoBall | cNoWild | cTooFar] }`.
 - `audio.js`: `songFor` 'ow' plays the wild-battle song while a demonstration runs (until its caught line); `demoSoundBetween(a, b)`; `catchSfx(key, fanfare)`.
+
+## Ported from tfix-5: `struggle`, `held`, `carry`, `genes`, `sexp` (2026-12-16)
+Five more names in the ONE list (`rules_features.js RULES_FEATURES`, sorted; `RULES_VERSION` stays 3; save schema 10: `progress.js migrateGenes` 9 -> 10, nothing to change). Every rule asks
+`featOn(state, id)` (sim / combat) or `featOn({ feat: battle.feat }, id)` / the replayed end state (campaign.js), so a state without a name is
+byte-identical to one built before it:
+- `struggle` -- sim.js `struggleSync` (createState and the end of every step) appends `struggleMove(combat.struggleId)` to a unit whose every
+  non-'off' move has 0 PP and removes it once PP returns; fight / counter skip the PP cost for it and `struggleRecoil` takes floor(maxHp / 4)
+  (at least 1) when it landed (event `recoil`, why `struggle`). model.js: FIGHT goes straight to it, the move list and status card never show it.
+- `held` -- combat.js `hitPctOf(.., state)` x3686/4096 for a defender with hold effect 22; sim.js `strike` King's Rock (hold effect 30, one
+  `rand(s,100) < 10` draw only when the attacker holds it); sim.js case 'fight' `whiteHerb` (23, event `item` kind `herb`). items.js
+  `TACTICS_HOLD` / `OFFGRID_HOLD` are never in `GRID_HOLD`. campaign.js: Exp. Share (25) / Lucky Egg (39) in `stageExp`, Everstone (37) in
+  `gainExp({ everstone })` and the promotion queue.
+- `carry` -- campaign.js `cleared`: member.moves / member.pp from the unit's moves (Struggle excluded), member.st / sc (alive only; TOX (6)
+  leaves as PSN (2) with no counter, only SLP keeps its sc), `gainExp({ statsOf })` raises the carried HP; units.js `memberUnits` plays
+  member.moves / pp / st / sc (a TOX member, from a save made before that: sc starts at 1). campaign.js `summaryCard` shows member.pp and
+  member.st (the ROM status icon, screen.js `statusIconsOf`) on the INFO card; PARTY cells show the icon too.
+- `genes` -- progress.js `rollMember(pack, species, level, seed)` (starter: the campaign seed; story gifts: `c.seed ^ roster.length * 0x9e3779b1`
+  (campaign.js `addMember`); recruits: `battle.seed ^ (k + 1) * 0x9e3779b1`; catches: pc.js's seed); `addEvs` per foe knocked out, given only
+  to the members in `progress.js foughtBy(events, n)` for that foe (and an Exp. Share holder under `held`) that earned EXP; units.js plays
+  member.iv / ev / nature / ability / gender; campaign_game.js `statsOf` keys on them.
+- `sexp` -- progress.js `stageExp(events, info)` in place of `expSplit`.
+Member fields (all optional): `iv {hp..spe} 0..31`, `ev` (<= 255 each, <= 510 total; `EV_MAX` was 252 before the review fixes), `nature 0..24`, `gender 'M'|'F'|'-'`, `ability 0..2`,
+`moves [1..4 distinct ROM ids]`, `pp [same length]`, `st 0..7`, `sc 0..15`. After record: optional `learn { q: [{ ri, move }] }`, scene `learn`.

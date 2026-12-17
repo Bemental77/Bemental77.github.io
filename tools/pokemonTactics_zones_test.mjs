@@ -213,7 +213,7 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
 
 /* ------------------------------------------------------------------------------------------------ 3. the save: schema 4, run.region */
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [9, [1, 2, 3, 4, 5, 6, 7, 8, 9]], 'the campaign save is schema 9 (run.region from 4, run.story from 5, [mart] money, box, dex, Repel, the last Center from 6, stage ids + the saves track from 7, the story\'s stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters from 8); schemas 1-7 are still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [10, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], 'the campaign save is schema 10 (run.region from 4, run.story from 5, [mart] money, box, dex, Repel, the last Center from 6, stage ids + the saves track from 7, the story\'s stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters, [t5] 10 = the member\'s genes / own moves / PP / status from 10); schemas 1-9 are still read');
   const SW = G.saveWorld, NJ = G.regions.johto.story.stages.length, NK = K.story.stages.length;
   c.eq(Object.keys(SW.regions), ['johto', 'kanto'], 'the save checks know every zone');
   const runJ = { starter: 155, roster: [{ species: 155, level: 7, exp: 300, held: 0, hp: 9 }], cleared: 2, at: 'route30', bag: { 17: 2 } };

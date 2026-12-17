@@ -228,7 +228,7 @@ const tryStep = (s, cmd) => { try { return step(s, cmd, combat); } catch (e) { i
 /* ------------------------------------------------------------------------------------------------ 5. the save, schema 8 (progress.js SAVE_SCHEMA) */
 const N = G.story.stages.length, W = G.saveWorld;
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5), P.SAVE_SCHEMAS_READ.includes(6), P.SAVE_SCHEMAS_READ.includes(7)], [9, true, true, true, true], 'SAVE_SCHEMA 9 (integrated v1 + v2: the story shipped schema 5, the MART fields are 6, the saves track 7, the story track\'s stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters 8); schemas 4-7 still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5), P.SAVE_SCHEMAS_READ.includes(6), P.SAVE_SCHEMAS_READ.includes(7)], [10, true, true, true, true], 'SAVE_SCHEMA 10 (integrated v1 + v2: the story shipped schema 5, the MART fields are 6, the saves track 7, the story track\'s stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters, [t5] 10 = the member\'s genes / own moves / PP / status); schemas 4-7 still read');
   const run4 = { starter: 155, roster: [P.newMember(pack, 155, 9), P.newMember(pack, 16, 4)], cleared: 1, at: 'cherrygrove', bag: {}, region: 'johto' };
   const back = P.decodeSave(pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: run4, battle: null, at: 0 }), N, W);
   c.eq(back && [back.migrated, back.run.money, back.run.box, back.run.dex, back.run.repel, back.run.center], [true, 3000, [], { seen: [16, 155], caught: [16, 155] }, 0, 'newbark'],
@@ -268,13 +268,13 @@ function openRow(m, id) {
   let o = openRow(atNode(base), 'mart');
   c.ok(o.rows.some((r) => r.id === 'mart' && r.label === WORDS.mart), 'Cherrygrove\'s menu has the POKe MART row');
   c.eq(openRow(atNode({ ...base, at: 'newbark' }), 'mart').rows.some((r) => r.id === 'mart'), false, 'New Bark (no ROM mart): no MART row');
-  {                                                                              // the twelve-row menu scrolls (seven shown) (integration: the catch track's PC row, the saves track's BOX row)
+  {                                                                              // the thirteen-row menu scrolls (seven shown) ([t5] + MOVE REMINDER) (integration: the catch track's PC row, the saves track's BOX row)
     let w = atNode(base); if (!w.wmenu) w = C.press(w, 'a').model;
     // (playtest M2) a town menu with no story battle waiting opens on its CENTER row, at the top, not on BACK at the bottom; down to BACK for the scroll check
     c.eq(C.view(w).menu.rows[C.view(w).menu.cursor].id, 'center', 'M2: Cherrygrove\'s node menu (no stage waiting) opens on CENTER');
     for (let i = 0; i < 16 && C.view(w).menu.rows[C.view(w).menu.cursor].id !== 'back'; i++) w = C.press(w, 'down').model;
     const v0 = C.view(w).menu; w = C.press(w, 'up').model; const v1 = C.view(w).menu;
-    c.eq([o.rows.length, v0.rows.length, v0.down, v0.up, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.up], [12, 7, false, true, 5, 5, 'title', true], 'the node menu (integrated v1: + the saves track\'s BOX row): twelve rows (BOX + PC + MART), seven shown (CGEOM.wmenu.max, the window scrolled to the cursor with {UP} at its top); UP reads TITLE');
+    c.eq([o.rows.length, v0.rows.length, v0.down, v0.up, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.up], [13, 7, false, true, 6, 5, 'title', true], 'the node menu (integrated v1: + the saves track\'s BOX row; [t5] + MOVE REMINDER): thirteen rows (BOX + PC + MART + REMINDER), seven shown (CGEOM.wmenu.max, the window scrolled to the cursor with {UP} at its top); UP reads TITLE');
     shot(w, 'menu-scrolled');
   }
   m = o.m;

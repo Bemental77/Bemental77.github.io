@@ -19,6 +19,14 @@
 //            (rescue.js: state unit.held / by, commands 'rescue' / 'drop')   [cx:features]
 //   'rout'   [blockers:rout] a story stage whose objective is DEFEAT (objective.js 'boss') is played as ROUT: every foe down (owner: "all pokemon need
 //            to die"). The stage game drops the boss objective (objective.js specOf); a battle saved without it keeps its DEFEAT
+//   [t5] (the tfix-5 audit fixes, ported onto v1; RULES.md "Struggle, carried PP / status, genes, stage EXP, held items")
+//   'struggle' a unit whose every usable move has 0 PP gets the ROM's Struggle (sim.js struggleSync), 1/4 max-HP recoil (F22)
+//   'held'     three more held items on the grid: BrightPowder (combat.js hitPctOf), King's Rock and White Herb (sim.js); off the grid Exp. Share,
+//              Lucky Egg (campaign.js stageExp) and Everstone (no promotion offered) (F120)
+//   'carry'    a won battle's PP and status stay with each member (campaign.js cleared; a Center / HOME restores them), its moves become its own (F22)
+//   'genes'    a Pokemon that joins from the battle gets rolled IVs / nature / gender / ability (progress.js rollMember); the foes beaten give their
+//              ROM EV yield (progress.js addEvs) (F20, F121)
+//   'sexp'     the stage's EXP: action EXP once per unit per phase, the Gen V level scaling, nothing for a unit down at the end (progress.js stageExp)
 //   'near'   [wild:near] a wild battle's Pokemon start 2..4 walking steps from the squad, in the ROM's tall grass where there is some (wild_near.js;
 //            game.js buildWildStage sets their anchors). No sim rule reads it: a battle saved without it keeps the field's foe cell
 //   'meet'   [meet:stage] a TRAINER battle opens a short walk apart: your deploy tiles walk up to the trainers (a DEFEND stage: the nearest party walks
@@ -27,7 +35,7 @@
 //            buildCampaignStage), you coming in on the side of the stage's ROM entry. No sim rule reads it: a battle saved without it keeps the stage's rect
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['act', 'ballblock' /* [ballblock] */, 'break', 'catch', 'charge', 'curve', 'fh' /* [fh:rules] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sup', 'win' /* [win:stage] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'ballblock' /* [ballblock] */, 'break', 'carry' /* [t5] */, 'catch', 'charge', 'curve', 'fh' /* [fh:rules] */, 'genes' /* [t5] */, 'held' /* [t5] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sexp' /* [t5] */, 'struggle' /* [t5] */, 'sup', 'win' /* [win:stage] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
 
 /** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
 export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }

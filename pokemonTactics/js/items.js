@@ -68,6 +68,15 @@ export const POCKET_ORDER = Object.freeze([1, 6, 2, 0, 3, 4, 5, 7]);
  */
 export const GRID_HOLD = Object.freeze([1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 40, 41, 42, 43, 44, 45, 47, 48, 59, 60, 62, 64, 67, 72, 82, 89, 91]);
 const GRID = new Set(GRID_HOLD);
+// [t5] begin -- (rule feature 'held', F120) hold effects the grid plays ITSELF, never handed to the engine (combat.js gridItem reads GRID only, so a battle
+// without the feature is unchanged): 22 BrightPowder (combat.js hitPctOf), 23 White Herb and 30 King's Rock (sim.js); and three that act OFF the grid,
+// read by campaign.js after a battle: 25 Exp. Share, 37 Everstone, 39 Lucky Egg (the ROM's hold-effect ids; the progress test checks them by name)
+export const TACTICS_HOLD = Object.freeze([22, 23, 30]);
+export const HOLD = Object.freeze({ BRIGHT_POWDER: 22, WHITE_HERB: 23, EXP_SHARE: 25, KINGS_ROCK: 30, EVERSTONE: 37, LUCKY_EGG: 39 });
+export const OFFGRID_HOLD = Object.freeze([HOLD.EXP_SHARE, HOLD.EVERSTONE, HOLD.LUCKY_EGG]);
+/** May a member hold an item with this hold effect (it does something: on the grid, under 'held', or off the grid)? */
+export function holdable(holdEffect) { return GRID.has(holdEffect) || TACTICS_HOLD.includes(holdEffect) || OFFGRID_HOLD.includes(holdEffect); }
+// [t5] end
 
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
 const recOf = (id) => LAYOUT.items.offset + id * LAYOUT.items.stride;
@@ -87,7 +96,7 @@ export function createItemKit(rom, pack) {
     const it = okId(id) ? pack.items[id] : null;
     if (!it) return null;
     const pocket = pocketOf(rom, id);
-    const hold = heldOf(it.holdEffect) && itemReason(pack, id) === null;
+    const hold = (heldOf(it.holdEffect) && itemReason(pack, id) === null) || TACTICS_HOLD.includes(it.holdEffect) || OFFGRID_HOLD.includes(it.holdEffect);   // [t5] (+ 'held''s three and the off-grid three)
     const heal = pocket === POCKET.MEDICINE && it.holdEffect === 0 && it.holdEffectParam > 0 ? it.holdEffectParam : 0;
     // [mart] the price, the battle use, the ball id, the field use and the effect (ITEM_REC3)
     const a = recOf(id), battleUsage = rom[a + ITEM_REC3.battleUsage], ep = u32(rom, a + ITEM_REC3.effect);

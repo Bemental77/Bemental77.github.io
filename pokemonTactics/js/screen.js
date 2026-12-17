@@ -66,6 +66,33 @@ export function bldy(c8, evy) { const c5 = c8 >> 3, o = c5 - ((c5 * evy) >> 4); 
 const LUTS = new Map();
 function lutOf(evy) { let t = LUTS.get(evy); if (!t) { t = new Uint8Array(256); for (let v = 0; v < 256; v++) t[v] = bldy(v, evy); LUTS.set(evy, t); } return t; }
 
+/** The ROM's status icons: one 32x8 strip per status, stacked (battle_ui.js STATUS_ICON order); -> statusIcon(engine ST code) = { w, h, rgba } or null. */
+export function statusIconsOf(ui) {
+  const stIcons = ui.assets.get('icon.status'), stIconsRGBA = ui.assets.rgba(stIcons, { transparent0: true });
+  const ST_ROW = { 1: 2, 2: 0, 3: 4, 4: 3, 5: 1, 6: 0, 7: 7, 8: 6 };     // 8: FNT (model.js, a fainted unit's window)
+  const stCut = new Map();
+  /** The icon's own pixels for ST code `st` (cut out once; the strip's empty right part is trimmed by its opaque columns). */
+  function statusIcon(st) {
+    let c = stCut.get(st);
+    if (c === undefined) {
+      const row = ST_ROW[st];
+      if (row === undefined) { stCut.set(st, null); return null; }
+      const W0 = stIcons.width, full = new Uint8Array(32 * 8 * 4);
+      let wmax = 0;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 32; x++) {
+        const si = ((row * 8 + y) * W0 + x) * 4, di = (y * 32 + x) * 4;
+        for (let k = 0; k < 4; k++) full[di + k] = stIconsRGBA[si + k];
+        if (full[di + 3]) wmax = Math.max(wmax, x + 1);
+      }
+      const w = Math.max(1, wmax), rgba = new Uint8Array(w * 8 * 4);
+      for (let y = 0; y < 8; y++) rgba.set(full.subarray(y * 32 * 4, y * 32 * 4 + w * 4), y * w * 4);
+      c = { w, h: 8, rgba };
+      stCut.set(st, c);
+    }
+    return c;
+  }
+  return statusIcon;
+}
 export function createScreen({ ui, world, art, stage, items = null, balls = null /* [catch] catch_art.js createBallArt */ }) {
   const saidSet = new Set();
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
@@ -134,30 +161,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     halo[k] = o;
   }
 
-  // the ROM's status icons: one 32x8 strip per status, stacked (battle_ui.js STATUS_ICON order); engine ST code -> row
-  const stIcons = ui.assets.get('icon.status'), stIconsRGBA = ui.assets.rgba(stIcons, { transparent0: true });
-  const ST_ROW = { 1: 2, 2: 0, 3: 4, 4: 3, 5: 1, 6: 0, 7: 7, 8: 6 };     // 8: FNT (model.js, a fainted unit's window)
-  const stCut = new Map();
-  /** The icon's own pixels for ST code `st` (cut out once; the strip's empty right part is trimmed by its opaque columns). */
-  function statusIcon(st) {
-    let c = stCut.get(st);
-    if (c === undefined) {
-      const row = ST_ROW[st];
-      if (row === undefined) { stCut.set(st, null); return null; }
-      const W0 = stIcons.width, full = new Uint8Array(32 * 8 * 4);
-      let wmax = 0;
-      for (let y = 0; y < 8; y++) for (let x = 0; x < 32; x++) {
-        const si = ((row * 8 + y) * W0 + x) * 4, di = (y * 32 + x) * 4;
-        for (let k = 0; k < 4; k++) full[di + k] = stIconsRGBA[si + k];
-        if (full[di + 3]) wmax = Math.max(wmax, x + 1);
-      }
-      const w = Math.max(1, wmax), rgba = new Uint8Array(w * 8 * 4);
-      for (let y = 0; y < 8; y++) rgba.set(full.subarray(y * 32 * 4, y * 32 * 4 + w * 4), y * w * 4);
-      c = { w, h: 8, rgba };
-      stCut.set(st, c);
-    }
-    return c;
-  }
+  const statusIcon = statusIconsOf(ui);   // [t5-fix] the cutter is shared with the campaign's PARTY / INFO card (campaign_screen.js)
   function drawStatus(f, st, x, y) { const c = st ? statusIcon(st) : null; if (c) f.blit(c.w, c.h, c.rgba, x, y); return c ? c.w : 0; }
 
   /* ---- the MAP overview's picture: the stage's own ROM map (under + over), every `step`-th pixel (so every colour is still the ROM's) ---- */

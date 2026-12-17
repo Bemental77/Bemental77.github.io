@@ -207,7 +207,7 @@ let replayRef = null;
       const pack = G.kit.pack;
       const enc = P.encodeSave(rec.record.run, rec.record.battle, 1, rec.record.after || null);
       const back = P.decodeSave(pack, enc, R.story.stages.length, G.saveWorld);
-      c.ok(JSON.parse(enc).v === 8 && back && back.battle && back.battle.owf && J(back.battle.owf) === J(ow.owf), 'the save (schema 8) keeps the battle\'s overworld field', J(back && { v: back.v, owf: back.battle && back.battle.owf }));
+      c.ok(JSON.parse(enc).v === 10 && back && back.battle && back.battle.owf && J(back.battle.owf) === J(ow.owf), 'the save (schema 10; the owf field since 9) keeps the battle\'s overworld field', J(back && { v: back.v, owf: back.battle && back.battle.owf }));
       const bad = JSON.parse(enc); bad.battle.owf.player = [999, 999];
       c.eq(P.decodeSave(pack, JSON.stringify(bad), R.story.stages.length, G.saveWorld) ? (P.decodeSave(pack, JSON.stringify(bad), R.story.stages.length, G.saveWorld).battle || null) : null, null, 'a broken field is not resumed');
       const old = JSON.parse(enc); old.v = 7; delete old.battle;  old.battle = null;

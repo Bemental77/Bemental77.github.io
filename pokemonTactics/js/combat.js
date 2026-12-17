@@ -83,7 +83,10 @@ export function createCombat(pack, host = null) {
    *  accuracy at the accuracy / evasion stages (Keen Eye ignores a raised evasion), then the ability and item modifiers (Compound Eyes, Hustle,
    *  Sand Veil's 'evade' hook ...), never below 1. OHKO moves: 0 against a higher level, else 30 + the level difference (ohkoHit). No weather on the
    *  grid. With no battle (`b` null, the rules of version 2) only the stages apply, as before. */
-  function hitPctOf(mv, att, def, b = null) {
+  // [t5] (rule feature 'held') BrightPowder on the defender: the engine's own 'evade' value, x3686/4096 (engine_items.js), on a move that can miss
+  const holdOf = (id) => (Number.isInteger(id) && id > 0 && pack.items[id] ? pack.items[id].holdEffect | 0 : 0);
+  const bright = (def, state) => featOnC(state, 'held') && holdOf(def.item) === 22;
+  function hitPctOf(mv, att, def, b = null, state = null) {   // [t5] (state: the battle's rule features)
     const ef = EFFECTS[mv.effect], K = ef ? MOVE_KINDS[ef.kind] : null;
     if (b && K && K.ohko) {
       if (def.level > att.level) return 0;
@@ -92,7 +95,7 @@ export function createCombat(pack, host = null) {
     }
     if (mv.accuracy === 0 || mv.accuracy === undefined) return carryHit(att, 100);   // [cx:combat] (carryHit: a carrier's HIT is halved, rescue.js)
     let aStage = (att.stages && att.stages.acc) || 0, eStage = (def.stages && def.stages.eva) || 0;
-    if (!b) { const acc0 = applyAccStage(mv.accuracy, aStage - eStage); return carryHit(att, acc0 >= 100 ? 100 : Math.max(1, acc0)); }   // [cx:combat]
+    if (!b) { let acc0 = applyAccStage(mv.accuracy, aStage - eStage); if (bright(def, state)) acc0 = Math.floor((acc0 * 3686) / 4096); return carryHit(att, acc0 >= 100 ? 100 : Math.max(1, acc0)); }   // [cx:combat] [t5] (BrightPowder)
     const sb = b.scratch(), user = sb.act(0), t = sb.act(1);
     const c = sb.makeCtx(0, mv, ef, K || {}, {});
     { const sh = sb.abFn(user, 'sureHit'); if (sh && sh(sb, c)) return carryHit(att, 100); }   // [cx:combat]
@@ -106,6 +109,7 @@ export function createCombat(pack, host = null) {
     const efn = sb.abFn(t, 'evade', true); if (efn) { const r = efn(sb, c); if (r) mods.push(r); }
     const ia = sb.itFn(user, 'acc'); if (ia) { const r = ia(sb, c); if (r) mods.push(r); }
     const ie = sb.itFn(t, 'evade'); if (ie) { const r = ie(sb, c); if (r) mods.push(r); }
+    if (bright(def, state)) mods.push(3686);                                             // [t5] BrightPowder (never handed to the engine: items.js TACTICS_HOLD)
     if (mods.length) acc = pokeMod(acc, chain(mods));
     return carryHit(att, acc >= 100 ? 100 : Math.max(1, acc));                          // [cx:combat]
   }
@@ -219,7 +223,7 @@ export function createCombat(pack, host = null) {
     if (!v3(state)) {                                                                       // the rules of versions 1-2 (and no state): as before
       const pv = (roll, crit) => b.previewDamage(0, moveId, { roll, crit });
       const fx = fxOf(state, att, def);
-      const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def), critOdds: critOddsOf(mv, b, att, fx && fx.crit) /* [items3] (att: Dire Hit) [fh:combat] */ }, fx, sure(mv));   // [genre:terrain] (applyFx)
+      const r = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def, null, state), critOdds: critOddsOf(mv, b, att, fx && fx.crit) /* [items3] (att: Dire Hit) [fh:combat] */ }, fx, sure(mv));   // [genre:terrain] (applyFx)
       return dressOf(r, fx, mv, state, def, moveId);                                         // [track-b:support] [fh:combat] [cx:combat]
     }
     const chainN = chainOf(att, mv), f = modsOf(att, def, mv, state);
@@ -227,8 +231,8 @@ export function createCombat(pack, host = null) {
     if (first.immune) return { min: 0, max: 0, critMin: 0, critMax: 0, hitPct: 100, critOdds: critOddsOf(mv, b, att), immune: first.immune };   // (an ability immunity: no facing / reach part)
     const pv = (roll, crit) => Math.floor(calc(b, moveId, { roll, crit, chain: chainN }).d * f);
     const fx = fxOf(state, att, def);
-    let out = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def, b), critOdds: critOddsOf(mv, b, att, fx && fx.crit) /* [items3] (att: Dire Hit) [fh:combat] (crit) */ }, fx, sure(mv) || hitPctOf(mv, att, def, b) === 0);
-    if (hitPctOf(mv, att, def, b) === 0) out.hitPct = 0;                                    // (an OHKO move on a higher level: it cannot hit)
+    let out = applyFx({ min: pv(15, false), max: pv(0, false), critMin: pv(15, true), critMax: pv(0, true), hitPct: hitPctOf(mv, att, def, b, state), critOdds: critOddsOf(mv, b, att, fx && fx.crit) /* [items3] (att: Dire Hit) [fh:combat] (crit) */ }, fx, sure(mv) || hitPctOf(mv, att, def, b, state) === 0);
+    if (hitPctOf(mv, att, def, b, state) === 0) out.hitPct = 0;                                    // (an OHKO move on a higher level: it cannot hit)
     return dressOf(out, fx, mv, state, def, moveId);                                         // [track-b:support] [fh:combat] [cx:combat]
   }
 
@@ -238,7 +242,7 @@ export function createCombat(pack, host = null) {
     const fx = fxOf(state, att, def);                                                       // [genre:terrain]
     const mv = moveOf(moveId);
     if (!v3(state)) {
-      const hitPct = fx && !sure(mv) ? Math.max(0, Math.min(100, hitPctOf(mv, att, def) - fx.avo)) : hitPctOf(mv, att, def);   // [genre:terrain]
+      const hitPct = fx && !sure(mv) ? Math.max(0, Math.min(100, hitPctOf(mv, att, def, null, state) - fx.avo)) : hitPctOf(mv, att, def, null, state);   // [genre:terrain]
       if (hitPct < 100 && !(rand(100) < hitPct)) return { hit: false, crit: false, roll: -1, damage: 0 };
       const b = prepared(att, def);
       const crit = rand(critOddsOf(mv, b, att, fx && fx.crit)) === 0;
@@ -248,7 +252,7 @@ export function createCombat(pack, host = null) {
     const b = prepared(att, def), chainN = chainOf(att, mv), hitIdx = o && o.hit ? o.hit | 0 : 0;
     const probe = calc(b, moveId, { roll: 0, crit: false, chain: chainN, hit: hitIdx });
     if (probe.immune) return { hit: true, crit: false, roll: -1, damage: 0, immune: probe.immune, absorb: absorbOf(def, probe.sb) };
-    const h0 = hitPctOf(mv, att, def, b);
+    const h0 = hitPctOf(mv, att, def, b, state);
     const hitPct = fx && !sure(mv) && h0 > 0 ? Math.max(0, Math.min(100, h0 - fx.avo)) : h0;
     if (!(o && o.noAcc) && (hitPct <= 0 || (hitPct < 100 && !(rand(100) < hitPct)))) return { hit: false, crit: false, roll: -1, damage: 0 };   // (o.noAcc: a later strike of a multi-strike move: one accuracy check, as the ROM)
     const ef = EFFECTS[mv.effect];
@@ -338,7 +342,7 @@ export function createCombat(pack, host = null) {
 
   /** [genre:terrain] with the sim state, the defender's terrain AVO comes off a status move's HIT too (as off a damaging or a foeStat move's) */
   function accuracy(att, def, moveId, state = null) {
-    const mv = moveOf(moveId), fx = fxOf(state, att, def), h = v3(state) ? hitPctOf(mv, att, def, prepared(att, def)) : hitPctOf(mv, att, def);
+    const mv = moveOf(moveId), fx = fxOf(state, att, def), h = v3(state) ? hitPctOf(mv, att, def, prepared(att, def), state) : hitPctOf(mv, att, def, null, state);
     if (sinvOf(state, def) && !reachMult(pack, moveId, def.sinv)) return 0;                   // [cx:combat] the target is out of the move's reach
     return fx && !sure(mv) ? Math.max(0, Math.min(100, h - fx.avo)) : h;
   }
@@ -436,6 +440,8 @@ export function createCombat(pack, host = null) {
   const invOf = (moveId, sinv) => reachMult(pack, moveId, sinv);
   const weightOf = (species) => (pack.species[species] ? pack.species[species].weight | 0 : 0);
   // [cx:combat] end
-  return { forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */, ball, catchInfo /* [catch] */, itemEffect /* [items3] */,
+  // [t5] (rule feature 'struggle', F22) the ROM's Struggle, by its name in the pack (sim.js struggleSync); 0 when the pack has none
+  const struggleId = Math.max(0, pack.moves.findIndex((mv) => mv && mv.name === 'Struggle'));
+  return { struggleId, holdOf /* [t5] */, forecast, resolve, pickCounter, accuracy, selfHit, ruleset, itemOnHp, itemTurn, itemSash, itemAfter, medicine, typesOf /* [genre:terrain] */, typeMult /* [rules:break] */, ball, catchInfo /* [catch] */, itemEffect /* [items3] */,
     onHit, intimidate, abilityFlags, statusImmune /* [act] */, chargeMeta, invOf, weightOf /* [cx:combat] */ };
 }

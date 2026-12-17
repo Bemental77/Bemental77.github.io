@@ -244,7 +244,7 @@ for (let k = 0; k < R.story.stages.length; k++) {
         c.eq(await ev(`${H}.campaign().run && ${H}.campaign().run.starter`), 158, 'browser: the run\'s starter is the one taken from the case');
         c.ok((await ev(`${H}.audio && ${H}.audio() ? ${H}.audio().cries : -1`)) >= 1, 'browser: taking the starter played its cry in the page', await ev(`${H}.audio && ${H}.audio() ? JSON.stringify(${H}.audio().log.filter((e) => e.op === 'cry')) : 'no audio'`));
         const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-        c.ok(saved && saved.v === 9 /* (integrated v1 + v2) 5 = the story, 6 = + the MART fields, 7 = the saves track, 8 = the story track's stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters */ && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 8)', saved && J(Object.keys(saved.run.story || {})));
+        c.ok(saved && saved.v === 10 /* (integrated v1 + v2) 5 = the story, 6 = + the MART fields, 7 = the saves track, 8 = the story track's stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters */ && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 8)', saved && J(Object.keys(saved.run.story || {})));
       });
     } catch (e) {
       c.ok(false, 'the browser journey ran to the end', String((e && e.stack) || e));

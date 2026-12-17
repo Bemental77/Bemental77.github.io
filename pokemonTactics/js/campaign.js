@@ -50,7 +50,7 @@
 
 import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX } from './progress.js';
+import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { drawExtra, ENC_MODES } from './wild_ow.js';   // [ow-wild]
 import { draftOf, cycle, placeOf } from './trainer.js';
@@ -167,8 +167,8 @@ export function createCampaign(host) {
       // [catch-fix] a ROM script's additem / removeitem (a gift: Oak's Poke Balls, a Potion) reaches the run's BAG too, not only the story state's own count
       giveItem(item, n) { if (SHOP && c.run && kit.info(item)) c.run.bag = bagAdd(c.run.bag, item, n | 0); },
       takeItem(item, n) { if (SHOP && c.run) { const b = bagTake(c.run.bag, item, Math.min(n | 0, (c.run.bag || {})[item] | 0)); if (b) c.run.bag = b; } },
-      addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(newMember(pack, species, level)); },
-      heal() { if (c.run) for (const m of c.run.roster) delete m.hp; },
+      addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(RULE_FEATURES.includes('genes') ? rollMember(pack, species, level, (c.seed ^ c.run.roster.length * 0x9e3779b1) >>> 0) : newMember(pack, species, level)); },   // [t5] (genes)
+      heal() { if (c.run) for (const m of c.run.roster) healMember(m); },   // [t5] HP, PP and status
       toDeploy(i) { toDeploy(c, { kind: 'story', stage: i, node: nodeOfStage(region, i) }); },
       // [story:legend] a legendary's battle from the overworld: a WILD battle of the ROM's Pokemon on the chapter node's field (the recruit offer after
       // it is the catch until tactics-catch lands: CATCH HOOK)
@@ -220,6 +220,22 @@ export function createCampaign(host) {
   const name = (sp) => pack.species[sp].label || pack.species[sp].name;     // (zones) the zone ROM's own spelling
   /** (ow-sight) a trainer battle's header: the ROM trainer's class and name (game.js foeNameOf) */
   const trainerTitle = (spec) => (spec && REG[RID].trainerName ? REG[RID].trainerName(spec) : '') || word('story');
+  // [t5] begin
+  const moveName = (id) => (pack.moves[id] ? pack.moves[id].label || pack.moves[id].name : '');
+  const holdOf = (id) => (id > 0 && pack.items && pack.items[id] ? pack.items[id].holdEffect | 0 : 0);
+  /** A member healed as a Center heals: HP, PP (a member with its own list) and status. */
+  function healMember(m) {
+    delete m.hp; delete m.st; delete m.sc;
+    if (Array.isArray(m.moves) && m.moves.length) m.pp = m.moves.map((id) => (pack.moves[id] ? pack.moves[id].pp | 0 : 0));
+  }
+  /** The badges a run has: the cleared gym-leader stages of its zone (mart.js badgesOf, through host.shop). */
+  function badgesFor(run) {
+    if (!run || !SHOP || !SHOP.badges) return 0;
+    const z = run.region || RID, R = REG[z];
+    if (!R || !R.story) return 0;
+    return SHOP.badges(z, { cleared: run.cleared | 0, clearedIds: R.story.stages.slice(0, run.cleared | 0).map((st) => (st.entry ? st.entry.id : st.id)) }) | 0;
+  }
+  // [t5] end
 
   /* ---- messages (model.js's wrapping, the same box) ---- */
   function wrapLine(s, maxPx = 0) {
@@ -294,7 +310,7 @@ export function createCampaign(host) {
     const a0 = savedZoneOf(c), h0 = c.held ? c.held.region : null, keep = !!a0 && a0 !== RID;
     if (keep) c.held = { region: a0, ready: true, run: clone(c.saved.run) };
     else if (!a0 && h0 === RID) c.held = null;
-    c.run = { starter: species, roster: [newMember(pack, species, level)], cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, faint: c.faint || DEFAULT_MODE /* [trackA:fainting] */, time: 0, ...extra };
+    c.run = { starter: species, roster: [RULE_FEATURES.includes('genes') ? rollMember(pack, species, level, c.seed >>> 0) : newMember(pack, species, level)] /* [t5] a new run's starter has its own genes */, cleared: 0, at: NODES[region.start].id, bag: {}, region: RID, faint: c.faint || DEFAULT_MODE /* [trackA:fainting] */, time: 0, ...extra };
     if (SHOP) Object.assign(c.run, { money: SHOP.startMoney(RID) | 0, box: [], dex: { seen: [species], caught: [species] }, repel: 0, center: NODES[region.start].id });   // [mart] schema 6's fields (a story run too)
     c.saved = null;
     return keep;
@@ -338,6 +354,8 @@ export function createCampaign(host) {
     for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: stageTitle(s), place: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') }, { id: 'box', label: word('box') });     // (saves track) the BOX
+    else if (i === region.start) rows.push({ id: 'home', label: word('home') });                          // [t5] HOME: the start town heals as a Center does
+    if (n.center) rows.push({ id: 'reminder', label: word('reminder') });                                // [t5] the Move Reminder
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
     if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
@@ -444,7 +462,9 @@ export function createCampaign(host) {
       if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx, { atNode: true, chapter: r.chapter }); }
       else if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
-      else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); if (SHOP) c.run.center = NODES[here(c)].id; /* [mart] the Escape Rope's way back */ }
+      else if (r.id === 'home') { for (const m of c.run.roster) healMember(m); c.wmenu = null; c.wmsg = [word('healed')]; fx.push({ type: 'heal' }); }   // [t5]
+      else if (r.id === 'reminder') { c.wmenu = null; c.scene = 'remind'; c.remind = { mode: 'member', mcur: 0, cur: 0, top: 0, note: null }; }   // [t5]
+      else if (r.id === 'center') { for (const m of c.run.roster) healMember(m); /* [t5] HP, PP, status */ c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); if (SHOP) c.run.center = NODES[here(c)].id; /* [mart] the Escape Rope's way back */ }
       else if (r.id === 'box') { c.wmenu = null; openBox(c); }
       else if (r.id === 'mart') { c.wmenu = null; openShop(c); fx.push({ type: 'mart', node: NODES[here(c)].id }); }   // [mart]
       else if (r.id === 'trainer') openProfile(c, 'world');
@@ -570,27 +590,69 @@ export function createCampaign(host) {
   function cleared(c, fx = null) {
     const b = c.battle, g = stageGameOf(b, c.run.starter), wild = b.kind === 'wild';
     const rp = g.replay(b.seed, g.tactics.commands(c.inner), (c.inner.sim && c.inner.sim.feat) || [] /* [rules:features] */), rep = rp, ev = rp.events || [];
-    // EXP (RULES.md "EXP"): each fainted foe's ROM EXP split among the units that fought it, the KO-er taking a kill bonus of half (progress.js expSplit)
-    const split = expSplit(ev, (id) => { const foe = g.units.find((u) => u.id === id); return foe ? expGain(pack, foe.species, foe.level, wild) : 0; }, b.roster.length);
+    const FT = (f) => featOn(rp.state, f);                                 // [t5] the rules this battle was played under (an old battle keeps its own)
+    const poolOf = (id) => { const foe = g.units.find((u) => u.id === id); return foe ? expGain(pack, foe.species, foe.level, wild) : 0; };
+    const unitEnd = (k) => (rp.state ? rp.state.units.find((x) => x.id === 'P' + k) || null : null);
+    let split;
+    if (FT('sexp')) {
+      // [t5] (rule feature 'sexp') the stage's EXP (progress.js stageExp): the knock-out split + action EXP + level scaling, nothing for a unit down at
+      // the end; under 'held' an Exp. Share holder takes a half share of what it did not fight, a Lucky Egg x1.5
+      const foes = g.units.filter((u) => u.side === 1), levelOf = (id) => { const foe = g.units.find((u) => u.id === id); return foe ? foe.level : 1; };
+      const down = new Set(b.roster.map((_, k) => k).filter((k) => { const u = unitEnd(k); return !u || !u.alive; }));
+      const share = new Set(), egg = new Set();
+      if (FT('held')) b.roster.forEach((m, k) => { const h = holdOf(m.held | 0); if (h === 25) share.add(k); if (h === 39) egg.add(k); });   // items.js HOLD.EXP_SHARE / LUCKY_EGG
+      const avgPool = foes.length ? Math.floor(foes.reduce((a, u) => a + poolOf(u.id), 0) / foes.length) : 0;
+      const avgLevel = foes.length ? Math.round(foes.reduce((a, u) => a + u.level, 0) / foes.length) : 1;
+      split = stageExp(ev, { n: b.roster.length, poolOf, foeLevel: levelOf, levelOf: (k) => b.roster[k].level, down, share, egg, avgPool, avgLevel });
+    } else {
+      // EXP (RULES.md "EXP"): each fainted foe's ROM EXP split among the units that fought it, the KO-er taking a kill bonus of half (progress.js expSplit)
+      split = expSplit(ev, poolOf, b.roster.length);
+    }
     const exp = split.map((x) => x.exp);
-    const endHp = b.roster.map((_, k) => { const u = rep.state && rep.state.units.find((x) => x.id === 'P' + k); return u ? (u.alive && u.hp > 0 ? u.hp : 1) : null; });
-    const rows = [];
+    const endHp = b.roster.map((_, k) => { const u = unitEnd(k); return u ? (u.alive && u.hp > 0 ? u.hp : 1) : null; });
+    // [t5] (rule feature 'genes') EVs: each foe knocked out (not caught) gives its species' ROM EV yield; [t5-fix] only to the members that FOUGHT
+    // that foe (progress.js foughtBy) and earned EXP in the stage (a unit down at the end gets none), and under 'held' to an Exp. Share holder
+    const koed = FT('genes') && rp.state ? g.units.filter((u) => u.side === 1 && rp.state.units.some((x) => x.id === u.id && !x.alive && !x.caught)) : [];
+    const fby = koed.length ? foughtBy(ev, b.roster.length) : new Map();
+    const evShare = (k) => FT('held') && holdOf(b.roster[k].held | 0) === 25;   // items.js HOLD.EXP_SHARE
+    const rows = [], learn = [];
     b.deploy.forEach((ri, k) => {
-      const before = c.run.roster[ri];
-      const r = gainExp(pack, before, exp[k], { hold: true });   // [track-b:promote] the evolution is OFFERED after the battle (scene 'promote'); [tr3-f:F89] so a row never carries an evolution
+      let before = c.run.roster[ri];
+      const u = unitEnd(k);
+      if (FT('carry') && u) {
+        // [t5] (rule feature 'carry') the moves (its own list from now on), the PP and the status it carries away (a fainted one: no status)
+        before = clone(before);
+        const own = u.moves.filter((mv) => !mv.struggle), ids = own.map((mv) => mv.id);
+        if (ids.length >= 1 && ids.length <= 4 && new Set(ids).size === ids.length && ids.every((id) => !!pack.moves[id])) { before.moves = ids; before.pp = own.map((mv) => Math.max(0, mv.pp | 0)); }
+        // [t5-fix] progress.js carriedStatus: badly poisoned leaves the battle as regular poison with no counter; a sleep keeps the turns it has left
+        delete before.st; delete before.sc;
+        const cs = u.alive ? carriedStatus(u.st, u.sc) : null;
+        if (cs) Object.assign(before, cs);
+        delete before.hp;
+        if (endHp[k] !== null && endHp[k] < STATS(before).maxHp) before.hp = endHp[k];
+      }
+      if (exp[k] > 0) for (const f of koed) { if (!((fby.get(f.id) || new Set()).has(k) || evShare(k))) continue; const sp = pack.species[f.species]; if (sp && sp.evYield) before = addEvs(before, sp.evYield); }
+      // [track-b:promote] the evolution is OFFERED after the battle (scene 'promote'); [tr3-f:F89] so a row never carries an evolution;
+      // [t5] 'held': an Everstone holder does not evolve; 'carry': a level-up raises the HP it carries by what its max HP rose
+      const r = gainExp(pack, before, exp[k], { hold: true, everstone: FT('held') && holdOf(before.held | 0) === 37, statsOf: FT('carry') ? STATS : null });
       const m = r.member;
-      delete m.hp;
-      if (endHp[k] !== null && endHp[k] < STATS(m).maxHp) m.hp = endHp[k];
+      if (FT('carry')) { if (Number.isInteger(m.hp) && m.hp >= STATS(m).maxHp) delete m.hp; }
+      else {
+        delete m.hp;
+        if (endHp[k] !== null && endHp[k] < STATS(m).maxHp) m.hp = endHp[k];
+      }
       c.run.roster[ri] = m;
+      for (const id of r.ask || []) learn.push({ ri, move: id });             // [t5] the learn prompt: a fifth level-up move
       // (tfix-4) what the EXP screen animates and the level-up window shows: the EXP before and after, the stats before and after, the moves that
       // came and went (the four newest level-up moves are the moveset: progress.js), so no move is ever replaced without the player being told
       const s0 = STATS(before), s1 = STATS(m), ids0 = s0.moves.map((x) => x.id), ids1 = s1.moves.map((x) => x.id);
-      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], ko: split[k].ko, koN: split[k].koN, assist: split[k].assist, assistN: split[k].assistN, up: r.levels.length > 0, learned: r.learned, ri, levelled: r.levels.length > 0,
+      rows.push({ species: m.species, from: before.species, level: m.level, exp: exp[k], ko: split[k].ko, koN: split[k].koN, assist: split[k].assist + (split[k].act | 0) + (split[k].share | 0) /* [t5] 'sexp': the action and Exp. Share EXP read in ASSIST EXP (KO EXP + ASSIST EXP = EXP) */, assistN: split[k].assistN + (split[k].actN | 0), up: r.levels.length > 0, learned: r.learned, ri, levelled: r.levels.length > 0,
         lv0: before.level, exp0: before.exp | 0, exp1: m.exp | 0,
         stats0: { hp: s0.maxHp, ...s0.stats }, stats1: { hp: s1.maxHp, ...s1.stats },
         got: ids1.filter((id) => !ids0.includes(id)), gone: ids0.filter((id) => !ids1.includes(id)) });
     });
     c.gain = { rows, t: 0, phase: 'fill', page: 0, pages: null, lvNow: rows.map((r) => r.lv0) };
+    c.learn = learn.length ? { q: learn, cur: 0, phase: 'ask', pages: null, i: 0, then: null } : null;   // [t5]
     // (items track) the stage's items: the bag as the battle left it (medicines spent), each deployed member's held item as it ended (a berry eaten is
     // gone), the foes' drops (the loot), and the spoils (each knocked-out foe's species' ROM wild held item at the ROM rates, seeded by the battle)
     const end = rp.state, got = [];
@@ -604,7 +666,7 @@ export function createCampaign(host) {
     c.loot = got.length ? { items: got } : null;
     // [track-b:promote] begin -- every member that levelled up and meets a ROM evolution's site rule (promote.js) is offered it, in deploy order
     const q = [];
-    for (const r of rows) { if (!r.levelled) continue; const o = optionsAt(pack, c.run.roster[r.ri], c.run.bag); if (o.length) { q.push({ ri: r.ri, opts: o }); r.promo = true; } }
+    for (const r of rows) { if (!r.levelled) continue; const o = FT('held') && holdOf(c.run.roster[r.ri].held | 0) === 37 ? [] /* [t5] Everstone */ : optionsAt(pack, c.run.roster[r.ri], c.run.bag); if (o.length) { q.push({ ri: r.ri, opts: o }); r.promo = true; } }
     c.promo = q.length ? { q, from: 'gain', phase: 'idle', cur: 0, t: 0, pick: null } : null;
     // [track-b:promote] end
     // [track-b:support] begin -- the points this battle earned (support.js pointsOf: a hit with a partner next to the attacker), the rank-ups
@@ -633,6 +695,7 @@ export function createCampaign(host) {
     if (fallen.length) {
       const gone = new Set(fallen), to = (i) => (gone.has(i) ? -1 : i - fallen.filter((f) => f < i).length);
       if (c.promo) { c.promo.q = c.promo.q.filter((e) => !gone.has(e.ri)).map((e) => ({ ...e, ri: to(e.ri) })); if (!c.promo.q.length) c.promo = null; }
+      if (c.learn) { c.learn.q = c.learn.q.filter((e) => !gone.has(e.ri)).map((e) => ({ ...e, ri: to(e.ri) })); if (!c.learn.q.length) c.learn = null; }   // [t5]
       for (const r of c.gain.rows) r.ri = to(r.ri);
       if (c.run.sup) { const out = {}; for (const [key, pts] of Object.entries(c.run.sup)) { const [i, j] = key.split('-').map(Number); if (!gone.has(i) && !gone.has(j)) out[pairKey(to(i), to(j))] = pts; } c.run.sup = out; }
       if (c.bond) { c.bond.ups = c.bond.ups.filter((u) => !gone.has(u.a) && !gone.has(u.b)).map((u) => ({ ...u, a: to(u.a), b: to(u.b) })); if (!c.bond.ups.length) c.bond = null; }
@@ -719,7 +782,7 @@ export function createCampaign(host) {
   /** The rule feature 'catch': the battle's catches into the run (pc.js) -> the CAUGHT screen's state, or null when nothing was caught. */
   function keepCatches(c, end) {
     if (!end || !(end.caught && end.caught.length)) return null;
-    const r = placeCatches(c.run, end.caught, pack, (m) => STATS(m).maxHp);
+    const r = placeCatches(c.run, end.caught, pack, (m) => STATS(m).maxHp, featOn(end, 'genes') && c.battle ? c.battle.seed >>> 0 : null);   // [t5] 'genes': each catch rolls its own
     c.run = r.run;
     // [story:k3] (merge v3b) a story wild battle's Pokemon caught on the board is CAUGHT for the ROM's script (B_OUTCOME_CAUGHT: LATIAS, then LATIOS)
     if (c.battle && c.battle.kind === 'wild') { const sp = (c.battle.foes || []).map((f) => f.species), hit = end.caught.find((e) => sp.includes(e.species)); if (hit) c.caught = hit.species; }
@@ -835,6 +898,7 @@ export function createCampaign(host) {
     const at = c.battle ? c.battle.node : c.reward ? c.reward.node : c.run.at;
     const owLost = !!(c.reward && c.reward.ow && !c.ow);              // (saves track) an overworld battle's results resumed after a reload: no overworld yet
     c.battle = null; c.inner = null; c.gain = null; c.recruit = null; c.pages = null; c.loot = null; c.promo = null; c.bond = null; c.reward = null; c.prize = 0;   // [track-b] [mart] (prize)
+    c.learn = null;   // [t5]
     c.caughtUi = null;   // [catch]
     c.run.at = at;
     toWorld(c);
@@ -842,6 +906,7 @@ export function createCampaign(host) {
   }
   /* ---- [track-b] the rewards after the EXP screen, in order: the items, the support rank-ups, the promotions, the recruit; then the world map ---- */
   function nextReward(c, fx) {
+    if (c.learn && c.learn.q.length && !c.learn.then) { openLearn(c); return; }   // [t5] the learn prompts first
     if (c.loot) { c.scene = 'loot'; return; }
     if (c.bond) { c.scene = 'bond'; return; }
     if (c.promo && c.promo.q.length) { openPromo(c, fx); return; }
@@ -849,6 +914,146 @@ export function createCampaign(host) {
     if (c.caughtUi && c.caughtUi.list.length && c.scene !== 'caught') { c.scene = 'caught'; c.caughtUi.i = 0; c.caughtUi.cur = 1; /* [catch-fix] NO first */ return; }   // [catch] the catches (each may be given a nickname)
     if (c.recruit) { c.scene = 'recruit'; c.recruit.cursor = c.recruit.options.length; return; }   // the cursor starts on SKIP: a mashed A never recruits (F97)
     finishStage(c); fx.push({ type: 'stageClear' });
+  }
+  /* ---- [t5] THE LEARN PROMPT (RULES.md "Moves"): a member with its own list of four that reaches a ROM level-up move (or picks one at the Move
+   * Reminder) is asked, in the ROM's own battle lines: "X wants to learn the move M." / "However, X already knows four moves." / "Should another
+   * move be forgotten and replaced with M?", then "Which move should be forgotten?" over its four moves and the new one (NEW). A on one of the four:
+   * the ROM's "X forgot A..." / "X learned M!"; A on NEW or B: "X did not learn M." Nothing here is site dialogue. ---- */
+  const LL = () => host.lines || null;
+  const romSay = (k, ...a) => { const L = LL(); const t = L && typeof L[k] === 'function' ? L[k](...a) : null; return t || null; };
+  function openLearn(c) {
+    const L = c.learn, e = L.q[0], m = c.run.roster[e.ri], nm = name(m.species), mv = moveName(e.move);
+    c.scene = 'learn'; L.cur = 0;
+    const txt = [romSay('wantLearn', nm, mv), romSay('fourMoves', nm), romSay('replaceAsk', mv)].filter(Boolean).join('\\p');
+    L.pages = txt ? pagesOf(txt) : []; L.i = 0; L.yn = 0;
+    // [t5-fix] the ROM's "Should another move be forgotten and replaced with M?" is a question: its last page stands over a NO / YES window (NO first)
+    L.phase = L.pages.length ? (L.pages.length > 1 ? 'ask' : 'yn') : 'pick';
+  }
+  function learnRows(c) {
+    const e = c.learn.q[0], m = c.run.roster[e.ri], own = movesOf(pack, m);
+    // [t5-fix] each move the member knows shows the PP it has now (its own pp: 'carry'; else full)
+    const ppNow = (id, k) => (Array.isArray(m.pp) && m.pp.length === own.length ? m.pp[k] | 0 : pack.moves[id] ? pack.moves[id].pp | 0 : 0);
+    return [...own.map((id, k) => ({ id, name: moveName(id), tag: word('ppN', { n: ppNow(id, k) }) })), { id: e.move, name: moveName(e.move), tag: word('newMove') }];
+  }
+  /** The prompt's last page read: the next move asked, or the scene it came from. */
+  function learnDone(c, fx) {
+    const L = c.learn;
+    if (L.q.length) { openLearn(c); return; }
+    const then = L.then; c.learn = null;
+    if (then === 'remind') { c.scene = 'remind'; return; }
+    nextReward(c, fx);
+  }
+  function learnNote(c, lines, fx) {
+    const L = c.learn;
+    L.ri = L.q[0].ri;                                                     // the member the note is about (the queue moves on)
+    L.q.shift();
+    L.pages = lines.length ? pagesOf(lines.join('\\p')) : []; L.i = 0;
+    if (L.pages.length) L.phase = 'note'; else learnDone(c, fx);
+  }
+  function learnPress(c, action, fx) {
+    const L = c.learn, go = action === 'a' || action === 'b' || action === 'start';
+    if (L.phase === 'ask' || L.phase === 'note') {
+      if (!go) return;
+      L.i++;
+      if (L.phase === 'ask' && L.i >= L.pages.length - 1) { L.i = L.pages.length - 1; L.phase = 'yn'; L.yn = 0; return; }   // [t5-fix] the question's page
+      if (L.i < L.pages.length) return;
+      learnDone(c, fx); return;
+    }
+    if (L.phase === 'yn') {                                               // [t5-fix] NO (or B): "X did not learn M."; YES: "Which move should be forgotten?"
+      if (action === 'up' || action === 'down') { L.yn = 1 - (L.yn | 0); return; }
+      if (!go) return;
+      if (action !== 'b' && (L.yn | 0) === 1) { L.phase = 'pick'; L.cur = 0; return; }
+      const e = L.q[0], nm = name(c.run.roster[e.ri].species);
+      fx.push({ type: 'learnSkip', member: e.ri, move: e.move });
+      learnNote(c, [romSay('notLearn', nm, moveName(e.move))].filter(Boolean), fx); return;
+    }
+    const rows = learnRows(c), ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
+    if (ud) { L.cur = (L.cur + rows.length + ud) % rows.length; return; }
+    const e = L.q[0], m = c.run.roster[e.ri], nm = name(m.species);
+    if (action === 'b' || ((action === 'a' || action === 'start') && L.cur >= rows.length - 1)) {
+      fx.push({ type: 'learnSkip', member: e.ri, move: e.move });
+      learnNote(c, [romSay('notLearn', nm, moveName(e.move))].filter(Boolean), fx); return;
+    }
+    if (action !== 'a' && action !== 'start') return;
+    const old = rows[L.cur].id;
+    c.run.roster[e.ri] = teach(pack, m, e.move, L.cur);
+    fx.push({ type: 'learn', member: e.ri, move: e.move, forgot: old });
+    learnNote(c, [romSay('forgot', nm, moveName(old)), romSay('learned', nm, moveName(e.move))].filter(Boolean), fx);
+  }
+  function learnView(c, v) {
+    const L = c.learn, e = L.q[0], G = CGEOM.bagList;
+    if (L.phase !== 'pick') {
+      const ri = L.phase === 'note' ? L.ri : e ? e.ri : -1, m = c.run.roster[ri] || null;
+      v.header = m ? name(m.species) : '';
+      v.side = m ? { ...CGEOM.bagSide, item: 0, species: m.species, grey: false, tag: '{LV}' + m.level } : { ...CGEOM.bagSide, item: 0, grey: false, tag: '' };
+      v.list = m ? { ...G, top: 0, cursor: -1, rows: movesOf(pack, m).map((id) => ({ id: 0, name: moveName(id), count: '', grey: false })) } : { ...G, top: 0, cursor: -1, rows: [] };
+      v.msg = (L.pages[L.i] || []).slice();
+      v.hits = [];
+      if (L.phase === 'yn') {                                             // [t5-fix] the ROM question over the site's NO / YES window (askView's geometry)
+        const g = CGEOM.ask;
+        v.ask = { lines: v.msg, menu: { rows: [{ id: 'no', label: word('no') }, { id: 'yes', label: word('yes') }], cursor: L.yn | 0, ...g } };
+        delete v.msg; if (v.side) v.side.tag = '';                         // (the window stands over the side panel's LV line)
+        v.hits = [0, 1].map((i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+      }
+      return v;
+    }
+    const m = c.run.roster[e.ri], rows = learnRows(c);
+    v.header = name(m.species);
+    v.list = { ...G, top: 0, cursor: L.cur, rows: rows.map((r) => ({ id: 0, name: r.name, count: r.tag, grey: false })) };
+    v.side = { ...CGEOM.bagSide, item: 0, species: m.species, grey: false, tag: '{LV}' + m.level };
+    const q = romSay('whichForget');
+    v.msg = q ? pagesOf(q)[0] || [] : [];
+    v.hits = rows.map((_, i) => ({ i, x: G.x, y: G.y + i * G.pitch, w: G.w, h: G.pitch }));
+    return v;
+  }
+  /* ---- [t5] THE MOVE REMINDER (a Center): a member, then a ROM level-up move at or below its level that it does not know now (progress.js
+   * reminderMoves); a free slot learns it at once (the ROM's learned line), a full list opens the learn prompt. ---- */
+  function remindPress(c, action, fx) {
+    const R = c.remind;
+    if (R.note) { if (action === 'a' || action === 'b' || action === 'start') R.note = null; return; }
+    const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
+    if (R.mode === 'member') {
+      const G = CGEOM.grid, n = c.run.roster.length;
+      if (ud) { R.mcur = Math.max(0, Math.min(n - 1, R.mcur + ud * G.cols)); return; }
+      if (lr) { R.mcur = Math.max(0, Math.min(n - 1, R.mcur + lr)); return; }
+      if (action === 'b') { c.remind = null; toWorld(c, true); return; }
+      if (action === 'a' || action === 'start') { if (!reminderMoves(pack, c.run.roster[R.mcur]).length) R.note = [word('noMoves')]; else { R.mode = 'moves'; R.cur = 0; R.top = 0; } }
+      return;
+    }
+    const list = reminderMoves(pack, c.run.roster[R.mcur]), n = list.length, L = CGEOM.bagList;
+    if (ud && n) { R.cur = (R.cur + n + ud) % n; if (R.cur < R.top) R.top = R.cur; if (R.cur >= R.top + L.rows) R.top = R.cur - L.rows + 1; return; }
+    if (action === 'b') { R.mode = 'member'; return; }
+    if ((action === 'a' || action === 'start') && n) {
+      const id = list[R.cur], m = c.run.roster[R.mcur];
+      fx.push({ type: 'remind', member: R.mcur, move: id });
+      R.mode = 'member';
+      if (movesOf(pack, m).length < 4) {
+        c.run.roster[R.mcur] = teach(pack, m, id);
+        const t = romSay('learned', name(m.species), moveName(id));
+        R.note = t ? pagesOf(t)[0] || null : null;
+        return;
+      }
+      c.learn = { q: [{ ri: R.mcur, move: id }], cur: 0, phase: 'ask', pages: null, i: 0, then: 'remind' };
+      openLearn(c);
+    }
+  }
+  function remindView(c, v) {
+    const R = c.remind;
+    if (R.mode === 'member') {
+      v.header = word('reminder');
+      v.cells = c.run.roster.map((mb) => ({ species: mb.species, name: name(mb.species), level: mb.level, exp: word('movesN', { n: reminderMoves(pack, mb).length }), held: mb.held | 0 }));
+      v.grid = CGEOM.grid; v.cursor = R.mcur;
+      v.hits = gridHits(v.cells.length, false);
+    } else {
+      const m = c.run.roster[R.mcur], list = reminderMoves(pack, m), L = CGEOM.bagList;
+      v.header = name(m.species);
+      v.list = { ...L, top: R.top, cursor: R.cur, rows: list.slice(R.top, R.top + L.rows).map((id) => ({ id: 0, name: moveName(id), count: word('ppN', { n: pack.moves[id] ? pack.moves[id].pp | 0 : 0 }), grey: false })) };
+      v.side = { ...CGEOM.bagSide, item: 0, species: m.species, grey: false, tag: '{LV}' + m.level };
+      v.msg = [word('remindHint')];
+      v.hits = v.list.rows.map((_, i) => ({ i: R.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch }));
+    }
+    if (R.note) v.msg = R.note.slice();
+    return v;
   }
   /* ---- [track-b:promote] the PROMOTION scene: a branch choice when there is more than one form, the ROM's evolution scene, CANCEL with B ---- */
   function openPromo(c, fx) {
@@ -1165,8 +1370,10 @@ export function createCampaign(host) {
     c.pages = a.pages ? clone(a.pages) : null; c.gain = clone(a.gain); c.loot = a.loot ? clone(a.loot) : null; c.recruit = a.recruit ? clone(a.recruit) : null;
     c.bond = a.bond ? clone(a.bond) : null;                                                                  // [track-b] the support rank-ups still to show
     c.promo = a.promo ? { q: clone(a.promo.q), from: 'gain', phase: 'idle', cur: 0, t: 0, pick: null } : null;   // [track-b] the evolutions still to offer
+    c.learn = a.learn && Array.isArray(a.learn.q) && a.learn.q.length ? { q: clone(a.learn.q), cur: 0, phase: 'ask', pages: null, i: 0, then: null } : null;   // [t5]
     c.run.at = a.node; c.scene = a.scene; c.cur = 0;
     if (c.scene === 'story' && !c.pages) c.scene = 'gain';
+    if (c.scene === 'learn' && !c.learn) c.scene = 'gain';                 // [t5]
     if (c.scene !== 'story' && c.scene !== 'gain') nextReward(c, fx);     // the first of the rewards still pending (loot, rank-ups, evolutions, recruit)
   }
   /* ---- (saves track) the BOX: a Center's PC. Members kept out of the party (up to MAX_BOX), deposited / withdrawn / released ---- */
@@ -1397,6 +1604,8 @@ export function createCampaign(host) {
       case 'prepmap': prepPress(c, action, fx); return out();
       // [track-b] end
       case 'bag': return bagPress(c, action, fx, out);
+      case 'learn': learnPress(c, action, fx); return out();            // [t5] the learn prompt
+      case 'remind': remindPress(c, action, fx); return out();          // [t5] the Move Reminder
       case 'caught': caughtPress(c, action, fx); return out();          // [catch]
       case 'pc': pcPress(c, action, fx); return out();                  // [catch]
       case 'mart': shopPress(c, action, fx); return out();                     // [mart]
@@ -1408,7 +1617,7 @@ export function createCampaign(host) {
           const k = c.recruit.cursor;
           let boxed = false;
           if (k < n) {
-            const o = c.recruit.options[k], m = newMember(pack, o.species, o.level);
+            const o = c.recruit.options[k], m = c.battle && featOn({ feat: c.battle.feat }, 'genes') ? rollMember(pack, o.species, o.level, (c.battle.seed ^ (k + 1) * 0x9e3779b1) >>> 0) : newMember(pack, o.species, o.level);   // [t5] (genes)
             // a full party: the recruit goes to the BOX (a Center's PC), and the map says so
             if (c.run.roster.length < MAX_ROSTER) c.run.roster.push(m); else { c.run.box = [...(c.run.box || []), m]; boxed = true; }
             fx.push({ type: 'recruit', species: o.species, box: boxed });
@@ -1439,7 +1648,7 @@ export function createCampaign(host) {
   function innerGame(c) {
     if (c.scene === 'quick') return host.quick;
     if (c.scene === 'prepmap' && c.prep && c.prep.b) return stageGameOf(c.prep.b, c.run.starter);   // [track-b:prep] the map peek's stage
-    if ((c.scene === 'battle' || c.scene === 'lost' || c.scene === 'story' || c.scene === 'gain' || c.scene === 'loot' || c.scene === 'recruit') && c.battle) return stageGameOf(c.battle, c.run.starter);
+    if ((c.scene === 'battle' || c.scene === 'lost' || c.scene === 'story' || c.scene === 'gain' || c.scene === 'loot' || c.scene === 'recruit' || c.scene === 'learn' /* [t5] */) && c.battle) return stageGameOf(c.battle, c.run.starter);
     return null;
   }
   function inner(c, fx, f) {
@@ -1499,6 +1708,7 @@ export function createCampaign(host) {
     if (c0.scene === 'profile' && (c0.prof.msg || c0.prof.busy)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'mart' && c0.shop.st.mode === 'msg') return click ? press(c0, 'a') : { model: c0, effects: [] };     // [mart] a ROM line: a tap reads on
     if (c0.scene === 'bag' && c0.bagUi && c0.bagUi.say) return click ? press(c0, 'a') : { model: c0, effects: [] };       // [mart] a field item's ROM line
+    if ((c0.scene === 'learn' && c0.learn && c0.learn.phase !== 'pick' && c0.learn.phase !== 'yn') || (c0.scene === 'remind' && c0.remind && c0.remind.note)) return click ? press(c0, 'a') : { model: c0, effects: [] };   // [t5] a ROM line: a tap reads on
     if ((c0.scene === 'title' && c0.note) || c0.scene === 'away') return click ? press(c0, 'a') : { model: c0, effects: [] };
     const under = (v.hits || []).filter((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
     // a node's tap area reaches 4 px past its box, so neighbours overlap: the first row hit wins, else the node whose box centre is nearest the tap
@@ -1518,6 +1728,15 @@ export function createCampaign(host) {
     else if (c.scene === 'options') c.opt = hit.i;
     else if (c.scene === 'box') c.box.cur = hit.i;
     else if (c.scene === 'recruit') c.recruit.cursor = hit.i;
+    else if (c.scene === 'learn') {                                                                                       // [t5]
+      if (c.learn.phase === 'yn') { if (hit.kind !== 'ask') return { model: c0, effects: [] }; c.learn.yn = hit.i; }
+      // [t5-fix] a first tap on another move only moves the cursor to it; a tap on the one under the cursor picks it (a forget is never one stray tap)
+      else if (hit.i !== c.learn.cur) { c.learn.cur = hit.i; return { model: c, effects: [] }; }
+    }
+    else if (c.scene === 'remind') {                                                                                      // [t5]
+      if (c.remind.mode === 'member') c.remind.mcur = hit.i;
+      else if (hit.i !== c.remind.cur) { c.remind.cur = hit.i; return { model: c, effects: [] }; }   // [t5-fix] the same: a first tap selects
+    }
     else if (c.scene === 'caught') { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.caughtUi.cur = hit.i; }   // [catch]
     else if (c.scene === 'pc') { if (c.pcUi.ask) { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.pcUi.ask.cur = hit.i; } else if (hit.kind === 'yn') return { model: c0, effects: [] }; else c.pcUi.cur = hit.i; }   // [catch] [catch-fix] the move's YES / NO
     else if (c.scene === 'lost') c.lost.cur = hit.i;
@@ -1590,16 +1809,20 @@ export function createCampaign(host) {
   /** A member (or a candidate: species + level) as the summary and RECRUIT show it: types, stats, moves; the ROM's ability, nature and EXP. */
   function summaryCard(m) {
     const st = STATS(m), sp = pack.species[m.species], h = hpOf(m);
-    const ab = sp && sp.abilities && pack.abilities ? pack.abilities[sp.abilities[0]] : null;          // ability slot 0 (the site's record rule)
-    const nat = pack.natures && pack.natures[0] ? pack.natures[0] : null;                                // nature 0 (the site's record rule)
+    // [t5] the member's own ability slot and nature (progress.js rollMember); a member without them: slot 0, nature 0 (the site's record rule)
+    const aSlot = Number.isInteger(m.abilitySlot) ? m.abilitySlot : Number.isInteger(m.ability) ? m.ability : 0;
+    const abId = sp && sp.abilities ? (sp.abilities[aSlot] || sp.abilities[0]) : 0;
+    const ab = abId && pack.abilities ? pack.abilities[abId] : null;
+    const nat = pack.natures && pack.natures[Number.isInteger(m.nature) ? m.nature : 0] ? pack.natures[Number.isInteger(m.nature) ? m.nature : 0] : null;
     const nextAt = m.level < 100 ? expAt(pack, m.species, m.level + 1) : 0;
     return {
-      species: m.species, name: name(m.species), level: m.level, hp: h.hp, maxHp: h.max, types: uniqT(m.species),
+      species: m.species, name: name(m.species), level: m.level, hp: h.hp, maxHp: h.max, types: uniqT(m.species), st: m.st > 0 ? m.st | 0 : 0 /* [t5-fix] a carried status */,
       held: m.held ? { id: m.held, name: host.items ? host.items.info(m.held).name : String(m.held) } : null,
       ability: ab ? { name: ab.name, desc: String(ab.short || '').replace(/\n/g, ' ') } : null, nature: nat ? nat.name : '',
       exp: m.exp | 0, toNext: m.level < 100 ? Math.max(0, nextAt - (m.exp | 0)) : 0,
       stats: statWords().map((s) => ({ ...s, value: st.stats[s.key] })),
-      moves: st.moves.map((mv) => { const md = pack.moves[mv.id]; return { id: mv.id, name: md.label || md.name, type: md.type, cat: md.category | 0, pp: mv.pp, maxPp: mv.maxPp, power: md.power | 0, acc: md.accuracy | 0 }; }),
+      // [t5-fix] the PP the member carries ('carry': its own pp, same length as its own moves), not the full PP of the stats cache
+      moves: st.moves.map((mv, k) => { const md = pack.moves[mv.id], pp = Array.isArray(m.pp) && Array.isArray(m.moves) && m.pp.length === st.moves.length ? Math.max(0, Math.min(mv.maxPp, m.pp[k] | 0)) : mv.pp; return { id: mv.id, name: md.label || md.name, type: md.type, cat: md.category | 0, pp, maxPp: mv.maxPp, power: md.power | 0, acc: md.accuracy | 0 }; }),
     };
   }
   const askView = (c, v) => {
@@ -1688,7 +1911,7 @@ export function createCampaign(host) {
           return { id, label, value: word('count', { a: p.i, b: p.n }), arrows: p.n > 1 };
         });
         v.menu = { rows: v.rows, cursor: P.row, ...G };
-        v.stats = [word('storyCount', { a: run ? Math.min(run.cleared, N) : 0, b: N }), word('won', { n: c.mestats.won }), word('lost', { n: c.mestats.lost })];
+        v.stats = [word('storyCount', { a: run ? Math.min(run.cleared, N) : 0, b: N }), word('badgeCount', { n: badgesFor(run) }), word('wonLost', { a: c.mestats.won, b: c.mestats.lost })];   // [t5] (F19 / F59) + BADGES
         v.me = c.me ? { id: c.me.id, name: c.me.name } : null;
         v.busy = !!P.busy;
         if (P.msg) v.msg = P.msg.slice();
@@ -1710,7 +1933,7 @@ export function createCampaign(host) {
       case 'party': {
         // ONE SELECTION RULE (F30): the cursor's panel is the only highlighted one; a member picked for SWAP is marked with a word, and the header asks
         v.header = c.party.hold >= 0 ? word('moveWhere') : word('party');
-        v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), held: m.held | 0, ...(i === c.party.hold ? { tag: word('swap') } : {}) }); });
+        v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), held: m.held | 0, ...(m.st > 0 ? { st: m.st | 0 } /* [t5-fix] a carried status */ : {}), ...(i === c.party.hold ? { tag: word('swap') } : {}) }); });
         v.chip = { label: word('back'), ...CGEOM.chip };
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
         v.hits = gridHits(v.cells.length, true);
@@ -1859,6 +2082,8 @@ export function createCampaign(host) {
         return v;
       }
       case 'bag': return bagView(c, v);
+      case 'learn': return learnView(c, v);     // [t5]
+      case 'remind': return remindView(c, v);   // [t5]
       // [catch] begin
       case 'caught': {
         const U = c.caughtUi, p = U.list[U.i];
@@ -1990,7 +2215,7 @@ export function createCampaign(host) {
    *  and the result screens are saved with the rewards already in the run (after: what is still to show), so a reload never goes back into a
    *  finished battle and a win is never counted twice (F167). A lost battle saves the run as it went in (the loss changes nothing).
    *  The quick battle: model.js's suspend record (as before). */
-  const AFTER = ['story', 'gain', 'loot', 'bond', 'promote', 'recruit'];   // the result screens a save resumes on (progress.js validAfter)
+  const AFTER = ['story', 'gain', 'loot', 'bond', 'promote', 'learn' /* [t5] */, 'recruit'];   // the result screens a save resumes on (progress.js validAfter)
   /** The campaign battle on the stage as a save keeps it (the stage or the wild field and its Pokemon, the deployed members as they began it, the seed,
    *  every sim command so far): saveRecord's battle in the 'battle' scene, and (the debug report, debug_report.js) the battle just fought in any scene
    *  that still holds it (lost, the result screens). null when no campaign battle with a sim is held. */
@@ -2026,10 +2251,12 @@ export function createCampaign(host) {
       if (c.scene === 'promote' && c.promo.phase === 'done') q.shift();          // that evolution is already in the run
       const P = q.length ? { q } : null;
       return { key: 'campaign', record: { run, battle: null, after: { scene: c.scene, kind: R.kind, stage: R.stage, node: R.node, ow: R.ow ? 1 : 0, pages: c.pages ? clone(c.pages) : null, gain: { rows: clone(c.gain.rows) }, loot: c.loot ? clone(c.loot) : null, recruit: c.recruit ? clone(c.recruit) : null,
-        bond: c.bond ? clone(c.bond) : null, promo: P /* [track-b] the support rank-ups and the evolutions still to offer */ } } };
+        bond: c.bond ? clone(c.bond) : null, promo: P /* [track-b] the support rank-ups and the evolutions still to offer */,
+        ...(c.learn && !c.learn.then && c.learn.q.length ? { learn: { q: clone(c.learn.q) } } : {}) /* [t5] the moves still to ask about */ } } };
     }
     if (c.scene === 'lost' && c.battle) { run.at = c.battle.node; return { key: 'campaign', record: { run, battle: null } }; }
-    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'mart' /* [mart] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
+    if (c.scene === 'learn' && c.learn && c.learn.then === 'remind') return { key: 'campaign', record: { run, battle: null } };   // [t5] the Move Reminder's prompt (on the map)
+    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
     return { key: 'campaign', record: { run, battle } };
   }
   /** The host wrote (or failed to write) the save the SAVE row asked for: SAVED, or NOT SAVED and why (F102). */

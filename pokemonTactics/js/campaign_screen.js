@@ -16,7 +16,7 @@
 // Pure ES module (browser + Node): no DOM, no timers.
 
 import { Frame, makeHelpers, SCREEN_W, SCREEN_H } from './frame.js';
-import { bldy } from './screen.js';
+import { bldy, statusIconsOf } from './screen.js';
 import { GFX } from '../../pokemonarena/js/world_rom.js';
 import { lookPaint } from '../../pokemonarena/js/look_paint.js';
 import { trainerFront } from '../../pokemonarena/js/speciesgfx.js';
@@ -39,6 +39,9 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
+  // [t5-fix] a status a member carries between battles ('carry'): the ROM's status icon (screen.js statusIconsOf), one cutter per zone's ui
+  const stIconsBy = new Map();
+  const stIcon = (st) => { if (!(st > 0)) return null; let fn = stIconsBy.get(ui); if (fn === undefined) { try { fn = statusIconsOf(ui); } catch (_e) { fn = null; } stIconsBy.set(ui, fn); } return fn ? fn(st) : null; };
   const useView = (v) => { const z = regions && v && regions[v.region]; ui = (z && z.ui) || ui0; world = (z && z.world) || world0; ZID = (z && z.id) || ''; };
   /** (zones) the world picture of the view's zone: regions[v.region].region (campaign_game.js), else the one region */
   const regionOfView = (v) => (regions && v && regions[v.region] ? regions[v.region].region : region);
@@ -126,6 +129,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const nf = h.fitFont(c.name, w - 34 - lvw, ['small', 'smallNarrow']);
     h.text(f, nf, h.fitText(nf, c.name, w - 34 - lvw), x + 32, y - 3);
     if (c.exp) h.text(f, 'smallNarrow', c.exp, x + 32, y + 7);
+    if (c.st) { const ic = stIcon(c.st); if (ic) f.blit(ic.w, ic.h, ic.rgba, x + w - 3 - ic.w - (c.tag ? h.width('smallNarrow', c.tag) + 2 : 0), y + 9); }   // [t5-fix] a carried status
     // [tr3-f:F141] the mark (LV UP) in the ROM text palette's white on its dark shadow: it stands out on the teal panel (red on teal did not read)
     if (c.mark) h.textRight(f, 'smallNarrow', c.mark, x + w - 3, y + 7, TEXT.white, TEXT.dark);
     if (c.bar !== undefined) { const b = expBar(c.bar); if (b) f.blit(b.width, b.height, b.rgba, x + w - 68, y + hh - 9); }      // the ROM EXP bar filling
@@ -341,6 +345,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     h.text(f, h.fitFont(m.name, 62), h.fitText(h.fitFont(m.name, 62), m.name, 62), 9, 93);
     h.text(f, 'small', '{LV}' + m.level, 9, 105);
     h.textRight(f, 'smallNarrow', m.hpLabel + ' ' + m.hp + '/' + m.maxHp, 71, 105);
+    if (m.st) { const ic = stIcon(m.st); if (ic) f.blit(ic.w, ic.h, ic.rgba, 10, 82); }   // [t5-fix] a carried status: the ROM icon in the picture's corner
     // the facts: label | value, 12 px a row
     const X = 80, VX = 138, RW = 232 - VX;
     ui.drawWindow(f, X, 28, 152, 88);
@@ -647,7 +652,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.chip) h.chip(f, v.chip, v.chip.label, false);                 // (items track) BAG
         break;
       }
-      case 'bag': {                                                         // (items track) the BAG: ROM item icons, names, counts; the ROM description below
+      case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
         bg(f, 0);
         header(f, v.header, 8, 150);
         if (v.list) {
@@ -655,7 +660,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           ui.drawWindow(f, L.x, L.y, L.w, L.h);
           L.rows.forEach((r, i) => {
             const y = L.y + i * L.pitch, on = L.top + i === L.cursor;
-            const ic = items && items.mini(r.id); if (ic) f.blit(ic.width, ic.height, ic.rgba, L.x + 10, y);
+            const ic = items && r.id ? items.mini(r.id) : null; if (ic) f.blit(ic.width, ic.height, ic.rgba, L.x + 10, y);   // [t5] (a move row: no icon)
             const nf = h.fitFont(r.name, L.w - 60, ['small', 'smallNarrow']);
             h.text(f, nf, h.fitText(nf, r.name, L.w - 60), L.x + 24, y - 3, r.grey ? ui.COL.line : TEXT.dark);
             h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, r.grey ? ui.COL.line : TEXT.dark);
@@ -666,6 +671,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           ui.drawWindow(f, S.x, S.y, S.w, S.h);
           const big = items && S.item ? items.icon(S.item) : null;
           if (big) f.blit(big.width, big.height, big.rgba, S.x + (S.w - 24) / 2, S.y + 4);
+          else if (S.species) ui.drawIcon(f, S.species, S.x + (S.w - 32) / 2, S.y, { bob: (v.tick >> 4) & 1 });   // [t5] the member (learn / remind)
           if (S.tag) h.textCentre(f, h.fitFont(S.tag, S.w - 2, ['small', 'smallNarrow']), S.tag, S.x + S.w / 2, S.y + 34, S.grey ? ui.COL.line : TEXT.dark);
           if (v.chip) h.chip(f, v.chip, v.chip.label, v.chip.on);
         } else grid(f, v);

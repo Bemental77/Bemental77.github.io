@@ -51,8 +51,8 @@ function png(name, rgba) { for (const d of SHOTS) { fs.mkdirSync(d, { recursive:
   }
   c.ok(/Fully/.test(K.info(ID['Max Potion']).desc) && combat.medicine(ID['Max Potion']) === 255, 'Max Potion: 255 = all HP, and its ROM description says "Fully"');
   c.eq([combat.medicine(ID['Oran Berry']), combat.medicine(ID.Leftovers), combat.medicine(ID.Antidote)], [0, 0, 0], 'a berry, a battle item and a status medicine are not HP medicines');
-  c.eq([K.info(ID['Oran Berry']).hold, K.info(ID.Leftovers).hold, K.info(ID.Charcoal).hold, K.info(ID.Potion).hold, K.info(ID['Choice Band']).hold, K.info(ID.Everstone).hold], [true, true, true, false, false, false],
-    'works when held on the grid: Oran Berry, Leftovers, Charcoal yes; Potion, Choice Band (its lock is not played), Everstone no');
+  c.eq([K.info(ID['Oran Berry']).hold, K.info(ID.Leftovers).hold, K.info(ID.Charcoal).hold, K.info(ID.Potion).hold, K.info(ID['Choice Band']).hold, K.info(ID.Everstone).hold], [true, true, true, false, false, true],
+    'works when held: Oran Berry, Leftovers, Charcoal yes; Potion, Choice Band (its lock is not played) no; [t5] Everstone yes (rule feature held: it stops an evolution, off the grid)');
   let withIcon = 0, decoded = 0, bad = [];
   for (let id = 1; id < pack.items.length; id++) {
     const a = 0x7451c4 + id * 0x2c, pic = (rom[a + 0x24] | (rom[a + 0x25] << 8) | (rom[a + 0x26] << 16) | (rom[a + 0x27] << 24)) >>> 0;
@@ -217,7 +217,7 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   const run = { starter: 152, roster: [{ ...newMember(pack, 152, 6), held: ID['Oran Berry'] }], cleared: 1, at: 'route30', bag: { [ID.Potion]: 3 } };
   const battle = { kind: 'story', stage: 1, node: 'route30', deploy: [0], roster: [run.roster[0]], seed: 77, bag: { [ID.Potion]: 3 }, commands: [{ t: 'end' }] };
   const back = decodeSave(pack, encodeSave(run, battle, 5), N);
-  c.eq(SAVE_SCHEMA, 9, 'the campaign save is schema 9 (world map + items + the zone, run.region + the story, run.story; [mart] 6: money, box, dex, Repel, the last Center; 7: the saves track: stage ids, play time, the result screens; 8: the story track\'s stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters)');   // (integrated v1 + v2: story 5, mart 6, saves 7, order 8)
+  c.eq(SAVE_SCHEMA, 10, 'the campaign save is schema 10 (world map + items + the zone, run.region + the story, run.story; [mart] 6: money, box, dex, Repel, the last Center; 7: the saves track: stage ids, play time, the result screens; 8: the story track\'s stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters, [t5] 10 = the member\'s genes / own moves / PP / status)');   // (integrated v1 + v2: story 5, mart 6, saves 7, order 8)
   c.eq(back && [back.run, back.battle], [run, battle], 'schema 3 round trip: the bag and the held items come back');
   const v1 = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { starter: 152, roster: [{ species: 152, level: 6, exp: 300 }], cleared: 1 }, battle: { stage: 1, deploy: [0], roster: [{ species: 152, level: 6, exp: 300 }], seed: 5, commands: [] }, at: 3 });
   const mig = decodeSave(pack, v1, N, G.saveWorld);
@@ -302,14 +302,14 @@ const frames = {};
 function take(name, rgba) { frames[name] = fnv(rgba); png(name, rgba); }
 {
   // the BAG (list, the TAKE chip, a NO EFFECT note, the member grid), the loot, the hub with its BAG chip
-  const saved = gymSave(); saved.run.bag = { [ID.Potion]: 3, [ID['Oran Berry']]: 2, [ID.Leftovers]: 1, [ID.Charcoal]: 1, [ID['Sitrus Berry']]: 1, [ID.Everstone]: 1, [ID['Life Orb']]: 1 };
+  const saved = gymSave(); saved.run.bag = { [ID.Potion]: 3, [ID['Oran Berry']]: 2, [ID.Leftovers]: 1, [ID.Charcoal]: 1, [ID['Sitrus Berry']]: 1, [ID['Choice Band']]: 1 /* [t5] (Everstone is held now: Choice Band is the NO EFFECT item) */, [ID['Life Orb']]: 1 };
   saved.run.roster[1].held = ID.Charcoal;
   let m = C.press(C.init({ seed: 2, saved }), 'a').model;
   take('hub-bag-chip', G.render(m).rgba);
   m = C.press(m, 'r').model; take('bag-list', G.render(m).rgba);
   m = C.press(m, 'down').model; m = C.press(m, 'down').model; m = C.press(m, 'down').model; m = C.press(m, 'down').model; m = C.press(m, 'down').model; m = C.press(m, 'down').model;
   take('bag-list-scrolled', G.render(m).rgba);
-  const ev = bagList(m.run.bag, K).findIndex((r) => r.id === ID.Everstone); m.bagUi.cur = ev; m.bagUi.top = Math.max(0, ev - 5); m = C.press(m, 'a').model; take('bag-no-effect', G.render(m).rgba);
+  const ev = bagList(m.run.bag, K).findIndex((r) => r.id === ID['Choice Band']); m.bagUi.cur = ev; m.bagUi.top = Math.max(0, ev - 5); m = C.press(m, 'a').model; take('bag-no-effect', G.render(m).rgba);
   m.bagUi.cur = 0; m.bagUi.top = 0; m = C.press(m, 'down').model; m = C.press(m, 'a').model; take('bag-member', G.render(m).rgba);
   m = C.press(m, 'b').model; m = C.press(m, 'right').model; take('bag-take-chip', G.render(m).rgba);
   m = C.press(m, 'a').model; m = C.press(m, 'right').model; take('bag-take-member', G.render(m).rgba);

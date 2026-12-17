@@ -67,6 +67,41 @@ export class SimError extends Error {
 
 function clone(v) { return JSON.parse(JSON.stringify(v)); }
 
+// [t5] begin -- (rule feature 'struggle', F22) STRUGGLE: with PP carried between battles ('carry') a unit can run out. When every move it can use (not
+// 'off') has 0 PP, the ROM's Struggle (combat.struggleId: the pack move the ROM names Struggle) is one more move: the engine's own damage, contact, one foe
+// next to the user, never spends PP, and the user loses 1/4 of its max HP when it lands (engine_exec.js 'struggle': fractionOf(mhp, 4)). It goes away
+// as soon as a move has PP again (an Ether). A unit with no usable move at all (every move 'off') gets none: nothing ran out.
+export function struggleMove(id) { return { id, pp: 1, maxPp: 1, target: 1, contact: true, kind: 'damage', self: null, foe: null, struggle: 1 }; }
+function struggleSync(u, combat) {
+  const sid = combat && combat.struggleId;
+  if (!Number.isInteger(sid) || sid <= 0 || !u || !Array.isArray(u.moves)) return;
+  const k = u.moves.findIndex((x) => x.struggle);
+  const own = u.moves.filter((x) => !x.struggle && x.kind !== 'off');
+  const out = own.length > 0 && own.every((x) => !(x.pp > 0));
+  if (out && k < 0) u.moves.push(struggleMove(sid));
+  else if (!out && k >= 0) u.moves.splice(k, 1);
+}
+/** A landed Struggle (events from index n0 on): the user loses 1/4 of its max HP. */
+function struggleRecoil(s, u, m, events, n0) {
+  if (!m || !m.struggle || !u.alive) return;
+  if (!events.slice(n0).some((e) => e.t === 'hit' && e.unit === u.id && e.hit && !e.status)) return;
+  const d = Math.min(u.hp, Math.max(1, Math.floor(u.maxHp / 4)));
+  u.hp -= d;
+  events.push({ t: 'recoil', unit: u.id, damage: d, hp: u.hp, why: 'struggle' });
+  if (u.hp <= 0) { u.hp = 0; u.alive = false; u.cell = -1; u.st = 0; u.sc = 0; u.conf = 0; u.flinch = 0; events.push({ t: 'faint', unit: u.id }); }
+}
+/** (rule feature 'held', F120) White Herb (engine_items.js WHITE_HERB): after the exchange, a holder with a lowered stat returns every lowered stat to 0
+ *  and the herb is used up (the ROM's 'herb' line). */
+function whiteHerb(u, combat, events) {
+  if (!u.alive || !combat || !combat.holdOf || combat.holdOf(u.item) !== 23 || !u.stages) return;
+  const low = STAT_ORDER.filter((k) => (u.stages[k] | 0) < 0);
+  if (!low.length) return;
+  for (const k of low) u.stages[k] = 0;
+  events.push({ t: 'item', unit: u.id, item: u.item, kind: 'herb', from: u.hp, hp: u.hp, consumed: true });
+  u.item = 0;
+}
+// [t5] end
+
 /** The engine's generator (engine_exec.js rand) on state.rng: advances it and returns (s >>> 16) % n. */
 export function rand(state, n) {
   const s = (Math.imul(state.rng, 0x41C64E6D) + 0x6073) >>> 0;
@@ -114,6 +149,7 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
   // [genre:objective] end
   if (!plain && Array.isArray(feat) && feat.length) st.feat = feat.slice().sort();   // [rules:features]
   if (featOn(st, 'charge')) CX.upgradeMoves(us, combat);     // [cx:sim] the two-turn / recharge moves play (charge_sim.js)
+  if (featOn(st, 'struggle')) for (const u of us) struggleSync(u, combat);   // [t5] a unit that begins with no PP left (carried: 'carry')
   // [mapx:sim] begin -- a fog stage's sight, and the reinforcement waves still to come (made ready as the starting foes were)
   if (fog) st.fog = { sight: Math.max(1, fog.sight | 0 || 3) };
   initReserve(st, waves, (u) => {
@@ -239,6 +275,10 @@ function strike(s, att, def, moveId, counter, combat, events, o = null) {
   } else if (dealt > 0) itemHook(s, def, combat.itemOnHp ? combat.itemOnHp(def) : null, 'hp', events);
   if (r.hit && m && !s.plain) afterHit(att, def, m, dealt, counter, R, events, flags);   // status.js: the cure berry, secondary effects, drain, recoil (none under the rules of version 1)
   if (v3 && r.hit && dealt > 0 && combat.onHit && att.alive) reaction(s, att, def, combat.onHit(att, def, moveId, dealt, R), events);
+  // [t5] (rule feature 'held', F120) King's Rock: a damaging hit that dealt damage makes the foe flinch 1 time in 10 (engine_items.js KINGS_ROCK; not a
+  // counter, not a move that can flinch by itself); the draw is made only when the attacker holds one, so no other battle changes
+  if (featOn(s, 'held') && r.hit && dealt > 0 && !counter && def.alive && def.side !== att.side && combat.holdOf && combat.holdOf(att.item) === 30
+    && !(m && m.fx && m.fx.some((f) => f.k === 'flinch')) && rand(s, 100) < 10) def.flinch = 1;
   if (v3 && m && (m.gk === 'rollout' || m.gk === 'furycutter')) {
     if (!r.hit) att.chain = null;
     else { const n = (att.chain && att.chain.mv === moveId ? att.chain.n | 0 : 0) + 1; att.chain = m.gk === 'rollout' && n >= 5 ? null : { mv: moveId, n: Math.min(n, m.gk === 'rollout' ? 4 : 2) }; }   // (the engine's power: x2 per use, Rollout 5 uses, Fury Cutter x4 at most)
@@ -390,7 +430,7 @@ function fight(s, u, cmd, combat, events) {
   const tids = targetsOf(s, u.id, k, u.cell, cmd.target);
   if (!tids.length) throw new SimError('no-targets', u.id + ' -> ' + cmd.target);
   if (m.chg && featOn(s, 'charge')) { CX.declare(s, u, k, cmd.target, events); return; }   // [cx:sim] FFT charge time: aimed now, released next turn
-  m.pp -= 1;                                                 // once per use, however many targets
+  if (!m.struggle) m.pp -= 1;                                // once per use, however many targets ([t5] Struggle never spends PP)
   const v3 = actOn(s);
   if (v3) {
     u.used = (u.used | 0) + 1;
@@ -452,7 +492,9 @@ function fight(s, u, cmd, combat, events) {
       return;
     }
   }
+  const n0 = events.length;                                   // [t5]
   const first = attack(s, u, m, tids, combat, events, false);
+  struggleRecoil(s, u, m, events, n0);                       // [t5] a landed Struggle: 1/4 max HP
   const total = first.total;
   if (u.alive && total > 0 && u.item > 0 && combat.itemAfter) itemHook(s, u, combat.itemAfter(u, total), 'after', events);   // (items track) Life Orb, Shell Bell
   // [cx:sim] a recharge move that HIT (the ROM sets MOVE_EFFECT_RECHARGE with the hit): the user spends its next turn
@@ -479,10 +521,10 @@ function fight(s, u, cmd, combat, events) {
   } else countered = counterOnce(s, p, u, combat, events);
   // (rules version 3) FOLLOW-UP: the faster unit strikes once more (status.js doubles): the attacker with the same move (no PP), else the counter
   if (v3 && m.target === 1 && u.alive && p.alive && !m.chg && !m.rch /* [cx:sim] */ && !['uturn', 'recharge', 'twoturn', 'solarbeam', 'semiinvuln', 'skydrop', 'crash', 'mindblown'].includes(m.gk)) {
-    if (doubles(u, p) && strikes(s, u.id, k, u.cell, p.cell)) { events.push({ t: 'double', unit: u.id }); attack(s, u, m, [p.id], combat, events, false); }
+    if (doubles(u, p) && strikes(s, u.id, k, u.cell, p.cell)) { events.push({ t: 'double', unit: u.id }); const n2 = events.length; attack(s, u, m, [p.id], combat, events, false); struggleRecoil(s, u, m, events, n2); /* [t5] */ }
     else if (countered && doubles(p, u) && p.alive && u.alive && !counterBlock(p)) {
       const j = p.moves.findIndex((x) => x.id === countered && x.kind === 'damage');
-      if (j >= 0 && strikes(s, p.id, j, p.cell, u.cell)) { events.push({ t: 'double', unit: p.id }); strike(s, p, u, countered, true, combat, events, { hit: 0 }); }
+      if (j >= 0 && strikes(s, p.id, j, p.cell, u.cell)) { events.push({ t: 'double', unit: p.id }); const n3 = events.length; strike(s, p, u, countered, true, combat, events, { hit: 0 }); struggleRecoil(s, p, p.moves[j], events, n3); /* [t5] */ }
     }
   }
   clearFlinch(s);
@@ -505,8 +547,10 @@ function counterOnce(s, p, u, combat, events) {
     }
   }
   const pm = p.moves.find((x) => x.id === pick && x.kind === 'damage' && x.pp > 0);
+  const nC = events.length;                                  // [t5]
   pm.pp -= 1;
   const back = strike(s, p, u, pick, true, combat, events, !actOn(s) ? null : { hit: 0 });
+  if (pm.struggle) { pm.pp = 1; struggleRecoil(s, p, pm, events, nC); }   // [t5] Struggle spends no PP; its recoil
   if (fhOn(s) && p.alive) p.face = faceToward(s.terrain.w, p.cell, u.cell);   // [fh:sim] it turned to strike back (its own face plays no part in its own hit)
   if (p.alive && back > 0 && p.item > 0 && combat.itemAfter) itemHook(s, p, combat.itemAfter(p, back), 'after', events);
   return pick;
@@ -591,6 +635,7 @@ export function step(state, command, combat) {
       fight(s, u, cmd, combat, events);
       u.acted = true;
       kept(s, u);
+      if (featOn(s, 'held')) for (const x of s.units) whiteHerb(x, combat, events);   // [t5] White Herb after the exchange
       break;
     }
     case 'item': {                                           // (items track) a bag medicine, the unit's action
@@ -673,6 +718,7 @@ export function step(state, command, combat) {
       throw new SimError('bad-command', String(cmd.t));
   }
   if (featOn(s, 'rescue')) RX.settle(s, events);           // [cx:sim] a carrier that fainted by poison, recoil, a self-hit or an item sets its unit down
+  if (featOn(s, 'struggle')) for (const x of s.units) struggleSync(x, combat);   // [t5] out of PP -> Struggle; an Ether -> gone
   // win / lose after the whole exchange (counter included); player victory first
   const alive = [0, 0];
   for (const u of s.units) if (u.alive) alive[u.side]++;
