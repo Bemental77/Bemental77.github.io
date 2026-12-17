@@ -258,6 +258,9 @@ checks both and that no other file of the game writes the number.
 - **v1.0.1**: the owner's first phone playtest fixes (2026-12-16): the player faces right when walking right; the battle music starts
   when the first rival battle starts; screens and boxes change with the ROM's fades instead of flashing or cutting; a Pokemon turns to
   the facing chosen for it. The version is shown on the start screen from this release on.
+- **v1.0.2**: wild Pokemon start near the squad (2026-12-16; the owner: "boy the wild pokemon sure start very far away"): in a wild
+  battle each wild Pokemon starts 2 to 4 walking steps from the nearest squad cell, never next to it, preferring the ROM's tall grass
+  (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).
 
 ## v1
 
