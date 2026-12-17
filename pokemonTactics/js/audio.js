@@ -353,7 +353,7 @@ export function catchSoundBetween(ma, mb) {
 /** [catch-fix] The ROM's own catch sounds, by SoulGold song-table index (the ROM's SE / MUS name table at 0x4CC990 / 0x4CCDC4 names them: 23 SE_BALL,
  *  254 SE_RG_BALL_CLICK, 531 MUS_RG_CAUGHT_INTRO). With another soundtrack in use the wobble falls back to the Arena's se_ball_bounce, and the click
  *  and fanfare are silent (that soundtrack's numbering is not decoded). */
-export const ROM_SE = Object.freeze({ se_ball_wobble: 23, se_ball_click: 254 });
+export const ROM_SE = Object.freeze({ se_ball_wobble: 23, se_ball_click: 254, se_ball_block: 134 /* [ballblock] SE_M_DOUBLE_SLAP: BallThrowTrainerBlock's playsewithpan (name table entry 133 = song 134) */ });
 export const CAUGHT_FANFARE = 531;
 export const isFanfareKey = isFanfare;                                     // (integrated v1) one test for both key kinds
 // [catch] end

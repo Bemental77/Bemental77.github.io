@@ -439,13 +439,16 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
   // (items track) the ITEM list: the bag's medicines with their counts, and the chosen one's ROM icon and ROM description beside them
   function drawItems(f, it) {
     ui.drawWindow(f, it.x, it.y, it.w, it.h);
-    it.rows.slice(0, 4).forEach((r, i) => {
+    const top = it.top | 0;                                   // [ballblock] a longer bag scrolls: the first row shown, and the ROM {UP} / {DOWN} arrows
+    it.rows.slice(top, top + 4).forEach((r, i) => {
       const y = it.y + i * it.pitch + ((it.pitch - 11) >> 1);
       const font = h.fitFont(r.label, it.w - 40, ['small', 'smallNarrow']);
       h.text(f, font, h.fitText(font, r.label, it.w - 40), it.x + 10, y - 3, r.disabled ? COL.line : TEXT.dark);
       h.textRight(f, 'smallNarrow', r.countText, it.x + it.w - 1, y - 3, r.disabled ? COL.line : TEXT.dark);
-      if (i === it.cursor) h.text(f, 'small', '{CURSOR}', it.x + 1, y - 3, TEXT.dark);
+      if (top + i === it.cursor) h.text(f, 'small', '{CURSOR}', it.x + 1, y - 3, TEXT.dark);
     });
+    if (top > 0) h.textCentre(f, 'small', '{UP}', it.x + it.w / 2, it.y - 9);
+    if (top + 4 < it.rows.length) h.textCentre(f, 'small', '{DOWN}', it.x + it.w / 2, it.y + 4 * it.pitch - 5);
     const ix = it.x + 142 - 8, iw = 90;
     ui.drawWindow(f, ix, it.y, iw, it.h);
     const ic = items && it.item ? items.icon(it.item) : null;

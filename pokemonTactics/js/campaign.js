@@ -472,7 +472,8 @@ export function createCampaign(host) {
     c.battle = battleOf(c, p, deploy, seed);          // [track-b]
     c.prep = null;
     if (featOn({ feat: c.battle.feat }, 'catch')) c.run = seeAll(c.run, stageGameOf(c.battle, c.run.starter).units.filter((u) => u.side === 1).map((u) => u.species));   // [catch] its foes are seen
-    c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, null, opts);
+    c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, null, { ...(opts || {}), ballHint: !c.ballHinted /* [ballblock] once a visit (not saved) */ });
+    if (c.inner.ballHinted) c.ballHinted = true;                                  // [ballblock] the hint was read: not again this visit
     c.inner = prefs(stageGameOf(c.battle, c.run.starter).tactics, c.inner, c);   // [genre:tempo] (tfix-4: + ANIM, CLICK)
     c.scene = 'battle'; c.lost = null; c.pending = null;
   }

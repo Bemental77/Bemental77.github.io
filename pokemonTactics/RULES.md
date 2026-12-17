@@ -421,10 +421,21 @@ that is not a ROM item, a count outside 1..999, or a held item that is not a ROM
 Pokemon are caught with Poke Balls, as in the games. RECRUIT ONE is retired: a battle played with the rule feature `catch` offers no recruit (a battle saved before it, its `genre.ft`
 without `catch`, still ends with one).
 
-- **THROW** is in the action menu after ITEM whenever the battle has a bag. It is greyed when the bag holds no ball or no wild Pokemon is within reach of
-  the unit's cell. THROW -> the bag's balls (ROM names, counts, the ROM description and the ROM ball sprite) -> aim at a wild Pokemon 1 or 2 cells away
-  (Manhattan) -> A. It is the unit's action. A ball thrown at a trainer's Pokemon is not spent: the ROM's "The Trainer blocked your Poke Ball!" and
-  "Don't be a thief!" are shown and the unit can still act. A starter family's Pokemon cannot be caught (CANNOT BE CAUGHT).
+- **THROW** is in the action menu after ITEM whenever the battle has a bag. It is greyed when the bag holds no ball or no Pokemon it can be thrown at
+  (a wild one; under `ballblock` a trainer's too) is within reach of the unit's cell. THROW -> the bag's balls (ROM names, counts, the ROM description and the ROM ball sprite) -> aim at a wild Pokemon 1 or 2 cells away
+  (Manhattan) -> A. It is the unit's action. A starter family's Pokemon cannot be caught (CANNOT BE CAUGHT).
+- **The balls are in the ITEM list too** (rule feature `ballblock`, ballblock track): ITEM lists the bag's medicines, then every ball (the ROM bag's
+  POKe BALLS pocket comes after ITEMS), with the ROM name, count, icon and description. ITEM is offered whenever the bag holds a ball. A ball is greyed
+  when no foe it can be thrown at is 1-2 cells away (the description pane then says so); one chosen goes to the same aim and catch forecast as THROW.
+  A list longer than four rows scrolls ({UP} / {DOWN}: keys, or a tap on the arrow).
+- **A trainer's Pokemon blocks the ball** (rule feature `ballblock`; the ROM: pokefirered / pokeemerald `Cmd_handleballthrow` with
+  `BATTLE_TYPE_TRAINER` -> `BattleScript_TrainerBallBlock`, after the bag's `BattleUseFunc_PokeBallEtc` / `ItemUseInBattle_PokeBall` has removed the
+  ball): THROW (and the ball rows of ITEM) can aim at a trainer's Pokemon in reach; the ball flies, is knocked away (`TrainerBallBlock2`: it falls
+  back toward the thrower), the ROM's SE_M_DOUBLE_SLAP plays, then the ROM's "The Trainer blocked your Poke Ball!" and "Don't be a thief!". The
+  ball is spent and it is the unit's action (`finishaction`); the target is untouched and nothing is drawn from the RNG. The forecast names the target
+  A TRAINER. A battle saved without `ballblock` keeps the old site rule: THROW only at wild Pokemon, and a ball aimed at a trainer's is not spent.
+- **The hint** (site words, `cHintWild`): the first wild battle of a visit with a ball in the bag reads "BALLS: ITEM OR THROW. WILD POKeMON ONLY, 1-2
+  TILES AWAY." before the first turn. It is remembered for the visit only (the campaign model, not the save).
 - **The formula is Generation III / IV** (inferred from the published formula; not traced in the ROM's code):
   `a = floor(rate x ball / 10)` (the species' ROM catch rate; Level and Fast Ball cap it at 255),
   `odds = floor(a x (3 maxHp - 2 hp) / (3 maxHp))`, then sleep or freeze x2, any other status x1.5 (floor), then **PIN** (site choice: +20 % for
