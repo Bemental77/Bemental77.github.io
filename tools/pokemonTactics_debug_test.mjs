@@ -5,7 +5,8 @@
 //                                                                                     reports of a quick battle, a world-map battle and a STORY battle
 //   TACTICS_BROWSER=1 TACTICS_PORT=55200 TACTICS_CDP=55700 node tools/pokemonTactics_debug_test.mjs
 //                                                                                     + the page (headless, muted, one browser at a time): the button
-//                                                                                     in the Controls panel and the fullscreen corner, the DOWNLOADED
+//                                                                                     in the Controls panel, the PC fullscreen overlay's and the
+//                                                                                     sideways fullscreen corner's, the DOWNLOADED
 //                                                                                     file parses, holds every field, and the replay tool reproduces it
 //
 // Node arms:
@@ -235,8 +236,8 @@ else if (process.env.TACTICS_BROWSER) {
       const ev = (x) => page.eval(x);
       const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=7'); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); c.eq(st, 'ready', 'page: the page boots', await ev(`${H}.error`)); await sleep(300); };
       await boot(); await ev("localStorage.clear(); localStorage.setItem('tactics.anim', 'map')"); await boot();
-      c.eq(await ev(`[document.getElementById('debugBtn').textContent, !!document.getElementById('debugBtn').closest('#controlsDialog'), getComputedStyle(document.getElementById('debugFull')).display]`), ['Debug report', true, 'none'],
-        'page: "Debug report" is in the Controls panel; the corner button is hidden outside fullscreen');
+      c.eq(await ev(`[document.getElementById('debugBtn').textContent, !!document.getElementById('debugBtn').closest('#controlsDialog'), getComputedStyle(document.getElementById('debugFull')).display, getComputedStyle(document.getElementById('debugPc')).display]`), ['Debug report', true, 'none', 'none'],
+        'page: "Debug report" is in the Controls panel; the corner button and the PC overlay\'s are hidden outside fullscreen');
       await ev(`${H}.pause(true)`);
       await ev(`${H}.press('a')`); await ev(`${H}.press('down')`);
       c.eq(await page.waitFor(`${H}.uv && ${H}.uv.state !== 'loading' && ${H}.uv.state`, { timeoutMs: 180000 }), 'ready', 'page: Ultra Violet is ready');
@@ -305,18 +306,38 @@ else if (process.env.TACTICS_BROWSER) {
       await ev(`document.getElementById('controlsClose').click()`); await sleep(200);
       const t0 = await ev(`${H}.campaign().tick`); await sleep(500);
       c.ok((await ev(`${H}.campaign().tick`)) > t0, 'page: the game runs again after the window and the panel close');
-      // fullscreen held sideways: the header (and Controls) is hidden; the corner button reports
+      // a report downloaded by a button: wait for a NEW .json in the download folder, parse the hook's copy of its text
+      const newFile = async (n0) => { for (let i = 0; i < 60; i++) { if (fs.readdirSync(dl).filter((x) => x.endsWith('.json')).length > n0) return true; await sleep(250); } return false; };
+      const jsonCount = () => fs.readdirSync(dl).filter((x) => x.endsWith('.json')).length;
+      const closeWin = () => ev(`(() => { const b = [...document.querySelectorAll('#debugReportOverlay button')].find((x) => x.textContent === 'Close'); if (b) b.click(); return !document.getElementById('debugReportOverlay'); })()`);
+      // FULLSCREEN ON A PC (pcfull.js: the header is the overlay with the volume and the exit button; Controls is hidden): the overlay's Debug button
+      await ev(`${H}.fullscreen.enter()`); await sleep(500);
+      await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 640, y: 400, button: 'none' }); await sleep(250);
+      const pc = await ev(`(() => { const b = document.getElementById('debugPc'), t = document.getElementById('top'), m = document.getElementById('abMute'), r = b.getBoundingClientRect(), mr = m ? m.getBoundingClientRect() : null, cs = getComputedStyle(b);
+        return { pcfull: document.body.dataset.pcfull || null, ui: document.body.dataset.ui || null, controls: getComputedStyle(document.getElementById('controlsBtn')).display !== 'none' && document.getElementById('controlsBtn').getClientRects().length > 0, inTop: t.contains(b), shown: cs.display !== 'none', text: b.textContent, w: r.width, h: r.height, leftOfMute: mr ? r.right <= mr.left : null, opacity: +getComputedStyle(t).opacity, corner: getComputedStyle(document.getElementById('debugFull')).display }; })()`);
+      c.ok(pc.pcfull === '1' && pc.ui === '1' && !pc.controls && pc.inTop && pc.shown && pc.text === 'Debug' && pc.leftOfMute && pc.h >= 44 && pc.w >= 44 && pc.opacity === 1 && pc.corner === 'none',
+        'page: in fullscreen on a PC (Controls hidden) the overlay shows a Debug button (44 px, left of the mute button); the sideways corner button is not shown', J(pc));
+      { const n0 = jsonCount(); q = await centre('debugPc'); await page.click(q.x, q.y);
+        const got = await newFile(n0); const R3 = got ? JSON.parse(await ev(`${H}.debugReport.text`)) : null;
+        c.ok(got && R3 && R3.page.fullscreen.wanted === true && R3.page.layout === 'portrait' && D.missingFields(R3).length === 0, 'page: the PC overlay\'s Debug button downloads a full report (fullscreen: wanted, the PC layout)', J(R3 && R3.page && R3.page.fullscreen));
+        c.ok(await ev(`!!document.getElementById('debugReportOverlay')`), 'page: ... and its window opens over the PC fullscreen');
+        await sleep(2600);
+        c.eq(await ev(`document.body.dataset.ui`), '1', 'page: the PC overlay stays up while the report window is open (pcfull.js held)');
+        c.ok(await closeWin(), 'page: Close shuts the report window (PC fullscreen)'); }
+      await ev(`${H}.fullscreen.leave()`); await sleep(400);
+      c.eq(await ev(`document.body.dataset.full === '1'`), false, 'page: out of fullscreen again');
+      // fullscreen held sideways: the header (and Controls) is hidden; the corner button reports from the top RIGHT corner (the top left is the exit button's
+      // and the floating speaker's)
       await page.setViewport(844, 390, { mobile: false });
       await ev(`${H}.fullscreen.enter()`); await sleep(400);
-      const corner = await ev(`(() => { const b = document.getElementById('debugFull'), t = document.getElementById('top'), x = document.getElementById('fullExit').getBoundingClientRect(), r = b.getBoundingClientRect();
-        return { layout: document.body.dataset.layout, full: document.body.dataset.full, top: getComputedStyle(t).display, shown: getComputedStyle(b).display !== 'none', text: b.textContent, gap: r.left - x.right, h: r.height, w: r.width, inView: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; })()`);
-      c.ok(corner.layout === 'landscape' && corner.full === '1' && corner.top === 'none' && corner.shown && corner.text === 'Debug' && corner.gap >= 12 && corner.h >= 44 && corner.w >= 44 && corner.inView,
-        'page: in fullscreen held sideways the header is hidden and the Debug corner button is shown (44 px, >= 12 px from the exit button, on screen)', J(corner));
-      const before2 = fs.readdirSync(dl).length;
-      q = await centre('debugFull'); await page.click(q.x, q.y);
-      let got2 = false; for (let i = 0; i < 60 && !got2; i++) { got2 = fs.readdirSync(dl).filter((x) => x.endsWith('.json')).length > before2 || (await ev(`${H}.debugReport && ${H}.debugReport.at`)) > 0 && fs.readdirSync(dl).length > before2; if (!got2) await sleep(250); }
-      const R2 = got2 ? JSON.parse(await ev(`${H}.debugReport.text`)) : null;
-      c.ok(got2 && R2 && R2.page.fullscreen.wanted === true && R2.page.layout === 'landscape', 'page: the corner button downloads a report too (fullscreen: wanted, landscape)', J(R2 && R2.page && R2.page.fullscreen));
+      const corner = await ev(`(() => { const b = document.getElementById('debugFull'), t = document.getElementById('top'), x = document.getElementById('fullExit').getBoundingClientRect(), r = b.getBoundingClientRect(), ab = document.getElementById('audioBar'), a = ab.getBoundingClientRect();
+        const apart = (p, q) => Math.max(p.left - q.right, q.left - p.right, p.top - q.bottom, q.top - p.bottom);
+        return { layout: document.body.dataset.layout, full: document.body.dataset.full, top: getComputedStyle(t).display, shown: getComputedStyle(b).display !== 'none', text: b.textContent, right: innerWidth - r.right, topPx: r.top, exitTop: x.top, fromExit: apart(r, x), floating: ab.classList.contains('ab-float'), fromSpeaker: apart(r, a), h: r.height, w: r.width, inView: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; })()`);
+      c.ok(corner.layout === 'landscape' && corner.full === '1' && corner.top === 'none' && corner.shown && corner.text === 'Debug' && Math.abs(corner.right - 8) < 1 && Math.abs(corner.topPx - corner.exitTop) < 1 && corner.fromExit >= 12 && (!corner.floating || corner.fromSpeaker >= 12) && corner.h >= 44 && corner.w >= 44 && corner.inView,
+        'page: in fullscreen held sideways the header is hidden and the Debug corner button is at the top right (44 px, the exit button\'s height, >= 12 px from it and from the floating speaker, on screen)', J(corner));
+      { const n0 = jsonCount(); q = await centre('debugFull'); await page.click(q.x, q.y);
+        const got2 = await newFile(n0); const R2 = got2 ? JSON.parse(await ev(`${H}.debugReport.text`)) : null;
+        c.ok(got2 && R2 && R2.page.fullscreen.wanted === true && R2.page.layout === 'landscape', 'page: the corner button downloads a report too (fullscreen: wanted, landscape)', J(R2 && R2.page && R2.page.fullscreen)); }
       c.ok(await ev(`!!document.getElementById('debugReportOverlay')`), 'page: ... and its window opens in fullscreen');
       const errs = page.errors.filter((e) => !/dbgtest-(window|rejection)/.test(e));
       c.eq(errs, [], 'page: no page error besides the two the test threw');

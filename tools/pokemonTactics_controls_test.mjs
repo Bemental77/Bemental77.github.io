@@ -8,7 +8,8 @@
 // screenfit.js lays out as portrait, since it is not under 560 px tall), each in the normal layout and in fullscreen (body[data-full="1"]):
 //   P3  every pad button's rect is fully inside the viewport and does not overlap the picture; the ROM line too, and it overlaps no button
 //   S1  d-pad arms, A, B >= 52 x 52 CSS px            S2  L, R, INFO, MENU >= 48 x 48 CSS px
-//   G1  >= 12 px between any two targets of different functions (the picture, the header buttons and the floating exit button count as targets)
+//   G1  >= 12 px between any two targets of different functions (the picture, the header buttons -- the audio bar's speaker included -- and the floating exit
+//       button and speaker count as targets)
 //   G2  >= 32 px between MENU and A / B
 //   P1  L and R: same size, same top, the same inset from their own edge, above the d-pad / A / B
 //   P2  one top row in both orientations: L, MENU, INFO, R left to right at one height, MENU on the d-pad's (left) half, INFO on A / B's
@@ -39,7 +40,7 @@ const MEASURE = `(() => {
   for (const e of document.querySelectorAll('.pbtn')) if (vis(e)) out.btn[e.id] = box(e);
   const cv = document.getElementById('hub'); if (vis(cv)) out.other.canvas = box(cv);
   const rs = document.getElementById('romStatus'); if (vis(rs) && rs.textContent.trim()) out.rom = box(rs);
-  for (const e of document.querySelectorAll('#top a, #top button, #fullExit, #debugFull')) if (vis(e) && e.offsetParent !== null || ((e.id === 'fullExit' || e.id === 'debugFull') && vis(e))) out.other[e.id || e.className] = box(e);
+  for (const e of document.querySelectorAll('#top a, #top button, #fullExit, #debugFull, #audioBar.ab-float button')) if (vis(e) && e.offsetParent !== null || ((e.id === 'fullExit' || e.id === 'debugFull') && vis(e)) || (e.closest('.ab-float') && vis(e))) out.other[e.id || e.className] = box(e);
   return out;
 })()`;
 

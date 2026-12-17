@@ -1,6 +1,6 @@
-// pokemonTactics/js/debug_ui.js -- the page side of THE DEBUG REPORT (debug_report.js builds it): the "Debug report" button in the Controls panel and
-// the corner button in fullscreen held sideways (where the header, and so Controls, is hidden), the console / window-error capture, the download and
-// the copy.
+// pokemonTactics/js/debug_ui.js -- the page side of THE DEBUG REPORT (debug_report.js builds it): the "Debug report" button in the Controls panel,
+// the corner button in fullscreen held sideways (#debugFull) and the overlay's button in fullscreen on a PC (#debugPc) -- the two layouts where the
+// header's Controls is hidden -- the console / window-error capture, the download and the copy.
 //
 //   const dbg = createDebugUi({ doc, win, log, collect, hook });
 //     collect() -> the report's parts (boot.js: taken AT THE PRESS, so the file holds the moment the player saw)
@@ -68,10 +68,10 @@ export function createDebugUi({ doc, win, log, collect, hook = {} }) {
     return Promise.resolve({ name, text, report });
   }
 
-  for (const id of ['debugBtn', 'debugFull']) {
+  for (const id of ['debugBtn', 'debugFull', 'debugPc']) {
     const b = doc.getElementById(id);
     if (!b) continue;
-    b.textContent = id === 'debugBtn' ? DEBUG.button : DEBUG.corner;
+    b.textContent = id === 'debugBtn' ? DEBUG.button : DEBUG.corner;            // the corner / the PC overlay: the short word
     b.title = DEBUG.tip; b.setAttribute('aria-label', DEBUG.button);
     b.addEventListener('mousedown', (e) => e.preventDefault());       // the keyboard stays on the game (Enter / Space are A)
     b.addEventListener('click', () => { try { b.blur(); } catch (_e) { /* ignore */ } run(); });

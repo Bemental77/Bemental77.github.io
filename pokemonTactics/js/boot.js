@@ -14,7 +14,7 @@
 // Test hook: window.__tacticsHub = { state: 'boot' | 'ready' | 'error', kind, error, seed, model(), view(), press(a), pointer(ev), tick(n), pause(v),
 //   hash(), commands(), replayHash(), frameHash(), canvasHash(), words(), said(), entry(), type(input), me(), account(), debugParts(), debugRun() }
 //
-// THE DEBUG REPORT (debug_report.js, debug_ui.js): the Controls panel's "Debug report" button (and the corner button in fullscreen held sideways)
+// THE DEBUG REPORT (debug_report.js, debug_ui.js): the Controls panel's "Debug report" button (and a Debug button where Controls is hidden: fullscreen held sideways, fullscreen on a PC)
 // downloads one JSON file: the version, the rules and their features, the save schema, the device, the scene, THE BATTLE (its seed and every command,
 // which tools/pokemonTactics_debug_replay.mjs replays in Node), the saves as stored, the last errors with their stacks, the recent input, the sound and
 // the frame timing. Nothing is sent anywhere; no ROM bytes are in it. The rings it reads are filled here (loopFault, the presses, the clock).
@@ -41,6 +41,7 @@ import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';
 import { SAVE_SCHEMA, SAVE_SCHEMAS_READ } from './progress.js';
 import { createDebugLog, sceneOf, battleOf, safe } from './debug_report.js';
 import { createDebugUi } from './debug_ui.js';
+import { pcFullScale, pageKeyOf, PAGE_KEY_CODES, createPcOverlay } from './pcfull.js';   // FULLSCREEN ON A PC + the page's own keys (volume, fullscreen)
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
 const STEP_MS = 1000 / GBA_FPS;
@@ -113,8 +114,21 @@ async function main() {
 
   /* ---- the picture's size, fullscreen ---- */
   const coarse = () => !!window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches);
+  // FULLSCREEN ON A PC (pcfull.js): the touch pad off, the full layout on, not a phone held sideways -> body[data-pcfull="1"]: the whole screen is the
+  // picture's (the largest whole scale, centred on black), the header becomes the overlay (volume + exit) that shows on a mouse move, the cursor hides when idle
+  const pcOverlay = createPcOverlay({ doc: document, win: window, top: els.top });
+  let mixFns = null;                                                           // audio_mixer.js { toPercent, fromPercent, VOLUME_STEP }, once the sound is up
+  const pcFullWanted = () => { const b = document.body.dataset; const de = document.documentElement; return b.full === '1' && !touchPad && b.state !== 'error' && !(de.clientWidth > window.innerHeight && window.innerHeight < 560); };
   function fit() {
+    const pc = pcFullWanted(), body = document.body;
+    if (pc) body.dataset.pcfull = '1'; else delete body.dataset.pcfull;          // first: the lines under the picture are measured as the layout they are in
     hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: document.body.dataset.state === 'ready' ? (touchPad ? 44 : stackBelow(window, [els.status, els.keys])) : 0 });
+    if (pc) {
+      const s = pcFullScale({ vw: document.documentElement.clientWidth, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
+      canvas.style.width = s.cssW + 'px'; canvas.style.height = s.cssH + 'px'; canvas.style.left = s.left + 'px'; canvas.style.top = s.top + 'px';
+      hook.scale = s;
+    } else { canvas.style.left = ''; canvas.style.top = ''; }
+    pcOverlay.on(pc);
   }
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', fit);
@@ -125,9 +139,39 @@ async function main() {
   for (const b of [$('fullBtn'), $('fullExit')]) if (b) b.addEventListener('click', () => setTimeout(focusCanvas, 0));
   document.addEventListener('fullscreenchange', () => setTimeout(fit, 120)); document.addEventListener('webkitfullscreenchange', () => setTimeout(fit, 120));
 
-  /* ---- THE DEBUG REPORT's buttons (the Controls panel's, the fullscreen corner's): wired before the ROM loads, so a ROM error can be reported too ---- */
+  /* ---- THE DEBUG REPORT's buttons (the Controls panel's, the fullscreen corner's, the PC fullscreen overlay's): wired before the ROM loads, so a ROM error can be reported too ---- */
   const dbg = createDebugUi({ doc: document, win: window, log: dlog, collect: () => collectDebug(), hook });
-  for (const id of ['debugBtn', 'debugFull']) { const b = $(id); if (b) b.addEventListener('click', () => setTimeout(() => { if (!dbg.open()) focusCanvas(); }, 0)); }
+  for (const id of ['debugBtn', 'debugFull', 'debugPc']) { const b = $(id); if (b) b.addEventListener('click', () => setTimeout(() => { if (!dbg.open()) focusCanvas(); }, 0)); }
+  // THE PAGE'S OWN KEYS (pcfull.js pageKeyOf): F = fullscreen, - / = = master volume down / up (O = mute is the Arena sound system's). A key the player has
+  // bound to a game action stays that action's; nothing here while a panel, a text entry or the Controls panel's key capture has the keyboard.
+  window.addEventListener('keydown', (e) => {
+    const what = pageKeyOf(e);
+    if (!what || e.defaultPrevented || dialogOpen || dbg.open() || e.isComposing || e.keyCode === 229) return;
+    if (what === 'full' && e.repeat) return;
+    try { if (typeof inputMod.isTextTarget === 'function' && e.target && e.target !== document.body && inputMod.isTextTarget(e.target)) return; } catch (_e) { /* ignore */ }
+    if ((G && typeof G.entry === 'function' && G.entry()) || (vsOn() && vs.wantsText())) return;
+    if (document.body.dataset.state !== 'ready') return;
+    if (input) {
+      if (input.capturing) return;
+      try { const kb = input.bindings.get().keyboard || {}; if (e.code && PAGE_KEY_CODES[what].includes(e.code) && Object.values(kb).some((l) => Array.isArray(l) && l.includes(e.code))) return; } catch (_e) { /* the defaults use none of these keys */ }
+    }
+    e.preventDefault();
+    if (what === 'full') { if (hook.fullscreen) hook.fullscreen.toggle(); setTimeout(focusCanvas, 0); return; }
+    if (!audio || !audio.sys || !audio.sys.mixer || !mixFns) return;
+    const mx = audio.sys.mixer, step = mixFns.VOLUME_STEP, now = mixFns.toPercent(mx.volume('master'));
+    const next = Math.max(0, Math.min(100, Math.round((now + (what === 'vol+' ? step : -step)) / step) * step));
+    mx.unlock();
+    if (what === 'vol+' && mx.muted()) mx.setMuted(false);                  // turning it up brings the sound back (the audio bar's slider rule)
+    mx.setVolume('master', mixFns.fromPercent(next));
+    if (typeof audio.sys.toast === 'function') audio.sys.toast(HINTS.page.volume.replace('{P}', String(next)) + (mx.muted() ? HINTS.page.muted : ''));
+    pcOverlay.poke();
+  });
+  // the audio bar folded to its speaker button (a touch screen, a narrow window): a press outside it closes it again
+  document.addEventListener('pointerdown', (e) => {
+    const bar = document.getElementById('audioBar');
+    if (!bar || !bar.classList.contains('ab-open') || bar.contains(e.target)) return;
+    bar.classList.remove('ab-open'); const f = bar.querySelector('.ab-fold'); if (f) f.setAttribute('aria-expanded', 'false');
+  }, true);
 
   /* ---- the Controls panel (the Arena's shared dialog) ---- */
   // its rows are named for what each control does IN THIS GAME (the shared panel's own names are the Arena's: Previous tab, Filter, Toggle info ...)
@@ -142,7 +186,7 @@ async function main() {
   let relabelObs = null;
   const ctlDlg = input ? createControlsDialog({
     input, enableDomNav: nav.enableDomNav, el: els.dialog,
-    onOpen: () => { dialogOpen = true; relabelControls(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
+    onOpen: () => { dialogOpen = true; relabelControls(); addPageKeysRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
     onClose: () => { dialogOpen = false; if (relabelObs) relabelObs.disconnect(); setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); },
   }) : null;
   async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); }
@@ -159,6 +203,13 @@ async function main() {
     const box = document.createElement('input'); box.type = 'checkbox'; box.id = 'vibrateBox'; box.checked = vibrateOn();
     box.addEventListener('change', () => { try { window.localStorage.setItem(VIB_KEY, box.checked ? '1' : '0'); } catch (_e) { /* storage refused */ } });
     row.append(box, document.createTextNode(' Vibrate when a choice is refused'));
+    host.parentNode.insertBefore(row, host.nextSibling);
+  }
+  // THE PAGE KEYS in the Controls panel: they are not game actions (so they have no row to rebind); they yield to any key bound to one
+  function addPageKeysRow() {
+    if (!els.dialog || els.dialog.querySelector('#pageKeysRow')) return;
+    const host = els.dialog.querySelector('#controlsHost') || els.dialog;
+    const row = document.createElement('p'); row.id = 'pageKeysRow'; row.className = 'dim'; row.textContent = HINTS.page.keys;
     host.parentNode.insertBefore(row, host.nextSibling);
   }
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
@@ -781,6 +832,7 @@ async function main() {
       said: () => G.said(camp),
       dialogOpen: () => dialogOpen,
       openControls,
+      pcfull: () => ({ on: document.body.dataset.pcfull === '1', ...pcOverlay.state(), scale: hook.scale }),
       audio: () => (audio ? audio.state() : null),
       anim: () => (anim ? anim.state() : null),
     });
@@ -890,6 +942,13 @@ async function main() {
       a.setRom({ bytes, pack: G.kit.pack, plan: audioMod.buildSongPlan({ rom: bytes, G, manifest }) });
       audioMod0 = audioMod;
       audio = a; hook.sound = a.sys;
+      // THE AUDIO BAR in the header, beside Fullscreen: the Arena's (pokemonarena/js/audiobar.js, unchanged) on this page's mixer, so its slider IS the SOUND
+      // panel's Master (one stored setting; each moves the other at once). No music changer: the game picks every song (audio.js).
+      try {
+        const [ab, mixMod] = await Promise.all([import('../../pokemonarena/js/audiobar.js'), import('../../pokemonarena/js/audio_mixer.js')]);
+        mixFns = mixMod;
+        hook.bar = ab.mountAudioBar({ doc: document, win: window, sys: { mixer: a.sys.mixer, page: 'tactics', toast: a.sys.toast }, host: els.top });
+      } catch (e) { console.warn('[tactics] the audio bar could not start:', e); hook.barError = String(e && e.message ? e.message : e); }
     } catch (e) { console.warn('[tactics] the sound could not start; the game plays silent:', e); hook.soundError = String(e && e.message ? e.message : e); }
     startAnim(bytes);
   }
