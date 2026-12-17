@@ -92,7 +92,7 @@ export const CGEOM = Object.freeze({
   yesNo: Object.freeze({ x: 180, y: 78, w: 44, pitch: 16 }),                                  // above the message box's right end (HGSS), never a sliver beside it (F142)
   ask: Object.freeze({ x: 172, y: 74, w: 56, pitch: 16 }),                                   // a NO / YES window over the message box (erase, recruit, release)
   wmenu: Object.freeze({ x: 6, y: 26, w: 124, pitch: 16, max: 7 }),                         // a node's menu: 7 rows on screen, the rest scroll
-  wprev: Object.freeze({ x: 134, y: 26, w: 100, h: 40 }),                                    // the stage under the cursor: objective, foes, levels
+  wprev: Object.freeze({ x: 142, y: 26, w: 92, h: 40 }),                                     // the stage under the cursor: objective, foes, levels (its ROM frame meets the menu's, never over CLEAR)
   detail: Object.freeze({ x: 4, w: 232, h: 50 }),                                            // RECRUIT: the candidate's types, stats, moves (under the grid)
   card: Object.freeze({ tabs: Object.freeze({ x: 180, y: 6, w: 54, h: 18 }), moves: Object.freeze({ x: 6, y: 28, w: 228, pitch: 18 }) }),
   swap: Object.freeze({ x: 56, y: 6, w: 58, h: 18 }),                                       // the summary's SWAP chip (the top row: header | SWAP | SUPPORT | page tab)
@@ -1163,6 +1163,7 @@ export function createCampaign(host) {
             if (!c.run.region || !REG[c.run.region]) c.run.region = ORD()[0];
             use(c);
             if (!c.run.at) c.run.at = NODES[region.start].id;
+            if (SM() && c.run.story && c.run.story[RID]) { const ran = SM().catchUp(c.run); if (ran.length) fx.push({ type: 'storyCaughtUp', beats: ran }); }   // (v2 playtest) a won stage's battle beat never played (v1's world-map Route 22 rival)
             if (c.saved.battle) {
               const b = c.saved.battle;
               // [genre:campaign] begin -- a saved battle that no longer replays costs that battle, never the run: back on the map where it was fought

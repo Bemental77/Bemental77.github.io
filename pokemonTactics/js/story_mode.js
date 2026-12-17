@@ -419,6 +419,22 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     const a = B.active(S); S.chapterId = a ? a.id : null; S.chapter = a ? B.chapters.indexOf(a) : B.chapters.length;
     if (a && a.start && !(S.at && inArea(a.area, S.at.map))) S.at = clone(a.start);
   }
+  /** (v2 playtest) CONTINUE: a story stage the run has won whose battle beat was never played (a schema-7 Kanto save that beat the Route 22 rival on
+   *  v1's world map, where he had no beat) has that beat run headless now, as stageCleared runs it for a stage won on the world map: its ROM effects
+   *  in the vars, the beat in `seen` (the Chronicle). The chapter and the place stay as they were. -> the ids of the beats run */
+  function catchUp(run) {
+    const S = run && run.story && run.story[id], k = run ? run.cleared | 0 : 0, ran = [];
+    if (!S || !Array.isArray(S.seen)) return ran;
+    for (const b of B.chapters.filter((ch) => !ch.optional).flatMap((ch) => ch.beats || [])) {      // (a side chapter's beat is the player's to walk, as in settle)
+      if (b.kind !== 'battle' || !b.stage || b.optional || S.seen.includes(b.id)) continue;
+      const si = stageIdx(b.stage);
+      if (si < 0 || si >= k) continue;
+      runBeat(S, b, { pick: run.starter, won: (j) => j < k, run });
+      ran.push(b.id);
+    }
+    if (ran.length && Array.isArray(S.done)) for (const ch of B.chapters) if (!S.done.includes(ch.id) && B.done(ch, S)) S.done.push(ch.id);
+    return ran;
+  }
   /** what campaign_screen.js draws for the story scenes (JSON) */
   function view(c, v, api) {
     const S = SOf(c);
@@ -443,6 +459,6 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     }
     return v;
   }
-  return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx,
+  return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx,
     state: SOf, stops: () => stops.slice(), owIdle: (c) => !!c.ow && !town.running(c.ow) && !c.ow.pending && !c.replay && !c.owBattle, FADE_STEPS };
 }

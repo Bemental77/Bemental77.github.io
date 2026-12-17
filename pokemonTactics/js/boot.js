@@ -102,7 +102,7 @@ async function main() {
   /* ---- the picture's size, fullscreen ---- */
   const coarse = () => !!window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches);
   function fit() {
-    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: document.body.dataset.state === 'ready' ? (touchPad ? 44 : stackBelow(window, [els.status, els.keys])) : 0 });
+    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: document.body.dataset.state === 'ready' ? (touchPad ? Math.max(44, stackBelow(window, [els.status])) : stackBelow(window, [els.status, els.keys])) : 0 });   // (v2 playtest) the pad's ROM line keeps a fixed height (index.html): the picture leaves it
   }
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', fit);
