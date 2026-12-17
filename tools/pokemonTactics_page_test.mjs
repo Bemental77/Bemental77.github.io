@@ -46,7 +46,8 @@ async function tapLogical(page, lx, ly) { const p = await logicalToPage(page, lx
 
 // the DOM inventory: every element under <body> must sit inside one of the Arena's allowed chrome containers
 // + the Arena's sound system (audio.js mounts it unchanged): its 'tap for sound' prompt, its toast and its SOUND panel (the same chrome the Arena's pages carry)
-const ALLOWED = ['top', 'fullExit', 'dpad', 'screenWrap', 'ab', 'note', 'romStatus', 'keys', 'live', 'controlsDialog', 'soundPrompt', 'soundToast', 'soundDialog'];
+// + the Arena's audio bar (audiobar.js: mute + master volume) in the header, or floating as #audioBar beside the exit button on a phone held sideways in fullscreen
+const ALLOWED = ['top', 'fullExit', 'audioBar', 'dpad', 'screenWrap', 'ab', 'note', 'romStatus', 'keys', 'live', 'controlsDialog', 'soundPrompt', 'soundToast', 'soundDialog'];
 const INVENTORY = `(() => {
   const allowed = ${J(ALLOWED)}, out = { strays: [], canvases: document.querySelectorAll('canvas').length, imgs: document.querySelectorAll('img, picture, video, iframe, object, embed').length, svgs: [], bgImages: [] };
   for (const el of document.body.querySelectorAll('*')) {
@@ -56,7 +57,7 @@ const INVENTORY = `(() => {
     let p = el, ok = false;
     while (p && p !== document.body) { if (allowed.indexOf(p.id) >= 0) { ok = true; break; } p = p.parentElement; }
     if (!ok) out.strays.push(el.tagName + '#' + el.id + '.' + el.className);
-    if (el.tagName === 'svg' && !el.closest('#fullBtn, #fullExit')) out.svgs.push(el.parentElement.id);
+    if (el.tagName === 'svg' && !el.closest('#fullBtn, #fullExit, #abMute, #abFold')) out.svgs.push(el.parentElement.id);
     const bi = getComputedStyle(el).backgroundImage;
     if (bi && bi !== 'none' && /url\\(/.test(bi)) out.bgImages.push(el.tagName + '#' + el.id + ' ' + bi.slice(0, 60));
   }
@@ -85,10 +86,10 @@ async function desktopArm(page) {
   c.eq(inv.strays, [], 'DOM inventory: every element is inside the allowed chrome (' + ALLOWED.join(', ') + ')');
   c.eq(inv.canvases, 1, 'DOM inventory: exactly one canvas');
   c.eq(inv.imgs, 0, 'DOM inventory: no img / picture / video / iframe / object / embed');
-  c.eq(inv.svgs, [], 'DOM inventory: the only SVGs are the Fullscreen icons');
+  c.eq(inv.svgs, [], 'DOM inventory: the only SVGs are the Fullscreen and speaker icons');
   c.eq(inv.bgImages, [], 'DOM inventory: no CSS background image');
   const visible = await page.eval(`[...document.querySelectorAll('#top button, #top a')].filter((e) => e.offsetParent !== null).map((e) => e.id || e.className)`);
-  c.eq(visible.sort(), ['controlsBtn', 'fullBtn', 'homeLink'].sort(), 'the header carries Home, Fullscreen and Controls only', J(visible));
+  c.eq(visible.sort(), ['abMute', 'controlsBtn', 'exportBtn', 'fullBtn', 'homeLink', 'importBtn'].sort(), 'the header (a wide window) carries Home, Controls, Export save, Import save, the mute button (+ the volume slider) and Fullscreen only', J(visible));
 
   // the title is the campaign's (NEW GAME, QUICK BATTLE, VERSUS, TRAINER, OPTIONS): the Controls panel from OPTIONS > CONTROLS: down x4, A, A -> open; B (Escape) closes
   c.eq((await page.eval(`${H}.cview()`)).title.menu.rows.map((r) => r.id), ['new', 'quick', 'versus', 'trainer', 'options'], 'the title offers NEW GAME, QUICK BATTLE, VERSUS, TRAINER, OPTIONS (CONTROLS, SPEED, SOUND are in OPTIONS)');

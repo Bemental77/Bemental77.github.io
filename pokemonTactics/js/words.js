@@ -249,6 +249,7 @@ export const WORDS = Object.freeze({
   imported: 'SAVE IMPORTED.',
   importBad: 'THAT FILE IS NOT A TACTICS SAVE.',
   exported: 'SAVE FILE WRITTEN.',
+  linkCopied: 'SAVE LINK COPIED: TEXT IT.',
   oldKept: 'THE RUNS IT REPLACED WERE KEPT ASIDE.',
   otherTab: 'THIS GAME IS OPEN IN ANOTHER TAB.',
   playHere: 'A: PLAY HERE (THE OTHER TAB STOPS)',
@@ -431,6 +432,8 @@ export const HINTS = Object.freeze({
   mouse: 'click a unit: choose it · click a foe: its range (your unit chosen: attack it) · hold the button on a unit: its stats · drag or wheel: look around · click an empty cell twice: map menu · click the move name in the forecast: other moves',
   battle: '{A} on an empty cell or {START}: END TURN or FORFEIT · {A} on a foe: its range (your unit chosen: attack it) · {L}: next ready unit · {R}: a unit\'s stats',
   // the Controls panel rows, named for what they do HERE (the shared panel names them for the Arena: Previous tab, Filter ...)
+  // the page's own keys (pcfull.js: not game actions, so the Controls panel lists them instead of offering a row to rebind) and the volume key's toast
+  page: Object.freeze({ keys: 'Page keys: F fullscreen \u00b7 - / = volume down / up \u00b7 O mute. A key you bind to a game action stays that action\'s.', volume: 'Volume {P}%', muted: ' (muted: O)' }),
   ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Map menu', select: 'Enemy danger zone', a: 'Choose', b: 'Back (hold: fast enemy phase)' }),
 });
 

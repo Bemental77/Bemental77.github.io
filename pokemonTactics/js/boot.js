@@ -32,6 +32,7 @@ import { GAME_VERSION } from './version.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
 import { createPresenter, keyOf } from './present.js';
+import { pcFullScale, pageKeyOf, PAGE_KEY_CODES, createPcOverlay } from './pcfull.js';   // FULLSCREEN ON A PC + the page's own keys (volume, fullscreen)
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
 const STEP_MS = 1000 / GBA_FPS;
@@ -57,7 +58,7 @@ async function main() {
   const [inputMod, nav] = await Promise.all([import('../../pokemonarena/js/input.js').catch(() => ({})), import('../../pokemonarena/js/uinav.js').catch(() => ({}))]);
   const $ = (id) => document.getElementById(id);
   const canvas = $('hub'), ctx = canvas.getContext('2d', { alpha: false });
-  const els = { boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
+  const els = { exportBtn: $('exportBtn'), importBtn: $('importBtn'), boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
   const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null, version: GAME_VERSION };
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
@@ -103,8 +104,21 @@ async function main() {
 
   /* ---- the picture's size, fullscreen ---- */
   const coarse = () => !!window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches);
+  // FULLSCREEN ON A PC (pcfull.js): the touch pad off, the full layout on, not a phone held sideways -> body[data-pcfull="1"]: the whole screen is the
+  // picture's (the largest whole scale, centred on black), the header becomes the overlay (volume + exit) that shows on a mouse move, the cursor hides when idle
+  const pcOverlay = createPcOverlay({ doc: document, win: window, top: els.top });
+  let mixFns = null;                                                           // audio_mixer.js { toPercent, fromPercent, VOLUME_STEP }, once the sound is up
+  const pcFullWanted = () => { const b = document.body.dataset; const de = document.documentElement; return b.full === '1' && !touchPad && b.state !== 'error' && !(de.clientWidth > window.innerHeight && window.innerHeight < 560); };
   function fit() {
+    const pc = pcFullWanted(), body = document.body;
+    if (pc) body.dataset.pcfull = '1'; else delete body.dataset.pcfull;          // first: the lines under the picture are measured as the layout they are in
     hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: document.body.dataset.state === 'ready' ? (touchPad ? 44 : stackBelow(window, [els.status, els.keys])) : 0 });
+    if (pc) {
+      const s = pcFullScale({ vw: document.documentElement.clientWidth, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
+      canvas.style.width = s.cssW + 'px'; canvas.style.height = s.cssH + 'px'; canvas.style.left = s.left + 'px'; canvas.style.top = s.top + 'px';
+      hook.scale = s;
+    } else { canvas.style.left = ''; canvas.style.top = ''; }
+    pcOverlay.on(pc);
   }
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', fit);
@@ -114,6 +128,37 @@ async function main() {
   hook.fullscreen = createFullscreen({ doc: document, win: window, buttons: [$('fullBtn'), $('fullExit')], onChange: () => { fit(); focusCanvas(); }, storage: session, key: FULL_KEY });
   for (const b of [$('fullBtn'), $('fullExit')]) if (b) b.addEventListener('click', () => setTimeout(focusCanvas, 0));
   document.addEventListener('fullscreenchange', () => setTimeout(fit, 120)); document.addEventListener('webkitfullscreenchange', () => setTimeout(fit, 120));
+
+  // THE PAGE'S OWN KEYS (pcfull.js pageKeyOf): F = fullscreen, - / = = master volume down / up (O = mute is the Arena sound system's). A key the player has
+  // bound to a game action stays that action's; nothing here while a panel, a text entry or the Controls panel's key capture has the keyboard.
+  window.addEventListener('keydown', (e) => {
+    const what = pageKeyOf(e);
+    if (!what || e.defaultPrevented || dialogOpen || e.isComposing || e.keyCode === 229) return;
+    if (what === 'full' && e.repeat) return;
+    try { if (typeof inputMod.isTextTarget === 'function' && e.target && e.target !== document.body && inputMod.isTextTarget(e.target)) return; } catch (_e) { /* ignore */ }
+    if ((G && typeof G.entry === 'function' && G.entry()) || (vsOn() && vs.wantsText())) return;
+    if (document.body.dataset.state !== 'ready') return;
+    if (input) {
+      if (input.capturing) return;
+      try { const kb = input.bindings.get().keyboard || {}; if (e.code && PAGE_KEY_CODES[what].includes(e.code) && Object.values(kb).some((l) => Array.isArray(l) && l.includes(e.code))) return; } catch (_e) { /* the defaults use none of these keys */ }
+    }
+    e.preventDefault();
+    if (what === 'full') { if (hook.fullscreen) hook.fullscreen.toggle(); setTimeout(focusCanvas, 0); return; }
+    if (!audio || !audio.sys || !audio.sys.mixer || !mixFns) return;
+    const mx = audio.sys.mixer, step = mixFns.VOLUME_STEP, now = mixFns.toPercent(mx.volume('master'));
+    const next = Math.max(0, Math.min(100, Math.round((now + (what === 'vol+' ? step : -step)) / step) * step));
+    mx.unlock();
+    if (what === 'vol+' && mx.muted()) mx.setMuted(false);                  // turning it up brings the sound back (the audio bar's slider rule)
+    mx.setVolume('master', mixFns.fromPercent(next));
+    if (typeof audio.sys.toast === 'function') audio.sys.toast(HINTS.page.volume.replace('{P}', String(next)) + (mx.muted() ? HINTS.page.muted : ''));
+    pcOverlay.poke();
+  });
+  // the audio bar folded to its speaker button (a touch screen, a narrow window): a press outside it closes it again
+  document.addEventListener('pointerdown', (e) => {
+    const bar = document.getElementById('audioBar');
+    if (!bar || !bar.classList.contains('ab-open') || bar.contains(e.target)) return;
+    bar.classList.remove('ab-open'); const f = bar.querySelector('.ab-fold'); if (f) f.setAttribute('aria-expanded', 'false');
+  }, true);
 
   /* ---- the Controls panel (the Arena's shared dialog) ---- */
   // its rows are named for what each control does IN THIS GAME (the shared panel's own names are the Arena's: Previous tab, Filter, Toggle info ...)
@@ -128,7 +173,7 @@ async function main() {
   let relabelObs = null;
   const ctlDlg = input ? createControlsDialog({
     input, enableDomNav: nav.enableDomNav, el: els.dialog,
-    onOpen: () => { dialogOpen = true; relabelControls(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
+    onOpen: () => { dialogOpen = true; relabelControls(); addPageKeysRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
     onClose: () => { dialogOpen = false; if (relabelObs) relabelObs.disconnect(); setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); },
   }) : null;
   async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); }
@@ -147,7 +192,17 @@ async function main() {
     row.append(box, document.createTextNode(' Vibrate when a choice is refused'));
     host.parentNode.insertBefore(row, host.nextSibling);
   }
+  // THE PAGE KEYS in the Controls panel: they are not game actions (so they have no row to rebind); they yield to any key bound to one
+  function addPageKeysRow() {
+    if (!els.dialog || els.dialog.querySelector('#pageKeysRow')) return;
+    const host = els.dialog.querySelector('#controlsHost') || els.dialog;
+    const row = document.createElement('p'); row.id = 'pageKeysRow'; row.className = 'dim'; row.textContent = HINTS.page.keys;
+    host.parentNode.insertBefore(row, host.nextSibling);
+  }
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
+  // (the save-link patch) the page's Export save / Import save: the same as OPTIONS > EXPORT SAVE / IMPORT SAVE (export also gives the save link)
+  if (els.exportBtn) els.exportBtn.addEventListener('click', () => { if (camp) { exportSave(); draw(); } });
+  if (els.importBtn) els.importBtn.addEventListener('click', () => { if (camp) importSave(); });
 
   /* ---- the saves (localStorage, keys under 'tactics.'):
    *   tactics.campaign.v1  the campaign (progress.js schema 2; a schema-1 save is migrated on load): the run (starter, roster with carried HP, stages
@@ -306,7 +361,38 @@ async function main() {
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
       hook.exported = text.length; camp = C.notice(camp, [word('exported'), '']);
     } catch (e) { loopFault('export', e); }
+    shareSaveLink(text);
     return text;
+  }
+  /* ---- THE SAVE LINK (the save-link patch; the owner: "can I just get a text with a link to download my exported save?" / "or when exporting - it can provide a link"):
+     EXPORT SAVE also makes a link that CARRIES the save: the backup text, deflated and base64url-encoded, in the URL's #fragment (a browser never sends the
+     fragment to the server: nothing is uploaded). On a phone the share sheet offers it (text it, mail it); on a PC it is copied to the clipboard and shown
+     under the picture. Opening the link loads that save through importText (the runs it replaces are kept aside, as with a file). ---- */
+  const LINK_TAG = '#tsave=';
+  const b64u = (u8) => { let b = ''; for (let i = 0; i < u8.length; i += 0x8000) b += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64u = (t) => { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  async function pipeBytes(u8, stream) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer()); }
+  async function saveLinkOf(text) { const z = await pipeBytes(new TextEncoder().encode(text), new CompressionStream('deflate-raw')); return location.origin + location.pathname + LINK_TAG + b64u(z); }
+  async function textOfLink(hash) { const z = unb64u(hash.slice(LINK_TAG.length)); return new TextDecoder().decode(await pipeBytes(z, new DecompressionStream('deflate-raw'))); }
+  async function shareSaveLink(text) {
+    let url = null;
+    try { url = await saveLinkOf(text); } catch (e) { loopFault('save link', e); return null; }
+    hook.saveLink = url;
+    const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    if (touch && navigator.share) { try { await navigator.share({ title: 'Pokemon Tactics save', text: 'My Pokemon Tactics save: open this link to load it.', url }); hook.saveLinkVia = 'share'; return url; } catch (_e) { /* closed: fall through to the copy */ } }
+    let copied = false; try { if (navigator.clipboard) { await navigator.clipboard.writeText(url); copied = true; } } catch (_e) { copied = false; }
+    hook.saveLinkVia = copied ? 'clipboard' : 'shown';
+    if (els.note) { els.note.textContent = (copied ? 'Save link copied. ' : 'Save link: ') + 'Text or mail it to yourself (or a friend) and open it on the other device to load this save. Nothing is uploaded: the save is inside the link.' + (copied ? '' : ' ' + url); els.note.hidden = false; }
+    camp = C.notice(camp, [word('exported'), copied ? word('linkCopied') : '']);
+    return url;
+  }
+  async function loadSaveLink() {
+    if (!location.hash.startsWith(LINK_TAG)) return false;
+    const hash = location.hash;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (_e) { /* ignore */ }
+    let text = null; try { text = await textOfLink(hash); } catch (e) { loopFault('save link', e); camp = C.notice(camp, [word('importBad'), '']); return false; }
+    hook.linkLoaded = importText(text);
+    return hook.linkLoaded;
   }
   /** a backup file's text -> the saves it holds are written (the runs they replace are kept aside first); -> true, or false (not a Tactics save) */
   function importText(text) {
@@ -719,6 +805,7 @@ async function main() {
       said: () => G.said(camp),
       dialogOpen: () => dialogOpen,
       openControls,
+      pcfull: () => ({ on: document.body.dataset.pcfull === '1', ...pcOverlay.state(), scale: hook.scale }),
       audio: () => (audio ? audio.state() : null),
       anim: () => (anim ? anim.state() : null),
     });
@@ -795,6 +882,7 @@ async function main() {
     }
     els.boot.hidden = true; els.err.hidden = true; canvas.hidden = false;
     document.body.dataset.state = 'ready';
+    loadSaveLink().then((ok) => { if (ok) draw(); }, (e) => loopFault('save link', e));   // (the save-link patch) a save link opened here loads its save
     if (errNav) { try { errNav.disable(); } catch (_e) { /* ignore */ } }
     els.status.textContent = 'Pokemon Tactics ' + versionLabel() + '. ROM verified: Pokemon SoulGold v1.1.1 (SHA-256 ' + sha256.slice(0, 8) + '...). Everything on screen is drawn from it; nothing is uploaded.';
     if (hook.uv && hook.uv.state === 'ready') els.status.textContent += ' Kanto: Pokemon Ultra Violet verified (SHA-256 ' + hook.uv.sha256.slice(0, 8) + '...).';   // it arrived during the boot (a stored Kanto run)
@@ -826,6 +914,13 @@ async function main() {
       a.setRom({ bytes, pack: G.kit.pack, plan: audioMod.buildSongPlan({ rom: bytes, G, manifest }) });
       audioMod0 = audioMod;
       audio = a; hook.sound = a.sys;
+      // THE AUDIO BAR in the header, beside Fullscreen: the Arena's (pokemonarena/js/audiobar.js, unchanged) on this page's mixer, so its slider IS the SOUND
+      // panel's Master (one stored setting; each moves the other at once). No music changer: the game picks every song (audio.js).
+      try {
+        const [ab, mixMod] = await Promise.all([import('../../pokemonarena/js/audiobar.js'), import('../../pokemonarena/js/audio_mixer.js')]);
+        mixFns = mixMod;
+        hook.bar = ab.mountAudioBar({ doc: document, win: window, sys: { mixer: a.sys.mixer, page: 'tactics', toast: a.sys.toast }, host: els.top });
+      } catch (e) { console.warn('[tactics] the audio bar could not start:', e); hook.barError = String(e && e.message ? e.message : e); }
     } catch (e) { console.warn('[tactics] the sound could not start; the game plays silent:', e); hook.soundError = String(e && e.message ? e.message : e); }
     startAnim(bytes);
   }

@@ -6,7 +6,7 @@
 // 1.0.2 = wild Pokemon start near the squad.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.0.2';
+export const GAME_VERSION = '1.0.3';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
