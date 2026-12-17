@@ -13,6 +13,7 @@ import { buildStoryGame, buildJohtoGame, makeDriver, playOpening, JOHTO, ZONE, b
 const c = makeCounter('ow wild');
 const WO = await tmod('wild_ow.js'), P = await tmod('progress.js'), CT = await tmod('catch.js'), AU = await tmod('audio.js');
 const { reach } = await tmod('reach.js');
+const NR = await tmod('wild_near.js');   // [wild:near] v1.0.2's wild placement holds for an overworld wild battle too
 const { decodeText } = await import(new URL('../pokemonarena/js/charset.js', import.meta.url).href);
 const { writePNG, scaleRGBA } = await import('./arena_png.mjs');
 const SHOTS = process.env.OWWILD_SHOTS || outDir('owwild');
@@ -164,6 +165,12 @@ let replayRef = null;
     d.press('start'); for (let i = 0; i < 600 && d.c.scene !== 'battle'; i++) d.tick();
     c.eq(d.c.scene, 'battle', 'BEGIN: the battle');
     const st = G.C.stage(d.c);
+    {   // [wild:near] the overworld wild battle is the world map's wild battle: its feature list holds 'near' and each wild Pokemon starts 2..4 walking steps from the squad
+      const s0 = d.c.inner.sim, dep = s0.units.filter((u) => u.side === 0).map((u) => u.cell), steps = NR.walkSteps(s0.terrain, dep);
+      const off = s0.units.filter((u) => u.side === 1).filter((u) => !(steps[u.cell] >= NR.NEAR && steps[u.cell] <= NR.FAR) || dep.includes(u.cell)).map((u) => [u.id, u.cell, steps[u.cell]]);
+      c.ok(Array.isArray(d.c.battle.feat) && d.c.battle.feat.includes('near'), "the overworld wild battle carries rule feature 'near'", J(d.c.battle.feat));
+      c.eq(off, [], 'the overworld wild battle\'s Pokemon start ' + NR.NEAR + '..' + NR.FAR + ' walking steps from the squad (v1.0.2 wild placement)');
+    }
     c.ok(st && st.game && /^ow-3\.19-/.test(st.id || st.game.id || (d.c.battle && d.c.battle.owf ? 'ow-3.19-' : '')), 'the field is cut from Route 1 round the player', J(st && st.id));
     for (let i = 0; i < 300; i++) d.tick(); settle(d); shot(d, 'uv-5-battle');
     let caught = false;
