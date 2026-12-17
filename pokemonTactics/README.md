@@ -373,6 +373,20 @@ checks both and that no other file of the game writes the number.
   corner the turn tag already picks (the one clear of the cursor, the selected unit, the unit window and an open menu; in the foe's phase never the
   top edge, where the NEXT strip is). VICTORY says why the battle was won: ALL FOES DEFEATED, REACHED THE MARK, HELD THE MARK 7 TURNS,
   SURVIVED n TURNS. Seize / defend / survive rules are unchanged. Test: `node tools/pokemonTactics_tracker_test.mjs`.
+- **v1.0.6** (2026-12-17):
+  - Trainer battles open a short walk apart: your deploy tiles walk up from the stage's ROM entry to a GAP of 3 to 4 from the trainers, no unit
+    within 3 cells of a foe (rule feature `meet`, RULES.md "Where a trainer battle starts"); and they are fought on a WINDOW of the ROM map cut
+    around where the trainers stand (17x12 up to 20x14, a far-apart pair gets the smallest piece holding them), so the battle no longer starts
+    across a whole route (rule feature `win`, RULES.md "The ground a trainer battle is fought on"). A battle saved before either keeps its old field.
+    Tests: `node tools/pokemonTactics_meet_test.mjs`, `node tools/pokemonTactics_win_test.mjs`.
+  - The attack animation's HP boxes show the HP on screen before the strike and drain in the cut-in at the map's drain rate; the scene stays up for
+    the drain, the lines, recoil, a drain move's heal and a faint, and a counter or the next hit opens its own cut-in. Test: `node tools/pokemonTactics_hpanim_test.mjs`.
+  - THE KEYS LIST (README "The keys list"; the owner: "they are on the bottom, they just read like shit and flip around"): one action a line, per
+    screen, beside the picture on a PC window with room (in the side space of a filled PC fullscreen when there is room), the Controls panel's guide.
+    Test: `node tools/pokemonTactics_ctrlhelp_test.mjs`.
+  - START / MENU while walking in story mode: the step finishes, then the menu opens. Test: `node tools/pokemonTactics_menuwalk_test.mjs`.
+  - The Debug report (README "Debug report"): one local JSON file to send after a freeze or a glitch, and a Node replay tool. Test: `node tools/pokemonTactics_debug_test.mjs`.
+  - PC fullscreen: Esc leaves the kept layout, the click that folds the speaker is not a game press; the fill rule of v1.0.3 is unchanged.
 
 ## v1
 
