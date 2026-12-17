@@ -15,7 +15,7 @@
   "johtoIntended": {
     "title": {
       "hash": "16967ede",
-      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture; and (genre track 68ba9345) the SPEED row between CONTROLS and SOUND: seven rows at pitch 13, the window's border still inside the picture; then (saves track, F98) CONTROLS / SPEED / SOUND move under one OPTIONS row so the menu never tightens under the font's height (pitch 16, border inside the picture); then (v1.0.1) the game's version, v + js/version.js GAME_VERSION, small in the bottom-right corner (owner: \"Should start showing the version on the start too\")"
+      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture; and (genre track 68ba9345) the SPEED row between CONTROLS and SOUND: seven rows at pitch 13, the window's border still inside the picture; then (saves track, F98) CONTROLS / SPEED / SOUND move under one OPTIONS row so the menu never tightens under the font's height (pitch 16, border inside the picture); then (the version patch) the game's version, v + js/version.js GAME_VERSION, small in the bottom-right corner (owner: \"Should start showing the version on the start too\")"
     },
     "starter": {
       "hash": "a0eae596",
