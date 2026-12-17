@@ -746,7 +746,12 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       const own = (b) => !!tObj && [b.trigger].concat(b.alt || []).some((t) => t && t.object === tObj.object);
       for (const b of beats0) if (own(b) && !S.seen.includes(b.id)) { S.seen.push(b.id); if (fx) fx.push({ type: 'storyBeat', beat: b.id, fought: true }); }
       const beats = beats0.filter((b) => !own(b));
-      if (!beats.length) { setStageFlags(S, i); return; }
+      // (the full merge: story x ow-sight) the headless run is for a stage whose ONE battle beat is its own (a gym's leader: the badge, the TM). A
+      // stage of several battle beats -- one per trainer, Johto's Rocket Hideout B3F, Route 43, the Radio Tower floors -- is as the story had it:
+      // the others are beaten (their flags) and each is played by talking to it (the "already beaten" branch: B3F's grunts tell the passwords).
+      // Measured (story_rockets_test): run headless, the B3F grunts' beats were seen with no password told, the door stayed shut and the play stalled
+      const several = B.beats.filter((b) => b.stage && stageIdx(b.stage) === i && b.kind === 'battle').length > 1;
+      if (!beats.length || several) { setStageFlags(S, i); return; }
       for (const b of beats) { runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i, run: c.run }); if (fx) fx.push({ type: 'storyBeat', beat: b.id, headless: true }); }
       markPost(S, i);
     } else if (!before && !(S.post || []).includes(stageIds[i])) {

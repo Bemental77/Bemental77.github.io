@@ -124,10 +124,11 @@ export function makePlayer(game) {
 }
 
 /** Play a whole stage in Node through the model (no browser). -> { model, presses, ticks, winner } */
-export function playStage(game, seed, { maxSteps = 200000, onPress = null } = {}) {
+export function playStage(game, seed, { maxSteps = 200000, onPress = null, maxTurns = Infinity } = {}) {
   const T = game.tactics, p = makePlayer(game);
   let m = T.init(seed), presses = 0, ticks = 0;
   for (let i = 0; i < maxSteps; i++) {
+    if (m.sim && m.sim.turn > maxTurns) break;                         // (maxTurns: a stand-off -- the last foe out of every reach -- stops here)
     const k = p.next(m);
     if (k === null) break;
     if (k === 'tick') { m = T.tick(m).model; ticks++; continue; }

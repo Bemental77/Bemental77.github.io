@@ -65,6 +65,9 @@ const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
 /** Is there ANY place for the exchange: the 240x48 message box at the top or the bottom and two 112x38 windows (100x26 + the ROM ring), on the
   *  picture, clear of the two units' cells, the message box and each other? (a search of its own, every 2 px; not place.js's slots) */
+/** the cells of the two units whose windows the exchange DRAWS (view.duel's left / right ids): on the frame one exchange hands over to the next the
+ *  view shows the next while the model's duel is still the last, and the windows keep both pairs clear (model.js keepCells: duelWas) */
+const drawnDuelCells = (inner, view) => { const d = view && view.duel; if (!d) return []; return [d.left, d.right].map((x) => x && inner.units.find((u) => u.id === x.id && u.visible)).filter(Boolean).map((u) => Math.round(u.x / 16) + Math.round(u.y / 16) * inner.map.w); };
 const duelRoomMemo = new Map();
 function duelRoom(cells) {
   const key = J(cells); if (duelRoomMemo.has(key)) return duelRoomMemo.get(key);
@@ -123,10 +126,11 @@ function judge(tag, view, inner, keep, d, px) {
     }
     if (FIXED.has(b.g)) { S.fixedCovers++; fixedTally[b.g + ' over ' + k.k] = (fixedTally[b.g + ' over ' + k.k] || 0) + 1; continue; }
     // (the full merge) the exchange's two windows on one of its two units are excused ONLY where no place for them exists: this judge's own search
-    // (duelRoom) finds no message-box side and no two windows clear of both units (the cell and the 32-px follower drawn over it), of the message box
+    // (duelRoom) finds no message-box side and no two windows clear of both units -- and of the pair whose windows are drawn (drawnDuelCells) -- (the
+    // cell and the 32-px follower drawn over it) and the cursor, of the message box
     // and of each other (the story's
     // Celadon Gym: a room narrower than the picture that does not scroll, the two units in its middle rows)
-    if (b.g === 'drawDuel' && (k.k === 'duelA' || k.k === 'duelD') && !duelRoom(ks.filter((q) => q.k === 'duelA' || q.k === 'duelD').map((q) => ({ x: q.r.x - 8, y: q.r.y, w: q.r.w + 16, h: q.r.h })))) { S.duelNoRoom = (S.duelNoRoom || 0) + 1; continue; }
+    if (b.g === 'drawDuel' && (k.k === 'duelA' || k.k === 'duelD') && !duelRoom([...ks.filter((q) => q.k === 'duelA' || q.k === 'duelD').map((q) => ({ x: q.r.x - 8, y: q.r.y, w: q.r.w + 16, h: q.r.h })), ...drawnDuelCells(inner, view).map((cl) => { const r = cellRect(inner, cl); return { x: r.x - 8, y: r.y, w: r.w + 16, h: r.h }; }), ...ks.filter((q) => q.k === 'cursor').map((q) => q.r)])) { S.duelNoRoom = (S.duelNoRoom || 0) + 1; continue; }
     fail('covers', tag, b.g + ' over ' + k.k, J(b.rects) + ' ' + J(k.r) + depth, A.rgba);
   }
   if (!px || !hasPlace) return { drawn, A };

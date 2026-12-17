@@ -87,8 +87,8 @@ and on PREPARATIONS' map -- in one pass (`layout`, called last by model.js `view
   selected unit, the aimed cell and every cell the aim hits, the two units of an exchange or the unit a formation swap holds is skipped, so
   the box jumps to the other corner or side first (Fire Emblem's info windows); among the free slots the one covering the fewest units wins
   -- counted where the camera is GOING (`v.camGoal`), so a unit scrolling under a corner while the camera glides never makes a box swap
-  corners and back; the cursor is judged there too, and on the frame a key moves it the goal is the one the next tick will follow (model.js
-  `goalOf`). When a box would still have to cover something kept, the boxes placed before it try their other slots (`layout`'s
+  corners and back; the cursor is kept clear both where it is drawn and where the camera is going, and a key that moves it sets that goal on
+  its own frame (model.js `press` / `goalOf`). When a box would still have to cover something kept, the boxes placed before it try their other slots (`layout`'s
   search: one box moved, then two) and the layout covering the LEAST of what is kept wins, measured by area (a 4-px clip is not a whole
   unit). Slots: the unit window -- the four corners, two middle rows, then any row (2 px apart) down either side; the turn tag -- the four corners, then just inside a top or bottom strip; the terrain window -- the four corners,
   else not drawn; a banner -- five bands; the exchange -- top, bottom, one window over the other down either side, middle rows, then (only when
@@ -566,16 +566,24 @@ checks both and that no other file of the game writes the number.
     meet.js places your squad from the nearest standable cell when a stage's entry cell is water (Bond Bridge east); a won stage's story trainers
     get their ROM trainer flags (story_mode.js `setStageFlags`, also on CONTINUE), so Sprout Tower's Sage no longer spots you for a battle you won.
     A trainer who spots you in the overworld (ow-sight) and is also a story beat's trigger no longer replays that beat after you win (story_mode.js
-    `stageCleared`: the beat is marked seen), which had shut the Cinnabar Gym quiz doors. With v1.0.7-v1.0.10's `deploy5`: a 5-member squad's walled-pocket
+    `stageCleared`: the beat is marked seen), which had shut the Cinnabar Gym quiz doors; and ow-sight's headless run of a stage's other battle beats
+    is kept to a stage with ONE battle beat (a gym's leader), so a stage of one beat per trainer (Johto's Rocket Hideout B3F, Route 43, the Radio Tower)
+    is as the story had it -- each other trainer beaten and played by talking to it, the B3F grunts telling the passwords that open the door. With v1.0.7-v1.0.10's `deploy5`: a 5-member squad's walled-pocket
     rule moves only the 5th member (sim.js: the story's VERSUS Victory Road map moved a 4th), and a unit whose anchor sits on water it cannot stand on
     starts on the nearest standable cell (reach.js `nearestStandCells`: VERSUS Route 40 threw "no spawn cell"). The badge count (mart.js `badgeStages`)
     counts every gym leader the story now reaches (8 per zone), so Johto's deploy limit reaches 5 at Bugsy's Hive Badge, as deploy_limit.js says.
     With v1.0.10's one placement system (place.js) on the story's new rooms (uiclear BREAK over every story stage): the unit window's width is one number
     (model.js `infoWidth`, the story's 3-digit HP widening) for place.js and screen.js, so a wide window is placed where it is drawn (Lance's room hid a
-    unit under it); the view reads the camera's goal on the frame a key moves the cursor (model.js `goalOf`) and place.js judges the cursor there, so the
-    turn tag and the unit window no longer swap corners for one frame (Route 6, Victory Road); the exchange's two windows may each take their own place
-    when no pair is clear of the two units (S.S. Anne's deck); a forecast listing 5 targets closes its rows to 10 px so FIGHT / BACK fit (Lance). The
+    unit under it); a key that moves the cursor sets the camera's goal on that same frame (model.js `press` / `goalOf`) and place.js keeps the cursor
+    clear both where it is drawn and where the camera is going, so the turn tag and the unit window no longer swap corners for one frame (Route 6,
+    Victory Road); when no pair is clear of the exchange's two units, its two windows may each take a place of their own that is clear (S.S. Anne's
+    deck), and where none exists at all (Celadon Gym, Lorelei) the BREAK test proves it by an exhaustive search before it excuses the frame; a forecast listing 5 targets closes its rows to 10 px so FIGHT / BACK fit (Lance). The
     touch pad's MENU label outside the overworld is index.html's own again, and the screen-reader line of a move on itself no longer throws.
+    Tests at the merge: the story autoplay plays a battle a trainer starts by spotting the player on the way to a warp (it had taken it for a dead
+    end); `deploy5_verify_test` runs its sections side by side and stops a bot game at turn 150 (the story's 200+ stages took one pass past 9000 s; the
+    Lake of Rage leaves a ground 5th facing a Venusaur across the water, a stand-off the bot played to its 400000th step), compares the 5's falls with the
+    first 4's over three seeds (one more allowed), judges a game that does not end against the first 4 (Victory Road's rival never reaches the
+    Magikarp on the water, with 5 or 4), and accepts a 5th felled before its first turn (an ally's Earthquake, the bot's choice).
 
 ## v1
 

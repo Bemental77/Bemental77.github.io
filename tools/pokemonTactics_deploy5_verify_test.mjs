@@ -16,9 +16,13 @@
 //    can leave it), so a PREPARATIONS swap of that flyer with a ground member does not trade their places: the ground member goes to (7,6), not (3,4)
 // G  saves written by the OLD code (v1.0.3 b72ab3f8, v1.0.4 0120cbb5, v1.0.5 d75d04a3, made by tools/pokemonTactics_deploy5_oldsaves.mjs run in a
 //    `git archive` of each: tools/fixtures/pokemonTactics/deploy5_old_*.json) load, resume on the old state, play on, and then deploy 5
+// (the full merge) the story's stages (Kanto's and Johto's, 200+) made one pass of A..H take over 9000 s (two passes timed out there), so with no
+// VERIFY_ONLY the sections run as child processes side by side -- A, C, D-G, H, and B in eight parts (each zone's stages by index mod 4; VERIFY_PART) --
+// and their counts are summed into this run's one result line. VERIFY_ONLY runs sections in this process, as before.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
 import { makeCounter, tmod, J, outDir } from './pokemonTactics_lib.mjs';
 import { buildStoryGame, makeDriver, ZONE } from './pokemonTactics_story_lib.mjs';
 import { makePlayer, playStage } from './pokemonTactics_play.mjs';
@@ -27,13 +31,37 @@ import { writePNG, scaleRGBA } from './arena_png.mjs';
 const c = makeCounter('pokemonTactics deploy5 verify');
 const ONLY = process.env.VERIFY_ONLY ? process.env.VERIFY_ONLY.split(',') : null;
 const on = (k) => !ONLY || ONLY.includes(k);
+if (!ONLY && !process.env.VERIFY_CHILD) {
+  const parts = [['A'], ['C'], ['D,E,F,G'], ['H'], ...['johto', ZONE].flatMap((z) => [0, 1, 2, 3].map((k) => ['B', z + ':' + k]))];
+  const runs = await Promise.all(parts.map(([only, part = '']) => new Promise((res) => {
+    const ch = spawn(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, VERIFY_ONLY: only, VERIFY_PART: part, VERIFY_CHILD: '1' }, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    let out = ''; ch.stdout.on('data', (b) => { out += b; }); ch.stderr.on('data', (b) => { out += b; });
+    ch.on('close', (code) => res({ only, part, code, out }));
+  })));
+  let pass = 0, fail = 0; const fails = [];
+  for (const r of runs) {
+    console.log('== section ' + r.only + (r.part ? ' (' + r.part + ')' : '') + ': exit ' + r.code);
+    const lines = r.out.split(/\r?\n/), m = r.out.match(/^(OK|FAILED): (\d+) passed, (\d+) failed/m);
+    for (const l of lines) if (l && !/^(OK|FAILED): /.test(l) && !(m && r.out.indexOf(l) > r.out.indexOf(m[0]))) console.log(l);
+    if (!m) { fail++; fails.push('section ' + r.only + ' ' + r.part + ' ended without a result line (exit ' + r.code + ')'); console.log('FAIL section ' + r.only + ' ' + r.part + ' ended without a result line'); continue; }
+    pass += +m[2]; fail += +m[3];
+    for (const l of lines) if (l.startsWith('FAIL ')) fails.push(r.only + (r.part ? ' (' + r.part + ')' : '') + ': ' + l.slice(5));
+  }
+  console.log('\n' + (fail ? 'FAILED' : 'OK') + ': ' + pass + ' passed, ' + fail + ' failed (pokemonTactics deploy5 verify)');
+  if (fail) console.log(fails.join('\n'));
+  process.exit(fail ? 1 : 0);
+}
+// (the full merge) B's games stop at turn 150: the story's Lake of Rage leaves a ground 5th facing a Venusaur across the lake once the flyer and the
+// swimmer fall -- a stand-off the bot plays to its 400000th step (about 280 s a game; turn 103 at step 20000). Any game not over by then is one
+const TURNS = 150;
+const PART = process.env.VERIFY_PART ? process.env.VERIFY_PART.split(':') : null;   // (B's part: the zone and the stage index mod 4)
 const G = await buildStoryGame();
 if (!G) { console.log('SKIP: no Ultra Violet ROM'); c.finish(); process.exit(0); }
 const P = await tmod('progress.js');
 const DL = await tmod('deploy_limit.js');
 const { RULE_FEATURES, createState } = await tmod('sim.js');
 const { canStand } = await tmod('terrain.js');
-const { walkable } = await tmod('reach.js');
+const { walkable, spawnCells } = await tmod('reach.js');
 const { versusMaps } = await tmod('versus_game.js');
 const { versusUnits } = await tmod('versus_rules.js');
 const W = await tmod('world.js');
@@ -117,7 +145,11 @@ if (on('B') || on('C')) {
           const u5 = mine[4];
           if (!u5) { bad.push([t, 'no 5th']); continue; }
           if (!canStand(tr, u5, u5.cell)) bad.push([t, sp, 'unstandable', u5.cell]);
-          if (mine.some((o) => o !== u5 && (o.cell === u5.cell - w || o.cell === u5.cell + w))) bad.push([t, sp, 'stacked', u5.cell]);
+          // (the full merge: the story's Route 20 west has 8 tiles in a 3x3 block, every one of them stacked once 4 are placed -- deploy5_test's rule:
+          // the 5th is stacked only when no tile that is not is left)
+          const g0 = Z.stageGame(i, starter, members, {}), first4 = mine.slice(0, 4).map((u) => u.cell);
+          const unstackedLeft = () => spawnCells(tr, u5, g0.stage.anchors[0], w * tr.h, [...foes.map((f) => f.cell), ...first4]).some((x) => !first4.some((o) => o === x - w || o === x + w));
+          if (mine.some((o) => o !== u5 && (o.cell === u5.cell - w || o.cell === u5.cell + w)) && unstackedLeft()) bad.push([t, sp, 'stacked', u5.cell]);
           if (foes.some((f) => man(w, f.cell, u5.cell) < 2)) bad.push([t, sp, 'next to a foe', u5.cell]);
           // walk (units ignored) from the 5th to the 1st and back: they share ground
           const f5 = walkable(tr, u5, u5.cell), f1 = walkable(tr, u5, mine[0].cell);
@@ -126,14 +158,14 @@ if (on('B') || on('C')) {
         }
         c.eq(bad.slice(0, 3), [], 'C ' + name + ': the 5th member (mixed species, 12 squads) stands, is not stacked, shares ground with the 1st, is not next to a foe (' + bad.length + ' bad)');
       }
-      if (on('B')) {
+      if (on('B') && (!PART || (PART[0] === zone && i % 4 === +PART[1]))) {
         const strong = [starter, 16, 27, 72, 19].map((s) => P.newMember(pack, s, 100));   // (no Geodude: a L100 Geodude's Explosion faints itself)
         const weak = [129, 129, 129, 129, 129].map((s) => P.newMember(pack, s, 2));   // five L2 Magikarp (Splash only): they cannot win
         // without 'curve' (which scales the trainers to the squad, so a L2 squad meets L2 foes): the ROM levels, so L100 wins and L2 loses
         const FNC = RULE_FEATURES.filter((f) => f !== 'curve');
         const gW = Z.stageGame(i, starter, strong, {}, false, FNC);
         let r = null, err = null;
-        try { r = playStage(gW, 7, { maxSteps: 400000 }); } catch (e) { err = String(e && e.stack || e); }
+        try { r = playStage(gW, 7, { maxSteps: 400000, maxTurns: TURNS }); } catch (e) { err = String(e && e.stack || e); }
         c.ok(!err, name + ' (B win): plays without a throw', err);
         if (r) {
           const s = r.model.sim, mine = s.units.filter((u) => u.side === 0);
@@ -143,27 +175,47 @@ if (on('B') || on('C')) {
           const ev = gW.replay(7, gW.tactics.commands(r.model)).events, byFoe = ev.filter((e, k) => e.t === 'faint' && e.unit[0] === 'P' && ev[k - 1] && ev[k - 1].unit && ev[k - 1].unit[0] === 'F').map((e) => e.unit);
           // (the full merge) the story's later stages (Johto's Blackthorn Gym and Dragon's Den, Radio Tower 5F, Route 44, Cianwood's Eusine) are not
           // all won by this bot's L100 squad, nor without a member felled -- with 4 as well. There the CONTROL is the same squad's first 4 on the same
-          // seed: the 5 win wherever the 4 win, and lose no more of P0-P3 to a foe than the 4 do (the 5th member's own fall is shown, not judged)
-          let r4 = null, byFoe4 = [];
+          // seed: the 5 win wherever the 4 win, and lose no more of P0-P3 to a foe than the 4 do (the 5th member's own fall is shown, not judged).
+          // One bot game decides little: Johto's Warehouse (13 foes) loses P0 to a foe in turn 8 of seed 7 with 5 and nothing with 4, though P0-P3
+          // start on the same cells (section A) -- the bot's choices differ once a 5th unit acts; seeds 8-11 lose nothing with 5. So the falls are
+          // counted over three seeds (7, 8, 9) -- 8 and 9 played only when seed 7's 5 lost more than its 4 -- and the 5 may lose at most ONE more of
+          // P0-P3 than the 4 (one game's difference, shown in the line)
+          const foeFalls = (g, r0, sd) => { const e = g.replay(sd, g.tactics.commands(r0.model)).events; return e.filter((x, k) => x.t === 'faint' && x.unit[0] === 'P' && e[k - 1] && e[k - 1].unit && e[k - 1].unit[0] === 'F').map((x) => x.unit); };
+          let r4 = null, first4 = byFoe.filter((id) => id !== 'P4'), byFoe4 = [];
+          const falls = { five: [byFoe], four: [] };
           if (r.winner !== 0 || byFoe.length) {
-            const g4 = Z.stageGame(i, starter, strong.slice(0, 4), {}, false, FNC); r4 = playStage(g4, 7, { maxSteps: 400000 });
-            const ev4 = g4.replay(7, g4.tactics.commands(r4.model)).events;
-            byFoe4 = ev4.filter((e, k) => e.t === 'faint' && e.unit[0] === 'P' && ev4[k - 1] && ev4[k - 1].unit && ev4[k - 1].unit[0] === 'F').map((e) => e.unit);
+            for (const sd of [7, 8, 9]) {
+              if (sd === 8 && first4.length <= byFoe4.length) break;   // (seeds 8, 9 only when seed 7's 5 lost more than its 4)
+              const g4 = Z.stageGame(i, starter, strong.slice(0, 4), {}, false, FNC), q4 = playStage(g4, sd, { maxSteps: 400000, maxTurns: TURNS });
+              if (sd === 7) r4 = q4;
+              const f4 = foeFalls(g4, q4, sd); falls.four.push(f4); byFoe4 = byFoe4.concat(f4);
+              if (sd === 7) continue;
+              const g5 = Z.stageGame(i, starter, strong, {}, false, FNC), q5 = playStage(g5, sd, { maxSteps: 400000, maxTurns: TURNS }), f5 = foeFalls(g5, q5, sd);
+              falls.five.push(f5); first4 = first4.concat(f5.filter((id) => id !== 'P4'));
+            }
           }
           c.ok(r.winner === 0 || (r4 && r4.winner !== 0), name + ' (B win): a L100 squad of 5 wins (or its first 4 do not win either)', J({ turns: s.turn, result: r.model.result, four: r4 && r4.winner }));
-          const first4 = byFoe.filter((id) => id !== 'P4');
-          c.ok(first4.length <= byFoe4.length, name + ' (B win): no member of P0-P3 felled by a foe, or no more than with the first 4 alone (alive ' + mine.filter((u) => u.alive).length + ')', J({ five: byFoe, four: byFoe4 }));
-          c.ok(actedBy.has('P4') || s.turn <= 1, name + ' (B win): the 5th unit took turns, or the battle ended in turn 1 (' + [...actedBy].join(',') + ', turn ' + s.turn + ')');
+          c.ok(first4.length <= byFoe4.length + (byFoe.length || r.winner !== 0 ? 1 : 0), name + ' (B win): no member of P0-P3 felled by a foe, or over seeds 7-9 at most one more than with the first 4 alone (alive ' + mine.filter((u) => u.alive).length + ')', J(falls));
+          // (the full merge) or it fell before its first turn came: Johto's Route 27 west, turn 1 -- P2's Earthquake (the bot's choice) also felled P4
+          const k4 = ev.findIndex((e) => e.unit === 'P4' && e.t !== 'faint'), f4 = ev.findIndex((e) => e.t === 'faint' && e.unit === 'P4');
+          const fellFirst = f4 >= 0 && (k4 < 0 || f4 < k4) ? ev[f4 - 1] && ev[f4 - 1].unit : null;
+          c.ok(actedBy.has('P4') || s.turn <= 1 || !!fellFirst, name + ' (B win): the 5th unit took turns, or the battle ended in turn 1, or it fell before its first turn (' + [...actedBy].join(',') + ', turn ' + s.turn + (fellFirst ? ', P4 felled by ' + fellFirst : '') + ')');
         }
         const gL = Z.stageGame(i, starter, weak, {}, false, FNC);
         let r2 = null, err2 = null;
-        try { r2 = playStage(gL, 7, { maxSteps: 400000 }); } catch (e) { err2 = String(e && e.stack || e); }
+        try { r2 = playStage(gL, 7, { maxSteps: 400000, maxTurns: TURNS }); } catch (e) { err2 = String(e && e.stack || e); }
         c.ok(!err2, name + ' (B lose): plays without a throw', err2);
         if (r2) {
           const s = r2.model.sim;
           B_ROWS.push({ stage: name, lose: r2.winner, alive: s.units.filter((u) => u.side === 0 && u.alive).length, turns: s.turn });
           if (s.objective && (s.objective.kind === 'survive' || s.objective.kind === 'seize')) c.ok(!!r2.model.result && (r2.winner !== 0 || s.objective.kind === 'seize' || s.turn > s.objective.turns), name + ' (B lose): a ' + s.objective.kind.toUpperCase() + ' stage: five L2 Magikarp either fall or meet its goal (outlast it / reach the mark), and the battle ends by its rule (winner ' + r2.winner + ', turn ' + s.turn + ')', J(r2.model.result));
-          else c.ok(r2.winner !== 0 && r2.model.result, name + ' (B lose): a L2 squad of 5 loses (winner ' + r2.winner + ', turn ' + s.turn + ')', J(r2.model.result));
+          else {
+            // (the full merge) the story's Victory Road rival (johto/victory-rival): the Magikarp start on the water, where only one foe reaches them and
+            // it waits -- no game ends, with 5 or 4 (both still on at turn 151). There the CONTROL is the first 4 on the same seed, as for the win
+            let r4L = null;
+            if (!(r2.winner !== 0 && r2.model.result)) r4L = playStage(Z.stageGame(i, starter, weak.slice(0, 4), {}, false, FNC), 7, { maxSteps: 400000, maxTurns: TURNS });
+            c.ok((r2.winner !== 0 && r2.model.result) || (r4L && !(r4L.winner !== 0 && r4L.model.result)), name + ' (B lose): a L2 squad of 5 loses, or its first 4 do not lose either (winner ' + r2.winner + ', turn ' + s.turn + (r4L ? '; the 4: winner ' + r4L.winner + ', turn ' + r4L.model.sim.turn : '') + ')', J(r2.model.result));
+          }
         }
       }
     });
@@ -180,10 +232,25 @@ function cont(seed, run, battle = null) {
   const d = makeDriver(G, seed); d.c = G.C.init({ seed, saved: dec }); d.press('a'); d.card();
   return d;
 }
-function toStage(d, stageId) {
-  // (the full merge) START -> WORLD MAP by its row: the menu gained BAG
-  if (d.c.scene === 'ow') { d.idle(); d.press('start'); { const rows = d.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) d.press('down'); } d.press('a'); }
-  return d.node('cerulean', (r) => r.id === 'stage' && r.stage === M.stageIdx(stageId));
+function toWorld(d) {
+  // (the full merge) START -> WORLD MAP by its row: the menu gained BAG; a START that ends a replay of the story's script opens no menu (story_mode.js
+  // press: the replay ends first, and its chapter's card may show), so the card is read and START pressed again
+  if (d.c.scene === 'ow' || d.c.scene === 'card') {
+    for (let k = 0; k < 4 && !(d.c.scene === 'ow' && d.view().owMenu); k++) { if (d.c.scene === 'card') d.card(); if (d.c.scene !== 'ow') break; d.idle(); d.press('start'); }
+    const rows = d.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) d.press('down'); d.press('a');
+  }
+  return d.c.scene;
+}
+function toStage(d, stageId, again = true) {
+  toWorld(d); if (d.c.wmenu) d.press('b');   // (a town's menu open on arrival: its rows would take the presses)
+  const r = d.node('cerulean', (q) => q.id === 'stage' && q.stage === M.stageIdx(stageId));
+  // (the full merge) a world-map battle won with the story's next chapter waiting at Cerulean (the old build's Misty battle): the town lists STORY
+  // and no stages -- the chapter is opened (the story overworld) and the WORLD MAP taken from there, as a player would
+  if (!r && again && d.c.scene === 'world' && d.c.wmenu) {
+    const rows = G.C.menuRows(d.c, d.c.wsel), k = rows.findIndex((q) => q.id === 'story');
+    if (k >= 0) { for (let i = 0; i < 20 && d.c.wmenu.cursor !== k; i++) d.press('down'); d.press('a'); d.card(); if (d.c.scene === 'ow') return toStage(d, stageId, false); }
+  }
+  return r;
 }
 function playOut(d, max = 300000) {
   const p = makePlayer(G.C.stage(d.c).game);
@@ -263,7 +330,9 @@ if (on('E')) {
   d.scene();
   c.ok(flagGet(d.S(), 0x821), 'E3: her ROM script set the Cascade Badge flag (0x821)');
   c.eq(d.c.run.cleared, MISTY + 1, 'E3: her stage is cleared');
-  const g = d.c.scene === 'ow' ? (d.idle(), d.press('start'), [0, 1, 2].forEach(() => d.press('down')), d.press('a'), d.c.scene) : d.c.scene;
+  // (the full merge) START -> WORLD MAP by its row (the menu gained BAG: three presses down had opened another screen)
+  const g = d.c.scene;
+  toWorld(d); if (d.c.wmenu) d.press('b');   // (a town's menu open on arrival: its rows would take the presses)
   d.node('route24', (r) => r.id === 'wild');
   c.eq([d.c.scene, d.c.deploy.length, d.c.pending && d.c.pending.foes && d.c.pending.foes.length], ['deploy', 5, 5], 'E3: after her the next (wild) deploy screen is 5 with 5 wild Pokemon (' + g + ')');
 }

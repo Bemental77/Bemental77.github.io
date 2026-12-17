@@ -190,19 +190,24 @@ function duelCands() {
   for (const y of [8, PH - 8 - INFO_H]) cands.push({ rects: [one(L, y), one(R, y)], set: [[L, y], [R, y]] });
   for (const x of [L, R]) for (const y0 of [8, PH - 8 - INFO_H - 40, 48]) cands.push({ tier: 1, rects: [one(x, y0), one(x, y0 + 40)], set: [[x, y0], [x, y0 + 40]] });
   for (const y of [56, 80, 34, 100]) cands.push({ tier: 2, rects: [one(L, y), one(R, y)], set: [[L, y], [R, y]] });
-  // (the full merge) then each window on its own, anywhere (the left one left of / above the right one): the story's small rooms (S.S. Anne's deck,
-  // Celadon Gym) leave no pair above that is clear of both units, and their maps do not scroll for exchangeCam to make one
-  const spots = []; for (const x of [L, 70, R]) for (let y = 8; y <= PH - 8 - INFO_H; y += 6) spots.push([x, y]);
-  for (const a of spots) for (const b of spots) {
-    if (b[0] < a[0] || (b[0] === a[0] && b[1] <= a[1])) continue;
-    const ra = one(a[0], a[1]), rb = one(b[0], b[1]);
-    if (hit(ra, rb)) continue;
-    cands.push({ tier: 3, onlyFree: true, rects: [ra, rb], set: [a, b] });   // (only when clear of everything: never a relaxed choice)
-  }
   return cands;
 }
 let DUEL_CANDS = null;                                                // (built once: the candidates depend on nothing in the view)
 const duelCandsOnce = () => DUEL_CANDS || (DUEL_CANDS = duelCands());
+/** (the full merge) when none of the pairs above is clear, each window on a place of its own, anywhere clear (4 px apart; the left one left of /
+ *  above the right one): the story's small rooms (S.S. Anne's deck, Lorelei's) leave no pair above clear of both units, and their maps do not
+ *  scroll for exchangeCam to make one. Only places already clear are paired, so this is never a relaxed choice. */
+function duelLoose(clear) {
+  const free = []; for (let x = 6; x <= PW - 6 - 100; x += 4) for (let y = 8; y <= PH - 8 - INFO_H; y += 4) if (clear(one(x, y))) free.push([x, y]);
+  const out = [];
+  for (const a of free) for (const b of free) {
+    if (b[0] < a[0] || (b[0] === a[0] && b[1] <= a[1])) continue;
+    const ra = one(a[0], a[1]), rb = one(b[0], b[1]);
+    if (!hit(ra, rb)) out.push({ tier: 3, onlyFree: true, rects: [ra, rb], set: [a, b] });
+    if (out.length >= 6000) break;                                   // (enough to choose from: a room this open has a pair above)
+  }
+  return out;
+}
 const one = (x, y) => ({ x: x - RING, y: y - 7, w: 100 + 2 * RING, h: INFO_H + 7 + RING, in: { x, y, w: 100, h: INFO_H } });
 /**
  * (b'') Where the camera frames an exchange: the camera nearest `cam0` (the one centred on the two units) from which both units are wholly in the
@@ -213,7 +218,7 @@ export function exchangeCam(cam0, a, d, mw, mh, clampCam) {
   const offs = [];
   for (const dx of [0, -16, 16, -32, 32, -48, 48, -64, 64, -80, 80]) for (const dy of [0, -16, 16, -32, 32, -48, 48]) offs.push([dx, dy]);
   offs.sort((p, q) => Math.abs(p[0]) + Math.abs(p[1]) - (Math.abs(q[0]) + Math.abs(q[1])));
-  const seen = new Set(), dc = duelCandsOnce().filter((c) => !c.onlyFree);   // (the framing as before: the pairs of tiers 0-2)
+  const seen = new Set(), dc = duelCandsOnce();
   for (const [dx, dy] of offs) {
     const cam = clampCam({ x: cam0.x + dx, y: cam0.y + dy }, mw, mh), k = cam.x + ',' + cam.y;
     if (seen.has(k)) continue; seen.add(k);
@@ -235,13 +240,13 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban =
   const G = v.gx || {};
   const res = { kc: 0, ov: 0, lost: 0, drops: 0, lv: 0, chosen: {}, before: [] };
   const order = [];
-  // (b') the units a slot would cover, counted where the camera is going (no box swaps corners while it glides); (the full merge) the cursor
-  // too: on the frame a key moves the cursor the camera has not moved yet, and a cursor judged at the old camera put a box in one
-  // corner for that frame and in the other for the rest of the glide (uiclear BREAK: the story's Victory Road)
-  const gv = v.camGoal && (v.camGoal.x !== v.cam.x || v.camGoal.y !== v.cam.y) ? { ...v, cam: v.camGoal } : v;
-  const units = unitRects(v), cur = cursorRect(gv);
-  const gl = gv !== v ? unitRects(gv) : units;
-  const keep = [...(cur ? [cur] : []), ...keepCells.map((k) => keepRect(v, k)).filter(Boolean)];   // (the kept cells where they are: an exchange waits for its camera)
+  const units = unitRects(v), cur = cursorRect(v);
+  // (b') the units a slot would cover, counted where the camera is going (no box swaps corners while it glides)
+  const gl = v.camGoal && (v.camGoal.x !== v.cam.x || v.camGoal.y !== v.cam.y) ? unitRects({ ...v, cam: v.camGoal }) : units;
+  // (the full merge) the cursor is kept clear where it is drawn AND where the camera is going: on the frame a key moves it the camera has not moved
+  // yet, and a cursor judged only where it is put a box in one corner for that frame and in the other for the glide (uiclear BREAK: Victory Road)
+  const curGoal = v.camGoal && (v.camGoal.x !== v.cam.x || v.camGoal.y !== v.cam.y) && cur ? cursorRect({ ...v, cam: v.camGoal }) : null;
+  const keep = [...(cur ? [cur] : []), ...(curGoal ? [curGoal] : []), ...keepCells.map((k) => keepRect(v, k)).filter(Boolean)];
   const placed = [];
   const fix = (id, rects, layer = 'inner') => placed.push({ id, rects, layer, fixed: true });
   const blame = (id) => { const i = order.indexOf(id); res.before = order.slice(0, i < 0 ? order.length : i).filter((x) => x !== 'msg'); };   // (the message box's side is layout's)
@@ -320,7 +325,11 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban =
   band('mxBanner', v.mx && v.mx.banner, 24, 192, 34, [52, 10, PH - 10 - 34, 31, 73]);
   if (v.clear && v.clear.lines) { const hh = 16 * Math.min(3, v.clear.lines.length) + 2; band('clear', v.clear, 32, 176, hh, [44, 10, PH - 10 - hh]); }
   // 5. the exchange's two windows (duelCands; exchangeCam has framed the two units so that they fit), and a unit's own window
-  if (v.duel) { const cands = duelCandsOnce(); move('duel', cands, (s) => { v.duel.at = s || cands[0].set; }, 'inner', 2); }
+  if (v.duel) {
+    let cands = duelCandsOnce();
+    if (!choose(cands, placed, keep, gl, 0, ban && ban.get('duel'))) cands = [...cands, ...duelLoose((r) => onPicture(r) && !placed.some((p) => p.rects.some((q) => hit(r, q))) && !keep.some((k) => hit(r, k)))];
+    const c0 = cands; move('duel', c0, (s) => { v.duel.at = s || c0[0].set; }, 'inner', 2);
+  }
   if (v.solo) {
     const xs = v.solo.side === 0 ? [10, PW - 10 - 100] : [PW - 10 - 100, 10], cands = [];
     for (const y of [8, PH - 8 - INFO_H, 48, 88]) for (const x of xs) cands.push({ rects: [one(x, y)], set: [x, y] });
@@ -367,8 +376,7 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban =
     move('terrain', cands, (s) => { if (!s) delete G.terrain; else { t.x = s.x; t.y = s.y; } });
   }
   // (c) see-through: any unit or the cursor under a box
-  const curNow = cursorRect(v);                                      // (see-through: where the cursor IS drawn this frame)
-  const under = [...(v.units || []).filter((u) => u.visible).map((u) => spriteRect(v, u)), ...(curNow ? [curNow] : [])];   // (c): the whole follower
+  const under = [...(v.units || []).filter((u) => u.visible).map((u) => spriteRect(v, u)), ...(cur ? [cur] : [])];   // (c): the whole follower
   v.boxes = placed.map((p) => ({ id: p.id, layer: p.layer, fixed: p.fixed, level: p.level | 0, rects: p.rects, see: p.rects.some((r) => under.some((u) => hit(r, u))) }));
   return res;
 }

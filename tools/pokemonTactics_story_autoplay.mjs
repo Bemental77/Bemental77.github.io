@@ -95,6 +95,12 @@ export function createAutoplay(G, d, zone, bf, { log: log0 = null, fieldScripts 
     return d.c.scene;
   }
 
+  /** (the full merge: story x ow-sight) a trainer who spotted the player on the way to a warp: the battle is played (after) and the way taken again,
+   *  as a player would (the Rocket Hideout B2F's grunt on the way to the B3F door's side; the search had taken the battle for a dead end) */
+  function spotted(here, again) {
+    if (!d.c.ow || d.c.scene === 'ow' || mk() !== here) return;
+    if (after() === 'idle' && d.c.ow && d.c.scene === 'ow' && mk() === here) { const r = again(); if (r === 'script' || r === 'scene') after(); }
+  }
   /** reach map g.n inside `area`: a depth-first search over warps and map connections, nearest first (the model put back after a dead end) */
   function reach(g, n, area) {
     const target = g + '.' + n; if (mk() === target) return true;
@@ -118,7 +124,7 @@ export function createAutoplay(G, d, zone, bf, { log: log0 = null, fieldScripts 
         const s = snap();
         let r;
         if (h.dir) r = d.exit(h.dir); else { const w = mapOf().events.warps[h.warp]; ride(w.x, w.y, true); r = d.enter(w); }
-        if (r === 'script' || r === 'scene') after();
+        if (r === 'script' || r === 'scene') after(); else spotted(here, () => (h.dir ? d.exit(h.dir) : d.enter(mapOf().events.warps[h.warp])));
         if (mk() !== here && dfs(lvl - 1)) return true;
         if (d.c.scene === 'ow' && mk() === target) return true;
         back(s);
@@ -144,7 +150,7 @@ export function createAutoplay(G, d, zone, bf, { log: log0 = null, fieldScripts 
         if (dk === here || !inA(dk) || !canReach(w.x, w.y, true)) continue;
         const key = lvl + here + '@' + d.c.ow.player.x + ',' + d.c.ow.player.y + '#' + i; if (tried.has(key)) continue; tried.add(key);
         const s = snap();
-        const r = d.enter(w); if (r === 'script' || r === 'scene') after();
+        const r = d.enter(w); if (r === 'script' || r === 'scene') after(); else spotted(here, () => d.enter(w));
         if (mk() !== here && dfs(lvl - 1)) return true;
         back(s);
       }
