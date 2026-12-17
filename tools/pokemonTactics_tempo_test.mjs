@@ -44,7 +44,9 @@ for (const seed of [1, 4]) {
 /* 3. Route 30, the scripted campaign run: the enemy phase under SKIP <= 25 % of 1x */
 function route30(speed) {
   let foe = 0;
-  const r = playCampaignStage(campaignStage('route30', { seed: 5, speed, level: 9 }), { onStep: (cc, k) => { if ((k === 'tick' || k === null) && cc.inner && cc.inner.sim && cc.inner.sim.phase === 1 && !cc.inner.sim.over) foe++; } });
+  // [meet:stage] level 6: the battle now opens a short walk apart, and at level 9 it was won in 148 enemy-phase frames, too few for SKIP's fixed floors
+  // (a faint's, the banners') to be measured against; at level 6 the enemy phases run 1108 frames at 1x
+  const r = playCampaignStage(campaignStage('route30', { seed: 5, speed, level: 6 }), { onStep: (cc, k) => { if ((k === 'tick' || k === null) && cc.inner && cc.inner.sim && cc.inner.sim.phase === 1 && !cc.inner.sim.over) foe++; } });
   return { foe, end: r.c, effects: r.effects };
 }
 {

@@ -65,7 +65,9 @@ const P = (m, a) => G.press(m, a).model;
 /* a won story stage with a member that fainted: CLASSIC loses it, CASUAL keeps it */
 function stageWith(mode, seed) {
   const idx = G.story.stages.findIndex((s) => s.id === 'route30'), node = G.region.nodes[G.C.nodeOfStage(idx)].id;
-  const roster = [{ ...newMember(pack, 155, 14), held: 0 }, { ...newMember(pack, 158, 14), held: 0 }, { ...newMember(pack, 16, 3), held: 0, hp: 1 }];   // a Pidgey at 1 HP
+  // a Pidgey at 1 HP, deployed FIRST ([meet:stage] the battle now opens a short walk from the foes, and the two L14s win it by turn 3: the Pidgey,
+  // deployed last, was never reached; deployed first, the scripted player walks it in and it falls)
+  const roster = [{ ...newMember(pack, 16, 3), held: 0, hp: 1 }, { ...newMember(pack, 155, 14), held: 0 }, { ...newMember(pack, 158, 14), held: 0 }];
   const run = { starter: 155, roster, cleared: idx, at: node, bag: {}, ...(mode ? { faint: mode } : {}) };
   let cc = G.C.init({ seed, saved: { run, battle: null, at: 0 } });
   cc = P(cc, 'a'); cc = P(cc, 'a'); cc = P(cc, 'a'); cc = P(cc, 'start');
@@ -80,7 +82,7 @@ for (const mode of ['classic', 'casual', null]) {
     const r = playCampaignStage(cc);
     const end = r.c.inner && r.c.inner.sim;
     if (!r.effects.some((e) => e.type === 'won')) continue;
-    const pidgeyDown = end && end.units.find((u) => u.id === 'P2' && !u.alive);
+    const pidgeyDown = end && end.units.find((u) => u.id === 'P0' && u.species === 16 && !u.alive);
     if (pidgeyDown) found = r;
   }
   if (!found) { c.ok(false, (mode || 'no mode') + ': no seed gave a won stage with the 1-HP Pidgey down'); continue; }
