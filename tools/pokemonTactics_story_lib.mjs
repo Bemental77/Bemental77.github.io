@@ -54,6 +54,19 @@ export async function mergedStory(a, b, c = null) {
   for (const [z, r] of Object.entries(storyManifest.regions || {})) for (const f of (r && r.parts) || []) if (!only || only.includes(f)) (parts[z] = parts[z] || []).push(rd('pokemonTactics/' + f));
   return mergeStoryParts(storyManifest, beatFiles, parts);
 }
+// [story:parts] begin -- the story as the page loads it (boot.js) from a given manifest: each zone's story.part.*.json files (story.manifest.json
+// regions[z].parts) applied (story_parts.js). parts = false: the zone's own beat file only.
+const partFilesOf = (sm, zone) => ((sm.regions && sm.regions[zone] && sm.regions[zone].parts) || []).map((f) => rd('pokemonTactics/' + f));
+export async function storyWithParts(sm, beatFiles, parts = true) {
+  if (!parts) return { storyManifest: sm, beatFiles, errors: [] };
+  const { applyStoryParts } = await tmod('story_parts.js');
+  const byZone = {};
+  for (const z of Object.keys(beatFiles)) byZone[z] = partFilesOf(sm, z);
+  const r = applyStoryParts(sm, beatFiles, byZone);
+  if (r.errors.length) throw new Error('story parts do not apply: ' + JSON.stringify(r.errors));
+  return r;
+}
+// [story:parts] end
 
 const DXY = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 /** A driver over one campaign model. Every step goes through G.press / G.tick (the game's own entry points). */
@@ -102,42 +115,45 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
       }
       if (d.skipMode && d.running() && !(d.c.ow.vm.wait && d.c.ow.vm.wait.kind === 'battle')) { d.press('start'); d.tick(); continue; }   // START: the scene skipped
       if (v.msg && (v.msg.more || v.msg.waiting)) { d.press('a'); continue; }
+      if (!v.msg && d.c.ow.vm.wait && d.c.ow.vm.wait.kind === 'button') { d.press('a'); continue; }   // [story:k3] waitbuttonpress with no box (LATIAS's cry)
       d.tick();
     }
     return 'timeout';
   };
   /** the tiles a walker may enter on the current map (collision, ledges only downhill, objects) -> BFS path of directions to (tx, ty) */
   d.path = (tx, ty) => {
-    const o = d.c.ow, m = W.map(o.map.group, o.map.num), key = (x, y) => y * m.width + x;
+    // [story:k3] the walker's height is part of the search, as town.js stepDone: a tile of another height (not 0 / 15) is a wall to a walker of height 1..14
+    const o = d.c.ow, m = W.map(o.map.group, o.map.num), key = (x, y) => y * m.width + x, sk = (k, z) => k * 16 + z;
     const occ = new Set(o.objs.filter((q) => q.vis && !q.hidden).map((q) => key(q.x, q.y)));
     for (const w of m.events.warps || []) occ.add(key(w.x, w.y));                    // a warp tile (a ladder, a mat) is stepped on only as the goal
-    const prev = new Map([[key(o.player.x, o.player.y), null]]), q = [[o.player.x, o.player.y]];
-    const zOf = new Map([[key(o.player.x, o.player.y), o.player.z | 0]]);           // the walker's elevation on the way (town.js blockedAt's rule)
     const water = M.ops.waterBehaviors || [];
-    const S0 = d.S(), surf = !!(M.ops.surfItem && S0 && S0.items && (S0.items[String(M.ops.surfItem)] | 0) > 0);   // [story:surf] town.js blockedAt's rule
+    const S0 = d.S(), surf = !!o.surf || !!(M.ops.surfItem && S0 && S0.items && (S0.items[String(M.ops.surfItem)] | 0) > 0);   // [story:surf] town.js surfOn
+    const z0 = o.player.z | 0, start = sk(key(o.player.x, o.player.y), z0);
+    const prev = new Map([[start, null]]), q = [[o.player.x, o.player.y, z0]];
+    let end = null;
     const EDGE = { up: ['n', 's'], down: ['s', 'n'], left: ['w', 'e'], right: ['e', 'w'] };   // [story:johto-rockets] town.js edgeBlocked
     const edgeOf = (x, y, dir, into) => { if (!m.inside(x, y) || (o.tiles && o.tiles[x + ',' + y])) return false; const e = M.ops.blockedEdges[m.behavior[key(x, y)]]; return !!e && e.includes(EDGE[dir][into]); };
     while (q.length) {
-      const [x, y] = q.shift(); if (x === tx && y === ty) break;
+      const [x, y, z] = q.shift(); if (x === tx && y === ty) { end = sk(key(x, y), z); break; }
       for (const [dir, [dx, dy]] of Object.entries(DXY)) {
         let nx = x + dx, ny = y + dy; if (!m.inside(nx, ny)) continue;
         const ledge = M.ops.ledges[m.behavior[key(nx, ny)]];
         if (ledge) { if (ledge !== dir) continue; nx += dx; ny += dy; if (!m.inside(nx, ny)) continue; }   // a ledge: jumped downhill only, 2 tiles
-        const k = key(nx, ny); if (prev.has(k)) continue;
+        const k = key(nx, ny);
         const goal = nx === tx && ny === ty;
-        const tk = o.tiles && o.tiles[nx + ',' + ny];                                   // [story:johto-rockets] a ROM setmetatile (town.js ow.tiles) overrides the map
         if (!goal && M.ops.blockedEdges && (edgeOf(x, y, dir, 0) || edgeOf(nx, ny, dir, 1))) continue;   // [story:johto-rockets] a one-way wall (town.js tryStep's rule)
-        if (((tk ? tk.c : m.collision[k]) || occ.has(k)) && !goal) continue;
-        const z = zOf.get(key(x, y)), e = m.elevation[k];
-        const wk = water.includes(m.behavior[k]), wh = water.includes(m.behavior[key(x, y)]);
-        if (!goal && surf && (wk || wh)) { if (m.behavior[k] === M.ops.waterfallBehavior) continue; zOf.set(k, e); prev.set(k, [x, y, dir]); q.push([nx, ny]); continue; }   // [story:surf]
-        if (!goal && (wk || (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z))) continue;
-        zOf.set(k, e === 15 || m.elevation[key(x, y)] === 15 ? z : e);
-        prev.set(k, [x, y, dir]); q.push([nx, ny]);
+        const tl = o.tiles && o.tiles[nx + ',' + ny];                  // a metatile the ROM's script set (an opened door): its collision, as town.js
+        if (((tl ? tl.c : m.collision[k]) || occ.has(k)) && !goal) continue;
+        if (water.includes(m.behavior[k]) && !(surf && m.behavior[k] !== M.ops.waterfallBehavior) && !goal) continue;   // [story:k3] water, as town.js
+        const e = m.elevation[k];
+        const wet = (i) => water.includes(m.behavior[i]), surfing = surf && (wet(k) || wet(key(x, y)));   // [story:surf] as town.js
+        if (!surfing && !ledge && z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z && !goal) continue;
+        const nz = e !== 15 && m.elevation[key(x, y)] !== 15 ? e : z, s2 = sk(k, nz); if (prev.has(s2)) continue;
+        prev.set(s2, [x, y, z, dir]); q.push([nx, ny, nz]);
       }
     }
-    let k = key(tx, ty); if (!prev.has(k)) return null;
-    const out = []; while (prev.get(k)) { const [x, y, dir] = prev.get(k); out.unshift(dir); k = key(x, y); }
+    if (end === null) return null;
+    const out = []; let s = end; while (prev.get(s)) { const [x, y, z, dir] = prev.get(s); out.unshift(dir); s = sk(key(x, y), z); }
     return out;
   };
   /** walk to (tx, ty) on this map; stops when a script starts or the map changes -> 'there' | 'script' | 'map' | 'nopath' | 'scene' */
@@ -249,7 +265,13 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
   /** talk to object `id`: walk beside it, face it, A, play the scene */
   d.talk = (id, answer = null) => {
     const o = d.c.ow.objs.find((q) => q.id === id); if (!o) return 'noobject';
-    for (const [dir, [dx, dy]] of [['up', [0, 1]], ['down', [0, -1]], ['left', [1, 0]], ['right', [-1, 0]]]) {
+    const sides = [['up', [0, 1]], ['down', [0, -1]], ['left', [1, 0]], ['right', [-1, 0]]];
+    // [story:k3] already beside it: just face it; a side cell that is a wall is never stood on (path() lets a walk END on a wall: the walk
+    // stops short of it and the A press then faces nothing -- an item ball beside a wall)
+    { const p = d.c.ow.player, here = sides.find(([, [dx, dy]]) => p.x === o.x + dx && p.y === o.y + dy); if (here) { d.face(here[0]); d.press('a'); return d.scene(answer); } }
+    const m0 = W.map(d.c.ow.map.group, d.c.ow.map.num), wall = (x, y) => { const t = d.c.ow.tiles && d.c.ow.tiles[x + ',' + y]; return !m0.inside(x, y) || !!(t ? t.c : m0.collision[y * m0.width + x]); };
+    // open sides first; a wall side last (a clerk across a counter: the walk ends in front of the counter, facing it)
+    for (const [dir, [dx, dy]] of [...sides.filter(([, [dx, dy]]) => !wall(o.x + dx, o.y + dy)), ...sides.filter(([, [dx, dy]]) => wall(o.x + dx, o.y + dy))]) {
       const p = d.path(o.x + dx, o.y + dy); if (!p) continue;
       const r = d.walk(o.x + dx, o.y + dy); if (r !== 'there') return r;
       d.face(dir); d.press('a'); return d.scene(answer);

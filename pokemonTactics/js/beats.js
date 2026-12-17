@@ -19,6 +19,7 @@ import { checkBeatFile } from './story_contract.js';
 export function condHolds(c, S) {
   if (!c) return true;
   if (Array.isArray(c.all)) return c.all.every((x) => condHolds(x, S));
+  if (Array.isArray(c.any)) return c.any.some((x) => condHolds(x, S));          // [story:k3]
   if ('seen' in c) return (S.seen || []).includes(c.seen);
   if ('flag' in c) return flagGet(S, c.flag) === c.set;
   const v = varRaw(S, c.var);

@@ -26,6 +26,9 @@ const settled = [];
 for (let k = 0; k <= N; k++) {
   const S = M.settle({ cleared: k, starter: 4, seed: 1 });
   settled.push(S);
+  // [story:k3] a part chapter behind a ROM gate (`when`: a badge another part's chapters give) that the settled run has not reached: the story waits
+  const wc = k >= want0.length && want[k] ? B.chapterOf(want[k]) : null;
+  if (wc && wc.when && !B.cond(wc.when, S)) { c.eq(S.chapterId, null, 'cleared ' + k + ': chapter ' + wc.id + ' waits on its ROM gate ' + J(wc.when)); continue; }
   c.eq(S.chapterId, want[k], 'cleared ' + k + ': the story waits in chapter ' + want[k]);
   for (const ch of B.chapters) {
     if (ch.optional) continue;                                       // [story:parts] a side chapter is the player's to walk: never settled

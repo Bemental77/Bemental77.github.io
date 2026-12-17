@@ -15,9 +15,10 @@
 
 import { createTown, newStory, inArea, FADE_STEPS } from './town.js';
 import { loadBeats } from './beats.js';
-import { flagSet, varRaw } from './script_vm.js';
+import { flagSet, flagGet, varRaw } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { MAX_ROSTER } from './progress.js';   // [story:wild]
+import { levelUpMoves } from './units.js';                      // [story:k3] partyMove
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -30,7 +31,7 @@ export function stdAddr(rom, ops, v) {
   const o = ops.stdStrings + 4 * v, a = ((rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0) - 0x08000000;
   return a > 0 && a < rom.length ? a : 0;
 }
-export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, fieldMove = null /* [story:full-2] */ }) {
+export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, fieldMove = null /* [story:full-2] */, pack = null /* [story:k3] */ }) {
   const B = loadBeats(beatFile);
   const stageIds = manifest.stages.map((s) => s.id);
   const stageIdx = (sid) => stageIds.indexOf(sid);
@@ -49,6 +50,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   const noStage = new Set(beatFile.noStage || []);
   const wildJoin = new Set(beatFile.wildJoin || []);   // [story:wild]
   const starters = manifest.starters || null;
+  // [story:side] a side stage (manifest stage `side: true`) is fought when a chapter that lists it is open, whatever `cleared` says (campaign.js)
+  const sideOpen = (i, S) => !!(manifest.stages[i] && manifest.stages[i].side === true && S && B.chapters.some((ch) => (ch.stages || []).includes(stageIds[i]) && B.open(ch, S)));
 
   // the hooks see the model of the call in progress (set by each entry point; never kept between calls)
   let cur = null;
@@ -89,13 +92,25 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       },
       // [story:full-2] SITE RULE (RULES.md "The story"): an HM is a field key, not a move slot -- checkpartymove answers with the first roster member whose
       // species can learn the move by the ROM's TM/HM table while that HM is in the story bag (the script itself checks the badge); 6: none
-      // [story:johto-rockets] (merged with story:johto-2's rule) a ROM whose ops table has no machine items (SoulGold's emer table: no tmItem0) names its
-      // field moves in ops.fieldMoves: usable when the bag holds that HM and its badge flag is set
+      // [story:johto-2] (merge v3b) an engine that names its field moves (ops.fieldMoves: SoulGold) keeps the johto-2 rule: usable when the story bag
+      // holds the HM and its badge flag is set; any other engine: the full-2 rule above
       partyMove: (move) => {
-        const k = cur && cur.c && cur.c.run && Array.isArray(cur.c.run.roster) && fieldMove ? fieldMove(cur.c.run.roster, move, cur.S.items || {}) : 6;
         const fm = ops.fieldMoves && ops.fieldMoves[move];
-        if (k !== 6 || !fm || !cur || !cur.S) return k;
-        const S = cur.S; return (S.items && (S.items[String(fm.item)] | 0) > 0) && (!fm.flag || !!(S.flags && S.flags[fm.flag])) ? 0 : 6;
+        if (fm) { if (!cur) return 6; const S = cur.S; return (S.items && (S.items[String(fm.item)] | 0) > 0) && (!fm.flag || flagGet(S, fm.flag)) ? 0 : 6; }
+        const r = cur && cur.c && cur.c.run && Array.isArray(cur.c.run.roster) && fieldMove ? fieldMove(cur.c.run.roster, move, cur.S.items || {}) : 6;
+        if (r !== 6) return r;
+        // [story:k3] (merge v3b: after the full-2 rule) the first of the six deployable members that knows the move at its level, or whose species the
+        // ROM lets learn it from a TM / HM the story bag holds (STRENGTH, the 4-POINTS ISLE EARTHQUAKE); 6 = none
+        if (!cur || !cur.c.run || !Array.isArray(cur.c.run.roster) || !pack) return 6;
+        const items = (cur.S && cur.S.items) || {}, k = (pack.machines || []).findIndex((m) => m && m.move === move);
+        const tm = k >= 0 && Number.isInteger(ops.tmItem0) ? (items[String(ops.tmItem0 + k)] | 0) > 0 : false;
+        const roster = cur.c.run.roster;
+        for (let i = 0; i < Math.min(6, roster.length); i++) {
+          const m = roster[i], sp = pack.species[m.species];
+          if (!sp) continue;
+          if (levelUpMoves(pack, m.species, m.level).includes(move) || (tm && (sp.teachable || []).includes(move))) return i;
+        }
+        return 6;
       },
     },
   });
@@ -142,9 +157,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     // [story:full-2] the hooks (the story bag, the party) read the state being run and ITS run (`run`: the party a field move is checked on), never
     // the model of the last call (a stale one answered Cut's checkpartymove from another run's party)
     const keep = cur; cur = { c: { run }, S, names: keep ? keep.names : { player: '', rival: '' }, given: [], replay: false, fx: [] };
-    // [story:parts] b.answers: the answers, in order, a headless run gives the beat's list choices (a quiz whose ROM default asks again: Blackthorn's Elder)
+    // [story:parts] b.answers: the answers, in order, a headless run gives the beat's choices -- a list (a quiz whose ROM default asks again: Blackthorn's
+    // Elder) and, [story:johto-2], a yes / no box (Goldenrod's Radio Quiz: the ROM's own right answers); a yes / no box past the list answers YES
     const ans = Array.isArray(b.answers) ? b.answers.slice() : null;
-    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' ? 1 : ans && ans.length ? ans.shift() | 0 : w.def | 0);   // the run's own starter
+    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : ans && ans.length ? ans.shift() | 0 : w.choice === 'yesno' ? 1 : w.def | 0);   // the run's own starter
     const battle = (w) => { const i = trainerStage.get(w.tb ? w.tb.trainer : -1); return i === undefined || won(i) ? 'won' : null; };
     let r = town.runHeadless(ow, S, addr, ctx, { trig, follow: false, answer, battle });
     // [story:full-2] a beat's `chain`: the triggers the player sets off next on the same map, run on at once (no map load between: the temp flags a
@@ -173,9 +189,16 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   /** THE MIGRATION / SKIP: a run with `cleared` stages won and no story state (a save of schema 1-4) -> the story state a player who played to there
    *  would have: every beat before the first stage still to win, in order, run headless; the stages' trainers beaten. Pure (the ROM's scripts). */
   function settle(run) {
+    // [story:johto-2] the hooks see the settled story while it runs (the bag: a ROM `checkitem` of an item an earlier beat gave -- Route 36's
+    // Squirtbottle -- answers as the player's bag would; before, the hooks saw no state and every checkitem failed)
+    const prev = cur;
+    try { return settle0(run); } finally { cur = prev; }
+  }
+  function settle0(run) {
     const k = run.cleared | 0, S = freshStory(run.seed || 1);
+    cur = { c: {}, S, names: { player: '', rival: rivalName() }, given: [], replay: false, fx: [] };   // [story:johto-2]
     let lastAt = null;
-    const openAt = B.chapters.findIndex((ch) => (ch.stages || []).some((sid) => stageIdx(sid) >= k));
+    const openAt = B.chapters.findIndex((ch) => !ch.optional /* [story:side] a side chapter's stages never hold the main story */ && (ch.stages || []).some((sid) => stageIdx(sid) >= k));
     for (let ci = 0; ci < B.chapters.length; ci++) {
       const ch = B.chapters[ci];
       if (openAt >= 0 && ci > openAt) break;
@@ -219,6 +242,37 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     enterAt(c, ch.start, ch);
     card(c, ch, 'ow');
     fx.push({ type: 'storyStart', region: id, chapter: ch.id });
+  }
+  /** [story:k3] SITE CHOICE: a legendary is fought WHERE IT STANDS -- the battle field is cut from the overworld map the scene runs on: the player's
+   *  cell, the Pokemon's (the object or sign the player faces; else the nearest shown object: a coord event's), the rect around both (at most
+   *  15 x 13, inside the map). The Pokemon stands on the nearest open cell when its own is a wall (a statue). -> { map, rect, player, foe } | null */
+  function legendField(ow) {
+    if (!ow || !ow.map) return null;
+    const m = world.map(ow.map.group, ow.map.num), p = ow.player, D = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir] || [0, 1];
+    const open = (x, y) => m.inside(x, y) && !m.collision[y * m.width + x] && !(x === p.x && y === p.y);
+    const fx0 = p.x + D[0], fy0 = p.y + D[1], shown = (ow.objs || []).filter((o) => o.vis && !o.gone);
+    let foe = shown.find((o) => o.x === fx0 && o.y === fy0) || null;
+    if (!foe && !(m.inside(fx0, fy0) && m.collision[fy0 * m.width + fx0])) foe = shown.slice().sort((a, b) => (Math.abs(a.x - p.x) + Math.abs(a.y - p.y)) - (Math.abs(b.x - p.x) + Math.abs(b.y - p.y)))[0] || null;
+    let [fx, fy] = foe ? [foe.x, foe.y] : [fx0, fy0];
+    if (!open(fx, fy)) {
+      const seen = new Set([fx + ',' + fy]), q = [[fx, fy]]; let hit = null;
+      while (q.length && !hit) { const [x, y] = q.shift(); for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (seen.has(k) || !m.inside(nx, ny) || Math.abs(nx - fx) + Math.abs(ny - fy) > 6) continue; seen.add(k); if (open(nx, ny)) { hit = [nx, ny]; break; } q.push([nx, ny]); } }
+      if (!hit) return null;
+      [fx, fy] = hit;
+    }
+    // [story:surf] a player surfing up to a Pokemon on the water (DREAD MOUNTAIN's KYOGRE): the side enters from the nearest shore, so a unit that
+    // cannot swim has ground to stand on
+    let px = p.x, py = p.y;
+    const wet = (x, y) => (ops.waterBehaviors || []).includes(m.behavior[y * m.width + x]);
+    if (m.inside(px, py) && wet(px, py)) {
+      const seen = new Set([px + ',' + py]), q = [[px, py]]; let hit = null;
+      while (q.length && !hit) { const [x0, y0] = q.shift(); for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const nx = x0 + dx, ny = y0 + dy, k = nx + ',' + ny; if (seen.has(k) || !m.inside(nx, ny) || m.collision[ny * m.width + nx]) continue; seen.add(k); if (!wet(nx, ny) && Math.abs(nx - fx) + Math.abs(ny - fy) <= 20) { hit = [nx, ny]; break; } q.push([nx, ny]); } }
+      if (hit) [px, py] = hit;
+    }
+    const span = (a, b, size, max) => { const w = Math.min(max, Math.max(size, Math.abs(a - b) + 3)); let s = Math.round((a + b) / 2 - w / 2); s = Math.max(0, Math.min(s, max - w)); return [s, w]; };
+    const [x, w] = span(px, fx, 15, m.width), [y, h] = span(py, fy, 13, m.height);
+    if (!(px >= x && px < x + w && fx >= x && fx < x + w && py >= y && py < y + h && fy >= y && fy < y + h)) return null;
+    return { map: { group: ow.map.group, num: ow.map.num }, rect: { x, y, w, h }, player: [px, py], foe: [fx, fy] };
   }
   /** the chapters that may be walked at a world node now (the world map's STORY row) */
   function storyRows(c, nodeId) {
@@ -281,7 +335,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       if (e.type === 'battle' && e.tb && e.tb.wild) {             // [story:legend] a legendary's battle (special 0x138): a WILD battle of that one Pokemon
         const node = (B.chapterOf(S.side || S.chapterId) || {}).node;
         if (c.replay) { handle(c, town.battleDone(c.ow, S, 'won'), api, fx); continue; }
-        if (!c.run || !api.toWild || !node || !api.toWild(node, [{ species: e.tb.wild.species, level: e.tb.wild.level }], { recruit: !e.tb.resultVar /* [story:full-2] the Tower ghost */ })) {
+        if (!c.run || !api.toWild || !node || !api.toWild(node, [{ species: e.tb.wild.species, level: e.tb.wild.level }], { recruit: !e.tb.resultVar /* [story:full-2] the Tower ghost */, field: legendField(c.ow) /* [story:k3] its own field */ })) {
           // [story:wild] (v3 merge) a zone whose beat file has a `wildJoin` list (Johto's Rockets' span: the red Gyarados, the hideout's Electrodes)
           // and no wild field on the chapter's node: the ROM script goes on as after a won battle, and a species the list names joins the run (the
           // recruit path: only while the roster has room); any other is passed as beaten
@@ -303,7 +357,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         const i = trainerStage.has(e.tb.trainer) ? trainerStage.get(e.tb.trainer) : -1;
         if (c.replay) { const r = town.battleDone(c.ow, S, 'won'); handle(c, r, api, fx); continue; }
         if (i < 0 && noStage.has(e.tb.trainer)) { const r = town.battleDone(c.ow, S, 'won'); fx.push({ type: 'storyNoStage', trainer: e.tb.trainer }); handle(c, r, api, fx); continue; }
-        if (!c.run || i < 0 || i > c.run.cleared) {
+        if (!c.run || i < 0 || (i > c.run.cleared && !sideOpen(i, S))) {   // [story:side]
           const r = town.battleDone(c.ow, S, 'refuse');
           c.owNote = { text: api.word(i < 0 ? 'storyNoStage' : 'storyLater') };
           fx.push({ type: 'storyRefused', stage: i, trainer: e.tb.trainer });
@@ -335,6 +389,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     // [story:parts] a side chapter being walked: back to the world map once its own `until` holds (the main chapter's place is kept)
     if (S.side) {
       const sc = B.chapterOf(S.side);
+      // [story:k3] a side chapter left by the ROM's own way out (the ferry home lands off its area): the world map again, not done
+      if (sc && !B.done(sc, S) && sc.area && sc.area.length && c.ow.map && !inArea(sc.area, c.ow.map) && !c.ow.pending) { S.side = null; fx.push({ type: 'storyLeave', chapter: sc.id }); if (c.run) { c.ow = null; api.toWorld(false); } return; }
       if (sc && !B.done(sc, S)) return;
       if (sc && !S.done.includes(sc.id)) S.done.push(sc.id);
       S.side = null;
@@ -428,7 +484,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   function battleDone(c, result, api, fx) {
     const S = bind(c, api, fx);
     c.owBattle = null; c.scene = 'ow';
-    handle(c, town.battleDone(c.ow, S, result), api, fx);
+    // [story:k3] a wild Pokemon the player took into the roster after the win is CAUGHT for the ROM's script (LATIAS: caught -> LATIOS waits)
+    const w = c.ow && c.ow.vm && c.ow.vm.wait, caught = result === 'won' && !!(w && w.wild) && c.caught === w.wild.species; c.caught = null;
+    handle(c, town.battleDone(c.ow, S, result, caught), api, fx);
   }
   function stageCleared(c, i, fromOw) {
     const S = SOf(c); if (!S) return;

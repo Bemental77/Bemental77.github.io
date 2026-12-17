@@ -57,7 +57,8 @@ c.eq(bf.chapters.slice(at, at + part.chapters.length).map((ch) => ch.id), part.c
 c.eq(bf.chapters[at].requires, [bf.chapters[at - 1].id], 'the first chapter\'s \'@prev\' is the chapter before it (' + bf.chapters[at - 1].id + ')');
 const G = await buildJohtoGame({ parts: true });
 const R = G.regions[JOHTO], M = R.storyMode, rom = R.kit.rom, W = R.world, pack = R.pack;
-const K0 = R.story.stages.findIndex((s) => s.id === part.stages[0].id);
+const K0 = R.story.stages.findIndex((s) => s.id === part.stages[0].id), KEND = K0 + part.stages.length;   // (story merge) the span's stages: [K0, KEND)
+const NEXT = (bf.chapters[bf.chapters.findIndex((ch) => ch.id === part.chapters[part.chapters.length - 1].id) + 1] || {}).id || null;   // (story merge) the next part's first chapter: the play stops there
 c.eq(R.story.stages.map((s) => s.id).slice(K0, K0 + part.stages.length), part.stages.map((s) => s.id), 'the game has the part\'s stages in the story\'s order');
 c.eq(M.B.chapters.map((ch) => ch.id), bf.chapters.map((ch) => ch.id), 'the game plays the merged chapters');
 
@@ -186,10 +187,10 @@ function priorSpan(S) {
     onCard: (cid) => grab(d, 'card_' + cid),
     onMsg: (id) => grab(d, 'msg_' + id),
   });
-  const r = AP.play();
+  const r = AP.play({ stopAt: NEXT });
   fs.writeFileSync(path.join(shots, 'rockets_autoplay.log'), r.log.join('\n') + '\n');
-  c.ok(r.done, 'the span is played to the end of the story (the autoplay log is written beside the pictures)', r.log.slice(-6).join(' | '));
-  c.eq(d.c.run.cleared, R.story.stages.length, 'every stage of the story is won (' + R.story.stages.length + ')');
+  c.ok(NEXT ? r.chapter === NEXT : r.done, 'the span is played to its end' + (NEXT ? ', the next part\'s first chapter (' + NEXT + ') opening' : '') + ' (the autoplay log is written beside the pictures)', r.log.slice(-6).join(' | '));
+  c.eq(d.c.run.cleared, KEND, 'every stage of the story up to the span\'s end is won (' + KEND + ')');
   c.eq(seenCh, part.chapters.map((ch) => ch.id), 'every chapter of the part is played, in order');
   const seen = new Set(d.S().seen), must = part.chapters.flatMap((ch) => ch.beats).filter((b) => !b.optional).map((b) => b.id);
   c.eq(must.filter((id) => !seen.has(id)), [], 'every beat of the part that is not optional is seen');
@@ -203,12 +204,12 @@ function priorSpan(S) {
   c.ok(!!S.flags[0x392], 'flag 0x392 is set: the Rockets are gone from Goldenrod and the Radio Tower');
   c.ok([691, 881, 705, 588, 583].every((it) => (S.items[String(it)] | 0) > 0), 'HM Whirlpool, the Red Scale, the Mega Ring, TM07 and TM02 are in the bag, given by the ROM\'s own scripts', J(S.items));
   c.ok((S.items['880'] | 0) + (S.items['883'] | 0) === 1, 'one wing, the one chosen at the Director\'s two-row list', J(S.items));
-  d.press('select'); if (d.c.scene === 'chron') { d.tick(); grab(d, 'chronicle'); c.ok(d.view().chron.rows.length >= 60, 'the Chronicle lists the beats seen', d.view().chron.rows.length); d.press('b'); }
+  d.press('select'); if (d.c.scene === 'chron') { d.tick(); grab(d, 'chronicle'); c.ok(d.view().chron.total >= 60, 'the Chronicle lists the beats seen (its EVENTS total; a page shows LOG_ROWS)', d.view().chron.total); d.press('b'); }
   console.log('played ' + seenCh.length + ' chapters, ' + r.fights + ' fights, ' + Math.round((Date.now() - t0) / 1000) + ' s');
 }
 
 // 6. every save of the span continues, its progress kept
-for (let k = K0; k <= R.story.stages.length; k++) {
+for (let k = K0; k <= KEND; k++) {
   const s = saveAt(k);
   c.ok(!!s, 'a Johto save of ' + k + ' stages won loads');
   const d = makeDriver(G, 11, JOHTO); d.c = G.C.init({ seed: 11, saved: s }); d.press('a');

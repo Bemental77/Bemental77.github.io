@@ -97,7 +97,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         // [mapx:stage] fog + waves only when the battle's features hold 'mapx' (a battle saved before it: none)
         // [catch] cx = { dex, barred, dungeon } (campaign.js stageGameOf): the battle's dex snapshot, the starter families, a dungeon map (read only under 'catch')
         stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) }, ...(cx || {}) }); },
-        wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, feat, ...(cx || {}) }),
+        wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}, field = null) => buildWildStage(zk, { field: field ? { id: 'wild-story', ...field } : rg.nodes[nodeIdx].field, foes, members, bag, plain, feat, ...(cx || {}) }),   // [story:k3] (field: a legendary's own field)
       };
       const bf = beatFiles && beatFiles[id];
       if (bf && OPS[bf.engine] && (bf.rom || 'sg') === romOf(id)) {
@@ -122,7 +122,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
             if (k < 0 || !(ops.tmItem0 > 0) || !((items[String(ops.tmItem0 + k)] | 0) > 0)) return 6;
             const i = roster.findIndex((m) => P.species[m.species] && (P.species[m.species].teachable || []).includes(move));
             return i < 0 ? 6 : i;
-          } });
+          },
+          pack: P /* [story:k3] partyMove */ });
       }
       delete regionErrors[id];
     } catch (e) { if (!order.length && id === all[0]) throw e; regionErrors[id] = String((e && e.message) || e); }

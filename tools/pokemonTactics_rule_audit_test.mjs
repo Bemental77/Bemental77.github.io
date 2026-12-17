@@ -119,7 +119,9 @@ const SKEYS = ['.parts', '.parts[]',   // [story:parts] a zone's story parts: fi
   // [story:parts] a zone's story parts (story.part.<name>.json, story_parts.js) and a stage's open floor (field.js: rectangles of map cells)
   '.parts', '.parts[]', '.stages[].open', '.stages[].open[][]',
   // [story:johto-rockets] a stage trainer's other ROM trainer ids for the same battle (Pryce per badge count, the friend as Gold or Crystal: numbers)
-  '.stages[].trainers[].alias', '.stages[].trainers[].alias[]'];
+  '.stages[].trainers[].alias', '.stages[].trainers[].alias[]',
+  // [story:k3] a stage's opened doors (stage_doors.js: ROM script file offsets, numbers only) and a SIDE stage (`side: true`, campaign.js sideStage)
+  '.stages[].doors', '.stages[].doors[]', '.stages[].side'];
 const zoneIds = storyM.schema === 2 ? Object.keys(storyM.regions) : [];
 const unzone0 = (p) => { const m = /^\.regions\.([a-z0-9-]+)(\..*)?$/.exec(p); return m && zoneIds.includes(m[1]) ? (m[2] || '.regions') : p; };
 const unzone = (p) => unzone0(p).replace(/^\.rivals\.[a-z0-9-]+/, '.rivals.<id>');
@@ -152,7 +154,7 @@ const SENUM = { '.world.nodes[].kind': ['town', 'route', 'dungeon'], '.starters.
   '.stages[].objective.kind': ['rout', 'boss', 'seize', 'defend', 'survive'], '.stages[].trainers[].ai': ['charge', 'hold', 'zone', 'guard', 'boss'] };   // [genre:stage]
 // a trainer's rival meeting names one of its zone's meetings
 for (const id of zoneIds) for (const st of storyM.regions[id].stages || []) for (const t of st.trainers) if (t.rival !== undefined) c.ok(!!(storyM.regions[id].rivals && storyM.regions[id].rivals[t.rival]), 'zone ' + id + ' stage ' + st.id + ': rival meeting ' + t.rival + ' exists');
-const SFILE = { '.beats': /^story\.beats\.[a-z0-9-]+\.json$/, '.parts[]': /^story\.part\.[a-z0-9-]+(\.[a-z0-9-]+)?\.json$/ };   // [story:parts] a part file's name   // [story] a beat file's name, nothing else
+const SFILE = { '.beats': /^story\.beats\.[a-z0-9-]+\.json$/, '.parts[]': /^story\.part\.[a-z0-9-]+(\.[a-z0-9-]+)?\.json$/ };   // [story:parts] a part file's name (story_parts.js PART_FILE)   // [story] a beat file's name, nothing else
 c.eq(sStrings.filter(([p, v]) => !(SIDS.includes(p) || (SENUM[p] && SENUM[p].includes(v)) || (SFILE[p] && SFILE[p].test(v)))), [], 'story.manifest.json strings are only ids (zone / stage / node ids, a node kind, the site-starter and stitched-picture flags, an objective kind and an AI tag): no names, no story text, no parties');
 const zonesM = storyM.schema === 2 ? storyM.order.map((id) => storyM.regions[id]) : [storyM];
 c.ok(zonesM.every((Z) => Z.world.nodes.every((n) => (n.stages || []).every((id) => Z.stages.some((x) => x.id === id))) && Z.world.nodes.some((n) => n.id === Z.world.start)), 'every id a zone\'s world names is a stage / node id of that zone');
@@ -169,6 +171,7 @@ c.ok(/putImageData/.test(boot) && !/fillRect|fillText|drawImage|strokeRect/.test
 const fetched = [...boot.matchAll(/json\(new URL\('([^']+)'/g)].map((m) => m[1]);
 c.eq(fetched, ['../stage.manifest.json', '../story.manifest.json', '../../pokemonarena/text_manifest.json', '../', '../'], 'boot.js fetches only the stage manifest, the story manifest, the Arena text manifest (the ROM through romfetch.js), the beat files the story manifest names (\'../\' + regions[z].beats) and its story parts (\'../\' + regions[z].parts[], story_parts.js PART_FILE)');
 c.ok(/filter\(\(f\) => PART_FILE\.test\(f\)\)/.test(boot), 'boot.js fetches a story part only when its name is a part file\'s (PART_FILE)');
+c.ok(/json\(new URL\('\.\.\/' \+ f, import\.meta\.url\)\)/.test(boot) && /Array\.isArray\(r\.parts\)/.test(boot) && /filter\(\(f\) => typeof f === 'string'\)/.test(boot), 'boot.js builds a story part\'s URL only from story.manifest.json regions[z].parts[] (file names the MANIFEST check holds to story.part.<name>.json)');   // [story:parts]
 c.ok(/json\(new URL\('\.\.\/' \+ r\.beats, import\.meta\.url\)\)/.test(boot) && /typeof r\.beats === 'string'/.test(boot), 'boot.js builds a beat file\'s URL only from story.manifest.json regions[z].beats (a file name the MANIFEST check holds to story.beats.<zone>.json)');
 // [story] every beat file in the tree: ids, map numbers, ROM var / flag numbers and coordinates only -- no ROM text, no names, no pixels
 for (const fn of fs.readdirSync(DIR).filter((f) => /^story\.(beats|part)\..+\.json$/.test(f))) {   // [story:parts] a part file too

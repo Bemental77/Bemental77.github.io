@@ -169,7 +169,7 @@ function opening(d, pick, shot) {
   const f6 = fxs(d);
   c.eq(beatsOf(f6), ['exp-share', 'violet-arrival', 'sprout2', 'sprout-rival', 'elder-li', 'falkner', 'egg-call', 'aide-egg', 'kimono'], 'chapter 6, Violet: the gate, Sprout Tower, Elder Li, Falkner, the Egg, the Kimono house', J(f6));
   c.eq([d.c.run.cleared, d.S().chapterId], [7, null], 'the Johto story is played through: 7 stages won (the friend .. Falkner), no chapter left');
-  d.press('select'); if (d.c.scene === 'chron') { d.tick(); grab(d, 'chronicle'); c.ok(d.view().chron.rows.length >= 20, 'the Chronicle lists the beats seen', d.view().chron.rows.length); d.press('b'); }
+  d.press('select'); if (d.c.scene === 'chron') { d.tick(); grab(d, 'chronicle'); c.ok(d.view().chron.total >= 20, 'the Chronicle lists the beats seen (its EVENTS total; a page shows LOG_ROWS)', d.view().chron.total); d.press('b'); }
   c.eq(M.stops(), [], 'no command the VM does not know was met');
 }
 

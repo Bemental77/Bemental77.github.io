@@ -39,7 +39,7 @@
 //             when?: Cond, optional?: bool   ([story:parts] story_parts.js: a ROM gate besides `requires`; a side chapter)
 // Beat.chain?: [trigger ...]   ([story:full-2]) the triggers the player sets off next on the same map; a headless run (settle, a world-map clear) runs them on
 //             at once after the beat's own, with no map load between (temp flags stay)
-// Cond = { var, op: '=='|'>='|'!=', value } | { flag, set: bool } | { all: [Cond] } | { seen: beatId }
+// Cond = { var, op: '=='|'>='|'!=', value } | { flag, set: bool } | { all: [Cond] } | { any: [Cond] } ([story:k3]) | { seen: beatId }
 // BeatFile = { schema: 1, zone, rom: 'uv'|'sg', engine: 'frlg'|'emer', start: { map, x, y, dir }, chapters: [Chapter] }
 
 export const CONTRACT_VERSION = 1;
@@ -79,6 +79,7 @@ function triggerOk(t) {
 export function condOk(c) {
   if (!c || typeof c !== 'object') return false;
   if (Array.isArray(c.all)) return c.all.every(condOk);
+  if (Array.isArray(c.any)) return c.any.length > 0 && c.any.every(condOk);     // [story:k3] one of (the Catacombs' three statues: the one the room chose)
   if ('seen' in c) return typeof c.seen === 'string';
   if ('flag' in c) return Number.isInteger(c.flag) && typeof c.set === 'boolean';
   return Number.isInteger(c.var) && ['==', '>=', '!=', '<'].includes(c.op) && Number.isInteger(c.value);
