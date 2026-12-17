@@ -19,7 +19,8 @@ const roster = [4, 7, 1, 16, 19, 25].map((s) => P.newMember(K.pack, s, 40));
 const run = { starter: 4, roster, cleared: MISTY, at: 'cerulean', bag: {}, region: ZONE };
 const dec = P.decodeSave(K.pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run, battle: null, at: 1 }), G.story.stages.length, G.saveWorld);
 const d = makeDriver(G, 14); d.c = G.C.init({ seed: 14, saved: dec }); d.press('a'); d.card();
-const menu = () => { if (d.c.scene === 'ow') { d.idle(); d.press('start'); for (let i = 0; i < 3; i++) d.press('down'); d.press('a'); } };
+// (the full merge) START -> WORLD MAP by its row: the menu gained BAG
+const menu = () => { if (d.c.scene === 'ow') { d.idle(); d.press('start'); { const rows = d.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) d.press('down'); } d.press('a'); } };
 menu();
 if (!d.node('cerulean', (r) => r.id === 'stage' && r.stage === MISTY)) throw new Error('no Misty row: ' + d.c.scene);
 const deployed = d.c.deploy.length;

@@ -150,7 +150,7 @@ export function meetStage({ raw, anchors, units, feat = [], objective = null }) 
     return finish('foe', anchors[0], hit[1], moveTo(cand), { trainer: k, cell: cand });
   }
   // 'you': your deploy area walks up from the stage's entry
-  // (merge v1.1.0) a stage whose ROM entry is no cell a ground walker stands on (Ultra Violet's Bond Bridge east: its entry cell is water, behaviour 0x15)
+  // (the full merge) a stage whose ROM entry is no cell a ground walker stands on (Ultra Violet's Bond Bridge east: its entry cell is water, behaviour 0x15)
   // walks from your first tile instead -- from the entry the order was empty, and the opening stayed 2 cells from a foe with the band in reach
   const order0 = walkOrder(terrain, feat, anchors[0]), order = order0.length ? order0 : walkOrder(terrain, feat, o0.you[0]);
   const hit = search(order, (c) => open(c, foes));

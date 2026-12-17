@@ -12,7 +12,7 @@
 //   'ballblock' [ballblock] a Poke Ball thrown at a TRAINER's Pokemon is blocked as the ROM blocks it (Cmd_handleballthrow BATTLE_TYPE_TRAINER ->
 //            BattleScript_TrainerBallBlock, and the bag's BattleUseFunc_PokeBallEtc RemoveBagItem first): the ball is spent and the thrower's action is
 //            spent ('finishaction'); nothing else happens. A battle saved without it keeps the old site rule (the lines only, nothing spent)
-//   'curve2' (merge v1.1.0) the difficulty curve's patches added in v1.1.0 (curve.js `since`): Ultra Violet's Route 22 rival, now right after the lab,
+//   'curve2' (the full merge) the difficulty curve's patches added by the full merge (curve.js `since`): Ultra Violet's Route 22 rival, now right after the lab,
 //            at L4 (L1 under 'act'; RULES.md "Difficulty curve"). A battle saved before (no 'curve2' in its list: v1.0.6's Route 22 rival at the ROM's L9) keeps its levels, so its
 //            command log replays
 //   'items3' the wider ITEM action (item_use.js: an adjacent ally, cures, Revive, X items, Dire Hit, PP items, escape items; a loss keeps the bag)
@@ -41,7 +41,7 @@
 //            buildCampaignStage), you coming in on the side of the stage's ROM entry. No sim rule reads it: a battle saved without it keeps the stage's rect
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['act', 'ballblock' /* [ballblock] */, 'break', 'carry' /* [t5] */, 'catch', 'charge', 'curve', 'curve2' /* (merge v1.1.0) */, 'deploy5' /* [deploy5] */, 'fh' /* [fh:rules] */, 'genes' /* [t5] */, 'held' /* [t5] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sexp' /* [t5] */, 'struggle' /* [t5] */, 'sup', 'win' /* [win:stage] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'ballblock' /* [ballblock] */, 'break', 'carry' /* [t5] */, 'catch', 'charge', 'curve', 'curve2' /* (the full merge) */, 'deploy5' /* [deploy5] */, 'fh' /* [fh:rules] */, 'genes' /* [t5] */, 'held' /* [t5] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sexp' /* [t5] */, 'struggle' /* [t5] */, 'sup', 'win' /* [win:stage] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
 
 /** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
 export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }

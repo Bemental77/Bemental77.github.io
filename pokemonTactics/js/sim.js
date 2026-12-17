@@ -4,7 +4,7 @@
 // the only random draws are the ones combat.resolve makes through the closure handed to it, on state.rng.
 
 import { classifyGrid } from './terrain.js';
-import { reach, pathTo, shapeCells, targetsOf, spawnCells, strikes, unitById, movOf, canterOf, walkable, joinsStart } from './reach.js';   // [deploy5] (walkable, joinsStart)
+import { reach, pathTo, shapeCells, targetsOf, spawnCells, nearestStandCells /* (the full merge) */, strikes, unitById, movOf, canterOf, walkable, joinsStart } from './reach.js';   // [deploy5] (walkable, joinsStart)
 import { turnOrder } from './turn.js';
 import { wildHeld, dropDraw } from './drops.js';
 // [genre:objective] begin
@@ -120,7 +120,8 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
       // one cell per unit, in slot order, so each unit's own standability (water) applies. Among the cells in spawnCells (BFS) order, the first
       // one with no unit directly above or below it is taken (site choice: a 32x32 follower stands on a 16x16 cell, so a unit one cell south
       // covers the one north of it); only when every candidate has such a neighbour does the plain BFS order decide.
-      const got = spawnCells(terrain, u, Number.isInteger(u.anchor) && u.anchor >= 0 ? u.anchor : anchors[side], terrain.w * terrain.h, taken);   // (a unit may carry its own anchor: the campaign's trainers each start at their own ROM object)
+      let got = spawnCells(terrain, u, Number.isInteger(u.anchor) && u.anchor >= 0 ? u.anchor : anchors[side], terrain.w * terrain.h, taken);   // (a unit may carry its own anchor: the campaign's trainers each start at their own ROM object)
+      if (!got.length) got = nearestStandCells(terrain, u, Number.isInteger(u.anchor) && u.anchor >= 0 ? u.anchor : anchors[side], taken);   // (the full merge) a land team on a sea route's water anchor (reach.js)
       if (!got.length) throw new Error('createState: no spawn cell for ' + u.id);
       const stacked = (c) => taken.indexOf(c - terrain.w) >= 0 || taken.indexOf(c + terrain.w) >= 0;
       // [deploy5] under the rule feature: a squad member never starts in a walled pocket -- a cell it cannot walk to from the start, nor walk out of
@@ -128,7 +129,9 @@ export function createState({ seed, raw, anchors, units, order = 'fe', bag = nul
       // every stage and wild field already passes, so only a 5th member can move (tools/pokemonTactics_deploy5_test.mjs checks both)
       const home = Number.isInteger(u.anchor) && u.anchor >= 0 ? u.anchor : anchors[side];
       let area = null;
-      const back = side === 0 && !plain && Array.isArray(feat) && feat.includes('deploy5') ? (c) => joinsStart(terrain, u, c, home, area || (area = walkable(terrain, u, home))) : () => true;
+      // (the full merge) only the 5th member and on: the story's new maps (VERSUS Victory Road's rival) broke "every 1..4 start already passes" -- a 4th
+      // member moved, which a 1..4 squad must never do (tools/pokemonTactics_deploy5_verify_test.mjs A)
+      const back = side === 0 && mine.indexOf(u) >= 4 && !plain && Array.isArray(feat) && feat.includes('deploy5') ? (c) => joinsStart(terrain, u, c, home, area || (area = walkable(terrain, u, home))) : () => true;
       const free = got.find((c) => !stacked(c) && back(c));
       const any = free === undefined ? got.find(back) : free;
       u.cell = any === undefined ? got[0] : any;

@@ -560,9 +560,14 @@ checks both and that no other file of the game writes the number.
       `progress.js validOwField`), and an overworld wild battle is the world map's wild battle (`buildWildStage`, the same extra wild Pokemon,
       and v1.0.2's wild placement: they start 2 to 4 walking steps from the squad, rule feature `near`).
   - FIXED AT THE MERGE: the Route 22 rival's curve patch (the story track's, measured again under the v1.1.0 rules: L1 under `act`, 12/12 first
-    tries; L2 was 9/12) is behind the new rule feature `curve2`, so a Route 22 battle saved by v1.0.6 replays with the levels it was played with;
+    tries; L2 was 9/12) is behind the new rule feature `curve2`, so a Route 22 battle saved by v1.0.10 or earlier replays with the levels it was played with;
     meet.js places your squad from the nearest standable cell when a stage's entry cell is water (Bond Bridge east); a won stage's story trainers
     get their ROM trainer flags (story_mode.js `setStageFlags`, also on CONTINUE), so Sprout Tower's Sage no longer spots you for a battle you won.
+    A trainer who spots you in the overworld (ow-sight) and is also a story beat's trigger no longer replays that beat after you win (story_mode.js
+    `stageCleared`: the beat is marked seen), which had shut the Cinnabar Gym quiz doors. With v1.0.7-v1.0.10's `deploy5`: a 5-member squad's walled-pocket
+    rule moves only the 5th member (sim.js: the story's VERSUS Victory Road map moved a 4th), and a unit whose anchor sits on water it cannot stand on
+    starts on the nearest standable cell (reach.js `nearestStandCells`: VERSUS Route 40 threw "no spawn cell"). The badge count (mart.js `badgeStages`)
+    counts every gym leader the story now reaches (8 per zone), so Johto's deploy limit reaches 5 at Bugsy's Hive Badge, as deploy_limit.js says.
 
 ## v1
 

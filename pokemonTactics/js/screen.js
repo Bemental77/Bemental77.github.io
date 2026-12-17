@@ -412,7 +412,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
   function drawInfo(f, info) {
     // your units' window opens on the left, a foe's on the right; the map's side mark (blue / red) says the same on the map
     // [uiclear] place.js puts it (x, y, dock): Fire Emblem's corners away from the cursor, never on another box; the badges go on the inner side
-    // (merge v1.1.0) + the story's 3-digit HP widening (windowW): place.js sizes the window at 120, so a wider one docked right grows leftward
+    // (the full merge) + the story's 3-digit HP widening (windowW): place.js sizes the window at 120, so a wider one docked right grows leftward
     const w = windowW(info, false, 120), foe = info.dock ? info.dock === 'right' : info.side === 1, x = Number.isFinite(info.x) ? (foe ? info.x - (w - 120) : info.x) : foe ? SCREEN_W - 8 - w : 8, y = Number.isFinite(info.y) ? info.y : info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
     unitWindow(f, x, y, w, info, info.bob);
     // the Pokemon's types: the ROM's type badges, beside the window (on its inner side)

@@ -42,13 +42,17 @@ export const BUY_MAX = 99;                               // the ROM shop's quant
  *  `room`: the mart's own map (group, num) in the zone ROM, drawn behind the shop's windows and playing its header's music (audio.js): the map whose
  *  object event runs that clerk's script ([martmusic] Pewter / Cerulean read 5.9 / 5.21, maps Ultra Violet does not have: their shop drew black). */
 export const MART_ROM = Object.freeze({
-  johto: Object.freeze({ rom: 'sg', badgeTable: 0xf35174, badges: 9, badgeStages: Object.freeze(['violet-gym']),
+  johto: Object.freeze({ rom: 'sg', badgeTable: 0xf35174, badges: 9,
+    // (the full merge) every gym leader's stage now the story reaches them all (story beats falkner .. clair; azalea-gym-hall is Bugsy's trainers,
+    // azalea-gym Bugsy): the TRAINER card's BADGES, the badge-tiered mart lists and the deploy limit (deploy_limit.js: 5 at Bugsy's Hive Badge) count them
+    badgeStages: Object.freeze(['violet-gym', 'azalea-gym', 'goldenrod-gym', 'morty-gym', 'cianwood-gym', 'olivine-gym', 'mahogany-gym', 'blackthorn-gym']),
     greet: 0x31accc, bye: 0x31acea,
     nodes: Object.freeze({
       cherrygrove: Object.freeze({ room: [2, 1], clerks: Object.freeze([{ at: 0x3a40c0, early: { at: 0x3a4081, until: 1 } }, { at: 0x3a41f9, after: 1 }]) }),
       violet: Object.freeze({ room: [3, 1], clerks: Object.freeze([{ at: 0x3a3f02 }, { at: 0x3a4022 }]) }),
     }) }),
-  'kanto-uv': Object.freeze({ rom: 'uv', badgeStages: Object.freeze(['pewter-brock', 'cerulean-misty']), greet: 0x1a6211, bye: 0x1a5190,
+  'kanto-uv': Object.freeze({ rom: 'uv', badgeStages: Object.freeze(['pewter-brock', 'cerulean-misty', 'vermilion-surge', 'celadon-erika', 'fuchsia-koga', 'saffron-sabrina', 'cinnabar-blaine', 'viridian-giovanni']),   // (the full merge) all eight leaders
+    greet: 0x1a6211, bye: 0x1a5190,
     nodes: Object.freeze({
       viridian: Object.freeze({ room: [5, 3], clerks: Object.freeze([{ at: 0x16a289 }]) }),
       pewter: Object.freeze({ room: [6, 3], clerks: Object.freeze([{ at: 0x16a6f6 }]) }),

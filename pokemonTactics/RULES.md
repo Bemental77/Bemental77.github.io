@@ -317,7 +317,7 @@ read from ONE table, `deploy_limit.js DEPLOY_BY_BADGES` (zone -> [badges held, l
 | Zone | 0-1 badges | 2+ badges | The 2nd badge |
 |---|---|---|---|
 | Kanto (Ultra Violet) | 4 | 5 | Misty's Cascade Badge (badge 1 is Brock's; the story's order is fixed, so 2 badges = Misty beaten). Her ROM post-battle script sets the badge flag 0x821 (FLAG_BADGE02_GET) whether she is beaten in the gym or from the world map |
-| Johto (SoulGold) | 4 | 5 | Bugsy's Hive Badge, the equivalent point. The Johto story ends at Violet Gym (Falkner, badge 1), so no Johto run reaches it yet: Johto stays at 4 |
+| Johto (SoulGold) | 4 | 5 | Bugsy's Hive Badge, the equivalent point. Since the full merge the Johto story reaches Azalea Gym (`azalea-gym`, Bugsy) and every later leader, and MART_ROM badgeStages counts all eight, so a Johto run reaches 5 after Bugsy |
 | Hidden SoulGold Kanto (`kanto`) | 4 | 5 | Misty's Cascade Badge: its story is Brock (Pewter) then Misty (Cerulean), so 2 badges = Misty beaten. It has no Mart, so its two gym-leader stages are listed in `deploy_limit.js BADGE_STAGES`; a run saved in it before it was hidden reaches 5 after Misty like Ultra Violet |
 
 - **A badge** is a cleared gym-leader stage, the Mart's own rule ("Money, Marts, items": `mart.js badgesOf`, Johto: Violet Gym; Kanto: Pewter Gym, Cerulean Gym).

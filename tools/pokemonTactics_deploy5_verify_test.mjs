@@ -142,7 +142,15 @@ if (on('B') || on('C')) {
           c.eq(r.winner, 0, name + ' (B win): a L100 squad of 5 wins', J({ turns: s.turn, result: r.model.result }));
           // a member felled by a FOE (not by an ally's Earthquake, not by its own Explosion: the bot's choices, the same with 4)
           const ev = gW.replay(7, gW.tactics.commands(r.model)).events, byFoe = ev.filter((e, k) => e.t === 'faint' && e.unit[0] === 'P' && ev[k - 1] && ev[k - 1].unit && ev[k - 1].unit[0] === 'F').map((e) => e.unit);
-          c.eq(byFoe, [], name + ' (B win): no member of the 5 felled by a foe (alive ' + mine.filter((u) => u.alive).length + ')');
+          // (the full merge) the story's later stages (Johto's cianwood-eusine: L38 foes that hit through a L100 squad's ROM-level HP) fell a member with 4 as
+          // well: there the 5 must lose no more than the same squad's first 4 do on the same seed
+          let byFoe4 = [];
+          if (byFoe.length) {
+            const g4 = Z.stageGame(i, starter, strong.slice(0, 4), {}, false, FNC), r4 = playStage(g4, 7, { maxSteps: 400000 });
+            const ev4 = g4.replay(7, g4.tactics.commands(r4.model)).events;
+            byFoe4 = ev4.filter((e, k) => e.t === 'faint' && e.unit[0] === 'P' && ev4[k - 1] && ev4[k - 1].unit && ev4[k - 1].unit[0] === 'F').map((e) => e.unit);
+          }
+          c.ok(byFoe.length <= byFoe4.length, name + ' (B win): no member of the 5 felled by a foe, or no more than with the first 4 (alive ' + mine.filter((u) => u.alive).length + ')', J({ five: byFoe, four: byFoe4 }));
           c.ok(actedBy.has('P4') || s.turn <= 1, name + ' (B win): the 5th unit took turns, or the battle ended in turn 1 (' + [...actedBy].join(',') + ', turn ' + s.turn + ')');
         }
         const gL = Z.stageGame(i, starter, weak, {}, false, FNC);
@@ -171,7 +179,8 @@ function cont(seed, run, battle = null) {
   return d;
 }
 function toStage(d, stageId) {
-  if (d.c.scene === 'ow') { d.idle(); d.press('start'); for (let i = 0; i < 3; i++) d.press('down'); d.press('a'); }
+  // (the full merge) START -> WORLD MAP by its row: the menu gained BAG
+  if (d.c.scene === 'ow') { d.idle(); d.press('start'); { const rows = d.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) d.press('down'); } d.press('a'); }
   return d.node('cerulean', (r) => r.id === 'stage' && r.stage === M.stageIdx(stageId));
 }
 function playOut(d, max = 300000) {

@@ -179,6 +179,21 @@ export function joinsStart(terrain, u, from, home, area = null) {
   }
   return false;
 }
+/** (the full merge) the cells unitLike can stand on, nearest the anchor first (a BFS over EVERY cell, standable or not), none taken. spawnCells' BFS
+ *  only walks cells the unit stands on, so a side whose anchor is water has none for a land Pokemon: VERSUS lists every story stage, and on a sea
+ *  route (Route 40) a land team could not be placed at all (createState threw). createState asks this only where spawnCells found nothing, so no
+ *  start that placed before moves. */
+export function nearestStandCells(terrain, unitLike, anchor, taken) {
+  const tk = new Set(taken || []), n = terrain.w * terrain.h, out = [];
+  if (!(anchor >= 0 && anchor < n)) return out;
+  const seen = new Array(n).fill(false), q = [anchor]; seen[anchor] = true;
+  for (let qi = 0; qi < q.length; qi++) {
+    const c = q[qi];
+    if (canStand(terrain, unitLike, c) && !tk.has(c)) out.push(c);
+    for (const dir of DIRS) { const nb = neighbor(terrain.w, terrain.h, c, dir); if (nb >= 0 && !seen[nb]) { seen[nb] = true; q.push(nb); } }
+  }
+  return out;
+}
 export function spawnCells(terrain, unitLike, anchor, count, taken) {
   const tk = new Set(taken || []);
   const n = terrain.w * terrain.h;

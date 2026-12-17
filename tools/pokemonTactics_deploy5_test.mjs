@@ -58,7 +58,7 @@ c.ok(Object.values(DL.DEPLOY_BY_BADGES).every((r) => r[0][0] === 0 && r[0][1] ==
 c.ok(RULES_FEATURES.includes('deploy5'), 'this build plays the rule feature deploy5');
 c.eq(RULES_FEATURES.slice(), RULES_FEATURES.slice().sort(), 'the feature list stays sorted');
 const K = G.regions[ZONE], M = K.storyMode, KIDS = K.story.stages.map((s) => s.id);
-c.eq([DL.badgesHeld(ZONE, KIDS.slice(0, KIDS.indexOf('pewter-brock'))), DL.badgesHeld(ZONE, KIDS.slice(0, KIDS.indexOf('cerulean-misty'))), DL.badgesHeld(ZONE, KIDS)], [0, 1, 2], 'Kanto badges: 0 before Brock, 1 before Misty, 2 after her');
+c.eq([DL.badgesHeld(ZONE, KIDS.slice(0, KIDS.indexOf('pewter-brock'))), DL.badgesHeld(ZONE, KIDS.slice(0, KIDS.indexOf('cerulean-misty'))), DL.badgesHeld(ZONE, KIDS.slice(0, KIDS.indexOf('cerulean-misty') + 1)), DL.badgesHeld(ZONE, KIDS)], [0, 1, 2, 8], 'Kanto badges: 0 before Brock, 1 before Misty, 2 after her (the full merge: 8 with every stage won, the story reaches every leader)');
 c.eq([DL.limitFor(ZONE, KIDS.slice(0, KIDS.indexOf('cerulean-misty'))), DL.limitFor(ZONE, KIDS)], [4, 5], 'Kanto: 4 until Misty is beaten, then 5');
 
 /* ------------------------------------------------------------------------------------------------ 2. every campaign stage's deploy tiles */
@@ -95,7 +95,10 @@ for (const zone of ['johto', ZONE]) {
       if (J(a) !== J(b)) moved.push([n, a, b]);
     }
     c.eq(moved, [], name + ': a squad of 1..4 starts on the same cells with and without deploy5');
-    c.ok(!row.stacked5, name + ': the 5th member keeps the placement rule (no squad member directly above / below it)', J(row));
+    // createState's rule: the first candidate with no squad member directly above / below it; only when every candidate has one does the BFS order decide
+    // (the full merge: the story's route20-west has 8 tiles in a 3x3 block, every one of them stacked once 4 are placed)
+    const unstackedLeft = spawnCells(t, mine[4], anchor, w * t.h, [...foeCells, ...cells.slice(0, 4)]).some((x) => !cells.slice(0, 4).some((o) => o === x - w || o === x + w));
+    c.ok(!row.stacked5 || !unstackedLeft, name + ': the 5th member keeps the placement rule (no squad member directly above / below it while such a tile is free)', J(row));
     c.eq(r4, r0, name + ': the 5th member reaches every foe the first one reaches (' + r0.length + ')');
     c.ok(row.nearestFoe5 >= 2, name + ': the 5th member does not start next to a foe', J(row));
   });
@@ -106,22 +109,41 @@ for (const r of table) console.log(r.stage.padEnd(30) + String(r.tiles).padStart
 /* ------------------------------------------------------------------------------------------------ 3. Kanto played */
 const MISTY = M.stageIdx('cerulean-misty');
 const six = () => [4, 7, 1, 16, 19, 25].map((s) => P.newMember(K.pack, s, 40));
-const run0 = { starter: 4, roster: six(), cleared: MISTY, at: 'cerulean', bag: {}, region: ZONE };
+// (the full merge) the run is at the gym's trainer (cerulean-gym, the stage before Misty's, still to win): the walk enters the gym from its door, as a player
+// does -- CONTINUE with Misty next puts the player on the trainer's talk spot, from which the test walker's static reach finds no path
+const run0 = { starter: 4, roster: six(), cleared: MISTY - 1, at: 'cerulean', bag: {}, region: ZONE };
 const dec0 = P.decodeSave(K.pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: run0, battle: null, at: 1 }), G.story.stages.length, G.saveWorld);
 const d = makeDriver(G, 14); d.c = G.C.init({ seed: 14, saved: dec0 }); d.press('a'); d.card();
 c.eq(d.S().chapterId, 'cerulean', 'Kanto: the Cerulean chapter is being played (Brock\'s badge held)');
 c.ok(!flagGet(d.S(), 0x821), 'Kanto: no Cascade Badge flag yet');
-d.idle(); d.press('start'); for (let i = 0; i < 3; i++) d.press('down'); d.press('a');
-c.ok(!!d.node('cerulean', (r) => r.id === 'stage' && r.stage === MISTY), 'Kanto: Cerulean offers Misty\'s stage');
-c.eq([d.c.scene, d.c.deploy, d.view().count], ['deploy', [0, 1, 2, 3], 'DEPLOY 4/4'], 'before Misty: the deploy screen puts 4 IN and reads 4/4');
-png('kanto_before_misty_deploy_4', d.render());
-for (let i = 0; i < 12 && d.c.cur !== 5; i++) d.press(d.c.cur > 5 ? 'up' : d.c.cur % 2 ? 'down' : 'right');   // the cursor on the 6th member (OUT)
-const cur = d.c.cur; d.press('a');
-c.eq([cur, d.c.deploy.length], [5, 4], 'before Misty: A on an OUT member with 4 IN does not put a 5th IN');
-c.eq(d.fight(), 'won', 'Misty won from the world map');
+// (the full merge) START -> WORLD MAP by its row: the menu gained BAG
+// (the full merge) the story walks Cerulean: Misty is fought in her gym (talked to in the overworld), not from a world-map stage row. Her deploy
+// screen is the one before her badge; the first deploy screen of the chapter after hers (Route 24's trainers) is the one after it
+const { makeWalker } = await import('./pokemonTactics_story_walk.mjs');
+const KW = makeWalker(G), BK = G.regions[ZONE].storyMode.B, STOP = {}, wlog = [];
+const f0 = d.fight;
+let mistyDeploy = false, mistyFight = null;
+d.fight = (...args) => {
+  if (d.c.scene === 'deploy' && d.c.owBattle && d.c.owBattle.stage === MISTY && !mistyDeploy) {
+    mistyDeploy = true;
+    c.eq([d.c.scene, d.c.deploy, d.view().count], ['deploy', [0, 1, 2, 3], 'DEPLOY 4/4'], 'before Misty: the deploy screen puts 4 IN and reads 4/4');
+    png('kanto_before_misty_deploy_4', d.render());
+    for (let i = 0; i < 12 && d.c.cur !== 5; i++) d.press(d.c.cur > 5 ? 'up' : d.c.cur % 2 ? 'down' : 'right');   // the cursor on the 6th member (OUT)
+    const cur = d.c.cur; d.press('a');
+    c.eq([cur, d.c.deploy.length], [5, 4], 'before Misty: A on an OUT member with 4 IN does not put a 5th IN');
+    mistyFight = f0(...args); return mistyFight;
+  }
+  return f0(...args);
+};
+KW.playWalk(d, BK.chapters.find((ch) => ch.id === 'cerulean'), wlog);
+c.ok(mistyDeploy, 'Kanto: Misty is fought in her gym (the Cerulean chapter walked)', wlog.slice(-4).join(' | '));
+c.eq(mistyFight, 'won', 'Misty won in her gym');
 c.ok(flagGet(d.S(), 0x821), 'her ROM post-battle script ran: the Cascade Badge flag (0x821) is set');
-c.eq(d.c.run.cleared, MISTY + 1, 'her stage is cleared (2 badges)');
-c.ok(!!d.node('cerulean', (r) => r.id === 'stage' && r.stage === MISTY), 'after Misty: a stage row opens its deploy screen');
+c.eq(d.c.run.cleared > MISTY, true, 'her stage is cleared (2 badges)');
+d.fight = () => { throw STOP; };
+if (d.c.scene === 'card') d.card();
+try { const nx = BK.active(d.S()); KW.playWalk(d, nx, wlog); } catch (e) { if (e !== STOP) throw e; }
+d.fight = f0;
 c.eq([d.c.scene, d.c.deploy, d.view().count], ['deploy', [0, 1, 2, 3, 4], 'DEPLOY 5/5'], 'after Misty: the next deploy screen puts 5 IN and reads 5/5');
 c.eq(d.view().cells.map((x) => x.tag), ['IN', 'IN', 'IN', 'IN', 'IN', 'OUT'], 'after Misty: the grid shows 5 IN, the 6th OUT');
 png('kanto_after_misty_deploy_5', d.render());
@@ -155,7 +177,7 @@ const dp = makePlayer(G.C.stage(d.c).game);                                     
   const was = d.c.inner.sim.units.map((u) => [u.id, u.cell, u.hp]), now = e.c.inner && e.c.inner.sim ? e.c.inner.sim.units.map((u) => [u.id, u.cell, u.hp]) : null;
   c.eq([e.c.scene, now], ['battle', was], 'save with 5: CONTINUE resumes the battle on the same state (5 units)');
   // refused: 5 before Misty, 6 after
-  const before = JSON.parse(JSON.stringify(r.record)); before.run.cleared = MISTY; before.run.last = KIDS[MISTY - 1];
+  const before = JSON.parse(JSON.stringify(r.record)); before.run.cleared = MISTY; before.run.last = KIDS[MISTY - 1]; before.battle.stage = MISTY; before.battle.stageId = KIDS[MISTY]; delete before.battle.sum;   // (the full merge) the battle after Misty is a later stage (Route 24's): before her badge the save claims her own battle
   c.eq(P.decodeSave(K.pack, P.encodeSave(before.run, before.battle, 1), G.story.stages.length, G.saveWorld), null, 'a save claiming 5 members before Misty is refused (validBattle: over the limit then)');
   const okBefore = JSON.parse(JSON.stringify(before)); okBefore.battle.deploy = okBefore.battle.deploy.slice(0, 4); okBefore.battle.roster = okBefore.battle.roster.slice(0, 4); okBefore.battle.commands = [];
   c.ok(!!P.decodeSave(K.pack, P.encodeSave(okBefore.run, okBefore.battle, 1), G.story.stages.length, G.saveWorld), '... and the same with 4 loads');
@@ -180,7 +202,10 @@ const dp = makePlayer(G.C.stage(d.c).game);                                     
   c.ok(v2.split && v2.split.y + (v2.split.rows.length + 1) * v2.split.pitch <= 160 - 6, 'EXP with 5: the breakdown window (+ its frame) is on the picture');
   png('kanto_exp_5_breakdown', d.render());
   for (let i = 0; i < 200 && ['story', 'gain', 'loot', 'recruit', 'bond', 'promote'].includes(d.c.scene); i++) d.press('a');
-  c.eq(d.c.scene, 'world', 'the rewards end on the world map');
+  c.ok(['world', 'ow'].includes(d.c.scene), 'the rewards end where the battle was started (the story: the overworld it was handed off from)', d.c.scene);
+  // (the full merge) the world map: START -> WORLD MAP from the overworld
+  if (d.c.scene === 'ow') { d.idle(); d.press('start'); const rows = d.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) d.press('down'); d.press('a'); }
+  if (d.c.wmenu) d.press('b');
 }
 // a wild battle after Misty: 5 wild Pokemon, 5/5
 {
@@ -200,16 +225,25 @@ const dp = makePlayer(G.C.stage(d.c).game);                                     
 
 /* ------------------------------------------------------------------------------------------------ 4. Johto */
 {
-  const JZ = G.regions.johto, JIDS = JZ.story.stages.map((s) => s.id), FALK = JIDS.indexOf('violet-gym');
-  c.ok(FALK === JIDS.length - 1, 'Johto: Violet Gym (Falkner, badge 1) is the story\'s last stage: no 2nd badge is reachable yet');
-  c.eq([DL.badgesHeld('johto', JIDS), DL.limitFor('johto', JIDS)], [1, 4], 'Johto with every stage cleared: 1 badge, 4');
-  const pack = JZ.pack || G.kit.pack, roster = [155, 19, 25, 27, 29, 16].map((s) => P.newMember(pack, s, 30));
-  const run = { starter: 155, roster, cleared: JIDS.length, at: 'violet', bag: {}, region: 'johto', last: 'violet-gym' };
-  const s = P.decodeSave(pack, P.encodeSave(run, null, 1), JZ.story.stages.length, G.saveWorld);
-  const e = makeDriver(G, 9, 'johto'); e.c = G.C.init({ seed: 9, saved: s }); e.press('a'); e.card();
-  if (e.c.scene === 'ow') { e.idle(); e.press('start'); for (let i = 0; i < 3; i++) e.press('down'); e.press('a'); }
-  c.ok(!!e.node('violet', (r) => r.id === 'stage' && r.stage === FALK), 'Johto: Violet offers Falkner\'s stage again', e.c.scene);
-  c.eq([e.c.scene, e.c.deploy.length, e.view().count], ['deploy', 4, 'DEPLOY 4/4'], 'Johto after Falkner (1 badge): 4/4');
+  // (the full merge) the story reaches every Johto gym: Bugsy's Hive Badge (the 2nd) is played, so 5 after him (mart.js badgeStages counts every leader)
+  const JZ = G.regions.johto, JIDS = JZ.story.stages.map((s) => s.id), FALK = JIDS.indexOf('violet-gym'), BUGSY = JIDS.indexOf('azalea-gym');
+  c.ok(FALK >= 0 && BUGSY > FALK, 'Johto: Violet Gym (Falkner, badge 1) and Azalea Gym (Bugsy, badge 2) are story stages', J([FALK, BUGSY]));
+  c.eq([DL.badgesHeld('johto', JIDS.slice(0, FALK + 1)), DL.limitFor('johto', JIDS.slice(0, FALK + 1))], [1, 4], 'Johto after Falkner: 1 badge, 4');
+  c.eq([DL.badgesHeld('johto', JIDS.slice(0, BUGSY)), DL.limitFor('johto', JIDS.slice(0, BUGSY))], [1, 4], 'Johto with Bugsy\'s hall won but not Bugsy: 1 badge, 4');
+  c.eq([DL.badgesHeld('johto', JIDS.slice(0, BUGSY + 1)), DL.limitFor('johto', JIDS.slice(0, BUGSY + 1))], [2, 5], 'Johto after Bugsy (the Hive Badge): 2 badges, 5');
+  const pack = JZ.pack || G.kit.pack, wildNode = JZ.region.nodes.find((nd) => nd.wild && nd.field);
+  const deployAt = (cleared) => {
+    const roster = [155, 19, 25, 27, 29, 16].map((s) => P.newMember(pack, s, 30));
+    const run = { starter: 155, roster, cleared, at: wildNode.id, bag: {}, region: 'johto', last: JIDS[cleared - 1] };
+    const sv = P.decodeSave(pack, P.encodeSave(run, null, 1), JZ.story.stages.length, G.saveWorld);
+    const e = makeDriver(G, 9, 'johto'); e.c = G.C.init({ seed: 9, saved: sv }); e.press('a'); e.card();
+    if (e.c.scene === 'ow') { e.idle(); e.press('start'); const rows = e.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) e.press('down'); e.press('a'); }
+    if (e.c.wmenu) e.press('b');
+    const ok = !!e.node(wildNode.id, (r) => r.id === 'wild');
+    return [ok, e.c.scene, e.c.deploy && e.c.deploy.length, e.view().count];
+  };
+  c.eq(deployAt(FALK + 1), [true, 'deploy', 4, 'DEPLOY 4/4'], 'Johto after Falkner (1 badge): a wild battle\'s deploy screen reads 4/4 (' + wildNode.id + ')');
+  c.eq(deployAt(BUGSY + 1), [true, 'deploy', 5, 'DEPLOY 5/5'], 'Johto after Bugsy (2 badges): 5/5');
   c.eq(DL.deployLimit('johto', 2), 5, 'Johto at the 2nd badge (Bugsy\'s Hive Badge): 5');
 }
 
@@ -227,10 +261,13 @@ const dp = makePlayer(G.C.stage(d.c).game);                                     
   const run = { starter: 4, roster: six(), cleared: MISTY, at: 'cerulean', bag: {}, region: ZONE };
   const dec = P.decodeSave(K.pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run, battle: null, at: 1 }), G.story.stages.length, G.saveWorld);
   const a = makeDriver(G, 21); a.c = G.C.init({ seed: 21, saved: dec }); a.press('a'); a.card();
-  a.idle(); a.press('start'); for (let i = 0; i < 3; i++) a.press('down'); a.press('a');
-  a.node('cerulean', (r) => r.id === 'stage' && r.stage === MISTY);
-  for (let g = 0; g < 20 && a.c.cur !== a.c.run.roster.length; g++) a.press('right');
-  a.press('a');
+  // (the full merge) Misty is fought in her gym now (the story walks Cerulean): the old battle is the battle the world map starts at Route 24 before
+  // her badge (from Cerulean, A on the node: its deploy screen opens on BEGIN), 4 members
+  a.idle(); a.press('start'); { const rows = a.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) a.press('down'); } a.press('a');
+  if (a.c.wmenu) a.press('b');
+  a.node('route24', (r) => r.id === 'wild');
+  c.ok(['deploy', 'battle'].includes(a.c.scene) && a.c.deploy.length === 4, 'before Misty: the world map starts a battle with 4 deployed', J([a.c.scene, a.c.deploy]));
+  if (a.c.scene === 'deploy') { for (let g = 0; g < 20 && a.c.cur !== a.c.run.roster.length; g++) a.press('right'); a.press('a'); }
   const p = makePlayer(G.C.stage(a.c).game);
   for (let i = 0; i < 4000 && a.c.scene === 'battle' && G.C.stage(a.c).game.tactics.commands(a.c.inner).length < 3; i++) { const k = p.next(a.c.inner); if (k === null) break; if (k === 'tick') a.tick(); else a.press(k); }
   const r = G.C.saveRecord(a.c), b = JSON.parse(JSON.stringify(r.record.battle));
@@ -281,7 +318,7 @@ const dp = makePlayer(G.C.stage(d.c).game);                                     
       c.eq(bad, [], zone + '/' + nd.id + ': 5 squad + 5 wild on 12 draws: every wild Pokemon ' + N.NEAR + '..' + N.FAR + ' steps from the squad, never next to one, no shared cell, no water');
     });
   }
-  c.eq(fields, 12, 'the wild fields checked: Johto 4 + Kanto (Ultra Violet) 8');
+  c.eq(fields, 13, 'the wild fields checked: Johto 4 + Kanto (Ultra Violet) 9 (the full merge: the story\'s Seafoam Islands field, story:k3)');
 }
 
 /* ------------------------------------------------------------------------------------------------ 8. (TACTICS_BROWSER=1) the page: a saved battle with 5 resumes */
