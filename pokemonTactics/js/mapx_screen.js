@@ -25,7 +25,7 @@ export function createMapxScreen({ ui, h, emotes }) {
   }
   function over(f, v) {
     const b = v.mx && v.mx.banner; if (!b) return;
-    const g = { x: 24, y: 52, w: 192, h: 34 };
+    const g = { x: 24, y: Number.isFinite(b.y) ? b.y : 52, w: 192, h: 34 };   // [uiclear] b.y: place.js
     ui.drawWindow(f, g.x, g.y, g.w, g.h);
     h.textCentre(f, h.fitFont(b.lines[0], g.w - 4), b.lines[0], g.x + g.w / 2, g.y + 1, b.red ? TEXT.red : TEXT.dark);
     if (b.lines[1]) h.textCentre(f, h.fitFont(b.lines[1], g.w - 4), b.lines[1], g.x + g.w / 2, g.y + 17);

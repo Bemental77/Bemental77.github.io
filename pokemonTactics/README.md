@@ -32,6 +32,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/anim.js` | the ROM move animations: the Arena's animator (`pokemonarena/js/move_anim.js`, unchanged) played as a Fire Emblem-style cut-in (ANIM ON), for its sounds only (MAP), or not at all (OFF); status animations for their sound (RULES.md "The battle presentation") |
 | `js/romlines.js` | ROM lines the battle text table lacks (grew to Lv. / learned / forgot / caught / whited out) and the rival's name, at pinned offsets, checked and searched for, composed at run time |
 | `js/frame.js` | the frame buffer and text helpers (the Arena hub's Frame, copied) |
+| `js/place.js` | ONE PLACEMENT SYSTEM for every box on the battle map and the formation map (README "Boxes on the map"): where each box goes, and the see-through blend of a box over a unit |
 | `js/camera.js` | camera follow / centre / glide in 16 px cells |
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
 | `js/version.js` | the game's version (`GAME_VERSION`), the one place the number is written (README "Versions") |
@@ -64,6 +65,41 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
   ROM colour (the Water / Poison type badges' colours, the ROM text red), steady. Every unit has a side mark (a blue / red blend at its feet) and a
   14x4 HP gauge in the ROM HP bar's fill colour. RULES.md "How it looks" has every rule.
 - Windows, fonts, HP bars, type badges, the "!" emote, messages: the ROM's own (via `battle_ui.js`, `editor_art.js`, `battle_text.js`).
+
+### Boxes on the map
+
+The owner (a phone screenshot of Pewter Gym's FORMATION): "Swapping is overlapping shit, sometimes in the battle the map gets covered by ui
+menu stuff too, it should be transparent when pokemon are behind ui in battle". `js/place.js` places every box drawn over the map -- in battle
+and on PREPARATIONS' map -- in one pass (`layout`, called last by model.js `view` and again by campaign.js for the formation's own boxes):
+
+- **(a) No box over another.** Boxes are placed one at a time in a fixed priority; a box only takes a slot that touches no box placed before
+  it (the ROM window ring, the type badges, the held item and the tabs count as the box). Priority: the boxes the input reads where they are
+  (action / map menu, move / item list, forecast with FIGHT / BACK, catch forecast, facing select's chips, rewind, YES / NO, result), the
+  message box, the formation's FIGHT / BACK column and title line, the banners (phase, objective, REINFORCEMENTS, VICTORY), the exchange's
+  HP windows, the unit window, the initiative strips (NEXT, CHARGE), the turn tag (with the quest tracker's goal row), the terrain window.
+- **(b) Never over what you are looking at.** A slot that would cover the cursor (its ROM ring corners and the {DOWN} arrow over it), the
+  selected unit, the aimed cell and every cell the aim hits, the two units of an exchange or the unit a formation swap holds is skipped, so
+  the box jumps to the other corner or side first (Fire Emblem's info windows); among the free slots the one covering the fewest units wins.
+  Slots: the unit window -- the four corners, then two middle rows; the turn tag -- the four corners, then just inside a top or bottom strip; the terrain window -- the four corners,
+  else not drawn; a banner -- five bands; the exchange -- top, bottom, one window over the other down either side, middle rows; the formation's
+  FIGHT / BACK -- the four corners; its title line (FORMATION + the stage, or SWAP WITH? while a unit is held: the 48-px message box covered the
+  deploy rows) -- as wide as its words, the corners and beside the column; the message box -- the speaker's side, else the other (the whole
+  layout is tried both ways and the side leaving fewer boxes out of place wins). The lists the input reads stay where model.js puts them --
+  the half away from the unit (sideMenu, movesGeom, forecastGeom) -- now chosen through the same rule: the move list drops its who-chooses tab
+  when that tab is what would cover the unit, and FIGHT / BACK under the forecast take the first of six rows (far edge centred / left / right,
+  then beside the window) clear of the target, the attacker and every unit the aim hits.
+- **(c) See-through.** A box with ANY unit (ally or foe) or the cursor under it is blended with the map under it: its FILL (the ROM window's
+  white, the message box's white, a party-menu chip's panel shade, FIGHT / BACK's unchosen shade: the colours read off the ROM's own drawing
+  of each, where they cover a fifth of the box's interior) becomes the GBA alpha blend 8/16 fill + 8/16 map (`SEE`), inside the window's
+  interior only; the ROM ring, the words and their shadow, the icons, the badges and the HP bars stay opaque, so the text reads as before. When no slot is free a box may relax: the exchange's windows and the banners are always
+  drawn (over a kept unit if they must, see-through); the unit window may cover the cursor rather than vanish (see-through); the terrain window,
+  the turn tag and the formation's title line are left out instead.
+- **(d)** The formation map: the map is not moved out from under FIGHT / BACK (Pewter Gym is 208 px wide, the column needs 74 of the 240), so
+  the column follows (b) and (c).
+
+Test: `node tools/pokemonTactics_uiclear_test.mjs` (judges what the screens DRAW, not place.js: every ROM window / chip / message box recorded
+with the function that drew it; the cursor swept over every cell of Pewter Gym's and two Johto stages' formation maps -- free and with a unit
+held for SWAP WITH? -- and of six battle maps in free and select mode, then every step of a scripted battle on each; fails on 1.0.5).
 
 ## Controls
 

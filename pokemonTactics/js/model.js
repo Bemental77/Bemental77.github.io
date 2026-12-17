@@ -32,6 +32,7 @@ import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
 import { follow, centre, glide, clamp, CELL, VIEW_W, VIEW_H } from './camera.js';
 import { word, versionLabel } from './words.js';
+import { layout, choose, listRects } from './place.js';   // [uiclear] one placement system for every box on the map
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
 import { createGenre } from './genre.js';
@@ -906,7 +907,14 @@ export function createTactics(env) {
   }
   function actionGeom(m) { return sideMenu(m, unitById(m.sim, m.sel.unit).cell, actionRows(m).length); }
   function mapMenuGeom(m) { return sideMenu(m, m.cursor, mapMenuRows(m).length); }
-  function movesGeom(m) { const s = screenOf(m, unitById(m.sim, m.sel.unit).cell); return s.y >= VIEW_H / 2 ? GEOM.movesTop : GEOM.moves; }
+  /** [uiclear] The move / item list: the half away from the selected unit -- unless that half's list (its detail pane and the tab under or over
+   *  it included: place.js listRects) still covers the unit and the other half's does not (place.js rule b). */
+  function movesGeom(m) {
+    const u = unitById(m.sim, m.sel.unit), s = screenOf(m, u.cell), first = s.y >= VIEW_H / 2 ? GEOM.movesTop : GEOM.moves, other = first === GEOM.moves ? GEOM.movesTop : GEOM.moves;
+    const keep = [{ x: s.x, y: s.y - CELL, w: CELL, h: 2 * CELL }], tab = m.mode === 'moves';
+    const c = choose([first, other].map((g) => ({ rects: listRects(g, tab), set: g })), [], keep, []) || (tab && choose([first, other].map((g) => ({ rects: listRects(g, false), set: { ...g, noTab: true } })), [], keep, []));
+    return c ? c.set : first;                                          // noTab: the who-chooses tab would cover the unit itself (it is lit on the map)
+  }
   /** The forecast window: 70 px tall, plus one 11-px row per unit a spread move hits (and a FRIENDLY FIRE row when one is yours). It goes to the
    *  half of the screen that leaves the TARGET's sprite (then the attacker's) uncovered; on a tie, the old rule (attacker low -> window on top). */
   function forecastGeom(m) {
@@ -920,16 +928,25 @@ export function createTactics(env) {
     const covers = (top, p) => (top ? p.y - 16 < topEnd : p.y + CELL > botStart) ? 1 : 0;     // a 32x32 follower: its cell plus 16 px above
     const score = (top) => covers(top, st) * 2 + covers(top, su);
     const top = score(true) !== score(false) ? score(true) < score(false) : su.y >= 72;
-    return { x: GEOM.forecastTop.x, y: top ? GEOM.forecastTop.y : VIEW_H - 8 - h, w: GEOM.forecastTop.w, h, top };
+    const y = top ? GEOM.forecastTop.y : VIEW_H - 8 - h;
+    // [uiclear] FIGHT / BACK (and the 1/3 box between them): the picture's far edge on the forecast's own side, centred, else shifted left or right,
+    // else right beside the forecast window -- the first row that covers neither the target, the attacker nor a unit the aim hits (place.js rule b)
+    const rectOf = (c) => { const p = screenOf(m, c); return { x: p.x, y: p.y - CELL, w: CELL, h: 2 * CELL }; };
+    const aim = [tc, ...tids.map((id) => unitById(s, id).cell)].filter((c) => c >= 0).map(rectOf), keep = [...aim, rectOf(u.cell)];
+    const far = top ? VIEW_H - 4 - GEOM.chipH : 4, near = top ? y + h + 18 : y - 26, rowW = 2 * GEOM.chipW + 32;
+    const cands = []; for (const cy of [far, near]) for (const x0 of [120 - rowW / 2, 8, VIEW_W - 8 - rowW]) cands.push({ rects: [{ x: x0, y: cy - 4, w: rowW, h: GEOM.chipH + 8 }], set: { x0, y: cy } });
+    const fw = [{ rects: [{ x: GEOM.forecastTop.x - 6, y: y - 6, w: GEOM.forecastTop.w + 12, h: h + 12 }] }];
+    const c = choose(cands, fw, keep, []) || choose(cands, fw, aim, []) || cands[0];       // (no row clear of both: the aim before the attacker)
+    return { x: GEOM.forecastTop.x, y, w: GEOM.forecastTop.w, h, top, chipX: c.set.x0, chipY: c.set.y };
   }
   // FIGHT / BACK sit at the picture's far edge on the forecast's own side (bottom edge under a top forecast, top edge over a bottom one): the
   // forecast is placed away from the attacker, so the chips are too, and they never sit on the two units between them
   function forecastChips(g) {
-    const y = g.top ? VIEW_H - 4 - GEOM.chipH : 4;
-    return [{ id: 'fight', x: 120 - 16 - GEOM.chipW, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: 120 + 16, y, w: GEOM.chipW, h: GEOM.chipH }];   // (32 px apart: the 1/3 move-choice box sits between them)
+    const y = Number.isFinite(g.chipY) ? g.chipY : g.top ? VIEW_H - 4 - GEOM.chipH : 4, x0 = Number.isFinite(g.chipX) ? g.chipX : 120 - 16 - GEOM.chipW;
+    return [{ id: 'fight', x: x0, y, w: GEOM.chipW, h: GEOM.chipH }, { id: 'back', x: x0 + GEOM.chipW + 32, y, w: GEOM.chipW, h: GEOM.chipH }];   // (32 px apart: the 1/3 move-choice box sits between them)
   }
   /** Between FIGHT and BACK: which of the moves that reach this unit is shown ("1/3"); a tap on it (or L / R) tries the next. */
-  function choiceBox(g) { const c = forecastChips(g)[0]; return { x: 120 - 14, y: c.y, w: 28, h: GEOM.chipH }; }
+  function choiceBox(g) { const c = forecastChips(g)[0]; return { x: c.x + GEOM.chipW + 2, y: c.y, w: 28, h: GEOM.chipH }; }
   function rowAt(g, n, x, y) {
     const p = g.pitch || 16;
     if (x < g.x - 6 || x >= g.x + g.w + 6 || y < g.y - 3 || y >= g.y + n * p + 3) return -1;      // the whole row, frame to frame, is the target
@@ -1634,7 +1651,7 @@ export function createTactics(env) {
       // the detail pane: the ROM type badge and category icon, POW / ACC (the ROM move record), the range, the reason; the tab names who chooses
       v.moves = { ...movesGeom(m), rows, cursor: m.menu.cursor, type: env.moveType(mv.id), pp: cur.pp, maxPp: cur.maxPp, range: rangeWord(s, mv), why,
         cat: mf.cat, pow: mf.power > 1 ? word('powVal', { n: mf.power }) : word('powNone'), acc: mf.acc > 0 ? word('accVal', { n: mf.acc }) : word('accNever'),
-        who: { species: u.species, name: nameOf(u) } };
+        who: !movesGeom(m).noTab ? { species: u.species, name: nameOf(u) } : null };
     }
     if (idle && m.mode === 'items') {
       const rows = itemRows(m), cur = rows[m.menu.cursor];
@@ -1793,7 +1810,24 @@ export function createTactics(env) {
     X.view(m, v);                                                     // [mapx:model] v.mx: the fog, the wave marks, its banners; hidden foes left out
     F.view(m, v);                                                     // [fh:model] v.fh: the facing select; the terrain window's height
     CXV.view(m, v);                                                   // [cx:model] v.cx: charge areas, the charge strip, carried units, the pick
+    if (m.scene === 'map') layout(v, { keep: keepCells(m, v) });       // [uiclear] ONE placement system: every box on the map (place.js)
     return v;
+  }
+  /** [uiclear] The cells a box must never cover (place.js rule b; the cursor is read from the view): the selected unit, the aim and every cell it
+   *  hits, the two units of an exchange, the unit read about at the start of a phase. */
+  function keepCells(m, v) {
+    const s = m.sim, out = [];
+    const cellOf = (id) => { const u = unitById(s, id); return u && u.alive !== false && u.cell >= 0 ? u.cell : -1; };
+    if (m.sel && !busy(m) && m.mode !== 'free' && m.mode !== 'peek') out.push(cellOf(m.sel.unit));
+    if (!busy(m) && m.sel && m.target && (m.mode === 'target' || m.mode === 'forecast')) {
+      const u = unitById(s, m.sel.unit), tc = m.target.cells[m.target.i];
+      out.push(tc);
+      if (u) for (const id of targetsOf(s, u.id, m.target.move, u.cell, tc)) out.push(cellOf(id));
+    }
+    if (!busy(m) && m.mode === 'throwTarget' && m.target) out.push(m.target.cells[m.target.i]);
+    if (m.duel) out.push(cellOf(m.duel.a), cellOf(m.duel.d));
+    if (m.solo && v.solo) out.push(cellOf(m.solo));
+    return out;
   }
 
   /** A game already on the map (the campaign skips this stage's own title): a new game on `seed`, or `save` ({ seed, commands }) resumed. */

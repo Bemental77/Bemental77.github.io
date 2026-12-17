@@ -61,6 +61,7 @@ import { speedOf, nextSpeed } from './tempo.js';
 import { animOf } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
 import { specOf } from './objective.js';   // [blockers:rout]
+import { layout } from './place.js';   // [uiclear] the formation map's boxes join the battle's placement
 // [trackA:fainting] begin
 import { FAINT_MODES, DEFAULT_MODE, fallenOf, leave } from './fainting.js';
 // [trackA:fainting] end
@@ -861,6 +862,23 @@ export function createCampaign(host) {
     fx.push({ type: 'formation' });
   }
 
+  // [uiclear] the formation map's own boxes, placed by place.js with the battle's: the FIGHT / BACK column (a corner, the top right first) and the
+  // title line (FORMATION + the stage, or SWAP WITH? while a unit is held; the top left first)
+  function prepPlace(v, held, text) {
+    const F = CGEOM.chip, B = CGEOM.prepBack, gap = B.y - F.y, colH = gap + B.h, HH = 14;
+    const HW = Math.min(156, (host.measure ? host.measure('normal', text) : 152) + 8);      // as wide as its words (SWAP WITH? is short), at most the old 156
+    const cols = [[F.x, F.y], [6, F.y], [F.x, 160 - 6 - colH], [6, 160 - 6 - colH]];
+    const chips = { id: 'prepChips', levels: 2, cands: cols.map(([x, y]) => ({ rects: [{ x: x - 2, y: y - 2, w: F.w + 4, h: colH + 4 }], set: [x, y] })),
+      apply: (s) => { const [x, y] = s || cols[0]; v.chips[0].x = x; v.chips[0].y = y; v.chips[1].x = x; v.chips[1].y = y + gap; } };
+    // the top left first; then beside the column, the other corners, the bottom edge's middle
+    const heads = []; for (const y of [6, 160 - 6 - HH]) for (const x of [8, F.x - 2 - 6 - 6 - HW, 6 + F.w + 2 + 6 + 6, 240 - 8 - HW, 120 - (HW >> 1)]) heads.push([x, y]);
+    const head = { id: 'prepHead', levels: held >= 0 ? 1 : 0, cands: heads.map(([x, y]) => ({ rects: [{ x: x - 6, y: y - 6, w: HW + 12, h: HH + 12, in: { x, y, w: HW, h: HH } }], set: [x, y] })),
+      apply: (s) => { v.head = s ? { x: s[0], y: s[1], w: HW, h: HH, text, prompt: held >= 0 } : null; } };
+    const inner = v.inner;
+    delete inner.boxes;
+    layout(inner, { keep: [held], extra: [chips, head] });
+    v.boxes = inner.boxes.filter((b) => b.layer === 'outer');
+  }
   function toDeploy(c, p) {
     c.pending = p; c.scene = 'deploy'; c.wmenu = null;
     c.deploy = c.run.roster.map((_, i) => i).slice(0, Math.min(DEPLOY, c.run.roster.length));
@@ -1693,13 +1711,18 @@ export function createCampaign(host) {
         delete v.inner.turnTag;
         v.header = c.pending && c.pending.kind === 'story' ? story.stages[c.pending.stage].name : word('wildBattle');
         v.chips = [{ id: 'fight', label: word('fight'), ...CGEOM.chip, on: false }, { id: 'back', label: word('back'), ...CGEOM.prepBack, on: false }];
-        v.hits = v.chips.map((ch, i) => ({ kind: 'chip', i, x: ch.x, y: ch.y, w: ch.w, h: ch.h }));
+        let held = -1;
         if (P.hold >= 0) {
           const u = c.inner.sim.units.find((x) => x.id === 'P' + P.hold);
-          if (u && u.alive) v.hold = { cell: u.cell, x: (u.cell % c.inner.sim.terrain.w) * 16 - c.inner.cam.x, y: ((u.cell / c.inner.sim.terrain.w) | 0) * 16 - c.inner.cam.y };
-          v.msg = [word('swapWith')];
+          if (u && u.alive) { held = u.cell; v.hold = { cell: u.cell, x: (u.cell % c.inner.sim.terrain.w) * 16 - c.inner.cam.x, y: ((u.cell / c.inner.sim.terrain.w) | 0) * 16 - c.inner.cam.y }; }
         }
         v.formation = word('formation');
+        // [uiclear] ONE placement system (place.js) for the formation map too: the FIGHT / BACK column and the title line join the battle's own boxes
+        // (the unit window, the terrain window), none over another, none over the cursor or the unit a swap holds, see-through over any unit. The
+        // swap's prompt (SWAP WITH?) is the title line's words while a unit is held: the 48-px message box covered the bottom rows, where the
+        // deploy tiles are.
+        prepPlace(v, held, P.hold >= 0 ? word('swapWith') : v.formation + ' ' + v.header);
+        v.hits = v.chips.map((ch, i) => ({ kind: 'chip', i, x: ch.x, y: ch.y, w: ch.w, h: ch.h }));
         return v;
       }
       case 'promote': {
