@@ -27,6 +27,8 @@ import { word } from './words.js';
 import { applyStage } from './genre_stage.js';
 // [genre:stage] end
 import { applyMapx } from './mapx_stage.js';   // [mapx:stage]
+import { applyNear } from './wild_near.js';   // [wild:near]
+import { hasFeature } from './rules_features.js';   // [wild:near]
 import { loadFrlgPack, createFrlgUi } from './rom_frlg.js';
 import { loadFrlgWorld } from './world_frlg.js';
 // [catch] begin
@@ -165,6 +167,10 @@ export function buildWildStage(kit, { field, foes, members, bag = null, plain = 
   const six = (v) => ({ hp: v, atk: v, def: v, spa: v, spd: v, spe: v });
   const wild = { party: foes.map((f) => ({ species: f.species, level: f.level, nature: 0, abilitySlot: 0, heldItem: 0, ev: six(0), iv: six(WILD_IV), moves: [] })) };
   const foeUnits = armyUnits(pack, [wild], stage.trainerAnchors);
+  // [wild:near] begin -- rule feature 'near' (wild_near.js, RULES.md "Wild placement"): the wild Pokemon start 2..4 walking steps from the squad,
+  // in the ROM's tall grass where there is some, as an encounter does; a battle saved before the feature keeps the field's foe cell (its replay)
+  if (!plain && hasFeature(feat, 'near')) applyNear({ raw: stage.raw, anchors: stage.anchors, units: [...memberUnits(pack, members), ...foeUnits], key: field.id + '|' + foes.map((f) => f.species + ':' + f.level).join(',') });
+  // [wild:near] end
   // (items track) a wild Pokemon may carry its species' ROM held item (common 50 % / rare 5 %), rolled by sim.createState on the stage seed
   for (const u of foeUnits) { const sp = pack.species[u.species]; u.wild = { common: sp && sp.heldItems ? sp.heldItems.common | 0 : 0, rare: sp && sp.heldItems ? sp.heldItems.rare | 0 : 0 }; }
   const units = [...memberUnits(pack, members), ...foeUnits];
