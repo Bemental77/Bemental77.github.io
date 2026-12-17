@@ -21,10 +21,10 @@ const { WORDS } = await tmod('words.js').catch(() => ({ WORDS: null }));
 const SM = JSON.parse(fs.readFileSync(path.join(root, 'pokemonTactics/story.manifest.json'), 'utf8'));
 const OUT = outDir('tracker');
 
-function stageGame(z, id, { feat = RULE_FEATURES, level = 60, n = 2 } = {}) {
+function stageGame(z, id, { feat = RULE_FEATURES, level = 60, n = 2, starter = 0 } = {}) {
   const R = G.regions[z], i = R.story.stages.findIndex((s) => s.id === id);
   if (i < 0) throw new Error('no stage ' + z + ':' + id);
-  const sp = R.story.starters[0].species, mem = Array.from({ length: n }, () => P.newMember(R.pack, sp, level));
+  const sp = R.story.starters[starter].species, mem = Array.from({ length: n }, () => P.newMember(R.pack, sp, level));
   return R.stageGame(i, sp, mem, null, false, feat);
 }
 /** the strings a frame of view `v` drew */
@@ -97,13 +97,13 @@ c.ok(table.length >= 28, 'every story stage checked: ' + table.length);
   console.log('png', shots.player, shots.foe, shots.clear);
   // a battle resumed from its save (the commands replayed) gets the tracker too
   const g2 = stageGame(ZONE, 'route3-west'); let m2 = settle(g2, g2.tactics.begin(5)); m2 = settle(g2, endTurn(g2, m2)); m2 = settle(g2, endTurn(g2, m2));
-  const r = settle(g2, g2.tactics.begin(5, { seed: 5, commands: g2.tactics.commands(m2) })), rt = g2.tactics.view(r).turnTag;
+  const r = settle(g2, g2.tactics.begin(5, { seed: 5, commands: g2.tactics.commands(m2), genre: g2.tactics.genreSave(m2) /* as campaign.js saves and resumes a battle: without it the replay runs the plain rules */ })), rt = g2.tactics.view(r).turnTag;
   c.eq(rt && [rt.goal, rt.lines[0]], ['HOLD THE MARK', 'TURN 3/7'], 'Route 3 west resumed from a save at turn 3: HOLD THE MARK, TURN 3/7');
 }
 
 /* 3. a ROUT (Brock, a DEFEAT stage): FOES n falls as foes faint; won only with every foe down; VICTORY says ALL FOES DEFEATED */
 {
-  const g = stageGame(ZONE, 'pewter-brock', { level: 40 }), T = g.tactics, p = makePlayer(g);
+  const g = stageGame(ZONE, 'pewter-brock', { level: 40, starter: 1 /* the second starter: under meet + win Geodude and Onix stand side by side and the first's Razor Leaf (both foes, 4x) downs them in one strike, so FOES 1 is never shown */ }), T = g.tactics, p = makePlayer(g);
   const seen = new Set(), bad = []; let clearLines = null, shot = null;
   let m = T.begin(2);
   for (let i = 0; i < 400000 && m.scene !== 'result'; i++) {

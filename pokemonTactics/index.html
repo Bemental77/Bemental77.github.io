@@ -80,10 +80,93 @@
     body[data-pad="on"][data-layout="landscape"] #ab .abrow #bB { margin-top: 32px; }
     /* fullscreen sideways: the header is gone and the floating exit button (44 px at the top left) takes the corner, so both columns start 60 px down (G1 from it) */
     body[data-pad="on"][data-full="1"][data-layout="landscape"] #dpad, body[data-pad="on"][data-full="1"][data-layout="landscape"] #ab { padding-top: 60px; }
+    /* THE DEBUG REPORT's corner button: only where the header is hidden (fullscreen held sideways). The top left corner is the exit button's and the floating
+       speaker's (audiobar.css .ab-float), so it takes the top RIGHT corner, the exit button's mirror (as tall, the same inset, the same 60 px above the A / B
+       column); a word, not a drawn icon (the only icons are the Fullscreen ones) */
+    #debugFull { display: none; position: fixed; z-index: 30; right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); padding: 8px 10px; font-size: 13px; background: rgba(26, 26, 31, .85); }
+    body[data-full="1"][data-layout="landscape"] #debugFull { display: inline-flex; }
+    /* ... and in FULLSCREEN ON A PC (below: the header is the overlay with the volume and the exit button only) the overlay's first button */
+    #debugPc { display: none; order: 1; font-size: 13px; }
+    body[data-pcfull="1"] #top #debugPc { display: inline-flex; }
+    /* the Controls panel's bottom row: Debug report at the left, Close at the right (two functions: G1, 12 px at the least) */
+    #controlsDialog .dlg > .row { justify-content: space-between; gap: 12px; }
     body[data-pad="on"][data-layout="landscape"] #romStatus {
       position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); margin: 0; max-width: none; font-size: 11px; line-height: 1.3;
       left: calc(max(8px, env(safe-area-inset-left)) + 3 * 52px + 8px + 12px); right: calc(max(8px, env(safe-area-inset-right)) + 3 * 52px + 8px + 12px);
     }
+
+    /* THE PLAYER'S OWN LAYOUT (js/padlayout.js; body[data-padlayout="custom"]). The rules above stay the STANDARD layout: every fit lays it out first and
+       measures it, and only then does padlayout.js move each real button (position: fixed, inline left / top / size), so a hit area is always the drawn
+       button. The clusters become a full-screen layer that lets every touch through except on a button; the picture and the ROM line follow it. */
+    body[data-pad="on"][data-padlayout="custom"] #dpad, body[data-pad="on"][data-padlayout="custom"] #ab {
+      position: fixed; inset: 0; z-index: 15; display: block; width: auto; height: auto; margin: 0; padding: 0; pointer-events: none;
+    }
+    body[data-pad="on"][data-padlayout="custom"] #ab .abrow { display: block; margin: 0; padding: 0; pointer-events: none; }
+    body[data-pad="on"][data-padlayout="custom"] .pbtn { position: fixed; margin: 0 !important; pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; }
+    body[data-pad="on"][data-padlayout="custom"] .pbtn.down { opacity: 1 !important; }       /* R5: a pressed control is fully opaque, whatever its see-through */
+    body[data-pad="on"][data-padlayout="custom"] canvas#hub { position: fixed; z-index: 2; margin: 0; }
+    body[data-pad="on"][data-padlayout="custom"] #romStatus { position: fixed; z-index: 3; margin: 0; max-width: none; font-size: 11px; line-height: 1.3; text-align: center; }
+
+    /* THE EDITOR (js/padlayout.js): over everything; every touch on it stays on it (the game is paused and ignores input meanwhile). A faint 8 px
+       dot grid (the snap), a dashed box on each control and on the picture, a round corner handle on the chosen one, yellow align guides, the panel. */
+    #padEdit[hidden] { display: none; }
+    #padEdit { position: fixed; inset: 0; z-index: 60; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      background-color: rgba(0, 0, 0, .18); background-image: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.3px); background-size: 8px 8px; }
+    #padEdit .pe-item { position: absolute; margin: 0; padding: 0; border: 2px dashed rgba(255, 255, 255, .8); border-radius: 10px; background: rgba(102, 170, 255, .08);
+      color: #fff; font: 600 12px/1.2 system-ui, sans-serif; display: flex; align-items: center; justify-content: center; text-align: center; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
+    #padEdit .pe-item.pe-pic { border-color: rgba(255, 216, 74, .7); border-radius: 0; background: transparent; align-items: flex-start; justify-content: flex-start; }
+    #padEdit .pe-item.pe-pic .pe-lab { margin: 4px; padding: 2px 6px; border-radius: 4px; background: rgba(0, 0, 0, .7); color: #ffd84a; }
+    #padEdit .pe-item[aria-pressed="true"] { border-style: solid; border-color: var(--accent); background: rgba(102, 170, 255, .2); box-shadow: 0 0 0 2px #000, 0 0 12px rgba(102, 170, 255, .6); }
+    #padEdit .pe-item.pe-pic[aria-pressed="true"] { border-color: #ffd84a; background: rgba(255, 216, 74, .08); box-shadow: 0 0 0 2px #000; }
+    #padEdit .pe-item { z-index: 1; } #padEdit .pe-item.pe-pic { z-index: 0; }
+    #padEdit .pe-item.pe-bad { border-color: #ff9988; background: rgba(255, 153, 136, .25); }
+    #padEdit .pe-handle { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%); touch-action: none; cursor: nwse-resize; z-index: 2; }
+    #padEdit .pe-handle::after { content: ""; position: absolute; left: 11px; top: 11px; width: 22px; height: 22px; border-radius: 11px; background: var(--accent); border: 3px solid #000; box-sizing: border-box; }
+    #padEdit .pe-handle[hidden] { display: none; }
+    #padEdit .pe-guide { position: absolute; background: #ffd84a; pointer-events: none; z-index: 1; }
+    #padEdit .pe-gx { width: 1px; } #padEdit .pe-gy { height: 1px; }
+    #padEdit .pe-guide[hidden] { display: none; }
+    /* the panel is a column: its title row, message and Reset / Cancel / Done never scroll away; only .pe-more (help + sliders) scrolls on a short screen */
+    #padEdit .pe-bar { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); width: min(calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)), 460px); max-height: calc(100% - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow: hidden;
+      display: flex; flex-direction: column; box-sizing: border-box;
+      background: rgba(22, 22, 27, .96); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; color: var(--fg); font-size: 13px; box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
+      touch-action: auto; transition: opacity .15s ease; }
+    #padEdit .pe-bar[data-dock="top"] { top: max(8px, env(safe-area-inset-top)); }
+    #padEdit .pe-bar[data-dock="bottom"] { bottom: max(8px, env(safe-area-inset-bottom)); }
+    #padEdit.pe-dragging .pe-bar { opacity: .12; pointer-events: none; }
+    #padEdit .pe-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 2px 0; }
+    #padEdit .pe-sp { flex: 1 1 auto; }
+    #padEdit .pe-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    #padEdit .pe-ic { font-size: 16px; min-width: 44px; min-height: 44px; padding: 0; }
+    #padEdit .pe-chunks { display: flex; flex-wrap: wrap; column-gap: 14px; }
+    #padEdit .pe-ch { flex: 1 1 220px; min-width: 0; }
+    #padEdit .pe-ch[hidden], #padEdit .pe-sl[hidden] { display: none; }
+    #padEdit .pe-sl span { white-space: nowrap; }
+    #padEdit .pe-sl input:disabled { opacity: .35; }
+    #padEdit .pe-bar > .pe-row, #padEdit .pe-bar > .pe-msg { flex: 0 0 auto; }
+    #padEdit .pe-bar > .pe-row:first-child { flex-wrap: nowrap; }      /* the title row stays ONE row (the title shortens with an ellipsis) */
+    #padEdit .pe-more { scrollbar-gutter: stable; }
+    #padEdit .pe-more { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    /* a phone held sideways: a wider panel, two chunks a row, so it covers less of the short screen */
+    body[data-layout="landscape"] #padEdit .pe-bar { width: min(calc(100% - 16px), 580px); }
+    #padEdit .pe-help { margin: 2px 0 4px; color: var(--dim); font-size: 12px; }
+    #padEdit .pe-more[hidden] { display: none; }
+    #padEdit .pe-b { font: inherit; color: var(--fg); background: var(--btn); border: 1px solid var(--line); border-radius: 8px; min-height: 40px; min-width: 44px; padding: 4px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #padEdit .pe-b[aria-pressed="true"] { background: #27466f; border-color: var(--accent); }
+    #padEdit .pe-b[aria-disabled="true"] { opacity: .5; }
+    #padEdit .pe-b[hidden] { display: none; }
+    #padEdit .pe-done { background: #27466f; border-color: var(--accent); font-weight: 700; min-width: 72px; }
+    #padEdit .pe-reset { border-color: #8a4a4a; color: #ff9988; }
+    #padEdit .pe-sel { font-weight: 700; min-width: 56px; }
+    #padEdit .pe-sel.pe-none { font-weight: 400; color: var(--dim); }
+    #padEdit .pe-sl { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 150px; min-width: 0; }
+    #padEdit .pe-sl input { flex: 1 1 auto; min-width: 60px; height: 32px; margin: 0; accent-color: var(--accent); }
+    #padEdit .pe-sl output { min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; color: var(--dim); }
+    #padEdit .pe-msg { margin: 2px 0; min-height: 0; color: var(--warn); font-size: 12px; }
+    #padEdit .pe-msg:empty { display: none; }
+    #padEditRow { margin: 0 0 10px; }
+    #padEditRow[hidden] { display: none; }
+    #padEditRow p { margin: 6px 0 0; font-size: 13px; }
 
     /* THE AUDIO BAR (the Arena's audiobar.js + audiobar.css, unchanged): mute + the master volume, always one click away, between Controls and Fullscreen.
        A wide window: [mute] [slider] 70 %. A touch screen or a window up to 600 px wide: folded to ONE speaker button in the header's own row (the
@@ -124,15 +207,77 @@
     /* the picture is the only thing on the screen and always has the keyboard here: no focus ring drawn over its edge (the overlay's buttons keep theirs) */
     body[data-pcfull="1"] canvas#hub:focus-visible { outline: none; }
     body[data-pcfull="1"] #top {
-      position: fixed; z-index: 40; top: 12px; right: 12px; width: auto; max-width: none; min-height: 0; gap: 6px; padding: 6px;
+      position: fixed; z-index: 40; top: 6px; right: 6px; width: auto; max-width: none; min-height: 0; gap: 6px; padding: 4px;
       background: rgba(17, 17, 17, .85); border: 1px solid var(--line); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity .3s ease;
     }
     body[data-pcfull="1"][data-ui="1"] #top, body[data-pcfull="1"] #top:focus-within { opacity: 1; pointer-events: auto; transition: opacity .12s ease; }
     body[data-pcfull="1"] #top .home, body[data-pcfull="1"] #top h1, body[data-pcfull="1"] #top .tools { display: none; }
     body[data-pcfull="1"][data-idle="1"], body[data-pcfull="1"][data-idle="1"] * { cursor: none !important; }
+
+    /* THE KEYS LIST (js/ctrlhelp.js; boot.js paints it): one action a line, the bound key as a key cap + plain words, for the screen in use and the device
+       class in use (keyboard / controller / touch: a mouse never changes it). body[data-keys]:
+         side   a PC window with room for it: a panel BESIDE the picture (#keys is moved into #play's second column); the picture keeps at least the size it
+                had with the old hint line under it (ctrlhelp.js sideRoom), the pair is centred
+         below  a narrower window: the same list under the picture, the rows side by side in one block that holds its height (no jump between screens)
+         full   PC fullscreen with a black margin wide enough (ctrlhelp.js fullRoom): the panel in the right-hand margin, never over the picture
+         off    PC fullscreen without that margin: hidden
+       A touch screen keeps its layout: the pad is on and the line is hidden there, as before (arena.css). The Hide / Keys button is remembered
+       (localStorage tactics.keyshelp). */
+    #keys { font-size: 13px; line-height: 1.35; }
+    #keys kbd, #ctlGuide kbd { display: inline-block; box-sizing: border-box; min-width: 26px; padding: 0 7px; border: 1px solid #6a6a78; border-bottom-width: 3px; border-radius: 6px;
+      background: #2c2c35; color: #fff; font: 700 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .5px; text-align: center; white-space: nowrap; }
+    #keys .kh-caps { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    #keys .kh-or { color: var(--dim, #999); font-size: 11px; }
+    #keys .kh-do { color: var(--fg, #ddd); }
+    #keys .kh-title { color: var(--fg, #ddd); font-weight: 600; }
+    #keys .kh-dev { color: var(--dim, #999); font-weight: 400; }
+    #keys .kh-mouse { color: var(--dim, #999); font-size: 12px; }
+    #keys .kh-tog { font: inherit; font-size: 12px; color: var(--fg, #ddd); background: var(--btn, #222); border: 1px solid var(--line, #3a3a44); border-radius: 6px;
+      padding: 1px 8px; min-height: 24px; cursor: pointer; }
+    #keys .kh-tog:hover { background: var(--btn-hi, #333); }
+    #keys ul.kh-list { list-style: none; margin: 0; padding: 0; }
+    body[data-keys="side"] #play { grid-template-columns: auto auto; grid-template-areas: "screen keys"; justify-content: center; align-items: start; column-gap: 16px; }
+    body[data-keys="side"] #keys, body[data-keys="full"] #keys { text-align: left; max-width: none; min-height: 0; margin: 0; padding: 10px 12px 12px; background: var(--panel, #1a1a1f);
+      border: 1px solid var(--line, #3a3a44); border-radius: 8px; width: 248px; box-sizing: border-box; }
+    body[data-keys="side"] #keys { grid-area: keys; align-self: start; }
+    body[data-keys="full"] #keys { display: block; position: fixed; z-index: 30; background: rgba(26, 26, 31, .9); }
+    body[data-keys="off"] #keys { display: none; }
+    body[data-keys="side"][data-keyshide="1"] #keys, body[data-keys="full"][data-keyshide="1"] #keys { width: 76px; box-sizing: border-box; padding: 6px; background: transparent; border-color: transparent; }
+    body[data-keys="side"] #keys .kh-head, body[data-keys="full"] #keys .kh-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    body[data-keyshide="1"] #keys .kh-head { margin: 0; }
+    body[data-keys="side"] #keys ul.kh-list, body[data-keys="full"] #keys ul.kh-list { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 9px; align-items: center; }
+    body[data-keys="side"] #keys ul.kh-list li, body[data-keys="full"] #keys ul.kh-list li { display: contents; }
+    body[data-keys="side"] #keys .kh-caps, body[data-keys="full"] #keys .kh-caps { flex-direction: column; align-items: flex-start; gap: 3px; }
+    body[data-keys="side"] #keys .kh-or, body[data-keys="full"] #keys .kh-or { display: none; }
+    body[data-keys="side"] #keys .kh-do, body[data-keys="full"] #keys .kh-do { font-size: 14px; }
+    body[data-keys="side"] #keys .kh-mouse, body[data-keys="full"] #keys .kh-mouse { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line, #3a3a44); }
+    /* under the picture: one centred block, the rows side by side; it holds three rows, so changing screens does not move anything */
+    body[data-keys="below"] #keys { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; align-content: flex-start; gap: 4px 14px; min-height: 88px; max-width: 760px; }
+    body[data-keys="below"] #keys .kh-head { display: contents; }
+    body[data-keys="below"] #keys ul.kh-list { display: contents; }
+    body[data-keys="below"] #keys ul.kh-list li { display: inline-flex; align-items: center; gap: 6px; }
+    body[data-keys="below"] #keys .kh-tog { order: 99; }
+    body[data-pad="on"] #keys { display: none; }
+
+    /* THE CONTROLS PANEL'S GUIDE (boot.js addGuide): every control, what it does in this game, and its keys / controller button / touch button */
+    #ctlGuide { margin: 0 0 14px; }
+    #ctlGuide h3 { margin: 4px 0 8px; font-size: 15px; }
+    #ctlGuide h4 { margin: 12px 0 4px; font-size: 13px; color: var(--accent, #6af); text-transform: uppercase; letter-spacing: .5px; }
+    #ctlGuide .kg-row { padding: 5px 0; border-bottom: 1px solid var(--line, #3a3a44); }
+    #ctlGuide .kg-do { font-size: 14px; }
+    #ctlGuide .kg-keys { margin-top: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--dim, #999); }
+    #ctlGuide .kg-dev { display: inline-flex; align-items: center; gap: 4px; }
+    #ctlGuide .kg-pad { color: var(--fg, #ddd); }
+    #ctlGuide p { margin: 10px 0 0; font-size: 13px; color: var(--dim, #999); }
+    /* the overlay is 6 + 4 + 44 + 4 + 2 = 60 px tall: it clears a 4x picture on a 1366x768 screen (64 px of black above it); the volume keys' toast goes
+       under it, not over it */
+    body[data-pcfull="1"] .arena-sndtoast { top: 72px; }
   </style>
   <!-- The game library's origin: ONE constant for the whole site (see lib/asset_base.js). The ROM URL is built from it in pokemonarena/js/romfetch.js. -->
-  <script src="/lib/asset_base.js"></script>
+  <script src="/lib/asset_base.js?v=27d8c0a4"></script>
+  <!-- the site's debug library (every emulator page's "Copy debug"): its device / display / audio / input sections go into THE DEBUG REPORT's `site`
+       field (debug_ui.js); it puts no button of its own on this page (lib/debugreport.js SPOTS has none for it) -->
+  <script src="/lib/debugreport.js?v=6f0ef6eb"></script>
 </head>
 <body data-state="boot" data-layout="portrait" data-pad="off">
   <header id="top">
@@ -140,20 +285,24 @@
     <h1>Pokemon Tactics</h1>
     <button id="fullBtn" class="textbtn iconbtn" type="button" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen"><svg class="ic ic-enter" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg><svg class="ic ic-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
     <div class="tools">
-      <button id="controlsBtn" class="textbtn" type="button" title="Keyboard, controller and touch settings">Controls</button>
+      <button id="controlsBtn" class="textbtn" type="button" title="Controls: what each button does, and your own keys">Controls</button>
       <button id="exportBtn" class="textbtn" type="button" title="Export your save: a file, plus a link that carries it (text it to yourself to play on another device)">Export save</button>
       <button id="importBtn" class="textbtn" type="button" title="Import a save file">Import save</button>
     </div>
+    <!-- THE DEBUG REPORT in fullscreen on a PC (the overlay hides Controls): shown only there (debug_ui.js names it; words.js DEBUG) -->
+    <button id="debugPc" class="textbtn" type="button"></button>
     <!-- the audio bar (mute + master volume, the SOUND panel's Master): the Arena's js/audiobar.js fills this in once the sound is up (boot.js) -->
     <div id="audioBar" class="audiobar" data-page="tactics" data-pending="1"></div>
   </header>
   <!-- stands in for the header's Fullscreen button while the header is hidden (fullscreen on a phone held sideways) -->
   <button id="fullExit" class="textbtn iconbtn" type="button" aria-pressed="true" aria-label="Exit fullscreen" title="Exit fullscreen"><svg class="ic ic-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
+  <!-- THE DEBUG REPORT in fullscreen held sideways (the header, and so Controls, is hidden): the top right corner (debug_ui.js names it; words.js DEBUG) -->
+  <button id="debugFull" class="textbtn" type="button"></button>
 
   <main id="play">
     <div id="dpad" class="cluster" aria-label="Directional pad">
-      <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: the map menu (end turn, units, map)" type="button">MENU</button>
-      <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: next ready unit" type="button">L &#9654;</button>
+      <button class="pbtn mini" data-btn="start" id="bStart" aria-label="MENU: the menu (story mode: party, save, map; battle: the map menu, END TURN)" title="MENU: the menu (story mode: party, save, map; battle: the map menu, END TURN)" type="button">MENU</button>
+      <button class="pbtn mini" data-btn="l" id="bL" aria-label="L: next ready unit" title="L: next ready unit" type="button">L &#9654;</button>
       <button class="pbtn" data-btn="up" id="bUp" aria-label="Up" type="button">&#9650;</button>
       <button class="pbtn" data-btn="left" id="bLeft" aria-label="Left" type="button">&#9664;</button>
       <button class="pbtn" data-btn="right" id="bRight" aria-label="Right" type="button">&#9654;</button>
@@ -178,25 +327,25 @@
     </div>
 
     <div id="ab" class="cluster" aria-label="Action buttons">
-      <button class="pbtn mini" data-btn="x" id="bX" aria-label="INFO: the unit's status" type="button">INFO</button>
-      <button class="pbtn mini" data-btn="r" id="bR" aria-label="R: the stats of the unit under the cursor" type="button">R STATS</button>
+      <button class="pbtn mini" data-btn="x" id="bX" aria-label="INFO: a unit's stats" title="INFO: a unit's stats" type="button">INFO</button>
+      <button class="pbtn mini" data-btn="r" id="bR" aria-label="R STATS: the stats of the unit under the cursor" title="R STATS: the stats of the unit under the cursor" type="button">R STATS</button>
       <div class="abrow">
-        <button class="pbtn" data-btn="b" id="bB" aria-label="B (back)" type="button">B</button>
-        <button class="pbtn" data-btn="a" id="bA" aria-label="A (confirm)" type="button">A</button>
+        <button class="pbtn" data-btn="b" id="bB" aria-label="B: back (hold: faster)" title="B: back (hold: faster)" type="button">B</button>
+        <button class="pbtn" data-btn="a" id="bA" aria-label="A: confirm, talk, select a unit" title="A: confirm, talk, select a unit" type="button">A</button>
       </div>
     </div>
   </main>
 
   <p id="note" class="warn" hidden role="status"></p>
   <p id="romStatus" class="dim" role="status"></p>
-  <p id="keys" class="dim">Arrows or WASD move the cursor &middot; M = A (choose) &middot; N = B (back) &middot; C = a unit's stats &middot; Z / X and Enter / Backspace work too &middot; click or tap works too &middot; A twice on an empty cell or P (Start): map menu &middot; A on a foe: its range (your unit chosen: attack it) &middot; I (Select): all foes' reach &middot; Q (L): next ready unit &middot; E (R): stats</p>
+  <div id="keys" class="dim" role="region" aria-label="Keys">Arrows or WASD: move &middot; M: choose / talk &middot; N: back &middot; P: menu</div>
   <div id="live" class="sr" role="status" aria-live="polite"></div>
 
   <div id="controlsDialog" role="dialog" aria-modal="true" aria-labelledby="ctlTitle" hidden>
     <div class="dlg">
       <div class="dlg-head"><h2 id="ctlTitle">Controls</h2><button id="controlsClose" class="textbtn" type="button" data-nav-close>Close</button></div>
       <div id="controlsHost"></div>
-      <div class="row"><button id="controlsClose2" class="textbtn" type="button" data-nav-close>Close</button></div>
+      <div class="row"><button id="debugBtn" class="textbtn" type="button"></button><button id="controlsClose2" class="textbtn" type="button" data-nav-close>Close</button></div>
     </div>
   </div>
 

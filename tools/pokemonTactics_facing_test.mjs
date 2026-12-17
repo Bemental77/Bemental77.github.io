@@ -265,8 +265,12 @@ for (const [id, seed] of [['route30', 4], ['sprout2', 2], ['violet-gym', 5]]) {
   const log = last.log || [];
   const rp = g.replay(last.seed, log, last.sim.feat);
   c.eq(rp.hash, S.hash(last.sim), id + ' seed ' + seed + ': ' + log.length + ' commands replay to the live hash (' + rp.hash + ')');
-  const waits = log.filter((x) => x.t === 'wait');
-  c.ok(waits.length > 0 && waits.every((x) => Number.isInteger(x.face)), id + ': every WAIT (' + waits.length + ', both sides) carries its face', J(waits.filter((x) => !Number.isInteger(x.face)).slice(0, 3)));
+  // (the stay after acting -- RULES.md "Act, then move": A on its own cell or B after a FIGHT / item is WAIT -- opens no facing select: the unit keeps
+  // the face its attack gave it. [meet:stage] the shorter opening is the first scripted run here to strike without walking, then stay)
+  const afterAct = (i) => { for (let j = i - 1; j >= 0; j--) { const y = log[j]; if (y.unit !== log[i].unit) continue; return y.t === 'fight' || y.t === 'item' || y.t === 'throw'; } return false; };
+  const waits = log.map((x, i) => [x, i]).filter(([x]) => x.t === 'wait');
+  const bare = waits.filter(([x, i]) => !Number.isInteger(x.face) && !afterAct(i)).map(([x]) => x);
+  c.ok(waits.length > 0 && bare.length === 0, id + ': every WAIT (' + waits.length + ', both sides) carries its face, but the stay after acting (' + waits.filter(([x]) => !Number.isInteger(x.face)).length + ')', J(bare.slice(0, 3)));
   c.ok(run.c.scene !== 'battle', id + ': the stage ends (' + (last.sim.over ? 'winner ' + last.sim.over.winner : 'not over') + ')');
 }
 

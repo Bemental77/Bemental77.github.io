@@ -21,9 +21,13 @@
 //   'deploy5' [deploy5] the campaign's deploy limit follows the badges you hold (deploy_limit.js: 4, and 5 once Misty's badge is held; a wild
 //            battle fields as many wild Pokemon). No sim rule reads it: it acts on the deploy screen, before a battle exists, and a battle saved
 //            before it keeps the members (and wild Pokemon) it was saved with
+//   'meet'   [meet:stage] a TRAINER battle opens a short walk apart: your deploy tiles walk up to the trainers (a DEFEND stage: the nearest party walks
+//            up to you), the GAP to a cell next to a foe 3..4, no tile within 3 cells of a foe (meet.js; game.js buildCampaignStage). No sim rule reads it
+//   'win'    [win:stage] a TRAINER battle is fought on a window of the ROM map cut around where its trainers stand (win.js; game.js
+//            buildCampaignStage), you coming in on the side of the stage's ROM entry. No sim rule reads it: a battle saved without it keeps the stage's rect
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['act', 'break', 'catch', 'charge', 'curve', 'deploy5' /* [deploy5] */, 'fh' /* [fh:rules] */, 'items3', 'mapx', 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sup']);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'break', 'catch', 'charge', 'curve', 'deploy5' /* [deploy5] */, 'fh' /* [fh:rules] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sup', 'win' /* [win:stage] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
 
 /** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
 export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }

@@ -572,6 +572,28 @@ holds `'rout'`; every other objective is unchanged. The stage game is built for 
 saved without `'rout'` rebuilds its boss objective and replays to the same hash. The world-map stage preview (campaign.js `stagePreview`)
 shows a NEW battle's objective (`RULE_FEATURES`). `tools/pokemonTactics_blockers_test.mjs` checks every DEFEAT stage of the manifest both ways.
 
+**The rule feature `meet`** *([meet:stage]; RULES.md "Where a trainer battle starts")*. No sim rule reads it: `game.js buildCampaignStage` calls
+`meet.js meetStage({ raw, anchors, units, feat, objective })` after `applyStage` / `applyMapx` and before the state exists. It returns copies of the
+units with each side-0 unit's `anchor` set to its DEPLOY TILE (by slot), and in DEFEND mode the nearest trainer party's `anchor` moved; `anchors[0]`
+becomes the first tile's cell. `mode`: `'kept'` (the ROM entry already opens in the band), `'you'` (the deploy area walks up from the entry),
+`'foe'` (DEFEND: that party walks up from its ROM object), `'none'` (no side 0, or no strict tiles: built as before). The band is `MEET = { min: 3,
+max: 4, man: 4, far: 16 }`: GAP (`gapOf`: least ground-walker cost, `reach.js`, from a tile to a free cell beside a foe) in min..max, every tile at
+Manhattan >= man from every foe; else the least GAP up to `far` that keeps `man`. The tiles are `placeCells` = `createState`'s own spread, so the
+state's cells equal `meet.tiles` slot by slot. The stage game exposes `meet: { mode, gap, tiles, cell, trainer }` (or null). Without `'meet'` in
+`feat` (a save from before it, or `plain`) nothing is called: same units, same hash (`tools/pokemonTactics_meet_test.mjs` pins origin/prod 2506cd06's
+hashes for every trainer stage and resumes a mid-battle save byte-identical). Wild stages, the quick battle and versus do not call it.
+
+**The rule feature `win`** *([win:stage]; RULES.md "The ground a trainer battle is fought on")*. No sim rule reads it: `game.js buildCampaignStage`
+loads the stage on its manifest rect (`stage0`), lays it out (`applyStage`, `applyMapx`, `meetStage`) once there (`L0`), then calls
+`win.js windowStage(stage0, entry, judge)`. It returns `{ stage, win }`: a stage CUT to the window (`rect` in map cells, `raw` = the ROM cells of that
+piece, `anchors[0]` = the APPROACH, `trainerAnchors` cut-local; a REINFORCEMENT trainer outside it anchored by `nearCell`) and `win = { mode: 'cut' |
+'own' | 'whole', x, y, w, h, approach, from }`. `judge(cut)` lays the cut stage out and accepts it when meet's GAP is in `MEET.min..max(MEET.max,
+L0's GAP)` and no more foes (nor the mark) are out of walking reach than on `L0`; the first accepted window is built, none: the stage's own rect
+(`mode 'own'`). `WIN = { w0: 17, h0: 12, wMax: 20, hMax: 14, pad: 2, lean: 4, tries: 64 }`. Key cells (the trainers at the start + the mark) that need more than `wMax` (`hMax`) with one cell around them: on that axis the window is their span + 2 `pad` (clipped by the rect). `applyMapx` maps a wave's ROM cell outside a cut stage to
+`nearCell` (its edge). Everything downstream (`createScreen`, the camera, the MAP overview, `replay`) reads `stage.rect` / `stage.raw`, so it draws and
+plays the window only. The stage game exposes `win` (a copy, or null). Without `'win'` in `feat` (a save from before it, or `plain`) nothing is
+called: the stage's rect, same units, same hash (`tools/pokemonTactics_win_test.mjs` pins ec93a425's hashes for every trainer stage and resumes a
+mid-battle Cherrygrove save byte-identical). Wild stages, the quick battle and versus do not call it.
 ## Track B (preparations, promotion, supports) and the rules versioning scheme
 
 **Rules versioning (integrated).** Track B's flag `'sup'` is one name in the single `RULE_FEATURES` list above ("Rule features"); `RULES_FEATURES`
