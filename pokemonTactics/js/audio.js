@@ -437,6 +437,32 @@ export function menuSound(action, changed, inMenu) {
 }
 
 /**
+ * [tapsound] PURE: did a tap on the picture only POINT (move a cursor, a highlighted row, the camera), with nothing picked? b / a = the campaign
+ * model before / after the tap. A difference under any of these keys, at any depth, is pointing; any other difference is a pick.
+ */
+const POINTED = new Set(['cur', 'cursor', 'mcur', 'row', 'mv', 'yn', 'wsel', 'opt', 'list', 'tapCell', 'cam', 'camGoal', 'camFree', 'press']);
+function onlyPointed(x, y) {
+  if (x === y) return true;
+  if (!x || !y || typeof x !== 'object' || typeof y !== 'object' || Array.isArray(x) !== Array.isArray(y)) return JSON.stringify(x) === JSON.stringify(y);
+  const keys = new Set([...Object.keys(x), ...Object.keys(y)]);
+  for (const k of keys) { if (!Array.isArray(x) && POINTED.has(k)) continue; if (!onlyPointed(x[k], y[k])) return false; }
+  return true;
+}
+export function pointedOnly(b, a) { return onlyPointed(b, a); }
+
+/**
+ * [tapsound] PURE: the sound of one TAP (a click / touch on the picture; keys and the touch pad's buttons are presses, menuSound). A tap is not
+ * always A: the first tap on a cell, a row or a world-map node only moves the cursor there (the second one picks it). So a tap that changed
+ * nothing plays nothing; a tap that only pointed plays the cursor sound inside a menu and nothing on the map; a tap that picked something plays
+ * the A sound (se_select). Before this rule every tap that changed anything played se_select: every tap on a fresh game's map beeped.
+ */
+export function tapSound(b, a, inMenu) {
+  if (JSON.stringify(b) === JSON.stringify(a)) return null;
+  if (pointedOnly(b, a)) return inMenu ? 'se_cursor' : null;
+  return 'se_select';
+}
+
+/**
  * [martmusic] PURE: the sound of one press in the story's OVERWORLD (scene 'ow'), as the ROM's field code plays it, or null. The overworld is not a
  * menu: walking, turning and a direction into a wall play nothing, A facing nothing plays nothing, B plays nothing, and talking to someone plays
  * nothing of its own (the person's ROM script plays what it plays: owAudio 'se'). The ROM's sounds (pokeemerald / pokefirered source, as recalled,
@@ -616,7 +642,8 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
       for (const q of campaignCues(before, after, A.plan)) cue(q, cryOf, after);
       for (const cr of criesBetween(before, after)) { const sp = z && z.cry ? z.cry(cr.species) : cr.species; if (!sp) continue; cry(sp, cr.mode); if (cr.mode === 'faint') sfx('se_faint'); }     // the Arena's faint: the cry and SE se_faint
       // [martmusic] the story's overworld is no menu: its own rule (owSound); every other screen keeps the menu sounds
-      if (action && before && before.scene === 'ow') { const q = owSound(before, after, action); if (q) cue(q, null, after); }
+      if (action && before && before.scene === 'ow') { const q = owSound(before, after, action === 'tap' ? 'a' : action); if (q) cue(q, null, after); }
+      else if (action === 'tap') { const se = tapSound(before, after, inMenu); if (se) sfx(se); }   // [tapsound] a tap on the picture: A only when it picked something
       else if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) sfx(se); }
     },
     /** VERSUS: after a press / tick of the match or the lobby (b / a = boot.js snapshots: { inner, sig }) -- hit sounds, faint cries, menu sounds */

@@ -12,9 +12,11 @@
 // 1.1.0 = the full product (on top of 1.0.10): the whole story (Johto to the Hall of Fame, Ultra Violet's Kanto), the overworld (balls under
 // ITEM, wild encounters walking the story's maps, trainers who spot you, ground field effects, the catch taught), the Teachy TV, the Mart's
 // music, the Pokemon's own genes / moves / held items / badges.
+// 1.1.1 = a tap on the picture that only moves the cursor no longer plays the select beep (the owner's friend, a fresh profile: "it makes a noise
+// every time they press a button"); a tap that picks something, and every key and pad button, keep their ROM sounds.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.0';
+export const GAME_VERSION = '1.1.1';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

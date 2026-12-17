@@ -322,7 +322,7 @@ The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, 
 | Lost | 391 (the ROM's only sad fanfare; a design choice) | music_map.js `defeat` |
 | Pokemon Center | heal fanfare 946, then 400 MUS-POKE-CENTER | sFanfares, name table |
 
-Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CLICK is on (the map menu). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only). The battle song from the first frame of the battle start (every story stage, both zones, the lab rival played through, a world-map start): `node tools/pokemonTactics_battle_music_test.mjs`.
+Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CLICK is on (the map menu). A tap on the picture is not always A: a tap that only moves the cursor (the first tap on an empty map cell, on another row of a picker, on a world-map node) is silent on the map and the cursor sound in a menu, and a tap that picks something is the select sound (`audio.js tapSound`; test: `node tools/pokemonTactics_tapsound_test.mjs`). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only). The battle song from the first frame of the battle start (every story stage, both zones, the lab rival played through, a world-map start): `node tools/pokemonTactics_battle_music_test.mjs`.
 
 **The battle presentation's sounds (tfix-4)** are found BY NAME in the ROM's own song-name tables (the SoulGold build keeps the sound-test names: 269
 SE names from song 1 at 0x4CC990, 210 music names from song 349 at 0x4CCDC4; `audio.js romSongNames`), so no number is written in the code:
@@ -584,6 +584,11 @@ checks both and that no other file of the game writes the number.
     Lake of Rage leaves a ground 5th facing a Venusaur across the water, a stand-off the bot played to its 400000th step), compares the 5's falls with the
     first 4's over three seeds (one more allowed), judges a game that does not end against the first 4 (Victory Road's rival never reaches the
     Magikarp on the water, with 5 or 4), and accepts a 5th felled before its first turn (an ally's Earthquake, the bot's choice).
+- **v1.1.1** (2026-12-17): a tap that only moves the cursor no longer beeps (the owner's friend on a fresh profile: "it makes a noise every time
+  they press a button" at the start of a new game). boot.js handed every tap on the picture to the sound as the A button, so the first tap on an
+  empty map cell, on another row of the CLASSIC / CASUAL picker or on a world-map node rang SE-SELECT though it only moved the cursor. Now a tap
+  that only points is silent on the map and the cursor sound in a menu; a tap that picks something, and every key and pad button, keep their
+  ROM sounds (menus: cursor / select / back; the overworld: the START menu, a message's next page, YES / NO). Test: `node tools/pokemonTactics_tapsound_test.mjs`.
 
 ## v1
 
