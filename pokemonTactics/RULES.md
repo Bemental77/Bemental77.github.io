@@ -992,3 +992,6 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1**: the first live release (2026-12-16): catching, the Kanto and Johto story chapters.
 - **v1.0.1**: the owner's phone playtest fixes: facing right when walking right, the first rival battle's music from its start, fades
   in place of flashes and cuts between screens and boxes, a Pokemon turning to its chosen facing; the version on the start screen.
+- **v1.1.0**: the overworld release: Poke Balls under ITEM and the trainer's ball block (`ballblock`); wild encounters walking the story's
+  maps (ENCOUNTERS: ROM / LESS / OFF); trainers who spot you; the ROM's ground field effects; the catching demonstration and where wild
+  Pokemon live; save schema 8.

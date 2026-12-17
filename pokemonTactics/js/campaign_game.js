@@ -20,7 +20,7 @@
 //
 // Pure ES module: no DOM, no clock, no storage. NOTHING ROM-DERIVED IS WRITTEN HERE.
 
-import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildTrainerStage, buildUvKit, fillPlayer, foeNameOf } from './game.js';
+import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildTrainerStage, owBattleField, buildUvKit, fillPlayer, foeNameOf } from './game.js';
 import { encounterSong } from './audio.js';                 // (ow-sight) SoulGold's trainer encounter music
 import { uvEncounterSong } from './rom_frlg.js';           // (ow-sight) FireRed's (Ultra Violet's) trainer encounter music
 import { loadStory, regionIds, regionManifest, sectionName, romText, scaleTrainers } from './story.js';
@@ -101,7 +101,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) }, ...(cx || {}) }); },
         wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, feat, ...(cx || {}) }),
         // [ow-wild] a story-overworld encounter: the field cut round the player (wild_ow.js owField: { map, rect, player, foe })
-        owWildGame: (owf, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: { id: 'ow-' + owf.map.group + '.' + owf.map.num + '-' + owf.player.join('.'), ...owf }, foes, members, bag, plain, feat, ...(cx || {}), dungeon: true /* an indoor map with wild Pokemon (Sprout Tower) is a dungeon: game.js darkMap */ }),
+        owWildGame: (owf, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: owBattleField('ow-' + owf.map.group + '.' + owf.map.num + '-' + owf.player.join('.'), owf) /* the overworld field, shared with ow-sight */, foes, members, bag, plain, feat, ...(cx || {}), dungeon: true /* an indoor map with wild Pokemon (Sprout Tower) is a dungeon: game.js darkMap */ }),
         // (ow-sight) a ROM trainer outside the stages, fought where it stands (spec: story_mode.js trainerSpec); its name for the screens' headers
         trainerGame: (spec, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildTrainerStage(zk, { spec, trainer: named([st.trainerAt(spec.id, spec.at)])[0], members, bag, plain, feat, ...(cx || {}) }),
         trainerName: (spec) => { try { return foeNameOf(zk, st.trainerAt(spec.id, spec.at).trainer); } catch (_e) { return ''; } },

@@ -245,12 +245,9 @@ export function validRun(pack, run, storyLen0, world0 = null) {
  *  battle is built (a spec that does not build is a battle that does not resume: campaign.js sets it aside like a changed stage). */
 export function validTrainerSpec(t) {
   if (!t || typeof t !== 'object' || Array.isArray(t)) return false;
-  const cell = (q) => Array.isArray(q) && q.length === 2 && isInt(q[0], 0, 1023) && isInt(q[1], 0, 1023);
-  const r = t.rect;
-  if (!isInt(t.id, 1, 0xffff) || !isInt(t.at, 1, 0x7fffffff) || !t.map || !isInt(t.map.group, 0, 255) || !isInt(t.map.num, 0, 255) || !isInt(t.obj, -1, 255)) return false;
-  if (!r || !isInt(r.x, 0, 1023) || !isInt(r.y, 0, 1023) || !isInt(r.w, 1, 64) || !isInt(r.h, 1, 64) || !cell(t.player) || !cell(t.foe)) return false;
-  const inR = (q) => q[0] >= r.x && q[0] < r.x + r.w && q[1] >= r.y && q[1] < r.y + r.h;
-  return inR(t.player) && inR(t.foe) && !(t.player[0] === t.foe[0] && t.player[1] === t.foe[1]);
+  if (!isInt(t.id, 1, 0xffff) || !isInt(t.at, 1, 0x7fffffff) || !isInt(t.obj, -1, 255)) return false;
+  // (integration: one encounter path) the field is the overworld battle field every overworld encounter has ([ow-wild] battle.owf too)
+  return validOwField(t) && !(t.player[0] === t.foe[0] && t.player[1] === t.foe[1]);
 }
 function validBattle(pack, run, b, storyLen0, world0) {
   if (b === null || b === undefined) return true;

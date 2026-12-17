@@ -66,7 +66,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (v.scene === 'ow') {
       if (v.owMenu) { const rows = v.owMenu.rows, x = 156, w = 80; ui.drawWindow(f, x, 8, w, rows.length * 16); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, 9 + i * 16); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, 9 + i * 16); }); }
       if (v.owNote) h.drawMessage(f, Array.isArray(v.owNote) ? v.owNote : [v.owNote]);
-      if (v.owWildBox) wildBox(f, v.owWildBox, v.tick | 0);           // [teach] who lives on this map, and how they are met
+      if (v.owWildBox) wildBox(f, v.owWildBox, v.owWildBox.t | 0);           // [teach] who lives on this map, and how they are met
       if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
     }
     if (v.scene === 'chron' && v.chron) {
@@ -430,7 +430,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     f.rect(0, 0, 240, 160, [0, 0, 0]);
     const fr = front64(w.species, 0);
     if (fr) { const x = Math.round(88 + Math.max(0, 1 - w.t / 16) * 152); f.blit(64, 64, fr.rgba, x, 28 + fr.yOffset - fr.elevation); }
-    if (w.t >= 16) h.drawMessage(f, w.lines || [w.line], { more: !!w.ready, tick });
+    if (w.t >= 16) h.drawMessage(f, w.lines || [w.line], { more: !!w.ready, tick: w.t | 0 });   // (integration) the arrow on the intro's own clock: the page's campaign tick also counted the title
   }
   function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */

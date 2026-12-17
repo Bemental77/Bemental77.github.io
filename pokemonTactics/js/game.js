@@ -160,8 +160,16 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
  * (party, intro line read at the start with the camera on it, defeat line, prize), the battle otherwise a story stage's (no objective of its own:
  * ROUT, no extra wild Pokemon, no waves). `trainer` = story.trainerAt's { id, trainer, intro, defeat }.
  */
+/**
+ * (integration: ONE ENCOUNTER PATH) The field of a battle met in the story overworld -- a trainer who spotted you (ow-sight) or a wild Pokemon in the
+ * grass (ow-wild): the same shape `{ map: { group, num }, rect: { x, y, w, h }, player: [x, y], foe: [x, y] }` (progress.js validOwField checks it for
+ * both), loaded by the same field loader as the world map's wild fields (field.js loadFieldStage). `id` names the field for its errors and memo.
+ */
+export function owBattleField(id, spec) {
+  return { id, map: { group: spec.map.group, num: spec.map.num }, rect: { ...spec.rect }, player: spec.player.slice(), foe: spec.foe.slice() };
+}
 export function buildTrainerStage(kit, { spec, trainer, members, bag = null, plain = false, feat = RULE_FEATURES, dex = null, barred = null, dungeon = false }) {
-  const stage = loadFieldStage(kit.world, { id: 'trainer-' + spec.id, map: spec.map, rect: spec.rect, player: spec.player, foe: spec.foe });
+  const stage = loadFieldStage(kit.world, owBattleField('trainer-' + spec.id, spec));
   const entry = { id: 'trainer-' + spec.id, map: { ...spec.map }, rect: { ...spec.rect }, trainers: [{ id: spec.id }] };
   return buildCampaignStage(kit, { entry, trainers: [trainer], members, bag, extra: [], plain, feat, mapx: null, dex, barred, dungeon, stage });
 }

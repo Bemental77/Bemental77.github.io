@@ -14,8 +14,8 @@
   },
   "johtoIntended": {
     "title": {
-      "hash": "16967ede",
-      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture; and (genre track 68ba9345) the SPEED row between CONTROLS and SOUND: seven rows at pitch 13, the window's border still inside the picture; then (saves track, F98) CONTROLS / SPEED / SOUND move under one OPTIONS row so the menu never tightens under the font's height (pitch 16, border inside the picture); then (the version patch) the game's version, v + js/version.js GAME_VERSION, small in the bottom-right corner (owner: \"Should start showing the version on the start too\")"
+      "hash": "14f3d086",
+      "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture; and (genre track 68ba9345) the SPEED row between CONTROLS and SOUND: seven rows at pitch 13, the window's border still inside the picture; then (saves track, F98) CONTROLS / SPEED / SOUND move under one OPTIONS row so the menu never tightens under the font's height (pitch 16, border inside the picture); then (the version patch) the game's version, v + js/version.js GAME_VERSION, small in the bottom-right corner (owner: \"Should start showing the version on the start too\"); the label changes with each release (looked at: the version label is the only change)"
     },
     "starter": {
       "hash": "a0eae596",
@@ -51,7 +51,7 @@
     }
   },
   "frames": {
-    "title": "16967ede",
+    "title": "14f3d086",
     "zone-johto": "7974a5cc",
     "zone-kanto-loading": "bb4a3dd4",
     "kanto-world": "ee8e5b2a",

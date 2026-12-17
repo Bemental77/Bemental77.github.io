@@ -262,6 +262,21 @@ checks both and that no other file of the game writes the number.
 - **v1.0.1**: the owner's first phone playtest fixes (2026-12-16): the player faces right when walking right; the battle music starts
   when the first rival battle starts; screens and boxes change with the ROM's fades instead of flashing or cutting; a Pokemon turns to
   the facing chosen for it. The version is shown on the start screen from this release on.
+- **v1.1.0**: the overworld release, answering the owner's phone playtest ("I bought pokeballs and couldn't use them? ... When am I supposed
+  to catch pokemon? ... trainers who want to battle? Wild encounters?"):
+  - Poke Balls are listed under the battle's ITEM (after the medicines, the ROM bag's order) as well as THROW; a ball thrown at a trainer's
+    Pokemon is blocked as the ROM blocks it (rule feature `ballblock`; RULES.md "Catching").
+  - Wild encounters walking the story's ROM maps: tall grass and caves roll the ROM's own wild tables and step rule (both regions, SoulGold's
+    time of day), with the wild battle transition, the ROM picture, cry and line; Repel and Escape Rope from the overworld BAG; OPTIONS >
+    ENCOUNTERS: ROM / LESS / OFF (RULES.md "Wild Pokemon in the story overworld"). Save schema 8.
+  - Trainers who spot you: the ROM's trainer sight ("!", encounter music, the walk up), then the battle; any ROM trainer outside the stages is
+    fought where it stands (battle kind `trainer`; RULES.md "Trainers who spot you").
+  - Ground field effects: tall grass rustling round the player, people and trainers, footprints in sand, splashes and ripples, ledge
+    landings, decoded from each ROM's field-effect tables (RULES.md GROUND FIELD EFFECTS).
+  - The catch taught: the Viridian old man's ROM catching demonstration plays; the world map and the overworld show who lives where and how
+    they are met; a ball in the BAG says where it is used; a greyed THROW says why (RULES.md "Teaching the catch").
+  - One encounter path: an overworld wild battle and a sight battle share one battle field (`game.js owBattleField`, checked by
+    `progress.js validOwField`), and an overworld wild battle is the world map's wild battle (`buildWildStage`, the same extra wild Pokemon).
 
 ## v1
 

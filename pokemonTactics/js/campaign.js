@@ -1938,7 +1938,7 @@ export function createCampaign(host) {
           if (n && isOpen(n, c.run.cleared)) {
             const wi = wildInfo(n), rows = Math.min(2, Math.ceil(wi.mons.length / 5));
             const hint = encOf(c) === 'off' ? word('owWildHint') : n.kind === 'dungeon' ? word('owWildHintCave') : word('owWildHintGrass');
-            vv.owWildBox = { ...wi, mons: wi.mons.slice(0, 10), label: word('wild'), hint, ...CGEOM.owWild, h: 24 + 22 * rows, rows };
+            vv.owWildBox = { ...wi, mons: wi.mons.slice(0, 10), label: word('wild'), hint, ...CGEOM.owWild, h: 24 + 22 * rows, rows, t: (o.tick | 0) - (o.loadTick | 0) /* the icons bob on the map's own clock (the page's campaign tick also counted the title) */ };
           }
         }
         return vv;
