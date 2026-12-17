@@ -31,7 +31,7 @@ import { createState, step as simStep, hash as simHash, featOn, counterMoves, ac
 import { createFoeAi } from './foe_ai.js';
 import { turnOrder } from './turn.js';
 import { follow, centre, glide, clamp, CELL, VIEW_W, VIEW_H } from './camera.js';
-import { word } from './words.js';
+import { word, versionLabel } from './words.js';
 import { hpBarInit, hpBarStep } from '../../pokemonarena/js/battle_ui.js';
 // [genre:core] begin
 import { createGenre } from './genre.js';
@@ -548,6 +548,8 @@ export function createTactics(env) {
     }
     if (m.shake > 0) m.shake--;
   }
+  // (present) steps that take no time: a frame between two steps that only holds one of these is not a frame of its own in the picture (view below)
+  const INSTANT = new Set(['look', 'duel', 'solo', 'snap', 'bump', 'appear', 'st', 'endDuel', 'statfx', 'useItem']);
   function runAnim(m) {
     m.hitAt = null;
     if (!m.cur && m.queue.length) m.cur = m.queue.shift();
@@ -583,7 +585,7 @@ export function createTactics(env) {
       case 'snap': {
         const p = xy(a.to);
         Object.assign(S[a.unit], { cell: a.to, x: p.x * CELL, y: p.y * CELL, ox: 0, oy: 0, step: 0 });
-        S[a.unit].dir = 'down';
+        S[a.unit].dir = F.dir(m.sim, m.sim.units.find((x) => x.id === a.unit));   // [fh:model] as it stood (the sim put its face back); 'down' without facing
         done(); break;
       }
       case 'duel': m.duel = { a: a.a, d: a.d }; done(); break;
@@ -1541,10 +1543,30 @@ export function createTactics(env) {
   function moveFacts(id) { const d = env.moveData ? env.moveData(id) : null; return d ? { power: d.power, acc: d.accuracy, cat: d.category, desc: d.desc } : { power: 0, acc: 0, cat: 2, desc: '' }; }
   /** The stat a stage gives (the Gen III stage ratio: (2+n)/2 up, 2/(2-n) down). */
   const staged = (v, n) => (n >= 0 ? Math.floor((v * (2 + n)) / 2) : Math.floor((v * 2) / (2 - n)));
+  // (present) NO FRAME BETWEEN TWO STEPS: a step ends on one tick and the next starts on the next, so for one frame m.cur is empty. Drawn as it was,
+  // that frame showed the bare map: the message box closed for one frame between two lines, the turn tag blinked between the battle windows and the
+  // phase banner, the objective banner (a box drawn, gone, drawn again). The ROM keeps its window up until the next text replaces it: that frame is
+  // drawn as the NEXT step's first frame, with the windows the no-time steps before it open or close (duel / solo) -- the picture only; the model
+  // (and so every timing, sound and replay) is untouched.
   function view(m) {
+    if (!m.cur && m.scene === 'map' && m.queue.length) {
+      let duel = m.duel, solo = m.solo, next = null;
+      for (const st of m.queue) {
+        if (!INSTANT.has(st.k)) { next = st; break; }
+        if (st.k === 'duel') duel = { a: st.a, d: st.d }; else if (st.k === 'endDuel') duel = null; else if (st.k === 'solo') solo = st.unit;
+      }
+      if (next) {
+        const keep = { cur: m.cur, duel: m.duel, solo: m.solo };
+        m.cur = next; m.duel = duel; m.solo = solo;
+        try { return view0(m); } finally { m.cur = keep.cur; m.duel = keep.duel; m.solo = keep.solo; }
+      }
+    }
+    return view0(m);
+  }
+  function view0(m) {
     const v = { scene: m.scene, tick: m.tick };
     if (m.scene === 'title') {
-      v.title = { text: word('title'), sub: word('stageName'), menu: { rows: titleRows(m), cursor: m.titleCursor, ...GEOM.titleMenu } };
+      v.title = { text: word('title'), sub: word('stageName'), version: versionLabel(), menu: { rows: titleRows(m), cursor: m.titleCursor, ...GEOM.titleMenu } };
       return v;
     }
     const s = m.sim;
@@ -1724,7 +1746,7 @@ export function createTactics(env) {
     }
     // one unit's own window while the start of a phase is read about it (poison, sleep, confusion ...)
     if (m.solo && !m.duel) { const u = unitById(s, m.solo); if (u && m.shown[u.id]) v.solo = unitInfo(m, u, m.shown[u.id].hp); }
-    const a = m.cur || null;
+    const a = m.cur;
     if (m.scene === 'map' && !s.over && !v.status && !(a && (a.k === 'banner' || a.k === 'clear' || a.k === 'sendout')) && !m.intro /* (tfix-4) */ && !v.duel && !v.solo && !v.forecast && !v.moves && !v.items && !v.catchCast /* [catch] */ && !(a && a.k === 'msg')) {
       const mine = s.units.filter((u) => u.side === ME && u.alive), rdy = readyUnits(m).length, foes = s.units.filter((u) => u.side !== ME && u.alive).length;
       // THE TURN TAG goes to the corner that covers nothing you are looking at (FE's corner windows): the cursor's cell, the selected unit (its

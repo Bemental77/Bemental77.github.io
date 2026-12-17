@@ -86,12 +86,12 @@ if (JR) {
   const has = (s) => JR.songs.includes(s);
   c.ok(has('title title>title'), 'the title plays MUS-TITLE (' + songIndex('title') + '), asked again when it ends');
   c.ok(has('world ' + plan.nodes[idx('newbark')]), 'the world map at New Bark plays New Bark\'s ROM map music (' + songIndex(plan.nodes[idx('newbark')]) + ')');
-  c.ok(JR.songs.some((s) => s === 'world ' + plan.nodes[idx('cherrygrove')]) || JR.songs.some((s) => s === 'deploy ' + plan.stageMap[0]), 'arriving at Cherrygrove: its ROM map music (' + songIndex(plan.nodes[idx('cherrygrove')]) + ')', JR.songs.join(' | '));
+  c.ok(JR.songs.some((s) => s === 'world ' + plan.nodes[idx('cherrygrove')]), 'arriving at Cherrygrove: its ROM map music (' + songIndex(plan.nodes[idx('cherrygrove')]) + ')', JR.songs.join(' | '));
   c.ok(has('battle battle_rival'), 'the rival battle plays the ROM rival theme (' + songIndex('battle_rival') + ')');
   c.ok(has('battle victory') || has('story victory'), 'beating the rival plays the ROM trainer victory (' + songIndex('victory') + ')');
-  c.ok(has('deploy ' + plan.fieldSong[idx('route30')]) && !has('deploy ' + plan.nodes[idx('newbark')]), 'the Route 30 wild battle\'s preparations play Route 30\'s map music, not another node\'s', JR.songs.join(' | '));
+  c.ok(has('deploy battle_easy') && !has('deploy ' + plan.fieldSong[idx('route30')]), 'the Route 30 wild battle\'s preparations already play the wild battle song (ob-music: the ROM starts it with the battle transition), not the map music', JR.songs.join(' | '));
   c.ok(has('battle battle_easy'), 'the wild battle plays the ROM wild theme (' + songIndex('battle_easy') + ')');
-  c.ok(JR.songs.some((s) => s === 'world ' + plan.nodes[idx('route30')]) || JR.songs.some((s) => s.startsWith('deploy ' + plan.fieldSong[idx('route30')])), 'Route 30 plays its ROM map music (' + songIndex(plan.nodes[idx('route30')]) + ')');
+  c.ok(JR.songs.some((s) => s === 'world ' + plan.nodes[idx('route30')]), 'Route 30 plays its ROM map music (' + songIndex(plan.nodes[idx('route30')]) + ')');
   c.ok(JR.songs.some((s) => /^gain (levelup>|victory)/.test(s)) || JR.songs.some((s) => s.startsWith('story victory')), 'the EXP screen plays a ROM fanfare then the victory music', JR.songs.join(' | '));
   c.ok(JR.cries.some((x) => x.mode === 'normal'), 'choosing the starter (or a recruit) plays its cry', J(JR.cries.slice(0, 4)));
   c.ok(JR.cries.some((x) => x.mode === 'faint'), 'a unit that faints plays its faint cry', J(JR.cries.length));

@@ -39,11 +39,13 @@ for (const id of ['route30', 'route31', 'violet-gym']) {
   for (let i = 0; i < 4000 && cc.inner && cc.inner.sim.phase === 1; i++) {
     const v = G.C.view(cc).inner;
     if (v.gx.strip) { seen++; if (J(v.gx.strip.map((x) => x.id)) === J(nextActors(cc.inner.sim, 1))) agree++; }
-    if (!shot && v.gx.strip && v.gx.strip.length >= 3 && !cc.inner.duel && !v.gx.banner) { const f = G.render(cc); gold.check(c, 'initiative-strip', frameHash(f)); console.log('png', png(f, 'initiative_strip')); shot = true; }
+    // (present) the strip with nothing over it: before the phase banner it is under the banner, and the one frame it once showed with all 3 foes and no
+    // banner was the step-boundary flash (model.js view): the first clear frame is after the first foe has gone (2 left)
+    if (!shot && v.gx.strip && v.gx.strip.length >= 2 && !cc.inner.duel && !v.banner && !v.gx.banner) { const f = G.render(cc); gold.check(c, 'initiative-strip', frameHash(f)); console.log('png', png(f, 'initiative_strip')); shot = true; }
     cc = G.tick(cc).model;
   }
   c.ok(seen > 0 && agree === seen, 'the foe phase: the strip shows nextActors every frame (' + agree + '/' + seen + ')');
-  c.ok(shot, 'a frame of the strip with 3+ foes was taken');
+  c.ok(shot, 'a frame of the strip (2+ foes, no banner over it) was taken');
 }
 /* 3. bySpeed: sorted, stages applied */
 {

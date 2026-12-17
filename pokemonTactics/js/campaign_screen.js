@@ -181,12 +181,9 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       const o = (y * SCREEN_W + x) * 4; f.rgba[o] = bldy(f.rgba[o], evy); f.rgba[o + 1] = bldy(f.rgba[o + 1], evy); f.rgba[o + 2] = bldy(f.rgba[o + 2], evy);
     }
   }
-  function blitFlip(f, s, dx, dy) {
-    if (!s.flipX) { f.blit(s.width, s.height, s.rgba, dx, dy); return; }
-    const o = new Uint8Array(s.rgba.length);
-    for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) { const a = (y * s.width + x) * 4, b = (y * s.width + (s.width - 1 - x)) * 4; o[b] = s.rgba[a]; o[b + 1] = s.rgba[a + 1]; o[b + 2] = s.rgba[a + 2]; o[b + 3] = s.rgba[a + 3]; }
-    f.blit(s.width, s.height, o, dx, dy);
-  }
+  /** a walker picture (world_rom.js / world_frlg.js ow.walker, look_paint.js): its rgba is READY TO DRAW -- the ROM anim's hFlip (EAST = WEST mirrored)
+   *  is already applied and .flipX only says where it came from, so it is never mirrored again here */
+  function blitSprite(f, s, dx, dy) { f.blit(s.width, s.height, s.rgba, dx, dy); }
   /** SITE CHOICE (RULES.md "Zones"): a pinned node's 8x8 box drawn as a ring, dark outside and light inside (dimmed while locked). */
   function pinRing(f, b, open) {
     const px = (x, y, c) => { if (x < 0 || y < 0 || x >= SCREEN_W || y >= SCREEN_H) return; const o = (y * SCREEN_W + x) * 4; f.rgba[o] = f.rgba[o + 1] = f.rgba[o + 2] = c; f.rgba[o + 3] = 255; };
@@ -228,7 +225,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       f.blit(6, 6, corners.bl, b.x - 4 - d, b.y + b.h - 2 + d); f.blit(6, 6, corners.br, b.x + b.w - 2 + d, b.y + b.h - 2 + d);
     }
     const mk = v.marker, s = walker(mk.species, mk.dir, mk.step, mk.look || null);
-    blitFlip(f, s, mk.x - (s.width >> 1), Math.min(mk.y - s.height + 6, SCREEN_H - s.height));     // never cut off by the bottom edge
+    blitSprite(f, s, mk.x - (s.width >> 1), Math.min(mk.y - s.height + 6, SCREEN_H - s.height));     // never cut off by the bottom edge
     header(f, v.header, 8, 120);
     if (v.next) nextBox(f, v);
   }
@@ -241,7 +238,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       const x0 = Math.floor((m.width * 16 - SCREEN_W) / 2), y0 = -24;           // the room under the header, the counter and the nurse in view
       const vw = world.renderView(m, x0, y0, SCREEN_W, SCREEN_H), g = new Frame();
       g.rgba.set(vw.under);
-      for (const sp of world.mapSprites(m).filter((x) => x.sprite).sort((a, b) => a.py - b.py)) blitFlip(g, sp.sprite, sp.px - x0, sp.py - y0);
+      for (const sp of world.mapSprites(m).filter((x) => x.sprite).sort((a, b) => a.py - b.py)) blitSprite(g, sp.sprite, sp.px - x0, sp.py - y0);
       g.blit(SCREEN_W, SCREEN_H, vw.over, 0, 0);
       pic = g.rgba; centerPics.set(k, pic);
     }
@@ -311,7 +308,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     ui.drawWindow(f, 8, 26, 64, 64);
     const fr = front(d.front);
     if (fr) f.blit(fr.width, fr.height, fr.rgba, 8, 26);
-    if (Number.isInteger(d.gfx)) { const w = walker(0, 'down', [1, 0, 2, 0][(v.tick >> 4) & 3], { gfx: d.gfx, paint: d.paint, hair: d.hair }); blitFlip(f, w, 86 - (w.width >> 1), 92 - w.height); }
+    if (Number.isInteger(d.gfx)) { const w = walker(0, 'down', [1, 0, 2, 0][(v.tick >> 4) & 3], { gfx: d.gfx, paint: d.paint, hair: d.hair }); blitSprite(f, w, 86 - (w.width >> 1), 92 - w.height); }
     ui.drawWindow(f, 8, 96, 80, 14);
     const nm = d.name || '';
     if (nm) { const nf = h.fitFont(nm, 78); h.text(f, nf, h.fitText(nf, nm, 78), 9, 95); }

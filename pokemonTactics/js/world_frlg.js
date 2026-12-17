@@ -49,6 +49,11 @@ const s16 = (b, o) => (u16(b, o) << 16) >> 16;
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
 const ptrOf = (b, o) => { const p = u32(b, o); return p >= 0x08000000 && p - 0x08000000 < b.length ? p - 0x08000000 : -1; };
 const s32 = (b, o) => u32(b, o) | 0;
+function mirrorRGBA(src, w, h) {
+  const o = new Uint8Array(src.length);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = (y * w + x) * 4, b = (y * w + w - 1 - x) * 4; o[b] = src[a]; o[b + 1] = src[a + 1]; o[b + 2] = src[a + 2]; o[b + 3] = src[a + 3]; }
+  return o;
+}
 function putColour(out, o, c) { const r = c & 31, g = (c >> 5) & 31, b = (c >> 10) & 31; out[o] = (r << 3) | (r >> 2); out[o + 1] = (g << 3) | (g >> 2); out[o + 2] = (b << 3) | (b >> 2); out[o + 3] = 255; }
 export class FrlgWorldError extends Error { constructor(msg) { super(msg); this.name = 'FrlgWorldError'; } }
 /** FireRed movement types -> the first facing (pokefirered gInitialMovementTypeFacingDirections, the first 11: none, look around, wander x3, wander
@@ -264,14 +269,22 @@ export function loadFrlgWorld(uv, sgWorld = null) {
   }
   const iconCache = new Map();
   const ow = {
-    /** world_rom.js ow.walker's shape. GFX.MON | species: the species' ROM party icon (step 0 / 2 -> frame 0, step 1 -> frame 1; 'right' mirrored). */
+    /** world_rom.js ow.walker's shape. GFX.MON | species: the species' ROM party icon (step 0 / 2 -> frame 0, step 1 -> frame 1; 'right' mirrored).
+     *  The rgba is READY TO DRAW, as personFrame's above: 'right' comes back already mirrored, flipX false. (It used to hand out the unmirrored
+     *  picture with flipX true, and screen.js draws rgba as it is, so a Kanto unit never turned: the owner's "pokemon doesn't change which way they
+     *  are facing".) A party icon has one look; it faces left, so 'down' / 'up' / 'left' are that picture: there is no ROM picture of its back. */
     walker(gfx, dir, step) {
       if (gfx & GFX.MON) {
-        const sp = gfx & GFX.MON_SPECIES_MASK, fr = step === 1 ? 1 : 0, key = sp + ':' + fr;
-        if (!iconCache.has(key)) iconCache.set(key, frlgIcon(uv, sp, fr));
+        const sp = gfx & GFX.MON_SPECIES_MASK, fr = step === 1 ? 1 : 0, mir = dir === 'right', key = sp + ':' + fr + (mir ? ':m' : '');
+        if (!iconCache.has(key)) {
+          const k0 = sp + ':' + fr;
+          if (!iconCache.has(k0)) iconCache.set(k0, frlgIcon(uv, sp, fr));
+          const ic0 = iconCache.get(k0);
+          if (mir) iconCache.set(key, ic0 ? { ...ic0, rgba: mirrorRGBA(ic0.rgba, 32, 32) } : ic0);
+        }
         const ic = iconCache.get(key);
         if (!ic) throw new FrlgWorldError('species ' + sp + ' has no party icon');
-        return { width: 32, height: 32, rgba: ic.rgba, flipX: dir === 'right', frame: fr };
+        return { width: 32, height: 32, rgba: ic.rgba, flipX: false, frame: fr };
       }
       const f = personFrame(gfx, dir);
       if (!f) throw new FrlgWorldError('no overworld graphics ' + gfx);

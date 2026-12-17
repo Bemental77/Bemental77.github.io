@@ -9,7 +9,8 @@
 // The songs (every index is the ROM's; the rules are the ROM's own code where it has one, pokemonarena/js/music_map.js has the addresses):
 //   title / starter        'title'  (MUS-TITLE, 413; it does not loop in the ROM, so it is asked again when it ends)
 //   world map, party       the map music of the node you stand on: the u16 at +16 of the ROM map header (pokeemerald MapHeader.music) of the node's first map
-//   deploy (preparations)  the map music of the stage's battle map
+//   deploy (preparations)  the battle's own song (below): the ROM starts it with the battle transition, so it plays from the first frame of
+//                          PREPARATIONS (its MAP and ITEMS too) and BEGIN goes on with it, no restart (ob-music; it was the battle map's music)
 //   a battle               the ROM's GetBattleBGM rule by trainer class (@0x081EFBEC): no trainer (wild) -> 887; class 38 Champion -> 895; 31 / 32
 //                          Elite Four / Leader -> 889; 50 rival -> 890; 68 / 80 Team Rocket -> 891; any other class -> 888. A stage with several
 //                          trainers plays the highest of those (champion > leader > rival > rocket > trainer): site choice, the ROM has one trainer a battle.
@@ -42,9 +43,10 @@
 // build keeps the debug sound-test names: 269 SE names from song 1 at 0x4CC990, 210 music names from song 349 at 0x4CCDC4), so no song number is
 // written here; a name the ROM does not have is silent. They are SoulGold songs: keyed 'sgse:N|<fallback key>' / 'sgsong:N|<fallback key>', they play
 // with the SoulGold soundtrack, and the Ultra Violet soundtrack plays the fallback (or nothing).
-//   the trainers' talk     the ROM trainer's own ENCOUNTER music (trainer row +29: low 7 bits = the encounter-music id, bit 7 = female; the id
-//                          indexes the u16 song table at 0x447620): while the stage's intro is read and its Pokemon are sent out (model.js m.intro),
-//                          then the battle song from the first phase banner on. A wild stage has none (HGSS goes straight to the battle song).
+//   the trainers' talk     the battle song (ob-music: it started with PREPARATIONS; the ROM never goes from the battle song back to the trainer's
+//                          ENCOUNTER music, which the story's own scripts play on the overworld before the hand-off). encounterSong / stageEnc
+//                          (trainer row +29: low 7 bits = the encounter-music id, bit 7 = female; the id indexes the u16 song table at 0x447620)
+//                          still read it; stageBattleSong plays it for an intro only when it is handed one.
 //   the enemy phase        the FireRed/LeafGreen arrangement of the same battle song (MUS-RG-VS-WILD / -TRAINER / -GYM-LEADER / -CHAMPION; a
 //                          villain -> MUS-VS-AQUA-MAGMA, the rival -> MUS-VS-RIVAL), from the enemy banner until the next player banner: FE's phase music
 //   the last foe           a trainer stage that started with 2+ foes and has one left: the leader's battle song ('battle_hard'; FE's boss music)
@@ -197,7 +199,9 @@ export function songFor(c, plan0) {
   const overOf = (m) => (m && m.scene === 'result' && m.result ? m.result : endStep(m) ? { winner: endStep(m).winner } : null);
   switch (c.scene) {
     case 'title': case 'zone': case 'fmode' /* [trackA:fainting] */: case 'starter': return T('title', 'title');
-    case 'world': case 'party': case 'member': case 'bag': case 'pc' /* [catch] */: return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
+    case 'bag': if (c.bagUi && c.bagUi.from === 'deploy') return songFor({ ...c, scene: 'deploy' }, plan0);   // PREPARATIONS' ITEMS: the battle's song goes on
+    // fall through
+    case 'world': case 'party': case 'member': case 'pc' /* [catch] */: return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
       if (!(c.ow && c.ow.music > 0)) return T('town');
@@ -209,15 +213,21 @@ export function songFor(c, plan0) {
     case 'center': return T('heal', 'pokecenter');
     case 'prepmap':                                            // [track-b:prep] PREPARATIONS' map: the deploy screen's song
     case 'deploy': {
+      // (ob-music) THE BATTLE HAS STARTED: the ROM starts the battle song WITH the battle transition (pokefirered / pokeemerald BattleSetup_Start*
+      // -> PlayMapChosenOrBattleBGM -> GetBattleBGM), never after it, so PREPARATIONS (deploy, its MAP, its ITEMS) already plays the battle's own song
+      // -- the very key the battle then asks for, so BEGIN continues it with no restart (the director: same index = no change). It used to play the
+      // battle map's header music here (Oak's lab after the rival's encounter music: owner, "no battle music right when first rival battle starts").
       const p = c.pending;
-      if (p && p.kind === 'wild') return T(plan.fieldSong[plan.nodeIndex(p.node)] || plan.nodes[plan.nodeIndex(p.node)]);
-      if (p && Number.isInteger(p.stage)) return T(plan.stageMap[p.stage]);
+      if (p && p.kind === 'wild') return T(battleKey([]));
+      if (p && Number.isInteger(p.stage) && c.run) return T(battleKey(plan.stageClasses(p.stage, c.run.starter)));
       return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : null;
     }
     case 'battle': {
       const cls = battleClasses(), o = overOf(c.inner);
       if (o) return o.winner === 0 ? T(victoryKey(cls)) : T('defeat', 'result_lose');
-      return T(stageBattleSong(c.inner, battleKey(cls), plan, c.battle && c.battle.kind !== 'wild' && c.run && Number.isInteger(c.battle.stage) && plan.stageEnc ? plan.stageEnc(c.battle.stage, c.run.starter) : 0, !!(c.battle && c.battle.kind === 'wild')));
+      // (ob-music) no encounter music on the stage's opening lines any more: the battle song already started with PREPARATIONS (the ROM order is
+      // encounter music -> battle song, never back; the story's own ROM scripts play the encounter music on the overworld before the hand-off)
+      return T(stageBattleSong(c.inner, battleKey(cls), plan, 0, !!(c.battle && c.battle.kind === 'wild')));
     }
     case 'story': case 'recruit': case 'caught' /* [catch] */: return T(victoryKey(battleClasses()));
     case 'loot': return T('item', victoryKey(battleClasses()));            // the spoils: the ROM's item fanfare, then the victory music
