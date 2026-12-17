@@ -153,11 +153,24 @@ async function main() {
     if (typeof audio.sys.toast === 'function') audio.sys.toast(HINTS.page.volume.replace('{P}', String(next)) + (mx.muted() ? HINTS.page.muted : ''));
     pcOverlay.poke();
   });
-  // the audio bar folded to its speaker button (a touch screen, a narrow window): a press outside it closes it again
+  // ESC LEAVES THE PC FULLSCREEN LAYOUT when the browser is not in its own fullscreen (then the browser did not take Esc itself): after a reload that kept
+  // the layout (screenfit.js remembers it for the tab, and the browser can re-enter its fullscreen only from a gesture, which Esc is not), or where the
+  // browser refused it. Taken in the capture phase, before the input layer reads Esc as B. Not while a panel, a text entry or a key capture has the keyboard.
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.repeat || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || dialogOpen) return;
+    const fs = hook.fullscreen;
+    if (document.body.dataset.pcfull !== '1' || !fs || !fs.on() || fs.real()) return;
+    if ((G && typeof G.entry === 'function' && G.entry()) || (vsOn() && vs.wantsText()) || (input && input.capturing)) return;
+    e.preventDefault(); e.stopPropagation();
+    fs.leave(); setTimeout(focusCanvas, 0);
+  }, true);
+  // the audio bar folded to its speaker button (a touch screen, a narrow window): a press outside it closes it again. A press on the PICTURE that closes it
+  // is only that: it does not also reach the game (it would choose a cell / a row the player never meant to)
   document.addEventListener('pointerdown', (e) => {
     const bar = document.getElementById('audioBar');
     if (!bar || !bar.classList.contains('ab-open') || bar.contains(e.target)) return;
     bar.classList.remove('ab-open'); const f = bar.querySelector('.ab-fold'); if (f) f.setAttribute('aria-expanded', 'false');
+    if (e.target === canvas) { e.preventDefault(); e.stopPropagation(); hook.foldSwallowed = (hook.foldSwallowed || 0) + 1; focusCanvas(); }
   }, true);
 
   /* ---- the Controls panel (the Arena's shared dialog) ---- */

@@ -59,7 +59,8 @@ c.eq([pageKeyOf(ev('KeyM', 'm')), pageKeyOf(ev('KeyO', 'o')), pageKeyOf(ev('Esca
 const defaults = Object.values(DEFAULT_KEYS).flat();
 c.eq(Object.values(PAGE_KEY_CODES).flat().filter((k) => defaults.includes(k)), [], 'no page key is a default game key (input.js DEFAULT_KEYS)', J(defaults));
 c.ok(!Object.values(PAGE_KEY_CODES).flat().includes(MUTE_KEY), 'the mute key (O) is not a page key: the sound system owns it');
-c.ok(/F fullscreen/.test(HINTS.page.keys) && /- \/ = volume/.test(HINTS.page.keys) && /O mute/.test(HINTS.page.keys), 'words.js HINTS.page.keys names F, - / = and O');
+c.ok(/F fullscreen/.test(HINTS.page.keys) && /Esc leaves it/.test(HINTS.page.keys) && /Minus \/ Equals: volume/.test(HINTS.page.keys) && /O mute/.test(HINTS.page.keys), 'words.js HINTS.page.keys names F (and Esc), Minus / Equals and O', HINTS.page.keys);
+c.ok(!/\u00b7 [-=]/.test(HINTS.page.keys), 'words.js HINTS.page.keys: no dot right beside a bare - or = (the keys are named in words)', HINTS.page.keys);
 
 /* ------------------------------------------------------------------------------------------------ PNG (Chrome's screenshot: 8-bit RGB / RGBA, not interlaced) */
 function decodePng(buf) {
@@ -231,6 +232,15 @@ async function desktopArm(page) {
     await mouseMove(page, s.w - 40, 40); await sleep(250);
     const mb = await rectOf(page, '#abMute');
     c.ok(mb.opacity === 1 && mb.w >= 44, s.name + ': the mute button is in the overlay', J(mb));
+    const ov = await rectOf(page, '#top');
+    if (want.top >= 60) c.ok(ov.bottom <= want.top + 0.01 && ov.right <= s.w - 1, s.name + ': the overlay sits in the black above the picture (it covers none of it)', J({ ov, top: want.top }));
+    if (s.name === '1366x768') {
+      await page.press(...KEYS.equal); await sleep(200);
+      const toast = await rectOf(page, '#soundToast'), ov2 = await rectOf(page, '#top');
+      c.ok(toast && toast.display !== 'none' && toast.top >= ov2.bottom, s.name + ': the volume key\'s toast is under the overlay, not over it', J({ toast, ov2 }));
+      await page.screenshot(path.join(shots, 'f_' + s.name + '_toast.png'));
+      await page.press(...KEYS.minus); await sleep(150);
+    }
     await mouseMove(page, centre(mb).x, centre(mb).y); await sleep(IDLE_MS + 500);
     c.eq(await page.eval(`document.body.dataset.ui`), '1', s.name + ': the overlay stays while the pointer is on it');
     await page.click(centre(mb).x, centre(mb).y); await sleep(200);
@@ -248,6 +258,55 @@ async function desktopArm(page) {
     c.ok((await cursorOnTitle(page)) !== curA, s.name + ': a key after leaving reaches the game (the title cursor moved)');
     await page.press(...KEYS.up); await sleep(200);
   }
+
+  // ESC out of the layout when the browser is not in its own fullscreen (headless Chrome never grants the API, so every F here is that case; the
+  // reviewer's case is a reload that kept the layout): it leaves the layout, gives the game the keyboard, and is NOT also a B
+  await page.setViewport(1920, 1080, { dpr: 1 }); await sleep(300);
+  await page.eval(`window.__acts = []; ${H}.input.on('action', (e) => { if (e.pressed) window.__acts.push(e.action); })`);
+  await page.eval(`document.getElementById('hub').focus()`);
+  await page.press('Escape', 'Escape', 27); await sleep(250);
+  c.ok((await page.eval(`window.__acts`)).includes('b'), 'outside fullscreen Esc is B (the counter sees it)', J(await page.eval(`window.__acts`)));
+  await page.press(...KEYS.f); await sleep(400);
+  c.eq([await page.eval(`document.body.dataset.pcfull`), await page.eval(`${H}.fullscreen.real()`)], ['1', false], 'F: the layout is on, the browser is not in its own fullscreen');
+  await boot(page);
+  await page.eval(`window.__acts = []; ${H}.input.on('action', (e) => { if (e.pressed) window.__acts.push(e.action); })`);
+  const rl = await page.eval(`({ full: document.body.dataset.full, pc: document.body.dataset.pcfull, real: ${H}.fullscreen.real() })`);
+  c.eq(rl, { full: '1', pc: '1', real: false }, 'a reload keeps the layout (the tab remembers it), the browser is not in its own fullscreen', J(rl));
+  await page.screenshot(path.join(shots, 'e01_reload_full.png'));
+  const sc0 = await page.eval(`${H}.campaign().scene`), cu0 = await cursorOnTitle(page);
+  await page.eval(`document.getElementById('hub').focus()`);
+  await page.press('Escape', 'Escape', 27); await sleep(400);
+  const esc = await page.eval(`({ full: document.body.dataset.full, pc: document.body.dataset.pcfull || null, ui: document.body.dataset.ui || null, keys: getComputedStyle(document.getElementById('keys')).display, top: +getComputedStyle(document.getElementById('top')).opacity, pressed: document.getElementById('fullBtn').getAttribute('aria-pressed'), active: document.activeElement && document.activeElement.id, acts: window.__acts, remembered: sessionStorage.getItem(${J('tactics.fullscreen')}) })`);
+  c.eq([esc.full, esc.pc, esc.ui, esc.keys, esc.top, esc.pressed, esc.active], ['0', null, null, 'block', 1, 'false', 'hub'], 'after the reload Esc leaves the layout: header and hint lines back, the game has the keyboard', J(esc));
+  c.eq(esc.acts.filter((a) => a === 'b'), [], 'that Esc is not also a B', J(esc.acts));
+  c.eq([await page.eval(`${H}.campaign().scene`), await cursorOnTitle(page)], [sc0, cu0], 'the game did not move on that Esc');
+  await page.screenshot(path.join(shots, 'e02_after_esc.png'));
+  await boot(page);
+  c.eq(await page.eval(`document.body.dataset.full`), '0', 'after Esc left it, a reload does not bring the layout back');
+  // the SOUND panel open in the layout: Esc closes the panel, the layout stays
+  await page.press(...KEYS.f); await sleep(400);
+  await page.eval(`${H}.sound.openPanel()`); await page.waitFor(`!document.getElementById('soundDialog').hidden`, { timeoutMs: 5000 });
+  await page.press('Escape', 'Escape', 27); await sleep(300);
+  c.eq([await page.eval(`document.getElementById('soundDialog').hidden`), await page.eval(`document.body.dataset.pcfull`)], [true, '1'], 'in the layout with the SOUND panel open, Esc closes the panel and the layout stays');
+  await page.press(...KEYS.f); await sleep(400);
+
+  // A NARROW WINDOW: the speaker folds; a click on the picture that folds it again does not reach the game
+  await page.setViewport(560, 800, { dpr: 1 }); await sleep(500);
+  await page.eval(`window.__ptr = []; ${H}.input.on('pointer', (e) => { if (e.el === document.getElementById('hub') && (e.kind === 'down' || e.kind === 'click')) window.__ptr.push(e.kind); })`);
+  const fb2 = await rectOf(page, '#abFold');
+  c.ok(fb2 && fb2.display !== 'none', '560x800: the bar is folded to the speaker', J(fb2));
+  await page.click(centre(fb2).x, centre(fb2).y); await sleep(250);
+  c.ok(await page.eval(`document.getElementById('audioBar').classList.contains('ab-open')`), '560x800: a click on the speaker opens the slider');
+  const hubR = await rectOf(page, '#hub'), hp = centre(hubR);
+  await mouseMove(page, hp.x, hp.y); await sleep(200);
+  const sw0 = await page.eval(`({ scene: ${H}.campaign().scene, cur: ${H}.cview().title && ${H}.cview().title.menu.cursor, n: ${H}.foldSwallowed || 0 })`);
+  await page.eval(`window.__ptr = []`);
+  await page.click(hp.x, hp.y); await sleep(300);
+  const sw1 = await page.eval(`({ open: document.getElementById('audioBar').classList.contains('ab-open'), ptr: window.__ptr, scene: ${H}.campaign().scene, cur: ${H}.cview().title && ${H}.cview().title.menu.cursor, n: ${H}.foldSwallowed || 0, active: document.activeElement && document.activeElement.id })`);
+  c.eq([sw1.open, sw1.ptr, sw1.scene, sw1.cur, sw1.n - sw0.n, sw1.active], [false, [], sw0.scene, sw0.cur, 1, 'hub'], '560x800: a click on the picture folds the slider and is NOT a game press (no down / click reached the game)', J({ sw0, sw1 }));
+  await page.click(hp.x, hp.y); await sleep(300);
+  c.ok((await page.eval(`window.__ptr`)).includes('click'), '560x800: the next click on the picture is the game\'s (the counter sees it)', J(await page.eval(`window.__ptr`)));
+
   c.eq(page.errors.slice(errs0), [], 'desktop: no page error');
 }
 
@@ -290,8 +349,11 @@ async function phoneArm(page) {
       c.ok(open && open.display !== 'none' && open.w >= 64 && open.right <= w + 0.5 && open.left >= -0.5, tag + ': a tap on the speaker opens the slider, on screen', J(open));
       await page.screenshot(path.join(shots, 'p_' + w + 'x' + h + (fullOn ? '_full' : '') + '_open.png'));
       const away = w > h ? { x: w / 2, y: h - 30 } : { x: w / 2, y: h * 0.4 };
+      await page.eval(`window.__ptr = []; if (!window.__ptrOn) { window.__ptrOn = 1; ${H}.input.on('pointer', (e) => { if (e.el === document.getElementById('hub') && (e.kind === 'down' || e.kind === 'click')) window.__ptr.push(e.kind); }); }`);
+      const onPic = await page.eval(`document.elementFromPoint(${away.x}, ${away.y}) === document.getElementById('hub')`);
       await page.tap(away.x, away.y); await sleep(250);
       c.eq((await rectOf(page, '#audioBar .ab-parts')).display, 'none', tag + ': a tap elsewhere folds it again');
+      if (onPic) c.eq(await page.eval(`window.__ptr`), [], tag + ': that tap was on the picture and did not reach the game');
     }
   }
   await page.eval(`(() => { const f = ${H}.fullscreen; if (f.on()) f.toggle(); })()`);
