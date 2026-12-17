@@ -44,7 +44,7 @@ const OWN = {
 const TWO_TURNS = { 'kanto:forest-doug': 'every cell around DOUG is ROM tall grass (2 a step)' };
 
 c.ok(RULE_FEATURES.includes('win'), 'this build plays a new battle under the rule feature win');
-c.eq(RULE_FEATURES.filter((f) => f !== 'win' && f !== 'rout' /* [blockers:rout], v1.0.5's track */), EC93_FEAT, 'without win and rout the list is ec93a425\'s');
+c.eq(RULE_FEATURES.filter((f) => f !== 'win' && f !== 'rout' /* [blockers:rout], v1.0.5's track */ && f !== 'deploy5' /* [deploy5], a later track */), EC93_FEAT, 'without win, rout and deploy5 the list is ec93a425\'s');
 c.eq(RULE_FEATURES.slice(), RULE_FEATURES.slice().sort(), 'the feature list stays sorted');
 c.ok(WIN.w0 <= WIN.wMax && WIN.h0 <= WIN.hMax && WIN.w0 >= 15 && WIN.h0 >= 10, 'WIN: at least one picture (15 x 10 cells), at most ' + WIN.wMax + ' x ' + WIN.hMax + ': ' + J(WIN));
 if (!withUv) console.log('NOTE: no Ultra Violet ROM at ' + UV_PATH + ': the Kanto zones are not checked');

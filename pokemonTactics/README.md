@@ -448,6 +448,14 @@ checks both and that no other file of the game writes the number.
   it (corner handle, pinch, Size), All sizes, Opacity, and the picture's place and size (Bottom closes the empty band between the picture and the
   pad); portrait and landscape each keep their own layout. See "Touch controls: the layout editor". Tests:
   `node tools/pokemonTactics_padedit_test.mjs`, `node tools/pokemonTactics_padedit_break_test.mjs`.
+- **v1.0.8** (2026-12-17): in the campaign the number of Pokemon you may deploy follows your badges (the owner: "The amount of pokemon you are
+  allowed to have out is based on badges, maybe it goes to 5 pokemon out at a time after misty, maybe later, maybe just part of the campaign"):
+  4, and 5 once you hold Misty's Cascade Badge (Johto: the 2nd badge, Bugsy's Hive Badge, the equivalent point; the Johto story does not reach
+  it yet). ONE table, `js/deploy_limit.js DEPLOY_BY_BADGES`; a wild battle in the campaign fields as many wild Pokemon as you may deploy, so 5
+  after Misty. Quick battle, VERSUS, the Tower, the Trainer Center and online keep 4. The deploy grid reads n/5, PREPARATIONS swaps any two of
+  the 5, the EXP screen shows 5 bars (its KO / ASSIST breakdown on a page of its own). Rule feature `deploy5` (RULES.md "The deploy limit"); a
+  battle saved before it keeps the members it was saved with, and no older save is refused. Tests: `node tools/pokemonTactics_deploy5_test.mjs`,
+  `node tools/pokemonTactics_deploy5_verify_test.mjs`.
 
 ## v1
 

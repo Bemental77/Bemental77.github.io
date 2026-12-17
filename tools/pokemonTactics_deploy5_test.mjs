@@ -41,10 +41,18 @@ const shots = [];
 const png = (name, frame) => { const p = path.join(SHOTS, name + '.png'); writePNG(p, 480, 320, scaleRGBA(240, 160, frame.rgba, 2).rgba); shots.push(p); return p; };
 
 /* ------------------------------------------------------------------------------------------------ 1. the table */
-c.eq(Object.keys(DL.DEPLOY_BY_BADGES).sort(), ['johto', 'kanto-uv'], 'the table has a row for each zone a player can choose (the hidden SoulGold Kanto: none, so 4)');
+c.eq(Object.keys(DL.DEPLOY_BY_BADGES).sort(), ['johto', 'kanto', 'kanto-uv'], 'the table has a row for each zone a player can choose, and for the hidden SoulGold Kanto (a run saved in it reaches 5 after Misty too)');
 c.eq([0, 1, 2, 3, 8].map((b) => DL.deployLimit('kanto-uv', b)), [4, 4, 5, 5, 5], 'Kanto (Ultra Violet): 4, and 5 from the 2nd badge (Misty\'s Cascade Badge) on');
 c.eq([0, 1, 2, 3, 8].map((b) => DL.deployLimit('johto', b)), [4, 4, 5, 5, 5], 'Johto: 4, and 5 from the 2nd badge (Bugsy\'s Hive Badge) on');
-c.eq([DL.deployLimit('kanto', 8), DL.deployLimit('nowhere', 8)], [4, 4], 'a zone with no row: 4');
+c.eq([DL.deployLimit('nowhere', 0), DL.deployLimit('nowhere', 8)], [4, 4], 'a zone with no row: 4');
+{ // the hidden SoulGold Kanto zone: no Mart, so its own badge stages (Brock, then Misty: Cerulean needs 6 cleared, Pewter 2)
+  const HK = G.regions.kanto, HIDS = HK ? HK.story.stages.map((s) => s.id) : [];
+  c.ok(HIDS.includes('pewter-brock') && HIDS.includes('cerulean-misty') && HIDS.indexOf('pewter-brock') < HIDS.indexOf('cerulean-misty'), 'hidden Kanto: its story has Brock, then Misty');
+  c.eq(DL.BADGE_STAGES.kanto.slice(), ['pewter-brock', 'cerulean-misty'], 'hidden Kanto: its badge stages are its two gym leaders');
+  c.eq([0, 1, 2, 3, 8].map((b) => DL.deployLimit('kanto', b)), [4, 4, 5, 5, 5], 'hidden Kanto: 4, and 5 from the 2nd badge (Misty\'s Cascade Badge) on');
+  c.eq([DL.limitFor('kanto', HIDS.slice(0, HIDS.indexOf('pewter-brock'))), DL.limitFor('kanto', HIDS.slice(0, HIDS.indexOf('cerulean-misty'))), DL.limitFor('kanto', HIDS)], [4, 4, 5], 'hidden Kanto: 4 before Brock, 4 before Misty, 5 after her');
+  c.eq(DL.badgesHeld('johto', ['violet-gym']), 1, 'Johto still counts its badges the Mart\'s way (mart.js badgesOf)');
+}
 c.eq([DL.DEPLOY_BASE, DL.DEPLOY_MAX], [4, 5], 'nothing above 5 (no 6 step: the owner asked for 5)');
 c.ok(Object.values(DL.DEPLOY_BY_BADGES).every((r) => r[0][0] === 0 && r[0][1] === 4 && r.every((s, i) => i === 0 || (s[0] > r[i - 1][0] && s[1] >= r[i - 1][1]))), 'each row starts at 0 badges = 4 and never falls');
 c.ok(RULES_FEATURES.includes('deploy5'), 'this build plays the rule feature deploy5');

@@ -318,10 +318,11 @@ read from ONE table, `deploy_limit.js DEPLOY_BY_BADGES` (zone -> [badges held, l
 |---|---|---|---|
 | Kanto (Ultra Violet) | 4 | 5 | Misty's Cascade Badge (badge 1 is Brock's; the story's order is fixed, so 2 badges = Misty beaten). Her ROM post-battle script sets the badge flag 0x821 (FLAG_BADGE02_GET) whether she is beaten in the gym or from the world map |
 | Johto (SoulGold) | 4 | 5 | Bugsy's Hive Badge, the equivalent point. The Johto story ends at Violet Gym (Falkner, badge 1), so no Johto run reaches it yet: Johto stays at 4 |
+| Hidden SoulGold Kanto (`kanto`) | 4 | 5 | Misty's Cascade Badge: its story is Brock (Pewter) then Misty (Cerulean), so 2 badges = Misty beaten. It has no Mart, so its two gym-leader stages are listed in `deploy_limit.js BADGE_STAGES`; a run saved in it before it was hidden reaches 5 after Misty like Ultra Violet |
 
 - **A badge** is a cleared gym-leader stage, the Mart's own rule ("Money, Marts, items": `mart.js badgesOf`, Johto: Violet Gym; Kanto: Pewter Gym, Cerulean Gym).
-- **Not the campaign**: the quick battle (its manifest squad), VERSUS (a team of at most 4), and everything outside Tactics do not read the table. The
-  hidden SoulGold Kanto zone has no row (4).
+- **Not the campaign**: the quick battle (its manifest squad), VERSUS (a team of at most 4), and everything outside Tactics do not read the table. A
+  zone with no row stays at 4.
 - **Wild battles** keep their tie to the limit: after Misty a wild battle fields 5 wild Pokemon (if your roster has 5). The wild placement rule (`near`)
   holds with 5 + 5 on every wild field (`tools/pokemonTactics_deploy5_test.mjs`).
 - **Where a 5th member starts**: the deploy tiles are not listed anywhere; they are derived from the ROM map (sim.js `createState`: the standable cells

@@ -561,7 +561,8 @@ the squad cells are computed exactly as `createState` places side 0, so `createS
 foes, so the cells follow the encounter, not the battle seed. Without `'near'` in `feat` (a battle saved before it, or plain) the wild units keep the
 field's foe cell: same units, same hash (`tools/pokemonTactics_wildnear_test.mjs` pins origin/prod's hashes). Trainer stages are untouched.
 **The rule feature `deploy5`** *([deploy5]; RULES.md "The deploy limit")*. The campaign's deploy limit follows the badges held: `deploy_limit.js`
-`DEPLOY_BY_BADGES` (zone -> [[badges, limit], ...]), `deployLimit(zone, badges)`, `limitFor(zone, clearedIds)` (badges = `mart.js badgesOf`).
+`DEPLOY_BY_BADGES` (zone -> [[badges, limit], ...]), `deployLimit(zone, badges)`, `limitFor(zone, clearedIds)` (badges = `mart.js badgesOf`; a zone with
+no Mart, the hidden SoulGold Kanto, counts its own `BADGE_STAGES`).
 campaign.js reads it (`DEP(c)`) only while `RULE_FEATURES` holds `'deploy5'`. One sim rule: `createState` places a side-0 unit, when `feat` holds
 `'deploy5'` (and not plain), on the first BFS candidate that also `reach.js joinsStart` (not a walled pocket), and `wild_near.js squadCells(..., back)`
 mirrors it (`applyNear({ ..., back })`, game.js passes `hasFeature(feat, 'deploy5')`). No squad of 1-4 moves (the test compares every stage and wild

@@ -14,7 +14,9 @@
 //
 // Kanto (Ultra Violet): badge 2 is Misty's Cascade Badge (badge 1 Brock's; the story is one fixed order, so 2 badges = Misty beaten).
 // Johto (SoulGold): the same point is the region's 2nd badge, Bugsy's Hive Badge. The Johto story ends at Violet Gym (Falkner, badge 1), so no Johto
-// run reaches it yet: Johto stays at 4 until a Bugsy stage exists. The hidden SoulGold Kanto zone has no row (4).
+// run reaches it yet: Johto stays at 4 until a Bugsy stage exists. The hidden SoulGold Kanto zone ('kanto', offered 2026-12-16 and then hidden: a run
+// saved in it still loads) has the Kanto row too: its story is Brock (Pewter, need 2) then Misty (Cerulean, need 6), so 2 badges = Misty beaten.
+// It has no Mart, so its gym-leader stages are listed here (BADGE_STAGES), not in mart.js.
 // A later step is one more pair in a row (e.g. [4, 6]); none is added here (the owner asked for 5).
 // Pure ES module: no DOM, no clock, no randomness.
 import { badgesOf } from './mart.js';
@@ -23,7 +25,10 @@ export const DEPLOY_BASE = 4;
 export const DEPLOY_BY_BADGES = Object.freeze({
   'kanto-uv': Object.freeze([Object.freeze([0, 4]), Object.freeze([2, 5])]),   // 2 = Misty's Cascade Badge
   johto: Object.freeze([Object.freeze([0, 4]), Object.freeze([2, 5])]),        // 2 = Bugsy's Hive Badge (the equivalent point)
+  kanto: Object.freeze([Object.freeze([0, 4]), Object.freeze([2, 5])]),        // the hidden SoulGold Kanto zone: 2 = Misty's Cascade Badge
 });
+/** The gym-leader stages of a zone with no Mart (mart.js MART_ROM has none for it), counted the Mart's way: one badge per cleared stage. */
+export const BADGE_STAGES = Object.freeze({ kanto: Object.freeze(['pewter-brock', 'cerulean-misty']) });
 export const DEPLOY_MAX = Math.max(DEPLOY_BASE, ...Object.values(DEPLOY_BY_BADGES).flatMap((r) => r.map((s) => s[1])));
 
 export function deployLimit(region, badges) {
@@ -33,5 +38,9 @@ export function deployLimit(region, badges) {
   for (const [b, n] of rows) if ((badges | 0) >= b) out = n;
   return out;
 }
-export const badgesHeld = (region, clearedIds) => badgesOf(region, { clearedIds: Array.isArray(clearedIds) ? clearedIds : [] });
+export function badgesHeld(region, clearedIds) {
+  const ids = Array.isArray(clearedIds) ? clearedIds : [];
+  const own = BADGE_STAGES[region];
+  return own ? own.filter((s) => ids.includes(s)).length : badgesOf(region, { clearedIds: ids });
+}
 export const limitFor = (region, clearedIds) => deployLimit(region, badgesHeld(region, clearedIds));

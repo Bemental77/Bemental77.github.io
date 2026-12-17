@@ -9,7 +9,7 @@
 // the Debug report; 1.0.7 = customize the touch controls: move, resize, opacity, per orientation (the layout editor, js/padlayout.js).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.0.7';
+export const GAME_VERSION = '1.0.8';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
