@@ -496,7 +496,7 @@ checks both and that no other file of the game writes the number.
     within 3 cells of a foe (rule feature `meet`, RULES.md "Where a trainer battle starts"); and they are fought on a WINDOW of the ROM map cut
     around where the trainers stand (17x12 up to 20x14, a far-apart pair gets the smallest piece holding them), so the battle no longer starts
     across a whole route (rule feature `win`, RULES.md "The ground a trainer battle is fought on"). A battle saved before either keeps its old field.
-    Tests: `node tools/pokemonTactics_meet_test.mjs`, `node tools/pokemonTactics_win_test.mjs`.
+    Tests: `node tools/pokemonTactics_meet_test.mjs`, `node tools/pokemonTactics_win_test.mjs`, `node tools/pokemonTactics_afoot_test.mjs` (rule feature `afoot`: every foe can be met).
   - The attack animation's HP boxes show the HP on screen before the strike and drain in the cut-in at the map's drain rate; the scene stays up for
     the drain, the lines, recoil, a drain move's heal and a faint, and a counter or the next hit opens its own cut-in. Test: `node tools/pokemonTactics_hpanim_test.mjs`.
   - THE KEYS LIST (README "The keys list"; the owner: "they are on the bottom, they just read like shit and flip around"): one action a line, per
@@ -597,6 +597,12 @@ checks both and that no other file of the game writes the number.
   picks up where it was left (the music director's song groups, music.js `play(i, { keep: true })`); a late frame catches up at most 4 ticks
   (debug_report.js `CATCH_UP`; the rest of the time is dropped, so a busy computer slows the game instead of making it jump); the ticks of one frame
   write the save once. Test: `node tools/pokemonTactics_brock_test.mjs`.
+- **v1.1.4** (2026-12-17): every battle can be won. Lake of Rage, Dragon's Den and the Victory Road rival opened with foes no unit of yours could
+  ever reach (the lake's far shores, the den's far islands; at Victory Road a cliff with no slope down to the rival's party, which holds its
+  ground), so once your flyers and swimmers fell those battles could not end until TIME UP. The new rule feature `afoot` (RULES.md "Every foe can
+  be met", `meet.js`) opens such a stage on ground that meets every foe, or has each party you could not meet walk up onto your ground; SURVIVE and
+  HOLD THE MARK stages are left as they are, and a battle saved before keeps its old opening. `deploy5_verify_test` now FAILS a bot game still on at
+  turn 150 (it was excused when the first 4 did not win either). Tests: `node tools/pokemonTactics_afoot_test.mjs`, `deploy5_verify_test`.
 
 ## v1
 

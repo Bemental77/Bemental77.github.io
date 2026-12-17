@@ -362,6 +362,24 @@ Before and after (seed 1, the zone's three starters + one, `tools/pokemonTactics
 first strike on turn 1 to 19; Sprout Tower 3F opened only 3 cells from a foe); after, 3 or 4 on every stage but Viridian Forest DOUG (6), the first
 strike on turn 1 (19 stages) or turn 2 (9: a MOV 3 unit on the nearest tile, or DOUG).
 
+## Every foe can be met (rule feature `afoot`; site choice)
+
+<!-- [afoot] --> A battle won by beating foes must be one you can win. Before this rule three story stages could never end until TIME UP: Lake of
+Rage (Johto, the Rockets' part: you open on the south-east shore, and once your flyer and swimmer fall a ground walker faces the Venusaur and
+the Ninetales across the lake, on shores no ground path joins), Dragon's Den (the same, on its far islands) and the Victory Road rival (you
+open on a ledge, his party on the floor below with no slope between, and a BOSS party holds its ground). So when the meet opening ("Where a
+trainer battle starts") leaves a foe nobody can meet, the opening changes (`meet.js` `afoot`).
+
+| | | Source |
+|---|---|---|
+| Met | a foe is MET when a plain ground walker from your first tile can walk to it or to a cell next to it (the ROM step rule: walls, ledges, heights, no water), or when its party comes to you (a CHARGE or ZONE party, "Foe AI tags") and it can walk, swim or fly to such a cell. A BOSS or HOLD party only waits, so it must be walked to | **site choice** |
+| When | only a ROUT, DEFEAT or SEIZE stage: SURVIVE and HOLD THE MARK end by lasting the turns, so a foe that never comes cannot keep them from ending (Kanto's Route 20 middle and east keep their openings) | **site choice** |
+| First: you walk on | your deploy area moves to the nearest ground (cells counted across the map from where the meet opening put it) from which every foe is met, then opens there in the meet band as before (Victory Road: down onto the rival's floor) | **site choice** |
+| Else: they walk up | each trainer party with a foe not met walks up, as a DEFEND stage's nearest party does, to the cell of your ground nearest its own place whose opening fits (its party placeable, MEET.man or more from your tiles), so it meets you (Lake of Rage: the far-shore parties open on your shore; Dragon's Den too, with 3 or more deployed). Its intro line is read with the camera on it there | **site choice** |
+| Always kept | the meet opening's rules: no foe next to your tiles or on the mark, the same opening whoever is deployed and whatever the seed | **site choice** |
+| Saves | a battle saved before the feature (its feature list has no `afoot`) is built on the old opening, so its replay and its CONTINUE are unchanged. Only the stages that had a foe nobody could meet open differently (`tools/pokemonTactics_afoot_test.mjs` checks every story stage of both zones, the parts included, with 1, 3 and 5 deployed) | **site choice** |
+| The bot test | `tools/pokemonTactics_deploy5_verify_test.mjs` plays every story stage to its end and FAILS a battle still on at turn 150 (before, such a game was excused when the first 4 did not win either) | |
+
 ## The ground a trainer battle is fought on (rule feature `win`; site choice)
 
 <!-- [win:stage] --> The owner: "the trainer battle smaller location should be around where the trainer is from the ROM, locations vary from where they
@@ -676,7 +694,8 @@ floor the ROM joins to it, against the sage there and 2 extra wild Pokemon; the 
 DEFEAT; Route 3 west is HOLD THE MARK 7 TURNS (the gate you came in by); Mt. Moon 1F is SEIZE the ladder down (from the B1F ladder, the three
 trainers of the floor it joins); Mt. Moon B2F is DEFEAT (the trainer at the fossils, ROM trainer 170); Nugget Bridge is SEIZE its north end; Viridian Forest east
 fields 4 foes. Every story stage has a CHARGE party (or charging wild Pokemon). Every stage's foes can be walked to from where you start
-(`tools/pokemonTactics_ai_test.mjs` for Johto and `tools/pokemonTactics_uv_test.mjs` for Kanto check it on the ROM). VERSUS and the quick battle are ROUT.
+(`tools/pokemonTactics_ai_test.mjs` for Johto and `tools/pokemonTactics_uv_test.mjs` for Kanto check it on the ROM), or, in the parts' stages, met
+("Every foe can be met", rule feature `afoot`). VERSUS and the quick battle are ROUT.
 
 ### Turn limit, TIME UP and RETREAT
 

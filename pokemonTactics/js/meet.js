@@ -16,6 +16,11 @@
 //                  when it sees you
 //        Kept in every mode: every foe that could be met on foot (and the objective's mark) still can be, from your first tile; no foe on the mark.
 //        `stuck` = { foes, mark }: how many foes cannot be met on foot from your first tile, and can the mark be reached (win.js compares fields by it)
+//   [afoot] with the rule feature 'afoot' (RULES.md "Every foe can be met") and `tags` (the stage's foe AI tags), a ROUT / DEFEAT / SEIZE stage
+//        whose opening leaves a foe nobody can MEET (no ground walk from your first tile to it, and it does not come: a BOSS / HOLD party, or a
+//        CHARGE / ZONE party that cannot walk, swim or fly to your ground) opens again: first from the nearest ground that meets every foe
+//        (afoot = { mode: 'ground', cell }), else each trainer party not met starts on your ground, MEET.man or more from your tiles
+//        (afoot = { mode: 'walk', walked: { trainer index: cell } }). A stage that meets every foe, and a battle saved without 'afoot', open as before.
 //   gapOf(terrain, feat, cells, foeCells, budget) -> the GAP (a number), or -1 when it is more than `budget`
 //   placeCells(terrain, list, anchor0, taken, strict) -> the cells sim.js createState gives `list` (one side's units, slot order); strict: null
 //                                   when a unit would need the fallback (every candidate has a unit directly above or below it)
@@ -89,7 +94,128 @@ function stuckOf(terrain, from, foeCells, mark) {
   return { foes: foeCells.filter((c) => !near(c)).length, mark: mark >= 0 ? seen.has(mark) : true };
 }
 
-export function meetStage({ raw, anchors, units, feat = [], objective = null }) {
+/* ---- [afoot] rule feature 'afoot' (RULES.md "Every foe can be met"): a trainer battle never opens as a stand-off. A foe is MET when a plain ground
+ * walker from your first tile reaches it (a cell next to it, the F71 rule), or when it is a foe that comes to you (tag 'charge' or 'zone', or no tag:
+ * ai_tags.js) and its own walk (its own Flying / Water / Surf) reaches a cell next to that ground. A foe that is neither -- a land Pokemon on another
+ * shore of the Lake of Rage, a BOSS party on the lower floor of Victory Road 3F -- leaves a squad of land Pokemon nothing it can ever do but wait for
+ * TIME UP. Under 'afoot' the opening is mended in two steps, each a pure function of the stage:
+ *   1. your deploy area: when another ground meets every foe, the opening is made again from the nearest such cell (breadth-first over every cell from
+ *      the stage's entry: the ROM walk to it lies outside the battle's window), as 'meet' makes it from the entry;
+ *   2. else each trainer party with a foe not met walks up, as a ROM trainer does when it sees you ('meet' DEFEND's 'foe' mode): it starts around the
+ *      first cell, breadth-first from its ROM object over every cell, on your ground, with no tile of yours within MEET.man of it and every one of its
+ *      Pokemon met. A battle saved without 'afoot' is built exactly as before. ---- */
+const MOBILE = Object.freeze(['charge', 'zone']);
+/** the cells a ground walker reaches from `from` (the ROM step rule, any distance; no units in the way) */
+function groundOf(terrain, from) {
+  const seen = new Uint8Array(terrain.w * terrain.h), q = [from];
+  seen[from] = 1;
+  for (let i = 0; i < q.length; i++) for (const d of DIRS) { const s = stepTo(terrain, GROUND, q[i], d); if (s && !seen[s.to]) { seen[s.to] = 1; q.push(s.to); } }
+  return seen;
+}
+/** per foe, the cells from which your ground MEETS it: its cell and the cells next to it, and, for a foe that comes, every cell its own walk takes and
+ *  the cells next to those */
+function meetSets(terrain, foeList, cells, tags) {
+  const W = terrain.w, H = terrain.h;
+  const ring = (set, c) => { set.add(c); for (const d of DIRS) { const n = neighbor(W, H, c, d); if (n >= 0) set.add(n); } };
+  return foeList.map((u, i) => {
+    const set = new Set(), c0 = cells[i];
+    ring(set, c0);
+    const t = !tags || u.extra || u.wild ? 'charge' : (tags.trainers && tags.trainers[u.trainer | 0]) || 'charge';
+    if (MOBILE.includes(t)) {
+      const seen = new Uint8Array(W * H), q = [c0];
+      seen[c0] = 1;
+      for (let k = 0; k < q.length; k++) { ring(set, q[k]); for (const d of DIRS) { const s = stepTo(terrain, u, q[k], d); if (s && !seen[s.to]) { seen[s.to] = 1; q.push(s.to); } } }
+    }
+    return set;
+  });
+}
+/** the indexes of the foes your ground `S` (groundOf) does not meet */
+const unmet = (S, sets) => sets.map((set, i) => i).filter((i) => { for (const c of sets[i]) if (S[c]) return false; return true; });
+/** every cell breadth-first from `from` over the whole grid (walls, water and heights ignored), nearest first */
+function anyOrder(terrain, from) {
+  const n = terrain.w * terrain.h, seen = new Uint8Array(n), q = [from];
+  seen[from] = 1;
+  for (let i = 0; i < q.length; i++) for (const d of DIRS) { const m = neighbor(terrain.w, terrain.h, q[i], d); if (m >= 0 && !seen[m]) { seen[m] = 1; q.push(m); } }
+  return q;
+}
+
+export function meetStage(args) {
+  const out = meetCore(args);
+  if (!(Array.isArray(args.feat) && args.feat.includes('afoot')) || out.mode === 'none' || !out.tiles.length) return out;
+  // SURVIVE and HOLD THE MARK are won by lasting the turns, so a foe that never comes cannot keep them from ending: left as they open.
+  const ob = args.objective;
+  if (ob && (ob.kind === 'survive' || ob.kind === 'defend')) return out;
+  return afoot(args, out);
+}
+
+function placeAll(terrain, out, anchors) {
+  const mine = bySlot(out.units.filter((u) => u.side === 0)), foes = bySlot(out.units.filter((u) => u.side === 1));
+  const taken = [];
+  const you = placeCells(terrain, mine.map((u) => ({ ...GROUND, slot: u.slot, anchor: u.anchor })), anchors[0], taken, false);
+  const them = you ? placeCells(terrain, foes, anchors[1], taken) : null;
+  return them ? { you, them, foes } : null;
+}
+
+function afoot(args, out) {
+  const { raw, anchors, objective = null } = args, tags = args.tags || null;
+  const terrain = classifyGrid(raw), W = terrain.w;
+  const mark = objective && Number.isInteger(objective.cell) ? objective.cell : -1;
+  const p0 = placeAll(terrain, out, out.anchors);
+  if (!p0) return out;
+  const sets0 = meetSets(terrain, p0.foes, p0.them, tags);
+  const S0 = groundOf(terrain, p0.you[0]);
+  if (!unmet(S0, sets0).length) return out;                                          // (every stage the ROM opens well: unchanged)
+  // 1. another ground that meets every foe: the opening made again from the nearest such cell
+  const seenS = new Uint8Array(W * terrain.h);
+  for (const c of anyOrder(terrain, anchors[0])) {
+    if (seenS[c] || !canStand(terrain, GROUND, c)) continue;
+    const S = groundOf(terrain, c);
+    for (let i = 0; i < S.length; i++) if (S[i]) seenS[i] = 1;                      // (one test per ground: every cell of it gives the same answer)
+    if (unmet(S, sets0).length) continue;
+    const again = meetCore({ ...args, anchors: { 0: c, 1: anchors[1] } });
+    if (again.mode === 'none' || !again.tiles.length) continue;
+    const p = placeAll(terrain, again, again.anchors);
+    if (!p || unmet(groundOf(terrain, p.you[0]), meetSets(terrain, p.foes, p.them, tags)).length) continue;
+    return { ...again, mode: again.mode === 'kept' ? 'you' : again.mode, moved: true, cell: Number.isInteger(again.cell) ? again.cell : c, afoot: { mode: 'ground', cell: c } };
+  }
+  // 2. no ground meets them all: each trainer party (an added wild Pokemon on its own) with a foe not met walks up onto yours
+  let units = out.units.map((u) => ({ ...u }));
+  const tiles = out.tiles.slice(), walked = {};
+  const groupOf = (u) => (u.extra || u.wild ? 'x' + u.id : 't' + (u.trainer | 0));
+  const first = unmet(S0, sets0).map((i) => groupOf(p0.foes[i]));
+  const groups = [...new Set(first)];
+  for (const gk of groups) {
+    const cur = placeAll(terrain, { units }, out.anchors);
+    if (!cur) break;
+    const party = cur.foes.filter((u) => groupOf(u) === gk);
+    if (!party.length) continue;
+    const from = Number.isInteger(party[0].anchor) && party[0].anchor >= 0 ? party[0].anchor : cur.them[cur.foes.indexOf(party[0])];
+    let hit = -1, fallback = -1;
+    for (const c of anyOrder(terrain, from)) {
+      if (!S0[c] || !canStand(terrain, party[0], c)) continue;
+      const trial = units.map((u) => (u.side === 1 && groupOf(u) === gk ? { ...u, anchor: c } : u));
+      const p = placeAll(terrain, { units: trial }, out.anchors);
+      if (!p) continue;
+      const idx = p.foes.map((u, i) => i).filter((i) => groupOf(p.foes[i]) === gk);
+      const cells = idx.map((i) => p.them[i]);
+      if (cells.includes(mark) || !p.you.every((a) => cells.every((b) => man(W, a, b) >= MEET.man))) continue;
+      if (fallback < 0) fallback = c;
+      const sets = meetSets(terrain, idx.map((i) => p.foes[i]), cells, tags);
+      if (unmet(S0, sets).length) continue;
+      hit = c; break;
+    }
+    const c = hit >= 0 ? hit : fallback;
+    if (c < 0) continue;
+    units = units.map((u) => (u.side === 1 && groupOf(u) === gk ? { ...u, anchor: c } : u));
+    walked[gk] = c;
+  }
+  if (!Object.keys(walked).length) return out;
+  const p = placeAll(terrain, { units }, out.anchors);
+  return { ...out, units, moved: true, gap: p ? gapOf(terrain, args.feat, p.you, p.them, MEET.far) : out.gap, stuck: p ? stuckOf(terrain, p.you[0], p.them, mark) : out.stuck, tiles,
+    afoot: { mode: 'walk', walked: Object.fromEntries(Object.entries(walked).filter(([k]) => k[0] === 't').map(([k, v]) => [+k.slice(1), v])) } };
+}
+
+function meetCore({ raw, anchors, units, feat = [], objective = null }) {
   const terrain = classifyGrid(raw), W = terrain.w;
   const mine = bySlot(units.filter((u) => u.side === 0)), foes = bySlot(units.filter((u) => u.side === 1));
   const mark = objective && Number.isInteger(objective.cell) ? objective.cell : -1;

@@ -51,8 +51,9 @@ if (!ONLY && !process.env.VERIFY_CHILD) {
   if (fail) console.log(fails.join('\n'));
   process.exit(fail ? 1 : 0);
 }
-// (the full merge) B's games stop at turn 150: the story's Lake of Rage leaves a ground 5th facing a Venusaur across the lake once the flyer and the
-// swimmer fall -- a stand-off the bot plays to its 400000th step (about 280 s a game; turn 103 at step 20000). Any game not over by then is one
+// [afoot] B's games stop at turn 150, and a game still on then FAILS: a battle that cannot end (a foe nobody can reach, as Lake of Rage, Dragon's
+// Den and the Victory Road rival had before the rule feature 'afoot') is a bug, not a result. TIME UP (turn 31, or the stage's turnLimit) is shown, and
+// the bot plays on past it, so that a stand-off is still caught.
 const TURNS = 150;
 const PART = process.env.VERIFY_PART ? process.env.VERIFY_PART.split(':') : null;   // (B's part: the zone and the stage index mod 4)
 const G = await buildStoryGame();
@@ -194,6 +195,8 @@ if (on('B') || on('C')) {
               falls.five.push(f5); first4 = first4.concat(f5.filter((id) => id !== 'P4'));
             }
           }
+          c.ok(!r.stalled, name + ' (B win): the battle ends (no stand-off by turn ' + TURNS + ')', J({ turns: s.turn, timeUp: r.timeUp }));
+          c.ok(!r4 || !r4.stalled, name + ' (B win): the first 4 alone, seed 7: the battle ends (no stand-off by turn ' + TURNS + ')', r4 && J({ turns: r4.model.sim.turn, timeUp: r4.timeUp }));
           c.ok(r.winner === 0 || (r4 && r4.winner !== 0), name + ' (B win): a L100 squad of 5 wins (or its first 4 do not win either)', J({ turns: s.turn, result: r.model.result, four: r4 && r4.winner }));
           c.ok(first4.length <= byFoe4.length + (byFoe.length || r.winner !== 0 ? 1 : 0), name + ' (B win): no member of P0-P3 felled by a foe, or over seeds 7-9 at most one more than with the first 4 alone (alive ' + mine.filter((u) => u.alive).length + ')', J(falls));
           // (the full merge) or it fell before its first turn came: Johto's Route 27 west, turn 1 -- P2's Earthquake (the bot's choice) also felled P4
@@ -209,13 +212,7 @@ if (on('B') || on('C')) {
           const s = r2.model.sim;
           B_ROWS.push({ stage: name, lose: r2.winner, alive: s.units.filter((u) => u.side === 0 && u.alive).length, turns: s.turn });
           if (s.objective && (s.objective.kind === 'survive' || s.objective.kind === 'seize')) c.ok(!!r2.model.result && (r2.winner !== 0 || s.objective.kind === 'seize' || s.turn > s.objective.turns), name + ' (B lose): a ' + s.objective.kind.toUpperCase() + ' stage: five L2 Magikarp either fall or meet its goal (outlast it / reach the mark), and the battle ends by its rule (winner ' + r2.winner + ', turn ' + s.turn + ')', J(r2.model.result));
-          else {
-            // (the full merge) the story's Victory Road rival (johto/victory-rival): the Magikarp start on the water, where only one foe reaches them and
-            // it waits -- no game ends, with 5 or 4 (both still on at turn 151). There the CONTROL is the first 4 on the same seed, as for the win
-            let r4L = null;
-            if (!(r2.winner !== 0 && r2.model.result)) r4L = playStage(Z.stageGame(i, starter, weak.slice(0, 4), {}, false, FNC), 7, { maxSteps: 400000, maxTurns: TURNS });
-            c.ok((r2.winner !== 0 && r2.model.result) || (r4L && !(r4L.winner !== 0 && r4L.model.result)), name + ' (B lose): a L2 squad of 5 loses, or its first 4 do not lose either (winner ' + r2.winner + ', turn ' + s.turn + (r4L ? '; the 4: winner ' + r4L.winner + ', turn ' + r4L.model.sim.turn : '') + ')', J(r2.model.result));
-          }
+          else c.ok(!r2.stalled && r2.winner !== 0, name + ' (B lose): a L2 squad of 5 loses: the battle ends (no stand-off by turn ' + TURNS + ', winner ' + r2.winner + ', turn ' + s.turn + ', TIME UP ' + r2.timeUp + ')', J(r2.model.result));
         }
       }
     });

@@ -150,7 +150,7 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
     // [mapx:stage] end
     // [meet:stage] begin -- rule feature 'meet' (meet.js, RULES.md "Where a trainer battle starts"): the battle opens a short walk apart -- your
     // deploy area walks up to the trainers (on a DEFEND stage the nearest trainer's party walks up to you); a battle saved without it is built as before
-    const mt = !plain && hasFeature(feat, 'meet') ? meetStage({ raw: stage.raw, anchors: stage.anchors, units: mx.units, feat, objective: gx.objective }) : null;
+    const mt = !plain && hasFeature(feat, 'meet') ? meetStage({ raw: stage.raw, anchors: stage.anchors, units: mx.units, feat, objective: gx.objective, tags: gx.aiTags /* [afoot] which foes come to you */ }) : null;
     if (mt && mt.moved) stage = { ...stage, anchors: mt.anchors };
     // [meet:stage] end
     return { stage, gx, mx, mt, units: mt ? mt.units : mx.units };
@@ -171,13 +171,13 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   const { gx, mx, mt, units } = L;
   let stage = L.stage;
   const lead = trainers[trainers.length - 1].trainer;
-  const intro = trainers.map((t, i) => ({ cell: mt && mt.mode === 'foe' && mt.trainer === i ? mt.cell : stage.trainerAnchors[i] /* [meet:stage] a party that walked up is looked at where it stands */, text: mx.late.includes(i) ? '' : t.intro, who: [t.trainer.className, t.trainer.name] })).filter((x) => x.text);   // who: the speaker's ROM class + name (the message's name plate)
+  const intro = trainers.map((t, i) => ({ cell: mt && mt.mode === 'foe' && mt.trainer === i ? mt.cell : mt && mt.afoot && mt.afoot.walked && Number.isInteger(mt.afoot.walked[i]) ? mt.afoot.walked[i] /* [afoot] */ : stage.trainerAnchors[i] /* [meet:stage] a party that walked up is looked at where it stands */, text: mx.late.includes(i) ? '' : t.intro, who: [t.trainer.className, t.trainer.name] })).filter((x) => x.text);   // who: the speaker's ROM class + name (the message's name plate)
   const env = envFor(kit, stage, units, foeNameOf(kit, lead), { intro, foeWho: [lead.className, lead.name], campaign: true, memberExp: members.map((mb) => mb.exp | 0), bag: bag ? { ...bag } : null, objective: gx.objective, aiTags: gx.aiTags, turnLimit: gx.turnLimit, bossName: gx.bossName, plain: !!gx.plain /* [genre:stage] */, fog: mx.fog, waves: mx.waves, mapxOff: !mapx || !!plain /* [mapx:stage] */, feat: plain ? [] : feat.slice() /* [rules:features] */,
     dex: dex ? dex.slice() : null, barred: barred ? barred.slice() : null, dark: darkMap(mapTypeOf(world, stage), dungeon) /* [catch] */ });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items, balls: kit.balls /* [catch] */ });
   return {
-    kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag, win: wn ? { ...wn.win, from: { ...wn.win.from } } : null /* [win:stage] */, meet: mt ? { mode: mt.mode, gap: mt.gap, tiles: mt.tiles.slice(), cell: Number.isInteger(mt.cell) ? mt.cell : -1, trainer: Number.isInteger(mt.trainer) ? mt.trainer : -1 } : null,   // [meet:stage]
+    kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag, win: wn ? { ...wn.win, from: { ...wn.win.from } } : null /* [win:stage] */, meet: mt ? { mode: mt.mode, gap: mt.gap, tiles: mt.tiles.slice(), cell: Number.isInteger(mt.cell) ? mt.cell : -1, trainer: Number.isInteger(mt.trainer) ? mt.trainer : -1, afoot: mt.afoot ? JSON.parse(JSON.stringify(mt.afoot)) : null /* [afoot] */ } : null,   // [meet:stage]
     replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective, plain: env.plain /* [genre:objective] */, feat /* [rules:features] */, fog: env.fog, waves: env.waves /* [mapx:stage] */, dex: env.dex, barred: env.barred, dark: env.dark /* [catch] */ }, combat),
   };
 }

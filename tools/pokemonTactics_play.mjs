@@ -135,5 +135,8 @@ export function playStage(game, seed, { maxSteps = 200000, onPress = null, maxTu
     m = T.press(m, k).model; presses++;
     if (onPress) onPress(k, m);
   }
-  return { model: m, presses, ticks, winner: m.result ? m.result.winner : null, player: p };
+  // [afoot] timeUp: the campaign's TIME UP fired (a retreat, the stage left uncleared: genre.js); the bot plays on past it, so a stand-off still shows.
+  // stalled: the loop stopped at maxTurns / maxSteps with no result -- a battle that cannot end (a test FAILS on it)
+  const timeUp = !!(m.gx && m.gx.timeUp >= 2);
+  return { model: m, presses, ticks, winner: m.result ? m.result.winner : null, player: p, timeUp, stalled: !m.result };
 }

@@ -48,7 +48,7 @@ const MODE = { 'kanto-uv:route3-west': 'foe' };   // the DEFEND stage: the neare
 
 c.ok(RULE_FEATURES.includes('meet'), 'this build plays a new battle under the rule feature meet');
 c.eq(RULE_FEATURES.slice(), RULE_FEATURES.slice().sort(), 'the feature list stays sorted');
-c.eq(RULE_FEATURES.filter((f) => f !== 'meet' && f !== 'near' && f !== 'win' && f !== 'rout' /* [blockers:rout], v1.0.5's track */ && f !== 'deploy5' /* [deploy5], a later track */ && f !== 'ballblock' && f !== 'carry' && f !== 'curve2' && f !== 'genes' && f !== 'held' && f !== 'sexp' && f !== 'struggle' /* (merge v1.1.0) the features v1.1.0 added */), PROD_FEAT, 'without meet, near, win and rout the list is origin/prod\'s');
+c.eq(RULE_FEATURES.filter((f) => f !== 'meet' && f !== 'near' && f !== 'win' && f !== 'rout' /* [blockers:rout], v1.0.5's track */ && f !== 'deploy5' /* [deploy5], a later track */ && f !== 'ballblock' && f !== 'carry' && f !== 'curve2' && f !== 'genes' && f !== 'held' && f !== 'sexp' && f !== 'struggle' /* (merge v1.1.0) the features v1.1.0 added */ && f !== 'afoot' /* [afoot] a later track */), PROD_FEAT, 'without meet, near, win and rout the list is origin/prod\'s');
 c.ok(MEET.min >= 1 && MEET.min <= MEET.max && MEET.man >= 2, 'MEET is a band: ' + J(MEET));
 if (!withUv) console.log('NOTE: no Ultra Violet ROM at ' + UV_PATH + ': the Kanto zones are not checked');
 
