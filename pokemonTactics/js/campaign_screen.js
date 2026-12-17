@@ -591,8 +591,20 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         }
         grid(f, v);
         if (v.foes) {        // a wild battle (F69 / F103): what you are about to fight, each wild Pokemon's ROM icon, name and level, under the squad
-          const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch, y = Math.max(gy + 2, SCREEN_H - 34), W = Math.floor(232 / Math.max(1, v.foes.length));
-          if (y + 30 <= SCREEN_H) {
+          const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch;
+          // [deploy5] more than 4 wild Pokemon (5 after Misty): two rows of 3 when they fit under the squad, so every name reads (one row of 5 leaves 18 px a name)
+          const two = v.foes.length > 4 && Math.max(gy + 2, SCREEN_H - 62) + 58 <= SCREEN_H, per = two ? 3 : v.foes.length;
+          const y = Math.max(gy + 2, SCREEN_H - (two ? 62 : 34)), W = Math.floor(232 / Math.max(1, per));
+          if (two) {
+            ui.drawWindow(f, 4, y, 232, 56);
+            v.foes.forEach((m, i) => {
+              const x = 4 + (i % per) * W, yy = y + ((i / per) | 0) * 28;
+              ui.drawIcon(f, m.species, x - 2, yy - 2, { bob: ((v.tick >> 4) + i) & 1, clip: [yy - 2, yy + 28], centerIn: [yy - 2, yy + 28] });
+              const nf = h.fitFont(m.name, W - 28, ['small', 'smallNarrow']);
+              h.text(f, nf, h.fitText(nf, m.name, W - 28), x + 28, yy - 3);
+              h.text(f, 'small', m.lv, x + 28, yy + 9);
+            });
+          } else if (y + 30 <= SCREEN_H) {
             ui.drawWindow(f, 4, y, 232, 28);
             v.foes.forEach((m, i) => {
               const x = 4 + i * W;

@@ -31,6 +31,7 @@
 // a kill bonus for the KO-er (Fire Emblem); nothing else gives EXP; a fainted unit is back after the stage.
 
 import { levelUpMoves } from './units.js';
+import { limitFor, DEPLOY_MAX } from './deploy_limit.js';   // [deploy5]
 
 export const SAVE_SCHEMA = 7;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track)
 export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7]);
@@ -244,6 +245,11 @@ function validBattle(pack, run, b, storyLen0, world0) {
   const storyLen = z.len, world = z.W;
   if (typeof b !== 'object') return false;
   if (!Array.isArray(b.deploy) || b.deploy.length < 1 || !b.deploy.every((i) => isInt(i, 0, run.roster.length - 1)) || new Set(b.deploy).size !== b.deploy.length) return false;
+  // [deploy5] at most the run's deploy limit now (deploy_limit.js: the zone's row for its cleared gym-leader stages; with no zone list, the table's
+  // largest). The limit never falls as a run goes on and is never below 4, and no build ever wrote more than 4 before it, so no older save fails this
+  const regionId = run.region === undefined ? (world0 && Array.isArray(world0.order) && world0.order.length ? world0.order[0] : DEFAULT_REGION) : run.region;
+  const cap = world && Array.isArray(world.stageIds) ? limitFor(regionId, world.stageIds.slice(0, run.cleared | 0)) : DEPLOY_MAX;
+  if (b.deploy.length > cap) return false;
   if (!isInt(b.seed, 0, 0xffffffff) || !Array.isArray(b.commands) || !b.commands.every((c) => c && typeof c === 'object' && typeof c.t === 'string')) return false;
   if (!Array.isArray(b.roster) || b.roster.length !== b.deploy.length || !b.roster.every((m) => okMember(pack, m))) return false;
   if (world && !world.ids.includes(b.node)) return false;

@@ -19,7 +19,7 @@
 // Pure ES module: no DOM, no clock, no randomness.
 
 import { classifyGrid, canStand, stepTo, DIRS, CLASS } from './terrain.js';
-import { spawnCells } from './reach.js';
+import { spawnCells, walkable, joinsStart } from './reach.js';
 
 export const NEAR = 2, FAR = 4;
 
@@ -27,15 +27,20 @@ export const NEAR = 2, FAR = 4;
 function lexLess(a, b) { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; }
 function fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0; return h >>> 0; }
 
-/** The cells side 0 starts on, in slot order, exactly as sim.createState places them. */
-export function squadCells(terrain, anchors, units) {
+/** The cells side 0 starts on, in slot order, exactly as sim.createState places them ([deploy5] back: the battle plays the rule feature 'deploy5',
+ *  so a member never starts in a walled pocket: reach.js joinsStart). */
+export function squadCells(terrain, anchors, units, back = false) {
   const taken = [], w = terrain.w;
   for (const u of units.filter((x) => x.side === 0).sort((a, b) => a.slot - b.slot)) {
-    const got = spawnCells(terrain, u, Number.isInteger(u.anchor) && u.anchor >= 0 ? u.anchor : anchors[0], terrain.w * terrain.h, taken);
+    const home = Number.isInteger(u.anchor) && u.anchor >= 0 ? u.anchor : anchors[0];
+    const got = spawnCells(terrain, u, home, terrain.w * terrain.h, taken);
     if (!got.length) return null;
     const stacked = (c) => taken.indexOf(c - w) >= 0 || taken.indexOf(c + w) >= 0;
-    const free = got.find((c) => !stacked(c));
-    taken.push(free === undefined ? got[0] : free);
+    let area = null;
+    const ok = back ? (c) => joinsStart(terrain, u, c, home, area || (area = walkable(terrain, u, home))) : () => true;
+    const free = got.find((c) => !stacked(c) && ok(c));
+    const any = free === undefined ? got.find(ok) : free;
+    taken.push(any === undefined ? got[0] : any);
   }
   return taken;
 }
@@ -48,9 +53,9 @@ export function walkSteps(terrain, from) {
   return d;
 }
 
-export function nearCells({ raw, anchors, units, key = '' }) {
+export function nearCells({ raw, anchors, units, key = '', back = false }) {
   const terrain = classifyGrid(raw), w = terrain.w, n = w * terrain.h;
-  const squad = squadCells(terrain, anchors, units);
+  const squad = squadCells(terrain, anchors, units, back);
   const foes = units.filter((u) => u.side === 1).sort((a, b) => a.slot - b.slot);
   if (!squad || !squad.length) return foes.map(() => null);
   const steps = walkSteps(terrain, squad);
@@ -81,8 +86,8 @@ export function nearCells({ raw, anchors, units, key = '' }) {
 }
 
 /** Sets each wild unit's `anchor` (side 1) to its nearCells cell; a unit with no cell keeps the anchor it had. Returns the units. */
-export function applyNear({ raw, anchors, units, key = '' }) {
-  const cells = nearCells({ raw, anchors, units, key });
+export function applyNear({ raw, anchors, units, key = '', back = false }) {
+  const cells = nearCells({ raw, anchors, units, key, back });
   units.filter((u) => u.side === 1).sort((a, b) => a.slot - b.slot).forEach((u, i) => { if (cells[i] !== null && cells[i] !== undefined) u.anchor = cells[i]; });
   return units;
 }
