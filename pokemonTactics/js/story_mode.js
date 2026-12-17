@@ -22,6 +22,7 @@ import { flagSet, varRaw } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { decodeText } from '../../pokemonarena/js/charset.js';
 import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine } from './wild_ow.js';   // [ow-wild]
+import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -68,6 +69,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   const starters = manifest.starters || null;
   const engine = beatFile.engine === 'emer' ? 'emer' : 'frlg';            // [ow-wild] the ROM engine's wild-encounter rule (wild_ow.js)
   const WILD = manifest.world && manifest.world.wild ? manifest.world.wild : null;
+  // [teach] the catching demonstration's Pokemon (catch_demo.js demoMon: from the ROM's code) and the song its caught line plays; read once
+  let demoMemo;
+  const demo = () => { if (demoMemo === undefined) { const m = demoMon(rom, ops); demoMemo = m ? { ...m, song: caughtSong(rom, ops, ops.catchDemo.text.gotcha) } : null; } return demoMemo; };
 
   // the hooks see the model of the call in progress (set by each entry point; never kept between calls)
   let cur = null;
@@ -110,6 +114,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {
+        // [teach] the ROM's tutorial battle (FireRed's old man): the demonstration town.js plays -- its Pokemon read from the ROM's own routine
+        if (meaning === 'catchDemo') { const mon = demo(); return mon ? { kind: 'demo', species: mon.species, level: mon.level, item: ops.catchDemo.ball, song: mon.song, text: { ...ops.catchDemo.text } } : 0; }
         if (meaning !== 'starter' || !starters || !ops.starterVars) return 0;
         return { kind: 'choice', choice: 'starter', values: starters.species.slice(), def: 0, noB: 1, give: starters.level || 5, sets: [[ops.starterVars.species, 'value'], [ops.starterVars.index, 'index']] };
       },

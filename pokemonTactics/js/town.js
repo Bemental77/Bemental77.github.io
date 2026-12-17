@@ -53,6 +53,7 @@
 import { createVm, newRec, varGet, varRaw, varSet, flagGet, flagSet, VAR } from './script_vm.js';
 import { textScreens, screenLen, FAST, TEXT_RATE } from './scene_screen.js';
 import { FLDEFFOBJ, fxTemplate, animAt, animLength, behaviours, subOf, ELEV_PRIO } from './field_fx.js';
+import { demoStart, demoFrame, demoPress, demoOver, demoBall, DEMO_STEPS } from './catch_demo.js';   // [teach] the ROM's catching demonstration
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -65,6 +66,8 @@ export const DIR_CODE = Object.freeze({ down: 1, up: 2, left: 3, right: 4 });   
 const CODE_DIR = [null, 'down', 'up', 'left', 'right'];
 const DXY = Object.freeze({ down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] });
 const OPP = Object.freeze({ down: 'up', up: 'down', left: 'right', right: 'left' });
+/** [teach] the demonstration's picture window (site choice: the ROM picture window's 64x64, up-left of the player so neither covers the other) */
+export const DEMO_WIN = Object.freeze({ x: 24, y: 16, w: 64, h: 64 });
 export const PLAYER = 0xff, CAMERA = 0x7f;
 export const WALK_FRAMES = 16, RUN_FRAMES = 8, FADE_STEPS = 16;
 export const LOG_MAX = 200;
@@ -226,6 +229,7 @@ export function createTown(env) {
     ow.cam = { x: 0, y: 0, mv: null, walk: null };
     ow.tiles = {}; ow.monpic = null; ow.msg = null; ow.choice = null; ow.door = null;
     ow.sight = null; ow.calm = [];
+    ow.loadTick = ow.tick | 0;       // [teach] when this map was entered (campaign.js shows who lives here for a moment, as the ROM's map-name popup)
     clearTemps(S);
     spawn(ow, S);
     ow.mapMusic = mapMusicOf(rom, ops, map.group, map.num);
@@ -536,21 +540,52 @@ export function createTown(env) {
       else if (w.kind === 'choice') ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}) };
       else if (w.kind === 'stop') { ow.events.push({ type: 'stop', pc: w.pc, op: w.op }); vm.resume(); end(ow); }
       else if (w.kind === 'warp') { vm.resume(); end(ow); }
+      else if (w.kind === 'demo') startDemo(ow, w);                         // [teach]
     } else end(ow);
   }
   function end(ow) {
+    if (ow.demo) clearDemo(ow);                                         // [teach]
     ow.msg = null; ow.choice = null; ow.monpic = null; ow.trig = null; ow.ff = false; ow.events.push({ type: 'scriptEnd' });
     if (ow.encMusic) { ow.music = ow.savedBgm || ow.mapMusic; ow.encMusic = false; }
     // a script that ends with the screen faded out went to a screen this site does not draw (SoulGold's clock setting, special 0xA5): the game comes
     // back from such a screen by reloading the map, which fades in -- so the picture fades back in (a warp in flight keeps its own fade)
     if (ow.fade.target === FADE_STEPS && !(ow.pending && ow.pending.warp)) ow.fade.target = 0;
   }
+  // [teach] begin -- THE CATCHING DEMONSTRATION (catch_demo.js): a script's tutorial-battle special (the VM waits { kind: 'demo' }) plays here, in the
+  // overworld: the wild Pokemon in the ROM picture window, the ROM's battle lines (their own buffer codes: the Pokemon, the ball), the ROM ball thrown
+  // from the person next to the player (the one whose script it is: the old man), the cry, the wobbles, the click, the song the caught line plays.
+  // The wait ends when the demonstration does; START (skip), a headless run and a dry run end it at once. Nothing it shows changes the story state.
+  function startDemo(ow, w) {
+    const p = ow.player, by = ow.objs.find((o) => o.vis && !o.hidden && Math.abs(o.x - p.x) + Math.abs(o.y - p.y) === 1);
+    ow.demo = demoStart(w, by ? by.id : PLAYER);
+    ow.demo.music0 = ow.music;
+    ow.events.push({ type: 'audio', kind: 'cry', id: ow.demo.species });
+    demoMsg(ow);
+  }
+  /** the message of the demonstration's step (a battle line with its buffer codes), or none while the ball flies */
+  function demoMsg(ow) {
+    const d = ow.demo, step = DEMO_STEPS[d.step], key = { appear: 'appeared', what: 'what', used: 'used', throw: 'used' /* the line stays while the ball flies */, gotcha: 'gotcha' }[step];
+    const addr = key ? d.text[key] | 0 : 0;
+    if (!addr) { ow.msg = null; return; }
+    if (ow.msg && ow.msg.addr === addr) return;
+    const nm = (b) => (hooks.name ? hooks.name(b) : '');
+    ow.msg = { addr, bufs: [], color: 0, sign: 0, sc: 0, ch: 0, buf: { [ops.catchDemo.bufMon]: nm({ species: d.species }), [ops.catchDemo.bufItem]: nm({ item: d.item }) } };
+    if (step === 'gotcha' && d.song > 0) { ow.music = d.song; ow.events.push({ type: 'audio', kind: 'bgm', id: d.song }); }   // the line's own {PLAY_BGM}
+  }
+  function demoTick(ow) {
+    const d = ow.demo, was = d.step;
+    demoFrame(d, !ow.msg || msgDone(ow));
+    if (demoOver(d)) { clearDemo(ow); return; }
+    if (d.step !== was || !ow.msg) demoMsg(ow);
+  }
+  function clearDemo(ow) { const d = ow.demo; ow.demo = null; ow.msg = null; if (d && d.music0 !== undefined && ow.music === d.song && d.song > 0) ow.music = d.music0; }
+  // [teach] end
   const running = (ow) => !ow.vm.done || !!ow.vm.wait;
   const screensOf = (ow) => (ow.msg ? textScreens(rom, ops, ow.msg.addr, namesFor(ow)) : null);
   function namesFor(ow) {
     const nm = env.names ? env.names() : {};
     const str = (ow.msg.bufs || []).map((b) => (b && hooks.name ? hooks.name(b) : ''));
-    return { player: nm.player || '', rival: nm.rival || '', str };
+    return { player: nm.player || '', rival: nm.rival || '', str, ...(ow.msg.buf ? { buf: ow.msg.buf } : {}) };   // [teach] a battle line's buffer codes
   }
   const msgDone = (ow) => { const sc = screensOf(ow); if (!sc) return true; return ow.msg.sc >= sc.length - 1 && ow.msg.ch >= screenLen(sc[sc.length - 1]); };
   const screenDone = (ow) => { const sc = screensOf(ow); return !sc || ow.msg.ch >= screenLen(sc[Math.min(ow.msg.sc, sc.length - 1)]); };
@@ -564,6 +599,7 @@ export function createTown(env) {
       case 'fade': return ow.fade.level === ow.fade.target;
       case 'delay': case 'sound': return ow.delay <= 0;
       case 'door': return !ow.door || ow.door.t <= 0;
+      case 'demo': return !ow.demo;                                     // [teach] the demonstration has ended
       default: return false;
     }
   }
@@ -595,6 +631,7 @@ export function createTown(env) {
     fxTick(ow);
     if (ow.msg) { const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)]; if (ow.msg.ch < screenLen(cur)) ow.msg.ch = ow.ff ? screenLen(cur) : ow.msg.ch + TEXT_RATE; }
     if (running(ow)) {
+      if (ow.demo) demoTick(ow);                                        // [teach]
       if (ow.vm.wait && waitOver(ow)) { vmOf(ow, S).resume(); advance(ow, S); }
       else if (!ow.vm.wait) advance(ow, S);
       return;
@@ -634,6 +671,7 @@ export function createTown(env) {
         return ow.events;
       }
       if (action !== 'a' && action !== 'b') return ow.events;
+      if (ow.demo && (!ow.msg || msgDone(ow))) { if (demoPress(ow.demo)) clearDemo(ow); else demoMsg(ow); return ow.events; }   // [teach] a printed line goes on
       if (ow.msg && !screenDone(ow)) { const sc = screensOf(ow); ow.msg.ch = screenLen(sc[Math.min(ow.msg.sc, sc.length - 1)]); return ow.events; }
       if (ow.msg && !msgDone(ow)) { ow.msg.sc++; ow.msg.ch = 0; return ow.events; }
       if (ow.vm.wait && ow.vm.wait.kind === 'button') { vmOf(ow, S).resume(); advance(ow, S); }
@@ -662,7 +700,7 @@ export function createTown(env) {
         if (w) {
           if (w.kind === 'move') instantMoves(o2);
           if (w.kind === 'fade') o2.fade.level = o2.fade.target;
-          o2.delay = 0; if (o2.door) o2.door.t = 0;
+          o2.delay = 0; if (o2.door) o2.door.t = 0; if (o2.demo) clearDemo(o2);
           if (o2.msg) { const sc = screensOf(o2); o2.msg.sc = sc.length - 1; o2.msg.ch = screenLen(sc[sc.length - 1]); }
           vmOf(o2, S2).resume();
         }
@@ -682,6 +720,7 @@ export function createTown(env) {
         if (w.kind === 'move') instantMoves(ow);
         if (w.kind === 'fade') ow.fade.level = ow.fade.target;
         ow.delay = 0; if (ow.door) ow.door.t = 0;
+        if (ow.demo) clearDemo(ow);                                     // [teach] START: the demonstration is done at once
         if (ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); }
         vm.resume();
       }
@@ -722,7 +761,7 @@ export function createTown(env) {
       if (w.kind === 'battle') { const r = battle ? battle(w, ow) : 'won'; if (r === null || r === undefined) return { stop: 'battle', wait: w }; ow.pending = null; vmOf(ow, S).resume({ result: r }); advance(ow, S); continue; }
       if (w.kind === 'move') instantMoves(ow);
       if (w.kind === 'fade') ow.fade.level = ow.fade.target;
-      ow.delay = 0; if (ow.door) ow.door.t = 0;
+      ow.delay = 0; if (ow.door) ow.door.t = 0; if (ow.demo) clearDemo(ow);   // [teach]
       if (ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); }
       vmOf(ow, S).resume(); advance(ow, S);
     }
@@ -779,9 +818,15 @@ export function createTown(env) {
     if (ow.msg) {
       const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)];
       msg = { screen: cur, shown: ow.msg.ch, more: ow.msg.sc < sc.length - 1 && ow.msg.ch >= screenLen(cur), sign: ow.msg.sign, color: ow.msg.color, addr: ow.msg.addr,
-        waiting: (ow.vm.wait && ow.vm.wait.kind === 'button' && msgDone(ow)) };
+        waiting: (ow.vm.wait && ow.vm.wait.kind === 'button' && msgDone(ow)) || (!!ow.demo && ['appear', 'gotcha'].includes(DEMO_STEPS[ow.demo.step]) && msgDone(ow)) };   // [teach] a demonstration line that waits for A
     }
-    return { map: { ...ow.map }, cam, actors, msg, choice: ow.choice && (!ow.msg || msgDone(ow)) ? { ...ow.choice } : null, fade: { ...ow.fade }, monpic: ow.monpic, tick: ow.tick,
+    let demo = null;                                                     // [teach] the demonstration: its window, the Pokemon (until the ball takes it), the ball
+    if (ow.demo) {
+      const d = ow.demo, by = d.from === PLAYER ? p : ow.objs.find((o) => o.id === d.from) || p, q = pix(by), win = { ...DEMO_WIN };
+      const from = { x: q.x - cam.x + 8, y: q.y - cam.y + 4 }, to = { x: win.x + 32, y: win.y + 40 };
+      demo = { species: d.species, mon: d.mon, win, ball: demoBall(d, from, to), step: DEMO_STEPS[d.step] || 'end' };
+    }
+    return { map: { ...ow.map }, cam, actors, msg, demo, choice: ow.choice && (!ow.msg || msgDone(ow)) ? { ...ow.choice } : null, fade: { ...ow.fade }, monpic: ow.monpic, tick: ow.tick,
       scene: running(ow) || !!ow.sight, music: ow.music, tiles: ow.tiles, fx };
   }
   /** The effects as sprites: { obj, frame, hflip, vflip, x, y (top-left, map pixels), w, h, prio, sub, seq } in draw order (back first). Positions are

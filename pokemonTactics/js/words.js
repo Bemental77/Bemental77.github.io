@@ -383,6 +383,17 @@ export const WORDS = Object.freeze({
   txDangerShow: 'SHOW DANGER',
   txDangerHide: 'HIDE DANGER',
   txHoldB: 'HOLD B: FAST',
+  // [teach] begin -- where and how to catch (RULES.md "Teaching the catch"): the world map's WILD POKeMON box, the BAG's Poke Balls
+  wildChance: 'ON ARRIVAL {n}%',
+  wildHint: 'WEAKEN, THEN THROW',
+  ballHint: 'IN A WILD BATTLE: ITEM OR THROW',   // (integration) balls are listed under ITEM too ([ballblock])
+  owWildHint: 'CATCH THEM ON THE WORLD MAP',
+  owWildHintGrass: 'MEET THEM IN TALL GRASS',   // (integration) the overworld box with ENCOUNTERS on: the ROM's wild encounters on this map
+  owWildHintCave: 'MEET THEM WALKING HERE',    // ...on a dungeon map (every floor tile rolls)
+  cNoBall: 'NO BALLS',
+  cNoWild: 'NO WILD ONES',
+  cTooFar: 'WITHIN 2 CELLS',
+  // [teach] end
   // [catch] begin -- catching (RULES.md "Catching"): the THROW row, the catch forecast, the catches screen, the PC box
   cThrow: 'THROW',
   cCatch: 'CATCH',

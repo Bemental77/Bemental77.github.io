@@ -1007,6 +1007,9 @@ export function createTactics(env) {
     let lines = null;
     if (r.id === 'gxRewind') lines = G.rewindWhy(m);
     else if (r.id === 'item') { const rs = itemRows(m), med = rs.filter((x) => !x.ball); lines = [word('item'), med.length ? word('txHpFull') : rs.length ? word('cNoCatch') : word('txNoMedicine')]; }   // full HP, no foe a ball can reach [ballblock], or nothing in the bag
+    // [teach] THROW greyed: no ball in the bag, no wild Pokemon on this map (a trainer's cannot be caught; under [ballblock] a trainer's may still be
+    // thrown at, to be blocked), or none 1..2 cells from the unit
+    else if (r.id === 'throw') lines = [word('cThrow'), !ballRows(m).length ? word('cNoBall') : !blockOn(m.sim) && !m.sim.units.some((x) => x.alive && x.cell >= 0 && isWild(x)) ? word('cNoWild') : word('cTooFar')];
     if (lines) m.menu.why = { lines, row: i };
   }
 
