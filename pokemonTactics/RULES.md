@@ -639,6 +639,14 @@ in the order they will act; the one that acts next is underlined in red and name
   the trigger stays (talk again to fight). After a won battle a scripted (no-intro, type 3) or rival (type 9) battle returns to its script; a
   trainer with a continue script runs it (ROM: pokefirered battle_setup.c). A stage won on the world map instead runs its boss scene's ROM script
   headless (the badge, the TM, the Running Shoes' var), so the story state is the same either way.
+- GROUND FIELD EFFECTS (ROM, `field_fx.js`): the player, every person and every trainer that steps onto tall grass shows the zone ROM's tall grass
+  sprite (it rustles through its ROM frames 1-2-3-4-0, ten frames each, then stays over the walker's feet until the walker has moved on; someone
+  standing in grass when a map loads has it at once); long grass likewise; leaving sand leaves the ROM footprints (40 frames, a 16-frame flicker,
+  gone); two steps in a puddle splash, two in shallow flowing water keep the feet splashing, a step ending on a puddle / pond ripples; a ledge jump
+  lands in the ROM's grass burst, splash or dust. Pictures, palettes, animation timings: the ROM's field-effect sprite templates; when each starts
+  and stops and how it sorts among the people: pokefirered / pokeemerald `event_object_movement.c` + `field_effect_helpers.c`. Presentation only:
+  never saved, no rule reads it. NOT done: Emerald's short grass / sand pile / hot springs, the long grass sinking a walker's sprite (its subsprite
+  table), reflections, and the splash sound (the overworld plays no sound effects yet).
 - The starter is the ball the player takes in Oak's lab (ROM script); the run is made at that moment.
 - INPUT: A advances / talks / reads, holding B fast-forwards a scene (text at once, everything 4x) and runs when walking; START skips the scene (the
   script runs on with every wait done at once -- every var, flag, item and Pokemon still happens -- and stops at a choice, which the player answers,

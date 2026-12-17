@@ -19,6 +19,7 @@
 //   specials: { [id]: meaning } (the allowlist: 'heal', 'nickname', 'dexCount', 'none', 'nameEntry' ...; any other special returns 0),
 //   objectGfxVarBase, gfxVar0, counterBehavior, waterBehaviors: [], ledges: { [behavior]: dir }, playerGfx,
 //   callnative?(target) -> inline argument bytes | undefined   (Emerald hacks: SoulGold's callnative carries inline arguments)
+//   fieldFx?: field_fx.js FIELD_FX.* (the ground field effects' ROM tables + behaviours; absent: town.js shows none), owInfoPointers?, owInfoCount?
 // }
 //
 // createVm({ rom, ops, state, host }) -> Vm          script_vm.js (state = { vars, flags }, plain JSON objects owned by the save)

@@ -26,12 +26,18 @@
 //   - A talks to the object faced (across a counter, metatile behaviour MB_COUNTER, to the one behind it), else reads the sign faced;
 //   - warps: stepping onto a warp tile, or pressing against the edge / a wall while standing on one; map connections at the map's edge;
 //   - collision: the map's collision bit, objects, water, elevations (0 and 15 meet every height), ledges jumped in their own direction.
+//   - GROUND FIELD EFFECTS (field_fx.js; pokefirered event_object_movement.c DoGroundEffects_*): every object -- the player, a person, a trainer --
+//     that begins a step onto tall grass starts the ROM's tall grass (it rustles, then covers the lower half of the walker until it walks on), long
+//     grass the same; leaving sand leaves the ROM's footprints (they wait 40 frames, flicker 16, go); a step that ends on a puddle / pond ripples,
+//     two puddle steps splash, two shallow-water steps keep the feet splashing; a jump lands in the grass burst / a splash / the dust. Map load
+//     shows the grass already round everyone standing in it. ow.fx is presentation only: never saved, never read by a rule.
 // SITE CHOICES (RULES.md "Story"): free roam is limited to the chapter's maps (a step off them does nothing); no wild Pokemon in the story's free
 // roam (they are the world map's WILD battles); B held in free roam runs (FireRed's running shoes come later in the ROM's own story).
 // NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module: no DOM, no clock, no storage.
 
 import { createVm, newRec, varGet, varRaw, varSet, flagGet, flagSet, VAR } from './script_vm.js';
 import { textScreens, screenLen, FAST, TEXT_RATE } from './scene_screen.js';
+import { FLDEFFOBJ, fxTemplate, animAt, animLength, behaviours, subOf, ELEV_PRIO } from './field_fx.js';
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -95,6 +101,97 @@ export function createTown(env) {
     ow.objs = m.events.objects.map((o) => ({ id: o.localId, gfx: o.gfx, x: o.x, y: o.y, px: o.x, py: o.y, dir: o.facing || 'down', flag: o.flag | 0, script: addrOf(o.script),
       vis: !(o.flag && flagGet(S, o.flag)), gone: false, mv: null, walk: null, emote: null, mtype: o.movementType | 0 }));
   }
+
+  /* ---- ground field effects (field_fx.js) ---- */
+  const FX = ops.fieldFx || null, MB = FX ? behaviours(FX) : null;
+  const tplOf = (idx) => fxTemplate(rom, FX, idx);
+  const behAt = (ow, x, y) => { const m = mapOf(ow.map); return m.inside(x, y) ? m.behavior[y * m.width + x] : -1; };
+  const elevAt = (ow, x, y) => { const m = mapOf(ow.map); return m.inside(x, y) ? m.elevation[y * m.width + x] : 0; };
+  /** the act moving `o` now: the player's walk, or a movement script's walk / jump / slide */
+  const stepOf = (ow, o) => (o === ow.player && o.walk ? o.walk : o.mv && o.mv.a && ['walk', 'jump', 'slide'].includes(o.mv.a.kind) ? o.mv.a : null);
+  /** currentCoords: the tile a stepping object goes to; previousCoords: the one it came from (kept after the step, as the game keeps it) */
+  function curXY(ow, o) { const w = stepOf(ow, o); if (!w) return [o.x, o.y]; const [dx, dy] = DXY[w.dir], n = w.tiles || 1; return [o.x + dx * n, o.y + dy * n]; }
+  const prevXY = (ow, o) => (stepOf(ow, o) ? [o.x, o.y] : o.fprev || [o.x, o.y]);
+  function zOf(ow, o) { if (o === ow.player) return o.z | 0; const [x, y] = curXY(ow, o); return elevAt(ow, x, y); }
+  const idOf = (ow, o) => (o === ow.player ? PLAYER : o.id);
+  function fxAdd(ow, e) { if (!ow.fx) ow.fx = []; ow.fxSeq = ((ow.fxSeq | 0) + 1) >>> 0; ow.fx.push({ t: 0, seek: 0, anim: 0, seq: ow.fxSeq, ...e }); }
+  const hasGrass = (ow, owner, x, y, obj) => (ow.fx || []).some((f) => f.obj === obj && f.owner === owner && f.x === x && f.y === y);
+  /** the graphics info's `tracks` byte (+13: 0 none, 1 footprints, 2 bike tire tracks) of a person; the player leaves footprints */
+  function tracksOf(ow, o) {
+    if (o === ow.player || !(ops.owInfoPointers > 0)) return 1;
+    const g = o.gfx | 0;
+    if (!(g >= 0 && g < (ops.owInfoCount | 0))) return 0;
+    const q = u32(rom, ops.owInfoPointers + 4 * g) - 0x08000000;
+    return q >= 0 && q + 14 <= rom.length ? rom[q + 13] : 0;
+  }
+  /** GetAllGroundEffectFlags_OnSpawn: the grass round an object placed on it (its animation sought to the last command: no rustle) */
+  function fxSpawn(ow, o) {
+    if (!FX) return;
+    const x = o.x, y = o.y, b = behAt(ow, x, y), id = idOf(ow, o);
+    o.fprev = [x, y]; o.inFlow = false;
+    if (MB.tallGrass(b) && !hasGrass(ow, id, x, y, FLDEFFOBJ.TALL_GRASS)) fxAdd(ow, { obj: FLDEFFOBJ.TALL_GRASS, x, y, owner: id, seek: 4, z: zOf(ow, o), tile: true });
+    if (MB.longGrass(b) && !hasGrass(ow, id, x, y, FLDEFFOBJ.LONG_GRASS)) fxAdd(ow, { obj: FLDEFFOBJ.LONG_GRASS, x, y, owner: id, seek: 6, z: zOf(ow, o), tile: true });
+  }
+  /** GetGroundEffectFlags_ShallowFlowingWater: two steps in shallow flowing water start the feet splashing (FLDEFF_FEET_IN_FLOWING_WATER: the
+   *  splash picture's second anim, which loops) until the object is out */
+  function flowing(ow, o, cb, pb, jump) {
+    if (MB.shallowFlowing(cb) && MB.shallowFlowing(pb) && !jump) { if (!o.inFlow) { o.inFlow = true; fxAdd(ow, { obj: FLDEFFOBJ.SPLASH, anim: 1, owner: idOf(ow, o), follow: true, flow: true }); } }
+    else o.inFlow = false;
+  }
+  /** DoGroundEffects_OnBeginStep (called once the step is set up: curXY is where it goes) */
+  function fxBegin(ow, o) {
+    if (!FX || o === ow.cam) return;
+    const w = stepOf(ow, o); if (!w) return;
+    const [cx, cy] = curXY(ow, o), px = o.x, py = o.y, cb = behAt(ow, cx, cy), pb = behAt(ow, px, py), id = idOf(ow, o), z = zOf(ow, o);
+    const jump = !!(w.jump || w.kind === 'jump');                // a jump sets disableCoveringGroundEffects: no TALL_GRASS_ON_MOVE
+    if (MB.tallGrass(cb) && !jump) fxAdd(ow, { obj: FLDEFFOBJ.TALL_GRASS, x: cx, y: cy, owner: id, z, tile: true });
+    if (MB.longGrass(cb)) fxAdd(ow, { obj: FLDEFFOBJ.LONG_GRASS, x: cx, y: cy, owner: id, z, tile: true });
+    if (tracksOf(ow, o) === 1) {
+      if (MB.deepSand(pb)) fxAdd(ow, { obj: FLDEFFOBJ.DEEP_SAND_FOOTPRINTS, x: px, y: py, anim: DIR_CODE[w.dir], prints: true });
+      else if (MB.sand(pb) || MB.footprints(pb)) fxAdd(ow, { obj: FLDEFFOBJ.SAND_FOOTPRINTS, x: px, y: py, anim: DIR_CODE[w.dir], prints: true });
+    }
+    flowing(ow, o, cb, pb, jump);
+    if (MB.puddle(cb) && MB.puddle(pb)) fxAdd(ow, { obj: FLDEFFOBJ.SPLASH, owner: id, follow: true });
+  }
+  /** DoGroundEffects_OnFinishStep (called once the step has moved o.x / o.y; `from` the tile it left) */
+  function fxFinish(ow, o, from, jump) {
+    if (!FX || o === ow.cam) return;
+    o.fprev = from;
+    const cb = behAt(ow, o.x, o.y), pb = behAt(ow, from[0], from[1]), id = idOf(ow, o), z = zOf(ow, o);
+    flowing(ow, o, cb, pb, jump);
+    if (MB.puddle(cb) && MB.puddle(pb) && !jump) fxAdd(ow, { obj: FLDEFFOBJ.SPLASH, owner: id, follow: true });
+    if (MB.ripples(cb)) fxAdd(ow, { obj: FLDEFFOBJ.RIPPLE, ripple: true, cx: o.x * 16 + 8, cy: o.y * 16 + 16 - 2 });   // DoRippleFieldEffect: the sprite's x, its foot - 2
+    if (jump) {                                                   // GetGroundEffectFlags_JumpLanding: the first behaviour that matches
+      const at = { x: o.x, y: o.y, z, owner: id, land: true };
+      if (MB.tallGrass(cb)) { fxAdd(ow, { ...at, obj: FLDEFFOBJ.JUMP_TALL_GRASS, dy: 12 }); if (!hasGrass(ow, id, o.x, o.y, FLDEFFOBJ.TALL_GRASS)) fxAdd(ow, { obj: FLDEFFOBJ.TALL_GRASS, x: o.x, y: o.y, owner: id, seek: 4, z, tile: true }); }
+      else if (MB.longGrass(cb)) fxAdd(ow, { ...at, obj: FLDEFFOBJ.JUMP_LONG_GRASS, dy: 8 });
+      else if (MB.puddle(cb) || MB.shallowFlowing(cb)) fxAdd(ow, { ...at, obj: FLDEFFOBJ.JUMP_SMALL_SPLASH, dy: 12 });
+      else if ((ops.waterBehaviors || []).includes(cb)) fxAdd(ow, { ...at, obj: FLDEFFOBJ.JUMP_BIG_SPLASH, dy: 8 });
+      else fxAdd(ow, { ...at, obj: FLDEFFOBJ.GROUND_IMPACT_DUST, dy: 12 });
+    }
+  }
+  /** one frame of every effect (the Update*FieldEffect callbacks): a grass sprite goes once its tile is not grass, its walker is gone, or the walker
+   *  has left the tile (current and previous coords both elsewhere) and its animation is over; footprints after 40 + 16 frames; a splash that
+   *  follows a walker with it; the rest when their animation ends */
+  function fxTick(ow) {
+    if (!FX || !ow.fx || !ow.fx.length) return;
+    const keep = [];
+    for (const f of ow.fx) {
+      f.t++;
+      const o = f.owner === undefined ? null : objById(ow, f.owner), alive = !!o && (o === ow.player || (o.vis && !o.gone));
+      let done;
+      if (f.tile) {
+        const b = behAt(ow, f.x, f.y), grass = f.obj === FLDEFFOBJ.TALL_GRASS ? MB.tallGrass(b) : MB.longGrass(b);
+        if (alive) { const [cx, cy] = curXY(ow, o), [qx, qy] = prevXY(ow, o); if ((cx !== f.x || cy !== f.y) && (qx !== f.x || qy !== f.y)) f.left = true; }
+        done = !alive || !grass || (!!f.left && f.t >= animLength(tplOf(f.obj).anim(0), f.seek));
+      } else if (f.prints) done = f.t > 56;
+      else if (f.flow) done = !alive || !o.inFlow;
+      else done = (f.follow && !alive) || f.t >= animLength(tplOf(f.obj).anim(f.anim), f.seek);
+      if (!done) keep.push(f);
+    }
+    ow.fx = keep;
+  }
+
   const objById = (ow, id) => (id === PLAYER ? ow.player : id === CAMERA ? ow.cam : ow.objs.find((o) => o.id === id) || null);
   function refreshFlags(ow, S) {
     for (const o of ow.objs) if (o.gone && o.flag && !flagGet(S, o.flag)) { o.gone = false; o.vis = true; o.x = o.px; o.y = o.py; }
@@ -122,6 +219,8 @@ export function createTown(env) {
     for (const e of ms) if (e.type === 5 && e.script > 0) quiet(ow, S, e.script);
     refreshFlags(ow, S);
     for (const o of ow.objs) o.gfx = gfxOf(S, o.gfx);
+    ow.fx = [];
+    for (const o of [ow.player, ...ow.objs]) if (o === ow.player || (o.vis && !o.gone)) fxSpawn(ow, o);
     ow.events.push({ type: 'map', map: { ...ow.map } });
   }
   /** a map-load script: run to its end at once (they set positions, flags and metatiles; they never wait for the player) */
@@ -145,7 +244,7 @@ export function createTown(env) {
         const o = objById(ow, id);
         if (!o) return;
         if (op === 'remove') { o.vis = false; o.gone = true; if (o.flag) flagSet(S, o.flag, true); o.mv = null; }
-        else if (op === 'add') { o.vis = true; o.gone = false; o.x = o.px; o.y = o.py; }
+        else if (op === 'add') { o.vis = true; o.gone = false; o.x = o.px; o.y = o.py; if (!silent) fxSpawn(ow, o); }
         else if (op === 'xy') { o.x = x; o.y = y; }
         else if (op === 'perm') { o.px = x; o.py = y; if (!o.vis || silent) { o.x = x; o.y = y; } }
         else if (op === 'show') o.vis = true;
@@ -196,7 +295,7 @@ export function createTown(env) {
     if ((a.kind === 'walk' || a.kind === 'jump' || a.kind === 'slide') && a.dir) { const [dx, dy] = DXY[a.dir]; o.x += dx * (a.tiles || 1); o.y += dy * (a.tiles || 1); }
     if (a.kind === 'emote') o.emote = null;
   }
-  function stepMove(o) {
+  function stepMove(o, ow = null) {
     const mv = o.mv;
     if (!mv) return;
     if (!mv.a) {
@@ -204,9 +303,15 @@ export function createTown(env) {
       mv.i++;
       if (!a || mv.i > 400) { o.mv = null; return; }
       mv.a = a;
+      if (ow) fxBegin(ow, o);
     }
     mv.a.t++;
-    if (mv.a.t >= mv.a.frames) { endAct(o, mv.a); mv.a = null; if (ops.movement(rom[mv.addr + mv.i]).kind === 'end') o.mv = null; }
+    if (mv.a.t >= mv.a.frames) {
+      const a = mv.a, from = [o.x, o.y];
+      endAct(o, a); mv.a = null;
+      if (ow && ['walk', 'jump', 'slide'].includes(a.kind) && (o.x !== from[0] || o.y !== from[1])) fxFinish(ow, o, from, a.kind === 'jump');
+      if (ops.movement(rom[mv.addr + mv.i]).kind === 'end') o.mv = null;
+    }
   }
   /** every movement in flight, done at once (skip / headless) */
   function instantMoves(ow) {
@@ -214,7 +319,7 @@ export function createTown(env) {
       if (!o.mv) continue;
       if (o.mv.a) { endAct(o, o.mv.a); o.mv.a = null; }
       for (let k = 0; k < 400; k++) { const a = startAct(o, rom[o.mv.addr + o.mv.i]); o.mv.i++; if (!a) break; endAct(o, a); }
-      o.mv = null; o.emote = null;
+      o.mv = null; o.emote = null; o.fprev = [o.x, o.y];   // (field effects) a skipped walk leaves no previous tile behind
     }
   }
   const moving = (ow, id) => (id === 0 ? [ow.player, ow.cam, ...ow.objs].some((o) => o.mv) : !!(objById(ow, id) || {}).mv);
@@ -253,10 +358,11 @@ export function createTown(env) {
       if (!cm.inside(tx, ty) || cm.collision[ty * cm.width + tx]) { ow.events.push({ type: 'bump', why: 'edge' }); return; }
       load(ow, S, { group: c.group, num: c.num }, tx - dx, ty - dy, dir);
       p.walk = { dir, t: 0, frames: run ? RUN_FRAMES : WALK_FRAMES, tiles: 1 };
+      fxBegin(ow, p);
       return;
     }
     const beh = m.behavior[ny * m.width + nx], ledge = ops.ledges && ops.ledges[beh];
-    if (ledge) { if (ledge === dir && m.inside(nx + dx, ny + dy) && !blockedAt(ow, nx + dx, ny + dy)) p.walk = { dir, t: 0, frames: 32, tiles: 2, jump: true }; else ow.events.push({ type: 'bump', why: 'ledge' }); return; }
+    if (ledge) { if (ledge === dir && m.inside(nx + dx, ny + dy) && !blockedAt(ow, nx + dx, ny + dy)) { p.walk = { dir, t: 0, frames: 32, tiles: 2, jump: true }; fxBegin(ow, p); } else ow.events.push({ type: 'bump', why: 'ledge' }); return; }
     const dw = warpAt(ow, nx, ny);
     if (blockedAt(ow, nx, ny)) {
       if (dw && !objAt(ow, nx, ny)) { warpTo(ow, S, dw); return; }                    // a door: walked into
@@ -265,6 +371,7 @@ export function createTown(env) {
       ow.events.push({ type: 'bump', why: 'wall' }); return;
     }
     p.walk = { dir, t: 0, frames: run ? RUN_FRAMES : WALK_FRAMES, tiles: 1 };
+    fxBegin(ow, p);
   }
   function stepDone(ow, S) {
     const p = ow.player, m = mapOf(ow.map);
@@ -368,9 +475,10 @@ export function createTown(env) {
     }
     if (ow.delay > 0) ow.delay--;
     if (ow.door && ow.door.t > 0) ow.door.t--;
-    for (const o of [ow.player, ow.cam, ...ow.objs]) { stepMove(o); if (o.emote && !o.mv) { o.emote.t--; if (o.emote.t <= 0) o.emote = null; } }
+    for (const o of [ow.player, ow.cam, ...ow.objs]) { stepMove(o, ow); if (o.emote && !o.mv) { o.emote.t--; if (o.emote.t <= 0) o.emote = null; } }
     const p = ow.player;
-    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir]; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; stepDone(ow, S); } }
+    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], from = [p.x, p.y], jump = !!p.walk.jump; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; fxFinish(ow, p, from, jump); stepDone(ow, S); } }
+    fxTick(ow);
     if (ow.msg) { const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)]; if (ow.msg.ch < screenLen(cur)) ow.msg.ch = ow.ff ? screenLen(cur) : ow.msg.ch + TEXT_RATE; }
     if (running(ow)) {
       if (ow.vm.wait && waitOver(ow)) { vmOf(ow, S).resume(); advance(ow, S); }
@@ -536,15 +644,19 @@ export function createTown(env) {
       const inplace = o.mv && o.mv.a && o.mv.a.kind === 'inplace';
       const t = w ? w.t : inplace ? o.mv.a.t : 0, fr = w ? w.frames : inplace ? o.mv.a.frames : 1;
       const frame = (walking || inplace) ? (t < fr / 2 ? (((o.x + o.y) & 1) ? 1 : 2) : 0) : 0;
-      return { x, y: y - jump, frame };
+      return { x, y: y - jump, y0: y, frame };
     };
     const pp = pix(p);
     const cam = { x: pp.x + ow.cam.x * 16 + (ow.cam.mv && ow.cam.mv.a && ow.cam.mv.a.kind === 'walk' ? Math.round(DXY[ow.cam.mv.a.dir][0] * 16 * ow.cam.mv.a.t / ow.cam.mv.a.frames) : 0) - 112,
       y: pp.y + ow.cam.y * 16 + (ow.cam.mv && ow.cam.mv.a && ow.cam.mv.a.kind === 'walk' ? Math.round(DXY[ow.cam.mv.a.dir][1] * 16 * ow.cam.mv.a.t / ow.cam.mv.a.frames) : 0) - 72 };
     const actors = [];
-    for (const o of ow.objs) if (o.vis && !o.hidden) { const q = pix(o); actors.push({ id: o.id, gfx: o.gfx, dir: o.dir, frame: q.frame, x: q.x, y: q.y, emote: o.emote ? o.emote.e : null }); }
-    if (!p.hidden) actors.push({ id: PLAYER, player: true, dir: p.dir, frame: pp.frame, x: pp.x, y: pp.y, emote: p.emote ? p.emote.e : null });
+    // (field effects) each actor's OAM priority and subpriority (ObjectEventUpdateSubpriority: SetObjectSubpriorityByElevation(elevation, sprite, 1),
+    // the sprite's foot -- its tile's lower edge -- on the screen); scene.js draws the effects in that order among the actors
+    const order = (o, q) => { const z = zOf(ow, o); return { prio: ELEV_PRIO[z & 15], sub: subOf(z, q.y0 + 16 - cam.y, 1), foot: q.y0 + 16 }; };
+    for (const o of ow.objs) if (o.vis && !o.hidden) { const q = pix(o); actors.push({ id: o.id, gfx: o.gfx, dir: o.dir, frame: q.frame, x: q.x, y: q.y, emote: o.emote ? o.emote.e : null, ...order(o, q) }); }
+    if (!p.hidden) actors.push({ id: PLAYER, player: true, dir: p.dir, frame: pp.frame, x: pp.x, y: pp.y, emote: p.emote ? p.emote.e : null, ...order(p, pp) });
     actors.sort((a, b) => a.y - b.y || (a.player ? 1 : 0) - (b.player ? 1 : 0));
+    const fx = fxView(ow, actors, cam);
     let msg = null;
     if (ow.msg) {
       const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)];
@@ -552,7 +664,34 @@ export function createTown(env) {
         waiting: (ow.vm.wait && ow.vm.wait.kind === 'button' && msgDone(ow)) };
     }
     return { map: { ...ow.map }, cam, actors, msg, choice: ow.choice && (!ow.msg || msgDone(ow)) ? { ...ow.choice } : null, fade: { ...ow.fade }, monpic: ow.monpic, tick: ow.tick,
-      scene: running(ow), music: ow.music, tiles: ow.tiles };
+      scene: running(ow), music: ow.music, tiles: ow.tiles, fx };
+  }
+  /** The effects as sprites: { obj, frame, hflip, vflip, x, y (top-left, map pixels), w, h, prio, sub, seq } in draw order (back first). Positions are
+   *  the field_effect_helpers.c ones: a tile effect centred on its tile + (8, 8) (the jump landings + (8, 12)), footprints on the tile left, a splash
+   *  on its walker's sprite moved down by height / 2 - 4, a ripple at its walker's foot - 2. The actor's sprite is 32 high unless the ROM says less
+   *  (the people of both ROMs are 16x32: the walk's frame size). */
+  function fxView(ow, actors, cam) {
+    if (!FX || !ow.fx || !ow.fx.length) return [];
+    const out = [], byId = new Map(actors.map((a) => [a.player ? PLAYER : a.id, a]));
+    for (const f of ow.fx) {
+      if (f.prints && f.t > 41 && !((f.t - 41) & 1)) continue;               // FadeFootprintsTireTracks_Step1: the flicker
+      const T = tplOf(f.obj), st = animAt(T.anim(f.anim), f.seek, f.t), a = f.owner === undefined ? null : byId.get(f.owner);
+      let cx, cy, prio = 2, sub;
+      if (f.tile) {
+        cx = f.x * 16 + 8; cy = f.y * 16 + 8;
+        sub = subOf(f.z | 0, cy + T.h / 2 - cam.y, st.cmd === 0 ? 4 : 0);        // UpdateTallGrassFieldEffect: 4 while on its first command
+        // UpdateGrassFieldEffectSubpriority: behind an object whose sprite reaches down over it from the tile below
+        for (const o of actors) {
+          const ox = o.x + 8, oh = 32, oy = o.foot - oh / 2, lyhi = oy - oh / 2, ylo = cy + T.h / 2, yhi = ylo - oh / 2;
+          if (cx - T.w / 2 < ox && cx + T.w / 2 > ox && (lyhi < yhi || lyhi < ylo) && oy > yhi && sub <= o.sub) { sub = o.sub + 2; break; }
+        }
+      } else if (f.prints) { cx = f.x * 16 + 8; cy = f.y * 16 + 8; sub = 149; }
+      else if (f.land) { cx = f.x * 16 + 8; cy = f.y * 16 + f.dy; prio = a ? a.prio : ELEV_PRIO[(f.z | 0) & 15]; sub = subOf(f.z | 0, cy + T.h / 2 - cam.y, 0); }   // UpdateJumpImpactEffect
+      else if (f.ripple) { cx = f.cx; cy = f.cy; prio = 3; sub = 151; }
+      else { if (!a) continue; cx = a.x + 8; cy = a.foot - 16 + (32 >> 1) - 4; prio = a.prio; sub = f.flow ? a.sub : 0; }
+      out.push({ obj: f.obj, frame: st.frame, hflip: st.hflip, vflip: st.vflip, x: Math.round(cx - T.w / 2), y: Math.round(cy - T.h / 2), w: T.w, h: T.h, prio, sub, seq: f.seq });
+    }
+    return out;
   }
   /** play a script in the open (the Chronicle's replay of a beat): as if its trigger had fired */
   function play(ow, S, addr, trig = { script: addr }, ctx = {}) { ow.events = []; if (addr > 0) start(ow, S, addr, trig, ctx); return ow.events; }
