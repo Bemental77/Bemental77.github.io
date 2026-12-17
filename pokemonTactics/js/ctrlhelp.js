@@ -155,7 +155,7 @@ export function sideRoom({ availW, availH, dpr = 1 }, hidden = false) {
   return { side, scale: side ? s : null, floor, width: w };
 }
 
-/** PC fullscreen: the picture keeps its whole-number size (pcfull.js); the list sits in the right-hand black margin when that is at least FULL_MIN wide
+/** PC fullscreen: the picture fills the screen (pcfull.js pcFullScale, the exact fit of v1.0.3); the list sits in the right-hand black margin when that is at least FULL_MIN wide
  *  plus a gap each side, else it is hidden. -> { show, left, top, width } (css px). */
 export function fullRoom({ vw, picLeft, picW, picTop }, hidden = false) {
   const margin = vw - (picLeft + picW);

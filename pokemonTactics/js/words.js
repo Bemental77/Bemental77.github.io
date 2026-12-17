@@ -450,7 +450,7 @@ export const WORDS = Object.freeze({
 export const HINTS = Object.freeze({
   // the Controls panel rows, named for what they do HERE (the shared panel names them for the Arena: Previous tab, Filter ...)
   // the page's own keys (pcfull.js: not game actions, so the Controls panel lists them instead of offering a row to rebind) and the volume key's toast
-  page: Object.freeze({ keys: 'Page keys: F fullscreen \u00b7 - / = volume down / up \u00b7 O mute. A key you bind to a game action stays that action\'s.', volume: 'Volume {P}%', muted: ' (muted: O)' }),
+  page: Object.freeze({ keys: 'Page keys: F fullscreen (Esc leaves it) \u00b7 Minus / Equals: volume down / up \u00b7 O mute. A key you bind to a game action stays that action\'s.', volume: 'Volume {P}%', muted: ' (muted: O)' }),
   ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Menu', select: 'Chronicle / foes\' reach', a: 'Choose / talk', b: 'Back (hold: faster)' }),
   // THE KEYS LIST (ctrlhelp.js; boot.js paints it beside the picture on a PC, under it otherwise): one action a line, per screen, in the words of the
   // device class in use. A row is [keys, words]: keys is an action ('a', 'start' ...), 'move' (the four directions), 'updown' or 'lr' (two of them).

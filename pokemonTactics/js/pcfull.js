@@ -16,7 +16,9 @@
 //     cursor hides with it, over the picture too.
 //   * THE KEYS (pageKeyOf): F toggles fullscreen, - and = (or + and the keypad's - / +) turn the master volume down / up by the mixer's step, and O (the Arena's
 //     mute key, sound_system.js) mutes. A key the player has bound to a game action is that action's (the O rule, sound_system.js onKey), so none of these
-//     can take a game key away: the defaults (input.js DEFAULT_KEYS) use none of them. Esc leaves the browser's fullscreen (the browser's own key).
+//     can take a game key away: the defaults (input.js DEFAULT_KEYS) use none of them. Esc leaves the browser's fullscreen (the browser's own key); where the
+//     browser is NOT in its own fullscreen while the layout is on (a reload kept the layout, or the browser refused it), boot.js takes Esc before the game
+//     reads it as B and leaves the layout.
 //   * NO DOUBLE-CLICK. A double-click on the picture does NOT toggle fullscreen: two clicks on an empty cell open the map menu, and two quick
 //     clicks on menu rows are two choices, so a double-click is already the game's.
 //

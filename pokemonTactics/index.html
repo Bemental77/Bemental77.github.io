@@ -134,7 +134,7 @@
     /* the picture is the only thing on the screen and always has the keyboard here: no focus ring drawn over its edge (the overlay's buttons keep theirs) */
     body[data-pcfull="1"] canvas#hub:focus-visible { outline: none; }
     body[data-pcfull="1"] #top {
-      position: fixed; z-index: 40; top: 12px; right: 12px; width: auto; max-width: none; min-height: 0; gap: 6px; padding: 6px;
+      position: fixed; z-index: 40; top: 6px; right: 6px; width: auto; max-width: none; min-height: 0; gap: 6px; padding: 4px;
       background: rgba(17, 17, 17, .85); border: 1px solid var(--line); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity .3s ease;
     }
     body[data-pcfull="1"][data-ui="1"] #top, body[data-pcfull="1"] #top:focus-within { opacity: 1; pointer-events: auto; transition: opacity .12s ease; }
@@ -196,6 +196,9 @@
     #ctlGuide .kg-dev { display: inline-flex; align-items: center; gap: 4px; }
     #ctlGuide .kg-pad { color: var(--fg, #ddd); }
     #ctlGuide p { margin: 10px 0 0; font-size: 13px; color: var(--dim, #999); }
+    /* the overlay is 6 + 4 + 44 + 4 + 2 = 60 px tall: it clears a 4x picture on a 1366x768 screen (64 px of black above it); the volume keys' toast goes
+       under it, not over it */
+    body[data-pcfull="1"] .arena-sndtoast { top: 72px; }
   </style>
   <!-- The game library's origin: ONE constant for the whole site (see lib/asset_base.js). The ROM URL is built from it in pokemonarena/js/romfetch.js. -->
   <script src="/lib/asset_base.js?v=27d8c0a4"></script>
