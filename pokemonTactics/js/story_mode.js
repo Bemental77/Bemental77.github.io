@@ -22,6 +22,8 @@ import { chronicleRows, LOG_ROWS } from './chronicle.js';
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
 export const OW_MENU = Object.freeze(['chronicle', 'party', 'save', 'world', 'title']);
+/** the START menu's window (campaign_screen.js draws it here; the rows are the tap targets): top right, one 16 px row each */
+export const OW_MENU_BOX = Object.freeze({ x: 156, y: 8, w: 80, pitch: 16 });
 export const CARD_MIN = 30;          // ticks a chapter card stands before A dismisses it (site choice)
 
 /** bufferstdstring's text: the ROM offset its std string table (ops.stdStrings, an engine pointer table) holds for index v, or 0 (no table / out of range). */
@@ -371,7 +373,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
     if (action === 'left' || action === 'right') { K.tab = 1 - K.tab; K.cur = 0; K.top = 0; return; }
     if (ud && rows.length) { K.cur = Math.max(0, Math.min(rows.length - 1, K.cur + ud)); if (K.cur < K.top) K.top = K.cur; if (K.cur >= K.top + LOG_ROWS) K.top = K.cur - LOG_ROWS + 1; return; }
-    if (action === 'b' || action === 'select') { const from = K.from; c.chron = null; if (from === 'world') api.toWorld(true); else c.scene = 'ow'; return; }
+    if (action === 'b' || action === 'select') { const from = K.from; c.chron = null; if (from === 'world') api.toWorld(true); else { c.scene = 'ow'; if (from === 'owmenu') openMenu(c, 'chronicle'); } return; }
     if (action === 'a' && K.tab === 0 && rows[K.cur]) replay(c, rows[K.cur].beat, api, fx);
   }
   /** EVENTS -> A: the beat played again from the moment it began (the ROM state saved then; without one, the state now) -- nothing it does is kept */
@@ -410,7 +412,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       if (action === 'b' || action === 'start') { c.owMenu = null; return; }
       if (action !== 'a') return;
       const r = rows[c.owMenu.cur]; c.owMenu = null;
-      if (r === 'chronicle') openChron(c, 'ow');
+      if (r === 'chronicle') openChron(c, 'owmenu');
       else if (r === 'party' && c.run) { c.scene = 'party'; c.party = { cur: 0, hold: -1, from: 'ow' }; }
       else if (r === 'save' && c.run) { c.owNote = { text: api.word('saved') }; fx.push({ type: 'save' }); }
       else if (r === 'world' && c.run) { S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir }; c.ow = null; api.toWorld(true); }
@@ -422,6 +424,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (c.replay && c.ow && !town.running(c.ow)) replayEnd(c);
   }
   const menuRows = (c) => OW_MENU.filter((r) => c.run || r === 'chronicle' || r === 'title');
+  /** the START menu open again with the cursor on `row` (back from the screen that row opened -- PARTY, the Chronicle -- as the ROM's START menu
+   *  comes back after its POKeMON screen) */
+  function openMenu(c, row) { const i = menuRows(c).indexOf(row); if (!c.ow || c.scene !== 'ow' || i < 0) return; c.owMenu = { cur: i }; }   // a row this menu does not have: the field
   function tick(c, held, api, fx) {
     const S = bind(c, api, fx);
     if (c.scene === 'card') { c.card.t++; return; }
@@ -463,7 +468,11 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       if (c.me && Number.isInteger(c.me.gfx)) v.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
       if (v.ow.choice && v.ow.choice.kind === 'yesno') v.ow.choice.labels = [api.word('yes'), api.word('no')];
       if (v.ow.choice && v.ow.choice.kind === 'starter') { v.ow.choice.labels = v.ow.choice.values.map((sp) => speciesName(sp)); v.ow.monpic = { species: v.ow.choice.values[v.ow.choice.cur], x: 10, y: 3 }; }
-      if (c.owMenu) v.owMenu = { rows: menuRows(c).map((r) => ({ id: r, label: api.word('ow_' + r) })), cursor: c.owMenu.cur };
+      if (c.owMenu) {
+        const rows = menuRows(c), M = OW_MENU_BOX;
+        v.owMenu = { rows: rows.map((r) => ({ id: r, label: api.word('ow_' + r) })), cursor: c.owMenu.cur, box: M };
+        v.hits = rows.map((_, i) => ({ kind: 'owrow', i, x: M.x, y: M.y + i * M.pitch, w: M.w, h: M.pitch }));   // a tap on a row picks it
+      }
       if (c.owNote) v.owNote = c.owNote.text;
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
       v.replaying = !!c.replay;
@@ -476,5 +485,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), owIdle: (c) => !!c.ow && !town.running(c.ow) && !c.ow.pending && !c.replay && !c.owBattle, FADE_STEPS };
+    state: SOf, stops: () => stops.slice(), openMenu, owIdle: (c) => !!c.ow && !town.running(c.ow) && !c.ow.pending && !c.replay && !c.owBattle, FADE_STEPS };
 }

@@ -16,6 +16,7 @@
 import { wildUnits } from './units.js';
 import { drawWild, nodeOfStage } from './world.js';
 import { fnv1a } from './sim.js';
+import { nearCell } from './win.js';   // [win:stage]
 
 const typeIdOf = (pack, name) => { const t = pack.types.find((x) => x && x.name === name); return t ? t.id : -1; };
 export function eyeOf(pack, species) {
@@ -42,6 +43,7 @@ export function applyMapx(pack, world, { entry, stage, units, trainers = [], wil
   const R = stage.rect, W = R.w;
   const cellOf = (mx, my, what) => {
     const x = mx - R.x, y = my - R.y;
+    if (stage.win && Number.isInteger(x) && Number.isInteger(y)) return nearCell(stage, x, y);   // [win:stage] a cut stage: a door outside the window -> its edge
     if (!(Number.isInteger(x) && Number.isInteger(y)) || x < 0 || y < 0 || x >= R.w || y >= R.h) throw new Error('stage ' + entry.id + ': ' + what + ' (' + mx + ',' + my + ') is outside the rect');
     return y * W + x;
   };

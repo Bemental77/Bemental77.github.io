@@ -39,6 +39,7 @@ const settleC = (cc) => { const T = G.C.stage(cc).game.tactics; for (let i = 0; 
 /* 1b. the 9-row campaign menu opening on the right does not run into the turn box (Violet Gym: the cursor starts on the left) */
 {
   let cc = settleC(campaignStage('violet-gym', { seed: 2 }));
+  for (let i = 0; i < 4; i++) cc = G.press(cc, 'left').model;   // [meet:stage] the battle now opens in the middle of the gym: four steps left puts the cursor on the left again
   cc = G.press(cc, 'start').model;
   const v = G.C.view(cc).inner;
   c.ok(v.menu.rows.length === 9 && v.menu.x >= 120 && !v.turnTag && v.menu.y >= 0 && v.menu.y + 9 * v.menu.pitch <= 160, 'Violet Gym: the 9-row menu (inside the picture) on the right; the turn box steps aside', J({ n: v.menu.rows.length, x: v.menu.x, tag: !!v.turnTag }));

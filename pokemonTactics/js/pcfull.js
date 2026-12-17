@@ -12,12 +12,14 @@
 //     windowed page does (screenfit.js fitScale: a whole scale within 6 %, else the exact fit drawn nearest-neighbour, so a source pixel is k or k + 1 device
 //     pixels and never blurred). The picture's corner is put on a whole device pixel, so a whole scale really lands every pixel on k x k device pixels.
 //   * THE OVERLAY. The header becomes a small panel at the top right that holds only the volume (the audio bar: mute + the master slider) and the exit-fullscreen
-//     button. It shows when the mouse moves and fades IDLE_MS after it stops (it stays while the pointer is on it or the keyboard is in it); the mouse
+//     button, and the Debug report's button (#debugPc, debug_ui.js: Controls is hidden here). It shows when the mouse moves and fades IDLE_MS after it stops (it stays while the pointer is on it or the keyboard is in it); the mouse
 //     cursor hides with it, over the picture too.
 //   * THE KEYS (pageKeyOf): F toggles fullscreen, - and = (or + and the keypad's - / +) turn the master volume down / up by the mixer's step, and O (the Arena's
 //     mute key, sound_system.js) mutes. A key the player has bound to a game action is that action's (the O rule, sound_system.js onKey), so none of these
-//     can take a game key away: the defaults (input.js DEFAULT_KEYS) use none of them. Esc leaves the browser's fullscreen (the browser's own key).
-//   * NO DOUBLE-CLICK. A double-click on the picture does NOT toggle fullscreen: two clicks on an empty cell open the map menu (HINTS.mouse), and two quick
+//     can take a game key away: the defaults (input.js DEFAULT_KEYS) use none of them. Esc leaves the browser's fullscreen (the browser's own key); where the
+//     browser is NOT in its own fullscreen while the layout is on (a reload kept the layout, or the browser refused it), boot.js takes Esc before the game
+//     reads it as B and leaves the layout.
+//   * NO DOUBLE-CLICK. A double-click on the picture does NOT toggle fullscreen: two clicks on an empty cell open the map menu, and two quick
 //     clicks on menu rows are two choices, so a double-click is already the game's.
 //
 // Import-safe in Node: nothing touches window / document unless handed them (tools/pokemonTactics_pcfs_test.mjs imports pcFullScale and pageKeyOf).
@@ -76,7 +78,7 @@ export function createPcOverlay({ doc, win, top, idleMs = IDLE_MS }) {
   const held = () => {
     try { if (top && (top.matches(':hover') || top.contains(doc.activeElement))) return true; } catch (_e) { /* :hover unsupported */ }
     const panel = doc.getElementById('soundDialog'), ctl = doc.getElementById('controlsDialog');
-    return !!((panel && !panel.hidden) || (ctl && !ctl.hidden));
+    return !!((panel && !panel.hidden) || (ctl && !ctl.hidden) || doc.getElementById('debugReportOverlay'));   // (the debug report's window, debug_ui.js)
   };
   const hide = () => {
     timer = null;

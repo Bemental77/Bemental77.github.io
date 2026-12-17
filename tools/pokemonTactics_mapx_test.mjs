@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { makeCounter, tmod, J, root, tfile } from './pokemonTactics_lib.mjs';
 import { G, quick, settle, campaignStage, frameHash, goldens, png } from './pokemonTactics_genre_lib.mjs';
+const TR = await tmod('terrain.js');   // [win:stage]
+const { newMember } = await tmod('progress.js');   // [win:stage]
 
 const c = makeCounter('pokemonTactics mapx');
 const gold = goldens(process.argv.includes('--update'));
@@ -163,7 +165,8 @@ const sm = JSON.parse(fs.readFileSync(tfile('story.manifest.json'), 'utf8'));
   c.ok(m.sim.reserve.every((r) => node.wild.slots.some((sl) => sl.species === r.unit.species && r.unit.level >= Math.min(sl.min, sl.max) && r.unit.level <= Math.max(sl.min, sl.max))), "the wave's species and levels are slots of the ROM's Sprout Tower land table");
   const wmap = G.region && G.kit.world.map(24, 4);
   const wp = wmap.events.warps[1];
-  c.eq(m.sim.reserve[0].cell, wp.y * 23 + wp.x, 'the wave comes at the ROM warp 1 of map 24.4 (the ladder)');
+  const sr = g.stage.rect;   // [win:stage] the battle's window of the map (rect in map cells)
+  c.eq(m.sim.reserve[0].cell, (wp.y - sr.y) * sr.w + (wp.x - sr.x), 'the wave comes at the ROM warp 1 of map 24.4 (the ladder)');
   c.ok(m.sim.units.filter((u) => u.eye).every((u) => u.eye === eyeOf(G.kit.pack, u.species)), 'every unit carries its own eye bonus on a fog stage');
   const gym = campaignStage('violet-gym', { level: 12 });
   const gm = gym.inner, foes = gm.sim.units.filter((u) => u.side === 1);
@@ -230,14 +233,25 @@ const sm = JSON.parse(fs.readFileSync(tfile('story.manifest.json'), 'utf8'));
 }
 
 {
-  // THE AMBUSH through the buttons (Sprout 2F, sight 2): a unit of yours chooses a stop whose path runs through a foe it cannot see
-  let cc = campaignStage('sprout2', { level: 12 });
+  // THE AMBUSH through the buttons (Sprout 2F, sight 2): a unit of yours chooses a stop whose path runs through a foe it cannot see.
+  // [win:stage] on the stage's whole rect (a battle begun before the rule feature 'win', resumed): in the window your units start in its corner,
+  // with no walk long enough to pass a foe unseen
+  let cc = (() => {
+    const idx = G.story.stages.findIndex((s) => s.id === 'sprout2'), node = G.region.nodes[G.C.nodeOfStage(idx)].id, F = RULES_FEATURES.filter((f) => f !== 'win');
+    const roster = [152, 155, 158, 152].map((sp) => ({ ...newMember(pack, sp, 12), held: 0 }));
+    const g0 = G.stageGame(idx, 152, roster, {}, false, F), m0 = g0.tactics.begin(1);
+    // one command (the fourth unit waits) so the save is a battle under way: CONTINUE resumes it on its own features (campaign.js)
+    const battle = { kind: 'story', stage: idx, node, deploy: [0, 1, 2, 3], roster, seed: 1, bag: {}, commands: [{ t: 'wait', unit: 'P3' }], genre: g0.tactics.genreSave(m0) };
+    const c0 = G.C.init({ seed: 1, saved: { run: { starter: 152, roster, cleared: idx, at: node, bag: {} }, battle, at: 0 }, speed: '2x' });
+    return G.press(c0, 'a').model;
+  })();
+  c.ok(cc.scene === 'battle' && !(cc.inner.sim.feat || []).includes('win') && cc.inner.sim.terrain.h === 18, 'Sprout 2F on its whole rect (a battle begun before win)', J([cc.scene, cc.inner && cc.inner.sim.feat]));
   const T = G.C.stage(cc).game.tactics;
   for (let i = 0; i < 6000 && T.busy(cc.inner); i++) cc = G.tick(cc).model;
   const s = cc.inner.sim;
   c.eq(J(s.fog), J({ sight: 2 }), 'Sprout 2F: sight 2 in the dark tower (manifest)');
   let plan = null;
-  for (const p of s.units.filter((u) => u.side === 0)) {
+  for (const p of s.units.filter((u) => u.side === 0 && !u.acted)) {
     const r = reach(s, p.id);
     for (const to of r.stops) {
       let path = []; for (let x = to; x >= 0; x = r.prev[x]) path.push(x); path = path.reverse();
@@ -327,8 +341,12 @@ const sm = JSON.parse(fs.readFileSync(tfile('story.manifest.json'), 'utf8'));
     const T = gym.tactics, m = T.begin(9);
     const tr = R.story.stages[idx('cerulean-gym')].trainers(7);
     c.ok(m.sim.reserve && m.sim.reserve.length === tr[0].trainer.party.length && m.sim.reserve.every((r) => r.turn === 3), "Cerulean Gym: trainer 0's whole ROM party waits as the turn-3 wave", J(m.sim.reserve && m.sim.reserve.map((r) => [r.unit.species, r.unit.level])));
-    const wp = R.world.map(7, 5).events.warps[2];
-    c.eq(m.sim.reserve[0].cell, wp.y * 17 + wp.x, 'it comes at the gym door (ROM warp 2)');
+    const wp = R.world.map(7, 5).events.warps[2], gr = gym.stage.rect, gt = m.sim.terrain;   // [win:stage] the battle's window of the gym
+    const wx = wp.x - gr.x, wy = wp.y - gr.y, inWin = wx >= 0 && wy >= 0 && wx < gr.w && wy < gr.h;
+    const dDoor = (cl) => Math.abs((cl % gr.w) - wx) + Math.abs(((cl / gr.w) | 0) - wy);
+    const standable = [...Array(gr.w * gr.h).keys()].filter((cl) => TR.canStand(gt, { traits: {} }, cl));
+    if (inWin) c.eq(m.sim.reserve[0].cell, wy * gr.w + wx, 'it comes at the gym door (ROM warp 2)');
+    else c.ok(standable.includes(m.sim.reserve[0].cell) && standable.every((cl) => dDoor(cl) >= dDoor(m.sim.reserve[0].cell)), 'it comes at the gym door (ROM warp 2), outside the window: at the window cell nearest it', J({ door: [wp.x, wp.y], win: gr, cell: m.sim.reserve[0].cell }));
     c.ok(m.sim.units.filter((u) => u.side === 1).every((u) => (u.trainer | 0) === 1), 'only the second trainer stands in the gym at the start');
     let mm = m; for (let i = 0; i < 4000 && T.busy(mm); i++) mm = T.tick(mm).model;
     const f = gym.screen.render(T.view(mm)); gold.check(c, 'mapx-cerulean-start', frameHash(f)); console.log('png', png(f, 'mapx-cerulean-start'));
