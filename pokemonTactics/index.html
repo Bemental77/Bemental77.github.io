@@ -80,6 +80,16 @@
     body[data-pad="on"][data-layout="landscape"] #ab .abrow #bB { margin-top: 32px; }
     /* fullscreen sideways: the header is gone and the floating exit button (44 px at the top left) takes the corner, so both columns start 60 px down (G1 from it) */
     body[data-pad="on"][data-full="1"][data-layout="landscape"] #dpad, body[data-pad="on"][data-full="1"][data-layout="landscape"] #ab { padding-top: 60px; }
+    /* THE DEBUG REPORT's corner button: only where the header is hidden (fullscreen held sideways). The top left corner is the exit button's and the floating
+       speaker's (audiobar.css .ab-float), so it takes the top RIGHT corner, the exit button's mirror (as tall, the same inset, the same 60 px above the A / B
+       column); a word, not a drawn icon (the only icons are the Fullscreen ones) */
+    #debugFull { display: none; position: fixed; z-index: 30; right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); padding: 8px 10px; font-size: 13px; background: rgba(26, 26, 31, .85); }
+    body[data-full="1"][data-layout="landscape"] #debugFull { display: inline-flex; }
+    /* ... and in FULLSCREEN ON A PC (below: the header is the overlay with the volume and the exit button only) the overlay's first button */
+    #debugPc { display: none; order: 1; font-size: 13px; }
+    body[data-pcfull="1"] #top #debugPc { display: inline-flex; }
+    /* the Controls panel's bottom row: Debug report at the left, Close at the right (two functions: G1, 12 px at the least) */
+    #controlsDialog .dlg > .row { justify-content: space-between; gap: 12px; }
     body[data-pad="on"][data-layout="landscape"] #romStatus {
       position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); margin: 0; max-width: none; font-size: 11px; line-height: 1.3;
       left: calc(max(8px, env(safe-area-inset-left)) + 3 * 52px + 8px + 12px); right: calc(max(8px, env(safe-area-inset-right)) + 3 * 52px + 8px + 12px);
@@ -132,7 +142,10 @@
     body[data-pcfull="1"][data-idle="1"], body[data-pcfull="1"][data-idle="1"] * { cursor: none !important; }
   </style>
   <!-- The game library's origin: ONE constant for the whole site (see lib/asset_base.js). The ROM URL is built from it in pokemonarena/js/romfetch.js. -->
-  <script src="/lib/asset_base.js"></script>
+  <script src="/lib/asset_base.js?v=27d8c0a4"></script>
+  <!-- the site's debug library (every emulator page's "Copy debug"): its device / display / audio / input sections go into THE DEBUG REPORT's `site`
+       field (debug_ui.js); it puts no button of its own on this page (lib/debugreport.js SPOTS has none for it) -->
+  <script src="/lib/debugreport.js?v=6f0ef6eb"></script>
 </head>
 <body data-state="boot" data-layout="portrait" data-pad="off">
   <header id="top">
@@ -144,11 +157,15 @@
       <button id="exportBtn" class="textbtn" type="button" title="Export your save: a file, plus a link that carries it (text it to yourself to play on another device)">Export save</button>
       <button id="importBtn" class="textbtn" type="button" title="Import a save file">Import save</button>
     </div>
+    <!-- THE DEBUG REPORT in fullscreen on a PC (the overlay hides Controls): shown only there (debug_ui.js names it; words.js DEBUG) -->
+    <button id="debugPc" class="textbtn" type="button"></button>
     <!-- the audio bar (mute + master volume, the SOUND panel's Master): the Arena's js/audiobar.js fills this in once the sound is up (boot.js) -->
     <div id="audioBar" class="audiobar" data-page="tactics" data-pending="1"></div>
   </header>
   <!-- stands in for the header's Fullscreen button while the header is hidden (fullscreen on a phone held sideways) -->
   <button id="fullExit" class="textbtn iconbtn" type="button" aria-pressed="true" aria-label="Exit fullscreen" title="Exit fullscreen"><svg class="ic ic-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
+  <!-- THE DEBUG REPORT in fullscreen held sideways (the header, and so Controls, is hidden): the top right corner (debug_ui.js names it; words.js DEBUG) -->
+  <button id="debugFull" class="textbtn" type="button"></button>
 
   <main id="play">
     <div id="dpad" class="cluster" aria-label="Directional pad">
@@ -196,7 +213,7 @@
     <div class="dlg">
       <div class="dlg-head"><h2 id="ctlTitle">Controls</h2><button id="controlsClose" class="textbtn" type="button" data-nav-close>Close</button></div>
       <div id="controlsHost"></div>
-      <div class="row"><button id="controlsClose2" class="textbtn" type="button" data-nav-close>Close</button></div>
+      <div class="row"><button id="debugBtn" class="textbtn" type="button"></button><button id="controlsClose2" class="textbtn" type="button" data-nav-close>Close</button></div>
     </div>
   </div>
 

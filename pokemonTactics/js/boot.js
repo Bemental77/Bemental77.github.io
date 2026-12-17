@@ -12,7 +12,12 @@
 // Import-safe in Node: nothing runs unless `document` exists.
 //
 // Test hook: window.__tacticsHub = { state: 'boot' | 'ready' | 'error', kind, error, seed, model(), view(), press(a), pointer(ev), tick(n), pause(v),
-//   hash(), commands(), replayHash(), frameHash(), canvasHash(), words(), said(), entry(), type(input), me(), account() }
+//   hash(), commands(), replayHash(), frameHash(), canvasHash(), words(), said(), entry(), type(input), me(), account(), debugParts(), debugRun() }
+//
+// THE DEBUG REPORT (debug_report.js, debug_ui.js): the Controls panel's "Debug report" button (and a Debug button where Controls is hidden: fullscreen held sideways, fullscreen on a PC)
+// downloads one JSON file: the version, the rules and their features, the save schema, the device, the scene, THE BATTLE (its seed and every command,
+// which tools/pokemonTactics_debug_replay.mjs replays in Node), the saves as stored, the last errors with their stacks, the recent input, the sound and
+// the frame timing. Nothing is sent anywhere; no ROM bytes are in it. The rings it reads are filled here (loopFault, the presses, the clock).
 //
 // THE ARENA ACCOUNT (account.js): the page opens the Arena's own profile store (pokemonarena/js/store.js, the same IndexedDB as /pokemonarena/) and
 // hands the active trainer to the campaign (C.setMe): the world-map marker, the battle intro's front figure, the TRAINER screen. SAVE there writes back
@@ -32,6 +37,10 @@ import { GAME_VERSION } from './version.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
 import { createPresenter, keyOf } from './present.js';
+import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';
+import { SAVE_SCHEMA, SAVE_SCHEMAS_READ } from './progress.js';
+import { createDebugLog, sceneOf, battleOf, safe } from './debug_report.js';
+import { createDebugUi } from './debug_ui.js';
 import { pcFullScale, pageKeyOf, PAGE_KEY_CODES, createPcOverlay } from './pcfull.js';   // FULLSCREEN ON A PC + the page's own keys (volume, fullscreen)
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
@@ -60,6 +69,7 @@ async function main() {
   const canvas = $('hub'), ctx = canvas.getContext('2d', { alpha: false });
   const els = { exportBtn: $('exportBtn'), importBtn: $('importBtn'), boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
   const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null, version: GAME_VERSION };
+  const dlog = createDebugLog({ now: () => performance.now() });           // THE DEBUG REPORT's rings (faults, console, input, frames)
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
@@ -129,11 +139,14 @@ async function main() {
   for (const b of [$('fullBtn'), $('fullExit')]) if (b) b.addEventListener('click', () => setTimeout(focusCanvas, 0));
   document.addEventListener('fullscreenchange', () => setTimeout(fit, 120)); document.addEventListener('webkitfullscreenchange', () => setTimeout(fit, 120));
 
+  /* ---- THE DEBUG REPORT's buttons (the Controls panel's, the fullscreen corner's, the PC fullscreen overlay's): wired before the ROM loads, so a ROM error can be reported too ---- */
+  const dbg = createDebugUi({ doc: document, win: window, log: dlog, collect: () => collectDebug(), hook });
+  for (const id of ['debugBtn', 'debugFull', 'debugPc']) { const b = $(id); if (b) b.addEventListener('click', () => setTimeout(() => { if (!dbg.open()) focusCanvas(); }, 0)); }
   // THE PAGE'S OWN KEYS (pcfull.js pageKeyOf): F = fullscreen, - / = = master volume down / up (O = mute is the Arena sound system's). A key the player has
   // bound to a game action stays that action's; nothing here while a panel, a text entry or the Controls panel's key capture has the keyboard.
   window.addEventListener('keydown', (e) => {
     const what = pageKeyOf(e);
-    if (!what || e.defaultPrevented || dialogOpen || e.isComposing || e.keyCode === 229) return;
+    if (!what || e.defaultPrevented || dialogOpen || dbg.open() || e.isComposing || e.keyCode === 229) return;
     if (what === 'full' && e.repeat) return;
     try { if (typeof inputMod.isTextTarget === 'function' && e.target && e.target !== document.body && inputMod.isTextTarget(e.target)) return; } catch (_e) { /* ignore */ }
     if ((G && typeof G.entry === 'function' && G.entry()) || (vsOn() && vs.wantsText())) return;
@@ -530,10 +543,12 @@ async function main() {
   // present.js: while a screen change plays (a fade, the battle transition) no real input is taken -- the ROM locks the controls during its fades
   // (a test that has stopped the clock -- the hook's pause -- drives every frame itself: no transition can play out then, so none is started or blocks)
   const presBusy = () => !vsOn() && !hook.paused && pres.busy();
-  const realPress = (a) => { if (presBusy()) return; if (!swallowed(a)) press(a); };
-  const realPointer = (ev) => { if (presBusy()) return; if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
-  const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.active()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
-  const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
+  // (THE DEBUG REPORT) every real press / tap is logged with the scene it met, and a dropped one says why (a fade playing, the A-swallow)
+  const sceneNow = () => (vsOn() ? 'versus' : camp ? camp.scene + (model && model.mode ? '/' + model.mode : '') : null);
+  const realPress = (a) => { const why = presBusy() ? 'fade' : swallowed(a) ? 'swallow' : null; dlog.input('press', why ? a + ' (dropped: ' + why + ')' : a, sceneNow()); if (!why) press(a); };
+  const realPointer = (ev) => { const why = presBusy() ? 'fade' : ev.kind === 'click' && swallowed('a') ? 'swallow' : null; dlog.input(ev.kind, (ev.x | 0) + ',' + (ev.y | 0) + (why ? ' (dropped: ' + why + ')' : ''), sceneNow()); if (!why) pointer(ev); };
+  const pointer = (ev) => { if (ev.kind !== 'click') dlog.input(ev.kind, Number.isFinite(ev.x) ? (ev.x | 0) + ',' + (ev.y | 0) : null, sceneNow()); if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.active()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
+  const typeText = (input) => { dlog.input('type', input && input.key ? input.key : 'char', sceneNow()); if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
   // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
   function openSound() { if (!audio || dialogOpen) return; audio.openPanel(() => focusCanvas()); }
 
@@ -598,7 +613,7 @@ async function main() {
     hook.input = input;
     let padTimer = null;
     const padTo = (on) => { touchPad = on; clearTimeout(padTimer); padTimer = setTimeout(() => { padTimer = null; fit(); }, 450); };
-    input.on('source', (e) => { if (e.source === 'touch' && !touchPad) padTo(true); else if (e.source === 'mouse' && touchPad) padTo(false); });
+    input.on('source', (e) => { dlog.input('source', e.source, sceneNow()); if (e.source === 'touch' && !touchPad) padTo(true); else if (e.source === 'mouse' && touchPad) padTo(false); });
     if (els.keys) {
       // the Arena's device hint (hints.js hintFor, as its watchHints paints it), plus what this game adds: END TURN and a foe's range, in the
       // words of the device the player last used (input.glyph follows rebinding)
@@ -626,7 +641,7 @@ async function main() {
     for (const b of document.querySelectorAll('[data-btn]')) if (!ARMS.includes(b.dataset.btn)) input.bindPad(b, b.dataset.btn);
     wireDpad();
     input.on('action', (e) => {
-      if (!e.pressed || e.native || dialogOpen) return;
+      if (!e.pressed || e.native || dialogOpen || dbg.open()) return;
       realPress(e.action);
     });
     // THE PICTURE'S POINTER (model.js pointer): the press is latched where it went down (the cell is read through the camera of that moment and the
@@ -636,7 +651,7 @@ async function main() {
     let gest = null, eatClick = false;
     const inStage = () => !!(camp && (camp.scene === 'battle' || camp.scene === 'quick'));
     input.on('pointer', (e) => {
-      if (dialogOpen || e.el !== canvas) return;
+      if (dialogOpen || dbg.open() || e.el !== canvas) return;
       if (vsOn()) {
         if (!e.inside) return;
         if (e.kind === 'move' || (e.kind === 'down' && e.source === 'touch')) pointer({ kind: 'move', x: e.x, y: e.y });
@@ -720,7 +735,7 @@ async function main() {
   }
 
   /* ---- the clock: a fixed 59.7275 Hz step whatever the display rate; nothing that throws in a frame stops it ---- */
-  function loopFault(where, e) { const msg = where + ': ' + String(e && e.message ? e.message : e); if (hook.loopError !== msg) { hook.loopError = msg; console.error('[tactics] a frame failed (' + where + ')', e); } }
+  function loopFault(where, e) { try { dlog.fault(where, e); } catch (_e) { /* never in the way */ } const msg = where + ': ' + String(e && e.message ? e.message : e); if (hook.loopError !== msg) { hook.loopError = msg; console.error('[tactics] a frame failed (' + where + ')', e); } }
   // [genre:tempo] begin -- the keys held down this frame (A, B and START never repeat, so a hold is read here, not counted from presses)
   const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start'), select: !!input.isDown('select'), dir: ['up', 'down', 'left', 'right'].find((d) => input.isDown(d)) || null /* (story) the overworld keeps walking */ } : null; } catch (_e) { return null; } };
   // [genre:tempo] end
@@ -751,18 +766,64 @@ async function main() {
     let last = performance.now(), acc = 0;
     const loop = (now) => {
       requestAnimationFrame(loop);
+      const gap = now - last; let n = 0;
       try {
-        const dt = Math.min(250, now - last); last = now;
+        const dt = Math.min(250, gap); last = now;
         // the game PAUSES behind the Controls and SOUND panels (Fire Emblem / FFT / HGSS menus are modal: nothing plays out unseen -- a whole enemy
-        // phase used to resolve behind them); the clock restarts from zero when they close, so no time jumps. A VERSUS match is live: it keeps running.
-        const halted = dialogOpen && !vsOn();
-        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; clockTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
+        // phase used to resolve behind them) and behind the debug report's window; the clock restarts from zero when they close, so no time jumps.
+        // A VERSUS match is live: it keeps running.
+        const halted = (dialogOpen || dbg.open()) && !vsOn();
+        if (!document.hidden && !hook.paused && !halted) { acc += dt; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; clockTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
         else acc = 0;
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
+      try { dlog.frame(now, gap, n, performance.now() - now); } catch (_e) { /* never in the way */ }
     };
     try { draw(); } catch (e) { loopFault('draw', e); }
     requestAnimationFrame(loop);
+  }
+
+  /* ---- THE DEBUG REPORT's content, taken at the press (debug_report.js REPORT_FIELDS; every part is guarded: one failing part never loses the file) ---- */
+  function collectDebug() {
+    const at = Date.now(), snap = dlog.snapshot(), ls = (() => { try { return window.localStorage; } catch (_e) { return null; } })();
+    const keysOf = (test) => { const o = {}; try { for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (test(k)) o[k] = ls.getItem(k); } } catch (_e) { /* storage blocked */ } return o; };
+    const isSave = (k) => /^tactics\.(campaign\.v1|suspend\.v1|stats\.)/.test(k);
+    const st = camp && C ? safe(() => C.stage(camp), null) : null;
+    const quickGame = camp && camp.scene === 'quick' && G ? G.quick : null;
+    const vv = window.visualViewport;
+    const mq = (q) => { try { return window.matchMedia(q).matches; } catch (_e) { return null; } };
+    return {
+      at,
+      game: { version: GAME_VERSION, rulesVersion: RULES_VERSION, genreRules: GENRE_RULES, features: RULE_FEATURES.slice(), saveSchema: SAVE_SCHEMA, saveSchemasRead: SAVE_SCHEMAS_READ.slice(),
+        state: hook.state, kind: hook.kind, error: hook.error, seed: hook.seed === undefined ? null : hook.seed, zones: G ? safe(() => C.order.slice(), null) : null,
+        regionErrors: G ? safe(() => ({ ...G.regionErrors }), null) : null, story: !/[?&]story=0\b/.test(location.search), accountReady: !!hook.accountReady, accountStatus: hook.accountStatus || null },
+      rom: { note: 'no ROM bytes: the SHA-256 of each ROM only', soulgold: hook.sha256 ? { sha256: hook.sha256, cached: !!(hook.rom && hook.rom.cached), verified: !!(hook.rom && hook.rom.verified) } : null,
+        uv: hook.uv ? { state: hook.uv.state, sha256: hook.uv.sha256 || null, cached: hook.uv.cached === undefined ? null : !!hook.uv.cached, error: hook.uv.error || null } : null, uvSaveBlocked: !!hook.uvSaveBlocked },
+      device: safe(() => ({ ua: navigator.userAgent, platform: navigator.platform || null, language: navigator.language || null, dpr: window.devicePixelRatio || 1,
+        viewport: { innerW: window.innerWidth, innerH: window.innerHeight, clientW: document.documentElement.clientWidth, clientH: document.documentElement.clientHeight,
+          visual: vv ? { w: Math.round(vv.width), h: Math.round(vv.height), scale: vv.scale } : null },
+        screen: { w: screen.width, h: screen.height, availW: screen.availWidth, availH: screen.availHeight, orientation: screen.orientation ? screen.orientation.type : null },
+        touchPoints: navigator.maxTouchPoints | 0, coarse: coarse(), hover: mq('(hover: hover)'), standalone: mq('(display-mode: standalone)'), cores: navigator.hardwareConcurrency || null,
+        memoryGB: navigator.deviceMemory || null, online: navigator.onLine })),
+      page: safe(() => ({ path: location.pathname, search: location.search, state: document.body.dataset.state, layout: document.body.dataset.layout, pad: document.body.dataset.pad, edge: document.body.dataset.edge || null,
+        fullscreen: { wanted: document.body.dataset.full === '1', real: !!(document.fullscreenElement || document.webkitFullscreenElement), element: (() => { const f = document.fullscreenElement || document.webkitFullscreenElement; return f ? f.tagName.toLowerCase() + (f.id ? '#' + f.id : '') : null; })() },
+        scale: hook.scale || null, canvasCss: [canvas.style.width, canvas.style.height], hidden: document.hidden, focus: document.hasFocus(), active: document.activeElement ? (document.activeElement.id || document.activeElement.tagName.toLowerCase()) : null,
+        dialogOpen, versus: vsOn(), paused: !!hook.paused, crossOriginIsolated: !!window.crossOriginIsolated, uptimeMs: Math.round(performance.now()), note: els.note && !els.note.hidden ? els.note.textContent : null })),
+      scene: safe(() => ({ ...sceneOf({ camp, C, model, T, versus: vsOn(), paused: !!hook.paused, dialogOpen, present: pres.state(), anim: anim ? anim.state() : null }),
+        renders, frameHash: camp && G ? safe(() => fnv(G.render(camp).rgba), null) : null, canvasHash: safe(() => fnv(ctx.getImageData(0, 0, SCREEN_W, SCREEN_H).data), null),
+        entryOpen: G ? !!safe(() => G.entry(), null) : false })),
+      battle: safe(() => battleOf({ camp, C, model, T, game: st ? st.game : quickGame })),
+      save: safe(() => ({ schema: SAVE_SCHEMA, keys: keysOf(isSave), now: camp && C ? safe(() => C.saveRecord(camp), null) : null,
+        written: { campaign: hook.campaignSaved | 0, quick: hook.saved | 0 }, failed: !!saveFailed, ownerLost: !!ownerLost, away: hook.away || null, persisted: hook.persisted === undefined ? null : hook.persisted, badSave: !!hook.badSave })),
+      settings: safe(() => ({ local: keysOf((k) => /^tactics\./.test(k) && !isSave(k)), session: (() => { try { return { [FULL_KEY]: session ? session.getItem(FULL_KEY) : null }; } catch (_e) { return null; } })(),
+        speed: camp ? camp.speed === undefined ? null : camp.speed : null, anim: camp ? camp.anim || null : null, tick: camp ? camp.tick === undefined ? null : camp.tick : null, vibrate: canVibrate ? vibrateOn() : null })),
+      errors: { faults: snap.faults, console: snap.console, loopError: hook.loopError || null, soundError: hook.soundError || null, animError: hook.animError || null, accountError: hook.accountError || null,
+        uvError: hook.uv && hook.uv.error ? hook.uv.error : null, site: safe(() => (window.DebugReport && window.DebugReport.errors ? window.DebugReport.errors.slice(-20) : null), null) },
+      input: { ...snap.input, source: input ? safe(() => (input.sourceKnown ? input.lastSource : null), null) : null, touchPad, held: heldNow(), dpad: hook.dpad ? safe(() => hook.dpad.held(), null) : null,
+        gamepads: safe(() => (navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean).map((g) => ({ id: g.id, mapping: g.mapping, connected: g.connected })) : []), null) },
+      audio: { ready: !!audio, state: audio ? safe(() => audio.state(), null) : null, error: hook.soundError || null, anim: anim ? safe(() => anim.state(), null) : null, animError: hook.animError || null },
+      timing: { ...snap.frames, gbaFps: GBA_FPS, stepMs: Math.round(STEP_MS * 1000) / 1000, renders, hidden: document.hidden, present: safe(() => pres.state(), null) },
+    };
   }
 
   /* ---- the test hook ---- */
@@ -775,7 +836,7 @@ async function main() {
       view: () => (model ? T.view(model) : C.view(camp)),
       campaign: () => camp,
       cview: () => C.view(camp),
-      press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
+      press: (a) => { dlog.input('press', a, sceneNow(), false); press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
       tick: (n = 1, held = null) => { for (let i = 0; i < n; i++) { clockTick(held || heldNow() /* [genre:tempo] */); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
       type: (input) => { typeText(input); return G.entry(); },
@@ -809,6 +870,8 @@ async function main() {
       audio: () => (audio ? audio.state() : null),
       anim: () => (anim ? anim.state() : null),
     });
+    hook.debugParts = () => collectDebug();                            // THE DEBUG REPORT (tests): the parts a press would take now
+    hook.debugRun = () => dbg.run().then((r) => ({ name: r.name, bytes: r.text.length }));
     Object.defineProperty(hook, 'renders', { get: () => renders, configurable: true });
   }
 

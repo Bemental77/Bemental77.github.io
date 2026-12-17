@@ -14,7 +14,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 
 | File | What it is |
 |---|---|
-| `index.html` | the page: the Arena's skeleton (header Home / Fullscreen / Controls, touch pad, status and hint lines, live region, Controls panel, ROM error screen) and one canvas |
+| `index.html` | the page: the Arena's skeleton (header Home / Fullscreen / Controls, touch pad, status and hint lines, live region, Controls panel with its Debug report button, the fullscreen corner buttons (exit, Debug), the PC fullscreen overlay's Debug, ROM error screen) and one canvas |
 | `js/world.js` | the world map from the ROM: the region map picture (tiles, tilemap, palette), its nodes (the ROM's map sections and their boxes), the roads (ROM map connections + warps), each route's ROM wild table, the wild draw, the unlock order |
 | `story.manifest.json` | the campaign (story v1) + its `world` section (region-map / section / wild-table offsets; each node's id, kind, unlock count, ROM maps, stages, wild map, Center flag, wild-battle field): the starters' lab-script offsets, the rival's three trainerbattle offsets, the map-section name table, and each stage's map, rectangle, warp and trainers (ids, object / step-trigger indexes, script offsets). Numbers only |
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
@@ -34,6 +34,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/frame.js` | the frame buffer and text helpers (the Arena hub's Frame, copied) |
 | `js/camera.js` | camera follow / centre / glide in 16 px cells |
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
+| `js/debug_report.js` / `js/debug_ui.js` | THE DEBUG REPORT (README "Debug report"): the rings the page fills (faults, console lines, input, frames), the report's fields, the battle's replay record; the buttons, the download and the copy (the site's `lib/debugreport.js` for its device / audio / input text and its copy window) |
 | `js/version.js` | the game's version (`GAME_VERSION`), the one place the number is written (README "Versions") |
 | `js/sim.js`, `reach.js`, `terrain.js`, `turn.js`, `foe_ai.js`, `status.js` | the rules: deterministic, seeded, hashable (see `CONTRACT.md`); `status.js` = status conditions, secondary effects, drain / recoil, berries, the phase-start upkeep (RULES.md "Status") |
 | `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
@@ -91,12 +92,42 @@ The owner: "having the volume slider handy and full screen can be improved on pc
   while it covers at least 80 % of the limiting side, which every scale from 4x up does; only a screen under 960 x 640 device pixels can fall below it,
   and there the picture fills the room as the windowed page does (screenfit.js). Measured: 1920x1080 -> 6x (1440x960), 1366x768 -> 4x (960x640),
   2560x1440 -> 9x (2160x1440), 1280x720 -> 4x (960x640), 1536x864 at 125 % -> 6x device (1152x768 css). The header becomes a small overlay at the top
-  right (mute, slider, exit) that shows on a mouse move and fades 2 s after the mouse stops (it stays while the pointer or the keyboard is on it); the
+  right (Debug -- the Debug report, since Controls is hidden --, mute, slider, exit) that shows on a mouse move and fades 2 s after the mouse stops (it stays while the pointer or the keyboard is on it); the
   cursor hides with it. The game keeps the keyboard after entering and leaving. **No double-click** toggle: two clicks on an empty cell already open the
   map menu, and two quick clicks on rows are two choices.
 - Tests: `tools/pokemonTactics_pcfs_test.mjs` (Node: the scale rule, the keys; desktop: header order, slider <-> SOUND panel both ways, mute icon, O,
   - / =, a bound key yields, the Controls row, reload; at the five sizes: F in / out, the scale and corner, black, the SCREENSHOT equal to the frame blown up
   k x k, the overlay on a mouse move / hover / idle, the cursor, the overlay's mute and exit; phone: the folded speaker, nothing else moves).
+
+## Debug report
+
+After a freeze or a glitch: **Controls -> Debug report**. Where Controls is hidden there is a **Debug** button: in fullscreen held sideways
+(no header) at the top right corner, the exit button's mirror (the top left is the exit button's and the floating speaker's); in fullscreen on a PC
+the overlay's first button (left of the mute button; it shows with the overlay on a mouse move). The page saves ONE file, `pokemon-tactics-debug-<UTC time>.json`, and opens a window with Copy (and Share where the
+browser has it) to paste it to the developer. Nothing is sent anywhere: the file is made in the page and downloaded; no ROM bytes are in it
+(the ROMs' SHA-256 only). The game is paused while the window is open. Its fields (`js/debug_report.js` REPORT_FIELDS, in this order):
+
+| Field | What it holds |
+|---|---|
+| `kind`, `v`, `at`, `atMs` | `tactics.debug`, the report format, the time of the press (ISO UTC and ms) |
+| `game` | `GAME_VERSION`, `RULES_VERSION`, `GENRE_RULES`, the rule features, the save schema (and the schemas read), the page state, the seed, the zones, story on / off, the account |
+| `rom` | each ROM's SHA-256, cached / verified (no bytes) |
+| `device` | user agent, platform, language, device pixel ratio, viewport + visual viewport, screen + orientation, touch points, pointer / hover, cores, memory |
+| `page` | layout, touch pad, fullscreen (wanted / real / element), the picture's scale, focus, panels open, the versus link, uptime |
+| `scene` | the campaign scene and mode, the run (zone, starter, cleared, roster), the overworld map + position, the stage's scene / mode / turn / phase / units, the animation queue, and what holds the clock (a panel, a fade, a move animation) |
+| `battle` | THE BATTLE: campaign or quick, its seed, rule features, every sim command, the live sim hash and sim.replay's hash of the same log, and what rebuilds it (the campaign: the run + the battle record as a save keeps it; the quick battle: its suspend record) |
+| `save` | the saves as the game stores them (`tactics.campaign.v1`, `tactics.suspend.v1`, the stats), the record it would write now, write counts / failures |
+| `settings` | every other `tactics.*` key in localStorage (the bindings among them), the fullscreen wish, the battle speed / ANIM / cursor-sound settings, vibration |
+| `errors` | the frames that threw (by where, the first, the last 40, with stacks), the last 60 `console.error` / `console.warn` lines (with stacks), window errors and rejected promises, the sound / animation / account errors |
+| `input` | the last 160 presses / taps / clicks / typed keys with the scene each met (a press dropped by a fade or the A-swallow says so), counts by kind, the device last used, the keys held, the gamepads |
+| `audio` | the sound system's own `state()` and the move animator's, their errors |
+| `timing` | frames, long frames (> 50 ms), frames that hit the 8-step clamp, the last 300 frame intervals and work times, fps, p50 / p95 |
+| `site` | the site's `lib/debugreport.js` text (device, display, audio context, input, main thread) |
+
+Replay a report's battle in Node: `node tools/pokemonTactics_debug_replay.mjs <report.json>` (`--json`, `--upto N` for the state after the
+first N commands). It builds the game as the page did (the ROMs in `gba/gbaWasm/roms`, `TACTICS_ROM` / `TACTICS_UV`), puts the battle back
+through the save path (CONTINUE / RESUME QUICK BATTLE) and checks the sim hash, sim.replay's hash, the command count, the turn / phase and
+every unit against the report: exit 0 `REPRODUCED`, 1 `NOT REPRODUCED`, 2 `NOT REPLAYED` (no battle in it / it does not decode here).
 
 ## Touch controls: research and decisions
 
@@ -190,6 +221,9 @@ These are SoulGold songs: with the Ultra Violet soundtrack the music falls back 
 
 The version (README "Versions"): `node tools/pokemonTactics_version_test.mjs` (Node: the one source, the title's label and its pixels);
 `TACTICS_BROWSER=1` adds the phone and desktop page; `TACTICS_BASE=<site>` points the page checks at a deployed site.
+
+The debug report (README "Debug report"): `node tools/pokemonTactics_debug_test.mjs` (Node: the rings, the fields, the replay tool on a quick,
+a world-map and a story battle); `TACTICS_BROWSER=1` adds the page (the button, the downloaded file, its replay).
 
 Items and drops (held items, the BAG, a foe's drop, the spoils, the ITEM action): see RULES.md "Items and drops". Tests:
 `node tools/pokemonTactics_items_test.mjs` (Node + the screen goldens in items.golden.json), `TACTICS_BROWSER=1` adds the browser journey.

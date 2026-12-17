@@ -12,7 +12,7 @@
 //     windowed page does (screenfit.js fitScale: a whole scale within 6 %, else the exact fit drawn nearest-neighbour, so a source pixel is k or k + 1 device
 //     pixels and never blurred). The picture's corner is put on a whole device pixel, so a whole scale really lands every pixel on k x k device pixels.
 //   * THE OVERLAY. The header becomes a small panel at the top right that holds only the volume (the audio bar: mute + the master slider) and the exit-fullscreen
-//     button. It shows when the mouse moves and fades IDLE_MS after it stops (it stays while the pointer is on it or the keyboard is in it); the mouse
+//     button, and the Debug report's button (#debugPc, debug_ui.js: Controls is hidden here). It shows when the mouse moves and fades IDLE_MS after it stops (it stays while the pointer is on it or the keyboard is in it); the mouse
 //     cursor hides with it, over the picture too.
 //   * THE KEYS (pageKeyOf): F toggles fullscreen, - and = (or + and the keypad's - / +) turn the master volume down / up by the mixer's step, and O (the Arena's
 //     mute key, sound_system.js) mutes. A key the player has bound to a game action is that action's (the O rule, sound_system.js onKey), so none of these
@@ -76,7 +76,7 @@ export function createPcOverlay({ doc, win, top, idleMs = IDLE_MS }) {
   const held = () => {
     try { if (top && (top.matches(':hover') || top.contains(doc.activeElement))) return true; } catch (_e) { /* :hover unsupported */ }
     const panel = doc.getElementById('soundDialog'), ctl = doc.getElementById('controlsDialog');
-    return !!((panel && !panel.hidden) || (ctl && !ctl.hidden));
+    return !!((panel && !panel.hidden) || (ctl && !ctl.hidden) || doc.getElementById('debugReportOverlay'));   // (the debug report's window, debug_ui.js)
   };
   const hide = () => {
     timer = null;
