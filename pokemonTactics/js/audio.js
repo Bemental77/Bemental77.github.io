@@ -23,6 +23,7 @@
 //   PROMOTION              the evolution song while the forms flash, the evolved fanfare (950) when the evolution completes
 //                          (both, and the heal fanfare, play to their END whatever screen comes next -- then that screen's song)
 //   Pokemon Center         'pokecenter' (400) after the heal fanfare (946)
+//   POKe MART              the mart's own ROM map music (mart.js MART_ROM room: its header's u16 at +16), on every sub-screen with no restart
 //   cries                  a unit that faints, on the first frame of its faint ANIMATION (the Arena's 'faint' cry + SE se_faint, as the Arena's onFaint),
 //                          a Pokemon that joins (a starter chosen, a recruit; not a roster read back by CONTINUE), and the story's ROM scripts'
 //                          playmoncry (the overworld's 'owAudio' effect: the starter popping out of its ball in Elm's lab)
@@ -30,6 +31,8 @@
 //   VERSUS                 the lobby keeps the title song; a match plays 'battle_normal' (site choice: no trainer class), then this player's result
 //   menu sounds            the Arena's se_cursor / se_select / se_back (the ROM's SE) on menu moves, confirms and backs; none for moving the map cursor,
 //                          none for a press while the battle is playing out (boot.js: mode 'busy' before the press -- skipping a message is no choice)
+//   the story's overworld  NOT a menu (owSound): silent walking, turning, A at nothing and B; the ROM's own field sounds only (START menu, a message's
+//                          next page, a YES / NO), and the ROM scripts' playse by song index ([martmusic]: each step used to ring SE-SELECT)
 //
 // A ZONE ON THE SECOND ROM (Kanto from Pokemon Ultra Violet): its world map, deploy and field songs are ITS map headers' music (FireRed's MapHeader
 // music u16 at +16, world_frlg.js), keyed 'uvsong:N|<fallback>': the Arena's sound system plays a song of the soundtrack in use, so song N of Ultra
@@ -69,6 +72,7 @@ import { decodeText } from '../../pokemonarena/js/charset.js';
 import { TRAINER_TABLE } from '../../pokemonarena/js/trainer_figures.js';
 import { readTrainer } from './trainers_rom.js';
 import { word } from './words.js';
+import { MART_ROM } from './mart.js';
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -105,7 +109,7 @@ const uvKey = (n, fallback) => (n > 0 ? 'uvsong:' + n + '|' + (fallback || 'town
 export function buildSongPlan({ rom, G, manifest = null }) {
   const pack = G.kit.pack;
   // (zones) one plan per zone: each zone's nodes play their own ROM map music (Kanto's Pallet / Pewter / Route 1 ... songs are its maps' header music)
-  const zonePlan = (story, region, Z = null, fb = null) => {
+  const zonePlan = (story, region, Z = null, fb = null, zid = null, sgMart = null) => {
     // a zone on the second ROM: its own map music (Z.world, the zone's world), each with the SoulGold fallback of the node of the same id (fb)
     const uv = !!(Z && Z.rom === 'uv');
     const music = (g, n) => (uv ? Z.world.map(g, n).music : mapMusic(rom, g, n));
@@ -148,17 +152,23 @@ export function buildSongPlan({ rom, G, manifest = null }) {
     // (ow-sight) a ROM trainer fought where it stands (battle kind 'trainer'): its class, and (SoulGold zones) its encounter song, as a stage's
     const trainerClasses = (spec) => { let k = -1; try { k = story.trainerAt(spec.id, spec.at).trainer.classId; } catch (_e) { k = -1; } return Number.isInteger(k) && k >= 0 ? [uv ? UV_CLASS[k] || 0 : k] : []; };
     const trainerEnc = (spec) => (uv || !spec ? 0 : encounterSong(rom, spec.id));
-    return { nodes, fieldSong, stageMap, stageClasses, stageEnc, trainerClasses, trainerEnc, cry, owKey, starters: story.starters.map((x) => x.species), ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
+    // [martmusic] each town's POKe MART: the music of the mart's own ROM map (MART_ROM room: the map header's song, as a node's), so the shop plays what the
+    // ROM plays inside that mart; a zone on the second ROM falls back (SoulGold soundtrack) to SoulGold's own mart song (sgMart: the first Johto mart's)
+    const marts = {};
+    const mz = zid ? MART_ROM[zid] : null;
+    if (mz) for (const nid of Object.keys(mz.nodes)) { const r = mz.nodes[nid].room; try { const n = music(r[0], r[1]); marts[nid] = uv ? uvKey(n, sgMart || 'town') : songKey(n); } catch (_e) { /* no such map in this ROM: the town's song (songFor) */ } }
+    return { rom: uv ? 'uv' : 'sg', marts, nodes, fieldSong, stageMap, stageClasses, stageEnc, trainerClasses, trainerEnc, cry, owKey, starters: story.starters.map((x) => x.species), ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
   };
   let quickClasses = [];
   try { const qm = manifest; const tid = qm && qm.stages ? qm.stages[0].trainer : null; const t = Number.isInteger(tid) ? readTrainer(rom, pack, tid) : null; if (t) quickClasses = [t.classId]; } catch (_e) { quickClasses = []; }
   const zones = {};
-  if (G.regions) for (const id of Object.keys(G.regions)) if (G.regions[id].rom !== 'uv') zones[id] = zonePlan(G.regions[id].story, G.regions[id].region);
+  if (G.regions) for (const id of Object.keys(G.regions)) if (G.regions[id].rom !== 'uv') zones[id] = zonePlan(G.regions[id].story, G.regions[id].region, null, null, id);
   const fb = zones.kanto || null;           // the SoulGold songs of Kanto's places (the hidden stand-in zone): the second ROM's zone's fallback
-  if (G.regions) for (const id of Object.keys(G.regions)) if (G.regions[id].rom === 'uv') zones[id] = zonePlan(G.regions[id].story, G.regions[id].region, G.regions[id], fb);
+  const sgMart = Object.values(zones).map((z) => Object.values(z.marts)[0]).find(Boolean) || null;      // [martmusic] SoulGold's mart song
+  if (G.regions) for (const id of Object.keys(G.regions)) if (G.regions[id].rom === 'uv') zones[id] = zonePlan(G.regions[id].story, G.regions[id].region, G.regions[id], fb, id, sgMart);
   let names = new Map();
   try { names = romSongNames(rom); } catch (_e) { names = new Map(); }
-  return { ...zonePlan(G.story, G.region), quickClasses, zones, names: Object.fromEntries(names) };
+  return { ...zonePlan(G.story, G.region, null, null, G.order && G.order[0] && G.regions && G.regions[G.order[0]] && G.regions[G.order[0]].rom !== 'uv' ? G.order[0] : null), quickClasses, zones, names: Object.fromEntries(names) };
 }
 
 /** The ROM's song-name tables (see the header): name -> song index. Empty when the tables are not where they should be. */
@@ -219,6 +229,12 @@ export function songFor(c, plan0) {
       return z === 'johto' ? T(songKey(c.ow.music)) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');
     }
     case 'center': return T('heal', 'pokecenter');
+    // [martmusic] the POKe MART: the song of the mart's own ROM map (plan.marts), the same key on every sub-screen (BUY / SELL / the list / the quantity
+    // / YES-NO / the clerk's lines), so it plays on with no restart; a story run walking inside that mart plays the same map's song ('ow' above)
+    case 'mart': {
+      const k = c.shop && plan.marts ? plan.marts[c.shop.node] : null;
+      return k ? T(k) : c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
+    }
     case 'prepmap':                                            // [track-b:prep] PREPARATIONS' map: the deploy screen's song
     case 'deploy': {
       // (ob-music) THE BATTLE HAS STARTED: the ROM starts the battle song WITH the battle transition (pokefirered / pokeemerald BattleSetup_Start*
@@ -420,6 +436,35 @@ export function menuSound(action, changed, inMenu) {
   return null;
 }
 
+/**
+ * [martmusic] PURE: the sound of one press in the story's OVERWORLD (scene 'ow'), as the ROM's field code plays it, or null. The overworld is not a
+ * menu: walking, turning and a direction into a wall play nothing, A facing nothing plays nothing, B plays nothing, and talking to someone plays
+ * nothing of its own (the person's ROM script plays what it plays: owAudio 'se'). The ROM's sounds (pokeemerald / pokefirered source, as recalled,
+ * not checked against a decomp here): the START menu opens with SE-WIN-OPEN (field_control_avatar.c); its cursor, its choice and its close are
+ * SE-SELECT (start_menu.c); a message's next page / scroll is SE-SELECT on A or B (text.c TextPrinterWait / ...WithDownArrow), the press that only
+ * finishes the printing and the press that closes the last page (the script's waitbuttonpress) are silent; a YES / NO or multichoice: SE-SELECT on a
+ * cursor move and on the answer. Returns { se: music_map key } | { sg: ROM SE name }.
+ */
+export function owSound(b, a, action) {
+  if (!action || !b || !a || b.scene !== 'ow') return null;
+  if (b.owNote) return null;                                         // a note closing (the saved line): the last page of a message, silent
+  if (b.owMenu) {                                                    // the START menu
+    if (action === 'up' || action === 'down') return a.owMenu && a.owMenu.cur !== b.owMenu.cur ? { se: 'se_cursor' } : null;
+    return action === 'a' || action === 'b' || action === 'start' ? { se: 'se_select' } : null;
+  }
+  if (action === 'start' && a.owMenu) return { sg: 'SE-WIN-OPEN' };
+  const ob = b.ow, oa = a.ow;
+  if (!ob) return null;
+  if (ob.choice) {                                                   // a YES / NO or a multichoice on screen
+    const same = !!(oa && oa.choice && oa.choice.kind === ob.choice.kind && JSON.stringify(oa.choice.list) === JSON.stringify(ob.choice.list));
+    if (action === 'up' || action === 'down') return same && oa.choice.cur !== ob.choice.cur ? { se: 'se_cursor' } : null;
+    if ((action === 'a' || action === 'b') && !same) return { se: 'se_select' };   // answered (a refused answer leaves it open: silent)
+    return null;
+  }
+  if ((action === 'a' || action === 'b') && ob.msg && oa && oa.msg && (oa.msg.sc | 0) > (ob.msg.sc | 0)) return { se: 'se_select' };   // the next page
+  return null;
+}
+
 /** The settings live under tactics.* (the Arena keeps its own under arena.*): the mixer and the menu music read this storage. */
 export function tacticsStorage(ls) {
   const k = (key) => String(key).replace(/^arena\./, 'tactics.');
@@ -514,6 +559,13 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
       note({ op: 'jingle', key: 'jingle:' + CAUGHT_FANFARE, then: back });
     }
   }
+  /** [martmusic] a ROM script's playse: song N of the zone's own ROM, played by its index when that ROM's soundtrack is the one in use */
+  function romSe(e) {
+    const z = A.plan && A.plan.zones ? A.plan.zones[e.region] : null, want = z && z.rom === 'uv' ? 'ultraviolet' : 'soulgold', st = soundtrack();
+    if (st !== want) { note({ op: 'sfx', key: 'rom:' + e.id, played: false, why: 'soundtrack' }); return; }
+    try { sys.director.playEffectIndex(e.id, 0); } catch (_e) { /* a sound must never break the game */ }
+    A.sfx++; note({ op: 'sfx', key: 'rom:' + e.id, index: e.id });
+  }
   const cry = (species, mode) => { try { sys.playCry(species, mode); A.cries++; note({ op: 'cry', species, mode }); } catch (_e) { /* a cry must never break the game */ } };
   /** a ROM-named SoulGold sound (romSongNames): silent when the name is not in the ROM or the soundtrack is not SoulGold's */
   const named = (nm) => { const n = A.plan && A.plan.names ? A.plan.names[nm] : 0; note({ op: 'sg', name: nm, index: n || 0 }); if (!n) return null; A.sfx++; try { return sys.director.playSfx('sgse:' + n); } catch (_e) { return null; } };
@@ -549,6 +601,7 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     /** after a step of the model: cries + the menu sound */
     step(before, after, action, inMenu, effects = null) {
       // the overworld's ROM script asked for a cry (playmoncry: the species in that ROM's numbering; a zone on the second ROM: its SoulGold twin's)
+      for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'se' && e.id > 0) romSe(e);   // [martmusic] the ROM script's playse
       for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'cry' && e.id > 0) { const zz = A.plan && A.plan.zones ? A.plan.zones[e.region] : null; const sp = zz && zz.cry ? zz.cry(e.id) : e.id; if (sp) cry(sp, 'normal'); }
       const h = hitSoundBetween(before && before.inner, after && after.inner);
       if (h) sfx(h);
@@ -562,7 +615,9 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
       if (A.low && !inBattle) stopLow();
       for (const q of campaignCues(before, after, A.plan)) cue(q, cryOf, after);
       for (const cr of criesBetween(before, after)) { const sp = z && z.cry ? z.cry(cr.species) : cr.species; if (!sp) continue; cry(sp, cr.mode); if (cr.mode === 'faint') sfx('se_faint'); }     // the Arena's faint: the cry and SE se_faint
-      if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) sfx(se); }
+      // [martmusic] the story's overworld is no menu: its own rule (owSound); every other screen keeps the menu sounds
+      if (action && before && before.scene === 'ow') { const q = owSound(before, after, action); if (q) cue(q, null, after); }
+      else if (action) { const se = menuSound(action, JSON.stringify(before) !== JSON.stringify(after), inMenu); if (se) sfx(se); }
     },
     /** VERSUS: after a press / tick of the match or the lobby (b / a = boot.js snapshots: { inner, sig }) -- hit sounds, faint cries, menu sounds */
     stepVersus(b, a, action, inMenu) {
