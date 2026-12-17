@@ -39,6 +39,10 @@ export function check(state, when) {
   return null;
 }
 
+/** [blockers:rout] The manifest objective a stage is played under for the battle's rule features `feat`: under 'rout' (rules_features.js) a DEFEAT
+ *  ('boss') stage is a ROUT (null: every foe down); without it (a battle saved before) the manifest's own. */
+export function specOf(spec, feat) { return spec && spec.kind === 'boss' && Array.isArray(feat) && feat.includes('rout') ? null : spec || null; }
+
 /** A manifest objective ({ kind, trainer?, cell?, turns? }) -> the sim's ({ kind, unit?, cell?, turns? }); null for rout / absent. */
 export function resolve(spec, units, cellOf) {
   if (!spec || !KINDS.includes(spec.kind) || spec.kind === 'rout') return null;

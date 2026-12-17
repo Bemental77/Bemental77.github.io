@@ -220,14 +220,17 @@ export function makeDriver(G, seed = 7, zone = ZONE) {
   d.step = (dir) => { d.idle(); d.press(dir); for (let i = 0; i < 80 && d.c.scene === 'ow' && (d.c.ow.player.walk || d.c.ow.pending || d.c.ow.fade.level !== d.c.ow.fade.target); i++) d.tick(); d.idle(); };
   d.face = (dir) => { d.idle(); if (d.c.ow.player.dir !== dir) { d.press(dir); d.idle(40); } };
   /** a handed-off battle: deploy everyone (BEGIN), play it with the test player; -> 'won' | 'lost' */
+  // [blockers:rout] d.foesLeft: the foes still standing when the last battle ended (0 = every foe down: a ROUT is won only so)
+  const foesUp = () => { const s = d.c.inner && d.c.inner.sim; if (s && s.over) d.foesLeft = s.units.filter((u) => u.side === 1 && u.alive).length; };
   d.fight = (maxRetries = 6) => {
     if (d.c.scene !== 'deploy') return 'nodeploy';
+    d.foesLeft = null;
     for (let g = 0; g < 20 && d.c.cur !== d.c.run.roster.length; g++) d.press('right');
     d.press('a');
     for (let tries = 0; tries <= maxRetries; tries++) {
       const st = G.C.stage(d.c), p = makePlayer(st.game);
-      for (let i = 0; i < 300000 && d.c.scene === 'battle'; i++) { const k = p.next(d.c.inner); if (k === null) break; if (k === 'tick') d.tick(); else d.press(k); }
-      for (let i = 0; i < 400 && d.c.scene === 'battle'; i++) d.tick();
+      for (let i = 0; i < 300000 && d.c.scene === 'battle'; i++) { const k = p.next(d.c.inner); if (k === null) break; if (k === 'tick') d.tick(); else d.press(k); foesUp(); }
+      for (let i = 0; i < 400 && d.c.scene === 'battle'; i++) { d.tick(); foesUp(); }
       if (d.c.scene === 'lost') { if (tries === maxRetries) return 'lost'; d.press('a'); continue; }
       break;
     }
