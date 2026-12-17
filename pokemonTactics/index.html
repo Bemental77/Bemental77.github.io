@@ -10,6 +10,7 @@
   <!-- The page chrome is the Arena's (pokemonarena/INAPP.md: the only DOM is what a browser forces); its stylesheets are shared, unchanged. -->
   <link rel="stylesheet" href="/pokemonarena/arena.css" />
   <link rel="stylesheet" href="/pokemonarena/input.css" />
+  <link rel="stylesheet" href="/pokemonarena/audiobar.css" />
   <style>
     /* TACTICS TOUCH PAD (the Arena's shared CSS is unchanged; everything here is the page's own). Every number traces to a documented rule; the full
        table with URLs is README.md "Touch controls: research and decisions", and tools/pokemonTactics_controls_test.mjs measures each rule at 12 sizes x
@@ -83,6 +84,49 @@
       position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); margin: 0; max-width: none; font-size: 11px; line-height: 1.3;
       left: calc(max(8px, env(safe-area-inset-left)) + 3 * 52px + 8px + 12px); right: calc(max(8px, env(safe-area-inset-right)) + 3 * 52px + 8px + 12px);
     }
+
+    /* THE AUDIO BAR (the Arena's audiobar.js + audiobar.css, unchanged): mute + the master volume, always one click away, between Controls and Fullscreen.
+       A wide window: [mute] [slider] 70 %. A touch screen or a window up to 600 px wide: folded to ONE speaker button in the header's own row (the
+       header is not given a second row, so a phone's picture and pad do not move); a tap opens the slider under it. A phone held sideways in fullscreen:
+       the Arena's floating speaker beside the exit button. */
+    #top .audiobar[data-page="tactics"] { order: 2; }
+    @media (max-width: 600px) and (min-height: 501px) { #top { flex-wrap: nowrap; } #top .audiobar[data-page="tactics"] { order: 2; flex: 0 0 auto; } }
+    body[data-pad="on"] #top .audiobar { position: relative; }
+    body[data-pad="on"] #top .audiobar .ab-fold { display: inline-flex; }
+    body[data-pad="on"] #top .audiobar .ab-parts { display: none; }
+    body[data-pad="on"] #top .audiobar.ab-open .ab-fold { background: #27466f; border-color: var(--accent); }
+    body[data-pad="on"] #top .audiobar.ab-open .ab-parts { display: flex; flex: none; position: absolute; z-index: 35; top: calc(100% + 6px); right: 0; padding: 4px 8px 4px 4px; background: rgba(26, 26, 31, .96); border: 1px solid var(--line); border-radius: 8px; }
+    body[data-pad="on"] #top .audiobar .ab-vol { width: 150px; flex: none; }
+    body[data-pad="on"] #top .audiobar .ab-val { display: block; }
+    @media (max-width: 600px) {
+      #top .audiobar { position: relative; }
+      #top .audiobar .ab-fold { display: inline-flex; }
+      #top .audiobar .ab-parts { display: none; }
+      #top .audiobar.ab-open .ab-fold { background: #27466f; border-color: var(--accent); }
+      #top .audiobar.ab-open .ab-parts { display: flex; flex: none; position: absolute; z-index: 35; top: calc(100% + 6px); right: 0; padding: 4px 8px 4px 4px; background: rgba(26, 26, 31, .96); border: 1px solid var(--line); border-radius: 8px; }
+      #top .audiobar .ab-vol { width: 150px; flex: none; }
+      #top .audiobar .ab-val { display: block; }
+    }
+
+    /* FULLSCREEN ON A PC (js/pcfull.js; body[data-pcfull="1"]: no touch pad, the full layout, not a phone held sideways). The screen is the picture's: black
+       around it, no header, no lines under it; boot.js gives the canvas its whole-number scale and puts its corner on a whole device pixel. The header becomes
+       the overlay at the top right with the volume and the exit button only: it shows on a mouse move (body[data-ui="1"]) or while the keyboard is in it,
+       and fades; the mouse cursor hides with it (body[data-idle="1"]). */
+    html:has(body[data-pcfull="1"]), body[data-pcfull="1"] { background: #000; }
+    body[data-pcfull="1"] { padding: 0; }
+    body[data-pcfull="1"] #keys, body[data-pcfull="1"] #romStatus, body[data-pcfull="1"] #note, body[data-pcfull="1"] #fullExit { display: none; }
+    body[data-pcfull="1"] #play { position: fixed; inset: 0; display: block; }
+    body[data-pcfull="1"] #screenWrap { position: absolute; inset: 0; margin: 0; width: auto; max-width: none; display: flex; align-items: center; justify-content: center; background: #000; }
+    body[data-pcfull="1"] canvas#hub { position: absolute; margin: 0; }
+    /* the picture is the only thing on the screen and always has the keyboard here: no focus ring drawn over its edge (the overlay's buttons keep theirs) */
+    body[data-pcfull="1"] canvas#hub:focus-visible { outline: none; }
+    body[data-pcfull="1"] #top {
+      position: fixed; z-index: 40; top: 12px; right: 12px; width: auto; max-width: none; min-height: 0; gap: 6px; padding: 6px;
+      background: rgba(17, 17, 17, .85); border: 1px solid var(--line); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity .3s ease;
+    }
+    body[data-pcfull="1"][data-ui="1"] #top, body[data-pcfull="1"] #top:focus-within { opacity: 1; pointer-events: auto; transition: opacity .12s ease; }
+    body[data-pcfull="1"] #top .home, body[data-pcfull="1"] #top h1, body[data-pcfull="1"] #top .tools { display: none; }
+    body[data-pcfull="1"][data-idle="1"], body[data-pcfull="1"][data-idle="1"] * { cursor: none !important; }
   </style>
   <!-- The game library's origin: ONE constant for the whole site (see lib/asset_base.js). The ROM URL is built from it in pokemonarena/js/romfetch.js. -->
   <script src="/lib/asset_base.js"></script>
@@ -95,6 +139,8 @@
     <div class="tools">
       <button id="controlsBtn" class="textbtn" type="button" title="Keyboard, controller and touch settings">Controls</button>
     </div>
+    <!-- the audio bar (mute + master volume, the SOUND panel's Master): the Arena's js/audiobar.js fills this in once the sound is up (boot.js) -->
+    <div id="audioBar" class="audiobar" data-page="tactics" data-pending="1"></div>
   </header>
   <!-- stands in for the header's Fullscreen button while the header is hidden (fullscreen on a phone held sideways) -->
   <button id="fullExit" class="textbtn iconbtn" type="button" aria-pressed="true" aria-label="Exit fullscreen" title="Exit fullscreen"><svg class="ic ic-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
