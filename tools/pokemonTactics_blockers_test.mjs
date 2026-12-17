@@ -1,4 +1,4 @@
-// tools/pokemonTactics_blockers_test.mjs -- v1.0.3, the owner's "all pokemon need to die... duh": under the rule feature 'rout' every story
+// tools/pokemonTactics_blockers_test.mjs -- v1.0.4, the owner's "all pokemon need to die... duh": under the rule feature 'rout' every story
 // stage whose manifest objective is DEFEAT (boss) is a ROUT (every foe down), both regions; a battle saved without 'rout' keeps its DEFEAT; the
 // boss down alone does not end the battle; Brock played through the Kanto overworld is won only with every foe down.
 //   node tools/pokemonTactics_blockers_test.mjs
@@ -48,15 +48,9 @@ c.eq(specOf({ kind: 'survive', turns: 3 }, RULE_FEATURES), { kind: 'survive', tu
   c.eq(d.c.ow && d.c.ow.map.group + '.' + d.c.ow.map.num, '6.2', 'in the Pewter Gym');
   d.talk(1);
   c.eq(d.c.scene, 'deploy', 'Brock hands off to the deploy screen');
-  let foesAtEnd = null;
-  const fight = d.fight;
-  // the battle's last state, read before the result screens move on
-  const origTick = d.tick;
-  d.tick = (n = 1, held = null) => { origTick(n, held); if (d.c.inner && d.c.inner.sim && d.c.inner.sim.over) foesAtEnd = d.c.inner.sim.units.filter((u) => u.side === 1 && u.alive).length; };
-  const r = fight();
-  d.tick = origTick;
+  const r = d.fight();
   c.eq(r, 'won', 'Brock\'s stage won');
-  c.eq(foesAtEnd, 0, 'when it ended every foe was down (Geodude AND Onix)');
+  c.eq(d.foesLeft, 0, 'when it ended every foe was down (Geodude AND Onix)');
   c.eq(d.c.run.cleared, iBrock + 1, 'the stage counts as cleared');
 }
 c.finish();

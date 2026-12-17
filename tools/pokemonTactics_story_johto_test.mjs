@@ -140,8 +140,8 @@ function opening(d, pick, shot) {
   d.walk(1, 5); play(d, 'gate'); d.step('left'); grab(d, 'violet');
   c.ok(d.travel(24, 3), 'Sprout Tower 2F'); d.talk(2); grab(d, 'sprout_deploy'); c.eq(d.fight(), 'won', 'Sprout Tower won'); play(d, 'sprout_after', null, 1);
   c.ok(d.travel(24, 4), 'Sprout Tower 3F'); d.walk(13, 8); play(d, 'sprout_rival', null, 3);
-  d.talk(4); grab(d, 'elder_deploy'); c.eq(d.fight(), 'won', 'Elder Li won'); play(d, 'elder_after', null, 2);
-  c.ok(d.travel(3, 5), 'Violet Gym'); d.talk(1); grab(d, 'falkner_deploy'); c.eq(d.fight(), 'won', 'Falkner won'); play(d, 'falkner_after', null, 3);
+  d.talk(4); grab(d, 'elder_deploy'); c.eq(d.fight(), 'won', 'Elder Li won'); c.eq(d.foesLeft, 0, 'Elder Li: won with every foe down (a ROUT, rule feature rout)'); play(d, 'elder_after', null, 2);
+  c.ok(d.travel(3, 5), 'Violet Gym'); d.talk(1); grab(d, 'falkner_deploy'); c.eq(d.fight(), 'won', 'Falkner won'); c.eq(d.foesLeft, 0, 'Falkner: won with every foe down (a ROUT, rule feature rout)'); play(d, 'falkner_after', null, 3);
   c.ok(d.travel(0, 2), 'out of the Gym'); play(d, 'eggcall');
   c.ok(d.travel(3, 0), 'the Pokemon Center'); d.talk(6); play(d, 'aide_egg');
   c.ok(d.travel(0, 2), 'out of the Center'); play(d, 'kimono');

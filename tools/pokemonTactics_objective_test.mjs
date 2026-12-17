@@ -1,6 +1,6 @@
 // tools/pokemonTactics_objective_test.mjs -- CHAPTER OBJECTIVES (objective.js, the sim.js hook, genre_stage.js, the banner and the STATUS panel): a
 // scripted win and a scripted loss for each kind through sim.step; a state with no objective is a rout (old saves); versus has none; the manifest's
-// content (Violet Gym and Sprout 3F: DEFEAT the leader's ace; Route 31: SURVIVE 6 with 2 extra wild Pokemon; Route 30: 4 foes); the banner and the panel.
+// content (Violet Gym and Sprout 3F: DEFEAT the leader's ace, played as a ROUT under 'rout'; Route 31: SURVIVE 6 with 2 extra wild Pokemon; Route 30: 4 foes); the banner and the panel.
 //   node tools/pokemonTactics_objective_test.mjs [--update]
 import { makeCounter, tmod, J } from './pokemonTactics_lib.mjs';
 import { G, quick, settle, campaignStage, playCampaignStage, frameHash, goldens, png } from './pokemonTactics_genre_lib.mjs';
@@ -22,6 +22,12 @@ function run(st, mine, turns = 40) {
   return st;
 }
 const endTurn = () => ({ t: 'end' });
+/** [blockers:rout] campaign model `cc` as a battle saved before the rule feature 'rout' (v1.0.4): the same stage begun under its features minus 'rout' */
+function savedBeforeRout(cc) {
+  cc.battle.feat = cc.battle.feat.filter((f) => f !== 'rout');
+  cc.inner = G.C.stage(cc).game.tactics.begin(cc.battle.seed, { seed: cc.battle.seed });
+  return cc;
+}
 
 /* 1. absent = rout; versus untouched */
 {
@@ -82,11 +88,16 @@ const endTurn = () => ({ t: 'end' });
 }
 /* 6. the content: the manifest's objectives, the boss names, Route 30's 4 foes, Route 31's 2 extra wild Pokemon */
 {
-  const vg = campaignStage('violet-gym', { seed: 1 }), sg = G.C.stage(vg).game;
+  // [blockers:rout] v1.0.4: a NEW battle on a DEFEAT stage is a ROUT (every foe down); a battle saved before the rule feature 'rout' keeps its DEFEAT
+  const vn = campaignStage('violet-gym', { seed: 1 });
+  c.ok(!vn.inner.sim.objective && G.C.stage(vn).game.env.bossName === null, 'Violet Gym, a new battle: ROUT (no boss objective, no boss name)', J(vn.inner.sim.objective));
+  const sn = campaignStage('sprout3', { seed: 1 });
+  c.ok(!sn.inner.sim.objective && G.C.stage(sn).game.env.bossName === null, 'Sprout Tower 3F, a new battle: ROUT', J(sn.inner.sim.objective));
+  const vg = savedBeforeRout(campaignStage('violet-gym', { seed: 1 })), sg = G.C.stage(vg).game;
   const ob = vg.inner.sim.objective, boss = vg.inner.sim.units.find((u) => u.id === ob.unit);
-  c.eq([ob.kind, G.kit.pack.species[boss.species].name, sg.env.bossName], ['boss', 'Pidgeotto', 'Falkner'], 'Violet Gym: DEFEAT Falkner (his Pidgeotto is the boss), names from the ROM');
-  const s3 = campaignStage('sprout3', { seed: 1 }), s3g = G.C.stage(s3).game, b3 = s3.inner.sim.units.find((u) => u.id === s3.inner.sim.objective.unit);
-  c.ok(s3.inner.sim.objective.kind === 'boss' && /Li$/.test(s3g.env.bossName) && b3.trainer === 3, 'Sprout Tower 3F: DEFEAT ' + s3g.env.bossName + ' (' + G.kit.pack.species[b3.species].name + ')');
+  c.eq([ob.kind, G.kit.pack.species[boss.species].name, sg.env.bossName], ['boss', 'Pidgeotto', 'Falkner'], 'Violet Gym saved before rout: DEFEAT Falkner (his Pidgeotto is the boss), names from the ROM');
+  const s3 = savedBeforeRout(campaignStage('sprout3', { seed: 1 })), s3g = G.C.stage(s3).game, b3 = s3.inner.sim.units.find((u) => u.id === s3.inner.sim.objective.unit);
+  c.ok(s3.inner.sim.objective.kind === 'boss' && /Li$/.test(s3g.env.bossName) && b3.trainer === 3, 'Sprout Tower 3F saved before rout: DEFEAT ' + s3g.env.bossName + ' (' + G.kit.pack.species[b3.species].name + ')');
   const r31 = campaignStage('route31', { seed: 1 });
   c.eq(J(r31.inner.sim.objective), J({ kind: 'survive', turns: 6 }), 'Route 31: SURVIVE 6 TURNS');
   c.eq(r31.inner.sim.units.filter((u) => u.side === 1).length, 4, 'Route 31: the trainer\'s 2 + 2 wild Pokemon from the route\'s ROM land table');
@@ -112,12 +123,17 @@ const endTurn = () => ({ t: 'end' });
   c.ok(p && p.line === 'SURVIVE 6 TURNS' && p.turn === 'TURN 1/6' && p.ally === 'ALLY 3' && p.foe === 'FOE 4', 'STATUS: the objective, TURN 1/6, ALLY 3, FOE 4', J(p && { line: p.line, turn: p.turn, ally: p.ally, foe: p.foe }));
   c.ok(p && p.speed.length === 7 && p.speed.every((r, i) => i === 0 || p.speed[i - 1].spe >= r.spe), 'STATUS: every unit by Speed, fastest first');
   const f = G.render(cc); gold.check(c, 'status-panel', frameHash(f)); console.log('png', png(f, 'status_panel'));
-  let gym = campaignStage('violet-gym', { seed: 1 });
-  const T = G.C.stage(gym).game.tactics;
-  for (let i = 0; i < 6000 && T.busy(gym.inner); i++) gym = G.tick(gym).model;
-  gym = G.press(gym, 'start').model; gym.inner.menu.cursor = G.C.view(gym).inner.menu.rows.findIndex((r) => r.id === 'gxStatus'); gym = G.press(gym, 'a').model;
+  const statusOf = (gym) => {
+    const T = G.C.stage(gym).game.tactics;
+    for (let i = 0; i < 6000 && T.busy(gym.inner); i++) gym = G.tick(gym).model;
+    gym = G.press(gym, 'start').model; gym.inner.menu.cursor = G.C.view(gym).inner.menu.rows.findIndex((r) => r.id === 'gxStatus'); gym = G.press(gym, 'a').model;
+    return gym;
+  };
+  const gn = statusOf(campaignStage('violet-gym', { seed: 1 })), pn = G.C.view(gn).inner.gx.panel;
+  c.ok(pn && pn.line === 'DEFEAT ALL FOES' && !pn.boss, 'Violet Gym STATUS, a new battle: DEFEAT ALL FOES, no boss (every Pokemon must faint)', J(pn && { line: pn.line, boss: pn.boss }));
+  const gym = statusOf(savedBeforeRout(campaignStage('violet-gym', { seed: 1 })));
   const pg = G.C.view(gym).inner.gx.panel;
-  c.ok(pg && pg.line === 'DEFEAT' && pg.boss && pg.boss.name === 'Falkner' && pg.boss.mon === 'Pidgeotto', 'Violet Gym STATUS: DEFEAT Falkner, Pidgeotto (the ROM trainer\'s and species\' names)');
+  c.ok(pg && pg.line === 'DEFEAT' && pg.boss && pg.boss.name === 'Falkner' && pg.boss.mon === 'Pidgeotto', 'Violet Gym STATUS saved before rout: DEFEAT Falkner, Pidgeotto (the ROM trainer\'s and species\' names)');
   const fg = G.render(gym); gold.check(c, 'status-panel-boss', frameHash(fg)); console.log('png', png(fg, 'status_panel_boss'));
   // Route 31 played: it ends by turn 7 (survive) or earlier (rout)
   const r = playCampaignStage(campaignStage('route31', { seed: 3, level: 9 }));
