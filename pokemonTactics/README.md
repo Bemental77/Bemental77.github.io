@@ -502,6 +502,12 @@ checks both and that no other file of the game writes the number.
   the 5, the EXP screen shows 5 bars (its KO / ASSIST breakdown on a page of its own). Rule feature `deploy5` (RULES.md "The deploy limit"); a
   battle saved before it keeps the members it was saved with, and no older save is refused. Tests: `node tools/pokemonTactics_deploy5_test.mjs`,
   `node tools/pokemonTactics_deploy5_verify_test.mjs`.
+- **v1.0.9**: the quest tracker's fixes (an independent verify of v1.0.5, `tools/pokemonTactics_tracker_break_test.mjs`):
+  VICTORY says how the battle was REALLY won -- any stage won by downing every foe before its own rule was met says ALL FOES DEFEATED (Route 3
+  west won at turn 5 with no foe left had said HELD THE MARK 7 TURNS); the tracker's turn line is the opening banner's, TURN n/30 (the turn limit
+  before TIME UP) on DEFEAT ALL FOES and REACH THE MARK stages; the turn tag keeps clear of the mark and of the units of the action being played (a
+  walk's whole path, a strike's attacker and target), in the foe's phase its top corners sit under the NEXT strip, and in your phase it never
+  covers the unit window's type badges. Tests: `node tools/pokemonTactics_tracker_break_test.mjs`, `node tools/pokemonTactics_tracker_test.mjs`.
 
 ## v1
 

@@ -230,9 +230,9 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban =
   const fix = (id, rects, layer = 'inner') => placed.push({ id, rects, layer, fixed: true });
   const blame = (id) => { const i = order.indexOf(id); res.before = order.slice(0, i < 0 ? order.length : i).filter((x) => x !== 'msg'); };   // (the message box's side is layout's)
   // levels: how far a box may relax when every slot is taken (0: never -- it is not drawn; 1: over a kept rect, see-through; 2: anywhere)
-  const move = (id, cands, apply, layer = 'inner', levels = 0, must = false) => {   // must: a box whose loss the search tries to avoid
-    let c = null, lv = 0; const bn = ban && ban.get(id);
-    for (; lv <= levels && !c; lv++) c = choose(cands, placed, keep, gl, lv, bn);
+  const move = (id, cands, apply, layer = 'inner', levels = 0, must = false, more = null) => {   // must: a box whose loss the search tries to avoid; more: its own extra kept rects
+    let c = null, lv = 0; const bn = ban && ban.get(id), kp = more && more.length ? [...keep, ...more] : keep;
+    for (; lv <= levels && !c; lv++) c = choose(cands, placed, kp, gl, lv, bn);
     if (c) {
       const kc = lv > 1 ? Math.round(keepCover(c.rects, keep) * 1000) : 0, ov = lv > 2 ? boxOverlap(c.rects, placed) : 0;
       placed.push({ id, rects: c.rects, layer, fixed: false, level: lv - 1 }); res.lv += lv - 1; res.kc += kc; res.ov += ov;
@@ -334,12 +334,13 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban =
     const t = v.turnTag, w = t.w || 84, th = t.h || 26;
     if (!t.pref) t.pref = { left: !!t.left, top: t.place === 'top' };
     const order = [[t.pref.left, t.pref.top], [t.pref.left, !t.pref.top], [!t.pref.left, t.pref.top], [!t.pref.left, !t.pref.top]];
-    const cands = order.map(([l, tp]) => ({ rects: [win(l ? 8 : PW - 8 - w, tp ? 10 : PH - 10 - th, w, th)], set: [l, tp, null] }));
-    for (const [l, tp] of order) { const y = tp ? 38 : PH - 38 - th; cands.push({ tier: 1, rects: [win(l ? 8 : PW - 8 - w, y, w, th)], set: [l, tp, y] }); }
+    const ty = Number.isFinite(t.topY) ? t.topY : 10;                 // (the enemy phase: just under the initiative strip -- model.js)
+    const cands = order.map(([l, tp]) => ({ rects: [win(l ? 8 : PW - 8 - w, tp ? ty : PH - 10 - th, w, th)], set: [l, tp, tp ? ty : PH - 10 - th] }));
+    for (const [l, tp] of order) { const y = tp ? Math.max(38, ty + 28) : PH - 38 - th; cands.push({ tier: 1, rects: [win(l ? 8 : PW - 8 - w, y, w, th)], set: [l, tp, y] }); }
     move('turnTag', cands, (s) => {
       if (!s) { delete v.turnTag; return; }
-      t.left = s[0]; t.place = s[1] ? 'top' : 'bottom'; if (s[2] === null) delete t.y; else t.y = s[2];
-    });
+      t.left = s[0]; t.place = s[1] ? 'top' : 'bottom'; t.y = s[2];
+    }, 'inner', 0, false, t.avoid || null);                           // (also off the tracker's mark and the units of the action being played)
   }
   // 9. the terrain window: a corner, else none (FE drops it when the corners are taken)
   if (G.terrain) {

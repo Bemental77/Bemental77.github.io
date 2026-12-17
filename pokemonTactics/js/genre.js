@@ -11,14 +11,14 @@ import { word } from './words.js';
 import { scaledTiming, speedOf, nextSpeed, DEFAULT_SPEED, SKIP_HOLD, FAST_HOLD } from './tempo.js';
 import { dangerCells, edges } from './danger.js';
 import * as TW from './turnwheel.js';
-import { kindOf, label as objLabel, LIMITED, TURN_LIMIT } from './objective.js';
+import { kindOf, label as objLabel, LIMITED, TURN_LIMIT, check as objectiveCheck } from './objective.js';
 import { cellFx } from './terrain_fx.js';
 import { nextActors, bySpeed } from './initiative.js';
 import { tagOf } from './ai_tags.js';
 import { canonicalJSON, RULES_VERSION } from './sim.js';
 // [mapx:genre] begin
 import { hiddenIds } from './fog.js';
-import { nextWave } from './waves.js';
+import { nextWave, pending as foesToCome } from './waves.js';
 // [mapx:genre] end
 
 export const GX = Object.freeze({
@@ -311,12 +311,21 @@ export function createGenre(env, api) {
   function tracker(m) {
     if (VS || !env.campaign || !m.sim) return null;
     const s = m.sim, k = kindOf(s.objective), timed = k === 'defend' || k === 'survive';
-    return { goal: k === 'boss' ? word(TRK[k]) + ' ' + bossMon(s) : word(TRK[k]), turn: timed ? word('txTurn', { a: Math.min(s.turn, s.objective.turns | 0), b: s.objective.turns | 0 }) : word('turn', { n: s.turn }) };
+    // the TURN line is the objective banner's (turnWord): TURN a/b of a defend / survive objective's own turns, else of the stage's turn limit (TIME UP)
+    return { goal: k === 'boss' ? word(TRK[k]) + ' ' + bossMon(s) : word(TRK[k]), turn: turnWord(s, timed ? Math.min(s.turn, s.objective.turns | 0) : s.turn) };
   }
-  /** WHY a campaign battle was won (the VICTORY banner's second line), by the objective it was played under; null in VERSUS / a quick battle. */
+  /** HOW a won battle was won, in sim.js's order: boss / seize decide before the rout after a command; when a phase passes the rout (every foe down,
+   *  none still to come) decides before defend / survive. So any kind can end in a rout: every foe down before its own rule was met. */
+  function wonBy(s) {
+    const k = kindOf(s.objective);
+    if (k === 'boss' || k === 'seize') return objectiveCheck(s, 'cmd') ? k : 'rout';
+    if (k === 'defend' || k === 'survive') return s.units.some((u) => u.side === 1 && u.alive) || foesToCome(s) > 0 ? k : 'rout';
+    return 'rout';
+  }
+  /** WHY a campaign battle was won (the VICTORY banner's second line), by how it was really won (wonBy); null in VERSUS / a quick battle. */
   function why(m) {
     if (VS || !env.campaign || !m.sim) return null;
-    const s = m.sim, k = kindOf(s.objective);
+    const s = m.sim, k = wonBy(s);
     return k === 'boss' ? bossMon(s) + ' ' + word(WHY[k]) : word(WHY[k], k === 'defend' || k === 'survive' ? { n: s.objective.turns | 0 } : {});
   }
   // [tracker] end
