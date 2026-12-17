@@ -12,7 +12,8 @@
 //   picture is no smaller than it was with the old line under it; mouse moves over the picture do not touch the list (no DOM mutation, device stays
 //   keyboard); NEW GAME to the story overworld: the list is the story list and names P: Menu, the picture's hint "P: MENU"; a rebinding of START to K
 //   repaints both; Hide / Keys is remembered across a reload; QUICK BATTLE: the battle list; the Controls panel's guide (5 groups, START = K); PC
-//   fullscreen 1920x1080: the panel in the black margin; 1280x720 fullscreen without room: hidden.
+//   fullscreen (v1.0.3's fill rule, pcfull.js pcFullScale): 2560x1080 (1620x1080 picture, 470 px margins): the panel in the black margin;
+//   1920x1080 (1620x1080, 150 px margins) and 1280x720 (the picture fills the screen) without room: hidden.
 // Phone arm (touch, dpr 3, 390x844): the device is touch, the list under the picture is hidden behind the pad as before, no key hint in the picture.
 // Screenshots: TACTICS_OUT/ctrlhelp.
 import fs from 'node:fs';
@@ -118,6 +119,8 @@ c.eq([CH.helpScreenOf({ scene: 'ow', ow: {} }), CH.helpScreenOf({ scene: 'ow', o
   c.ok(!n.side, 'a narrow window (700 wide): no room beside, the list stays under the picture', J(n));
   c.eq(CH.fullRoom({ vw: 1280, picLeft: 160, picW: 960, picTop: 40 }).show, false, 'fullscreen 1280x720 (4x picture, 160 px margins): no room, hidden');
   c.eq(CH.fullRoom({ vw: 1920, picLeft: 240, picW: 1440, picTop: 60 }).show, true, 'fullscreen 1920x1080 (6x picture, 240 px margins): the panel in the margin');
+  c.eq(CH.fullRoom({ vw: 1920, picLeft: 150, picW: 1620, picTop: 0 }).show, false, 'fullscreen 1920x1080 under the fill rule (1620x1080 picture, 150 px margins): no room, hidden');
+  c.eq(CH.fullRoom({ vw: 2560, picLeft: 470, picW: 1620, picTop: 0 }).show, true, 'fullscreen 2560x1080 under the fill rule (1620x1080 picture, 470 px margins): the panel in the margin');
 }
 
 /* ------------------------------------------------------------------------------------------------ browser */
@@ -228,8 +231,8 @@ async function desktopArm(page) {
   c.eq(k.help.keys && k.help.keys.start, 'P', 'battle: the picture is handed the keys too (it draws no hint in battle)');
   await page.screenshot(path.join(shots, 'd07_battle_side.png'));
 
-  // PC fullscreen: in the margin when there is room, else hidden
-  for (const [w, h, want] of [[1920, 1080, 'full'], [1280, 720, 'off']]) {
+  // PC fullscreen (v1.0.3: the picture FILLS the screen's limiting side): in the side margin when there is room, else hidden
+  for (const [w, h, want] of [[2560, 1080, 'full'], [1920, 1080, 'off'], [1280, 720, 'off']]) {
     await page.setViewport(w, h, { dpr: 1 });
     await page.eval(`window.dispatchEvent(new Event('resize'))`); await sleep(300);
     await page.press(...KEYS.f); await sleep(600);
