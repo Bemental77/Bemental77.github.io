@@ -270,6 +270,7 @@ export function createCampaign(host) {
   function enterStory(c, fx) {
     if (!SM() || !c.run) return;
     if (!c.run.story || !c.run.story[RID]) { c.run.story = { ...(c.run.story || {}), [RID]: SM().settle(c.run) }; fx.push({ type: 'storySettled', cleared: c.run.cleared }); }
+    SM().repair(c, storyApi(c), fx);                                  // every stage won has run its ROM post-battle script (a save that lost one: repaired)
     SM().enterNode(c, (SM().B.active(c.run.story[RID]) || {}).node, storyApi(c), fx);
   }
   /** The summary of a stored run beside CONTINUE (or a held run's row): zone, place, story count, play time, the party. */

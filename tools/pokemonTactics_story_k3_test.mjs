@@ -118,7 +118,7 @@ const badges = (S, upto) => { for (let f = 0x820; f <= upto; f++) flagSet(S, f, 
   // (story merge) with Kanto 9-23 merged, a run whose Sabrina stage is won has Koga's badge from the ROM's own Fuchsia script: the story already waits on
   // the part's first chapter, every main chapter before it done
   const before = B.chapters.slice(0, B.chapters.findIndex((ch) => ch.id === MAIN[0])).filter((ch) => !ch.optional).map((ch) => ch.id);
-  c.eq(S.chapterId === null || !MAIN.includes(S.chapterId) || (S.chapterId === MAIN[0] && before.every((id) => S.done.includes(id))), true, 'before the part: the story is in the chapters before it, or (they all done) waits on its first (or none: k1/k2 not merged here)', J([S.chapterId, before.filter((id) => !S.done.includes(id))]));
+  c.eq(S.chapterId === null || !MAIN.includes(S.chapterId) || (S.chapterId === MAIN[0] && before.every((id) => B.done(B.chapterOf(id), S))), true, 'before the part: the story is in the chapters before it, or (they all done) waits on its first (or none: k1/k2 not merged here)', J([S.chapterId, before.filter((id) => !B.done(B.chapterOf(id), S))]));
   badges(S, 0x824);
   c.eq(B.active(S) && B.active(S).id, 'seafoam', 'KOGA\'s badge (0x824) held: the story waits on Route 20 (Seafoam)');
   for (const ch of part.chapters.filter((x) => x.optional)) c.ok(B.active(S) === null || B.active(S).id !== ch.id, 'side chapter ' + ch.id + ' is never the chapter the story waits on');
@@ -307,7 +307,8 @@ const fightOw = (d) => { if (d.c.scene !== 'deploy') return d.c.scene; heal(d); 
 // (story merge) the rule feature 'catch' retired RECRUIT ONE: a legendary is CAUGHT on the board (B_OUTCOME_CAUGHT) -- each player unit walks to a stop
 // in throw range and THROWs `ball` from the action menu (the catch test's turn, through the real menus), else WAITs; END TURN; -> 'caught' | the scene
 const CT = await tmod('catch.js'), REACH = (await tmod('reach.js')).reach;
-function catchOw(d, ball = 1) {
+const MASTER_BALL = R.pack.items.findIndex((x) => x && String(x.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase() === 'MASTER BALL');   // the ROM's item id, by its ROM name
+function catchOw(d, ball = MASTER_BALL) {
   if (d.c.scene !== 'deploy') return d.c.scene;
   heal(d); d.c.run.bag = { ...(d.c.run.bag || {}), [ball]: 3 };   // Master Balls in the bag the battle takes
   for (let g = 0; g < 20 && d.c.cur !== d.c.run.roster.length; g++) d.press('right');
