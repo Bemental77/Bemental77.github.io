@@ -10,7 +10,7 @@
 //   the mute button shows the muted speaker; O mutes; - / = step the volume (= unmutes) and do not reach the game; a key bound to a game action is the
 //   action's; the Controls panel lists the page keys; the volume and the mute survive a reload;
 //   F enters fullscreen and F leaves it, the canvas keeps the keyboard each time; in fullscreen at every size the picture has the whole-number scale of the rule,
-//   centred on a whole device pixel, on black, with no header line, no hint lines; the SCREENSHOT is the 240x160 frame blown up k x k (every pixel one
+//   centred on a whole device pixel, on black, with no header line, no ROM line, the keys list only in the black margin (ctrlhelp.js fullRoom); the SCREENSHOT is the 240x160 frame blown up k x k (every pixel one
 //   colour block); the overlay shows on a mouse move, holds while the pointer is on it, fades IDLE_MS after the mouse stops, and the cursor hides with it;
 //   the volume in the overlay works in fullscreen; the overlay's exit button leaves fullscreen and gives the keyboard back to the game.
 // Phone arm (touch, dpr 3; 390x844 portrait, 844x390 sideways, each normal and fullscreen): the bar is ONE speaker button that opens the slider; the
@@ -190,12 +190,14 @@ async function desktopArm(page) {
     await page.eval(`document.getElementById('hub').focus()`);
     await page.press(...KEYS.f); await sleep(500);
     const g = await page.eval(`(() => { const c = document.getElementById('hub').getBoundingClientRect(), b = document.body.dataset, cs = getComputedStyle(document.body); const shown = (id) => { const e = document.getElementById(id); if (!e) return false; const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && e.getClientRects().length > 0; };
-      return { full: b.full, pc: b.pcfull, x: c.left, y: c.top, w: c.width, h: c.height, dpr: devicePixelRatio, bg: cs.backgroundColor, html: getComputedStyle(document.documentElement).backgroundColor, keys: shown('keys'), status: shown('romStatus'), home: shown('homeLink'), title: getComputedStyle(document.querySelector('#top h1')).display, controls: shown('controlsBtn'), exit: shown('fullBtn'), active: document.activeElement && document.activeElement.id }; })()`);
+      return { full: b.full, pc: b.pcfull, x: c.left, y: c.top, w: c.width, h: c.height, dpr: devicePixelRatio, bg: cs.backgroundColor, html: getComputedStyle(document.documentElement).backgroundColor, keys: shown('keys'), kr: (() => { const k = document.getElementById('keys').getBoundingClientRect(); return { left: k.left, right: k.right }; })(), status: shown('romStatus'), home: shown('homeLink'), title: getComputedStyle(document.querySelector('#top h1')).display, controls: shown('controlsBtn'), exit: shown('fullBtn'), active: document.activeElement && document.activeElement.id }; })()`);
     const want = pcFullScale({ vw: s.w, vh: s.h, dpr: s.dpr });
     c.eq([g.full, g.pc], ['1', '1'], s.name + ': F enters the PC fullscreen layout');
     c.ok(Math.abs(g.w - want.cssW) < 0.01 && Math.abs(g.h - want.cssH) < 0.01 && Math.abs(g.x - want.left) < 0.01 && Math.abs(g.y - want.top) < 0.01, s.name + ': the picture is ' + want.k + 'x (' + (240 * want.k) + 'x' + (160 * want.k) + ' device px) at the rule\'s corner', J({ g, want }));
     c.eq([g.bg, g.html], ['rgb(0, 0, 0)', 'rgb(0, 0, 0)'], s.name + ': black around the picture');
-    c.eq([g.keys, g.status, g.home, g.title, g.controls], [false, false, false, 'none', false], s.name + ': no hint lines, no Home / title / Controls in fullscreen');
+    c.eq([g.status, g.home, g.title, g.controls], [false, false, 'none', false], s.name + ': no ROM line, no Home / title / Controls in fullscreen');
+    // the keys list (ctrlhelp.js fullRoom): in the black margin beside the picture when that is wide enough, else hidden; never over the picture
+    c.ok(!g.keys || g.kr.left >= g.x + g.w, s.name + ': the keys list is hidden or in the margin, never over the picture', J({ keys: g.keys, kr: g.kr, x: g.x, w: g.w }));
     c.eq(g.exit, true, s.name + ': the exit button is in the overlay');
     c.eq(g.active, 'hub', s.name + ': the game keeps the keyboard after F');
     // the overlay: shows on a mouse move, holds while hovered, fades after IDLE_MS, the cursor hides with it

@@ -16,7 +16,7 @@
 //   * THE KEYS (pageKeyOf): F toggles fullscreen, - and = (or + and the keypad's - / +) turn the master volume down / up by the mixer's step, and O (the Arena's
 //     mute key, sound_system.js) mutes. A key the player has bound to a game action is that action's (the O rule, sound_system.js onKey), so none of these
 //     can take a game key away: the defaults (input.js DEFAULT_KEYS) use none of them. Esc leaves the browser's fullscreen (the browser's own key).
-//   * NO DOUBLE-CLICK. A double-click on the picture does NOT toggle fullscreen: two clicks on an empty cell open the map menu (HINTS.mouse), and two quick
+//   * NO DOUBLE-CLICK. A double-click on the picture does NOT toggle fullscreen: two clicks on an empty cell open the map menu, and two quick
 //     clicks on menu rows are two choices, so a double-click is already the game's.
 //
 // Import-safe in Node: nothing touches window / document unless handed them (tools/pokemonTactics_pcfs_test.mjs imports pcFullScale and pageKeyOf).

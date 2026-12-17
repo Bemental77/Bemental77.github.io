@@ -171,7 +171,11 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const pointer = (c, ev) => (slot.isOpen() ? viaEntry(c, () => slot.pointer(ev)) : opened(C.pointer(c, ev)));
   const type = (c, input) => (slot.isOpen() ? viaEntry(c, () => slot.type(input)) : { model: c, effects: [] });
   const tick = (c, held = null) => C.tick(c, held);   // [genre:core] the held keys (boot.js)
-  const render = (c) => { const s = C.stage(c); return screen.render(C.view(c), s ? s.game.screen : null, slot.view()); };
+  // [ctrlhelp] the key hints drawn in the picture (ctrlhelp.js pictureHints): the page hands in { keys: { a, start } (the bound keys' labels) | null, note }
+  // on a keyboard (G.setHelp); null = none (a touch screen, a controller, every Node test that does not ask for them)
+  let help = null;
+  const setHelp = (x) => { help = x && typeof x === 'object' ? { keys: x.keys && typeof x.keys === 'object' ? { a: String(x.keys.a || ''), start: String(x.keys.start || '') } : null, note: !!x.note } : null; };
+  const render = (c) => { const s = C.stage(c); return screen.render(C.view(c), s ? s.game.screen : null, slot.view(), help); };
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };
   /** progress.js decodeSave's world argument: the node ids, the start, each stage's node, which nodes hold wild battles. */
@@ -197,7 +201,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   /** The zone ROM a region needs ('sg' or 'uv'), or null for an id the manifest does not have. */
   const romFor = (id) => (all.includes(id) ? romOf(id) : null);
   if (uv) addRom('uv', uv);
-  return { kit, quick, story, region, regions, order, regionErrors, stageGame, wildGame, stats, saveWorld, C, screen, render, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close(),
+  return { kit, quick, story, region, regions, order, regionErrors, stageGame, wildGame, stats, saveWorld, C, screen, render, setHelp, help: () => help, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close(),
     /** (saves track) how much of a zone ROM has arrived (boot.js's download progress): the zone list shows it */
     romProgress: (romId, got, total) => { romPct[romId] = total > 0 ? Math.max(0, Math.min(99, Math.floor((got * 100) / total))) : 0; },
     addRom, failRom: (romId) => { failed.add(romId); }, romsWanted, zones, packFor, romFor };

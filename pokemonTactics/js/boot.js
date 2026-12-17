@@ -23,7 +23,7 @@ import { loadVerifiedRom } from '../../pokemonarena/js/romfetch.js';
 import { describeRomError, showRomError } from '../../pokemonarena/js/rom_error.js';
 import { fitPicture, createFullscreen, stackBelow } from '../../pokemonarena/js/screenfit.js';
 import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
-import { hintFor } from '../../pokemonarena/js/hints.js';
+import { deviceAfter, helpScreenOf, helpList, listText, guideRows, sideRoom, fullRoom } from './ctrlhelp.js';   // THE KEYS LIST + the Controls panel's guide
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
@@ -69,7 +69,7 @@ async function main() {
 
   /* ---- VERSUS (versus_boot.js, loaded on first use): while it is open it owns the picture and the input; leaving returns to the title ---- */
   let vs = null, vsSha = '';
-  let hintMode = 'game', repaintHint = null;     // the hint under the picture: 'game' | VERSUS 'lobby' | VERSUS 'battle' (draw() repaints it on a change)
+  let hintMode = 'game';                         // the keys list's VERSUS mode: 'game' | VERSUS 'lobby' | VERSUS 'battle' (draw() follows it)
   const vsOn = () => !!(vs && vs.active());
   async function openVersus(at) {
     try {
@@ -109,14 +109,95 @@ async function main() {
   const pcOverlay = createPcOverlay({ doc: document, win: window, top: els.top });
   let mixFns = null;                                                           // audio_mixer.js { toPercent, fromPercent, VOLUME_STEP }, once the sound is up
   const pcFullWanted = () => { const b = document.body.dataset; const de = document.documentElement; return b.full === '1' && !touchPad && b.state !== 'error' && !(de.clientWidth > window.innerHeight && window.innerHeight < 560); };
+  /* ---- THE KEYS LIST (ctrlhelp.js): one action a line, the bound key as a key cap + plain words, for the SCREEN in use and the DEVICE CLASS in use
+   *      (keyboard / controller / touch; a mouse never changes it, so the list does not flip). On a PC window with room it is a panel BESIDE the picture
+   *      (body[data-keys="side"]; the picture never gets smaller than it was with the old line under it: ctrlhelp.js sideRoom), else it is under the picture
+   *      (data-keys="below"); in PC fullscreen it sits in the black margin when that is wide enough (fullRoom), else it is hidden ("off"). Its Hide / Keys
+   *      button is remembered (localStorage tactics.keyshelp). A touch screen keeps its layout (the pad is on, the line hidden, as before). ---- */
+  const KEYS_HIDE_KEY = 'tactics.keyshelp', NOTE_KEY = 'tactics.ctlnote';
+  const local = (() => { try { return window.localStorage; } catch (_e) { return null; } })();
+  const lget = (k) => { try { return local ? local.getItem(k) : null; } catch (_e) { return null; } };
+  const lput = (k, v) => { try { if (local) local.setItem(k, v); } catch (_e) { /* storage refused: it lasts this visit */ } };
+  // note: the title's once-only pointer to the Controls button (drawn in the picture); noteShown: it has been on the screen, so leaving the title retires it
+  const kh = { device: 'keyboard', screen: 'menu', hidden: lget(KEYS_HIDE_KEY) === '0', sig: '', list: null, note: lget(NOTE_KEY) !== '1', noteShown: false, helpSig: '' };
+  const khIo = {
+    glyph: (a, d) => { try { return input ? input.glyph(a, d) : ''; } catch (_e) { return ''; } },
+    codes: (a) => { try { return (input.bindings.get().keyboard || {})[a] || []; } catch (_e) { return []; } },
+    label: (c) => { try { return input.keyLabel(c); } catch (_e) { return c; } },
+  };
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
+  const capsEl = (caps) => { const s = mk('span', 'kh-caps'); caps.forEach((c, i) => { if (i) s.append(mk('span', 'kh-or', '/')); s.append(mk('kbd', null, c)); }); return s; };
+  function khPaint(force) {
+    const keysEl = els.keys; if (!keysEl) return;
+    const list = helpList(kh.screen, kh.device, khIo), sig = JSON.stringify([list, kh.hidden]);
+    if (!force && sig === kh.sig) return;
+    kh.sig = sig; kh.list = list;
+    const H = HINTS.help;
+    const tog = mk('button', 'kh-tog', kh.hidden ? H.show : H.hide);
+    tog.type = 'button'; tog.id = 'keysToggle'; tog.setAttribute('aria-expanded', kh.hidden ? 'false' : 'true'); tog.setAttribute('aria-label', kh.hidden ? H.showLabel : H.hideLabel); tog.title = tog.getAttribute('aria-label');
+    tog.addEventListener('click', (e) => { khHide(!kh.hidden); if (e.detail > 0) setTimeout(focusCanvas, 0); });
+    const head = mk('div', 'kh-head');
+    if (!kh.hidden) { const t = mk('span', 'kh-title', list.title); if (list.device !== 'keyboard') t.prepend(mk('span', 'kh-dev', list.head + ': ')); head.append(t); }
+    head.append(tog);
+    const parts = [head];
+    if (!kh.hidden) {
+      const ul = mk('ul', 'kh-list');
+      for (const r of list.rows) { const li = mk('li'); li.dataset.keys = r.keys; li.append(capsEl(r.caps), mk('span', 'kh-do', r.text)); ul.append(li); }
+      parts.push(ul);
+      if (list.mouse) parts.push(mk('p', 'kh-mouse', list.mouse));
+    }
+    keysEl.replaceChildren(...parts);
+    keysEl.dataset.device = list.device; keysEl.dataset.screen = list.screen; keysEl.dataset.hintSource = list.device;
+    keysEl.setAttribute('aria-label', (list.device === 'keyboard' ? list.head : list.head) + ': ' + list.title);
+  }
+  // THE TOUCH PAD'S NAMES (words.js HINTS.pad): each button's aria-label and title say what it does, starting with the word printed on it
+  for (const [btn, t] of Object.entries(HINTS.pad)) { const e = document.querySelector('.pbtn[data-btn="' + btn + '"]'); if (e) { e.setAttribute('aria-label', t); if (!/^(up|down|left|right)$/.test(btn)) e.title = t; } }
+  function khHide(v) { kh.hidden = !!v; lput(KEYS_HIDE_KEY, kh.hidden ? '0' : '1'); khPaint(); fit(); }
+  // the screen changed: the list follows (its height may change; nothing else moves: beside the picture it is its own column, under it it holds its height)
+  function khScreen(s) { if (s !== kh.screen) { kh.screen = s; khPaint(); } }
+  // a real change of device class (keyboard <-> controller <-> touch): the list in that device's words. No re-fit here: the pad's own switch (padTo) re-fits
+  // after its delay, and keyboard <-> controller lays out the same
+  function khDevice(d) { if (d !== kh.device) { kh.device = d; khPaint(); khApplyHelp(); } }
+  // THE KEY HINTS IN THE PICTURE (ctrlhelp.js pictureHints, drawn by campaign_screen.js): the bound A and START keys on a keyboard only; the title's note
+  function khApplyHelp() {
+    if (!G || typeof G.setHelp !== 'function') return;
+    const h = { keys: kh.device === 'keyboard' ? { a: khIo.glyph('a', 'keyboard'), start: khIo.glyph('start', 'keyboard') } : null, note: kh.note };
+    const sig = JSON.stringify(h); if (sig === kh.helpSig) return;
+    kh.helpSig = sig; G.setHelp(h);
+  }
+  function khPlace(mode) {
+    const b = document.body, k = els.keys; if (!k) return;
+    if (b.dataset.keys !== mode) b.dataset.keys = mode;
+    b.dataset.keyshide = kh.hidden ? '1' : '0';
+    const play = document.getElementById('play');
+    if (mode === 'side') { if (play && k.parentElement !== play) play.appendChild(k); }
+    else if (els.status && k.previousElementSibling !== els.status) els.status.after(k);
+    if (mode !== 'full') { k.style.left = ''; k.style.top = ''; k.style.width = ''; }
+  }
+  // the room beside the picture in a PC window (fitPicture's own measures: the body's gutters, the canvas border, the header, the status line)
+  function sideRoomNow() {
+    const de = document.documentElement, vw = de.clientWidth, vh = window.innerHeight;
+    if (vw > vh && vh < 560) return null;                                      // a phone held sideways (fitPicture's landscape)
+    const px = (v) => parseFloat(v) || 0, bs = window.getComputedStyle(document.body), cs = window.getComputedStyle(canvas);
+    const topH = els.top ? els.top.offsetHeight : 0;
+    const availW = vw - px(bs.paddingLeft) - px(bs.paddingRight) - px(cs.borderLeftWidth) - px(cs.borderRightWidth);
+    const availH = vh - (topH > 0 ? topH + 16 : 0) - stackBelow(window, [els.status]) - 12;
+    return sideRoom({ availW, availH, dpr: window.devicePixelRatio || 1 }, kh.hidden);
+  }
   function fit() {
     const pc = pcFullWanted(), body = document.body;
     if (pc) body.dataset.pcfull = '1'; else delete body.dataset.pcfull;          // first: the lines under the picture are measured as the layout they are in
-    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: document.body.dataset.state === 'ready' ? (touchPad ? 44 : stackBelow(window, [els.status, els.keys])) : 0 });
+    const ready = body.dataset.state === 'ready';
+    const side = ready && !pc && !touchPad && kh.device !== 'touch' ? sideRoomNow() : null, beside = !!(side && side.side);
+    khPlace(pc ? 'full' : beside ? 'side' : 'below');
+    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: ready ? (touchPad ? 44 : stackBelow(window, beside ? [els.status] : [els.status, els.keys])) : 0 });
+    if (beside) { canvas.style.width = side.scale.cssW + 'px'; canvas.style.height = side.scale.cssH + 'px'; hook.scale = side.scale; }
     if (pc) {
-      const s = pcFullScale({ vw: document.documentElement.clientWidth, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
+      const vw = document.documentElement.clientWidth, s = pcFullScale({ vw, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
       canvas.style.width = s.cssW + 'px'; canvas.style.height = s.cssH + 'px'; canvas.style.left = s.left + 'px'; canvas.style.top = s.top + 'px';
       hook.scale = s;
+      const fr = ready && kh.device !== 'touch' ? fullRoom({ vw, picLeft: s.left, picW: s.cssW, picTop: s.top }, kh.hidden) : { show: false };
+      if (fr.show && els.keys) { khPlace('full'); els.keys.style.left = fr.left + 'px'; els.keys.style.top = fr.top + 'px'; els.keys.style.width = fr.width + 'px'; } else khPlace('off');
     } else { canvas.style.left = ''; canvas.style.top = ''; }
     pcOverlay.on(pc);
   }
@@ -173,10 +254,34 @@ async function main() {
   let relabelObs = null;
   const ctlDlg = input ? createControlsDialog({
     input, enableDomNav: nav.enableDomNav, el: els.dialog,
-    onOpen: () => { dialogOpen = true; relabelControls(); addPageKeysRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
+    onOpen: () => { dialogOpen = true; relabelControls(); addGuide(); addPageKeysRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); addGuide(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
     onClose: () => { dialogOpen = false; if (relabelObs) relabelObs.disconnect(); setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); },
   }) : null;
-  async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); }
+  async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); addGuide(); }
+  // THE GUIDE at the top of the Controls panel: every control grouped (Moving, Choosing, Menus, Battle, Sound & screen), what it does IN THIS GAME, with its
+  // keyboard keys as key caps (every bound one), its controller button and its touch button. Built from the live bindings each time the shared panel
+  // redraws itself (a rebinding redraws it, the observer above puts the guide back), so it always says the keys in force.
+  function addGuide() {
+    const host = els.dialog && els.dialog.querySelector('#controlsHost');
+    if (!host || host.querySelector('#ctlGuide')) return;
+    const G0 = HINTS.guide, sec = mk('section'); sec.id = 'ctlGuide'; sec.setAttribute('aria-labelledby', 'ctlGuideH');
+    const h3 = mk('h3', null, G0.title); h3.id = 'ctlGuideH'; sec.append(h3);
+    const dev = (name, node) => { const d = mk('span', 'kg-dev'); d.append(mk('span', null, name + ':'), node); return d; };
+    for (const grp of guideRows(khIo)) {
+      sec.append(mk('h4', null, grp.group));
+      for (const r of grp.rows) {
+        const row = mk('div', 'kg-row'); row.dataset.guide = r.keys;
+        const keys = mk('div', 'kg-keys');
+        if (r.kb.length) { const k = mk('span'); r.kb.forEach((c, i) => { if (i) k.append(' '); k.append(mk('kbd', null, c)); }); keys.append(dev(G0.cols[0], k)); }
+        if (r.pad.length) keys.append(dev(G0.cols[1], mk('span', 'kg-pad', r.pad.join(' / '))));
+        if (r.touch) keys.append(dev(G0.cols[2], mk('span', 'kg-pad', r.touch)));
+        row.append(mk('div', 'kg-do', r.text), keys);
+        sec.append(row);
+      }
+    }
+    sec.append(mk('p', null, G0.mouse), mk('p', null, G0.rebind));
+    host.prepend(sec);
+  }
   // VIBRATION (Android Chrome has navigator.vibrate; iOS Safari does not, and there the row is not shown): a short buzz when a choice is refused,
   // the same moment the ROM's error sound plays. A toggle in the Controls panel, kept in tactics.vibrate (on by default where it exists).
   const VIB_KEY = 'tactics.vibrate';
@@ -514,10 +619,14 @@ async function main() {
     const f = vsOn() || !camp ? raw : pres.frame(raw, presKey, () => C.battleInfo(camp));   // present.js: the fade / battle transition
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
     if (audio) { try { if (vsOn()) { const V = vs.V(); if (V) audio.updateVersus(V.state(), V.view()); } else audio.update(camp); } catch (e) { loopFault('sound', e); } }
-    if (!vsOn()) speak(C.view(camp));
-    // VERSUS: the hint under the picture follows the lobby / match (the battle keys only in a match)
+    const cv = !vsOn() && camp ? C.view(camp) : null;
+    if (cv) speak(cv);
+    // THE KEYS LIST follows the screen (the story overworld, a scene, a menu, a battle, the loss screen; VERSUS: the lobby or the match)
     const vk = vsOn() && vs.V() ? (vs.V().state().scene === 'battle' ? 'battle' : 'lobby') : 'game';
-    if (vk !== hintMode) { hintMode = vk; if (repaintHint) repaintHint(); }
+    hintMode = vk;
+    khScreen(helpScreenOf(cv, vk));
+    // the title's once-only pointer to the Controls button: retired when the player leaves a title it was drawn on
+    if (kh.note && camp && !vsOn()) { if (camp.scene === 'title') kh.noteShown = true; else if (kh.noteShown) { kh.note = false; lput(NOTE_KEY, '1'); khApplyHelp(); } }
   }
   // a plain-text mirror of the picture for screen readers (the canvas itself has only a static label)
   function speak(v) {
@@ -565,27 +674,9 @@ async function main() {
     let padTimer = null;
     const padTo = (on) => { touchPad = on; clearTimeout(padTimer); padTimer = setTimeout(() => { padTimer = null; fit(); }, 450); };
     input.on('source', (e) => { if (e.source === 'touch' && !touchPad) padTo(true); else if (e.source === 'mouse' && touchPad) padTo(false); });
-    if (els.keys) {
-      // the Arena's device hint (hints.js hintFor, as its watchHints paints it), plus what this game adds: END TURN and a foe's range, in the
-      // words of the device the player last used (input.glyph follows rebinding)
-      const keysEl = els.keys, first = keysEl.textContent;
-      // (words.js HINTS: what each control does in THIS game, in the glyphs of the device in use; an empty cell opens the MAP MENU -- it never ended
-      // the turn, as this line used to say -- and the stats key is named)
-      const tail = (src) => {
-        const g = (a) => { try { return input.glyph(a, src) || a.toUpperCase(); } catch (_e) { return a.toUpperCase(); } };
-        const fill = (t) => t.replace(/\{(A|B|X|L|R|START|SELECT)\}/g, (_x, k) => g(k.toLowerCase()));
-        if (hintMode === 'lobby') return src === 'keyboard' || src === 'gamepad' ? 'UP to the page name, then LEFT / RIGHT (or ' + g('l') + ' / ' + g('r') + '): squad page \u00b7 ' + g('start') + ': READY' : 'tap the page name: next squad page';
-        if (hintMode === 'battle' && (src === 'keyboard' || src === 'gamepad')) return fill(HINTS.battle);
-        if (src === 'keyboard' || src === 'gamepad') return fill(HINTS.keys);
-        if (src === 'touch') return HINTS.touch;
-        if (src === 'mouse') return HINTS.mouse;
-        return '';
-      };
-      const paint = (src) => { const t = hintFor(input, src, { menu: false, pad: () => touchPad }), x = t ? tail(src) : ''; keysEl.textContent = t ? t + (x ? ' \u00b7 ' + x : '') : first; keysEl.dataset.hintSource = t ? src : ''; };
-      input.on('source', (e) => paint(e.source));
-      repaintHint = () => { if (input.sourceKnown) paint(input.lastSource); };
-      input.on('bindings', () => { if (input.sourceKnown) paint(input.lastSource); });
-    }
+    // THE KEYS LIST follows the DEVICE CLASS (ctrlhelp.js deviceAfter: the mouse never changes it) and the live bindings
+    input.on('source', (e) => khDevice(deviceAfter(kh.device, e.source)));
+    input.on('bindings', () => { khPaint(); khApplyHelp(); });
     const toLocal = input.mapClientToLogical(canvas, SCREEN_W, SCREEN_H);
     input.registerPointerTarget(canvas, { toLocal });
     const ARMS = ['up', 'down', 'left', 'right'];
@@ -772,6 +863,9 @@ async function main() {
       dialogOpen: () => dialogOpen,
       openControls,
       pcfull: () => ({ on: document.body.dataset.pcfull === '1', ...pcOverlay.state(), scale: hook.scale }),
+      // THE KEYS LIST: what it shows and where (ctrlhelp.js), the key hints handed to the picture, and its Hide / Keys switch
+      keysHelp: () => ({ device: kh.device, screen: kh.screen, hidden: kh.hidden, mode: document.body.dataset.keys || '', room: sideRoomNow(), list: kh.list, text: kh.list ? listText(kh.list) : '', help: G && G.help ? G.help() : null, note: kh.note }),
+      setKeysHidden: (v) => khHide(v),
       audio: () => (audio ? audio.state() : null),
       anim: () => (anim ? anim.state() : null),
     });
@@ -857,6 +951,8 @@ async function main() {
       hook.note = msg;
     }
     touchPad = coarse();
+    kh.device = touchPad ? 'touch' : 'keyboard';                 // before any input: a touch screen's words, else the keyboard's (a PC player needs the keys first)
+    khPaint(true); khApplyHelp();
     fit();
     wireInput();
     hook.state = 'ready'; hook.kind = null; hook.error = null; hook.sha256 = sha256;
