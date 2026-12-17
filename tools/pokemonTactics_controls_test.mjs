@@ -39,7 +39,7 @@ const MEASURE = `(() => {
   for (const e of document.querySelectorAll('.pbtn')) if (vis(e)) out.btn[e.id] = box(e);
   const cv = document.getElementById('hub'); if (vis(cv)) out.other.canvas = box(cv);
   const rs = document.getElementById('romStatus'); if (vis(rs) && rs.textContent.trim()) out.rom = box(rs);
-  for (const e of document.querySelectorAll('#top a, #top button, #fullExit')) if (vis(e) && e.offsetParent !== null || (e.id === 'fullExit' && vis(e))) out.other[e.id || e.className] = box(e);
+  for (const e of document.querySelectorAll('#top a, #top button, #fullExit, #debugFull')) if (vis(e) && e.offsetParent !== null || ((e.id === 'fullExit' || e.id === 'debugFull') && vis(e))) out.other[e.id || e.className] = box(e);
   return out;
 })()`;
 

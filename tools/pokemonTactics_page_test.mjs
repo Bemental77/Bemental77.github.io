@@ -46,7 +46,8 @@ async function tapLogical(page, lx, ly) { const p = await logicalToPage(page, lx
 
 // the DOM inventory: every element under <body> must sit inside one of the Arena's allowed chrome containers
 // + the Arena's sound system (audio.js mounts it unchanged): its 'tap for sound' prompt, its toast and its SOUND panel (the same chrome the Arena's pages carry)
-const ALLOWED = ['top', 'fullExit', 'dpad', 'screenWrap', 'ab', 'note', 'romStatus', 'keys', 'live', 'controlsDialog', 'soundPrompt', 'soundToast', 'soundDialog'];
+// + THE DEBUG REPORT's corner button (#debugFull: Controls' "Debug report" where the header, and so Controls, is hidden -- fullscreen held sideways)
+const ALLOWED = ['top', 'fullExit', 'debugFull', 'dpad', 'screenWrap', 'ab', 'note', 'romStatus', 'keys', 'live', 'controlsDialog', 'soundPrompt', 'soundToast', 'soundDialog'];
 const INVENTORY = `(() => {
   const allowed = ${J(ALLOWED)}, out = { strays: [], canvases: document.querySelectorAll('canvas').length, imgs: document.querySelectorAll('img, picture, video, iframe, object, embed').length, svgs: [], bgImages: [] };
   for (const el of document.body.querySelectorAll('*')) {

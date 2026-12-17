@@ -9,6 +9,7 @@
 //   C.view(c)                                         // what campaign_screen.js draws (JSON); a stage's own view is in view.inner
 //   C.saveRecord(c)                                   // what boot.js stores now: { key: 'campaign' | 'quick', record } or null
 //   C.stage(c)                                        // the live stage game + its model ({ game, model }) or null
+//   C.battleRecord(c)                                 // the campaign battle held (as a save keeps it: seed + every command) or null (debug_report.js)
 //
 // host = {
 //   story,                                  // story.js loadStory
@@ -1877,6 +1878,19 @@ export function createCampaign(host) {
    *  finished battle and a win is never counted twice (F167). A lost battle saves the run as it went in (the loss changes nothing).
    *  The quick battle: model.js's suspend record (as before). */
   const AFTER = ['story', 'gain', 'loot', 'bond', 'promote', 'recruit'];   // the result screens a save resumes on (progress.js validAfter)
+  /** The campaign battle on the stage as a save keeps it (the stage or the wild field and its Pokemon, the deployed members as they began it, the seed,
+   *  every sim command so far): saveRecord's battle in the 'battle' scene, and (the debug report, debug_report.js) the battle just fought in any scene
+   *  that still holds it (lost, the result screens). null when no campaign battle with a sim is held. */
+  function battleRecord(c) {
+    if (!c || !c.run || !c.battle || !c.inner || !c.inner.sim) return null;
+    const b = c.battle;
+    const battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
+    if (b.kind !== 'wild') { battle.stageId = story.stages[b.stage].id; battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
+    const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
+    if (b.kind === 'wild') battle.foes = clone(b.foes);
+    if (Array.isArray(b.dex)) battle.dex = b.dex.slice();                  // [catch] the dex the battle began with (the Repeat Ball replays the same)
+    return battle;
+  }
   function saveRecord(c) {
     if (c.scene === 'away') return null;                                   // another tab owns the save (F96): this one writes nothing
     if (c.scene === 'quick') {
@@ -1888,15 +1902,7 @@ export function createCampaign(host) {
     if (!c.run) return null;
     const run = clone(c.run);
     if (run.cleared > 0 && story.stages[run.cleared - 1]) run.last = story.stages[run.cleared - 1].id; else delete run.last;     // (schema 5) by id
-    let battle = null;
-    if (c.scene === 'battle' && c.battle && c.inner && c.inner.sim) {
-      const b = c.battle;
-      battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
-      if (b.kind !== 'wild') { battle.stageId = story.stages[b.stage].id; battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
-      const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
-      if (b.kind === 'wild') battle.foes = clone(b.foes);
-      if (Array.isArray(b.dex)) battle.dex = b.dex.slice();                  // [catch] the dex the battle began with (the Repeat Ball replays the same)
-    }
+    const battle = c.scene === 'battle' ? battleRecord(c) : null;
     if (c.scene === 'ow' && SM() && SM().owIdle(c)) return { key: 'campaign', record: { run, battle: null } };   // (story) the overworld, nothing running
     if (AFTER.includes(c.scene) && c.reward && c.gain) {
       const R = c.reward, q = c.promo && c.promo.q ? clone(c.promo.q) : [];
@@ -1932,5 +1938,5 @@ export function createCampaign(host) {
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
     nodeOfStage: (i, id = ORD()[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORD()[0]].region, i), setMe, setName, saved, PROF_ROWS,
-    setNick: zoned(setNickOf) /* [catch] */, battleInfo: zoned(battleInfo) /* present.js */ };
+    setNick: zoned(setNickOf) /* [catch] */, battleInfo: zoned(battleInfo) /* present.js */, battleRecord: zoned(battleRecord) /* debug_report.js */ };
 }

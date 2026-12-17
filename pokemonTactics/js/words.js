@@ -434,6 +434,16 @@ export const HINTS = Object.freeze({
   ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Map menu', select: 'Enemy danger zone', a: 'Choose', b: 'Back (hold: fast enemy phase)' }),
 });
 
+/** THE DEBUG REPORT's page words (the Controls panel's button, the fullscreen corner button `corner`, the report window: debug_ui.js). Page chrome, not the
+ *  picture: they are never drawn in the ROM font. {name} is the file name. */
+export const DEBUG = Object.freeze({
+  button: 'Debug report',
+  corner: 'Debug',
+  tip: 'Save a debug report file (the game, this battle, the errors) to send to the developer. Nothing is sent anywhere.',
+  saved: 'Saved as {name} (in your downloads). Nothing was sent anywhere. Copy it to paste it to the developer:',
+  refused: 'The browser refused the download. Nothing was sent anywhere. Copy the report to paste it to the developer:',
+});
+
 const used = new Set();
 
 /** The game's version as the title draws it: 'v' + GAME_VERSION (js/version.js), through the ledger. */
