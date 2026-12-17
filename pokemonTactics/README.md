@@ -508,6 +508,12 @@ checks both and that no other file of the game writes the number.
   before TIME UP) on DEFEAT ALL FOES and REACH THE MARK stages; the turn tag keeps clear of the mark and of the units of the action being played (a
   walk's whole path, a strike's attacker and target), in the foe's phase its top corners sit under the NEXT strip, and in your phase it never
   covers the unit window's type badges. Tests: `node tools/pokemonTactics_tracker_break_test.mjs`, `node tools/pokemonTactics_tracker_test.mjs`.
+- **v1.0.10** (2026-12-17): the boxes over the map (the owner: "Swapping is overlapping shit, sometimes in the battle the map gets covered by ui
+  menu stuff too, it should be transparent when pokemon are behind ui in battle"). ONE placement system, `js/place.js` (see "Boxes on the map"),
+  for the battle and the formation map: no two boxes overlap; the formation's swap prompt (SWAP WITH?) is the title line's words, not a 48-px
+  message box over the bottom rows; the cursor, the selected unit, the aim and the two Pokemon of an exchange are kept clear (the camera frames
+  the exchange first), and a box that still sits over a Pokemon is drawn see-through (GBA BLDALPHA on the ROM fill colours). Tests:
+  `node tools/pokemonTactics_uiclear_test.mjs`, `node tools/pokemonTactics_uiclear_cases_test.mjs`, `node tools/pokemonTactics_uiclear_break_test.mjs`.
 
 ## v1
 
