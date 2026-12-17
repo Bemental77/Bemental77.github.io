@@ -1753,20 +1753,41 @@ export function createTactics(env) {
       // 32x32 sprite), the unit window and an open menu. Order tried: top-right, bottom-right, top-left, bottom-left.
       const trk = G.tracker(m), T = trk ? { w: TURN_TAG.w, h: TURN_TAG.h + TURN_TAG.goal } : TURN_TAG, keep = [];   // [tracker] the goal row makes the tag taller
       const cellBox = (c) => { const p = screenOf(m, c); return { x: p.x, y: p.y - 16, w: CELL, h: CELL + 16 }; };
-      if (v.cursor) keep.push(cellBox(m.cursor));
+      if (v.cursor) keep.push({ ...cellBox(m.cursor), win: true });   // (win: the cursor and the windows, never covered -- see the fallback below)
       if (m.sel) { const su = unitById(s, m.sel.unit); if (su && su.cell >= 0) keep.push(cellBox(su.cell)); }
-      if (v.info) { const span = 132 + 8 + v.info.types.length * 34; keep.push({ x: v.info.side === 1 ? VIEW_W - 2 - span : 2, y: (v.info.place === 'top' ? 10 : VIEW_H - 36) - 6, w: span, h: 38 }); }   // the window + its type badges
-      if (v.menu) keep.push({ x: v.menu.x - 6, y: v.menu.y - 6, w: v.menu.w + 12, h: v.menu.rows.length * (v.menu.pitch || 16) + 12 });
-      if (!VS && s.phase !== ME) keep.push({ x: 0, y: 0, w: VIEW_W, h: 26 });   // [tracker] the enemy phase's initiative strip (genre_screen.js: a window at y 4, 16 high + its frame) holds the top edge
-      const box = (left, top) => ({ x: left ? 8 - 6 : VIEW_W - 8 - T.w - 6, y: (top ? 10 : VIEW_H - 10 - T.h) - 6, w: T.w + 12, h: T.h + 12 });
+      if (v.info) { const span = 132 + 8 + v.info.types.length * 34; keep.push({ x: v.info.side === 1 ? VIEW_W - 2 - span : 2, y: (v.info.place === 'top' ? 10 : VIEW_H - 36) - 6, w: span, h: 38, win: true }); }   // the window + its type badges
+      if (v.menu) keep.push({ x: v.menu.x - 6, y: v.menu.y - 6, w: v.menu.w + 12, h: v.menu.rows.length * (v.menu.pitch || 16) + 12, win: true });
+      if (!VS && s.phase !== ME) keep.push({ x: 0, y: 0, w: VIEW_W, h: 26, win: true });   // [tracker] the enemy phase's initiative strip (genre_screen.js: a window at y 4, 16 high + its frame) holds the top edge
+      // [tracker] begin -- also kept clear: the mark to reach / hold (the goal the tracker names), and the units of the action being played: a walk's whole
+      // path (so the tag does not hop corners mid-walk) and the walker as drawn, a strike's attacker and target, a faint / drain / stat change's unit.
+      const ob = s.objective;
+      if (ob && (ob.kind === 'seize' || ob.kind === 'defend') && Number.isInteger(ob.cell) && ob.cell >= 0) { const p = screenOf(m, ob.cell); keep.push({ x: p.x, y: p.y, w: CELL, h: CELL }); }
+      if (a && a.k === 'walk' && Array.isArray(a.path)) for (const c of a.path) if (c >= 0) keep.push(cellBox(c));
+      if (a && ['strike', 'walk', 'faint', 'drain', 'statfx', 'snap', 'hold'].includes(a.k)) {
+        for (const id of [a.unit, a.target]) {
+          const vu = id != null && v.units ? v.units.find((x) => x.id === id) : null;
+          if (vu && vu.visible) keep.push({ x: vu.x - m.cam.x, y: vu.y - m.cam.y - 8, w: CELL, h: CELL + 8 });
+          const su = id != null ? unitById(s, id) : null;
+          if (su && su.cell >= 0) keep.push(cellBox(su.cell));
+          if (a.k === 'snap' && Number.isInteger(a.to) && a.to >= 0) keep.push(cellBox(a.to));
+        }
+      }
+      // [tracker] end
+      // [tracker] in the enemy phase the top corners sit just under the initiative strip (its window + frame end at y 26: the tag's frame starts there)
+      const foeTop = !VS && s.phase !== ME, topY = foeTop ? 26 + 6 : 10;
+      const box = (left, top) => ({ x: left ? 8 - 6 : VIEW_W - 8 - T.w - 6, y: (top ? topY : VIEW_H - 10 - T.h) - 6, w: T.w + 12, h: T.h + 12 });
       const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
       const order4 = [[false, true], [false, false], [true, true], [true, false]];
-      const at = order4.find(([l, t]) => !keep.some((k) => hits(box(l, t), k))) || order4.find(([l, t]) => !(v.cursor && hits(box(l, t), keep[0]))) || order4[0];
+      // [tracker] no free corner: your phase settles for one off the cursor and every window (the unit window + its type badges, a menu); failing that,
+      // or in the enemy phase, the tag is left off this frame (it never covers the cursor, a window, the foe that is acting, its target or the
+      // mark) and is back the moment a corner frees
+      const freeOf = (list) => order4.find(([l, t]) => !list.some((k) => hits(box(l, t), k)));
+      const at = freeOf(keep) || (foeTop ? null : freeOf(keep.filter((k) => k.win))) || null;
       const peekLine = m.mode === 'peek' && idle ? word('foeRange') : null;      // a foe's reach on show: the tag says whose range it is
-      v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], w: T.w, foes: word('foesTag', { n: foes }), peek: !!peekLine, lines: VS
+      if (at) v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], y: at[1] ? topY : VIEW_H - 10 - T.h, w: T.w, foes: word('foesTag', { n: foes }), peek: !!peekLine, lines: VS
         ? (s.phase === ME ? [word('vsYourTurn'), peekLine || word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
         : [trk ? trk.turn : word('turn', { n: s.turn }), peekLine || (s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy'))] };
-      if (trk) { v.turnTag.goal = trk.goal; v.turnTag.h = T.h; }                // [tracker] the objective, over the TURN (a/b) and FOES line
+      if (trk && v.turnTag) { v.turnTag.goal = trk.goal; v.turnTag.h = T.h; }                // [tracker] the objective, over the TURN (a/b) and FOES line
     }
     if (a && a.k === 'msg') {
       // the letters typed so far (F93); a {TOKEN} appears whole

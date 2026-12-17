@@ -548,8 +548,10 @@ miss ignores AVO. Elevation 0 and 15 are the ROM's "any level" and never count a
 The objective is shown as a banner when the battle opens and on STATUS (map menu), with the turn count, ALLY n, FOE n and every unit by Speed.
 **The quest tracker (v1.0.5).** In a campaign battle the turn tag also carries the goal, in both phases: DEFEAT ALL FOES (a ROUT), REACH THE MARK,
 HOLD THE MARK, SURVIVE (DEFEAT + the boss's ROM name for a battle saved before `rout`), over TURN a/b (defend / survive: the objective's own turns;
-else TURN n) and FOES n (the foes standing). The VICTORY banner's second line says why the battle was won: ALL FOES DEFEATED, REACHED THE MARK,
-HELD THE MARK n TURNS, SURVIVED n TURNS (or the boss's name + DEFEATED). VERSUS and the quick battle have no tracker.
+else the turn limit's, TURN n/30, as the opening banner) and FOES n (the foes standing). The VICTORY banner's second line says how the battle was
+REALLY won (v1.0.6): ALL FOES DEFEATED whenever every foe went down first (any kind of stage), else REACHED THE MARK, HELD THE MARK n TURNS,
+SURVIVED n TURNS (or the boss's name + DEFEATED). The tag takes a corner clear of the cursor, the selected unit, the windows, the mark and the units
+of the action being played; in the foe's phase its top corners sit under the NEXT strip. VERSUS and the quick battle have no tracker.
 **Every boss battle is a ROUT (v1.0.5, rule feature `rout`; the owner: "all pokemon need to die... duh").** The stages the manifest marks DEFEAT
 (Violet Gym / Falkner, Sprout Tower 3F / Sage Li, Pewter Gym / Brock, Mt. Moon B2F / the fossil trainer, Cerulean Gym / Misty) are won only when
 every foe is down; STATUS and the opening banner say DEFEAT ALL FOES. DEFEAT stays in the engine (objective.js `boss`) ONLY for a battle saved
@@ -915,3 +917,5 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.0.4**: a won story battle runs its ROM post-battle script by every path (Pewter's gym guide after Brock; README.md "v1.0.4").
 - **v1.0.5**: every boss stage is a ROUT, every foe down ("Objectives", rule feature `rout`); the QUEST TRACKER: the goal and its progress on the
   turn tag in every phase, and VICTORY says why the battle was won ("Objectives").
+- **v1.0.6**: the quest tracker's fixes: VICTORY says how the battle was really won (a rout on any stage), the turn line TURN n/limit, the
+  tag clear of the mark and the acting units ("Objectives").

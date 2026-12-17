@@ -16,7 +16,7 @@ const c = makeCounter('tracker');
 const G = await buildJohtoGame({ withUv: true });
 const P = await tmod('progress.js');
 const { RULE_FEATURES } = await tmod('sim.js');
-const { kindOf } = await tmod('objective.js');
+const { kindOf, TURN_LIMIT } = await tmod('objective.js');
 const { WORDS } = await tmod('words.js').catch(() => ({ WORDS: null }));
 const SM = JSON.parse(fs.readFileSync(path.join(root, 'pokemonTactics/story.manifest.json'), 'utf8'));
 const OUT = outDir('tracker');
@@ -59,7 +59,7 @@ for (const [z, reg] of Object.entries(SM.regions)) {
     c.ok(mk === 'boss' ? k === 'rout' : k === mk, z + ' ' + st.id + ': played as ' + k + ' (manifest ' + mk + ')');
     c.eq(v.turnTag && v.turnTag.goal, want, z + ' ' + st.id + ': the tracker says ' + want);
     const timed = k === 'defend' || k === 'survive';
-    c.eq(v.turnTag && v.turnTag.lines[0], timed ? 'TURN 1/' + ob.turns : 'TURN 1', z + ' ' + st.id + ': its turn line');
+    c.eq(v.turnTag && v.turnTag.lines[0], timed ? 'TURN 1/' + ob.turns : 'TURN 1/' + (Number.isInteger(g.env.turnLimit) && g.env.turnLimit > 0 ? g.env.turnLimit : TURN_LIMIT), z + ' ' + st.id + ': its turn line (the objective banner\'s: TURN a/b of a defend / survive objective, else of the turn limit)');
     c.eq(v.turnTag && v.turnTag.foes, 'FOES ' + alive(m.sim, 1), z + ' ' + st.id + ': FOES = the foes standing');
     const said = drawn(g, v);
     c.ok(said.includes(want) && said.includes(v.turnTag.lines[0]), z + ' ' + st.id + ': the frame draws "' + want + '" and "' + v.turnTag.lines[0] + '"', J(said.slice(0, 12)));

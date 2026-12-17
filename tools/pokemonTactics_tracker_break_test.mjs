@@ -9,6 +9,8 @@
 //   node tools/pokemonTactics_tracker_break_test.mjs        (OLD_SAVES=<json> for part 5; STAGES=id,id[,rewind,old] to limit the parts)
 //   OLD_SAVES: `git archive 0120cbb5 pokemonTactics pokemonarena tools lib | tar -x -C <old>`, then the verify's scratch old_saves.mjs run against <old>
 //   (each save: { z, id, stageIdx, starter, level, n, seed, commands, genre (1.0.4's genreSave: ft = the features it was played under), objective, turn, foes }).
+//   v1.0.6 (the fixes): every turn line is the banner's TURN n/limit (part 3 now holds in parts 1 and 5 too); the tag's box reads the model's own y
+//   (its top corners sit under the NEXT strip in the foe's phase).
 //   Part 1's geometry categories also fire on 1.0.4 for some stages (the same file run in the 1.0.4 tree is the baseline); the verify report says which are new.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +23,9 @@ const c = makeCounter('tracker break');
 const G = await buildJohtoGame({ withUv: true });
 const P = await tmod('progress.js');
 const { RULE_FEATURES } = await tmod('sim.js');
-const { kindOf } = await tmod('objective.js');
+const { kindOf, TURN_LIMIT } = await tmod('objective.js');
+// the stage's turn limit, as genre.js reads it (a campaign battle: the stage's own turnLimit, else TURN_LIMIT)
+const limitOf = (g) => (g.env && Number.isInteger(g.env.turnLimit) && g.env.turnLimit > 0 ? g.env.turnLimit : TURN_LIMIT);
 const SM = JSON.parse(fs.readFileSync(path.join(root, 'pokemonTactics/story.manifest.json'), 'utf8'));
 const OUT = outDir('trkbreak');
 const MAXT = 12;   // a battle the scripted player has not ended by turn 12 is stopped there (its frames so far are still checked)
@@ -33,7 +37,7 @@ const GOAL = { rout: 'DEFEAT ALL FOES', seize: 'REACH THE MARK', defend: 'HOLD T
 // covered = the two boxes overlap by at least 4 px both ways (a 1-2 px graze of the ROM ring is not counted)
 const hits = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) >= 4 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) >= 4;
 /** the turn tag's window with its 6 px ROM ring (screen.js drawTurnTag) */
-const tagBox = (t) => { const w = t.w || 84, h = t.h || 26, x = t.left ? 8 : 240 - 8 - w, y = t.place === 'top' ? 10 : 160 - 10 - h; return { x: x - 6, y: y - 6, w: w + 12, h: h + 12 }; };
+const tagBox = (t) => { const w = t.w || 84, h = t.h || 26, x = t.left ? 8 : 240 - 8 - w, y = Number.isInteger(t.y) ? t.y /* drawTurnTag's own y when the model gives one */ : t.place === 'top' ? 10 : 160 - 10 - h; return { x: x - 6, y: y - 6, w: w + 12, h: h + 12 }; };
 // a unit's body: its cell and the 8 px of sprite above it (the 32x32 sprite's top rows are mostly empty, so they are not counted)
 const unitBox = (v, id) => { const u = v.units.find((x) => x.id === id); return u && u.visible ? { x: u.x - v.cam.x, y: u.y - v.cam.y - 8, w: 16, h: 24 } : null; };
 const cellBox = (v, cell) => { const W = v.map.w; return { x: (cell % W) * 16 - v.cam.x, y: ((cell / W) | 0) * 16 - v.cam.y, w: 16, h: 16 }; };
@@ -68,7 +72,7 @@ for (const [z, reg] of Object.entries(SM.regions)) {
       const t = v.turnTag, where = 'p' + s.phase + ' t' + s.turn + (a ? ' ' + a.k : '') + ' ' + m.mode;
       const note = (cat, d) => { bad[cat].push(where + ' ' + d); if (!shot[cat]) shot[cat] = png(g, v, z + '_' + st.id + '_' + cat); };
       if (t.goal !== GOAL[k]) note('goal', J(t.goal));
-      const wantTurn = timed ? 'TURN ' + Math.min(s.turn, ob.turns) + '/' + ob.turns : 'TURN ' + s.turn;
+      const wantTurn = timed ? 'TURN ' + Math.min(s.turn, ob.turns) + '/' + ob.turns : 'TURN ' + s.turn + '/' + limitOf(g);   // (part 3: the banner's TURN n/limit)
       if (t.lines[0] !== wantTurn) note('turn', J(t.lines[0]) + ' want ' + wantTurn);
       if (t.foes !== 'FOES ' + alive(s, 1)) note('foes', J(t.foes) + ' alive ' + alive(s, 1));
       // foes the picture still shows standing: alive, or knocked out in the sim but their faint not yet played
@@ -114,7 +118,7 @@ for (const [z, id] of [['johto', 'route30'], ['kanto-uv', 'mtmoon-1f'], ['kanto-
   let banner = null;
   const m = settleT(T, T.begin(3), (mm, v) => { if (v.gx && v.gx.banner && !banner) banner = v.gx.banner.lines.slice(); });
   const t = T.view(m).turnTag;
-  console.log(z + ' ' + id + ': objective banner ' + J(banner) + ', tracker ' + J(t && [t.goal, t.lines[0]]) + ', limit ' + g.tactics.limit);
+  console.log(z + ' ' + id + ': objective banner ' + J(banner) + ', tracker ' + J(t && [t.goal, t.lines[0]]) + ', limit ' + limitOf(g));
   c.eq(t && t.lines[0], banner && banner[1], z + ' ' + id + ': the tracker\'s turn line = the objective banner\'s (the turn limit before TIME UP)');
 }
 
@@ -167,7 +171,7 @@ if (process.env.OLD_SAVES && (!ONLY || ONLY.includes('old'))) {
     const boss = k === 'boss' ? m.sim.units.find((u) => u.id === ob.unit) : null;
     const wantGoal = k === 'boss' ? 'DEFEAT ' + g.env.speciesName(boss.species) : GOAL[k];
     const timed = k === 'defend' || k === 'survive';
-    c.eq(t && [t.goal, t.lines[0], t.foes], [wantGoal, timed ? 'TURN ' + sv.turn + '/' + ob.turns : 'TURN ' + sv.turn, 'FOES ' + sv.foes], sv.z + ' ' + sv.id + ': the tracker on the restored battle');
+    c.eq(t && [t.goal, t.lines[0], t.foes], [wantGoal, timed ? 'TURN ' + sv.turn + '/' + ob.turns : 'TURN ' + sv.turn + '/' + limitOf(g), 'FOES ' + sv.foes], sv.z + ' ' + sv.id + ': the tracker on the restored battle');
     const said = (g.screen.said(), g.screen.render(v), g.screen.said());
     c.ok(t && said.includes(wantGoal), sv.z + ' ' + sv.id + ': the restored frame draws ' + wantGoal, J(said.slice(0, 10)));
     console.log('png', png(g, v, 'old104_' + sv.id));
