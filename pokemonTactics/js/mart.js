@@ -39,7 +39,8 @@ export const FIELD_USE = Object.freeze({ MEDICINE: 0x081911c1, PP: 0x081912a1, R
 export const BUY_MAX = 99;                               // the ROM shop's quantity window counts to 99
 /** Each zone's towns with a POKe MART: the zone ROM ('sg' / 'uv'), its badge stages (story stage ids of the gym leaders), and per node the clerks:
  *  { at: the `pokemart` command's file offset, early?: { at, until: stages cleared } (the list sold before that) , after?: stages cleared first },
- *  `room`: the mart's own map (group, num) in the zone ROM, drawn behind the shop's windows. */
+ *  `room`: the mart's own map (group, num) in the zone ROM, drawn behind the shop's windows and playing its header's music (audio.js): the map whose
+ *  object event runs that clerk's script ([martmusic] Pewter / Cerulean read 5.9 / 5.21, maps Ultra Violet does not have: their shop drew black). */
 export const MART_ROM = Object.freeze({
   johto: Object.freeze({ rom: 'sg', badgeTable: 0xf35174, badges: 9, badgeStages: Object.freeze(['violet-gym']),
     greet: 0x31accc, bye: 0x31acea,
@@ -50,8 +51,8 @@ export const MART_ROM = Object.freeze({
   'kanto-uv': Object.freeze({ rom: 'uv', badgeStages: Object.freeze(['pewter-brock', 'cerulean-misty']), greet: 0x1a6211, bye: 0x1a5190,
     nodes: Object.freeze({
       viridian: Object.freeze({ room: [5, 3], clerks: Object.freeze([{ at: 0x16a289 }]) }),
-      pewter: Object.freeze({ room: [5, 9], clerks: Object.freeze([{ at: 0x16a6f6 }]) }),
-      cerulean: Object.freeze({ room: [5, 21], clerks: Object.freeze([{ at: 0x16acc6 }]) }),
+      pewter: Object.freeze({ room: [6, 3], clerks: Object.freeze([{ at: 0x16a6f6 }]) }),
+      cerulean: Object.freeze({ room: [7, 7], clerks: Object.freeze([{ at: 0x16acc6 }]) }),
     }) }),
 });
 /** SoulGold's shop strings (file offsets): the BUY / SELL / QUIT menu, the prompts, the money box. {FD}{02} / {03} / {04} are the values filled in. */
