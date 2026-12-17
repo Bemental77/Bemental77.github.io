@@ -27,7 +27,7 @@ let V = null;
 try { V = await tmod('version.js'); } catch (e) { c.ok(false, 'pokemonTactics/js/version.js exists and loads', String(e && e.message)); }
 const GAME_VERSION = V ? V.GAME_VERSION : null;
 c.ok(typeof GAME_VERSION === 'string' && /^\d+\.\d+\.\d+$/.test(GAME_VERSION), 'GAME_VERSION is three whole numbers', J(GAME_VERSION));
-c.eq(GAME_VERSION, '1.0.3', 'this release is v1.0.3 (PC fullscreen fills the screen + the save link; the owner: "why isnt full screen actually full screen?", "or when exporting - it can provide a link")');
+c.eq(GAME_VERSION, '1.0.4', 'this release is v1.0.4 (a won story battle runs its ROM post-battle script by every path; the owner: "I got the bolderbadge and the guyu blocking to cerulean is still bringin me to brock")');
 const W0 = await tmod('words.js');
 const LABEL = 'v' + GAME_VERSION;
 c.ok(typeof W0.versionLabel === 'function' && W0.versionLabel() === LABEL, "words.js versionLabel() is exactly 'v' + GAME_VERSION", J(W0.versionLabel && W0.versionLabel()));

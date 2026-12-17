@@ -8,6 +8,7 @@
 //   M.battleDone(c, result, api, fx)                           back from a handed-off battle: 'won' | 'lost' | 'refuse'
 //   M.stageCleared(c, stageIndex)                              a stage won (overworld or world map): its trainers' flags; from the world map, its boss
 //                                                              scene's effects (the ROM script after the battle, run headless)
+//   M.repair(c, api, fx)                                       every stage won: its trainers' flags, its ROM post-battle script run once (S.post)
 //   M.stageOpen(c, stageIndex) / M.storyRows(c, nodeId) / M.marks(c) / M.enterNode(c, nodeId, api, fx) / M.view(c) / M.settle(run) / M.state(c)
 //
 // api (campaign.js): { createRun(species, level, S), toDeploy(stageIndex), toWorld(openMenu), heal(), addMember(species, level), word }.
@@ -15,7 +16,7 @@
 
 import { createTown, newStory, inArea, FADE_STEPS } from './town.js';
 import { loadBeats } from './beats.js';
-import { flagSet, varRaw } from './script_vm.js';
+import { flagSet, flagGet, varRaw } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -135,6 +136,87 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   }
   function setStageFlags(S, i) { for (const t of stageTrainers(i)) flagSet(S, ops.trainerFlag(t), true); }
 
+  /* ---- THE ROM'S POST-BATTLE SCRIPT: ONCE, BY EVERY PATH (owner, v1.0.3: "I got the bolderbadge and the guyu blocking to cerulean is still bringin
+   * me to brock") ---- A won trainerbattle goes on in the ROM's continue script (its cont pointer; a scripted battle of type 3 / 9: the script after
+   * the command). Brock's sets Pewter's scene var (0x406C = 1): the gym guide's coord events (var == 0) stop, the Running Shoes ones (var == 1)
+   * start. The overworld's own script runs it when the battle is handed back (battleDone). A stage won on the world map, or an overworld battle whose
+   * page was reloaded before the hand-back (in battle, or on the result screens), used to lose it: the world map set the trainer flags FIRST, so the
+   * headless trainerbattle took the "already beaten" branch and never the continue script, and a reload dropped the waiting overworld script. Now:
+   * a first win on the world map plays the beat with its battle won (as settle does); anything else runs the continue script only when its effects
+   * are missing from the state (a save of v1.0.0-1.0.3: CONTINUE repairs it); S.post lists the stages done this way, so it never runs twice. */
+  const STORY_VAR = (v) => v >= 0x4010 && v < 0x4100;            // the saved vars (script_vm.js isVar) without the map's temps 0x4000-0x400F (town.js)
+  const TEMP_FLAG = (f) => f < 0x20;                              // town.js: temp flags 0x01-0x1F are cleared on every map change
+  const postsMemo = new Map();
+  /** the trainerbattle commands of stage i's battle beats (a static walk of each beat's script: nothing is run) -> [{ b, trig, addr: post script }] */
+  function postsOf(i, pick) {
+    const key = i + ':' + pick;
+    if (postsMemo.has(key)) return postsMemo.get(key);
+    const want = new Set(stageTrainers(i)), out = [];
+    for (const b of B.beats) {
+      if (b.kind !== 'battle' || !b.stage || stageIdx(b.stage) !== i) continue;
+      const trig = b.pick && pick !== null && b.pick[String(pick)] !== undefined ? { object: b.pick[String(pick)] } : b.trigger;
+      const addr0 = beatScript(b, null, trig); if (addr0 <= 0) continue;
+      const seen = new Set(), q = [addr0];
+      while (q.length && seen.size < 4000) {
+        let pc = q.shift();
+        while (pc > 0 && pc < rom.length && !seen.has(pc)) {
+          seen.add(pc);
+          const d = ops.args(rom, pc); if (!d) break;
+          const nm = d.name, a = d.a || [];
+          if (nm === 'trainerbattle' && a[0] && want.has(a[0].trainer)) {
+            const t = a[0], post = t.cont > 0 ? t.cont : (t.type === 9 || t.type === 3 ? t.next : -1);
+            if (post > 0 && !out.some((o) => o.addr === post)) out.push({ b, trig, addr: post });
+          }
+          if ((nm === 'goto' || nm === 'call') && a[0] > 0) q.push(a[0]);
+          if ((nm === 'goto_if' || nm === 'call_if') && a[1] > 0) q.push(a[1]);
+          if (ops.terminal(nm) && !nm.endsWith('_if')) break;
+          pc = d.next;
+        }
+      }
+    }
+    postsMemo.set(key, out);
+    return out;
+  }
+  /** run a post-battle script headless where its beat stands (the town's hooks act on `cur`: a scratch state runs with nothing given) */
+  function runPost(S, p) {
+    const ow = town.enter(S, beatAt(p.b, p.trig), { fadeIn: false });
+    const ctx = 'object' in p.trig ? { talked: p.trig.object, facing: 2 } : { facing: 2 };
+    town.runHeadless(ow, S, p.addr, ctx, { trig: p.trig, follow: false, answer: (w) => (w.choice === 'yesno' ? 1 : w.def | 0), battle: () => 'won' });
+  }
+  function scratch(S2, f) { const keep = cur; cur = { ...(cur || { c: {}, names: { player: '', rival: '' }, fx: [] }), S: S2, given: [], replay: true }; try { f(); } finally { cur = keep; } }
+  /** the script's effects are missing from S: running it moves a story var forward (none back) or sets a flag that is not set */
+  function postMissing(S, p) {
+    const A = clone(S), Z = clone(S);
+    scratch(A, () => town.enter(A, beatAt(p.b, p.trig), { fadeIn: false }));    // (the map's own load scripts, on both sides of the comparison)
+    scratch(Z, () => runPost(Z, p));
+    let up = false, down = false, fl = false;
+    for (const k of new Set([...Object.keys(A.vars), ...Object.keys(Z.vars)])) { const v = +k; if (!STORY_VAR(v)) continue; const x = varRaw(A, v), y = varRaw(Z, v); if (y > x) up = true; else if (y < x) down = true; }
+    for (const k of Object.keys(Z.flags)) { const f = +k; if (!TEMP_FLAG(f) && flagGet(Z, f) && !flagGet(A, f)) fl = true; }
+    return !down && (up || fl);
+  }
+  const markPost = (S, i) => { const sid = stageIds[i]; if (!sid) return; S.post = S.post || []; if (!S.post.includes(sid)) S.post.push(sid); };
+  /** stage i won: its ROM post-battle script has run on S (run now when its effects are missing) -> true when it ran here */
+  function ensurePost(S, i, pick) {
+    if ((S.post || []).includes(stageIds[i])) return false;
+    let ran = false;
+    for (const p of postsOf(i, pick)) if (postMissing(S, p)) { runPost(S, p); ran = true; }
+    markPost(S, i);
+    return ran;
+  }
+  /** every stage the run has won: its trainers beaten, its post-battle script run (once) -> true when anything changed the story */
+  function repair(c, api = cur0, fx = []) {
+    const S = SOf(c); if (!S || !c.run || c.replay) return false;
+    bind(c, api, fx);
+    let ran = false;
+    for (let i = 0; i < Math.min(c.run.cleared | 0, stageIds.length); i++) { setStageFlags(S, i); if (ensurePost(S, i, c.run.starter)) { ran = true; fx.push({ type: 'storyRepaired', stage: stageIds[i] }); } }
+    if (ran) {
+      for (const ch of B.chapters) if (!S.done.includes(ch.id) && B.done(ch, S)) S.done.push(ch.id);
+      const a = B.active(S); S.chapterId = a ? a.id : null; S.chapter = a ? B.chapters.indexOf(a) : B.chapters.length;
+      if (a && a.start && !(S.at && inArea(a.area, S.at.map))) S.at = clone(a.start);
+    }
+    return ran;
+  }
+
   /** THE MIGRATION / SKIP: a run with `cleared` stages won and no story state (a save of schema 1-4) -> the story state a player who played to there
    *  would have: every beat before the first stage still to win, in order, run headless; the stages' trainers beaten. Pure (the ROM's scripts). */
   function settle(run) {
@@ -209,7 +291,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     return { map: mp, x: w.x, y: w.y + 1, dir: 'down' };
   }
   function enterNode(c, nodeId, api, fx, { atNode = false } = {}) {
-    const S = SOf(c); bind(c, api, fx);
+    const S = SOf(c); repair(c, api, fx); bind(c, api, fx);
     const a = B.active(S);
     if (!a || !a.walk) return false;
     // only for a chapter with no start of its own (a chapter's designed start, e.g. Violet's gate with its EXP. SHARE scene, is never bypassed)
@@ -349,15 +431,22 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   }
   function battleDone(c, result, api, fx) {
     const S = bind(c, api, fx);
+    if (result === 'won' && c.owBattle && S && !c.replay) markPost(S, c.owBattle.stage);    // the overworld's own script goes on into the post-battle script
     c.owBattle = null; c.scene = 'ow';
     handle(c, town.battleDone(c.ow, S, result), api, fx);
   }
   function stageCleared(c, i, fromOw) {
     const S = SOf(c); if (!S) return;
     bind(c, cur0, []);
+    const before = stageTrainers(i).length > 0 && stageTrainers(i).every((t) => flagGet(S, ops.trainerFlag(t)));
+    if (fromOw) { setStageFlags(S, i); return; }                    // the overworld's script goes on with the result (battleDone; a reload: repair)
+    if (!before && !(S.post || []).includes(stageIds[i])) {
+      // the first win, on the world map: each battle beat of the stage played headless with its battle WON (its trainers not beaten yet, so the
+      // trainerbattle is fought and its continue script runs -- the flags set first sent it down the "already beaten" branch: the Pewter bug)
+      for (const b of B.beats) if (b.stage && stageIdx(b.stage) === i && b.kind === 'battle') runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i });
+      markPost(S, i);
+    } else ensurePost(S, i, c.run.starter);                         // a stage beaten before (a replay): its script only if it never ran
     setStageFlags(S, i);
-    if (fromOw) return;
-    for (const b of B.beats) if (b.stage && stageIdx(b.stage) === i && b.kind === 'battle') runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i });
     for (const ch of B.chapters) if (!S.done.includes(ch.id) && B.done(ch, S)) S.done.push(ch.id);
     const a = B.active(S); S.chapterId = a ? a.id : null; S.chapter = a ? B.chapters.indexOf(a) : B.chapters.length;
     if (a && a.start && !(S.at && inArea(a.area, S.at.map))) S.at = clone(a.start);
@@ -386,6 +475,6 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     }
     return v;
   }
-  return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx,
+  return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
     state: SOf, stops: () => stops.slice(), owIdle: (c) => !!c.ow && !town.running(c.ow) && !c.ow.pending && !c.replay && !c.owBattle, FADE_STEPS };
 }

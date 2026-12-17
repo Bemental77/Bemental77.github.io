@@ -205,6 +205,7 @@ node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == 
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
 node tools/pokemonTactics_story_johto_test.mjs       # JOHTO: the Emerald table + Johto beat file vs the contract, every beat script walked, New Bark .. Falkner played (PNGs), 3 starters, Johto saves k=0..6
 node tools/pokemonTactics_story_migration_test.mjs   # save schema 5: schemas 1-4 load, story packing, CONTINUE settles a run of k stages
+node tools/pokemonTactics_story_pewter_test.mjs      # a won story battle runs its ROM post-battle script by every path (Brock, Misty, Falkner); broken saves repaired
 TACTICS_PORT=11300 TACTICS_CDP=12500 TACTICS_BROWSER=1 node tools/pokemonTactics_story_phone_test.mjs   # the opening replayed on the page at 390x844: same state + pictures as Node
 ```
 
@@ -290,6 +291,15 @@ checks both and that no other file of the game writes the number.
   nearest neighbour (2560x1080 and 1920x1080: 1620x1080), not the whole-number scale under it; and EXPORT SAVE also gives a SAVE LINK ("or when exporting - it
   can provide a link"): the save rides inside the link's #fragment (deflated, never sent to the server), shared from a phone's share sheet or copied on a PC; opening
   it on any device loads that save (the runs it replaces are kept aside). Export save / Import save buttons in the page bar on a wide window.
+- **v1.0.4** (2026-12-16): Pewter's gym guide no longer walks you back to Brock after he is beaten (the owner: "I got the bolderbadge and the guyu
+  blocking to cerulean is still bringin me to brock"). A won story battle now runs its ROM post-battle script (the trainerbattle's continue script:
+  Brock's sets Pewter's scene var 0x406C to 1, which retires the guide's coord events and starts the Running Shoes scene) by EVERY path: in the
+  overworld, from the world map's stage row (it used to set the trainer flags first, so the script took the "already beaten" branch: Brock and
+  Misty lost their badge scripts there), and after a reload in the battle or on its result screens (the waiting overworld script was lost with the
+  page). A save that already lost a script is repaired on CONTINUE: each stage won whose script's effects are missing from the story state (running
+  it would move a story var forward, none back, or set a flag not set) has it run once (`S.post` records the stages done, so nothing runs twice).
+  The story save also keeps the flags above its bitset (SoulGold's private trainer flags, 0x10000 + trainer), which were dropped before.
+  Test: `node tools/pokemonTactics_story_pewter_test.mjs`.
 - **v1.0.2**: wild Pokemon start near the squad (2026-12-16; the owner: "boy the wild pokemon sure start very far away"): in a wild
   battle each wild Pokemon starts 2 to 4 walking steps from the nearest squad cell, never next to it, preferring the ROM's tall grass
   (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).

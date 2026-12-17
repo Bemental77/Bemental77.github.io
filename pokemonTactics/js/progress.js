@@ -12,7 +12,8 @@
 //         (run.at, member hp, story/wild battles) + items (run.bag, battle.bag, each member's held item) + the zone (run.region: 'johto', 'kanto', ...);
 //         schemas 1, 2 and 3 are MIGRATED on load (an empty bag, nothing held; the zone 'johto', the only one before the zones), never refused;
 //         schema 5 = THE STORY: run.story = { [zone]: { v: 1, vars: { hexKey: u16 }, flags: base64 bitset, seen: [beat ids], chapter, log: [[scriptAddr,
-//         textAddr]], at, done, carded, items, chapterId } } (packStory / unpackStory: the model keeps the open shape, story_mode.js); a schema-4 save
+//         textAddr]], at, done, carded, items, chapterId, post: [the stage ids whose ROM post-battle script has run: story_mode.js ensurePost],
+//         hi: [set flags above the bitset: an engine's private trainer flags] } } (packStory / unpackStory: the model keeps the open shape, story_mode.js); a schema-4 save
 //         becomes schema 5 with run.story = {} (pure, never refused): the campaign settles the zone's story from run.cleared on Continue (story_mode.js
 //         settle: the ROM's own scripts run headless);
 //         schema 6 = schema 5 + [mart] run.money, run.box (the PC), member.nick, run.dex { seen, caught }, run.repel, run.center (migrateCatch;
@@ -306,7 +307,10 @@ export function packStory(S) {
   for (const k of Object.keys(S.flags || {})) { const f = +k; if (S.flags[k] && f >= 0 && f < STORY_FLAGS) bytes[f >> 3] |= 1 << (f & 7); }
   const vars = {}; for (const k of Object.keys(S.vars || {})) { const v = S.vars[k] & 0xffff; if (v) vars[(+k).toString(16)] = v; }
   const out = { v: 1, vars, flags: bitsToB64(bytes), seen: (S.seen || []).slice(), chapter: S.chapter | 0, log: (S.log || []).map((e) => [e[0] | 0, e[1] | 0]) };
-  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng']) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
+  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'post']) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
+  // the flags above the bitset (an engine's private trainer flags, 0x10000 + trainer: script_ops_emer.js) were dropped here before the Pewter fix: kept as a list
+  const hi = Object.keys(S.flags || {}).map(Number).filter((f) => S.flags[f] && f >= STORY_FLAGS && f <= 0xfffff).sort((a, b) => a - b);
+  if (hi.length) out.hi = hi;
   return out;
 }
 /** A saved story state back in the model's shape, or null when it is not one (the run keeps going: its story is settled again). Pure. */
@@ -314,13 +318,15 @@ export function unpackStory(P) {
   if (!P || typeof P !== 'object' || P.v !== 1 || typeof P.flags !== 'string' || !P.vars || typeof P.vars !== 'object' || !Array.isArray(P.seen)) return null;
   const bits = b64ToBits(P.flags); if (!bits) return null;
   const flags = {}; bits.forEach((b, i) => { for (let k = 0; k < 8; k++) if (b & (1 << k)) flags[i * 8 + k] = 1; });
+  if (Array.isArray(P.hi)) for (const f of P.hi) if (Number.isInteger(f) && f >= STORY_FLAGS && f <= 0xfffff) flags[f] = 1;
   const vars = {};
   for (const k of Object.keys(P.vars)) { const id = parseInt(k, 16), v = P.vars[k]; if (!(id >= 0 && id <= 0xffff) || !Number.isInteger(v) || v < 0 || v > 0xffff) return null; if (v) vars[id] = v; }
   if (!P.seen.every((x) => typeof x === 'string')) return null;
   const log = Array.isArray(P.log) ? P.log.filter((e) => Array.isArray(e) && e.length === 2 && e.every(Number.isInteger)) : [];
   return { vars, flags, rng: Number.isInteger(P.rng) ? P.rng : 1, seen: P.seen.slice(), log, snaps: {}, chapter: P.chapter | 0, done: Array.isArray(P.done) ? P.done.filter((x) => typeof x === 'string') : [],
     carded: Array.isArray(P.carded) ? P.carded.filter((x) => typeof x === 'string') : [], items: P.items && typeof P.items === 'object' ? { ...P.items } : {},
-    at: P.at && typeof P.at === 'object' ? P.at : null, chapterId: typeof P.chapterId === 'string' ? P.chapterId : null };
+    at: P.at && typeof P.at === 'object' ? P.at : null, chapterId: typeof P.chapterId === 'string' ? P.chapterId : null,
+    ...(Array.isArray(P.post) ? { post: P.post.filter((x) => typeof x === 'string') } : {}) };
 }
 /** A schema-4 record in the schema-5 shape: no story state yet (run.story = {}: the campaign settles it from run.cleared). Pure, never refused. */
 export function migrateStory(s) {
