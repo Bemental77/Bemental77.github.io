@@ -560,7 +560,7 @@ before the state exists, setting each wild unit's `anchor` to a cell 2..4 walkin
 the squad cells are computed exactly as `createState` places side 0, so `createState` spawns each wild unit on its anchor). `key` = the field id and the drawn
 foes, so the cells follow the encounter, not the battle seed. Without `'near'` in `feat` (a battle saved before it, or plain) the wild units keep the
 field's foe cell: same units, same hash (`tools/pokemonTactics_wildnear_test.mjs` pins origin/prod's hashes). Trainer stages are untouched.
-**The rule feature `rout`** *([blockers:rout], v1.0.4; RULES.md "Objectives")*. No sim rule reads it: `genre_stage.js applyStage(pack, { ..., feat })`
+**The rule feature `rout`** *([blockers:rout], v1.0.5; RULES.md "Objectives")*. No sim rule reads it: `genre_stage.js applyStage(pack, { ..., feat })`
 takes the manifest objective through `objective.js specOf(spec, feat)`, which turns a DEFEAT (`{ kind: 'boss' }`) into ROUT (`null`) when `feat`
 holds `'rout'`; every other objective is unchanged. The stage game is built for the battle's own features (`stageGame(..., feat)`), so a battle
 saved without `'rout'` rebuilds its boss objective and replays to the same hash. The world-map stage preview (campaign.js `stagePreview`)

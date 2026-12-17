@@ -307,9 +307,15 @@ checks both and that no other file of the game writes the number.
   (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).
   Also in v1.0.2: a volume control one click away in the page bar (mute + master slider, the same setting as the SOUND panel) and a
   better fullscreen on a PC (the owner: "having the volume slider handy and full screen can be improved on pc").
-- **v1.0.4**: every boss battle is a ROUT (2026-12-16; the owner: "all pokemon need to die... duh"): the story stages that were DEFEAT
+- **v1.0.5**: every boss battle is a ROUT (2026-12-16; the owner: "all pokemon need to die... duh"): the story stages that were DEFEAT
   (Falkner, Sage Li, Brock, the Mt. Moon fossil trainer, Misty) are won only when every foe is down (rule feature `rout`, RULES.md
   "Objectives"; a battle saved before it keeps its DEFEAT). Test: `node tools/pokemonTactics_blockers_test.mjs`.
+  Also in v1.0.5, THE QUEST TRACKER (the owner, after Route 3 west -- HOLD THE MARK 7 TURNS -- was won with foes standing: "maybe a tiny little
+  quota or quest tracker"): the turn tag carries the battle's goal on its own row, in the player's and the foe's phase -- DEFEAT ALL FOES,
+  REACH THE MARK, HOLD THE MARK, SURVIVE -- over its live progress (TURN a/b of a defend / survive stage, FOES n still standing). It sits in the
+  corner the turn tag already picks (the one clear of the cursor, the selected unit, the unit window and an open menu; in the foe's phase never the
+  top edge, where the NEXT strip is). VICTORY says why the battle was won: ALL FOES DEFEATED, REACHED THE MARK, HELD THE MARK 7 TURNS,
+  SURVIVED n TURNS. Seize / defend / survive rules are unchanged. Test: `node tools/pokemonTactics_tracker_test.mjs`.
 
 ## v1
 

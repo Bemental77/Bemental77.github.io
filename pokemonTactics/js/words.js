@@ -219,6 +219,20 @@ export const WORDS = Object.freeze({
   txAlly: 'ALLY {n}',
   txFoe: 'FOE {n}',
   txTurn: 'TURN {a}/{b}',
+  // [tracker:words] begin -- THE QUEST TRACKER (genre.js tracker): the goal row on the turn tag, every phase of a campaign battle (owner, v1.0.4: "maybe a
+  // tiny little quota or quest tracker"); its live progress is the tag's own TURN a/b (defend / survive) and FOES n (foes still standing)
+  trkRout: 'DEFEAT ALL FOES',
+  trkBoss: 'DEFEAT',                     // a DEFEAT battle saved before 'rout': followed by the boss's ROM species name (genre.js)
+  trkSeize: 'REACH THE MARK',
+  trkDefend: 'HOLD THE MARK',
+  trkSurvive: 'SURVIVE',
+  // WHY the battle was won, under VICTORY (model.js clear banner): a defend / survive win with foes standing is never a surprise
+  whyRout: 'ALL FOES DEFEATED',
+  whyBoss: 'DEFEATED',                   // after the boss's ROM species name
+  whySeize: 'REACHED THE MARK',
+  whyDefend: 'HELD THE MARK {n} TURNS',
+  whySurvive: 'SURVIVED {n} TURNS',
+  // [tracker:words] end
   txSpeedRow: 'SPEED {n}x',
   txSpeedSkip: 'SPEED SKIP',
   txRewind: 'REWIND {n}',

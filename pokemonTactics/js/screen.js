@@ -623,8 +623,11 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
   // the turn tag (Fire Emblem's phase/turn box): TURN n and FOES k, then READY a/b (ENEMY, or FOE RANGE while a foe's reach shows). model.js puts it
   // in the corner that covers neither the cursor nor the selected unit nor an open window.
   function drawTurnTag(f, t) {
-    const w = t.w || 84, x = t.left ? 8 : SCREEN_W - 8 - w, y = t.place === 'top' ? 10 : SCREEN_H - 10 - 26;
-    ui.drawWindow(f, x, y, w, 26);
+    const w = t.w || 84, th = t.h || 26, x0 = t.left ? 8 : SCREEN_W - 8 - w, y0 = t.place === 'top' ? 10 : SCREEN_H - 10 - th;
+    ui.drawWindow(f, x0, y0, w, th);
+    // [tracker] the quest tracker: the objective on its own row over TURN / FOES (genre.js tracker), in the ROM's blue
+    if (t.goal) { h.textCentre(f, h.fitFont(t.goal, w - 2, ['small', 'smallNarrow']), t.goal, x0 + w / 2, y0 - 3, COL.blue); }
+    const x = x0, y = t.goal ? y0 + th - 26 : y0;
     if (t.foes) { h.text(f, 'small', t.lines[0], x + 1, y - 3); h.textRight(f, 'small', t.foes, x + w - 1, y - 3, TEXT.red); }
     else h.textCentre(f, 'small', t.lines[0], x + w / 2, y - 3);
     h.textCentre(f, 'small', t.lines[1], x + w / 2, y + 10, t.peek || t.side !== 0 ? TEXT.red : TEXT.dark);

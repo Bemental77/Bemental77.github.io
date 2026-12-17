@@ -22,7 +22,7 @@ function run(st, mine, turns = 40) {
   return st;
 }
 const endTurn = () => ({ t: 'end' });
-/** [blockers:rout] campaign model `cc` as a battle saved before the rule feature 'rout' (v1.0.4): the same stage begun under its features minus 'rout' */
+/** [blockers:rout] campaign model `cc` as a battle saved before the rule feature 'rout' (v1.0.5): the same stage begun under its features minus 'rout' */
 function savedBeforeRout(cc) {
   cc.battle.feat = cc.battle.feat.filter((f) => f !== 'rout');
   cc.inner = G.C.stage(cc).game.tactics.begin(cc.battle.seed, { seed: cc.battle.seed });
@@ -88,7 +88,7 @@ function savedBeforeRout(cc) {
 }
 /* 6. the content: the manifest's objectives, the boss names, Route 30's 4 foes, Route 31's 2 extra wild Pokemon */
 {
-  // [blockers:rout] v1.0.4: a NEW battle on a DEFEAT stage is a ROUT (every foe down); a battle saved before the rule feature 'rout' keeps its DEFEAT
+  // [blockers:rout] v1.0.5: a NEW battle on a DEFEAT stage is a ROUT (every foe down); a battle saved before the rule feature 'rout' keeps its DEFEAT
   const vn = campaignStage('violet-gym', { seed: 1 });
   c.ok(!vn.inner.sim.objective && G.C.stage(vn).game.env.bossName === null, 'Violet Gym, a new battle: ROUT (no boss objective, no boss name)', J(vn.inner.sim.objective));
   const sn = campaignStage('sprout3', { seed: 1 });

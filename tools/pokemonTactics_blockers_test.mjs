@@ -1,4 +1,4 @@
-// tools/pokemonTactics_blockers_test.mjs -- v1.0.4, the owner's "all pokemon need to die... duh": under the rule feature 'rout' every story
+// tools/pokemonTactics_blockers_test.mjs -- v1.0.5, the owner's "all pokemon need to die... duh": under the rule feature 'rout' every story
 // stage whose manifest objective is DEFEAT (boss) is a ROUT (every foe down), both regions; a battle saved without 'rout' keeps its DEFEAT; the
 // boss down alone does not end the battle; Brock played through the Kanto overworld is won only with every foe down.
 //   node tools/pokemonTactics_blockers_test.mjs

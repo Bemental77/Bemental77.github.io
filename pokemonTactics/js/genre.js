@@ -303,6 +303,23 @@ export function createGenre(env, api) {
     if (kindOf(ob) === 'boss') { const b = s.units.find((u) => u.id === ob.unit); if (b) out.boss = { name: env.bossName || env.foeName, species: b.species, mon: env.speciesName(b.species) }; }
     return out;
   }
+  // [tracker] begin -- THE QUEST TRACKER: the objective and its live progress on the turn tag (model.js), in every phase of a campaign battle (never
+  // VERSUS). -> { goal, turn } (goal: the row over TURN / FOES; turn: the tag's TURN line, TURN a/b of a defend / survive objective's own turns) or null.
+  const TRK = Object.freeze({ rout: 'trkRout', boss: 'trkBoss', seize: 'trkSeize', defend: 'trkDefend', survive: 'trkSurvive' });
+  const WHY = Object.freeze({ rout: 'whyRout', boss: 'whyBoss', seize: 'whySeize', defend: 'whyDefend', survive: 'whySurvive' });
+  const bossMon = (s) => { const ob = s.objective, b = ob && ob.kind === 'boss' ? s.units.find((u) => u.id === ob.unit) : null; return b ? env.speciesName(b.species) : ''; };
+  function tracker(m) {
+    if (VS || !env.campaign || !m.sim) return null;
+    const s = m.sim, k = kindOf(s.objective), timed = k === 'defend' || k === 'survive';
+    return { goal: k === 'boss' ? word(TRK[k]) + ' ' + bossMon(s) : word(TRK[k]), turn: timed ? word('txTurn', { a: Math.min(s.turn, s.objective.turns | 0), b: s.objective.turns | 0 }) : word('turn', { n: s.turn }) };
+  }
+  /** WHY a campaign battle was won (the VICTORY banner's second line), by the objective it was played under; null in VERSUS / a quick battle. */
+  function why(m) {
+    if (VS || !env.campaign || !m.sim) return null;
+    const s = m.sim, k = kindOf(s.objective);
+    return k === 'boss' ? bossMon(s) + ' ' + word(WHY[k]) : word(WHY[k], k === 'defend' || k === 'survive' ? { n: s.objective.turns | 0 } : {});
+  }
+  // [tracker] end
   function terrainWin(m, v) {
     const s = m.sim, c = m.cursor, u = s.units.find((x) => x.alive && x.cell === c) || null;
     const fx = cellFx(s, c, u, typesOf);
@@ -377,5 +394,5 @@ export function createGenre(env, api) {
     v.mode = m.mode;
   }
 
-  return { fresh, T, mapRows, mapPick, pressEarly, press, pointer, beforeCmd, afterEvents, anim, tick, onNewGame, restore, saveOf, view, refreshDanger, limit, rewindWhy };
+  return { fresh, T, mapRows, mapPick, pressEarly, press, pointer, beforeCmd, afterEvents, anim, tick, onNewGame, restore, saveOf, view, refreshDanger, limit, rewindWhy, tracker /* [tracker] */, why /* [tracker] */ };
 }

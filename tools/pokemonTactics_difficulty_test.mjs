@@ -32,7 +32,9 @@ for (const id of Object.keys(CURVE.johto)) {
   if (p.foeCap) c.eq(fo.length, Math.min(p.foeCap, ff.length), id + ': foeCap ' + p.foeCap + ' (without the curve: ' + ff.length + ' foes)');
   if (p.levels) c.ok(fo.every((u) => u.level >= p.levels[0] && u.level <= p.levels[1]) && Math.max(...fo.map((u) => u.level)) === p.levels[1], id + ': foe levels inside ' + J(p.levels) + ' (' + J(fo.map((u) => u.level)) + '; without: ' + J(ff.map((u) => u.level)) + ')');
   if (p.ai) c.ok(p.ai.every((t, k) => !t || on.env.aiTags.trainers[k] === t), id + ': AI tags ' + J(on.env.aiTags.trainers) + ' (without: ' + J(off.env.aiTags.trainers) + ')');
-  c.ok(J(on.env.objective) === J(off.env.objective) || (on.env.objective && off.env.objective && on.env.objective.kind === off.env.objective.kind), id + ': the objective is the stage\'s own (' + J(on.env.objective && on.env.objective.kind) + ')');
+  // [blockers:rout] a DEFEAT (boss) stage is played as a ROUT under 'rout' (v1.0.5): its objective is none (every foe down); the rest are the stage's own
+  const bossRout = off.env.objective && off.env.objective.kind === 'boss' && RULE_FEATURES.includes('rout') && on.env.objective === null;
+  c.ok(bossRout || J(on.env.objective) === J(off.env.objective) || (on.env.objective && off.env.objective && on.env.objective.kind === off.env.objective.kind), id + ': the objective is the stage\'s own (' + J(on.env.objective && on.env.objective.kind) + (bossRout ? ', DEFEAT played as ROUT' : '') + ')');
 }
 c.eq(foesOf(campaignStage('route30', { seed: 1 }).inner.sim).length, 3, 'a new campaign battle on Route 30 is the curve\'s (3 foes)');
 

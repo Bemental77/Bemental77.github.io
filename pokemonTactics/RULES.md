@@ -540,13 +540,17 @@ miss ignores AVO. Elevation 0 and 15 are the ROM's "any level" and never count a
 | Objective | Win | Lose |
 |---|---|---|
 | ROUT (default; old saves) | every foe down | every unit of yours down |
-| DEFEAT (boss; only a battle saved before v1.0.4) | the trainer's STRONGEST Pokemon (the highest level, ties to the later one: the BOSS) down; the others may still stand | routed |
+| DEFEAT (boss; only a battle saved before v1.0.5) | the trainer's STRONGEST Pokemon (the highest level, ties to the later one: the BOSS) down; the others may still stand | routed |
 | SURVIVE n TURNS | the start of your phase on turn n+1 | routed |
 | HOLD THE MARK n TURNS (defend) | as SURVIVE | routed, or a foe on the mark when a phase ends |
 | SEIZE | a unit of yours ends its action on the mark | routed |
 
 The objective is shown as a banner when the battle opens and on STATUS (map menu), with the turn count, ALLY n, FOE n and every unit by Speed.
-**Every boss battle is a ROUT (v1.0.4, rule feature `rout`; the owner: "all pokemon need to die... duh").** The stages the manifest marks DEFEAT
+**The quest tracker (v1.0.5).** In a campaign battle the turn tag also carries the goal, in both phases: DEFEAT ALL FOES (a ROUT), REACH THE MARK,
+HOLD THE MARK, SURVIVE (DEFEAT + the boss's ROM name for a battle saved before `rout`), over TURN a/b (defend / survive: the objective's own turns;
+else TURN n) and FOES n (the foes standing). The VICTORY banner's second line says why the battle was won: ALL FOES DEFEATED, REACHED THE MARK,
+HELD THE MARK n TURNS, SURVIVED n TURNS (or the boss's name + DEFEATED). VERSUS and the quick battle have no tracker.
+**Every boss battle is a ROUT (v1.0.5, rule feature `rout`; the owner: "all pokemon need to die... duh").** The stages the manifest marks DEFEAT
 (Violet Gym / Falkner, Sprout Tower 3F / Sage Li, Pewter Gym / Brock, Mt. Moon B2F / the fossil trainer, Cerulean Gym / Misty) are won only when
 every foe is down; STATUS and the opening banner say DEFEAT ALL FOES. DEFEAT stays in the engine (objective.js `boss`) ONLY for a battle saved
 before `rout`, which resumes and replays under the objective it began with. No new battle uses it.
@@ -908,4 +912,6 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   in place of flashes and cuts between screens and boxes, a Pokemon turning to its chosen facing; the version on the start screen.
 - **v1.0.2**: wild Pokemon start 2 to 4 walking steps from the squad ("Wild placement", rule feature `near`).
 - **v1.0.3**: PC fullscreen fills the screen; EXPORT SAVE also gives a save link (README.md "v1.0.3").
-- **v1.0.4**: every boss stage is a ROUT, every foe down ("Objectives", rule feature `rout`).
+- **v1.0.4**: a won story battle runs its ROM post-battle script by every path (Pewter's gym guide after Brock; README.md "v1.0.4").
+- **v1.0.5**: every boss stage is a ROUT, every foe down ("Objectives", rule feature `rout`); the QUEST TRACKER: the goal and its progress on the
+  turn tag in every phase, and VICTORY says why the battle was won ("Objectives").
