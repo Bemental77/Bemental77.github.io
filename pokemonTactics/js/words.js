@@ -392,6 +392,7 @@ export const WORDS = Object.freeze({
   chapterNo: 'CHAPTER {n}',              // the chapter card's label over the ROM section name (FFT)
   storyRow: 'STORY',                     // world-map menu: walk the chapter waiting at this node
   storyLater: 'NOT YET',                 // a ROM trainer whose stage comes later in the campaign order
+  storyLaterChapter: 'FINISH THIS CHAPTER FIRST',   // (the Nugget Bridge fix) NOT YET's second line when that stage is a later chapter's
   storyNoStage: 'NO BATTLE HERE',        // a ROM trainer with no campaign stage
   ow_chronicle: 'CHRONICLE',
   ow_party: 'PARTY',

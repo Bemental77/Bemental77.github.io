@@ -42,7 +42,7 @@ export function createFacingView(env, api) {
   function wait(m, u, cmd = null) {
     if (!on(m)) return false;
     m.mode = 'face'; m.menu = { cursor: 0 };
-    m.fh = { unit: u.id, dir: Number.isInteger(u.face) ? u.face : 0, ...(cmd ? { cmd: { ...cmd } } : {}), ...(ptr ? { ptr: true } : {}) };
+    m.fh = { unit: u.id, dir: Number.isInteger(u.face) && u.face >= 0 && u.face <= 3 ? u.face : 0, ...(cmd ? { cmd: { ...cmd } } : {}), ...(ptr ? { ptr: true } : {}) };
     return true;
   }
   function confirm(m) { const id = m.fh.unit, d = m.fh.dir, c = m.fh.cmd; m.fh = null; api.apply(m, c ? { ...c, face: d } : { t: 'wait', unit: id, face: d }); api.afterAct(m); }

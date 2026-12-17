@@ -89,6 +89,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     rom, ops, world, beats: B,
     names: () => (cur ? cur.names : { player: '', rival: '' }),
     hooks: {
+      holdCoord: (ow, S, ci) => holdCoord(ow, S, ci),   // (the Nugget Bridge fix)
       givemon: (species, level) => { if (cur && !cur.replay) cur.given.push({ species, level }); return 0; },
       name: (b) => {
         if (b.species) return speciesName(b.species);
@@ -450,7 +451,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   /** the first of `places` the player can walk from (stuckAt) -> a copy, or null */
   const firstFree = (S, ...places) => { for (const p of places) if (p && !stuckAt(S, p)) return clone(p); return null; };
   function enterNode(c, nodeId, api, fx, { atNode = false, chapter: chapterId = null } = {}) {
-    const S = SOf(c); repair(c, api, fx); bind(c, api, fx);   // (merge: the Pewter fix) every won stage's ROM post-battle script run once
+    const S = SOf(c); repair(c, api, fx); bind(c, api, fx); held.clear();   // (merge: the Pewter fix) every won stage's ROM post-battle script run once
     // [story:parts] a side chapter named by the STORY row: walked from its start; the world map again when its `until` holds (progress)
     const side = chapterId ? B.sides(S).find((ch) => ch.id === chapterId && ch.node === nodeId) : null;
     if (side) {
@@ -483,6 +484,26 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   function stageOpen(c, i) {
     const S = SOf(c); if (!S) return true;
     return !B.stageGate(stageIds[i], S);
+  }
+
+  /* ---- (the Nugget Bridge fix; the owner: "I am able to get a nugget over and over and the rocket member keeps saying join rocket over and over and
+     the game says "not yet" soft locked again") a step trigger whose battle was refused (its stage comes later: Route 24's Rocket is the next chapter's
+     boss) is held while that stage still waits: one step back and the note, not the ROM's scene again. Kept for this walk only (every STORY / CONTINUE
+     starts fresh), and dropped as soon as the stage may be fought. ---- */
+  const held = new Map();
+  const coordKey = (m, ci) => m.group + '.' + m.num + '#' + ci;
+  function holdCoord(ow, S, ci) {
+    const c = cur && cur.c, k = coordKey(ow.map, ci);
+    if (!held.has(k) || !c || !c.run || (cur && cur.replay)) return false;
+    const i = held.get(k);
+    if (i <= c.run.cleared || sideOpen(i, S)) { held.delete(k); return false; }
+    return true;
+  }
+  /** NOT YET, and when the stage is another chapter's: "FINISH THIS CHAPTER FIRST" (Cerulean's Misty before the bridge's Rocket) */
+  function laterNote(i, S, api) {
+    const a = api.word('storyLater'), ch = B.chapters.find((x) => (x.stages || []).includes(stageIds[i]));
+    const here = S && (S.side || S.chapterId);
+    return ch && here && ch.id !== here ? { text: a, lines: [a, api.word('storyLaterChapter')] } : { text: a };
   }
 
   /* ---- the events of the overworld ---- */
@@ -525,8 +546,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
           }
         }
         if (!c.run || i < 0 || (i > c.run.cleared && !sideOpen(i, S))) {   // [story:side]
+          const t = c.ow && c.ow.trig;
+          if (i >= 0 && t && 'coord' in t) held.set(coordKey(c.ow.map, t.coord), i);   // (the Nugget Bridge fix) this step trigger is held while the stage waits
           const r = town.battleDone(c.ow, S, 'refuse');
-          c.owNote = { text: api.word(i < 0 ? 'storyNoStage' : 'storyLater') };
+          c.owNote = i < 0 ? { text: api.word('storyNoStage') } : laterNote(i, S, api);
           fx.push({ type: 'storyRefused', stage: i, trainer: e.tb.trainer });
           handle(c, r, api, fx); continue;
         }
@@ -535,6 +558,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         fx.push({ type: 'storyBattle', stage: i, trainer: e.tb.trainer });
         return;
       }
+      if (e.type === 'held') { const i = held.get(coordKey(e.map, e.coord)); c.owNote = laterNote(i, S, api); fx.push({ type: 'storyRefused', stage: i, held: true, coord: e.coord }); continue; }   // (the Nugget Bridge fix)
       if (e.type === 'stepped') { if (owStep(c, e, api, fx)) return; continue; }   // [ow-wild]
       if (e.type === 'map') { owMapChanged(c, e); continue; }                    // [ow-wild] the escape warp
       if (e.type === 'heal') api.heal();
