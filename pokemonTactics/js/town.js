@@ -205,6 +205,7 @@ export function createTown(env) {
       lock() {}, release() {},
       playerXY() { return [ow.player.x, ow.player.y]; },
       party() { return hooks.party ? hooks.party() : 1; },
+      partyMove(move) { return hooks.partyMove ? hooks.partyMove(move) : 6; },   // [story:johto-2] checkpartymove: the site's HM rule (story_mode.js)
       mart() { ow.events.push({ type: 'mart' }); },
     };
   }
@@ -250,10 +251,63 @@ export function createTown(env) {
   /* ---- the tiles ---- */
   const objAt = (ow, x, y) => ow.objs.find((o) => o.vis && !o.hidden && o.x === x && o.y === y && !(o.mv && o.mv.a && o.mv.a.kind === 'walk'));
   const warpAt = (ow, x, y) => { const m = mapOf(ow.map); return m.events.warps.find((w) => w.x === x && w.y === y) || null; };
+  // [story:surf] SURF in free roam: once the story holds the ROM's Surf HM (ops.surfItem, given by the ROM's own script into the story's items), water
+  // is walked; the step between the shore and the water crosses their heights (the game's surf mount / dismount). A waterfall stays a wall (Waterfall).
+  const isWater = (m, i) => (ops.waterBehaviors || []).includes(m.behavior[i]);
+  // [story:parts] the rows of a ROM multichoice list (ops.multichoiceLists: { list ptr, u8 count } entries; each row a { text ptr, func } MenuAction)
+  function multiRows(list) {
+    if (!ops.multichoiceLists || !(list >= 0 && list < (ops.multichoiceCount | 0))) return null;
+    const e = ops.multichoiceLists + 8 * list, p = u32(rom, e) - 0x08000000, n = rom[e + 4];
+    if (!(p > 0 && p < rom.length && n > 0 && n <= 16)) return null;
+    const out = [];
+    for (let i = 0; i < n; i++) { const t = u32(rom, p + 8 * i) - 0x08000000; out.push(t > 0 && t < rom.length ? t : -1); }
+    return out;
+  }
+  const surfOn = (S) => !!(S && ops.surfItem && S.items && (S.items[String(ops.surfItem)] | 0) > 0);
+  // [story:johto-rockets] begin -- the one-way walls: leaving `dir` through this cell's edge (into=false), or entering it from the opposite side
+  const EDGE = { up: ['n', 's'], down: ['s', 'n'], left: ['w', 'e'], right: ['e', 'w'] };
+  function edgeBlocked(ow, m, x, y, dir, into) {
+    if (!m.inside(x, y) || ow.tiles[x + ',' + y]) return false;
+    const e = ops.blockedEdges[m.behavior[y * m.width + x]];
+    return !!e && e.includes(EDGE[dir][into ? 1 : 0]);
+  }
+  // [story:johto-rockets] end
+  // [story:johto-rockets] begin -- a LOCKED door: a closed door tile with a sign (bg) on it whose own script lays that very tile (setmetatile x, y;
+  // the Goldenrod Underground's basement door, opened by the Basement Key) is a wall until the script has laid it (ow.tiles). Static walk of the
+  // sign's script (goto / call / the _if branches), memoized per map tile; no other door changes
+  const lockMemo = new Map();
+  function lockedDoor(ow, x, y) {
+    if (ow.tiles[x + ',' + y]) return false;
+    const key = ow.map.group + '.' + ow.map.num + ':' + x + ',' + y;
+    if (lockMemo.has(key)) return lockMemo.get(key);
+    const m = mapOf(ow.map), b = (m.events.bgs || []).find((q) => q.x === x && q.y === y && q.kind === 0);
+    let locked = false;
+    if (b && ops.args) {
+      const seen = new Set(), q = [addrOf(b.data)];
+      while (q.length && seen.size < 400 && !locked) {
+        let pc = q.shift();
+        while (pc > 0 && pc < rom.length && !seen.has(pc)) {
+          seen.add(pc);
+          const d = ops.args(rom, pc); if (!d) break;
+          const a = d.a || [];
+          if (d.name === 'setmetatile' && a[0] === x && a[1] === y) { locked = true; break; }
+          if (d.name === 'goto' || d.name === 'call') { if (a[0] > 0) q.push(a[0]); }
+          if (d.name === 'goto_if' || d.name === 'call_if') { if (a[1] > 0) q.push(a[1]); }
+          if (ops.terminal && ops.terminal(d.name) && !d.name.endsWith('_if')) break;
+          pc = d.next;
+        }
+      }
+    }
+    lockMemo.set(key, locked);
+    return locked;
+  }
+  // [story:johto-rockets] end
   function blockedAt(ow, x, y) {
     const m = mapOf(ow.map), i = y * m.width + x, t = ow.tiles[x + ',' + y];
     if (t ? t.c : m.collision[i]) return true;
-    if ((ops.waterBehaviors || []).includes(m.behavior[i])) return true;
+    if (isWater(m, i) && !(ow.surf && m.behavior[i] !== ops.waterfallBehavior)) return true;
+    if (ow.surf && (isWater(m, i) || (m.inside(ow.player.x, ow.player.y) && isWater(m, ow.player.y * m.width + ow.player.x)))) return !!objAt(ow, x, y);
+    // [story:surf] end
     const e = m.elevation[i], z = ow.player.z;
     if (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z) return true;
     return !!objAt(ow, x, y);
@@ -274,6 +328,7 @@ export function createTown(env) {
     return true;
   }
   function tryStep(ow, S, dir, run = false) {
+    ow.surf = surfOn(S);   // [story:surf]
     const p = ow.player, [dx, dy] = DXY[dir], m = mapOf(ow.map);
     p.dir = dir;
     const nx = p.x + dx, ny = p.y + dy;
@@ -292,9 +347,12 @@ export function createTown(env) {
     }
     const beh = m.behavior[ny * m.width + nx], ledge = ops.ledges && ops.ledges[beh];
     if (ledge) { if (ledge === dir && m.inside(nx + dx, ny + dy) && !blockedAt(ow, nx + dx, ny + dy)) p.walk = { dir, t: 0, frames: 32, tiles: 2, jump: true }; else ow.events.push({ type: 'bump', why: 'ledge' }); return; }
+    // [story:johto-rockets] a one-way wall (GetCollisionAtCoords' directional check): the step leaves through the cell's own blocked edge, or enters
+    // the next cell through its blocked edge (ops.blockedEdges; a cell a script has laid (ow.tiles) keeps none)
+    if (ops.blockedEdges && edgeBlocked(ow, m, p.x, p.y, dir, false) || ops.blockedEdges && edgeBlocked(ow, m, nx, ny, dir, true)) { ow.events.push({ type: 'bump', why: 'wall' }); return; }
     const dw = warpAt(ow, nx, ny);
     if (blockedAt(ow, nx, ny)) {
-      if (dw && !objAt(ow, nx, ny)) { warpTo(ow, S, dw); return; }                    // a door: walked into
+      if (dw && !objAt(ow, nx, ny) && !lockedDoor(ow, nx, ny)) { warpTo(ow, S, dw); return; }   // a door: walked into
       const here = warpAt(ow, p.x, p.y);
       if (here) { warpTo(ow, S, here); return; }                                      // a mat: pressed against the wall it lies on
       ow.events.push({ type: 'bump', why: 'wall' }); return;
@@ -334,7 +392,19 @@ export function createTown(env) {
     const vm = vmOf(ow, S);
     vm.start(addr, ctx);
     ow.trig = trig; ow.ff = false;
-    const ids = beatsOf.match(ow.map, trig, addr) || [];
+    let ids = beatsOf.match(ow.map, trig, addr) || [];
+    // [story:johto-2] one ROM trigger that is several beats (Whitney's object: her battle, then her Plainbadge; Jasmine's at the Lighthouse: the
+    // errand, then the medicine): the first not yet seen whose `requires` are all seen is the one playing; none ready: no new beat (the ROM's own
+    // script still runs: Whitney sobbing before her badge)
+    if (ids.length > 1) {
+      const ready = ids.filter((id) => { const b = beatsOf.byId(id); return b && (b.requires || []).every((r) => S.seen.includes(r)); });
+      const one = ready.find((id) => !S.seen.includes(id));
+      ids = one ? [one] : [];
+    }
+    // [story:johto-2] a ROM script runs whenever its trigger fires, and its own ROM checks may end it at once (Goldenrod's friend scene: var 0x40DE == 6
+    // from Route 34 on, the scene itself waits for Whitney's flag; Chuck's wife before his badge: "you can't use Fly without this city's Gym Badge"):
+    // it is that beat only once the beats it requires are seen
+    ids = ids.filter((id) => { const b = beatsOf.byId(id); return !b || S.seen.includes(id) || (b.requires || []).every((r) => S.seen.includes(r)); });
     for (const id of ids) {
       if (!S.seen.includes(id)) { S.seen.push(id); S.snaps[id] = { vars: { ...S.vars }, flags: { ...S.flags }, at: { map: { ...ow.map }, x: ow.player.x, y: ow.player.y, dir: ow.player.dir } }; ow.events.push({ type: 'seen', beat: id }); }
     }
@@ -349,7 +419,11 @@ export function createTown(env) {
     if (w) {
       if (w.kind === 'delay') ow.delay = w.frames;
       else if (w.kind === 'sound') ow.delay = w.frames;
-      else if (w.kind === 'choice') ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}) };
+      else if (w.kind === 'choice') {
+        ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}), ...(w.texts ? { texts: w.texts.slice() } : {}) };   // [story:parts] texts: a dynmultichoice's ROM rows
+        const rows = w.choice === 'multi' && !w.texts ? multiRows(w.list) : null;   // [story:parts] a ROM multichoice list's rows
+        if (rows) { ow.choice.texts = rows; ow.choice.n = rows.length; }
+      }
       else if (w.kind === 'stop') { ow.events.push({ type: 'stop', pc: w.pc, op: w.op }); vm.resume(); end(ow); }
       else if (w.kind === 'warp') { vm.resume(); end(ow); }
     } else end(ow);

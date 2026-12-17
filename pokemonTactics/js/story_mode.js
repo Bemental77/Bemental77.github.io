@@ -17,6 +17,7 @@ import { createTown, newStory, inArea, FADE_STEPS } from './town.js';
 import { loadBeats } from './beats.js';
 import { flagSet, varRaw } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
+import { MAX_ROSTER } from './progress.js';   // [story:wild]
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -36,7 +37,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   const trainerStage = new Map();
   // a stage trainer's ROM trainer ids: a FireRed rival meeting (t.rival: its three ids), SoulGold's rival (id 0 with the region's one `rival`: his three
   // ids, one per starter -- story.js rivalFor), else the trainer itself
-  const idsOf = (t) => (t.rival ? manifest.rivals[t.rival].trainer : t.id === 0 && manifest.rival ? manifest.rival.trainer : [t.id, ...(Array.isArray(t.also) ? t.also : [])]);   // `also`: the same battle's other ROM trainer (SoulGold's friend: 866 / 867 by the player's gender)
+  // `also` (v2) / `alias` ([story:parts]): the other ROM trainer ids the same battle has (SoulGold's friend: 866 / 867 by the player's gender; Pryce, one
+  // id per badge count): the ROM script picks one, the stage is the same; the stage fights t.id
+  const idsOf = (t) => (t.rival ? manifest.rivals[t.rival].trainer : t.id === 0 && manifest.rival ? manifest.rival.trainer : [t.id, ...(Array.isArray(t.also) ? t.also : []), ...(Array.isArray(t.alias) ? t.alias : [])]);
   manifest.stages.forEach((s, i) => { for (const t of s.trainers || []) for (const tid of idsOf(t)) if (!trainerStage.has(tid)) trainerStage.set(tid, i); });
   // (integrated v1) a stage's `storyTrainers`: ROM trainers whose overworld battle hands off to the stage although its battle map does not field them
   // (Sprout Tower 2F: rules v3 fields Sage 491 alone -- the SEIZE stage -- while the story's alt trigger, object 2, is Sage 222)
@@ -44,6 +47,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   const stageTrainers = (i) => (manifest.stages[i].trainers || []).flatMap(idsOf);
   // trainers whose scripted battle has no stage (beat file `noStage`, none today: SoulGold's friend has its stage since schema 6): the ROM's script goes on as if won
   const noStage = new Set(beatFile.noStage || []);
+  const wildJoin = new Set(beatFile.wildJoin || []);   // [story:wild]
   const starters = manifest.starters || null;
 
   // the hooks see the model of the call in progress (set by each entry point; never kept between calls)
@@ -85,7 +89,14 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       },
       // [story:full-2] SITE RULE (RULES.md "The story"): an HM is a field key, not a move slot -- checkpartymove answers with the first roster member whose
       // species can learn the move by the ROM's TM/HM table while that HM is in the story bag (the script itself checks the badge); 6: none
-      partyMove: (move) => (cur && cur.c && cur.c.run && Array.isArray(cur.c.run.roster) && fieldMove ? fieldMove(cur.c.run.roster, move, cur.S.items || {}) : 6),
+      // [story:johto-rockets] (merged with story:johto-2's rule) a ROM whose ops table has no machine items (SoulGold's emer table: no tmItem0) names its
+      // field moves in ops.fieldMoves: usable when the bag holds that HM and its badge flag is set
+      partyMove: (move) => {
+        const k = cur && cur.c && cur.c.run && Array.isArray(cur.c.run.roster) && fieldMove ? fieldMove(cur.c.run.roster, move, cur.S.items || {}) : 6;
+        const fm = ops.fieldMoves && ops.fieldMoves[move];
+        if (k !== 6 || !fm || !cur || !cur.S) return k;
+        const S = cur.S; return (S.items && (S.items[String(fm.item)] | 0) > 0) && (!fm.flag || !!(S.flags && S.flags[fm.flag])) ? 0 : 6;
+      },
     },
   });
   const names = (c) => ({ player: (c.me && c.me.name) || cur0.word('playerDefault'), rival: rivalName() });
@@ -131,7 +142,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     // [story:full-2] the hooks (the story bag, the party) read the state being run and ITS run (`run`: the party a field move is checked on), never
     // the model of the last call (a stale one answered Cut's checkpartymove from another run's party)
     const keep = cur; cur = { c: { run }, S, names: keep ? keep.names : { player: '', rival: '' }, given: [], replay: false, fx: [] };
-    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' ? 1 : w.def | 0);   // the run's own starter
+    // [story:parts] b.answers: the answers, in order, a headless run gives the beat's list choices (a quiz whose ROM default asks again: Blackthorn's Elder)
+    const ans = Array.isArray(b.answers) ? b.answers.slice() : null;
+    const answer = (w) => (w.choice === 'starter' ? Math.max(0, w.values.indexOf(pick)) : w.choice === 'yesno' ? 1 : ans && ans.length ? ans.shift() | 0 : w.def | 0);   // the run's own starter
     const battle = (w) => { const i = trainerStage.get(w.tb ? w.tb.trainer : -1); return i === undefined || won(i) ? 'won' : null; };
     let r = town.runHeadless(ow, S, addr, ctx, { trig, follow: false, answer, battle });
     // [story:full-2] a beat's `chain`: the triggers the player sets off next on the same map, run on at once (no map load between: the temp flags a
@@ -269,6 +282,16 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         const node = (B.chapterOf(S.side || S.chapterId) || {}).node;
         if (c.replay) { handle(c, town.battleDone(c.ow, S, 'won'), api, fx); continue; }
         if (!c.run || !api.toWild || !node || !api.toWild(node, [{ species: e.tb.wild.species, level: e.tb.wild.level }], { recruit: !e.tb.resultVar /* [story:full-2] the Tower ghost */ })) {
+          // [story:wild] (v3 merge) a zone whose beat file has a `wildJoin` list (Johto's Rockets' span: the red Gyarados, the hideout's Electrodes)
+          // and no wild field on the chapter's node: the ROM script goes on as after a won battle, and a species the list names joins the run (the
+          // recruit path: only while the roster has room); any other is passed as beaten
+          if (c.run && Array.isArray(beatFile.wildJoin)) {
+            const w = e.tb.wild, r = town.battleDone(c.ow, S, 'won');
+            const joined = wildJoin.has(w.species) && c.run.roster.length < MAX_ROSTER;
+            if (joined) api.addMember(w.species, w.level);
+            fx.push({ type: 'storyWild', species: w.species, level: w.level, joined });
+            handle(c, r, api, fx); continue;
+          }
           c.owNote = { text: api.word('storyNoStage') };
           handle(c, town.battleDone(c.ow, S, 'refuse'), api, fx); continue;
         }
@@ -446,6 +469,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       v.ow = town.view(c.ow, S);
       if (c.me && Number.isInteger(c.me.gfx)) v.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
       if (v.ow.choice && v.ow.choice.kind === 'yesno') v.ow.choice.labels = [api.word('yes'), api.word('no')];
+      if (v.ow.choice && Array.isArray(v.ow.choice.texts)) v.ow.choice.labels = v.ow.choice.texts.map((t) => (t > 0 ? textAt(t) : ''));   // [story:parts] dynmultichoice rows
       if (v.ow.choice && v.ow.choice.kind === 'starter') { v.ow.choice.labels = v.ow.choice.values.map((sp) => speciesName(sp)); v.ow.monpic = { species: v.ow.choice.values[v.ow.choice.cur], x: 10, y: 3 }; }
       if (c.owMenu) v.owMenu = { rows: menuRows(c).map((r) => ({ id: r, label: api.word('ow_' + r) })), cursor: c.owMenu.cur };
       if (c.owNote) v.owNote = c.owNote.text;

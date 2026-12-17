@@ -1,0 +1,1524 @@
+{
+ "schema": 1,
+ "zone": "johto",
+ "part": "johto-league",
+ "order": 40,
+ "stages": [
+  {
+   "id": "kimono-zuki",
+   "map": {
+    "group": 6,
+    "num": 2
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 21,
+    "h": 19
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 18,
+     "object": 5,
+     "script": 3795884,
+     "introAt": 3795832,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "kimono-naoko",
+   "map": {
+    "group": 6,
+    "num": 2
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 21,
+    "h": 19
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 216,
+     "object": 2,
+     "script": 3795974,
+     "introAt": 3795966,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "kimono-miki",
+   "map": {
+    "group": 6,
+    "num": 2
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 21,
+    "h": 19
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 498,
+     "object": 4,
+     "script": 3796064,
+     "introAt": 3796056,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "kimono-sayo",
+   "map": {
+    "group": 6,
+    "num": 2
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 21,
+    "h": 19
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 2,
+     "object": 1,
+     "script": 3796154,
+     "introAt": 3796146,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "kimono-kuni",
+   "map": {
+    "group": 6,
+    "num": 2
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 21,
+    "h": 19
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 47,
+     "object": 3,
+     "script": 3796244,
+     "introAt": 3796236,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "route27-west",
+   "map": {
+    "group": 0,
+    "num": 33
+   },
+   "rect": {
+    "x": 38,
+    "y": 16,
+    "w": 11,
+    "h": 10
+   },
+   "entryCell": [
+    39,
+    23
+   ],
+   "trainers": [
+    {
+     "id": 348,
+     "object": 1,
+     "script": 3644707
+    }
+   ]
+  },
+  {
+   "id": "route27-mid",
+   "map": {
+    "group": 0,
+    "num": 33
+   },
+   "rect": {
+    "x": 62,
+    "y": 9,
+    "w": 44,
+    "h": 20
+   },
+   "entryCell": [
+    64,
+    15
+   ],
+   "trainers": [
+    {
+     "id": 613,
+     "object": 2,
+     "script": 3644609
+    },
+    {
+     "id": 235,
+     "object": 4,
+     "script": 3644560
+    },
+    {
+     "id": 169,
+     "object": 7,
+     "script": 3644756
+    }
+   ]
+  },
+  {
+   "id": "route27-east",
+   "map": {
+    "group": 0,
+    "num": 33
+   },
+   "rect": {
+    "x": 106,
+    "y": 4,
+    "w": 46,
+    "h": 26
+   },
+   "entryCell": [
+    106,
+    15
+   ],
+   "trainers": [
+    {
+     "id": 51,
+     "object": 8,
+     "script": 3644658
+    },
+    {
+     "id": 3,
+     "object": 9,
+     "script": 3644854
+    }
+   ]
+  },
+  {
+   "id": "route26-south",
+   "map": {
+    "group": 0,
+    "num": 31
+   },
+   "rect": {
+    "x": 4,
+    "y": 6,
+    "w": 30,
+    "h": 42
+   },
+   "entryCell": [
+    26,
+    46
+   ],
+   "trainers": [
+    {
+     "id": 166,
+     "object": 1,
+     "script": 3643384
+    },
+    {
+     "id": 238,
+     "object": 12,
+     "script": 3643237
+    }
+   ]
+  },
+  {
+   "id": "route26-north",
+   "map": {
+    "group": 0,
+    "num": 32
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 39,
+    "h": 30
+   },
+   "entryCell": [
+    12,
+    28
+   ],
+   "trainers": [
+    {
+     "id": 445,
+     "object": 1,
+     "script": 3643335
+    },
+    {
+     "id": 430,
+     "object": 2,
+     "script": 3643188
+    },
+    {
+     "id": 15,
+     "object": 6,
+     "script": 3643286
+    }
+   ]
+  },
+  {
+   "id": "victory-rival",
+   "map": {
+    "group": 24,
+    "num": 55
+   },
+   "rect": {
+    "x": 18,
+    "y": 2,
+    "w": 20,
+    "h": 13
+   },
+   "entryCell": [
+    28,
+    12
+   ],
+   "trainers": [
+    {
+     "id": 0,
+     "rival": "victory",
+     "coord": 0,
+     "script": 0,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "will",
+   "map": {
+    "group": 21,
+    "num": 1
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 13
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 736,
+     "object": 1,
+     "script": 3995020,
+     "introAt": 3995006,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "koga",
+   "map": {
+    "group": 21,
+    "num": 2
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 13
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 383,
+     "object": 1,
+     "script": 3995955,
+     "introAt": 3995941,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "bruno",
+   "map": {
+    "group": 21,
+    "num": 3
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 13
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 379,
+     "object": 1,
+     "script": 3996849,
+     "introAt": 3996835,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "karen",
+   "map": {
+    "group": 21,
+    "num": 4
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 13
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 381,
+     "object": 1,
+     "script": 3997756,
+     "introAt": 3997742,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "lance",
+   "map": {
+    "group": 21,
+    "num": 5
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 20
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 249,
+     "object": 1,
+     "script": 3999177,
+     "introAt": 3999163,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  }
+ ],
+ "rivals": {
+  "victory": {
+   "trainer": [
+    622,
+    226,
+    555
+   ],
+   "script": [
+    3733164,
+    3733205,
+    3733246
+   ],
+   "introAt": 3732993
+  }
+ },
+ "nodes": [
+  {
+   "id": "newbark",
+   "kind": "town",
+   "needStage": "kimono-zuki",
+   "maps": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ecruteak",
+   "kind": "town",
+   "needStage": "kimono-zuki",
+   "maps": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     24,
+     42
+    ],
+    [
+     24,
+     43
+    ],
+    [
+     24,
+     44
+    ],
+    [
+     24,
+     45
+    ],
+    [
+     24,
+     46
+    ],
+    [
+     24,
+     47
+    ],
+    [
+     24,
+     48
+    ],
+    [
+     24,
+     49
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "kimono-zuki",
+    "kimono-naoko",
+    "kimono-miki",
+    "kimono-sayo",
+    "kimono-kuni"
+   ]
+  },
+  {
+   "id": "whirl-islands",
+   "kind": "dungeon",
+   "needStage": "route27-west",
+   "maps": [
+    [
+     24,
+     38
+    ],
+    [
+     24,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "route27",
+   "kind": "route",
+   "needStage": "route27-west",
+   "maps": [
+    [
+     0,
+     33
+    ]
+   ],
+   "stages": [
+    "route27-west",
+    "route27-mid",
+    "route27-east"
+   ]
+  },
+  {
+   "id": "route26",
+   "kind": "route",
+   "needStage": "route26-south",
+   "maps": [
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     32
+    ]
+   ],
+   "stages": [
+    "route26-south",
+    "route26-north"
+   ]
+  },
+  {
+   "id": "victory-road",
+   "kind": "dungeon",
+   "needStage": "victory-rival",
+   "maps": [
+    [
+     22,
+     14
+    ],
+    [
+     24,
+     53
+    ],
+    [
+     24,
+     54
+    ],
+    [
+     24,
+     55
+    ]
+   ],
+   "stages": [
+    "victory-rival"
+   ]
+  },
+  {
+   "id": "indigo",
+   "kind": "town",
+   "needStage": "will",
+   "maps": [
+    [
+     0,
+     34
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     21,
+     1
+    ],
+    [
+     21,
+     2
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     21,
+     4
+    ],
+    [
+     21,
+     5
+    ],
+    [
+     21,
+     6
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "will",
+    "koga",
+    "bruno",
+    "karen",
+    "lance"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "master-ball",
+   "title": {
+    "section": 232
+   },
+   "walk": true,
+   "node": "newbark",
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 0
+    },
+    "x": 10,
+    "y": 10,
+    "dir": "up"
+   },
+   "area": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "until": {
+    "var": 16466,
+    "op": ">=",
+    "value": 8
+   },
+   "stages": [],
+   "requires": [
+    "@prev"
+   ],
+   "beats": [
+    {
+     "id": "master-ball",
+     "kind": "scene",
+     "map": {
+      "group": 1,
+      "num": 0
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "dance-theater",
+   "title": {
+    "section": 199
+   },
+   "walk": true,
+   "node": "ecruteak",
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 5
+    },
+    "x": 39,
+    "y": 43,
+    "dir": "up"
+   },
+   "area": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "until": {
+    "var": 16498,
+    "op": ">=",
+    "value": 7
+   },
+   "stages": [
+    "kimono-zuki",
+    "kimono-naoko",
+    "kimono-miki",
+    "kimono-sayo",
+    "kimono-kuni"
+   ],
+   "gates": [
+    "kimono-zuki",
+    "kimono-naoko",
+    "kimono-miki",
+    "kimono-sayo",
+    "kimono-kuni"
+   ],
+   "requires": [
+    "master-ball"
+   ],
+   "beats": [
+    {
+     "id": "silver-thud",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 5
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "requires": []
+    },
+    {
+     "id": "kimono-girls",
+     "kind": "battle",
+     "map": {
+      "group": 6,
+      "num": 2
+     },
+     "trigger": {
+      "coord": 4
+     },
+     "requires": [
+      "silver-thud"
+     ],
+     "alt": [
+      {
+       "coord": 5
+      },
+      {
+       "coord": 6
+      }
+     ],
+     "stage": "kimono-zuki"
+    }
+   ]
+  },
+  {
+   "id": "tin-tower",
+   "title": {
+    "section": 248
+   },
+   "walk": true,
+   "node": "ecruteak",
+   "start": {
+    "map": {
+     "group": 24,
+     "num": 40
+    },
+    "x": 9,
+    "y": 16,
+    "dir": "up"
+   },
+   "area": [
+    [
+     24,
+     40
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     24,
+     42
+    ],
+    [
+     24,
+     43
+    ],
+    [
+     24,
+     44
+    ],
+    [
+     24,
+     45
+    ],
+    [
+     24,
+     46
+    ],
+    [
+     24,
+     47
+    ],
+    [
+     24,
+     48
+    ],
+    [
+     24,
+     49
+    ]
+   ],
+   "until": {
+    "var": 16470,
+    "op": ">=",
+    "value": 3
+   },
+   "stages": [],
+   "requires": [
+    "dance-theater"
+   ],
+   "beats": [
+    {
+     "id": "hooh-dance",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 49
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "requires": []
+    },
+    {
+     "id": "ho-oh",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 49
+     },
+     "trigger": {
+      "object": 8
+     },
+     "requires": [
+      "hooh-dance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whirl-islands",
+   "title": {
+    "section": 238
+   },
+   "walk": true,
+   "node": "whirl-islands",
+   "start": {
+    "map": {
+     "group": 24,
+     "num": 39
+    },
+    "x": 29,
+    "y": 34,
+    "dir": "up"
+   },
+   "area": [
+    [
+     24,
+     39
+    ],
+    [
+     24,
+     38
+    ]
+   ],
+   "until": {
+    "var": 16469,
+    "op": ">=",
+    "value": 3
+   },
+   "stages": [],
+   "requires": [
+    "tin-tower"
+   ],
+   "beats": [
+    {
+     "id": "lugia-dance",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 39
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "requires": [],
+     "optional": true
+    },
+    {
+     "id": "lugia",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 39
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "lugia-dance"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "route27",
+   "title": {
+    "section": 208
+   },
+   "walk": false,
+   "node": "route27",
+   "start": null,
+   "area": [],
+   "until": {
+    "all": [
+     {
+      "flag": 65884,
+      "set": true
+     },
+     {
+      "flag": 66149,
+      "set": true
+     },
+     {
+      "flag": 65771,
+      "set": true
+     },
+     {
+      "flag": 65705,
+      "set": true
+     },
+     {
+      "flag": 65587,
+      "set": true
+     },
+     {
+      "flag": 65539,
+      "set": true
+     }
+    ]
+   },
+   "stages": [
+    "route27-west",
+    "route27-mid",
+    "route27-east"
+   ],
+   "requires": [
+    "whirl-islands"
+   ],
+   "beats": [
+    {
+     "id": "r27-megan",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 33
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "route27-west"
+    },
+    {
+     "id": "r27-brian",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 33
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "route27-mid"
+    },
+    {
+     "id": "r27-blake",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 33
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [],
+     "stage": "route27-mid"
+    },
+    {
+     "id": "r27-gilbert",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 33
+     },
+     "trigger": {
+      "object": 7
+     },
+     "requires": [],
+     "stage": "route27-mid"
+    },
+    {
+     "id": "r27-reena",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 33
+     },
+     "trigger": {
+      "object": 8
+     },
+     "requires": [],
+     "stage": "route27-east"
+    },
+    {
+     "id": "r27-scott",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 33
+     },
+     "trigger": {
+      "object": 9
+     },
+     "requires": [],
+     "stage": "route27-east"
+    }
+   ]
+  },
+  {
+   "id": "route26",
+   "title": {
+    "section": 207
+   },
+   "walk": false,
+   "node": "route26",
+   "start": null,
+   "area": [],
+   "until": {
+    "all": [
+     {
+      "flag": 65702,
+      "set": true
+     },
+     {
+      "flag": 65774,
+      "set": true
+     },
+     {
+      "flag": 65981,
+      "set": true
+     },
+     {
+      "flag": 65966,
+      "set": true
+     },
+     {
+      "flag": 65551,
+      "set": true
+     }
+    ]
+   },
+   "stages": [
+    "route26-south",
+    "route26-north"
+   ],
+   "requires": [
+    "route27"
+   ],
+   "beats": [
+    {
+     "id": "r26-richard",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 31
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "route26-south"
+    },
+    {
+     "id": "r26-gaven",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 31
+     },
+     "trigger": {
+      "object": 12
+     },
+     "requires": [],
+     "stage": "route26-south"
+    },
+    {
+     "id": "r26-beth",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 32
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "route26-north"
+    },
+    {
+     "id": "r26-jake",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 32
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [],
+     "stage": "route26-north"
+    },
+    {
+     "id": "r26-joyce",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 32
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [],
+     "stage": "route26-north"
+    }
+   ]
+  },
+  {
+   "id": "victory-road",
+   "title": {
+    "section": 231
+   },
+   "walk": true,
+   "node": "victory-road",
+   "start": {
+    "map": {
+     "group": 22,
+     "num": 14
+    },
+    "x": 11,
+    "y": 18,
+    "dir": "up"
+   },
+   "area": [
+    [
+     22,
+     14
+    ],
+    [
+     24,
+     53
+    ],
+    [
+     0,
+     32
+    ]
+   ],
+   "until": {
+    "var": 16513,
+    "op": ">=",
+    "value": 1
+   },
+   "stages": [],
+   "requires": [
+    "route26"
+   ],
+   "beats": [
+    {
+     "id": "league-gate",
+     "kind": "scene",
+     "map": {
+      "group": 22,
+      "num": 14
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "victory-rival",
+   "title": {
+    "section": 231
+   },
+   "walk": true,
+   "node": "victory-road",
+   "start": {
+    "map": {
+     "group": 24,
+     "num": 55
+    },
+    "x": 28,
+    "y": 10,
+    "dir": "up"
+   },
+   "area": [
+    [
+     24,
+     55
+    ],
+    [
+     0,
+     34
+    ]
+   ],
+   "until": {
+    "var": 16513,
+    "op": ">=",
+    "value": 2
+   },
+   "stages": [
+    "victory-rival"
+   ],
+   "gates": [
+    "victory-rival"
+   ],
+   "requires": [
+    "victory-road"
+   ],
+   "beats": [
+    {
+     "id": "victory-rival",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 55
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "requires": [],
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "stage": "victory-rival"
+    }
+   ]
+  },
+  {
+   "id": "elite-four",
+   "title": {
+    "section": 206
+   },
+   "walk": true,
+   "node": "indigo",
+   "start": {
+    "map": {
+     "group": 21,
+     "num": 0
+    },
+    "x": 19,
+    "y": 15,
+    "dir": "up"
+   },
+   "area": [
+    [
+     0,
+     34
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     21,
+     1
+    ],
+    [
+     21,
+     2
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     21,
+     4
+    ]
+   ],
+   "until": {
+    "var": 16514,
+    "op": ">=",
+    "value": 5
+   },
+   "stages": [
+    "will",
+    "koga",
+    "bruno",
+    "karen"
+   ],
+   "gates": [
+    "will",
+    "koga",
+    "bruno",
+    "karen"
+   ],
+   "requires": [
+    "victory-rival"
+   ],
+   "beats": [
+    {
+     "id": "will",
+     "kind": "battle",
+     "map": {
+      "group": 21,
+      "num": 1
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "will"
+    },
+    {
+     "id": "koga",
+     "kind": "battle",
+     "map": {
+      "group": 21,
+      "num": 2
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "will"
+     ],
+     "stage": "koga"
+    },
+    {
+     "id": "bruno",
+     "kind": "battle",
+     "map": {
+      "group": 21,
+      "num": 3
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "koga"
+     ],
+     "stage": "bruno"
+    },
+    {
+     "id": "karen",
+     "kind": "battle",
+     "map": {
+      "group": 21,
+      "num": 4
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "bruno"
+     ],
+     "stage": "karen"
+    }
+   ]
+  },
+  {
+   "id": "champion",
+   "title": {
+    "section": 206
+   },
+   "walk": true,
+   "node": "indigo",
+   "start": {
+    "map": {
+     "group": 21,
+     "num": 5
+    },
+    "x": 6,
+    "y": 17,
+    "dir": "up"
+   },
+   "area": [
+    [
+     21,
+     5
+    ],
+    [
+     21,
+     6
+    ]
+   ],
+   "until": {
+    "flag": 2585,
+    "set": true
+   },
+   "stages": [
+    "lance"
+   ],
+   "gates": [
+    "lance"
+   ],
+   "requires": [
+    "elite-four"
+   ],
+   "beats": [
+    {
+     "id": "lance",
+     "kind": "battle",
+     "map": {
+      "group": 21,
+      "num": 5
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [],
+     "stage": "lance"
+    },
+    {
+     "id": "hall-of-fame",
+     "kind": "scene",
+     "map": {
+      "group": 21,
+      "num": 6
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16514,
+       "value": 6
+      }
+     },
+     "requires": [
+      "lance"
+     ]
+    }
+   ]
+  }
+ ]
+}
