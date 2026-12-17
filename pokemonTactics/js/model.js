@@ -1014,6 +1014,42 @@ export function createTactics(env) {
     const y = g.y, c = g.c || g.relaxed();                            // (none clear on either side: the least of them covered)
     return { x: GEOM.forecastTop.x, y, w: GEOM.forecastTop.w, h, top, chipX: c.set.x0, chipY: c.set.y, chipCol: !!c.set.col, listPitch };
   }
+  /** [uiclear:listcam] THE MAP MOVES, THE LIST DOES NOT GO SEE-THROUGH. The lists the input reads (moves / items / balls, the forecast, the catch
+   *  forecast) have two places, top and bottom, each nearly the picture's width. When the selected unit and its target stand where both places cover
+   *  one of them, the camera slides instead (Fire Emblem's map scrolls under its windows): the nearest camera to `goal` from which the list, placed by
+   *  its own rule at that camera, covers neither unit nor the cursor, and both stay on the picture. None (a map too small to move): `goal`, and the
+   *  list stays see-through as before. The picture only: the camera is not part of the sim, so no replay or hash changes. */
+  function listCam(m, goal) {
+    const LIST = ['moves', 'items', 'balls', 'itemTarget', 'itemMove', 'forecast', 'target', 'throwTarget'];
+    if (!m.sel || !LIST.includes(m.mode) || !m.sim) return goal;
+    const s = m.sim, u = unitById(s, m.sel.unit); if (!u) return goal;
+    const fc = m.mode === 'forecast' || m.mode === 'target' || m.mode === 'throwTarget';
+    if (fc && !m.target) return goal;
+    const cells = [u.cell]; if (fc) cells.push(m.target.cells[m.target.i]);
+    const clearAt = (cam) => {
+      const mm = { ...m, cam };
+      const keep = cells.map((c) => { const p = screenOf(mm, c); return { x: p.x, y: p.y - CELL, w: CELL, h: 2 * CELL }; });
+      { const p = screenOf(mm, m.cursor), t0 = p.y - (unitAt(s, m.cursor) ? 30 : 16) - 1; keep.push({ x: p.x - 4, y: t0, w: 24, h: p.y + 20 - t0 }); }
+      if (!keep.every((r) => r.x >= 0 && r.x + r.w <= VIEW_W && r.y >= 0 && r.y + r.h <= VIEW_H)) return false;
+      let rects;
+      if (fc) { const g = forecastGeom(mm); rects = [{ x: g.x - 6, y: g.y - 6, w: g.w + 12, h: g.h + 12 }, ...forecastChips(g)]; }
+      else { const g = movesGeom(mm); rects = listRects(g, m.mode === 'moves' && !g.noTab); }
+      return !rects.some((r) => keep.some((q) => r.x < q.x + q.w && q.x < r.x + r.w && r.y < q.y + q.h && q.y < r.y + r.h));
+    };
+    try {
+      if (clearAt(goal)) return goal;
+      const offs = [];
+      for (let dx = -112; dx <= 112; dx += 16) for (let dy = -96; dy <= 96; dy += 16) offs.push([dx, dy]);
+      offs.sort((p, q) => Math.abs(p[0]) + Math.abs(p[1]) - (Math.abs(q[0]) + Math.abs(q[1])) || Math.abs(p[1]) - Math.abs(q[1]));
+      const seen = new Set();
+      for (const [dx, dy] of offs) {
+        const cam = clamp({ x: goal.x + dx, y: goal.y + dy }, W, H), k = cam.x + ',' + cam.y;
+        if (seen.has(k)) continue; seen.add(k);
+        if (clearAt(cam)) return cam;
+      }
+    } catch (_e) { /* a list with nothing to place: the camera as it was */ }
+    return goal;
+  }
   // FIGHT / BACK sit at the picture's far edge on the forecast's own side (bottom edge under a top forecast, top edge over a bottom one): the
   // forecast is placed away from the attacker, so the chips are too, and they never sit on the two units between them
   function forecastChips(g) {
@@ -1619,7 +1655,7 @@ export function createTactics(env) {
       // a finger or button held down on the picture: the board holds still under it (a tap reads its cell through this camera); the view moved by the
       // player (drag, wheel) or a pointing mouse: it stays where it is; else it follows the cursor the keys move
       else if (m.press || m.camFree) goal = m.cam;
-      else { const p = xy(m.cursor); goal = follow(m.camGoal || m.cam, p.x, p.y, W, H); }
+      else { const p = xy(m.cursor); goal = listCam(m, follow(m.camGoal || m.cam, p.x, p.y, W, H)); }   // [uiclear:listcam] (a list open: listCam)
       if (m.press && (m.tick - m.press.t) >>> 0 > 900) m.press = null;   // a press never let go (a lost pointerup) lets the camera go after 15 s
       m.camGoal = goal;
       m.cam = glide(m.cam, goal);

@@ -42,9 +42,11 @@
 //            "Every foe can be met"). No sim rule reads it: a battle saved without it keeps the opening it was saved with
 //   'win'    [win:stage] a TRAINER battle is fought on a window of the ROM map cut around where its trainers stand (win.js; game.js
 //            buildCampaignStage), you coming in on the side of the stage's ROM entry. No sim rule reads it: a battle saved without it keeps the stage's rect
+//   'win2'   [win2] with 'win': where no window of at most 20 x 14 is taken, the window grows (the smallest first) until one is, short of the
+//            stage's rect (win.js). No sim rule reads it: a battle saved without it is fought where it was (on the rect, or on its window)
 // Pure ES module: no imports, no DOM, no clock, no randomness.
 
-export const RULES_FEATURES = Object.freeze(['act', 'afoot' /* [afoot] */, 'ballblock' /* [ballblock] */, 'break', 'carry' /* [t5] */, 'catch', 'charge', 'curve', 'curve2' /* (the full merge) */, 'deploy5' /* [deploy5] */, 'fh' /* [fh:rules] */, 'genes' /* [t5] */, 'held' /* [t5] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sexp' /* [t5] */, 'struggle' /* [t5] */, 'sup', 'win' /* [win:stage] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
+export const RULES_FEATURES = Object.freeze(['act', 'afoot' /* [afoot] */, 'ballblock' /* [ballblock] */, 'break', 'carry' /* [t5] */, 'catch', 'charge', 'curve', 'curve2' /* (the full merge) */, 'deploy5' /* [deploy5] */, 'fh' /* [fh:rules] */, 'genes' /* [t5] */, 'held' /* [t5] */, 'items3', 'mapx', 'meet' /* [meet:stage] */, 'near' /* [wild:near] */, 'rescue', 'rout' /* [blockers:rout] */, 'sexp' /* [t5] */, 'struggle' /* [t5] */, 'sup', 'win' /* [win:stage] */, 'win2' /* [win2] */]);   // [act] [catch] ('catch') [items3] (MART: the wider ITEM action, item_use.js) [cx:features] + 'charge', 'rescue' (track r3-e)   // (integrated A+B+C, v1) the ONE list; sim.js RULE_FEATURES is this
 
 /** [act] are the act-then-move rules on in state `s` (its feature list holds 'act'; a plain, version-1 state never). */
 export function actOn(s) { return !!(s && !s.plain && Array.isArray(s.feat) && s.feat.indexOf('act') >= 0); }

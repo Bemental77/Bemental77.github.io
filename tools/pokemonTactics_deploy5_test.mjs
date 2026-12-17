@@ -214,6 +214,18 @@ const dp = makePlayer(G.C.stage(d.c).game);                                     
   const v = d.view();
   c.eq(v.foes.length, 5, 'the wild deploy screen names the 5 wild Pokemon');
   png('kanto_after_misty_wild_deploy_5', d.render());
+  { // (the audit's small fixes) 7+ wild Pokemon (only reachable through toWild with a long list): pages of 6, turning every 128 ticks, no third row off the picture
+    const keep = d.c.pending.foes, eight = Array.from({ length: 8 }, (_, k) => ({ ...keep[k % keep.length] }));
+    d.c.pending.foes = eight;
+    const a = d.render().rgba.slice(), t0 = d.view().tick;
+    for (let i = 0; i < 128; i++) d.tick();
+    const b = d.render().rgba.slice(), v8 = d.view();
+    c.eq([v8.foes.length, (t0 >> 7) % 2 !== (v8.tick >> 7) % 2], [8, true], '8 wild Pokemon: the view names all 8, and 128 ticks later the list is on its other page');
+    let diff = 0; for (let y = 98; y < 160; y++) for (let x = 0; x < 240 * 4; x++) if (a[y * 960 + x] !== b[y * 960 + x]) { diff++; break; }
+    c.ok(diff > 10, '8 wild Pokemon: the second page draws other rows than the first', diff);
+    png('kanto_wild_deploy_8_page1', { rgba: a }); png('kanto_wild_deploy_8_page2', { rgba: b });
+    d.c.pending.foes = keep;
+  }
   d.press('start');
   for (let i = 0; i < 400; i++) d.tick();
   const s = d.c.inner.sim;

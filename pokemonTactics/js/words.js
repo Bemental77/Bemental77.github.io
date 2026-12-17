@@ -572,6 +572,7 @@ export const HINTS = Object.freeze({
     fold: 'Fewer', unfold: 'More', dock: 'Move panel', reset: 'Reset', cancel: 'Cancel', done: 'Done',
     nudged: 'No room there: {N} moved to the nearest free spot.', putBack: 'No free spot for {N}: put back.', tooBig: 'No room for that size.',
     resetDone: 'Back to the standard layout for {O}. Done keeps it.',
+    hide: 'Hide', show: 'Show', hidden: 'hidden', hiddenMsg: '{N} is hidden. Tap its dotted box here and Show to bring it back.', shownMsg: '{N} is shown again.',
     names: Object.freeze({ dpad: 'D-pad', a: 'A', b: 'B', l: 'L', r: 'R STATS', menu: 'MENU', info: 'INFO', picture: 'Picture' }),
   }),
   // THE KEYS LIST (ctrlhelp.js; boot.js paints it beside the picture on a PC, under it otherwise): one action a line, per screen, in the words of the

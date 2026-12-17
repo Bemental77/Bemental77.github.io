@@ -168,9 +168,8 @@ async function abuse(page, w, h, dpr, insets) {
     for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) if (PL.near(s.rects.items[shown[i]], s.rects.items[shown[j]], 3.9)) over.push(shown[i] + '/' + shown[j]);
     c.eq([over, out], [[], []], tag + ' editing: all sizes 160 % + every control 200 %: no overlap, nothing outside'); }
   await page.screenshot(path.join(shots, tag + '_huge.png'));
-  // HIDE: none can be (R1 -- [fix of padedit 6ea76f7f: L / R are the only touch route to the box's later pages and INFO to Release, so Hide was
-  // taken out]): no Hide button, no chip; every control still has its box
-  c.eq(await page.eval(`[document.querySelectorAll('#padEdit [data-pe="hide"], #padEdit [data-show]').length, document.querySelectorAll('#padEdit .pe-item:not(.pe-pic):not([hidden])').length]`), [0, 7], tag + ' editing: no Hide on the panel; all seven controls have their box');
+  // HIDE (R1, 1.1.8: hidden but never lost): with no control chosen the panel shows no Hide; every control still has its box in the editor
+  c.eq(await page.eval(`[document.querySelector('#padEdit [data-pe="hide"]').hidden || ${P}.state().sel !== null, document.querySelectorAll('#padEdit .pe-item:not(.pe-pic):not([hidden])').length]`), [true, 7], tag + ' editing: Hide only for a chosen control; all seven controls have their box');
   // the panel at its tallest (a control chosen: its Size row; a message showing): Done / Cancel still on screen, no scrolling
   await page.eval(`${P}.select('a')`); await page.eval(`(() => { const m = document.querySelector('#padEdit .pe-msg'); if (!m.textContent) m.textContent = 'No room for that size.'; })()`); await sleep(50);
   for (const k of ['done', 'cancel']) { const r = await barReach(page, k); c.ok(r.on && r.top, tag + ' editing, after the abuse (a control chosen, a message showing): ' + k.toUpperCase() + ' is on screen and tappable without scrolling the panel', J(r)); }

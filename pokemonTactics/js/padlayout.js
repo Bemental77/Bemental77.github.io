@@ -28,8 +28,11 @@
 //
 // THE SAFE AREA: the viewport less the browser's safe-area insets, less the header when it shows (portrait; landscape outside fullscreen), less 4 px
 // at each edge. THE PLAY-SAFETY RULES (what keeps every control reachable):
-//   R1 no control can be hidden: each one is somewhere the only touch route to something (L / R: the box's later pages, campaign.js; INFO: Release
-//      in the box, campaign.js; MENU: START, which some screens take with no other route). Opacity is the way to make them fainter.
+//   R1 a control may be HIDDEN (the audit: the first build had Hide, and the owner's ask was a layout to "customize"), but never lost: the
+//      editor is opened by no game control (Controls > Edit touch controls, or hold an empty spot), and a hidden control stays in it as a dotted box
+//      with its Show button, so every hidden control can be brought back. A hidden control keeps its place (R2 / R3 count it) and is simply not drawn.
+//      Each one is somewhere the only touch route to something (L / R: the box's later pages; INFO: Release in the box; MENU: START), so hiding one
+//      says so in the editor's message.
 //   R2 every control lies wholly inside the safe area.  R3 no two controls overlap, nor touch: >= 4 px between them (and the floating exit /
 //      speaker / Debug corner buttons of fullscreen count as controls). A drop onto another control moves it to the nearest free spot; with no free spot it goes back.
 //   R4 no control is smaller than 44 x 44 CSS px (each d-pad arm included): WCAG 2.5.5 / Apple's 44 pt. R5 opacity is never below 20 %, and a
@@ -38,9 +41,9 @@
 // WHAT WAS TAKEN FROM WHICH EMULATOR (sources in README "Touch controls: the layout editor"):
 //   PPSSPP ("Edit touch control layout", UI/TouchControlLayoutScreen.cpp): drag a control to move it; a size per control clamped 0.5-3 (ours 0.5-2);
 //     Snap to a grid with centre guides; Reset; positions SAVED AS FRACTIONS of the layout bounds, so a layout follows the screen size; the game does
-//     not run behind the editor. (Its show / hide per control is NOT taken: R1.)
+//     not run behind the editor. (Its show / hide per control: taken, R1.)
 //   Azahar / Citra Android (its overlay "Edit Layout" menu: Adjust Scale, Global Scale, Adjust Opacity, Toggle Controls, Reset Overlay, Done):
-//     a per-control scale AND one global scale, one opacity, Reset, Done (its Toggle Controls is not taken: R1); and a SEPARATE layout for portrait and landscape
+//     a per-control scale AND one global scale, one opacity, Reset, Done (its Toggle Controls: our Hide / Show, R1); and a SEPARATE layout for portrait and landscape
 //     (InputOverlay.kt keys its saved positions with a "-Portrait" suffix). Citra saves pixels; we save fractions (PPSSPP's way) so a layout survives
 //     another phone.
 //   RetroArch (input_overlay_opacity / input_overlay_scale; overlay descriptors in normalized 0-1 coordinates): global opacity and scale; normalized positions.
@@ -67,7 +70,7 @@ const r4 = (v) => Math.round(v * 10000) / 10000;
 
 /* ------------------------------------------------------------------------------------------------ pure: the stored record */
 
-/** One orientation's layout, cleaned: every number clamped to its range, unknown fields dropped (an old `hide` too: R1). null -> null. */
+/** One orientation's layout, cleaned: every number clamped to its range, unknown fields dropped; `hide: true` on a control is kept (R1). null -> null. */
 export function cleanLayout(L) {
   if (!L || typeof L !== 'object') return null;
   const out = { g: num(L.g) ? clamp(L.g, LIM.g[0], LIM.g[1]) : 1, o: num(L.o) ? clamp(L.o, LIM.o[0], LIM.o[1]) : 1, items: {}, pic: null };
@@ -76,6 +79,7 @@ export function cleanLayout(L) {
     const r = items[id];
     if (!r || typeof r !== 'object' || !num(r.x) || !num(r.y)) continue;
     out.items[id] = { x: clamp(r.x, 0, 1), y: clamp(r.y, 0, 1), s: num(r.s) ? clamp(r.s, LIM.s[0], LIM.s[1]) : 1 };
+    if (r.hide === true) out.items[id].hide = true;
   }
   const p = L.pic;
   if (p && typeof p === 'object' && num(p.x) && num(p.y) && num(p.k)) out.pic = { x: clamp(p.x, 0, 1), y: clamp(p.y, 0, 1), k: clamp(p.k, LIM.k[0], LIM.k[1]) };
@@ -99,7 +103,7 @@ export function parseStore(text) {
 export function storable(L) {
   if (!L) return null;
   const c = cleanLayout(L), out = { g: r4(c.g), o: r4(c.o), items: {}, pic: c.pic ? { x: r4(c.pic.x), y: r4(c.pic.y), k: r4(c.pic.k) } : null };
-  for (const [id, r] of Object.entries(c.items)) out.items[id] = { x: r4(r.x), y: r4(r.y), s: r4(r.s) };
+  for (const [id, r] of Object.entries(c.items)) { out.items[id] = { x: r4(r.x), y: r4(r.y), s: r4(r.s) }; if (r.hide) out.items[id].hide = true; }
   return out;
 }
 
@@ -284,7 +288,7 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
   /* ---- the standard layout back: the stylesheet alone decides (called first in every fit) ---- */
   function clear() {
     delete body.dataset.padlayout;
-    for (const b of buttons()) for (const p of ['left', 'top', 'width', 'height', 'font-size', 'border-radius', 'opacity']) b.style.removeProperty(p);
+    for (const b of buttons()) for (const p of ['left', 'top', 'width', 'height', 'font-size', 'border-radius', 'opacity', 'display']) b.style.removeProperty(p);   // (display: R1's hidden control, so measure() sees it)
     if (canvas) for (const p of ['left', 'top']) canvas.style.removeProperty(p);
     if (status) for (const p of ['left', 'top', 'width', 'visibility']) status.style.removeProperty(p);
   }
@@ -362,8 +366,10 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
       if (d.radius) el.style.borderRadius = Math.round(d.radius * e * 10) / 10 + 'px';
       el.style.opacity = String(L.o);
     };
+    const hid = (id) => !!(L.items && L.items[id] && L.items[id].hide);
     for (const id of ITEMS) {
       const r = rects.items[id], d = st.defs.items[id]; if (!r || !d) continue;
+      for (const el of els[id] || []) el.style.display = hid(id) && !st.editing ? 'none' : '';   // R1: hidden in play, drawn (as a dotted box) in the editor
       if (id === 'dpad') {
         const arm = d.arm * r.e, gap = (r.w - 3 * arm) / 2, at = { bUp: [1, 0], bLeft: [0, 1], bRight: [2, 1], bDown: [1, 2] };
         for (const el of els.dpad) { const [cx, cy] = at[el.id] || [1, 1]; box(el, r.left + cx * (arm + gap), r.top + cy * (arm + gap), arm, arm, d, r.e); }
@@ -418,7 +424,7 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
       '<div class="pe-more">' +
         '<p class="pe-help"></p>' +
         '<div class="pe-chunks">' +
-          '<div class="pe-row pe-ch"><span class="pe-sel"></span><label class="pe-sl pe-selsize"><span data-pe-l="size"></span><input type="range" data-pe="size" min="50" max="200" step="5"><output data-pe-o="size"></output></label></div>' +
+          '<div class="pe-row pe-ch"><span class="pe-sel"></span><label class="pe-sl pe-selsize"><span data-pe-l="size"></span><input type="range" data-pe="size" min="50" max="200" step="5"><output data-pe-o="size"></output></label><button type="button" class="pe-b" data-pe="hide" aria-pressed="false"></button></div>' +
           '<div class="pe-row pe-ch"><label class="pe-sl"><span data-pe-l="all"></span><input type="range" data-pe="all" min="60" max="160" step="5"><output data-pe-o="all"></output></label></div>' +
           '<div class="pe-row pe-ch"><label class="pe-sl"><span data-pe-l="op"></span><input type="range" data-pe="op" min="20" max="100" step="5"><output data-pe-o="op"></output></label></div>' +
           '<div class="pe-row pe-ch"><span data-pe-l="pic"></span><button type="button" class="pe-b" data-pe="ptop"></button><button type="button" class="pe-b" data-pe="pmid"></button><button type="button" class="pe-b" data-pe="pbot"></button></div>' +
@@ -431,7 +437,7 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
     const q = (s) => bar.querySelector(s);
     const e = { root, ghosts, handle, gx, gy, bar, msg: q('.pe-msg'), title: q('.pe-title'), sel: q('.pe-sel'), more: q('.pe-more'),
       size: q('[data-pe="size"]'), all: q('[data-pe="all"]'), op: q('[data-pe="op"]'), snap: q('[data-pe="snap"]'), fold: q('[data-pe="fold"]'), dock: q('[data-pe="dock"]'),
-      selSize: q('.pe-selsize'),
+      selSize: q('.pe-selsize'), hide: q('[data-pe="hide"]'),
       out: { size: q('[data-pe-o="size"]'), all: q('[data-pe-o="all"]'), op: q('[data-pe-o="op"]') } };
     q('.pe-help').textContent = W.help;
     q('[data-pe-l="size"]').textContent = W.size; q('[data-pe-l="all"]').textContent = W.allSize; q('[data-pe-l="op"]').textContent = W.opacity; q('[data-pe-l="pic"]').textContent = W.picture;
@@ -446,6 +452,7 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
       if (k === 'done') return done();
       if (k === 'cancel') return cancel();
       if (k === 'reset') return reset();
+      if (k === 'hide') return toggleHide(sel);
       if (k === 'snap') { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); return; }
       if (k === 'fold') { e.more.hidden = !e.more.hidden; sync(); return; }
       if (k === 'dock') { bar.dataset.dock = bar.dataset.dock === 'top' ? 'bottom' : 'top'; return; }
@@ -491,12 +498,16 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
       g.hidden = false;
       g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.w + 'px'; g.style.height = r.h + 'px';
       g.setAttribute('aria-pressed', sel === id ? 'true' : 'false');
-      g.querySelector('.pe-lab').textContent = id === 'picture' ? nameOf(id) : '';
+      const off = id !== 'picture' && !!(L.items[id] && L.items[id].hide);
+      g.classList.toggle('pe-hid', off);
+      g.querySelector('.pe-lab').textContent = id === 'picture' ? nameOf(id) : off ? nameOf(id) + ' (' + W.hidden + ')' : '';
     }
     const r = sel && rectFor(sel);
     ed.handle.hidden = !r;
     if (r) { ed.handle.style.left = Math.min(r.left + r.w, st.area.vw - 22) + 'px'; ed.handle.style.top = Math.min(r.top + r.h, st.area.vh - 22) + 'px'; }   // (kept on screen)
     ed.selSize.hidden = !sel;
+    const offSel = !!(sel && sel !== 'picture' && L.items[sel] && L.items[sel].hide);
+    ed.hide.hidden = !sel || sel === 'picture'; ed.hide.textContent = offSel ? W.show : W.hide; ed.hide.setAttribute('aria-pressed', offSel ? 'true' : 'false');
     ed.sel.textContent = sel ? fill(W.selected, { N: nameOf(sel) }) : W.none;
     ed.sel.classList.toggle('pe-none', !sel);
     ed.size.disabled = !sel;
@@ -507,6 +518,12 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
     ed.op.value = String(Math.round(L.o * 100)); ed.out.op.textContent = ed.op.value + '%';
   }
 
+  // R1: Hide / Show one control (the picture cannot be hidden). The draft keeps the control's place; Done writes `hide: true`
+  function toggleHide(id) {
+    const d = draft(); if (!d || !id || id === 'picture' || !d.items[id]) return;
+    if (d.items[id].hide) { delete d.items[id].hide; say(fill(W.shownMsg, { N: nameOf(id) })); } else { d.items[id].hide = true; say(fill(W.hiddenMsg, { N: nameOf(id) })); }
+    touched(); repaint();
+  }
   function select(id) { sel = id && (id === 'picture' || ITEMS.includes(id)) ? id : null; sync(); }
 
   // ONE RULE FOR EVERY CHANGE (R2 / R3): the layout is resolved with nothing free; a control that has nowhere to go puts the change back

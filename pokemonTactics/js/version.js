@@ -27,9 +27,11 @@
 // 1.1.7 = Nugget Bridge (the owner: "the rocket member keeps saying join rocket over and over and the game says 'not yet'"): a step trigger whose
 // battle is a later chapter's plays its scene once, then only says NOT YET / FINISH THIS CHAPTER FIRST; a counter that faints its attacker no longer
 // leaves the counter-striker facing nowhere (the Cerulean Gym's WAIT broke on it).
+// 1.1.8 = the audit's small fixes: a list moves the map instead of going see-through, Hide in the touch-controls editor, the wild list pages,
+// a battle window that grows to fit the trainers (rule feature win2), Pewter checked on a real v1.0.3 save.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.7';
+export const GAME_VERSION = '1.1.8';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

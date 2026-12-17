@@ -164,7 +164,7 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   if (!plain && !stage0 && hasFeature(feat, 'win')) {   // (ow-sight) a field already cut keeps its cut
     const far = L0.mt ? Math.max(MEET.max, L0.mt.gap) : Infinity;
     let got = null;
-    wn = windowStage(stageA, entry, (cut) => { const l = lay(cut); const ok = !l.mt || (l.mt.gap >= MEET.min && l.mt.gap <= far && (!L0.mt || !L0.mt.stuck || !l.mt.stuck || (l.mt.stuck.foes <= L0.mt.stuck.foes && (l.mt.stuck.mark || !L0.mt.stuck.mark)))); if (ok) got = l; return ok; });
+    wn = windowStage(stageA, entry, (cut) => { const l = lay(cut); const ok = !l.mt || (l.mt.gap >= MEET.min && l.mt.gap <= far && (!L0.mt || !L0.mt.stuck || !l.mt.stuck || (l.mt.stuck.foes <= L0.mt.stuck.foes && (l.mt.stuck.mark || !L0.mt.stuck.mark)))); if (ok) got = l; return ok; }, { grow: hasFeature(feat, 'win2') /* [win2] */ });
     if (wn.win.mode === 'cut') L = got || lay(wn.stage);
   }
   // [win:stage] end

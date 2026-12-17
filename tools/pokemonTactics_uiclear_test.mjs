@@ -21,6 +21,7 @@ import { makeCounter, readRom, tmod, tfile, root, outDir, J } from './pokemonTac
 import { writePNG, scaleRGBA } from './arena_png.mjs';
 import { makePlayer } from './pokemonTactics_play.mjs';
 import { buildStoryGame, makeDriver, ZONE } from './pokemonTactics_story_lib.mjs';
+const { clamp: clampCam } = await tmod('camera.js');
 
 const c = makeCounter('pokemonTactics uiclear (one placement system, see-through)');
 const QUICK = !!process.env.UICLEAR_QUICK;
@@ -81,7 +82,7 @@ function cursorRect(v) {
 
 /* ------------------------------------------------------------------------------------------------ one frame, judged */
 const FIXED = new Set(['drawMenu', 'drawMoves', 'drawItems', 'drawForecast', 'drawCatch']), fixedTally = {};
-const stats = { fixedOver: 0, frames: 0, pixelFrames: 0, overlaps: 0, covers: 0, unseen: 0, seeChecks: 0, words: 0, outside: 0 };
+const stats = { avoidable: 0, fixedOver: 0, frames: 0, pixelFrames: 0, overlaps: 0, covers: 0, unseen: 0, seeChecks: 0, words: 0, outside: 0 };
 const firsts = {};
 function shot(name, rgba) { const p = path.join(SHOTS, name + '.png'); fs.mkdirSync(SHOTS, { recursive: true }); writePNG(p, 480, 320, scaleRGBA(240, 160, rgba, 2).rgba); return p; }
 const tally = {};
@@ -214,6 +215,16 @@ function keepOf(T, m) {
   if (!busy && m.sel && m.target && (m.mode === 'target' || m.mode === 'forecast')) out.push(m.target.cells[m.target.i]);
   return out;
 }
+/** [uiclear 1.1.8] how many kept cells / the cursor a fixed list (FIXED) covers in this model's picture (nothing recorded, nothing judged) */
+function fixedOverAt(T, draw, m) {
+  const v = T.view(m); if (!v || !v.units) return 0;
+  rec = []; draw(v); const drawn = boxesOf(rec); rec = null;
+  const keep = []; const cr = cursorRect(v); if (cr) keep.push(cr);
+  for (const cell of keepOf(T, m)) if (Number.isInteger(cell) && cell >= 0) keep.push(cellRect(v, cell));
+  let n = 0; for (const b of drawn) if (FIXED.has(b.g)) for (const k of keep) if (b.rects.some((r) => hit(r, k))) n++;
+  return n;
+}
+const settled = { over: 0, cleared: 0, stuck: 0, avoidable: 0 };
 function settleT(T, m, max = 4000) { for (let i = 0; i < max && T.busy(m); i++) m = T.tick(m).model; return m; }
 function glideT(T, m) { for (let i = 0; i < 40 && m.camGoal && (m.cam.x !== m.camGoal.x || m.cam.y !== m.camGoal.y); i++) m = T.tick(m).model; return m; }
 /** the cursor over every cell, a snake from the top-left: press, let the camera glide, judge */
@@ -255,7 +266,25 @@ function battleCase(tag, G, zone, idx, roster, { play = true, seed = 3 } = {}) {
     m2 = (k === 'tick' || k === null ? T.tick(m2) : T.press(m2, k)).model;
     const v = T.view(m2), mode = (v.mode || '') + (v.banner ? '+banner' : '') + (v.duel ? '+duel' : '') + (v.msg ? '+msg' : '') + (v.gx && v.gx.banner ? '+gxb' : '') + (v.gx && v.gx.strip ? '+strip' : '');
     const px = mode !== last || steps % 9 === 0;
-    J2(m2, px, 'play#' + steps + ':' + mode);
+    { const f0 = stats.fixedOver; J2(m2, px, 'play#' + steps + ':' + mode);
+      // [uiclear 1.1.8] a list over a kept unit: let the camera settle (model.js listCam slides the map). Still over: no camera within listCam's reach
+      // (112 px across, 96 down / up, every 16 px, clamped) may clear it, else the slide missed one
+      if (stats.fixedOver > f0) {
+        settled.over++;
+        let mg = T.tick(m2).model; for (let i = 0; i < 60 && mg.camGoal && (mg.cam.x !== mg.camGoal.x || mg.cam.y !== mg.camGoal.y); i++) mg = T.tick(mg).model;
+        if (!fixedOverAt(T, draw, mg)) settled.cleared++;
+        else {
+          settled.stuck++;
+          let found = null;
+          for (let dx = -112; dx <= 112 && !found; dx += 16) for (let dy = -96; dy <= 96 && !found; dy += 16) {
+            const cam = clampCam({ x: mg.cam.x + dx, y: mg.cam.y + dy }, W, H), mc = { ...mg, cam, camGoal: cam };
+            const v = T.view(mc), inside = [cursorRect(v), ...keepOf(T, mc).map((cl) => cellRect(v, cl))].filter(Boolean).every((r) => r.x >= 0 && r.y >= 0 && r.x + r.w <= 240 && r.y + r.h <= 160);
+            if (inside && !fixedOverAt(T, draw, mc)) found = cam;
+          }
+          if (found) { settled.avoidable++; failOnce('avoidable', tag + ' play#' + steps + ' ' + mode, 'the list still covers after the camera settled at ' + J(mg.cam) + '; ' + J(found) + ' clears it', draw(T.view(mg)).rgba); }
+        }
+      }
+    }
     if (!seen.has(mode) && seen.size < 30) { seen.add(mode); shot(tag + '_play_' + mode.replace(/\W+/g, '_'), draw(v).rgba); }
     last = mode;
   }
@@ -359,7 +388,10 @@ for (const [tag, G, zone, idx, roster] of cases) {
 
 console.log(Object.entries(tally).sort((a, b) => b[1] - a[1]).map(([k, n]) => '  ' + n + '  ' + k).join('\n'));
 console.log('fixed lists over a kept cell (see-through, unavoidable on both halves): ' + stats.fixedOver + ' ' + J(fixedTally));
+console.log('[1.1.8] scripted-play frames with a list over a kept unit: ' + settled.over + '; the map slid clear of it: ' + settled.cleared + '; still over (no camera clears it): ' + (settled.stuck - settled.avoidable) + '; a camera existed that clears it: ' + settled.avoidable);
 console.log('judged ' + stats.frames + ' frames (' + stats.pixelFrames + ' on the pixels, ' + stats.seeChecks + ' unit-under-box checks); overlaps ' + stats.overlaps + ', covers ' + stats.covers + ', unseen ' + stats.unseen + ', words ' + stats.words + ', outside ' + stats.outside + '; PNGs: ' + SHOTS);
+c.eq(settled.avoidable, 0, '[1.1.8] a list open over a kept unit: once the camera settles it is clear of it, unless no camera near it could be (a map too small to move)');
+c.ok(settled.cleared > 0, '[1.1.8] the map does slide clear of a list (' + settled.cleared + ' of ' + settled.over + ')');
 c.eq([stats.overlaps, stats.covers, stats.unseen, stats.words, stats.outside], [0, 0, 0, 0, 0], 'every frame: no overlap, nothing kept covered, every unit under a box shows through, the words stay, nothing drawn outside its rect');
 c.ok(stats.frames > 500 && stats.seeChecks > 20, 'the sweep judged enough frames (' + stats.frames + ') and units under boxes (' + stats.seeChecks + ')');
 c.finish();

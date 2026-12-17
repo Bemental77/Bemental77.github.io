@@ -3,8 +3,8 @@
 //
 //   TACTICS_PORT=9420 TACTICS_CDP=10620 node tools/pokemonTactics_padedit_test.mjs
 //
-// Node (no browser): the stored record's migration rule (v1 read; no v / v0 / v2 / garbage not read), cleaning (ranges; an old `hide` field
-//   dropped: R1, no control can be hidden), the scaling rule (a 390x844 layout resolved on 412x915: inside the safe area, sizes x the standard size), a pile of controls on one spot
+// Node (no browser): the stored record's migration rule (v1 read; no v / v0 / v2 / garbage not read), cleaning (ranges; `hide: true` kept,
+//   any other hide value dropped: R1, 1.1.8), the scaling rule (a 390x844 layout resolved on 412x915: inside the safe area, sizes x the standard size), a pile of controls on one spot
 //   settles with no overlap, freeSpot, snapMove's guides and grid.
 // Phone arm (headless Chrome, muted, throwaway profile, touch emulation, dpr 3), QUICK BATTLE up, for EACH of 390x844 and 412x915, portrait then landscape:
 //   the standard layout is untouched with nothing saved; Controls > Edit touch controls opens the editor (one tap in the panel); while it is open a real
@@ -40,9 +40,12 @@ const W = HINTS.padEdit;
     const r = PL.parseStore(JSON.stringify({ v, portrait: { g: 1, o: 1, items: { a: { x: 0.5, y: 0.5, s: 1 } } } }));
     c.ok(r.store.portrait === null && /not read/.test(r.from), 'migration: v=' + v + ' is not read (standard layout)', J(r));
   }
-  const r1 = PL.parseStore(JSON.stringify({ v: 1, portrait: { g: 9, o: 0, items: { a: { x: 2, y: -1, s: 7 }, l: { x: 0.1, y: 0.2 }, zz: { x: 0, y: 0 } }, pic: { x: 0.5, y: 0.1, k: 5 } }, landscape: 'bad' }));
+  const r1 = PL.parseStore(JSON.stringify({ v: 1, portrait: { g: 9, o: 0, items: { a: { x: 2, y: -1, s: 7, hide: 'yes' }, l: { x: 0.1, y: 0.2, hide: true }, zz: { x: 0, y: 0 } }, pic: { x: 0.5, y: 0.1, k: 5 } }, landscape: 'bad' }));
   c.eq(r1.from, 'v1', 'migration: v1 is read');
-  c.eq(r1.store.portrait, { g: 1.6, o: 0.2, items: { a: { x: 1, y: 0, s: 2 }, l: { x: 0.1, y: 0.2, s: 1 } }, pic: { x: 0.5, y: 0.1, k: 1 } }, 'cleaning: every number clamped, an old hide field dropped (R1: nothing can be hidden), unknown controls dropped, a missing size is 1');
+  c.eq(r1.store.portrait, { g: 1.6, o: 0.2, items: { a: { x: 1, y: 0, s: 2 }, l: { x: 0.1, y: 0.2, s: 1, hide: true } }, pic: { x: 0.5, y: 0.1, k: 1 } }, 'cleaning: every number clamped, hide: true kept and any other hide value dropped (R1, 1.1.8), unknown controls dropped, a missing size is 1');
+  c.eq(PL.storable(r1.store.portrait).items.l, { x: 0.1, y: 0.2, s: 1, hide: true }, 'R1 (1.1.8): a hidden control is written back with hide: true');
+  c.eq(PL.storable(r1.store.portrait).items.a, { x: 1, y: 0, s: 2 }, 'R1: a shown control is written with no hide field');
+  c.eq(PL.complete(r1.store.portrait, { items: { l: { cx: 50, cy: 50, w: 50, h: 50 } }, pic: null }, { left: 0, top: 0, w: 400, h: 800 }).items.l.hide, true, 'R1: the editor\'s draft (complete) keeps hide');
   c.eq(r1.store.landscape, null, 'cleaning: a broken orientation is the standard layout');
   // the scaling rule: a 390x844 layout on 412x915
   const defsAt = (vw, vh) => ({ items: { dpad: { cx: 104, cy: vh - 200, w: 176, h: 176, arm: 56, font: 20, radius: 12 }, a: { cx: vw - 60, cy: vh - 220, w: 56, h: 56, font: 22, radius: 28 }, b: { cx: vw - 130, cy: vh - 190, w: 56, h: 56, font: 22, radius: 28 }, l: { cx: 54, cy: vh - 330, w: 76, h: 52, font: 15, radius: 12 }, r: { cx: vw - 54, cy: vh - 330, w: 76, h: 52, font: 15, radius: 12 }, menu: { cx: 140, cy: vh - 330, w: 60, h: 48, font: 15, radius: 12 }, info: { cx: vw - 140, cy: vh - 330, w: 60, h: 48, font: 15, radius: 12 } }, pic: { cx: vw / 2, cy: 220, w: vw, h: (vw * 2) / 3 } });
@@ -209,8 +212,12 @@ async function editFlow(page, w, h, tag) {
   await tap(page, await ghost(page, 'l'));
   await slider(page, 'size', 120);
   c.ok(Math.abs((await st(page)).draft.items.l.s - 1.2) < 0.001 || /room|spot/.test(await msg(page)), tag + ': the Size slider sizes the chosen control (L 120 %)', J((await st(page)).draft.items.l));
-  // R1: no control can be hidden (L / R are the only touch route to the box's later pages, INFO to Release; MENU is START): the panel has no Hide
-  c.eq(await page.eval(`[document.querySelectorAll('#padEdit [data-pe="hide"], #padEdit [data-show]').length, document.querySelectorAll('#padEdit .pe-item:not(.pe-pic)').length]`), [0, 7], tag + ' R1: the panel offers no Hide; all seven controls have their box');
+  // R1 (1.1.8): a control can be hidden and shown again: with L chosen the panel has Hide; Hide leaves L's box in the editor (dotted, "hidden"), Show brings it back
+  c.eq(await page.eval(`[!document.querySelector('#padEdit [data-pe="hide"]').hidden, document.querySelectorAll('#padEdit .pe-item:not(.pe-pic)').length]`), [true, 7], tag + ' R1: with L chosen the panel offers Hide; all seven controls have their box');
+  await barBtn(page, 'hide'); await sleep(60);
+  c.eq(await page.eval(`[!!(${P}.state().draft.items.l.hide), document.querySelector('#padEdit .pe-item[data-item="l"]').classList.contains('pe-hid'), !document.querySelector('#padEdit .pe-item[data-item="l"]').hidden]`), [true, true, true], tag + ' R1: Hide marks L hidden and keeps its dotted box in the editor');
+  await barBtn(page, 'hide'); await sleep(60);
+  c.eq(await page.eval(`[!!(${P}.state().draft.items.l.hide), document.querySelector('#padEdit .pe-item[data-item="l"]').classList.contains('pe-hid')]`), [false, false], tag + ' R1: Show brings L back');
   // All sizes + Opacity
   await slider(page, 'all', 110);
   c.ok(Math.abs((await st(page)).draft.g - 1.1) < 0.001 || /room/.test(await msg(page)), tag + ': All sizes 110 %', J((await st(page)).draft.g));

@@ -694,27 +694,21 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         grid(f, v);
         if (v.foes) {        // a wild battle (F69 / F103): what you are about to fight, each wild Pokemon's ROM icon, name and level, under the squad
           const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch;
-          // [deploy5] more than 4 wild Pokemon (5 after Misty): two rows of 3 when they fit under the squad, so every name reads (one row of 5 leaves 18 px a name)
-          const two = v.foes.length > 4 && Math.max(gy + 2, SCREEN_H - 62) + 58 <= SCREEN_H, per = two ? 3 : v.foes.length;
-          const y = Math.max(gy + 2, SCREEN_H - (two ? 62 : 34)), W = Math.floor(232 / Math.max(1, per));
-          if (two) {
-            ui.drawWindow(f, 4, y, 232, 56);
-            v.foes.forEach((m, i) => {
-              const x = 4 + (i % per) * W, yy = y + ((i / per) | 0) * 28;
+          // [deploy5] more than 4 wild Pokemon (5 after Misty): two rows of 3 when they fit under the squad, so every name reads (one row of 5 leaves 18 px a name).
+          // More than fit at once (7+ in two rows, 5+ in one): pages of them, turning by themselves every 2 s with a "1/2" in the corner, so no name is cut
+          const two = v.foes.length > 4 && Math.max(gy + 2, SCREEN_H - 62) + 58 <= SCREEN_H, y = Math.max(gy + 2, SCREEN_H - (two ? 62 : 34));
+          const cap = two ? 6 : 4, per = two ? 3 : Math.min(v.foes.length, cap), pages = Math.ceil(v.foes.length / cap), W = Math.floor(232 / Math.max(1, per));
+          const page = pages > 1 ? (v.tick >> 7) % pages : 0, shown = v.foes.slice(page * cap, page * cap + cap);
+          if (two || y + 30 <= SCREEN_H) {
+            ui.drawWindow(f, 4, y, 232, two ? 56 : 28);
+            shown.forEach((m, j) => {
+              const i = page * cap + j, x = 4 + (j % per) * W, yy = y + ((j / per) | 0) * 28;
               ui.drawIcon(f, m.species, x - 2, yy - 2, { bob: ((v.tick >> 4) + i) & 1, clip: [yy - 2, yy + 28], centerIn: [yy - 2, yy + 28] });
               const nf = h.fitFont(m.name, W - 28, ['small', 'smallNarrow']);
               h.text(f, nf, h.fitText(nf, m.name, W - 28), x + 28, yy - 3);
               h.text(f, 'small', m.lv, x + 28, yy + 9);
             });
-          } else if (y + 30 <= SCREEN_H) {
-            ui.drawWindow(f, 4, y, 232, 28);
-            v.foes.forEach((m, i) => {
-              const x = 4 + i * W;
-              ui.drawIcon(f, m.species, x - 2, y - 2, { bob: ((v.tick >> 4) + i) & 1, clip: [y - 2, y + 28], centerIn: [y - 2, y + 28] });
-              const nf = h.fitFont(m.name, W - 28, ['small', 'smallNarrow']);
-              h.text(f, nf, h.fitText(nf, m.name, W - 28), x + 28, y - 3);
-              h.text(f, 'small', m.lv, x + 28, y + 9);
-            });
+            if (pages > 1) h.textRight(f, 'small', (page + 1) + '/' + pages, 4 + 232 - 3, y + (two ? 56 : 28) - 13);
           }
         }
         if (v.detail) {      // RECRUIT (F42): the candidate's ROM types, HP and stats, and the moves it would know

@@ -100,6 +100,11 @@ and on PREPARATIONS' map -- in one pass (`layout`, called last by model.js `view
   when that tab is what would cover the unit, and FIGHT / BACK under the forecast take the first of six rows (far edge centred / left / right,
   then beside the window), then any row between the window and the far edge, then FIGHT over BACK in a column down either edge -- the first
   clear of the target, the attacker (both at their sprite's width), every unit the aim hits and the cursor with its arrow.
+  **The map moves, the list does not go see-through (1.1.8, model.js listCam).** When the move / item / ball list or the forecast is open and
+  both of its places would cover the selected unit, its target or the cursor, the camera slides instead (Fire Emblem's map scrolls under its
+  windows): the nearest camera within 112 px across and 96 down / up from which the list, placed by its own rule there, covers none of them.
+  Only where none does (a map no bigger than the picture) the list stays see-through over the unit. The camera is not the sim: no replay changes.
+  `tools/pokemonTactics_uiclear_test.mjs` fails when a list still covers a kept unit after the camera settled and a nearby camera would clear it.
 - **(b'') The exchange is framed first.** The camera glides to where the message box and the exchange's two HP windows fit clear of both
   units (`exchangeCam`: centred on the two, else the nearest camera that leaves room), and the exchange's steps wait until it is there; its
   windows and its message open on a picture they do not cover.
@@ -255,10 +260,11 @@ HINTS.padEdit; nothing is drawn on the picture). The rules above stay the STANDA
   and the mirror of a control's partner: L / R, MENU / INFO, d-pad / A); **Reset** (the standard layout), **Cancel**, **Done**. The panel sits where it
   covers no control (between the columns when held sideways), folds to one row, and moves top / bottom; only its middle scrolls, so its title row
   and Reset / Cancel / Done stay on screen however short the screen is.
-- **Play-safety rules** (each refused change says why, on the panel): R1 no control can be hidden. Each one is somewhere the only touch route to
-  something: L / R turn the box's pages (`campaign.js`, box paging takes L or R only), INFO is Release in the box (SELECT or X only; SELECT is not on
-  the pad), and MENU is START, which some screens take with no other route that was checked. Opacity makes them fainter instead. (Hide was in the first
-  build and was taken out after the verify found the box cases.) R2 every control lies wholly inside the safe area. R3 no two controls overlap or come
+- **Play-safety rules** (each refused change says why, on the panel): R1 a control can be hidden (1.1.8: choose it, press Hide), but never lost: the
+  editor opens from Controls > Edit touch controls or by holding an empty spot, never from a game control, and a hidden control stays in it as a
+  dotted box with its name and "hidden"; choose it and press Show. Each control is somewhere the only touch route to something (L / R turn the box's
+  pages, INFO is Release in the box, MENU is START), so the message says so when one is hidden. A hidden control keeps its place (R2 / R3 count it);
+  the record writes `hide: true` on it (a field v1 adds; an older build drops it and shows the control). R2 every control lies wholly inside the safe area. R3 no two controls overlap or come
   within 4 px (the fullscreen exit, speaker and Debug corner buttons count): a control dropped onto another moves to the nearest free spot, and with none it goes
   back. A SAVED layout that does not fit the screen it is loaded on (made on a bigger one, or the browser's bar took room) is drawn smaller, every
   size times the same factor down to 0.3 (never under R4), until nothing overlaps; if nothing fits, the standard layout is drawn. The record is not
@@ -286,7 +292,7 @@ HINTS.padEdit; nothing is drawn on the picture). The rules above stay the STANDA
   is this page's addition, beside the corner handle and the slider. Lemuroid was not checked.
 - Tests: `tools/pokemonTactics_padedit_test.mjs` (Node: migration, cleaning, the scaling rule, settling a pile, the 44 px floor, freeSpot, snap / guides.
   Phone, at 390x844 and 412x915, portrait and landscape: the standard layout untouched, the editor from the Controls panel, presses swallowed and the
-  game paused, a real drag / corner resize / pinch / slider, All sizes, Opacity, no Hide (R1), picture Top / Middle / Bottom, Done ->
+  game paused, a real drag / corner resize / pinch / slider, All sizes, Opacity, Hide then Show (R1), picture Top / Middle / Bottom, Done ->
   stored, a tap on the moved A / the resized d-pad reaches the game, multi-touch, every control on screen and none overlapping, elementFromPoint at each
   centre is that button, rotation and reload restore each orientation; the long press, Cancel, a drop onto another control, the fold, Reset + Done,
   fullscreen both ways, a 390x844 layout on 412x915, a mouse drops the pad and the layout. PC: a stored layout changes nothing), and the verify's
@@ -619,6 +625,8 @@ checks both and that no other file of the game writes the number.
   back, and the note says why (NOT YET / FINISH THIS CHAPTER FIRST: the Cerulean Gym and Misty come first). Also: a counter that faints its
   attacker turned the counter-striker toward an empty cell (face -1), and that unit's next WAIT broke the facing select (found in the Cerulean Gym
   on the owner's save). Tests: `node tools/pokemonTactics_story_nugget_test.mjs`, `pokemonTactics_facing_test`.
+- **v1.1.8** (2026-12-18): the audit's small fixes. A list over the map (moves, items, balls, a target, the forecast) that would cover the unit or the cursor slides the map so the list sits clear, where the map's edge allows (`model.js listCam`), in place of going see-through. The touch-controls editor has Hide / Show for one control; a hidden control stays in the editor as a dotted box (R1). The deploy screen's wild list shows 4 foes (6 in two columns) a page and turns its pages, so 7 or more no longer cut names off. Trainer battles whose cut window was too small for the trainers (Viridian Forest north, Misty in Ultra Violet's Kanto, Rocket Hideout B3F, Silph 7F, the Mansion 1F, Victory Road 2F east) now grow the window until it fits (rule feature `win2`; older saves keep the whole map). Pewter's gym guide checked on a real v1.0.3 save. Tests: `node tools/pokemonTactics_uiclear_test.mjs`, `pokemonTactics_padedit_test.mjs`, `pokemonTactics_deploy5_test.mjs`, `pokemonTactics_win_test.mjs`, `pokemonTactics_oldsave_pewter_test.mjs`.
+
 
 ## v1
 

@@ -28,7 +28,7 @@
 import { classifyGrid, canStand, stepTo, neighbor, DIRS } from './terrain.js';
 import { walkOrder } from './meet.js';
 
-export const WIN = Object.freeze({ w0: 17, h0: 12, wMax: 20, hMax: 14, pad: 2, lean: 4, tries: 64 });
+export const WIN = Object.freeze({ w0: 17, h0: 12, wMax: 20, hMax: 14, pad: 2, lean: 4, tries: 64, growTries: 8, growMax: 240 /* [win2] */ });
 
 const GROUND = Object.freeze({ traits: Object.freeze({}) });
 
@@ -79,7 +79,7 @@ const span = (lo, hi, w, size, pad, want) => {
   return Math.max(lo2, Math.min(hi2, want));
 };
 
-export function windowStage(stage, entry, judge = null) {
+export function windowStage(stage, entry, judge = null, { grow = false } = {}) {
   const R = stage.rect, W = R.w, H = R.h, full = classifyGrid(stage.raw);
   const own = (mode) => ({ stage, win: { mode, x: R.x, y: R.y, w: W, h: H, approach: stage.anchors[0], from: { ...R } } });
   const { keys } = keysOf(stage, entry);
@@ -123,7 +123,7 @@ export function windowStage(stage, entry, judge = null) {
     return out;
   };
   /** w x h: the placement nearest the preferred one (centred on the key cells, leaning toward the entry) that keeps every key cell and walk */
-  let tried = 0;
+  let tried = 0, budget = WIN.tries;
   const tryWin = (w, h) => {
     if (w >= W && h >= H) return { hit: null, first: null };
     const bx = span(x0, x1, w, W, WIN.pad, Math.round(cx - (w - 1) / 2 + lean(px - cx, w)));
@@ -136,7 +136,7 @@ export function windowStage(stage, entry, judge = null) {
       for (const cut of at(w, h, wx, wy)) {
         if (!judge || judge(cut)) return { hit: cut, first: first || cut };
         if (!first) first = cut;
-        if (++tried >= WIN.tries) return { hit: null, first };
+        if (++tried >= budget) return { hit: null, first };
       }
     }
     return { hit: null, first };
@@ -145,6 +145,22 @@ export function windowStage(stage, entry, judge = null) {
   if (w >= W && h >= H) return own('whole');
   const w2 = farW ? w : Math.min(W, WIN.wMax), h2 = farH ? h : Math.min(H, WIN.hMax);
   const a = tryWin(w, h), b = a.hit || (w >= w2 && h >= h2) ? { hit: null, first: null } : tryWin(w2, h2);
-  const cut = a.hit || b.hit || (judge ? null : a.first || b.first);   // no window opens as close as the whole rect: the stage's own layout
+  let cut = a.hit || b.hit || (judge ? null : a.first || b.first);   // no window opens as close as the whole rect: the stage's own layout
+  // [win2] (rule feature 'win2'; the audit: Viridian Forest north and the hidden Kanto's Misty still fought on the whole map) none of those:
+  // the window GROWS past wMax x hMax, the smallest first (by area, then by how far past), up to one cell less than the rect on an axis, each size
+  // tried at WIN.growTries placements, WIN.growMax tries in all: the smallest piece of the map that keeps your walk to every trainer and opens as
+  // close as the whole rect does. Still none: the stage's own rect
+  if (!cut && grow && judge) {
+    const sizes = [];
+    for (let gw = Math.min(W, Math.max(w, w2)); gw <= W; gw++) for (let gh = Math.min(H, Math.max(h, h2)); gh <= H; gh++) if (!(gw >= W && gh >= H) && (gw > w2 || gh > h2)) sizes.push([gw * gh, Math.max(gw - w2, gh - h2), gw, gh]);
+    sizes.sort((p, q) => p[0] - q[0] || p[1] - q[1] || p[3] - q[3]);
+    let all = 0;
+    for (const [, , gw, gh] of sizes) {
+      if (all >= WIN.growMax) break;
+      tried = 0; budget = Math.min(WIN.growTries, WIN.growMax - all);
+      const g = tryWin(gw, gh); all += tried || 1;
+      if (g.hit) { cut = g.hit; break; }
+    }
+  }
   return cut ? { stage: cut, win: cut.win } : own('own');
 }

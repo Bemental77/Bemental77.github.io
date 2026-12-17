@@ -400,10 +400,15 @@ are kind of thing". So a TRAINER battle is fought on a WINDOW: a smaller piece o
 | Saves | a battle saved before the feature (its feature list has no `win`) is fought on the stage's own rect, so its replay and CONTINUE are unchanged | **site choice** |
 | Not cut | wild battles (`near`: "Wild placement"), the title's QUICK BATTLE and VERSUS (their own builders) | |
 
-Stages on their own rect (`tools/pokemonTactics_win_test.mjs` prints every stage's trainer cells, window, your cells and the foes'): Viridian
-Forest north on Ultra Violet (its two trainers stand 17 rows apart: no smaller piece of the forest holding both keeps your walk to both of them inside
-it) and Kanto Cerulean Gym MISTY (no window opens as close as the gym does: the pool's walkway, where you meet her party, and its island path join only
-at the door row). The other 26 trainer stages are cut.
+Stages on their own rect (`tools/pokemonTactics_win_test.mjs` prints every stage's trainer cells, window, your cells and the foes'): before 1.1.8,
+Viridian Forest north on Ultra Violet (its two trainers stand 17 rows apart), the hidden Kanto's Cerulean Gym MISTY (the pool's walkway and its
+island path join only at the door row), and four v1.1.0 story stages (Rocket Hideout B3F, Silph Co. 7F, Pokemon Mansion 1F, Victory Road 2F east).
+
+**The window that grows (rule feature `win2`, 1.1.8).** Where no window of at most 20 x 14 is taken, the window grows past it, the smallest first
+(by area, then by how far past), up to one cell less than the stage's rect on an axis, each size tried at 8 placements, 240 tries in all, with the
+same judge (meet's opening as close as on the whole rect, no foe out of walking reach). Under it the six stages above are cut too: Viridian Forest
+north 20 x 23 of 24 x 26, Misty 17 x 15 of 17 x 20, Rocket Hideout B3F 20 x 17, Silph Co. 7F 26 x 15, Pokemon Mansion 1F 20 x 25, Victory Road 2F
+east 20 x 15. The sea stages of Route 20 stay on their rect (no window opens in meet's band). A battle saved without `win2` is fought where it was.
 
 ## The world map (world v1)
 
@@ -1248,6 +1253,8 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   OFF), trainers who spot you, the ROM's ground field effects, the catching demonstration and where wild Pokemon live; the Teachy TV and HOW TO
   PLAY; the Mart's ROM music; the Pokemon's own genes, moves, PP, status and held items (`struggle`, `held`, `carry`, `genes`, `sexp`; "Ported
   from tfix-5"). Save schema 10 (8 the story track's stage order, 9 the overworld encounters, 10 the member's fields).
+- **v1.1.8**: a trainer battle whose cut window was too small for the trainers grows the window until it fits, in place of the whole map
+  ("The window that grows", rule feature `win2`); a list that would cover the unit moves the map instead (no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
