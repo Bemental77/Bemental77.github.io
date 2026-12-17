@@ -5,7 +5,7 @@
 //
 // Phones (headless Chrome, muted, touch emulation): 360x640, 390x844, 412x915, 430x932, a 768x1024 tablet; each upright AND sideways. In each:
 //   drag A past every screen edge / into a notch (safe-area insets emulated) / onto another control / onto the picture; shrink everything to the
-//   smallest and grow it to the largest; hide every control that may hide (and try the three that may not); rapid taps while editing (none reaches the
+//   smallest and grow it to the largest; no control can be hidden (R1); rapid taps while editing (none reaches the
 //   game); DONE, then: every control inside the safe area, none overlapping, none under 44 px, every hit area = the drawn box (elementFromPoint AND a
 //   real tap at the centre and 2 px inside each edge), the d-pad slide (left -> up without lifting), multi-touch (d-pad held + A).
 // Then: rotation mid-edit and mid-drag; reload / rotate restore; corrupt / old / future localStorage records; a layout made on a big screen loaded on
@@ -23,19 +23,22 @@ const shots = outDir('padedit-break');
 const PL = await tmod('padlayout.js');
 const { fitScale } = await import('../pokemonarena/js/screenfit.js');
 const BTN = { dpad: ['bUp', 'bDown', 'bLeft', 'bRight'], a: ['bA'], b: ['bB'], l: ['bL'], r: ['bR'], menu: ['bStart'], info: ['bX'] };
-const OPTIONAL = ['l', 'r', 'menu', 'info'];
 
 /* ------------------------------------------------------------------------------------------------ Node: the pure rules */
 {
-  // R3 on load: a layout stored with every control at the largest size, piled on one spot, on a small safe area. resolveLayout must not hand back two
-  // shown controls that overlap (the editor would have refused this layout; a stored one is drawn as it is resolved).
+  // R3 on load: a layout stored with every control at the largest size, piled on one spot, on a small safe area. What a STORED layout is drawn as
+  // (fitLayout: the page's apply() draws its rects) must not have two controls that overlap. [fix of padedit 6ea76f7f: this check called
+  // resolveLayout, which is the editor's raw resolver -- it reports such controls as stuck so the editor can refuse the change; the loader is
+  // fitLayout, which draws the layout smaller, or the standard layout, until nothing is stuck.]
   const defs = { items: { dpad: { cx: 104, cy: 500, w: 176, h: 176, arm: 56, font: 20, radius: 12 }, a: { cx: 300, cy: 480, w: 64, h: 64, font: 22, radius: 32 }, b: { cx: 230, cy: 510, w: 64, h: 64, font: 22, radius: 32 }, l: { cx: 54, cy: 380, w: 76, h: 52, font: 15, radius: 12 }, r: { cx: 306, cy: 380, w: 76, h: 52, font: 15, radius: 12 }, menu: { cx: 140, cy: 380, w: 60, h: 48, font: 15, radius: 12 }, info: { cx: 220, cy: 380, w: 60, h: 48, font: 15, radius: 12 } }, pic: null };
   const area = { left: 4, top: 60, w: 352, h: 576 };
   const big = { g: 1.6, o: 1, items: Object.fromEntries(PL.ITEMS.map((id) => [id, { x: 0.5, y: 0.5, s: 2, hide: false }])), pic: null };
-  const R = PL.resolveLayout(big, defs, area);
-  const shown = PL.ITEMS.filter((id) => !R.items[id].hide), over = [];
+  c.ok(PL.resolveLayout(big, defs, area).stuck.length > 0, 'Node: the raw resolver reports the pile as stuck (so the editor refuses such a change)');
+  const F = PL.fitLayout(big, defs, area), R = F.rects || PL.resolveLayout(null, defs, area);
+  const shown = PL.ITEMS.slice(), over = [];
   for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) if (PL.near(R.items[shown[i]], R.items[shown[j]], 0)) over.push(shown[i] + '/' + shown[j]);
-  c.eq(over, [], 'Node R3: a stored layout too big for the screen (all sizes 160 %, every control 200 %, 360x640) is never DRAWN with two controls overlapping (stuck = ' + J(R.stuck) + ')');
+  c.eq(over, [], 'Node R3: a stored layout too big for the screen (all sizes 160 %, every control 200 %, 360x640) is never DRAWN with two controls overlapping (fit = ' + F.fit + ', stuck = ' + J(R.stuck) + ')');
+  c.ok(PL.ITEMS.every((id) => R.items[id].w >= 44 - 1e-9 && R.items[id].h >= 44 - 1e-9), 'Node R4: ... and every control it draws is still >= 44 px', J(PL.ITEMS.map((id) => [id, R.items[id].w, R.items[id].h])));
 }
 
 /* ------------------------------------------------------------------------------------------------ helpers */
@@ -60,7 +63,9 @@ async function boot(page, url = '/pokemonTactics/?seed=7') {
   await page.navigate(BASE + url);
   const s = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 90000 });
   await sleep(400);
-  await page.eval(`window.__acts = []; ${H}.input.on('action', (e) => window.__acts.push((e.pressed ? '+' : '-') + e.action))`);
+  // [fix of the verify run: a direction's own hold-repeat (input.js: 400 ms, then every 90 ms) is not recorded -- on a loaded machine a 30 ms tap's
+  // touchEnd can arrive after 400 ms, and the repeats of the RIGHT direction then failed the hit-area check, which is about which button is hit]
+  await page.eval(`window.__acts = []; ${H}.input.on('action', (e) => { if (!e.repeat) window.__acts.push((e.pressed ? '+' : '-') + e.action); })`);
   return s;
 }
 async function toFree(page) { for (let i = 0; i < 8; i++) { const s = await model(page); if (s.mode === 'free') return; await page.eval(`${H}.press('b')`); await sleep(30); } }
@@ -163,10 +168,12 @@ async function abuse(page, w, h, dpr, insets) {
     for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) if (PL.near(s.rects.items[shown[i]], s.rects.items[shown[j]], 3.9)) over.push(shown[i] + '/' + shown[j]);
     c.eq([over, out], [[], []], tag + ' editing: all sizes 160 % + every control 200 %: no overlap, nothing outside'); }
   await page.screenshot(path.join(shots, tag + '_huge.png'));
-  // HIDE EVERYTHING
-  for (const id of PL.ITEMS) { await page.eval(`${P}.select(${J(id)})`); await barBtn(page, 'hide'); }
-  { const d = (await st(page)).draft; c.eq(PL.ITEMS.filter((id) => d.items[id].hide).sort(), OPTIONAL.slice().sort(), tag + ' editing: Hide on all seven hides exactly L, R, MENU, INFO (the d-pad, A, B refuse)'); }
-  for (const k of ['done', 'cancel']) { const r = await barReach(page, k); c.ok(r.on && r.top, tag + ' editing, four controls hidden: ' + k.toUpperCase() + ' is on screen and tappable without scrolling the panel', J(r)); }
+  // HIDE: none can be (R1 -- [fix of padedit 6ea76f7f: L / R are the only touch route to the box's later pages and INFO to Release, so Hide was
+  // taken out]): no Hide button, no chip; every control still has its box
+  c.eq(await page.eval(`[document.querySelectorAll('#padEdit [data-pe="hide"], #padEdit [data-show]').length, document.querySelectorAll('#padEdit .pe-item:not(.pe-pic):not([hidden])').length]`), [0, 7], tag + ' editing: no Hide on the panel; all seven controls have their box');
+  // the panel at its tallest (a control chosen: its Size row; a message showing): Done / Cancel still on screen, no scrolling
+  await page.eval(`${P}.select('a')`); await page.eval(`(() => { const m = document.querySelector('#padEdit .pe-msg'); if (!m.textContent) m.textContent = 'No room for that size.'; })()`); await sleep(50);
+  for (const k of ['done', 'cancel']) { const r = await barReach(page, k); c.ok(r.on && r.top, tag + ' editing, after the abuse (a control chosen, a message showing): ' + k.toUpperCase() + ' is on screen and tappable without scrolling the panel', J(r)); }
   await page.screenshot(path.join(shots, tag + '_editor_abused.png'));
   await barBtn(page, 'done'); await sleep(300);
   const s3 = await st(page);
@@ -269,7 +276,8 @@ async function storageCases(page) {
     await page.eval(`${P}.open()`); await sleep(150); await barBtn(page, 'done'); await sleep(200);
     const after = await page.eval(`localStorage.getItem('tactics.padlayout')`);
     let o = null; try { o = JSON.parse(after); } catch (_e) { o = 'unparsable'; }
-    c.ok(after === null || (o && o.v === 1), 'storage ' + name + ': open + Done leaves a v1 record (or none)', String(after).slice(0, 120));
+    // [fix of padedit 6ea76f7f: 'future' is judged by the check below -- a newer version's record must survive an unchanged Done, so it is not v1]
+    if (name !== 'future') c.ok(after === null || (o && o.v === 1), 'storage ' + name + ': open + Done leaves a v1 record (or none)', String(after).slice(0, 120));
     if (name === 'future') c.ok(after !== null && JSON.parse(after).v === 2, 'storage future (v2): opening the editor and pressing Done without any change does NOT overwrite a newer version\'s record with v1 (a later version\'s layout would be lost on a rollback)', String(after).slice(0, 160));
   }
   await clearStore(page);

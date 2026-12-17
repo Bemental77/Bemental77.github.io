@@ -3,14 +3,14 @@
 //
 //   TACTICS_PORT=9420 TACTICS_CDP=10620 node tools/pokemonTactics_padedit_test.mjs
 //
-// Node (no browser): the stored record's migration rule (v1 read; no v / v0 / v2 / garbage not read), cleaning (ranges, a required control never
-//   hidden), the scaling rule (a 390x844 layout resolved on 412x915: inside the safe area, sizes x the standard size), a pile of controls on one spot
+// Node (no browser): the stored record's migration rule (v1 read; no v / v0 / v2 / garbage not read), cleaning (ranges; an old `hide` field
+//   dropped: R1, no control can be hidden), the scaling rule (a 390x844 layout resolved on 412x915: inside the safe area, sizes x the standard size), a pile of controls on one spot
 //   settles with no overlap, freeSpot, snapMove's guides and grid.
 // Phone arm (headless Chrome, muted, throwaway profile, touch emulation, dpr 3), QUICK BATTLE up, for EACH of 390x844 and 412x915, portrait then landscape:
 //   the standard layout is untouched with nothing saved; Controls > Edit touch controls opens the editor (one tap in the panel); while it is open a real
 //   tap on A / the d-pad reaches nothing (no action, no frame: the game is paused) and selects the box instead; A is DRAGGED with a real touch drag,
-//   the d-pad RESIZED by its corner handle, B by a two-finger PINCH, L by the Size slider; All sizes; Opacity; L and MENU hidden; A / B / the d-pad
-//   refuse to hide (the play-safety rule) and say so; the picture's Bottom / Top / Middle; DONE: stored v1 with only this orientation; the editor gone,
+//   the d-pad RESIZED by its corner handle, B by a two-finger PINCH, L by the Size slider; All sizes; Opacity; no Hide on the panel (R1); the
+//   picture's Bottom / Top / Middle; DONE: stored v1 with only this orientation; the editor gone,
 //   input back; a real tap on the moved A selects a unit (the game sees it), a tap on the resized d-pad moves the cursor, the d-pad HELD + A tapped
 //   (multi-touch) both register; every control inside the screen, none overlapping (hit areas = drawn buttons: elementFromPoint at each centre);
 //   reload: the same boxes; the other orientation still standard.
@@ -40,14 +40,14 @@ const W = HINTS.padEdit;
     const r = PL.parseStore(JSON.stringify({ v, portrait: { g: 1, o: 1, items: { a: { x: 0.5, y: 0.5, s: 1 } } } }));
     c.ok(r.store.portrait === null && /not read/.test(r.from), 'migration: v=' + v + ' is not read (standard layout)', J(r));
   }
-  const r1 = PL.parseStore(JSON.stringify({ v: 1, portrait: { g: 9, o: 0, items: { a: { x: 2, y: -1, s: 7, hide: true }, l: { x: 0.1, y: 0.2, hide: true }, zz: { x: 0, y: 0 } }, pic: { x: 0.5, y: 0.1, k: 5 } }, landscape: 'bad' }));
+  const r1 = PL.parseStore(JSON.stringify({ v: 1, portrait: { g: 9, o: 0, items: { a: { x: 2, y: -1, s: 7 }, l: { x: 0.1, y: 0.2 }, zz: { x: 0, y: 0 } }, pic: { x: 0.5, y: 0.1, k: 5 } }, landscape: 'bad' }));
   c.eq(r1.from, 'v1', 'migration: v1 is read');
-  c.eq(r1.store.portrait, { g: 1.6, o: 0.2, items: { a: { x: 1, y: 0, s: 2, hide: false }, l: { x: 0.1, y: 0.2, s: 1, hide: true } }, pic: { x: 0.5, y: 0.1, k: 1 } }, 'cleaning: every number clamped, A can never be hidden, unknown controls dropped, a missing size is 1');
+  c.eq(r1.store.portrait, { g: 1.6, o: 0.2, items: { a: { x: 1, y: 0, s: 2 }, l: { x: 0.1, y: 0.2, s: 1 } }, pic: { x: 0.5, y: 0.1, k: 1 } }, 'cleaning: every number clamped, an old hide field dropped (R1: nothing can be hidden), unknown controls dropped, a missing size is 1');
   c.eq(r1.store.landscape, null, 'cleaning: a broken orientation is the standard layout');
   // the scaling rule: a 390x844 layout on 412x915
   const defsAt = (vw, vh) => ({ items: { dpad: { cx: 104, cy: vh - 200, w: 176, h: 176, arm: 56, font: 20, radius: 12 }, a: { cx: vw - 60, cy: vh - 220, w: 56, h: 56, font: 22, radius: 28 }, b: { cx: vw - 130, cy: vh - 190, w: 56, h: 56, font: 22, radius: 28 }, l: { cx: 54, cy: vh - 330, w: 76, h: 52, font: 15, radius: 12 }, r: { cx: vw - 54, cy: vh - 330, w: 76, h: 52, font: 15, radius: 12 }, menu: { cx: 140, cy: vh - 330, w: 60, h: 48, font: 15, radius: 12 }, info: { cx: vw - 140, cy: vh - 330, w: 60, h: 48, font: 15, radius: 12 } }, pic: { cx: vw / 2, cy: 220, w: vw, h: (vw * 2) / 3 } });
   const areaAt = (vw, vh) => ({ left: 4, top: 60, w: vw - 8, h: vh - 64, pic: { left: 0, top: 64, w: vw, h: vh - 64 } });
-  const L0 = { g: 1.2, o: 0.7, items: { dpad: { x: 0.25, y: 0.85, s: 1.1, hide: false }, a: { x: 0.9, y: 0.6, s: 1.4, hide: false }, b: { x: 0.75, y: 0.7, s: 1, hide: false }, l: { x: 0.1, y: 0.45, s: 1, hide: true }, r: { x: 0.9, y: 0.45, s: 1, hide: false }, menu: { x: 0.4, y: 0.45, s: 1, hide: false }, info: { x: 0.6, y: 0.45, s: 1, hide: false } }, pic: { x: 0.5, y: 0.2, k: 0.9 } };
+  const L0 = { g: 1.2, o: 0.7, items: { dpad: { x: 0.25, y: 0.85, s: 1.1 }, a: { x: 0.9, y: 0.6, s: 1.4 }, b: { x: 0.75, y: 0.7, s: 1 }, l: { x: 0.1, y: 0.45, s: 1 }, r: { x: 0.9, y: 0.45, s: 1 }, menu: { x: 0.4, y: 0.45, s: 1 }, info: { x: 0.6, y: 0.45, s: 1 } }, pic: { x: 0.5, y: 0.2, k: 0.9 } };
   const a1 = areaAt(412, 915), d1 = defsAt(412, 915), R = PL.resolveLayout(L0, d1, a1);
   const shown = PL.ITEMS.filter((id) => !R.items[id].hide);
   c.ok(shown.every((id) => PL.inside(R.items[id], a1)), 'scaling: a 390x844 layout on 412x915: every control inside the safe area', J(R.items));
@@ -56,11 +56,11 @@ const W = HINTS.padEdit;
   c.ok(Math.abs(R.items.a.w - aw) < 0.01 && (Math.abs(R.items.a.left - aLeft) < 0.01 || R.nudged.includes('a')), 'scaling: A = 56 x all sizes x its size, its centre at 0.9 of the safe area width (clamped inside it)', J([R.items.a, aLeft]));
   c.ok(Math.abs(R.pic.w - 0.9 * Math.min(412, (851 * 3) / 2)) < 0.01 && PL.inside(R.pic, a1.pic), 'scaling: the picture is 0.9 x the widest 3:2 box of the picture area, inside it', J(R.pic));
   // a pile: every control on one spot settles with no overlap
-  const pile = { g: 1, o: 1, items: Object.fromEntries(PL.ITEMS.map((id) => [id, { x: 0.5, y: 0.5, s: 1, hide: false }])), pic: null };
+  const pile = { g: 1, o: 1, items: Object.fromEntries(PL.ITEMS.map((id) => [id, { x: 0.5, y: 0.5, s: 1 }])), pic: null };
   const Rp = PL.resolveLayout(pile, d1, a1);
   c.ok(PL.ITEMS.every((id, i) => PL.inside(Rp.items[id], a1) && PL.ITEMS.slice(i + 1).every((o) => !PL.near(Rp.items[id], Rp.items[o]))) && Rp.stuck.length === 0, 'settle: seven controls stored on one spot are spread to free spots, none overlapping', J(Rp.nudged));
   // the size floor (R4) and the d-pad arm
-  const tiny = { ...L0, g: 0.6, items: { ...L0.items, dpad: { x: 0.25, y: 0.85, s: 0.5, hide: false } } };
+  const tiny = { ...L0, g: 0.6, items: { ...L0.items, dpad: { x: 0.25, y: 0.85, s: 0.5 } } };
   const Rt = PL.resolveLayout(tiny, d1, a1);
   c.ok(Rt.items.dpad.e * 56 >= 44 - 1e-9 && Rt.items.a.w >= 44 - 1e-9, 'R4: at the smallest sizes a d-pad arm and A stay >= 44 px', J([Rt.items.dpad.e * 56, Rt.items.a.w]));
   // freeSpot / snapMove
@@ -205,21 +205,12 @@ async function editFlow(page, w, h, tag) {
   await touch(page, 'touchEnd', []); await sleep(120);
   const s2b = (await st(page)).draft.items.b.s;
   c.ok(s2b > s1b * 1.4, tag + ': a two-finger pinch on B makes it bigger', J([s1b, s2b]));
-  // L by the Size slider; then L and MENU hidden
+  // L by the Size slider
   await tap(page, await ghost(page, 'l'));
   await slider(page, 'size', 120);
   c.ok(Math.abs((await st(page)).draft.items.l.s - 1.2) < 0.001 || /room|spot/.test(await msg(page)), tag + ': the Size slider sizes the chosen control (L 120 %)', J((await st(page)).draft.items.l));
-  await barBtn(page, 'hide');
-  c.eq((await st(page)).draft.items.l.hide, true, tag + ': Hide hides L');
-  const gl = await ghost(page, 'l');
-  c.ok(!!gl && /hidden/.test(await page.eval(`document.querySelector('#padEdit .pe-item[data-item="l"]').textContent`)), tag + ': a hidden control keeps its box, marked hidden (so it can be shown again)');
-  await tap(page, await ghost(page, 'menu')); await barBtn(page, 'hide');
-  // the play-safety rule
-  for (const id of ['a', 'b', 'dpad']) {
-    await tap(page, await ghost(page, id)); await barBtn(page, 'hide');
-    const d = (await st(page)).draft.items[id];
-    c.ok(!d.hide && /needed to play/.test(await msg(page)), tag + ' R1: ' + id + ' refuses to hide and says why', J([d, await msg(page)]));
-  }
+  // R1: no control can be hidden (L / R are the only touch route to the box's later pages, INFO to Release; MENU is START): the panel has no Hide
+  c.eq(await page.eval(`[document.querySelectorAll('#padEdit [data-pe="hide"], #padEdit [data-show]').length, document.querySelectorAll('#padEdit .pe-item:not(.pe-pic)').length]`), [0, 7], tag + ' R1: the panel offers no Hide; all seven controls have their box');
   // All sizes + Opacity
   await slider(page, 'all', 110);
   c.ok(Math.abs((await st(page)).draft.g - 1.1) < 0.001 || /room/.test(await msg(page)), tag + ': All sizes 110 %', J((await st(page)).draft.g));
@@ -243,9 +234,10 @@ async function editFlow(page, w, h, tag) {
   const s3 = await st(page);
   c.eq([s3.editing, s3.custom, await page.eval(`${H}.dialogOpen()`), await page.eval(`${H}.input.enabled`)], [false, true, false, true], tag + ' DONE: the editor is gone, the layout drawn, input back');
   const rec = JSON.parse(await page.eval(`localStorage.getItem('tactics.padlayout')`));
-  c.ok(rec && rec.v === 1 && rec[s3.ori] && rec[s3.ori].items.a && rec[s3.ori].items.l.hide === true, tag + ' DONE: stored as v1 under tactics.padlayout, this orientation', J(rec && rec[s3.ori] && rec[s3.ori].items.a));
+  c.ok(rec && rec.v === 1 && rec[s3.ori] && rec[s3.ori].items.a && !('hide' in rec[s3.ori].items.l), tag + ' DONE: stored as v1 under tactics.padlayout, this orientation (no hide field)', J(rec && rec[s3.ori] && rec[s3.ori].items.a));
   const g = await page.eval(MEASURE);
-  judgeLayout(tag + ' after DONE', g, { hidden: ['l', 'menu'] });
+  judgeLayout(tag + ' after DONE', g);
+  c.eq(Object.keys(g.btn).length, 10, tag + ' after DONE: all ten buttons (four d-pad arms, A, B, L, R, MENU, INFO) are shown');
   await page.screenshot(path.join(shots, tag + '_layout_done.png'));
   // presses reach the game where the buttons now are
   await toFree(page); await acts(page);
@@ -313,7 +305,7 @@ async function extras(page) {
   await boot(page);
   const g = await page.eval(MEASURE), s = await st(page);
   c.ok(g.custom, '390x844 layout on 412x915: drawn');
-  judgeLayout('390x844 layout on 412x915', g, { hidden: ['l', 'menu'] });
+  judgeLayout('390x844 layout on 412x915', g);
   const rec = JSON.parse(saved).portrait;
   const want = s.area.left + rec.items.a.x * s.area.w, got = g.btn.bA.left + g.btn.bA.w / 2;
   c.ok(Math.abs(want - got) < 1.5 || s.rects.nudged.includes('a'), '390x844 layout on 412x915: A\'s centre is at the same FRACTION of the safe area', J([want, got]));
@@ -352,11 +344,7 @@ async function extras(page) {
   const sr = await st(page), A = sr.rects.items.a, Rr = sr.rects.items.r;
   c.ok(!near(A, Rr, 3.9) && same(await ghost(page, 'r'), gr, 0.6), 'a drop of A onto R: A goes to the nearest free spot, R stays', J({ A, Rr }));
   c.ok(/free spot/.test(await msg(page)), 'a drop onto another control says it was moved', await msg(page));
-  // a hidden control is listed as a chip that shows it again (its box may lie under a shown control); the panel folds
-  await tap(page, await ghost(page, 'info')); await barBtn(page, 'hide');
-  const chip = await rectOf(page, '#padEdit button[data-show="info"]');
-  c.ok(!!chip && chip.w > 0, 'a hidden control is listed under "' + W.hiddenRow + '"', J(chip));
-  if (chip) { await tap(page, chip); c.eq((await st(page)).draft.items.info.hide, false, 'a tap on its chip shows it again'); }
+  // the panel folds
   await barBtn(page, 'fold');
   const folded = await page.eval(`[document.querySelector('#padEdit .pe-more').hidden, document.querySelector('#padEdit .pe-bar').getBoundingClientRect().height]`);
   c.ok(folded[0] && folded[1] < 130, 'the fold button folds the panel to its title and Done / Cancel', J(folded));

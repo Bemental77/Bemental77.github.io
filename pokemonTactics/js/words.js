@@ -452,15 +452,13 @@ export const HINTS = Object.freeze({
   // THE TOUCH-CONTROLS EDITOR (js/padlayout.js): page UI over the picture, never drawn on it. {N} = a control's name, {O} = portrait / landscape.
   padEdit: Object.freeze({
     open: 'Edit touch controls',
-    openHelp: 'Move, resize, hide or show the on-screen buttons, and move the picture. Each way you hold the phone keeps its own layout. Shortcut: hold an empty spot beside the buttons.',
+    openHelp: 'Move and resize the on-screen buttons, make them more see-through, and move the picture. Each way you hold the phone keeps its own layout. Shortcut: hold an empty spot beside the buttons.',
     title: 'Edit controls ({O})', portrait: 'portrait', landscape: 'landscape',
     help: 'Drag a button to move it. Drag its round corner, pinch it, or use Size to resize it.',
     selected: '{N}', none: 'Tap a button to choose it',
-    hiddenRow: 'Hidden (tap to show):',
-    size: 'Size', allSize: 'All sizes', opacity: 'Opacity', show: 'Show', hide: 'Hide', hidden: 'hidden',
+    size: 'Size', allSize: 'All sizes', opacity: 'Opacity',
     picture: 'Picture', top: 'Top', middle: 'Middle', bottom: 'Bottom', snap: 'Snap',
     fold: 'Fewer', unfold: 'More', dock: 'Move panel', reset: 'Reset', cancel: 'Cancel', done: 'Done',
-    required: '{N} is always shown: the d-pad, A and B are needed to play.',
     nudged: 'No room there: {N} moved to the nearest free spot.', putBack: 'No free spot for {N}: put back.', tooBig: 'No room for that size.',
     resetDone: 'Back to the standard layout for {O}. Done keeps it.',
     names: Object.freeze({ dpad: 'D-pad', a: 'A', b: 'B', l: 'L', r: 'R STATS', menu: 'MENU', info: 'INFO', picture: 'Picture' }),
