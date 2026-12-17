@@ -43,7 +43,7 @@ export function createMartScreen({ ui, h, items, TEXT }) {
         const x0 = Math.floor((m.width * 16 - SCREEN_W) / 2), y0 = Math.floor((m.height * 16 - SCREEN_H) / 2) - 8;
         const vw = world.renderView(m, x0, y0, SCREEN_W, SCREEN_H), g = { rgba: new Uint8Array(SCREEN_W * SCREEN_H * 4) };
         g.rgba.set(vw.under);
-        const put = (s, dx, dy) => { for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) { const sx = s.flipX ? s.width - 1 - x : x, a = (y * s.width + sx) * 4; if (!s.rgba[a + 3]) continue; const X = dx + x, Y = dy + y; if (X < 0 || Y < 0 || X >= SCREEN_W || Y >= SCREEN_H) continue; const o = (Y * SCREEN_W + X) * 4; g.rgba[o] = s.rgba[a]; g.rgba[o + 1] = s.rgba[a + 1]; g.rgba[o + 2] = s.rgba[a + 2]; g.rgba[o + 3] = 255; } };
+        const put = (s, dx, dy) => { for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) { const a = (y * s.width + x) * 4;   /* ready to draw: a walker's EAST is already mirrored */ if (!s.rgba[a + 3]) continue; const X = dx + x, Y = dy + y; if (X < 0 || Y < 0 || X >= SCREEN_W || Y >= SCREEN_H) continue; const o = (Y * SCREEN_W + X) * 4; g.rgba[o] = s.rgba[a]; g.rgba[o + 1] = s.rgba[a + 1]; g.rgba[o + 2] = s.rgba[a + 2]; g.rgba[o + 3] = 255; } };
         for (const sp of world.mapSprites(m).filter((x) => x.sprite).sort((a, b) => a.py - b.py)) put(sp.sprite, sp.px - x0, sp.py - y0);
         blit(g, vw.over);
         pic = g.rgba;

@@ -27,9 +27,12 @@ import { hintFor } from '../../pokemonarena/js/hints.js';
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
 import { decodeSave, encodeSave } from './progress.js';
-import { fallbacks, HINTS, word } from './words.js';
+import { fallbacks, HINTS, word, versionLabel } from './words.js';
+import { GAME_VERSION } from './version.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
+import { createPresenter, keyOf } from './present.js';
+import { pcFullScale, pageKeyOf, PAGE_KEY_CODES, createPcOverlay } from './pcfull.js';   // FULLSCREEN ON A PC + the page's own keys (volume, fullscreen)
 
 export const GBA_FPS = 59.7275;                 // the hardware frame rate: the game's clock (animations), not a speed-up knob
 const STEP_MS = 1000 / GBA_FPS;
@@ -56,10 +59,11 @@ async function main() {
   const $ = (id) => document.getElementById(id);
   const canvas = $('hub'), ctx = canvas.getContext('2d', { alpha: false });
   const els = { boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
-  const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null };
+  const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null, version: GAME_VERSION };
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
   const session = (() => { try { return window.sessionStorage; } catch (_e) { return null; } })();
   let game = null, T = null, model = null, G = null, C = null, camp = null, touchPad = false, dialogOpen = false, errNav = null, acct = null, lookOf = () => null;
+  const pres = createPresenter();                            // present.js: every screen change fades / wipes as the ROM's do (no cuts)
   let audio = null, anim = null, lastAction = null;          // SOUND (audio.js: the Arena's sound system, the ROM's songs); null until it loads, and the game runs without it
   const mbs = (n) => (n / 1048576).toFixed(1);
 
@@ -100,8 +104,21 @@ async function main() {
 
   /* ---- the picture's size, fullscreen ---- */
   const coarse = () => !!window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches);
+  // FULLSCREEN ON A PC (pcfull.js): the touch pad off, the full layout on, not a phone held sideways -> body[data-pcfull="1"]: the whole screen is the
+  // picture's (the largest whole scale, centred on black), the header becomes the overlay (volume + exit) that shows on a mouse move, the cursor hides when idle
+  const pcOverlay = createPcOverlay({ doc: document, win: window, top: els.top });
+  let mixFns = null;                                                           // audio_mixer.js { toPercent, fromPercent, VOLUME_STEP }, once the sound is up
+  const pcFullWanted = () => { const b = document.body.dataset; const de = document.documentElement; return b.full === '1' && !touchPad && b.state !== 'error' && !(de.clientWidth > window.innerHeight && window.innerHeight < 560); };
   function fit() {
+    const pc = pcFullWanted(), body = document.body;
+    if (pc) body.dataset.pcfull = '1'; else delete body.dataset.pcfull;          // first: the lines under the picture are measured as the layout they are in
     hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: document.body.dataset.state === 'ready' ? (touchPad ? 44 : stackBelow(window, [els.status, els.keys])) : 0 });
+    if (pc) {
+      const s = pcFullScale({ vw: document.documentElement.clientWidth, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
+      canvas.style.width = s.cssW + 'px'; canvas.style.height = s.cssH + 'px'; canvas.style.left = s.left + 'px'; canvas.style.top = s.top + 'px';
+      hook.scale = s;
+    } else { canvas.style.left = ''; canvas.style.top = ''; }
+    pcOverlay.on(pc);
   }
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', fit);
@@ -111,6 +128,37 @@ async function main() {
   hook.fullscreen = createFullscreen({ doc: document, win: window, buttons: [$('fullBtn'), $('fullExit')], onChange: () => { fit(); focusCanvas(); }, storage: session, key: FULL_KEY });
   for (const b of [$('fullBtn'), $('fullExit')]) if (b) b.addEventListener('click', () => setTimeout(focusCanvas, 0));
   document.addEventListener('fullscreenchange', () => setTimeout(fit, 120)); document.addEventListener('webkitfullscreenchange', () => setTimeout(fit, 120));
+
+  // THE PAGE'S OWN KEYS (pcfull.js pageKeyOf): F = fullscreen, - / = = master volume down / up (O = mute is the Arena sound system's). A key the player has
+  // bound to a game action stays that action's; nothing here while a panel, a text entry or the Controls panel's key capture has the keyboard.
+  window.addEventListener('keydown', (e) => {
+    const what = pageKeyOf(e);
+    if (!what || e.defaultPrevented || dialogOpen || e.isComposing || e.keyCode === 229) return;
+    if (what === 'full' && e.repeat) return;
+    try { if (typeof inputMod.isTextTarget === 'function' && e.target && e.target !== document.body && inputMod.isTextTarget(e.target)) return; } catch (_e) { /* ignore */ }
+    if ((G && typeof G.entry === 'function' && G.entry()) || (vsOn() && vs.wantsText())) return;
+    if (document.body.dataset.state !== 'ready') return;
+    if (input) {
+      if (input.capturing) return;
+      try { const kb = input.bindings.get().keyboard || {}; if (e.code && PAGE_KEY_CODES[what].includes(e.code) && Object.values(kb).some((l) => Array.isArray(l) && l.includes(e.code))) return; } catch (_e) { /* the defaults use none of these keys */ }
+    }
+    e.preventDefault();
+    if (what === 'full') { if (hook.fullscreen) hook.fullscreen.toggle(); setTimeout(focusCanvas, 0); return; }
+    if (!audio || !audio.sys || !audio.sys.mixer || !mixFns) return;
+    const mx = audio.sys.mixer, step = mixFns.VOLUME_STEP, now = mixFns.toPercent(mx.volume('master'));
+    const next = Math.max(0, Math.min(100, Math.round((now + (what === 'vol+' ? step : -step)) / step) * step));
+    mx.unlock();
+    if (what === 'vol+' && mx.muted()) mx.setMuted(false);                  // turning it up brings the sound back (the audio bar's slider rule)
+    mx.setVolume('master', mixFns.fromPercent(next));
+    if (typeof audio.sys.toast === 'function') audio.sys.toast(HINTS.page.volume.replace('{P}', String(next)) + (mx.muted() ? HINTS.page.muted : ''));
+    pcOverlay.poke();
+  });
+  // the audio bar folded to its speaker button (a touch screen, a narrow window): a press outside it closes it again
+  document.addEventListener('pointerdown', (e) => {
+    const bar = document.getElementById('audioBar');
+    if (!bar || !bar.classList.contains('ab-open') || bar.contains(e.target)) return;
+    bar.classList.remove('ab-open'); const f = bar.querySelector('.ab-fold'); if (f) f.setAttribute('aria-expanded', 'false');
+  }, true);
 
   /* ---- the Controls panel (the Arena's shared dialog) ---- */
   // its rows are named for what each control does IN THIS GAME (the shared panel's own names are the Arena's: Previous tab, Filter, Toggle info ...)
@@ -125,7 +173,7 @@ async function main() {
   let relabelObs = null;
   const ctlDlg = input ? createControlsDialog({
     input, enableDomNav: nav.enableDomNav, el: els.dialog,
-    onOpen: () => { dialogOpen = true; relabelControls(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
+    onOpen: () => { dialogOpen = true; relabelControls(); addPageKeysRow(); try { relabelObs = relabelObs || new MutationObserver(() => { relabelObs.disconnect(); relabelControls(); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); }); relabelObs.observe(els.dialog, { childList: true, subtree: true, characterData: true }); } catch (_e) { relabelObs = null; } addVibrateRow(); },
     onClose: () => { dialogOpen = false; if (relabelObs) relabelObs.disconnect(); setTimeout(() => { if (!dialogOpen) focusCanvas(); }, 0); },
   }) : null;
   async function openControls() { if (dialogOpen || !ctlDlg) return; await ctlDlg.open(); relabelControls(); }
@@ -142,6 +190,13 @@ async function main() {
     const box = document.createElement('input'); box.type = 'checkbox'; box.id = 'vibrateBox'; box.checked = vibrateOn();
     box.addEventListener('change', () => { try { window.localStorage.setItem(VIB_KEY, box.checked ? '1' : '0'); } catch (_e) { /* storage refused */ } });
     row.append(box, document.createTextNode(' Vibrate when a choice is refused'));
+    host.parentNode.insertBefore(row, host.nextSibling);
+  }
+  // THE PAGE KEYS in the Controls panel: they are not game actions (so they have no row to rebind); they yield to any key bound to one
+  function addPageKeysRow() {
+    if (!els.dialog || els.dialog.querySelector('#pageKeysRow')) return;
+    const host = els.dialog.querySelector('#controlsHost') || els.dialog;
+    const row = document.createElement('p'); row.id = 'pageKeysRow'; row.className = 'dim'; row.textContent = HINTS.page.keys;
     host.parentNode.insertBefore(row, host.nextSibling);
   }
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
@@ -438,8 +493,11 @@ async function main() {
    * from a real key, pad or click for SWALLOW_MS after it appears, so the A still being mashed for the battle's last message cannot skip a line,
    * pick a recruit or open a menu. (The test hook's press is not a real input and is never swallowed.) */
   const swallowed = (a) => { if ((a === 'a' || a === 'start') && !vsOn() && nowMs() < swallowUntil) { hook.swallowed = (hook.swallowed | 0) + 1; return true; } return false; };
-  const realPress = (a) => { if (!swallowed(a)) press(a); };
-  const realPointer = (ev) => { if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
+  // present.js: while a screen change plays (a fade, the battle transition) no real input is taken -- the ROM locks the controls during its fades
+  // (a test that has stopped the clock -- the hook's pause -- drives every frame itself: no transition can play out then, so none is started or blocks)
+  const presBusy = () => !vsOn() && !hook.paused && pres.busy();
+  const realPress = (a) => { if (presBusy()) return; if (!swallowed(a)) press(a); };
+  const realPointer = (ev) => { if (presBusy()) return; if (ev.kind === 'click' && swallowed('a')) return; pointer(ev); };
   const pointer = (ev) => { if (vsOn()) { vsRun(() => vs.pointer(ev), ev.kind === 'click' ? 'a' : null); return; } if (!camp) return; if (anim && anim.active()) { if (ev.kind === 'click') anim.skip(); return; } lastAction = ev.kind === 'click' ? 'a' : null; run(G.pointer(camp, ev)); };
   const typeText = (input) => { if (vsOn()) return; if (!camp) return; hook.typed = (hook.typed | 0) + 1; run(G.type(camp, input)); };
   // the SOUND panel (the Arena's: master / music / effects volume, mute, soundtrack), from the title's and the world map's SOUND rows
@@ -447,10 +505,13 @@ async function main() {
 
   /* ---- drawing ---- */
   const img = new ImageData(SCREEN_W, SCREEN_H);
-  let lastSpoken = '', renders = 0;
+  let lastSpoken = '', renders = 0, presKey = null;
   function draw() {
     const cut = !vsOn() && anim && anim.active() ? anim.render() : null;          // (tfix-4) the ROM move animation's cut-in
-    const f = cut || (vsOn() ? vs.render() : G.render(camp));
+    const raw = cut || (vsOn() ? vs.render() : G.render(camp));
+    if (!vsOn() && camp) presKey = keyOf(camp, !!cut);
+    if (hook.paused && !vsOn() && camp) pres.reset();             // the clock stopped by the test hook: the picture as it is (see presBusy)
+    const f = vsOn() || !camp ? raw : pres.frame(raw, presKey, () => C.battleInfo(camp));   // present.js: the fade / battle transition
     img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
     if (audio) { try { if (vsOn()) { const V = vs.V(); if (V) audio.updateVersus(V.state(), V.view()); } else audio.update(camp); } catch (e) { loopFault('sound', e); } }
     if (!vsOn()) speak(C.view(camp));
@@ -643,6 +704,15 @@ async function main() {
     }
     run(G.tick(camp, held));
   }
+  // ONE TICK OF THE CLOCK: the presenter moves one frame; while the OLD screen is still leaving (present.js holding()) the game does not run -- the
+  // ROM's fade-out finishes before the next screen starts
+  function clockTick(held) {
+    if (vsOn()) { vsRun(() => vs.tick(), null); return; }
+    if (hook.paused) { stageTick(held); return; }                     // the test hook drives the clock: no transition (see presBusy)
+    if (pres.holding()) { pres.step(); return; }
+    stageTick(pres.busy() ? null : held); pres.step();                 // (the new screen fading in takes no held key either: the ROM's fade locks the field)
+    if (camp && keyOf(camp, !!(anim && anim.active())) !== presKey) draw();   // the screen changed this tick: the presenter starts its transition now
+  }
   function runLoop() {
     let last = performance.now(), acc = 0;
     const loop = (now) => {
@@ -652,7 +722,7 @@ async function main() {
         // the game PAUSES behind the Controls and SOUND panels (Fire Emblem / FFT / HGSS menus are modal: nothing plays out unseen -- a whole enemy
         // phase used to resolve behind them); the clock restarts from zero when they close, so no time jumps. A VERSUS match is live: it keeps running.
         const halted = dialogOpen && !vsOn();
-        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; if (vsOn()) vsRun(() => vs.tick(), null); else stageTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused && !halted) { acc += dt; let n = 0; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; clockTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
         else acc = 0;
       } catch (e) { loopFault('tick', e); }
       try { draw(); } catch (e) { loopFault('draw', e); }
@@ -673,7 +743,7 @@ async function main() {
       cview: () => C.view(camp),
       press: (a) => { press(a); return C.view(camp).mode || camp.scene; },
       pointer: (ev) => { pointer(ev); return C.view(camp).mode || camp.scene; },
-      tick: (n = 1, held = null) => { for (let i = 0; i < n; i++) { if (vsOn()) vsRun(() => vs.tick(), null); else stageTick(held || heldNow() /* [genre:tempo] */); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
+      tick: (n = 1, held = null) => { for (let i = 0; i < n; i++) { clockTick(held || heldNow() /* [genre:tempo] */); } draw(); return vsOn() ? 'versus' : C.view(camp).mode || camp.scene; },
       type: (input) => { typeText(input); return G.entry(); },
       entry: () => G.entry(),
       me: () => camp.me,
@@ -686,6 +756,7 @@ async function main() {
       commands: () => (model ? T.commands(model) : []),
       replayHash: () => { const st = C.stage(camp); return st && model.sim ? st.game.replay(model.seed, T.commands(model), model.sim.feat || [] /* [rules:features] */).hash : ''; },
       frameHash: () => fnv(G.render(camp).rgba),
+      present: () => pres.state(),                                     // present.js: the transition on screen and the last ones played
       stageId: () => { const st = C.stage(camp); return st ? st.game.entry.id : null; },
       saves: () => ({ campaign: get(CAMP_KEY), quick: get(SAVE_KEY) }),
       // the saves track: real-input press / click (the A-swallow applies), the backup file's text, an import, the other-tab claim
@@ -700,6 +771,7 @@ async function main() {
       said: () => G.said(camp),
       dialogOpen: () => dialogOpen,
       openControls,
+      pcfull: () => ({ on: document.body.dataset.pcfull === '1', ...pcOverlay.state(), scale: hook.scale }),
       audio: () => (audio ? audio.state() : null),
       anim: () => (anim ? anim.state() : null),
     });
@@ -777,7 +849,7 @@ async function main() {
     els.boot.hidden = true; els.err.hidden = true; canvas.hidden = false;
     document.body.dataset.state = 'ready';
     if (errNav) { try { errNav.disable(); } catch (_e) { /* ignore */ } }
-    els.status.textContent = 'ROM verified: Pokemon SoulGold v1.1.1 (SHA-256 ' + sha256.slice(0, 8) + '...). Everything on screen is drawn from it; nothing is uploaded.';
+    els.status.textContent = 'Pokemon Tactics ' + versionLabel() + '. ROM verified: Pokemon SoulGold v1.1.1 (SHA-256 ' + sha256.slice(0, 8) + '...). Everything on screen is drawn from it; nothing is uploaded.';
     if (hook.uv && hook.uv.state === 'ready') els.status.textContent += ' Kanto: Pokemon Ultra Violet verified (SHA-256 ' + hook.uv.sha256.slice(0, 8) + '...).';   // it arrived during the boot (a stored Kanto run)
     if (hook.uvSaveBlocked) {     // a Kanto run is kept but cannot be played: say so on the page (#note, under the picture) and why
       const msg = 'Your Kanto run is saved and kept, but it needs Pokemon Ultra Violet, which could not be loaded this visit. A NEW GAME will not replace it; reload to try again.';
@@ -807,6 +879,13 @@ async function main() {
       a.setRom({ bytes, pack: G.kit.pack, plan: audioMod.buildSongPlan({ rom: bytes, G, manifest }) });
       audioMod0 = audioMod;
       audio = a; hook.sound = a.sys;
+      // THE AUDIO BAR in the header, beside Fullscreen: the Arena's (pokemonarena/js/audiobar.js, unchanged) on this page's mixer, so its slider IS the SOUND
+      // panel's Master (one stored setting; each moves the other at once). No music changer: the game picks every song (audio.js).
+      try {
+        const [ab, mixMod] = await Promise.all([import('../../pokemonarena/js/audiobar.js'), import('../../pokemonarena/js/audio_mixer.js')]);
+        mixFns = mixMod;
+        hook.bar = ab.mountAudioBar({ doc: document, win: window, sys: { mixer: a.sys.mixer, page: 'tactics', toast: a.sys.toast }, host: els.top });
+      } catch (e) { console.warn('[tactics] the audio bar could not start:', e); hook.barError = String(e && e.message ? e.message : e); }
     } catch (e) { console.warn('[tactics] the sound could not start; the game plays silent:', e); hook.soundError = String(e && e.message ? e.message : e); }
     startAnim(bytes);
   }

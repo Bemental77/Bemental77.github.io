@@ -554,6 +554,12 @@ Track A's names:
 
 Not a battle rule, so not a feature: the CLASSIC / CASUAL fainting mode (fainting.js) is a property of the RUN (`run.faint`, absent = casual)
 and acts only after a stage is won (campaign.js `cleared`), after the replay.
+
+**The rule feature `near`** *([wild:near]; RULES.md "Wild placement")*. No sim rule reads it: `game.js buildWildStage` calls `wild_near.js applyNear`
+before the state exists, setting each wild unit's `anchor` to a cell 2..4 walking steps from the nearest squad cell (`nearCells({ raw, anchors, units, key })`;
+the squad cells are computed exactly as `createState` places side 0, so `createState` spawns each wild unit on its anchor). `key` = the field id and the drawn
+foes, so the cells follow the encounter, not the battle seed. Without `'near'` in `feat` (a battle saved before it, or plain) the wild units keep the
+field's foe cell: same units, same hash (`tools/pokemonTactics_wildnear_test.mjs` pins origin/prod's hashes). Trainer stages are untouched.
 ## Track B (preparations, promotion, supports) and the rules versioning scheme
 
 **Rules versioning (integrated).** Track B's flag `'sup'` is one name in the single `RULE_FEATURES` list above ("Rule features"); `RULES_FEATURES`
@@ -688,7 +694,7 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
   model.js counterOf, foe_ai.js counterExp agree).
 
 ## Ported from tfix-5: `struggle`, `held`, `carry`, `genes`, `sexp` (2026-12-16)
-Five more names in the ONE list (`rules_features.js RULES_FEATURES`, sorted; `RULES_VERSION` stays 3; save schema stays 7). Every rule asks
+Five more names in the ONE list (`rules_features.js RULES_FEATURES`, sorted; `RULES_VERSION` stays 3; save schema 8: `progress.js migrateGenes` 7 -> 8, nothing to change). Every rule asks
 `featOn(state, id)` (sim / combat) or `featOn({ feat: battle.feat }, id)` / the replayed end state (campaign.js), so a state without a name is
 byte-identical to one built before it:
 - `struggle` -- sim.js `struggleSync` (createState and the end of every step) appends `struggleMove(combat.struggleId)` to a unit whose every

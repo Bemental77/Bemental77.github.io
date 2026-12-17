@@ -114,8 +114,8 @@ const savedOf = (m) => { const r = C.saveRecord(m); return decodeSave(pack, enco
   const r = C.saveRecord(m).record;
   const raw = JSON.parse(encodeSave(r.run, null, 1));
   c.eq(raw.v, SAVE_SCHEMA, 'F172: the save is schema ' + SAVE_SCHEMA);
-  c.eq(SAVE_SCHEMA, 7, 'F172: schema 7 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens)');
-  for (const v of [4, 5, 6]) {
+  c.eq(SAVE_SCHEMA, 8, 'F172: schema 8 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens; [t5] 8 = the member\'s genes / own moves / PP / status)');
+  for (const v of [4, 5, 6, 7]) {
     const old = JSON.parse(JSON.stringify(raw)); old.v = v; delete old.run.last; delete old.run.time; delete old.run.box;
     // [t5-fix] a TRUE old member: none of the fields the t5 port added (a new-build run carries them; a save written before it cannot)
     const T5F = ['iv', 'ev', 'nature', 'gender', 'ability', 'moves', 'pp', 'st', 'sc'];

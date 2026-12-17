@@ -21,7 +21,11 @@
 //         keeps its progress when a stage is inserted or reordered, and a battle whose stage changed is set aside, never replayed on another map) + the
 //         play time (run.time, frames) + the BOX (run.box, members kept out of the party) + the finished stage's rewards still to show (after: the
 //         result screens, so a reload never goes back into a battle that is over); a schema-6 save becomes schema 7 unchanged (stages by index, as
-//         they were: the ids are optional). The chain: 1 -> 2 -> 3 -> 4 -> 5 (story) -> 6 (migrateCatch) -> 7 (migrateStages)
+//         they were: the ids are optional);
+//         schema 8 = [t5] the member's own fields (iv, ev, nature, gender, ability, moves, pp, st, sc: rule features 'genes' / 'carry', each optional
+//         and checked when present, okGenes) and the learn prompt's after record (scene 'learn'); a schema-7 save becomes schema 8 unchanged
+//         (migrateGenes: its members have none of them and play as they did). The chain: 1 -> 2 -> 3 -> 4 -> 5 (story) -> 6 (migrateCatch) ->
+//         7 (migrateStages) -> 8 (migrateGenes)
 //
 //   expSplit(events, poolOf, n)             THE KNOCK-OUT SPLIT (RULES.md "EXP"): each fainted foe's ROM EXP shared among every player unit that fought it,
 //                                           the KO-er taking a kill bonus of half -> per player unit { exp, ko, koN, assist, assistN }
@@ -31,8 +35,8 @@
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 7;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track)
-export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7]);
+export const SAVE_SCHEMA = 8;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track); [t5] 8 = the member's genes / own moves / PP / status, the learn prompt
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]);
 export const STORY_FLAGS = 0x1000;          // the flag ids a story bitset holds (FireRed / Emerald: 0x000-0x8FF used; room to spare)
 // [mart] begin -- schema 6's limits: the bag's money cap (the series' 999999), the ROM PC's size (14 boxes x 30), a nickname's length (the ROM's 10)
 export const MONEY_CAP = 999999;
@@ -208,7 +212,7 @@ export function evolutionAt(pack, species, level) {
 export function newMember(pack, species, level) { return { species, level, exp: expAt(pack, species, level), held: 0 }; }
 
 // [t5] begin -- A MEMBER WITH ITS OWN GENES AND MOVES (ported from tfix-5; rule features 'genes' and 'carry': rules_features.js). All OPTIONAL member
-// fields, so schema 7 holds them unchanged (okMember checks each when present; a member without them plays exactly as before):
+// fields, so schema 8 holds them (a schema-7 save: migrateGenes) (okMember checks each when present; a member without them plays exactly as before):
 //   iv {hp..spe} 0..31, ev {..} 0..EV_MAX (EV_TOTAL in all), nature 0..24, gender 'M' | 'F' | '-', ability 0..2 (the ROM ability slot),
 //   moves [1..4 ROM move ids] + pp [the same length] (its own list: learned, asked, forgotten, reminded), st / sc (a status carried between battles).
 /** EV caps: 255 a stat, 510 in all -- the Gen III-V caps (the games these ROMs are; Gen VI+ lowered a stat's cap to 252). INFERRED from the mainline
@@ -562,6 +566,14 @@ export function migrateRegion(s) {
 export function migrateStages(s) {
   if (!s || typeof s !== 'object' || s.v !== 6) return s;
   const out = JSON.parse(JSON.stringify(s));
+  out.v = 7;
+  return out;
+}
+/** [t5] A schema-7 record in the schema-8 shape: nothing to change (the member fields schema 8 adds are optional; a member without them plays as it
+ *  did). Pure. */
+export function migrateGenes(s) {
+  if (!s || typeof s !== 'object' || s.v !== 7) return s;
+  const out = JSON.parse(JSON.stringify(s));
   out.v = SAVE_SCHEMA;
   return out;
 }
@@ -581,7 +593,7 @@ function byIds(s, storyLen0, world0) {
   }
   return { dropped };
 }
-/** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 7, or schemas 1-6
+/** The run (and the suspended battle, if any) from a saved string, or null for anything that is not a whole, valid save (schema 8, or schemas 1-7
  *  migrated). Never throws. `world` as validRun (required for schema 2). -> { run, battle, at, migrated, after, dropped }: after = the result screens
  *  still to show (or null); dropped = why a saved battle was set aside ('stage-changed') or null. */
 export function decodeSave(pack, text, storyLen, world) {
@@ -595,6 +607,7 @@ export function decodeSave(pack, text, storyLen, world) {
   if (s && s.v === 4) { s = migrateStory(s); migrated = true; }
   if (s && s.v === 5) { try { s = migrateCatch(s, (run) => { const z = zoneWorld(run, storyLen, world); return z.ok ? z.W : null; }); } catch (_e) { return null; } migrated = true; }   // [mart] 5 -> 6
   if (s && s.v === 6) { s = migrateStages(s); migrated = true; }                                                                                                                         // 6 -> 7
+  if (s && s.v === 7) { s = migrateGenes(s); migrated = true; }                                                                                                                          // [t5] 7 -> 8
   if (!s || s.v !== SAVE_SCHEMA || !s.run || typeof s.run !== 'object') return null;
   // the story: each zone's state unpacked; one that does not read is dropped (settled again on Continue), never the save. A run saved with no story
   // key (a zone with no story file) loads without one, as it was saved.

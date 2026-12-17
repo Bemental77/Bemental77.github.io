@@ -47,7 +47,7 @@
 //
 // PURE as model.js is: no DOM, no clock, no storage, no randomness of its own (a stage's seed is derived from the run's seed with model.js nextSeed).
 
-import { word } from './words.js';
+import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
 import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
@@ -487,6 +487,16 @@ export function createCampaign(host) {
     if (p.kind === 'wild') b.foes = clone(p.foes);
     if (RULE_FEATURES.includes('catch')) b.dex = dexOf(c.run).caught;   // [catch] the dex as it is now (the Repeat Ball)
     return b;
+  }
+  /** (present.js) the battle about to start, for its ROM battle transition: trainer or wild, and the LEAD's level on each side (battle_setup.c
+   *  GetSumOfEnemyPartyLevel / GetSumOfPlayerPartyLevel with one Pokemon) -> { battle, foeLv, myLv } | null */
+  function battleInfo(c) {
+    const p = c && (c.pending || c.battle); if (!p || !c.run) return null;
+    try {
+      const b = c.battle && !c.pending ? c.battle : battleOf(c, p, c.deploy && c.deploy.length ? c.deploy : [0], 0), g = stageGameOf(b, c.run.starter);
+      const lead = (side) => { const u = g.units.find((x) => x.side === side); return u ? u.level | 0 : 0; };
+      return { battle: p.kind === 'wild' ? 'wild' : 'trainer', foeLv: lead(1), myLv: lead(0) };
+    } catch (_e) { return { battle: p.kind === 'wild' ? 'wild' : 'trainer', foeLv: 0, myLv: 0 }; }
   }
   function startBattle(c, p, deploy, seed, opts = null) {   // (tfix-4) opts.skipIntro: a RETRY starts at the send-out (F166)
     c.battle = battleOf(c, p, deploy, seed);          // [track-b]
@@ -1743,7 +1753,7 @@ export function createCampaign(host) {
     switch (c.scene) {
       case 'title': {
         const rows = titleRows(c), g = titleGeom(rows.length), cur = rows[c.cur] ? rows[c.cur].id : '';
-        v.title = { text: word('title'), sub: word('story'), menu: { rows, cursor: c.cur, ...g } };
+        v.title = { text: word('title'), sub: word('story'), version: versionLabel(), menu: { rows, cursor: c.cur, ...g } };
         // CONTINUE's summary (F155): the run you would continue, beside the menu; on the held run's row, that run
         if (cur === 'continue' && c.saved) v.title.summary = { ...summaryOf(c.saved.run, c.saved.run.region || ORD()[0]), ...CGEOM.summary };
         else if (cur === 'held' && c.held && c.held.run) v.title.summary = { ...summaryOf(c.held.run, c.held.region), ...CGEOM.summary };
@@ -2149,5 +2159,5 @@ export function createCampaign(host) {
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
     nodeOfStage: (i, id = ORD()[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORD()[0]].region, i), setMe, setName, saved, PROF_ROWS,
-    setNick: zoned(setNickOf) /* [catch] */ };
+    setNick: zoned(setNickOf) /* [catch] */, battleInfo: zoned(battleInfo) /* present.js */ };
 }

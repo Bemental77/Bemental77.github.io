@@ -9,8 +9,11 @@
 // fallbacks() is the runtime report (the pattern of pokemonarena/js/scene.js fallbacks): the keys of this ledger a run has actually drawn, so a
 // session can say exactly which site words a player saw. Pure ES module: no DOM, no clock, no storage.
 
+import { VERSION_PARTS } from './version.js';
+
 export const WORDS = Object.freeze({
   title: 'POK{E}MON TACTICS',
+  version: 'v{a}.{b}.{c}',        // the title screen's corner: the game's version (the numbers are js/version.js GAME_VERSION, the one place it is written)
   stageName: 'VIOLET GYM',          // TEMPORARY (M1): the ROM's map-section name table (plan.md §5 M3) is not decoded yet; RULES.md lists this
   start: 'START',
   continue: 'CONTINUE',
@@ -437,10 +440,15 @@ export const HINTS = Object.freeze({
   mouse: 'click a unit: choose it · click a foe: its range (your unit chosen: attack it) · hold the button on a unit: its stats · drag or wheel: look around · click an empty cell twice: map menu · click the move name in the forecast: other moves',
   battle: '{A} on an empty cell or {START}: END TURN or FORFEIT · {A} on a foe: its range (your unit chosen: attack it) · {L}: next ready unit · {R}: a unit\'s stats',
   // the Controls panel rows, named for what they do HERE (the shared panel names them for the Arena: Previous tab, Filter ...)
+  // the page's own keys (pcfull.js: not game actions, so the Controls panel lists them instead of offering a row to rebind) and the volume key's toast
+  page: Object.freeze({ keys: 'Page keys: F fullscreen \u00b7 - / = volume down / up \u00b7 O mute. A key you bind to a game action stays that action\'s.', volume: 'Volume {P}%', muted: ' (muted: O)' }),
   ctl: Object.freeze({ x: 'Unit stats (INFO)', y: 'Not used', l: 'Next ready unit', r: 'Unit stats / next ready unit', start: 'Map menu', select: 'Enemy danger zone', a: 'Choose', b: 'Back (hold: fast enemy phase)' }),
 });
 
 const used = new Set();
+
+/** The game's version as the title draws it: 'v' + GAME_VERSION (js/version.js), through the ledger. */
+export function versionLabel() { const [a, b, c] = VERSION_PARTS; return word('version', { a, b, c }); }
 
 /** A ledger word with its number holes filled: word('turn', { n: 3 }) -> 'TURN 3'. Throws on an unknown key or a hole that is not a whole number. */
 export function word(key, vars = {}) {

@@ -2,7 +2,7 @@
 // the rule features 'struggle', 'held', 'carry', 'genes' and 'sexp' (one list: rules_features.js); Struggle (F22); BrightPowder / King's Rock / White
 // Herb on the grid and Exp. Share / Lucky Egg / Everstone off it (F120); the stage's EXP (action EXP, level scaling, down units); level-ups (HP rises,
 // Everstone, the learn prompt in the ROM's lines); genes (IVs, nature, gender, ability) and EVs; PP / status / HP carried between battles, a Center
-// and HOME healing them; the Move Reminder; the TRAINER card's BADGES (F19 / F59); the save (schema 7 holds the new member fields; old members load).
+// and HOME healing them; the Move Reminder; the TRAINER card's BADGES (F19 / F59); the save (schema 8 holds the new member fields; a schema-7 save migrates, its members load as they were).
 // v1's economy (catch + Mart) is the only economy: nothing of tfix-5's mart.js / capture.js / dex.js is ported or tested here.
 //
 //   node tools/pokemonTactics_progress_test.mjs
@@ -59,7 +59,7 @@ function besideP0(s, k) {
   c.eq(T5.every((f) => RULES_FEATURES.includes(f)), true, 'struggle, held, carry, genes and sexp are in the ONE rule-feature list (rules_features.js)');
   c.eq(RULE_FEATURES, RULES_FEATURES, 'sim.js RULE_FEATURES is that list');
   c.eq(RULES_FEATURES.slice(), RULES_FEATURES.slice().sort(), 'the list stays sorted');
-  c.eq(P.SAVE_SCHEMA, 7, 'no save-schema bump: the new member fields are optional in schema 7');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(7)], [8, true], 'save schema 8 (the new member fields); schema 7 is still read (migrateGenes)');
 }
 
 /* ------------------------------------------------------------------------------------------------ 2. held items, rule feature 'held' (F120) */
@@ -235,13 +235,13 @@ function besideP0(s, k) {
   c.eq(P.learnAt(pack, lu.sp, lu.lv).includes(lu.mv), true, 'learnAt reads the [move, level] pairs');
 }
 
-/* ------------------------------------------------------------------------------------------------ 5. the save: schema 7 holds the new member fields */
+/* ------------------------------------------------------------------------------------------------ 5. the save: schema 8 holds the new member fields */
 {
   const w = G.saveWorld;
   const run = { starter: 152, roster: [P.rollMember(pack, 152, 5, 9)], cleared: 0, at: G.region.nodes[G.region.start].id, bag: {}, region: 'johto' };
   run.roster[0].ev = { atk: 4 }; run.roster[0].st = 2; run.roster[0].sc = 0; run.roster[0].pp = run.roster[0].pp.map((x) => x - 1);
   const back = P.decodeSave(pack, P.encodeSave(run, null, 1), G.story.stages.length, w);
-  c.ok(back && J(back.run.roster[0]) === J(run.roster[0]), 'a member with genes, EVs, its own moves, PP and a status round-trips in schema 7');
+  c.ok(back && J(back.run.roster[0]) === J(run.roster[0]), 'a member with genes, EVs, its own moves, PP and a status round-trips in schema 8');
   const bad = (f, why) => c.eq(P.decodeSave(pack, P.encodeSave({ ...run, roster: [{ ...run.roster[0], ...f }] }, null, 1), G.story.stages.length, w), null, why);
   bad({ iv: { hp: 40 } }, 'an IV over 31 is refused');
   bad({ ev: { hp: 252, atk: 252, def: 10 } }, 'EVs over 510 in all are refused');

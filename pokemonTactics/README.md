@@ -25,6 +25,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
 | `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
 | `js/boot.js` | page glue: ROM load + error screen, the 59.7275 Hz clock, input, fullscreen, Controls panel, live region, the test hook `window.__tacticsHub` |
+| `js/pcfull.js` | FULLSCREEN ON A PC (the whole-number scale rule `pcFullScale`, the overlay + idle cursor `createPcOverlay`) and the page keys (`pageKeyOf`: F fullscreen, - / = volume); README "Volume and fullscreen on a PC" |
 | `js/game.js` | builds one stage from the ROM: pack, world, ROM art, battle text, units, combat, the model and the renderer (the same in Node and Chrome) |
 | `js/model.js` | the state machine: `press` / `pointer` / `tick` / `view`, pure (a model in, a new model + effects out). Holds the sim state, the animation queue, the cursor, menus, camera |
 | `js/screen.js` | the renderer: `render(view)` -> a 240x160 RGBA frame, drawn only from ROM assets |
@@ -33,6 +34,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/frame.js` | the frame buffer and text helpers (the Arena hub's Frame, copied) |
 | `js/camera.js` | camera follow / centre / glide in 16 px cells |
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
+| `js/version.js` | the game's version (`GAME_VERSION`), the one place the number is written (README "Versions") |
 | `js/sim.js`, `reach.js`, `terrain.js`, `turn.js`, `foe_ai.js`, `status.js` | the rules: deterministic, seeded, hashable (see `CONTRACT.md`); `status.js` = status conditions, secondary effects, drain / recoil, berries, the phase-start upkeep (RULES.md "Status") |
 | `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
 | `js/genre.js` / `js/genre_screen.js` | the tactics-genre layer (RULES.md "Genre track"), hooked into model.js / screen.js by fenced `[genre:...]` blocks: map menu rows (STATUS, DANGER, REWIND, SPEED, RETREAT), the END TURN prompt, the turnwheel scrubber, TIME UP, the danger zone, terrain window, initiative strip, objective banner and STATUS panel |
@@ -68,6 +70,33 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 Arrows / WASD move the cursor. M (or Z, Enter, Space) is A. N (or X, Backspace, Escape) is B. P is Start (the map menu). Click or tap a cell or a
 menu row to choose it. A click or tap also skips a message. Keys and controller buttons can be changed in the Controls panel. Bindings are stored
 under `tactics.bindings`.
+
+## Volume and fullscreen on a PC
+
+The owner: "having the volume slider handy and full screen can be improved on pc".
+
+- **The volume is one click away**: the Arena's audio bar (`pokemonarena/js/audiobar.js` + `audiobar.css`, unchanged) sits in the header between
+  Controls and Fullscreen: a speaker (mute; it shows the muted speaker and says Unmute (O)) and the MASTER slider with its percent. It drives the page's one
+  mixer, so it IS the SOUND panel's Master (one stored setting, `tactics.audio`; moving either moves the other at once; a reload keeps both). On a touch
+  screen or a window up to 600 px wide it is folded to one speaker button in the header's own row (a tap opens the slider under it, a tap elsewhere closes
+  it); the phone's picture, ROM line and pad do not move (measured: `tools/pokemonTactics_controls_test.mjs` prints the same geometry at all 24 phone /
+  tablet cells as before). A phone held sideways in fullscreen gets the Arena's floating speaker beside the exit button.
+- **Keys** (not game actions, so they are listed in the Controls panel instead of having a row to rebind): **F** fullscreen, **-** / **=** (or + and
+  the keypad's - / +) the master volume down / up by 5 %, **O** mute (the Arena's key). None is a default game key, and a key the player binds to a game
+  action stays that action's. Esc leaves the browser's fullscreen (the browser's own key; screenfit.js then drops the full layout. Not measured: headless
+  Chrome refuses the Fullscreen API, so the tests run the page's full layout, which is what the API's fullscreen shows at the screen's size).
+- **Fullscreen on a PC** (`body[data-pcfull="1"]`: no touch pad, the full layout, not a phone held sideways): the whole screen is the picture's, on black,
+  no header, no hint lines. THE RULE: the largest WHOLE number of device pixels per GBA pixel that fits, `k = floor(min(W / 240, H / 160))` in device
+  pixels, so every GBA pixel is a k x k block (nearest neighbour, never blurred), centred with its corner on a whole device pixel. A whole scale is kept
+  while it covers at least 80 % of the limiting side, which every scale from 4x up does; only a screen under 960 x 640 device pixels can fall below it,
+  and there the picture fills the room as the windowed page does (screenfit.js). Measured: 1920x1080 -> 6x (1440x960), 1366x768 -> 4x (960x640),
+  2560x1440 -> 9x (2160x1440), 1280x720 -> 4x (960x640), 1536x864 at 125 % -> 6x device (1152x768 css). The header becomes a small overlay at the top
+  right (mute, slider, exit) that shows on a mouse move and fades 2 s after the mouse stops (it stays while the pointer or the keyboard is on it); the
+  cursor hides with it. The game keeps the keyboard after entering and leaving. **No double-click** toggle: two clicks on an empty cell already open the
+  map menu, and two quick clicks on rows are two choices.
+- Tests: `tools/pokemonTactics_pcfs_test.mjs` (Node: the scale rule, the keys; desktop: header order, slider <-> SOUND panel both ways, mute icon, O,
+  - / =, a bound key yields, the Controls row, reload; at the five sizes: F in / out, the scale and corner, black, the SCREENSHOT equal to the frame blown up
+  k x k, the overlay on a mouse move / hover / idle, the cursor, the overlay's mute and exit; phone: the folded speaker, nothing else moves).
 
 ## Touch controls: research and decisions
 
@@ -124,21 +153,21 @@ The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, 
 |---|---|---|
 | Title, starter | 413 MUS-TITLE | music_map.js `title` |
 | World map, party | the node's map music: u16 at +16 of its first map's ROM header (New Bark 811, Route 29 818, Cherrygrove 812, Routes 30/31 819, Violet 813, Sprout Tower 844) | pokeemerald MapHeader.music |
-| Preparations | the battle map's header music (Violet Gym 837) | same |
+| Preparations (deploy, its MAP and ITEMS) | the battle's own song (next row): the ROM starts it with the battle transition, so it plays from the first frame of the battle start and BEGIN goes on with it (no restart) | pokefirered / pokeemerald BattleSetup_Start* -> PlayMapChosenOrBattleBGM |
 | Battle | GetBattleBGM by trainer class: wild 887, rival (50) 890, Leader / Elite Four (32 / 31) 889, Champion (38) 895, Rocket (68 / 80) 891, others 888 | ROM code @0x081EFBEC |
 | Win | Leader 354, others (and a wild win, INFERRED) 899 | victory handler @0x0808B810 |
 | EXP | level-up fanfare 947 / evolved 950, then the victory music | sFanfares |
 | Lost | 391 (the ROM's only sad fanfare; a design choice) | music_map.js `defeat` |
 | Pokemon Center | heal fanfare 946, then 400 MUS-POKE-CENTER | sFanfares, name table |
 
-Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CLICK is on (the map menu). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only).
+Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CLICK is on (the map menu). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only). The battle song from the first frame of the battle start (every story stage, both zones, the lab rival played through, a world-map start): `node tools/pokemonTactics_battle_music_test.mjs`.
 
 **The battle presentation's sounds (tfix-4)** are found BY NAME in the ROM's own song-name tables (the SoulGold build keeps the sound-test names: 269
 SE names from song 1 at 0x4CC990, 210 music names from song 349 at 0x4CCDC4; `audio.js romSongNames`), so no number is written in the code:
 
 | Moment | Sound | Where it comes from |
 |---|---|---|
-| The trainers' lines and the send-out | the trainer's own ENCOUNTER music (the rival: 860) | trainer row +29 (low 7 bits) -> the u16 table at 0x447620 |
+| The trainers' lines and the send-out | the battle song goes on (the ROM never goes back from the battle song to the trainer's ENCOUNTER music; the story's own scripts play that on the overworld before the hand-off) | ob-music; the encounter table (trainer row +29 -> 0x447620) is still read |
 | The enemy phase | the FireRed/LeafGreen arrangement of the battle song (MUS-RG-VS-WILD / -TRAINER / -GYM-LEADER / -CHAMPION; the rival MUS-VS-RIVAL, a villain MUS-VS-AQUA-MAGMA) | name table; FE's phase music (site choice) |
 | The last foe of a trainer stage (of 2+) | the leader's battle song | site choice (FE's boss music) |
 | A phase banner | SE-MUGSHOT | name table |
@@ -158,6 +187,9 @@ These are SoulGold songs: with the Ultra Violet soundtrack the music falls back 
 `node tools/pokemonTactics_present_test.mjs` (`TACTICS_BROWSER=1` adds the page: the animator loads, a strike plays its cut-in, A ends it).
 
 ## Tests
+
+The version (README "Versions"): `node tools/pokemonTactics_version_test.mjs` (Node: the one source, the title's label and its pixels);
+`TACTICS_BROWSER=1` adds the phone and desktop page; `TACTICS_BASE=<site>` points the page checks at a deployed site.
 
 Items and drops (held items, the BAG, a foe's drop, the spoils, the ITEM action): see RULES.md "Items and drops". Tests:
 `node tools/pokemonTactics_items_test.mjs` (Node + the screen goldens in items.golden.json), `TACTICS_BROWSER=1` adds the browser journey.
@@ -242,6 +274,23 @@ node tools/pokemonTactics_mapx_test.mjs        # reinforcements (arrival, telegr
 
 - No `coi-serviceworker.js`: the game needs no SharedArrayBuffer. (The Arena hub page does not load it either.)
 - No Sound button or volume bar: M1 has no sound.
+
+## Versions
+
+The number is written in ONE place, `js/version.js` (`GAME_VERSION`); the title screen draws it small in its bottom-right corner in the ROM
+font (the `v` is the words.js ledger's `version` entry), and the line under the picture names it. `tools/pokemonTactics_version_test.mjs`
+checks both and that no other file of the game writes the number.
+
+- **v1** (commit 73448c98, live 2026-12-16): the first live release: catching, the Kanto (Ultra Violet) and Johto (SoulGold) story
+  chapters, the playtest blocker fixes (see "v1" below).
+- **v1.0.1**: the owner's first phone playtest fixes (2026-12-16): the player faces right when walking right; the battle music starts
+  when the first rival battle starts; screens and boxes change with the ROM's fades instead of flashing or cutting; a Pokemon turns to
+  the facing chosen for it. The version is shown on the start screen from this release on.
+- **v1.0.2**: wild Pokemon start near the squad (2026-12-16; the owner: "boy the wild pokemon sure start very far away"): in a wild
+  battle each wild Pokemon starts 2 to 4 walking steps from the nearest squad cell, never next to it, preferring the ROM's tall grass
+  (rule feature `near`, RULES.md "Wild placement"; a battle saved before it keeps the old placement).
+  Also in v1.0.2: a volume control one click away in the page bar (mute + master slider, the same setting as the SOUND panel) and a
+  better fullscreen on a PC (the owner: "having the volume slider handy and full screen can be improved on pc").
 
 ## v1
 

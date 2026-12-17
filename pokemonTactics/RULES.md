@@ -321,7 +321,8 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 | Moving | the cursor jumps to the nearest open node in the direction pressed (arrows) or to the node tapped; A walks the marker there along the roads (A again skips the walk). The marker is your lead Pokemon's ROM follower sprite | **site choice** |
 | Arriving | at a node whose story battle waits, its menu opens on that battle. On a route with no story battle waiting, a **wild battle** may start: the chance is twice the ROM's land encounter rate (Route 29/30/31: 40%, Sprout Tower: 20%) | ROM rate + **site choice** (the x2) |
 | A node's menu (A on the node you stand on) | its story stages (replay a cleared one for EXP), WILD POKeMON (routes: fight a wild battle on purpose), POKeMON CENTER (towns with a ROM Center), PARTY, SAVE, TITLE | **site choice** |
-| Wild battles | as many wild Pokemon as you may deploy (at most 4), each drawn from the map's ROM land table (time-of-day block 0) with the engine's land-slot odds 20/20/10/10/10/10/5/5/4/4/1/1 (**inferred** from the engine source, not read from this ROM's code), at a level in its slot's ROM range; IVs 15, nature 0, no item, the last four ROM level-up moves. The field is the route's ROM map cut to a rectangle, you and the wild Pokemon each starting around a map cell this site picked | ROM tables + **site choice** |
+| Wild battles | as many wild Pokemon as you may deploy (at most 4), each drawn from the map's ROM land table (time-of-day block 0) with the engine's land-slot odds 20/20/10/10/10/10/5/5/4/4/1/1 (**inferred** from the engine source, not read from this ROM's code), at a level in its slot's ROM range; IVs 15, nature 0, no item, the last four ROM level-up moves. The field is the route's ROM map cut to a rectangle, you and the wild Pokemon each starting around a map cell this site picked (the wild Pokemon: see Wild placement) | ROM tables + **site choice** |
+| Wild placement | <!-- [wild:near] --> rule feature `near` (`wild_near.js`): a wild Pokemon appears where you walk, as an encounter does in the ROM, so the wild Pokemon start **near your squad**, not on the field's far cell: each 2 to 4 walking steps (a plain land walk: no water, a ledge only the way it drops) from the nearest cell your squad starts on, never next to one (Manhattan 2 or more) and never on one, on a land cell it can stand on, never directly above or below another unit. Among those cells it prefers, in order: no other wild Pokemon in the 8 cells around it; the ROM's tall grass (the encounter metatiles, behaviours 0x02 0x03 0x06 0x07; a cave has none, so its floor); no other wild Pokemon on its row or column. Ties go by a hash of the field and the drawn foes, so the same encounter always starts on the same cells. If no cell fits, the band widens one step at a time. A battle saved before the feature keeps the old cells, so its replay is unchanged. Story stages (trainer parties and their extra wild Pokemon) are not moved. Before: 7 to 34 steps away (mean 15.4 over the 12 wild fields); after: 2 to 4 (`tools/pokemonTactics_wildnear_table.mjs`) | ROM (the grass) + **site choice** (the 2-4 band, the order) |
 | Wild EXP | floor(yield x L / 7), the Gen III wild formula (no trainer bonus) | ROM tables |
 | Wild recruit | after a won wild battle, one of the wild Pokemon you beat may join (or SKIP); at most 12. No starter-family species (the three starters and their ROM evolutions) is ever offered, since HGSS gives exactly one starter | **site choice** |
 | Running | B on a wild battle's deploy screen runs away (back on the map) | **site choice** |
@@ -897,8 +898,9 @@ cost and the old reach, byte-identical. A VERSUS peer without `fh` is refused (i
 tfix-5 fixed audit findings on a branch that also built a second economy (its own mart, capture and dex modules, BALL, starting money). That
 economy is **not** ported: v1's catch (`catch`) and Mart (`items3`, [mart]) are the only economy, and a won trainer stage still pays its prize
 on every win (v1's rule). Everything else is ported onto v1's code, each new rule behind a rule feature in the ONE list (`rules_features.js`),
-so a battle saved before them resumes under its own rules. Save schema stays **7**: the new member fields are optional, checked when present
-(`progress.js okGenes`), and every older save loads unchanged.
+so a battle saved before them resumes under its own rules. Save schema **8**: the new member fields are optional, checked when present
+(`progress.js okGenes`); a schema-7 save (and an older one, through 7) is migrated on load (`progress.js migrateGenes`: nothing to change, its members
+have none of the new fields and play as they did).
 
 | Rule | What | Source |
 |---|---|---|
@@ -912,3 +914,13 @@ so a battle saved before them resumes under its own rules. Save schema stays **7
 | Badges (F19 / F59) | the TRAINER card shows STORY a/b, **BADGES n** (the run's cleared gym-leader stages: `mart.js badgesOf`, MART_ROM badgeStages) and WON a LOST b on one row. The ROM's badge pictures are not drawn (not decoded yet) | **site choice** |
 | Time of day (F23 / F67) | tfix-5's reading of the ROM (2026-12-16; carried over as written, not re-read for this port): the wild table's 84-byte record is the map id and four 20-byte blocks; 127 of its 138 maps fill only block 0. 11 maps also fill block 3 (taken to be night by the pokeemerald-expansion order morning / day / evening / night: **inferred**, the ROM's code was not read), and only 2 of those differ from block 0 (map 0.18: Houndour for Growlithe; map 24.1: Wobbuffet for Ursaring). None of the world map's wild nodes is one of the 11, so block 0 is the table every wild battle here would read at any hour: no clock is played | ROM (read) + **inferred** |
 | Saves and versus | `struggle`, `held`, `carry`, `genes`, `sexp` are names in the one feature list: a battle saved before them resumes under its own list (none of the five), and versus peers whose lists differ refuse each other (OTHER GAME VERSION) | **site choice** |
+
+## Versions
+
+`js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
+bottom-right corner (ROM font, words.js `version`) and the page's line under the picture names it.
+
+- **v1**: the first live release (2026-12-16): catching, the Kanto and Johto story chapters.
+- **v1.0.1**: the owner's phone playtest fixes: facing right when walking right, the first rival battle's music from its start, fades
+  in place of flashes and cuts between screens and boxes, a Pokemon turning to its chosen facing; the version on the start screen.
+- **v1.0.2**: wild Pokemon start 2 to 4 walking steps from the squad ("Wild placement", rule feature `near`).
