@@ -67,6 +67,8 @@ function ring(n) {
 
 export const FAULT_MAX = 40, CONSOLE_MAX = 60, INPUT_MAX = 160, FRAME_MAX = 300;
 const LONG_FRAME_MS = 50;
+/** (brock) the most GBA ticks the page loop runs in one frame to catch up (boot.js runLoop); a frame that ran that many is counted as clamped */
+export const CATCH_UP = 4;
 
 export function createDebugLog({ now = () => 0 } = {}) {
   const faults = ring(FAULT_MAX), cons = ring(CONSOLE_MAX), inputs = ring(INPUT_MAX), dts = ring(FRAME_MAX), works = ring(FRAME_MAX);
@@ -98,7 +100,7 @@ export function createDebugLog({ now = () => 0 } = {}) {
       fr.frames++; fr.steps += steps | 0; fr.lastAt = at; if (fr.firstAt === null) fr.firstAt = at;
       if (dt > fr.maxDt) fr.maxDt = dt;
       if (dt > LONG_FRAME_MS) fr.long++;
-      if ((steps | 0) >= 8) fr.clamped++;
+      if ((steps | 0) >= CATCH_UP) fr.clamped++;
       if (workMs > fr.maxWork) fr.maxWork = workMs;
       dts.push(Math.round(dt * 100) / 100); works.push(Math.round(workMs * 100) / 100);
     },

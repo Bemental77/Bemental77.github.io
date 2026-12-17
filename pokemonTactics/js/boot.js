@@ -40,7 +40,7 @@ import { roomFromQuery } from './versus_link.js';
 import { createPresenter, keyOf } from './present.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES } from './sim.js';
 import { SAVE_SCHEMA, SAVE_SCHEMAS_READ } from './progress.js';
-import { createDebugLog, sceneOf, battleOf, safe } from './debug_report.js';
+import { createDebugLog, sceneOf, battleOf, safe, CATCH_UP } from './debug_report.js';
 import { createDebugUi } from './debug_ui.js';
 import { pcFullScale, pageKeyOf, PAGE_KEY_CODES, createPcOverlay } from './pcfull.js';   // FULLSCREEN ON A PC + the page's own keys (volume, fullscreen)
 import { createPadLayout } from './padlayout.js';   // THE PLAYER'S OWN TOUCH-CONTROLS LAYOUT + its editor (Controls > Edit touch controls, or hold an empty spot)
@@ -657,7 +657,9 @@ async function main() {
       if ((e.type === 'won' || e.type === 'lost') && (camp.battle || camp.reward)) bump(e.type === 'won', e.id || null);
     }
     const asked = (r.effects || []).some((e) => e.type === 'save');
-    const ok = writeSave(asked);
+    // (brock) ticks the page loop runs as one batch (a late frame catching up) write the save ONCE, after the batch (flushBatchSave): a save record is
+    // built and compared on every write, and doing it for each tick of a catch-up made a slow frame slower still. A SAVE the player asked for is never put off.
+    const ok = !asked && saveBatch ? (saveBatch.due = true) : writeSave(asked);
     if (asked) camp = C.saveResult(camp, ok);
     { const mb = document.getElementById('bStart'), want = WORDS[['ow', 'card', 'chron'].includes(camp.scene) ? 'ariaMenuStory' : 'ariaMenuBattle'];   // (story) MENU's label follows what it does
       if (mb && mb.getAttribute('aria-label') !== want) mb.setAttribute('aria-label', want); }
@@ -900,6 +902,11 @@ async function main() {
     stageTick(pres.busy() ? null : held); pres.step();                 // (the new screen fading in takes no held key either: the ROM's fade locks the field)
     if (camp && keyOf(camp, !!(anim && anim.active())) !== presKey) draw();   // the screen changed this tick: the presenter starts its transition now
   }
+  // (brock) A LATE FRAME CATCHES UP AT MOST CATCH_UP ticks (debug_report.js: 4, about 67 ms of game time); the rest of the time is dropped, so on a busy computer the
+  // game runs slower instead of jumping: up to 8 ticks at once made the units, the cursor and its arrow leap on a loaded PC (and each extra tick made
+  // that frame later still).
+  let saveBatch = null;
+  function flushBatchSave() { const b = saveBatch; saveBatch = null; if (b && b.due) { try { writeSave(false); } catch (e) { loopFault('tick', e); } } }
   function runLoop() {
     let last = performance.now(), acc = 0;
     const loop = (now) => {
@@ -911,9 +918,10 @@ async function main() {
         // phase used to resolve behind them) and behind the debug report's window; the clock restarts from zero when they close, so no time jumps.
         // A VERSUS match is live: it keeps running.
         const halted = (dialogOpen || dbg.open()) && !vsOn();
-        if (!document.hidden && !hook.paused && !halted) { acc += dt; while (acc >= STEP_MS && n < 8) { acc -= STEP_MS; n++; clockTick(heldNow() /* [genre:tempo] */); } if (n >= 8) acc = 0; }
+        if (!document.hidden && !hook.paused && !halted) { acc += dt; saveBatch = { due: false }; while (acc >= STEP_MS && n < CATCH_UP) { acc -= STEP_MS; n++; clockTick(heldNow() /* [genre:tempo] */); } if (n >= CATCH_UP) acc = 0; }
         else acc = 0;
       } catch (e) { loopFault('tick', e); }
+      flushBatchSave();
       try { draw(); } catch (e) { loopFault('draw', e); }
       try { dlog.frame(now, gap, n, performance.now() - now); } catch (_e) { /* never in the way */ }
     };

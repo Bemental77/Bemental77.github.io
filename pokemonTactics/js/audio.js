@@ -298,6 +298,16 @@ export function stageBattleSong(m, key, plan, enc = 0, wild = false) {
   return key;
 }
 
+/** PURE: (keep) the group of a battle song and its enemy-phase arrangement ('phase:' + the battle key), or null for any other song. The director
+ *  keeps each song of a group where it was left and picks it up there on the next turn (site choice: a short phase no longer starts the battle
+ *  music over; the ROM has no phases). */
+export function phaseGroup(key, plan) {
+  if (typeof key !== 'string') return null;
+  if (PHASE_TWIN[key]) return 'phase:' + key;
+  const m = /^sgsong:(\d+)\|(battle_[a-z]+)$/.exec(key);
+  return m && PHASE_TWIN[m[2]] && plan && plan.names && plan.names[PHASE_TWIN[m[2]]] === +m[1] ? 'phase:' + m[2] : null;
+}
+
 /** PURE: the presentation's sounds a step from stage model ma to mb asks for (see the header): [{ se: music_map key } | { sg: ROM name } |
  *  { cry: species, mode } | { low: true } | { lowStop: true }]. me = the player's side (0 in the campaign). tick: the CLICK setting. */
 export function cuesBetween(ma, mb, me = 0, action = null) {
@@ -568,7 +578,8 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     }
     A.want = sig;
     note({ op: 'want', key: s ? s.key : null, then: s ? s.then : null });
-    if (s) sys.director.set(s.key, s.then || undefined); else sys.director.stop();
+    const group = s ? phaseGroup(s.key, A.plan) : null;
+    if (s) sys.director.set(s.key, s.then || undefined, group ? { group } : undefined); else sys.director.stop();
   }
   const sfx = (key) => { sys.sfx(key); A.sfx++; note({ op: 'sfx', key }); };
   // [catch-fix] a catch sound: the ROM's own by its song-table index on the SoulGold soundtrack; the caught click also starts the ROM's caught fanfare,

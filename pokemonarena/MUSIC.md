@@ -49,6 +49,7 @@ import { createMusic, renderSong, listSongs, MIXER_PROFILES, detectSoundtrack } 
 
 const music = await createMusic({ ctx, destination, fxDestination /* default: destination */, rom, soundtrack, onEnded, onError });
 music.play(index, { fadeInMs = 400, crossfadeMs = 600 })   // song-table index; crossfades from the current song; returns false (and calls onError) instead of throwing
+music.play(index, { keep: true })                         // (keep) the song it leaves is kept paused where it was, and a kept song asked for again picks up there (at most 2 kept; play() without keep, stop() and dispose() drop them; state().kept lists them)
 music.stop({ fadeOutMs = 600 });  music.pause();  music.resume();  music.dispose();
 music.state()   // { index, playing, loops, positionMs, paused, underruns, effects, crossfading, soundtrack, bufferedMs, disposed }
 music.playEffect(index, { pan = 0, volume = 1 }) // -> handle { index, player, ignored, done, stop() }
