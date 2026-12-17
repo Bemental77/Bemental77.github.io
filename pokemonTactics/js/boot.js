@@ -174,6 +174,8 @@ async function main() {
   const get = (k) => { try { return store ? store.getItem(k) : null; } catch (_e) { return null; } };
   const put = (k, v) => { try { if (!store) return false; store.setItem(k, v); return true; } catch (_e) { return false; } };
   const drop = (k) => { try { if (store) store.removeItem(k); } catch (_e) { /* storage refused */ } };
+  const TIPS_KEY = 'tactics.tips.v1';                                           // (teachy) the one-time hints already shown ({ 'balls:<zone>': 1 })
+  const readTips = () => { try { const o = JSON.parse(get(TIPS_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (_e) { return {}; } };
   /** Keep a stored run aside (kind 'bad': it failed its checks; 'old': a NEW GAME replaced it): the newest three of each, never overwritten (F173). */
   function setAside(kind, raw) {
     if (!raw) return false;
@@ -402,6 +404,7 @@ async function main() {
       if (e.type === 'importSave') importSave();
       if (e.type === 'continue' && e.mode === 'quick') lastWritten.quick = JSON.stringify(T.commands(model));
       if (e.type === 'saveTrainer') saveTrainer(e.draft);
+      if (e.type === 'tip' && G && G.teachyHost) { G.teachyHost.markTip(e.key); put(TIPS_KEY, JSON.stringify(G.teachyHost.tips())); }   // (teachy) shown once
       if (e.type === 'speed') put(SPEED_KEY, String(e.value));                    // [genre:tempo] the battle speed is kept
       if (e.type === 'anim') put(ANIM_KEY, String(e.value));
       if (e.type === 'tick') put(TICK_KEY, e.value === false ? '0' : '1');
@@ -778,6 +781,7 @@ async function main() {
       if (!/[?&]story=0\b/.test(location.search)) await Promise.all(Object.entries(storyManifest.regions || {}).filter(([, r]) => r && typeof r.beats === 'string').map(([z, r]) => json(new URL('../' + r.beats, import.meta.url)).then((b) => { if (b) beatFiles[z] = b; }).catch(() => null)));
       G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest, beatFiles }); manifest0 = manifest; bytes0 = bytes;
       game = G.quick; C = G.C; T = game.tactics;
+      if (G.teachyHost) G.teachyHost.loadTips(readTips());                       // (teachy)
       { const zs = [savedZone(get(CAMP_KEY)), savedZone(get(HELD_KEY))]; if (zs.some((z) => z && G.romFor(z) === 'uv')) { els.bootText.textContent = 'Loading Pokemon Ultra Violet (your run is in Kanto)...'; await ensureUv((got, total) => { els.bar.value = got / total; els.bootText.textContent = 'Loading Ultra Violet  ' + mbs(got) + ' / ' + mbs(total) + ' MB'; }); } }
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();

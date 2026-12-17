@@ -3,9 +3,9 @@
   "note": "FNV-1a 32 of the 240x160 RGBA of each items screen (tools/pokemonTactics_items_test.mjs). Hashes only: no pixels.",
   "frames": {
     "hub-bag-chip": "d82ab80b",
-    "bag-list": "f0a59660",
-    "bag-list-scrolled": "629fdfe5",
-    "bag-no-effect": "2ded4d7d",
+    "bag-list": "2f178113",
+    "bag-list-scrolled": "70e5ff29",
+    "bag-no-effect": "f0ae9b45",
     "bag-member": "a00d441a",
     "bag-take-chip": "0aef11b5",
     "bag-take-member": "58ce930c",

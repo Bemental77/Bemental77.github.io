@@ -330,16 +330,24 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       const r = rows[c.owMenu.cur]; c.owMenu = null;
       if (r === 'chronicle') openChron(c, 'ow');
       else if (r === 'party' && c.run) { c.scene = 'party'; c.party = { cur: 0, hold: -1, from: 'ow' }; }
+      else if (r === 'bag' && c.run && api.openBag) api.openBag();      // [ow-wild]
       else if (r === 'save' && c.run) { c.owNote = { text: api.word('saved') }; fx.push({ type: 'save' }); }
       else if (r === 'world' && c.run) { S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir }; c.ow = null; api.toWorld(true); }
       else if (r === 'title') { c.ow = null; c.scene = 'title'; c.cur = 0; if (c.run) c.saved = { run: clone(c.run), battle: null, at: 0 }; c.pre = null; }
+      else if (r === 'howto' && api.openTv) api.openTv();               // (teachy) HOW TO PLAY: the run has no TEACHY TV
       return;
     }
     if (c.replay && action === 'start') { replayEnd(c); return; }
     handle(c, town.press(c.ow, S, action), api, fx);
     if (c.replay && c.ow && !town.running(c.ow)) replayEnd(c);
   }
-  const menuRows = (c) => OW_MENU.filter((r) => c.run || r === 'chronicle' || r === 'title');
+  // (teachy) + BAG after PARTY (the TEACHY TV is used from it; OW_MENU may already hold it: the overworld track's row) and HOW TO PLAY when the run has
+  // no TEACHY TV (campaign.js storyApi owRows; cur0 is the api of the model's last press / tick)
+  const menuRows = (c) => {
+    const rows = OW_MENU.filter((r) => c.run || r === 'chronicle' || r === 'title');
+    if (c.run && !rows.includes('bag')) rows.splice(rows.indexOf('party') + 1, 0, 'bag');
+    return [...rows, ...(cur0.owRows ? cur0.owRows(c) : [])];
+  };
   function tick(c, held, api, fx) {
     const S = bind(c, api, fx);
     if (c.scene === 'card') { c.card.t++; return; }

@@ -111,6 +111,10 @@ export const OPS_FRLG = Object.freeze({
   stdScripts: 0x160450, stdCount: 10,
   stdStrings: 0x3e06b8, stdStringCount: 40,   // bufferstdstring's pointer table (the one its handler loads, literal at 0x6bf10): +24 ITEMS POCKET, +25 KEY ITEMS POCKET, +26 POKe BALLS POCKET
   cmdTable: 0x15f9b4, cmdTableCount: 214,
+  /** (teachy) checkitemtype's answer: the item's bag pocket, byte +26 of the ROM's 44-byte item record (the table rom_frlg.js FRLG.items reads:
+   *  0x3DB028, 375 items; pocket 1 ITEMS, 2 KEY ITEMS, 3 POKe BALLS, 4 TM CASE, 5 BERRY POUCH -- the layout and numbers INFERRED from pokefirered;
+   *  checked on this ROM by tools/pokemonTactics_teachy_test.mjs: the old man's gift prints KEY ITEMS POCKET, Oak's balls POKe BALLS POCKET) */
+  itemPocket: (b, id) => (id > 0 && id < 375 ? b[0x3db028 + id * 44 + 26] : 0),
   newGame: 0x1a6481,
   trainerFlag: (id) => 0x500 + id,
   /** The text buffer codes: {FD}{01} the player, {FD}{02..04} STR_VAR_1..3, {FD}{06} the rival; 0xFA scroll, 0xFB new box, 0xFE new line, 0xFC xx a

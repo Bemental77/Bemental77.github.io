@@ -274,7 +274,7 @@ function openRow(m, id) {
     c.eq(C.view(w).menu.rows[C.view(w).menu.cursor].id, 'center', 'M2: Cherrygrove\'s node menu (no stage waiting) opens on CENTER');
     for (let i = 0; i < 16 && C.view(w).menu.rows[C.view(w).menu.cursor].id !== 'back'; i++) w = C.press(w, 'down').model;
     const v0 = C.view(w).menu; w = C.press(w, 'up').model; const v1 = C.view(w).menu;
-    c.eq([o.rows.length, v0.rows.length, v0.down, v0.up, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.up], [12, 7, false, true, 5, 5, 'title', true], 'the node menu (integrated v1: + the saves track\'s BOX row): twelve rows (BOX + PC + MART), seven shown (CGEOM.wmenu.max, the window scrolled to the cursor with {UP} at its top); UP reads TITLE');
+    c.eq([o.rows.length, v0.rows.length, v0.down, v0.up, v1.top, v1.cursor, v1.rows[v1.cursor].id, v1.up], [13, 7, false, true, 6, 5, 'title', true], 'the node menu (integrated v1: + the saves track\'s BOX row; (teachy) + HOW TO PLAY / TEACHY TV): thirteen rows (BOX + PC + MART + HOW TO PLAY), seven shown (CGEOM.wmenu.max, the window scrolled to the cursor with {UP} at its top); UP reads TITLE');
     shot(w, 'menu-scrolled');
   }
   m = o.m;

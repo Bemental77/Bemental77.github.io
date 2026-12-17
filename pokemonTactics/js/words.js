@@ -11,6 +11,71 @@
 
 import { VERSION_PARTS } from './version.js';
 
+// (teachy) begin -- THE SITE'S TACTICS PROGRAMS (RULES.md "The Teachy TV and HOW TO PLAY"): this game's own rules, written by this site, shown on the
+// TEACHY TV after the ROM's programs under the SITE GUIDE heading, and alone on HOW TO PLAY (Johto, and Kanto before the old man's gift). Never put
+// in a ROM character's mouth: every page says SITE GUIDE beside its number. A page is at most 5 lines of at most 192 px in the ROM's normal font
+// (tools/pokemonTactics_teachy_test.mjs measures each); a `demo` page is a real battle frame drawn by the game's own renderer (teachy_game.js
+// demo: 'menu' the action menu on THROW, 'balls' the ball list, 'aim' the aim with its CATCH %) under its caption. Each line is a ledger key of its
+// own: g_<program>_<page>_<line>; the title is g_<program>.
+export const GUIDE_TEXT = Object.freeze({
+  catch: { title: 'HOW TO CATCH', pages: [
+    ['YOU CATCH POK{E}MON ONLY IN', 'WILD BATTLES. ON THE WORLD MAP,', 'ARRIVING ON A ROUTE MAY START', 'ONE, OR PRESS A ON A ROUTE AND', 'CHOOSE WILD POK{E}MON.'],
+    ['SOME STORY STAGES HAVE WILD', 'POK{E}MON IN THEM TOO.', 'A TRAINER\'S POK{E}MON BLOCKS', 'THE BALL (IT IS NOT SPENT). NO', 'STARTER\'S FAMILY CAN BE CAUGHT.'],
+    { demo: 'menu', lines: ['THROW IS IN THE ACTION MENU,', 'AFTER ITEM.'] },
+    ['THROW IS GREYED WHEN THE BAG', 'HOLDS NO BALL, OR WHEN NO WILD', 'POK{E}MON IS 1 OR 2 CELLS AWAY.', 'THE THROW IS THE UNIT\'S', 'ACTION FOR THE TURN.'],
+    { demo: 'balls', lines: ['CHOOSE A BALL.'] },
+    { demo: 'aim', lines: ['AIM AT A WILD POK{E}MON: THE', 'FORECAST SHOWS CATCH %. A THROWS.'] },
+    ['CATCH % GOES UP WHEN YOU:', 'WEAKEN IT (LOWER HP); PUT IT', 'TO SLEEP OR FREEZE IT (TIMES 2)', 'OR GIVE IT ANY OTHER STATUS', '(TIMES 1.5).'],
+    ['PIN IT: +20% FOR EACH OF YOUR', 'UNITS NEXT TO IT, AT MOST 4.', 'A WILD POK{E}MON AT 1/4 HP OR', 'LESS WITH NONE OF YOURS NEXT', 'TO IT MAY FLEE; A PIN STOPS IT.'],
+  ] },
+  wild: { title: 'WHERE WILD POK{E}MON ARE', pages: [
+    ['WILD POK{E}MON LIVE ON ROUTES', 'AND IN CAVES AND TOWERS. EACH', 'PLACE HAS ITS OWN WILD TABLE', 'FROM THE GAME: WHICH POK{E}MON,', 'HOW OFTEN AND AT WHAT LEVEL.'],
+    ['ON THE WORLD MAP, ARRIVING ON A', 'ROUTE WITH NO STORY BATTLE', 'WAITING MAY START A WILD', 'BATTLE: TWICE THE GAME\'S OWN', 'ENCOUNTER RATE.'],
+    ['TO FIGHT ONE ON PURPOSE: PRESS', 'A ON THE ROUTE YOU STAND ON', 'AND CHOOSE WILD POK{E}MON.', 'B ON ITS DEPLOY SCREEN', 'RUNS AWAY.'],
+    ['A REPEL KEEPS AWAY WILD', 'POK{E}MON BELOW YOUR LEAD\'S', 'LEVEL. SOME STORY STAGES HAVE', 'WILD POK{E}MON TOO: THEY CAN', 'BE CAUGHT THERE.'],
+  ] },
+  basics: { title: 'BATTLE BASICS', pages: [
+    ['PLAYER PHASE: CHOOSE A UNIT.', 'BLUE: WHERE IT CAN STOP. RED:', 'WHAT IT CAN HIT FROM THERE.', 'CHOOSE A CELL; IT WALKS THERE,', 'THEN CHOOSE ITS ACTION.'],
+    ['TO ATTACK IN PLACE, CHOOSE THE', 'UNIT, THEN ITS OWN CELL AGAIN.', 'OR CHOOSE A FOE: THE UNIT', 'WALKS TO A CELL IN RANGE AND', 'THE FORECAST OPENS.'],
+    ['ACT BEFORE MOVING AND THE UNIT', 'KEEPS ITS WHOLE MOV TO WALK', 'AFTER. WHEN EVERY UNIT IS', 'DONE, OR ON END TURN (START),', 'THE ENEMY PHASE PLAYS.'],
+    ['COUNTER: A UNIT HIT BY A', 'SINGLE-TARGET MOVE STRIKES BACK', 'ONCE IF ITS MOVE REACHES. A', 'UNIT 1.5 TIMES AS FAST STRIKES', 'ONE MORE TIME.'],
+    ['FACING: AFTER WAIT, TURN THE', 'UNIT. HIT FROM THE SIDE: +10', 'HIT. FROM THE BACK: +20 HIT,', 'NO TERRAIN AVO, CRITICAL HITS', 'MORE LIKELY.'],
+    ['HEIGHT: FROM HIGHER GROUND,', '+10 HIT AND +10% DAMAGE, AND A', 'RANGED MOVE REACHES 1 CELL', 'MORE. EACH LEVEL CLIMBED COSTS', '1 MORE MOVEMENT.'],
+  ] },
+  items: { title: 'ITEMS & MART', pages: [
+    ['THE BAG: BAG IN A MENU, OR R,', 'SELECT OR X ON THE WORLD MAP.', 'A ON AN ITEM THAT WORKS HELD:', 'CHOOSE WHO HOLDS IT. TAKE', 'PUTS A HELD ITEM BACK.'],
+    ['ITEM IN BATTLE IS THE UNIT\'S', 'ACTION: ON ITSELF OR AN ALLY', 'NEXT TO IT. POTIONS, CURES,', 'REVIVES, X ITEMS, ETHERS. A', 'BALL IS THROWN WITH THROW.'],
+    ['A FOE THAT HOLDS AN ITEM DROPS', 'IT WHEN IT IS KNOCKED OUT.', 'A LOST BATTLE KEEPS THE BAG AS', 'THE BATTLE LEFT IT (WHAT WAS', 'USED IS GONE).'],
+    ['POK{E} MART: A TOWN WITH ONE HAS', 'IT IN ITS MENU. BUY, OR SELL', 'FOR HALF PRICE. MONEY COMES', 'FROM WINNING TRAINER STAGES,', 'REPLAYS TOO.'],
+    ['ON THE MAP: ESCAPE ROPE GOES', 'BACK TO THE LAST CENTER; REPEL', 'SKIPS WEAKER WILD POK{E}MON;', 'RARE CANDY GIVES A LEVEL;', 'POTIONS HEAL BETWEEN BATTLES.'],
+  ] },
+  rescue: { title: 'RESCUE', pages: [
+    ['RESCUE (THE ACTION MENU): PICK', 'UP AN ALLY NEXT TO THE UNIT', 'THAT WEIGHS LESS. IT LEAVES', 'THE MAP: NO ONE CAN HIT IT,', 'BUT IT CANNOT ACT.'],
+    ['THE CARRIER\'S SPEED AND HIT', 'ARE HALVED. DROP (A LATER', 'TURN): SET THE ALLY ON A FREE', 'CELL BESIDE THE CARRIER. IT', 'ACTS AGAIN NEXT TURN.'],
+    ['IF THE CARRIER FAINTS, THE', 'ALLY IS SET DOWN WHERE IT', 'FELL (OR ON THE NEAREST FREE', 'CELL IT CAN STAND ON).'],
+  ] },
+  charge: { title: 'CHARGE MOVES', pages: [
+    ['A TWO-TURN MOVE CHARGES: AIM', 'IT NOW, AND IT STRIKES THE', 'AIMED CELLS AT THE START OF', 'THE UNIT\'S NEXT PHASE. WHOEVER', 'STANDS THERE THEN IS HIT.'],
+    ['FLY AND DIG: UNTIL IT STRIKES,', 'THE UNIT IS IN THE AIR OR', 'UNDERGROUND. MOST MOVES MISS', 'IT; THE FORECAST SAYS CAN HIT', 'OR OUT OF REACH.'],
+    ['THE AIMED CELLS BLINK ON THE', 'MAP AND THE CHARGE STRIP LISTS', 'EVERY CHARGE. WALK OUT OF A', 'FOE\'S CELLS TO DODGE. A', 'RECHARGE MOVE LOSES A TURN.'],
+  ] },
+});
+/** GUIDE_TEXT's ledger keys: g_<id> (the title) and g_<id>_<page>_<line> */
+function guideWords() {
+  const out = {};
+  for (const [id, g] of Object.entries(GUIDE_TEXT)) {
+    out['g_' + id] = g.title;
+    g.pages.forEach((p, i) => (Array.isArray(p) ? p : p.lines).forEach((s, j) => { out['g_' + id + '_' + i + '_' + j] = s; }));
+  }
+  return out;
+}
+/** The site programs in their order: [{ id, title: key, pages: [{ lines: [keys], demo: null | 'menu' | 'balls' | 'aim' }] }] */
+export const GUIDE = Object.freeze(Object.entries(GUIDE_TEXT).map(([id, g]) => Object.freeze({
+  id, title: 'g_' + id,
+  pages: Object.freeze(g.pages.map((p, i) => Object.freeze({ lines: Object.freeze((Array.isArray(p) ? p : p.lines).map((_, j) => 'g_' + id + '_' + i + '_' + j)), demo: Array.isArray(p) ? null : p.demo }))),
+})));
+// (teachy) end
+
 export const WORDS = Object.freeze({
   title: 'POK{E}MON TACTICS',
   version: 'v{a}.{b}.{c}',        // the title screen's corner: the game's version (the numbers are js/version.js GAME_VERSION, the one place it is written)
@@ -306,6 +371,7 @@ export const WORDS = Object.freeze({
   storyNoStage: 'NO BATTLE HERE',        // a ROM trainer with no campaign stage
   ow_chronicle: 'CHRONICLE',
   ow_party: 'PARTY',
+  ow_bag: 'BAG',                         // [ow-wild] the overworld menu's BAG (Repel, Escape Rope, medicine)
   ow_save: 'SAVE',
   ow_world: 'WORLD MAP',
   ow_title: 'TITLE',
@@ -421,6 +487,18 @@ export const WORDS = Object.freeze({
   cxCharge: 'CHARGE',
   cxCarrying: 'CARRYING',
   // [cx:words] end
+  // (teachy) begin -- the TEACHY TV / HOW TO PLAY screen (RULES.md "The Teachy TV and HOW TO PLAY") and the first-ball hint
+  tvHowTo: 'HOW TO PLAY',            // the world map's menu row where the run has no TEACHY TV (Johto; Kanto before the old man's gift)
+  tvSite: 'SITE GUIDE',              // the heading over the site's own programs in the TEACHY TV's list
+  tvPage: 'SITE GUIDE {a}/{b}',      // a site page's number, beside its title
+  tvKeys: 'A: WATCH   B: BACK',
+  tvUse: 'USE',                      // the BAG's tag on the TEACHY TV (A watches it)
+  tvSiteNote: 'NOT IN THE GAME: THIS SITE\'S RULES',
+  tipTv: 'SITE TIP: TEACHY TV: HOW TO CATCH',     // the first-ball hint (site text: SITE TIP, never a ROM character's line; 174 px of the box's 204)
+  tipHowTo: 'SITE TIP: HOW TO PLAY: HOW TO CATCH',  // (183 px) no TEACHY TV yet (Kanto before the old man), or Johto
+  ow_howto: 'HOW TO PLAY',
+  ...guideWords(),
+  // (teachy) end
 });
 
 /** THE PAGE'S OWN WORDS UNDER THE PICTURE (DOM text, not drawn on the picture): the device hint line and the Controls panel's row names. {A}-style

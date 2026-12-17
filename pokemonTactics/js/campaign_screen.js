@@ -29,6 +29,7 @@ import { frameAt } from './promote.js';
 // [track-b:promote] end
 import { hpBarColor, hpFillPixels } from '../../pokemonarena/js/battle_ui.js';
 import { createMartScreen } from './mart_screen.js';                 // [mart]
+import { drawTv } from './tv_screen.js';                              // (teachy) the TEACHY TV / HOW TO PLAY
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
@@ -523,6 +524,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (v.chip) h.chip(f, v.chip, v.chip.label, false);                 // (items track) BAG
         break;
       }
+      case 'tv': drawTv(f, v.tv, { ui, h, bg: (fr) => bg(fr, 0) }); break;     // (teachy)
       case 'bag': {                                                         // (items track) the BAG: ROM item icons, names, counts; the ROM description below
         bg(f, 0);
         header(f, v.header, 8, 150);
@@ -543,6 +545,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           const big = items && S.item ? items.icon(S.item) : null;
           if (big) f.blit(big.width, big.height, big.rgba, S.x + (S.w - 24) / 2, S.y + 4);
           if (S.tag) h.textCentre(f, h.fitFont(S.tag, S.w - 2, ['small', 'smallNarrow']), S.tag, S.x + S.w / 2, S.y + 34, S.grey ? ui.COL.line : TEXT.dark);
+          if (S.pocket) h.textCentre(f, h.fitFont(S.pocket, S.w - 2, ['small', 'smallNarrow']), h.fitText(h.fitFont(S.pocket, S.w - 2, ['small', 'smallNarrow']), S.pocket, S.w - 2), S.x + S.w / 2, S.y + 50, TEXT.dark);   // (teachy) the ROM pocket name
           if (v.chip) h.chip(f, v.chip, v.chip.label, v.chip.on);
         } else grid(f, v);
         if (v.msg) h.drawMessage(f, v.msg);

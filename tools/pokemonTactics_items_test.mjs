@@ -358,6 +358,7 @@ function take(name, rgba) { frames[name] = fnv(rgba); png(name, rgba); }
   const said = [...new Set(G.said(b))];
   const names = new Set(); for (const sp of pack.species) if (sp && sp.name) names.add(sp.name); for (const it of pack.items) if (it && it.name) names.add(it.name); for (const mv of pack.moves) if (mv && mv.name) names.add(mv.name);
   for (const s of story.stages) names.add(s.name);
+  for (let p = 0; p < 8; p++) if (G.teachyHost && G.teachyHost.pocketName(p)) names.add(G.teachyHost.pocketName(p));   // (teachy) the BAG's pocket name: SoulGold's ROM table
   const descs = pack.items.map((it) => (it && it.desc ? it.desc.replace(/\s+/g, ' ') : '')).join(' | ');
   const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
   const romLine = (s) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length > 0 && descs.includes(t); };
