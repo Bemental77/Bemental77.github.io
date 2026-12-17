@@ -80,27 +80,37 @@ and on PREPARATIONS' map -- in one pass (`layout`, called last by model.js `view
   HP windows, the unit window, the initiative strips (NEXT, CHARGE), the turn tag (with the quest tracker's goal row), the terrain window.
 - **(b) Never over what you are looking at.** A slot that would cover the cursor (its ROM ring corners and the {DOWN} arrow over it), the
   selected unit, the aimed cell and every cell the aim hits, the two units of an exchange or the unit a formation swap holds is skipped, so
-  the box jumps to the other corner or side first (Fire Emblem's info windows); among the free slots the one covering the fewest units wins.
-  Slots: the unit window -- the four corners, then two middle rows; the turn tag -- the four corners, then just inside a top or bottom strip; the terrain window -- the four corners,
+  the box jumps to the other corner or side first (Fire Emblem's info windows); among the free slots the one covering the fewest units wins
+  -- counted where the camera is GOING (`v.camGoal`), so a unit scrolling under a corner while the camera glides never makes a box swap
+  corners and back. When a box would still have to cover something kept, the boxes placed before it try their other slots (`layout`'s
+  search: one box moved, then two) and the layout covering the LEAST of what is kept wins, measured by area (a 4-px clip is not a whole
+  unit). Slots: the unit window -- the four corners, two middle rows, then any row (2 px apart) down either side; the turn tag -- the four corners, then just inside a top or bottom strip; the terrain window -- the four corners,
   else not drawn; a banner -- five bands; the exchange -- top, bottom, one window over the other down either side, middle rows; the formation's
   FIGHT / BACK -- the four corners; its title line (FORMATION + the stage, or SWAP WITH? while a unit is held: the 48-px message box covered the
   deploy rows) -- as wide as its words, the corners and beside the column; the message box -- the speaker's side, else the other (the whole
   layout is tried both ways and the side leaving fewer boxes out of place wins). The lists the input reads stay where model.js puts them --
   the half away from the unit (sideMenu, movesGeom, forecastGeom) -- now chosen through the same rule: the move list drops its who-chooses tab
   when that tab is what would cover the unit, and FIGHT / BACK under the forecast take the first of six rows (far edge centred / left / right,
-  then beside the window) clear of the target, the attacker and every unit the aim hits.
+  then beside the window), then any row between the window and the far edge, then FIGHT over BACK in a column down either edge -- the first
+  clear of the target, the attacker (both at their sprite's width), every unit the aim hits and the cursor with its arrow.
+- **(b'') The exchange is framed first.** The camera glides to where the message box and the exchange's two HP windows fit clear of both
+  units (`exchangeCam`: centred on the two, else the nearest camera that leaves room), and the exchange's steps wait until it is there; its
+  windows and its message open on a picture they do not cover.
 - **(c) See-through.** A box with ANY unit (ally or foe) or the cursor under it is blended with the map under it: its FILL (the ROM window's
   white, the message box's white, a party-menu chip's panel shade, FIGHT / BACK's unchosen shade: the colours read off the ROM's own drawing
   of each, where they cover a fifth of the box's interior) becomes the GBA alpha blend 8/16 fill + 8/16 map (`SEE`), inside the window's
   interior only; the ROM ring, the words and their shadow, the icons, the badges and the HP bars stay opaque, so the text reads as before. When no slot is free a box may relax: the exchange's windows and the banners are always
-  drawn (over a kept unit if they must, see-through); the unit window may cover the cursor rather than vanish (see-through); the terrain window,
-  the turn tag and the formation's title line are left out instead.
+  drawn (over a kept unit if they must, see-through); the facing select's window too; the unit window, the terrain window, the turn tag and
+  the formation's title line are left out instead (the unit window only when no layout of the boxes before it leaves it a slot).
 - **(d)** The formation map: the map is not moved out from under FIGHT / BACK (Pewter Gym is 208 px wide, the column needs 74 of the 240), so
   the column follows (b) and (c).
 
 Test: `node tools/pokemonTactics_uiclear_test.mjs` (judges what the screens DRAW, not place.js: every ROM window / chip / message box recorded
 with the function that drew it; the cursor swept over every cell of Pewter Gym's and two Johto stages' formation maps -- free and with a unit
-held for SWAP WITH? -- and of six battle maps in free and select mode, then every step of a scripted battle on each; fails on 1.0.5).
+held for SWAP WITH? -- and of six battle maps in free and select mode, then every step of a scripted battle on each, to the end of its last
+exchange and the result; fails on 1.0.5). The independent verify's tests: `node tools/pokemonTactics_uiclear_cases_test.mjs` (its failing cases
+on their own: the camera-glide flash, the exchange's boxes over its units, FIGHT / BACK over the attacker, the formation's unit window over the
+cursor) and `node tools/pokemonTactics_uiclear_break_test.mjs` (every story stage, every formation map with each unit held; `BREAK_QUICK=1`).
 
 ## Controls
 

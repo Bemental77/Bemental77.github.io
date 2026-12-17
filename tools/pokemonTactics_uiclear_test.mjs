@@ -125,8 +125,10 @@ function judge(tag, view, inner, keepCells, draw, { pixels = false, extraRects =
   const fillOf = (r) => {
     const cnt = new Map(); let tot = 0;
     const { x0, y0, x1, y1 } = clip(r); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * 240 + x) * 4, k = (O[o] << 16) | (O[o + 1] << 8) | O[o + 2]; cnt.set(k, (cnt.get(k) || 0) + 1); tot++; }
-    const out = new Set(); for (const [k, n] of cnt) if (n * 5 >= tot) out.add(k); return out;
+    const out = new Set(); for (const [k, n] of cnt) if (n * 5 >= tot && (!ROMF || ROMF.has(k))) out.add(k); return out;   // (a ROM fill colour: a chip's red selection ring is not one, it stays opaque)
   };
+  const ROMF = draw.fills ? draw.fills() : null;
+  const MAP = draw.base(view);                                       // the map before any box: a unit pixel it does not show (under the cursor's arrow, a damage number) cannot show through a box either
   // (c) a unit under a box shows through its fill (the ROM ring, the words, the icons stay opaque)
   const vis = inner.units.filter((u) => u.visible);
   for (const u of vis) {
@@ -144,6 +146,7 @@ function judge(tag, view, inner, keepCells, draw, { pixels = false, extraRects =
         for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
           const o = (y * 240 + x) * 4;
           if (F1[o] === F0[o] && F1[o + 1] === F0[o + 1] && F1[o + 2] === F0[o + 2]) continue;
+          if (MAP && (MAP[o] !== F1[o] || MAP[o + 1] !== F1[o + 1] || MAP[o + 2] !== F1[o + 2])) continue;
           if (!fill.has((O[o] << 16) | (O[o + 1] << 8) | O[o + 2])) continue;
           n++;
           if (A.rgba[o] !== hidden[o] || A.rgba[o + 1] !== hidden[o + 1] || A.rgba[o + 2] !== hidden[o + 2]) d++;
@@ -201,6 +204,7 @@ function battleDraw(g) {
   draw.hide = (v, id) => r({ ...v, units: v.units.map((u) => (u.id === id ? { ...u, visible: false } : u)) }).rgba;
   draw.opaque = (v) => r({ ...v, boxes: (v.boxes || []).map((b) => ({ ...b, see: false })) }).rgba;
   draw.base = (v) => r({ ...v, boxes: [...(v.boxes || []), { id: 'probe', layer: 'probe', see: true, rects: [] }] }).base;
+  draw.fills = scr.fills;
   return draw;
 }
 function keepOf(T, m) {
@@ -246,7 +250,7 @@ function battleCase(tag, G, zone, idx, roster, { play = true, seed = 3 } = {}) {
   let m2 = settleT(T, T.begin(seed + 1).model || T.begin(seed + 1));
   const p = makePlayer(g); let last = '', steps = 0;
   const seen = new Set();
-  for (; steps < (QUICK ? 6000 : 20000) && !(m2.sim && m2.sim.over); steps++) {
+  for (; steps < (QUICK ? 6000 : 20000) && !(m2.sim && m2.sim.over && !T.busy(m2)); steps++) {   // (to the end of its last exchange and the VICTORY banner)
     const k = p.next(m2);
     m2 = (k === 'tick' || k === null ? T.tick(m2) : T.press(m2, k)).model;
     const v = T.view(m2), mode = (v.mode || '') + (v.banner ? '+banner' : '') + (v.duel ? '+duel' : '') + (v.msg ? '+msg' : '') + (v.gx && v.gx.banner ? '+gxb' : '') + (v.gx && v.gx.strip ? '+strip' : '');
@@ -274,6 +278,7 @@ function prepCase(tag, G, c0) {
     d.hide = (vv, id) => d0({ ...vv, inner: { ...vv.inner, units: vv.inner.units.map((u) => (u.id === id ? { ...u, visible: false } : u)) } }).rgba;
     d.opaque = (vv) => d0({ ...vv, boxes: (vv.boxes || []).map((b) => ({ ...b, see: false })), inner: { ...vv.inner, boxes: (vv.inner.boxes || []).map((b) => ({ ...b, see: false })) } }).rgba;
     d.base = (vv) => C.stage(c).game.screen.render({ ...vv.inner, boxes: [...(vv.inner.boxes || []), { id: 'probe', layer: 'probe', see: true, rects: [] }] }).base;
+    d.fills = C.stage(c).game.screen.fills;
     const keep = c.prep && c.prep.hold >= 0 ? [c.inner.sim.units.find((u) => u.id === 'P' + c.prep.hold).cell] : [];
     // the held unit's ring is drawn over the map by the formation screen (a mark on the map, not a box)
     const ring = v.hold ? [{ x: v.hold.x, y: v.hold.y, w: 16, h: 16 }] : [];          // the held unit's ring: a mark on the map, not a box

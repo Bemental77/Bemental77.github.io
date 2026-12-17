@@ -16,9 +16,15 @@
 //   (c) a box with ANY unit (ally or foe) or the cursor under it anyway is drawn SEE-THROUGH: its fill (the window's white, a chip's teal: the
 //       ROM fill colours covering a fifth of its interior or more; a window's ring is never blended) is blended with the map under it by the GBA's own alpha blend, SEE.eva/16 fill + SEE.evb/16 map; the ROM ring,
 //       the text and its shadow, the icons, the badges and the HP bars stay opaque, so the words read the same.
+//   (b') nothing a box chooses depends on where the camera IS while it glides: the units a slot would cover are counted where the camera is GOING
+//       (v.camGoal), so a unit scrolling under a corner for a frame or two never makes a box swap corners and back (no flicker).
+//   (b'') the EXCHANGE is framed first: the model glides the camera to where the message box and the two HP windows fit clear of both units
+//       (exchangeCam), and the exchange's steps wait until it is there (model.js) -- the windows open on a picture they do not cover.
+//   When a box would still have to cover a kept rect or another box, the boxes placed before it try their other slots (layout's search: one box
+//   moved, then two), and the layout covering the LEAST of what is kept wins -- by AREA, not by how many rects a box touches.
 //   A movable box with no free slot relaxes by its level: the exchange's windows, the banners, the reason line and the reach line may cover a
-//   kept rect or another box; the unit window and the facing window may cover a kept rect (see-through); the terrain window, the turn tag and
-//   the formation title are not drawn instead.
+//   kept rect or another box; the facing window may cover a kept rect (see-through); the unit window, the terrain window, the turn tag and the
+//   formation title are not drawn instead.
 //   FIXED boxes -- the ones the input reads where they are (the action / map menu, the move / item lists, the forecast and its FIGHT / BACK, the
 //   catch forecast, the facing select, the rewind scrubber, the YES / NO prompt, the result menu) -- are placed by model.js on the side away from
 //   the unit (sideMenu, movesGeom, forecastGeom); here they only claim their rects first and go see-through.
@@ -49,18 +55,37 @@ export function cursorRect(v) {
   return { x: x - 4, y: top, w: CELL + 8, h: y + CELL + 4 - top };
 }
 export function unitRects(v) { return (v.units || []).filter((u) => u.visible).map((u) => unitRect(v, u)); }
+/** A unit's whole 32x32 follower as screen.js draws it (x - 8, y - 16) and its HP gauge under it: a box over ANY of it is drawn see-through (c). */
+export function spriteRect(v, u) { return { x: u.x - v.cam.x - 8, y: u.y - v.cam.y - 16, w: 32, h: 34 }; }
+/** An exchange unit's cell with its sprite's width (the follower is wider than its cell): what the exchange's boxes keep clear. */
+export function wideRect(v, cell) { const r = cellRect(v, cell); return { x: r.x - 6, y: r.y, w: r.w + 12, h: r.h }; }
+/** A keep entry (a cell, or { cell, wide }) -> its rect on the picture, or null. */
+function keepRect(v, k) {
+  const cell = k && typeof k === 'object' ? k.cell : k;
+  if (!Number.isInteger(cell) || cell < 0) return null;
+  return k && typeof k === 'object' && k.wide ? wideRect(v, cell) : cellRect(v, cell);
+}
+const area = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+/** How much of the kept rects the rects cover: per kept rect the share of its area under them (capped at all of it), summed. */
+export function keepCover(rs, keep) { let t = 0; for (const k of keep) { const a = k.w * k.h; if (!a) continue; let s = 0; for (const r of rs) s += area(r, k); t += Math.min(1, s / a); } return t; }
+/** The area (px) the rects overlap the placed boxes' rects. */
+function boxOverlap(rs, placed) { let t = 0; for (const r of rs) for (const p of placed) for (const q of p.rects) t += area(r, q); return t; }
 
 /** The free slot (rule a + b) covering the fewest units; the order breaks a tie; null when every slot is taken. level 1 lets a slot cover a kept
- *  rect (the box then goes see-through: rule c), level 2 lets it touch a placed box too (only a box that must be read: the exchange's HP). */
-export function choose(cands, placed, keep, units, level = 0) {
+ *  rect (the box then goes see-through: rule c), level 2 lets it touch a placed box too (only a box that must be read: the exchange's HP). A
+ *  relaxed slot is ranked by how MUCH of the kept rects it covers (their area: a 4-px clip is not a whole unit), then by how much of the other
+ *  boxes it overlaps. ban: candidate indexes not to take (layout's search). */
+export function choose(cands, placed, keep, units, level = 0, ban = null) {
   let best = null, bk = null;
   cands.forEach((c, i) => {
+    if (ban && ban.has(i)) return;
     const rs = c.rects;
     if (!rs.every(onPicture)) return;
     if (level < 2 && rs.some((r) => placed.some((p) => p.rects.some((q) => hit(r, q))))) return;
     if (level < 1 && rs.some((r) => keep.some((k) => hit(r, k)))) return;
-    const n = units.filter((u) => rs.some((r) => hit(r, u))).length, nk = level ? keep.filter((k) => rs.some((r) => hit(r, k))).length : 0;
-    const key = [nk, c.tier | 0, n, i];                          // (relaxed: the fewest kept rects covered first)
+    const n = units.filter((u) => rs.some((r) => hit(r, u))).length;
+    const kc = level ? Math.round(keepCover(rs, keep) * 1000) : 0, ov = level > 1 ? boxOverlap(rs, placed) : 0;
+    const key = [kc, ov, c.tier | 0, n, i];                      // (relaxed: the least of the kept rects covered first, then the least overlap)
     let less = !bk; for (let j = 0; !less && j < key.length && key[j] <= bk[j]; j++) if (key[j] < bk[j]) less = true;
     if (less) { best = c; bk = key; }
   });
@@ -84,6 +109,7 @@ function infoSlots(v, carryW) {
   const info = v.info, foe = info.side === 1, top0 = info.place === 'top';
   const out = [];
   const ys = [[top0 ? 10 : PH - 10 - INFO_H, 0], [top0 ? PH - 10 - INFO_H : 10, 0], [56, 1], [80, 1]];
+  for (let y = 16; y < PH - 10 - INFO_H; y += 2) if (y !== 56 && y !== 80) ys.push([y, 2]);      // (then any row clear of the rest)
   const docks = foe ? [true, false] : [false, true];
   for (const [y, tier] of ys) for (const right of docks) {
     const x = right ? PW - 8 - INFO_W : 8, up = y < PH / 2;
@@ -118,29 +144,100 @@ export function layout(v, opts = {}) {
   // a box that finds no slot is taken out of the view; each pass starts from the view as the model built it
   const refs = { info: v.info, turnTag: v.turnTag, terrain: G.terrain, carry: v.cx && v.cx.infoCarry };
   const restore = () => { if (refs.info) v.info = refs.info; if (refs.turnTag) v.turnTag = refs.turnTag; if (refs.terrain) G.terrain = refs.terrain; if (refs.carry) v.cx.infoCarry = refs.carry; };
+  let last = null;
+  const run = (msgTop, ban) => { restore(); const r = pass(v, opts, msgTop, ban); r.msgTop = msgTop; r.ban = ban; last = r; return r; };
   // the message box on the side the model chose; when that leaves a box relaxed or dropped (e.g. the exchange's windows on the two units) and the
   // other side does better, the other side
-  const a = pass(v, opts, null);
-  if (!v.msg || !v.msgOpts || !a) return v;
-  restore(); const top = !!v.msgOpts.top, b = pass(v, opts, !top);
-  if (b < a) return v;
-  restore(); pass(v, opts, top);
+  let best = run(null, null);
+  const tried = [best];
+  if (v.msg && v.msgOpts && worse(best, null)) { const b = run(!v.msgOpts.top, null); tried.push(b); if (worse(best, b)) best = b; }
+  // THE SEARCH: a box still covers what is kept (or another box) -- the movable boxes placed before it try their other slots, one box, then two
+  const bad = (r) => r.kc || r.ov || r.lost;
+  if (bad(best)) {
+    let frontier = tried.slice(), passes = tried.length;
+    for (let depth = 0; depth < 2 && bad(best) && passes < 48; depth++) {
+      const next = [];
+      for (const r of frontier) {
+        for (const id of r.before) {
+          if (passes >= 48) break;
+          const ban = new Map(r.ban || []); const set = new Set(ban.get(id) || []); set.add(r.chosen[id]); ban.set(id, set);
+          const t = run(r.msgTop, ban); passes++; next.push(t);
+          if (worse(best, t)) best = t;
+          if (!bad(best)) break;
+        }
+        if (!bad(best)) break;
+      }
+      frontier = next;
+    }
+  }
+  if (last !== best) run(best.msgTop, best.ban);                     // (the view holds what the last pass wrote)
   return v;
 }
-/** One placement pass (layout); msgTop: the message box's side forced (null: chosen). -> its cost (relaxed levels + 3 per dropped box). */
-function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null) {
+/** Is layout result a worse than b? The least of the kept rects covered, then the least overlap, then the fewest boxes dropped, then the fewest
+ *  relaxed levels; a tie keeps a (the earlier: the model's side, the slots' own order). b null: is a anything but clean? */
+function worse(a, b) {
+  if (!b) return !!(a.kc || a.ov || a.lost || a.drops || a.lv);
+  const ka = [a.kc, a.ov, a.lost, a.drops, a.lv], kb = [b.kc, b.ov, b.lost, b.drops, b.lv];
+  for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return ka[i] > kb[i];
+  return false;
+}
+/** The exchange's two windows: side by side over the top or the bottom edge, else one over the other down the left or the right side, else a
+ *  middle row. -> [{ rects, tier, set }] (set: the two windows' interior corners) */
+function duelCands() {
+  const L = 10, R = PW - 10 - 100, cands = [];
+  for (const y of [8, PH - 8 - INFO_H]) cands.push({ rects: [one(L, y), one(R, y)], set: [[L, y], [R, y]] });
+  for (const x of [L, R]) for (const y0 of [8, PH - 8 - INFO_H - 40, 48]) cands.push({ tier: 1, rects: [one(x, y0), one(x, y0 + 40)], set: [[x, y0], [x, y0 + 40]] });
+  for (const y of [56, 80, 34, 100]) cands.push({ tier: 2, rects: [one(L, y), one(R, y)], set: [[L, y], [R, y]] });
+  return cands;
+}
+const one = (x, y) => ({ x: x - RING, y: y - 7, w: 100 + 2 * RING, h: INFO_H + 7 + RING, in: { x, y, w: 100, h: INFO_H } });
+/**
+ * (b'') Where the camera frames an exchange: the camera nearest `cam0` (the one centred on the two units) from which both units are wholly in the
+ * picture and the message box and the exchange's two windows fit clear of both (and of each other); cam0 when none does.
+ * a, d: the two units' cells as map pixels { x, y }; mw, mh: the map in cells; clampCam: camera.js clamp.
+ */
+export function exchangeCam(cam0, a, d, mw, mh, clampCam) {
+  const offs = [];
+  for (const dx of [0, -16, 16, -32, 32, -48, 48, -64, 64, -80, 80]) for (const dy of [0, -16, 16, -32, 32, -48, 48]) offs.push([dx, dy]);
+  offs.sort((p, q) => Math.abs(p[0]) + Math.abs(p[1]) - (Math.abs(q[0]) + Math.abs(q[1])));
+  const seen = new Set(), dc = duelCands();
+  for (const [dx, dy] of offs) {
+    const cam = clampCam({ x: cam0.x + dx, y: cam0.y + dy }, mw, mh), k = cam.x + ',' + cam.y;
+    if (seen.has(k)) continue; seen.add(k);
+    const keep = [a, d].map((p) => ({ x: p.x - cam.x - 6, y: p.y - cam.y - CELL, w: CELL + 12, h: 2 * CELL }));
+    if (!keep.every((r) => r.x >= 0 && r.y >= 0 && r.x + r.w <= PW && r.y + r.h <= PH)) continue;
+    const fits = [false, true].some((top) => {
+      const mr = msgRects(top, null);
+      if (mr.some((r) => keep.some((q) => hit(r, q)))) return false;
+      return dc.some((c) => c.rects.every((r) => !keep.some((q) => hit(r, q)) && !mr.some((q) => hit(r, q))));
+    });
+    if (fits) return cam;
+  }
+  return cam0;
+}
+/** One placement pass (layout); msgTop: the message box's side forced (null: chosen); ban: id -> candidate indexes not to take.
+ *  -> { kc: kept rects covered (thousandths, by area), ov: px of box over box, drops: boxes not drawn, lv: relaxed levels, chosen: id -> the
+ *  candidate taken, before: the movable boxes placed before the last one that covers something (the search moves those) } */
+function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban = null) {
   const G = v.gx || {};
-  let cost = 0;
+  const res = { kc: 0, ov: 0, lost: 0, drops: 0, lv: 0, chosen: {}, before: [] };
+  const order = [];
   const units = unitRects(v), cur = cursorRect(v);
-  const keep = [...(cur ? [cur] : []), ...keepCells.filter((c) => Number.isInteger(c) && c >= 0).map((c) => cellRect(v, c))];
+  // (b') the units a slot would cover, counted where the camera is going (no box swaps corners while it glides)
+  const gl = v.camGoal && (v.camGoal.x !== v.cam.x || v.camGoal.y !== v.cam.y) ? unitRects({ ...v, cam: v.camGoal }) : units;
+  const keep = [...(cur ? [cur] : []), ...keepCells.map((k) => keepRect(v, k)).filter(Boolean)];
   const placed = [];
-  const hitsKeep = (rs) => rs.some((r) => keep.some((k) => hit(r, k)));
   const fix = (id, rects, layer = 'inner') => placed.push({ id, rects, layer, fixed: true });
+  const blame = (id) => { const i = order.indexOf(id); res.before = order.slice(0, i < 0 ? order.length : i).filter((x) => x !== 'msg'); };   // (the message box's side is layout's)
   // levels: how far a box may relax when every slot is taken (0: never -- it is not drawn; 1: over a kept rect, see-through; 2: anywhere)
-  const move = (id, cands, apply, layer = 'inner', levels = 0) => {
-    let c = null, lv = 0;
-    for (; lv <= levels && !c; lv++) c = choose(cands, placed, keep, units, lv);
-    if (c) { placed.push({ id, rects: c.rects, layer, fixed: false, level: lv - 1 }); cost += lv - 1; apply(c.set); } else { cost += 3; apply(null); }
+  const move = (id, cands, apply, layer = 'inner', levels = 0, must = false) => {   // must: a box whose loss the search tries to avoid
+    let c = null, lv = 0; const bn = ban && ban.get(id);
+    for (; lv <= levels && !c; lv++) c = choose(cands, placed, keep, gl, lv, bn);
+    if (c) {
+      const kc = lv > 1 ? Math.round(keepCover(c.rects, keep) * 1000) : 0, ov = lv > 2 ? boxOverlap(c.rects, placed) : 0;
+      placed.push({ id, rects: c.rects, layer, fixed: false, level: lv - 1 }); res.lv += lv - 1; res.kc += kc; res.ov += ov;
+      res.chosen[id] = cands.indexOf(c); if (kc || ov) blame(id); order.push(id); apply(c.set);
+    } else { res.drops++; if (must) { res.lost++; blame(id); } apply(null); }
     return c;
   };
 
@@ -180,6 +277,7 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null) {
     if (!g.pref) g.pref = { x: g.x, y: g.y };
     const ys = [...new Set([g.pref.y, 26, PH - 26 - 30, 50, 72])], xs = [...new Set([g.pref.x, 8, PW - 8 - g.w])], cands = [];
     for (const y of ys) for (const x of xs) cands.push({ rects: [win(x, y, g.w, g.h)], set: { x, y } });
+    for (let y = 8; y <= PH - 8 - g.h; y += 2) for (let x = 8; x <= PW - 8 - g.w; x += 8) cands.push({ tier: 1, rects: [win(x, y, g.w, g.h)], set: { x, y } });   // (then anywhere clear)
     move('facing', cands, (s) => { const t = s || g.pref; g.x = t.x; g.y = t.y; }, 'inner', 1);
   }
   // 2. the message box: the side the model chose (the speaker's), else the other one when the cursor or a kept unit is under it
@@ -187,29 +285,26 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null) {
     const o = v.msgOpts || (v.msgOpts = {});
     if (o.top0 === undefined) o.top0 = !!o.top;
     const pref = o.top0, cands = (msgTop === null ? [pref, !pref] : [msgTop]).map((t) => ({ rects: msgRects(t, o.who), set: t }));
-    const c = choose(cands, placed, keep, []) || cands[0];
-    if (hitsKeep(c.rects)) cost++;
-    placed.push({ id: 'msg', rects: c.rects, layer: 'inner', fixed: false });
+    const c = choose(cands, placed, keep, []) || choose(cands, placed, keep, [], 1) || cands[0];
+    const kc = Math.round(keepCover(c.rects, keep) * 1000);
+    if (kc) { res.kc += kc; res.lv++; blame('msg'); }
+    placed.push({ id: 'msg', rects: c.rects, layer: 'inner', fixed: false }); order.push('msg');
     o.top = c.set;
   }
   // 3. the campaign's boxes over the formation map (FIGHT / BACK, the title)
   for (const e of extra) move(e.id, e.cands, e.apply, e.layer || 'outer', e.levels | 0);
   // 4. the banners (PLAYER PHASE / the objective / REINFORCEMENTS / VICTORY): the band of the picture covering the fewest units
-  const band = (id, b, x, w, hh, ys) => { if (!b) return; move(id, ys.map((y) => ({ rects: [win(x, y, w, hh)], set: y })), (y) => { b.y = y === null ? ys[0] : y; }, 'inner', 2); };
+  const band = (id, b, x, w, hh, ys) => {
+    if (!b) return;
+    const all = [...ys]; for (let y = 8; y <= PH - 8 - hh; y += 2) if (!all.includes(y)) all.push(y);     // (then any band clear of what is kept)
+    move(id, all.map((y, i) => ({ tier: i < ys.length ? 0 : 1, rects: [win(x, y, w, hh)], set: y })), (y) => { b.y = y === null ? ys[0] : y; }, 'inner', 2);
+  };
   band('banner', v.banner, 60, 120, 34, [52, 10, PH - 10 - 34, 31, 73]);
   band('gxBanner', G.banner, 24, 192, 34, [52, 10, PH - 10 - 34, 31, 73]);
   band('mxBanner', v.mx && v.mx.banner, 24, 192, 34, [52, 10, PH - 10 - 34, 31, 73]);
   if (v.clear && v.clear.lines) { const hh = 16 * Math.min(3, v.clear.lines.length) + 2; band('clear', v.clear, 32, 176, hh, [44, 10, PH - 10 - hh]); }
-  // 5. the exchange's two windows (and a unit's own window at the start of a phase): over the top edge, else the bottom, else a middle row
-  // the exchange: side by side over the top or the bottom edge, else one over the other down the left or the right side, else a middle row
-  const one = (x, y) => ({ x: x - RING, y: y - 7, w: 100 + 2 * RING, h: INFO_H + 7 + RING, in: { x, y, w: 100, h: INFO_H } });
-  if (v.duel) {
-    const L = 10, R = PW - 10 - 100, cands = [];
-    for (const y of [8, PH - 8 - INFO_H]) cands.push({ rects: [one(L, y), one(R, y)], set: [[L, y], [R, y]] });
-    for (const x of [L, R]) for (const y0 of [8, PH - 8 - INFO_H - 40, 48]) cands.push({ tier: 1, rects: [one(x, y0), one(x, y0 + 40)], set: [[x, y0], [x, y0 + 40]] });
-    for (const y of [56, 80, 34, 100]) cands.push({ tier: 2, rects: [one(L, y), one(R, y)], set: [[L, y], [R, y]] });
-    move('duel', cands, (s) => { v.duel.at = s || cands[0].set; }, 'inner', 2);
-  }
+  // 5. the exchange's two windows (duelCands; exchangeCam has framed the two units so that they fit), and a unit's own window
+  if (v.duel) { const cands = duelCands(); move('duel', cands, (s) => { v.duel.at = s || cands[0].set; }, 'inner', 2); }
   if (v.solo) {
     const xs = v.solo.side === 0 ? [10, PW - 10 - 100] : [PW - 10 - 100, 10], cands = [];
     for (const y of [8, PH - 8 - INFO_H, 48, 88]) for (const x of xs) cands.push({ rects: [one(x, y)], set: [x, y] });
@@ -222,7 +317,7 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null) {
       if (!s) { delete v.info; if (carry) delete v.cx.infoCarry; return; }
       Object.assign(v.info, { x: s.x, y: s.y, dock: s.dock, place: s.place });
       if (carry) Object.assign(carry, { x: s.carry.x, y: s.carry.y, side: s.dock === 'right' ? 1 : 0, place: s.place });
-    }, 'inner', 1);
+    }, 'inner', 0, true);                                            // (no slot clear of the cursor and what is kept, even after the search: not drawn)
   }
   // 7. the initiative strips (genre's NEXT list in the enemy phase, the CHARGE strip): the top or the bottom edge (before the turn tag: what moves next is read first)
   if (G.strip && G.strip.length && !v.duel && !v.banner && !G.banner) {
@@ -255,9 +350,9 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null) {
     move('terrain', cands, (s) => { if (!s) delete G.terrain; else { t.x = s.x; t.y = s.y; } });
   }
   // (c) see-through: any unit or the cursor under a box
-  const under = cur ? [...units, cur] : units;
+  const under = [...(v.units || []).filter((u) => u.visible).map((u) => spriteRect(v, u)), ...(cur ? [cur] : [])];   // (c): the whole follower
   v.boxes = placed.map((p) => ({ id: p.id, layer: p.layer, fixed: p.fixed, level: p.level | 0, rects: p.rects, see: p.rects.some((r) => under.some((u) => hit(r, u))) }));
-  return cost;
+  return res;
 }
 
 /** The fill colours of the ROM boxes this ui draws (read off its own drawing, never named): a window's interior, the message box's, the

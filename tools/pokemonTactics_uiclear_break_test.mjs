@@ -107,14 +107,16 @@ function judge(tag, view, inner, keep, d, px) {
   const O = d.opaque(view);
   const ROMF = d.fills ? d.fills() : null;                     // the ROM fill colours (a chip's red selection ring is not a fill: it stays opaque by design)
   const fillOf = (r) => { const cnt = new Map(); let tot = 0; const { x0, y0, x1, y1 } = clip(r); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * 240 + x) * 4, k = (O[o] << 16) | (O[o + 1] << 8) | O[o + 2]; cnt.set(k, (cnt.get(k) || 0) + 1); tot++; } const out = new Set(); for (const [k, n] of cnt) if (n * 5 >= tot && (!ROMF || ROMF.has(k))) out.add(k); return out; };
-  // (c) units under a box show through
+  // (c) units under a box show through -- the unit's pixels the map itself shows (before any box: not those under the cursor's arrow or a
+  // damage number, which no box could show)
+  const MAP = d.base ? d.base(view) : null;
   for (const u of inner.units.filter((x) => x.visible)) {
     const ur = { x: u.x - inner.cam.x - 8, y: u.y - inner.cam.y - 16, w: 32, h: 34 };
     const over = drawn.filter((b) => b.ins.some((r) => hit(r, ur))); if (!over.length) continue;
     const F1 = d.bare(inner, u.id, true), F0 = d.bare(inner, u.id, false), H = d.hide(view, u.id);
     for (const b of over) {
       let n = 0, dd = 0;
-      for (const r of b.ins) { const { x0, y0, x1, y1 } = clip(r), fill = fillOf(r); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * 240 + x) * 4; if (F1[o] === F0[o] && F1[o + 1] === F0[o + 1] && F1[o + 2] === F0[o + 2]) continue; if (!fill.has((O[o] << 16) | (O[o + 1] << 8) | O[o + 2])) continue; n++; if (A.rgba[o] !== H[o] || A.rgba[o + 1] !== H[o + 1] || A.rgba[o + 2] !== H[o + 2]) dd++; } }
+      for (const r of b.ins) { const { x0, y0, x1, y1 } = clip(r), fill = fillOf(r); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * 240 + x) * 4; if (F1[o] === F0[o] && F1[o + 1] === F0[o + 1] && F1[o + 2] === F0[o + 2]) continue; if (MAP && (MAP[o] !== F1[o] || MAP[o + 1] !== F1[o + 1] || MAP[o + 2] !== F1[o + 2])) continue; if (!fill.has((O[o] << 16) | (O[o + 1] << 8) | O[o + 2])) continue; n++; if (A.rgba[o] !== H[o] || A.rgba[o + 1] !== H[o + 1] || A.rgba[o + 2] !== H[o + 2]) dd++; } }
       if (n < 8) continue; S.seeChecks++;
       if (dd / n < 0.5) fail('unseen', tag, b.g + ' over unit', dd + '/' + n, A.rgba);
     }
@@ -147,6 +149,7 @@ function battleDraw(g) {
     nocursor: (v) => r({ ...v, cursor: null }).rgba,
     bareCursor: (v, on) => r({ scene: v.scene, tick: v.tick, map: v.map, cam: v.cam, units: v.units, cursor: on ? v.cursor : null }).rgba,
     fills: scr.fills,
+    base: (v) => r({ ...v, boxes: [...(v.boxes || []), { id: 'probe', layer: 'probe', see: true, rects: [] }] }).base,
   };
 }
 function keepOf(T, m) {
@@ -265,7 +268,7 @@ function battleStage(tag, G, zone, idx, roster) {
   // 5. the scripted battle, every frame judged; every 7th (and every change) on the pixels; box moves per frame in the enemy phase
   let m2 = settle(T, T.begin(4).model || T.begin(4));
   const p = makePlayer(g); let lastMode = '', steps = 0; const enemy = { n: 0, steps: 0, by: {}, frames: 0 }; let ls = null;
-  for (; steps < (QUICK ? 5000 : 16000) && !(m2.sim && m2.sim.over); steps++) {
+  for (; steps < (QUICK ? 5000 : 16000) && !(m2.sim && m2.sim.over && !T.busy(m2)); steps++) {   // (to the end of its last exchange and the VICTORY banner)
     const k = p.next(m2);
     m2 = (k === 'tick' || k === null ? T.tick(m2) : T.press(m2, k)).model;
     const v = T.view(m2), mode = (v.mode || '') + (v.banner ? '+banner' : '') + (v.duel ? '+duel' : '') + (v.msg ? '+msg' : '') + (v.solo ? '+solo' : '');
@@ -293,6 +296,7 @@ function prepCase(tag, G, c0) {
       nocursor: (vv) => G.screen.render({ ...vv, inner: { ...vv.inner, cursor: null } }, sc, null).rgba,
       bareCursor: (vi, on) => sc.render({ scene: vi.scene, tick: vi.tick, map: vi.map, cam: vi.cam, units: vi.units, cursor: on ? vi.cursor : null }).rgba,
       fills: sc.fills,
+      base: (vv) => sc.render({ ...vv.inner, boxes: [...(vv.inner.boxes || []), { id: 'probe', layer: 'probe', see: true, rects: [] }] }).base,
     };
     const keep = cc.prep && cc.prep.hold >= 0 ? [['held', cc.inner.sim.units.find((u) => u.id === 'P' + cc.prep.hold).cell]] : [];
     const r = judge(tag + ' ' + label, v, inner, keep, d, px);
