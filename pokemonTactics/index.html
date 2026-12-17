@@ -51,6 +51,12 @@
     body[data-pad="on"][data-layout="portrait"] #bR { grid-area: top; justify-self: end; width: var(--sh); height: 52px; }
     body[data-pad="on"][data-layout="portrait"] #bX { grid-area: top; justify-self: end; align-self: center; margin-right: calc(var(--sh) + var(--mg)); width: var(--mw); height: 48px; }
     body[data-pad="on"][data-layout="portrait"] #ab .abrow { grid-area: ab; justify-self: end; align-self: center; gap: 12px; pointer-events: none; }
+    /* the ROM line under the pad is three lines high whatever it says: the pad is centred in the room under the picture, and the Kanto clause (added
+       when the Ultra Violet ROM verifies, after the page is up) made the line one line taller and moved the pad under the thumb (v2 playtest) */
+    /* (boot.js fit() leaves the picture exactly this height under it: the line is never pushed off the bottom) */
+    body[data-pad="on"][data-layout="portrait"] #romStatus { line-height: 16px; height: 48px; }
+    @media (max-width: 374px) { body[data-pad="on"][data-layout="portrait"] #romStatus { font-size: 11px; line-height: 14px; height: 42px; } }
+    @media (max-width: 359px) { body[data-pad="on"][data-layout="portrait"] #romStatus { height: 56px; } }
     /* a 320 px phone: the arms stay 52 (S1) and the width comes from the gutters (8 px + the safe area, as the Arena's own fullscreen uses) */
     @media (max-width: 359px) {
       body[data-pad="on"][data-layout="portrait"] { --gutter: 8px; }

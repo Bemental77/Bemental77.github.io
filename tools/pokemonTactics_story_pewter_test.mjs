@@ -88,9 +88,14 @@ const ok = (name, r) => { c.ok(!r.guide && r.shoes && r.done, name + ': after Br
 // (d) Brock fought from the world map's stage row (Pewter: the stage is open while the chapter is walked)
 { const d = inGym(9); d.travel(3, 2); d.idle(); d.press('start'); for (let i = 0; i < 3; i++) d.press('down'); d.press('a');
   c.eq(d.c.scene, 'world', '(d) WORLD from the overworld menu');
+  // (merge story) the story track gates Pewter's stages to its chapter (story.beats.kanto-uv.json `gates`: "nothing can skip past story"): no world-map row
+  // while it is walked, so Brock is won only in the gym ((a)-(c)); a tree without the gate plays the world-map win
+  const gate = B.stageGate('pewter-brock', d.S());
+  if (gate) { c.eq(gate, 'pewter', '(d) Brock\'s stage is held back while Pewter\'s chapter is walked'); c.ok(!d.node('pewter', (r) => r.id === 'stage' && r.stage === BROCK), '(d) Pewter offers no stage row for Brock while the chapter is walked'); }
+  else {
   c.ok(!!d.node('pewter', (r) => r.id === 'stage' && r.stage === BROCK), '(d) Pewter offers Brock\'s stage row');
   c.eq(d.fight(), 'won', '(d) Brock won from the world map'); c.eq(varRaw(d.S(), VAR), 1, '(d) the world-map win ran his ROM continue script (0x406C = 1)');
-  c.ok(toPewter(d), '(d) STORY at Pewter'); ok('(d) world map', eastExit(d)); }
+  c.ok(toPewter(d), '(d) STORY at Pewter'); ok('(d) world map', eastExit(d)); } }
 // (e1) a reload in the middle of the Brock battle, then won (the battle record has no overworld: the win comes back on the world map)
 { const d = inGym(10); d.talk(1); begin(d); for (let i = 0; i < 30; i++) d.tick();
   const e = reload(d, 10); c.eq(e.c.scene, 'battle', '(e1) CONTINUE resumes the Brock battle'); c.eq(play(e), 'story', '(e1) won after the reload'); rewards(e);
@@ -154,9 +159,13 @@ for (const z of [ZONE, JOHTO]) {
   c.eq(d.S().chapterId, 'cerulean', '(h) the Cerulean chapter is being played');
   c.ok(!flagGet(d.S(), 0x821), '(h) no Cascade Badge yet');
   d.idle(); d.press('start'); for (let i = 0; i < 3; i++) d.press('down'); d.press('a');
+  const gateH = B.stageGate('cerulean-misty', d.S());   // (merge story) Cerulean's stages are gated to its chapter on the story track, as Pewter's ((d))
+  if (gateH) { c.eq(gateH, 'cerulean', '(h) Misty\'s stage is held back while Cerulean\'s chapter is walked'); c.ok(!d.node('cerulean', (r) => r.id === 'stage' && r.stage === MISTY), '(h) Cerulean offers no stage row for Misty while the chapter is walked'); }
+  else {
   c.ok(!!d.node('cerulean', (r) => r.id === 'stage' && r.stage === MISTY), '(h) Cerulean offers Misty\'s stage row');
   c.eq(d.fight(), 'won', '(h) Misty won from the world map');
   c.ok(flagGet(d.S(), 0x821) && (d.S().done || []).includes('cerulean'), '(h) her continue script ran: the Cascade Badge flag is set and the Cerulean chapter ends', J(d.S().done));
+  }
   // and a save that lost it is repaired on CONTINUE
   const S = M.settle({ cleared: MISTY, starter: 4, seed: 1 }); for (const [t, i] of M.trainerStage) if (i === MISTY) S.flags[M.ops.trainerFlag(t)] = 1;
   const r2 = { starter: 4, roster: strong(), cleared: MISTY + 1, last: 'cerulean-misty', at: 'cerulean', bag: {}, region: ZONE, story: { [ZONE]: S } };
@@ -168,7 +177,7 @@ for (const z of [ZONE, JOHTO]) {
   const RJ = GJ.regions[JOHTO], MJ = RJ.storyMode, FALK = MJ.stageIdx('violet-gym');
   const start = (seed) => {
     const run = { starter: 155, roster: [P.newMember(RJ.pack, 155, 40), P.newMember(RJ.pack, 158, 40)], cleared: FALK, at: 'violet', bag: {}, region: JOHTO };
-    const dec = P.decodeSave(RJ.pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run, battle: null, at: 1 }), RJ.story.stages.length, GJ.saveWorld);
+    const dec = P.decodeSave(RJ.pack, JSON.stringify({ v: P.SAVE_SCHEMA /* (merge story) today's stage order: a schema-4 Johto save counts without the friend's stage 0 */, kind: 'tactics.campaign', run, battle: null, at: 1 }), RJ.story.stages.length, GJ.saveWorld);
     const d = makeDriver(GJ, seed, JOHTO); d.c = GJ.C.init({ seed, saved: dec }); d.press('a'); d.card(); d.scene(); d.travel(3, 5); d.talk(1); return d;
   };
   const sv = (S) => Object.fromEntries(Object.entries(S.vars).filter(([k]) => +k >= 0x4010 && +k < 0x4100));

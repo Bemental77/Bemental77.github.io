@@ -57,8 +57,8 @@ c.eq(S.bondsFor({ '0-2': 15, '1-2': 4 }, [2, 0, 1]), [[[1, 2]], [[0, 2]], []], '
 /* ------------------------------------------------------------------------------------------------ 2. the support bonus through the sim */
 c.ok(RULES_FEATURES.includes('sup'), 'sim.js RULE_FEATURES holds sup (integrated: one feature list)');
 c.eq(rulesTag(), RULES_FEATURES.slice().sort().join(','), 'the rules tag = the one feature key');
-const stageIdx = 2;
 const J0 = G.regions.johto;
+const stageIdx = G.story.stages.findIndex((x) => x.id === 'route31');   // Route 31 (by id: save schema 6 put the friend's battle first)
 {
   const st = story.starters[0].species;
   const mk = (bond) => { const ms = [newMember(pack, st, 12), newMember(pack, sp('PIDGEY'), 12)]; if (bond) { ms[0].bond = [[1, 3]]; ms[1].bond = [[0, 3]]; } return ms; };
@@ -276,8 +276,8 @@ function promoModel(roster, q, from = 'gain') {
   const partner = newMember(pack, sp('PIDGEY'), 17); partner.exp = expAt(pack, sp('PIDGEY'), 18) - 1;   // both one EXP point short of their ROM evolution level
   let won = null;
   for (let seed = 1; seed < 9 && !won; seed++) {
-    const node = G.region.nodes[C.nodeOfStage(0)].id;
-    const run = { starter: sp('CHIKORITA'), roster: [JSON.parse(JSON.stringify(ch)), JSON.parse(JSON.stringify(partner))], cleared: 0, at: node, bag: {}, sup: { '0-1': 4 } };
+    const RIVAL = G.story.stages.findIndex((x) => x.id === 'cherrygrove'), node = G.region.nodes[C.nodeOfStage(RIVAL)].id;   // (by id: save schema 6 put the friend's battle first)
+    const run = { starter: sp('CHIKORITA'), roster: [JSON.parse(JSON.stringify(ch)), JSON.parse(JSON.stringify(partner))], cleared: RIVAL, at: node, bag: {}, sup: { '0-1': 4 } };
     let q = C.init({ seed, saved: { run, battle: null, at: 0 } });
     q = G.press(G.press(G.press(q, 'a').model, 'a').model, 'a').model; q = G.press(q, 'start').model;
     const r = playCampaignStage(q);

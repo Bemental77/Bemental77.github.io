@@ -61,7 +61,7 @@ if (process.env.TACTICS_BROWSER === '1') {
         await page.screenshot(path.join(shots, 'phone_' + k.name + '.png'));
       }
       const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-      c.ok(saved && saved.v === 7 && saved.run.story && typeof saved.run.story['kanto-uv'].flags === 'string', 'browser: the autosave is schema 7 (5 = the story, 6 = + the MART fields, 7 = the saves track) with the packed story');
+      c.ok(saved && saved.v === 8 && saved.run.story && typeof saved.run.story['kanto-uv'].flags === 'string', 'browser: the autosave is schema 8 (5 = the story, 6 = + the MART fields, 7 = the saves track, 8 = the story track\'s stage order) with the packed story');
       const words = await ev(`${H}.said()`);
       c.ok(words.some((s) => /TERRY/.test(s)), 'browser: the rival\'s ROM name was drawn');
     });

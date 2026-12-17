@@ -228,7 +228,7 @@ const tryStep = (s, cmd) => { try { return step(s, cmd, combat); } catch (e) { i
 /* ------------------------------------------------------------------------------------------------ 5. the save, schema 7 (progress.js SAVE_SCHEMA) */
 const N = G.story.stages.length, W = G.saveWorld;
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5), P.SAVE_SCHEMAS_READ.includes(6)], [7, true, true, true], 'SAVE_SCHEMA 7 (integrated v1: the story shipped schema 5, the MART fields are 6, the saves track 7); schemas 4, 5 and 6 still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ.includes(4), P.SAVE_SCHEMAS_READ.includes(5), P.SAVE_SCHEMAS_READ.includes(6), P.SAVE_SCHEMAS_READ.includes(7)], [8, true, true, true, true], 'SAVE_SCHEMA 8 (integrated v1 + v2: the story shipped schema 5, the MART fields are 6, the saves track 7, the story track\'s stage order 8); schemas 4-7 still read');
   const run4 = { starter: 155, roster: [P.newMember(pack, 155, 9), P.newMember(pack, 16, 4)], cleared: 1, at: 'cherrygrove', bag: {}, region: 'johto' };
   const back = P.decodeSave(pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: run4, battle: null, at: 0 }), N, W);
   c.eq(back && [back.migrated, back.run.money, back.run.box, back.run.dex, back.run.repel, back.run.center], [true, 3000, [], { seen: [16, 155], caught: [16, 155] }, 0, 'newbark'],
@@ -264,7 +264,7 @@ function openRow(m, id) {
   for (let i = 0; i < 12 && m.scene !== 'world'; i++) m = C.press(m, 'a').model;
   c.eq([m.scene, m.run.money, m.run.repel, m.run.center, m.run.dex.caught], ['world', 3000, 0, 'newbark', [m.run.starter]], 'a NEW GAME: $3000 (the ROM), no Repel, New Bark as the last Center, the starter in the dex');
   // Cherrygrove's MART: buy 3 Poke Balls
-  const base = { starter: 155, roster: [P.newMember(pack, 155, 12), P.newMember(pack, 16, 10)], cleared: 1, at: 'cherrygrove', bag: {}, region: 'johto', money: 3000, box: [], dex: { seen: [16, 155], caught: [16, 155] }, repel: 0, center: 'newbark' };
+  const base = { starter: 155, roster: [P.newMember(pack, 155, 12), P.newMember(pack, 16, 10)], cleared: 2 /* (v2 merge) the friend (stage 0) and the Cherrygrove rival won */, at: 'cherrygrove', bag: {}, region: 'johto', money: 3000, box: [], dex: { seen: [16, 155], caught: [16, 155] }, repel: 0, center: 'newbark' };
   let o = openRow(atNode(base), 'mart');
   c.ok(o.rows.some((r) => r.id === 'mart' && r.label === WORDS.mart), 'Cherrygrove\'s menu has the POKe MART row');
   c.eq(openRow(atNode({ ...base, at: 'newbark' }), 'mart').rows.some((r) => r.id === 'mart'), false, 'New Bark (no ROM mart): no MART row');
@@ -473,10 +473,10 @@ async function browserJourney(page) {
   const key = async (k, n = 1) => { for (let i = 0; i < n; i++) { await page.press(...KEY[k]); await sleep(30); } };
   const boot = async (url) => { await page.navigate(url); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 120000 }); c.eq(st, 'ready', 'browser: the page boots to ready', await page.eval(`${H}.error`)); await sleep(300); };
   const camp = () => page.eval(`(() => { const m = ${H}.campaign(); return { scene: m.scene, money: m.run && m.run.money, bag: m.run && m.run.bag, wmenu: m.wmenu, mode: m.shop && m.shop.st.mode }; })()`);
-  await boot(BASE + '/pokemonTactics/?seed=3');
-  const run = { starter: 155, roster: [P.newMember(pack, 155, 12)], cleared: 1, at: 'cherrygrove', bag: {}, region: 'johto', money: 3000, box: [], dex: { seen: [155], caught: [155] }, repel: 0, center: 'newbark' };
+  await boot(BASE + '/pokemonTactics/?story=0&seed=3');
+  const run = { starter: 155, roster: [P.newMember(pack, 155, 12)], cleared: 2 /* (v2 merge) the friend and the Cherrygrove rival won */, at: 'cherrygrove', bag: {}, region: 'johto', money: 3000, box: [], dex: { seen: [155], caught: [155] }, repel: 0, center: 'newbark' };
   await page.eval(`localStorage.clear(); localStorage.setItem('tactics.campaign.v1', ${J(P.encodeSave(run, null, 1))})`);
-  await boot(BASE + '/pokemonTactics/?seed=3');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=3');
   await page.eval(`${H}.pause(true)`);
   await key('a');                                            // CONTINUE
   c.eq((await camp()).scene, 'world', 'browser: CONTINUE -> the world map at Cherrygrove');
@@ -499,7 +499,7 @@ async function browserJourney(page) {
   const saved = await page.eval(`JSON.parse(localStorage.getItem('tactics.campaign.v1') || 'null')`);
   c.eq(saved && [saved.v, saved.run.money, saved.run.bag[ID['Poké Ball']]], [P.SAVE_SCHEMA, 2700, 3], 'browser: the autosave holds schema ' + P.SAVE_SCHEMA + ' (the current save schema), $2700 and the Poke Balls');
   await page.eval(`${H}.pause(false)`);
-  await boot(BASE + '/pokemonTactics/?seed=4');
+  await boot(BASE + '/pokemonTactics/?story=0&seed=4');
   await page.eval(`${H}.pause(true)`);
   await key('a');
   const back = await camp();

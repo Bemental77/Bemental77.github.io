@@ -1,0 +1,4620 @@
+{
+ "schema": 1,
+ "zone": "johto",
+ "part": "johto-2",
+ "after": {
+  "stage": "violet-gym",
+  "chapter": "violet"
+ },
+ "stages": [
+  {
+   "id": "r32-north",
+   "map": {
+    "group": 0,
+    "num": 14
+   },
+   "rect": {
+    "x": 10,
+    "y": 13,
+    "w": 16,
+    "h": 36
+   },
+   "entryCell": [
+    13,
+    16
+   ],
+   "trainers": [
+    {
+     "id": 80,
+     "object": 5,
+     "script": 3651252
+    },
+    {
+     "id": 367,
+     "object": 6,
+     "script": 3651399
+    },
+    {
+     "id": 160,
+     "object": 8,
+     "script": 3651350
+    }
+   ]
+  },
+  {
+   "id": "r32-south",
+   "map": {
+    "group": 0,
+    "num": 14
+   },
+   "rect": {
+    "x": 17,
+    "y": 44,
+    "w": 15,
+    "h": 23
+   },
+   "entryCell": [
+    24,
+    50
+   ],
+   "trainers": [
+    {
+     "id": 215,
+     "object": 11,
+     "script": 3651105
+    },
+    {
+     "id": 785,
+     "object": 9,
+     "script": 3651154
+    },
+    {
+     "id": 668,
+     "object": 10,
+     "script": 3651203
+    }
+   ]
+  },
+  {
+   "id": "r32-west",
+   "map": {
+    "group": 0,
+    "num": 14
+   },
+   "rect": {
+    "x": 6,
+    "y": 44,
+    "w": 12,
+    "h": 23
+   },
+   "entryCell": [
+    11,
+    50
+   ],
+   "trainers": [
+    {
+     "id": 241,
+     "object": 12,
+     "script": 3651301
+    }
+   ]
+  },
+  {
+   "id": "r32-cave",
+   "map": {
+    "group": 0,
+    "num": 14
+   },
+   "rect": {
+    "x": 13,
+    "y": 87,
+    "w": 16,
+    "h": 13
+   },
+   "entryWarp": 1,
+   "trainers": [
+    {
+     "id": 835,
+     "object": 15,
+     "script": 3651448
+    }
+   ]
+  },
+  {
+   "id": "union-north",
+   "map": {
+    "group": 24,
+    "num": 8
+   },
+   "rect": {
+    "x": 8,
+    "y": 0,
+    "w": 28,
+    "h": 20
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 648,
+     "object": 3,
+     "script": 3727956
+    },
+    {
+     "id": 212,
+     "object": 2,
+     "script": 3728054
+    }
+   ]
+  },
+  {
+   "id": "union-south",
+   "map": {
+    "group": 24,
+    "num": 8
+   },
+   "rect": {
+    "x": 4,
+    "y": 23,
+    "w": 27,
+    "h": 18
+   },
+   "entryCell": [
+    24,
+    26
+   ],
+   "trainers": [
+    {
+     "id": 750,
+     "object": 5,
+     "script": 3728103
+    },
+    {
+     "id": 213,
+     "object": 7,
+     "script": 3728005
+    },
+    {
+     "id": 654,
+     "object": 8,
+     "script": 3728152
+    }
+   ]
+  },
+  {
+   "id": "route33",
+   "map": {
+    "group": 0,
+    "num": 15
+   },
+   "rect": {
+    "x": 14,
+    "y": 12,
+    "w": 17,
+    "h": 14
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 352,
+     "object": 1,
+     "script": 3656056
+    }
+   ]
+  },
+  {
+   "id": "slowpoke-well",
+   "map": {
+    "group": 24,
+    "num": 11
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32
+   },
+   "entryWarp": 0,
+   "objective": {
+    "kind": "boss",
+    "trainer": 3
+   },
+   "trainers": [
+    {
+     "id": 121,
+     "object": 10,
+     "script": 3730605
+    },
+    {
+     "id": 122,
+     "object": 11,
+     "script": 3730654
+    },
+    {
+     "id": 763,
+     "object": 13,
+     "script": 3730703
+    },
+    {
+     "id": 862,
+     "object": 12,
+     "script": 3730762,
+     "introAt": 3730754,
+     "ai": "boss"
+    }
+   ]
+  },
+  {
+   "id": "azalea-gym-hall",
+   "map": {
+    "group": 4,
+    "num": 4
+   },
+   "rect": {
+    "x": 3,
+    "y": 22,
+    "w": 17,
+    "h": 7
+   },
+   "open": [
+    [
+     4,
+     23,
+     15,
+     5
+    ]
+   ],
+   "entryCell": [
+    11,
+    24
+   ],
+   "trainers": [
+    {
+     "id": 481,
+     "object": 3,
+     "script": 3854661
+    },
+    {
+     "id": 407,
+     "object": 5,
+     "script": 3854612
+    }
+   ]
+  },
+  {
+   "id": "azalea-gym",
+   "map": {
+    "group": 4,
+    "num": 4
+   },
+   "rect": {
+    "x": 3,
+    "y": 1,
+    "w": 17,
+    "h": 12
+   },
+   "open": [
+    [
+     4,
+     3,
+     15,
+     9
+    ]
+   ],
+   "entryCell": [
+    11,
+    10
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 2
+   },
+   "trainers": [
+    {
+     "id": 360,
+     "object": 7,
+     "script": 3854514
+    },
+    {
+     "id": 320,
+     "object": 6,
+     "script": 3854563
+    },
+    {
+     "id": 596,
+     "object": 2,
+     "script": 3854786,
+     "introAt": 3854778,
+     "ai": "boss"
+    }
+   ]
+  },
+  {
+   "id": "azalea-rival",
+   "map": {
+    "group": 0,
+    "num": 3
+   },
+   "rect": {
+    "x": 6,
+    "y": 11,
+    "w": 16,
+    "h": 13
+   },
+   "entryCell": [
+    16,
+    18
+   ],
+   "trainers": [
+    {
+     "id": 0,
+     "rival": "azalea",
+     "coord": 0
+    }
+   ]
+  },
+  {
+   "id": "ilex-wayne",
+   "map": {
+    "group": 24,
+    "num": 13
+   },
+   "rect": {
+    "x": 31,
+    "y": 5,
+    "w": 15,
+    "h": 13
+   },
+   "entryCell": [
+    37,
+    14
+   ],
+   "trainers": [
+    {
+     "id": 673,
+     "object": 8,
+     "script": 3723475
+    }
+   ]
+  },
+  {
+   "id": "r34-mid",
+   "map": {
+    "group": 0,
+    "num": 16
+   },
+   "rect": {
+    "x": 27,
+    "y": 35,
+    "w": 18,
+    "h": 36
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 81,
+     "object": 1,
+     "script": 3656715
+    },
+    {
+     "id": 811,
+     "object": 2,
+     "script": 3656960
+    },
+    {
+     "id": 20,
+     "object": 3,
+     "script": 3656813
+    },
+    {
+     "id": 829,
+     "object": 4,
+     "script": 3656764
+    }
+   ]
+  },
+  {
+   "id": "r34-friend",
+   "map": {
+    "group": 0,
+    "num": 16
+   },
+   "rect": {
+    "x": 21,
+    "y": 30,
+    "w": 16,
+    "h": 13
+   },
+   "entryCell": [
+    27,
+    38
+   ],
+   "trainers": [
+    {
+     "id": 869,
+     "object": 25,
+     "script": 3659134,
+     "introAt": 3659094
+    }
+   ]
+  },
+  {
+   "id": "r34-north",
+   "map": {
+    "group": 0,
+    "num": 16
+   },
+   "rect": {
+    "x": 17,
+    "y": 12,
+    "w": 19,
+    "h": 22
+   },
+   "entryCell": [
+    26,
+    30
+   ],
+   "trainers": [
+    {
+     "id": 477,
+     "object": 10,
+     "script": 3656911
+    },
+    {
+     "id": 239,
+     "object": 11,
+     "script": 3656862
+    }
+   ]
+  },
+  {
+   "id": "goldenrod-gym",
+   "map": {
+    "group": 5,
+    "num": 6
+   },
+   "rect": {
+    "x": 4,
+    "y": 4,
+    "w": 26,
+    "h": 22
+   },
+   "entryWarp": 0,
+   "objective": {
+    "kind": "boss",
+    "trainer": 4
+   },
+   "trainers": [
+    {
+     "id": 129,
+     "object": 6,
+     "script": 3872313
+    },
+    {
+     "id": 299,
+     "object": 3,
+     "script": 3872362
+    },
+    {
+     "id": 245,
+     "object": 5,
+     "script": 3872411
+    },
+    {
+     "id": 502,
+     "object": 2,
+     "script": 3872264
+    },
+    {
+     "id": 604,
+     "object": 4,
+     "script": 3872534,
+     "introAt": 3872526,
+     "ai": "boss"
+    }
+   ]
+  },
+  {
+   "id": "r35-south",
+   "map": {
+    "group": 0,
+    "num": 17
+   },
+   "rect": {
+    "x": 5,
+    "y": 14,
+    "w": 25,
+    "h": 35
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 384,
+     "object": 1,
+     "script": 3660162
+    },
+    {
+     "id": 812,
+     "object": 3,
+     "script": 3660113
+    },
+    {
+     "id": 626,
+     "object": 4,
+     "script": 3660064
+    },
+    {
+     "id": 337,
+     "object": 5,
+     "script": 3660015
+    }
+   ]
+  },
+  {
+   "id": "r35-pond",
+   "map": {
+    "group": 0,
+    "num": 17
+   },
+   "rect": {
+    "x": 17,
+    "y": 39,
+    "w": 20,
+    "h": 10
+   },
+   "entryCell": [
+    20,
+    43
+   ],
+   "trainers": [
+    {
+     "id": 744,
+     "object": 2,
+     "script": 3660211
+    }
+   ]
+  },
+  {
+   "id": "r35-north",
+   "map": {
+    "group": 0,
+    "num": 17
+   },
+   "rect": {
+    "x": 11,
+    "y": 3,
+    "w": 23,
+    "h": 17
+   },
+   "entryCell": [
+    16,
+    16
+   ],
+   "trainers": [
+    {
+     "id": 586,
+     "object": 6,
+     "script": 3660358
+    },
+    {
+     "id": 830,
+     "object": 7,
+     "script": 3660260
+    },
+    {
+     "id": 757,
+     "object": 9,
+     "script": 3660309
+    },
+    {
+     "id": 774,
+     "object": 8,
+     "script": 3660407
+    }
+   ]
+  },
+  {
+   "id": "national-park",
+   "map": {
+    "group": 24,
+    "num": 14
+   },
+   "rect": {
+    "x": 8,
+    "y": 7,
+    "w": 21,
+    "h": 47
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 441,
+     "object": 6,
+     "script": 3786994
+    },
+    {
+     "id": 172,
+     "object": 7,
+     "script": 3786945
+    },
+    {
+     "id": 44,
+     "object": 8,
+     "script": 3787092
+    },
+    {
+     "id": 236,
+     "object": 9,
+     "script": 3787043
+    }
+   ]
+  },
+  {
+   "id": "route36",
+   "map": {
+    "group": 0,
+    "num": 18
+   },
+   "rect": {
+    "x": 13,
+    "y": 16,
+    "w": 22,
+    "h": 13
+   },
+   "entryWarp": 2,
+   "trainers": [
+    {
+     "id": 145,
+     "object": 4,
+     "script": 3662389
+    },
+    {
+     "id": 630,
+     "object": 5,
+     "script": 3662438
+    }
+   ]
+  },
+  {
+   "id": "route37",
+   "map": {
+    "group": 0,
+    "num": 19
+   },
+   "rect": {
+    "x": 10,
+    "y": 24,
+    "w": 22,
+    "h": 17
+   },
+   "entryCell": [
+    16,
+    38
+   ],
+   "trainers": [
+    {
+     "id": 482,
+     "object": 1,
+     "script": 3664635
+    },
+    {
+     "id": 619,
+     "object": 3,
+     "script": 3664741
+    }
+   ]
+  },
+  {
+   "id": "dance-grunt",
+   "map": {
+    "group": 6,
+    "num": 2
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 21,
+    "h": 19
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 37,
+     "object": 12,
+     "script": 3792981,
+     "introAt": 3792973
+    }
+   ]
+  },
+  {
+   "id": "bt-rival",
+   "map": {
+    "group": 24,
+    "num": 16
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 27,
+    "h": 25
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 0,
+     "rival": "burned",
+     "coord": 0
+    }
+   ]
+  },
+  {
+   "id": "burned-tower",
+   "map": {
+    "group": 24,
+    "num": 16
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 27,
+    "h": 25
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 718,
+     "object": 4,
+     "script": 3753866
+    },
+    {
+     "id": 717,
+     "object": 5,
+     "script": 3753915
+    }
+   ]
+  },
+  {
+   "id": "morty-gym",
+   "map": {
+    "group": 6,
+    "num": 8
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 17,
+    "h": 48
+   },
+   "entryWarp": 0,
+   "objective": {
+    "kind": "boss",
+    "trainer": 4
+   },
+   "trainers": [
+    {
+     "id": 36,
+     "object": 4,
+     "script": 3834007
+    },
+    {
+     "id": 268,
+     "object": 6,
+     "script": 3834056
+    },
+    {
+     "id": 473,
+     "object": 5,
+     "script": 3834105
+    },
+    {
+     "id": 450,
+     "object": 7,
+     "script": 3834154
+    },
+    {
+     "id": 608,
+     "object": 8,
+     "script": 3834222,
+     "introAt": 3834214,
+     "ai": "boss"
+    }
+   ]
+  },
+  {
+   "id": "route38-east",
+   "map": {
+    "group": 0,
+    "num": 20
+   },
+   "rect": {
+    "x": 14,
+    "y": 9,
+    "w": 28,
+    "h": 18
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 614,
+     "object": 1,
+     "script": 3666233
+    },
+    {
+     "id": 458,
+     "object": 2,
+     "script": 3666135
+    },
+    {
+     "id": 569,
+     "object": 4,
+     "script": 3666037
+    }
+   ]
+  },
+  {
+   "id": "route38-west",
+   "map": {
+    "group": 0,
+    "num": 20
+   },
+   "rect": {
+    "x": 0,
+    "y": 9,
+    "w": 34,
+    "h": 24
+   },
+   "entryCell": [
+    28,
+    30
+   ],
+   "trainers": [
+    {
+     "id": 130,
+     "object": 3,
+     "script": 3666282
+    },
+    {
+     "id": 174,
+     "object": 5,
+     "script": 3666086
+    },
+    {
+     "id": 14,
+     "object": 6,
+     "script": 3666184
+    }
+   ]
+  },
+  {
+   "id": "route39",
+   "map": {
+    "group": 0,
+    "num": 21
+   },
+   "rect": {
+    "x": 17,
+    "y": 15,
+    "w": 16,
+    "h": 31
+   },
+   "entryCell": [
+    20,
+    18
+   ],
+   "trainers": [
+    {
+     "id": 38,
+     "object": 1,
+     "script": 3668431
+    },
+    {
+     "id": 483,
+     "object": 3,
+     "script": 3668228
+    },
+    {
+     "id": 227,
+     "object": 4,
+     "script": 3668005
+    },
+    {
+     "id": 318,
+     "object": 5,
+     "script": 3667798
+    }
+   ]
+  },
+  {
+   "id": "lighthouse-2f",
+   "map": {
+    "group": 7,
+    "num": 9
+   },
+   "rect": {
+    "x": 30,
+    "y": 1,
+    "w": 23,
+    "h": 17
+   },
+   "entryWarp": 2,
+   "trainers": [
+    {
+     "id": 490,
+     "object": 3,
+     "script": 3802491
+    },
+    {
+     "id": 361,
+     "object": 4,
+     "script": 3802540
+    }
+   ]
+  },
+  {
+   "id": "lighthouse-3f",
+   "map": {
+    "group": 7,
+    "num": 9
+   },
+   "rect": {
+    "x": 59,
+    "y": 1,
+    "w": 23,
+    "h": 18
+   },
+   "entryWarp": 4,
+   "trainers": [
+    {
+     "id": 579,
+     "object": 6,
+     "script": 3802892
+    },
+    {
+     "id": 233,
+     "object": 7,
+     "script": 3802990
+    }
+   ]
+  },
+  {
+   "id": "lighthouse-3f-ledge",
+   "map": {
+    "group": 7,
+    "num": 9
+   },
+   "rect": {
+    "x": 64,
+    "y": 1,
+    "w": 10,
+    "h": 8
+   },
+   "entryWarp": 5,
+   "trainers": [
+    {
+     "id": 570,
+     "object": 5,
+     "script": 3802941
+    }
+   ]
+  },
+  {
+   "id": "lighthouse-4f",
+   "map": {
+    "group": 7,
+    "num": 9
+   },
+   "rect": {
+    "x": 87,
+    "y": 1,
+    "w": 24,
+    "h": 18
+   },
+   "entryWarp": 9,
+   "trainers": [
+    {
+     "id": 620,
+     "object": 8,
+     "script": 3803571
+    },
+    {
+     "id": 128,
+     "object": 9,
+     "script": 3803620
+    }
+   ]
+  },
+  {
+   "id": "lighthouse-5f",
+   "map": {
+    "group": 7,
+    "num": 9
+   },
+   "rect": {
+    "x": 116,
+    "y": 1,
+    "w": 24,
+    "h": 18
+   },
+   "entryWarp": 11,
+   "trainers": [
+    {
+     "id": 209,
+     "object": 10,
+     "script": 3804160
+    }
+   ]
+  },
+  {
+   "id": "lighthouse-5f-ledge",
+   "map": {
+    "group": 7,
+    "num": 9
+   },
+   "rect": {
+    "x": 123,
+    "y": 6,
+    "w": 11,
+    "h": 12
+   },
+   "entryWarp": 12,
+   "trainers": [
+    {
+     "id": 104,
+     "object": 11,
+     "script": 3804111
+    }
+   ]
+  },
+  {
+   "id": "route40",
+   "map": {
+    "group": 0,
+    "num": 22
+   },
+   "rect": {
+    "x": 8,
+    "y": 8,
+    "w": 37,
+    "h": 36
+   },
+   "entryCell": [
+    24,
+    14
+   ],
+   "trainers": [
+    {
+     "id": 429,
+     "object": 7,
+     "script": 3670594
+    },
+    {
+     "id": 71,
+     "object": 8,
+     "script": 3670238
+    },
+    {
+     "id": 65,
+     "object": 6,
+     "script": 3670058
+    },
+    {
+     "id": 75,
+     "object": 3,
+     "script": 3670424
+    }
+   ]
+  },
+  {
+   "id": "route41-west",
+   "map": {
+    "group": 0,
+    "num": 23
+   },
+   "rect": {
+    "x": 8,
+    "y": 16,
+    "w": 30,
+    "h": 28
+   },
+   "entryCell": [
+    20,
+    24
+   ],
+   "trainers": [
+    {
+     "id": 444,
+     "object": 3,
+     "script": 3673435
+    },
+    {
+     "id": 66,
+     "object": 2,
+     "script": 3672011
+    },
+    {
+     "id": 457,
+     "object": 4,
+     "script": 3673622
+    },
+    {
+     "id": 191,
+     "object": 7,
+     "script": 3672699
+    }
+   ]
+  },
+  {
+   "id": "route41-east",
+   "map": {
+    "group": 0,
+    "num": 23
+   },
+   "rect": {
+    "x": 40,
+    "y": 18,
+    "w": 28,
+    "h": 27
+   },
+   "entryCell": [
+    60,
+    30
+   ],
+   "trainers": [
+    {
+     "id": 74,
+     "object": 1,
+     "script": 3672401
+    },
+    {
+     "id": 462,
+     "object": 5,
+     "script": 3673048
+    }
+   ]
+  },
+  {
+   "id": "route41-south",
+   "map": {
+    "group": 0,
+    "num": 23
+   },
+   "rect": {
+    "x": 6,
+    "y": 47,
+    "w": 32,
+    "h": 20
+   },
+   "entryCell": [
+    25,
+    50
+   ],
+   "trainers": [
+    {
+     "id": 346,
+     "object": 9,
+     "script": 3672865
+    },
+    {
+     "id": 92,
+     "object": 10,
+     "script": 3673850
+    }
+   ]
+  },
+  {
+   "id": "route41-southeast",
+   "map": {
+    "group": 0,
+    "num": 23
+   },
+   "rect": {
+    "x": 36,
+    "y": 57,
+    "w": 30,
+    "h": 24
+   },
+   "entryCell": [
+    48,
+    75
+   ],
+   "trainers": [
+    {
+     "id": 73,
+     "object": 6,
+     "script": 3672200
+    },
+    {
+     "id": 456,
+     "object": 8,
+     "script": 3673278
+    }
+   ]
+  },
+  {
+   "id": "cianwood-eusine",
+   "map": {
+    "group": 0,
+    "num": 7
+   },
+   "rect": {
+    "x": 11,
+    "y": 18,
+    "w": 15,
+    "h": 13
+   },
+   "entryCell": [
+    18,
+    26
+   ],
+   "trainers": [
+    {
+     "id": 560,
+     "coord": 0,
+     "script": 3700733,
+     "introAt": 3700725
+    }
+   ]
+  },
+  {
+   "id": "cianwood-gym",
+   "map": {
+    "group": 8,
+    "num": 5
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 21,
+    "h": 17
+   },
+   "entryWarp": 0,
+   "objective": {
+    "kind": "boss",
+    "trainer": 4
+   },
+   "trainers": [
+    {
+     "id": 589,
+     "object": 3,
+     "script": 3915951
+    },
+    {
+     "id": 49,
+     "object": 4,
+     "script": 3916155
+    },
+    {
+     "id": 759,
+     "object": 2,
+     "script": 3916295
+    },
+    {
+     "id": 420,
+     "object": 5,
+     "script": 3916420
+    },
+    {
+     "id": 510,
+     "object": 1,
+     "script": 3914980,
+     "introAt": 3914900,
+     "ai": "boss"
+    }
+   ]
+  },
+  {
+   "id": "olivine-gym",
+   "map": {
+    "group": 7,
+    "num": 1
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 17,
+    "h": 22
+   },
+   "entryWarp": 0,
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   },
+   "trainers": [
+    {
+     "id": 651,
+     "object": 1,
+     "script": 3807825,
+     "introAt": 3807733,
+     "ai": "boss"
+    }
+   ]
+  }
+ ],
+ "rivals": {
+  "azalea": {
+   "trainer": [
+    351,
+    625,
+    252
+   ],
+   "script": [
+    3687226,
+    3687267,
+    3687308
+   ],
+   "introAt": 3687039
+  },
+  "burned": {
+   "trainer": [
+    749,
+    326,
+    253
+   ],
+   "script": [
+    3753228,
+    3753269,
+    3753310
+   ],
+   "introAt": 3753203
+  }
+ },
+ "nodes": [
+  {
+   "id": "route32",
+   "kind": "route",
+   "need": "r32-north",
+   "maps": [
+    [
+     0,
+     14
+    ],
+    [
+     22,
+     19
+    ]
+   ],
+   "stages": [
+    "r32-north",
+    "r32-south",
+    "r32-west",
+    "r32-cave"
+   ]
+  },
+  {
+   "id": "union-cave",
+   "kind": "dungeon",
+   "need": "union-north",
+   "maps": [
+    [
+     24,
+     8
+    ]
+   ],
+   "stages": [
+    "union-north",
+    "union-south"
+   ]
+  },
+  {
+   "id": "route33",
+   "kind": "route",
+   "need": "union-north",
+   "maps": [
+    [
+     0,
+     15
+    ]
+   ],
+   "stages": [
+    "route33"
+   ]
+  },
+  {
+   "id": "azalea",
+   "kind": "town",
+   "need": "slowpoke-well",
+   "maps": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "azalea-gym-hall",
+    "azalea-gym",
+    "azalea-rival"
+   ]
+  },
+  {
+   "id": "slowpoke-well",
+   "kind": "dungeon",
+   "need": "slowpoke-well",
+   "maps": [
+    [
+     24,
+     11
+    ]
+   ],
+   "stages": [
+    "slowpoke-well"
+   ]
+  },
+  {
+   "id": "ilex",
+   "kind": "dungeon",
+   "need": "ilex-wayne",
+   "maps": [
+    [
+     24,
+     13
+    ],
+    [
+     22,
+     4
+    ]
+   ],
+   "stages": [
+    "ilex-wayne"
+   ]
+  },
+  {
+   "id": "route34",
+   "kind": "route",
+   "need": "r34-mid",
+   "maps": [
+    [
+     0,
+     16
+    ],
+    [
+     22,
+     5
+    ]
+   ],
+   "stages": [
+    "r34-mid",
+    "r34-friend",
+    "r34-north"
+   ]
+  },
+  {
+   "id": "goldenrod",
+   "kind": "town",
+   "need": "goldenrod-gym",
+   "maps": [
+    [
+     0,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "goldenrod-gym"
+   ]
+  },
+  {
+   "id": "route35",
+   "kind": "route",
+   "need": "r35-south",
+   "maps": [
+    [
+     0,
+     17
+    ],
+    [
+     22,
+     6
+    ]
+   ],
+   "stages": [
+    "r35-south",
+    "r35-pond",
+    "r35-north"
+   ]
+  },
+  {
+   "id": "national-park",
+   "kind": "dungeon",
+   "need": "national-park",
+   "maps": [
+    [
+     24,
+     14
+    ],
+    [
+     22,
+     7
+    ]
+   ],
+   "stages": [
+    "national-park"
+   ]
+  },
+  {
+   "id": "route36",
+   "kind": "route",
+   "need": "route36",
+   "maps": [
+    [
+     0,
+     18
+    ]
+   ],
+   "stages": [
+    "route36"
+   ],
+   "field": {
+    "map": {
+     "group": 0,
+     "num": 18
+    },
+    "rect": {
+     "x": 34,
+     "y": 15,
+     "w": 26,
+     "h": 13
+    },
+    "player": [
+     50,
+     20
+    ],
+    "foe": [
+     39,
+     19
+    ]
+   }
+  },
+  {
+   "id": "route37",
+   "kind": "route",
+   "need": "route37",
+   "maps": [
+    [
+     0,
+     19
+    ]
+   ],
+   "stages": [
+    "route37"
+   ]
+  },
+  {
+   "id": "ecruteak",
+   "kind": "town",
+   "need": "route37",
+   "maps": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "dance-grunt",
+    "morty-gym"
+   ]
+  },
+  {
+   "id": "burned-tower",
+   "kind": "dungeon",
+   "need": "bt-rival",
+   "maps": [
+    [
+     24,
+     16
+    ],
+    [
+     24,
+     17
+    ]
+   ],
+   "stages": [
+    "bt-rival",
+    "burned-tower"
+   ]
+  },
+  {
+   "id": "route38",
+   "kind": "route",
+   "need": "route38-east",
+   "maps": [
+    [
+     0,
+     20
+    ],
+    [
+     22,
+     8
+    ]
+   ],
+   "stages": [
+    "route38-east",
+    "route38-west"
+   ]
+  },
+  {
+   "id": "route39",
+   "kind": "route",
+   "need": "route38-east",
+   "maps": [
+    [
+     0,
+     21
+    ]
+   ],
+   "stages": [
+    "route39"
+   ]
+  },
+  {
+   "id": "olivine",
+   "kind": "town",
+   "need": "lighthouse-2f",
+   "maps": [
+    [
+     0,
+     6
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "olivine-gym"
+   ]
+  },
+  {
+   "id": "lighthouse",
+   "kind": "dungeon",
+   "need": "lighthouse-2f",
+   "maps": [
+    [
+     7,
+     9
+    ]
+   ],
+   "stages": [
+    "lighthouse-2f",
+    "lighthouse-3f",
+    "lighthouse-3f-ledge",
+    "lighthouse-4f",
+    "lighthouse-5f",
+    "lighthouse-5f-ledge"
+   ]
+  },
+  {
+   "id": "route40",
+   "kind": "route",
+   "need": "route40",
+   "maps": [
+    [
+     0,
+     22
+    ]
+   ],
+   "stages": [
+    "route40"
+   ]
+  },
+  {
+   "id": "route41",
+   "kind": "route",
+   "need": "route40",
+   "maps": [
+    [
+     0,
+     23
+    ]
+   ],
+   "stages": [
+    "route41-west",
+    "route41-east",
+    "route41-south",
+    "route41-southeast"
+   ]
+  },
+  {
+   "id": "cianwood",
+   "kind": "town",
+   "need": "cianwood-eusine",
+   "maps": [
+    [
+     0,
+     7
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "center": 1,
+   "stages": [
+    "cianwood-eusine",
+    "cianwood-gym"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "route32",
+   "title": {
+    "section": 213
+   },
+   "walk": true,
+   "node": "route32",
+   "area": [
+    [
+     0,
+     2
+    ],
+    [
+     22,
+     2
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     22,
+     19
+    ]
+   ],
+   "requires": [
+    "violet"
+   ],
+   "stages": [
+    "r32-north",
+    "r32-south",
+    "r32-west",
+    "r32-cave"
+   ],
+   "gates": [
+    "r32-north",
+    "r32-south",
+    "r32-west",
+    "r32-cave"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16606,
+      "op": ">=",
+      "value": 5
+     },
+     {
+      "flag": 65616,
+      "set": true
+     },
+     {
+      "flag": 65903,
+      "set": true
+     },
+     {
+      "flag": 65696,
+      "set": true
+     },
+     {
+      "flag": 66321,
+      "set": true
+     },
+     {
+      "flag": 66204,
+      "set": true
+     },
+     {
+      "flag": 65751,
+      "set": true
+     },
+     {
+      "flag": 65777,
+      "set": true
+     },
+     {
+      "flag": 66371,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "miracle-seed",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 14
+     },
+     "trigger": {
+      "coord": 6
+     },
+     "alt": [
+      {
+       "coord": 7
+      },
+      {
+       "coord": 8
+      },
+      {
+       "coord": 0
+      },
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      },
+      {
+       "coord": 4
+      },
+      {
+       "coord": 5
+      }
+     ],
+     "requires": []
+    },
+    {
+     "id": "r32-north",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 14
+     },
+     "trigger": {
+      "object": 5
+     },
+     "alt": [
+      {
+       "object": 6
+      },
+      {
+       "object": 8
+      }
+     ],
+     "stage": "r32-north",
+     "requires": [
+      "miracle-seed"
+     ]
+    },
+    {
+     "id": "grotto-friend",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 14
+     },
+     "trigger": {
+      "coord": 12
+     },
+     "alt": [
+      {
+       "coord": 13
+      },
+      {
+       "coord": 14
+      },
+      {
+       "coord": 15
+      },
+      {
+       "coord": 16
+      },
+      {
+       "coord": 17
+      }
+     ],
+     "requires": [
+      "miracle-seed"
+     ]
+    },
+    {
+     "id": "slowpoke-tail",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 14
+     },
+     "trigger": {
+      "coord": 9
+     },
+     "alt": [
+      {
+       "coord": 10
+      },
+      {
+       "coord": 11
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "r32-south",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 14
+     },
+     "trigger": {
+      "object": 11
+     },
+     "alt": [
+      {
+       "object": 9
+      },
+      {
+       "object": 10
+      }
+     ],
+     "stage": "r32-south",
+     "requires": [
+      "r32-north"
+     ]
+    },
+    {
+     "id": "r32-west",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 14
+     },
+     "trigger": {
+      "object": 12
+     },
+     "stage": "r32-west",
+     "requires": [
+      "r32-south"
+     ]
+    },
+    {
+     "id": "r32-cave",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 14
+     },
+     "trigger": {
+      "object": 15
+     },
+     "stage": "r32-cave",
+     "requires": [
+      "r32-west"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "union-cave",
+   "title": {
+    "section": 235
+   },
+   "walk": true,
+   "node": "union-cave",
+   "area": [
+    [
+     0,
+     14
+    ],
+    [
+     22,
+     19
+    ],
+    [
+     24,
+     8
+    ],
+    [
+     0,
+     15
+    ]
+   ],
+   "requires": [
+    "route32"
+   ],
+   "stages": [
+    "union-north",
+    "union-south",
+    "route33"
+   ],
+   "gates": [
+    "union-north",
+    "union-south",
+    "route33"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16472,
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "flag": 66184,
+      "set": true
+     },
+     {
+      "flag": 65748,
+      "set": true
+     },
+     {
+      "flag": 66286,
+      "set": true
+     },
+     {
+      "flag": 65749,
+      "set": true
+     },
+     {
+      "flag": 66190,
+      "set": true
+     },
+     {
+      "flag": 65888,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "union-north",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 8
+     },
+     "trigger": {
+      "object": 3
+     },
+     "alt": [
+      {
+       "object": 2
+      }
+     ],
+     "stage": "union-north",
+     "requires": []
+    },
+    {
+     "id": "union-south",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 8
+     },
+     "trigger": {
+      "object": 5
+     },
+     "alt": [
+      {
+       "object": 7
+      },
+      {
+       "object": 8
+      }
+     ],
+     "stage": "union-south",
+     "requires": [
+      "union-north"
+     ]
+    },
+    {
+     "id": "route33",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 15
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "route33",
+     "requires": [
+      "union-south"
+     ]
+    },
+    {
+     "id": "azalea-gate",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 15
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      }
+     ],
+     "requires": [
+      "route33"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "azalea",
+   "title": {
+    "section": 197
+   },
+   "walk": true,
+   "node": "azalea",
+   "area": [
+    [
+     0,
+     15
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     24,
+     11
+    ],
+    [
+     24,
+     12
+    ]
+   ],
+   "requires": [
+    "union-cave"
+   ],
+   "stages": [
+    "slowpoke-well",
+    "azalea-gym-hall",
+    "azalea-gym",
+    "azalea-rival"
+   ],
+   "gates": [
+    "slowpoke-well",
+    "azalea-gym-hall",
+    "azalea-gym",
+    "azalea-rival"
+   ],
+   "until": {
+    "var": 16472,
+    "op": ">=",
+    "value": 6
+   },
+   "beats": [
+    {
+     "id": "kurt",
+     "kind": "scene",
+     "map": {
+      "group": 4,
+      "num": 2
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": []
+    },
+    {
+     "id": "slowpoke-well",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 11
+     },
+     "trigger": {
+      "object": 12
+     },
+     "alt": [
+      {
+       "object": 10
+      },
+      {
+       "object": 11
+      },
+      {
+       "object": 13
+      }
+     ],
+     "stage": "slowpoke-well",
+     "requires": [
+      "kurt"
+     ]
+    },
+    {
+     "id": "kurt-balls",
+     "kind": "scene",
+     "map": {
+      "group": 4,
+      "num": 2
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16472,
+       "value": 3
+      }
+     },
+     "requires": [
+      "slowpoke-well"
+     ]
+    },
+    {
+     "id": "bugsy-hall",
+     "kind": "battle",
+     "map": {
+      "group": 4,
+      "num": 4
+     },
+     "trigger": {
+      "object": 3
+     },
+     "alt": [
+      {
+       "object": 4
+      },
+      {
+       "object": 5
+      }
+     ],
+     "stage": "azalea-gym-hall",
+     "requires": [
+      "kurt-balls"
+     ]
+    },
+    {
+     "id": "bugsy",
+     "kind": "battle",
+     "map": {
+      "group": 4,
+      "num": 4
+     },
+     "trigger": {
+      "object": 2
+     },
+     "alt": [
+      {
+       "object": 6
+      },
+      {
+       "object": 7
+      }
+     ],
+     "stage": "azalea-gym",
+     "requires": [
+      "bugsy-hall"
+     ]
+    },
+    {
+     "id": "azalea-rival",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 3
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      }
+     ],
+     "stage": "azalea-rival",
+     "requires": [
+      "bugsy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ilex",
+   "title": {
+    "section": 236
+   },
+   "walk": true,
+   "node": "ilex",
+   "area": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     22,
+     4
+    ],
+    [
+     24,
+     13
+    ],
+    [
+     22,
+     5
+    ]
+   ],
+   "requires": [
+    "azalea"
+   ],
+   "stages": [
+    "ilex-wayne"
+   ],
+   "gates": [
+    "ilex-wayne"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16492,
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "flag": 66209,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "ilex-gate",
+     "kind": "town",
+     "map": {
+      "group": 22,
+      "num": 4
+     },
+     "trigger": {
+      "object": 2
+     },
+     "optional": true
+    },
+    {
+     "id": "farfetchd",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 13
+     },
+     "trigger": {
+      "object": 3
+     },
+     "alt": [
+      {
+       "object": 31
+      },
+      {
+       "object": 32
+      },
+      {
+       "object": 33
+      },
+      {
+       "object": 2
+      }
+     ],
+     "requires": []
+    },
+    {
+     "id": "hm-cut",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 13
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      }
+     ],
+     "requires": [
+      "farfetchd"
+     ]
+    },
+    {
+     "id": "ilex-wayne",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 13
+     },
+     "trigger": {
+      "object": 8
+     },
+     "stage": "ilex-wayne",
+     "requires": [
+      "hm-cut"
+     ]
+    },
+    {
+     "id": "kimono-ilex",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 13
+     },
+     "trigger": {
+      "coord": 2
+     },
+     "requires": [
+      "hm-cut"
+     ]
+    },
+    {
+     "id": "celebi-sound",
+     "kind": "scene",
+     "map": {
+      "group": 4,
+      "num": 2
+     },
+     "trigger": {
+      "object": 3
+     },
+     "optional": true
+    },
+    {
+     "id": "gs-ball",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 3
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16472,
+       "value": 8
+      }
+     },
+     "optional": true
+    },
+    {
+     "id": "celebi",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 13
+     },
+     "trigger": {
+      "bg": 0
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "route34",
+   "title": {
+    "section": 215
+   },
+   "walk": true,
+   "node": "route34",
+   "area": [
+    [
+     24,
+     13
+    ],
+    [
+     22,
+     5
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "requires": [
+    "ilex"
+   ],
+   "stages": [
+    "r34-mid",
+    "r34-friend",
+    "r34-north"
+   ],
+   "gates": [
+    "r34-mid",
+    "r34-friend",
+    "r34-north"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16473,
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "var": 16606,
+      "op": ">=",
+      "value": 6
+     },
+     {
+      "flag": 65617,
+      "set": true
+     },
+     {
+      "flag": 66347,
+      "set": true
+     },
+     {
+      "flag": 65556,
+      "set": true
+     },
+     {
+      "flag": 66365,
+      "set": true
+     },
+     {
+      "flag": 66405,
+      "set": true
+     },
+     {
+      "flag": 66013,
+      "set": true
+     },
+     {
+      "flag": 65775,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "r34-gate",
+     "kind": "town",
+     "map": {
+      "group": 22,
+      "num": 5
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    },
+    {
+     "id": "r34-mid",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 16
+     },
+     "trigger": {
+      "object": 1
+     },
+     "alt": [
+      {
+       "object": 2
+      },
+      {
+       "object": 3
+      },
+      {
+       "object": 4
+      }
+     ],
+     "stage": "r34-mid",
+     "requires": []
+    },
+    {
+     "id": "r34-friend",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 16
+     },
+     "trigger": {
+      "coord": 4
+     },
+     "alt": [
+      {
+       "coord": 5
+      },
+      {
+       "coord": 6
+      },
+      {
+       "coord": 7
+      },
+      {
+       "coord": 8
+      },
+      {
+       "coord": 9
+      },
+      {
+       "coord": 10
+      }
+     ],
+     "stage": "r34-friend",
+     "requires": [
+      "r34-mid"
+     ]
+    },
+    {
+     "id": "daycare",
+     "kind": "town",
+     "map": {
+      "group": 22,
+      "num": 21
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    },
+    {
+     "id": "r34-north",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 16
+     },
+     "trigger": {
+      "object": 11
+     },
+     "alt": [
+      {
+       "object": 10
+      }
+     ],
+     "stage": "r34-north",
+     "requires": [
+      "r34-friend"
+     ]
+    },
+    {
+     "id": "elm-goldenrod",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 16
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      }
+     ],
+     "requires": [
+      "r34-north"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goldenrod",
+   "title": {
+    "section": 198
+   },
+   "walk": true,
+   "node": "goldenrod",
+   "area": [
+    [
+     0,
+     16
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     22,
+     6
+    ]
+   ],
+   "requires": [
+    "route34"
+   ],
+   "stages": [
+    "goldenrod-gym"
+   ],
+   "gates": [
+    "goldenrod-gym"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16473,
+      "op": ">=",
+      "value": 5
+     },
+     {
+      "flag": 916,
+      "set": true
+     },
+     {
+      "var": 16606,
+      "op": ">=",
+      "value": 7
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "radio-quiz",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 15
+     },
+     "trigger": {
+      "object": 5
+     },
+     "answers": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "requires": []
+    },
+    {
+     "id": "whitney",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 6
+     },
+     "trigger": {
+      "object": 4
+     },
+     "alt": [
+      {
+       "object": 2
+      },
+      {
+       "object": 3
+      },
+      {
+       "object": 5
+      },
+      {
+       "object": 6
+      }
+     ],
+     "stage": "goldenrod-gym",
+     "requires": [
+      "radio-quiz"
+     ]
+    },
+    {
+     "id": "whitney-cry",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 6
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "requires": [
+      "whitney"
+     ]
+    },
+    {
+     "id": "plainbadge",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 6
+     },
+     "trigger": {
+      "object": 4
+     },
+     "requires": [
+      "whitney-cry"
+     ]
+    },
+    {
+     "id": "friend-goldenrod",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 4
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16606,
+       "value": 6
+      }
+     },
+     "requires": [
+      "plainbadge"
+     ]
+    },
+    {
+     "id": "squirtbottle",
+     "kind": "scene",
+     "map": {
+      "group": 5,
+      "num": 7
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "plainbadge"
+     ]
+    },
+    {
+     "id": "bike-shop",
+     "kind": "town",
+     "map": {
+      "group": 5,
+      "num": 12
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "route35",
+   "title": {
+    "section": 216
+   },
+   "walk": false,
+   "node": "route35",
+   "area": [],
+   "requires": [
+    "goldenrod"
+   ],
+   "stages": [
+    "r35-south",
+    "r35-pond",
+    "r35-north"
+   ],
+   "until": {
+    "all": [
+     {
+      "flag": 65920,
+      "set": true
+     },
+     {
+      "flag": 66280,
+      "set": true
+     },
+     {
+      "flag": 66348,
+      "set": true
+     },
+     {
+      "flag": 66162,
+      "set": true
+     },
+     {
+      "flag": 65873,
+      "set": true
+     },
+     {
+      "flag": 66122,
+      "set": true
+     },
+     {
+      "flag": 66366,
+      "set": true
+     },
+     {
+      "flag": 66293,
+      "set": true
+     },
+     {
+      "flag": 66310,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "r35-south",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 17
+     },
+     "trigger": {
+      "object": 1
+     },
+     "alt": [
+      {
+       "object": 3
+      },
+      {
+       "object": 4
+      },
+      {
+       "object": 5
+      }
+     ],
+     "stage": "r35-south"
+    },
+    {
+     "id": "r35-pond",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 17
+     },
+     "trigger": {
+      "object": 2
+     },
+     "stage": "r35-pond"
+    },
+    {
+     "id": "r35-north",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 17
+     },
+     "trigger": {
+      "object": 6
+     },
+     "alt": [
+      {
+       "object": 7
+      },
+      {
+       "object": 8
+      },
+      {
+       "object": 9
+      }
+     ],
+     "stage": "r35-north"
+    }
+   ]
+  },
+  {
+   "id": "national-park",
+   "title": {
+    "section": 237
+   },
+   "walk": false,
+   "node": "national-park",
+   "area": [],
+   "requires": [
+    "route35"
+   ],
+   "stages": [
+    "national-park"
+   ],
+   "until": {
+    "all": [
+     {
+      "flag": 65977,
+      "set": true
+     },
+     {
+      "flag": 65708,
+      "set": true
+     },
+     {
+      "flag": 65580,
+      "set": true
+     },
+     {
+      "flag": 65772,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "national-park",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 14
+     },
+     "trigger": {
+      "object": 6
+     },
+     "alt": [
+      {
+       "object": 7
+      },
+      {
+       "object": 8
+      },
+      {
+       "object": 9
+      }
+     ],
+     "stage": "national-park"
+    }
+   ]
+  },
+  {
+   "id": "route36",
+   "title": {
+    "section": 217
+   },
+   "walk": true,
+   "node": "route36",
+   "area": [
+    [
+     22,
+     7
+    ],
+    [
+     0,
+     18
+    ]
+   ],
+   "requires": [
+    "national-park"
+   ],
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 18
+    },
+    "x": 17,
+    "y": 20,
+    "dir": "right"
+   },
+   "stages": [
+    "route36"
+   ],
+   "gates": [
+    "route36"
+   ],
+   "until": {
+    "all": [
+     {
+      "flag": 742,
+      "set": true
+     },
+     {
+      "flag": 65681,
+      "set": true
+     },
+     {
+      "flag": 66166,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "route36",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 18
+     },
+     "trigger": {
+      "object": 4
+     },
+     "alt": [
+      {
+       "object": 5
+      }
+     ],
+     "stage": "route36",
+     "requires": []
+    },
+    {
+     "id": "sudowoodo",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 18
+     },
+     "trigger": {
+      "object": 6
+     },
+     "requires": [
+      "route36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ecruteak",
+   "title": {
+    "section": 199
+   },
+   "walk": true,
+   "node": "ecruteak",
+   "area": [
+    [
+     0,
+     18
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     6,
+     10
+    ]
+   ],
+   "requires": [
+    "route36"
+   ],
+   "stages": [
+    "route37",
+    "dance-grunt"
+   ],
+   "gates": [
+    "route37",
+    "dance-grunt"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16498,
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "flag": 66018,
+      "set": true
+     },
+     {
+      "flag": 66155,
+      "set": true
+     },
+     {
+      "flag": 65573,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "route37-gate",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 19
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      }
+     ],
+     "requires": []
+    },
+    {
+     "id": "route37",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 19
+     },
+     "trigger": {
+      "object": 1
+     },
+     "alt": [
+      {
+       "object": 2
+      },
+      {
+       "object": 3
+      }
+     ],
+     "stage": "route37",
+     "requires": [
+      "route37-gate"
+     ]
+    },
+    {
+     "id": "dance-rocket",
+     "kind": "scene",
+     "map": {
+      "group": 6,
+      "num": 2
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "requires": [
+      "route37"
+     ]
+    },
+    {
+     "id": "dance-grunt",
+     "kind": "battle",
+     "map": {
+      "group": 6,
+      "num": 2
+     },
+     "trigger": {
+      "object": 12
+     },
+     "stage": "dance-grunt",
+     "requires": [
+      "dance-rocket"
+     ]
+    },
+    {
+     "id": "surf",
+     "kind": "scene",
+     "map": {
+      "group": 6,
+      "num": 2
+     },
+     "trigger": {
+      "coord": 3
+     },
+     "alt": [
+      {
+       "object": 7
+      }
+     ],
+     "requires": [
+      "dance-grunt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "burned-tower",
+   "title": {
+    "section": 247
+   },
+   "walk": true,
+   "node": "burned-tower",
+   "area": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     24,
+     17
+    ]
+   ],
+   "requires": [
+    "ecruteak"
+   ],
+   "stages": [
+    "bt-rival",
+    "burned-tower"
+   ],
+   "gates": [
+    "bt-rival",
+    "burned-tower"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16474,
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "flag": 66254,
+      "set": true
+     },
+     {
+      "flag": 66253,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "eusine",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 16
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16474,
+       "value": 1
+      }
+     },
+     "requires": []
+    },
+    {
+     "id": "bt-rival",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 16
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "stage": "bt-rival",
+     "requires": [
+      "eusine"
+     ]
+    },
+    {
+     "id": "beasts",
+     "kind": "scene",
+     "map": {
+      "group": 24,
+      "num": 17
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16474,
+       "value": 3
+      }
+     },
+     "requires": [
+      "bt-rival"
+     ]
+    },
+    {
+     "id": "burned-tower",
+     "kind": "battle",
+     "map": {
+      "group": 24,
+      "num": 16
+     },
+     "trigger": {
+      "object": 4
+     },
+     "alt": [
+      {
+       "object": 5
+      }
+     ],
+     "stage": "burned-tower",
+     "requires": [
+      "beasts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "morty",
+   "title": {
+    "section": 199
+   },
+   "walk": true,
+   "node": "ecruteak",
+   "area": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     24,
+     17
+    ]
+   ],
+   "requires": [
+    "burned-tower"
+   ],
+   "stages": [
+    "morty-gym"
+   ],
+   "gates": [
+    "morty-gym"
+   ],
+   "until": {
+    "all": [
+     {
+      "flag": 1267,
+      "set": true
+     },
+     {
+      "var": 16606,
+      "op": ">=",
+      "value": 8
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "morty",
+     "kind": "battle",
+     "map": {
+      "group": 6,
+      "num": 8
+     },
+     "trigger": {
+      "object": 8
+     },
+     "alt": [
+      {
+       "object": 4
+      },
+      {
+       "object": 5
+      },
+      {
+       "object": 6
+      },
+      {
+       "object": 7
+      }
+     ],
+     "stage": "morty-gym",
+     "requires": []
+    },
+    {
+     "id": "friend-ecruteak",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 5
+     },
+     "trigger": {
+      "object": 42
+     },
+     "requires": [
+      "morty"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "route38",
+   "title": {
+    "section": 219
+   },
+   "walk": false,
+   "node": "route38",
+   "area": [],
+   "requires": [
+    "morty"
+   ],
+   "stages": [
+    "route38-east",
+    "route38-west",
+    "route39"
+   ],
+   "until": {
+    "all": [
+     {
+      "flag": 66150,
+      "set": true
+     },
+     {
+      "flag": 65994,
+      "set": true
+     },
+     {
+      "flag": 65666,
+      "set": true
+     },
+     {
+      "flag": 66105,
+      "set": true
+     },
+     {
+      "flag": 65710,
+      "set": true
+     },
+     {
+      "flag": 65550,
+      "set": true
+     },
+     {
+      "flag": 65574,
+      "set": true
+     },
+     {
+      "flag": 66019,
+      "set": true
+     },
+     {
+      "flag": 65763,
+      "set": true
+     },
+     {
+      "flag": 65854,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "route38-east",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 20
+     },
+     "trigger": {
+      "object": 1
+     },
+     "alt": [
+      {
+       "object": 2
+      },
+      {
+       "object": 4
+      }
+     ],
+     "stage": "route38-east"
+    },
+    {
+     "id": "route38-west",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 20
+     },
+     "trigger": {
+      "object": 3
+     },
+     "alt": [
+      {
+       "object": 5
+      },
+      {
+       "object": 6
+      }
+     ],
+     "stage": "route38-west"
+    },
+    {
+     "id": "route39",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 21
+     },
+     "trigger": {
+      "object": 1
+     },
+     "alt": [
+      {
+       "object": 3
+      },
+      {
+       "object": 4
+      },
+      {
+       "object": 5
+      }
+     ],
+     "stage": "route39"
+    }
+   ]
+  },
+  {
+   "id": "olivine",
+   "title": {
+    "section": 200
+   },
+   "walk": true,
+   "node": "olivine",
+   "area": [
+    [
+     0,
+     21
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "requires": [
+    "route38"
+   ],
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 21
+    },
+    "x": 25,
+    "y": 50,
+    "dir": "down"
+   },
+   "stages": [
+    "lighthouse-2f",
+    "lighthouse-3f",
+    "lighthouse-3f-ledge",
+    "lighthouse-4f",
+    "lighthouse-5f",
+    "lighthouse-5f-ledge"
+   ],
+   "gates": [
+    "lighthouse-2f",
+    "lighthouse-3f",
+    "lighthouse-3f-ledge",
+    "lighthouse-4f",
+    "lighthouse-5f",
+    "lighthouse-5f-ledge"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16476,
+      "op": ">=",
+      "value": 3
+     },
+     {
+      "var": 16606,
+      "op": ">=",
+      "value": 9
+     },
+     {
+      "flag": 106,
+      "set": true
+     },
+     {
+      "flag": 66026,
+      "set": true
+     },
+     {
+      "flag": 65897,
+      "set": true
+     },
+     {
+      "flag": 66115,
+      "set": true
+     },
+     {
+      "flag": 66106,
+      "set": true
+     },
+     {
+      "flag": 65769,
+      "set": true
+     },
+     {
+      "flag": 66156,
+      "set": true
+     },
+     {
+      "flag": 65664,
+      "set": true
+     },
+     {
+      "flag": 65640,
+      "set": true
+     },
+     {
+      "flag": 65745,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "olivine-arrival",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 21
+     },
+     "trigger": {
+      "coord": 4
+     },
+     "alt": [
+      {
+       "coord": 5
+      },
+      {
+       "coord": 6
+      },
+      {
+       "coord": 7
+      }
+     ],
+     "requires": []
+    },
+    {
+     "id": "olivine-rival",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 6
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "requires": [
+      "olivine-arrival"
+     ]
+    },
+    {
+     "id": "friend-olivine",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 6
+     },
+     "trigger": {
+      "object": 32
+     },
+     "requires": [
+      "olivine-rival"
+     ]
+    },
+    {
+     "id": "strength",
+     "kind": "scene",
+     "map": {
+      "group": 7,
+      "num": 2
+     },
+     "trigger": {
+      "object": 2
+     },
+     "requires": [
+      "olivine-rival"
+     ]
+    },
+    {
+     "id": "lighthouse-2f",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 9
+     },
+     "trigger": {
+      "object": 3
+     },
+     "alt": [
+      {
+       "object": 4
+      }
+     ],
+     "stage": "lighthouse-2f",
+     "requires": [
+      "olivine-rival"
+     ]
+    },
+    {
+     "id": "lighthouse-3f",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 9
+     },
+     "trigger": {
+      "object": 6
+     },
+     "alt": [
+      {
+       "object": 7
+      }
+     ],
+     "stage": "lighthouse-3f",
+     "requires": [
+      "lighthouse-2f"
+     ]
+    },
+    {
+     "id": "lighthouse-3f-ledge",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 9
+     },
+     "trigger": {
+      "object": 5
+     },
+     "stage": "lighthouse-3f-ledge",
+     "requires": [
+      "lighthouse-3f"
+     ]
+    },
+    {
+     "id": "lighthouse-4f",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 9
+     },
+     "trigger": {
+      "object": 8
+     },
+     "alt": [
+      {
+       "object": 9
+      }
+     ],
+     "stage": "lighthouse-4f",
+     "requires": [
+      "lighthouse-3f-ledge"
+     ]
+    },
+    {
+     "id": "lighthouse-5f",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 9
+     },
+     "trigger": {
+      "object": 10
+     },
+     "stage": "lighthouse-5f",
+     "requires": [
+      "lighthouse-4f"
+     ]
+    },
+    {
+     "id": "lighthouse-5f-ledge",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 9
+     },
+     "trigger": {
+      "object": 11
+     },
+     "stage": "lighthouse-5f-ledge",
+     "requires": [
+      "lighthouse-5f"
+     ]
+    },
+    {
+     "id": "amphy",
+     "kind": "scene",
+     "map": {
+      "group": 7,
+      "num": 9
+     },
+     "trigger": {
+      "object": 12
+     },
+     "requires": [
+      "lighthouse-5f-ledge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "title": {
+    "section": 221
+   },
+   "walk": false,
+   "node": "route40",
+   "area": [],
+   "requires": [
+    "olivine"
+   ],
+   "stages": [
+    "route40",
+    "route41-west",
+    "route41-east",
+    "route41-south",
+    "route41-southeast"
+   ],
+   "until": {
+    "all": [
+     {
+      "flag": 65965,
+      "set": true
+     },
+     {
+      "flag": 65607,
+      "set": true
+     },
+     {
+      "flag": 65601,
+      "set": true
+     },
+     {
+      "flag": 65611,
+      "set": true
+     },
+     {
+      "flag": 65980,
+      "set": true
+     },
+     {
+      "flag": 65602,
+      "set": true
+     },
+     {
+      "flag": 65993,
+      "set": true
+     },
+     {
+      "flag": 65727,
+      "set": true
+     },
+     {
+      "flag": 65610,
+      "set": true
+     },
+     {
+      "flag": 65998,
+      "set": true
+     },
+     {
+      "flag": 65882,
+      "set": true
+     },
+     {
+      "flag": 65628,
+      "set": true
+     },
+     {
+      "flag": 65609,
+      "set": true
+     },
+     {
+      "flag": 65992,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "route40",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 22
+     },
+     "trigger": {
+      "object": 3
+     },
+     "alt": [
+      {
+       "object": 6
+      },
+      {
+       "object": 7
+      },
+      {
+       "object": 8
+      }
+     ],
+     "stage": "route40"
+    },
+    {
+     "id": "route41-west",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 23
+     },
+     "trigger": {
+      "object": 3
+     },
+     "alt": [
+      {
+       "object": 2
+      },
+      {
+       "object": 4
+      },
+      {
+       "object": 7
+      }
+     ],
+     "stage": "route41-west"
+    },
+    {
+     "id": "route41-east",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 23
+     },
+     "trigger": {
+      "object": 1
+     },
+     "alt": [
+      {
+       "object": 5
+      }
+     ],
+     "stage": "route41-east"
+    },
+    {
+     "id": "route41-south",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 23
+     },
+     "trigger": {
+      "object": 9
+     },
+     "alt": [
+      {
+       "object": 10
+      }
+     ],
+     "stage": "route41-south"
+    },
+    {
+     "id": "route41-southeast",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 23
+     },
+     "trigger": {
+      "object": 6
+     },
+     "alt": [
+      {
+       "object": 8
+      }
+     ],
+     "stage": "route41-southeast"
+    }
+   ]
+  },
+  {
+   "id": "cianwood",
+   "title": {
+    "section": 201
+   },
+   "walk": true,
+   "node": "cianwood",
+   "area": [
+    [
+     0,
+     7
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "requires": [
+    "sea"
+   ],
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 7
+    },
+    "x": 18,
+    "y": 20,
+    "dir": "down"
+   },
+   "stages": [
+    "cianwood-eusine",
+    "cianwood-gym"
+   ],
+   "gates": [
+    "cianwood-eusine",
+    "cianwood-gym"
+   ],
+   "until": {
+    "all": [
+     {
+      "var": 16476,
+      "op": ">=",
+      "value": 4
+     },
+     {
+      "flag": 1268,
+      "set": true
+     },
+     {
+      "var": 16502,
+      "op": ">=",
+      "value": 2
+     },
+     {
+      "flag": 66096,
+      "set": true
+     }
+    ]
+   },
+   "beats": [
+    {
+     "id": "cianwood-eusine",
+     "kind": "battle",
+     "map": {
+      "group": 0,
+      "num": 7
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "stage": "cianwood-eusine",
+     "requires": []
+    },
+    {
+     "id": "pharmacy",
+     "kind": "scene",
+     "map": {
+      "group": 8,
+      "num": 4
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "cianwood-eusine"
+     ]
+    },
+    {
+     "id": "chuck",
+     "kind": "battle",
+     "map": {
+      "group": 8,
+      "num": 5
+     },
+     "trigger": {
+      "object": 1
+     },
+     "alt": [
+      {
+       "object": 2
+      },
+      {
+       "object": 3
+      },
+      {
+       "object": 4
+      },
+      {
+       "object": 5
+      }
+     ],
+     "stage": "cianwood-gym",
+     "requires": [
+      "cianwood-eusine"
+     ]
+    },
+    {
+     "id": "fly",
+     "kind": "scene",
+     "map": {
+      "group": 0,
+      "num": 7
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16502,
+       "value": 1
+      }
+     },
+     "alt": [
+      {
+       "object": 6
+      }
+     ],
+     "requires": [
+      "chuck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jasmine",
+   "title": {
+    "section": 200
+   },
+   "walk": true,
+   "node": "olivine",
+   "area": [
+    [
+     0,
+     6
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "requires": [
+    "cianwood"
+   ],
+   "start": {
+    "map": {
+     "group": 0,
+     "num": 6
+    },
+    "x": 39,
+    "y": 51,
+    "dir": "up"
+   },
+   "stages": [
+    "olivine-gym"
+   ],
+   "gates": [
+    "olivine-gym"
+   ],
+   "until": {
+    "flag": 1269,
+    "set": true
+   },
+   "beats": [
+    {
+     "id": "amphy-cured",
+     "kind": "scene",
+     "map": {
+      "group": 7,
+      "num": 9
+     },
+     "trigger": {
+      "object": 12
+     },
+     "requires": []
+    },
+    {
+     "id": "jasmine-gym-1",
+     "kind": "scene",
+     "map": {
+      "group": 7,
+      "num": 1
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      },
+      {
+       "coord": 4
+      },
+      {
+       "coord": 5
+      }
+     ],
+     "requires": [
+      "amphy-cured"
+     ]
+    },
+    {
+     "id": "jasmine-gym-2",
+     "kind": "scene",
+     "map": {
+      "group": 7,
+      "num": 1
+     },
+     "trigger": {
+      "coord": 1
+     },
+     "alt": [
+      {
+       "coord": 6
+      },
+      {
+       "coord": 7
+      },
+      {
+       "coord": 8
+      },
+      {
+       "coord": 9
+      }
+     ],
+     "requires": [
+      "jasmine-gym-1"
+     ]
+    },
+    {
+     "id": "jasmine",
+     "kind": "battle",
+     "map": {
+      "group": 7,
+      "num": 1
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "olivine-gym",
+     "requires": [
+      "jasmine-gym-2"
+     ]
+    }
+   ]
+  }
+ ],
+ "noStage": []
+}

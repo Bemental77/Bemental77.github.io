@@ -154,9 +154,10 @@ c.ok(made.ok, 'the Arena\'s trainer_store.js makes a trainer', J(made));
   m = C.press(m, 'b').model;
   c.eq([m.scene, !!m.wmenu], ['world', true], 'B goes back to the town menu');
   // the battle intro: the trainer's front figure beside the first PLAYER PHASE banner
-  m = { ...m, wmenu: { cursor: 0 } };
+  // (save schema 8) stage 1 is the friend's battle at New Bark: count it won, so Cherrygrove's first row is its stage (the rival)
+  m = { ...m, run: { ...m.run, cleared: 1 }, wmenu: { cursor: 0 } };
   m = C.press(m, 'a').model;
-  c.eq(m.scene, 'deploy', 'stage 1 -> deploy');
+  c.eq(m.scene, 'deploy', 'stage 2 (the rival, Cherrygrove) -> deploy');
   m = C.press(m, 'start').model;
   let intro = null;
   for (let i = 0; i < 6000 && !intro; i++) { m = C.tick(m).model; intro = C.view(m).intro || null; }

@@ -2,8 +2,8 @@
 // 1. The curve's stage compositions, on (a new battle) and off (a battle saved before the curve: the manifest's own stage).
 // 2. The measurement the curve was tuned on: the whole Johto campaign through the real campaign state machine with the scripted player, each starter,
 //    up to TRIES tries a stage, a Center visit before each try (the roster at full HP: what the CENTER row does, campaign.js) -- "a reasonable player"
-//    (the scripted player never heals by itself). Prints every battle; passes when every starter clears the first three stages (the early chapters),
-//    and no early stage after the prologue duel is won by every starter on every first try in fewer than 6 turns (not trivial).
+//    (the scripted player never heals by itself). Prints every battle; passes when every starter clears the first four stages (the early chapters),
+//    and no early stage after the two prologue duels is won by every starter on every first try in fewer than 6 turns (not trivial).
 //    (integrated v1 + catch) RECRUIT ONE is retired under the rule feature 'catch': the reasonable player now CATCHES one Pokemon on the route of
 //    each stage it wins (the route's first ROM encounter slot at its lowest level -- what a throw there brings in; the THROW itself is
 //    pokemonTactics_catch_test.mjs's), so the roster grows as it did with a recruit. Without 'catch' the campaign's own recruit screen is used.
@@ -18,7 +18,7 @@ const { RULE_FEATURES } = await tmod('sim.js');
 const { newMember, MAX_ROSTER } = await tmod('progress.js');
 const caughtLog = [];
 const { C, story } = G;
-const seeds = (process.argv[2] || '1').split(',').map(Number), TRIES = +(process.argv[3] || 4), CAP = 400000, EARLY = 3;
+const seeds = (process.argv[2] || '1').split(',').map(Number), TRIES = +(process.argv[3] || 4), CAP = 400000, EARLY = 4, DUELS = 2;   // (save schema 8) the two prologue duels -- the friend at New Bark, the rival at Cherrygrove -- then Routes 30 and 31
 
 /* 1. compositions */
 c.ok(RULE_FEATURES.includes('curve'), 'this build plays the curve (RULE_FEATURES ' + J(RULE_FEATURES) + ')');
@@ -81,10 +81,39 @@ for (const seed of seeds) for (let starter = 0; starter < 3; starter++) {
   console.log('seed ' + seed + ' starter ' + story.starters[starter].species + ': cleared ' + m.run.cleared + '/' + story.stages.length + '\n  ' + out.join('\n  '));
   c.ok(m.run.cleared >= EARLY, 'seed ' + seed + ' starter ' + story.starters[starter].species + ': the first ' + EARLY + ' stages are cleared (' + m.run.cleared + '/' + story.stages.length + ')');
 }
-for (const id of story.stages.slice(1, EARLY).map((s) => s.id)) {   // (Cherrygrove is the prologue duel: one Pokemon each)
+for (const id of story.stages.slice(DUELS, EARLY).map((s) => s.id)) {   // (the friend's and the rival's battles are the prologue duels: one Pokemon each)
   const t = firstTry[id] || [];
   const runs = seeds.length * 3;
   c.ok(!(t.length === runs && t.every((x) => x < 6)), id + ': not trivial (first-try wins ' + t.length + '/' + runs + ', turns ' + J(t) + ')');
 }
 console.log('cleared per run: ' + J(cleared) + (caughtLog.length ? '; catches: ' + caughtLog.join(', ') : ''));
+
+/* 3. [v2] Kanto (Ultra Violet): the Route 22 rival right after the lab, the run's lone starter at L6 -- the curve's levels, and the chapter walked and
+ *    the battle fought once (no retry) through the story driver, 3 starters x seeds 1-4 (RULES.md: 0/12 at the ROM's L9, 11/12 with the curve) */
+{
+  const { buildStoryGame, makeDriver, ZONE } = await import('./pokemonTactics_story_lib.mjs');
+  const KG = await buildStoryGame();
+  if (!KG) console.log('SKIP Kanto: no Ultra Violet ROM');
+  else {
+    const { makeWalker } = await import('./pokemonTactics_story_walk.mjs');
+    const R = KG.regions[ZONE], K = makeWalker(KG), i = R.story.stages.findIndex((s) => s.id === 'route22-rival'), p0 = CURVE[ZONE]['route22-rival'], p = p0.act && RULE_FEATURES.includes('act') ? { ...p0, ...p0.act } : p0;   // (v2 + v1 merge) the patch a new game plays
+    c.eq(i, 1, 'kanto-uv: the Route 22 rival is stage 1 (right after the lab)');
+    for (const st of [1, 4, 7]) {
+      const on = foesOf(R.stageGame(i, st, [newMember(R.pack, st, 6)], {}, false, RULE_FEATURES)), off = foesOf(R.stageGame(i, st, [newMember(R.pack, st, 6)], {}, false, []));
+      c.eq(on.map((u) => u.level), [p.levels[1], p.levels[1]], 'kanto-uv route22-rival, starter ' + st + ': both foes at L' + p.levels[1] + ' (without the curve: ' + J(off.map((u) => u.level)) + ')');
+    }
+    let won = 0;
+    for (const starter of [1, 4, 7]) for (const seed of [1, 2, 3, 4]) {
+      const d = makeDriver(KG, seed);
+      const save = { v: 4, kind: 'tactics.campaign', run: { starter, roster: [newMember(R.pack, starter, 6)], cleared: 1, at: 'viridian', bag: {}, region: ZONE }, battle: null, at: 1 };
+      d.c = KG.C.init({ seed, saved: (await tmod('progress.js')).decodeSave(R.pack, JSON.stringify(save), KG.story.stages.length, KG.saveWorld) });
+      d.press('a'); d.card();
+      const f0 = d.fight; d.fight = () => f0(0);
+      K.playStory(d, { last: 'old-man', log: [] });
+      const ok = d.c.run.cleared >= 2; won += ok ? 1 : 0;
+      console.log('kanto-uv route22-rival: starter ' + starter + ' L6 seed ' + seed + ': ' + (ok ? 'won' : 'lost (' + d.c.scene + ')'));
+    }
+    c.ok(won >= 10, 'kanto-uv: a lone L6 starter wins the Route 22 rival on the first try in >= 10 of 12 runs (' + won + '/12)');
+  }
+}
 c.finish();

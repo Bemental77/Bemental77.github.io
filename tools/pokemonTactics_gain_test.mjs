@@ -217,8 +217,12 @@ if (process.env.TACTICS_BROWSER === '1' && found) {
       const chp = v.chip;
       await page.tap(r.x + ((chp.x + chp.w / 2) / 240) * r.w, r.y + ((chp.y + chp.h / 2) / 160) * r.h);
       await sleep(400);
-      // tfix-4's level-up pages: a tap on the gain screen is one A (campaign.js), so keep tapping the same chip until the screen moves on (the Node half's loop, :143)
-      for (let i = 0; i < 20 && (await ev(`${H}.campaign().scene`)) === 'gain'; i++) { await page.tap(r.x + ((chp.x + chp.w / 2) / 240) * r.w, r.y + ((chp.y + chp.h / 2) / 160) * r.h); await sleep(350); }
+      // (v2 merge) the stage found here may end with a member's level-up pages (the fill, then "X grew to Lv. N!" and its moves): the same chip
+      // steps through them first (A finishes a fill, then each page), so it is tapped until the screen leaves the EXP screen
+      for (let i = 0; i < 20 && (await ev(`${H}.campaign().scene`)) === 'gain'; i++) {
+        const cv = await ev(`${H}.cview()`); const k = cv.chip || chp;
+        await page.tap(r.x + ((k.x + k.w / 2) / 240) * r.w, r.y + ((k.y + k.h / 2) / 160) * r.h); await sleep(400);
+      }
       // (integrated v1) [track-b] a support rank-up earned in the same stage shows first (campaign.js nextReward: items, rank-ups, promotions): A past it
       for (let i = 0; i < 6 && (await ev(`${H}.campaign().scene`)) === 'bond'; i++) { await ev(`${H}.press('a')`); await ev(`${H}.tick(1)`); }
       const s2 = await ev(`(() => { const m = ${H}.campaign(); return [m.scene, m.promo && m.promo.phase]; })()`);

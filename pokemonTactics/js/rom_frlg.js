@@ -250,7 +250,7 @@ export function readFrlgTrainer(uv, pack, tid) {
 }
 
 /* ---- TEXT ---- */
-export const OP = Object.freeze({ trainerbattle: 0x5c, loadword: 0x0f, setvar: 0x16, showmonpic: 0x75 });
+export const OP = Object.freeze({ trainerbattle: 0x5c, loadword: 0x0f, setvar: 0x16, showmonpic: 0x75, message: 0x67 /* [story:full-2] */ });
 export const BUF = Object.freeze({ player: 0x01, rival: 0x06 });
 /** The Generation III extended control codes (0xFC xx ...): the length of each, the code byte included (pokefirered src/text.c
  *  GetExtCtrlCodeLength). A colour change, a pause, a sound: none of them is a letter, so the text drops them whole. */
@@ -280,8 +280,10 @@ export function frlgTrainerLines(uv, tid, script, introAt, rivalName = '') {
   const ip = one ? -1 : ptrOf(uv, script + 6), dp = ptrOf(uv, script + (one ? 6 : 10));
   let intro = ip > 0 ? frlgText(uv, ip, rivalName) : '';
   if (!intro && introAt > 0) {
-    if (uv[introAt] !== OP.loadword || uv[introAt + 1] !== 0) throw new Error('no loadword at ' + introAt + ' (trainer ' + tid + ')');
-    const p = ptrOf(uv, introAt + 2);
+    // [story:full-2] or a `message` command (0x67 ptr): the line a scene shows just before a trainerbattle with no intro (the Nugget Bridge Rocket)
+    const msg = uv[introAt] === OP.message;
+    if (!msg && (uv[introAt] !== OP.loadword || uv[introAt + 1] !== 0)) throw new Error('no loadword at ' + introAt + ' (trainer ' + tid + ')');
+    const p = ptrOf(uv, introAt + (msg ? 1 : 2));
     if (p > 0) intro = frlgText(uv, p, rivalName);
   }
   return { intro, defeat: dp > 0 ? frlgText(uv, dp, rivalName) : '' };

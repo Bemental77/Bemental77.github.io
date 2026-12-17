@@ -109,7 +109,6 @@ export const OPS_FRLG = Object.freeze({
   len, args, movement, trainerbattle,
   terminal: (name) => TERMINAL.has(name),
   stdScripts: 0x160450, stdCount: 10,
-  stdStrings: 0x3e06b8, stdStringCount: 40,   // bufferstdstring's pointer table (the one its handler loads, literal at 0x6bf10): +24 ITEMS POCKET, +25 KEY ITEMS POCKET, +26 POKe BALLS POCKET
   cmdTable: 0x15f9b4, cmdTableCount: 214,
   newGame: 0x1a6481,
   trainerFlag: (id) => 0x500 + id,
@@ -122,11 +121,40 @@ export const OPS_FRLG = Object.freeze({
   mapGroups: 0x72af04,                         // gMapGroups (world_frlg.js FW.mapGroups: the hack's table)
   /** The specials the beat path calls, by meaning (the rest return 0 and are reported once): 0x00 HealPlayerParty and 0x9E the nickname screen are
    *  pokefirered's gSpecials order (INFERRED); 0xD4 is read by Oak's later Pokedex check into 0x8005 / 0x8006 (meaning INFERRED: the Pokedex count). */
-  specials: Object.freeze({ 0x00: 'heal', 0x9e: 'nickname', 0xd4: 'dexCount', 0x174: 'none', 0x16f: 'none' }),
+  specials: Object.freeze({ 0x00: 'heal', 0x9e: 'nickname', 0xd4: 'dexCount', 0x174: 'none', 0x16f: 'none',
+    // [story:legend] 0x138 StartLegendaryBattle and 0xB4 GetBattleOutcome (pokefirered gSpecials order, INFERRED; both read in the ROM's own legendary
+    // scripts: setwildbattle, special 0x138, waitstate, specialvar VAR_RESULT 0xB4, then B_OUTCOME_WON == 1 sets the gone flag)
+    0x138: 'legendaryBattle', 0xb4: 'battleOutcome',
+    // [story:full-2] the Kanto story's middle (meanings INFERRED from the ROM scripts that call them): 0x156 the Pokemon Tower ghost's battle (after
+    // setwildbattle; VAR_RESULT 0 = the spirit calmed, read by the script after waitstate), 0x15B Vermilion Gym's trash-can switches (writes 0x8004 /
+    // 0x8005, which the gym copies to 0x4000 / 0x4001 and compares with each can's number 1..15), 0x187 / 0x188 the quest-log hooks around field
+    // actions (0x187 answers in VAR_RESULT: 2 = a quest-log replay, the script ends at once; here never), 0x8E the map redraw after setmetatile
+    0x156: 'marowak', 0x15b: 'trashCans', 0x187: 'questLog', 0x188: 'none', 0x8e: 'none',
+    // [story:k3] 0x17B the Seagallop ferry (DoSeagallopFerryScene: every ferry script -- Bill's to ONE ISLAND, the VERMILION man's to 4-POINTS ISLE --
+    // sets the destination in 0x8006 and calls it; meaning INFERRED from that use and pokefirered's gSpecials order)
+    0x17b: 'seagallop' }),
+  tmItem0: 289,                                // [story:full-2] ITEM_TM01's number; TM/HM k (the ROM's machine table order, HM01 = k 50) is item tmItem0 + k ([story:k3]: Giovanni's TM26 is 0x13A = 289 + 25)
+  scopeItem: 0x167,                            // [story:full-2] the SILPH SCOPE's item number (the ghost battle's condition, pokefirered StartMarowakBattle)
+  /** [story:k3] the Seagallop's spawn table ({group, num, x, y} bytes per destination, pokefirered sSeagallopSpawnLocations; found by its first entry
+   *  VERMILION 3.5 and its ninth CINNABAR 3.8) and the var holding the destination */
+  seagallop: Object.freeze({ table: 0x46aefc, count: 11, destVar: 0x8006 }),
+  /** [story:k3] FireRed's sMultichoiceLists ({ MenuAction *list; u8 count } per list id; town.js multiRows): found in the hack by its shape -- 65
+   *  entries, list 0 YES / NO, lists 44 / 45 the SEAGALLOP's island lists -- each row's text is the ROM's own */
+  multichoiceLists: 0x3e04b0, multichoiceCount: 65,
+  /** [story:k3] STRENGTH: the pushable boulder's object graphics id and the field flag its ROM script sets (DREAD MOUNTAIN's boulder, 0x1be11d: setflag 0x805) */
+  boulderGfx: 97, strengthFlag: 0x805,
+  /** [story:surf] HM03 SURF's bag id (tmItem0 + 50 TMs + 2: INFERRED from the machine order) and MB_WATERFALL (INFERRED: pokefirered metatile_behaviors.h) */
+  surfItem: 341, waterfallBehavior: 0x13,
   objectGfxVarBase: 240, gfxVar0: 0x4010,      // a graphics id 240..255 is the value of var 0x4010 + (id - 240) (FireRed OBJ_EVENT_GFX_VAR_0)
   counterBehavior: 0x80,                       // MB_COUNTER: talk across it (INFERRED: pokefirered metatile_behaviors.h)
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x19, 0x1a],
   ledges: Object.freeze({ 0x38: 'right', 0x39: 'left', 0x3a: 'up', 0x3b: 'down' }),
   playerGfx: 0,                                // FireRed's hero walker (graphics id 0)
+  /** gStdStrings: the literal-pool word of ScrCmd_bufferstdstring (cmdTable[0x54] -> 0x6BED4, pool word 0x83E06B8). The item-gift script picks the
+   *  pocket's string by checkitemtype (std 0x18..0x1C: ITEMS POCKET, KEY ITEMS POCKET, POKe BALLS POCKET, TM CASE, BERRY POUCH -- read from the ROM). */
+  stdStrings: 0x3e06b8, stdStringCount: 40,   // the table's 40 entries (playtest M8, v1)
+  /** checkitemtype = the item record's pocket byte (+26 of the 44-byte record at rom_frlg.js FRLG.items; OAK'S PARCEL 2, POTION 1, POKe BALL 3, TM 4,
+   *  berry 5 -- the five cases of the ROM's own pocket switch at 0x1A66BC) */
+  itemPocket: (rom, item) => (item > 0 && item < 375 ? rom[0x3db028 + item * 44 + 26] : 0),
 });
 export default OPS_FRLG;

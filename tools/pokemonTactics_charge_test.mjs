@@ -515,10 +515,10 @@ if (process.env.TACTICS_BROWSER) {
       // a stored run at Route 30 (v1: Cherrygrove is a walkable story chapter now, so CONTINUE opens its overworld, not a stage): Totodile, Diglett and Noctowl (Sky Attack), as a player who got there has it
       const idx = G.story.stages.findIndex((s) => s.id === 'route30'), node = G.region.nodes[G.C.nodeOfStage(idx)].id;
       const run = { starter: 158, roster: [{ ...newMember(pack, 158, 10) }, { ...newMember(pack, 50, 12) }, { ...newMember(pack, 164, 10) }], cleared: idx, at: node, bag: {} };
-      await page.navigate(BASE + '/pokemonTactics/?seed=3');
+      await page.navigate(BASE + '/pokemonTactics/?story=0&seed=3');
       await page.waitFor(`${H} && ${H}.state === 'ready'`, { timeoutMs: 90000 });
       await page.eval(`localStorage.setItem('tactics.campaign.v1', ${J(encodeSave(run, null, 1))}); true`);
-      await page.navigate(BASE + '/pokemonTactics/?seed=3');
+      await page.navigate(BASE + '/pokemonTactics/?story=0&seed=3');
       await page.waitFor(`${H} && ${H}.state === 'ready'`, { timeoutMs: 90000 });
       await sleep(600);
       const L2P = async (lx, ly) => { const r = await page.eval(`(() => { const c = document.getElementById('hub'), b = c.getBoundingClientRect(), cs = getComputedStyle(c); const bl = parseFloat(cs.borderLeftWidth), bt = parseFloat(cs.borderTopWidth); return { x: b.left + bl, y: b.top + bt, w: b.width - 2 * bl, h: b.height - 2 * bt }; })()`); return { x: r.x + ((lx + 0.5) / 240) * r.w, y: r.y + ((ly + 0.5) / 160) * r.h }; };
@@ -526,6 +526,8 @@ if (process.env.TACTICS_BROWSER) {
       const MM = () => page.eval(`(() => { const m = ${H}.model(); return { scene: m.scene, mode: m.mode, phase: m.sim && m.sim.phase, cam: m.cam, W: m.sim && m.sim.terrain.w, units: m.sim && m.sim.units.map((u) => ({ id: u.id, side: u.side, species: u.species, cell: u.cell, alive: u.alive, acted: u.acted, held: u.held || null, chg: u.chg || null })) }; })()`);
       const V = () => page.eval(`${H}.view()`);
       const tapCell = async (m, cell) => tapL((cell % m.W) * 16 - m.cam.x + 8, ((cell / m.W) | 0) * 16 - m.cam.y + 8);
+      // (v2 merge) START opens the map menu; a press inside the input lock after the last one (model.js locked) is refused, so it is pressed again
+      const openMenu = async () => { let v = null; for (let i = 0; i < 40 && !(v && v.menu); i++) { if (i) await sleep(100); const v0 = await V(); if (v0.mode === 'select' || v0.mode === 'peek') { await page.eval(`${H}.press('b')`); await sleep(100); } /* a tap that dismissed a message may have selected a unit */ await page.eval(`${H}.press('start')`); v = await V(); } return v; };
       const tapRow = async (menu, id) => { const i = menu.rows.findIndex((r) => r.id === id); await tapL(menu.x + 14, menu.y + i * (menu.pitch || 16) + 6); };
       const confirmEnd = async () => { const v2 = await V(); if (v2.gx && v2.gx.confirm) await tapL(v2.gx.confirm.menu.x + 10, v2.gx.confirm.menu.y + 6); };
       // end the player phase through the page's own menu; the phase banner can swallow START, so retry until the menu with END is up
@@ -608,6 +610,7 @@ if (process.env.TACTICS_BROWSER) {
         await page.screenshot(path.join(SHOTS, 'p5_forecast.png'));
         const ch = v.forecast.chips.find((x) => x.id === 'fight'); await tapL(ch.x + ch.w / 2, ch.y + ch.h / 2);
         for (let i = 0; i < 300; i++) { const vv = await V(); if (vv.mode !== 'busy') break; if (vv.msg) await tapL(120, 80); else await sleep(40); }
+        { const vf = await V(); console.log('  (phone charge) after the declare: mode ' + vf.mode); if (vf.mode === 'face' && vf.fh && vf.fh.chips[0]) { await tapL(vf.fh.chips[0].x + 8, vf.fh.chips[0].y + 6); await idle(); } }   // (v2 merge) [fh] a facing select after the declare: its chip ends the turn
         m = await MM(); v = await V();
         c.ok(!!m.units.find((u) => u.id === nocU.id).chg && !!(v.cx && v.cx.zones), 'phone: the charge is declared and telegraphed');
         await page.screenshot(path.join(SHOTS, 'p6_telegraph.png'));

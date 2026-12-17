@@ -62,6 +62,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   function story(f, v) {
     const A = artOf();
     if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null });
+    else if (v.scene === 'card' && v.worldBg) worldMap(f, { ...v.worldBg, tick: v.tick });   // [v2] a card that leads to the world map: drawn over it
     if (v.scene === 'card' && v.card) A.card(f, v.card);
     if (v.scene === 'ow') {
       if (v.owMenu) { const rows = v.owMenu.rows, M = v.owMenu.box, x = M.x, w = M.w, y = M.y, p = M.pitch; ui.drawWindow(f, x, y, w, rows.length * p); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, y + 1 + i * p); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, y + 1 + i * p); }); }
@@ -70,20 +71,23 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
       bg(f, 0);
-      ui.drawWindow(f, 8, 6, 224, 14);
-      C.tabs.forEach((t, i) => h.textCentre(f, 'normal', t, 64 + i * 112, 5, i === C.tab ? TEXT.red : TEXT.dark));
-      ui.drawWindow(f, 8, 28, 224, 124);
+      // the two windows reach the picture's edges (their frames cover the whole 240 x 160: nothing behind shows at the sides)
+      ui.drawWindow(f, 4, 4, 232, 16);
+      C.tabs.forEach((t, i) => h.textCentre(f, 'normal', t, 64 + i * 112, 4, i === C.tab ? TEXT.red : TEXT.dark));
+      ui.drawWindow(f, 4, 28, 232, 128);
       if (!C.rows.length) h.textCentre(f, 'small', h.fitText('small', C.empty, 212), 120, 80);
       C.rows.forEach((r, i) => {
-        const y = 29 + i * 20, x = C.tab === 0 ? 34 : 14, w = 232 - x - 8;
-        if (C.tab === 0) h.text(f, 'small', String(r.chapter), 22, y + 2, TEXT.red);
+        const y = 29 + i * 20, x = C.tab === 0 ? 30 : 10, w = 236 - x - 4;
+        if (C.tab === 0) h.text(f, 'small', String(r.chapter), 18, y + 2, TEXT.red);
         const tf = h.fitFont(r.text, w, ['normal', 'small', 'smallNarrow']);
-        h.text(f, tf, h.fitText(tf, r.text, w), x, y);
-        if (C.tab === 0 && i === C.cursor) h.text(f, 'normal', '{CURSOR}', 10, y);
+        h.text(f, tf, wordFit(tf, r.text, w), x, y);
+        if (C.tab === 0 && i === C.cursor) h.text(f, 'normal', '{CURSOR}', 7, y);
       });
     }
   }
   const h = makeHelpers(ui, (s) => { if (saidSet.size < 5000) saidSet.add(s); });
+  /** a line cut to fit `w` at a word boundary (a ROM line too long for a Chronicle row ends on a whole word, never mid-word) */
+  const wordFit = (font, s, w) => { const t = h.fitText(font, s, w); if (t === ui.safeText(String(s))) return t; const k = t.lastIndexOf(' '); return k > 0 ? t.slice(0, k).replace(/[\s,;:]+$/, '') : t; };
   const TEXT = ui.TEXT;
   const full = (r) => ({ width: SCREEN_W, height: SCREEN_H, rgba: r });
 

@@ -404,18 +404,31 @@
     [
      5,
      5
+    ],
+    [
+     3,
+     41
     ]
    ],
    "until": {
-    "var": 16465,
-    "op": ">=",
-    "value": 2
+    "all": [
+     {
+      "var": 16465,
+      "op": ">=",
+      "value": 2
+     },
+     {
+      "var": 16468,
+      "op": ">=",
+      "value": 2
+     }
+    ]
    },
    "requires": [
     "pokedex"
    ],
    "gates": [
-    "forest-east"
+    "route22-rival"
    ],
    "beats": [
     {
@@ -433,7 +446,30 @@
        "coord": 3
       }
      ]
+    },
+    {
+     "id": "route22-rival",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 41
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "stage": "route22-rival"
     }
+   ],
+   "stages": [
+    "route22-rival"
    ]
   },
   {
@@ -441,10 +477,87 @@
    "title": {
     "section": 126
    },
-   "walk": false,
+   "walk": true,
    "node": "viridian-forest",
-   "start": null,
-   "area": [],
+   "start": {
+    "map": {
+     "group": 3,
+     "num": 20
+    },
+    "x": 9,
+    "y": 78,
+    "dir": "up"
+   },
+   "area": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     15,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     41
+    ]
+   ],
    "until": {
     "all": [
      {
@@ -489,6 +602,10 @@
      },
      "stage": "forest-north"
     }
+   ],
+   "gates": [
+    "forest-east",
+    "forest-north"
    ]
   },
   {
@@ -543,6 +660,22 @@
     [
      6,
      7
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     15,
+     3
     ]
    ],
    "until": {
@@ -558,6 +691,8 @@
     "pewter-brock"
    ],
    "gates": [
+    "pewter-liam",
+    "pewter-brock",
     "route3-west"
    ],
    "beats": [
@@ -652,19 +787,87 @@
    "title": {
     "section": 127
    },
-   "walk": false,
-   "node": "mt-moon",
-   "start": null,
-   "area": [],
+   "walk": true,
+   "node": "route3",
+   "start": {
+    "map": {
+     "group": 3,
+     "num": 21
+    },
+    "x": 1,
+    "y": 10,
+    "dir": "right"
+   },
+   "area": [
+    [
+     3,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     3,
+     21
+    ],
+    [
+     3,
+     22
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
    "until": {
-    "flag": 1631,
+    "flag": 562,
     "set": true
    },
    "requires": [
     "pewter"
    ],
    "stages": [
-    "route22-rival",
     "route3-west",
     "route3-east",
     "mtmoon-1f",
@@ -703,7 +906,7 @@
       "num": 1
      },
      "trigger": {
-      "object": 5
+      "object": 6
      },
      "stage": "mtmoon-1f"
     },
@@ -715,10 +918,35 @@
       "num": 3
      },
      "trigger": {
-      "object": 5
+      "coord": 0
      },
      "stage": "mtmoon-b2f"
+    },
+    {
+     "id": "fossil",
+     "kind": "scene",
+     "map": {
+      "group": 1,
+      "num": 3
+     },
+     "trigger": {
+      "object": 1
+     },
+     "alt": [
+      {
+       "object": 2
+      }
+     ],
+     "requires": [
+      "mtmoon-b2f"
+     ]
     }
+   ],
+   "gates": [
+    "route3-west",
+    "route3-east",
+    "mtmoon-1f",
+    "mtmoon-b2f"
    ]
   },
   {
@@ -734,7 +962,7 @@
      "num": 3
     },
     "x": 1,
-    "y": 18,
+    "y": 21,
     "dir": "right"
    },
    "area": [
@@ -792,6 +1020,26 @@
     ],
     [
      30,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     22
+    ],
+    [
+     16,
      0
     ]
    ],
@@ -912,6 +1160,12 @@
      },
      "optional": true
     }
+   ],
+   "gates": [
+    "cerulean-rival",
+    "nugget-bridge",
+    "cerulean-gym",
+    "cerulean-misty"
    ]
   }
  ]

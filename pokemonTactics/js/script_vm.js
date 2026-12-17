@@ -51,7 +51,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
   const rand = () => { st.rng = (Math.imul(st.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return st.rng >>> 16; };
 
   function start(addr, ctx = {}) {
-    R.pc = addr; R.stack = []; R.regs = [0, 0, 0, 0]; R.cmp = 0; R.wait = null; R.done = !(addr > 0); R.entry = addr; R.bufs = [null, null, null]; R.wild = null; R.color = 0; R.sign = 0; R.ops = 0; R.stop = null;
+    R.intro = 0; R.pc = addr; R.stack = []; R.regs = [0, 0, 0, 0]; R.cmp = 0; R.wait = null; R.done = !(addr > 0); R.entry = addr; R.bufs = [null, null, null]; R.wild = null; R.color = 0; R.sign = 0; R.ops = 0; R.stop = null; delete R.fxArgs;   // [story:johto-2] field-effect arguments: kept on the record only by a script that sets them
     if (Number.isInteger(ctx.talked)) vs(VAR.talked, ctx.talked);
     if (Number.isInteger(ctx.facing)) vs(VAR.facing, ctx.facing);
   }
@@ -74,7 +74,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       else if (r === 'lost') { if (t.type === 9) R.pc = t.next; else finish(); }
       else R.pc = t.next;                                   // 'beaten' (or nothing): the script after the command (the post-battle lines)
     }
-    if (w.kind === 'battle' && w.wild) { R.pc = w.next; }
+    if (w.kind === 'battle' && w.wild) { R.pc = w.next; if (w.resultVar) vs(w.resultVar, value && value.result === 'won' ? 0 : 1); }   // [story:full-2] a special's battle (the Tower ghost) reports in VAR_RESULT: 0 won
     if (w.kind === 'warp' || w.kind === 'stop') finish();
   }
 
@@ -138,17 +138,18 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'fadeinbgm': return null;
       case 'warp': case 'warpsilent': case 'warpdoor': case 'warpteleport': case 'warpspinenter': {
         const w = { kind: 'warp', group: a[0], num: a[1], warpId: a[2], x: vg(a[3]), y: vg(a[4]), how: d.name };
-        host.warp(w.group, w.num, w.warpId, w.x, w.y); return wait(w);
+        host.warp(w.group, w.num, w.warpId, w.x, w.y); afterWarp(); return wait(w);
       }
-      case 'warphole': { const w = { kind: 'warp', group: a[0], num: a[1], warpId: 255, x: -1, y: -1, how: d.name }; host.warp(w.group, w.num, 255, -1, -1); return wait(w); }
-      case 'setwarp': case 'setdynamicwarp': case 'setdivewarp': case 'setholewarp': case 'setescapewarp': return null;
+      case 'warphole': { const w = { kind: 'warp', group: a[0], num: a[1], warpId: 255, x: -1, y: -1, how: d.name }; host.warp(w.group, w.num, 255, -1, -1); afterWarp(); return wait(w); }
+      case 'setdynamicwarp': if (host.dynWarp) host.dynWarp(a[0], a[1], a[2], vg(a[3]), vg(a[4])); return null;   // [story:full-2] where a warp to map 127.127 goes (an elevator)
+      case 'setwarp': case 'setdivewarp': case 'setholewarp': case 'setescapewarp': return null;
       case 'getplayerxy': { const p = host.playerXY() || [0, 0]; vs(a[0], p[0] | 0); vs(a[1], p[1] | 0); return null; }
       case 'getpartysize': result(host.party ? host.party() : 1); return null;
       case 'additem': result(host.item('add', vg(a[0]), vg(a[1]))); return null;
       case 'removeitem': result(host.item('remove', vg(a[0]), vg(a[1]))); return null;
       case 'checkitemspace': result(1); return null;
       case 'checkitem': result(host.item('check', vg(a[0]), vg(a[1]))); return null;
-      case 'checkitemtype': result(1); return null;
+      case 'checkitemtype': result(ops.itemPocket ? ops.itemPocket(rom, vg(a[0])) : 1); return null;
       case 'addpcitem': result(1); return null;
       case 'checkpcitem': result(0); return null;
       case 'adddecoration': case 'removedecoration': case 'checkdecor': case 'checkdecorspace': result(0); return null;
@@ -167,6 +168,12 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'trainerbattle': {
         const t = a[0];
         if (flagGet(st, ops.trainerFlag(t.trainer))) { R.pc = t.next; return null; }          // already beaten: the lines after the command
+        // the trainer's intro line, in the field, before the battle starts (the game's trainer approach: the intro box, A, then the battle) -- when the
+        // host will start this battle (host.introFirst); the command runs again after the box (R.intro marks it shown)
+        if (t.intro > 0 && t.type !== 3 && t.type !== 9 && R.intro !== pc && host.introFirst && host.introFirst(t)) {
+          R.intro = pc; R.pc = pc; host.message(t.intro, R.bufs.slice(), R.color, R.sign); return wait({ kind: 'button' });
+        }
+        R.intro = 0;
         host.battle(t);
         return wait({ kind: 'battle', tb: t, trainer: t.trainer });
       }
@@ -185,14 +192,18 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'yesnobox': return wait({ kind: 'choice', choice: 'yesno', x: a[0], y: a[1] });
       case 'multichoice': return wait({ kind: 'choice', choice: 'multi', x: a[0], y: a[1], list: a[2], noB: a[3], def: 0 });
       case 'multichoicedefault': return wait({ kind: 'choice', choice: 'multi', x: a[0], y: a[1], list: a[2], def: a[3], noB: a[4] });
+      // [story:parts] the expansion's dynmultichoice (script_ops_emer.js 0xE3): rows are ROM strings; the answer is the row's index (VAR_RESULT)
+      case 'dynmultichoice': return wait({ kind: 'choice', choice: 'dyn', x: a[0], y: a[1], noB: a[2], def: vg(a[5]), values: a[7].map((_t, i) => i), texts: a[7].slice() });
       case 'multichoicegrid': return wait({ kind: 'choice', choice: 'multi', x: a[0], y: a[1], list: a[2], noB: a[3], def: 0 });
       case 'drawbox': case 'erasebox': case 'drawboxtext': case 'showcontestpainting': case 'braillemessage': return null;
       case 'showmonpic': host.monpic(vg(a[0]), a[1], a[2]); return null;
       case 'hidemonpic': host.monpic(null, 0, 0); return null;
       case 'givemon': result(host.givemon(vg(a[0]), a[1], vg(a[2]))); return null;
-      case 'giveegg': result(0); return null;
+      // [story:k3] an egg joins as the mon it hatches into (a Gen III hatchling is level 5); [story:johto-2] (merge v3b) a hack's own egg command
+      // (ops.eggLineOnly: SoulGold's 0xED Odd Egg, its argument a var, not a species) stays the ROM's line only, result 0 as before
+      case 'giveegg': if ((ops.eggLineOnly || []).includes(d.op)) { result(0); return null; } result(host.givemon(vg(a[0]), 5)); return null;
       case 'setmonmove': return null;
-      case 'checkpartymove': result(6); return null;
+      case 'checkpartymove': result(host.partyMove ? host.partyMove(a[0]) : 6); return null;   // [story:full-2] the party slot that can use field move a[0] (6: none)
       case 'bufferspeciesname': R.bufs[a[0] % 3] = { species: vg(a[1]) }; return null;
       case 'bufferleadmonspeciesname': R.bufs[a[0] % 3] = { lead: 1 }; return null;
       case 'bufferpartymonnick': R.bufs[a[0] % 3] = { nick: vg(a[1]) }; return null;
@@ -212,7 +223,11 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'getpokenewsactive': result(0); return null;
       case 'fadescreen': host.fade(a[0]); return wait({ kind: 'fade', mode: a[0] });
       case 'fadescreenspeed': host.fade(a[0]); return wait({ kind: 'fade', mode: a[0] });
-      case 'setflashlevel': case 'animateflash': case 'dofieldeffect': case 'setfieldeffectargument': return null;
+      // [story:johto-2] a field effect the game names a party Pokemon in (ops.fieldEffectNick: Strength's, pokeemerald FldEff_UseStrength copies the
+      // nickname of the Pokemon in field-effect argument 0 to STR_VAR_1 for "{STR_VAR_1} used Strength!"); the others draw only
+      case 'setfieldeffectargument': R.fxArgs = R.fxArgs || []; R.fxArgs[a[0] & 7] = vg(a[1]); return null;
+      case 'dofieldeffect': if ((ops.fieldEffectNick || []).includes(a[0]) && R.fxArgs && R.fxArgs[0] !== undefined) R.bufs[0] = { nick: R.fxArgs[0] }; return null;
+      case 'setflashlevel': case 'animateflash': return null;
       case 'waitfieldeffect': return wait({ kind: 'delay', frames: 16 });
       case 'setrespawn': return null;
       case 'checkplayergender': result(0); return null;
@@ -241,6 +256,13 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'setmysteryeventstatus': case 'setptr': case 'loadbytefromptr': case 'setptrbyte': case 'copybyte': return null;
       default: return null;                                      // every other known command: nothing the story needs
     }
+  }
+  /** [story:johto-2] a warp command only starts the warp: the game runs the script on while the screen fades (script.c runs a command that returned
+   *  TRUE again from the next one), so the var / flag commands right after it still happen before the map changes (Burned Tower's rival scene:
+   *  `warphole`, then `setvar 0x405A 3`, then `waitstate`). Those state commands are run here, then the warp is waited for. */
+  const AFTER_WARP = new Set(['setvar', 'addvar', 'subvar', 'copyvar', 'setorcopyvar', 'setflag', 'clearflag']);
+  function afterWarp() {
+    for (let n = 0; n < 16 && R.pc >= 0 && R.pc < rom.length; n++) { const d = ops.args(rom, R.pc); if (!d || !AFTER_WARP.has(d.name)) return; step(); }
   }
   /** Run until a wait or the end; at most `budget` commands (an endless loop yields a one-frame delay instead of hanging the page). */
   function run(budget = 4000) {

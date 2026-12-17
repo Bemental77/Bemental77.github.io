@@ -283,7 +283,7 @@ when a save exists (the newer of the campaign save and the quick battle's suspen
 |---|---|---|
 | The starters | the three Pokemon Elm's lab script shows (a `showmonpic` command at each of three offsets, checked at load), at the level the lab gives them | ROM (`story.manifest.json` offsets, `story.js`) |
 | The rival | the ROM's Cherrygrove script compares one variable with 0, 1, 2 and jumps to three `trainerbattle` commands; the test checks all of that. Which choice index is which starter is **inferred**: the original game's rule that the rival takes the starter strong against yours, and the test checks that the rival's species beats yours by the ROM's type table | ROM + **inference** |
-| Stage order | Cherrygrove (rival) -> Route 30 -> Route 31 -> Sprout Tower (two floors) -> Violet Gym, the original game's walkthrough order | **site choice** ("close enough", owner) |
+| Stage order | New Bark (the friend) -> Cherrygrove (rival) -> Route 30 -> Route 31 -> Sprout Tower (two floors) -> Violet Gym, the original game's walkthrough order | **site choice** ("close enough", owner) |
 | Each stage | a ROM map cut to a rectangle; the enemy army is every listed ROM trainer's whole party at its ROM levels, moves, IVs and EVs; each trainer's units start at that trainer's own ROM object (the rival, who has none, at the ROM step trigger that starts his battle); you start at one of the map's ROM warps | ROM (ids) + **site choice** (the rectangle, the warp, which trainers share a stage) |
 | Stage names | the ROM's own map-section names (the town / route name the game shows), read through the ROM's section-name table | ROM |
 | Story text | each trainer's ROM intro line (its `trainerbattle` intro pointer, or the message its script shows just before the battle) at the start, the camera on that trainer; each trainer's ROM defeat line after the win. A name the game fills in at run time (the player's) is left out of a line | ROM |
@@ -367,7 +367,7 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 | The picture | the region map's tiles, tilemap and palette (the visible 240x160 corner of its 64x64 map) | ROM (`story.manifest.json` world.regionMap offsets) |
 | Nodes | New Bark Town, Route 29, Cherrygrove City, Route 30, Route 31, Violet City (with its gym), Sprout Tower. Each node is a ROM map section: its box on the picture and its name are the ROM's (gRegionMapEntries, the section-name table) | ROM (which places: **site choice**) |
 | Roads | two nodes are joined when one of their ROM maps has a map connection or a warp into the other's | ROM |
-| Unlock order | a node opens when enough story stages are cleared: New Bark, Route 29, Cherrygrove at once; Route 30 after stage 1; Route 31 after 2; Violet and Sprout Tower after 3. The story battle waiting next is marked with the ROM's "!" emote; a locked node is darkened (the GBA's BLDY blend, as the ranges) | **site choice** (the walkthrough order) |
+| Unlock order | a node opens when enough story stages are cleared: New Bark, Route 29, Cherrygrove at once; Route 30 after stage 2 (the friend, then the rival); Route 31 after 3; Violet and Sprout Tower after 4. The story battle waiting next is marked with the ROM's "!" emote; a locked node is darkened (the GBA's BLDY blend, as the ranges) | **site choice** (the walkthrough order) |
 | Moving | the cursor jumps to the nearest open node in the direction pressed (arrows) or to the node tapped; A walks the marker there along the roads (A again skips the walk). The marker is your lead Pokemon's ROM follower sprite | **site choice** |
 | Arriving | at a node whose story battle waits, its menu opens on that battle. On a route with no story battle waiting, a **wild battle** may start: the chance is twice the ROM's land encounter rate (Route 29/30/31: 40%, Sprout Tower: 20%) | ROM rate + **site choice** (the x2) |
 | A node's menu (A on the node you stand on) | its story stages (replay a cleared one for EXP), WILD POKeMON (routes: fight a wild battle on purpose), POKeMON CENTER (towns with a ROM Center), PARTY, SAVE, TITLE | **site choice** |
@@ -383,7 +383,8 @@ Between battles you are on **the world map**: the game's own region (fly) map, d
 **The save** (schema 3 = these world fields + the items fields below; see Items) (`tactics.campaign.v1`): `run` gains `at` (the node id you stand on) and each member an optional `hp`; a battle in progress is
 `{ kind: 'story', stage, node, ... }` or `{ kind: 'wild', stage: -1, node, foes: [{ species, level }], ... }`. A schema-1 save is **migrated on
 load**: you stand on the node of the last stage you cleared (New Bark when none), a battle in progress becomes a story battle on its stage's node, and
-everyone is at full HP; it is written back as schema 2. CONTINUE returns to the world map at the saved node (or into the battle in progress).
+everyone is at full HP; it is written back as schema 2 (and then through schema 8, whose friend's battle at New Bark is stage 0: the old
+stage i is stage i + 1, the count one more). CONTINUE returns to the world map at the saved node (or into the battle in progress).
 
 ## Zones: choose a starting zone (Johto, Kanto)
 
@@ -406,7 +407,8 @@ trainers, lines, Pokemon pictures, maps, tilesets, region map and wild tables ar
 | Kanto starters | Bulbasaur, Charmander, Squirtle at level 5: the three species Oak's lab script sets (`setvar 0x4002` at each `setvarAt`, checked at load) | ROM |
 | Kanto rival | TERRY (the rival trainer's ROM name; FireRed's {RIVAL} buffer is filled with it), a different trainer per starter at each meeting: Oak's lab, Route 22, Cerulean City. His starter is the one that beats yours; the parties and lines are the ROM's (`rivals` in the manifest: three trainer ids, their trainerbattle offsets, the intro message) | ROM |
 | The player's name | FireRed's {PLAYER} buffer in a line is the Arena trainer's name (signed in), else the site word PLAYER | **site choice** |
-| Kanto stages | the FireRed walkthrough: Oak's lab (the rival) -> Viridian Forest (Rick + Doug; Sammy + Charlie) -> Pewter Gym (Camper Liam, then Brock) -> Route 22 (the rival, back west from Pewter) -> Route 3 (Colton, Ben, Janice; Sally, James, Calvin) -> Mt. Moon (Kent, Josh, Marcos; two Rocket grunts + Super Nerd Miguel) -> Cerulean City (the rival) -> Nugget Bridge (Timmy, Reli, Ethan) -> Cerulean Gym (Luis, Diana, then Misty). Every trainer, party, level and line is the ROM's: NO level band and no scaling (Brock is Geodude 12 / Onix 14, Misty Staryu 18 / Starmie 21). The Route 22 rival comes AFTER Brock: a story here is one fixed order (no side stages), and right after the level 5 lab battle his level 9 party (Pidgey 9 + the counter-starter 9) was a wall a review run lost to, so he waits until after Pewter (Route 22's wild Pokemon are open from the start) | ROM + **site choice** (which trainers share a stage, Route 22's place) |
+| Kanto stages | the FireRed walkthrough: Oak's lab (the rival) -> Route 22 (the rival, where the ROM puts him: his coord event fires once the Pokedex is given, var 0x4054 = 1) -> Viridian Forest (Rick + Doug; Sammy + Charlie) -> Pewter Gym (Camper Liam, then Brock) -> Route 3 (Colton, Ben, Janice; Sally, James, Calvin) -> Mt. Moon (Josh, Marcos; a Rocket grunt + Super Nerd Miguel) -> Cerulean City (the rival) -> Nugget Bridge (Timmy, Reli, Ethan) -> Cerulean Gym (Luis, Diana, then Misty). Every trainer, party, level and line is the ROM's: NO level band and no scaling, except the Route 22 rival at L4 under the difficulty curve (see "Difficulty curve": he now comes right after the lab) (Brock is Geodude 12 / Onix 14, Misty Staryu 18 / Starmie 21). Mt. Moon 1F's Bug Catcher Kent and B2F's second Rocket grunt (trainer 352) are not in a stage: each stage's rectangle is split in two by cave walls, and they stand in the half with no walk to the other foes (measured: a unit's reach flooded from the deploy cell); they answer NO BATTLE HERE | ROM + **site choice** (which trainers share a stage) |
+| Kanto deploy cells | Route 3 east, Mt. Moon 1F and B2F start the player on a cell this site picked (`entryCell`) from which every foe of the stage can be walked to (Route 3 east's old cell was shut in by one-way ledges: 21 of 448 cells reachable, no foe) | **site choice** |
 | Kanto player anchor | a route with no ROM warp in its rectangle starts you at a map cell this site picked (`entryCell`), on the side you walk in from | **site choice** |
 | Kanto world picture | Ultra Violet's own region map: its LZ77 tiles and 30x20 tilemap with the palette the town-map code loads (code ref 0x0C02EC). A node's box is its map section's box in FireRed's section grid (towns and routes in layer 0, Viridian Forest and Mt. Moon in the dungeon layer), drawn 4 cells right and 4 down (measured by overlay: each town's dot sits in its box). The town map's black backdrop and white rule at the picture's edges (where FireRed draws its own frame) are filled with the map's own edge tiles repeated, in whole 8-px tiles (the first plain tile within 4 inward, so the corner button is not repeated): the world map covers the whole 240x160 (`fillFrame`, world_frlg.js). Route 2's three cells surround the forest's cell, so Route 2's box is its south cell (`gridBox`) | ROM + **site choice** (Route 2's box) |
 | Kanto roads, unlocks, Centers | the roads are Ultra Violet's map connections and warps (the forest through its two gates); Viridian, Pewter and Cerulean have their ROM Centers. A new run is in Pallet Town until the lab battle is won; then Route 1, Viridian, Route 22, Route 2 and Viridian Forest open together, Pewter once the forest is cleared, and each later node when the stage before it is cleared | ROM + **site choice** (the unlock counts) |
@@ -684,10 +686,23 @@ in the order they will act; the one that acts next is underlined in red and name
   sound is the ROM's: the overworld runs the ROM's own event scripts (`script_vm.js`). The site adds only the words in `words.js` `[story:words]`
   (CHAPTER n, STORY, NOT YET, NO BATTLE HERE, the START menu rows, the Chronicle tabs).
 - CHAPTERS (`story.beats.kanto-uv.json`): 1 Pallet Town (to the rival's lab battle), 2 the parcel (Route 1, Viridian), 3 the Pokedex, 4 the old man
-  of Viridian, 5 Viridian Forest (world-map stages), 6 Pewter City (Liam, Brock, the Running Shoes), 7 Route 22 / Route 3 / Mt. Moon (world-map
-  stages), 8 Cerulean City (the rival, Nugget Bridge, the gym, Misty). A chapter ENDS on the ROM's own condition (a story var or flag, e.g. the
+  of Viridian and the rival on Route 22 (it ends when both of the ROM's vars move on), 5 Viridian Forest, 6 Pewter City (Liam, Brock, the Running
+  Shoes), 7 Route 3 / Mt. Moon (Miguel and the fossil the player picks, ROM flag 0x232), 8 Cerulean City (the rival, Nugget Bridge, the gym,
+  Misty). Chapters 1-7 are WALKED in the overworld: every stage of them is met where the ROM puts its trainer (`walk: true`); chapter 8 is played
+  on the world map. A chapter ENDS on the ROM's own condition (a story var or flag, e.g. the
   lab var reaching the value the ROM sets after the rival's battle), so it ends exactly when the cartridge's story moves on. Each opens on a card:
   CHAPTER n over the ROM's section name.
+- [story:parts] STORY PARTS (`story.part.<zone>.<part>.json`, listed in story.manifest.json `regions[z].parts`, merged by `story_parts.js` after
+  the base file in their `order`): part k1k2 holds chapters 9-23 -- Route 24/25 and Bill's SEA COTTAGE, Vermilion (the Dig grunt's backyard in
+  Cerulean, Route 6, the S.S. Ticket), the S.S. Anne, Lt. Surge, Rock Tunnel (world map), Lavender, Route 8 (world map), Celadon (Erika, the
+  Game Corner poster), the Rocket Hideout (world map), Pokemon Tower and Mr. Fuji, Snorlax, Routes 12-15 (world map), Fuchsia (Koga), Silph Co.
+  (world map), Saffron (world map: the Dojo, Sabrina). A world-map chapter waits at the node of its first stage.
+- HMs are field keys: a Cut tree / boulder runs the ROM's own script, which asks the party (`checkpartymove`): the first roster member whose
+  species can learn the move (the ROM's TM/HM table) answers, once the HM is in the story bag. The Vermilion Gym's trash cans (special 0x15B)
+  are drawn by the site from the story's seed: the first switch one of the 15 cans, the second one beside it; the ROM's scripts do the rest. A stage won on the world map runs its battle beats before its
+  trainers are marked beaten, so a leader's badge script runs (Sabrina's Marsh Badge).
+- A story stage is cut so that no cell its entry reaches is a TRAP (a one-way ledge away from a trainer): Route 9, Route 10, Route 8 were re-cut
+  and Route 15 is three stages (south-east, north, south-west), because units stranded below a ledge could only end in TIME UP.
 - A chapter played in the overworld is a FREE-ROAM AREA (its maps); walking out of it is a bump. A chapter of world-map stages is played on the
   world map; the node where the story waits is marked "!" and its menu offers STORY.
 - NOTHING SKIPS PAST STORY: a world-map stage a chapter names in `gates` is not offered until that chapter is done; a ROM trainer in the overworld
@@ -708,8 +723,16 @@ in the order they will act; the one that acts next is underlined in red and name
   a fade nothing is kept. B from PARTY or the Chronicle comes back to the menu on that row; a tap on a row picks it, a tap off the menu closes it.
 - THE CHRONICLE: EVENTS lists every beat seen, named by its first ROM line; A plays it again from the moment it began (nothing it does is kept).
   LOG lists the last 200 ROM messages shown. The save keeps ADDRESSES only; the text is decoded from the ROM each time.
-- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 5 (progress.js). A run saved before the
+- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 8 (progress.js). A run saved before the
   story (schemas 1-4) is SETTLED on CONTINUE: the ROM beat scripts before its next stage run headless, so it plays on from the right chapter.
+  Schema 8 moved the Route 22 rival from after Brock to before the forest: a schema 7 (or older) Kanto run's count of stages won is mapped onto the new
+  order (progress.js REORDER_8, then the stage ids of run.last: a run that had won a forest stage counts the Route 22 rival, passed on the old road, as won, so no stage it won is
+  lost: old 2 -> 3 .. Brock 5 -> 6) and its story state is settled again from that count; a battle saved in Route 3 east or Mt. Moon (their fields
+  changed) is not resumed. Johto's friend battle became stage 0: a Johto run is renumbered + 1, unless its saved story had not reached the friend.
+- A TRAINER'S APPROACH: a ROM trainer who will battle shows the ROM's intro line in the field before the deploy screen (a refused one does not).
+  A step trigger refused (NOT YET) puts the player back on the tile they came from, so the way past stays shut until its stage is next.
+- ITEM LINES: the ROM's checkitemtype reads the item's pocket from the ROM's item record and bufferstdstring names it (the ROM's own pocket
+  strings: "PLAYER put the TM39 in the TM CASE."). The Emerald-engine (SoulGold) addresses are **inferred** by the table layout, not from source.
 - Interpreter choices: a special the table does not list does nothing and answers 0; an unknown multichoice answers its default; a door animation
   is 16 frames; story items (key items, gifts) are kept in the story state (`checkitem` reads them), not in the battle BAG.
 
@@ -728,9 +751,53 @@ in the order they will act; the one that acts next is underlined in red and name
 - THE STARTER CASE: the ROM script calls the hack's starter screen; the site shows the three ROM species names in a list window and the ROM
   picture of the highlighted one (**site choice**: the hack's own screen is native code, not a script), then the ROM vars are set as the script
   reads them and the run is made.
-- The friend's battle in New Bark (trainers 866 / 867) has no stage of its own: it is passed as won (the BeatFile's `noStage`). The rival's
+- The friend's battle in New Bark is stage 0, `newbark-friend` (schema 8; ROM trainer 867, or 866 by the player's gender, `also` in the manifest:
+  the friend's Marill L4, the ROM's scripted type-3 battle, so no intro box): the friend is New Bark object 10, the player starts at a map cell
+  this site picked (`entryCell`). Won, the ROM's script goes on (its defeat line, the friend leaves). The rival's
   name is the ROM trainer table's: the name-entry special the police scene calls does nothing (no name-entry screen).
 - Not drawn yet: the hack's speaker-name box (`callnative` 0x8154B81, **inferred**), the PokeNav call frame (shown as a message box).
+
+### Johto's later chapters in parts; the Rockets' span (`story.part.johto-rockets.json`)
+
+- A zone's story past its beat file comes in PART files (`story.part.<zone>-<span>.json`, named in `story.manifest.json` regions[z].parts,
+  merged by `js/story_parts.js` before the game is built): each carries its own stages, world nodes, rival meetings and chapters, is placed by its
+  `order` number, and its first chapter's `requires: ['@prev']` waits for whatever chapter is before it. A part whose node id already exists
+  extends that node (the Radio Tower's stages join Goldenrod's).
+- ONE loader for every part file (Kanto's `story.part.kanto-uv.k1k2.json` and Johto's two): parts merge by `order` (ties: the manifest's order);
+  a part with `after: { stage, chapter }` and no `order` is pinned straight after the part that owns that chapter or stage. A part whose stage,
+  rival, chapter or beat id is already taken is REFUSED (story_parts.js throws PartError; the rule audit names it), never half merged.
+- The Rockets' span, order 30, 7 chapters, every beat SoulGold's own script: 1 Mahogany (Route 43, the toll gate, the Lake of Rage, the red
+  Gyarados, Lance, the souvenir shop), 2 the Rocket Hideout (the alarm statues, Lance's heal, the passwords, the rival, Petrel, the Murkrow, the
+  door, Ariana's two-on-one with Lance, the three Electrodes, HM Whirlpool), 3 the Mahogany Gym (Pryce, the Glacierbadge, Elm's call), 4 the Radio
+  Tower takeover (the fake Director, the Underground, the rival, the warehouse, the real Director's Card Key, Proton, Ariana, Archer, the wing
+  choice, the Mega Ring), 5 Route 44, 6 the Ice Path (the friend's battle), 7 Blackthorn (Clair, the Dragon's Den, the Elder's quiz, the
+  Risingbadge, Clair's apology). Each chapter ends on the ROM's own var / flag (0x405B, 0x4059, 0x40DE, 0x405F); the next opens only after it.
+- **Site choices:** Pryce waits for the hideout chapter (his script writes 0x405B = 15 whatever came before); one stage holds a battle the ROM
+  picks between several trainers (`alias`: Pryce's three badge-count versions, the friend as Gold or Crystal); the hideout's B2F is two stages
+  (its top and its bottom are joined only through B3F's stairs); a stage's deploy cell (`entryCell`) is chosen where the party can reach every
+  foe; the Blackthorn Gym is one floor on the battle grid (`open`: exactly the cells the Gym's own floor-puzzle scripts lay, the test checks it).
+  The Lake of Rage (a 46x46 lake, its four trainers on three shores) has 45 turns before TIME UP, not 30 (`turnLimit`): with FACING and HEIGHT
+  (`fh`) climbing the shores, the suite's player needed 34-40 turns there (MEASURED, 3 seeds, a L100 team of six; 27 without `fh`).
+- **The walker, as the ROM has it:** a closed door with a sign on it whose own script lays that very tile (the Underground's basement door, the
+  Basement Key) is a wall until the script has laid it; a cell with a one-way wall behaviour (0x30-0x37, the Radio Tower's shutter) cannot be
+  crossed through its blocked edge; `checkpartymove` answers "a Pokemon knows it" when the bag holds the HM and the badge flag is set (the
+  whirlpool asks for move 15 after its own Glacierbadge check; the HM is Whirlpool, item 691: **inferred**, the move -> HM pairing is read off the
+  scripts). The Elder's quiz is the ROM's five lists; its right rows are the ones its script's branches accept.
+- **Not played:** the Elder's optional Dratini gift (its script calls native code 0x0A2380E5 whose inline arguments are not measured); the
+  post-game rematches. The wild battles (the red Gyarados, the Electrodes): the catching system takes them as wild battles on the chapter node's
+  wild field (`field`); this span's nodes have none, so the ROM script goes on as after a won battle and the red Gyarados joins the run while the
+  roster has room (the beat file's `wildJoin`; only a zone whose beat file has that list falls back this way, any other refuses: NO BATTLE HERE).
+
+### Johto's League part (`story.part.johto-league.json`)
+
+- Order 40, after the Rockets' span (`'@prev'` = Blackthorn), 10 chapters, every beat SoulGold's own script on its own map: 1 Elm's Master Ball,
+  2 the Dance Theater (Silver thrown out, then the five Kimono Girls, one boss stage per ROM trainerbattle), 3 the Tin Tower (its floors, the
+  dance, Ho-Oh; the ROM's own setflag 0x2AF), 4 the Whirl Islands (Lugia, only when the Radio Director's answer, var 0x406F, is 1; optional), 5
+  Route 27, 6 Route 26, 7 the Victory Road gate, 8 the rival on Victory Road 3F (his trainer by starter from var 0x4023), 9 the Elite Four (Will,
+  Koga, Bruno, Karen, each a boss stage on its own ROM room), 10 Lance and the Hall of Fame's map script run to its end.
+- **Site choices:** Route 27's Jose (on a land patch reached only by Surf) is not a stage; Victory Road 1F / 2F are not walked; the legendary
+  encounter special 0x158 does nothing (no legendary battle); the credits (special 0x12E) are not played; the callnative before Ho-Oh's cry
+  (0xA05BDC1) takes 8 inline bytes (MEASURED: the next command is playmoncry 250). The Kanto post-game is not in this part.
 
 ## Track A: BREAK, fainting modes, the difficulty curve (2026-12-16; rules version 3, features `break` and `curve`: CONTRACT.md "Rule features")
 
@@ -763,6 +830,8 @@ by tools/pokemonTactics_difficulty_test.mjs with a Center visit before each try 
 Cyndaquil, Totodile), seed 2 cleared 5/6 for all three. Every run lost the Violet Gym; the Totodile run on seed 1 ran out of time on Sprout Tower 2F
 (the scripted player does not seek out foes that hold their zone).
 What a run has: ONE Pokemon at Route 30 (the rival's party is all starter family: no recruit from Cherrygrove), recruits at their trainers' levels.
+Since save schema 8 (the story track) the friend's battle at New Bark (Marill L4, no curve patch) comes before Cherrygrove, and the recruit rule
+offers the friend's Marill after it, so a run may reach Route 30 with TWO Pokemon; the counts above (x/6) were measured before that stage existed.
 Fire Emblem's early chapters (the research in the track brief) are won by a careful player with every unit alive: few enemies per player unit, enemies a
 level or two below the lord. The ROM itself makes the player fight Route 30's trainers one at a time.
 | Stage | ROM | Curve | Why (measured) |
@@ -779,6 +848,15 @@ test): with the patches above, Chikorita and Totodile lost Route 30 on all 4 tri
 still lost 4/4. The `act` overrides: Route 30 `levels [2,3]` (the ROM's own low end; won by all three starters in 12-18 turns) and Route 31 `levels [2,3]` for
 its trainer, its two wild Pokemon kept (at ROM levels, SURVIVE 6: Totodile L6 + its L3 recruit fell on turn 6, 4/4). With both: seed 1 cleared 3/6, 5/6,
 4/6 (Totodile lost Route 31 once, then won).
+
+Kanto (Ultra Violet), zone `kanto-uv`: the story track moved the Route 22 rival from after Brock to right after the lab (the old man's chapter
+requires it), where a run has ONE Pokemon, its starter at about L6. Measured with the story driver (tools/pokemonTactics_story_walk.mjs, the
+chapter walked and the battle fought once, no retry), 3 starters x seeds 1-4: at the ROM's L9 0/12, at L5 0/12 (Pidgey's Sand-Attack, learned at
+L5, walls a lone starter), at L4 11/12; tools/pokemonTactics_difficulty_test.mjs replays it.
+| Stage | ROM | Curve | Why (measured) |
+|---|---|---|---|
+| Route 22 (the rival) | Pidgey L9 + the rival's starter L9 vs your starter ~L6 alone | `levels [4,4]` | 0/12 -> 11/12 first tries |
+| Route 22 under `act` (the v1 merge) | the same, the rival CHARGING (`ai`) | `act: levels [2,2]` | `levels [4,4]` under `act`: 4/12; L3: 6/12; L2: 10/12 (Bulbasaur lost seeds 1 and 3) |
 
 ## Track B: preparations, promotion, supports (site choices unless marked ROM)
 
@@ -971,3 +1049,58 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   turn tag in every phase, and VICTORY says why the battle was won ("Objectives").
 - **v1.0.6**: trainer battles open a short walk apart, a GAP of 3 to 4 between the sides ("Where a trainer battle starts", rule feature `meet`),
   and are fought on a window of the map cut around the trainers ("The ground a trainer battle is fought on", rule feature `win`).
+
+## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
+
+- A ZONE'S STORY IN PARTS (`js/story_parts.js`): `story.manifest.json` regions[z].parts names, in order, part files that each continue the story
+  where the one before ends. A part = `{schema 1, zone, part, after: {stage, chapter}, stages, rivals?, nodes, chapters, noStage?}`; its stages,
+  rivals, world nodes and chapters are appended to the zone's (a stage's place in the story is its index: `run.cleared` counts them). A part's
+  world node names its unlock as a stage id (`need`: it opens once the stages before that one are won); the count is worked out when the part is
+  applied, so a stage added earlier in the story (Johto's friend battle, schema 6) moves it along. ONE loader places every part: by `order`, or
+  by `after: {stage, chapter}` (pinned straight after the part that owns that chapter; after the zone's own beat file it comes before every
+  ordered part), and a chapter's `requires` entry `'@prev'` is the chapter merged just before it. Johto's parts merge as johto-2 (after Violet),
+  johto-rockets (order 30), johto-league (order 40). A part that does not fit is left out and reported, and the zone keeps the story it has. Several builders can each add a stretch of the road without editing the same arrays. The same
+  asset rule holds for a part as for a beat file (ids, numbers and var / flag numbers only; the rule audit walks both).
+- CHAPTERS (17, each ending on the ROM's own var / flag): Route 32 (the Miracle Seed man, the trainers, the friend at the Hidden Grotto), Union
+  Cave + Route 33, Azalea (Kurt, the Slowpoke Well and Proton, Kurt's Balls, Bugsy, the rival), Ilex Forest (the Farfetch'd, HM Cut, the Kimono
+  girl), Route 34 (the trainers, the friend's battle and the Odd Egg, Elm's call), Goldenrod (the Radio Quiz, Whitney, Plainbadge, the friend,
+  the Squirtbottle), Route 35 and National Park (world-map stages), Route 36 (the trainers, Sudowoodo), Ecruteak (Route 37, the Dance Theater
+  Rocket, HM Surf), the Burned Tower (Eusine, the rival, the three beasts), Morty, Routes 38-39 (world-map stages), Olivine (the rival, the friend,
+  HM Strength, the Lighthouse and Amphy), the sea (Routes 40-41, world-map stages), Cianwood (Eusine's battle, the Secret Potion, Chuck, HM
+  Fly), Jasmine. Optional side chapters (`optional: true`, never needed): the Slowpoke Tail seller, the Ilex gate, the GS Ball and Celebi at the
+  Ilex shrine, the Route 34 gate and the Day-Care, the bike shop.
+- THE ORDER the ROM does not enforce, kept by the beat file (**site rule**): Bugsy waits for Kurt's Balls (the Gym's script sets 0x4058 = 5 on
+  its own, so beating Bugsy first would skip the well's 3 and 4); the Secret Potion waits for Amphy's errand and Jasmine for the cure (the
+  pharmacy's script only checks 0x405C < 5). SoulGold scales Chuck and Jasmine by the badges held (three trainer ids each, ROM); the story plays
+  Chuck first, so the stages use Chuck's 0-badge team (510) and Jasmine's 1-badge team (651).
+- HMs ARE KEY ITEMS (**site rule**): a ROM `checkpartymove` for a field move answers "a Pokemon knows it" when the bag holds the HM the ROM's own
+  gift script gave and its badge flag is set (`script_ops_emer.js` fieldMoves: Cut = item 0x2AA + Hive Badge flag 0x994, Strength = 0x2AD + the
+  Fog Badge flag 0x996 its own script also checks). The tree / boulder then runs its own ROM field script. Tactics roster slots are not the
+  game's move slots, so no Pokemon has to learn the HM.
+- STRENGTH in free roam (`town.js`, pokeemerald TryPushBoulder): once the boulder's own ROM script has set FLAG_SYS_USE_STRENGTH (0x9B5),
+  walking into a pushable boulder (graphics id 87) moves it one tile on when that tile is free; the player stays put. The flag is cleared on
+  every map load, as the game clears it. The boulder jumps the tile (no slide animation yet). The boulder script's "used Strength!" names the
+  Pokemon in field-effect argument 0 (`dofieldeffect 0x28` copies its name to STR_VAR_1, as the game's Strength field effect does; the script
+  has no buffer command of its own).
+- A STATIC WILD BATTLE of a story script (Sudowoodo: `setwildbattle` + `dowildbattle`) is fought on the chapter node's wild field
+  (`campaign.js` api.toWild; the node's `field` in the part), then the ROM script goes on as it does after a wild battle. **[catch-hook]**:
+  until the catching system (branch tactics-catch) lands, the existing recruit path follows the battle; that system takes this hook over. Where a
+  chapter node has no field, or the beat is replayed, the battle is passed as won. The roaming beasts (the Burned Tower's `callnative`
+  0x0A23393D, **inferred** to be the roamer set-up) are not chased yet.
+- A PUZZLE GYM'S FLOOR (`field.js`, a stage's `open: [[x, y, w, h]]` in map cells; **site rule**): Azalea Gym's floor, which the game joins
+  with minecart tracks laid by its switch tiles, is one open floor on the battle grid (its collision is ignored inside those rectangles).
+- THE RADIO QUIZ: a beat's `answers` (VM results, in order) answer its yes / no boxes when the beat is run headless (skip / settle); they are the
+  ROM script's own right answers (each wrong one ends the script on the ROM's "you got it wrong").
+- ENGINE RULES this stretch needed (each is the game's behaviour):
+  - one ROM trigger that is several beats (Whitney's object: her battle, then her Plainbadge; Jasmine's at the Lighthouse: the errand, then the
+    cure) is the first not yet seen whose `requires` are seen; none ready, no new beat (the ROM script still runs);
+  - a ROM script runs whenever its trigger fires and may end at once on its own checks (Goldenrod's friend scene waits for Whitney's flag;
+    Chuck's wife before his badge says Fly needs it), so it is its beat only once that beat's `requires` are seen;
+  - a warp command only starts the warp: the var / flag commands right after it still run before the map changes (the Burned Tower rival's
+    `warphole`, then `setvar 0x405A 3`; pokeemerald's script.c runs on from the next command while the screen fades).
+- ROM COMMANDS met on this road (`script_ops_emer.js`, all **inferred** from their call sites): the hack's 0xED (3 bytes: a var), run as
+  `giveegg` (Route 34's Odd Egg; the Egg is the ROM's line only); `callnative` 0x0A23393D (4 bytes: species, 2), 0x0A13F479 (6 bytes, the
+  field-move effect) and 0x0A13F395 (4 bytes). 0x0A000000 is the GBA's second ROM mirror, so those are ROM code too.
+- Not built: Bill's scene in Ecruteak (the hack's opcode 0xE5 stops it; optional), the Bug-Catching Contest (a daily event; it needs the
+  catching system), the Goldenrod Underground, the Rocket Arcade, Moomoo Farm, Baoba, the Whirl Islands, Snowtop Mountain and the Railway Cave
+  (optional hack areas off the main road).

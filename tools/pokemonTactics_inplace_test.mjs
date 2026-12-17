@@ -88,9 +88,8 @@ console.log('  (replays where the split differs from KO-er-only: ' + shared + ' 
     P('a'); if (m.scene === 'zone') P('a'); if (m.scene === 'fmode') P('a'); /* [integrate] CASUAL */ P('a'); P('a');                  // NEW GAME (JOHTO), the first starter, YES
     const st0 = m.run.roster[0];
     m.run.roster = [st0, ...G.story.starters.slice(1).map((x) => newMember(G.kit.pack, x.species, st0.level)), newMember(G.kit.pack, G.story.starters[0].species, st0.level)];
-    const n = G.region.nodes.find((x) => x.id === 'cherrygrove');
-    m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model; for (let i = 0; i < 400 && m.scene === 'world' && m.walk; i++) m = C.tick(m).model;
-    P('a');                                                                    // the node menu opens on stage 1 -> DEPLOY (the first four are in)
+    // (save schema 8) stage 1 is the friend's battle at New Bark, where the run starts (one Pokemon, as the Cherrygrove rival's was)
+    P('a'); if (m.wmenu) P('a');                                               // New Bark's menu, on stage 1 -> DEPLOY (the first four are in)
     for (let i = 0; i < 20 && m.cur !== m.run.roster.length; i++) P('right');
     P('a');                                                                    // BEGIN
     if (m.scene !== 'battle' && m.scene !== 'story') continue;

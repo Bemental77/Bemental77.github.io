@@ -234,6 +234,15 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     h.textRight(f, nf2(x + w - 1 - end - 2), nums, x + w - 1, y + 10);
     return end;
   }
+  /** [v2] the width a unit window needs (at least `base`): the name beside the HP numbers (compact: the solo window) or the numbers right of the bar's
+   *  end (not compact: the info window), so a three-digit HP ("202/202") neither cuts the name short ("CHARIZA") nor runs over the bar. Two-digit HP
+   *  keeps the old widths. */
+  function windowW(u, compact, base, cap = SCREEN_W - 20) {
+    const nums = h.width('smallNarrow', u.hp + '/' + u.maxHp);
+    if (compact) return base;                    // (integrated v1) the compact window keeps its numbers beside the bar (the name row has no HP), so it needs no widening
+    const need = 26 + hpLabel.width + bar(hpBarColor(u.maxHp, u.maxHp), hpFillPixels(u.maxHp, u.maxHp)).w + 2 + nums;
+    return Math.max(base, Math.min(cap, need));
+  }
   function drawMenu(f, menu) {
     const n = menu.rows.length, p = menu.pitch || 16;
     ui.drawWindow(f, menu.x, menu.y, menu.w, n * p);
@@ -397,7 +406,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
 
   function drawInfo(f, info) {
     // your units' window opens on the left, a foe's on the right; the map's side mark (blue / red) says the same on the map
-    const w = 120, foe = info.side === 1, x = foe ? SCREEN_W - 8 - w : 8, y = info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
+    const w = windowW(info, false, 120), foe = info.side === 1, x = foe ? SCREEN_W - 8 - w : 8, y = info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
     unitWindow(f, x, y, w, info, info.bob);
     // the Pokemon's types: the ROM's type badges, beside the window (on its inner side)
     info.types.forEach((t, i) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, foe ? x - 8 - (i + 1) * 34 + 2 : x + w + 8 + i * 34, y + 5); });
@@ -603,7 +612,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     unitWindow(f, SCREEN_W - 10 - w, 8, w, d.right, 0, true);
   }
   function drawSolo(f, u) {
-    const w = 100;
+    const w = windowW(u, true, 100);
     unitWindow(f, u.side === 0 ? 10 : SCREEN_W - 10 - w, 8, w, u, 0, true);
   }
   /** A banner's band: the middle, the top or the bottom of the picture, whichever covers the fewest units (FE keeps the map readable). */

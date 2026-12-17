@@ -191,6 +191,42 @@ c.eq(sweep.tagOverBadge, [], 'the turn tag (ring included) never covers a type b
   c.ok(fc && fc.chips[0].on !== fc.chips[1].on, 'forecast: exactly one chip is the chosen one', J(fc && fc.chips));
   if (fc && fc.count > 1) c.ok(fc.list && fc.list.length === fc.count, 'forecast: a spread move lists every unit it hits', J(fc.list)); }
 
+// [v2] THREE-DIGIT HP: a unit window with "185/185" / "202/202" keeps the whole name (it was cut to "CHARIZA" / "GYARADO") and the numbers clear the HP
+// bar's end (they ran over it); the windows widen only for such numbers (two-digit frames above are unchanged: the golden)
+{
+  const vInfo = Object.values(views).find((v) => v && v.info), vDuel = Object.values(views).find((v) => v && v.duel);
+  c.ok(!!vInfo && !!vDuel, 'a frame with a unit window and one with the duel windows were reached');
+  if (vInfo && vDuel) {
+    g.screen.said();
+    const d = JSON.parse(JSON.stringify(vDuel));
+    Object.assign(d.duel.left, { name: 'CHARIZARD', hp: 185, maxHp: 185 }); Object.assign(d.duel.right, { name: 'GYARADOS', hp: 202, maxHp: 202 });
+    const fd = g.screen.render(d).rgba, said = g.screen.said();
+    // side by side the windows cannot widen (their 6 px rings would overlap): a name that does not fit beside "185/185" keeps its whole name and the
+    // window shows the HP alone (Fire Emblem's forecast), the bar giving the fraction
+    c.ok(['CHARIZARD', 'GYARADOS'].every((t) => said.includes(t)) && (said.includes('185/185') || said.includes('185')) && (said.includes('202/202') || said.includes('202')), 'duel windows: both whole names and both HP are drawn', J(said.filter((t) => /CHAR|GYA|\d/.test(t))));
+    const d2 = JSON.parse(JSON.stringify(vDuel)); Object.assign(d2.duel.left, { name: 'PIKACHU', hp: 31, maxHp: 40 });
+    g.screen.render(d2); c.ok(g.screen.said().includes('31/40'), 'duel windows: a name that fits keeps HP as current/max (31/40)');
+    for (const side of [d.duel.left, d.duel.right]) {
+      Object.assign(side, { name: 'BUTTERFREE', hp: 999, maxHp: 999 });
+    }
+    g.screen.render(d); const said2 = g.screen.said();
+    c.ok(said2.includes('BUTTERFREE') && (said2.includes('999') || said2.includes('999/999')), 'duel windows with two 10-letter names at 999 HP: the whole name and the HP', J(said2.filter((t) => /BUTT|\d/.test(t))));
+    const solo = { ...JSON.parse(JSON.stringify(vDuel)), duel: null, solo: { ...vDuel.duel.left, name: 'CHARIZARD', hp: 185, maxHp: 185 } };
+    g.screen.render(solo); const ss = g.screen.said(); c.ok(ss.includes('CHARIZARD') && ss.includes('185/185'), 'the solo window (it can widen) keeps the whole name beside 185/185', J(ss));
+    // the info window (not compact): the bar ends at x + 26 + label + 48; no text pixel in the 2 columns after it, on the numbers' rows
+    const iv = JSON.parse(JSON.stringify(vInfo)); Object.assign(iv.info, { name: 'GYARADOS', hp: 202, maxHp: 202, side: 0, place: 'top', st: 0 });
+    const fi = g.screen.render(iv).rgba, said3 = g.screen.said();
+    c.ok(said3.includes('GYARADOS') && said3.includes('202/202'), 'the info window draws GYARADOS and 202/202', J(said3.filter((t) => /GYA|\//.test(t))));
+    const bw = g.kit.ui.assets.renderBar('hpGreen', 48, 6).width, lw = g.kit.ui.assets.get('healthbox.hpLabel').width;
+    const x0 = 8, y0 = 10, barEnd = x0 + 26 + lw + bw, px = (x, y) => { const i = (y * 240 + x) * 4; return (fi[i] << 16) | (fi[i + 1] << 8) | fi[i + 2]; };
+    const bg = px(barEnd + 1, y0 + 4), cols = [];
+    for (let y = y0 + 10; y <= y0 + 20; y++) for (const x of [barEnd]) if (px(x, y) !== bg) cols.push(x + ',' + y + ':' + px(x, y).toString(16));
+    c.ok(cols.length === 0, 'the info window: nothing is drawn in the column after the HP bar\'s end on the numbers\' rows (the numbers clear the bar; bar ' + bw + ' px)', cols.slice(0, 6).join(' '));
+    writePNG(path.join(outDir('screen'), 'hp3-duel.png'), 480, 320, scaleRGBA(240, 160, fd, 2).rgba);
+    writePNG(path.join(outDir('screen'), 'hp3-info.png'), 480, 320, scaleRGBA(240, 160, fi, 2).rgba);
+  }
+}
+
 // contact sheets for a person (scratch output, never committed)
 const dir = outDir('screen');
 for (const n of Object.keys(frames)) writePNG(path.join(dir, n + '.png'), 480, 320, scaleRGBA(240, 160, frames[n], 2).rgba);

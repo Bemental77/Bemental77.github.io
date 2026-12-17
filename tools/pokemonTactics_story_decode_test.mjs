@@ -4,7 +4,7 @@
 // then every beat run HEADLESS in story order (story_mode.js settle at each stage count) with no command the VM does not know.
 //   node tools/pokemonTactics_story_decode_test.mjs           (needs gba/gbaWasm/roms/pokemonUltraViolet.gba or TACTICS_UV)
 import { makeCounter, tmod, J } from './pokemonTactics_lib.mjs';
-import { buildStoryGame, beatFile, walkScript, ZONE } from './pokemonTactics_story_lib.mjs';
+import { buildStoryGame, beatFile, mergedBeatFile, walkScript, ZONE } from './pokemonTactics_story_lib.mjs';
 
 const c = makeCounter('story decode');
 const { OPS_FRLG } = await tmod('script_ops_frlg.js');
@@ -16,8 +16,9 @@ c.finish(); process.exit(0); }
 const R = G.regions[ZONE], M = R.storyMode, rom = R.kit.rom, W = R.world;
 c.eq(SC.checkOps(OPS_FRLG, rom), [], 'OPS_FRLG conforms to the pinned OpsTable contract (with the ROM: the std-script table holds ROM pointers)');
 c.eq(OPS_FRLG.engine, 'frlg', 'the table is the FireRed engine');
-const bf = beatFile();
-c.eq(SC.checkBeatFile(bf), [], 'story.beats.kanto-uv.json conforms to the pinned BeatFile contract');
+c.eq(SC.checkBeatFile(beatFile()), [], 'story.beats.kanto-uv.json conforms to the pinned BeatFile contract');
+const bf = await mergedBeatFile();   // [story:parts] the base file's chapters and every story part's (story.manifest.json regions[z].parts)
+c.eq(SC.checkBeatFile(bf), [], 'the beat file merged with its story parts conforms to the pinned BeatFile contract');
 c.ok(bf.chapters.length >= 8, 'the Kanto file has the 8 chapters of the design (Pallet .. Cerulean)', bf.chapters.length);
 const stageIds = new Set(R.story.stages.map((s) => s.id));
 const names = { player: 'PLAYER', rival: 'RIVAL', str: ['', '', ''] };

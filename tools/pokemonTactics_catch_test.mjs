@@ -596,7 +596,7 @@ if (process.env.TACTICS_BROWSER === '1') {
     const key = async (k) => { await page.press(...KEY[k]); await sleep(25); };
     const shotB = (n) => page.screenshot(path.join(SHOTS, tag + '-' + n + '.png'));
     const settle = async () => { for (let i = 0; i < 400 && (await ev(H + '.campaign().scene')) === 'battle' && (await ev(H + '.view().busy || false')); i++) await ev(H + '.tick(6)'); await ev(H + '.tick(30)'); };
-    const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=4'); const st = await page.waitFor(H + " && " + H + ".state !== 'boot' && " + H + '.state', { timeoutMs: 120000 }); c.eq(st, 'ready', tag + ': the page boots', await ev(H + '.error')); await sleep(300); };
+    const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?story=0&seed=4'); const st = await page.waitFor(H + " && " + H + ".state !== 'boot' && " + H + '.state', { timeoutMs: 120000 }); c.eq(st, 'ready', tag + ': the page boots', await ev(H + '.error')); await sleep(300); };
     await boot();
     const run = { starter: 155, roster: [newMember(pack, 155, 14), newMember(pack, 158, 14), newMember(pack, 152, 14)], cleared: 1, at: 'route29', bag: { 4: 3, 1: 5 }, region: 'johto' };
     await ev("localStorage.clear(); localStorage.setItem('tactics.campaign.v1', " + J(P.encodeSave(run, null, 1)) + ')');

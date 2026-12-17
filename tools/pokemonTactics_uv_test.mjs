@@ -23,6 +23,9 @@ const uvBuf = fs.readFileSync(UV_PATH), uv = new Uint8Array(uvBuf.buffer, uvBuf.
 const rd = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const manifest = rd(tfile('stage.manifest.json')), storyManifest = rd(tfile('story.manifest.json')), textManifest = rd(path.join(root, 'pokemonarena', 'text_manifest.json'));
 const F = await tmod('rom_frlg.js');
+const UV_CURVE0 = (await tmod('curve.js')).CURVE['kanto-uv'] || {};   // [v2] the difficulty curve's Kanto stages (the Route 22 rival)
+const UV_ACT = (await tmod('sim.js')).RULE_FEATURES.includes('act');
+const UV_CURVE = Object.fromEntries(Object.entries(UV_CURVE0).map(([k, p]) => [k, p.act && UV_ACT ? { ...p, ...p.act } : p]));   // (v2 + v1 merge) the patch a new battle plays: its `act` overrides under 'act'
 const WF = await tmod('world_frlg.js');
 const W = await tmod('world.js');
 const TR = await tmod('terrain.js');
@@ -168,8 +171,8 @@ const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findInde
   function U_line(sp) { let x = sp; for (let i = 0; i < 3; i++) { const pre = K.pack.species.findIndex((q, k) => k !== x && q && q.evolutions.some((e) => e.target === x)); if (pre < 0) break; x = pre; } return x; }
   c.eq(K.story.stages.find((s) => s.id === 'cerulean-rival').trainers(1)[0].trainer.party.map((p) => p.level), [17, 16, 15, 18], 'the Cerulean rival: his ROM party levels (Pidgeotto 17, Abra 16, Rattata 15, the starter 18)');
   // the walkthrough
-  c.eq(K.story.stages.map((s) => s.id), ['lab-rival', 'forest-east', 'forest-north', 'pewter-liam', 'pewter-brock', 'route22-rival', 'route3-west', 'route3-east', 'mtmoon-1f', 'mtmoon-b2f', 'cerulean-rival', 'nugget-bridge', 'cerulean-gym', 'cerulean-misty'], 'the stages follow the FireRed walkthrough: Oak\'s lab, Viridian Forest, Pewter Gym (Brock), Route 22 (the rival, after Brock: RULES.md), Route 3, Mt. Moon, Cerulean (the rival), Nugget Bridge, Cerulean Gym (Misty)');
-  c.eq(K.story.stages.map((s, i) => KN[W.nodeOfStage(K.region, i)].id), ['pallet', 'viridian-forest', 'viridian-forest', 'pewter', 'pewter', 'route22', 'route3', 'route3', 'mt-moon', 'mt-moon', 'cerulean', 'route24', 'cerulean', 'cerulean'], 'each stage sits on its walkthrough node');
+  c.eq(K.story.stages.map((s) => s.id), ['lab-rival', 'route22-rival', 'forest-east', 'forest-north', 'pewter-liam', 'pewter-brock', 'route3-west', 'route3-east', 'mtmoon-1f', 'mtmoon-b2f', 'cerulean-rival', 'nugget-bridge', 'cerulean-gym', 'cerulean-misty'], 'the stages follow the FireRed walkthrough: Oak\'s lab, Route 22 (the rival, where the ROM\'s var 0x4054 puts him), Viridian Forest, Pewter Gym (Brock), Route 3, Mt. Moon, Cerulean (the rival), Nugget Bridge, Cerulean Gym (Misty)');
+  c.eq(K.story.stages.map((s, i) => KN[W.nodeOfStage(K.region, i)].id), ['pallet', 'route22', 'viridian-forest', 'viridian-forest', 'pewter', 'pewter', 'route3', 'route3', 'mt-moon', 'mt-moon', 'cerulean', 'route24', 'cerulean', 'cerulean'], 'each stage sits on its walkthrough node');
   const brockSt = K.story.stages.find((s) => s.id === 'pewter-brock').trainers(1)[0];
   c.eq(brockSt.trainer.party.map((p) => p.level), [12, 14], 'Brock\'s stage plays his ROM levels (12 / 14): no level band, no scaling');
   c.ok(/BROCK/.test(brockSt.intro), 'Brock\'s stage opens with his ROM line');
@@ -182,7 +185,11 @@ const K = G.regions['kanto-uv'], KN = K.region.nodes, kidx = (id) => KN.findInde
     }
     const g = K.stageGame(i, 4, [{ species: 4, level: 5, exp: 0, held: 0 }], {});
     const foes = [...g.units.filter((u) => u.side === 1), ...(g.env.waves || []).flatMap((w) => w.units)].sort((a, b) => a.slot - b.slot);   // [mapx] a wave trainer's party comes later (reinforcements)
-    c.eq(foes.map((u) => [u.species, u.level]), st.trainers(4).flatMap((t) => t.trainer.party.map((p) => [p.species, p.level])).slice(0, st.entry.foeCap || Infinity), 'stage ' + st.id + ': the foes are the ROM parties, ROM species and levels, in order (up to the stage\'s foe cap)');
+    // [v2] a stage the difficulty curve patches (curve.js CURVE['kanto-uv']: the Route 22 rival, right after the lab) keeps the ROM species in order at
+    // the curve's levels; every other stage is the ROM's levels; (v1) up to the stage's foe cap
+    const lv = UV_CURVE[st.id] && UV_CURVE[st.id].levels, rom = st.trainers(4).flatMap((t) => t.trainer.party.map((p) => [p.species, p.level])).slice(0, st.entry.foeCap || Infinity);
+    if (lv) c.ok(J(foes.map((u) => u.species)) === J(rom.map((x) => x[0])) && foes.every((u) => u.level >= lv[0] && u.level <= lv[1]), 'stage ' + st.id + ': the foes are the ROM parties, ROM species in order, at the curve\'s levels ' + J(lv), J(foes.map((u) => [u.species, u.level])));
+    else c.eq(foes.map((u) => [u.species, u.level]), rom, 'stage ' + st.id + ': the foes are the ROM parties, ROM species and levels, in order (up to the stage\'s foe cap)');
     c.ok(g.units.every((u) => !!K.pack.species[u.species] && u.moves.every((mv) => mv.id >= 1 && mv.id < F.FRLG.moves.count)), 'stage ' + st.id + ': every unit is an Ultra Violet species knowing Ultra Violet moves');
     c.ok(st.name.length > 0 && st.name === st.name.toUpperCase(), 'stage ' + st.id + ': its ROM section name decodes (' + st.name + ')');
     c.eq(stuckOf(g.tactics.begin(1).sim), [], 'stage ' + st.id + ': every foe (and the objective mark) can be met on foot from the deploy (ROM steps, ledges one way)');
@@ -264,7 +271,7 @@ let firstUv = null;
     c.eq([m.scene, m.run.cleared, m.run.region], ['world', 1, 'kanto-uv'], 'won: back on the Kanto map, 1 cleared');
     c.ok(m.run.roster.every((x) => !!K.pack.species[x.species]), 'the roster holds Ultra Violet species only');
     c.eq(KN.filter((n) => W.isOpen(n, 1)).map((n) => n.id), ['pallet', 'route1', 'viridian', 'route22', 'route2', 'viridian-forest'], 'Route 1, Viridian City, Route 22, Route 2 and Viridian Forest open');
-    c.eq(KN.filter((n) => W.pendingAt(K.region, KN.indexOf(n), 1) >= 0).map((n) => n.id), ['viridian-forest'], 'the next story stage waits in Viridian Forest (the Route 22 rival comes after Brock)');
+    c.eq(KN.filter((n) => W.pendingAt(K.region, KN.indexOf(n), 1) >= 0).map((n) => n.id), ['route22'], 'the next story stage waits on Route 22 (the rival, where the ROM puts him once the Pokedex is given)');
   }
 }
 

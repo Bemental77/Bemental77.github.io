@@ -7,6 +7,7 @@
   "regions": {
     "johto": {
       "beats": "story.beats.johto.json",
+      "parts": ["story.part.johto-2.json", "story.part.johto-rockets.json", "story.part.johto-league.json"],
       "starters": {
         "level": 5,
         "species": [152, 155, 158],
@@ -19,6 +20,15 @@
         "introAt": 3615628
       },
       "stages": [
+        {
+          "id": "newbark-friend",
+          "map": { "group": 0, "num": 0 },
+          "rect": { "x": 0, "y": 8, "w": 26, "h": 17 },
+          "entryCell": [5, 16],
+          "trainers": [
+            { "id": 867, "also": [866], "object": 10, "script": 3620845 }
+          ]
+        },
         {
           "id": "cherrygrove",
           "map": { "group": 0, "num": 1 },
@@ -104,22 +114,23 @@
         "wild": { "offset": 20976800, "stride": 84, "max": 160, "landSlots": 12 },
         "start": "newbark",
         "nodes": [
-          { "id": "newbark", "kind": "town", "need": 0, "maps": [[0, 0]] },
+          { "id": "newbark", "kind": "town", "need": 0, "maps": [[0, 0]], "stages": ["newbark-friend"] },
           { "id": "route29", "kind": "route", "need": 0, "maps": [[0, 11]], "wild": [0, 11],
             "field": { "map": { "group": 0, "num": 11 }, "rect": { "x": 26, "y": 9, "w": 30, "h": 19 }, "player": [35, 12], "foe": [44, 14] } },
           { "id": "cherrygrove", "kind": "town", "need": 0, "maps": [[0, 1]], "center": 1, "stages": ["cherrygrove"] },
-          { "id": "route30", "kind": "route", "need": 1, "maps": [[0, 12]], "stages": ["route30"], "wild": [0, 12],
+          { "id": "route30", "kind": "route", "need": 2, "maps": [[0, 12]], "stages": ["route30"], "wild": [0, 12],
             "field": { "map": { "group": 0, "num": 12 }, "rect": { "x": 17, "y": 6, "w": 18, "h": 36 }, "player": [21, 31], "foe": [30, 31] } },
-          { "id": "route31", "kind": "route", "need": 2, "maps": [[0, 13]], "stages": ["route31"], "wild": [0, 13],
+          { "id": "route31", "kind": "route", "need": 3, "maps": [[0, 13]], "stages": ["route31"], "wild": [0, 13],
             "field": { "map": { "group": 0, "num": 13 }, "rect": { "x": 0, "y": 4, "w": 26, "h": 19 }, "player": [4, 10], "foe": [13, 16] } },
-          { "id": "violet", "kind": "town", "need": 3, "maps": [[0, 2], [3, 5]], "center": 1, "stages": ["violet-gym"] },
-          { "id": "sprout", "kind": "dungeon", "need": 3, "maps": [[24, 2], [24, 3], [24, 4]], "stages": ["sprout2", "sprout3"], "wild": [24, 3],
+          { "id": "violet", "kind": "town", "need": 4, "maps": [[0, 2], [3, 5]], "center": 1, "stages": ["violet-gym"] },
+          { "id": "sprout", "kind": "dungeon", "need": 4, "maps": [[24, 2], [24, 3], [24, 4]], "stages": ["sprout2", "sprout3"], "wild": [24, 3],
             "field": { "map": { "group": 24, "num": 3 }, "rect": { "x": 0, "y": 0, "w": 21, "h": 18 }, "player": [8, 15], "foe": [2, 9] } }
         ]
       }
     },
     "kanto-uv": {
       "rom": "uv", "beats": "story.beats.kanto-uv.json",
+      "parts": ["story.part.kanto-uv.k1k2.json", "story.part.kanto-uv.k3.json"],
       "sectionNames": { "offset": 4136108, "first": 88, "stride": 4 },
       "starters": { "level": 5, "species": [1, 4, 7], "setvarAt": [1481650, 1482165, 1482111] },
       "rival": { "forStarter": [1, 4, 7], "trainer": [328, 326, 327], "script": [1479716, 1479596, 1479839], "introAt": 1479461 },
@@ -136,6 +147,15 @@
           "entryWarp": 0,
           "trainers": [
             { "id": 0, "rival": "lab", "object": 8, "ai": "charge" }
+          ]
+        },
+        {
+          "id": "route22-rival",
+          "map": { "group": 3, "num": 41 },
+          "rect": { "x": 14, "y": 2, "w": 28, "h": 17 },
+          "entryCell": [39, 16],
+          "trainers": [
+            { "id": 0, "rival": "route22", "object": 1, "ai": "charge" }
           ]
         },
         {
@@ -176,15 +196,6 @@
           "objective": { "kind": "boss", "trainer": 0 },
           "trainers": [
             { "id": 414, "object": 1, "script": 1484192, "ai": "boss" }
-          ]
-        },
-        {
-          "id": "route22-rival",
-          "map": { "group": 3, "num": 41 },
-          "rect": { "x": 14, "y": 2, "w": 28, "h": 17 },
-          "entryCell": [39, 16],
-          "trainers": [
-            { "id": 0, "rival": "route22", "object": 1, "ai": "charge" }
           ]
         },
         {
@@ -295,7 +306,7 @@
             "field": { "map": { "group": 3, "num": 20 }, "rect": { "x": 2, "y": 52, "w": 12, "h": 26 }, "player": [7, 76], "foe": [9, 57] } },
           { "id": "viridian-forest", "kind": "dungeon", "need": 1, "maps": [[1, 0], [15, 0], [15, 3]], "stages": ["forest-east", "forest-north"], "wild": [1, 0],
             "field": { "map": { "group": 1, "num": 0 }, "rect": { "x": 34, "y": 25, "w": 18, "h": 26 }, "player": [43, 49], "foe": [48, 35] } },
-          { "id": "pewter", "kind": "town", "need": 3, "maps": [[3, 2], [6, 2]], "center": 1, "stages": ["pewter-liam", "pewter-brock"] },
+          { "id": "pewter", "kind": "town", "need": 4, "maps": [[3, 2], [6, 2]], "center": 1, "stages": ["pewter-liam", "pewter-brock"] },
           { "id": "route3", "kind": "route", "need": 6, "maps": [[3, 21]], "stages": ["route3-west", "route3-east"], "wild": [3, 21],
             "field": { "map": { "group": 3, "num": 21 }, "rect": { "x": 0, "y": 2, "w": 28, "h": 15 }, "player": [1, 10], "foe": [14, 9] } },
           { "id": "route4", "kind": "route", "need": 8, "maps": [[3, 22]], "wild": [3, 22],

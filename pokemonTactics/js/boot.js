@@ -31,8 +31,9 @@ import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
 import { deviceAfter, helpScreenOf, helpList, listText, guideRows, sideRoom, fullRoom } from './ctrlhelp.js';   // THE KEYS LIST + the Controls panel's guide
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
 import { buildCampaignGame } from './campaign_game.js';
+import { applyStoryParts, PART_FILE } from './story_parts.js';   // [story:parts]
 import { decodeSave, encodeSave } from './progress.js';
-import { fallbacks, HINTS, word, versionLabel } from './words.js';
+import { fallbacks, word, WORDS, HINTS, versionLabel } from './words.js';   // [genre:danger] (word)
 import { GAME_VERSION } from './version.js';
 import { meOf, patchOf, statsOf, bumpStats, parseStats, STATS_KEY } from './trainer.js';
 import { roomFromQuery } from './versus_link.js';
@@ -200,8 +201,9 @@ async function main() {
     const ready = body.dataset.state === 'ready';
     const side = ready && !pc && !touchPad && kh.device !== 'touch' ? sideRoomNow() : null, beside = !!(side && side.side);
     khPlace(pc ? 'full' : beside ? 'side' : 'below');
-    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: ready ? (touchPad ? 44 : stackBelow(window, beside ? [els.status] : [els.status, els.keys])) : 0 });
+    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: ready ? (touchPad ? Math.max(44, stackBelow(window, [els.status])) : stackBelow(window, beside ? [els.status] : [els.status, els.keys])) : 0 });
     if (beside) { canvas.style.width = side.scale.cssW + 'px'; canvas.style.height = side.scale.cssH + 'px'; hook.scale = side.scale; }
+    // (v2 playtest) the touch pad's hint: the pad's ROM line keeps a fixed height (index.html) and the picture leaves it
     if (pc) {
       const vw = document.documentElement.clientWidth, s = pcFullScale({ vw, vh: window.innerHeight, dpr: window.devicePixelRatio || 1 });
       canvas.style.width = s.cssW + 'px'; canvas.style.height = s.cssH + 'px'; canvas.style.left = s.left + 'px'; canvas.style.top = s.top + 'px';
@@ -628,6 +630,8 @@ async function main() {
     const asked = (r.effects || []).some((e) => e.type === 'save');
     const ok = writeSave(asked);
     if (asked) camp = C.saveResult(camp, ok);
+    { const mb = document.getElementById('bStart'), want = WORDS[['ow', 'card', 'chron'].includes(camp.scene) ? 'ariaMenuStory' : 'ariaMenuBattle'];   // (story) MENU's label follows what it does
+      if (mb && mb.getAttribute('aria-label') !== want) mb.setAttribute('aria-label', want); }
     if (audio && before) { try { const sc = camp.scene, inStage = sc === 'battle' || sc === 'quick', mode = inStage && model ? T.view(model).mode : null;
       // a press while the stage is still playing out (an attack, a message, a banner: mode 'busy' BEFORE the press) is no menu choice: no menu sound
       const bs = lastAction && (before.scene === 'battle' || before.scene === 'quick') ? C.stage(before) : null, wasBusy = !!(bs && bs.game.tactics.view(bs.model).mode === 'busy');
@@ -1029,11 +1033,17 @@ async function main() {
   let audioMod0 = null, bytes0 = null;
   async function start({ bytes, sha256, cached, verify }) {
     try {
-      const [manifest, storyManifest, textManifest] = await Promise.all([json(new URL('../stage.manifest.json', import.meta.url)), json(new URL('../story.manifest.json', import.meta.url)), json(new URL('../../pokemonarena/text_manifest.json', import.meta.url)).catch(() => null)]);
+      let [manifest, storyManifest, textManifest] = await Promise.all([json(new URL('../stage.manifest.json', import.meta.url)), json(new URL('../story.manifest.json', import.meta.url)), json(new URL('../../pokemonarena/text_manifest.json', import.meta.url)).catch(() => null)]);
       // (story) each zone's beat file (story.manifest.json regions[z].beats, e.g. story.beats.kanto-uv.json): a zone without one plays as before (the world
       // map only); ?story=0 loads none (tests)
-      const beatFiles = {};
+      let beatFiles = {};
       if (!/[?&]story=0\b/.test(location.search)) await Promise.all(Object.entries(storyManifest.regions || {}).filter(([, r]) => r && typeof r.beats === 'string').map(([z, r]) => json(new URL('../' + r.beats, import.meta.url)).then((b) => { if (b) beatFiles[z] = b; }).catch(() => null)));
+      // [story:parts] the zone's campaign written in parts (story.manifest.json regions[z].parts: story.part.<zone>.<part>.json or story.part.<name>.json,
+      // story_parts.js): their stages and world nodes always join the region (the campaign order); their chapters join the zone's beat file when it has
+      // one. A part that is missing or does not fit (its pinned seam is not the zone's end) is left out: the zone keeps the story it has
+      const partNames = Object.values(storyManifest.regions || {}).flatMap((r) => (r && Array.isArray(r.parts) ? r.parts : [])).filter((f) => typeof f === 'string').filter((f) => PART_FILE.test(f));
+      const parts = partNames.length ? (await Promise.all(partNames.map((f) => json(new URL('../' + f, import.meta.url)).catch(() => null)))).filter(Boolean) : [];
+      { const ap = applyStoryParts(storyManifest, beatFiles, parts); ({ storyManifest, beatFiles } = ap); if (ap.errors.length) console.warn('story parts left out', ap.errors); }
       G = buildCampaignGame({ rom: bytes, manifest, storyManifest, textManifest, beatFiles }); manifest0 = manifest; bytes0 = bytes;
       game = G.quick; C = G.C; T = game.tactics;
       { const zs = [savedZone(get(CAMP_KEY)), savedZone(get(HELD_KEY))]; if (zs.some((z) => z && G.romFor(z) === 'uv')) { els.bootText.textContent = 'Loading Pokemon Ultra Violet (your run is in Kanto)...'; await ensureUv((got, total) => { els.bar.value = got / total; els.bootText.textContent = 'Loading Ultra Violet  ' + mbs(got) + ' / ' + mbs(total) + ' MB'; }); } }

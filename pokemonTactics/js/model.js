@@ -1758,6 +1758,7 @@ export function createTactics(env) {
       if (v.info) { const span = 132 + 8 + v.info.types.length * 34; keep.push({ x: v.info.side === 1 ? VIEW_W - 2 - span : 2, y: (v.info.place === 'top' ? 10 : VIEW_H - 36) - 6, w: span, h: 38 }); }   // the window + its type badges
       if (v.menu) keep.push({ x: v.menu.x - 6, y: v.menu.y - 6, w: v.menu.w + 12, h: v.menu.rows.length * (v.menu.pitch || 16) + 12 });
       if (!VS && s.phase !== ME) keep.push({ x: 0, y: 0, w: VIEW_W, h: 26 });   // [tracker] the enemy phase's initiative strip (genre_screen.js: a window at y 4, 16 high + its frame) holds the top edge
+      if (v.menu && v.menu.why) { const w = v.menu.why; keep.push({ x: w.x - 6, y: w.y - 6, w: w.w + 12, h: w.h + 12 }); }   // the reason box beside the menu (NO TARGET + the reach)
       const box = (left, top) => ({ x: left ? 8 - 6 : VIEW_W - 8 - T.w - 6, y: (top ? 10 : VIEW_H - 10 - T.h) - 6, w: T.w + 12, h: T.h + 12 });
       const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
       const order4 = [[false, true], [false, false], [true, true], [true, false]];

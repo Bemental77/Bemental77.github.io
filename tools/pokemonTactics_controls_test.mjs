@@ -124,8 +124,10 @@ async function waitIdle(page) {
 }
 async function tapBtn(page, id) {
   const r = await page.eval(`(() => { const b = document.getElementById(${J(id)}).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
-  await page.tap(r.x, r.y); await sleep(90); await waitIdle(page);
-  return page.eval(`(() => { const m = ${H}.model(); return { mode: m.mode, cursor: m.cursor, ready: m.sim.units.filter((u) => u.side === 0 && u.alive && !u.acted).map((u) => u.cell) }; })()`);
+  const t0 = Date.now(); await page.tap(r.x, r.y); const held = Date.now() - t0; await sleep(90); await waitIdle(page);
+  // held: ms from sending touchStart to touchEnd's ack -- a tap held past the input layer's 400 ms repeat delay (pokemonarena/js/input.js) is a hold
+  // and may step twice: a loaded machine, not the pad (v2 suite: 667x375 read one cell off once and passed alone)
+  return { held, ...(await page.eval(`(() => { const m = ${H}.model(); return { mode: m.mode, cursor: m.cursor, ready: m.sim.units.filter((u) => u.side === 0 && u.alive && !u.acted).map((u) => u.cell) }; })()`)) };
 }
 
 async function taps(page, tag) {
@@ -155,11 +157,19 @@ async function taps(page, tag) {
   c.eq(a1.mode, 'select', tag + ' tap A on a unit: it is selected (its reach shows)');
   const a2 = await tapBtn(page, 'bB');
   c.eq(a2.mode, 'free', tag + ' tap B: the selection is cancelled');
-  const d0 = a2.cursor;
-  let d1 = await tapBtn(page, 'bRight'), back = 'bLeft';
-  if (d1.cursor === d0) { d1 = await tapBtn(page, 'bLeft'); back = 'bRight'; }
+  // the d-pad pair, taken again (at most 3 tries) only when a tap was held past the repeat delay: such a pair measures the machine, not the pad
+  let d0 = a2.cursor, d1 = null, d2 = null, tries = 0;
+  for (; tries < 3; tries++) {
+    if (tries) d0 = (await page.eval(`${H}.model().cursor`));
+    let back = 'bLeft';
+    d1 = await tapBtn(page, 'bRight');
+    if (d1.cursor === d0) { d1 = await tapBtn(page, 'bLeft'); back = 'bRight'; }
+    d2 = await tapBtn(page, back);
+    if (d1.held < 350 && d2.held < 350) break;
+    console.log(tag + ' d-pad pair retaken: a tap was held ' + Math.max(d1.held, d2.held) + ' ms (repeat delay 400)');
+  }
+  c.ok(tries < 3, tag + ' the d-pad pair was tapped quickly (under 350 ms a tap) in 3 tries', J([d1.held, d2.held]));
   c.ok(d1.cursor !== d0, tag + ' tap the d-pad: the cursor moves', J([d0, d1.cursor]));
-  const d2 = await tapBtn(page, back);
   c.eq(d2.cursor, d0, tag + ' tap the opposite arm: the cursor comes back');
   const turn = await page.eval(`(() => { const m = ${H}.model(); return { phase: m.sim.phase, turn: m.sim.turn, acted: m.sim.units.filter((u) => u.side === 0 && u.acted).length }; })()`);
   c.eq(turn, { phase: 0, turn: 1, acted: 0 }, tag + ' after every tap: still turn 1, player phase, nobody acted');

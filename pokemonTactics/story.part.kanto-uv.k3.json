@@ -1,0 +1,4215 @@
+{
+ "schema": 1,
+ "zone": "kanto-uv",
+ "part": "k3",
+ "order": 3,
+ "rom": "uv",
+ "engine": "frlg",
+ "stages": [
+  {
+   "id": "route20-east",
+   "map": {
+    "group": 3,
+    "num": 38
+   },
+   "rect": {
+    "x": 66,
+    "y": 2,
+    "w": 47,
+    "h": 16
+   },
+   "entryCell": [
+    70,
+    5
+   ],
+   "trainers": [
+    {
+     "id": 242,
+     "object": 7,
+     "script": 1750793
+    },
+    {
+     "id": 244,
+     "object": 8,
+     "script": 1750917
+    },
+    {
+     "id": 279,
+     "object": 9,
+     "script": 1751165
+    },
+    {
+     "id": 473,
+     "object": 6,
+     "script": 1751351
+    }
+   ],
+   "objective": {
+    "kind": "survive",
+    "turns": 10
+   }
+  },
+  {
+   "id": "route20-mid",
+   "map": {
+    "group": 3,
+    "num": 38
+   },
+   "rect": {
+    "x": 32,
+    "y": 2,
+    "w": 26,
+    "h": 15
+   },
+   "entryCell": [
+    56,
+    11
+   ],
+   "trainers": [
+    {
+     "id": 270,
+     "object": 10,
+     "script": 1750979
+    },
+    {
+     "id": 310,
+     "object": 4,
+     "script": 1751227
+    },
+    {
+     "id": 271,
+     "object": 3,
+     "script": 1751041
+    }
+   ],
+   "objective": {
+    "kind": "survive",
+    "turns": 8
+   }
+  },
+  {
+   "id": "route20-west",
+   "map": {
+    "group": 3,
+    "num": 38
+   },
+   "rect": {
+    "x": 8,
+    "y": 2,
+    "w": 26,
+    "h": 16
+   },
+   "entryCell": [
+    31,
+    13
+   ],
+   "trainers": [
+    {
+     "id": 243,
+     "object": 5,
+     "script": 1750855
+    },
+    {
+     "id": 472,
+     "object": 2,
+     "script": 1751289
+    },
+    {
+     "id": 272,
+     "object": 1,
+     "script": 1751103
+    }
+   ]
+  },
+  {
+   "id": "mansion-1f",
+   "map": {
+    "group": 1,
+    "num": 59
+   },
+   "rect": {
+    "x": 1,
+    "y": 3,
+    "w": 26,
+    "h": 26
+   },
+   "entryCell": [
+    8,
+    28
+   ],
+   "trainers": [
+    {
+     "id": 335,
+     "object": 1,
+     "script": 1450534
+    },
+    {
+     "id": 534,
+     "object": 5,
+     "script": 1450557
+    }
+   ],
+   "doors": [
+    1450514,
+    1450500
+   ]
+  },
+  {
+   "id": "mansion-2f",
+   "map": {
+    "group": 1,
+    "num": 60
+   },
+   "rect": {
+    "x": 0,
+    "y": 14,
+    "w": 19,
+    "h": 21
+   },
+   "entryCell": [
+    14,
+    30
+   ],
+   "trainers": [
+    {
+     "id": 216,
+     "object": 1,
+     "script": 1450634
+    }
+   ],
+   "doors": [
+    1450596,
+    1450625,
+    1450616,
+    1450586
+   ]
+  },
+  {
+   "id": "mansion-3f",
+   "map": {
+    "group": 1,
+    "num": 61
+   },
+   "rect": {
+    "x": 0,
+    "y": 3,
+    "w": 30,
+    "h": 19
+   },
+   "entryCell": [
+    9,
+    4
+   ],
+   "trainers": [
+    {
+     "id": 346,
+     "object": 2,
+     "script": 1450725
+    }
+   ],
+   "doors": [
+    1450693,
+    1450673,
+    1450663
+   ]
+  },
+  {
+   "id": "mansion-b1f",
+   "map": {
+    "group": 1,
+    "num": 62
+   },
+   "rect": {
+    "x": 13,
+    "y": 9,
+    "w": 25,
+    "h": 23
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 219,
+     "object": 2,
+     "script": 1450793
+    },
+    {
+     "id": 347,
+     "object": 3,
+     "script": 1450816
+    }
+   ],
+   "doors": [
+    1450784,
+    1450764,
+    1450764,
+    1450754
+   ]
+  },
+  {
+   "id": "cinnabar-gym-a",
+   "map": {
+    "group": 12,
+    "num": 0
+   },
+   "rect": {
+    "x": 13,
+    "y": 2,
+    "w": 17,
+    "h": 22
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 177,
+     "object": 2,
+     "script": 1497727
+    },
+    {
+     "id": 178,
+     "object": 3,
+     "script": 1497750
+    },
+    {
+     "id": 213,
+     "object": 1,
+     "script": 1497895
+    }
+   ],
+   "doors": [
+    1498058,
+    1498058,
+    1498088,
+    1498100,
+    1498333,
+    1498345,
+    1498555,
+    1498567,
+    1498770,
+    1498782,
+    1498985,
+    1498997,
+    1499200,
+    1499212,
+    1756935,
+    1497425
+   ]
+  },
+  {
+   "id": "cinnabar-gym-b",
+   "map": {
+    "group": 12,
+    "num": 0
+   },
+   "rect": {
+    "x": 0,
+    "y": 10,
+    "w": 22,
+    "h": 14
+   },
+   "entryCell": [
+    18,
+    22
+   ],
+   "trainers": [
+    {
+     "id": 214,
+     "object": 4,
+     "script": 1497939
+    },
+    {
+     "id": 179,
+     "object": 5,
+     "script": 1497794
+    },
+    {
+     "id": 180,
+     "object": 7,
+     "script": 1497851
+    },
+    {
+     "id": 215,
+     "object": 6,
+     "script": 1497983
+    }
+   ],
+   "doors": [
+    1498058,
+    1498058,
+    1498088,
+    1498100,
+    1498333,
+    1498345,
+    1498555,
+    1498567,
+    1498770,
+    1498782,
+    1498985,
+    1498997,
+    1499200,
+    1499212,
+    1756935,
+    1497425
+   ]
+  },
+  {
+   "id": "cinnabar-blaine",
+   "map": {
+    "group": 12,
+    "num": 0
+   },
+   "rect": {
+    "x": 0,
+    "y": 2,
+    "w": 12,
+    "h": 15
+   },
+   "entryCell": [
+    5,
+    14
+   ],
+   "trainers": [
+    {
+     "id": 419,
+     "object": 8,
+     "script": 1497569
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   },
+   "doors": [
+    1498058,
+    1498058,
+    1498088,
+    1498100,
+    1498333,
+    1498345,
+    1498555,
+    1498567,
+    1498770,
+    1498782,
+    1498985,
+    1498997,
+    1499200,
+    1499212,
+    1756935,
+    1497425
+   ]
+  },
+  {
+   "id": "viridian-gym-a",
+   "map": {
+    "group": 5,
+    "num": 1
+   },
+   "rect": {
+    "x": 0,
+    "y": 9,
+    "w": 20,
+    "h": 15
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 297,
+     "object": 5,
+     "script": 1482641
+    },
+    {
+     "id": 322,
+     "object": 3,
+     "script": 1482664
+    },
+    {
+     "id": 323,
+     "object": 6,
+     "script": 1482687
+    },
+    {
+     "id": 296,
+     "object": 4,
+     "script": 1482618
+    },
+    {
+     "id": 400,
+     "object": 2,
+     "script": 1482756
+    }
+   ]
+  },
+  {
+   "id": "viridian-gym-b",
+   "map": {
+    "group": 5,
+    "num": 1
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 16
+   },
+   "entryCell": [
+    16,
+    15
+   ],
+   "trainers": [
+    {
+     "id": 401,
+     "object": 9,
+     "script": 1482779
+    },
+    {
+     "id": 392,
+     "object": 7,
+     "script": 1482733
+    },
+    {
+     "id": 324,
+     "object": 1,
+     "script": 1482710
+    }
+   ]
+  },
+  {
+   "id": "viridian-giovanni",
+   "map": {
+    "group": 5,
+    "num": 1
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 10
+   },
+   "entryCell": [
+    16,
+    9
+   ],
+   "trainers": [
+    {
+     "id": 350,
+     "object": 8,
+     "script": 1482455
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "route22-rival2",
+   "map": {
+    "group": 3,
+    "num": 41
+   },
+   "rect": {
+    "x": 14,
+    "y": 2,
+    "w": 28,
+    "h": 17
+   },
+   "entryCell": [
+    39,
+    16
+   ],
+   "trainers": [
+    {
+     "id": 0,
+     "rival": "route22b",
+     "object": 1
+    }
+   ]
+  },
+  {
+   "id": "vroad-1f",
+   "map": {
+    "group": 1,
+    "num": 39
+   },
+   "rect": {
+    "x": 2,
+    "y": 0,
+    "w": 20,
+    "h": 21
+   },
+   "entryWarp": 1,
+   "trainers": [
+    {
+     "id": 406,
+     "object": 2,
+     "script": 1445732
+    },
+    {
+     "id": 396,
+     "object": 1,
+     "script": 1445755
+    }
+   ]
+  },
+  {
+   "id": "vroad-2f-west",
+   "map": {
+    "group": 1,
+    "num": 40
+   },
+   "rect": {
+    "x": 0,
+    "y": 1,
+    "w": 24,
+    "h": 20
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 167,
+     "object": 1,
+     "script": 1445943
+    },
+    {
+     "id": 325,
+     "object": 2,
+     "script": 1445966
+    }
+   ]
+  },
+  {
+   "id": "vroad-2f-east",
+   "map": {
+    "group": 1,
+    "num": 40
+   },
+   "rect": {
+    "x": 23,
+    "y": 1,
+    "w": 22,
+    "h": 20
+   },
+   "entryWarp": 8,
+   "trainers": [
+    {
+     "id": 298,
+     "object": 4,
+     "script": 1446035
+    },
+    {
+     "id": 287,
+     "object": 3,
+     "script": 1445989
+    },
+    {
+     "id": 290,
+     "object": 5,
+     "script": 1446012
+    }
+   ]
+  },
+  {
+   "id": "vroad-3f-west",
+   "map": {
+    "group": 1,
+    "num": 41
+   },
+   "rect": {
+    "x": 3,
+    "y": 8,
+    "w": 20,
+    "h": 12
+   },
+   "entryCell": [
+    5,
+    9
+   ],
+   "trainers": [
+    {
+     "id": 403,
+     "object": 4,
+     "script": 1446193
+    },
+    {
+     "id": 394,
+     "object": 3,
+     "script": 1446170
+    }
+   ]
+  },
+  {
+   "id": "vroad-3f-east",
+   "map": {
+    "group": 1,
+    "num": 41
+   },
+   "rect": {
+    "x": 19,
+    "y": 2,
+    "w": 26,
+    "h": 18
+   },
+   "entryWarp": 1,
+   "trainers": [
+    {
+     "id": 404,
+     "object": 2,
+     "script": 1446216
+    },
+    {
+     "id": 485,
+     "object": 11,
+     "script": 1446239
+    },
+    {
+     "id": 393,
+     "object": 1,
+     "script": 1446147
+    }
+   ]
+  },
+  {
+   "id": "lorelei",
+   "map": {
+    "group": 1,
+    "num": 75
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 13
+   },
+   "entryCell": [
+    6,
+    10
+   ],
+   "trainers": [
+    {
+     "id": 410,
+     "object": 1,
+     "script": 1451603,
+     "introAt": 1451585,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "bruno",
+   "map": {
+    "group": 1,
+    "num": 76
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 13
+   },
+   "entryCell": [
+    6,
+    10
+   ],
+   "trainers": [
+    {
+     "id": 411,
+     "object": 1,
+     "script": 1451875,
+     "introAt": 1451857,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "agatha",
+   "map": {
+    "group": 1,
+    "num": 77
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 13
+   },
+   "entryCell": [
+    6,
+    10
+   ],
+   "trainers": [
+    {
+     "id": 412,
+     "object": 1,
+     "script": 1452283,
+     "introAt": 1452265,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "lance",
+   "map": {
+    "group": 1,
+    "num": 78
+   },
+   "rect": {
+    "x": 0,
+    "y": 2,
+    "w": 20,
+    "h": 18
+   },
+   "entryCell": [
+    10,
+    18
+   ],
+   "trainers": [
+    {
+     "id": 413,
+     "object": 1,
+     "script": 1452683,
+     "introAt": 1452665,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "champion",
+   "map": {
+    "group": 1,
+    "num": 79
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 20
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 0,
+     "rival": "champion",
+     "object": 1
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   }
+  },
+  {
+   "id": "buried-alive",
+   "map": {
+    "group": 1,
+    "num": 94
+   },
+   "rect": {
+    "x": 2,
+    "y": 2,
+    "w": 20,
+    "h": 16
+   },
+   "entryWarp": 0,
+   "trainers": [
+    {
+     "id": 530,
+     "object": 1,
+     "script": 7625904,
+     "ai": "boss"
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 0
+   },
+   "side": true
+  },
+  {
+   "id": "sevii-bikers",
+   "map": {
+    "group": 3,
+    "num": 14
+   },
+   "rect": {
+    "x": 4,
+    "y": 16,
+    "w": 16,
+    "h": 16
+   },
+   "entryCell": [
+    9,
+    30
+   ],
+   "trainers": [
+    {
+     "id": 527,
+     "object": 4,
+     "script": 1473194
+    },
+    {
+     "id": 528,
+     "object": 5,
+     "script": 1473250
+    },
+    {
+     "id": 529,
+     "object": 6,
+     "script": 1473306
+    },
+    {
+     "id": 742,
+     "object": 3,
+     "script": 1473427
+    }
+   ],
+   "objective": {
+    "kind": "boss",
+    "trainer": 3
+   },
+   "side": true
+  },
+  {
+   "id": "bond-bridge-west",
+   "map": {
+    "group": 3,
+    "num": 48
+   },
+   "rect": {
+    "x": 22,
+    "y": 2,
+    "w": 20,
+    "h": 15
+   },
+   "entryCell": [
+    26,
+    13
+   ],
+   "trainers": [
+    {
+     "id": 523,
+     "object": 1,
+     "script": 1752933
+    },
+    {
+     "id": 519,
+     "object": 3,
+     "script": 1753057
+    },
+    {
+     "id": 561,
+     "object": 5,
+     "script": 1753181
+    }
+   ],
+   "side": true
+  },
+  {
+   "id": "bond-bridge-east",
+   "map": {
+    "group": 3,
+    "num": 48
+   },
+   "rect": {
+    "x": 49,
+    "y": 2,
+    "w": 30,
+    "h": 15
+   },
+   "entryCell": [
+    52,
+    13
+   ],
+   "trainers": [
+    {
+     "id": 559,
+     "object": 4,
+     "script": 1753119
+    },
+    {
+     "id": 558,
+     "object": 2,
+     "script": 1752995
+    },
+    {
+     "id": 560,
+     "object": 6,
+     "script": 1753243
+    }
+   ],
+   "side": true
+  }
+ ],
+ "rivals": {
+  "route22b": {
+   "trainer": [
+    437,
+    435,
+    436
+   ],
+   "script": [
+    1475791,
+    1475769,
+    1475780
+   ],
+   "introAt": 1475657
+  },
+  "champion": {
+   "trainer": [
+    440,
+    438,
+    439
+   ],
+   "script": [
+    1453275,
+    1453253,
+    1453264
+   ],
+   "introAt": 1453235
+  }
+ },
+ "nodes": [
+  {
+   "id": "route21",
+   "kind": "route",
+   "need": "route20-east",
+   "maps": [
+    [
+     3,
+     40
+    ],
+    [
+     3,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "route20",
+   "kind": "route",
+   "need": "route20-east",
+   "maps": [
+    [
+     3,
+     38
+    ]
+   ],
+   "gridBox": [
+    9,
+    14,
+    4,
+    1
+   ],
+   "stages": [
+    "route20-east",
+    "route20-mid",
+    "route20-west"
+   ]
+  },
+  {
+   "id": "seafoam",
+   "kind": "dungeon",
+   "need": "route20-mid",
+   "maps": [
+    [
+     1,
+     83
+    ],
+    [
+     1,
+     84
+    ],
+    [
+     1,
+     85
+    ],
+    [
+     1,
+     86
+    ],
+    [
+     1,
+     87
+    ]
+   ],
+   "wild": [
+    1,
+    85
+   ],
+   "field": {
+    "map": {
+     "group": 1,
+     "num": 87
+    },
+    "rect": {
+     "x": 6,
+     "y": 1,
+     "w": 18,
+     "h": 12
+    },
+    "player": [
+     12,
+     10
+    ],
+    "foe": [
+     9,
+     2
+    ]
+   }
+  },
+  {
+   "id": "cinnabar",
+   "kind": "town",
+   "need": "mansion-1f",
+   "maps": [
+    [
+     3,
+     8
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     5
+    ]
+   ],
+   "stages": [
+    "cinnabar-gym-a",
+    "cinnabar-gym-b",
+    "cinnabar-blaine"
+   ]
+  },
+  {
+   "id": "cinnabar-mansion",
+   "kind": "dungeon",
+   "need": "mansion-1f",
+   "gridBox": [
+    3,
+    14,
+    1,
+    1
+   ],
+   "maps": [
+    [
+     1,
+     59
+    ],
+    [
+     1,
+     60
+    ],
+    [
+     1,
+     61
+    ],
+    [
+     1,
+     62
+    ]
+   ],
+   "stages": [
+    "mansion-1f",
+    "mansion-2f",
+    "mansion-3f",
+    "mansion-b1f"
+   ]
+  },
+  {
+   "id": "viridian",
+   "extend": true,
+   "stages": [
+    "viridian-gym-a",
+    "viridian-gym-b",
+    "viridian-giovanni"
+   ]
+  },
+  {
+   "id": "route22",
+   "extend": true,
+   "stages": [
+    "route22-rival2"
+   ]
+  },
+  {
+   "id": "victory-road",
+   "kind": "dungeon",
+   "need": "vroad-1f",
+   "maps": [
+    [
+     3,
+     42
+    ],
+    [
+     1,
+     39
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     1,
+     41
+    ],
+    [
+     28,
+     0
+    ]
+   ],
+   "stages": [
+    "vroad-1f",
+    "vroad-2f-west",
+    "vroad-2f-east",
+    "vroad-3f-west",
+    "vroad-3f-east"
+   ]
+  },
+  {
+   "id": "indigo",
+   "kind": "town",
+   "need": "lorelei",
+   "maps": [
+    [
+     3,
+     9
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     1,
+     75
+    ],
+    [
+     1,
+     76
+    ],
+    [
+     1,
+     77
+    ],
+    [
+     1,
+     78
+    ],
+    [
+     1,
+     79
+    ],
+    [
+     1,
+     80
+    ]
+   ],
+   "stages": [
+    "lorelei",
+    "bruno",
+    "agatha",
+    "lance",
+    "champion"
+   ]
+  },
+  {
+   "id": "route25",
+   "kind": "route",
+   "need": "nugget-bridge",
+   "maps": [
+    [
+     3,
+     44
+    ],
+    [
+     30,
+     0
+    ],
+    [
+     30,
+     1
+    ]
+   ],
+   "field": {
+    "map": {
+     "group": 30,
+     "num": 1
+    },
+    "rect": {
+     "x": 5,
+     "y": 13,
+     "w": 20,
+     "h": 12
+    },
+    "player": [
+     16,
+     22
+    ],
+    "foe": [
+     11,
+     20
+    ]
+   }
+  },
+  {
+   "id": "vermilion",
+   "extend": true,
+   "kind": "town",
+   "need": "cerulean-misty",
+   "maps": [
+    [
+     3,
+     5
+    ],
+    [
+     9,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "pokemon-tower",
+   "extend": true,
+   "kind": "dungeon",
+   "need": "buried-alive",
+   "maps": [
+    [
+     1,
+     94
+    ]
+   ],
+   "stages": [
+    "buried-alive"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "seafoam",
+   "title": {
+    "section": 139
+   },
+   "walk": false,
+   "node": "route20",
+   "start": null,
+   "area": [],
+   "when": {
+    "flag": 2084,
+    "set": true
+   },
+   "until": {
+    "all": [
+     {
+      "flag": 1522,
+      "set": true
+     },
+     {
+      "flag": 1524,
+      "set": true
+     },
+     {
+      "flag": 1559,
+      "set": true
+     },
+     {
+      "flag": 1753,
+      "set": true
+     },
+     {
+      "flag": 1550,
+      "set": true
+     },
+     {
+      "flag": 1590,
+      "set": true
+     },
+     {
+      "flag": 1551,
+      "set": true
+     },
+     {
+      "flag": 1523,
+      "set": true
+     },
+     {
+      "flag": 1752,
+      "set": true
+     },
+     {
+      "flag": 1552,
+      "set": true
+     }
+    ]
+   },
+   "requires": [],
+   "stages": [
+    "route20-east",
+    "route20-mid",
+    "route20-west"
+   ],
+   "beats": [
+    {
+     "id": "route20-east",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 38
+     },
+     "trigger": {
+      "object": 7
+     },
+     "stage": "route20-east",
+     "alt": [
+      {
+       "object": 8
+      },
+      {
+       "object": 9
+      },
+      {
+       "object": 6
+      }
+     ]
+    },
+    {
+     "id": "route20-mid",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 38
+     },
+     "trigger": {
+      "object": 10
+     },
+     "stage": "route20-mid",
+     "alt": [
+      {
+       "object": 4
+      },
+      {
+       "object": 3
+      }
+     ],
+     "requires": [
+      "route20-east"
+     ]
+    },
+    {
+     "id": "route20-west",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 38
+     },
+     "trigger": {
+      "object": 5
+     },
+     "stage": "route20-west",
+     "alt": [
+      {
+       "object": 2
+      },
+      {
+       "object": 1
+      }
+     ],
+     "requires": [
+      "route20-mid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "articuno",
+   "optional": true,
+   "title": {
+    "section": 139
+   },
+   "walk": true,
+   "node": "seafoam",
+   "start": {
+    "map": {
+     "group": 1,
+     "num": 87
+    },
+    "x": 9,
+    "y": 3,
+    "dir": "up"
+   },
+   "area": [
+    [
+     1,
+     87
+    ]
+   ],
+   "until": {
+    "flag": 702,
+    "set": true
+   },
+   "requires": [
+    "seafoam"
+   ],
+   "beats": [
+    {
+     "id": "articuno",
+     "kind": "scene",
+     "map": {
+      "group": 1,
+      "num": 87
+     },
+     "trigger": {
+      "object": 3
+     },
+     "catchHook": "articuno"
+    }
+   ]
+  },
+  {
+   "id": "mansion",
+   "title": {
+    "section": 135
+   },
+   "walk": false,
+   "node": "cinnabar-mansion",
+   "start": null,
+   "area": [],
+   "until": {
+    "all": [
+     {
+      "flag": 1615,
+      "set": true
+     },
+     {
+      "flag": 1814,
+      "set": true
+     },
+     {
+      "flag": 1496,
+      "set": true
+     },
+     {
+      "flag": 1626,
+      "set": true
+     },
+     {
+      "flag": 1499,
+      "set": true
+     },
+     {
+      "flag": 1627,
+      "set": true
+     }
+    ]
+   },
+   "requires": [
+    "seafoam"
+   ],
+   "stages": [
+    "mansion-1f",
+    "mansion-2f",
+    "mansion-3f",
+    "mansion-b1f"
+   ],
+   "beats": [
+    {
+     "id": "mansion-1f",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 59
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "mansion-1f"
+    },
+    {
+     "id": "mansion-2f",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 60
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "mansion-2f"
+    },
+    {
+     "id": "mansion-3f",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 61
+     },
+     "trigger": {
+      "object": 2
+     },
+     "stage": "mansion-3f"
+    },
+    {
+     "id": "mansion-b1f",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 62
+     },
+     "trigger": {
+      "object": 2
+     },
+     "stage": "mansion-b1f"
+    }
+   ]
+  },
+  {
+   "id": "secret-key",
+   "title": {
+    "section": 135
+   },
+   "walk": true,
+   "node": "cinnabar-mansion",
+   "start": {
+    "map": {
+     "group": 1,
+     "num": 62
+    },
+    "x": 4,
+    "y": 7,
+    "dir": "right"
+   },
+   "area": [
+    [
+     1,
+     62
+    ]
+   ],
+   "until": {
+    "flag": 424,
+    "set": true
+   },
+   "requires": [
+    "mansion"
+   ],
+   "gates": [
+    "cinnabar-gym-a"
+   ],
+   "beats": [
+    {
+     "id": "secret-key",
+     "kind": "scene",
+     "map": {
+      "group": 1,
+      "num": 62
+     },
+     "trigger": {
+      "object": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "cinnabar",
+   "title": {
+    "section": 96
+   },
+   "walk": true,
+   "node": "cinnabar",
+   "start": {
+    "map": {
+     "group": 3,
+     "num": 8
+    },
+    "x": 20,
+    "y": 6,
+    "dir": "up"
+   },
+   "area": [
+    [
+     3,
+     8
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     12,
+     2
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     12,
+     4
+    ]
+   ],
+   "until": {
+    "flag": 2086,
+    "set": true
+   },
+   "requires": [
+    "secret-key"
+   ],
+   "stages": [
+    "cinnabar-gym-a",
+    "cinnabar-gym-b",
+    "cinnabar-blaine"
+   ],
+   "beats": [
+    {
+     "id": "cinnabar-sign",
+     "kind": "town",
+     "map": {
+      "group": 3,
+      "num": 8
+     },
+     "trigger": {
+      "bg": 0
+     },
+     "optional": true
+    },
+    {
+     "id": "cinnabar-gym-a",
+     "kind": "battle",
+     "map": {
+      "group": 12,
+      "num": 0
+     },
+     "trigger": {
+      "object": 2
+     },
+     "stage": "cinnabar-gym-a",
+     "alt": [
+      {
+       "object": 3
+      },
+      {
+       "object": 1
+      }
+     ]
+    },
+    {
+     "id": "cinnabar-gym-b",
+     "kind": "battle",
+     "map": {
+      "group": 12,
+      "num": 0
+     },
+     "trigger": {
+      "object": 4
+     },
+     "stage": "cinnabar-gym-b",
+     "alt": [
+      {
+       "object": 5
+      },
+      {
+       "object": 6
+      },
+      {
+       "object": 7
+      }
+     ],
+     "requires": [
+      "cinnabar-gym-a"
+     ]
+    },
+    {
+     "id": "blaine",
+     "kind": "battle",
+     "map": {
+      "group": 12,
+      "num": 0
+     },
+     "trigger": {
+      "object": 8
+     },
+     "stage": "cinnabar-blaine",
+     "requires": [
+      "cinnabar-gym-b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viridian-gym",
+   "title": {
+    "section": 89
+   },
+   "walk": false,
+   "node": "viridian",
+   "start": null,
+   "area": [],
+   "when": {
+    "all": [
+     {
+      "flag": 2081,
+      "set": true
+     },
+     {
+      "flag": 2082,
+      "set": true
+     },
+     {
+      "flag": 2083,
+      "set": true
+     },
+     {
+      "flag": 2084,
+      "set": true
+     },
+     {
+      "flag": 2085,
+      "set": true
+     },
+     {
+      "flag": 2086,
+      "set": true
+     }
+    ]
+   },
+   "until": {
+    "flag": 2087,
+    "set": true
+   },
+   "requires": [
+    "cinnabar"
+   ],
+   "stages": [
+    "viridian-gym-a",
+    "viridian-gym-b",
+    "viridian-giovanni"
+   ],
+   "beats": [
+    {
+     "id": "viridian-gym-a",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 1
+     },
+     "trigger": {
+      "object": 5
+     },
+     "stage": "viridian-gym-a"
+    },
+    {
+     "id": "viridian-gym-b",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 1
+     },
+     "trigger": {
+      "object": 9
+     },
+     "stage": "viridian-gym-b"
+    },
+    {
+     "id": "giovanni",
+     "kind": "battle",
+     "map": {
+      "group": 5,
+      "num": 1
+     },
+     "trigger": {
+      "object": 8
+     },
+     "stage": "viridian-giovanni"
+    }
+   ]
+  },
+  {
+   "id": "rival-road",
+   "title": {
+    "section": 122
+   },
+   "walk": false,
+   "node": "route22",
+   "start": null,
+   "area": [],
+   "until": {
+    "var": 16468,
+    "op": ">=",
+    "value": 4
+   },
+   "requires": [
+    "viridian-gym"
+   ],
+   "stages": [
+    "route22-rival2"
+   ],
+   "beats": [
+    {
+     "id": "route22-rival2",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 41
+     },
+     "trigger": {
+      "coord": 3
+     },
+     "stage": "route22-rival2",
+     "alt": [
+      {
+       "coord": 4
+      },
+      {
+       "coord": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "victory-road",
+   "title": {
+    "section": 132
+   },
+   "walk": false,
+   "node": "victory-road",
+   "start": null,
+   "area": [],
+   "until": {
+    "all": [
+     {
+      "flag": 1686,
+      "set": true
+     },
+     {
+      "flag": 1676,
+      "set": true
+     },
+     {
+      "flag": 1447,
+      "set": true
+     },
+     {
+      "flag": 1605,
+      "set": true
+     },
+     {
+      "flag": 1578,
+      "set": true
+     },
+     {
+      "flag": 1567,
+      "set": true
+     },
+     {
+      "flag": 1570,
+      "set": true
+     },
+     {
+      "flag": 1683,
+      "set": true
+     },
+     {
+      "flag": 1674,
+      "set": true
+     },
+     {
+      "flag": 1684,
+      "set": true
+     },
+     {
+      "flag": 1765,
+      "set": true
+     },
+     {
+      "flag": 1673,
+      "set": true
+     }
+    ]
+   },
+   "requires": [
+    "rival-road"
+   ],
+   "stages": [
+    "vroad-1f",
+    "vroad-2f-west",
+    "vroad-2f-east",
+    "vroad-3f-west",
+    "vroad-3f-east"
+   ],
+   "beats": [
+    {
+     "id": "vroad-1f",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 39
+     },
+     "trigger": {
+      "object": 2
+     },
+     "stage": "vroad-1f"
+    },
+    {
+     "id": "vroad-2f-west",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 40
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "vroad-2f-west"
+    },
+    {
+     "id": "vroad-2f-east",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 40
+     },
+     "trigger": {
+      "object": 4
+     },
+     "stage": "vroad-2f-east"
+    },
+    {
+     "id": "vroad-3f-west",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 41
+     },
+     "trigger": {
+      "object": 4
+     },
+     "stage": "vroad-3f-west"
+    },
+    {
+     "id": "vroad-3f-east",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 41
+     },
+     "trigger": {
+      "object": 2
+     },
+     "stage": "vroad-3f-east"
+    }
+   ]
+  },
+  {
+   "id": "league",
+   "title": {
+    "section": 137
+   },
+   "walk": true,
+   "node": "indigo",
+   "start": {
+    "map": {
+     "group": 13,
+     "num": 0
+    },
+    "x": 4,
+    "y": 10,
+    "dir": "up"
+   },
+   "area": [
+    [
+     3,
+     9
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     1,
+     75
+    ],
+    [
+     1,
+     76
+    ],
+    [
+     1,
+     77
+    ],
+    [
+     1,
+     78
+    ],
+    [
+     1,
+     79
+    ],
+    [
+     1,
+     80
+    ]
+   ],
+   "until": {
+    "seen": "hall-of-fame"
+   },
+   "requires": [
+    "victory-road"
+   ],
+   "stages": [
+    "lorelei",
+    "bruno",
+    "agatha",
+    "lance",
+    "champion"
+   ],
+   "beats": [
+    {
+     "id": "league-gate",
+     "kind": "town",
+     "map": {
+      "group": 13,
+      "num": 0
+     },
+     "trigger": {
+      "object": 4
+     },
+     "optional": true
+    },
+    {
+     "id": "lorelei",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 75
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "lorelei"
+    },
+    {
+     "id": "bruno",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 76
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "bruno",
+     "requires": [
+      "lorelei"
+     ]
+    },
+    {
+     "id": "agatha",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 77
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "agatha",
+     "requires": [
+      "bruno"
+     ]
+    },
+    {
+     "id": "lance",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 78
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "lance",
+     "requires": [
+      "agatha"
+     ]
+    },
+    {
+     "id": "champion",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 79
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16385,
+       "value": 0
+      }
+     },
+     "stage": "champion",
+     "requires": [
+      "lance"
+     ]
+    },
+    {
+     "id": "hall-of-fame",
+     "kind": "scene",
+     "map": {
+      "group": 1,
+      "num": 80
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16385,
+       "value": 0
+      }
+     },
+     "requires": [
+      "champion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mew",
+   "optional": true,
+   "title": {
+    "section": 125
+   },
+   "walk": true,
+   "node": "route25",
+   "start": {
+    "map": {
+     "group": 30,
+     "num": 1
+    },
+    "x": 11,
+    "y": 21,
+    "dir": "up"
+   },
+   "area": [
+    [
+     30,
+     1
+    ]
+   ],
+   "until": {
+    "flag": 512,
+    "set": true
+   },
+   "requires": [
+    "cerulean"
+   ],
+   "beats": [
+    {
+     "id": "mew",
+     "kind": "scene",
+     "map": {
+      "group": 30,
+      "num": 1
+     },
+     "trigger": {
+      "object": 1
+     },
+     "catchHook": "mew"
+    }
+   ]
+  },
+  {
+   "id": "four-points",
+   "optional": true,
+   "title": {
+    "section": 173
+   },
+   "walk": true,
+   "node": "vermilion",
+   "start": {
+    "map": {
+     "group": 9,
+     "num": 7
+    },
+    "x": 2,
+    "y": 5,
+    "dir": "up"
+   },
+   "area": [
+    [
+     9,
+     7
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     43,
+     0
+    ],
+    [
+     43,
+     1
+    ],
+    [
+     43,
+     2
+    ],
+    [
+     43,
+     3
+    ],
+    [
+     43,
+     4
+    ],
+    [
+     43,
+     5
+    ],
+    [
+     43,
+     6
+    ],
+    [
+     43,
+     7
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     43,
+     9
+    ],
+    [
+     43,
+     10
+    ],
+    [
+     43,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     43,
+     13
+    ],
+    [
+     43,
+     14
+    ],
+    [
+     43,
+     15
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     43,
+     17
+    ],
+    [
+     43,
+     18
+    ],
+    [
+     43,
+     19
+    ],
+    [
+     43,
+     20
+    ],
+    [
+     44,
+     0
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     44,
+     2
+    ],
+    [
+     44,
+     3
+    ],
+    [
+     44,
+     4
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     44,
+     6
+    ],
+    [
+     44,
+     7
+    ],
+    [
+     44,
+     8
+    ],
+    [
+     44,
+     9
+    ],
+    [
+     44,
+     10
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     44,
+     12
+    ],
+    [
+     44,
+     13
+    ],
+    [
+     44,
+     14
+    ],
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     16
+    ]
+   ],
+   "until": {
+    "seen": "letter-friend"
+   },
+   "requires": [
+    "cerulean"
+   ],
+   "beats": [
+    {
+     "id": "letter",
+     "kind": "town",
+     "map": {
+      "group": 9,
+      "num": 7
+     },
+     "trigger": {
+      "object": 4
+     }
+    },
+    {
+     "id": "letter-friend",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 12
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "letter"
+     ]
+    },
+    {
+     "id": "isle-sign",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 2
+     },
+     "trigger": {
+      "bg": 0
+     },
+     "optional": true
+    },
+    {
+     "id": "isle-mayors",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 18
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "land-deed",
+   "optional": true,
+   "title": {
+    "section": 173
+   },
+   "walk": true,
+   "node": "vermilion",
+   "start": {
+    "map": {
+     "group": 43,
+     "num": 0
+    },
+    "x": 8,
+    "y": 5,
+    "dir": "down"
+   },
+   "area": [
+    [
+     9,
+     7
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     43,
+     0
+    ],
+    [
+     43,
+     1
+    ],
+    [
+     43,
+     2
+    ],
+    [
+     43,
+     3
+    ],
+    [
+     43,
+     4
+    ],
+    [
+     43,
+     5
+    ],
+    [
+     43,
+     6
+    ],
+    [
+     43,
+     7
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     43,
+     9
+    ],
+    [
+     43,
+     10
+    ],
+    [
+     43,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     43,
+     13
+    ],
+    [
+     43,
+     14
+    ],
+    [
+     43,
+     15
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     43,
+     17
+    ],
+    [
+     43,
+     18
+    ],
+    [
+     43,
+     19
+    ],
+    [
+     43,
+     20
+    ],
+    [
+     44,
+     0
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     44,
+     2
+    ],
+    [
+     44,
+     3
+    ],
+    [
+     44,
+     4
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     44,
+     6
+    ],
+    [
+     44,
+     7
+    ],
+    [
+     44,
+     8
+    ],
+    [
+     44,
+     9
+    ],
+    [
+     44,
+     10
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     44,
+     12
+    ],
+    [
+     44,
+     13
+    ],
+    [
+     44,
+     14
+    ],
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     16
+    ]
+   ],
+   "until": {
+    "flag": 520,
+    "set": true
+   },
+   "requires": [
+    "four-points"
+   ],
+   "beats": [
+    {
+     "id": "land-deed",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 14
+     },
+     "trigger": {
+      "object": 1
+     }
+    },
+    {
+     "id": "isle-gate",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 1
+     },
+     "trigger": {
+      "object": 0
+     },
+     "optional": true
+    }
+   ],
+   "when": {
+    "flag": 573,
+    "set": true
+   }
+  },
+  {
+   "id": "meteor-site",
+   "optional": true,
+   "title": {
+    "section": 157
+   },
+   "walk": true,
+   "node": "vermilion",
+   "start": {
+    "map": {
+     "group": 43,
+     "num": 0
+    },
+    "x": 8,
+    "y": 5,
+    "dir": "down"
+   },
+   "area": [
+    [
+     9,
+     7
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     43,
+     0
+    ],
+    [
+     43,
+     1
+    ],
+    [
+     43,
+     2
+    ],
+    [
+     43,
+     3
+    ],
+    [
+     43,
+     4
+    ],
+    [
+     43,
+     5
+    ],
+    [
+     43,
+     6
+    ],
+    [
+     43,
+     7
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     43,
+     9
+    ],
+    [
+     43,
+     10
+    ],
+    [
+     43,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     43,
+     13
+    ],
+    [
+     43,
+     14
+    ],
+    [
+     43,
+     15
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     43,
+     17
+    ],
+    [
+     43,
+     18
+    ],
+    [
+     43,
+     19
+    ],
+    [
+     43,
+     20
+    ],
+    [
+     44,
+     0
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     44,
+     2
+    ],
+    [
+     44,
+     3
+    ],
+    [
+     44,
+     4
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     44,
+     6
+    ],
+    [
+     44,
+     7
+    ],
+    [
+     44,
+     8
+    ],
+    [
+     44,
+     9
+    ],
+    [
+     44,
+     10
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     44,
+     12
+    ],
+    [
+     44,
+     13
+    ],
+    [
+     44,
+     14
+    ],
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     16
+    ]
+   ],
+   "until": {
+    "flag": 518,
+    "set": true
+   },
+   "requires": [
+    "four-points"
+   ],
+   "beats": [
+    {
+     "id": "haunted-forest",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 3
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "meteor-rocks",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 5
+     },
+     "trigger": {
+      "bg": 0
+     }
+    },
+    {
+     "id": "jirachi-egg",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 6
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "meteor-rocks"
+     ]
+    }
+   ],
+   "when": {
+    "flag": 2087,
+    "set": true
+   }
+  },
+  {
+   "id": "catacombs",
+   "optional": true,
+   "title": {
+    "section": 156
+   },
+   "walk": true,
+   "node": "vermilion",
+   "start": {
+    "map": {
+     "group": 43,
+     "num": 0
+    },
+    "x": 8,
+    "y": 5,
+    "dir": "down"
+   },
+   "area": [
+    [
+     9,
+     7
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     43,
+     0
+    ],
+    [
+     43,
+     1
+    ],
+    [
+     43,
+     2
+    ],
+    [
+     43,
+     3
+    ],
+    [
+     43,
+     4
+    ],
+    [
+     43,
+     5
+    ],
+    [
+     43,
+     6
+    ],
+    [
+     43,
+     7
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     43,
+     9
+    ],
+    [
+     43,
+     10
+    ],
+    [
+     43,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     43,
+     13
+    ],
+    [
+     43,
+     14
+    ],
+    [
+     43,
+     15
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     43,
+     17
+    ],
+    [
+     43,
+     18
+    ],
+    [
+     43,
+     19
+    ],
+    [
+     43,
+     20
+    ],
+    [
+     44,
+     0
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     44,
+     2
+    ],
+    [
+     44,
+     3
+    ],
+    [
+     44,
+     4
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     44,
+     6
+    ],
+    [
+     44,
+     7
+    ],
+    [
+     44,
+     8
+    ],
+    [
+     44,
+     9
+    ],
+    [
+     44,
+     10
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     44,
+     12
+    ],
+    [
+     44,
+     13
+    ],
+    [
+     44,
+     14
+    ],
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     16
+    ]
+   ],
+   "until": {
+    "any": [
+     {
+      "flag": 525,
+      "set": true
+     },
+     {
+      "flag": 526,
+      "set": true
+     },
+     {
+      "flag": 527,
+      "set": true
+     }
+    ]
+   },
+   "requires": [
+    "land-deed"
+   ],
+   "beats": [
+    {
+     "id": "catacombs-gate",
+     "kind": "town",
+     "map": {
+      "group": 44,
+      "num": 2
+     },
+     "trigger": {
+      "object": 0
+     },
+     "alt": [
+      {
+       "coord": 0
+      }
+     ]
+    },
+    {
+     "id": "regi",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 11
+     },
+     "trigger": {
+      "bg": 0
+     },
+     "catchHook": "regi"
+    }
+   ]
+  },
+  {
+   "id": "dread-mountain",
+   "optional": true,
+   "title": {
+    "section": 171
+   },
+   "walk": true,
+   "node": "vermilion",
+   "start": {
+    "map": {
+     "group": 43,
+     "num": 0
+    },
+    "x": 8,
+    "y": 5,
+    "dir": "down"
+   },
+   "area": [
+    [
+     9,
+     7
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     43,
+     0
+    ],
+    [
+     43,
+     1
+    ],
+    [
+     43,
+     2
+    ],
+    [
+     43,
+     3
+    ],
+    [
+     43,
+     4
+    ],
+    [
+     43,
+     5
+    ],
+    [
+     43,
+     6
+    ],
+    [
+     43,
+     7
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     43,
+     9
+    ],
+    [
+     43,
+     10
+    ],
+    [
+     43,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     43,
+     13
+    ],
+    [
+     43,
+     14
+    ],
+    [
+     43,
+     15
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     43,
+     17
+    ],
+    [
+     43,
+     18
+    ],
+    [
+     43,
+     19
+    ],
+    [
+     43,
+     20
+    ],
+    [
+     44,
+     0
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     44,
+     2
+    ],
+    [
+     44,
+     3
+    ],
+    [
+     44,
+     4
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     44,
+     6
+    ],
+    [
+     44,
+     7
+    ],
+    [
+     44,
+     8
+    ],
+    [
+     44,
+     9
+    ],
+    [
+     44,
+     10
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     44,
+     12
+    ],
+    [
+     44,
+     13
+    ],
+    [
+     44,
+     14
+    ],
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     16
+    ]
+   ],
+   "until": {
+    "all": [
+     {
+      "flag": 529,
+      "set": true
+     },
+     {
+      "flag": 537,
+      "set": true
+     },
+     {
+      "flag": 550,
+      "set": true
+     }
+    ]
+   },
+   "requires": [
+    "land-deed"
+   ],
+   "beats": [
+    {
+     "id": "rayquaza",
+     "kind": "town",
+     "map": {
+      "group": 44,
+      "num": 11
+     },
+     "trigger": {
+      "object": 1
+     },
+     "catchHook": "rayquaza"
+    },
+    {
+     "id": "fossil-maniac",
+     "kind": "town",
+     "map": {
+      "group": 44,
+      "num": 12
+     },
+     "trigger": {
+      "object": 3
+     },
+     "optional": true
+    },
+    {
+     "id": "groudon",
+     "kind": "town",
+     "map": {
+      "group": 44,
+      "num": 13
+     },
+     "trigger": {
+      "object": 1
+     },
+     "catchHook": "groudon"
+    },
+    {
+     "id": "kyogre",
+     "kind": "town",
+     "map": {
+      "group": 44,
+      "num": 14
+     },
+     "trigger": {
+      "object": 1
+     },
+     "catchHook": "kyogre"
+    },
+    {
+     "id": "fossil-lab",
+     "kind": "town",
+     "map": {
+      "group": 43,
+      "num": 20
+     },
+     "trigger": {
+      "object": 1
+     },
+     "optional": true,
+     "alt": [
+      {
+       "object": 2
+      }
+     ]
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "flag": 2083,
+      "set": true
+     },
+     {
+      "flag": 2085,
+      "set": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "guardian-meadow",
+   "optional": true,
+   "title": {
+    "section": 172
+   },
+   "walk": true,
+   "node": "vermilion",
+   "start": {
+    "map": {
+     "group": 43,
+     "num": 0
+    },
+    "x": 8,
+    "y": 5,
+    "dir": "down"
+   },
+   "area": [
+    [
+     9,
+     7
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     43,
+     0
+    ],
+    [
+     43,
+     1
+    ],
+    [
+     43,
+     2
+    ],
+    [
+     43,
+     3
+    ],
+    [
+     43,
+     4
+    ],
+    [
+     43,
+     5
+    ],
+    [
+     43,
+     6
+    ],
+    [
+     43,
+     7
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     43,
+     9
+    ],
+    [
+     43,
+     10
+    ],
+    [
+     43,
+     11
+    ],
+    [
+     43,
+     12
+    ],
+    [
+     43,
+     13
+    ],
+    [
+     43,
+     14
+    ],
+    [
+     43,
+     15
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     43,
+     17
+    ],
+    [
+     43,
+     18
+    ],
+    [
+     43,
+     19
+    ],
+    [
+     43,
+     20
+    ],
+    [
+     44,
+     0
+    ],
+    [
+     44,
+     1
+    ],
+    [
+     44,
+     2
+    ],
+    [
+     44,
+     3
+    ],
+    [
+     44,
+     4
+    ],
+    [
+     44,
+     5
+    ],
+    [
+     44,
+     6
+    ],
+    [
+     44,
+     7
+    ],
+    [
+     44,
+     8
+    ],
+    [
+     44,
+     9
+    ],
+    [
+     44,
+     10
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     44,
+     12
+    ],
+    [
+     44,
+     13
+    ],
+    [
+     44,
+     14
+    ],
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     16
+    ]
+   ],
+   "until": {
+    "all": [
+     {
+      "flag": 545,
+      "set": true
+     },
+     {
+      "var": 16541,
+      "op": ">=",
+      "value": 4
+     }
+    ]
+   },
+   "requires": [
+    "dread-mountain"
+   ],
+   "beats": [
+    {
+     "id": "latias",
+     "kind": "town",
+     "map": {
+      "group": 44,
+      "num": 15
+     },
+     "trigger": {
+      "object": 1
+     },
+     "catchHook": "latias"
+    },
+    {
+     "id": "latios",
+     "kind": "town",
+     "map": {
+      "group": 44,
+      "num": 16
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      }
+     ],
+     "catchHook": "latios"
+    }
+   ],
+   "when": {
+    "flag": 2092,
+    "set": true
+   }
+  },
+  {
+   "id": "sevii",
+   "optional": true,
+   "title": {
+    "section": 143
+   },
+   "walk": true,
+   "node": "cinnabar",
+   "start": {
+    "map": {
+     "group": 3,
+     "num": 8
+    },
+    "x": 14,
+    "y": 12,
+    "dir": "down"
+   },
+   "area": [
+    [
+     3,
+     8
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     32,
+     1
+    ],
+    [
+     32,
+     2
+    ],
+    [
+     32,
+     3
+    ],
+    [
+     32,
+     4
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     1
+    ],
+    [
+     33,
+     2
+    ],
+    [
+     33,
+     3
+    ],
+    [
+     33,
+     4
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     34,
+     0
+    ],
+    [
+     34,
+     1
+    ],
+    [
+     34,
+     2
+    ],
+    [
+     34,
+     3
+    ],
+    [
+     34,
+     4
+    ],
+    [
+     34,
+     5
+    ],
+    [
+     34,
+     6
+    ],
+    [
+     34,
+     7
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     2,
+     34
+    ],
+    [
+     3,
+     48
+    ],
+    [
+     3,
+     49
+    ],
+    [
+     1,
+     109
+    ],
+    [
+     3,
+     45
+    ],
+    [
+     3,
+     46
+    ],
+    [
+     3,
+     47
+    ],
+    [
+     2,
+     57
+    ],
+    [
+     1,
+     96
+    ],
+    [
+     1,
+     97
+    ],
+    [
+     1,
+     98
+    ],
+    [
+     1,
+     99
+    ],
+    [
+     1,
+     100
+    ],
+    [
+     1,
+     101
+    ],
+    [
+     1,
+     102
+    ],
+    [
+     1,
+     103
+    ],
+    [
+     1,
+     104
+    ],
+    [
+     1,
+     105
+    ],
+    [
+     1,
+     106
+    ],
+    [
+     1,
+     107
+    ],
+    [
+     1,
+     108
+    ]
+   ],
+   "until": {
+    "var": 16497,
+    "op": ">=",
+    "value": 4
+   },
+   "requires": [
+    "cinnabar"
+   ],
+   "when": {
+    "var": 16497,
+    "op": ">=",
+    "value": 1
+   },
+   "stages": [
+    "sevii-bikers",
+    "bond-bridge-west",
+    "bond-bridge-east"
+   ],
+   "beats": [
+    {
+     "id": "bill-cinnabar",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 8
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16497,
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "bill-waits",
+     "kind": "town",
+     "map": {
+      "group": 12,
+      "num": 5
+     },
+     "trigger": {
+      "object": 7
+     },
+     "optional": true
+    },
+    {
+     "id": "one-island",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 12
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16501,
+       "value": 2
+      }
+     },
+     "requires": [
+      "bill-cinnabar"
+     ]
+    },
+    {
+     "id": "celio",
+     "kind": "scene",
+     "map": {
+      "group": 32,
+      "num": 0
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16502,
+       "value": 0
+      }
+     },
+     "requires": [
+      "one-island"
+     ]
+    },
+    {
+     "id": "lostelle-daddy",
+     "kind": "scene",
+     "map": {
+      "group": 33,
+      "num": 0
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16505,
+       "value": 0
+      }
+     },
+     "requires": [
+      "celio"
+     ]
+    },
+    {
+     "id": "bikers-boss",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 14
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      },
+      {
+       "coord": 7
+      }
+     ],
+     "requires": [
+      "lostelle-daddy"
+     ]
+    },
+    {
+     "id": "bikers",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 14
+     },
+     "trigger": {
+      "coord": 4
+     },
+     "stage": "sevii-bikers",
+     "alt": [
+      {
+       "coord": 5
+      },
+      {
+       "coord": 6
+      },
+      {
+       "coord": 8
+      },
+      {
+       "coord": 9
+      }
+     ],
+     "requires": [
+      "bikers-boss"
+     ]
+    },
+    {
+     "id": "bond-bridge-west",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 48
+     },
+     "trigger": {
+      "object": 1
+     },
+     "stage": "bond-bridge-west",
+     "alt": [
+      {
+       "object": 3
+      },
+      {
+       "object": 5
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "bond-bridge-east",
+     "kind": "battle",
+     "map": {
+      "group": 3,
+      "num": 48
+     },
+     "trigger": {
+      "object": 4
+     },
+     "stage": "bond-bridge-east",
+     "alt": [
+      {
+       "object": 2
+      },
+      {
+       "object": 6
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "lostelle",
+     "kind": "scene",
+     "map": {
+      "group": 1,
+      "num": 109
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "bikers"
+     ]
+    },
+    {
+     "id": "lostelle-home",
+     "kind": "scene",
+     "map": {
+      "group": 33,
+      "num": 0
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16505,
+       "value": 2
+      }
+     },
+     "requires": [
+      "lostelle"
+     ]
+    },
+    {
+     "id": "meteorite",
+     "kind": "town",
+     "map": {
+      "group": 33,
+      "num": 0
+     },
+     "trigger": {
+      "object": 1
+     },
+     "requires": [
+      "lostelle-home"
+     ]
+    },
+    {
+     "id": "celio-done",
+     "kind": "scene",
+     "map": {
+      "group": 32,
+      "num": 0
+     },
+     "trigger": {
+      "coord": 0
+     },
+     "alt": [
+      {
+       "coord": 1
+      },
+      {
+       "coord": 2
+      },
+      {
+       "coord": 3
+      }
+     ],
+     "requires": [
+      "meteorite"
+     ]
+    },
+    {
+     "id": "cinnabar-return",
+     "kind": "scene",
+     "map": {
+      "group": 3,
+      "num": 8
+     },
+     "trigger": {
+      "mapScript": {
+       "type": 2,
+       "var": 16497,
+       "value": 3
+      }
+     },
+     "requires": [
+      "celio-done"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buried-alive",
+   "optional": true,
+   "title": {
+    "section": 140
+   },
+   "walk": true,
+   "node": "pokemon-tower",
+   "start": {
+    "map": {
+     "group": 1,
+     "num": 94
+    },
+    "x": 11,
+    "y": 15,
+    "dir": "up"
+   },
+   "area": [
+    [
+     1,
+     94
+    ]
+   ],
+   "until": {
+    "flag": 1810,
+    "set": true
+   },
+   "requires": [],
+   "when": {
+    "flag": 573,
+    "set": true
+   },
+   "stages": [
+    "buried-alive"
+   ],
+   "beats": [
+    {
+     "id": "buried-alive",
+     "kind": "battle",
+     "map": {
+      "group": 1,
+      "num": 94
+     },
+     "trigger": {
+      "bg": 1
+     },
+     "stage": "buried-alive"
+    }
+   ]
+  }
+ ]
+}

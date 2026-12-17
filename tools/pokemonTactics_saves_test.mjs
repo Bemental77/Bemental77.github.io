@@ -25,7 +25,10 @@ function toTitleRow(m, id) { for (let i = 0; i < 12 && C.titleRows(m)[m.cur].id 
 /** NEW GAME -> (zone) JOHTO -> (CLASSIC / CASUAL: the default) -> the first starter -> YES */
 function newRun(seed = 3) { let m = C.init({ seed }); m = C.press(m, 'a').model; if (m.scene === 'zone') m = C.press(m, 'a').model; if (m.scene === 'fmode') m = C.press(m, 'a').model; return press(m, 'a', 'a'); }
 function walkTo(m, id) {
-  const n = G.region.nodes.find((x) => x.id === id);
+  // (v2 merge) a stage id names the node that holds it (stage 0, the friend's battle, is on the start node: already there, A opens its menu)
+  const si = story.stages.findIndex((s) => s.id === id);
+  const n = G.region.nodes.find((x) => x.id === id) || G.region.nodes.find((x) => (x.stages || []).some((s) => s === si || s === id));
+  if (m.scene === 'world' && m.run && m.run.at === n.id && !m.wmenu) return C.press(m, 'a').model;
   m = C.pointer(m, { kind: 'click', x: n.cx, y: n.cy }).model;
   for (let i = 0; i < 400 && m.scene === 'world' && m.walk; i++) m = C.tick(m).model;
   return m;
@@ -108,24 +111,28 @@ const savedOf = (m) => { const r = C.saveRecord(m); return decodeSave(pack, enco
   c.eq(v0 && v0.time, word('playTime0', { a: 0, b: 5 }), 'F155: minutes under 10 keep two digits (TIME 0:05)');
 }
 
-/* ---------------------------------------------------------------- F172: stages saved by id; 4 -> 5 -> 6 -> 7; a changed stage drops its battle */
+/* ---------------------------------------------------------------- F172: stages saved by id; 4 -> 5 -> 6 -> 7 -> 8; a changed stage drops its battle */
 {
   const m = newRun();
   const r = C.saveRecord(m).record;
   const raw = JSON.parse(encodeSave(r.run, null, 1));
   c.eq(raw.v, SAVE_SCHEMA, 'F172: the save is schema ' + SAVE_SCHEMA);
-  c.eq(SAVE_SCHEMA, 7, 'F172: schema 7 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens)');
-  for (const v of [4, 5, 6]) {
+  c.eq(SAVE_SCHEMA, 8, 'F172: schema 8 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens; 8 = the story track\'s stage order)');
+  // (v2 merge) a schema 4-7 Johto save counts in the order before the friend's battle (stage 0 since schema 8): a run with no Johto story state
+  // (this one: the world-map campaign) is renumbered + 1 (progress.js REORDER_8); everything else as it was
+  for (const v of [4, 5, 6, 7]) {
     const old = JSON.parse(JSON.stringify(raw)); old.v = v; delete old.run.last; delete old.run.time; delete old.run.box;
     const dv = decodeSave(pack, JSON.stringify(old), story.stages.length, SW);
-    c.ok(dv && dv.migrated && dv.run.cleared === old.run.cleared, 'F172: a schema-' + v + ' save still loads (migrated; its stages by index, as they were)', J(dv && [dv.migrated, dv.run.cleared]));
+    c.ok(dv && dv.migrated && dv.run.cleared === old.run.cleared + (old.run.story && old.run.story.johto ? 0 : 1), 'F172: a schema-' + v + ' save still loads (migrated; its stages renumbered into the schema-8 order)', J(dv && [dv.migrated, dv.run.cleared]));
   }
   // a save whose last cleared stage is named by id: the index follows the id
   const run2 = cl(r.run); run2.cleared = 1; run2.last = story.stages[0].id;
   const d = decodeSave(pack, encodeSave(run2, null, 1), story.stages.length, SW);
   c.eq(d && d.run.cleared, 1, 'F172: run.last (a stage id) restores cleared');
   // a story battle saved against a stage whose manifest changed is set aside, not replayed into a different stage
-  let b = walkTo(newRun(), story.stages[0].id); b = C.press(b, 'a').model; for (let g = 0; g < 20 && b.cur !== b.run.roster.length; g++) b = C.press(b, 'right').model; b = C.press(b, 'a').model;
+  // (v2 merge) stage 0 is the friend's battle on the start node (New Bark): the run is already there, A opens its menu, A its stage row
+  const n0 = G.region.nodes.find((x) => (x.stages || []).some((s) => s === 0 || s === story.stages[0].id)).id;
+  let b = newRun(); if (b.run.at !== n0) b = walkTo(b, n0); b = C.press(b, 'a').model; if (b.scene === 'world') b = C.press(b, 'a').model; for (let g = 0; g < 20 && b.cur !== b.run.roster.length; g++) b = C.press(b, 'right').model; b = C.press(b, 'a').model;
   c.eq(b.scene, 'battle', 'F172: a story battle is running');
   const rb = C.saveRecord(b).record;
   c.ok(rb.battle && rb.battle.stageId === story.stages[0].id && /^[0-9a-f]{8}$/.test(rb.battle.sum), 'F172: the battle is saved with its stage id and the stage\'s manifest sum', J(rb.battle && [rb.battle.stageId, rb.battle.sum]));
@@ -347,7 +354,7 @@ function journey(seed, k) {
 async function browserPart(page) {
   const H = 'window.__tacticsHub';
   const boot = async (pg, url) => { await pg.navigate(url); const st = await pg.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 120000 }); c.eq(st, 'ready', 'browser: the page boots to ready', await pg.eval(`${H}.error`)); await sleep(300); };
-  const URL0 = BASE + '/pokemonTactics/?seed=3';
+  const URL0 = BASE + '/pokemonTactics/?story=0&seed=3';
   await boot(page, URL0);
   await page.eval(`localStorage.clear()`);
   // F173: three refused saves in a row keep three backups (.bad, .bad.2, .bad.3), newest first

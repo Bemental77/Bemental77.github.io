@@ -94,7 +94,7 @@ export const CGEOM = Object.freeze({
   yesNo: Object.freeze({ x: 180, y: 78, w: 44, pitch: 16 }),                                  // above the message box's right end (HGSS), never a sliver beside it (F142)
   ask: Object.freeze({ x: 172, y: 74, w: 56, pitch: 16 }),                                   // a NO / YES window over the message box (erase, recruit, release)
   wmenu: Object.freeze({ x: 6, y: 26, w: 124, pitch: 16, max: 7 }),                         // a node's menu: 7 rows on screen, the rest scroll
-  wprev: Object.freeze({ x: 134, y: 26, w: 100, h: 40 }),                                    // the stage under the cursor: objective, foes, levels
+  wprev: Object.freeze({ x: 142, y: 26, w: 92, h: 40 }),                                     // the stage under the cursor: objective, foes, levels (its ROM frame meets the menu's, never over CLEAR)
   detail: Object.freeze({ x: 4, w: 232, h: 50 }),                                            // RECRUIT: the candidate's types, stats, moves (under the grid)
   card: Object.freeze({ tabs: Object.freeze({ x: 180, y: 6, w: 54, h: 18 }), moves: Object.freeze({ x: 6, y: 28, w: 228, pitch: 18 }) }),
   swap: Object.freeze({ x: 56, y: 6, w: 58, h: 18 }),                                       // the summary's SWAP chip (the top row: header | SWAP | SUPPORT | page tab)
@@ -164,6 +164,11 @@ export function createCampaign(host) {
       addMember(species, level) { if (c.run && c.run.roster.length < MAX_ROSTER && pack.species[species]) c.run.roster.push(newMember(pack, species, level)); },
       heal() { if (c.run) for (const m of c.run.roster) delete m.hp; },
       toDeploy(i) { toDeploy(c, { kind: 'story', stage: i, node: nodeOfStage(region, i) }); },
+      // [story:legend] a legendary's battle from the overworld: a WILD battle of the ROM's Pokemon on the chapter node's field (the recruit offer after
+      // it is the catch until tactics-catch lands: CATCH HOOK)
+      // [story:k3] opts.field (optional): the battle's own field cut from the overworld map the Pokemon stands on (story_mode.js legendField), kept with
+      // the battle (saved, resumed); without one, the node's WILD field. [story:full-2] opts.recruit false: the Tower ghost (no recruit)
+      toWild(nodeId, foes, { recruit = true, field = null } = {}) { const i = NODES.findIndex((n) => n.id === nodeId); if (i < 0 || (!field && !region.nodes[i].field)) return false; toDeploy(c, { kind: 'wild', node: i, foes, ...(recruit ? {} : { noRecruit: 1 }) /* [story:full-2] the Tower ghost: no recruit */, ...(field ? { field: clone(field) } : {}) }); return true; },
       toWorld(open) { c.ow = null; toWorld(c, open); },
     };
   }
@@ -172,14 +177,17 @@ export function createCampaign(host) {
   const use = (c) => { useId(zoneOf(c)); ME = (c && c.me && c.me.name) || ''; c0Starter = (c && c.run && c.run.starter) || 0; if (host.setPlayer) host.setPlayer(ME); };
   const extraWild = (entry, s) => extraFoes(entry, region, s);
   useId(ORD()[0]);
+  // [story:side] a SIDE STAGE (story.manifest.json stage `side: true`, written by a story part): a side chapter's battle -- fought when its side
+  // chapter reaches it, whatever the campaign's `cleared`, and winning it never moves `cleared` (the main story's order stays the ROM's)
+  const sideStage = (i) => !!(story && story.stages[i] && story.stages[i].entry && story.stages[i].entry.side === true);
   const idxOf = (id) => { const i = NODES.findIndex((n) => n.id === id); return i < 0 ? region.start : i; };
   const memo = new Map();
   function stageGameOf(b, starter) {
-    const cx = { dex: b.dex || null, barred: [...BARRED].sort((x, y) => x - y), dungeon: NODES[idxOf(b.node)] ? NODES[idxOf(b.node)].kind === 'dungeon' : false };   // [catch] the battle's dex snapshot, the barred species, a dungeon map
-    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0) + '|' + (b.feat || []).join(',') + '|' + JSON.stringify(cx);   // [genre:campaign] (plain) [rules:features] (feat) [catch] (cx)
+    const cx = { dex: b.dex || null, barred: [...new Set([...BARRED, ...(b.noRecruit && Array.isArray(b.foes) ? b.foes.map((f) => f.species) : [])])].sort((x, y) => x - y) /* (v2+v1) the Tower ghost is no catch either */, dungeon: NODES[idxOf(b.node)] ? NODES[idxOf(b.node)].kind === 'dungeon' : false };   // [catch] the battle's dex snapshot, the barred species, a dungeon map
+    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + JSON.stringify(b.field || null) /* [story:k3] */ + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0) + '|' + (b.feat || []).join(',') + '|' + JSON.stringify(cx);   // [genre:campaign] (plain) [rules:features] (feat) [catch] (cx)
     let g = memo.get(key);
     if (!g) {
-      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx);   // [rules:features] (b.feat)   // [genre:campaign] (plain) [catch] (cx)
+      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx, b.field || null /* [story:k3] */) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx);   // [rules:features] (b.feat)   // [genre:campaign] (plain) [catch] (cx)
       memo.set(key, g); if (memo.size > 3) memo.delete(memo.keys().next().value);
     }
     return g;
@@ -295,7 +303,7 @@ export function createCampaign(host) {
   /** The rows of node i's menu: its story stages up to the next one (the next one first when it waits here), WILD, CENTER, PARTY, SAVE, TITLE. */
   function menuRows(c, i) {
     const n = NODES[i], rows = [];
-    if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word('storyRow') });
+    if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word(ch.optional ? 'storySide' : 'storyRow') });   // [story:parts] a side chapter's row
     for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: stageTitle(s), place: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
     if (n.center) rows.push({ id: 'center', label: word('center') }, { id: 'box', label: word('box') });     // (saves track) the BOX
@@ -395,7 +403,7 @@ export function createCampaign(host) {
       if (action === 'b') { c.wmenu = null; return; }
       if (action !== 'a' && action !== 'start') return;
       const r = rows[c.wmenu.cursor];
-      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx, { atNode: true }); }
+      if (r.id === 'story') { c.wmenu = null; SM().enterNode(c, n0(c), storyApi(c), fx, { atNode: true, chapter: r.chapter }); }
       else if (r.id === 'stage') toDeploy(c, { kind: 'story', stage: r.stage, node: here(c) });
       else if (r.id === 'wild') encounter(c, here(c), fx);
       else if (r.id === 'center') { for (const m of c.run.roster) delete m.hp; c.scene = 'center'; c.wmenu = null; fx.push({ type: 'heal' }); if (SHOP) c.run.center = NODES[here(c)].id; /* [mart] the Escape Rope's way back */ }
@@ -468,6 +476,9 @@ export function createCampaign(host) {
     const b = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}), feat: RULE_FEATURES.slice() /* [rules:features] a new battle: this build's */ };
     if (p.kind !== 'wild') { b.stageId = story.stages[p.stage].id; b.sum = sumOf(JSON.stringify(story.stages[p.stage].entry)); }   // (schema 6) the stage by id + its checksum
     if (p.kind === 'wild') b.foes = clone(p.foes);
+    if (p.kind === 'wild' && p.field) b.field = clone(p.field);   // [story:k3]
+    if (p.kind !== 'wild' && sideStage(p.stage)) b.side = 1;     // [story:side] kept with the battle (progress.js)
+    if (p.noRecruit) b.noRecruit = 1;   // [story:full-2] (not saved: a resumed battle offers its recruit)
     if (RULE_FEATURES.includes('catch')) b.dex = dexOf(c.run).caught;   // [catch] the dex as it is now (the Repeat Ball)
     return b;
   }
@@ -482,6 +493,7 @@ export function createCampaign(host) {
     } catch (_e) { return { battle: p.kind === 'wild' ? 'wild' : 'trainer', foeLv: 0, myLv: 0 }; }
   }
   function startBattle(c, p, deploy, seed, opts = null) {   // (tfix-4) opts.skipIntro: a RETRY starts at the send-out (F166)
+    c.caught = null;   // [story:k3]
     c.battle = battleOf(c, p, deploy, seed);          // [track-b]
     c.prep = null;
     if (featOn({ feat: c.battle.feat }, 'catch')) c.run = seeAll(c.run, stageGameOf(c.battle, c.run.starter).units.filter((u) => u.side === 1).map((u) => u.species));   // [catch] its foes are seen
@@ -500,11 +512,13 @@ export function createCampaign(host) {
     c.battle.feat = Array.isArray(b.commands) && b.commands.length ? (b.genre && Array.isArray(b.genre.ft) ? b.genre.ft.slice() : []) : RULE_FEATURES.slice();
     if (!c.battle.feat.includes('sup')) for (const m of c.battle.roster) delete m.bond;   // [track-b:support] played without supports (saved before them): no bonds
     if (Array.isArray(b.dex)) c.battle.dex = b.dex.slice();   // [catch] the dex the battle began with (the Repeat Ball replays the same)
+    if (b.kind === 'wild' && b.field) c.battle.field = clone(b.field);   // [story:k3]
+    if (b.side === 1) c.battle.side = 1;                                  // [story:side]
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands, genre: b.genre || null /* [genre:core] */ });
     c.inner = prefs(stageGameOf(c.battle, c.run.starter).tactics, c.inner, c);   // [genre:tempo]
     c.scene = 'battle'; c.lost = null;
   }
-  const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined });
+  const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined, ...(b.field ? { field: clone(b.field) } : {}) });   // [story:k3] (field)
   function stageSeed(c) { c.seed = nextSeed(c.seed); return c.seed; }
   // [trackA:fainting] the picker opens on CASUAL (what every run before it played)
   function toFaintMode(c) { c.scene = 'fmode'; c.cur = FAINT_MODES.indexOf(c.faint || DEFAULT_MODE); c.confirm = null; }
@@ -587,7 +601,7 @@ export function createCampaign(host) {
     c.caughtUi = r3 ? keepCatches(c, end) : null;
     // RECRUIT ONE (no 'catch'): offered also with a full party (the pick then goes to the BOX, and the screen says so); none once the BOX is full as well
     const room = c.run.roster.length < MAX_ROSTER || (c.run.box || []).length < MAX_BOX;
-    const opts = !r3 && room ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
+    const opts = !r3 && room && !b.noRecruit /* [story:full-2] */ ? (wild ? wildRecruitOptions(b.foes, BARRED) : recruitOptions(g.trainers, BARRED)) : [];
     c.recruit = opts.length ? { options: opts, cursor: opts.length } : null;        // the cursor starts on SKIP: a mashed A never recruits (F97)
     const defeat = [...fallenText /* [trackA:fainting] */, ...(wild ? [] : g.trainers.map((t) => t.defeat).filter(Boolean))].join('\\p');
     // (C2) who speaks each page: the trainer's ROM class + name (the message's name plate); a fallen member's line (CLASSIC) has no plate
@@ -602,12 +616,13 @@ export function createCampaign(host) {
       if (c.pages) c.pages.lines.push(...pl); else { c.pages = { lines: pl, i: 0, then: 'gain' }; c.scene = 'story'; }
     }
     // [mart] end
-    if (!wild) { c.run.cleared = Math.max(c.run.cleared, b.stage + 1); c.run.last = story.stages[c.run.cleared - 1].id; }
+    if (!wild && !sideStage(b.stage)) { c.run.cleared = Math.max(c.run.cleared, b.stage + 1); c.run.last = story.stages[c.run.cleared - 1].id; }   // [story:side] a side stage never moves the campaign on
     if (!wild && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle); if (c.owBattle) c.owResult = 'won'; }
     // the stage is over: the run stands on its node and carries every reward NOW; the screens still to show are c.reward's (the save keeps them,
     // so a reload resumes on these screens, never back in the battle: F167)
     c.run.at = b.node;
     c.reward = { kind: b.kind, stage: b.stage, node: b.node, ow: c.owBattle ? 1 : 0 };
+    if (wild && SM() && c.owBattle) c.owResult = 'won';               // [story:legend] the overworld's legendary battle: the script goes on
     c.cur = 0;
     c.gain.turns = c.inner && c.inner.sim ? c.inner.sim.turn | 0 : 0;
   }
@@ -662,6 +677,8 @@ export function createCampaign(host) {
     if (!end || !(end.caught && end.caught.length)) return null;
     const r = placeCatches(c.run, end.caught, pack, (m) => STATS(m).maxHp);
     c.run = r.run;
+    // [story:k3] (merge v3b) a story wild battle's Pokemon caught on the board is CAUGHT for the ROM's script (B_OUTCOME_CAUGHT: LATIAS, then LATIOS)
+    if (c.battle && c.battle.kind === 'wild') { const sp = (c.battle.foes || []).map((f) => f.species), hit = end.caught.find((e) => sp.includes(e.species)); if (hit) c.caught = hit.species; }
     return { list: r.placed, i: 0, cur: 1, ask: true };   // [catch-fix] the cursor starts on NO: A held through the catch never drops a keyboard player into the text entry
   }
   /** The rule feature 'catch', a battle lost or left (RETREAT, TIME UP, an escape item): what it caught and the bag as it left it are kept (RULES.md "Catching"); the
@@ -1171,6 +1188,7 @@ export function createCampaign(host) {
             if (!c.run.region || !REG[c.run.region]) c.run.region = ORD()[0];
             use(c);
             if (!c.run.at) c.run.at = NODES[region.start].id;
+            if (SM() && c.run.story && c.run.story[RID]) { const ran = SM().catchUp(c.run); if (ran.length) fx.push({ type: 'storyCaughtUp', beats: ran }); }   // (v2 playtest) a won stage's battle beat never played (v1's world-map Route 22 rival)
             if (c.saved.battle) {
               const b = c.saved.battle;
               // [genre:campaign] begin -- a saved battle that no longer replays costs that battle, never the run: back on the map where it was fought
@@ -1336,6 +1354,7 @@ export function createCampaign(host) {
             // a full party: the recruit goes to the BOX (a Center's PC), and the map says so
             if (c.run.roster.length < MAX_ROSTER) c.run.roster.push(m); else { c.run.box = [...(c.run.box || []), m]; boxed = true; }
             fx.push({ type: 'recruit', species: o.species, box: boxed });
+            c.caught = o.species;   // [story:k3] caught: the ROM script's battle outcome
           }
           finishStage(c); fx.push({ type: 'stageClear' });
           if (boxed) c.wmsg = [word('partyFull'), word('sentToBox')];
@@ -1597,28 +1616,7 @@ export function createCampaign(host) {
         }
         return v;
       }
-      case 'world': {
-        const cl = c.run.cleared, at = here(c);
-        const marks = SM() ? SM().marks(c) : new Set();
-        v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(marks.has(n.id) ? { story: true } : {}), ...(n.pin ? { pin: true } : {}) }));
-        v.cursorNode = c.walk ? -1 : c.wsel;
-        v.header = NODES[c.walk ? c.walk.path[c.walk.path.length - 1] : c.wsel].name;
-        v.marker = { ...markerOf(c), species: c.run.roster[0].species };
-        if (c.me && Number.isInteger(c.me.gfx)) v.marker.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
-        v.walking = !!c.walk;
-        v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
-        // the objective (F38 / F63): NEXT: the place and the stage the story waits on
-        if (!c.wmenu && !c.walk && cl < N) { const k = nodeOfStage(region, cl); v.next = { label: word('nextGoal'), place: NODES[k] ? NODES[k].name : '', title: stageTitle(cl), node: k }; }
-        if (c.wmenu) {
-          const rows = menuRows(c, at), g = CGEOM.wmenu, top = Math.max(0, Math.min(c.wmenu.top | 0, Math.max(0, rows.length - g.max))), shown = rows.slice(top, top + g.max);
-          v.menu = { rows: shown, cursor: c.wmenu.cursor - top, top, total: rows.length, up: top > 0, down: top + g.max < rows.length, ...g };
-          v.hits = shown.map((_, k) => ({ kind: 'row', i: top + k, x: g.x, y: g.y + k * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
-          const r = rows[c.wmenu.cursor];
-          if (r && r.id === 'stage') v.preview = { ...stagePreview(c, r.stage), ...CGEOM.wprev };
-        }
-        if (c.wmsg) v.msg = c.wmsg.slice();
-        return v;
-      }
+      case 'world': return worldView(c, v);
       case 'profile': {
         const P = c.prof, d = P.draft, G = CGEOM.prof, L = host.looks;
         const run = c.run || (c.saved && c.saved.run) || null;
@@ -1878,9 +1876,40 @@ export function createCampaign(host) {
         if (c.scene === 'battle' && c.me && Number.isInteger(c.me.front) && v.inner.banner && v.inner.banner.side === 0 && c.inner.sim && c.inner.sim.turn === 1) v.intro = { front: c.me.front, name: c.me.name };
         return v;
       }
-      case 'ow': case 'card': case 'chron': return SM() ? SM().view(c, v, { word: wordOf }) : v;
+      case 'ow': case 'card': case 'chron': {
+        // [v2] a chapter card that leads to the world map (the chapter is fought from its nodes, story_mode.js card(c, a, 'world')) is drawn over the
+        // world map, as every other card is drawn over its overworld (it used to be drawn on a blank white picture)
+        const bg = c.scene === 'card' && c.card && c.card.then === 'world' && !c.ow && c.run ? worldView(c, { ...v, scene: 'world', hits: [] }) : null;
+        const out = SM() ? SM().view(c, v, { word: wordOf }) : v;
+        if (bg) { delete bg.hits; delete bg.menu; delete bg.msg; delete bg.next; delete bg.preview; out.worldBg = bg; }
+        return out;
+      }
       default: return v;
     }
+  }
+
+  /** The world map's view fields (scene 'world'; [v2] also the backdrop of a card that leads to it) */
+  function worldView(c, v) {
+    const cl = c.run.cleared, at = here(c);
+    const marks = SM() ? SM().marks(c) : new Set();
+    v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(marks.has(n.id) ? { story: true } : {}), ...(n.pin ? { pin: true } : {}) }));
+    v.cursorNode = c.walk ? -1 : c.wsel;
+    v.header = NODES[c.walk ? c.walk.path[c.walk.path.length - 1] : c.wsel].name;
+    v.marker = { ...markerOf(c), species: c.run.roster[0].species };
+    if (c.me && Number.isInteger(c.me.gfx)) v.marker.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
+    v.walking = !!c.walk;
+    v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
+    // the objective (F38 / F63): NEXT: the place and the stage the story waits on
+    if (!c.wmenu && !c.walk && cl < N) { const k = nodeOfStage(region, cl); v.next = { label: word('nextGoal'), place: NODES[k] ? NODES[k].name : '', title: stageTitle(cl), node: k }; }
+    if (c.wmenu) {
+      const rows = menuRows(c, at), g = CGEOM.wmenu, top = Math.max(0, Math.min(c.wmenu.top | 0, Math.max(0, rows.length - g.max))), shown = rows.slice(top, top + g.max);
+      v.menu = { rows: shown, cursor: c.wmenu.cursor - top, top, total: rows.length, up: top > 0, down: top + g.max < rows.length, ...g };
+      v.hits = shown.map((_, k) => ({ kind: 'row', i: top + k, x: g.x, y: g.y + k * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
+      const r = rows[c.wmenu.cursor];
+      if (r && r.id === 'stage') v.preview = { ...stagePreview(c, r.stage), ...CGEOM.wprev };
+    }
+    if (c.wmsg) v.msg = c.wmsg.slice();
+    return v;
   }
 
   /** What boot.js stores now (or null: nothing to store). The campaign: the run + the battle in progress (the seed and every sim command, so a reload
@@ -1900,6 +1929,8 @@ export function createCampaign(host) {
     const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
     if (b.kind === 'wild') battle.foes = clone(b.foes);
     if (Array.isArray(b.dex)) battle.dex = b.dex.slice();                  // [catch] the dex the battle began with (the Repeat Ball replays the same)
+    if (b.kind === 'wild' && b.field) battle.field = clone(b.field);   // [story:k3]
+    if (b.side === 1) battle.side = 1;                                    // [story:side]
     return battle;
   }
   function saveRecord(c) {

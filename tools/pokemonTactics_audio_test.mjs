@@ -34,8 +34,9 @@ c.eq(plan.nodes[idx('route30')], plan.nodes[idx('route31')], 'Route 30 and Route
 c.ok(plan.stageMap.every((k, i) => k === 'song:' + A.mapMusic(rom, story.stages[i].entry.map.group, story.stages[i].entry.map.num)), 'every stage\'s deploy music is its battle map\'s ROM header music');
 const S0 = typeof story.starters[0] === 'object' ? story.starters[0].species : story.starters[0];
 const cls = (i) => plan.stageClasses(i, S0);
-c.eq(cls(0), [50], 'the Cherrygrove stage is the rival: ROM trainer class 50');
-c.eq(A.battleKey(cls(0)), 'battle_rival', 'the rival stage plays the ROM rival theme (GetBattleBGM class 50)');
+const cg = story.stages.findIndex((s) => s.id === 'cherrygrove');   // (stage 1: the friend's battle at New Bark is stage 0 since save schema 8)
+c.eq(cls(cg), [50], 'the Cherrygrove stage is the rival: ROM trainer class 50');
+c.eq(A.battleKey(cls(cg)), 'battle_rival', 'the rival stage plays the ROM rival theme (GetBattleBGM class 50)');
 const gym = story.stages.findIndex((s) => s.id === 'violet-gym');
 c.ok(cls(gym).includes(32), 'the Violet Gym has a class-32 Leader (Falkner) in the ROM trainer table', J(cls(gym)));
 c.eq([A.battleKey(cls(gym)), A.victoryKey(cls(gym))], ['battle_hard', 'victory_gym'], 'the gym plays the ROM leader theme, then the gym-leader victory');
@@ -63,6 +64,7 @@ function journey(seed, starterIdx) {
   m = rec(C.press(m, 'a').model); if (m.scene === 'zone') m = rec(C.press(m, 'a').model); if (m.scene === 'fmode') m = rec(C.press(m, 'a').model);   /* [trackA:fainting] CASUAL */     // (zones) JOHTO
   while (m.cur !== starterIdx) m = C.press(m, 'right').model;
   const pre = m; m = rec(C.press(C.press(m, 'a').model, 'a').model, pre);
+  m = { ...m, run: { ...m.run, cleared: 1 } };   // the friend's stage 0 (New Bark) counted as won: this journey is the rival's battle and a wild one, as before
   m = rec(walkTo(m, 'cherrygrove'));
   m = rec(C.press(m, 'a').model);
   m = fight(rec(begin(m)));
@@ -254,7 +256,7 @@ if (process.env.TACTICS_NO_BROWSER !== '1') {
       // NEW GAME -> Johto's story: the chapter card, then the bedroom, with the bedroom map's ROM music (the starter, and its cry, come in Elm's lab:
       // tools/pokemonTactics_story_johto_test.mjs plays to it in the page)
       const goRow = async (id) => { for (let i = 0; i < 8; i++) { const v = await p.eval(`${H}.cview().title.menu`); if (v.rows[v.cursor].id === id) break; await p.eval(`${H}.press('down')`); } };
-      await goRow('new'); for (let i = 0; i < 8 && (await p.eval(`${H}.campaign().scene`)) !== 'ow'; i++) { await p.eval(`${H}.press('a')`); await sleep(120); } await sleep(300);
+      await goRow('new'); for (let i = 0; i < 30 && (await p.eval(`${H}.campaign().scene`)) !== 'ow'; i++) { await p.eval(`${H}.press('a')`); await sleep(250); } await sleep(300);   // NEW GAME, JOHTO, CLASSIC / CASUAL, the chapter card (its text types out first)
       c.eq(await p.eval(`${H}.campaign().scene`), 'ow', 'NEW GAME -> Johto\'s story: the overworld (the bedroom)');
       const owKey = await p.eval(`${H}.audio().want`);
       const owSong = songIndex(String(owKey).split('>')[0]);

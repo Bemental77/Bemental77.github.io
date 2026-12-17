@@ -89,7 +89,9 @@ export function createTown(env) {
   const mapOf = (m) => world.map(m.group, m.num);
 
   /* ---- objects ---- */
-  const gfxOf = (S, gfx) => (gfx >= ops.objectGfxVarBase ? varGet(S, ops.gfxVar0 + gfx - ops.objectGfxVarBase) : gfx);
+  // the 16 graphics-id vars (OBJ_EVENT_GFX_VAR_0..F: both games test id - base <= 15); an id past them is a graphics id of its own (Emerald: a
+  // follower Pokemon, GFX.MON | species)
+  const gfxOf = (S, gfx) => (gfx >= ops.objectGfxVarBase && gfx < ops.objectGfxVarBase + 16 ? varGet(S, ops.gfxVar0 + gfx - ops.objectGfxVarBase) : gfx);
   function spawn(ow, S) {
     const m = mapOf(ow.map);
     ow.objs = m.events.objects.map((o) => ({ id: o.localId, gfx: o.gfx, x: o.x, y: o.y, px: o.x, py: o.y, dir: o.facing || 'down', flag: o.flag | 0, script: addrOf(o.script),
@@ -113,6 +115,7 @@ export function createTown(env) {
     ow.cam = { x: 0, y: 0, mv: null, walk: null };
     ow.tiles = {}; ow.monpic = null; ow.msg = null; ow.choice = null; ow.door = null;
     clearTemps(S);
+    if (ops.strength) flagSet(S, ops.strength.flag, false);   // [story:johto-2] FLAG_SYS_USE_STRENGTH: cleared on every map load (ClearTempFieldEventData)
     spawn(ow, S);
     ow.mapMusic = mapMusicOf(rom, ops, map.group, map.num);
     ow.music = ow.savedBgm || ow.mapMusic;
@@ -160,16 +163,48 @@ export function createTown(env) {
         if (!silent) ow.events.push({ type: 'audio', kind, id });
       },
       battle(t) { ow.pending = { battle: t }; ow.events.push({ type: 'battle', tb: t }); },
+      introFirst(t) { return !silent && !!hooks.canBattle && !!hooks.canBattle(t); },
       warp(g, n, warpId, x, y) { ow.pending = { warp: { group: g, num: n, warpId, x, y } }; },
       givemon(species, level, item) { if (dry) return 0; const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
       item(op, id, n) { if (dry && op !== 'check') return 1; return hooks.item ? hooks.item(op, id, n) : (op === 'check' ? 0 : 1); },
-      special(id) {
+      special(id, R) {
         const meaning = typeof id === 'string' ? id : ops.specials ? ops.specials[id] : undefined;      // a string: a native routine's meaning (ops.natives)
         if (meaning === undefined) { if (!ow.unknown.includes(id)) { ow.unknown.push(id); ow.events.push({ type: 'special', id, meaning: null }); } return 0; }
         if (meaning === 'heal') ow.events.push({ type: 'heal' });
+        // [story:legend] a legendary's battle (the Pokemon set by setwildbattle) handed off like a dowildbattle; its outcome read back by the script
+        if (meaning === 'legendaryBattle' && R && R.wild) { ow.outcome = 0; this.battle({ wild: R.wild }); return { kind: 'battle', wild: R.wild, next: R.pc }; }
+        if (meaning === 'battleOutcome') return ow.outcome | 0;
+        // [story:full-2] begin -- the specials of the Kanto story's middle (meanings INFERRED from how the ROM's scripts use them, script_ops_frlg.js)
+        if (meaning === 'marowak') {                               // the Pokemon Tower ghost: with the SILPH SCOPE in the bag a wild battle against the
+          const has = hooks.item ? hooks.item('check', ops.scopeItem, 1) : 0;   // setwildbattle Pokemon (won: VAR_RESULT 0, the spirit is calmed); without
+          if (!has || !R || !R.wild) { varSet(S, VAR.result, 1); return 0; }    // it the ghost cannot be fought (VAR_RESULT 1: the ROM's push-back path)
+          varSet(S, VAR.result, 0);
+          const t = { wild: { ...R.wild }, resultVar: VAR.result };
+          this.battle(t);
+          return { kind: 'battle', wild: t.wild, next: R.pc, resultVar: VAR.result };
+        }
+        if (meaning === 'questLog') { varSet(S, VAR.result, 0); return 0; }   // never a quest-log replay
+        if (meaning === 'trashCans') {                             // Vermilion Gym: the first switch's can (1..15, 5 to a row) and one beside it
+          const rnd = () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; };
+          const a = (rnd() % 15) + 1, col = (a - 1) % 5, row = ((a - 1) / 5) | 0, nb = [];
+          if (col > 0) nb.push(a - 1); if (col < 4) nb.push(a + 1); if (row > 0) nb.push(a - 5); if (row < 2) nb.push(a + 5);
+          varSet(S, VAR.s4, a); varSet(S, VAR.s5, nb[rnd() % nb.length]);
+          return 0;
+        }
+        // [story:full-2] end
+        // [story:k3] the Seagallop ferry: the ROM's own spawn table (ops.seagallop) indexed by the destination var (FireRed VAR_0x8006), a warp
+        if (meaning === 'seagallop' && ops.seagallop) {
+          const k = varRaw(S, ops.seagallop.destVar), t = ops.seagallop;
+          if (k >= 0 && k < t.count) { const o = t.table + 4 * k; this.warp(rom[o], rom[o + 1], 255, rom[o + 2], rom[o + 3]); return { kind: 'warp', group: rom[o], num: rom[o + 1], warpId: 255, x: rom[o + 2], y: rom[o + 3], how: 'seagallop' }; }
+          return 0;
+        }
         const r = dry ? 0 : hooks.special ? hooks.special(meaning, id) : 0;
         return r && typeof r === 'object' ? r : r | 0;                       // an object: a wait (the starter choice the native screen was)
       },
+      // [story:full-2] begin -- a field move (Cut, Strength...): the party slot that may use it (hooks.partyMove; 6: none), and the elevator's dynamic warp
+      partyMove(move) { const r = hooks.partyMove ? hooks.partyMove(move) : 6; return Number.isInteger(r) ? r : 6; },   // [story:k3] 6 when none can (the ROM's PARTY_SIZE answer)
+      dynWarp(g, n, warpId, x, y) { S.dynWarp = { group: g, num: n, warpId, x, y }; },
+      // [story:full-2] end
       monpic(species, x, y) { ow.monpic = species ? { species, x, y } : null; },
       door(op, x, y) { ow.door = { op, x, y, t: silent ? 0 : 16 }; },
       metatile(x, y, id, coll) { ow.tiles[x + ',' + y] = { id, c: coll ? 1 : 0 }; },
@@ -177,6 +212,7 @@ export function createTown(env) {
       lock() {}, release() {},
       playerXY() { return [ow.player.x, ow.player.y]; },
       party() { return hooks.party ? hooks.party() : 1; },
+      partyMove(move) { return hooks.partyMove ? hooks.partyMove(move) : 6; },   // [story:johto-2] checkpartymove: the site's HM rule (story_mode.js)
       mart() { ow.events.push({ type: 'mart' }); },
     };
   }
@@ -222,10 +258,63 @@ export function createTown(env) {
   /* ---- the tiles ---- */
   const objAt = (ow, x, y) => ow.objs.find((o) => o.vis && !o.hidden && o.x === x && o.y === y && !(o.mv && o.mv.a && o.mv.a.kind === 'walk'));
   const warpAt = (ow, x, y) => { const m = mapOf(ow.map); return m.events.warps.find((w) => w.x === x && w.y === y) || null; };
+  // [story:surf] SURF in free roam: once the story holds the ROM's Surf HM (ops.surfItem, given by the ROM's own script into the story's items), water
+  // is walked; the step between the shore and the water crosses their heights (the game's surf mount / dismount). A waterfall stays a wall (Waterfall).
+  const isWater = (m, i) => (ops.waterBehaviors || []).includes(m.behavior[i]);
+  // [story:parts] the rows of a ROM multichoice list (ops.multichoiceLists: { list ptr, u8 count } entries; each row a { text ptr, func } MenuAction)
+  function multiRows(list) {
+    if (!ops.multichoiceLists || !(list >= 0 && list < (ops.multichoiceCount | 0))) return null;
+    const e = ops.multichoiceLists + 8 * list, p = u32(rom, e) - 0x08000000, n = rom[e + 4];
+    if (!(p > 0 && p < rom.length && n > 0 && n <= 16)) return null;
+    const out = [];
+    for (let i = 0; i < n; i++) { const t = u32(rom, p + 8 * i) - 0x08000000; out.push(t > 0 && t < rom.length ? t : -1); }
+    return out;
+  }
+  const surfOn = (S) => !!(S && ops.surfItem && S.items && (S.items[String(ops.surfItem)] | 0) > 0);
+  // [story:johto-rockets] begin -- the one-way walls: leaving `dir` through this cell's edge (into=false), or entering it from the opposite side
+  const EDGE = { up: ['n', 's'], down: ['s', 'n'], left: ['w', 'e'], right: ['e', 'w'] };
+  function edgeBlocked(ow, m, x, y, dir, into) {
+    if (!m.inside(x, y) || ow.tiles[x + ',' + y]) return false;
+    const e = ops.blockedEdges[m.behavior[y * m.width + x]];
+    return !!e && e.includes(EDGE[dir][into ? 1 : 0]);
+  }
+  // [story:johto-rockets] end
+  // [story:johto-rockets] begin -- a LOCKED door: a closed door tile with a sign (bg) on it whose own script lays that very tile (setmetatile x, y;
+  // the Goldenrod Underground's basement door, opened by the Basement Key) is a wall until the script has laid it (ow.tiles). Static walk of the
+  // sign's script (goto / call / the _if branches), memoized per map tile; no other door changes
+  const lockMemo = new Map();
+  function lockedDoor(ow, x, y) {
+    if (ow.tiles[x + ',' + y]) return false;
+    const key = ow.map.group + '.' + ow.map.num + ':' + x + ',' + y;
+    if (lockMemo.has(key)) return lockMemo.get(key);
+    const m = mapOf(ow.map), b = (m.events.bgs || []).find((q) => q.x === x && q.y === y && q.kind === 0);
+    let locked = false;
+    if (b && ops.args) {
+      const seen = new Set(), q = [addrOf(b.data)];
+      while (q.length && seen.size < 400 && !locked) {
+        let pc = q.shift();
+        while (pc > 0 && pc < rom.length && !seen.has(pc)) {
+          seen.add(pc);
+          const d = ops.args(rom, pc); if (!d) break;
+          const a = d.a || [];
+          if (d.name === 'setmetatile' && a[0] === x && a[1] === y) { locked = true; break; }
+          if (d.name === 'goto' || d.name === 'call') { if (a[0] > 0) q.push(a[0]); }
+          if (d.name === 'goto_if' || d.name === 'call_if') { if (a[1] > 0) q.push(a[1]); }
+          if (ops.terminal && ops.terminal(d.name) && !d.name.endsWith('_if')) break;
+          pc = d.next;
+        }
+      }
+    }
+    lockMemo.set(key, locked);
+    return locked;
+  }
+  // [story:johto-rockets] end
   function blockedAt(ow, x, y) {
     const m = mapOf(ow.map), i = y * m.width + x, t = ow.tiles[x + ',' + y];
     if (t ? t.c : m.collision[i]) return true;
-    if ((ops.waterBehaviors || []).includes(m.behavior[i])) return true;
+    if (isWater(m, i) && !(ow.surf && m.behavior[i] !== ops.waterfallBehavior)) return true;
+    if (ow.surf && (isWater(m, i) || (m.inside(ow.player.x, ow.player.y) && isWater(m, ow.player.y * m.width + ow.player.x)))) return !!objAt(ow, x, y);
+    // [story:surf] end
     const e = m.elevation[i], z = ow.player.z;
     if (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z) return true;
     return !!objAt(ow, x, y);
@@ -233,12 +322,20 @@ export function createTown(env) {
 
   /* ---- free roam ---- */
   function warpTo(ow, S, w) {
+    // [story:full-2] a warp into map 127.127 goes where the last setdynamicwarp said (an elevator); none set: a wall
+    if (w.destGroup === 127 && w.destNum === 127) {
+      const dw = S.dynWarp;
+      if (!dw || !inArea(ow.area, dw)) { ow.events.push({ type: 'bump', why: dw ? 'area' : 'wall' }); return false; }
+      ow.pending = { warp: { group: dw.group, num: dw.num, warpId: dw.warpId, x: dw.x, y: dw.y } };
+      return true;
+    }
     const dest = { group: w.destGroup, num: w.destNum };
     if (!inArea(ow.area, dest)) { ow.events.push({ type: 'bump', why: 'area' }); return false; }
     ow.pending = { warp: { group: dest.group, num: dest.num, warpId: w.warpId, x: -1, y: -1 } };
     return true;
   }
   function tryStep(ow, S, dir, run = false) {
+    ow.surf = surfOn(S);   // [story:surf]
     const p = ow.player, [dx, dy] = DXY[dir], m = mapOf(ow.map);
     p.dir = dir;
     const nx = p.x + dx, ny = p.y + dy;
@@ -257,11 +354,27 @@ export function createTown(env) {
     }
     const beh = m.behavior[ny * m.width + nx], ledge = ops.ledges && ops.ledges[beh];
     if (ledge) { if (ledge === dir && m.inside(nx + dx, ny + dy) && !blockedAt(ow, nx + dx, ny + dy)) p.walk = { dir, t: 0, frames: 32, tiles: 2, jump: true }; else ow.events.push({ type: 'bump', why: 'ledge' }); return; }
+    // [story:johto-rockets] a one-way wall (GetCollisionAtCoords' directional check): the step leaves through the cell's own blocked edge, or enters
+    // the next cell through its blocked edge (ops.blockedEdges; a cell a script has laid (ow.tiles) keeps none)
+    if (ops.blockedEdges && edgeBlocked(ow, m, p.x, p.y, dir, false) || ops.blockedEdges && edgeBlocked(ow, m, nx, ny, dir, true)) { ow.events.push({ type: 'bump', why: 'wall' }); return; }
     const dw = warpAt(ow, nx, ny);
+    // [story:johto-2] STRENGTH (pokeemerald TryPushBoulder): with the ROM's FLAG_SYS_USE_STRENGTH set (the boulder's own field script sets it), walking
+    // into a pushable boulder (ops.strength.gfx) moves it one tile on if that tile is free; the player stays (the next step walks on)
+    { const ob = objAt(ow, nx, ny);
+      if (ob && ops.strength && ops.strength.gfx.includes(ob.gfx) && flagGet(S, ops.strength.flag)) {
+        const bx = nx + dx, by = ny + dy;
+        if (m.inside(bx, by) && !blockedAt(ow, bx, by) && !warpAt(ow, bx, by)) { ob.x = bx; ob.y = by; ow.events.push({ type: 'push', id: ob.id }); } else ow.events.push({ type: 'bump', why: 'boulder' });
+        return;
+      } }
     if (blockedAt(ow, nx, ny)) {
-      if (dw && !objAt(ow, nx, ny)) { warpTo(ow, S, dw); return; }                    // a door: walked into
+      if (dw && !objAt(ow, nx, ny) && !lockedDoor(ow, nx, ny)) { warpTo(ow, S, dw); return; }   // a door: walked into
       const here = warpAt(ow, p.x, p.y);
       if (here) { warpTo(ow, S, here); return; }                                      // a mat: pressed against the wall it lies on
+      // [story:k3] STRENGTH: with its field flag set (the boulder's own ROM script sets it), a pushable boulder walked into slides one tile on
+      const bo = objAt(ow, nx, ny), bx = nx + dx, by = ny + dy;
+      if (bo && bo.gfx === ops.boulderGfx && ops.strengthFlag && flagGet(S, ops.strengthFlag) && m.inside(bx, by) && !blockedAt(ow, bx, by) && !warpAt(ow, bx, by)) {
+        bo.x = bx; bo.y = by; ow.events.push({ type: 'boulder', id: bo.id, x: bx, y: by }); return;
+      }
       ow.events.push({ type: 'bump', why: 'wall' }); return;
     }
     p.walk = { dir, t: 0, frames: run ? RUN_FRAMES : WALK_FRAMES, tiles: 1 };
@@ -276,7 +389,7 @@ export function createTown(env) {
     for (const c of ce) {
       const s = addrOf(c.script);
       if (!(s > 0)) continue;
-      if (c.trigger === 0 || varRaw(S, c.trigger) === (c.index & 0xffff)) { ow.justWarped = false; start(ow, S, s, { coord: c.i }); return; }
+      if (c.trigger === 0 || varRaw(S, c.trigger) === (c.index & 0xffff)) { ow.justWarped = false; ow.stepIn = p.dir; start(ow, S, s, { coord: c.i }); return; }
     }
     const w = warpAt(ow, p.x, p.y);
     if (w && !ow.justWarped) { warpTo(ow, S, w); return; }
@@ -299,7 +412,19 @@ export function createTown(env) {
     const vm = vmOf(ow, S);
     vm.start(addr, ctx);
     ow.trig = trig; ow.ff = false;
-    const ids = beatsOf.match(ow.map, trig, addr) || [];
+    let ids = beatsOf.match(ow.map, trig, addr) || [];
+    // [story:johto-2] one ROM trigger that is several beats (Whitney's object: her battle, then her Plainbadge; Jasmine's at the Lighthouse: the
+    // errand, then the medicine): the first not yet seen whose `requires` are all seen is the one playing; none ready: no new beat (the ROM's own
+    // script still runs: Whitney sobbing before her badge)
+    if (ids.length > 1) {
+      const ready = ids.filter((id) => { const b = beatsOf.byId(id); return b && (b.requires || []).every((r) => S.seen.includes(r)); });
+      const one = ready.find((id) => !S.seen.includes(id));
+      ids = one ? [one] : [];
+    }
+    // [story:johto-2] a ROM script runs whenever its trigger fires, and its own ROM checks may end it at once (Goldenrod's friend scene: var 0x40DE == 6
+    // from Route 34 on, the scene itself waits for Whitney's flag; Chuck's wife before his badge: "you can't use Fly without this city's Gym Badge"):
+    // it is that beat only once the beats it requires are seen
+    ids = ids.filter((id) => { const b = beatsOf.byId(id); return !b || S.seen.includes(id) || (b.requires || []).every((r) => S.seen.includes(r)); });
     for (const id of ids) {
       if (!S.seen.includes(id)) { S.seen.push(id); S.snaps[id] = { vars: { ...S.vars }, flags: { ...S.flags }, at: { map: { ...ow.map }, x: ow.player.x, y: ow.player.y, dir: ow.player.dir } }; ow.events.push({ type: 'seen', beat: id }); }
     }
@@ -314,7 +439,11 @@ export function createTown(env) {
     if (w) {
       if (w.kind === 'delay') ow.delay = w.frames;
       else if (w.kind === 'sound') ow.delay = w.frames;
-      else if (w.kind === 'choice') ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}) };
+      else if (w.kind === 'choice') {
+        ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}), ...(w.texts ? { texts: w.texts.slice() } : {}) };   // [story:parts] texts: a dynmultichoice's ROM rows
+        const rows = w.choice === 'multi' && !w.texts ? multiRows(w.list) : null;   // [story:parts] a ROM multichoice list's rows
+        if (rows) { ow.choice.texts = rows; ow.choice.n = rows.length; }
+      }
       else if (w.kind === 'stop') { ow.events.push({ type: 'stop', pc: w.pc, op: w.op }); vm.resume(); end(ow); }
       else if (w.kind === 'warp') { vm.resume(); end(ow); }
     } else end(ow);
@@ -371,7 +500,7 @@ export function createTown(env) {
     if (ow.door && ow.door.t > 0) ow.door.t--;
     for (const o of [ow.player, ow.cam, ...ow.objs]) { stepMove(o); if (o.emote && !o.mv) { o.emote.t--; if (o.emote.t <= 0) o.emote = null; } }
     const p = ow.player;
-    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir]; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; stepDone(ow, S); } }
+    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], px = p.x, py = p.y; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; stepDone(ow, S, px, py); } }
     if (ow.msg) { const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)]; if (ow.msg.ch < screenLen(cur)) ow.msg.ch = ow.ff ? screenLen(cur) : ow.msg.ch + TEXT_RATE; }
     if (running(ow)) {
       ow.startQ = false;                                                               // a script took over (the step's coord event, a trigger): no menu
@@ -504,7 +633,7 @@ export function createTown(env) {
       const w = ow.vm.wait;
       if (!w) { advance(ow, S); continue; }
       if (w.kind === 'choice') { const a = answer ? answer(w, ow) : (w.choice === 'yesno' ? 1 : w.def | 0); if (a === null || a === undefined) return { stop: 'choice', wait: w }; ow.choice = null; vmOf(ow, S).resume(a); advance(ow, S); continue; }
-      if (w.kind === 'battle') { const r = battle ? battle(w, ow) : 'won'; if (r === null || r === undefined) return { stop: 'battle', wait: w }; ow.pending = null; vmOf(ow, S).resume({ result: r }); advance(ow, S); continue; }
+      if (w.kind === 'battle') { const r = battle ? battle(w, ow) : 'won'; if (r === null || r === undefined) return { stop: 'battle', wait: w }; ow.pending = null; if (w.wild && r === 'won') ow.outcome = 1; /* [story:legend] */ vmOf(ow, S).resume({ result: r }); advance(ow, S); continue; }
       if (w.kind === 'move') instantMoves(ow);
       if (w.kind === 'fade') ow.fade.level = ow.fade.target;
       ow.delay = 0; if (ow.door) ow.door.t = 0;
@@ -513,11 +642,19 @@ export function createTown(env) {
     }
     return { stop: 'loop' };
   }
-  function battleDone(ow, S, result) {
+  function battleDone(ow, S, result, caught = false) {
     ow.events = [];
     ow.pending = null;
     if (ow.vm.wait && ow.vm.wait.kind === 'battle') {
-      if (result === 'refuse') { vmOf(ow, S).resume({ result: 'refuse' }); ow.vm.done = true; ow.vm.wait = null; end(ow); }
+      // [story:legend] a legendary's battle: won -> the ROM's outcome 1 (B_OUTCOME_WON) for its specialvar; lost -> the scene ends (a white-out)
+      if (ow.vm.wait.wild) { if (result === 'won') ow.outcome = caught ? 7 : 1; else result = 'refuse'; }   // [story:k3] 7: B_OUTCOME_CAUGHT (it joined the roster)
+      if (result === 'refuse') {
+        // a battle refused on a step trigger (a coord event: the rival on the road, Miguel before the fossils) does not let the player through: the
+        // player steps back off the trigger tile, as if the way were still barred (the ROM has no way past such a battle but to win it)
+        const t = ow.trig, p = ow.player, d0 = ow.stepIn || p.dir;
+        if (t && 'coord' in t && DXY[d0]) { const [dx, dy] = DXY[d0], bx = p.x - dx, by = p.y - dy; if (mapOf(ow.map).inside(bx, by) && !blockedAt(ow, bx, by)) { p.x = bx; p.y = by; p.dir = OPP[d0]; } }
+        vmOf(ow, S).resume({ result: 'refuse' }); ow.vm.done = true; ow.vm.wait = null; end(ow);
+      }
       else { vmOf(ow, S).resume({ result }); advance(ow, S); }
     }
     return ow.events;
