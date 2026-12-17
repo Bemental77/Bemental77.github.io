@@ -9,11 +9,12 @@
 //   T.battleDone(ow, S, result)        // 'won' | 'lost' | 'beaten' | 'refuse' : the script waiting on its trainerbattle goes on
 //   T.view(ow, S) -> what scene.js draws
 //   T.runHeadless(ow, S, addr, ctx, answer) -> { stop: null | 'choice' | 'battle' | 'warp' | 'stop', wait }   (skip, the migration, the tests)
-//   events: { type: 'script', addr, trig } | { type: 'battle', tb } | { type: 'givemon', species, level } | { type: 'audio', kind, id }
+//   events: { type: 'script', addr, trig } | { type: 'battle', tb, at, obj } | { type: 'sight', obj, trainer, dist, dir, song } | { type: 'sighted', obj, trainer } | { type: 'givemon', species, level } | { type: 'audio', kind, id }
 //           | { type: 'map', map } | { type: 'bump' } | { type: 'menu' } | { type: 'chronicle' } | { type: 'special', id, meaning } | { type: 'heal' }
 //
 // env = { rom, ops (story_contract.js OpsTable), world (world_frlg.js / world_rom.js shape: map(g, n)), names() -> { player, rival },
 //         hooks: { givemon(species, level, item) -> u16, item(op, id, n) -> u16, special(meaning, id) -> u16, party() -> n, name(kind, id) -> text },
+//                  canSpot(tb, obj) -> bool (may this trainer spot the player now; absent = no trainer sight), encounterMusic(trainerId) -> ROM song id },
 //         beats: { match(map, trig, addr) -> [beatId] } }
 //
 // THE RULES ARE THE GAME'S where they matter to the story (pokefirered src/field_control_avatar.c, event_object_movement.c, fieldmap.c):
@@ -31,9 +32,22 @@
 //     grass the same; leaving sand leaves the ROM's footprints (they wait 40 frames, flicker 16, go); a step that ends on a puddle / pond ripples,
 //     two puddle steps splash, two shallow-water steps keep the feet splashing; a jump lands in the grass burst / a splash / the dust. Map load
 //     shows the grass already round everyone standing in it. ow.fx is presentation only: never saved, never read by a rule.
+//   - TRAINERS WHO SPOT YOU (pokefirered src/trainer_see.c, the same in pokeemerald): whenever the player has control (before the ON_FRAME table),
+//     every object of trainer type NORMAL (1, sees along its facing) or BURIED (3, all four ways; SEE_ALL_DIRECTIONS 2 is NOT checked by
+//     CheckForTrainersWantingBattle) whose script starts with a trainerbattle not yet won looks along its line up to its sight range
+//     (the template's trainerRange); every tile from its own up to the one before the player must be free of collision, elevation mismatch
+//     and other objects, and the player's tile must hold the player at a compatible elevation (CheckPathBetweenTrainerAndPlayer). It then plays
+//     its encounter music, shows the "!" (60 frames: the emoticon's 4 + 4 + 52 frame animation), walks up to the player (approach - 1 tiles,
+//     16 frames each), the player turns to face it (Emerald engine only: pokefirered leaves that line commented out in
+//     TrainerSeeFunc_PrepareToEngage), and its own script runs as if it had been talked to (its trainerbattle hands the battle off: story_mode.js).
+//     FireRed only: a trainer facing south that is more than 2 tiles away is shown by scrolling the camera up to it and back (8 frames a tile).
+//     No sound plays with the "!" in either ROM (FieldEffectStart(FLDEFF_EXCLAMATION_MARK_ICON) only); the encounter music is the cue.
 // SITE CHOICES (RULES.md "Story"): free roam is limited to the chapter's maps (a step off them does nothing); B held in free roam runs (FireRed's
 // running shoes come later in the ROM's own story). [ow-wild] A completed step reports { type: 'stepped' } (the story mode rolls the ROM's wild
 // encounter on it: wild_ow.js); the story's free roam was without wild Pokemon before that.
+// Trainer sight is on only when the host says so (hooks.canSpot(tb): the story decides which trainers may battle now); a trainer battle that
+// ends without a win (lost, refused) leaves that trainer CALM until the map is loaded again, so it does not spot the player again where
+// they stand (the ROM whites the player out to a Center instead). Directionally impassable metatiles are not modelled in the sight line.
 // NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module: no DOM, no clock, no storage.
 
 import { createVm, newRec, varGet, varRaw, varSet, flagGet, flagSet, VAR } from './script_vm.js';
@@ -100,7 +114,8 @@ export function createTown(env) {
   function spawn(ow, S) {
     const m = mapOf(ow.map);
     ow.objs = m.events.objects.map((o) => ({ id: o.localId, gfx: o.gfx, x: o.x, y: o.y, px: o.x, py: o.y, dir: o.facing || 'down', flag: o.flag | 0, script: addrOf(o.script),
-      vis: !(o.flag && flagGet(S, o.flag)), gone: false, mv: null, walk: null, emote: null, mtype: o.movementType | 0 }));
+      vis: !(o.flag && flagGet(S, o.flag)), gone: false, mv: null, walk: null, emote: null, mtype: o.movementType | 0,
+      tt: o.trainerType | 0, range: o.trainerRange | 0, z: o.elevation | 0 }));
   }
 
   /* ---- ground field effects (field_fx.js) ---- */
@@ -210,6 +225,7 @@ export function createTown(env) {
     ow.player.z = 0;                 // the game spawns the player from a template at elevation 0 (pokeemerald / pokefirered InitPlayerAvatar): the first step sets it
     ow.cam = { x: 0, y: 0, mv: null, walk: null };
     ow.tiles = {}; ow.monpic = null; ow.msg = null; ow.choice = null; ow.door = null;
+    ow.sight = null; ow.calm = [];
     clearTemps(S);
     spawn(ow, S);
     ow.mapMusic = mapMusicOf(rom, ops, map.group, map.num);
@@ -259,7 +275,7 @@ export function createTown(env) {
         else if (kind === 'fadeout') ow.music = 0;
         if (!silent) ow.events.push({ type: 'audio', kind, id });
       },
-      battle(t) { ow.pending = { battle: t }; ow.events.push({ type: 'battle', tb: t }); },
+      battle(t, at) { ow.pending = { battle: t }; ow.battleObj = varGet(S, VAR.talked); ow.events.push({ type: 'battle', tb: t, at: at | 0, obj: ow.battleObj }); },
       warp(g, n, warpId, x, y) { ow.pending = { warp: { group: g, num: n, warpId, x, y } }; },
       givemon(species, level, item) { if (dry) return 0; const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
       item(op, id, n) { if (dry && op !== 'check') return 1; return hooks.item ? hooks.item(op, id, n) : (op === 'check' ? 0 : 1); },
@@ -296,11 +312,20 @@ export function createTown(env) {
     if ((a.kind === 'walk' || a.kind === 'jump' || a.kind === 'slide') && a.dir) { const [dx, dy] = DXY[a.dir]; o.x += dx * (a.tiles || 1); o.y += dy * (a.tiles || 1); }
     if (a.kind === 'emote') o.emote = null;
   }
+  /** the next act of a movement: the ROM movement script's byte, or (mv.seq) a sequence of acts the site plays (a sighted trainer's walk) */
+  function nextAct(o, mv) {
+    if (!mv.seq) return startAct(o, rom[mv.addr + mv.i]);
+    const a = mv.seq[mv.i];
+    if (!a) return null;
+    if (a.dir && a.kind === 'walk' && o.dir !== undefined) o.dir = a.dir;
+    return { ...a, t: 0 };
+  }
+  const seqEnd = (mv) => (mv.seq ? mv.i >= mv.seq.length : ops.movement(rom[mv.addr + mv.i]).kind === 'end');
   function stepMove(o, ow = null) {
     const mv = o.mv;
     if (!mv) return;
     if (!mv.a) {
-      const a = startAct(o, rom[mv.addr + mv.i]);
+      const a = nextAct(o, mv);
       mv.i++;
       if (!a || mv.i > 400) { o.mv = null; return; }
       mv.a = a;
@@ -311,7 +336,7 @@ export function createTown(env) {
       const a = mv.a, from = [o.x, o.y];
       endAct(o, a); mv.a = null;
       if (ow && ['walk', 'jump', 'slide'].includes(a.kind) && (o.x !== from[0] || o.y !== from[1])) fxFinish(ow, o, from, a.kind === 'jump');
-      if (ops.movement(rom[mv.addr + mv.i]).kind === 'end') o.mv = null;
+      if (seqEnd(mv)) o.mv = null;
     }
   }
   /** every movement in flight, done at once (skip / headless) */
@@ -319,7 +344,7 @@ export function createTown(env) {
     for (const o of [ow.player, ow.cam, ...ow.objs]) {
       if (!o.mv) continue;
       if (o.mv.a) { endAct(o, o.mv.a); o.mv.a = null; }
-      for (let k = 0; k < 400; k++) { const a = startAct(o, rom[o.mv.addr + o.mv.i]); o.mv.i++; if (!a) break; endAct(o, a); }
+      for (let k = 0; k < 400; k++) { const a = nextAct(o, o.mv); o.mv.i++; if (!a) break; endAct(o, a); }
       o.mv = null; o.emote = null; o.fprev = [o.x, o.y];   // (field effects) a skipped walk leaves no previous tile behind
     }
   }
@@ -335,6 +360,89 @@ export function createTown(env) {
     const e = m.elevation[i], z = ow.player.z;
     if (z !== 0 && z !== 15 && e !== 0 && e !== 15 && e !== z) return true;
     return !!objAt(ow, x, y);
+  }
+
+  /* ---- trainers who spot you (pokefirered trainer_see.c; see the header) ---- */
+  const TT_NORMAL = 1, TT_BURIED = 3;
+  const EXCL_FRAMES = 60, SIGHT_WALK = WALK_FRAMES, CAM_FRAMES = 8;
+  /** the trainerbattle a trainer object's script starts with (GetTrainerFlagFromScriptPointer reads it there), or null */
+  function sightBattle(o) {
+    if (!(o.script > 0)) return null;
+    const d = ops.args(rom, o.script);
+    return d && d.name === 'trainerbattle' ? d.a[0] : null;
+  }
+  /** AreElevationsCompatible */
+  const elevOk = (a, b) => a === 0 || b === 0 || a === b;
+  /** GetCollisionFlagsAtCoords for object `o` at (x, y), the movement-range bit left out (CheckPathBetweenTrainerAndPlayer masks it):
+   *  2 impassable (outside the map / the collision bit), 4 elevation mismatch, 8 another object (the player included) */
+  function sightFlags(ow, o, x, y) {
+    const m = mapOf(ow.map);
+    if (!m.inside(x, y)) return 2;
+    const i = y * m.width + x, t = ow.tiles[x + ',' + y];
+    let f = 0;
+    if (t ? t.c : m.collision[i]) f |= 2;
+    const e = m.elevation[i];
+    if (o.z !== 0 && e !== 0 && e !== 15 && e !== o.z) f |= 4;               // IsElevationMismatchAt
+    const p = ow.player;
+    if (p.x === x && p.y === y && !p.hidden && elevOk(o.z, p.z)) f |= 8;
+    if (ow.objs.some((q) => q !== o && q.vis && !q.hidden && q.x === x && q.y === y && elevOk(o.z, q.z))) f |= 8;
+    return f;
+  }
+  /** the approach distance (player tiles away along `dir`, 0 = not seen): GetTrainerApproachDistance<Dir> + CheckPathBetweenTrainerAndPlayer */
+  function sightDistance(ow, o, dir) {
+    const p = ow.player, r = o.range | 0;
+    let d = 0;
+    if (dir === 'down' && p.x === o.x && p.y > o.y && p.y <= o.y + r) d = p.y - o.y;
+    else if (dir === 'up' && p.x === o.x && p.y < o.y && p.y >= o.y - r) d = o.y - p.y;
+    else if (dir === 'left' && p.y === o.y && p.x < o.x && p.x >= o.x - r) d = o.x - p.x;
+    else if (dir === 'right' && p.y === o.y && p.x > o.x && p.x <= o.x + r) d = p.x - o.x;
+    if (!d) return 0;
+    const [dx, dy] = DXY[dir];
+    for (let i = 0; i < d; i++) if (sightFlags(ow, o, o.x + dx * i, o.y + dy * i) & ~1) return 0;
+    const f = sightFlags(ow, o, o.x + dx * d, o.y + dy * d);                // GetCollisionAtCoords: the first of impassable, elevation, object
+    return (f & 2) || (f & 4) || !(f & 8) ? 0 : d;
+  }
+  /** CheckForTrainersWantingBattle: the first trainer (object order) that sees the player starts its approach -> true */
+  function spotCheck(ow, S) {
+    if (!hooks.canSpot) return false;
+    for (const o of ow.objs) {
+      if (!o.vis || o.hidden || o.gone || o.mv || !(o.tt === TT_NORMAL || o.tt === TT_BURIED) || ow.calm.includes(o.id)) continue;
+      const tb = sightBattle(o);
+      if (!tb || flagGet(S, ops.trainerFlag(tb.trainer)) || !hooks.canSpot(tb, o)) continue;
+      for (const dir of o.tt === TT_NORMAL ? [o.dir] : ['down', 'up', 'left', 'right']) {
+        const d = sightDistance(ow, o, dir);
+        if (d > 0) { beginSight(ow, o, dir, d, tb); return true; }
+      }
+    }
+    return false;
+  }
+  const walks = (dir, n, frames) => Array.from({ length: Math.max(0, n) }, () => ({ kind: 'walk', dir, frames, tiles: 1 }));
+  function beginSight(ow, o, dir, d, tb) {
+    o.dir = dir;
+    const n = d - 1;                                                         // tTrainerRange: the tiles it walks (it stops beside the player)
+    const song = hooks.encounterMusic ? hooks.encounterMusic(tb.trainer) | 0 : 0;   // PlayTrainerEncounterMusic, with the "!"
+    if (song > 0) { ow.music = song; ow.encMusic = true; }
+    ow.sight = { id: o.id, trainer: tb.trainer, dir, n, phase: 'excl' };
+    if (ops.engine === 'frlg' && dir === 'down' && n > 2) {                 // FRLG: the camera scrolls up to a trainer offscreen above
+      ow.sight.phase = 'camUp';
+      ow.cam.mv = { seq: walks('up', n - 1, CAM_FRAMES), i: 0, a: null };
+    } else o.emote = { e: '!', t: EXCL_FRAMES };
+    ow.events.push({ type: 'sight', obj: o.id, trainer: tb.trainer, dist: d, dir, song });
+  }
+  /** one frame of a sighted trainer's approach (Task_RunTrainerSeeFuncList) */
+  function sightStep(ow, S) {
+    const s = ow.sight, o = ow.objs.find((q) => q.id === s.id);
+    if (!o || !o.vis) { ow.sight = null; return; }
+    if (s.phase === 'camUp') { if (!ow.cam.mv) { o.emote = { e: '!', t: EXCL_FRAMES }; s.phase = 'camExcl'; } return; }
+    if (s.phase === 'camExcl') { if (!o.emote) { ow.cam.mv = { seq: walks('down', s.n - 1, CAM_FRAMES), i: 0, a: null }; s.phase = 'camDown'; } return; }
+    if (s.phase === 'camDown') { if (!ow.cam.mv) { ow.cam.x = 0; ow.cam.y = 0; s.phase = 'excl'; } return; }
+    if (s.phase === 'excl') { if (!o.emote) { s.phase = 'walk'; if (s.n > 0) o.mv = { seq: walks(s.dir, s.n, SIGHT_WALK), i: 0, a: null }; } return; }
+    if (s.phase === 'walk' && !o.mv) {
+      ow.sight = null;
+      if (ops.engine !== 'frlg') ow.player.dir = OPP[s.dir];               // Emerald turns the player to the trainer; FireRed's line is commented out
+      ow.events.push({ type: 'sighted', obj: o.id, trainer: s.trainer });
+      start(ow, S, o.script, { object: o.id }, { talked: o.id, facing: DIR_CODE[ow.player.dir] });   // its trainerbattle, as if talked to
+    }
   }
 
   /* ---- free roam ---- */
@@ -378,8 +486,9 @@ export function createTown(env) {
     const p = ow.player, m = mapOf(ow.map);
     // ObjectEventUpdateElevation: the cell's elevation, 0 included, unless this cell or the one left is 15 (a bridge keeps the height it had)
     if (m.inside(p.x, p.y)) { const e = m.elevation[p.y * m.width + p.x], [dx, dy] = DXY[p.dir], px = p.x - dx, py = p.y - dy, pe = m.inside(px, py) ? m.elevation[py * m.width + px] : 0; if (e !== 15 && pe !== 15) p.z = e; }
-    // the game's order (TryStartStepBasedScript): a coord event on the tile first, then the warp on it (SoulGold's Route 31 gate puts its Violet City
-    // set-up script on the warp tile itself)
+    // the game's order (ProcessPlayerFieldInput): a trainer who sees the player first (CheckForTrainersWantingBattle), then TryStartStepBasedScript:
+    // a coord event on the tile, then the warp on it (SoulGold's Route 31 gate puts its Violet City set-up script on the warp tile itself)
+    if (spotCheck(ow, S)) { ow.justWarped = false; return; }
     const ce = (m.events.coords || []).map((c, i) => ({ ...c, i })).filter((c) => c.x === p.x && c.y === p.y && (c.elevation === 0 || c.elevation === p.z || p.z === 0));
     for (const c of ce) {
       const s = addrOf(c.script);
@@ -431,6 +540,7 @@ export function createTown(env) {
   }
   function end(ow) {
     ow.msg = null; ow.choice = null; ow.monpic = null; ow.trig = null; ow.ff = false; ow.events.push({ type: 'scriptEnd' });
+    if (ow.encMusic) { ow.music = ow.savedBgm || ow.mapMusic; ow.encMusic = false; }
     // a script that ends with the screen faded out went to a screen this site does not draw (SoulGold's clock setting, special 0xA5): the game comes
     // back from such a screen by reloading the map, which fades in -- so the picture fades back in (a warp in flight keeps its own fade)
     if (ow.fade.target === FADE_STEPS && !(ow.pending && ow.pending.warp)) ow.fade.target = 0;
@@ -479,6 +589,7 @@ export function createTown(env) {
     if (ow.delay > 0) ow.delay--;
     if (ow.door && ow.door.t > 0) ow.door.t--;
     for (const o of [ow.player, ow.cam, ...ow.objs]) { stepMove(o, ow); if (o.emote && !o.mv) { o.emote.t--; if (o.emote.t <= 0) o.emote = null; } }
+    if (ow.sight) { sightStep(ow, S); if (ow.sight) return; }
     const p = ow.player;
     if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], from = [p.x, p.y], jump = !!p.walk.jump; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; fxFinish(ow, p, from, jump); stepDone(ow, S); } }
     fxTick(ow);
@@ -489,7 +600,9 @@ export function createTown(env) {
       return;
     }
     if (ow.pending || p.walk || ow.fade.level !== ow.fade.target) return;
-    // nothing runs: the map's ON_FRAME table, then the held direction keeps walking
+    // nothing runs: a trainer who sees the player (ProcessPlayerFieldInput: CheckForTrainersWantingBattle first), the map's ON_FRAME table, then the
+    // held direction keeps walking
+    if (spotCheck(ow, S)) return;
     for (const e of mapScripts(rom, ops, ow.map.group, ow.map.num)) if (e.type === 2) {
       const i = e.table.findIndex((r) => varRaw(S, r.var) === r.value);
       if (i >= 0 && e.table[i].script > 0) { start(ow, S, e.table[i].script, { mapScript: { type: 2, var: e.table[i].var, value: e.table[i].value } }); return; }
@@ -505,7 +618,7 @@ export function createTown(env) {
   }
   function press(ow, S, action) {
     ow.events = [];
-    if (ow.pending) return ow.events;
+    if (ow.pending || ow.sight) return ow.events;                            // a trainer walking up: the player has no control
     if (running(ow)) {
       if (action === 'start') { skip(ow, S); return ow.events; }
       if (ow.choice && ow.vm.wait && ow.vm.wait.kind === 'choice' && (!ow.msg || msgDone(ow))) {
@@ -618,6 +731,8 @@ export function createTown(env) {
   function battleDone(ow, S, result) {
     ow.events = [];
     ow.pending = null;
+    if (ow.encMusic) { ow.music = ow.savedBgm || ow.mapMusic; ow.encMusic = false; }        // the map's music again after the battle
+    if (result !== 'won' && Number.isInteger(ow.battleObj) && ow.objs.some((o) => o.id === ow.battleObj) && !ow.calm.includes(ow.battleObj)) ow.calm.push(ow.battleObj);   // site choice: no re-spot where you stand
     if (ow.vm.wait && ow.vm.wait.kind === 'battle') {
       if (result === 'refuse') { vmOf(ow, S).resume({ result: 'refuse' }); ow.vm.done = true; ow.vm.wait = null; end(ow); }
       else { vmOf(ow, S).resume({ result }); advance(ow, S); }
@@ -627,7 +742,7 @@ export function createTown(env) {
   function enter(S, at, { area = null, fadeIn = true } = {}) {
     const ow = { map: { ...at.map }, player: { x: at.x, y: at.y, dir: at.dir || 'down', z: 0, walk: null, mv: null, hidden: false, emote: null }, objs: [], cam: { x: 0, y: 0, mv: null },
       vm: newRec(), trig: null, msg: null, choice: null, fade: { level: fadeIn ? FADE_STEPS : 0, target: 0, color: 'black' }, monpic: null, delay: 0, door: null, tiles: {},
-      music: 0, mapMusic: 0, savedBgm: 0, tick: 0, pending: null, area, events: [], unknown: [], ff: false, justWarped: false };
+      music: 0, mapMusic: 0, savedBgm: 0, tick: 0, pending: null, area, events: [], unknown: [], ff: false, justWarped: false, sight: null, calm: [], encMusic: false, battleObj: null };
     load(ow, S, at.map, at.x, at.y, at.dir);
     ow.events = [];
     return ow;
@@ -667,7 +782,7 @@ export function createTown(env) {
         waiting: (ow.vm.wait && ow.vm.wait.kind === 'button' && msgDone(ow)) };
     }
     return { map: { ...ow.map }, cam, actors, msg, choice: ow.choice && (!ow.msg || msgDone(ow)) ? { ...ow.choice } : null, fade: { ...ow.fade }, monpic: ow.monpic, tick: ow.tick,
-      scene: running(ow), music: ow.music, tiles: ow.tiles, fx };
+      scene: running(ow) || !!ow.sight, music: ow.music, tiles: ow.tiles, fx };
   }
   /** The effects as sprites: { obj, frame, hflip, vflip, x, y (top-left, map pixels), w, h, prio, sub, seq } in draw order (back first). Positions are
    *  the field_effect_helpers.c ones: a tile effect centred on its tile + (8, 8) (the jump landings + (8, 12)), footprints on the tile left, a splash
@@ -698,5 +813,7 @@ export function createTown(env) {
   }
   /** play a script in the open (the Chronicle's replay of a beat): as if its trigger had fired */
   function play(ow, S, addr, trig = { script: addr }, ctx = {}) { ow.events = []; if (addr > 0) start(ow, S, addr, trig, ctx); return ow.events; }
-  return { enter, press, tick, view, battleDone, runHeadless, skip, running, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num) };
+  const busy = (ow) => running(ow) || !!ow.sight;
+  return { enter, press, tick, view, battleDone, runHeadless, skip, running, busy, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num),
+    sightDistance: (ow, o, dir) => sightDistance(ow, o, dir), sightBattle };
 }

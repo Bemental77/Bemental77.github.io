@@ -49,7 +49,7 @@ export function makeDriver(G, seed = 7, zone = ZONE, { enc = 'off' } = {}) {
   };
   d.view = () => G.C.view(d.c);
   d.render = () => G.render(d.c);
-  d.running = () => !!d.c.ow && M.town.running(d.c.ow);
+  d.running = () => !!d.c.ow && (M.town.busy ? M.town.busy(d.c.ow) : M.town.running(d.c.ow));   // (ow-sight) a trainer walking up counts as a scene
   d.S = () => M.state(d.c);
   d.M = M;
   d.where = () => (d.c.ow ? d.c.ow.map.group + '.' + d.c.ow.map.num + ' ' + d.c.ow.player.x + ',' + d.c.ow.player.y : d.c.scene);
@@ -63,7 +63,7 @@ export function makeDriver(G, seed = 7, zone = ZONE, { enc = 'off' } = {}) {
   };
   d.card = () => { for (let i = 0; i < 200 && d.c.scene === 'card'; i++) { d.tick(); d.press('a'); } };
   /** settle: tick until the overworld is idle (no script, no walk, no fade, no warp) */
-  d.idle = (max = 600) => { for (let i = 0; i < max; i++) { const o = d.c.ow; if (d.c.scene !== 'ow' || !o) return; if (d.c.owNote) { d.press('a'); continue; } if (!M.town.running(o) && !o.player.walk && !o.pending && o.fade.level === o.fade.target) return; d.tick(); } };
+  d.idle = (max = 600) => { for (let i = 0; i < max; i++) { const o = d.c.ow; if (d.c.scene !== 'ow' || !o) return; if (d.c.owNote) { d.press('a'); continue; } if (!d.running() && !o.player.walk && !o.pending && o.fade.level === o.fade.target) return; d.tick(); } };
   /** play the scene running now: A through the boxes, `answer(choice)` picks (default: the ROM's default), until the overworld is idle or the
    *  scene changes (a battle hand-off, a card) */
   d.scene = (answer = null, max = 30000, onFrame = null) => {

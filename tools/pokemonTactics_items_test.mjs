@@ -217,7 +217,7 @@ const firstHit = (evs, id) => evs.find((e) => e.t === 'hit' && e.target === id);
   const run = { starter: 152, roster: [{ ...newMember(pack, 152, 6), held: ID['Oran Berry'] }], cleared: 1, at: 'route30', bag: { [ID.Potion]: 3 } };
   const battle = { kind: 'story', stage: 1, node: 'route30', deploy: [0], roster: [run.roster[0]], seed: 77, bag: { [ID.Potion]: 3 }, commands: [{ t: 'end' }] };
   const back = decodeSave(pack, encodeSave(run, battle, 5), N);
-  c.eq(SAVE_SCHEMA, 8, 'the campaign save is schema 8 (world map + items + the zone, run.region + the story, run.story; [mart] 6: money, box, dex, Repel, the last Center; 7: the saves track: stage ids, play time, the result screens; [ow-wild] 8: the overworld encounter battle and wild-step state)');   // (integrated v1: story 5, mart 6, saves 7)
+  c.eq(SAVE_SCHEMA, 8, 'the campaign save is schema 8 (world map + items + the zone, run.region + the story, run.story; [mart] 6: money, box, dex, Repel, the last Center; 7: the saves track: stage ids, play time, the result screens; [ow-wild] + [ow-sight] 8: the overworld encounter battle and wild-step state)');   // (integrated v1: story 5, mart 6, saves 7)
   c.eq(back && [back.run, back.battle], [run, battle], 'schema 3 round trip: the bag and the held items come back');
   const v1 = JSON.stringify({ v: 1, kind: 'tactics.campaign', run: { starter: 152, roster: [{ species: 152, level: 6, exp: 300 }], cleared: 1 }, battle: { stage: 1, deploy: [0], roster: [{ species: 152, level: 6, exp: 300 }], seed: 5, commands: [] }, at: 3 });
   const mig = decodeSave(pack, v1, N, G.saveWorld);

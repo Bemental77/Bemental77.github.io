@@ -131,9 +131,9 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
  * The trainers' ROM intro lines are read at the start (the camera on each trainer in turn); the leader (the last trainer) is the one named in the
  * ROM's challenge and result lines.
  */
-export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false, feat = RULE_FEATURES, mapx = null, dex = null, barred = null, dungeon = false }) {   // [rules:features] feat: the battle's rules features   // [mapx:stage] mapx: { wild } (mapx_stage.js) or null: no fog, no waves   // [genre:stage] plain: a battle saved before the genre rules   // [catch] (dex, barred, dungeon)
+export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false, feat = RULE_FEATURES, mapx = null, dex = null, barred = null, dungeon = false, stage: stage0 = null }) {   // (ow-sight) stage0: a field already cut (buildTrainerStage)   // [rules:features] feat: the battle's rules features   // [mapx:stage] mapx: { wild } (mapx_stage.js) or null: no fog, no waves   // [genre:stage] plain: a battle saved before the genre rules   // [catch] (dex, barred, dungeon)
   const { pack, world, ui, art, combat } = kit;
-  const stage = loadCampaignStage(world, entry);
+  const stage = stage0 || loadCampaignStage(world, entry);
   // [genre:stage] begin -- the manifest's objective, AI tags, turn limit, foe cap and extra wild Pokemon (genre_stage.js)
   const raw0 = [...memberUnits(pack, members), ...armyUnits(pack, trainers.map((t) => t.trainer), stage.trainerAnchors)];
   const gx = plain ? { units: raw0, objective: null, aiTags: null, turnLimit: null, bossName: null, plain: true } : applyStage(pack, { entry, trainers, stage, extra, units: raw0 });   // (plain: the old unit list, so its command log replays)
@@ -152,6 +152,18 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
     kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag,
     replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective, plain: env.plain /* [genre:objective] */, feat /* [rules:features] */, fog: env.fog, waves: env.waves /* [mapx:stage] */, dex: env.dex, barred: env.barred, dark: env.dark /* [catch] */ }, combat),
   };
+}
+
+/**
+ * (ow-sight) One ROM TRAINER fought where it stands in the story's overworld (story_mode.js trainerSpec): the field is a window of the map it stands
+ * on (field.js loadFieldStage: the player's units from the player's tile, the trainer's party from the trainer's tile), the trainer is the ROM's
+ * (party, intro line read at the start with the camera on it, defeat line, prize), the battle otherwise a story stage's (no objective of its own:
+ * ROUT, no extra wild Pokemon, no waves). `trainer` = story.trainerAt's { id, trainer, intro, defeat }.
+ */
+export function buildTrainerStage(kit, { spec, trainer, members, bag = null, plain = false, feat = RULE_FEATURES, dex = null, barred = null, dungeon = false }) {
+  const stage = loadFieldStage(kit.world, { id: 'trainer-' + spec.id, map: spec.map, rect: spec.rect, player: spec.player, foe: spec.foe });
+  const entry = { id: 'trainer-' + spec.id, map: { ...spec.map }, rect: { ...spec.rect }, trainers: [{ id: spec.id }] };
+  return buildCampaignStage(kit, { entry, trainers: [trainer], members, bag, extra: [], plain, feat, mapx: null, dex, barred, dungeon, stage });
 }
 
 /**

@@ -51,6 +51,11 @@ d.card();
 c.eq(d.where(), '3.2 21,38', 'Pewter\'s chapter opens at its start (the south road)');
 const ws = R.world.map(3, 2).events.warps, gi = ws.findIndex((w) => w.destGroup === 6 && w.destNum === 2);
 c.eq(d.door(gi), 'map', 'the gym door is walked through');
+// (ow-sight) the ROM: Liam's line of sight crosses the aisle to Brock, so walking up to Brock he spots the player first (his stage is the one in order)
+const atDoor = JSON.parse(JSON.stringify(d.c));
+d.talk(1);
+c.eq([d.c.scene, d.c.pending && d.c.pending.stage, d.fx.some((e) => e.type === 'storyBattle' && e.stage === 3)], ['deploy', 3, true], '(ow-sight) on the way to Brock, Liam spots the player and hands off his stage');
+d.c = atDoor; d.c.ow.calm.push(2);                                   // Liam held calm (as after a deploy BACK) so Brock is reached first
 d.talk(1);
 c.ok(d.c.scene === 'ow' && !d.c.owBattle, 'Brock before Liam: the overworld stays (NOT YET)', d.c.scene);
 c.ok(!d.fx.some((e) => e.type === 'storyBattle' && e.stage === 4) && d.fx.some((e) => e.type === 'storyRefused' && e.stage === 4), 'Brock before Liam: refused (NOT YET, words.js storyLater), no battle handed off');

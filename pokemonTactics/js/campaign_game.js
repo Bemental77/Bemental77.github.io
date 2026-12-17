@@ -20,7 +20,9 @@
 //
 // Pure ES module: no DOM, no clock, no storage. NOTHING ROM-DERIVED IS WRITTEN HERE.
 
-import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildUvKit, fillPlayer } from './game.js';
+import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildTrainerStage, buildUvKit, fillPlayer, foeNameOf } from './game.js';
+import { encounterSong } from './audio.js';                 // (ow-sight) SoulGold's trainer encounter music
+import { uvEncounterSong } from './rom_frlg.js';           // (ow-sight) FireRed's (Ultra Violet's) trainer encounter music
 import { loadStory, regionIds, regionManifest, sectionName, romText, scaleTrainers } from './story.js';
 import { createStoryMode } from './story_mode.js';
 import { OPS_FRLG } from './script_ops_frlg.js';
@@ -100,6 +102,10 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: rg.nodes[nodeIdx].field, foes, members, bag, plain, feat, ...(cx || {}) }),
         // [ow-wild] a story-overworld encounter: the field cut round the player (wild_ow.js owField: { map, rect, player, foe })
         owWildGame: (owf, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: { id: 'ow-' + owf.map.group + '.' + owf.map.num + '-' + owf.player.join('.'), ...owf }, foes, members, bag, plain, feat, ...(cx || {}), dungeon: true /* an indoor map with wild Pokemon (Sprout Tower) is a dungeon: game.js darkMap */ }),
+        // (ow-sight) a ROM trainer outside the stages, fought where it stands (spec: story_mode.js trainerSpec); its name for the screens' headers
+        trainerGame: (spec, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildTrainerStage(zk, { spec, trainer: named([st.trainerAt(spec.id, spec.at)])[0], members, bag, plain, feat, ...(cx || {}) }),
+        trainerName: (spec) => { try { return foeNameOf(zk, st.trainerAt(spec.id, spec.at).trainer); } catch (_e) { return ''; } },
+        trainerClass: (spec) => { try { return st.trainerAt(spec.id, spec.at).trainer.classId | 0; } catch (_e) { return -1; } },
       };
       const bf = beatFiles && beatFiles[id];
       if (bf && OPS[bf.engine] && (bf.rom || 'sg') === romOf(id)) {
@@ -116,7 +122,10 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
           // item) stays in the story state only
           nodeOf: (nid) => rg.nodes.find((n) => n.id === nid) || null,   // (playtest M4) STORY at a town starts in that town
           bagItem: zk.zoneRom === 'uv' ? frlgToKit(zk.rom, kit.items) : (it) => it,
-          moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a) });
+          moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a),
+          // (ow-sight) the trainer's ROM encounter music (FireRed's switch, SoulGold's table) and whether its party and lines read (a trainer battle)
+          encounterMusic: (tid) => { try { return zk.zoneRom === 'uv' ? uvEncounterSong(zk.rom, tid) : encounterSong(zk.rom, tid); } catch (_e) { return 0; } },
+          canFight: (tid, at) => { try { return !!st.trainerAt(tid, at); } catch (_e) { return false; } } });
       }
       delete regionErrors[id];
     } catch (e) { if (!order.length && id === all[0]) throw e; regionErrors[id] = String((e && e.message) || e); }
