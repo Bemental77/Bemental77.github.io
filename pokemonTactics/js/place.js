@@ -79,6 +79,7 @@ export function choose(cands, placed, keep, units, level = 0, ban = null) {
   let best = null, bk = null;
   cands.forEach((c, i) => {
     if (ban && ban.has(i)) return;
+    if (level && c.onlyFree) return;                             // (the full merge) a candidate offered only when it is free
     const rs = c.rects;
     if (!rs.every(onPicture)) return;
     if (level < 2 && rs.some((r) => placed.some((p) => p.rects.some((q) => hit(r, q))))) return;
@@ -95,12 +96,13 @@ export function choose(cands, placed, keep, units, level = 0, ban = null) {
 // ---- the rects of every box, from the view (what screen.js and its layers draw) ----
 /** The unit window (screen.js drawInfo) at interior (x, y), docked left or right: the window, the ROM icon over its ring, the type badges on its
  *  inner side, the held item's half icon under them, and the CARRYING line (cx_screen.js) on the side away from the picture's edge. */
+const infoW = (info) => (Number.isFinite(info.w) ? info.w : INFO_W);      // (the full merge) model.js infoWidth: the story's 3-digit HP widening
 function infoRects(info, x, y, right, carry) {
-  const nb = (info.types || []).length;
-  let r = { x: x - RING, y: y - 7, w: INFO_W + 2 * RING, h: INFO_H + 7 + RING };
-  if (nb) { const bx0 = right ? x - 8 - nb * TYPE_BADGE + 2 : x + INFO_W + 8, bw = nb * TYPE_BADGE - 2; r = union(r, { x: bx0, y: y + 5, w: bw, h: 12 }); }
-  if (info.item) r = union(r, { x: right ? x - 8 - 12 : x + INFO_W + 8, y: y + 22, w: 12, h: 12 });
-  r.in = { x, y, w: INFO_W, h: INFO_H };
+  const nb = (info.types || []).length, IW = infoW(info);
+  let r = { x: x - RING, y: y - 7, w: IW + 2 * RING, h: INFO_H + 7 + RING };
+  if (nb) { const bx0 = right ? x - 8 - nb * TYPE_BADGE + 2 : x + IW + 8, bw = nb * TYPE_BADGE - 2; r = union(r, { x: bx0, y: y + 5, w: bw, h: 12 }); }
+  if (info.item) r = union(r, { x: right ? x - 8 - 12 : x + IW + 8, y: y + 22, w: 12, h: 12 });
+  r.in = { x, y, w: IW, h: INFO_H };
   const rs = [r];
   if (carry) rs.push(win(carry.x, carry.y, carry.w, 12));
   return rs;
@@ -112,7 +114,7 @@ function infoSlots(v, carryW) {
   for (let y = 16; y < PH - 10 - INFO_H; y += 2) if (y !== 56 && y !== 80) ys.push([y, 2]);      // (then any row clear of the rest)
   const docks = foe ? [true, false] : [false, true];
   for (const [y, tier] of ys) for (const right of docks) {
-    const x = right ? PW - 8 - INFO_W : 8, up = y < PH / 2;
+    const x = right ? PW - 8 - infoW(info) : 8, up = y < PH / 2;
     const carry = carryW ? { x: right ? PW - 8 - carryW : 8, y: up ? y + INFO_H + 8 : y - 8 - 12, w: carryW } : null;
     out.push({ tier, rects: infoRects(info, x, y, right, carry), set: { x, y, dock: right ? 'right' : 'left', place: up ? 'top' : 'bottom', carry } });
   }
@@ -188,8 +190,19 @@ function duelCands() {
   for (const y of [8, PH - 8 - INFO_H]) cands.push({ rects: [one(L, y), one(R, y)], set: [[L, y], [R, y]] });
   for (const x of [L, R]) for (const y0 of [8, PH - 8 - INFO_H - 40, 48]) cands.push({ tier: 1, rects: [one(x, y0), one(x, y0 + 40)], set: [[x, y0], [x, y0 + 40]] });
   for (const y of [56, 80, 34, 100]) cands.push({ tier: 2, rects: [one(L, y), one(R, y)], set: [[L, y], [R, y]] });
+  // (the full merge) then each window on its own, anywhere (the left one left of / above the right one): the story's small rooms (S.S. Anne's deck,
+  // Celadon Gym) leave no pair above that is clear of both units, and their maps do not scroll for exchangeCam to make one
+  const spots = []; for (const x of [L, 70, R]) for (let y = 8; y <= PH - 8 - INFO_H; y += 6) spots.push([x, y]);
+  for (const a of spots) for (const b of spots) {
+    if (b[0] < a[0] || (b[0] === a[0] && b[1] <= a[1])) continue;
+    const ra = one(a[0], a[1]), rb = one(b[0], b[1]);
+    if (hit(ra, rb)) continue;
+    cands.push({ tier: 3, onlyFree: true, rects: [ra, rb], set: [a, b] });   // (only when clear of everything: never a relaxed choice)
+  }
   return cands;
 }
+let DUEL_CANDS = null;                                                // (built once: the candidates depend on nothing in the view)
+const duelCandsOnce = () => DUEL_CANDS || (DUEL_CANDS = duelCands());
 const one = (x, y) => ({ x: x - RING, y: y - 7, w: 100 + 2 * RING, h: INFO_H + 7 + RING, in: { x, y, w: 100, h: INFO_H } });
 /**
  * (b'') Where the camera frames an exchange: the camera nearest `cam0` (the one centred on the two units) from which both units are wholly in the
@@ -200,7 +213,7 @@ export function exchangeCam(cam0, a, d, mw, mh, clampCam) {
   const offs = [];
   for (const dx of [0, -16, 16, -32, 32, -48, 48, -64, 64, -80, 80]) for (const dy of [0, -16, 16, -32, 32, -48, 48]) offs.push([dx, dy]);
   offs.sort((p, q) => Math.abs(p[0]) + Math.abs(p[1]) - (Math.abs(q[0]) + Math.abs(q[1])));
-  const seen = new Set(), dc = duelCands();
+  const seen = new Set(), dc = duelCandsOnce().filter((c) => !c.onlyFree);   // (the framing as before: the pairs of tiers 0-2)
   for (const [dx, dy] of offs) {
     const cam = clampCam({ x: cam0.x + dx, y: cam0.y + dy }, mw, mh), k = cam.x + ',' + cam.y;
     if (seen.has(k)) continue; seen.add(k);
@@ -222,10 +235,13 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban =
   const G = v.gx || {};
   const res = { kc: 0, ov: 0, lost: 0, drops: 0, lv: 0, chosen: {}, before: [] };
   const order = [];
-  const units = unitRects(v), cur = cursorRect(v);
-  // (b') the units a slot would cover, counted where the camera is going (no box swaps corners while it glides)
-  const gl = v.camGoal && (v.camGoal.x !== v.cam.x || v.camGoal.y !== v.cam.y) ? unitRects({ ...v, cam: v.camGoal }) : units;
-  const keep = [...(cur ? [cur] : []), ...keepCells.map((k) => keepRect(v, k)).filter(Boolean)];
+  // (b') the units a slot would cover, counted where the camera is going (no box swaps corners while it glides); (the full merge) the cursor
+  // too: on the frame a key moves the cursor the camera has not moved yet, and a cursor judged at the old camera put a box in one
+  // corner for that frame and in the other for the rest of the glide (uiclear BREAK: the story's Victory Road)
+  const gv = v.camGoal && (v.camGoal.x !== v.cam.x || v.camGoal.y !== v.cam.y) ? { ...v, cam: v.camGoal } : v;
+  const units = unitRects(v), cur = cursorRect(gv);
+  const gl = gv !== v ? unitRects(gv) : units;
+  const keep = [...(cur ? [cur] : []), ...keepCells.map((k) => keepRect(v, k)).filter(Boolean)];   // (the kept cells where they are: an exchange waits for its camera)
   const placed = [];
   const fix = (id, rects, layer = 'inner') => placed.push({ id, rects, layer, fixed: true });
   const blame = (id) => { const i = order.indexOf(id); res.before = order.slice(0, i < 0 ? order.length : i).filter((x) => x !== 'msg'); };   // (the message box's side is layout's)
@@ -304,7 +320,7 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban =
   band('mxBanner', v.mx && v.mx.banner, 24, 192, 34, [52, 10, PH - 10 - 34, 31, 73]);
   if (v.clear && v.clear.lines) { const hh = 16 * Math.min(3, v.clear.lines.length) + 2; band('clear', v.clear, 32, 176, hh, [44, 10, PH - 10 - hh]); }
   // 5. the exchange's two windows (duelCands; exchangeCam has framed the two units so that they fit), and a unit's own window
-  if (v.duel) { const cands = duelCands(); move('duel', cands, (s) => { v.duel.at = s || cands[0].set; }, 'inner', 2); }
+  if (v.duel) { const cands = duelCandsOnce(); move('duel', cands, (s) => { v.duel.at = s || cands[0].set; }, 'inner', 2); }
   if (v.solo) {
     const xs = v.solo.side === 0 ? [10, PW - 10 - 100] : [PW - 10 - 100, 10], cands = [];
     for (const y of [8, PH - 8 - INFO_H, 48, 88]) for (const x of xs) cands.push({ rects: [one(x, y)], set: [x, y] });
@@ -351,7 +367,8 @@ function pass(v, { keep: keepCells = [], extra = [] } = {}, msgTop = null, ban =
     move('terrain', cands, (s) => { if (!s) delete G.terrain; else { t.x = s.x; t.y = s.y; } });
   }
   // (c) see-through: any unit or the cursor under a box
-  const under = [...(v.units || []).filter((u) => u.visible).map((u) => spriteRect(v, u)), ...(cur ? [cur] : [])];   // (c): the whole follower
+  const curNow = cursorRect(v);                                      // (see-through: where the cursor IS drawn this frame)
+  const under = [...(v.units || []).filter((u) => u.visible).map((u) => spriteRect(v, u)), ...(curNow ? [curNow] : [])];   // (c): the whole follower
   v.boxes = placed.map((p) => ({ id: p.id, layer: p.layer, fixed: p.fixed, level: p.level | 0, rects: p.rects, see: p.rects.some((r) => under.some((u) => hit(r, u))) }));
   return res;
 }

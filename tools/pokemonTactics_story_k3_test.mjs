@@ -561,7 +561,9 @@ if (process.env.TACTICS_BROWSER === '1') {
       const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=7'); return page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); };
       await boot();
       for (const j of journeys) {
-        await ev(`localStorage.clear(); localStorage.setItem('tactics.campaign.v1', ${JSON.stringify(P.encodeSave(j.run0))}); 1`);
+        // [ow-wild] (the full merge) the Node recording walks with ENCOUNTERS off (makeDriver's default) and no move cut-ins (the page's anim.js, as story_johto_test):
+        // the page's defaults ran Seafoam's Route 20 battle on a different stage than the recording saw
+        await ev(`localStorage.clear(); localStorage.setItem('tactics.campaign.v1', ${JSON.stringify(P.encodeSave(j.run0))}); localStorage.setItem('tactics.encounters', 'off'); localStorage.setItem('tactics.anim', 'off'); 1`);
         c.eq(await boot(), 'ready', 'browser ' + j.id + ': the page boots on the saved run');
         await ev(`${H}.pause(true)`);
         const uv = await page.waitFor(`${H}.uv && ${H}.uv.state !== 'loading' && ${H}.uv.state`, { timeoutMs: 180000 }).catch(() => 'none');

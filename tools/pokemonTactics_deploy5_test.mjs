@@ -328,14 +328,16 @@ if (process.env.TACTICS_BROWSER === '1') {
   const H = 'window.__tacticsHub';
   let srv = null;
   try {
-    // the save: the 5-member battle from section 3's replay of Misty, a few commands in
+    // the save: a 5-member battle after Misty's badge (the full merge: Misty is fought in her walked gym, so the world map's Route 24 WILD POKeMON row,
+    // whose deploy screen reads 5/5 -- section 3), started
     const run = { starter: 4, roster: six(), cleared: MISTY + 1, last: 'cerulean-misty', at: 'cerulean', bag: {}, region: ZONE };
     const dec = P.decodeSave(K.pack, P.encodeSave(run, null, 1), G.story.stages.length, G.saveWorld);
     const a = makeDriver(G, 41); a.c = G.C.init({ seed: 41, saved: dec }); a.press('a'); a.card();
-    if (a.c.scene === 'ow') { a.idle(); a.press('start'); for (let i = 0; i < 3; i++) a.press('down'); a.press('a'); }
-    a.node('cerulean', (r) => r.id === 'stage' && r.stage === MISTY);
-    for (let g = 0; g < 20 && a.c.cur !== a.c.run.roster.length; g++) a.press('right');
-    a.press('a');
+    if (a.c.scene === 'ow') { a.idle(); a.press('start'); const rows = a.view().owMenu.rows.map((r) => r.id); for (let i = 0; i < rows.indexOf('world'); i++) a.press('down'); a.press('a'); }
+    if (a.c.wmenu) a.press('b');
+    a.node('route24', (r) => r.id === 'wild');
+    if (a.c.scene === 'deploy') a.press('start');
+    for (let i = 0; i < 60; i++) a.tick();
     const rec = G.C.saveRecord(a.c).record;
     c.eq(rec.battle && rec.battle.deploy.length, 5, 'browser: the stored battle has 5 members');
     srv = await startServer();

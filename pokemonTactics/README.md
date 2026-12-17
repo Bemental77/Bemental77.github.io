@@ -87,10 +87,12 @@ and on PREPARATIONS' map -- in one pass (`layout`, called last by model.js `view
   selected unit, the aimed cell and every cell the aim hits, the two units of an exchange or the unit a formation swap holds is skipped, so
   the box jumps to the other corner or side first (Fire Emblem's info windows); among the free slots the one covering the fewest units wins
   -- counted where the camera is GOING (`v.camGoal`), so a unit scrolling under a corner while the camera glides never makes a box swap
-  corners and back. When a box would still have to cover something kept, the boxes placed before it try their other slots (`layout`'s
+  corners and back; the cursor is judged there too, and on the frame a key moves it the goal is the one the next tick will follow (model.js
+  `goalOf`). When a box would still have to cover something kept, the boxes placed before it try their other slots (`layout`'s
   search: one box moved, then two) and the layout covering the LEAST of what is kept wins, measured by area (a 4-px clip is not a whole
   unit). Slots: the unit window -- the four corners, two middle rows, then any row (2 px apart) down either side; the turn tag -- the four corners, then just inside a top or bottom strip; the terrain window -- the four corners,
-  else not drawn; a banner -- five bands; the exchange -- top, bottom, one window over the other down either side, middle rows; the formation's
+  else not drawn; a banner -- five bands; the exchange -- top, bottom, one window over the other down either side, middle rows, then (only when
+  clear of everything) each window in a place of its own; the formation's
   FIGHT / BACK -- the four corners; its title line (FORMATION + the stage, or SWAP WITH? while a unit is held: the 48-px message box covered the
   deploy rows) -- as wide as its words, the corners and beside the column; the message box -- the speaker's side, else the other (the whole
   layout is tried both ways and the side leaving fewer boxes out of place wins). The lists the input reads stay where model.js puts them --
@@ -568,6 +570,12 @@ checks both and that no other file of the game writes the number.
     rule moves only the 5th member (sim.js: the story's VERSUS Victory Road map moved a 4th), and a unit whose anchor sits on water it cannot stand on
     starts on the nearest standable cell (reach.js `nearestStandCells`: VERSUS Route 40 threw "no spawn cell"). The badge count (mart.js `badgeStages`)
     counts every gym leader the story now reaches (8 per zone), so Johto's deploy limit reaches 5 at Bugsy's Hive Badge, as deploy_limit.js says.
+    With v1.0.10's one placement system (place.js) on the story's new rooms (uiclear BREAK over every story stage): the unit window's width is one number
+    (model.js `infoWidth`, the story's 3-digit HP widening) for place.js and screen.js, so a wide window is placed where it is drawn (Lance's room hid a
+    unit under it); the view reads the camera's goal on the frame a key moves the cursor (model.js `goalOf`) and place.js judges the cursor there, so the
+    turn tag and the unit window no longer swap corners for one frame (Route 6, Victory Road); the exchange's two windows may each take their own place
+    when no pair is clear of the two units (S.S. Anne's deck); a forecast listing 5 targets closes its rows to 10 px so FIGHT / BACK fit (Lance). The
+    touch pad's MENU label outside the overworld is index.html's own again, and the screen-reader line of a move on itself no longer throws.
 
 ## v1
 

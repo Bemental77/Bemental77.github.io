@@ -338,7 +338,8 @@ export function createGenre(env, api) {
     // touch, not their interiors (the old test let the terrain window's frame cover the first type badge: "FIRE" read "FI")
     const RING = 6;
     const nb = v.info && v.info.types ? v.info.types.length : 0, fo = v.info && v.info.side === 1;
-    const x0 = (fo ? 240 - 8 - 120 - 8 - nb * 34 + 2 : 8) - RING, x1 = (fo ? 232 : 8 + 120 + 8 + nb * 34 - 2) + RING;
+    const IW = v.info && Number.isFinite(v.info.w) ? v.info.w : 120;   // (the full merge) model.js infoWidth: the 3-digit HP widening
+    const x0 = (fo ? 240 - 8 - IW - 8 - nb * 34 + 2 : 8) - RING, x1 = (fo ? 232 : 8 + IW + 8 + nb * 34 - 2) + RING;
     const tagAt = (l, t) => !!v.turnTag && ((v.turnTag.place === 'top') === t) && !!v.turnTag.left === l;     // the turn tag may sit on either side (model.js)
     const clash = (l, t) => { const tx = l ? 8 : 240 - 8 - G.w; return (v.info && ((v.info.place === 'top') === t) && tx - RING < x1 && tx + G.w + RING > x0) || tagAt(l, t); };
     const L = sx >= 120, T0 = sy >= 80;                                  // first choice: the corner away from the cursor

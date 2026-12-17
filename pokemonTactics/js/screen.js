@@ -412,8 +412,9 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
   function drawInfo(f, info) {
     // your units' window opens on the left, a foe's on the right; the map's side mark (blue / red) says the same on the map
     // [uiclear] place.js puts it (x, y, dock): Fire Emblem's corners away from the cursor, never on another box; the badges go on the inner side
-    // (the full merge) + the story's 3-digit HP widening (windowW): place.js sizes the window at 120, so a wider one docked right grows leftward
-    const w = windowW(info, false, 120), foe = info.dock ? info.dock === 'right' : info.side === 1, x = Number.isFinite(info.x) ? (foe ? info.x - (w - 120) : info.x) : foe ? SCREEN_W - 8 - w : 8, y = Number.isFinite(info.y) ? info.y : info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
+    // (the full merge) + the story's 3-digit HP widening: model.js infoWidth gives place.js and this one width (info.w, what place.js sized); never
+    // narrower than the numbers need (windowW), and a window wider than place.js sized grows leftward when docked right
+    const placedW = Number.isFinite(info.w) ? info.w : 120, w = Math.max(placedW, windowW(info, false, 120)), foe = info.dock ? info.dock === 'right' : info.side === 1, x = Number.isFinite(info.x) ? (foe ? info.x - (w - placedW) : info.x) : foe ? SCREEN_W - 8 - w : 8, y = Number.isFinite(info.y) ? info.y : info.place === 'top' ? 10 : SCREEN_H - 10 - 26;
     unitWindow(f, x, y, w, info, info.bob);
     // the Pokemon's types: the ROM's type badges, beside the window (on its inner side)
     info.types.forEach((t, i) => { const b = art.typeBadge(t); f.blit(b.width, b.height, b.rgba, foe ? x - 8 - (i + 1) * 34 + 2 : x + w + 8 + i * 34, y + 5); });
@@ -547,13 +548,13 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     if (fc.list) {
       const y0 = fc.y + 70;
       fc.list.forEach((r, i) => {
-        const y = y0 + i * 11, col = r.ally ? TEXT.red : TEXT.dark;
+        const y = y0 + i * (fc.listPitch || 11), col = r.ally ? TEXT.red : TEXT.dark;   // (the full merge) model.js forecastGeom listPitch
         const ic = gs.halfIcon(r.species); f.blit(16, 16, ic.rgba, fc.x + 2, y - 3);
         h.text(f, 'smallNarrow', h.fitText('smallNarrow', r.name, 70), fc.x + 20, y - 4, col);
         h.text(f, 'smallNarrow', r.after !== r.hp ? word('hpAfter', { a: r.hp, b: r.after }) : String(r.hp), fc.x + 96, y - 4, r.after === 0 ? TEXT.red : col);
         if (r.dmg) h.textRight(f, 'smallNarrow', r.dmg[0] === r.dmg[1] ? String(r.dmg[0]) : r.dmg[0] + '-' + r.dmg[1], fc.x + fc.w - 2, y - 4, col);
       });
-      if (fc.warn) h.text(f, 'small', fc.warn, fc.x + 20, y0 + fc.list.length * 11 - 4, TEXT.red);
+      if (fc.warn) h.text(f, 'small', fc.warn, fc.x + 20, y0 + fc.list.length * (fc.listPitch || 11) - 4, TEXT.red);
     }
     for (const c of fc.chips) choiceChip(f, c);
     // more than one move reaches this unit: which of them is shown ("1/3"), between FIGHT and BACK (L / R, or a tap on it or on the name, changes it)

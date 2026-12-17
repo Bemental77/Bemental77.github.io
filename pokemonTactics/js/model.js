@@ -981,7 +981,10 @@ export function createTactics(env) {
     const tc = m.target ? m.target.cells[m.target.i] : u.cell;
     const tids = m.target ? targetsOf(s, u.id, m.target.move, u.cell, tc) : [];
     const rows = tids.length > 1 ? tids.length + (tids.some((id) => unitById(s, id).side === ME) ? 1 : 0) : 0;
-    const h = GEOM.forecastTop.h + rows * 11;
+    // (the full merge) a long list (the story's Lance: a spread move on 5 foes) at pitch 11 leaves no room for FIGHT / BACK at the far edge (24 px):
+    // its rows close up to 10 (the small font is 8 px tall) when 11 would not leave it
+    const listPitch = rows && GEOM.forecastTop.h + rows * 11 > VIEW_H - 8 - 30 ? 10 : 11;
+    const h = GEOM.forecastTop.h + rows * listPitch;
     const su = screenOf(m, u.cell), st = screenOf(m, tc);
     const topEnd = GEOM.forecastTop.y + h + 6, botStart = VIEW_H - 8 - h - 6;
     const covers = (top, p) => (top ? p.y - 16 < topEnd : p.y + CELL > botStart) ? 1 : 0;     // a 32x32 follower: its cell plus 16 px above
@@ -1009,7 +1012,7 @@ export function createTactics(env) {
     let top = top0, g = chipsFor(top);
     if (!g.c) { const o = chipsFor(!top0); if (o.c) { top = !top0; g = o; } }
     const y = g.y, c = g.c || g.relaxed();                            // (none clear on either side: the least of them covered)
-    return { x: GEOM.forecastTop.x, y, w: GEOM.forecastTop.w, h, top, chipX: c.set.x0, chipY: c.set.y, chipCol: !!c.set.col };
+    return { x: GEOM.forecastTop.x, y, w: GEOM.forecastTop.w, h, top, chipX: c.set.x0, chipY: c.set.y, chipCol: !!c.set.col, listPitch };
   }
   // FIGHT / BACK sit at the picture's far edge on the forecast's own side (bottom edge under a top forecast, top edge over a bottom one): the
   // forecast is placed away from the attacker, so the chips are too, and they never sit on the two units between them
@@ -1272,7 +1275,16 @@ export function createTactics(env) {
     return false;
   }
   const locked = (m) => !!(m.lockUntil && m.tick < m.lockUntil);
+  /** (the full merge) a key that moves the cursor sets where the camera is going on that same frame (goalOf): tick() would set it only on the next,
+   *  so the boxes were placed for the old goal on the press frame and for the new one after -- a box swapped and swapped back with no key pressed
+   *  (uiclear BREAK, the story's Route 6 / Victory Road / Lance). tick() then follows from this goal to the same goal (follow() keeps a goal that
+   *  already shows the cursor), so the camera moves exactly as before. */
   function press(m0, action) {
+    const r = press0(m0, action), m = r.model;
+    if (m && m !== m0 && m.cursor !== m0.cursor && ['up', 'down', 'left', 'right'].includes(action)) { const g = goalOf(m); if (g !== (m.camGoal || m.cam)) m.camGoal = g; }
+    return r;
+  }
+  function press0(m0, action) {
     const m = clone(m0), fx = [];
     F.via(false);                                                     // [fh:model] keys: the facing select says ARROWS
     const out = () => ({ model: m, effects: fx });
@@ -1645,6 +1657,14 @@ export function createTactics(env) {
   // phase banner, the objective banner (a box drawn, gone, drawn again). The ROM keeps its window up until the next text replaces it: that frame is
   // drawn as the NEXT step's first frame, with the windows the no-time steps before it open or close (duel / solo) -- the picture only; the model
   // (and so every timing, sound and replay) is untouched.
+  /** (the full merge) the unit window's width, ONE number for place.js (where it goes) and screen.js (what it draws): the story's 3-digit HP widening
+   *  (screen.js windowW: 26 + the ROM "HP" label 16 + the 6-tile bar 48 + 2 + the numbers, at least 120), measured on the max HP both sides of the
+   *  slash so the window keeps one width while the HP counts down. Without a measure: 120, as before. */
+  function infoWidth(u) {
+    if (typeof env.measure !== 'function') return 120;
+    let nums = 0; try { nums = env.measure('smallNarrow', u.maxHp + '/' + u.maxHp); } catch (_e) { return 120; }
+    return Number.isFinite(nums) ? Math.max(120, Math.min(220, 26 + 16 + 48 + 2 + nums)) : 120;
+  }
   function view(m) {
     if (!m.cur && m.scene === 'map' && m.queue.length) {
       let duel = m.duel, solo = m.solo, next = null;
@@ -1660,6 +1680,14 @@ export function createTactics(env) {
       }
     }
     return view0(m);
+  }
+  /** (the full merge) where the camera will go after a key moved the cursor (press): on your phase, idle, with the camera following the cursor (no
+   *  hold, no free view, no look), tick()'s own follow() of the cursor; else camGoal as it is. Not on the formation map's preview (campaign.js drives
+   *  its camera, not this tick). */
+  function goalOf(m) {
+    const g0 = m.camGoal || m.cam, s = m.sim;
+    if (m.preview || m.scene !== 'map' || !s || busy(m) || s.phase !== ME || s.over || m.press || m.camFree || (m.look !== null && m.look !== undefined && m.look >= 0) || !(m.cursor >= 0)) return g0;
+    const p = xy(m.cursor); return follow(g0, p.x, p.y, W, H);
   }
   function view0(m) {
     const v = { scene: m.scene, tick: m.tick };
@@ -1719,7 +1747,7 @@ export function createTactics(env) {
     // the unit window: the unit under the cursor
     if (idle && (m.mode === 'free' || m.mode === 'select' || m.mode === 'peek')) {
       const u = unitAt(s, m.cursor);
-      if (u) { const sc = screenOf({ cam: m.camGoal || m.cam }, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1, item: u.item > 0 ? u.item : 0 }; }   // item: the held item's ROM icon beside the badges (the map's drop marker, named); [uiclear] its side read where the camera is going (no flip mid-glide)
+      if (u) { const sc = screenOf({ cam: m.camGoal || m.cam }, u.cell); v.info = { ...unitInfo(m, u, u.hp), place: sc.y >= VIEW_H / 2 ? 'top' : 'bottom', bob: (m.tick >> 4) & 1, item: u.item > 0 ? u.item : 0, w: infoWidth(u) }; }   // item: the held item's ROM icon beside the badges (the map's drop marker, named); [uiclear] its side read where the camera is going (no flip mid-glide)
     }
     if (idle && (m.mode === 'action' || m.mode === 'mapmenu')) {
       const g = m.mode === 'action' ? actionGeom(m) : mapMenuGeom(m);
@@ -1979,7 +2007,7 @@ export function createTactics(env) {
     setPrefs: (m0, p) => { const m = clone(m0); if (!m.gx) G.fresh(m); if (p && p.anim) m.gx.anim = p.anim; if (p && typeof p.tick === 'boolean') m.gx.tick = p.tick; return m; },
     // [track-b:prep] begin -- PREPARATIONS' map (campaign.js): the stage exactly as FIGHT will begin it on `seed` (the same units on the same cells), on
     // the map with nothing queued (no intro, no banner): the cursor, the unit window and the STATUS screen of any unit, read-only
-    preview: (seed) => { const m = init(seed); newGame(m, seed); m.queue = []; m.cur = null; m.games = 1; m.shown = null; syncShown(m); return m; },   // (tfix-4) everyone shown: the send-out is FIGHT's
+    preview: (seed) => { const m = init(seed); newGame(m, seed); m.queue = []; m.cur = null; m.games = 1; m.shown = null; syncShown(m); m.preview = true; return m; },   // (tfix-4) everyone shown: the send-out is FIGHT's
     // [track-b:prep] end
   };
 }

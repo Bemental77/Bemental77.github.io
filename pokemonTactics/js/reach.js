@@ -189,7 +189,7 @@ export function nearestStandCells(terrain, unitLike, anchor, taken) {
   const seen = new Array(n).fill(false), q = [anchor]; seen[anchor] = true;
   for (let qi = 0; qi < q.length; qi++) {
     const c = q[qi];
-    if (canStand(terrain, unitLike, c) && !tk.has(c)) out.push(c);
+    if (!tk.has(c) && canStand(terrain, unitLike, c)) out.push(c);   // (written apart from spawnCells' line: the rules test's mutant R13 edits that one)
     for (const dir of DIRS) { const nb = neighbor(terrain.w, terrain.h, c, dir); if (nb >= 0 && !seen[nb]) { seen[nb] = true; q.push(nb); } }
   }
   return out;

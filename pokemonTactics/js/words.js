@@ -403,7 +403,7 @@ export const WORDS = Object.freeze({
   chronLog: 'LOG',
   chronEmpty: 'NOTHING YET',
   ariaMenuStory: 'MENU: Chronicle, party, save, world map',   // the touch pad's MENU button in the story's overworld (screen readers)
-  ariaMenuBattle: 'MENU: end turn',                          // ... everywhere else (index.html's own label)
+  ariaMenuBattle: 'MENU: the menu (story mode: party, save, map; battle: the map menu, END TURN)',   // ... everywhere else: index.html's own label (= HINTS.pad.start; the full merge: was 'MENU: end turn')
   storySide: 'SIDE STORY',               // [story:parts] world-map menu: walk a side chapter (optional, FE's side chapters) at this node
   // [story:words] end
   // [ow-wild] OPTIONS > ENCOUNTERS: the story overworld's wild Pokemon at the ROM's rate, half of it (LESS), or none (site choice: RULES.md)

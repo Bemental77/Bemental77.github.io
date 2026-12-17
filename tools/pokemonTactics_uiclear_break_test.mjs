@@ -12,7 +12,7 @@
 // Judged: (a) no two boxes overlap; (b) no box over the cursor, the selected unit, the aimed cell, the attacker, the two units of an exchange, the
 // held unit (the model's fixed lists and the forecast window counted apart -- builder-disclosed; the forecast's FIGHT / BACK chips are NOT excused);
 // (c) a box over a unit shows the unit (>= half of the unit's own pixels under the fill change); (d) a box over the cursor shows the cursor;
-//   node tools/pokemonTactics_uiclear_break_test.mjs   (BREAK_SHOTS=<dir>; BREAK_QUICK=1: 4 stages)
+//   node tools/pokemonTactics_uiclear_break_test.mjs   (BREAK_SHOTS=<dir>; BREAK_QUICK=1: 4 stages; BREAK_ONLY=<tag>,<tag>: those stages)
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeCounter, readRom, tmod, tfile, root, outDir, J } from './pokemonTactics_lib.mjs';
@@ -63,6 +63,28 @@ function cursorRect(v) { if (!v.cursor) return null; const x = v.cursor.x - v.ca
 const lum = (r, g, b) => { const f = (c0) => { const s = c0 / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
+/** Is there ANY place for the exchange: the 240x48 message box at the top or the bottom and two 112x38 windows (100x26 + the ROM ring), on the
+  *  picture, clear of the two units' cells, the message box and each other? (a search of its own, every 2 px; not place.js's slots) */
+const duelRoomMemo = new Map();
+function duelRoom(cells) {
+  const key = J(cells); if (duelRoomMemo.has(key)) return duelRoomMemo.get(key);
+  let ok = false;
+  for (const top of [false, true]) {
+    const msg = { x: 0, y: top ? 0 : 112, w: 240, h: 48 };
+    if (cells.some((c) => hit(c, msg))) continue;
+    const at = [];
+    for (let y = 0; y + 38 <= 160; y += 2) for (let x = 0; x + 112 <= 240; x += 2) { const r = { x, y, w: 112, h: 38 }; if (!hit(r, msg) && !cells.some((c) => hit(c, r))) at.push(r); }
+    for (let i = 0; i < at.length && !ok; i++) for (let j = i + 1; j < at.length; j++) if (!hit(at[i], at[j])) { ok = true; break; }
+    if (ok) break;
+  }
+  duelRoomMemo.set(key, ok); return ok;
+}
+/** (the full merge) a unit pixel the GBA's own 50/50 alpha blend (5 bits a channel) cannot tell from the map under it: the fill blended with the
+ *  unit and with the map give the same colour (Silph Co. 3F: a grey unit pixel 66,66,66 on the map's 66,66,57), so no see-through could show it */
+function gbaSame(O, F1, F0, o) {
+  const bl = (a, b) => { const q = Math.min(31, ((a >> 3) * 8 + (b >> 3) * 8) >> 4); return (q << 3) | (q >> 2); };
+  return [0, 1, 2].every((k) => bl(O[o + k], F1[o + k]) === bl(O[o + k], F0[o + k]));
+}
 /* ---------------------------------------------------------------------------------------------- the judge */
 const FIXED = new Set(['drawMenu', 'drawMoves', 'drawItems', 'drawForecast', 'drawCatch']);
 const S = { frames: 0, px: 0, overlaps: 0, covers: 0, fixedCovers: 0, unseen: 0, cursorUnseen: 0, flicker: 0, seeChecks: 0, lowContrast: 0, contrastChecks: 0 };
@@ -100,6 +122,11 @@ function judge(tag, view, inner, keep, d, px) {
       }
     }
     if (FIXED.has(b.g)) { S.fixedCovers++; fixedTally[b.g + ' over ' + k.k] = (fixedTally[b.g + ' over ' + k.k] || 0) + 1; continue; }
+    // (the full merge) the exchange's two windows on one of its two units are excused ONLY where no place for them exists: this judge's own search
+    // (duelRoom) finds no message-box side and no two windows clear of both units (the cell and the 32-px follower drawn over it), of the message box
+    // and of each other (the story's
+    // Celadon Gym: a room narrower than the picture that does not scroll, the two units in its middle rows)
+    if (b.g === 'drawDuel' && (k.k === 'duelA' || k.k === 'duelD') && !duelRoom(ks.filter((q) => q.k === 'duelA' || q.k === 'duelD').map((q) => ({ x: q.r.x - 8, y: q.r.y, w: q.r.w + 16, h: q.r.h })))) { S.duelNoRoom = (S.duelNoRoom || 0) + 1; continue; }
     fail('covers', tag, b.g + ' over ' + k.k, J(b.rects) + ' ' + J(k.r) + depth, A.rgba);
   }
   if (!px || !hasPlace) return { drawn, A };
@@ -116,7 +143,7 @@ function judge(tag, view, inner, keep, d, px) {
     const F1 = d.bare(inner, u.id, true), F0 = d.bare(inner, u.id, false), H = d.hide(view, u.id);
     for (const b of over) {
       let n = 0, dd = 0;
-      for (const r of b.ins) { const { x0, y0, x1, y1 } = clip(r), fill = fillOf(r); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * 240 + x) * 4; if (F1[o] === F0[o] && F1[o + 1] === F0[o + 1] && F1[o + 2] === F0[o + 2]) continue; if (MAP && (MAP[o] !== F1[o] || MAP[o + 1] !== F1[o + 1] || MAP[o + 2] !== F1[o + 2])) continue; if (!fill.has((O[o] << 16) | (O[o + 1] << 8) | O[o + 2])) continue; n++; if (A.rgba[o] !== H[o] || A.rgba[o + 1] !== H[o + 1] || A.rgba[o + 2] !== H[o + 2]) dd++; } }
+      for (const r of b.ins) { const { x0, y0, x1, y1 } = clip(r), fill = fillOf(r); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * 240 + x) * 4; if (F1[o] === F0[o] && F1[o + 1] === F0[o + 1] && F1[o + 2] === F0[o + 2]) continue; if (MAP && (MAP[o] !== F1[o] || MAP[o + 1] !== F1[o + 1] || MAP[o + 2] !== F1[o + 2])) continue; if (!fill.has((O[o] << 16) | (O[o + 1] << 8) | O[o + 2])) continue; if (gbaSame(O, F1, F0, o)) continue; n++; if (A.rgba[o] !== H[o] || A.rgba[o + 1] !== H[o + 1] || A.rgba[o + 2] !== H[o + 2]) dd++; } }
       if (n < 8) continue; S.seeChecks++;
       if (dd / n < 0.5) fail('unseen', tag, b.g + ' over unit', dd + '/' + n, A.rgba);
     }
@@ -364,7 +391,9 @@ if (GS) {
   const team = () => [P.newMember(pk, 155, 14), P.newMember(pk, 16, 13), P.newMember(pk, 19, 13), P.newMember(pk, 16, 12)];
   GJ.story.stages.forEach((s, i) => { if (!QUICK || s.id === 'violet-gym') cases.push(['J-' + s.id, GJ, 'johto', i, team()]); });
 }
+const ONLY = process.env.BREAK_ONLY ? process.env.BREAK_ONLY.split(',') : null;   // (the full merge) BREAK_ONLY=K-lance,J-violet-gym: those stages only
 for (const [tag, G, zone, idx, roster] of cases) {
+  if (ONLY && !ONLY.includes(tag)) continue;
   try { battleStage(tag, G, zone, idx, roster); } catch (e) { c.ok(false, tag + ': threw ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e)); }
 }
 
@@ -376,6 +405,7 @@ for (const w of walkStats) console.log('  ' + w.stage.padEnd(22) + w.walk.padEnd
 const sum = (f) => walkStats.filter(f).reduce((a, w) => [a[0] + w.stepsWithAMove, a[1] + 1], [0, 0]);
 for (const nm of ['loop', 'stair', 'row']) { const ws = walkStats.filter((w) => w.walk === nm), n = ws.length, a = (f) => (n ? (ws.reduce((x, w) => x + f(w), 0) / n).toFixed(2) : '-'); console.log('  ' + nm + ' (30 steps) over ' + n + ' stages: mean steps after which a box sits elsewhere ' + a((w) => w.stepsWithAMove) + ', mean box moves per walk counting the glide frames ' + a((w) => w.frameMoves) + ', mean bounces ' + a((w) => w.bounces) + ', max bounces ' + Math.max(0, ...ws.map((w) => w.bounces)) + ', flashes (swap + swap back, no key) ' + ws.reduce((x, w) => x + w.flashes, 0) + ' in ' + ws.filter((w) => w.flashes).length + ' walks'); }
 S.bounces = walkStats.reduce((x, w) => x + (w.bounces || 0), 0);
+console.log('exchange frames with no place for its windows at all (excused, duelRoom): ' + (S.duelNoRoom || 0));
 console.log('judged ' + S.frames + ' frames (' + S.px + ' on the pixels, ' + S.seeChecks + ' unit-under-box checks); overlaps ' + S.overlaps + ', covers ' + S.covers + ', unseen ' + S.unseen + ', cursorUnseen ' + S.cursorUnseen + ', flicker ' + S.flicker + '; PNGs ' + SHOTS);
 c.eq([S.overlaps, S.covers, S.unseen, S.cursorUnseen, S.flicker], [0, 0, 0, 0, 0], 'no overlap, nothing kept covered (FIGHT / BACK chips included), no flicker at rest, units and the cursor show through');
 c.finish();
