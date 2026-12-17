@@ -165,6 +165,7 @@ export const OPS_EMER = Object.freeze({
   // the field effects that name the party Pokemon of field-effect argument 0 in STR_VAR_1 (0x28 FLDEFF_USE_STRENGTH: the boulder script 0x3372C9 runs
   // `setfieldeffectargument 0 0x800D`, `dofieldeffect 0x28`, then shows "used Strength!" with no buffer command of its own)
   fieldEffectNick: Object.freeze([0x28]),
+  eggLineOnly: Object.freeze([0xed]),         // (merge v3b) HACK_CMDS 0xED runs as `giveegg` with no Pokemon given (script_vm.js): the Odd Egg is the ROM's line only
   // [story:johto-2] end
   objectGfxVarBase: 331, gfxVar0: 0x4010,      // a graphics id 331..346 is the value of var 0x4010 + (id - 331): the ROM's GetObjectEventGraphicsInfo (0x813c744: id - 0x14b <= 15 -> VarGet(0x4010 + n), the routine at 0x8132da0); 330 ids in the info table. New Bark's friend is 331
   counterBehavior: 0x80,                       // MB_COUNTER (pokemonarena world_rom.js MB.COUNTER, confirmed in the Center)

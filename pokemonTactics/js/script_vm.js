@@ -197,7 +197,9 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'showmonpic': host.monpic(vg(a[0]), a[1], a[2]); return null;
       case 'hidemonpic': host.monpic(null, 0, 0); return null;
       case 'givemon': result(host.givemon(vg(a[0]), a[1], vg(a[2]))); return null;
-      case 'giveegg': result(host.givemon(vg(a[0]), 5)); return null;   // [story:k3] an egg joins as the mon it hatches into (a Gen III hatchling is level 5)
+      // [story:k3] an egg joins as the mon it hatches into (a Gen III hatchling is level 5); [story:johto-2] (merge v3b) a hack's own egg command
+      // (ops.eggLineOnly: SoulGold's 0xED Odd Egg, its argument a var, not a species) stays the ROM's line only, result 0 as before
+      case 'giveegg': if ((ops.eggLineOnly || []).includes(d.op)) { result(0); return null; } result(host.givemon(vg(a[0]), 5)); return null;
       case 'setmonmove': return null;
       case 'checkpartymove': result(host.partyMove ? host.partyMove(a[0]) : 6); return null;   // [story:full-2] the party slot that can use field move a[0] (6: none)
       case 'bufferspeciesname': R.bufs[a[0] % 3] = { species: vg(a[1]) }; return null;
