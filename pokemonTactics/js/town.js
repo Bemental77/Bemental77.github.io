@@ -354,6 +354,7 @@ export function createTown(env) {
     if (ow.fade.level !== ow.fade.target) ow.fade.level += ow.fade.level < ow.fade.target ? 1 : -1;
     if (ow.pending && ow.pending.warp) {
       if (ow.fade.target !== FADE_STEPS) { ow.fade.target = FADE_STEPS; ow.fade.color = 'black'; }
+      ow.startQ = false;                                                               // a warp under way: a START pressed on its last step is dropped
       if (ow.fade.level >= FADE_STEPS) {
         const w = ow.pending.warp; ow.pending = null;
         const dm = world.map(w.group, w.num);
@@ -373,16 +374,19 @@ export function createTown(env) {
     if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir]; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; stepDone(ow, S); } }
     if (ow.msg) { const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)]; if (ow.msg.ch < screenLen(cur)) ow.msg.ch = ow.ff ? screenLen(cur) : ow.msg.ch + TEXT_RATE; }
     if (running(ow)) {
+      ow.startQ = false;                                                               // a script took over (the step's coord event, a trigger): no menu
       if (ow.vm.wait && waitOver(ow)) { vmOf(ow, S).resume(); advance(ow, S); }
       else if (!ow.vm.wait) advance(ow, S);
       return;
     }
-    if (ow.pending || p.walk || ow.fade.level !== ow.fade.target) return;
-    // nothing runs: the map's ON_FRAME table, then the held direction keeps walking
+    if (p.walk) return;                                                                // mid-step: a START pressed now waits for the step's end
+    if (ow.pending || ow.fade.level !== ow.fade.target) { ow.startQ = false; return; } // a warp / fade: the field is locked, nothing is kept
+    // nothing runs: the map's ON_FRAME table, then a START pressed during the step just ended (the menu), then the held direction keeps walking
     for (const e of mapScripts(rom, ops, ow.map.group, ow.map.num)) if (e.type === 2) {
       const i = e.table.findIndex((r) => varRaw(S, r.var) === r.value);
-      if (i >= 0 && e.table[i].script > 0) { start(ow, S, e.table[i].script, { mapScript: { type: 2, var: e.table[i].var, value: e.table[i].value } }); return; }
+      if (i >= 0 && e.table[i].script > 0) { ow.startQ = false; start(ow, S, e.table[i].script, { mapScript: { type: 2, var: e.table[i].var, value: e.table[i].value } }); return; }
     }
+    if (ow.startQ) { ow.startQ = false; ow.events.push({ type: 'menu' }); return; }
     if (held && held.dir && !ow.hold) tryStep(ow, S, held.dir, !!held.b);
   }
   function tick(ow, S, held = null) {
@@ -415,7 +419,12 @@ export function createTown(env) {
       if (ow.vm.wait && ow.vm.wait.kind === 'button') { vmOf(ow, S).resume(); advance(ow, S); }
       return ow.events;
     }
-    if (ow.player.walk || ow.fade.level !== ow.fade.target) return ow.events;
+    if (ow.fade.level !== ow.fade.target) return ow.events;                    // a fade: the field is locked (nothing is kept for later)
+    // START mid-step (1.0.3, the owner: "the ability to use the menu while walking in story mode"): kept, and the menu opens on the frame the step
+    // ends -- unless that step starts a ROM script, a warp or a fade, which drop it (frame() above; the order is the ROM's, pokefirered
+    // field_control_avatar.c ProcessPlayerFieldInput: the map's ON_FRAME scripts and the step's coord event / warp come before the START menu). A held
+    // direction does not stop it: the next step waits for the menu.
+    if (ow.player.walk) { if (action === 'start') ow.startQ = true; return ow.events; }
     if (DXY[action]) { tryStep(ow, S, action); return ow.events; }
     if (action === 'a') { interact(ow, S); return ow.events; }
     if (action === 'start') { ow.events.push({ type: 'menu' }); return ow.events; }
@@ -516,7 +525,7 @@ export function createTown(env) {
   function enter(S, at, { area = null, fadeIn = true } = {}) {
     const ow = { map: { ...at.map }, player: { x: at.x, y: at.y, dir: at.dir || 'down', z: 0, walk: null, mv: null, hidden: false, emote: null }, objs: [], cam: { x: 0, y: 0, mv: null },
       vm: newRec(), trig: null, msg: null, choice: null, fade: { level: fadeIn ? FADE_STEPS : 0, target: 0, color: 'black' }, monpic: null, delay: 0, door: null, tiles: {},
-      music: 0, mapMusic: 0, savedBgm: 0, tick: 0, pending: null, area, events: [], unknown: [], ff: false, justWarped: false };
+      music: 0, mapMusic: 0, savedBgm: 0, tick: 0, pending: null, area, events: [], unknown: [], ff: false, justWarped: false, startQ: false };
     load(ow, S, at.map, at.x, at.y, at.dir);
     ow.events = [];
     return ow;

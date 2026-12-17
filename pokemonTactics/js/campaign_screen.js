@@ -30,6 +30,7 @@ import { frameAt } from './promote.js';
 // [track-b:promote] end
 import { hpBarColor, hpFillPixels } from '../../pokemonarena/js/battle_ui.js';
 import { createMartScreen } from './mart_screen.js';                 // [mart]
+import { pictureHints } from './ctrlhelp.js';                        // [ctrlhelp] the key hints in the picture
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
@@ -64,8 +65,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null });
     if (v.scene === 'card' && v.card) A.card(f, v.card);
     if (v.scene === 'ow') {
-      if (v.owMenu) { const rows = v.owMenu.rows, x = 156, w = 80; ui.drawWindow(f, x, 8, w, rows.length * 16); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, 9 + i * 16); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, 9 + i * 16); }); }
-      if (v.owNote) h.drawMessage(f, [v.owNote]);
+      if (v.owMenu) { const rows = v.owMenu.rows, M = v.owMenu.box, x = M.x, w = M.w, y = M.y, p = M.pitch; ui.drawWindow(f, x, y, w, rows.length * p); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, y + 1 + i * p); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, y + 1 + i * p); }); }
+      if (v.owNote) h.drawMessage(f, Array.isArray(v.owNote) ? v.owNote : [v.owNote]);
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -386,7 +387,24 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   }
   // [track-b] end
 
-  function render(v, stageScreen, entry = null) {
+  // [ctrlhelp] THE KEY HINTS IN THE PICTURE (ctrlhelp.js pictureHints; boot.js hands them in through G.setHelp, on a keyboard only): the BOUND key and what
+  // it does, in a small ROM window in the ROM font -- the story overworld's top right corner, the loss screen above RETRY / BACK; the title's once-only
+  // pointer to the Controls button at its bottom left. None on a touch screen or a controller, none in a test that hands in no help.
+  function drawHints(f, list) {
+    for (const hint of list) {
+      const font = h.fitFont(hint.text, 224, ['small', 'smallNarrow']), w = h.width(font, hint.text) + 6, hh = 10;
+      const x = hint.where === 'title' ? 6 : SCREEN_W - 6 - w, y = hint.where === 'ow' ? 6 : hint.where === 'lost' ? 48 : SCREEN_H - 6 - hh;
+      ui.drawWindow(f, x, y, w, hh);
+      h.text(f, font, hint.text, x + 3, y - 3);
+    }
+  }
+  function render(v, stageScreen, entry = null, help = null) {
+    const hints = entry ? [] : pictureHints(v, help);
+    if (!hints.length) return render0(v, stageScreen, entry);
+    const f = new Frame(); f.rgba.set(render0(v, stageScreen, entry).rgba); drawHints(f, hints);
+    return full(f.rgba);
+  }
+  function render0(v, stageScreen, entry = null) {
     useView(v);
     if (entry) { const f = new Frame(); entryScreen.draw(f, entry, v.tick | 0); return full(f.rgba); }
     if (v.scene === 'title' || v.scene === 'options') {
@@ -579,8 +597,20 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         }
         grid(f, v);
         if (v.foes) {        // a wild battle (F69 / F103): what you are about to fight, each wild Pokemon's ROM icon, name and level, under the squad
-          const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch, y = Math.max(gy + 2, SCREEN_H - 34), W = Math.floor(232 / Math.max(1, v.foes.length));
-          if (y + 30 <= SCREEN_H) {
+          const rowsUsed = Math.ceil(v.cells.length / v.grid.cols), gy = v.grid.y + rowsUsed * v.grid.pitch;
+          // [deploy5] more than 4 wild Pokemon (5 after Misty): two rows of 3 when they fit under the squad, so every name reads (one row of 5 leaves 18 px a name)
+          const two = v.foes.length > 4 && Math.max(gy + 2, SCREEN_H - 62) + 58 <= SCREEN_H, per = two ? 3 : v.foes.length;
+          const y = Math.max(gy + 2, SCREEN_H - (two ? 62 : 34)), W = Math.floor(232 / Math.max(1, per));
+          if (two) {
+            ui.drawWindow(f, 4, y, 232, 56);
+            v.foes.forEach((m, i) => {
+              const x = 4 + (i % per) * W, yy = y + ((i / per) | 0) * 28;
+              ui.drawIcon(f, m.species, x - 2, yy - 2, { bob: ((v.tick >> 4) + i) & 1, clip: [yy - 2, yy + 28], centerIn: [yy - 2, yy + 28] });
+              const nf = h.fitFont(m.name, W - 28, ['small', 'smallNarrow']);
+              h.text(f, nf, h.fitText(nf, m.name, W - 28), x + 28, yy - 3);
+              h.text(f, 'small', m.lv, x + 28, yy + 9);
+            });
+          } else if (y + 30 <= SCREEN_H) {
             ui.drawWindow(f, 4, y, 232, 28);
             v.foes.forEach((m, i) => {
               const x = 4 + i * W;

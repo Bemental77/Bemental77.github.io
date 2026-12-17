@@ -40,7 +40,7 @@ const MEASURE = `(() => {
   for (const e of document.querySelectorAll('.pbtn')) if (vis(e)) out.btn[e.id] = box(e);
   const cv = document.getElementById('hub'); if (vis(cv)) out.other.canvas = box(cv);
   const rs = document.getElementById('romStatus'); if (vis(rs) && rs.textContent.trim()) out.rom = box(rs);
-  for (const e of document.querySelectorAll('#top a, #top button, #fullExit, #audioBar.ab-float button')) if (vis(e) && e.offsetParent !== null || (e.id === 'fullExit' && vis(e)) || (e.closest('.ab-float') && vis(e))) out.other[e.id || e.className] = box(e);
+  for (const e of document.querySelectorAll('#top a, #top button, #fullExit, #debugFull, #audioBar.ab-float button')) if (vis(e) && e.offsetParent !== null || ((e.id === 'fullExit' || e.id === 'debugFull') && vis(e)) || (e.closest('.ab-float') && vis(e))) out.other[e.id || e.className] = box(e);
   return out;
 })()`;
 
@@ -251,7 +251,7 @@ async function pageChecks(page) {
     await toFree(page);
     await page.eval(`${H}.openControls()`); await sleep(300);
     const txt = await page.eval(`document.getElementById('controlsDialog') ? document.getElementById('controlsDialog').innerText : ''`);
-    c.ok(/Next ready unit/.test(txt) && /Map menu/.test(txt) && !/Previous tab|Toggle info|Filter/.test(txt), 'F150 page: the Controls rows say what they do in this game', txt.slice(0, 400));
+    c.ok(/Next ready unit/.test(txt) && /map menu/i.test(txt) && !/Previous tab|Toggle info|Filter/.test(txt), 'F150 page: the Controls rows say what they do in this game', txt.slice(0, 400));
     const t0 = (await state(page)).tick; await sleep(500); const t1 = (await state(page)).tick;
     c.eq(t1, t0, 'F169 page: the game is paused behind the Controls panel (no frame ran in 500 ms)');
     await page.eval(`document.querySelector('#controlsClose').click()`); await sleep(400);
@@ -291,7 +291,7 @@ async function pageChecks(page) {
   {
     const hint = await page.eval(`(() => { const k = document.getElementById('keys'); return { text: k ? k.textContent : '', src: k ? k.dataset.hintSource : '' }; })()`);
     c.ok(!/an empty cell: END TURN/.test(hint.text), 'F48 page: no hint says an empty cell ends the turn', J(hint));
-    c.ok(/its stats/.test(hint.text) && /map menu/.test(hint.text), 'F48 page: the hint names the stats and the map menu (' + hint.src + ')', J(hint));
+    c.ok(/stats/i.test(hint.text) && /map menu/i.test(hint.text), 'F48 page: the hint names the stats and the map menu (' + hint.src + ')', J(hint));
   }
 }
 

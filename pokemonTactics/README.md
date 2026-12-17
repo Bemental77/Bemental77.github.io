@@ -14,7 +14,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 
 | File | What it is |
 |---|---|
-| `index.html` | the page: the Arena's skeleton (header Home / Fullscreen / Controls, touch pad, status and hint lines, live region, Controls panel, ROM error screen) and one canvas |
+| `index.html` | the page: the Arena's skeleton (header Home / Fullscreen / Controls, touch pad, status and hint lines, live region, Controls panel with its Debug report button, the fullscreen corner buttons (exit, Debug), the PC fullscreen overlay's Debug, ROM error screen) and one canvas |
 | `js/world.js` | the world map from the ROM: the region map picture (tiles, tilemap, palette), its nodes (the ROM's map sections and their boxes), the roads (ROM map connections + warps), each route's ROM wild table, the wild draw, the unlock order |
 | `story.manifest.json` | the campaign (story v1) + its `world` section (region-map / section / wild-table offsets; each node's id, kind, unlock count, ROM maps, stages, wild map, Center flag, wild-battle field): the starters' lab-script offsets, the rival's three trainerbattle offsets, the map-section name table, and each stage's map, rectangle, warp and trainers (ids, object / step-trigger indexes, script offsets). Numbers only |
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
@@ -35,6 +35,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/place.js` | ONE PLACEMENT SYSTEM for every box on the battle map and the formation map (README "Boxes on the map"): where each box goes, and the see-through blend of a box over a unit |
 | `js/camera.js` | camera follow / centre / glide in 16 px cells |
 | `js/words.js` | the ledger of the few words that are not in the ROM, drawn in the ROM font |
+| `js/debug_report.js` / `js/debug_ui.js` | THE DEBUG REPORT (README "Debug report"): the rings the page fills (faults, console lines, input, frames), the report's fields, the battle's replay record; the buttons, the download and the copy (the site's `lib/debugreport.js` for its device / audio / input text and its copy window) |
 | `js/version.js` | the game's version (`GAME_VERSION`), the one place the number is written (README "Versions") |
 | `js/sim.js`, `reach.js`, `terrain.js`, `turn.js`, `foe_ai.js`, `status.js` | the rules: deterministic, seeded, hashable (see `CONTRACT.md`); `status.js` = status conditions, secondary effects, drain / recoil, berries, the phase-start upkeep (RULES.md "Status") |
 | `js/field.js`, `trainers_rom.js`, `units.js`, `combat.js` | the ROM side: the map grid, trainer 19's party, the units, damage through the Arena's battle engine |
@@ -107,6 +108,22 @@ Arrows / WASD move the cursor. M (or Z, Enter, Space) is A. N (or X, Backspace, 
 menu row to choose it. A click or tap also skips a message. Keys and controller buttons can be changed in the Controls panel. Bindings are stored
 under `tactics.bindings`.
 
+**The keys list** (`js/ctrlhelp.js`, painted by `boot.js`; the owner: "what button do i hit on pc?" ... "like they can just be read handy on the side on
+pc" ... "they are on the bottom, they just read like shit and flip around"). It replaced the one run-on hint sentence under the picture:
+- one action a line, the BOUND key as a key cap + plain words (`P` Menu: party, save, map), written for the screen in use (story mode, a story
+  scene, reading, menus, the world map, battle, battle lost, VERSUS), in `js/words.js` HINTS.help;
+- written for a DEVICE CLASS (keyboard / controller / touch), not for the last input source: a mouse never changes it (the keyboard list stays and
+  carries one fixed mouse line), only a real switch of device class does; a rebinding shows at once;
+- WHERE (the rule): in a PC window with room, a panel BESIDE the picture (`body[data-keys="side"]`), only when the picture keeps at least the size it
+  had with the old line under it (`sideRoom`); otherwise under the picture (`below`, a block that holds its height); in PC fullscreen it sits in the
+  right-hand black margin when that is at least 180 px plus a 16 px gap each side (`full`), else it is hidden (`off`); on a touch screen the pad is on
+  and the list is hidden, as before. A Hide / Keys button folds it, remembered in `tactics.keyshelp`.
+- In the picture, in the ROM font, on a keyboard only: `P: MENU` in the story overworld, `M: NEXT` / `M: CHOOSE` on the loss screen (the bound keys);
+  once, on the title: CONTROLS: THE BUTTON AT THE TOP (`tactics.ctlnote` remembers it was seen).
+- The Controls panel opens with "What each button does": every action grouped (Moving, Choosing, Menus, Battle, Sound & screen), what it does in
+  this game, its keyboard keys (all bound ones), controller button and touch button, read from the live bindings. The shared Arena panel is unchanged;
+  the guide is added by this page. Test: `TACTICS_PORT=55300 TACTICS_CDP=55800 node tools/pokemonTactics_ctrlhelp_test.mjs`.
+
 ## Volume and fullscreen on a PC
 
 The owner: "having the volume slider handy and full screen can be improved on pc".
@@ -115,24 +132,60 @@ The owner: "having the volume slider handy and full screen can be improved on pc
   Controls and Fullscreen: a speaker (mute; it shows the muted speaker and says Unmute (O)) and the MASTER slider with its percent. It drives the page's one
   mixer, so it IS the SOUND panel's Master (one stored setting, `tactics.audio`; moving either moves the other at once; a reload keeps both). On a touch
   screen or a window up to 600 px wide it is folded to one speaker button in the header's own row (a tap opens the slider under it, a tap elsewhere closes
-  it); the phone's picture, ROM line and pad do not move (measured: `tools/pokemonTactics_controls_test.mjs` prints the same geometry at all 24 phone /
+  it; a press on the picture that closes it is only that and does not reach the game); the phone's picture, ROM line and pad do not move (measured: `tools/pokemonTactics_controls_test.mjs` prints the same geometry at all 24 phone /
   tablet cells as before). A phone held sideways in fullscreen gets the Arena's floating speaker beside the exit button.
 - **Keys** (not game actions, so they are listed in the Controls panel instead of having a row to rebind): **F** fullscreen, **-** / **=** (or + and
   the keypad's - / +) the master volume down / up by 5 %, **O** mute (the Arena's key). None is a default game key, and a key the player binds to a game
   action stays that action's. Esc leaves the browser's fullscreen (the browser's own key; screenfit.js then drops the full layout. Not measured: headless
-  Chrome refuses the Fullscreen API, so the tests run the page's full layout, which is what the API's fullscreen shows at the screen's size).
+  Chrome refuses the Fullscreen API, so the tests run the page's full layout, which is what the API's fullscreen shows at the screen's size). When the
+  layout is on but the browser is NOT in its own fullscreen (a reload keeps the layout for the tab and the browser can re-enter only from a gesture, which
+  Esc is not; or the browser refused), the page takes Esc before the game reads it as B and leaves the layout (boot.js, capture phase; not while a panel,
+  a text entry or a key capture has the keyboard). **F11** is the browser's own fullscreen, which the page cannot tell apart from a big window: it gets the
+  windowed layout at that size; F is the key for the whole-number layout.
 - **Fullscreen on a PC** (`body[data-pcfull="1"]`: no touch pad, the full layout, not a phone held sideways): the whole screen is the picture's, on black,
   no header, no hint lines. THE RULE: the largest WHOLE number of device pixels per GBA pixel that fits, `k = floor(min(W / 240, H / 160))` in device
   pixels, so every GBA pixel is a k x k block (nearest neighbour, never blurred), centred with its corner on a whole device pixel. A whole scale is kept
   while it covers at least 80 % of the limiting side, which every scale from 4x up does; only a screen under 960 x 640 device pixels can fall below it,
   and there the picture fills the room as the windowed page does (screenfit.js). Measured: 1920x1080 -> 6x (1440x960), 1366x768 -> 4x (960x640),
   2560x1440 -> 9x (2160x1440), 1280x720 -> 4x (960x640), 1536x864 at 125 % -> 6x device (1152x768 css). The header becomes a small overlay at the top
-  right (mute, slider, exit) that shows on a mouse move and fades 2 s after the mouse stops (it stays while the pointer or the keyboard is on it); the
-  cursor hides with it. The game keeps the keyboard after entering and leaving. **No double-click** toggle: two clicks on an empty cell already open the
+  right (Debug -- the Debug report, since Controls is hidden --, mute, slider, exit; 60 px tall; the volume keys' toast sits under it) that shows on a mouse move and fades 2 s after the mouse stops (it stays while the pointer or the keyboard
+  is on it); the cursor hides with it. The game keeps the keyboard after entering and leaving. **No double-click** toggle: two clicks on an empty cell already open the
   map menu, and two quick clicks on rows are two choices.
 - Tests: `tools/pokemonTactics_pcfs_test.mjs` (Node: the scale rule, the keys; desktop: header order, slider <-> SOUND panel both ways, mute icon, O,
   - / =, a bound key yields, the Controls row, reload; at the five sizes: F in / out, the scale and corner, black, the SCREENSHOT equal to the frame blown up
-  k x k, the overlay on a mouse move / hover / idle, the cursor, the overlay's mute and exit; phone: the folded speaker, nothing else moves).
+  k x k, the overlay on a mouse move / hover / idle, the cursor, the overlay's mute and exit, the overlay above the picture and the toast below the
+  overlay, Esc out of the layout without a B; a narrow window: a click on the picture that folds the speaker is no game press; phone: the folded speaker,
+  nothing else moves).
+
+## Debug report
+
+After a freeze or a glitch: **Controls -> Debug report**. Where Controls is hidden there is a **Debug** button: in fullscreen held sideways
+(no header) at the top right corner, the exit button's mirror (the top left is the exit button's and the floating speaker's); in fullscreen on a PC
+the overlay's first button (left of the mute button; it shows with the overlay on a mouse move). The page saves ONE file, `pokemon-tactics-debug-<UTC time>.json`, and opens a window with Copy (and Share where the
+browser has it) to paste it to the developer. Nothing is sent anywhere: the file is made in the page and downloaded; no ROM bytes are in it
+(the ROMs' SHA-256 only). The game is paused while the window is open. Its fields (`js/debug_report.js` REPORT_FIELDS, in this order):
+
+| Field | What it holds |
+|---|---|
+| `kind`, `v`, `at`, `atMs` | `tactics.debug`, the report format, the time of the press (ISO UTC and ms) |
+| `game` | `GAME_VERSION`, `RULES_VERSION`, `GENRE_RULES`, the rule features, the save schema (and the schemas read), the page state, the seed, the zones, story on / off, the account |
+| `rom` | each ROM's SHA-256, cached / verified (no bytes) |
+| `device` | user agent, platform, language, device pixel ratio, viewport + visual viewport, screen + orientation, touch points, pointer / hover, cores, memory |
+| `page` | layout, touch pad, fullscreen (wanted / real / element), the picture's scale, focus, panels open, the versus link, uptime |
+| `scene` | the campaign scene and mode, the run (zone, starter, cleared, roster), the overworld map + position, the stage's scene / mode / turn / phase / units, the animation queue, and what holds the clock (a panel, a fade, a move animation) |
+| `battle` | THE BATTLE: campaign or quick, its seed, rule features, every sim command, the live sim hash and sim.replay's hash of the same log, and what rebuilds it (the campaign: the run + the battle record as a save keeps it; the quick battle: its suspend record) |
+| `save` | the saves as the game stores them (`tactics.campaign.v1`, `tactics.suspend.v1`, the stats), the record it would write now, write counts / failures |
+| `settings` | every other `tactics.*` key in localStorage (the bindings among them), the fullscreen wish, the battle speed / ANIM / cursor-sound settings, vibration |
+| `errors` | the frames that threw (by where, the first, the last 40, with stacks), the last 60 `console.error` / `console.warn` lines (with stacks), window errors and rejected promises, the sound / animation / account errors |
+| `input` | the last 160 presses / taps / clicks / typed keys with the scene each met (a press dropped by a fade or the A-swallow says so), counts by kind, the device last used, the keys held, the gamepads |
+| `audio` | the sound system's own `state()` and the move animator's, their errors |
+| `timing` | frames, long frames (> 50 ms), frames that hit the 8-step clamp, the last 300 frame intervals and work times, fps, p50 / p95 |
+| `site` | the site's `lib/debugreport.js` text (device, display, audio context, input, main thread) |
+
+Replay a report's battle in Node: `node tools/pokemonTactics_debug_replay.mjs <report.json>` (`--json`, `--upto N` for the state after the
+first N commands). It builds the game as the page did (the ROMs in `gba/gbaWasm/roms`, `TACTICS_ROM` / `TACTICS_UV`), puts the battle back
+through the save path (CONTINUE / RESUME QUICK BATTLE) and checks the sim hash, sim.replay's hash, the command count, the turn / phase and
+every unit against the report: exit 0 `REPRODUCED`, 1 `NOT REPRODUCED`, 2 `NOT REPLAYED` (no battle in it / it does not decode here).
 
 ## Touch controls: research and decisions
 
@@ -168,6 +221,62 @@ letters (the game's own text says L / R); their buttons read "L ▶" (next ready
 
 Not done, and why: small landscape phones in the normal layout still get a small picture (568x320: 192x128; 667x375: 291x194), because the two 164 px pad
 columns take the width; fullscreen does not help there either, since the picture is width-limited.
+
+## Touch controls: the layout editor
+
+The owner: "Need to be able to customize where the controls are on mobile, resize, etc". `js/padlayout.js` (page UI; its words are `words.js`
+HINTS.padEdit; nothing is drawn on the picture). The rules above stay the STANDARD layout, unchanged: a player who never opens the editor gets exactly it.
+
+- **Reached**: Controls > **Edit touch controls** (the row shows only while the touch pad does; a PC has no pad and no row), or a **long press (600 ms)
+  on an empty spot** of the page (beside the pad: not a button, the picture, the header or a panel). The game is paused behind it and ignores every
+  input, as behind the Controls panel; a tap on a control there chooses its box and never reaches the game.
+- **Edit**: every control is a box: L, MENU, INFO, R STATS, the **d-pad as ONE control**, B, A, and **the picture**. Drag a box to move it; resize the
+  chosen one by its round corner handle, a two-finger **pinch** (one finger on it) or its **Size** slider (50-200 % of the standard size; the picture
+  30-100 % of the largest 3:2 box that fits, kept to a whole number of device pixels per GBA pixel by screenfit.js's SNAP rule); **All sizes**
+  (60-160 %); **Opacity** (20-100 %); the picture's **Top / Middle / Bottom** (Bottom: 8 px above the highest control under it, which removes the empty band
+  under an upright picture); **Snap** to an 8 px grid with yellow align guides (another control's centre line / top / bottom, the screen's centre line,
+  and the mirror of a control's partner: L / R, MENU / INFO, d-pad / A); **Reset** (the standard layout), **Cancel**, **Done**. The panel sits where it
+  covers no control (between the columns when held sideways), folds to one row, and moves top / bottom; only its middle scrolls, so its title row
+  and Reset / Cancel / Done stay on screen however short the screen is.
+- **Play-safety rules** (each refused change says why, on the panel): R1 no control can be hidden. Each one is somewhere the only touch route to
+  something: L / R turn the box's pages (`campaign.js`, box paging takes L or R only), INFO is Release in the box (SELECT or X only; SELECT is not on
+  the pad), and MENU is START, which some screens take with no other route that was checked. Opacity makes them fainter instead. (Hide was in the first
+  build and was taken out after the verify found the box cases.) R2 every control lies wholly inside the safe area. R3 no two controls overlap or come
+  within 4 px (the fullscreen exit, speaker and Debug corner buttons count): a control dropped onto another moves to the nearest free spot, and with none it goes
+  back. A SAVED layout that does not fit the screen it is loaded on (made on a bigger one, or the browser's bar took room) is drawn smaller, every
+  size times the same factor down to 0.3 (never under R4), until nothing overlaps; if nothing fits, the standard layout is drawn. The record is not
+  changed by that. R4 nothing under 44 x 44 px, each d-pad arm
+  included (WCAG 2.5.5, Apple 44 pt). R5 opacity never under 20 %, and a pressed control is drawn fully opaque. Controls MAY lie over the picture.
+- **Hit areas are the drawn buttons**: the real `<button>`s are moved (`position: fixed`), so after Done a tap, the rolling d-pad and multi-touch (the
+  d-pad held while A is tapped) work exactly where they are drawn. The ROM line under the picture follows it and gives way to a control put over it.
+- **Storage** (localStorage, per device): `tactics.padlayout` = `{ "v": 1, "portrait": Layout | null, "landscape": Layout | null }` (null = standard),
+  Layout = `{ g, o, items: { dpad | a | b | l | r | menu | info: { x, y, s } }, pic: { x, y, k } }`. **Portrait and landscape are separate**, by
+  the screen's shape (wider than tall = landscape; so a tablet held sideways has its own layout, though the stylesheet lays it out as upright):
+  the editor edits the current one; Done replaces only the orientation(s) edited (the record is read again first) and keeps in memory exactly what
+  it wrote (rounded), so the layout drawn after Done is the one a reload draws; the layout is restored on load and on every rotation. **Done with
+  no change writes nothing** (a newer version's record stays; only a record no version can read is removed). **Scaling rule**: x / y are each control's CENTRE as a fraction of the safe area (the viewport less the safe-area insets, the
+  header while it shows, and 4 px), so they stretch with another screen; sizes are multiples of the standard size ON THIS PHONE (a thumb does not
+  change with the screen), never pixels; then R2 / R3 are applied. **Migration rule**: v1 is the first version; a record with another `v` (or none) or
+  that does not parse is not read (the standard layout is used) and stays until Done writes v1; unknown fields are ignored, missing or out-of-range ones
+  take the standard value, so a later version may add fields; a v2 must convert v1, never drop it.
+- **Taken from** (checked in each one's source or docs, 2026-12-16): **PPSSPP**'s "Edit touch control layout" (`UI/TouchControlLayoutScreen.cpp`:
+  drag to move, a per-control scale clamped 0.5-3, Snap to a grid with centre guides, Reset, positions saved as fractions of the layout bounds, a
+  visibility screen per control); **Azahar / Citra Android** (`strings.xml`: Edit Layout, Adjust Scale, Global Scale, Adjust Opacity, Toggle Controls,
+  Reset Overlay, Done; `InputOverlay.kt` keys saved positions with a `-Portrait` suffix, so portrait and landscape are separate. It saves pixels; this
+  page saves fractions, PPSSPP's way); **RetroArch** (`input_overlay_opacity` / `input_overlay_scale`, overlay descriptors in normalized 0-1
+  coordinates); **Delta** skins (a portrait and a landscape representation, each placing the game screen with an `outputFrame`: the picture's place is
+  part of the layout; the d-pad is one control). Neither PPSSPP (a single-finger Resize mode) nor Citra (sliders) resizes by pinching; the pinch here
+  is this page's addition, beside the corner handle and the slider. Lemuroid was not checked.
+- Tests: `tools/pokemonTactics_padedit_test.mjs` (Node: migration, cleaning, the scaling rule, settling a pile, the 44 px floor, freeSpot, snap / guides.
+  Phone, at 390x844 and 412x915, portrait and landscape: the standard layout untouched, the editor from the Controls panel, presses swallowed and the
+  game paused, a real drag / corner resize / pinch / slider, All sizes, Opacity, no Hide (R1), picture Top / Middle / Bottom, Done ->
+  stored, a tap on the moved A / the resized d-pad reaches the game, multi-touch, every control on screen and none overlapping, elementFromPoint at each
+  centre is that button, rotation and reload restore each orientation; the long press, Cancel, a drop onto another control, the fold, Reset + Done,
+  fullscreen both ways, a 390x844 layout on 412x915, a mouse drops the pad and the layout. PC: a stored layout changes nothing), and the verify's
+  `tools/pokemonTactics_padedit_break_test.mjs` (360x640 to a 768x1024 tablet, upright and sideways, notch insets; drags past every edge and onto
+  other controls, smallest / largest sizes, rapid taps while editing, real taps at the centre and 2 px inside each edge, the rolling d-pad,
+  multi-touch, rotation mid-edit and mid-drag, corrupt / old / newer records, a big layout on a small screen, the tablet held sideways, the
+  picture's SNAP rule, the header buttons and Controls panel, a d-pad held while the editor opens).
 
 ## The trainer (shared with the Pokemon Arena account)
 
@@ -227,6 +336,9 @@ These are SoulGold songs: with the Ultra Violet soundtrack the music falls back 
 The version (README "Versions"): `node tools/pokemonTactics_version_test.mjs` (Node: the one source, the title's label and its pixels);
 `TACTICS_BROWSER=1` adds the phone and desktop page; `TACTICS_BASE=<site>` points the page checks at a deployed site.
 
+The debug report (README "Debug report"): `node tools/pokemonTactics_debug_test.mjs` (Node: the rings, the fields, the replay tool on a quick,
+a world-map and a story battle); `TACTICS_BROWSER=1` adds the page (the button, the downloaded file, its replay).
+
 Items and drops (held items, the BAG, a foe's drop, the spoils, the ITEM action): see RULES.md "Items and drops". Tests:
 `node tools/pokemonTactics_items_test.mjs` (Node + the screen goldens in items.golden.json), `TACTICS_BROWSER=1` adds the browser journey.
 
@@ -238,6 +350,7 @@ node tools/pokemonTactics_story_decode_test.mjs      # the engine table and beat
 node tools/pokemonTactics_story_lines_test.mjs       # each beat's ROM lines vs story.lines.golden.json (SHA-1 only; TACTICS_UPDATE=1 rewrites)
 node tools/pokemonTactics_story_gate_test.mjs        # chapters in order on the ROM vars, stage gates, NOT YET, the world map's STORY "!"
 node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
+node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
 node tools/pokemonTactics_story_johto_test.mjs       # JOHTO: the Emerald table + Johto beat file vs the contract, every beat script walked, New Bark .. Falkner played (PNGs), 3 starters, Johto saves k=0..6
 node tools/pokemonTactics_story_migration_test.mjs   # save schema 5: schemas 1-4 load, story packing, CONTINUE settles a run of k stages
@@ -352,6 +465,33 @@ checks both and that no other file of the game writes the number.
   corner the turn tag already picks (the one clear of the cursor, the selected unit, the unit window and an open menu; in the foe's phase never the
   top edge, where the NEXT strip is). VICTORY says why the battle was won: ALL FOES DEFEATED, REACHED THE MARK, HELD THE MARK 7 TURNS,
   SURVIVED n TURNS. Seize / defend / survive rules are unchanged. Test: `node tools/pokemonTactics_tracker_test.mjs`.
+- **v1.0.6** (2026-12-17):
+  - Trainer battles open a short walk apart: your deploy tiles walk up from the stage's ROM entry to a GAP of 3 to 4 from the trainers, no unit
+    within 3 cells of a foe (rule feature `meet`, RULES.md "Where a trainer battle starts"); and they are fought on a WINDOW of the ROM map cut
+    around where the trainers stand (17x12 up to 20x14, a far-apart pair gets the smallest piece holding them), so the battle no longer starts
+    across a whole route (rule feature `win`, RULES.md "The ground a trainer battle is fought on"). A battle saved before either keeps its old field.
+    Tests: `node tools/pokemonTactics_meet_test.mjs`, `node tools/pokemonTactics_win_test.mjs`.
+  - The attack animation's HP boxes show the HP on screen before the strike and drain in the cut-in at the map's drain rate; the scene stays up for
+    the drain, the lines, recoil, a drain move's heal and a faint, and a counter or the next hit opens its own cut-in. Test: `node tools/pokemonTactics_hpanim_test.mjs`.
+  - THE KEYS LIST (README "The keys list"; the owner: "they are on the bottom, they just read like shit and flip around"): one action a line, per
+    screen, beside the picture on a PC window with room (in the side space of a filled PC fullscreen when there is room), the Controls panel's guide.
+    Test: `node tools/pokemonTactics_ctrlhelp_test.mjs`.
+  - START / MENU while walking in story mode: the step finishes, then the menu opens. Test: `node tools/pokemonTactics_menuwalk_test.mjs`.
+  - The Debug report (README "Debug report"): one local JSON file to send after a freeze or a glitch, and a Node replay tool. Test: `node tools/pokemonTactics_debug_test.mjs`.
+  - PC fullscreen: Esc leaves the kept layout, the click that folds the speaker is not a game press; the fill rule of v1.0.3 is unchanged.
+- **v1.0.7** (2026-12-17): customize the touch controls: move, resize, opacity, per orientation (the owner: "Need to be able to customize where
+  the controls are on mobile, resize, etc"). Controls > Edit touch controls, or a long press on an empty spot beside the pad: drag a button, resize
+  it (corner handle, pinch, Size), All sizes, Opacity, and the picture's place and size (Bottom closes the empty band between the picture and the
+  pad); portrait and landscape each keep their own layout. See "Touch controls: the layout editor". Tests:
+  `node tools/pokemonTactics_padedit_test.mjs`, `node tools/pokemonTactics_padedit_break_test.mjs`.
+- **v1.0.8** (2026-12-17): in the campaign the number of Pokemon you may deploy follows your badges (the owner: "The amount of pokemon you are
+  allowed to have out is based on badges, maybe it goes to 5 pokemon out at a time after misty, maybe later, maybe just part of the campaign"):
+  4, and 5 once you hold Misty's Cascade Badge (Johto: the 2nd badge, Bugsy's Hive Badge, the equivalent point; the Johto story does not reach
+  it yet). ONE table, `js/deploy_limit.js DEPLOY_BY_BADGES`; a wild battle in the campaign fields as many wild Pokemon as you may deploy, so 5
+  after Misty. Quick battle, VERSUS, the Tower, the Trainer Center and online keep 4. The deploy grid reads n/5, PREPARATIONS swaps any two of
+  the 5, the EXP screen shows 5 bars (its KO / ASSIST breakdown on a page of its own). Rule feature `deploy5` (RULES.md "The deploy limit"); a
+  battle saved before it keeps the members it was saved with, and no older save is refused. Tests: `node tools/pokemonTactics_deploy5_test.mjs`,
+  `node tools/pokemonTactics_deploy5_verify_test.mjs`.
 
 ## v1
 

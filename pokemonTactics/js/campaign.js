@@ -9,6 +9,7 @@
 //   C.view(c)                                         // what campaign_screen.js draws (JSON); a stage's own view is in view.inner
 //   C.saveRecord(c)                                   // what boot.js stores now: { key: 'campaign' | 'quick', record } or null
 //   C.stage(c)                                        // the live stage game + its model ({ game, model }) or null
+//   C.battleRecord(c)                                 // the campaign battle held (as a save keeps it: seed + every command) or null (debug_report.js)
 //
 // host = {
 //   story,                                  // story.js loadStory
@@ -62,6 +63,7 @@ import { animOf } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
 import { specOf } from './objective.js';   // [blockers:rout]
 import { layout } from './place.js';   // [uiclear] the formation map's boxes join the battle's placement
+import { limitFor, DEPLOY_MAX } from './deploy_limit.js';   // [deploy5]
 // [trackA:fainting] begin
 import { FAINT_MODES, DEFAULT_MODE, fallenOf, leave } from './fainting.js';
 // [trackA:fainting] end
@@ -85,7 +87,7 @@ export const SPOILS_SALT = 0x5f0115;
 
 export const CAMPAIGN_VERSION = 2;
 export const WALK_T = 10;                    // ticks the marker takes along one road (site choice)
-export const WILD_MAX = 4;                   // site choice: a wild battle has as many wild Pokemon as you may deploy, at most this many
+export const WILD_MAX = DEPLOY_MAX;          // site choice: a wild battle has as many wild Pokemon as you may deploy, at most this many ([deploy5] 5: the campaign's limit after Misty)
 export const CGEOM = Object.freeze({
   // the title menu: left, under the title window; pitch 16, never below 14 (the font is 13 tall: rows never crowd); at most TITLE_MAX rows (titleGeom)
   titleMenu: Object.freeze({ x: 8, y: 54, w: 100, pitch: 16, top: 52, bottom: 154, min: 14 }),
@@ -103,6 +105,10 @@ export const CGEOM = Object.freeze({
   split: Object.freeze({ x: 4, y: 76, w: 232, pitch: 14, name: 62, cols: Object.freeze([80, 114, 154, 202]) }),   // the EXP screen's KO / ASSIST breakdown (under a 2-row grid); [tr3-f:F141] name width, column centres
   gainGrid: Object.freeze({ x: 4, y: 28, w: 114, h: 28, pitch: 31, cols: 2, rows: 2 }),       // (tfix-4) the EXP screen's members: name, LV, +EXP and the ROM EXP bar filling
   gainSplit: Object.freeze({ x: 4, y: 94, w: 232, pitch: 12, name: 62, cols: Object.freeze([80, 114, 154, 202]) }),   // ... and the breakdown under them ([tr3-f:F141] four labelled columns)
+  // [deploy5] more members than gainGrid's 2 rows hold (5 after Misty): the grid takes a third row and the breakdown gets a page of its own (one more A),
+  // drawn under the header where the grid was -- both never fit the 160 px picture together
+  gainSplitPage: Object.freeze({ x: 4, y: 30, w: 232, pitch: 12, name: 62, cols: Object.freeze([80, 114, 154, 202]) }),
+  gainFit: 4,
   lvPanel: Object.freeze({ x: 126, y: 28, w: 106, pitch: 11 }),                               // the level-up window: each stat, its new value and the rise
   lostSum: Object.freeze({ x: 8, y: 8, w: 224, h: 28 }),                                      // the loss summary (F80): the stage, the turn, the foes left
   prof: Object.freeze({ x: 102, y: 24, w: 134, pitch: 16 }),
@@ -283,7 +289,7 @@ export function createCampaign(host) {
     if (c.ow && SM()) {                                               // the story: back into the overworld (a handed-off battle's result, PARTY)
       c.party = null; c.member = null; c.wmenu = null; c.pending = null; c.bagUi = null; c.wmsg = null;
       if (c.owBattle) { const res = c.owResult || 'refuse'; c.owResult = null; SM().battleDone(c, res, storyApi(c), FX); }
-      else c.scene = 'ow';
+      else { c.scene = 'ow'; if (typeof withMenu === 'string') SM().openMenu(c, withMenu); }   // (1.0.3) PARTY's B: back on the START menu, on PARTY
       return;
     }
     c.scene = 'world'; c.wsel = here(c); c.walk = null; c.wmsg = null; c.party = null; c.member = null; c.pending = null;
@@ -346,7 +352,7 @@ export function createCampaign(host) {
   }
   function encounter(c, i, fx) {
     const n = NODES[i];
-    const count = Math.min(WILD_MAX, DEPLOY, c.run.roster.length);
+    const count = Math.min(WILD_MAX, DEP(c), c.run.roster.length);   // [deploy5]
     c.seed = nextSeed(c.seed);
     const d = drawWild(n.wild, c.seed, count);
     toDeploy(c, { kind: 'wild', node: i, foes: d.foes });
@@ -365,7 +371,7 @@ export function createCampaign(host) {
       c.seed = nextSeed(c.seed);
       if (((c.seed >>> 16) % 100) < encounterChance(n.wild.rate)) {
         // [mart] begin -- Repel (the series' rule): the encounter is cancelled when every wild Pokemon drawn is below the lead member's level
-        if (repel) { const cnt = Math.min(WILD_MAX, DEPLOY, c.run.roster.length), d = drawWild(n.wild, nextSeed(c.seed), cnt); if (d.foes.every((f) => f.level < c.run.roster[0].level)) { repelDone(c, fx); return; } }   // [catch-fix] strictly below (pokeemerald IsWildLevelAllowedByRepel: wildLevel < ourLevel is kept away; from memory of the source)
+        if (repel) { const cnt = Math.min(WILD_MAX, DEP(c), c.run.roster.length), d = drawWild(n.wild, nextSeed(c.seed), cnt); if (d.foes.every((f) => f.level < c.run.roster[0].level)) { repelDone(c, fx); return; } }   // [catch-fix] strictly below (pokeemerald IsWildLevelAllowedByRepel: wildLevel < ourLevel is kept away; from memory of the source)
         // [mart] end
         encounter(c, dest, fx);
       }
@@ -444,6 +450,9 @@ export function createCampaign(host) {
   }
   // THE POKe MART scene (mart.js: the ROM's BUY / SELL / QUIT flow over the town's ROM lists)
   const progressOf = (c) => ({ cleared: c.run.cleared, clearedIds: story.stages.slice(0, c.run.cleared).map((st) => st.entry ? st.entry.id : st.id) });
+  /** [deploy5] how many members this run may deploy now: the zone's row of deploy_limit.js DEPLOY_BY_BADGES for the badges it holds (its cleared gym-leader
+   *  stages; 5 once Misty's badge is held); a build without the rule feature 'deploy5': the manifest's story.deploy. */
+  const DEP = (c) => (RULE_FEATURES.includes('deploy5') ? limitFor(RID, progressOf(c).clearedIds) : DEPLOY);
   function openShop(c) {
     if (c.run.money === undefined) c.run.money = 0;
     const node = NODES[here(c)].id;
@@ -649,6 +658,8 @@ export function createCampaign(host) {
     G0.lvNow = G0.rows.map((r) => fillAt(r, G0.t).level);
     if (G0.rows.every((r) => G0.t >= fillLen(r))) gainFilled(c);
   }
+  /** [deploy5] the EXP breakdown is on a page of its own: more members than CGEOM.gainFit (the grid and the breakdown fit the picture together up to 4) */
+  const splitPaged = (c) => !!(c.gain && c.gain.rows.length > CGEOM.gainFit && c.gain.rows.some((r) => r.ko !== undefined));
   function gainFilled(c) {
     const G0 = c.gain;
     G0.t = Math.max(G0.t, ...G0.rows.map(fillLen));
@@ -881,7 +892,7 @@ export function createCampaign(host) {
   }
   function toDeploy(c, p) {
     c.pending = p; c.scene = 'deploy'; c.wmenu = null;
-    c.deploy = c.run.roster.map((_, i) => i).slice(0, Math.min(DEPLOY, c.run.roster.length));
+    c.deploy = c.run.roster.map((_, i) => i).slice(0, Math.min(DEP(c), c.run.roster.length));   // [deploy5]
     c.cur = c.run.roster.length;        // the cursor starts on BEGIN: a mashed A starts the battle with the default squad, it never benches the lead (F97)
   }
   function beginSelected(c) {
@@ -1313,7 +1324,7 @@ export function createCampaign(host) {
           if (c.cur === n) { beginSelected(c); fx.push({ type: 'start', mode: 'campaign', stage: c.battle.stage, kind: c.battle.kind }); return out(); }
           const at = c.deploy.indexOf(c.cur);
           if (at >= 0) { if (c.deploy.length > 1) c.deploy.splice(at, 1); }
-          else if (c.deploy.length < DEPLOY) { c.deploy.push(c.cur); c.deploy.sort((a, b) => a - b); }
+          else if (c.deploy.length < DEP(c)) { c.deploy.push(c.cur); c.deploy.sort((a, b) => a - b); }
           return out();
         }
         return out();
@@ -1325,6 +1336,7 @@ export function createCampaign(host) {
       case 'gain': {
         if ((action === 'a' || action === 'b' || action === 'start') && c.gain && c.gain.phase === 'fill') { gainFilled(c); return out(); }
         if ((action === 'a' || action === 'b' || action === 'start') && c.gain && c.gain.phase === 'lv') { c.gain.page++; if (c.gain.page >= c.gain.pages.length) c.gain.phase = 'done'; return out(); }
+        if ((action === 'a' || action === 'b' || action === 'start') && c.gain && c.gain.phase === 'done' && splitPaged(c)) { c.gain.phase = 'split'; return out(); }   // [deploy5] the breakdown's own page
         if (action === 'a' || action === 'b' || action === 'start') nextReward(c, fx);   // [track-b] the items, the rank-ups, the promotions, [catch] the catches, the recruit
         return out();
       }
@@ -1424,6 +1436,15 @@ export function createCampaign(host) {
     if (c0.scene === 'member' && c0.member && c0.member.sup) return ev.kind === 'click' ? press(c0, 'b') : { model: c0, effects: [] };
     // [track-b] end
     const v = view(c0), click = ev.kind === 'click';
+    // (1.0.3) the overworld: a tap on a START menu row picks it (a hover moves the cursor), a tap off the menu closes it, a tap reads on past a note
+    if (c0.scene === 'ow') {
+      if (c0.owNote) return click ? press(c0, 'a') : { model: c0, effects: [] };
+      if (!c0.owMenu) return { model: c0, effects: [] };
+      const row = (v.hits || []).find((r) => r.kind === 'owrow' && ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
+      if (!row) return click ? press(c0, 'b') : { model: c0, effects: [] };
+      const c = clone(c0); c.owMenu.cur = row.i;
+      return click ? press(c, 'a') : { model: c, effects: [] };
+    }
     if (c0.scene === 'story' || c0.scene === 'gain' || c0.scene === 'center' || c0.scene === 'loot') return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'lost' && c0.lost && (c0.lost.page | 0) < lostPages(c0).length) return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'world' && (c0.wmsg || c0.walk)) return click ? press(c0, 'a') : { model: c0, effects: [] };
@@ -1771,7 +1792,7 @@ export function createCampaign(host) {
         v.kind = p.kind;
         // a wild battle names what you are about to fight (F69 / F103): each wild Pokemon's ROM name and level
         if (p.kind === 'wild') v.foes = p.foes.map((f) => ({ species: f.species, name: name(f.species), level: f.level, lv: '{LV}' + f.level }));
-        v.count = word('deploy', { a: c.deploy.length, b: Math.min(DEPLOY, c.run.roster.length) });
+        v.count = word('deploy', { a: c.deploy.length, b: Math.min(DEP(c), c.run.roster.length) });   // [deploy5]
         // IN / OUT are words (F30): the cursor's panel is the only highlight
         v.cells = c.run.roster.map((m, i) => { const on = c.deploy.indexOf(i) >= 0; return memberView(m, { tag: word(on ? 'deployIn' : 'deployOut'), out: !on, held: m.held | 0 /* [track-b:prep] */ }); });
         v.chip = { label: word('begin'), ...CGEOM.chip };
@@ -1807,10 +1828,11 @@ export function createCampaign(host) {
         }
         // [tr3-f:F141] begin -- the breakdown under the grid, every number labelled: per member, the foes it knocked out (KOs) and their EXP (KO EXP), the
         // foes it fought that another unit knocked out (ASSISTS) and its shares of them (ASSIST EXP)
-        if (c.gain.rows.some((r) => r.ko !== undefined)) {
+        if (Gn.phase === 'split') { v.cells = []; v.grid = CGEOM.gainGrid; }   // [deploy5] the breakdown's own page: no grid
+        if (c.gain.rows.some((r) => r.ko !== undefined) && (!splitPaged(c) || Gn.phase === 'split')) {
           const ex = (n) => (n > 0 ? word('expPlus', { n }) : '0');
           v.split = { head: [word('expKoN'), word('expKoExp'), word('expAssistN'), word('expAssistExp')],
-            rows: c.gain.rows.map((r) => ({ name: name(r.species), cols: [String(r.koN | 0), ex(r.ko | 0), String(r.assistN | 0), ex(r.assist | 0)] })), ...CGEOM.gainSplit /* (tfix-4) under the EXP bars' grid */ };
+            rows: c.gain.rows.map((r) => ({ name: name(r.species), cols: [String(r.koN | 0), ex(r.ko | 0), String(r.assistN | 0), ex(r.assist | 0)] })), ...(splitPaged(c) ? CGEOM.gainSplitPage : CGEOM.gainSplit) /* (tfix-4) under the EXP bars' grid */ };
         }
         // [tr3-f:F141] end
         return v;
@@ -1902,6 +1924,19 @@ export function createCampaign(host) {
    *  finished battle and a win is never counted twice (F167). A lost battle saves the run as it went in (the loss changes nothing).
    *  The quick battle: model.js's suspend record (as before). */
   const AFTER = ['story', 'gain', 'loot', 'bond', 'promote', 'recruit'];   // the result screens a save resumes on (progress.js validAfter)
+  /** The campaign battle on the stage as a save keeps it (the stage or the wild field and its Pokemon, the deployed members as they began it, the seed,
+   *  every sim command so far): saveRecord's battle in the 'battle' scene, and (the debug report, debug_report.js) the battle just fought in any scene
+   *  that still holds it (lost, the result screens). null when no campaign battle with a sim is held. */
+  function battleRecord(c) {
+    if (!c || !c.run || !c.battle || !c.inner || !c.inner.sim) return null;
+    const b = c.battle;
+    const battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
+    if (b.kind !== 'wild') { battle.stageId = story.stages[b.stage].id; battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
+    const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
+    if (b.kind === 'wild') battle.foes = clone(b.foes);
+    if (Array.isArray(b.dex)) battle.dex = b.dex.slice();                  // [catch] the dex the battle began with (the Repeat Ball replays the same)
+    return battle;
+  }
   function saveRecord(c) {
     if (c.scene === 'away') return null;                                   // another tab owns the save (F96): this one writes nothing
     if (c.scene === 'quick') {
@@ -1913,15 +1948,7 @@ export function createCampaign(host) {
     if (!c.run) return null;
     const run = clone(c.run);
     if (run.cleared > 0 && story.stages[run.cleared - 1]) run.last = story.stages[run.cleared - 1].id; else delete run.last;     // (schema 5) by id
-    let battle = null;
-    if (c.scene === 'battle' && c.battle && c.inner && c.inner.sim) {
-      const b = c.battle;
-      battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
-      if (b.kind !== 'wild') { battle.stageId = story.stages[b.stage].id; battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
-      const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
-      if (b.kind === 'wild') battle.foes = clone(b.foes);
-      if (Array.isArray(b.dex)) battle.dex = b.dex.slice();                  // [catch] the dex the battle began with (the Repeat Ball replays the same)
-    }
+    const battle = c.scene === 'battle' ? battleRecord(c) : null;
     if (c.scene === 'ow' && SM() && SM().owIdle(c)) return { key: 'campaign', record: { run, battle: null } };   // (story) the overworld, nothing running
     if (AFTER.includes(c.scene) && c.reward && c.gain) {
       const R = c.reward, q = c.promo && c.promo.q ? clone(c.promo.q) : [];
@@ -1938,6 +1965,7 @@ export function createCampaign(host) {
   function saveResult(c0, ok) {
     const c = clone(c0);
     if (c.scene === 'world' && c.wmsg && c.wmsg[0] === word('saving')) c.wmsg = ok ? [word('saved')] : [word('notSaved'), word('noStorage')];
+    if (c.scene === 'ow' && c.owNote && c.owNote.text === word('saved') && !ok) c.owNote = { text: [word('notSaved'), word('noStorage')] };   // (1.0.3) the START menu's SAVE
     return c;
   }
   /** A message over the title or the map (a save that could not be written or was set aside, an import): two lines. */
@@ -1957,5 +1985,5 @@ export function createCampaign(host) {
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
     nodeOfStage: (i, id = ORD()[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORD()[0]].region, i), setMe, setName, saved, PROF_ROWS,
-    setNick: zoned(setNickOf) /* [catch] */, battleInfo: zoned(battleInfo) /* present.js */ };
+    setNick: zoned(setNickOf) /* [catch] */, battleInfo: zoned(battleInfo) /* present.js */, battleRecord: zoned(battleRecord) /* debug_report.js */ };
 }

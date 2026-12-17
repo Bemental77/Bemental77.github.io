@@ -27,6 +27,11 @@ function fifty(st, tags, turns = 50) {
   return { log, states, end: st };
 }
 const stageState = (id, seed = 1) => campaignStage(id, { seed, level: 9 }).inner.sim;
+// [meet:stage] the ROM opening (the stage built without the rule feature 'meet': you at the entry, every group far off), the fixture for ZONE's
+// 'asleep until you enter': under 'meet' you start a 3..4 walk from the nearest group, inside its danger cells, so that group is awake at once
+const { RULE_FEATURES } = await tmod('sim.js');
+const { newMember } = await tmod('progress.js');
+const romOpening = (id, seed = 1) => { const f = RULE_FEATURES.filter((x) => x !== 'meet' && x !== 'win'); return G.stageGame(G.story.stages.findIndex((s) => s.id === id), 152, [152, 155, 158].map((sp) => newMember(quick.kit.pack, sp, 9)), {}, false, f).replay(seed, [], f).state; };
 
 /** (F71) Every foe of a story stage can be met on foot: from the player's first unit, by the ROM step rule (terrain.js stepTo: ledges one way,
  *  heights, walls), some cell next to the foe is reachable, and so is a SEIZE / DEFEND mark. -> the stuck foe ids (and 'mark'). */
@@ -50,11 +55,12 @@ for (const st of G.story.stages) { const stuck = stuckOf(stageState(st.id)); c.e
 }
 /* 2. ZONE: asleep while you are out of its danger cells; awake once a unit of yours stands in them, or one of the group is hurt */
 {
-  const st = stageState('route30');
+  const st = romOpening('route30');
   const tags = { trainers: ['zone', 'zone', 'zone'] };
   const foes = st.units.filter((u) => u.side === 1);
   const inDanger = (s, f) => { const d = new Set(dangerOf(s, f.id)); return s.units.some((u) => u.side === 0 && u.alive && d.has(u.cell)); };
-  c.ok(foes.every((f) => !inDanger(st, f)), 'Route 30 starts with you outside every foe\'s danger cells');
+  c.ok(foes.every((f) => !inDanger(st, f)), 'Route 30 (the ROM opening, no meet) starts with you outside every foe\'s danger cells');
+  { const sm = stageState('route30'), fm = sm.units.filter((u) => u.side === 1); c.ok(fm.some((f) => inDanger(sm, f)) && fm.some((f) => !inDanger(sm, f)), 'Route 30 under meet: you start inside the nearest group\'s danger cells, outside a farther one\'s'); }
   c.ok(foes.every((f) => stance(st, f, tags).mode === 'hold'), 'ZONE: every group sleeps (holds) before you enter');
   const r = fifty(st, tags, 3);
   c.ok(!r.log.some((x) => x.t === 'move'), 'ZONE: while you stay away (3 turns of END TURN) nothing moves');
