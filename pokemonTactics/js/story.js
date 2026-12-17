@@ -7,6 +7,7 @@
 //   story.rivalFor(starter)         the rival's trainer id for the starter the player chose (the ROM's three Cherrygrove trainerbattle commands)
 //   story.stages[i]                 { id, entry, name (the ROM's map-section name), trainers(starter) -> [{ id, trainer, rival, intro, defeat }] }
 //                                   (rival: true for the rival's battle -- his Pokemon never join the player)
+//   story.trainerAt(tid, script)    (ow-sight) a ROM trainer outside the stages: { id, trainer, intro, defeat } from its trainerbattle at `script`
 //   story.deploy                    how many units may be deployed (site choice)
 //   romText(rom, addr)              a ROM script string -> the battle_text.js shape ('\n' a new line, '\\p' a new page)
 //
@@ -191,5 +192,8 @@ export function loadStory(rom, pack, world, sm0, regionId = DEFAULT_REGION) {
       },
     };
   });
-  return { region: regionId, rom: sm.rom || null, starters, rivalFor: (s) => rivalFor(s).id, stages, deploy: sm.deploy | 0 || 4, version: sm.version | 0 };
+  /** (ow-sight) any ROM trainer of this zone fought where it stands in the overworld: its party and lines, read from its own trainerbattle command at
+   *  `script` (the command's file offset) -> { id, trainer, rival: false, intro, defeat } (throws StoryError when the command is not that trainer's) */
+  const trainerAt = (tid, script) => trainerOf(tid, script, 0);
+  return { region: regionId, rom: sm.rom || null, starters, rivalFor: (s) => rivalFor(s).id, stages, trainerAt, deploy: sm.deploy | 0 || 4, version: sm.version | 0 };
 }

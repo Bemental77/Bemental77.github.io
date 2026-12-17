@@ -15,12 +15,13 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | File | What it is |
 |---|---|
 | `index.html` | the page: the Arena's skeleton (header Home / Fullscreen / Controls, touch pad, status and hint lines, live region, Controls panel with its Debug report button, the fullscreen corner buttons (exit, Debug), the PC fullscreen overlay's Debug, ROM error screen) and one canvas |
+| `js/catch_demo.js` | the ROM's catching demonstration (FireRed's old man): its Pokemon read from the tutorial routine's code, its timeline (lines, throw, wobbles, the caught song), the ball's arc; played by `town.js` on the special's wait (RULES.md "Teaching the catch") |
 | `js/world.js` | the world map from the ROM: the region map picture (tiles, tilemap, palette), its nodes (the ROM's map sections and their boxes), the roads (ROM map connections + warps), each route's ROM wild table, the wild draw, the unlock order |
 | `story.manifest.json` | the campaign (story v1) + its `world` section (region-map / section / wild-table offsets; each node's id, kind, unlock count, ROM maps, stages, wild map, Center flag, wild-battle field): the starters' lab-script offsets, the rival's three trainerbattle offsets, the map-section name table, and each stage's map, rectangle, warp and trainers (ids, object / step-trigger indexes, script offsets). Numbers only |
 | `js/story.js` | reads the story from the ROM: starters (checked), rival per starter, stage names, trainer intro / defeat lines |
 | `js/rom_frlg.js` | THE SECOND ROM (Pokemon Ultra Violet, FireRed's layouts) for the Kanto zone: the pinned fetch + check + Cache Storage, its pack in the Arena engine's shape (species, moves, learnsets, type chart, numbered as Ultra Violet numbers them; abilities / items bridged to SoulGold's by name), FireRed trainers and script text, party icons and battle pictures |
 | `js/world_frlg.js` | Ultra Violet's overworld in world_rom.js's shape (maps, tilesets, 2-layer metatiles, people, Centers, connections) + FireRed's region map picture and section grid |
-| `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 8 = schema 7 (schema 6 = schema 5's story state + the MART fields: money, the PC box, nicknames, the dex, Repel, the last Center) + stages by id + manifest sums, play time, the result screens as `after`) + the story track's stage order (Kanto's Route 22 rival before the forest, Johto's friend as stage 0); schemas 1-7 migrated on load, `decodeSave` never throws) |
+| `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 9 = schema 8 (schema 7 (schema 6 = schema 5's story state + the MART fields: money, the PC box, nicknames, the dex, Repel, the last Center) + stages by id + manifest sums, play time, the result screens as `after`) + the story track's stage order (Kanto's Route 22 rival before the forest, Johto's friend as stage 0)) + the overworld's wild-step state, an overworld encounter's battle field and the `trainer` battle of a trainer who spotted you; schemas 1-8 migrated on load, `decodeSave` never throws) |
 | `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title + OPTIONS + CONTINUE's summary, the erase question, starter, WORLD MAP, scrolling node menu + stage preview + NEXT, Pokemon Center, BOX, PC, POKe MART, party + the INFO / MOVES summary, deploy, story text, EXP, recruit / catches, wild battles, the other-tab screen), its ROM-drawn screens, and the wiring |
 | `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
 | `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
@@ -48,6 +49,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/story_contract.js` | the pinned interface between the story engine and an engine table / beat file (OpsTable, createVm, Beat, Chapter, Cond, BeatFile) + the conformance checks |
 | `js/script_ops_frlg.js` | FireRed's field-script command set (0x00-0xD5), movement codes, trainerbattle layouts, text codes, map-script table address: the engine table for Ultra Violet |
 | `js/script_vm.js` | the field-script interpreter: runs the ROM's own event scripts against a story state of ROM vars and flags (plain JSON), every visible effect through a host |
+| `js/wild_ow.js` | [ow-wild] the story overworld's wild Pokemon: the ROM wild headers (both engines, SoulGold's time of day), the cell's encounter type, the FireRed / Emerald step rules and Repel, the extra wild Pokemon, the battle field cut round the player, the ROM line |
 | `js/town.js` | the overworld: the ROM maps walked (collision, ledges, connections, warps, doors), the ROM's people, coord / object / sign / map-script triggers, messages, choices, fades, skip, headless runs |
 | `js/scene_screen.js` / `js/scene.js` | the ROM message box's screens (the typewriter); the overworld drawn from the ROM (maps with their connected maps, people and their walk frames, emotes, fades, the Pokemon picture, the yes / no box) and the chapter card |
 | `js/beats.js` / `js/story_mode.js` / `js/chronicle.js` | the chapters and their gates; the story mode inside the campaign (NEW GAME into the overworld, battle hand-off to the stages, chapter cards, world-map STORY rows, settle / migration); the Chronicle (EVENTS replay, LOG) |
@@ -260,6 +262,7 @@ THE STORY (Kanto, Ultra Violet; RULES.md "The story"). Each needs `gba/gbaWasm/r
 node tools/pokemonTactics_story_decode_test.mjs      # the engine table and beat file against the contract; every beat script statically walked + run headless
 node tools/pokemonTactics_story_lines_test.mjs       # each beat's ROM lines vs story.lines.golden.json (SHA-1 only; TACTICS_UPDATE=1 rewrites)
 node tools/pokemonTactics_story_gate_test.mjs        # chapters in order on the ROM vars, stage gates, NOT YET, the world map's STORY "!"
+node tools/pokemonTactics_teach_test.mjs             # the old man's catching demonstration (ROM code, lines, sounds, START), where wild Pokemon live, the BAG's balls, THROW's reason
 node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
 node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_walk_test.mjs        # Viridian -> Mt. Moon walked: Route 22 rival, forest, gym (intro first), Route 3, Mt. Moon, fossil; the pocket line; refused step pushes back
@@ -288,6 +291,7 @@ TACTICS_PORT=9300 TACTICS_CDP=10500 node tools/pokemonTactics_controls_test.mjs 
 node tools/pokemonTactics_versus_test.mjs      # VERSUS protocol + lobby in Node: a modified peer refused, forfeit, rematch, squad header
 node tools/pokemonTactics_campaign_test.mjs    # the campaign: ROM story, progression math, save + corruption, stage sanity, a Node journey
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_campaign_test.mjs   # + phone journey: new game, starter, stage 1, reload, CONTINUE, mid-stage reload
+node tools/pokemonTactics_owwild_test.mjs      # [ow-wild] overworld wild Pokemon: ROM headers both zones, seeded replay, ROM / LESS / OFF, Repel, the start, deploy, THROW -> party + dex, back on the tile, schema 8, Escape Rope
 node tools/pokemonTactics_world_test.mjs       # the world map: region picture, nodes, roads, unlock order, ROM wild tables, wild battle + recruit, Center, party, save v2 + migration
 TACTICS_PORT=8400 TACTICS_CDP=9600 TACTICS_BROWSER=1 node tools/pokemonTactics_world_test.mjs      # + phone journey: world map, Cherrygrove, a wild battle on Route 30, Center, reload, CONTINUE
 node tools/pokemonTactics_zones_test.mjs       # the zones: schema-2 manifest (Johto deep-equal + 9 frames vs the pre-zones code), save v4, CHOOSE A STARTING ZONE, Kanto from the ROM (zones.golden.json)
@@ -394,6 +398,22 @@ checks both and that no other file of the game writes the number.
   - START / MENU while walking in story mode: the step finishes, then the menu opens. Test: `node tools/pokemonTactics_menuwalk_test.mjs`.
   - The Debug report (README "Debug report"): one local JSON file to send after a freeze or a glitch, and a Node replay tool. Test: `node tools/pokemonTactics_debug_test.mjs`.
   - PC fullscreen: Esc leaves the kept layout, the click that folds the speaker is not a game press; the fill rule of v1.0.3 is unchanged.
+- **v1.1.0**: the overworld release, answering the owner's phone playtest ("I bought pokeballs and couldn't use them? ... When am I supposed
+  to catch pokemon? ... trainers who want to battle? Wild encounters?"):
+  - Poke Balls are listed under the battle's ITEM (after the medicines, the ROM bag's order) as well as THROW; a ball thrown at a trainer's
+    Pokemon is blocked as the ROM blocks it (rule feature `ballblock`; RULES.md "Catching").
+  - Wild encounters walking the story's ROM maps: tall grass and caves roll the ROM's own wild tables and step rule (both regions, SoulGold's
+    time of day), with the wild battle transition, the ROM picture, cry and line; Repel and Escape Rope from the overworld BAG; OPTIONS >
+    ENCOUNTERS: ROM / LESS / OFF (RULES.md "Wild Pokemon in the story overworld"). Save schema 9.
+  - Trainers who spot you: the ROM's trainer sight ("!", encounter music, the walk up), then the battle; any ROM trainer outside the stages is
+    fought where it stands (battle kind `trainer`; RULES.md "Trainers who spot you").
+  - Ground field effects: tall grass rustling round the player, people and trainers, footprints in sand, splashes and ripples, ledge
+    landings, decoded from each ROM's field-effect tables (RULES.md GROUND FIELD EFFECTS).
+  - The catch taught: the Viridian old man's ROM catching demonstration plays; the world map and the overworld show who lives where and how
+    they are met; a ball in the BAG says where it is used; a greyed THROW says why (RULES.md "Teaching the catch").
+  - One encounter path: an overworld wild battle and a sight battle share one battle field (`game.js owBattleField`, checked by
+    `progress.js validOwField`), and an overworld wild battle is the world map's wild battle (`buildWildStage`, the same extra wild Pokemon,
+    and v1.0.2's wild placement: they start 2 to 4 walking steps from the squad, rule feature `near`).
 
 ## v1
 

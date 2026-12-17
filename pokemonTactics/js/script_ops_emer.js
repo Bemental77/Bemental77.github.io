@@ -30,6 +30,8 @@
 //     Johto beat test runs them).
 // NOTHING ROM-DERIVED IS WRITTEN HERE: opcodes, layouts and addresses only. Pure ES module.
 
+import { FIELD_FX } from './field_fx.js';
+
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
 const ptrOf = (b, o) => { const p = u32(b, o); return p >= 0x08000000 && p - 0x08000000 < b.length ? p - 0x08000000 : -1; };
@@ -208,5 +210,7 @@ export const OPS_EMER = Object.freeze({
    *  Rare Candy 0, Potion / Antidote 1, Poke Ball 3, TM 4, berries 6, Town Map / Mystery Egg / Parcel 7 -- each the pocket whose name the ROM's switch
    *  gives it: 0 Items, 1 Medicine, 3 Poke Balls, 4 TMs & HMs, 6 Berries, 7 Key Items) */
   itemPocket: (rom, item) => (item > 0 && item < 930 ? rom[0x7451c4 + item * 0x2c + 0x1e] >> 3 : 0),
+  fieldFx: FIELD_FX.emer,                      // the ground field effects' ROM tables and behaviours (field_fx.js: town.js draws the grass, footprints, splashes)
+  owInfoPointers: 0x4f1078, owInfoCount: 330,   // the graphics infos (pokemonarena world_rom.js WORLD_OFFSETS.owInfoPointers): +13 the tracks a person leaves (field_fx footprints)
 });
 export default OPS_EMER;

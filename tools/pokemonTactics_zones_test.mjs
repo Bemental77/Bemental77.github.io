@@ -56,8 +56,10 @@ if (old) {
   // [story] the story track adds to Johto: its beat file's name (`beats`, story.beats.johto.json) and (schema 8) the friend's battle as stage 0,
   // `newbark-friend`, on New Bark's node (and [story:johto-rockets] its story parts' file names, `parts`), every later unlock count + 1; everything else is as it was
   const FRIEND = 'newbark-friend';
-  const unStory = ({ beats: _b, parts: _p /* [story:johto-rockets] its part files */, ...blk }) => ({ ...blk, stages: blk.stages.filter((st) => st.id !== FRIEND),
-    ...(blk.world ? { world: { ...blk.world, nodes: blk.world.nodes.map((n) => { const o = { ...n }; if (o.need > 0) o.need -= 1; if (Array.isArray(o.stages)) { o.stages = o.stages.filter((x) => x !== FRIEND); if (!o.stages.length) delete o.stages; } return o; }) } } : {}) });
+  // [ow-wild] the overworld encounters add one key to the wild header's entry: world.wild.text (the ROM's "wild X appeared" line's address)
+  const unOw = (blk) => (blk.world && blk.world.wild && 'text' in blk.world.wild ? { ...blk, world: { ...blk.world, wild: (({ text: _t, ...w }) => w)(blk.world.wild) } } : blk);
+  const unStory = ({ beats: _b, parts: _p /* [story:johto-rockets] its part files */, ...blk0 }) => { const blk = unOw(blk0); return { ...blk, stages: blk.stages.filter((st) => st.id !== FRIEND),
+    ...(blk.world ? { world: { ...blk.world, nodes: blk.world.nodes.map((n) => { const o = { ...n }; if (o.need > 0) o.need -= 1; if (Array.isArray(o.stages)) { o.stages = o.stages.filter((x) => x !== FRIEND); if (!o.stages.length) delete o.stages; } return o; }) } } : {}) }; };
   c.eq(storyManifest.regions.johto.stages[0].id, FRIEND, 'Johto\'s stage 0 is the friend\'s battle (the story track, schema 8)');
   const unGenre = (blk0) => { const blk = unStory(blk0); return { ...blk, stages: blk.stages.map((st) => { const o = { ...st }; for (const k of GENRE_KEYS) delete o[k]; o.trainers = st.trainers.map(({ ai, ...t }) => t); return o; }) }; };
   // (rules version 3, F71) Sprout Tower 2F was unwinnable: its two trainers stand on floors the ROM does not join. It now starts at the west
@@ -211,7 +213,7 @@ const kidx = (id) => KN.findIndex((n) => n.id === id);
 
 /* ------------------------------------------------------------------------------------------------ 3. the save: schema 4, run.region */
 {
-  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [8, [1, 2, 3, 4, 5, 6, 7, 8]], 'the campaign save is schema 8 (run.region from 4, run.story from 5, [mart] money, box, dex, Repel, the last Center from 6, stage ids + the saves track from 7, the story\'s stage order from 8); schemas 1-7 are still read');
+  c.eq([P.SAVE_SCHEMA, P.SAVE_SCHEMAS_READ], [9, [1, 2, 3, 4, 5, 6, 7, 8, 9]], 'the campaign save is schema 9 (run.region from 4, run.story from 5, [mart] money, box, dex, Repel, the last Center from 6, stage ids + the saves track from 7, the story\'s stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters from 8); schemas 1-7 are still read');
   const SW = G.saveWorld, NJ = G.regions.johto.story.stages.length, NK = K.story.stages.length;
   c.eq(Object.keys(SW.regions), ['johto', 'kanto'], 'the save checks know every zone');
   const runJ = { starter: 155, roster: [{ species: 155, level: 7, exp: 300, held: 0, hp: 9 }], cleared: 2, at: 'route30', bag: { 17: 2 } };

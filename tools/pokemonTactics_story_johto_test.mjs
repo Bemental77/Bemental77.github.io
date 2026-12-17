@@ -224,7 +224,7 @@ for (let k = 0; k < R.story.stages.length; k++) {
         const boot = async () => { await page.navigate(BASE + '/pokemonTactics/?seed=7'); const st = await page.waitFor(`${H} && ${H}.state !== 'boot' && ${H}.state`, { timeoutMs: 180000 }); c.eq(st, 'ready', 'browser: the page boots', await ev(`${H}.error`)); await sleep(300); };
         // (v2 merge) the battle-animation setting OFF (tactics.anim): v1's ROM move cut-ins (the page's anim.js, not in the Node driver) hold the stage
         // while they play, so the recorded keys would land on a stage the recording never saw
-        await boot(); await ev("localStorage.clear(); localStorage.setItem('tactics.anim', 'off'); true"); await boot();
+        await boot(); await ev("localStorage.clear(); localStorage.setItem('tactics.anim', 'off'); localStorage.setItem('tactics.encounters', 'off'); true"); await boot();   // [ow-wild] the Node recording walks with ENCOUNTERS: OFF
         await ev(`${H}.pause(true)`);
         // the page's loop ran frames on the title before the pause; the recording starts at C.init's tick 0. c.tick is the animation clock only
         // (the icon bob, the marker hop: campaign.js view), so it is set to the recording's start for the frame hashes to compare
@@ -244,7 +244,7 @@ for (let k = 0; k < R.story.stages.length; k++) {
         c.eq(await ev(`${H}.campaign().run && ${H}.campaign().run.starter`), 158, 'browser: the run\'s starter is the one taken from the case');
         c.ok((await ev(`${H}.audio && ${H}.audio() ? ${H}.audio().cries : -1`)) >= 1, 'browser: taking the starter played its cry in the page', await ev(`${H}.audio && ${H}.audio() ? JSON.stringify(${H}.audio().log.filter((e) => e.op === 'cry')) : 'no audio'`));
         const saved = JSON.parse(await ev(`localStorage.getItem('tactics.campaign.v1')`) || 'null');
-        c.ok(saved && saved.v === 8 /* (integrated v1 + v2) 5 = the story, 6 = + the MART fields, 7 = the saves track, 8 = the story track's stage order */ && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 8)', saved && J(Object.keys(saved.run.story || {})));
+        c.ok(saved && saved.v === 9 /* (integrated v1 + v2) 5 = the story, 6 = + the MART fields, 7 = the saves track, 8 = the story track's stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters */ && saved.run && saved.run.story && typeof saved.run.story[JOHTO] !== 'undefined', 'browser: the autosave holds the Johto story (schema 8)', saved && J(Object.keys(saved.run.story || {})));
       });
     } catch (e) {
       c.ok(false, 'the browser journey ran to the end', String((e && e.stack) || e));

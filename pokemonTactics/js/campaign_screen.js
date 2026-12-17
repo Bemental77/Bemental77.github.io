@@ -56,7 +56,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   function artOf() {
     if (arts.has(ZID)) return arts.get(ZID);
     const z = regions && regions[ZID], kit = z && z.kit;
-    const a = createSceneArt({ ui, h, world, sgWorld: world0, rom: kit ? kit.rom : null, frlg: kit && kit.zoneRom === 'uv' ? FW : null, lookPaint });
+    const a = createSceneArt({ ui, h, world, sgWorld: world0, rom: kit ? kit.rom : null, frlg: kit && kit.zoneRom === 'uv' ? FW : null, lookPaint,
+      ball: ui0.ballRGBA ? (fr) => ui0.ballRGBA(1, fr) : null /* [teach] the ROM Poke Ball (SoulGold's ball table: index 1) */ });
     arts.set(ZID, a); return a;
   }
   function story(f, v) {
@@ -67,6 +68,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (v.scene === 'ow') {
       if (v.owMenu) { const rows = v.owMenu.rows, M = v.owMenu.box, x = M.x, w = M.w, y = M.y, p = M.pitch; ui.drawWindow(f, x, y, w, rows.length * p); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, y + 1 + i * p); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, y + 1 + i * p); }); }
       if (v.owNote) h.drawMessage(f, Array.isArray(v.owNote) ? v.owNote : [v.owNote]);
+      if (v.owWildBox) wildBox(f, v.owWildBox, v.owWildBox.t | 0);           // [teach] who lives on this map, and how they are met
+      if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -199,6 +202,24 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     for (let i = 0; i < keep.length; i++) if (!keep[i]) { const o = i * 4; f.rgba[o] = bldy(f.rgba[o], evy); f.rgba[o + 1] = bldy(f.rgba[o + 1], evy); f.rgba[o + 2] = bldy(f.rgba[o + 2], evy); }
   }
   /** NEXT: where the story waits, as a window in the corner the next node is not in (F38 / F63). */
+  /** [teach] where the WILD POKeMON box goes: a corner that covers no open node, not the marker, not the NEXT box (nextSpot) */
+  function wildSpot(v) {
+    const W = v.wildHere, w = W.w, hh = W.h, nx = v.next ? nextSpot(v) : null;
+    const spots = [{ x: 6, y: SCREEN_H - 6 - hh }, { x: SCREEN_W - 6 - w, y: SCREEN_H - 6 - hh }, { x: SCREEN_W - 6 - w, y: 26 }, { x: 6, y: 26 }];
+    const over = (sp, r) => r.x < sp.x + w + 4 && r.x + r.w > sp.x - 4 && r.y < sp.y + hh + 4 && r.y + r.h > sp.y - 4;
+    const ok = (sp) => !v.nodes.some((nd) => nd.open && over(sp, nd.box)) && !(v.marker && over(sp, { x: v.marker.x - 12, y: v.marker.y - 24, w: 24, h: 30 })) && !(nx && over(sp, nx));
+    const sp = spots.find(ok) || spots.find((q) => !(nx && over(q, nx))) || spots[0];
+    return { x: sp.x, y: sp.y };
+  }
+  /** the NEXT box's place: the first corner covering no open node and not the marker (else one not covering the node it names) */
+  function nextSpot(v) {
+    const n = v.next, w = 104, hh = 26, tgt = v.nodes[n.node];
+    const spots = [{ x: SCREEN_W - 6 - w, y: 6 }, { x: SCREEN_W - 6 - w, y: SCREEN_H - 6 - hh }, { x: 6, y: SCREEN_H - 6 - hh }];
+    const hitsNode = (sp) => v.nodes.some((nd) => nd.open && nd.box.x < sp.x + w + 4 && nd.box.x + nd.box.w > sp.x - 4 && nd.box.y < sp.y + hh + 4 && nd.box.y + nd.box.h > sp.y - 4);
+    const marker = (sp) => v.marker && v.marker.x > sp.x - 8 && v.marker.x < sp.x + w + 8 && v.marker.y > sp.y - 8 && v.marker.y < sp.y + hh + 24;
+    const sp = spots.find((q) => !hitsNode(q) && !marker(q)) || spots.find((q) => !(tgt && tgt.box.x < q.x + w && tgt.box.x + tgt.box.w > q.x && tgt.box.y < q.y + hh && tgt.box.y + tgt.box.h > q.y)) || spots[0];
+    return { x: sp.x, y: sp.y, w, h: hh };
+  }
   function nextBox(f, v) {
     const n = v.next, w = 104, hh = 26, tgt = v.nodes[n.node];
     const spots = [{ x: SCREEN_W - 6 - w, y: 6 }, { x: SCREEN_W - 6 - w, y: SCREEN_H - 6 - hh }, { x: 6, y: SCREEN_H - 6 - hh }];
@@ -218,6 +239,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     dimOff(f, v.nodes, WORLD_SHADE.off);
     for (const n of v.nodes) if (!n.open) shade(f, n.box, WORLD_SHADE.locked);
     for (const n of v.nodes) if (n.pin) pinRing(f, n.box, n.open);     // a node with no map on the picture (Kanto's forest, Mt. Moon): its box, ringed
+    v.nodes.forEach((n, i) => { if (n.wild && n.open) wildMark(f, v, i, n.box); });   // [teach] where wild Pokemon live: the ground they stand on
     const em = world.emotes[0];
     for (const n of v.nodes) if ((n.next || n.story) && n.open) f.blit(16, 16, em.frames[(v.tick >> 4) % em.frames.length], Math.round(n.cx - 8), n.box.y - 17 - ((v.tick >> 3) & 1));
     if (v.cursorNode >= 0) {
@@ -228,8 +250,50 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const mk = v.marker, s = walker(mk.species, mk.dir, mk.step, mk.look || null);
     blitSprite(f, s, mk.x - (s.width >> 1), Math.min(mk.y - s.height + 6, SCREEN_H - s.height));     // never cut off by the bottom edge
     header(f, v.header, 8, 120);
+    if (v.wildHere) wildBox(f, { ...v.wildHere, ...wildSpot(v) }, v.tick | 0);   // [teach] the Pokemon living at the node under the cursor
     if (v.next) nextBox(f, v);
   }
+  // [teach] begin -- WHERE WILD POKeMON LIVE. A node with a ROM wild table is marked with the ground its wild Pokemon stand on in its wild battle (the
+  // metatile of the field's wild start cell, drawn from that ROM map: tall grass on a route, the cave floor in Mt. Moon) at half size, in a 1-px frame
+  // of the ROM window's line colour; the WILD POKeMON boxes show the table's Pokemon (ROM icons) and their levels.
+  const wildMarks = new Map();
+  function wildMark(f, v, i, box) {
+    const k = ZID + '#' + i;
+    let t = wildMarks.get(k);
+    if (t === undefined) {
+      t = null;
+      try {
+        const nd = regionOfView(v).nodes[i], fd = nd && nd.field, m = fd ? world.map(fd.map.group, fd.map.num) : null;
+        if (m && fd.foe) {
+          const full = world.renderMap(m), o = new Uint8Array(8 * 8 * 4), x0 = fd.foe[0] * 16, y0 = fd.foe[1] * 16;
+          for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+            const a = ((y0 + y * 2) * full.width + x0 + x * 2) * 4, b = (y * 8 + x) * 4, ov = full.over[a + 3] ? full.over : full.under;
+            o[b] = ov[a]; o[b + 1] = ov[a + 1]; o[b + 2] = ov[a + 2]; o[b + 3] = 255;
+          }
+          t = { width: 8, height: 8, rgba: o };
+        }
+      } catch (_e) { t = null; }
+      wildMarks.set(k, t);
+    }
+    if (!t) return;
+    const x = Math.round(box.x + box.w / 2 - 4), y = Math.round(box.y + box.h / 2 - 4);   // on the node's own box (a route's road)
+    f.rect(x - 1, y - 1, 10, 10, (ui.COL || ui0.COL).line);
+    f.blit(8, 8, t.rgba, x, y);
+  }
+  /** a WILD POKeMON box: its label (red) and the levels, the ROM icons of the table's Pokemon, then (the menu's) the hint */
+  function wildBox(f, W, tick) {
+    ui.drawWindow(f, W.x, W.y, W.w, W.h);
+    const room = W.w - h.width('small', W.levels) - 4, lf = h.fitFont(W.label, room, ['small', 'smallNarrow']);
+    h.text(f, lf, h.fitText(lf, W.label, room), W.x + 1, W.y - 2, TEXT.red);
+    h.textRight(f, 'small', W.levels, W.x + W.w - 1, W.y - 2);
+    const per = Math.max(1, Math.floor(W.w / 24)), rows = W.rows || 1;
+    W.mons.slice(0, per * rows).forEach((sp, j) => {
+      const x = W.x + (j % per) * 24 - 4, top = W.y + 10 + Math.floor(j / per) * 22;
+      ui.drawIcon(f, sp, x, top, { bob: ((tick >> 4) + j) & 1, clip: [top, top + 22], centerIn: [top, top + 22] });
+    });
+    if (W.hint) { const hf = h.fitFont(W.hint, W.w - 2, ['small', 'smallNarrow']); h.text(f, hf, h.fitText(hf, W.hint, W.w - 2), W.x + 1, W.y + W.h - 13); }
+  }
+  // [teach] end
   const centerPics = new Map();
   function centerRoom(f, c) {
     const k = ZID + '#' + c.group + '.' + c.num;
@@ -336,6 +400,43 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (it.name) { ui.drawWindow(f, 6, 106, 64, 14); const nf = h.fitFont(it.name, 62); h.textCentre(f, nf, h.fitText(nf, it.name, 62), 38, 105); }
   }
 
+  /* [ow-wild] THE WILD BATTLE'S START on the overworld. blink: the ROM's intro (battle_transition.c CreateIntroTask(0, 0, 2, 2, 2): the palettes
+   * blended toward RGB(11,11,11) two steps a frame to 16 and back, twice). wipe: the transition GetWildBattleTransition picks (pokefirered
+   * battle_setup.c: a cave CLOCKWISE_WIPE / GRID_SQUARES, elsewhere SLICE / WHITE_BARS_FADE, the first when the wild Pokemon is under your lead's
+   * level), drawn here after the ROM's names (its own code draws them: these are the site's renditions). appear: the ROM front picture slides in
+   * on black, its cry plays (story_mode.js), the ROM's line in the message box. */
+  const GRAY = (11 << 3) | (11 >> 2);
+  function wildIntro(f, w, tick) {
+    const px = f.rgba;
+    if (w.phase === 'blink') {
+      const k = w.t % 16, b = k < 8 ? (k + 1) * 2 : Math.max(0, 16 - (k - 7) * 2);
+      for (let i = 0; i < px.length; i += 4) for (let q = 0; q < 3; q++) px[i + q] = px[i + q] + (((GRAY - px[i + q]) * b) >> 4);
+      return;
+    }
+    if (w.phase === 'wipe') {
+      const p = Math.min(1, (w.t + 1) / 40), W = 240, H = 160, src = Uint8Array.from(px);
+      const black = (x, y) => { const i = (y * W + x) * 4; px[i] = 0; px[i + 1] = 0; px[i + 2] = 0; };
+      if (w.fx === 'slice') {                                     // every other line slides left, the others right; black is left behind
+        const d = Math.round(p * p * W * 1.1);
+        for (let y = 0; y < H; y++) { const s = (y & 1) ? d : -d; for (let x = 0; x < W; x++) { const sx = x - s, o = (y * W + x) * 4; if (sx < 0 || sx >= W) { px[o] = 0; px[o + 1] = 0; px[o + 2] = 0; } else { const si = (y * W + sx) * 4; px[o] = src[si]; px[o + 1] = src[si + 1]; px[o + 2] = src[si + 2]; } } }
+      } else if (w.fx === 'bars') {                               // bands of the picture flash white one after another, then all fade to black
+        for (let y = 0; y < H; y++) { const band = (y >> 4), on = p * 14 - band * 0.6, wv = Math.max(0, Math.min(1, on)), fade = Math.max(0, Math.min(1, p * 2 - 1));
+          for (let x = 0; x < W; x++) { const o = (y * W + x) * 4; for (let q = 0; q < 3; q++) px[o + q] = Math.round((px[o + q] + (255 - px[o + q]) * wv) * (1 - fade)); } }
+      } else if (w.fx === 'clock') {                              // a hand sweeps clockwise from twelve o'clock round the centre, black behind it
+        const a = p * Math.PI * 2;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let ang = Math.atan2(x - W / 2, -(y - H / 2)); if (ang < 0) ang += Math.PI * 2; if (ang <= a) black(x, y); }
+      } else {                                                     // grid: 16x16 squares go black, one after another, in a fixed order
+        const n = Math.floor(p * 150);
+        for (let k = 0; k < n; k++) { const cell = (k * 37) % 150, cx = (cell % 15) * 16, cy = ((cell / 15) | 0) * 16; for (let y = cy; y < cy + 16; y++) for (let x = cx; x < cx + 16; x++) black(x, y); }
+      }
+      return;
+    }
+    // appear
+    f.rect(0, 0, 240, 160, [0, 0, 0]);
+    const fr = front64(w.species, 0);
+    if (fr) { const x = Math.round(88 + Math.max(0, 1 - w.t / 16) * 152); f.blit(64, 64, fr.rgba, x, 28 + fr.yOffset - fr.elevation); }
+    if (w.t >= 16) h.drawMessage(f, w.lines || [w.line], { more: !!w.ready, tick: w.t | 0 });   // (integration) the arrow on the intro's own clock: the page's campaign tick also counted the title
+  }
   function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */
   function prepMap(f, v) {
@@ -499,6 +600,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           if (g.up) h.text(f, 'small', '{UP}', g.x + g.w - 9, g.y - 4);
           if (g.down) h.text(f, 'small', '{DOWN}', g.x + g.w - 9, g.y + v.menu.rows.length * g.pitch - 9);
         }
+        if (v.wildPrev) wildBox(f, v.wildPrev, v.tick | 0);              // [teach] WILD POKeMON under the cursor: who lives here, the chance, how to catch
         if (v.preview) {
           // the stage under the cursor: where, the objective, how many foes and their levels
           const P = v.preview, lines = [P.place, P.boss ? P.goal + ' ' + P.boss : P.goal];

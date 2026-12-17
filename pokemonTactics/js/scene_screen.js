@@ -20,7 +20,7 @@ const cache = new Map();
 /** The screens of the ROM string at `addr` (see above). */
 export function textScreens(rom, ops, addr, names = {}) {
   if (!(addr >= 0 && addr < rom.length)) return [{ lines: ['', ''], from: 0 }];
-  const key = addr + '|' + (names.player || '') + '|' + (names.rival || '') + '|' + (names.str || []).join('\u0001');
+  const key = addr + '|' + (names.player || '') + '|' + (names.rival || '') + '|' + (names.str || []).join('\u0001') + '|' + JSON.stringify(names.buf || null);
   if (cache.has(key)) return cache.get(key);
   const T = ops.textCodes, screens = [];
   let cur = ['', ''], line = 0, from = 0, run = [];
@@ -33,6 +33,8 @@ export function textScreens(rom, ops, addr, names = {}) {
     if (b === T.ext) { flush(); e += (T.extLen[rom[e + 1]] || 1); continue; }
     if (b === T.buf) {
       flush(); const k = rom[e + 1]; e++;
+      // [teach] names.buf: a battle string's own buffer codes (the catching demonstration: {B_DEF_NAME}, {B_LAST_ITEM}) read before the field codes
+      if (names.buf && names.buf[k] !== undefined) { cur[line] += names.buf[k]; continue; }
       cur[line] += k === T.player ? (names.player || '') : k === T.rival ? (names.rival || '') : k === T.str1 ? ((names.str || [])[0] || '') : k === T.str2 ? ((names.str || [])[1] || '') : k === T.str3 ? ((names.str || [])[2] || '') : '';
       continue;
     }
@@ -43,6 +45,8 @@ export function textScreens(rom, ops, addr, names = {}) {
   }
   flush(); push();
   const out = screens.map((s) => ({ lines: s.lines.map((l) => l.replace(/\s+$/, '')), from: s.from }));
+  // [teach] a battle line (names.buf) ends on its own prompt ({PAUSE_UNTIL_PRESS} / \p): the empty box after it is not a screen of its own
+  if (names.buf && out.length > 1 && !out[out.length - 1].lines.some(Boolean)) out.pop();
   if (cache.size > 400) cache.delete(cache.keys().next().value);
   cache.set(key, out);
   return out;

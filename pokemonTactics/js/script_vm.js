@@ -174,7 +174,7 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
           R.intro = pc; R.pc = pc; host.message(t.intro, R.bufs.slice(), R.color, R.sign); return wait({ kind: 'button' });
         }
         R.intro = 0;
-        host.battle(t);
+        host.battle(t, pc);                                                                  // pc: the command's own offset (its lines are read from it)
         return wait({ kind: 'battle', tb: t, trainer: t.trainer });
       }
       case 'dotrainerbattle': return null;

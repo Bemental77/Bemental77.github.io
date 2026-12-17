@@ -289,6 +289,45 @@ export function frlgTrainerLines(uv, tid, script, introAt, rivalName = '') {
   return { intro, defeat: dp > 0 ? frlgText(uv, dp, rivalName) : '' };
 }
 
+/* ---- (ow-sight) THE ENCOUNTER MUSIC: FireRed's PlayTrainerEncounterMusic (pokefirered src/battle_setup.c) switches on the trainer's encounter-music
+ * id (trainer row +2, low 7 bits) to one of three songs. The song ids are read from that code in this ROM, never written here: the switch's
+ * `cmp r0, #13 ; bhi default` at ENC_SWITCH, the jump table its `ldr r1, =table` literal names, and each case's first instruction, either
+ * `movs r0, #imm ; lsls r0, r0, #1` or `ldr r0, =song`. MEASURED on Ultra Violet: cases 1, 2, 9 -> 284, 3, 6, 7 and the default -> 283, the
+ * rest -> 285 (pret's MUS_ENCOUNTER_GIRL / _ROCKET / _BOY). Any other instruction shape: 0 (no encounter music, never a guess). ---- */
+export const ENC_SWITCH = 0x80650;
+function thumbSong(uv, a) {
+  const i0 = u16(uv, a), i1 = u16(uv, a + 2);
+  if ((i0 & 0xff00) === 0x2000 && i1 === 0x0040) return (i0 & 0xff) << 1;                       // movs r0, #imm ; lsls r0, r0, #1
+  if ((i0 & 0xff00) === 0x4800) { const lit = ((a + 4) & ~3) + (i0 & 0xff) * 4; return u32(uv, lit) & 0xffff; }   // ldr r0, [pc, #imm]
+  return 0;
+}
+let encMemo = null;
+/** The encounter-music songs of this ROM: { cases: [song per id 0..n-1], other: the default song } or null when the code is not where it should be. */
+export function encounterTable(uv) {
+  if (encMemo && encMemo.uv === uv) return encMemo.t;
+  let t = null;
+  const a = ENC_SWITCH;
+  if (uv && (u16(uv, a) & 0xff00) === 0x2800 && (u16(uv, a + 2) & 0xff00) === 0xd800 && u16(uv, a + 4) === 0x0080 && (u16(uv, a + 6) & 0xff00) === 0x4900) {
+    const n = (u16(uv, a) & 0xff) + 1;
+    const def = a + 2 + 4 + (((u16(uv, a + 2) & 0xff) << 24) >> 23);                                  // bhi's target
+    const table = ptrOf(uv, ((a + 6 + 4) & ~3) + (u16(uv, a + 6) & 0xff) * 4);
+    if (table > 0) {
+      const cases = [];
+      for (let k = 0; k < n; k++) { const tg = u32(uv, table + 4 * k) - 0x08000000; cases.push(tg > 0 && tg < uv.length ? thumbSong(uv, tg & ~1) : 0); }
+      t = { cases, other: thumbSong(uv, def) };
+    }
+  }
+  encMemo = { uv, t };
+  return t;
+}
+/** The song FireRed plays when trainer `tid` spots the player or is talked to (0 = none known). */
+export function uvEncounterSong(uv, tid) {
+  if (!okTid(tid)) return 0;
+  const t = encounterTable(uv); if (!t) return 0;
+  const id = uv[T.offset + tid * T.stride + 2] & 0x7f;
+  return (id < t.cases.length ? t.cases[id] : t.other) | 0;
+}
+
 /* ---- PICTURES: party icons, front and back pictures ---- */
 function lzPalette(uv, tableOff, id) {
   const p = ptrOf(uv, tableOff + 8 * id);

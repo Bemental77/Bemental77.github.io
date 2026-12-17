@@ -22,6 +22,8 @@
 //   - the trainer flags: FireRed's TRAINER_FLAGS_START 0x500 (INFERRED from the decomp; the stage-clear hook sets 0x500 + trainer id).
 // NOTHING ROM-DERIVED IS WRITTEN HERE: opcodes, layouts and addresses only. Pure ES module.
 
+import { FIELD_FX } from './field_fx.js';
+
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
 const ptrOf = (b, o) => { const p = u32(b, o); return p >= 0x08000000 && p - 0x08000000 < b.length ? p - 0x08000000 : -1; };
@@ -121,7 +123,7 @@ export const OPS_FRLG = Object.freeze({
   mapGroups: 0x72af04,                         // gMapGroups (world_frlg.js FW.mapGroups: the hack's table)
   /** The specials the beat path calls, by meaning (the rest return 0 and are reported once): 0x00 HealPlayerParty and 0x9E the nickname screen are
    *  pokefirered's gSpecials order (INFERRED); 0xD4 is read by Oak's later Pokedex check into 0x8005 / 0x8006 (meaning INFERRED: the Pokedex count). */
-  specials: Object.freeze({ 0x00: 'heal', 0x9e: 'nickname', 0xd4: 'dexCount', 0x174: 'none', 0x16f: 'none',
+  specials: Object.freeze({ 0x00: 'heal', 0x9e: 'nickname', 0xd4: 'dexCount', 0x174: 'none', 0x16f: 'none', 0x9d: 'catchDemo' /* [teach] */,
     // [story:legend] 0x138 StartLegendaryBattle and 0xB4 GetBattleOutcome (pokefirered gSpecials order, INFERRED; both read in the ROM's own legendary
     // scripts: setwildbattle, special 0x138, waitstate, specialvar VAR_RESULT 0xB4, then B_OUTCOME_WON == 1 sets the gone flag)
     0x138: 'legendaryBattle', 0xb4: 'battleOutcome',
@@ -145,6 +147,15 @@ export const OPS_FRLG = Object.freeze({
   boulderGfx: 97, strengthFlag: 0x805,
   /** [story:surf] HM03 SURF's bag id (tmItem0 + 50 TMs + 2: INFERRED from the machine order) and MB_WATERFALL (INFERRED: pokefirered metatile_behaviors.h) */
   surfItem: 341, waterfallBehavior: 0x13,
+  /** [teach] THE CATCHING DEMONSTRATION: special 0x9D is the old man's tutorial battle (MEASURED on this ROM: the `special` command (0x25)'s handler
+   *  loads gSpecials 0x15FD60; entry 0x9D's routine at 0x7F888 creates its Pokemon with movs r1 / movs r2 and sets battle type 0x200, pokefirered's
+   *  StartOldManTutorialBattle; catch_demo.js demoMon reads the species and level from that code at run time). The battle's ROM lines (file
+   *  offsets, found by decoding the battle string table at 0x3FE2xx and the intro string the code loads at 0xD7420): the wild-appeared line (B_DEF),
+   *  the old man's what-will-he-do line, the item-used line (B_LAST_ITEM; table entry 0x3FE314), the caught line with {PLAY_BGM}{PAUSE} (entry
+   *  0x3FE33C, the variant with no button prompt -- the one the tutorial prints: INFERRED from pokefirered). Their buffer codes: 6 the wild Pokemon,
+   *  0x16 the item. The ball the old man throws: item 4 (FireRed's ITEM_POKE_BALL; the tutorial controller's constant, INFERRED). */
+  catchDemo: Object.freeze({ special: 0x9d, specialCmd: 0x25, ball: 4, bufMon: 6, bufItem: 0x16, bgmCode: 0x0b,
+    text: Object.freeze({ appeared: 0x3fd284, what: 0x3fe6fa, used: 0x3fd65c, gotcha: 0x3fd7c0 }) }),
   objectGfxVarBase: 240, gfxVar0: 0x4010,      // a graphics id 240..255 is the value of var 0x4010 + (id - 240) (FireRed OBJ_EVENT_GFX_VAR_0)
   counterBehavior: 0x80,                       // MB_COUNTER: talk across it (INFERRED: pokefirered metatile_behaviors.h)
   waterBehaviors: [0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x19, 0x1a],
@@ -156,5 +167,7 @@ export const OPS_FRLG = Object.freeze({
   /** checkitemtype = the item record's pocket byte (+26 of the 44-byte record at rom_frlg.js FRLG.items; OAK'S PARCEL 2, POTION 1, POKe BALL 3, TM 4,
    *  berry 5 -- the five cases of the ROM's own pocket switch at 0x1A66BC) */
   itemPocket: (rom, item) => (item > 0 && item < 375 ? rom[0x3db028 + item * 44 + 26] : 0),
+  fieldFx: FIELD_FX.frlg,                      // the ground field effects' ROM tables and behaviours (field_fx.js: town.js draws the grass, footprints, splashes)
+  owInfoPointers: 0x741100, owInfoCount: 158,   // the graphics infos (world_frlg.js FW.owInfoPointers): +13 the tracks a person leaves (field_fx footprints)
 });
 export default OPS_FRLG;

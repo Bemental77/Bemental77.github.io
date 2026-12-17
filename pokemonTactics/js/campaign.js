@@ -52,8 +52,10 @@ import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
 import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX } from './progress.js';
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
+import { drawExtra, ENC_MODES } from './wild_ow.js';   // [ow-wild]
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip, bagTake } from './bag.js';   // [mart] (bagTake)
+import { POCKET } from './items.js';   // [teach] a Poke Ball in the BAG
 import { hpGain } from './item_use.js';   // [mart]
 import { wildHeld, dropDraw } from './drops.js';
 import { word as wordOf } from './words.js';
@@ -85,6 +87,7 @@ export const SPOILS_SALT = 0x5f0115;
 
 export const CAMPAIGN_VERSION = 2;
 export const WALK_T = 10;                    // ticks the marker takes along one road (site choice)
+export const OW_WILD_T = 150;                // [teach] site choice: frames the overworld's WILD POKeMON box stays after a map is entered
 export const WILD_MAX = 4;                   // site choice: a wild battle has as many wild Pokemon as you may deploy, at most this many
 export const CGEOM = Object.freeze({
   // the title menu: left, under the title window; pitch 16, never below 14 (the font is 13 tall: rows never crowd); at most TITLE_MAX rows (titleGeom)
@@ -95,6 +98,9 @@ export const CGEOM = Object.freeze({
   ask: Object.freeze({ x: 172, y: 74, w: 56, pitch: 16 }),                                   // a NO / YES window over the message box (erase, recruit, release)
   wmenu: Object.freeze({ x: 6, y: 26, w: 124, pitch: 16, max: 7 }),                         // a node's menu: 7 rows on screen, the rest scroll
   wprev: Object.freeze({ x: 142, y: 26, w: 92, h: 40 }),                                     // the stage under the cursor: objective, foes, levels (its ROM frame meets the menu's, never over CLEAR)
+  wildPrev: Object.freeze({ x: 134, y: 26, w: 100, h: 66 }),                                 // [teach] WILD POKeMON under the cursor: the route's ROM table
+  owWild: Object.freeze({ x: 6, y: 6, w: 124, h: 46 }),                                       // [teach] the overworld: who lives on this map
+  wildHere: Object.freeze({ x: 6, y: 120, w: 124, h: 34 }),                                  // [teach] the node under the map cursor: who lives there (+22 a row of icons past 5)
   detail: Object.freeze({ x: 4, w: 232, h: 50 }),                                            // RECRUIT: the candidate's types, stats, moves (under the grid)
   card: Object.freeze({ tabs: Object.freeze({ x: 180, y: 6, w: 54, h: 18 }), moves: Object.freeze({ x: 6, y: 28, w: 228, pitch: 18 }) }),
   swap: Object.freeze({ x: 56, y: 6, w: 58, h: 18 }),                                       // the summary's SWAP chip (the top row: header | SWAP | SUPPORT | page tab)
@@ -169,7 +175,24 @@ export function createCampaign(host) {
       // [story:k3] opts.field (optional): the battle's own field cut from the overworld map the Pokemon stands on (story_mode.js legendField), kept with
       // the battle (saved, resumed); without one, the node's WILD field. [story:full-2] opts.recruit false: the Tower ghost (no recruit)
       toWild(nodeId, foes, { recruit = true, field = null } = {}) { const i = NODES.findIndex((n) => n.id === nodeId); if (i < 0 || (!field && !region.nodes[i].field)) return false; toDeploy(c, { kind: 'wild', node: i, foes, ...(recruit ? {} : { noRecruit: 1 }) /* [story:full-2] the Tower ghost: no recruit */, ...(field ? { field: clone(field) } : {}) }); return true; },
+      toTrainer(spec) { toDeploy(c, { kind: 'trainer', stage: -1, node: here(c), trainer: clone(spec) }); },   // (ow-sight) a ROM trainer outside the stages
       toWorld(open) { c.ow = null; toWorld(c, open); },
+      // [ow-wild] begin -- the overworld's wild Pokemon (story_mode.js + wild_ow.js): the ENCOUNTERS setting, the device's hour (SoulGold's time of
+      // day), the Repel line, the BAG, and the hand-off: the encountered Pokemon plus the site's extra wild Pokemon from the same ROM table (as many as
+      // you may deploy, at most WILD_MAX: the world map's wild-battle rule), on the field cut round the player
+      encMode() { return ENC_MODES.includes(c.enc) ? c.enc : 'rom'; },
+      hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
+      repelOffText() { const id = repelItem(); return SHOP && id ? SHOP.field('repelOff', [kit.info(id).name]) : ''; },
+      openBag() { if (c.run) openBag(c, 'ow'); },
+      lines(text) { return pagesOf(text)[0] || [text]; },
+      wildBattle({ first, table, odds, owf, seed }) {
+        const count = Math.max(1, Math.min(WILD_MAX, DEPLOY, c.run.roster.length));
+        const foes = [{ species: first.species, level: first.level }, ...drawExtra(table, odds, seed, count - 1).foes];
+        c.owBattle = { wild: 1 };
+        toDeploy(c, { kind: 'wild', node: here(c), foes, owf: clone(owf) });
+        return foes;
+      },
+      // [ow-wild] end
     };
   }
   let ME = '';
@@ -184,15 +207,19 @@ export function createCampaign(host) {
   const memo = new Map();
   function stageGameOf(b, starter) {
     const cx = { dex: b.dex || null, barred: [...new Set([...BARRED, ...(b.noRecruit && Array.isArray(b.foes) ? b.foes.map((f) => f.species) : [])])].sort((x, y) => x - y) /* (v2+v1) the Tower ghost is no catch either */, dungeon: NODES[idxOf(b.node)] ? NODES[idxOf(b.node)].kind === 'dungeon' : false };   // [catch] the battle's dex snapshot, the barred species, a dungeon map
-    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + JSON.stringify(b.field || null) /* [story:k3] */ + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0) + '|' + (b.feat || []).join(',') + '|' + JSON.stringify(cx);   // [genre:campaign] (plain) [rules:features] (feat) [catch] (cx)
+    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + JSON.stringify(b.field || null) /* [story:k3] */ + '|' + JSON.stringify(b.owf || null) /* [ow-wild] */ + '|' + JSON.stringify(b.trainer || null) /* (ow-sight) */ + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0) + '|' + (b.feat || []).join(',') + '|' + JSON.stringify(cx);   // [genre:campaign] (plain) [rules:features] (feat) [catch] (cx)
     let g = memo.get(key);
     if (!g) {
-      g = b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx, b.field || null /* [story:k3] */) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx);   // [rules:features] (b.feat)   // [genre:campaign] (plain) [catch] (cx)
+      g = b.kind === 'trainer' ? REG[RID].trainerGame(b.trainer, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx)   // (ow-sight)
+        : b.kind === 'wild' && b.owf ? REG[RID].owWildGame(b.owf, b.foes, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx)   // [ow-wild] the field round the player
+        : b.kind === 'wild' ? REG[RID].wildGame(idxOf(b.node), b.foes, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx, b.field || null /* [story:k3] */) : REG[RID].stageGame(b.stage, starter, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx);   // [rules:features] (b.feat)   // [genre:campaign] (plain) [catch] (cx)
       memo.set(key, g); if (memo.size > 3) memo.delete(memo.keys().next().value);
     }
     return g;
   }
   const name = (sp) => pack.species[sp].label || pack.species[sp].name;     // (zones) the zone ROM's own spelling
+  /** (ow-sight) a trainer battle's header: the ROM trainer's class and name (game.js foeNameOf) */
+  const trainerTitle = (spec) => (spec && REG[RID].trainerName ? REG[RID].trainerName(spec) : '') || word('story');
 
   /* ---- messages (model.js's wrapping, the same box) ---- */
   function wrapLine(s, maxPx = 0) {
@@ -227,12 +254,16 @@ export function createCampaign(host) {
     return rows;
   }
   const speedRow = (c) => ({ id: 'gxSpeed', label: c.speed === 'skip' ? word('txSpeedSkip') : word('txSpeedRow', { n: { '1x': 1, '2x': 2, '4x': 4 }[speedOf(c.speed)] }) });   // [genre:tempo]
+  // [ow-wild] OPTIONS > ENCOUNTERS (site choice): the story overworld's wild Pokemon at the ROM's rate, at half of it, or none
+  const encOf = (c) => (ENC_MODES.includes(c.enc) ? c.enc : 'rom');
+  const encRow = (c) => ({ id: 'enc', label: word({ rom: 'encRom', less: 'encLess', off: 'encOff' }[encOf(c)]) });
+  const nextEnc = (c, d) => { const i = ENC_MODES.indexOf(encOf(c)); c.enc = ENC_MODES[(i + ENC_MODES.length + (d < 0 ? -1 : 1)) % ENC_MODES.length]; return c.enc; };
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
-    return [{ id: 'controls', label: word('controls') }, speedRow(c), { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    return [{ id: 'controls', label: word('controls') }, speedRow(c), encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, anim: animOf(anim), ctick: tick !== false /* (tfix-4) */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick !== false /* (tfix-4) */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -323,6 +354,13 @@ export function createCampaign(host) {
     if (!t) return st.name;
     const nm = [t.trainer.className, t.trainer.name].filter(Boolean).join(' ');
     return ts.length > 1 ? nm + ' ' + word('plusN', { n: ts.length - 1 }) : nm;
+  }
+  /** [teach] A node's wild Pokemon, from its ROM land table: each species once, in slot order (the commonest first), and the levels they come at. */
+  function wildInfo(n) {
+    const sl = (n.wild && n.wild.slots) || [], mons = [];
+    for (const q of sl) if (q.species && !mons.includes(q.species)) mons.push(q.species);
+    const lo = Math.min(...sl.map((q) => q.min)), hi = Math.max(...sl.map((q) => q.max));
+    return { mons, levels: sl.length ? (lo === hi ? '{LV}' + lo : '{LV}' + lo + '-' + hi) : '' };
   }
   /** The stage under a menu cursor: where, the objective, how many foes, their levels (the stage's ROM trainers + its wild extras). */
   function stagePreview(c, s) {
@@ -473,12 +511,14 @@ export function createCampaign(host) {
   function battleOf(c, p, deploy, seed) {
     const roster = deploy.map((i) => clone(c.run.roster[i]));
     if (RULE_FEATURES.includes('sup')) bondsFor(c.run.sup, deploy).forEach((bd, k) => { if (bd.length) roster[k].bond = bd; });   // [track-b:support] [rules:features]
-    const b = { kind: p.kind, stage: p.kind === 'wild' ? -1 : p.stage, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}), feat: RULE_FEATURES.slice() /* [rules:features] a new battle: this build's */ };
-    if (p.kind !== 'wild') { b.stageId = story.stages[p.stage].id; b.sum = sumOf(JSON.stringify(story.stages[p.stage].entry)); }   // (schema 6) the stage by id + its checksum
+    const b = { kind: p.kind, stage: p.kind === 'story' ? p.stage : -1, node: NODES[p.node].id, deploy: deploy.slice(), roster, seed: seed >>> 0, bag: clone(c.run.bag || {}), feat: RULE_FEATURES.slice() /* [rules:features] a new battle: this build's */ };
+    if (p.kind === 'story') { b.stageId = story.stages[p.stage].id; b.sum = sumOf(JSON.stringify(story.stages[p.stage].entry)); }   // (schema 6) the stage by id + its checksum
     if (p.kind === 'wild') b.foes = clone(p.foes);
     if (p.kind === 'wild' && p.field) b.field = clone(p.field);   // [story:k3]
     if (p.kind !== 'wild' && sideStage(p.stage)) b.side = 1;     // [story:side] kept with the battle (progress.js)
     if (p.noRecruit) b.noRecruit = 1;   // [story:full-2] (not saved: a resumed battle offers its recruit)
+    if (p.kind === 'wild' && p.owf) b.owf = clone(p.owf);                 // [ow-wild] an overworld encounter: the field round the player
+    if (p.kind === 'trainer') b.trainer = clone(p.trainer);                                     // (ow-sight, schema 8) the trainer and its field
     if (RULE_FEATURES.includes('catch')) b.dex = dexOf(c.run).caught;   // [catch] the dex as it is now (the Repeat Ball)
     return b;
   }
@@ -497,7 +537,8 @@ export function createCampaign(host) {
     c.battle = battleOf(c, p, deploy, seed);          // [track-b]
     c.prep = null;
     if (featOn({ feat: c.battle.feat }, 'catch')) c.run = seeAll(c.run, stageGameOf(c.battle, c.run.starter).units.filter((u) => u.side === 1).map((u) => u.species));   // [catch] its foes are seen
-    c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, null, opts);
+    c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, null, { ...(opts || {}), ballHint: !c.ballHinted /* [ballblock] once a visit (not saved) */ });
+    if (c.inner.ballHinted) c.ballHinted = true;                                  // [ballblock] the hint was read: not again this visit
     c.inner = prefs(stageGameOf(c.battle, c.run.starter).tactics, c.inner, c);   // [genre:tempo] (tfix-4: + ANIM, CLICK)
     c.scene = 'battle'; c.lost = null; c.pending = null;
   }
@@ -506,7 +547,9 @@ export function createCampaign(host) {
   function resumeBattle(c, b) {
     c.battle = { kind: b.kind || 'story', stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed >>> 0, bag: clone(b.bag || {}) };
     if (b.kind === 'wild') c.battle.foes = clone(b.foes);
-    else { c.battle.stageId = story.stages[b.stage].id; c.battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
+    if (b.kind === 'wild' && b.owf) c.battle.owf = clone(b.owf);         // [ow-wild]
+    else if (b.kind === 'trainer') c.battle.trainer = clone(b.trainer);                         // (ow-sight)
+    else if (b.kind !== 'wild') { c.battle.stageId = story.stages[b.stage].id; c.battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
     if (!(b.genre && b.genre.gr >= GENRE_RULES) && Array.isArray(b.commands) && b.commands.length) c.battle.plain = 1;   // [genre:campaign] saved before the genre rules: the old stage
     // [rules:features] a battle with commands keeps the features it was played under (none: saved before them); one not begun takes this build's
     c.battle.feat = Array.isArray(b.commands) && b.commands.length ? (b.genre && Array.isArray(b.genre.ft) ? b.genre.ft.slice() : []) : RULE_FEATURES.slice();
@@ -518,13 +561,13 @@ export function createCampaign(host) {
     c.inner = prefs(stageGameOf(c.battle, c.run.starter).tactics, c.inner, c);   // [genre:tempo]
     c.scene = 'battle'; c.lost = null;
   }
-  const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined, ...(b.field ? { field: clone(b.field) } : {}) });   // [story:k3] (field)
+  const pendingOf = (b) => ({ kind: b.kind, stage: b.stage, node: idxOf(b.node), foes: b.foes ? clone(b.foes) : undefined, trainer: b.trainer ? clone(b.trainer) : undefined, ...(b.field ? { field: clone(b.field) } : {}) /* [story:k3] */, ...(b.owf ? { owf: clone(b.owf) } : {}) /* [ow-wild] */ });
   function stageSeed(c) { c.seed = nextSeed(c.seed); return c.seed; }
   // [trackA:fainting] the picker opens on CASUAL (what every run before it played)
   function toFaintMode(c) { c.scene = 'fmode'; c.cur = FAINT_MODES.indexOf(c.faint || DEFAULT_MODE); c.confirm = null; }
   /** The stage is won: EXP for each knock-out (shared by the units that fought the foe, a kill bonus to the KO-er), level-ups and evolutions, the HP each member carries away (a fainted one:
    *  1), the defeat lines, the recruits. */
-  function cleared(c) {
+  function cleared(c, fx = null) {
     const b = c.battle, g = stageGameOf(b, c.run.starter), wild = b.kind === 'wild';
     const rp = g.replay(b.seed, g.tactics.commands(c.inner), (c.inner.sim && c.inner.sim.feat) || [] /* [rules:features] */), rep = rp, ev = rp.events || [];
     // EXP (RULES.md "EXP"): each fainted foe's ROM EXP split among the units that fought it, the KO-er taking a kill bonus of half (progress.js expSplit)
@@ -616,12 +659,13 @@ export function createCampaign(host) {
       if (c.pages) c.pages.lines.push(...pl); else { c.pages = { lines: pl, i: 0, then: 'gain' }; c.scene = 'story'; }
     }
     // [mart] end
-    if (!wild && !sideStage(b.stage)) { c.run.cleared = Math.max(c.run.cleared, b.stage + 1); c.run.last = story.stages[c.run.cleared - 1].id; }   // [story:side] a side stage never moves the campaign on
-    if (!wild && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle); if (c.owBattle) c.owResult = 'won'; }
+    if (b.kind === 'story' && !sideStage(b.stage)) { c.run.cleared = Math.max(c.run.cleared, b.stage + 1); c.run.last = story.stages[c.run.cleared - 1].id; }   // [story:side] a side stage never moves the campaign on
+    if (b.kind === 'story' && SM()) { SM().stageCleared(c, b.stage, !!c.owBattle, fx); if (c.owBattle) c.owResult = 'won'; }
+    if (b.kind === 'trainer' && SM()) { SM().trainerBeaten(c, b.trainer.id); if (c.owBattle) c.owResult = 'won'; }   // (ow-sight) beaten for good: its ROM flag
     // the stage is over: the run stands on its node and carries every reward NOW; the screens still to show are c.reward's (the save keeps them,
     // so a reload resumes on these screens, never back in the battle: F167)
     c.run.at = b.node;
-    c.reward = { kind: b.kind, stage: b.stage, node: b.node, ow: c.owBattle ? 1 : 0 };
+    c.reward = { kind: b.kind, stage: b.stage, node: b.node, ow: c.owBattle || b.owf ? 1 : 0 /* [ow-wild] an overworld encounter goes back to its tile */ };
     if (wild && SM() && c.owBattle) c.owResult = 'won';               // [story:legend] the overworld's legendary battle: the script goes on
     c.cur = 0;
     c.gain.turns = c.inner && c.inner.sim ? c.inner.sim.turn | 0 : 0;
@@ -962,6 +1006,7 @@ export function createCampaign(host) {
         if (B.cur === n) { B.mode = 'member'; B.pick = 0; B.mcur = 0; }
         else if (rows[B.cur] && (kit.info(rows[B.cur].id).hold || evoItem(c, rows[B.cur].id) /* [track-b:promote] */)) { B.mode = 'member'; B.pick = rows[B.cur].id; B.mcur = 0; }
         else if (rows[B.cur] && fieldKind(rows[B.cur].id)) { const id = rows[B.cur].id, k = fieldKind(id); if (k === 'rope' || k === 'repel') { if (fieldUse(c, id, k, -1, fx)) return out(); } else { B.mode = 'member'; B.pick = id; B.use = true; B.mcur = 0; } }   // [mart]
+        else if (rows[B.cur] && isBall(rows[B.cur].id)) B.note = 'ballHint';   // [teach] a Poke Ball: where and how it is used
         else B.note = 'noEffect';
       }
       B.cur = Math.max(0, Math.min(total - 1, B.cur));
@@ -989,10 +1034,10 @@ export function createCampaign(host) {
     const B = c.bagUi, rows = bagRows(c), L = CGEOM.bagList;
     v.header = B.mode === 'member' ? (B.pick ? kit.info(B.pick).name : word('take')) : word('bag');
     if (B.mode === 'list') {
-      v.list = { ...L, top: B.top, cursor: B.cur, rows: rows.slice(B.top, B.top + L.rows).map((r) => { const inf = kit.info(r.id); return { id: r.id, name: inf.name, count: word('times', { n: r.count }), grey: !inf.hold && !inf.heal && !fieldKind(r.id) /* [mart] */ }; }) };
+      v.list = { ...L, top: B.top, cursor: B.cur, rows: rows.slice(B.top, B.top + L.rows).map((r) => { const inf = kit.info(r.id); return { id: r.id, name: inf.name, count: word('times', { n: r.count }), grey: !inf.hold && !inf.heal && !fieldKind(r.id) /* [mart] */ && !isBall(r.id) /* [teach] */ }; }) };
       v.chip = { label: word('take'), ...CGEOM.chip, on: B.cur === rows.length };
       const cur = rows[B.cur];
-      v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !kit.info(cur.id).hold && !kit.info(cur.id).heal && !fieldKind(cur.id), tag: cur ? (kit.info(cur.id).hold ? word('hold') : kit.info(cur.id).heal || fieldKind(cur.id) ? word('item') : word('noEffect')) : '' };   // [mart] (fieldKind)
+      v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !kit.info(cur.id).hold && !kit.info(cur.id).heal && !fieldKind(cur.id) && !isBall(cur.id), tag: cur ? (kit.info(cur.id).hold ? word('hold') : kit.info(cur.id).heal || fieldKind(cur.id) ? word('item') : isBall(cur.id) ? word('cThrow') /* [teach] */ : word('noEffect')) : '' };   // [mart] (fieldKind)
       v.msg = cur ? descLines(kit.info(cur.id).desc) : rows.length ? [word('takeHint')] : [word('bagEmpty'), word('takeHint')];
       if (!rows.length) v.list.empty = word('noItems');          // (F37) an empty bag says so in its list
       v.hits = v.list.rows.map((_, i) => ({ i: B.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch })).concat([{ i: rows.length, ...CGEOM.chip }]);
@@ -1005,6 +1050,8 @@ export function createCampaign(host) {
     if (B.say) v.msg = B.say.slice();                                                           // [mart] a ROM line (field items)
     return v;
   }
+  /** [teach] a Poke Ball (the ROM's Balls pocket): the BAG says THROW and how, not NO EFFECT */
+  const isBall = (id) => { const inf = kit.info(id); return !!inf && inf.pocket === POCKET.BALLS; };
   // [mart] begin -- FIELD ITEMS from the BAG (RULES.md "Money, Marts, items"): what an item does on the world map, by its ROM field-use function
   function fieldKind(id) {
     if (!SHOP) return null;
@@ -1021,6 +1068,14 @@ export function createCampaign(host) {
   function fieldUse(c, id, k, k0, fx) {
     const B = c.bagUi, inf = kit.info(id), say = (t) => { B.say = pagesOf(t)[0] || []; };
     const none = () => { say(SHOP.field('noEffect')); return false; };
+    if (k === 'rope' && c.ow && SM()) {                                  // [ow-wild] in the story overworld: the ROM's rule (the map lets you escape; back to the escape warp)
+      if (!SM().canEscape(c)) return none();
+      c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
+      c.bagUi = null; SM().escape(c, storyApi(c), fx); c.scene = 'ow';
+      { const t = SHOP.field('usedThe', [playerName(c), inf.name], { 1: playerName(c) }); c.owNote = { text: t, lines: pagesOf(t)[0] || [t] }; }
+      fx.push({ type: 'escapeRope', ow: true });
+      return true;
+    }
     if (k === 'rope') {
       if (NODES[here(c)].kind !== 'dungeon') return none();
       c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
@@ -1090,13 +1145,14 @@ export function createCampaign(host) {
   /** A battle's end (its result screen, or settleOver after a reload): won -> cleared; [mart] a Poke Doll / Fluffy Tail escape -> back on the map;
    *  else lost. [catch] the catches and the bag are kept on a loss or an escape. WON / LOST carry the battle's id (counted once per id). */
   function battleOver(c, w, fx) {
-    if (w === 0) { cleared(c); fx.push({ type: 'won', stage: c.battle.stage, kind: c.battle.kind, id: battleId(c.battle) }); }
+    if (w === 0) { cleared(c, fx); fx.push({ type: 'won', stage: c.battle.stage, kind: c.battle.kind, id: battleId(c.battle) }); }
     // [mart] begin -- a Poke Doll / Fluffy Tail (item_use.js escape): away safely, back on the map where it was fought, the bag as it was left
     else if (w === -1 && c.inner && c.inner.sim && c.inner.sim.over && c.inner.sim.over.fled) {
       keepBag(c); const kept = keepOnLoss(c); /* [catch] the catches are kept */ const b = c.battle; fx.push({ type: 'fled', stage: b.stage, kind: b.kind });
       if (kept) fx.push({ type: 'caughtKept', n: kept.list.length });   // [catch]
       c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c);
       if (SHOP) c.wmsg = pagesOf(SHOP.field('gotAway'))[0] || null;
+      if (SHOP && c.scene === 'ow' && c.ow) { const t = SHOP.field('gotAway'); c.owNote = { text: t, lines: pagesOf(t)[0] || [t] }; }   // [ow-wild] back on the overworld tile
       keptScreen(c, kept, 'world', fx);   // [catch-fix]
     }
     // [mart] end
@@ -1207,12 +1263,14 @@ export function createCampaign(host) {
         const rows = optionRows(c);
         if (ud) { c.opt = (c.opt + rows.length + ud) % rows.length; return out(); }
         if (lr && rows[c.opt].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
+        if (lr && rows[c.opt].id === 'enc') { fx.push({ type: 'encounters', value: nextEnc(c, lr) }); return out(); }   // [ow-wild]
         if (action === 'b') { c.scene = 'title'; c.cur = titleRows(c).findIndex((r) => r.id === 'options'); return out(); }
         if (action !== 'a' && action !== 'start') return out();
         const id = rows[c.opt].id;
         if (id === 'controls') fx.push({ type: 'controls' });
         else if (id === 'sound') fx.push({ type: 'sound' });
         else if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); }   // [genre:tempo]
+        else if (id === 'enc') fx.push({ type: 'encounters', value: nextEnc(c, 1) });   // [ow-wild]
         else if (id === 'export') fx.push({ type: 'exportSave' });
         else if (id === 'import') fx.push({ type: 'importSave' });
         else if (id === 'back') { c.scene = 'title'; c.cur = titleRows(c).findIndex((r) => r.id === 'options'); }
@@ -1294,7 +1352,7 @@ export function createCampaign(host) {
         const n = deployCount(c), G = CGEOM.grid, total = n + 1;           // the last cell is BEGIN
         // [track-b:prep] begin -- PREPARATIONS (a story battle): MAP (n + 1) and ITEMS (n + 2) are chips beside BEGIN (n), in the order MAP ITEMS BEGIN on
         // the picture; R / L opens the MAP, X / SELECT the ITEMS
-        if (c.pending && c.pending.kind === 'story') {
+        if (c.pending && (c.pending.kind === 'story' || c.pending.kind === 'trainer')) {   // (ow-sight) a trainer outside the stages: PREPARATIONS too
           const row = [n + 1, n + 2, n];
           if (action === 'r' || action === 'l') { openPrep(c, fx); return out(); }
           if (action === 'x' || action === 'select') { openBag(c, 'deploy'); return out(); }
@@ -1308,7 +1366,7 @@ export function createCampaign(host) {
         // [track-b:prep] end
         if (ud) { c.cur = Math.max(0, Math.min(total - 1, c.cur + ud * G.cols)); if (c.cur >= total) c.cur = total - 1; return out(); }
         if (lr) { c.cur = Math.max(0, Math.min(total - 1, c.cur + lr)); return out(); }
-        if (action === 'b') { const story0 = c.pending && c.pending.kind === 'story'; toWorld(c, story0); return out(); }
+        if (action === 'b') { const story0 = c.pending && (c.pending.kind === 'story' || c.pending.kind === 'trainer'); toWorld(c, story0); return out(); }
         if (action === 'start') { beginSelected(c); fx.push({ type: 'start', mode: 'campaign', stage: c.battle.stage, kind: c.battle.kind }); return out(); }
         if (action === 'a') {
           if (c.cur === n) { beginSelected(c); fx.push({ type: 'start', mode: 'campaign', stage: c.battle.stage, kind: c.battle.kind }); return out(); }
@@ -1369,7 +1427,7 @@ export function createCampaign(host) {
           const b = c.battle;
           // F166: a RETRY has read the trainers' lines already: it starts at the send-out and the banner
           if (c.lost.cur === 0) { startBattle(c, pendingOf(b), b.deploy, stageSeed(c), { skipIntro: true }); fx.push({ type: 'start', mode: 'campaign', stage: b.stage, kind: b.kind }); }
-          else { const node = b.node; c.battle = null; c.inner = null; c.lost = null; c.run.at = node; if (c.owBattle) c.owResult = 'lost'; toWorld(c); }
+          else { const node = b.node, owLost = !!b.owf && !c.ow; c.battle = null; c.inner = null; c.lost = null; c.run.at = node; if (c.owBattle) c.owResult = 'lost'; toWorld(c); if (owLost && SM()) enterStory(c, fx); /* [ow-wild] resumed after a reload: back on the overworld tile */ }
         }
         return out();
       }
@@ -1699,7 +1757,7 @@ export function createCampaign(host) {
         const g = innerGame(c), P = c.prep;
         v.inner = g.tactics.view(c.inner);
         delete v.inner.turnTag;
-        v.header = c.pending && c.pending.kind === 'story' ? story.stages[c.pending.stage].name : word('wildBattle');
+        v.header = c.pending && c.pending.kind === 'story' ? story.stages[c.pending.stage].name : c.pending && c.pending.kind === 'trainer' ? trainerTitle(c.pending.trainer) : word('wildBattle');
         v.chips = [{ id: 'fight', label: word('fight'), ...CGEOM.chip, on: false }, { id: 'back', label: word('back'), ...CGEOM.prepBack, on: false }];
         v.hits = v.chips.map((ch, i) => ({ kind: 'chip', i, x: ch.x, y: ch.y, w: ch.w, h: ch.h }));
         if (P.hold >= 0) {
@@ -1752,7 +1810,7 @@ export function createCampaign(host) {
       // [track-b] end
       case 'deploy': {
         const p = c.pending;
-        v.header = p.kind === 'wild' ? word('wildBattle') : story.stages[p.stage].name;
+        v.header = p.kind === 'wild' ? word('wildBattle') : p.kind === 'trainer' ? trainerTitle(p.trainer) : story.stages[p.stage].name;
         v.kind = p.kind;
         // a wild battle names what you are about to fight (F69 / F103): each wild Pokemon's ROM name and level
         if (p.kind === 'wild') v.foes = p.foes.map((f) => ({ species: f.species, name: name(f.species), level: f.level, lv: '{LV}' + f.level }));
@@ -1763,7 +1821,7 @@ export function createCampaign(host) {
         v.cursor = c.cur; v.grid = CGEOM.grid;
         v.hits = gridHits(v.cells.length, true);
         // [track-b:prep] PREPARATIONS: MAP and ITEMS beside BEGIN (a story battle); the stage name moves to the MAP screen's header
-        if (p.kind === 'story') {
+        if (p.kind === 'story' || p.kind === 'trainer') {   // (ow-sight)
           const n = v.cells.length;
           v.prepChips = [{ id: 'map', label: word('prepMap'), ...CGEOM.prepMap, on: c.cur === n + 1 }, { id: 'items', label: word('prepItems'), ...CGEOM.prepItems, on: c.cur === n + 2 }];
           v.hits.push({ i: n + 1, ...CGEOM.prepMap }, { i: n + 2, ...CGEOM.prepItems });
@@ -1864,7 +1922,7 @@ export function createCampaign(host) {
         v.msgW = wrapPx;
         // F80: what beat you: the stage, the turn it ended on, the foes still standing
         const b = c.battle;
-        v.summary = { ...CGEOM.lostSum, lines: [b && b.kind === 'wild' ? word('wildBattle') : b && story.stages[b.stage] ? story.stages[b.stage].name : word('story'), [word('turn', { n: c.lost.turn | 0 }), word('foesLeft', { n: c.lost.left | 0 })]] };
+        v.summary = { ...CGEOM.lostSum, lines: [b && b.kind === 'wild' ? word('wildBattle') : b && b.kind === 'trainer' ? trainerTitle(b.trainer) : b && story.stages[b.stage] ? story.stages[b.stage].name : word('story'), [word('turn', { n: c.lost.turn | 0 }), word('foesLeft', { n: c.lost.left | 0 })]] };
         v.menu = { rows: [{ id: 'retry', label: word('retry') }, { id: 'back', label: word('back') }], cursor: c.lost.cur, ...Y, x: MX, w: 56 };
         v.hits = [0, 1].map((i) => ({ i, x: MX, y: Y.y + i * Y.pitch, w: 56, h: Y.pitch }));
         return v;
@@ -1880,9 +1938,21 @@ export function createCampaign(host) {
         // [v2] a chapter card that leads to the world map (the chapter is fought from its nodes, story_mode.js card(c, a, 'world')) is drawn over the
         // world map, as every other card is drawn over its overworld (it used to be drawn on a blank white picture)
         const bg = c.scene === 'card' && c.card && c.card.then === 'world' && !c.ow && c.run ? worldView(c, { ...v, scene: 'world', hits: [] }) : null;
-        const out = SM() ? SM().view(c, v, { word: wordOf }) : v;
-        if (bg) { delete bg.hits; delete bg.menu; delete bg.msg; delete bg.next; delete bg.preview; out.worldBg = bg; }
-        return out;
+        const vv = SM() ? SM().view(c, v, { word: wordOf, lines: (t) => pagesOf(t)[0] || [t] /* [ow-wild] */ }) : v;
+        if (bg) { delete bg.hits; delete bg.menu; delete bg.msg; delete bg.next; delete bg.preview; delete bg.wildHere; delete bg.wildPrev; vv.worldBg = bg; }
+        // [teach] a map with a ROM wild table: for OW_WILD_T frames after it is entered (the ROM's map-name popup's moment), while nothing runs, the box
+        // of who lives here and how they are met. (integration) The view key is owWildBox -- v.owWild is the [ow-wild] encounter's intro. With
+        // ENCOUNTERS on, the hint says where the ROM's wild encounters happen on this map (tall grass; anywhere in a dungeon); OFF, the world map.
+        const o = c.ow;
+        if (c.scene === 'ow' && o && c.run && vv.ow && !vv.ow.msg && !vv.ow.scene && !c.owMenu && !c.owNote && !c.owWild && ((o.tick | 0) - (o.loadTick | 0)) < OW_WILD_T) {
+          const n = NODES.find((q) => q.wild && q.field && q.wild.group === o.map.group && q.wild.num === o.map.num);
+          if (n && isOpen(n, c.run.cleared)) {
+            const wi = wildInfo(n), rows = Math.min(2, Math.ceil(wi.mons.length / 5));
+            const hint = encOf(c) === 'off' ? word('owWildHint') : n.kind === 'dungeon' ? word('owWildHintCave') : word('owWildHintGrass');
+            vv.owWildBox = { ...wi, mons: wi.mons.slice(0, 10), label: word('wild'), hint, ...CGEOM.owWild, h: 24 + 22 * rows, rows, t: (o.tick | 0) - (o.loadTick | 0) /* the icons bob on the map's own clock (the page's campaign tick also counted the title) */ };
+          }
+        }
+        return vv;
       }
       default: return v;
     }
@@ -1892,7 +1962,7 @@ export function createCampaign(host) {
   function worldView(c, v) {
     const cl = c.run.cleared, at = here(c);
     const marks = SM() ? SM().marks(c) : new Set();
-    v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(marks.has(n.id) ? { story: true } : {}), ...(n.pin ? { pin: true } : {}) }));
+    v.nodes = NODES.map((n, i) => ({ id: n.id, kind: n.kind, box: n.box, cx: n.cx, cy: n.cy, open: isOpen(n, cl), next: pendingAt(region, i, cl) >= 0, here: i === at, ...(marks.has(n.id) ? { story: true } : {}), ...(n.pin ? { pin: true } : {}), ...(n.wild && n.field ? { wild: true } : {}) /* [teach] */ }));
     v.cursorNode = c.walk ? -1 : c.wsel;
     v.header = NODES[c.walk ? c.walk.path[c.walk.path.length - 1] : c.wsel].name;
     v.marker = { ...markerOf(c), species: c.run.roster[0].species };
@@ -1900,6 +1970,8 @@ export function createCampaign(host) {
     v.walking = !!c.walk;
     v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
     // the objective (F38 / F63): NEXT: the place and the stage the story waits on
+    // [teach] the node under the map cursor: the Pokemon its ROM wild table holds (where to catch them), when it is open
+    { const sel = c.walk ? -1 : c.wsel, n = NODES[sel]; if (!c.wmenu && n && n.wild && n.field && isOpen(n, cl)) { const wi = wildInfo(n), rows = Math.min(3, Math.ceil(wi.mons.length / 5)); v.wildHere = { ...wi, label: word('wild'), ...CGEOM.wildHere, h: 12 + 22 * rows, rows }; } }
     if (!c.wmenu && !c.walk && cl < N) { const k = nodeOfStage(region, cl); v.next = { label: word('nextGoal'), place: NODES[k] ? NODES[k].name : '', title: stageTitle(cl), node: k }; }
     if (c.wmenu) {
       const rows = menuRows(c, at), g = CGEOM.wmenu, top = Math.max(0, Math.min(c.wmenu.top | 0, Math.max(0, rows.length - g.max))), shown = rows.slice(top, top + g.max);
@@ -1907,6 +1979,7 @@ export function createCampaign(host) {
       v.hits = shown.map((_, k) => ({ kind: 'row', i: top + k, x: g.x, y: g.y + k * g.pitch, w: g.w, h: g.pitch })).concat(v.hits);
       const r = rows[c.wmenu.cursor];
       if (r && r.id === 'stage') v.preview = { ...stagePreview(c, r.stage), ...CGEOM.wprev };
+      if (r && r.id === 'wild') { const wi = wildInfo(NODES[at]), rows = Math.max(2, Math.min(3, Math.ceil(wi.mons.length / 4))); v.wildPrev = { ...wi, label: word('wildChance', { n: encounterChance(NODES[at].wild.rate) }), hint: word('wildHint'), ...CGEOM.wildPrev, h: 22 + 22 * rows, rows }; }   // [teach]
     }
     if (c.wmsg) v.msg = c.wmsg.slice();
     return v;
@@ -1925,9 +1998,11 @@ export function createCampaign(host) {
     if (!c || !c.run || !c.battle || !c.inner || !c.inner.sim) return null;
     const b = c.battle;
     const battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
-    if (b.kind !== 'wild') { battle.stageId = story.stages[b.stage].id; battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
+    if (b.kind === 'story') { battle.stageId = story.stages[b.stage].id; battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
+    if (b.kind === 'trainer') battle.trainer = clone(b.trainer);                         // (ow-sight)
     const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
     if (b.kind === 'wild') battle.foes = clone(b.foes);
+    if (b.kind === 'wild' && b.owf) battle.owf = clone(b.owf);           // [ow-wild] (schema 9)
     if (Array.isArray(b.dex)) battle.dex = b.dex.slice();                  // [catch] the dex the battle began with (the Repeat Ball replays the same)
     if (b.kind === 'wild' && b.field) battle.field = clone(b.field);   // [story:k3]
     if (b.side === 1) battle.side = 1;                                    // [story:side]

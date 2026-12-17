@@ -1,7 +1,7 @@
 // pokemonTactics/js/scene.js -- THE ACTOR STAGE: town.js's view drawn from the ROM. The ROM map (world.renderView: its two layers, the border
 // beyond its edge), the people on it in their ROM overworld pictures and walk frames, the player (the Arena trainer's ROM look, else the ROM hero),
 // the ROM emote bubble, fades (the GBA's brightness blend), the ROM Pokemon picture a script shows (showmonpic), the ROM message box with the ROM
-// line as the script prints it, the yes / no window, and the FFT-style chapter card.
+// line as the script prints it, the yes / no window, the FFT-style chapter card, and [teach] the catching demonstration (town.js view.demo).
 //
 //   const S = createSceneArt({ ui, h, world, sgWorld, rom, ops, lookPaint });   // h = frame.js helpers
 //   S.draw(f, view, { look })        a town.js view onto a frame.js Frame
@@ -9,12 +9,15 @@
 //
 // The walk frames of a person are read from the ROM's own animation tables (the graphics info's anims at +24, images at +28; anim 4 + direction =
 // the walk, its first and third commands the two steps -- FireRed's standard anim table order) -- pokemonarena's world_rom.js walker for the
-// Emerald engine. NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module (browser + Node).
+// Emerald engine. The ground field effects (town.js view.fx: the tall grass over a walker's feet, footprints, splashes, ripples, landings) are the
+// zone ROM's own field-effect sprites (field_fx.js), drawn among the people in the GBA's sprite order (OAM priority, then subpriority: the larger
+// is further back; a tie leaves the person in front). NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module (browser + Node).
 
 import { SCREEN_W, SCREEN_H } from './frame.js';
 import { bldy } from './screen.js';
 import { readPalette } from '../../pokemonarena/js/gfxcodec.js';
 import { screenAt } from './scene_screen.js';
+import { FIELD_FX, fxTemplate } from './field_fx.js';
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const s16 = (b, o) => (u16(b, o) << 16) >> 16;
@@ -55,7 +58,7 @@ export function frlgPerson(uv, W, gfx, dir, step) {
   return { width, height, rgba };
 }
 
-export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg = null, lookPaint = null }) {
+export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg = null, lookPaint = null, ball = null /* [teach] (frame) -> the ROM Poke Ball sprite */ }) {
   const TEXT = ui.TEXT;
   const cache = new Map();
   function person(gfx, dir, step) {
@@ -112,19 +115,26 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
       }
     }
   }
+  const fxT = rom ? (frlg ? FIELD_FX.frlg : FIELD_FX.emer) : null;
+  function fxPic(e) { try { return fxTemplate(rom, fxT, e.obj).frame(e.frame, e.hflip, e.vflip); } catch (_e) { return null; } }
   const emoteOf = (e) => { const em = (sgWorld || world).emotes || []; return e === '?' ? (em[1] || em[0]) : em[0]; };
   function draw(f, v, { look = null, playerGfx = 0 } = {}) {
     const m = world.map(v.map.group, v.map.num), cx = v.cam.x, cy = v.cam.y;
     const r = world.renderView(m, cx, cy, SCREEN_W, SCREEN_H);
     joinConnections(m, cx, cy, r);
     f.rgba.set(r.under);
+    const fxs = fxT && v.fx && v.fx.length ? v.fx.slice().sort((a, b) => b.prio - a.prio || b.sub - a.sub || b.seq - a.seq) : [];
+    let fi = 0;
+    const drawFx = (e) => { const px = fxPic(e); if (px) f.blit(e.w, e.h, px, e.x - cx, e.y - cy); };
     for (const a of v.actors) {
+      while (fi < fxs.length && (fxs[fi].prio > a.prio || (fxs[fi].prio === a.prio && fxs[fi].sub >= a.sub))) drawFx(fxs[fi++]);
       const s = a.player ? (look ? lookSprite(look, a.dir, a.frame) : person(playerGfx, a.dir, a.frame)) : person(a.gfx, a.dir, a.frame);
       if (!s) continue;
       const dx = a.x - cx + ((16 - s.width) >> 1), dy = a.y - cy + 16 - s.height;
       f.blit(s.width, s.height, s.rgba, dx, dy);
       if (a.emote) { const em = emoteOf(a.emote); if (em) f.blit(16, 16, em.frames[0], a.x - cx, dy - 14); }
     }
+    while (fi < fxs.length) drawFx(fxs[fi++]);
     f.blit(SCREEN_W, SCREEN_H, r.over, 0, 0);
     shadeAll(f, v.fade.level, v.fade.color);
     if (v.monpic) {
@@ -132,6 +142,13 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
       ui.drawWindow(f, x, y, 64, 64);
       let sp = null; try { sp = ui.sprite(v.monpic.species, 'foe', { frame: 0 }); } catch (_e) { sp = null; }
       if (sp) f.blit(64, 64, sp.rgba, x, y + sp.yOffset - sp.elevation);
+    }
+    if (v.demo) {
+      // [teach] the catching demonstration: the wild Pokemon in the ROM picture window until the ball takes it, then the ROM ball (in flight, wobbling, shut)
+      const D = v.demo, W = D.win;
+      ui.drawWindow(f, W.x, W.y, W.w, W.h);
+      if (D.mon) { let sp = null; try { sp = ui.sprite(D.species, 'foe', { frame: 0 }); } catch (_e) { sp = null; } if (sp) f.blit(64, 64, sp.rgba, W.x, W.y + sp.yOffset - sp.elevation); }
+      if (D.ball && ball) { let b = null; try { b = ball(D.ball.frame | 0); } catch (_e) { b = null; } if (b) f.blit(b.w || 16, b.h || 16, b.rgba, D.ball.x, D.ball.y); }
     }
     if (v.msg) {
       const lines = screenAt(v.msg.screen, v.msg.shown);

@@ -34,8 +34,10 @@
 
 import { levelUpMoves } from './units.js';
 
-export const SAVE_SCHEMA = 8;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track); 8 = the Route 22 / Johto friend stage order (story track)
-export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]);
+export const SAVE_SCHEMA = 9;                               // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track); 8 = the Route 22 / Johto friend stage order (story track)
+//                                                             9 = [ow-wild] a wild battle may be an overworld encounter (battle.owf) and a story state may keep its wild-step state (S.wild);
+//                                                                 (ow-sight) a battle / result screens of kind 'trainer'
+export const SAVE_SCHEMAS_READ = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9]);
 /** Schema 8 = THE ROUTE 22 RIVAL WHERE THE ROM PUTS HIM: Kanto's (kanto-uv) stage order became lab, Route 22, forest east, forest north, Liam, Brock, ...
  *  (it was lab, forest east, forest north, Liam, Brock, Route 22). A schema-7 record of that zone is renumbered: old stage i -> stage[i] (i < 6), and a
  *  run that had won old k = 2..5 stages (past the lab, not yet Route 22) counts the Route 22 rival as won (cleared[k]) -- it is behind such a run in the
@@ -178,6 +180,9 @@ export function wildRecruitOptions(foes, barred = new Set()) {
 //                                                 held: the ROM item it holds (0 / absent = nothing)
 //   Battle  { kind: 'story', stage, node, deploy, roster, seed, commands, bag }
 //         | { kind: 'wild', stage: -1, node, foes: [{ species, level }], deploy, roster, seed, commands, bag }
+//         | { kind: 'trainer', stage: -1, node, trainer: TrainerSpec, deploy, roster, seed, commands, bag }      (schema 8, ow-sight)
+//   TrainerSpec { id: ROM trainer id, at: its trainerbattle's file offset, map: { group, num }, obj: object local id (-1 none),
+//                 rect: { x, y, w, h } (the field, inside the map), player: [x, y], foe: [x, y] (map cells inside the rect) }
 //   bag     { [itemId]: count 1..999 }
 // schema 1 (story v1: no world map) is MIGRATED on load: run.at = the node of the last stage cleared (the start node when none), a battle becomes
 // kind 'story' at its stage's node, every member at full HP; then as schema 2.
@@ -250,6 +255,14 @@ export function validRun(pack, run, storyLen0, world0 = null) {
   if (run.last !== undefined && run.last !== null && typeof run.last !== 'string') return false;
   return true;
 }
+/** (schema 8, ow-sight) a trainer battle's TrainerSpec (see the shape above): every field range-checked; the map and the ROM are checked when the
+ *  battle is built (a spec that does not build is a battle that does not resume: campaign.js sets it aside like a changed stage). */
+export function validTrainerSpec(t) {
+  if (!t || typeof t !== 'object' || Array.isArray(t)) return false;
+  if (!isInt(t.id, 1, 0xffff) || !isInt(t.at, 1, 0x7fffffff) || !isInt(t.obj, -1, 255)) return false;
+  // (integration: one encounter path) the field is the overworld battle field every overworld encounter has ([ow-wild] battle.owf too)
+  return validOwField(t) && !(t.player[0] === t.foe[0] && t.player[1] === t.foe[1]);
+}
 function validBattle(pack, run, b, storyLen0, world0) {
   if (b === null || b === undefined) return true;
   const z = zoneWorld(run, storyLen0, world0);
@@ -260,10 +273,12 @@ function validBattle(pack, run, b, storyLen0, world0) {
   if (!isInt(b.seed, 0, 0xffffffff) || !Array.isArray(b.commands) || !b.commands.every((c) => c && typeof c === 'object' && typeof c.t === 'string')) return false;
   if (!Array.isArray(b.roster) || b.roster.length !== b.deploy.length || !b.roster.every((m) => okMember(pack, m))) return false;
   if (world && !world.ids.includes(b.node)) return false;
+  if (b.kind === 'trainer') return b.stage === -1 && validTrainerSpec(b.trainer);     // (schema 8, ow-sight)
   if (b.kind === 'wild') {
     // [story:k3] a legendary's battle carries its own field (the ROM map it stands on): { map: { group, num }, rect: { x, y, w, h }, player: [x, y], foe: [x, y] }
     const okField = (f) => !!f && typeof f === 'object' && f.map && isInt(f.map.group, 0, 255) && isInt(f.map.num, 0, 255) && f.rect && ['x', 'y', 'w', 'h'].every((k) => isInt(f.rect[k], 0, 255)) && [f.player, f.foe].every((p) => Array.isArray(p) && p.length === 2 && p.every((v) => isInt(v, 0, 255)));
-    if (b.stage !== -1 || (world && !world.wild(b.node) && !okField(b.field))) return false;
+    if (b.owf !== undefined && !validOwField(b.owf)) return false;                       // [ow-wild] schema 9
+    if (b.stage !== -1 || (world && !b.owf && !world.wild(b.node) && !okField(b.field))) return false;
     return Array.isArray(b.foes) && b.foes.length >= 1 && b.foes.length <= 6 && b.foes.every((f) => f && isInt(f.species, 1, 65535) && !!pack.species[f.species] && isInt(f.level, 1, 100));
   }
   // [story:side] a side chapter's stage (campaign.js sideStage) is fought whatever `cleared` says: the battle carries side: 1
@@ -279,7 +294,7 @@ const isStr = (x, max = 400) => typeof x === 'string' && x.length <= max;
 /** (schema 7) the finished stage's result screens still to show: { scene, kind, stage, node, pages, gain, loot, recruit } (every field range-checked). */
 export function validAfter(pack, a, world, roster = null) {
   if (!a || typeof a !== 'object' || Array.isArray(a)) return false;
-  if (!AFTER_SCENES.includes(a.scene) || (a.kind !== 'story' && a.kind !== 'wild') || !isInt(a.stage, -1, 999)) return false;
+  if (!AFTER_SCENES.includes(a.scene) || (a.kind !== 'story' && a.kind !== 'wild' && a.kind !== 'trainer' /* schema 8 */) || !isInt(a.stage, -1, 999)) return false;
   if (world && !world.ids.includes(a.node)) return false;
   if (a.pages !== null && !(a.pages && Array.isArray(a.pages.lines) && a.pages.lines.length <= 64 && a.pages.lines.every((pg) => Array.isArray(pg) && pg.length <= 4 && pg.every((l) => isStr(l)))
     && isInt(a.pages.i, 0, 64) && AFTER_SCENES.includes(a.pages.then))) return false;
@@ -324,7 +339,7 @@ export function packStory(S) {
   for (const k of Object.keys(S.flags || {})) { const f = +k; if (S.flags[k] && f >= 0 && f < STORY_FLAGS) bytes[f >> 3] |= 1 << (f & 7); }
   const vars = {}; for (const k of Object.keys(S.vars || {})) { const v = S.vars[k] & 0xffff; if (v) vars[(+k).toString(16)] = v; }
   const out = { v: 1, vars, flags: bitsToB64(bytes), seen: (S.seen || []).slice(), chapter: S.chapter | 0, log: (S.log || []).map((e) => [e[0] | 0, e[1] | 0]) };
-  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'post']) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
+  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'post', 'wild' /* [ow-wild] */]) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
   // the flags above the bitset (an engine's private trainer flags, 0x10000 + trainer: script_ops_emer.js) were dropped here before the Pewter fix: kept as a list
   const hi = Object.keys(S.flags || {}).map(Number).filter((f) => S.flags[f] && f >= STORY_FLAGS && f <= 0xfffff).sort((a, b) => a - b);
   if (hi.length) out.hi = hi;
@@ -343,7 +358,8 @@ export function unpackStory(P) {
   return { vars, flags, rng: Number.isInteger(P.rng) ? P.rng : 1, seen: P.seen.slice(), log, snaps: {}, chapter: P.chapter | 0, done: Array.isArray(P.done) ? P.done.filter((x) => typeof x === 'string') : [],
     carded: Array.isArray(P.carded) ? P.carded.filter((x) => typeof x === 'string') : [], items: P.items && typeof P.items === 'object' ? { ...P.items } : {},
     at: P.at && typeof P.at === 'object' ? P.at : null, chapterId: typeof P.chapterId === 'string' ? P.chapterId : null,
-    ...(Array.isArray(P.post) ? { post: P.post.filter((x) => typeof x === 'string') } : {}) };
+    ...(Array.isArray(P.post) ? { post: P.post.filter((x) => typeof x === 'string') } : {}),
+    ...(validWild(P.wild) ? { wild: JSON.parse(JSON.stringify(P.wild)) } : {}) /* [ow-wild] a bad one starts fresh */ };
 }
 /** A schema-4 record in the schema-5 shape: no story state yet (run.story = {}: the campaign settles it from run.cleared). Pure, never refused. */
 export function migrateStory(s) {
@@ -418,6 +434,30 @@ export function migrateStages(s) {
   out.v = 7;
   return out;
 }
+/** (ow-sight) The schema-9 trainer battles need nothing from a schema-8 record either (schema 9 only ADDS the battle / result-screen kind
+ *  'trainer', which no schema-8 save can hold): 8 -> 9 is ONE step, migrateOwWild below, for both. */
+/** [ow-wild] A schema-8 record in the schema-9 shape: nothing to change (no battle of schema 8 is an overworld encounter; a story state without
+ *  S.wild starts the wild-step state fresh, story_mode.js wildOf). Pure. */
+export function migrateOwWild(s) {
+  if (!s || typeof s !== 'object' || s.v !== 8) return s;
+  const out = JSON.parse(JSON.stringify(s));
+  out.v = 9;
+  return out;
+}
+/** [ow-wild] a saved S.wild (wild_ow.js newWildState + the escape warp), checked */
+export function validWild(x) {
+  const n = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+  const esc = x && x.esc;
+  const escOk = esc === undefined || (!!esc && typeof esc === 'object' && !!esc.map && n(esc.map.group, 0, 255) && n(esc.map.num, 0, 255) && n(esc.x, 0, 255) && n(esc.y, 0, 255));
+  return !!x && typeof x === 'object' && n(x.r, 0, 0xffffffff) && n(x.w, 0, 0xffffffff) && n(x.buff, 0, 0xffff) && n(x.steps, 0, 255) && n(x.prev, -1, 0xffff) && n(x.imm, 0, 4 /* wild_ow.js EMER_IMMUNE */) && n(x.rs, 0, 49) && escOk;
+}
+
+/** [ow-wild] an overworld encounter's field: { map: { group, num }, rect: { x, y, w, h }, player: [x, y], foe: [x, y] } (both cells inside the rect) */
+export function validOwField(f) {
+  const n = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi, inR = (p, r) => Array.isArray(p) && p.length === 2 && n(p[0], r.x, r.x + r.w - 1) && n(p[1], r.y, r.y + r.h - 1);
+  return !!f && typeof f === 'object' && !!f.map && n(f.map.group, 0, 255) && n(f.map.num, 0, 255) && !!f.rect && n(f.rect.x, 0, 255) && n(f.rect.y, 0, 255) && n(f.rect.w, 1, 64) && n(f.rect.h, 1, 64)
+    && inR(f.player, f.rect) && inR(f.foe, f.rect);
+}
 /** (schema 7) THE STAGE IDS: the zone's stage ids now (world.regions[zone].stageIds / .sums, or world.stageIds / .sums) put a saved run back on the
  *  stages it played. run.last (the last stage cleared) sets run.cleared by its id wherever that stage now sits; a battle's stageId moves its index the
  *  same way; a battle whose stage is gone or whose checksum differs is SET ASIDE (-> dropped: 'stage-changed'), never replayed on another map. */
@@ -449,6 +489,7 @@ export function decodeSave(pack, text, storyLen, world) {
   if (s && s.v === 5) { try { s = migrateCatch(s, (run) => { const z = zoneWorld(run, storyLen, world); return z.ok ? z.W : null; }); } catch (_e) { return null; } migrated = true; }   // [mart] 5 -> 6
   if (s && s.v === 6) { s = migrateStages(s); migrated = true; }                                                                                                                         // 6 -> 7
   if (s && s.v === 7) { s = migrateOrder(s); migrated = true; }                                                                                                                         // 7 -> 8
+  if (s && s.v === 8) { s = migrateOwWild(s); migrated = true; }                                                                                                                         // 8 -> 9 ([ow-wild] + (ow-sight))
   if (!s || s.v !== SAVE_SCHEMA || !s.run || typeof s.run !== 'object') return null;
   // the story: each zone's state unpacked; one that does not read is dropped (settled again on Continue), never the save. A run saved with no story
   // key (a zone with no story file) loads without one, as it was saved.

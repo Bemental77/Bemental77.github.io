@@ -6,10 +6,12 @@
 // 1.0.2 = wild Pokemon start near the squad; 1.0.3 = PC fullscreen fills the screen, save links; 1.0.4 = a won story battle runs its ROM
 // post-battle script by every path (Pewter's gym guide after Brock); 1.0.5 = every boss battle a ROUT, the quest tracker;
 // 1.0.6 = trainer battles open a short walk apart on a window of the map, the attack animation's HP drains, the keys list, START while walking,
-// the Debug report.
+// the Debug report; 1.1.0 = the full product: the whole story (Johto to the Hall of Fame, Ultra Violet's Kanto), the overworld (balls under
+// ITEM, wild encounters walking the story's maps, trainers who spot you, ground field effects, the catch taught), the Teachy TV, the Mart's
+// music, the Pokemon's own genes / moves / held items / badges.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.0.6';
+export const GAME_VERSION = '1.1.0';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

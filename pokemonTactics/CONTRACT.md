@@ -658,6 +658,8 @@ retreat or flee under `items3` (the live battle's bag plus every non-escape `ite
 CAUGHT scene shows them (`c.caughtUi.after` = `'lost'` | `'world'`, `.wmsg` the map line kept for after). The PC asks before a move (`c.pcUi.ask = { cur }`).
 The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` / `takeItem`); the story NEW GAME's run carries the schema-6 fields. Effects: `martBuy`, `martSell`, `martBye`, `escapeRope`, `repel`, `repelOff`, `rareCandy`, `fieldHeal`, `fled` (the prize is a ROM page after the defeat lines, `c.prize`).
 
+**[ow-wild] progress.js** `SAVE_SCHEMA` **8** (`SAVE_SCHEMAS_READ` 1-8; `migrateOwWild` 7 -> 8 changes nothing but `v`). Schema 8 adds two OPTIONAL fields: `battle.owf` = `{ map: { group, num }, rect: { x, y, w, h }, player: [x, y], foe: [x, y] }` (`validOwField`; a wild battle with `owf` is an overworld encounter: its stage is `campaign_game.js owWildGame(owf, foes, ...)`, not a world node's field) and the packed story's `wild` = `{ r, w, buff, steps, prev, imm, rs, esc? }` (`validWild`: the two RNGs, the FireRed buff and cooldown, the last behaviour, the Emerald immunity, the Repel step count, the escape point). A bad `wild` starts fresh; a bad `owf` drops the battle. **Not a rule feature**: the battle runs under the battle's own `genre.ft` as every wild battle does; encounters are an overworld property, so an older save walks into them as soon as it is resumed (the ENCOUNTERS option turns them off). Story API (campaign.js `storyApi`): `encMode()`, `hour()`, `repelOffText()`, `openBag()`, `lines(text)`, `wildBattle({ first, table, odds, owf, seed })`; story mode: `canEscape(c)`, `escape(c, api, fx)`, `c.owWild` (the start: `{ phase: 'blink' | 'wipe' | 'appear', t, species, level, fx, owf, line, ... }`), view `v.owWild`; town.js emits `{ type: 'stepped', map, x, y, beh }` after every completed step. Effects: `owWild`, `encounters` (boot.js stores it under `tactics.encounters`), `wild` with `ow: true`, `escapeRope` with `ow: true`, `repelOff` with `ow: true`.
+
 **progress.js** `SAVE_SCHEMA` 6 (schema 5 = the story's `run.story`; 6 adds `run.money`, `run.box`, `member.nick`, `run.dex`, `run.repel`, `run.center`), `migrateCatch(save, zoneWorld)` v5 -> v6 (a v4 save goes through `migrateStory` first);
 `saveWorld(...).startMoney`.
 <!-- [mart] end -->
@@ -720,3 +722,52 @@ The story's `additem` / `removeitem` also reach `run.bag` (story api `giveItem` 
   gives no counter (`counterMoves` returns none), and the `act` follow-up never repeats a `chg` / `rch` move.
 - **Counters** under `charge`: none from a unit with `chg` / `sinv`, none against a declared charge, and no `chg` / `rch` move is a counter (sim.js,
   model.js counterOf, foe_ai.js counterExp agree).
+
+## Rule feature `ballblock` (balls in battle, 2026-12-16)
+
+`ballblock` is one name in `js/rules_features.js RULES_FEATURES` (now `['act', 'ballblock', 'break', 'catch', 'charge', 'curve', 'fh', 'items3', 'mapx',
+'rescue', 'sup']`); `RULES_VERSION` stays 3; no save schema change (a battle saves its features in `genre.ft` as before). `catch.js blockOn(state)` is the
+only test. sim.js case `'throw'` (still needs `catch`): under `ballblock`, a target that is a living foe-side unit without `u.wild` and 1..2 cells away is
+BLOCKED -- the ball is taken from the bag, the thrower has acted, event `{ t: 'throw', unit, target, item, ball, odds: 0, shakes: 0, caught: false,
+blocked: true }`, no RNG draw; not a ball -> `item-off`, out of reach -> `out-of-range`. Without the feature the old rule stands (`not-wild`).
+model.js: the ITEM list appends the bag's balls (rows `{ id, label, count, ball: true, disabled }`) after its medicines, under both ITEM rule sets;
+`m.target.from` ('items' | 'balls') says where B from the aim goes back to; the list view carries `top` (the first row shown, `m.menu.top`). The
+model's step `{ k: 'ball', blocked: true }` draws the knocked-away ball and names `se_ball_block` (audio.js ROM_SE 134). `begin(seed, null,
+{ ballHint })` queues the site hint before the first banner of a wild battle with a ball in the bag and sets `m.ballHinted`; campaign.js asks for it
+while `c.ballHinted` (in memory only) is unset.
+
+## Trainers who spot you (ow-sight, 2026-12-16; RULES.md "Trainers who spot you")
+
+- **Not a rule feature.** `RULE_FEATURES` is unchanged: the battle a trainer starts is an ordinary campaign battle under the build's features, and a
+  versus hello is unaffected. What changed is the overworld (`town.js` `spotCheck` / `sightStep`, hooks `canSpot(tb, o)` and `encounterMusic(tid)`)
+  and a new campaign battle kind. An old save resumes as before: schema 1-7 saves hold no `trainer` battle, and a battle in one resumes under its
+  own saved `genre.ft`.
+- **Battle kind `'trainer'`** (campaign.js / progress.js schema 8 -- the same schema 8 as the overworld wild encounters: one 7 -> 8 step, `migrateOwWild`, serves both): `pending` / `battle` = `{ kind: 'trainer', stage: -1, node, trainer: spec }`,
+  spec = story_mode.js `trainerSpec` `{ id, at, map: { group, num }, obj, rect: { x, y, w, h }, player: [x, y], foe: [x, y] }` (`validTrainerSpec`).
+  game.js `buildTrainerStage(kit, { spec, trainer, members, bag, plain, feat, ... })` builds it from the map rect (`loadFieldStage`); campaign_game.js
+  `regions[id].trainerGame(spec, ...)`. Won: `cleared` / `stageCleared` untouched; `storyMode.trainerBeaten(c, tid)` sets the ROM flag.
+- **town.js API**: `town.busy(ow)` (a script OR a sight approach runs; the driver and the autosave wait on it), `town.sightDistance(ow, o, dir)`,
+  `town.sightBattle(o)`; objects carry `tt` (trainer type), `range`, `z` (elevation). `host.battle(tb, at)` now receives the `trainerbattle`
+  command's own offset (script_vm.js) so the battle reads the ROM lines from it (story.js `trainerAt`).
+- **rom_frlg.js** `uvEncounterSong(rom, tid)` / `encounterTable(rom)`: PlayTrainerEncounterMusic's switch decoded from the Ultra Violet ROM's code.
+
+
+## Teach track (the catching demonstration, where wild Pokemon live), 2026-12-16
+
+Presentation only: no rule feature, no save schema change (RULES.md "Teaching the catch").
+
+- `story_contract.js` OpsTable gains an optional `catchDemo: { special, specialCmd, ball, bufMon, bufItem, bgmCode, text: { appeared, what, used, gotcha } }`
+  (ROM offsets and ids only). `script_ops_frlg.js` has it (special 0x9D = `catchDemo`); `script_ops_emer.js` does not (the SoulGold hack has no tutorial battle).
+- `catch_demo.js` (pure): `demoMon(rom, ops) -> { species, level, fn, table } | null` (read from the ROM code), `caughtSong(rom, ops, addr)`, `demoStart`,
+  `demoFrame`, `demoPress`, `demoOver`, `demoBall`, `DEMO_STEPS`, `DEMO_T` (equal to model.js `CATCH_T`; the teach test checks it).
+- `story_mode.js` host `special('catchDemo')` returns the wait `{ kind: 'demo', species, level, item, song, text }` (0 when `demoMon` is null: the special is skipped as before).
+- `town.js`: a new wait kind `'demo'`, over when `ow.demo` is null. `ow.demo` is JSON (the step, the timeline counters, the saved music). START (skip), a
+  headless run and leaving the area clear it. `view.ow.demo = { species, mon, win, ball, step }`; `view.ow.msg.waiting` is also true on the demonstration's
+  printed `appear` / `gotcha` lines. `DEMO_WIN` is the picture window.
+- `textScreens(rom, ops, addr, { buf })`: `buf` maps a buffer code to a string (the battle lines' Pokemon and item); a trailing empty box is dropped.
+- `campaign.js` view: world nodes carry `wild: true` when they have a ROM wild table and a wild field; `v.wildHere` (the map cursor on an open wild node, no menu),
+  `v.wildPrev` (the node menu's cursor on WILD POKeMON), `v.owWildBox` (the overworld, `OW_WILD_T` frames after entering a map with a wild node; named owWildBox since the integration, because `v.owWild` is the overworld encounter's intro; its hint is `owWildHintGrass` / `owWildHintCave` (a dungeon node) with ENCOUNTERS on, `owWildHint` (the world map) with them OFF): each
+  `{ x, y, w, h, mons, levels, label?, hint?, rows }`. CGEOM gains `wildPrev`, `owWild`, `wildHere`. The bag view: a Balls-pocket item has `grey: false`,
+  side tag `cThrow`, and A sets the note `ballHint`.
+- `model.js` `refuseRow`: a greyed THROW gets `menu.why = { lines: [cThrow, cNoBall | cNoWild | cTooFar] }`.
+- `audio.js`: `songFor` 'ow' plays the wild-battle song while a demonstration runs (until its caught line); `demoSoundBetween(a, b)`; `catchSfx(key, fanfare)`.

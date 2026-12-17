@@ -68,6 +68,7 @@ c.eq(d.c.scene, 'deploy', 'leaving the lab: the rival -> the deploy screen'); gr
 const rec = (k, at) => P.decodeSave(G.regions[ZONE].pack, JSON.stringify({ v: 4, kind: 'tactics.campaign', run: { starter: 4, roster: [P.newMember(G.regions[ZONE].pack, 4, 30)], cleared: k, at, bag: {}, region: ZONE }, battle: null, at: 1 }), G.story.stages.length, G.saveWorld);
 const e = makeDriver(G, 3); e.c = G.C.init({ seed: 3, saved: rec(3, 'viridian-forest') }); e.press('a'); e.card();
 const ws = G.regions[ZONE].world.map(3, 2).events.warps; e.door(ws.findIndex((w) => w.destGroup === 6 && w.destNum === 2));
+e.c.ow.calm.push(2);                                                 // (ow-sight) Liam held calm: his line crosses the aisle to Brock (pokemonTactics_story_gate_test.mjs)
 const br = e.c.ow.objs.find((q) => q.id === 1); e.go(br.x, br.y + 1); e.face('up'); e.press('a');
 for (let i = 0; i < 4000 && !e.c.owNote; i++) { const v = e.view().ow; if (v && v.msg && (v.msg.more || v.msg.waiting)) e.press('a'); else e.tick(); }
 c.ok(!!e.c.owNote, 'Brock before Liam: the refusal note'); grab(e, 'refused');

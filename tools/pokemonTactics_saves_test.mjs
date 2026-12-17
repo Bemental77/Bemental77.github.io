@@ -117,7 +117,7 @@ const savedOf = (m) => { const r = C.saveRecord(m); return decodeSave(pack, enco
   const r = C.saveRecord(m).record;
   const raw = JSON.parse(encodeSave(r.run, null, 1));
   c.eq(raw.v, SAVE_SCHEMA, 'F172: the save is schema ' + SAVE_SCHEMA);
-  c.eq(SAVE_SCHEMA, 8, 'F172: schema 8 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens; 8 = the story track\'s stage order)');
+  c.eq(SAVE_SCHEMA, 9, 'F172: schema 9 (5 = the story state; 6 = [mart] money, the PC box, the dex; 7 = stage ids, play time, the result screens; 8 = the story track\'s stage order, 9 = [ow-wild] + (ow-sight) the overworld encounters)');
   // (v2 merge) a schema 4-7 Johto save counts in the order before the friend's battle (stage 0 since schema 8): a run with no Johto story state
   // (this one: the world-map campaign) is renumbered + 1 (progress.js REORDER_8); everything else as it was
   for (const v of [4, 5, 6, 7]) {

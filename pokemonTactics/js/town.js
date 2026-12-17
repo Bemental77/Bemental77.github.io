@@ -9,11 +9,12 @@
 //   T.battleDone(ow, S, result)        // 'won' | 'lost' | 'beaten' | 'refuse' : the script waiting on its trainerbattle goes on
 //   T.view(ow, S) -> what scene.js draws
 //   T.runHeadless(ow, S, addr, ctx, answer) -> { stop: null | 'choice' | 'battle' | 'warp' | 'stop', wait }   (skip, the migration, the tests)
-//   events: { type: 'script', addr, trig } | { type: 'battle', tb } | { type: 'givemon', species, level } | { type: 'audio', kind, id }
+//   events: { type: 'script', addr, trig } | { type: 'battle', tb, at, obj } | { type: 'sight', obj, trainer, dist, dir, song } | { type: 'sighted', obj, trainer } | { type: 'givemon', species, level } | { type: 'audio', kind, id }
 //           | { type: 'map', map } | { type: 'bump' } | { type: 'menu' } | { type: 'chronicle' } | { type: 'special', id, meaning } | { type: 'heal' }
 //
 // env = { rom, ops (story_contract.js OpsTable), world (world_frlg.js / world_rom.js shape: map(g, n)), names() -> { player, rival },
 //         hooks: { givemon(species, level, item) -> u16, item(op, id, n) -> u16, special(meaning, id) -> u16, party() -> n, name(kind, id) -> text },
+//                  canSpot(tb, obj) -> bool (may this trainer spot the player now; absent = no trainer sight), encounterMusic(trainerId) -> ROM song id },
 //         beats: { match(map, trig, addr) -> [beatId] } }
 //
 // THE RULES ARE THE GAME'S where they matter to the story (pokefirered src/field_control_avatar.c, event_object_movement.c, fieldmap.c):
@@ -26,12 +27,33 @@
 //   - A talks to the object faced (across a counter, metatile behaviour MB_COUNTER, to the one behind it), else reads the sign faced;
 //   - warps: stepping onto a warp tile, or pressing against the edge / a wall while standing on one; map connections at the map's edge;
 //   - collision: the map's collision bit, objects, water, elevations (0 and 15 meet every height), ledges jumped in their own direction.
-// SITE CHOICES (RULES.md "Story"): free roam is limited to the chapter's maps (a step off them does nothing); no wild Pokemon in the story's free
-// roam (they are the world map's WILD battles); B held in free roam runs (FireRed's running shoes come later in the ROM's own story).
+//   - GROUND FIELD EFFECTS (field_fx.js; pokefirered event_object_movement.c DoGroundEffects_*): every object -- the player, a person, a trainer --
+//     that begins a step onto tall grass starts the ROM's tall grass (it rustles, then covers the lower half of the walker until it walks on), long
+//     grass the same; leaving sand leaves the ROM's footprints (they wait 40 frames, flicker 16, go); a step that ends on a puddle / pond ripples,
+//     two puddle steps splash, two shallow-water steps keep the feet splashing; a jump lands in the grass burst / a splash / the dust. Map load
+//     shows the grass already round everyone standing in it. ow.fx is presentation only: never saved, never read by a rule.
+//   - TRAINERS WHO SPOT YOU (pokefirered src/trainer_see.c, the same in pokeemerald): whenever the player has control (before the ON_FRAME table),
+//     every object of trainer type NORMAL (1, sees along its facing) or BURIED (3, all four ways; SEE_ALL_DIRECTIONS 2 is NOT checked by
+//     CheckForTrainersWantingBattle) whose script starts with a trainerbattle not yet won looks along its line up to its sight range
+//     (the template's trainerRange); every tile from its own up to the one before the player must be free of collision, elevation mismatch
+//     and other objects, and the player's tile must hold the player at a compatible elevation (CheckPathBetweenTrainerAndPlayer). It then plays
+//     its encounter music, shows the "!" (60 frames: the emoticon's 4 + 4 + 52 frame animation), walks up to the player (approach - 1 tiles,
+//     16 frames each), the player turns to face it (Emerald engine only: pokefirered leaves that line commented out in
+//     TrainerSeeFunc_PrepareToEngage), and its own script runs as if it had been talked to (its trainerbattle hands the battle off: story_mode.js).
+//     FireRed only: a trainer facing south that is more than 2 tiles away is shown by scrolling the camera up to it and back (8 frames a tile).
+//     No sound plays with the "!" in either ROM (FieldEffectStart(FLDEFF_EXCLAMATION_MARK_ICON) only); the encounter music is the cue.
+// SITE CHOICES (RULES.md "Story"): free roam is limited to the chapter's maps (a step off them does nothing); B held in free roam runs (FireRed's
+// running shoes come later in the ROM's own story). [ow-wild] A completed step reports { type: 'stepped' } (the story mode rolls the ROM's wild
+// encounter on it: wild_ow.js); the story's free roam was without wild Pokemon before that.
+// Trainer sight is on only when the host says so (hooks.canSpot(tb): the story decides which trainers may battle now); a trainer battle that
+// ends without a win (lost, refused) leaves that trainer CALM until the map is loaded again, so it does not spot the player again where
+// they stand (the ROM whites the player out to a Center instead). Directionally impassable metatiles are not modelled in the sight line.
 // NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module: no DOM, no clock, no storage.
 
 import { createVm, newRec, varGet, varRaw, varSet, flagGet, flagSet, VAR } from './script_vm.js';
 import { textScreens, screenLen, FAST, TEXT_RATE } from './scene_screen.js';
+import { FLDEFFOBJ, fxTemplate, animAt, animLength, behaviours, subOf, ELEV_PRIO } from './field_fx.js';
+import { demoStart, demoFrame, demoPress, demoOver, demoBall, DEMO_STEPS } from './catch_demo.js';   // [teach] the ROM's catching demonstration
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -44,6 +66,8 @@ export const DIR_CODE = Object.freeze({ down: 1, up: 2, left: 3, right: 4 });   
 const CODE_DIR = [null, 'down', 'up', 'left', 'right'];
 const DXY = Object.freeze({ down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] });
 const OPP = Object.freeze({ down: 'up', up: 'down', left: 'right', right: 'left' });
+/** [teach] the demonstration's picture window (site choice: the ROM picture window's 64x64, up-left of the player so neither covers the other) */
+export const DEMO_WIN = Object.freeze({ x: 24, y: 16, w: 64, h: 64 });
 export const PLAYER = 0xff, CAMERA = 0x7f;
 export const WALK_FRAMES = 16, RUN_FRAMES = 8, FADE_STEPS = 16;
 export const LOG_MAX = 200;
@@ -95,8 +119,100 @@ export function createTown(env) {
   function spawn(ow, S) {
     const m = mapOf(ow.map);
     ow.objs = m.events.objects.map((o) => ({ id: o.localId, gfx: o.gfx, x: o.x, y: o.y, px: o.x, py: o.y, dir: o.facing || 'down', flag: o.flag | 0, script: addrOf(o.script),
-      vis: !(o.flag && flagGet(S, o.flag)), gone: false, mv: null, walk: null, emote: null, mtype: o.movementType | 0 }));
+      vis: !(o.flag && flagGet(S, o.flag)), gone: false, mv: null, walk: null, emote: null, mtype: o.movementType | 0,
+      tt: o.trainerType | 0, range: o.trainerRange | 0, z: o.elevation | 0 }));
   }
+
+  /* ---- ground field effects (field_fx.js) ---- */
+  const FX = ops.fieldFx || null, MB = FX ? behaviours(FX) : null;
+  const tplOf = (idx) => fxTemplate(rom, FX, idx);
+  const behAt = (ow, x, y) => { const m = mapOf(ow.map); return m.inside(x, y) ? m.behavior[y * m.width + x] : -1; };
+  const elevAt = (ow, x, y) => { const m = mapOf(ow.map); return m.inside(x, y) ? m.elevation[y * m.width + x] : 0; };
+  /** the act moving `o` now: the player's walk, or a movement script's walk / jump / slide */
+  const stepOf = (ow, o) => (o === ow.player && o.walk ? o.walk : o.mv && o.mv.a && ['walk', 'jump', 'slide'].includes(o.mv.a.kind) ? o.mv.a : null);
+  /** currentCoords: the tile a stepping object goes to; previousCoords: the one it came from (kept after the step, as the game keeps it) */
+  function curXY(ow, o) { const w = stepOf(ow, o); if (!w) return [o.x, o.y]; const [dx, dy] = DXY[w.dir], n = w.tiles || 1; return [o.x + dx * n, o.y + dy * n]; }
+  const prevXY = (ow, o) => (stepOf(ow, o) ? [o.x, o.y] : o.fprev || [o.x, o.y]);
+  function zOf(ow, o) { if (o === ow.player) return o.z | 0; const [x, y] = curXY(ow, o); return elevAt(ow, x, y); }
+  const idOf = (ow, o) => (o === ow.player ? PLAYER : o.id);
+  function fxAdd(ow, e) { if (!ow.fx) ow.fx = []; ow.fxSeq = ((ow.fxSeq | 0) + 1) >>> 0; ow.fx.push({ t: 0, seek: 0, anim: 0, seq: ow.fxSeq, ...e }); }
+  const hasGrass = (ow, owner, x, y, obj) => (ow.fx || []).some((f) => f.obj === obj && f.owner === owner && f.x === x && f.y === y);
+  /** the graphics info's `tracks` byte (+13: 0 none, 1 footprints, 2 bike tire tracks) of a person; the player leaves footprints */
+  function tracksOf(ow, o) {
+    if (o === ow.player || !(ops.owInfoPointers > 0)) return 1;
+    const g = o.gfx | 0;
+    if (!(g >= 0 && g < (ops.owInfoCount | 0))) return 0;
+    const q = u32(rom, ops.owInfoPointers + 4 * g) - 0x08000000;
+    return q >= 0 && q + 14 <= rom.length ? rom[q + 13] : 0;
+  }
+  /** GetAllGroundEffectFlags_OnSpawn: the grass round an object placed on it (its animation sought to the last command: no rustle) */
+  function fxSpawn(ow, o) {
+    if (!FX) return;
+    const x = o.x, y = o.y, b = behAt(ow, x, y), id = idOf(ow, o);
+    o.fprev = [x, y]; o.inFlow = false;
+    if (MB.tallGrass(b) && !hasGrass(ow, id, x, y, FLDEFFOBJ.TALL_GRASS)) fxAdd(ow, { obj: FLDEFFOBJ.TALL_GRASS, x, y, owner: id, seek: 4, z: zOf(ow, o), tile: true });
+    if (MB.longGrass(b) && !hasGrass(ow, id, x, y, FLDEFFOBJ.LONG_GRASS)) fxAdd(ow, { obj: FLDEFFOBJ.LONG_GRASS, x, y, owner: id, seek: 6, z: zOf(ow, o), tile: true });
+  }
+  /** GetGroundEffectFlags_ShallowFlowingWater: two steps in shallow flowing water start the feet splashing (FLDEFF_FEET_IN_FLOWING_WATER: the
+   *  splash picture's second anim, which loops) until the object is out */
+  function flowing(ow, o, cb, pb, jump) {
+    if (MB.shallowFlowing(cb) && MB.shallowFlowing(pb) && !jump) { if (!o.inFlow) { o.inFlow = true; fxAdd(ow, { obj: FLDEFFOBJ.SPLASH, anim: 1, owner: idOf(ow, o), follow: true, flow: true }); } }
+    else o.inFlow = false;
+  }
+  /** DoGroundEffects_OnBeginStep (called once the step is set up: curXY is where it goes) */
+  function fxBegin(ow, o) {
+    if (!FX || o === ow.cam) return;
+    const w = stepOf(ow, o); if (!w) return;
+    const [cx, cy] = curXY(ow, o), px = o.x, py = o.y, cb = behAt(ow, cx, cy), pb = behAt(ow, px, py), id = idOf(ow, o), z = zOf(ow, o);
+    const jump = !!(w.jump || w.kind === 'jump');                // a jump sets disableCoveringGroundEffects: no TALL_GRASS_ON_MOVE
+    if (MB.tallGrass(cb) && !jump) fxAdd(ow, { obj: FLDEFFOBJ.TALL_GRASS, x: cx, y: cy, owner: id, z, tile: true });
+    if (MB.longGrass(cb)) fxAdd(ow, { obj: FLDEFFOBJ.LONG_GRASS, x: cx, y: cy, owner: id, z, tile: true });
+    if (tracksOf(ow, o) === 1) {
+      if (MB.deepSand(pb)) fxAdd(ow, { obj: FLDEFFOBJ.DEEP_SAND_FOOTPRINTS, x: px, y: py, anim: DIR_CODE[w.dir], prints: true });
+      else if (MB.sand(pb) || MB.footprints(pb)) fxAdd(ow, { obj: FLDEFFOBJ.SAND_FOOTPRINTS, x: px, y: py, anim: DIR_CODE[w.dir], prints: true });
+    }
+    flowing(ow, o, cb, pb, jump);
+    if (MB.puddle(cb) && MB.puddle(pb)) fxAdd(ow, { obj: FLDEFFOBJ.SPLASH, owner: id, follow: true });
+  }
+  /** DoGroundEffects_OnFinishStep (called once the step has moved o.x / o.y; `from` the tile it left) */
+  function fxFinish(ow, o, from, jump) {
+    if (!FX || o === ow.cam) return;
+    o.fprev = from;
+    const cb = behAt(ow, o.x, o.y), pb = behAt(ow, from[0], from[1]), id = idOf(ow, o), z = zOf(ow, o);
+    flowing(ow, o, cb, pb, jump);
+    if (MB.puddle(cb) && MB.puddle(pb) && !jump) fxAdd(ow, { obj: FLDEFFOBJ.SPLASH, owner: id, follow: true });
+    if (MB.ripples(cb)) fxAdd(ow, { obj: FLDEFFOBJ.RIPPLE, ripple: true, cx: o.x * 16 + 8, cy: o.y * 16 + 16 - 2 });   // DoRippleFieldEffect: the sprite's x, its foot - 2
+    if (jump) {                                                   // GetGroundEffectFlags_JumpLanding: the first behaviour that matches
+      const at = { x: o.x, y: o.y, z, owner: id, land: true };
+      if (MB.tallGrass(cb)) { fxAdd(ow, { ...at, obj: FLDEFFOBJ.JUMP_TALL_GRASS, dy: 12 }); if (!hasGrass(ow, id, o.x, o.y, FLDEFFOBJ.TALL_GRASS)) fxAdd(ow, { obj: FLDEFFOBJ.TALL_GRASS, x: o.x, y: o.y, owner: id, seek: 4, z, tile: true }); }
+      else if (MB.longGrass(cb)) fxAdd(ow, { ...at, obj: FLDEFFOBJ.JUMP_LONG_GRASS, dy: 8 });
+      else if (MB.puddle(cb) || MB.shallowFlowing(cb)) fxAdd(ow, { ...at, obj: FLDEFFOBJ.JUMP_SMALL_SPLASH, dy: 12 });
+      else if ((ops.waterBehaviors || []).includes(cb)) fxAdd(ow, { ...at, obj: FLDEFFOBJ.JUMP_BIG_SPLASH, dy: 8 });
+      else fxAdd(ow, { ...at, obj: FLDEFFOBJ.GROUND_IMPACT_DUST, dy: 12 });
+    }
+  }
+  /** one frame of every effect (the Update*FieldEffect callbacks): a grass sprite goes once its tile is not grass, its walker is gone, or the walker
+   *  has left the tile (current and previous coords both elsewhere) and its animation is over; footprints after 40 + 16 frames; a splash that
+   *  follows a walker with it; the rest when their animation ends */
+  function fxTick(ow) {
+    if (!FX || !ow.fx || !ow.fx.length) return;
+    const keep = [];
+    for (const f of ow.fx) {
+      f.t++;
+      const o = f.owner === undefined ? null : objById(ow, f.owner), alive = !!o && (o === ow.player || (o.vis && !o.gone));
+      let done;
+      if (f.tile) {
+        const b = behAt(ow, f.x, f.y), grass = f.obj === FLDEFFOBJ.TALL_GRASS ? MB.tallGrass(b) : MB.longGrass(b);
+        if (alive) { const [cx, cy] = curXY(ow, o), [qx, qy] = prevXY(ow, o); if ((cx !== f.x || cy !== f.y) && (qx !== f.x || qy !== f.y)) f.left = true; }
+        done = !alive || !grass || (!!f.left && f.t >= animLength(tplOf(f.obj).anim(0), f.seek));
+      } else if (f.prints) done = f.t > 56;
+      else if (f.flow) done = !alive || !o.inFlow;
+      else done = (f.follow && !alive) || f.t >= animLength(tplOf(f.obj).anim(f.anim), f.seek);
+      if (!done) keep.push(f);
+    }
+    ow.fx = keep;
+  }
+
   const objById = (ow, id) => (id === PLAYER ? ow.player : id === CAMERA ? ow.cam : ow.objs.find((o) => o.id === id) || null);
   function refreshFlags(ow, S) {
     for (const o of ow.objs) if (o.gone && o.flag && !flagGet(S, o.flag)) { o.gone = false; o.vis = true; o.x = o.px; o.y = o.py; }
@@ -114,6 +230,8 @@ export function createTown(env) {
     ow.player.z = 0;                 // the game spawns the player from a template at elevation 0 (pokeemerald / pokefirered InitPlayerAvatar): the first step sets it
     ow.cam = { x: 0, y: 0, mv: null, walk: null };
     ow.tiles = {}; ow.monpic = null; ow.msg = null; ow.choice = null; ow.door = null;
+    ow.sight = null; ow.calm = [];
+    ow.loadTick = ow.tick | 0;       // [teach] when this map was entered (campaign.js shows who lives here for a moment, as the ROM's map-name popup)
     clearTemps(S);
     if (ops.strength) flagSet(S, ops.strength.flag, false);   // [story:johto-2] FLAG_SYS_USE_STRENGTH: cleared on every map load (ClearTempFieldEventData)
     spawn(ow, S);
@@ -125,6 +243,8 @@ export function createTown(env) {
     for (const e of ms) if (e.type === 5 && e.script > 0) quiet(ow, S, e.script);
     refreshFlags(ow, S);
     for (const o of ow.objs) o.gfx = gfxOf(S, o.gfx);
+    ow.fx = [];
+    for (const o of [ow.player, ...ow.objs]) if (o === ow.player || (o.vis && !o.gone)) fxSpawn(ow, o);
     ow.events.push({ type: 'map', map: { ...ow.map } });
   }
   /** a map-load script: run to its end at once (they set positions, flags and metatiles; they never wait for the player) */
@@ -148,7 +268,7 @@ export function createTown(env) {
         const o = objById(ow, id);
         if (!o) return;
         if (op === 'remove') { o.vis = false; o.gone = true; if (o.flag) flagSet(S, o.flag, true); o.mv = null; }
-        else if (op === 'add') { o.vis = true; o.gone = false; o.x = o.px; o.y = o.py; }
+        else if (op === 'add') { o.vis = true; o.gone = false; o.x = o.px; o.y = o.py; if (!silent) fxSpawn(ow, o); }
         else if (op === 'xy') { o.x = x; o.y = y; }
         else if (op === 'perm') { o.px = x; o.py = y; if (!o.vis || silent) { o.x = x; o.y = y; } }
         else if (op === 'show') o.vis = true;
@@ -162,7 +282,7 @@ export function createTown(env) {
         else if (kind === 'fadeout') ow.music = 0;
         if (!silent) ow.events.push({ type: 'audio', kind, id });
       },
-      battle(t) { ow.pending = { battle: t }; ow.events.push({ type: 'battle', tb: t }); },
+      battle(t, at) { ow.pending = { battle: t }; ow.battleObj = varGet(S, VAR.talked); ow.events.push({ type: 'battle', tb: t, at: at | 0, obj: ow.battleObj }); },
       introFirst(t) { return !silent && !!hooks.canBattle && !!hooks.canBattle(t); },
       warp(g, n, warpId, x, y) { ow.pending = { warp: { group: g, num: n, warpId, x, y } }; },
       givemon(species, level, item) { if (dry) return 0; const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
@@ -232,25 +352,40 @@ export function createTown(env) {
     if ((a.kind === 'walk' || a.kind === 'jump' || a.kind === 'slide') && a.dir) { const [dx, dy] = DXY[a.dir]; o.x += dx * (a.tiles || 1); o.y += dy * (a.tiles || 1); }
     if (a.kind === 'emote') o.emote = null;
   }
-  function stepMove(o) {
+  /** the next act of a movement: the ROM movement script's byte, or (mv.seq) a sequence of acts the site plays (a sighted trainer's walk) */
+  function nextAct(o, mv) {
+    if (!mv.seq) return startAct(o, rom[mv.addr + mv.i]);
+    const a = mv.seq[mv.i];
+    if (!a) return null;
+    if (a.dir && a.kind === 'walk' && o.dir !== undefined) o.dir = a.dir;
+    return { ...a, t: 0 };
+  }
+  const seqEnd = (mv) => (mv.seq ? mv.i >= mv.seq.length : ops.movement(rom[mv.addr + mv.i]).kind === 'end');
+  function stepMove(o, ow = null) {
     const mv = o.mv;
     if (!mv) return;
     if (!mv.a) {
-      const a = startAct(o, rom[mv.addr + mv.i]);
+      const a = nextAct(o, mv);
       mv.i++;
       if (!a || mv.i > 400) { o.mv = null; return; }
       mv.a = a;
+      if (ow) fxBegin(ow, o);
     }
     mv.a.t++;
-    if (mv.a.t >= mv.a.frames) { endAct(o, mv.a); mv.a = null; if (ops.movement(rom[mv.addr + mv.i]).kind === 'end') o.mv = null; }
+    if (mv.a.t >= mv.a.frames) {
+      const a = mv.a, from = [o.x, o.y];
+      endAct(o, a); mv.a = null;
+      if (ow && ['walk', 'jump', 'slide'].includes(a.kind) && (o.x !== from[0] || o.y !== from[1])) fxFinish(ow, o, from, a.kind === 'jump');
+      if (seqEnd(mv)) o.mv = null;
+    }
   }
   /** every movement in flight, done at once (skip / headless) */
   function instantMoves(ow) {
     for (const o of [ow.player, ow.cam, ...ow.objs]) {
       if (!o.mv) continue;
       if (o.mv.a) { endAct(o, o.mv.a); o.mv.a = null; }
-      for (let k = 0; k < 400; k++) { const a = startAct(o, rom[o.mv.addr + o.mv.i]); o.mv.i++; if (!a) break; endAct(o, a); }
-      o.mv = null; o.emote = null;
+      for (let k = 0; k < 400; k++) { const a = nextAct(o, o.mv); o.mv.i++; if (!a) break; endAct(o, a); }
+      o.mv = null; o.emote = null; o.fprev = [o.x, o.y];   // (field effects) a skipped walk leaves no previous tile behind
     }
   }
   const moving = (ow, id) => (id === 0 ? [ow.player, ow.cam, ...ow.objs].some((o) => o.mv) : !!(objById(ow, id) || {}).mv);
@@ -320,6 +455,89 @@ export function createTown(env) {
     return !!objAt(ow, x, y);
   }
 
+  /* ---- trainers who spot you (pokefirered trainer_see.c; see the header) ---- */
+  const TT_NORMAL = 1, TT_BURIED = 3;
+  const EXCL_FRAMES = 60, SIGHT_WALK = WALK_FRAMES, CAM_FRAMES = 8;
+  /** the trainerbattle a trainer object's script starts with (GetTrainerFlagFromScriptPointer reads it there), or null */
+  function sightBattle(o) {
+    if (!(o.script > 0)) return null;
+    const d = ops.args(rom, o.script);
+    return d && d.name === 'trainerbattle' ? d.a[0] : null;
+  }
+  /** AreElevationsCompatible */
+  const elevOk = (a, b) => a === 0 || b === 0 || a === b;
+  /** GetCollisionFlagsAtCoords for object `o` at (x, y), the movement-range bit left out (CheckPathBetweenTrainerAndPlayer masks it):
+   *  2 impassable (outside the map / the collision bit), 4 elevation mismatch, 8 another object (the player included) */
+  function sightFlags(ow, o, x, y) {
+    const m = mapOf(ow.map);
+    if (!m.inside(x, y)) return 2;
+    const i = y * m.width + x, t = ow.tiles[x + ',' + y];
+    let f = 0;
+    if (t ? t.c : m.collision[i]) f |= 2;
+    const e = m.elevation[i];
+    if (o.z !== 0 && e !== 0 && e !== 15 && e !== o.z) f |= 4;               // IsElevationMismatchAt
+    const p = ow.player;
+    if (p.x === x && p.y === y && !p.hidden && elevOk(o.z, p.z)) f |= 8;
+    if (ow.objs.some((q) => q !== o && q.vis && !q.hidden && q.x === x && q.y === y && elevOk(o.z, q.z))) f |= 8;
+    return f;
+  }
+  /** the approach distance (player tiles away along `dir`, 0 = not seen): GetTrainerApproachDistance<Dir> + CheckPathBetweenTrainerAndPlayer */
+  function sightDistance(ow, o, dir) {
+    const p = ow.player, r = o.range | 0;
+    let d = 0;
+    if (dir === 'down' && p.x === o.x && p.y > o.y && p.y <= o.y + r) d = p.y - o.y;
+    else if (dir === 'up' && p.x === o.x && p.y < o.y && p.y >= o.y - r) d = o.y - p.y;
+    else if (dir === 'left' && p.y === o.y && p.x < o.x && p.x >= o.x - r) d = o.x - p.x;
+    else if (dir === 'right' && p.y === o.y && p.x > o.x && p.x <= o.x + r) d = p.x - o.x;
+    if (!d) return 0;
+    const [dx, dy] = DXY[dir];
+    for (let i = 0; i < d; i++) if (sightFlags(ow, o, o.x + dx * i, o.y + dy * i) & ~1) return 0;
+    const f = sightFlags(ow, o, o.x + dx * d, o.y + dy * d);                // GetCollisionAtCoords: the first of impassable, elevation, object
+    return (f & 2) || (f & 4) || !(f & 8) ? 0 : d;
+  }
+  /** CheckForTrainersWantingBattle: the first trainer (object order) that sees the player starts its approach -> true */
+  function spotCheck(ow, S) {
+    if (!hooks.canSpot) return false;
+    for (const o of ow.objs) {
+      if (!o.vis || o.hidden || o.gone || o.mv || !(o.tt === TT_NORMAL || o.tt === TT_BURIED) || ow.calm.includes(o.id)) continue;
+      const tb = sightBattle(o);
+      if (!tb || flagGet(S, ops.trainerFlag(tb.trainer)) || !hooks.canSpot(tb, o)) continue;
+      for (const dir of o.tt === TT_NORMAL ? [o.dir] : ['down', 'up', 'left', 'right']) {
+        const d = sightDistance(ow, o, dir);
+        if (d > 0) { beginSight(ow, o, dir, d, tb); return true; }
+      }
+    }
+    return false;
+  }
+  const walks = (dir, n, frames) => Array.from({ length: Math.max(0, n) }, () => ({ kind: 'walk', dir, frames, tiles: 1 }));
+  function beginSight(ow, o, dir, d, tb) {
+    o.dir = dir;
+    const n = d - 1;                                                         // tTrainerRange: the tiles it walks (it stops beside the player)
+    const song = hooks.encounterMusic ? hooks.encounterMusic(tb.trainer) | 0 : 0;   // PlayTrainerEncounterMusic, with the "!"
+    if (song > 0) { ow.music = song; ow.encMusic = true; }
+    ow.sight = { id: o.id, trainer: tb.trainer, dir, n, phase: 'excl' };
+    if (ops.engine === 'frlg' && dir === 'down' && n > 2) {                 // FRLG: the camera scrolls up to a trainer offscreen above
+      ow.sight.phase = 'camUp';
+      ow.cam.mv = { seq: walks('up', n - 1, CAM_FRAMES), i: 0, a: null };
+    } else o.emote = { e: '!', t: EXCL_FRAMES };
+    ow.events.push({ type: 'sight', obj: o.id, trainer: tb.trainer, dist: d, dir, song });
+  }
+  /** one frame of a sighted trainer's approach (Task_RunTrainerSeeFuncList) */
+  function sightStep(ow, S) {
+    const s = ow.sight, o = ow.objs.find((q) => q.id === s.id);
+    if (!o || !o.vis) { ow.sight = null; return; }
+    if (s.phase === 'camUp') { if (!ow.cam.mv) { o.emote = { e: '!', t: EXCL_FRAMES }; s.phase = 'camExcl'; } return; }
+    if (s.phase === 'camExcl') { if (!o.emote) { ow.cam.mv = { seq: walks('down', s.n - 1, CAM_FRAMES), i: 0, a: null }; s.phase = 'camDown'; } return; }
+    if (s.phase === 'camDown') { if (!ow.cam.mv) { ow.cam.x = 0; ow.cam.y = 0; s.phase = 'excl'; } return; }
+    if (s.phase === 'excl') { if (!o.emote) { s.phase = 'walk'; if (s.n > 0) o.mv = { seq: walks(s.dir, s.n, SIGHT_WALK), i: 0, a: null }; } return; }
+    if (s.phase === 'walk' && !o.mv) {
+      ow.sight = null;
+      if (ops.engine !== 'frlg') ow.player.dir = OPP[s.dir];               // Emerald turns the player to the trainer; FireRed's line is commented out
+      ow.events.push({ type: 'sighted', obj: o.id, trainer: s.trainer });
+      start(ow, S, o.script, { object: o.id }, { talked: o.id, facing: DIR_CODE[ow.player.dir] });   // its trainerbattle, as if talked to
+    }
+  }
+
   /* ---- free roam ---- */
   function warpTo(ow, S, w) {
     // [story:full-2] a warp into map 127.127 goes where the last setdynamicwarp said (an elevator); none set: a wall
@@ -350,10 +568,11 @@ export function createTown(env) {
       if (!cm.inside(tx, ty) || cm.collision[ty * cm.width + tx]) { ow.events.push({ type: 'bump', why: 'edge' }); return; }
       load(ow, S, { group: c.group, num: c.num }, tx - dx, ty - dy, dir);
       p.walk = { dir, t: 0, frames: run ? RUN_FRAMES : WALK_FRAMES, tiles: 1 };
+      fxBegin(ow, p);
       return;
     }
     const beh = m.behavior[ny * m.width + nx], ledge = ops.ledges && ops.ledges[beh];
-    if (ledge) { if (ledge === dir && m.inside(nx + dx, ny + dy) && !blockedAt(ow, nx + dx, ny + dy)) p.walk = { dir, t: 0, frames: 32, tiles: 2, jump: true }; else ow.events.push({ type: 'bump', why: 'ledge' }); return; }
+    if (ledge) { if (ledge === dir && m.inside(nx + dx, ny + dy) && !blockedAt(ow, nx + dx, ny + dy)) { p.walk = { dir, t: 0, frames: 32, tiles: 2, jump: true }; fxBegin(ow, p); } else ow.events.push({ type: 'bump', why: 'ledge' }); return; }
     // [story:johto-rockets] a one-way wall (GetCollisionAtCoords' directional check): the step leaves through the cell's own blocked edge, or enters
     // the next cell through its blocked edge (ops.blockedEdges; a cell a script has laid (ow.tiles) keeps none)
     if (ops.blockedEdges && edgeBlocked(ow, m, p.x, p.y, dir, false) || ops.blockedEdges && edgeBlocked(ow, m, nx, ny, dir, true)) { ow.events.push({ type: 'bump', why: 'wall' }); return; }
@@ -378,13 +597,15 @@ export function createTown(env) {
       ow.events.push({ type: 'bump', why: 'wall' }); return;
     }
     p.walk = { dir, t: 0, frames: run ? RUN_FRAMES : WALK_FRAMES, tiles: 1 };
+    fxBegin(ow, p);
   }
   function stepDone(ow, S) {
     const p = ow.player, m = mapOf(ow.map);
     // ObjectEventUpdateElevation: the cell's elevation, 0 included, unless this cell or the one left is 15 (a bridge keeps the height it had)
     if (m.inside(p.x, p.y)) { const e = m.elevation[p.y * m.width + p.x], [dx, dy] = DXY[p.dir], px = p.x - dx, py = p.y - dy, pe = m.inside(px, py) ? m.elevation[py * m.width + px] : 0; if (e !== 15 && pe !== 15) p.z = e; }
-    // the game's order (TryStartStepBasedScript): a coord event on the tile first, then the warp on it (SoulGold's Route 31 gate puts its Violet City
-    // set-up script on the warp tile itself)
+    // the game's order (ProcessPlayerFieldInput): a trainer who sees the player first (CheckForTrainersWantingBattle), then TryStartStepBasedScript:
+    // a coord event on the tile, then the warp on it (SoulGold's Route 31 gate puts its Violet City set-up script on the warp tile itself)
+    if (spotCheck(ow, S)) { ow.justWarped = false; return; }
     const ce = (m.events.coords || []).map((c, i) => ({ ...c, i })).filter((c) => c.x === p.x && c.y === p.y && (c.elevation === 0 || c.elevation === p.z || p.z === 0));
     for (const c of ce) {
       const s = addrOf(c.script);
@@ -394,6 +615,8 @@ export function createTown(env) {
     const w = warpAt(ow, p.x, p.y);
     if (w && !ow.justWarped) { warpTo(ow, S, w); return; }
     ow.justWarped = false;
+    // [ow-wild] nothing started on the cell: the step is complete (the ROM checks wild Pokemon here: field_control_avatar.c, after the step scripts)
+    if (m.inside(p.x, p.y)) ow.events.push({ type: 'stepped', map: { ...ow.map }, x: p.x, y: p.y, beh: m.behavior[p.y * m.width + p.x] });
   }
   function interact(ow, S) {
     const p = ow.player, [dx, dy] = DXY[p.dir], m = mapOf(ow.map);
@@ -446,20 +669,52 @@ export function createTown(env) {
       }
       else if (w.kind === 'stop') { ow.events.push({ type: 'stop', pc: w.pc, op: w.op }); vm.resume(); end(ow); }
       else if (w.kind === 'warp') { vm.resume(); end(ow); }
+      else if (w.kind === 'demo') startDemo(ow, w);                         // [teach]
     } else end(ow);
   }
   function end(ow) {
+    if (ow.demo) clearDemo(ow);                                         // [teach]
     ow.msg = null; ow.choice = null; ow.monpic = null; ow.trig = null; ow.ff = false; ow.events.push({ type: 'scriptEnd' });
+    if (ow.encMusic) { ow.music = ow.savedBgm || ow.mapMusic; ow.encMusic = false; }
     // a script that ends with the screen faded out went to a screen this site does not draw (SoulGold's clock setting, special 0xA5): the game comes
     // back from such a screen by reloading the map, which fades in -- so the picture fades back in (a warp in flight keeps its own fade)
     if (ow.fade.target === FADE_STEPS && !(ow.pending && ow.pending.warp)) ow.fade.target = 0;
   }
+  // [teach] begin -- THE CATCHING DEMONSTRATION (catch_demo.js): a script's tutorial-battle special (the VM waits { kind: 'demo' }) plays here, in the
+  // overworld: the wild Pokemon in the ROM picture window, the ROM's battle lines (their own buffer codes: the Pokemon, the ball), the ROM ball thrown
+  // from the person next to the player (the one whose script it is: the old man), the cry, the wobbles, the click, the song the caught line plays.
+  // The wait ends when the demonstration does; START (skip), a headless run and a dry run end it at once. Nothing it shows changes the story state.
+  function startDemo(ow, w) {
+    const p = ow.player, by = ow.objs.find((o) => o.vis && !o.hidden && Math.abs(o.x - p.x) + Math.abs(o.y - p.y) === 1);
+    ow.demo = demoStart(w, by ? by.id : PLAYER);
+    ow.demo.music0 = ow.music;
+    ow.events.push({ type: 'audio', kind: 'cry', id: ow.demo.species });
+    demoMsg(ow);
+  }
+  /** the message of the demonstration's step (a battle line with its buffer codes), or none while the ball flies */
+  function demoMsg(ow) {
+    const d = ow.demo, step = DEMO_STEPS[d.step], key = { appear: 'appeared', what: 'what', used: 'used', throw: 'used' /* the line stays while the ball flies */, gotcha: 'gotcha' }[step];
+    const addr = key ? d.text[key] | 0 : 0;
+    if (!addr) { ow.msg = null; return; }
+    if (ow.msg && ow.msg.addr === addr) return;
+    const nm = (b) => (hooks.name ? hooks.name(b) : '');
+    ow.msg = { addr, bufs: [], color: 0, sign: 0, sc: 0, ch: 0, buf: { [ops.catchDemo.bufMon]: nm({ species: d.species }), [ops.catchDemo.bufItem]: nm({ item: d.item }) } };
+    if (step === 'gotcha' && d.song > 0) { ow.music = d.song; ow.events.push({ type: 'audio', kind: 'bgm', id: d.song }); }   // the line's own {PLAY_BGM}
+  }
+  function demoTick(ow) {
+    const d = ow.demo, was = d.step;
+    demoFrame(d, !ow.msg || msgDone(ow));
+    if (demoOver(d)) { clearDemo(ow); return; }
+    if (d.step !== was || !ow.msg) demoMsg(ow);
+  }
+  function clearDemo(ow) { const d = ow.demo; ow.demo = null; ow.msg = null; if (d && d.music0 !== undefined && ow.music === d.song && d.song > 0) ow.music = d.music0; }
+  // [teach] end
   const running = (ow) => !ow.vm.done || !!ow.vm.wait;
   const screensOf = (ow) => (ow.msg ? textScreens(rom, ops, ow.msg.addr, namesFor(ow)) : null);
   function namesFor(ow) {
     const nm = env.names ? env.names() : {};
     const str = (ow.msg.bufs || []).map((b) => (b && hooks.name ? hooks.name(b) : ''));
-    return { player: nm.player || '', rival: nm.rival || '', str };
+    return { player: nm.player || '', rival: nm.rival || '', str, ...(ow.msg.buf ? { buf: ow.msg.buf } : {}) };   // [teach] a battle line's buffer codes
   }
   const msgDone = (ow) => { const sc = screensOf(ow); if (!sc) return true; return ow.msg.sc >= sc.length - 1 && ow.msg.ch >= screenLen(sc[sc.length - 1]); };
   const screenDone = (ow) => { const sc = screensOf(ow); return !sc || ow.msg.ch >= screenLen(sc[Math.min(ow.msg.sc, sc.length - 1)]); };
@@ -473,6 +728,7 @@ export function createTown(env) {
       case 'fade': return ow.fade.level === ow.fade.target;
       case 'delay': case 'sound': return ow.delay <= 0;
       case 'door': return !ow.door || ow.door.t <= 0;
+      case 'demo': return !ow.demo;                                     // [teach] the demonstration has ended
       default: return false;
     }
   }
@@ -498,19 +754,24 @@ export function createTown(env) {
     }
     if (ow.delay > 0) ow.delay--;
     if (ow.door && ow.door.t > 0) ow.door.t--;
-    for (const o of [ow.player, ow.cam, ...ow.objs]) { stepMove(o); if (o.emote && !o.mv) { o.emote.t--; if (o.emote.t <= 0) o.emote = null; } }
+    for (const o of [ow.player, ow.cam, ...ow.objs]) { stepMove(o, ow); if (o.emote && !o.mv) { o.emote.t--; if (o.emote.t <= 0) o.emote = null; } }
+    if (ow.sight) { sightStep(ow, S); if (ow.sight) return; }
     const p = ow.player;
-    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], px = p.x, py = p.y; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; stepDone(ow, S, px, py); } }
+    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], px = p.x, py = p.y, from = [p.x, p.y], jump = !!p.walk.jump; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; fxFinish(ow, p, from, jump); stepDone(ow, S, px, py); } }
+    fxTick(ow);
     if (ow.msg) { const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)]; if (ow.msg.ch < screenLen(cur)) ow.msg.ch = ow.ff ? screenLen(cur) : ow.msg.ch + TEXT_RATE; }
     if (running(ow)) {
       ow.startQ = false;                                                               // a script took over (the step's coord event, a trigger): no menu
+      if (ow.demo) demoTick(ow);                                        // [teach]
       if (ow.vm.wait && waitOver(ow)) { vmOf(ow, S).resume(); advance(ow, S); }
       else if (!ow.vm.wait) advance(ow, S);
       return;
     }
     if (p.walk) return;                                                                // mid-step: a START pressed now waits for the step's end
     if (ow.pending || ow.fade.level !== ow.fade.target) { ow.startQ = false; return; } // a warp / fade: the field is locked, nothing is kept
-    // nothing runs: the map's ON_FRAME table, then a START pressed during the step just ended (the menu), then the held direction keeps walking
+    // nothing runs: a trainer who sees the player (ProcessPlayerFieldInput: CheckForTrainersWantingBattle first), the map's ON_FRAME table, then a
+    // START pressed during the step just ended (the menu), then the held direction keeps walking
+    if (spotCheck(ow, S)) { ow.startQ = false; return; }
     for (const e of mapScripts(rom, ops, ow.map.group, ow.map.num)) if (e.type === 2) {
       const i = e.table.findIndex((r) => varRaw(S, r.var) === r.value);
       if (i >= 0 && e.table[i].script > 0) { ow.startQ = false; start(ow, S, e.table[i].script, { mapScript: { type: 2, var: e.table[i].var, value: e.table[i].value } }); return; }
@@ -527,7 +788,7 @@ export function createTown(env) {
   }
   function press(ow, S, action) {
     ow.events = [];
-    if (ow.pending) return ow.events;
+    if (ow.pending || ow.sight) return ow.events;                            // a trainer walking up: the player has no control
     if (running(ow)) {
       if (action === 'start') { skip(ow, S); return ow.events; }
       if (ow.choice && ow.vm.wait && ow.vm.wait.kind === 'choice' && (!ow.msg || msgDone(ow))) {
@@ -543,6 +804,7 @@ export function createTown(env) {
         return ow.events;
       }
       if (action !== 'a' && action !== 'b') return ow.events;
+      if (ow.demo && (!ow.msg || msgDone(ow))) { if (demoPress(ow.demo)) clearDemo(ow); else demoMsg(ow); return ow.events; }   // [teach] a printed line goes on
       if (ow.msg && !screenDone(ow)) { const sc = screensOf(ow); ow.msg.ch = screenLen(sc[Math.min(ow.msg.sc, sc.length - 1)]); return ow.events; }
       if (ow.msg && !msgDone(ow)) { ow.msg.sc++; ow.msg.ch = 0; return ow.events; }
       if (ow.vm.wait && ow.vm.wait.kind === 'button') { vmOf(ow, S).resume(); advance(ow, S); }
@@ -576,7 +838,7 @@ export function createTown(env) {
         if (w) {
           if (w.kind === 'move') instantMoves(o2);
           if (w.kind === 'fade') o2.fade.level = o2.fade.target;
-          o2.delay = 0; if (o2.door) o2.door.t = 0;
+          o2.delay = 0; if (o2.door) o2.door.t = 0; if (o2.demo) clearDemo(o2);
           if (o2.msg) { const sc = screensOf(o2); o2.msg.sc = sc.length - 1; o2.msg.ch = screenLen(sc[sc.length - 1]); }
           vmOf(o2, S2).resume();
         }
@@ -596,6 +858,7 @@ export function createTown(env) {
         if (w.kind === 'move') instantMoves(ow);
         if (w.kind === 'fade') ow.fade.level = ow.fade.target;
         ow.delay = 0; if (ow.door) ow.door.t = 0;
+        if (ow.demo) clearDemo(ow);                                     // [teach] START: the demonstration is done at once
         if (ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); }
         vm.resume();
       }
@@ -636,7 +899,7 @@ export function createTown(env) {
       if (w.kind === 'battle') { const r = battle ? battle(w, ow) : 'won'; if (r === null || r === undefined) return { stop: 'battle', wait: w }; ow.pending = null; if (w.wild && r === 'won') ow.outcome = 1; /* [story:legend] */ vmOf(ow, S).resume({ result: r }); advance(ow, S); continue; }
       if (w.kind === 'move') instantMoves(ow);
       if (w.kind === 'fade') ow.fade.level = ow.fade.target;
-      ow.delay = 0; if (ow.door) ow.door.t = 0;
+      ow.delay = 0; if (ow.door) ow.door.t = 0; if (ow.demo) clearDemo(ow);   // [teach]
       if (ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); }
       vmOf(ow, S).resume(); advance(ow, S);
     }
@@ -645,6 +908,8 @@ export function createTown(env) {
   function battleDone(ow, S, result, caught = false) {
     ow.events = [];
     ow.pending = null;
+    if (ow.encMusic) { ow.music = ow.savedBgm || ow.mapMusic; ow.encMusic = false; }        // the map's music again after the battle
+    if (result !== 'won' && Number.isInteger(ow.battleObj) && ow.objs.some((o) => o.id === ow.battleObj) && !ow.calm.includes(ow.battleObj)) ow.calm.push(ow.battleObj);   // site choice: no re-spot where you stand
     if (ow.vm.wait && ow.vm.wait.kind === 'battle') {
       // [story:legend] a legendary's battle: won -> the ROM's outcome 1 (B_OUTCOME_WON) for its specialvar; lost -> the scene ends (a white-out)
       if (ow.vm.wait.wild) { if (result === 'won') ow.outcome = caught ? 7 : 1; else result = 'refuse'; }   // [story:k3] 7: B_OUTCOME_CAUGHT (it joined the roster)
@@ -662,7 +927,7 @@ export function createTown(env) {
   function enter(S, at, { area = null, fadeIn = true } = {}) {
     const ow = { map: { ...at.map }, player: { x: at.x, y: at.y, dir: at.dir || 'down', z: 0, walk: null, mv: null, hidden: false, emote: null }, objs: [], cam: { x: 0, y: 0, mv: null },
       vm: newRec(), trig: null, msg: null, choice: null, fade: { level: fadeIn ? FADE_STEPS : 0, target: 0, color: 'black' }, monpic: null, delay: 0, door: null, tiles: {},
-      music: 0, mapMusic: 0, savedBgm: 0, tick: 0, pending: null, area, events: [], unknown: [], ff: false, justWarped: false, startQ: false };
+      music: 0, mapMusic: 0, savedBgm: 0, tick: 0, pending: null, area, events: [], unknown: [], ff: false, justWarped: false, startQ: false, sight: null, calm: [], encMusic: false, battleObj: null };
     load(ow, S, at.map, at.x, at.y, at.dir);
     ow.events = [];
     return ow;
@@ -682,25 +947,64 @@ export function createTown(env) {
       const inplace = o.mv && o.mv.a && o.mv.a.kind === 'inplace';
       const t = w ? w.t : inplace ? o.mv.a.t : 0, fr = w ? w.frames : inplace ? o.mv.a.frames : 1;
       const frame = (walking || inplace) ? (t < fr / 2 ? (((o.x + o.y) & 1) ? 1 : 2) : 0) : 0;
-      return { x, y: y - jump, frame };
+      return { x, y: y - jump, y0: y, frame };
     };
     const pp = pix(p);
     const cam = { x: pp.x + ow.cam.x * 16 + (ow.cam.mv && ow.cam.mv.a && ow.cam.mv.a.kind === 'walk' ? Math.round(DXY[ow.cam.mv.a.dir][0] * 16 * ow.cam.mv.a.t / ow.cam.mv.a.frames) : 0) - 112,
       y: pp.y + ow.cam.y * 16 + (ow.cam.mv && ow.cam.mv.a && ow.cam.mv.a.kind === 'walk' ? Math.round(DXY[ow.cam.mv.a.dir][1] * 16 * ow.cam.mv.a.t / ow.cam.mv.a.frames) : 0) - 72 };
     const actors = [];
-    for (const o of ow.objs) if (o.vis && !o.hidden) { const q = pix(o); actors.push({ id: o.id, gfx: o.gfx, dir: o.dir, frame: q.frame, x: q.x, y: q.y, emote: o.emote ? o.emote.e : null }); }
-    if (!p.hidden) actors.push({ id: PLAYER, player: true, dir: p.dir, frame: pp.frame, x: pp.x, y: pp.y, emote: p.emote ? p.emote.e : null });
+    // (field effects) each actor's OAM priority and subpriority (ObjectEventUpdateSubpriority: SetObjectSubpriorityByElevation(elevation, sprite, 1),
+    // the sprite's foot -- its tile's lower edge -- on the screen); scene.js draws the effects in that order among the actors
+    const order = (o, q) => { const z = zOf(ow, o); return { prio: ELEV_PRIO[z & 15], sub: subOf(z, q.y0 + 16 - cam.y, 1), foot: q.y0 + 16 }; };
+    for (const o of ow.objs) if (o.vis && !o.hidden) { const q = pix(o); actors.push({ id: o.id, gfx: o.gfx, dir: o.dir, frame: q.frame, x: q.x, y: q.y, emote: o.emote ? o.emote.e : null, ...order(o, q) }); }
+    if (!p.hidden) actors.push({ id: PLAYER, player: true, dir: p.dir, frame: pp.frame, x: pp.x, y: pp.y, emote: p.emote ? p.emote.e : null, ...order(p, pp) });
     actors.sort((a, b) => a.y - b.y || (a.player ? 1 : 0) - (b.player ? 1 : 0));
+    const fx = fxView(ow, actors, cam);
     let msg = null;
     if (ow.msg) {
       const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)];
       msg = { screen: cur, shown: ow.msg.ch, more: ow.msg.sc < sc.length - 1 && ow.msg.ch >= screenLen(cur), sign: ow.msg.sign, color: ow.msg.color, addr: ow.msg.addr,
-        waiting: (ow.vm.wait && ow.vm.wait.kind === 'button' && msgDone(ow)) };
+        waiting: (ow.vm.wait && ow.vm.wait.kind === 'button' && msgDone(ow)) || (!!ow.demo && ['appear', 'gotcha'].includes(DEMO_STEPS[ow.demo.step]) && msgDone(ow)) };   // [teach] a demonstration line that waits for A
     }
-    return { map: { ...ow.map }, cam, actors, msg, choice: ow.choice && (!ow.msg || msgDone(ow)) ? { ...ow.choice } : null, fade: { ...ow.fade }, monpic: ow.monpic, tick: ow.tick,
-      scene: running(ow), music: ow.music, tiles: ow.tiles };
+    let demo = null;                                                     // [teach] the demonstration: its window, the Pokemon (until the ball takes it), the ball
+    if (ow.demo) {
+      const d = ow.demo, by = d.from === PLAYER ? p : ow.objs.find((o) => o.id === d.from) || p, q = pix(by), win = { ...DEMO_WIN };
+      const from = { x: q.x - cam.x + 8, y: q.y - cam.y + 4 }, to = { x: win.x + 32, y: win.y + 40 };
+      demo = { species: d.species, mon: d.mon, win, ball: demoBall(d, from, to), step: DEMO_STEPS[d.step] || 'end' };
+    }
+    return { map: { ...ow.map }, cam, actors, msg, demo, choice: ow.choice && (!ow.msg || msgDone(ow)) ? { ...ow.choice } : null, fade: { ...ow.fade }, monpic: ow.monpic, tick: ow.tick,
+      scene: running(ow) || !!ow.sight, music: ow.music, tiles: ow.tiles, fx };
+  }
+  /** The effects as sprites: { obj, frame, hflip, vflip, x, y (top-left, map pixels), w, h, prio, sub, seq } in draw order (back first). Positions are
+   *  the field_effect_helpers.c ones: a tile effect centred on its tile + (8, 8) (the jump landings + (8, 12)), footprints on the tile left, a splash
+   *  on its walker's sprite moved down by height / 2 - 4, a ripple at its walker's foot - 2. The actor's sprite is 32 high unless the ROM says less
+   *  (the people of both ROMs are 16x32: the walk's frame size). */
+  function fxView(ow, actors, cam) {
+    if (!FX || !ow.fx || !ow.fx.length) return [];
+    const out = [], byId = new Map(actors.map((a) => [a.player ? PLAYER : a.id, a]));
+    for (const f of ow.fx) {
+      if (f.prints && f.t > 41 && !((f.t - 41) & 1)) continue;               // FadeFootprintsTireTracks_Step1: the flicker
+      const T = tplOf(f.obj), st = animAt(T.anim(f.anim), f.seek, f.t), a = f.owner === undefined ? null : byId.get(f.owner);
+      let cx, cy, prio = 2, sub;
+      if (f.tile) {
+        cx = f.x * 16 + 8; cy = f.y * 16 + 8;
+        sub = subOf(f.z | 0, cy + T.h / 2 - cam.y, st.cmd === 0 ? 4 : 0);        // UpdateTallGrassFieldEffect: 4 while on its first command
+        // UpdateGrassFieldEffectSubpriority: behind an object whose sprite reaches down over it from the tile below
+        for (const o of actors) {
+          const ox = o.x + 8, oh = 32, oy = o.foot - oh / 2, lyhi = oy - oh / 2, ylo = cy + T.h / 2, yhi = ylo - oh / 2;
+          if (cx - T.w / 2 < ox && cx + T.w / 2 > ox && (lyhi < yhi || lyhi < ylo) && oy > yhi && sub <= o.sub) { sub = o.sub + 2; break; }
+        }
+      } else if (f.prints) { cx = f.x * 16 + 8; cy = f.y * 16 + 8; sub = 149; }
+      else if (f.land) { cx = f.x * 16 + 8; cy = f.y * 16 + f.dy; prio = a ? a.prio : ELEV_PRIO[(f.z | 0) & 15]; sub = subOf(f.z | 0, cy + T.h / 2 - cam.y, 0); }   // UpdateJumpImpactEffect
+      else if (f.ripple) { cx = f.cx; cy = f.cy; prio = 3; sub = 151; }
+      else { if (!a) continue; cx = a.x + 8; cy = a.foot - 16 + (32 >> 1) - 4; prio = a.prio; sub = f.flow ? a.sub : 0; }
+      out.push({ obj: f.obj, frame: st.frame, hflip: st.hflip, vflip: st.vflip, x: Math.round(cx - T.w / 2), y: Math.round(cy - T.h / 2), w: T.w, h: T.h, prio, sub, seq: f.seq });
+    }
+    return out;
   }
   /** play a script in the open (the Chronicle's replay of a beat): as if its trigger had fired */
   function play(ow, S, addr, trig = { script: addr }, ctx = {}) { ow.events = []; if (addr > 0) start(ow, S, addr, trig, ctx); return ow.events; }
-  return { enter, press, tick, view, battleDone, runHeadless, skip, running, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num) };
+  const busy = (ow) => running(ow) || !!ow.sight;
+  return { enter, press, tick, view, battleDone, runHeadless, skip, running, busy, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num),
+    sightDistance: (ow, o, dir) => sightDistance(ow, o, dir), sightBattle };
 }

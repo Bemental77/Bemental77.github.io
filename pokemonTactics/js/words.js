@@ -321,6 +321,7 @@ export const WORDS = Object.freeze({
   storyNoStage: 'NO BATTLE HERE',        // a ROM trainer with no campaign stage
   ow_chronicle: 'CHRONICLE',
   ow_party: 'PARTY',
+  ow_bag: 'BAG',                         // [ow-wild] the overworld menu's BAG (Repel, Escape Rope, medicine)
   ow_save: 'SAVE',
   ow_world: 'WORLD MAP',
   ow_title: 'TITLE',
@@ -331,6 +332,10 @@ export const WORDS = Object.freeze({
   ariaMenuBattle: 'MENU: end turn',                          // ... everywhere else (index.html's own label)
   storySide: 'SIDE STORY',               // [story:parts] world-map menu: walk a side chapter (optional, FE's side chapters) at this node
   // [story:words] end
+  // [ow-wild] OPTIONS > ENCOUNTERS: the story overworld's wild Pokemon at the ROM's rate, half of it (LESS), or none (site choice: RULES.md)
+  encRom: 'ENCOUNTERS: ROM',
+  encLess: 'ENCOUNTERS: LESS',
+  encOff: 'ENCOUNTERS: OFF',
   // [trackA:words] begin -- BREAK (sim.js feature 'break'), the CLASSIC / CASUAL fainting modes (fainting.js)
   txBreak: 'BREAK',
   txBreakCue: 'BREAK! NO COUNTER.',
@@ -396,6 +401,17 @@ export const WORDS = Object.freeze({
   txDangerShow: 'SHOW DANGER',
   txDangerHide: 'HIDE DANGER',
   txHoldB: 'HOLD B: FAST',
+  // [teach] begin -- where and how to catch (RULES.md "Teaching the catch"): the world map's WILD POKeMON box, the BAG's Poke Balls
+  wildChance: 'ON ARRIVAL {n}%',
+  wildHint: 'WEAKEN, THEN THROW',
+  ballHint: 'IN A WILD BATTLE: ITEM OR THROW',   // (integration) balls are listed under ITEM too ([ballblock])
+  owWildHint: 'CATCH THEM ON THE WORLD MAP',
+  owWildHintGrass: 'MEET THEM IN TALL GRASS',   // (integration) the overworld box with ENCOUNTERS on: the ROM's wild encounters on this map
+  owWildHintCave: 'MEET THEM WALKING HERE',    // ...on a dungeon map (every floor tile rolls)
+  cNoBall: 'NO BALLS',
+  cNoWild: 'NO WILD ONES',
+  cTooFar: 'WITHIN 2 CELLS',
+  // [teach] end
   // [catch] begin -- catching (RULES.md "Catching"): the THROW row, the catch forecast, the catches screen, the PC box
   cThrow: 'THROW',
   cCatch: 'CATCH',
@@ -410,6 +426,8 @@ export const WORDS = Object.freeze({
   cTrainerMon: 'A TRAINER',
   cBarred: 'CANNOT BE CAUGHT',
   cNoCatch: 'OUT OF REACH',
+  cNoReach: 'NO POK{E}MON 1-2 TILES AWAY TO THROW AT.',   // [ballblock] a greyed ball in the ITEM list
+  cHintWild: 'BALLS: ITEM OR THROW. WILD POK{E}MON ONLY, 1-2 TILES AWAY.',   // [ballblock] the hint at a wild battle's start while nothing is caught yet (model.js)
   cCaught: 'CAUGHT',
   cToParty: 'TO PARTY',
   cToBox: 'TO BOX',

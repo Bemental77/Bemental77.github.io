@@ -21,6 +21,9 @@
 //   callnative?(target) -> inline argument bytes | undefined   (Emerald hacks: SoulGold's callnative carries inline arguments)
 //   stdStrings?: file offset of gStdStrings (bufferstdstring's table: the pocket names of the item-gift lines),
 //   itemPocket?(rom, item) -> the item record's pocket (checkitemtype; the ROM's own script turns it into a std-string index)
+//   fieldFx?: field_fx.js FIELD_FX.* (the ground field effects' ROM tables + behaviours; absent: town.js shows none), owInfoPointers?, owInfoCount?
+//   catchDemo?: { special, specialCmd, ball, bufMon, bufItem, bgmCode, text: { appeared, what, used, gotcha } }   [teach] the ROM's tutorial battle
+//                                                  (special meaning 'catchDemo'; catch_demo.js reads its Pokemon from the ROM's code)
 // }
 //
 // createVm({ rom, ops, state, host }) -> Vm          script_vm.js (state = { vars, flags }, plain JSON objects owned by the save)

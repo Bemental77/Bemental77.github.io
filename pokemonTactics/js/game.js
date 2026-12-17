@@ -135,9 +135,9 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
  * The trainers' ROM intro lines are read at the start (the camera on each trainer in turn); the leader (the last trainer) is the one named in the
  * ROM's challenge and result lines.
  */
-export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false, feat = RULE_FEATURES, mapx = null, dex = null, barred = null, dungeon = false }) {   // [rules:features] feat: the battle's rules features   // [mapx:stage] mapx: { wild } (mapx_stage.js) or null: no fog, no waves   // [genre:stage] plain: a battle saved before the genre rules   // [catch] (dex, barred, dungeon)
+export function buildCampaignStage(kit, { entry, trainers, members, bag = null, extra = [], plain = false, feat = RULE_FEATURES, mapx = null, dex = null, barred = null, dungeon = false, stage: stage0 = null }) {   // (ow-sight) stage0: a field already cut (buildTrainerStage)   // [rules:features] feat: the battle's rules features   // [mapx:stage] mapx: { wild } (mapx_stage.js) or null: no fog, no waves   // [genre:stage] plain: a battle saved before the genre rules   // [catch] (dex, barred, dungeon)
   const { pack, world, ui, art, combat } = kit;
-  const stage0 = loadCampaignStage(world, entry);
+  const stageA = stage0 || loadCampaignStage(world, entry);   // (ow-sight) a field already cut (buildTrainerStage), else the stage's own
   /** the stage's units, objective, fog / waves and opening on one field (the ROM rect, or [win:stage] a window cut from it) */
   const lay = (field) => {
     let stage = field;
@@ -159,12 +159,12 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
   // map cut around where the trainers stand, you coming in on the side of the stage's ROM entry; the first window (in win.js's order) whose opening
   // is as close as the whole rect's (meet's band, or the least GAP the map allows) and leaves no more foes out of walking reach is taken. A battle
   // saved without 'win' keeps the stage's rect
-  const L0 = lay(stage0);
+  const L0 = lay(stageA);
   let L = L0, wn = null;
-  if (!plain && hasFeature(feat, 'win')) {
+  if (!plain && !stage0 && hasFeature(feat, 'win')) {   // (ow-sight) a field already cut keeps its cut
     const far = L0.mt ? Math.max(MEET.max, L0.mt.gap) : Infinity;
     let got = null;
-    wn = windowStage(stage0, entry, (cut) => { const l = lay(cut); const ok = !l.mt || (l.mt.gap >= MEET.min && l.mt.gap <= far && (!L0.mt || !L0.mt.stuck || !l.mt.stuck || (l.mt.stuck.foes <= L0.mt.stuck.foes && (l.mt.stuck.mark || !L0.mt.stuck.mark)))); if (ok) got = l; return ok; });
+    wn = windowStage(stageA, entry, (cut) => { const l = lay(cut); const ok = !l.mt || (l.mt.gap >= MEET.min && l.mt.gap <= far && (!L0.mt || !L0.mt.stuck || !l.mt.stuck || (l.mt.stuck.foes <= L0.mt.stuck.foes && (l.mt.stuck.mark || !L0.mt.stuck.mark)))); if (ok) got = l; return ok; });
     if (wn.win.mode === 'cut') L = got || lay(wn.stage);
   }
   // [win:stage] end
@@ -180,6 +180,26 @@ export function buildCampaignStage(kit, { entry, trainers, members, bag = null, 
     kit, entry, stage, trainers, units, combat, env, tactics, screen, bag: env.bag, win: wn ? { ...wn.win, from: { ...wn.win.from } } : null /* [win:stage] */, meet: mt ? { mode: mt.mode, gap: mt.gap, tiles: mt.tiles.slice(), cell: Number.isInteger(mt.cell) ? mt.cell : -1, trainer: Number.isInteger(mt.trainer) ? mt.trainer : -1 } : null,   // [meet:stage]
     replay: (seed, commands, feat = env.feat) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, bag: env.bag, commands, objective: env.objective, plain: env.plain /* [genre:objective] */, feat /* [rules:features] */, fog: env.fog, waves: env.waves /* [mapx:stage] */, dex: env.dex, barred: env.barred, dark: env.dark /* [catch] */ }, combat),
   };
+}
+
+/**
+ * (ow-sight) One ROM TRAINER fought where it stands in the story's overworld (story_mode.js trainerSpec): the field is a window of the map it stands
+ * on (field.js loadFieldStage: the player's units from the player's tile, the trainer's party from the trainer's tile), the trainer is the ROM's
+ * (party, intro line read at the start with the camera on it, defeat line, prize), the battle otherwise a story stage's (no objective of its own:
+ * ROUT, no extra wild Pokemon, no waves). `trainer` = story.trainerAt's { id, trainer, intro, defeat }.
+ */
+/**
+ * (integration: ONE ENCOUNTER PATH) The field of a battle met in the story overworld -- a trainer who spotted you (ow-sight) or a wild Pokemon in the
+ * grass (ow-wild): the same shape `{ map: { group, num }, rect: { x, y, w, h }, player: [x, y], foe: [x, y] }` (progress.js validOwField checks it for
+ * both), loaded by the same field loader as the world map's wild fields (field.js loadFieldStage). `id` names the field for its errors and memo.
+ */
+export function owBattleField(id, spec) {
+  return { id, map: { group: spec.map.group, num: spec.map.num }, rect: { ...spec.rect }, player: spec.player.slice(), foe: spec.foe.slice() };
+}
+export function buildTrainerStage(kit, { spec, trainer, members, bag = null, plain = false, feat = RULE_FEATURES, dex = null, barred = null, dungeon = false }) {
+  const stage = loadFieldStage(kit.world, owBattleField('trainer-' + spec.id, spec));
+  const entry = { id: 'trainer-' + spec.id, map: { ...spec.map }, rect: { ...spec.rect }, trainers: [{ id: spec.id }] };
+  return buildCampaignStage(kit, { entry, trainers: [trainer], members, bag, extra: [], plain, feat, mapx: null, dex, barred, dungeon, stage });
 }
 
 /**

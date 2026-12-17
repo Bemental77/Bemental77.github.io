@@ -474,10 +474,21 @@ that is not a ROM item, a count outside 1..999, or a held item that is not a ROM
 Pokemon are caught with Poke Balls, as in the games. RECRUIT ONE is retired: a battle played with the rule feature `catch` offers no recruit (a battle saved before it, its `genre.ft`
 without `catch`, still ends with one).
 
-- **THROW** is in the action menu after ITEM whenever the battle has a bag. It is greyed when the bag holds no ball or no wild Pokemon is within reach of
-  the unit's cell. THROW -> the bag's balls (ROM names, counts, the ROM description and the ROM ball sprite) -> aim at a wild Pokemon 1 or 2 cells away
-  (Manhattan) -> A. It is the unit's action. A ball thrown at a trainer's Pokemon is not spent: the ROM's "The Trainer blocked your Poke Ball!" and
-  "Don't be a thief!" are shown and the unit can still act. A starter family's Pokemon cannot be caught (CANNOT BE CAUGHT).
+- **THROW** is in the action menu after ITEM whenever the battle has a bag. It is greyed when the bag holds no ball or no Pokemon it can be thrown at
+  (a wild one; under `ballblock` a trainer's too) is within reach of the unit's cell. THROW -> the bag's balls (ROM names, counts, the ROM description and the ROM ball sprite) -> aim at a wild Pokemon 1 or 2 cells away
+  (Manhattan) -> A. It is the unit's action. A starter family's Pokemon cannot be caught (CANNOT BE CAUGHT).
+- **The balls are in the ITEM list too** (rule feature `ballblock`, ballblock track): ITEM lists the bag's medicines, then every ball (the ROM bag's
+  POKe BALLS pocket comes after ITEMS), with the ROM name, count, icon and description. ITEM is offered whenever the bag holds a ball. A ball is greyed
+  when no foe it can be thrown at is 1-2 cells away (the description pane then says so); one chosen goes to the same aim and catch forecast as THROW.
+  A list longer than four rows scrolls ({UP} / {DOWN}: keys, or a tap on the arrow).
+- **A trainer's Pokemon blocks the ball** (rule feature `ballblock`; the ROM: pokefirered / pokeemerald `Cmd_handleballthrow` with
+  `BATTLE_TYPE_TRAINER` -> `BattleScript_TrainerBallBlock`, after the bag's `BattleUseFunc_PokeBallEtc` / `ItemUseInBattle_PokeBall` has removed the
+  ball): THROW (and the ball rows of ITEM) can aim at a trainer's Pokemon in reach; the ball flies, is knocked away (`TrainerBallBlock2`: it falls
+  back toward the thrower), the ROM's SE_M_DOUBLE_SLAP plays, then the ROM's "The Trainer blocked your Poke Ball!" and "Don't be a thief!". The
+  ball is spent and it is the unit's action (`finishaction`); the target is untouched and nothing is drawn from the RNG. The forecast names the target
+  A TRAINER. A battle saved without `ballblock` keeps the old site rule: THROW only at wild Pokemon, and a ball aimed at a trainer's is not spent.
+- **The hint** (site words, `cHintWild`): the first wild battle of a visit with a ball in the bag reads "BALLS: ITEM OR THROW. WILD POKeMON ONLY, 1-2
+  TILES AWAY." before the first turn. It is remembered for the visit only (the campaign model, not the save).
 - **The formula is Generation III / IV** (inferred from the published formula; not traced in the ROM's code):
   `a = floor(rate x ball / 10)` (the species' ROM catch rate; Level and Fast Ball cap it at 255),
   `odds = floor(a x (3 maxHp - 2 hp) / (3 maxHp))`, then sleep or freeze x2, any other status x1.5 (floor), then **PIN** (site choice: +20 % for
@@ -504,6 +515,27 @@ without `catch`, still ends with one).
 - **The PC** is a row at every town with a Pokemon Center (the ROM's "Move Pokemon"): the box (up to 420), withdraw, deposit, and a swap when the party is
   full. Each move asks first (WITHDRAW? / DEPOSIT? / SWAP?, YES / NO); an emptied box stays on screen (THE BOX IS EMPTY) until the player switches. The run keeps a dex (`run.dex`: seen and caught species): every foe of a battle is seen when it starts.
 - **VERSUS** has no bag: no THROW, no ITEM. The feature list is in the hello, so a build without `catch` and a build with it refuse each other.
+
+## Teaching the catch (teach track, 2026-12-16; presentation only: no rule feature, no save change)
+
+The owner's playtest: Poke Balls bought and "couldn't use them", "when am I supposed to catch pokemon?". Before this track the old man's catching
+demonstration in Viridian City was skipped (his script's tutorial-battle special did nothing: his line offering to show how was followed at once by
+his line asking whether that was educational), the BAG greyed a Poke Ball with NO EFFECT, and nothing said where wild Pokemon live.
+
+| What | Rule | Source |
+|---|---|---|
+| The old man's demonstration | When the story reaches the old man (chapter 4), his ROM script's `special 0x9D` (pokefirered StartOldManTutorialBattle) plays the demonstration in the overworld, then his script goes on (the TEACHY TV). The Pokemon and its level are read from that routine's own code (`catch_demo.js demoMon`: the `special` command's handler loads the specials table; entry 0x9D's routine creates the Pokemon with `movs r1, #species` / `movs r2, #level`): Ultra Violet's is the same as FireRed's. Nothing it shows changes the story state | ROM code + ROM script |
+| What it shows | the wild Pokemon's ROM picture in the ROM picture window (64x64, up-left of the player) and its cry; the ROM battle lines: the wild Pokemon appeared (A), what will the old man do, the old man used the ball (these two go on by themselves, as the old man chooses), the ROM Poke Ball thrown from the old man in the battle's own arc (model.js CATCH_T frames), into the window, the Pokemon drawn into it, three wobbles, the click (the tutorial's catch is certain), the caught line (A) and the song that line starts (its own {PLAY_BGM}) | ROM lines / sprites / sounds + **site choice** (drawn over the overworld, not on a battle screen; the window's place) |
+| The lines | Ultra Violet's battle strings with their own buffer codes (6 = the Pokemon, 0x16 = the item); the ball named is item 4 (FireRed's POKe BALL, the tutorial controller's constant: INFERRED). The caught line used is the one with no button prompt (`STRINGID_GOTCHAPKMNCAUGHT2`, the one the tutorial prints: INFERRED from pokefirered) | ROM |
+| Music and sounds | while the demonstration runs: the wild-battle song this site plays in every wild battle; the ball's throw, bounce, wobble (SE_BALL) and click (SE_RG_BALL_CLICK) as THROW plays them; after it, the map's song again | ROM + **site choice** (the battle song key) |
+| Controls | A advances a printed line; holding B runs it 4x (the scene rule); START ends it at once (the scene skip) with the same story state; a headless run (settle / migration / a world-map clear) passes through it | **site choice** (the scene rules) |
+| Johto | the SoulGold hack keeps no tutorial battle: its Route 29 catching lesson (the beat `catch-tutorial`) is the ROM's talk, played as it is (checked by walking its script: no special, no battle) | ROM |
+| Where wild Pokemon live: the world map | every node with a ROM wild table is marked with the ground its wild Pokemon stand on (the metatile of its wild field's foe start, from that ROM map, at half size in a 1-px frame of the ROM window's line colour: tall grass on a route, the cave floor in Mt. Moon). The node under the map cursor, when open, shows WILD POKeMON (site word) with the table's Pokemon (ROM icons, each once, in slot order, the commonest first) and their ROM levels, in the first corner that covers no open node, the marker or the NEXT box | ROM tables / pictures + **site choice** |
+| The node menu | the cursor on WILD POKeMON shows the same Pokemon and levels, the arrival chance (ON ARRIVAL n%: `encounterChance`, RULES "World map") and how to catch (WEAKEN, THEN THROW) | ROM + **site words** |
+| The overworld | for 150 frames (`OW_WILD_T`) after a story map with a ROM wild table is entered, while nothing runs, the same box shows who lives there and how they are met: with ENCOUNTERS on (the overworld's own wild encounters, "Wild Pokemon in the story overworld"), MEET THEM IN TALL GRASS, or MEET THEM WALKING HERE on a dungeon map; with ENCOUNTERS OFF, CATCH THEM ON THE WORLD MAP | **site choice** |
+| The BAG | a Poke Ball (the ROM's Balls pocket) is listed with its count and not greyed; its tag is THROW (was NO EFFECT); A on it says IN A WILD BATTLE: ITEM OR THROW (balls are listed under the battle's ITEM as well, `ballblock`) | **site words** |
+| The Mart | the buy list shows the ROM's "In Bag: n" for the item under the cursor (as before; checked by the teach test) | ROM |
+| THROW greyed in a battle | A on it says why beside it: NO BALLS, NO WILD ONES (a trainer's Pokemon cannot be caught; not shown under `ballblock`, where a ball may be thrown at a trainer's Pokemon to be blocked), or WITHIN 2 CELLS (the throw range) | **site words** |
 
 ## Money, Marts, items (MART track; rule feature `items3`)
 
@@ -706,24 +738,33 @@ in the order they will act; the one that acts next is underlined in red and name
 - A chapter played in the overworld is a FREE-ROAM AREA (its maps); walking out of it is a bump. A chapter of world-map stages is played on the
   world map; the node where the story waits is marked "!" and its menu offers STORY.
 - NOTHING SKIPS PAST STORY: a world-map stage a chapter names in `gates` is not offered until that chapter is done; a ROM trainer in the overworld
-  whose campaign stage comes later than the next one in order is refused (NOT YET), one with no campaign stage too (NO BATTLE HERE).
+  whose campaign stage comes later than the next one in order is refused (NOT YET); one with no campaign stage is fought where it stands (below,
+  "Trainers who spot you"; before ow-sight it was refused: NO BATTLE HERE).
 - THE BATTLE HAND-OFF: a ROM trainerbattle in the overworld opens the deploy screen of that trainer's stage (`story.manifest.json` trainers; a rival's
   three starter variants all map to the rival's stage). Won: the stage's rewards, then back in the overworld where the ROM script goes on. Lost and
   BACK: the script goes on as the ROM's does after a loss (the lab rival's battle continues; others end). Deploy BACK / RETREAT: the script ends,
   the trigger stays (talk again to fight). After a won battle a scripted (no-intro, type 3) or rival (type 9) battle returns to its script; a
   trainer with a continue script runs it (ROM: pokefirered battle_setup.c). A stage won on the world map instead runs its boss scene's ROM script
   headless (the badge, the TM, the Running Shoes' var), so the story state is the same either way.
+- GROUND FIELD EFFECTS (ROM, `field_fx.js`): the player, every person and every trainer that steps onto tall grass shows the zone ROM's tall grass
+  sprite (it rustles through its ROM frames 1-2-3-4-0, ten frames each, then stays over the walker's feet until the walker has moved on; someone
+  standing in grass when a map loads has it at once); long grass likewise; leaving sand leaves the ROM footprints (40 frames, a 16-frame flicker,
+  gone); two steps in a puddle splash, two in shallow flowing water keep the feet splashing, a step ending on a puddle / pond ripples; a ledge jump
+  lands in the ROM's grass burst, splash or dust. Pictures, palettes, animation timings: the ROM's field-effect sprite templates; when each starts
+  and stops and how it sorts among the people: pokefirered / pokeemerald `event_object_movement.c` + `field_effect_helpers.c`. Presentation only:
+  never saved, no rule reads it. NOT done: Emerald's short grass / sand pile / hot springs, the long grass sinking a walker's sprite (its subsprite
+  table), reflections, and the splash sound (the overworld plays no sound effects yet).
 - The starter is the ball the player takes in Oak's lab (ROM script); the run is made at that moment.
 - INPUT: A advances / talks / reads, holding B fast-forwards a scene (text at once, everything 4x) and runs when walking; START skips the scene (the
   script runs on with every wait done at once -- every var, flag, item and Pokemon still happens -- and stops at a choice, which the player answers,
-  and at a battle); START when nothing runs opens the menu (CHRONICLE, PARTY, SAVE, WORLD MAP, TITLE); SELECT opens the Chronicle.
+  and at a battle); START when nothing runs opens the menu (CHRONICLE, PARTY, BAG, SAVE, WORLD MAP, TITLE); SELECT opens the Chronicle.
   START (P, a pad's START, the phone's MENU, a held direction or not) WHILE WALKING (1.0.3) is kept: the step finishes, then the menu opens and the
   held direction waits for it (ROM: pokefirered field_control_avatar.c -- START is taken on a tile, after the map's ON_FRAME scripts and the
   step's coord event / warp). A step that starts a ROM script, a warp or a fade drops it; during a script's textbox START skips the scene; during
   a fade nothing is kept. B from PARTY or the Chronicle comes back to the menu on that row; a tap on a row picks it, a tap off the menu closes it.
 - THE CHRONICLE: EVENTS lists every beat seen, named by its first ROM line; A plays it again from the moment it began (nothing it does is kept).
   LOG lists the last 200 ROM messages shown. The save keeps ADDRESSES only; the text is decoded from the ROM each time.
-- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 8 (progress.js). A run saved before the
+- SAVES: in the overworld only when nothing runs (the autosave writes the run with its story state); schema 9 (progress.js; 8 = the story track's stage order; 9 adds the wild-step state and an overworld encounter's battle field, [ow-wild]). A run saved before the
   story (schemas 1-4) is SETTLED on CONTINUE: the ROM beat scripts before its next stage run headless, so it plays on from the right chapter.
   Schema 8 moved the Route 22 rival from after Brock to before the forest: a schema 7 (or older) Kanto run's count of stages won is mapped onto the new
   order (progress.js REORDER_8, then the stage ids of run.last: a run that had won a forest stage counts the Route 22 rival, passed on the old road, as won, so no stage it won is
@@ -736,6 +777,39 @@ in the order they will act; the one that acts next is underlined in red and name
 - Interpreter choices: a special the table does not list does nothing and answers 0; an unknown multichoice answers its default; a door animation
   is 16 frames; story items (key items, gifts) are kept in the story state (`checkitem` reads them), not in the battle BAG.
 
+
+## Trainers who spot you (ow-sight; ROM rules unless marked site choice; `town.js` "TRAINERS WHO SPOT YOU")
+
+- WHO LOOKS (ROM: pokefirered `trainer_see.c` CheckForTrainersWantingBattle): every map object whose ROM template has trainer type NORMAL (1) or
+  BURIED (3), a sight range above 0 and a `trainerbattle` script whose trainer flag is not set. A NORMAL trainer looks along its facing only;
+  any other looks all four ways. The check runs after each completed step and on every idle frame, before the map's ON_FRAME scripts (ROM order).
+- WHAT IT SEES (ROM: GetTrainerApproachDistance + CheckPathBetweenTrainerAndPlayer): the player on its row or column, in front of it, at most
+  `range` tiles away. Every tile between them must be free of collision, of an elevation mismatch and of any other object; the player's own tile
+  must hold only the player. A wall, a rock, a ledge's collision or another person in the line blocks it.
+- WHAT HAPPENS (ROM order): input stops, the trainer's ROM ENCOUNTER MUSIC starts (Ultra Violet: decoded from `PlayTrainerEncounterMusic`'s own
+  switch in the ROM, keyed by the trainer row's encounter-music byte; SoulGold: the ROM table the battle music already uses), a "!" stands over it
+  for 60 frames (the ROM emoticon: 4 + 4 + 52; the ROM plays NO sound with it, so neither does the site), it walks up to the tile next to the
+  player, the player turns to face it in SoulGold (the Emerald engine) and does not in Ultra Violet (pokefirered leaves that line commented out),
+  and the trainer's OWN object script runs, exactly as if the player had talked to it. FireRed only: a
+  trainer facing south more than 2 tiles away is shown first by scrolling the camera up to it and back (ROM: the FRLG camera object).
+- THE BATTLE: the same as talking. A trainer that is a story stage's opens that stage (one battle for the whole stage: a stage's trainers are never
+  fought twice, every one of them is flagged when it is won). Any other ROM trainer is fought WHERE IT STANDS (battle kind `trainer`): an 18 x 16
+  field of the map cut around the player and the trainer (**site choice**), the trainer's ROM party, its ROM intro line opening the battle, PREPARATIONS
+  first (MAP, ITEMS). Won: its ROM defeat line, its ROM prize money, its ROM trainer flag (never again: it neither spots nor battles; talking
+  gives its ROM after-battle line). No stage is cleared by it.
+- WHO DOES NOT LOOK (site choices): a trainer whose stage is later than the next one in order (it would be NOT YET), a stage trainer whose
+  stage's story battle beat still waits on an earlier beat (`requires`: on Sprout Tower 3F the Sages' lines cross the stairs, and the rival's
+  scene comes first, so they look only once it has played), the BeatFile's `noStage`
+  trainers (the friend's battle), any trainer before the run has a Pokemon, and every trainer during a Chronicle replay.
+- LOST / RETREAT / deploy BACK (**site choice**): the trainer's flag stays clear and it is CALM until the map is entered again (so it does not spot
+  the player in an endless loop where the battle left them); talking to it fights it again. A loss otherwise follows the existing loss rules.
+- Not modelled: the ROM's directional-impassable tiles (one-way ledges) in the sight line (the site's collision grid has no direction).
+- Where: every walked chapter area -- Kanto: Pewter's gym, Route 24 (Nugget Bridge and the grass), Route 25, Cerulean's gym; Johto: Route 30,
+  Sprout Tower, Violet's gym. Viridian Forest, Route 22 / 3, Mt. Moon and Johto's Route 31 are world-map chapters (no overworld walk), so their
+  trainers are fought as their stages; the sight rule itself reads any ROM map (tools/pokemonTactics_sight_test.mjs checks those maps too).
+- SAVES: schema 8 (progress.js) adds the `trainer` battle (`battle.trainer` = `{ id, at, map, obj, rect, player, foe }`, checked by `validTrainerSpec`);
+  a save of schema 1-7 is migrated (no field changes). Not a sim rule feature: the battle itself is played under the build's `RULE_FEATURES`
+  unchanged; only the overworld decides when it starts.
 
 ## The story (Johto, SoulGold: the same engine through the Emerald command table)
 
@@ -798,6 +872,23 @@ in the order they will act; the one that acts next is underlined in red and name
 - **Site choices:** Route 27's Jose (on a land patch reached only by Surf) is not a stage; Victory Road 1F / 2F are not walked; the legendary
   encounter special 0x158 does nothing (no legendary battle); the credits (special 0x12E) are not played; the callnative before Ho-Oh's cry
   (0xA05BDC1) takes 8 inline bytes (MEASURED: the next command is playmoncry 250). The Kanto post-game is not in this part.
+
+## Wild Pokemon in the story overworld (`wild_ow.js`, [ow-wild]; both zones; ROM unless marked site choice)
+
+| | | Source |
+|---|---|---|
+| Where | a cell whose ROM encounter type is land (tall grass, cave floors) or water. Ultra Violet (FireRed engine): the metatile attribute's encounter-type bits (24-26: 1 land, 2 water). SoulGold (Emerald engine): the cell's metatile behaviour is one of pokeemerald's `TILE_FLAG_HAS_ENCOUNTERS` behaviours (land 0x02 0x03 0x05 0x06 0x08 0x0B 0x24 0x25, water 0x10 0x11 0x12 0x15 0x22 0x2A) -- that list is **from the engine source**, it was not found in this ROM's code; checked against this ROM's maps (Route 29's grass is 0x02, Sprout Tower's floor 0x0B) | ROM (+ engine source) |
+| Which Pokemon | the map's own wild header (`story.manifest.json` world.wild): land / water tables, their ROM rate, slots and level ranges. SoulGold's 84-byte header has four time-of-day blocks; the device clock picks morning 4-9 (block 0), day 10-19 (block 1), night 20-3 (block 3) -- those bounds are pokeemerald-expansion's GEN_4 ones, **inferred** for this hack; an empty block uses block 0 | ROM |
+| The step rule, Ultra Violet | pokefirered `wild_encounter.c`: after each completed step (no script, no warp), on an encounter cell of a map with that table: the cooldown (minimum steps 8 - rate/10, 0 at rate 80+; under it only 5% of steps pass), a first step onto a new behaviour passes 60% of the time, then `(WildEncounterRandom % 1600) < rate x 16 + buff x 16 / 200` (its own second RNG, ISO_RANDOMIZE2); a failed roll adds the rate to the buff (none under a Repel) | ROM engine |
+| The step rule, SoulGold | pokeemerald `wild_encounter.c`: 4 steps of immunity after an encounter, the 60% new-behaviour roll, then `Random() % 2880 < rate x 16` | ROM engine |
+| Slot and level | the land odds 20/20/10/10/10/10/5/5/4/4/1/1, water 60/30/5/4/1 by `Random() % 100`; the level `min + Random() % (max - min + 1)` | ROM engine |
+| Repel | the BAG's Repel in the overworld turns on `run.repel` (as on the world map: 1 unit per 50 of the item's steps); each unit lasts **50 overworld steps** (**site choice**: the unit is the world map's). While it is on, a wild Pokemon under your first healthy member's level is refused (ROM rule). When the last unit ends the ROM's "...wore off" line shows | ROM rule + **site choice** (the step unit) |
+| ENCOUNTERS (OPTIONS) | ROM (the ROM's rate), LESS (half the rate), OFF (none). Stored on the device, not in the save. **Site choice** | **site choice** |
+| The start | the ROM's two grey blinks (pokefirered `battle_transition.c` CreateIntroTask: to RGB(11,11,11) and back, twice, 32 frames), then the transition the ROM picks (GetWildBattleTransition): on a cave map (map type underground) CLOCKWISE WIPE / GRID SQUARES, elsewhere SLICE / WHITE BARS, the first when the wild Pokemon is under your lead's level -- drawn by this site after the ROM's names (**site choice**: the ROM's own drawing code is not run), then the ROM front picture on black, its ROM cry, and the ROM line ("Wild X appeared!" in Ultra Violet, "You encountered a wild X!" in SoulGold) in the message box. The wild battle song (SoulGold song 887, as every wild battle here) starts with the blink, as the ROM's does | ROM + **site choice** (the drawing) |
+| The battle | A on the line opens the wild battle's DEPLOY, the same wild battle as the world map's (THROW catches, a win's EXP, the recruit offer, flee): the Pokemon met plus extra wild Pokemon drawn from the same ROM table with the same odds, as many as you may deploy (at most 4: the world map's rule). The FIELD is the ROM map you stand on, cut to at most 20 x 15 cells round you; you start on your own cell, the wild Pokemon on a cell you can walk to 4-9 steps away (the one nearest 6, preferring the same kind of cell) -- **site choice** | ROM + **site choice** |
+| After | won, lost, fled (Poke Doll) or run from DEPLOY (B): back on the same overworld tile. A loss changes nothing there (as the world map's wild battles) | **site choice** |
+| Escape Rope | in the overworld the BAG's Escape Rope works only where the map header allows escaping (FireRed header +0x19 bit 0; the expansion's +0x1A bit 1) and takes you to the escape point: the last tile you stood on outdoors before a warp to a map that is not outdoors (pokefirered UpdateEscapeWarp, **approximated** by that tile) | ROM |
+| Not modelled | surfing and fishing (the overworld has no Surf or rods yet: their tables are decoded, never rolled), Rock Smash, abilities, the Cleanse Tag, flutes, a lead's held items | -- |
 
 ## Track A: BREAK, fainting modes, the difficulty curve (2026-12-16; rules version 3, features `break` and `curve`: CONTRACT.md "Rule features")
 
@@ -1049,6 +1140,10 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   turn tag in every phase, and VICTORY says why the battle was won ("Objectives").
 - **v1.0.6**: trainer battles open a short walk apart, a GAP of 3 to 4 between the sides ("Where a trainer battle starts", rule feature `meet`),
   and are fought on a window of the map cut around the trainers ("The ground a trainer battle is fought on", rule feature `win`).
+
+- **v1.1.0**: the overworld release: Poke Balls under ITEM and the trainer's ball block (`ballblock`); wild encounters walking the story's
+  maps (ENCOUNTERS: ROM / LESS / OFF); trainers who spot you; the ROM's ground field effects; the catching demonstration and where wild
+  Pokemon live; save schema 9.
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

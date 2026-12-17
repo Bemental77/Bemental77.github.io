@@ -145,7 +145,10 @@ export function buildSongPlan({ rom, G, manifest = null }) {
       if (!encMemo.has(k)) { let n = 0; try { const t = story.stages[i].trainers(starter)[0]; n = t ? encounterSong(rom, t.id) : 0; } catch (_e) { n = 0; } encMemo.set(k, n); }
       return encMemo.get(k);
     };
-    return { nodes, fieldSong, stageMap, stageClasses, stageEnc, cry, owKey, starters: story.starters.map((x) => x.species), ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
+    // (ow-sight) a ROM trainer fought where it stands (battle kind 'trainer'): its class, and (SoulGold zones) its encounter song, as a stage's
+    const trainerClasses = (spec) => { let k = -1; try { k = story.trainerAt(spec.id, spec.at).trainer.classId; } catch (_e) { k = -1; } return Number.isInteger(k) && k >= 0 ? [uv ? UV_CLASS[k] || 0 : k] : []; };
+    const trainerEnc = (spec) => (uv || !spec ? 0 : encounterSong(rom, spec.id));
+    return { nodes, fieldSong, stageMap, stageClasses, stageEnc, trainerClasses, trainerEnc, cry, owKey, starters: story.starters.map((x) => x.species), ids: region.nodes.map((n) => n.id), nodeIndex: (id) => (Number.isInteger(id) && id >= 0 && id < region.nodes.length ? id : Math.max(0, region.nodes.findIndex((n) => n.id === id))) };   // a node id, or (pending.node) its index
   };
   let quickClasses = [];
   try { const qm = manifest; const tid = qm && qm.stages ? qm.stages[0].trainer : null; const t = Number.isInteger(tid) ? readTrainer(rom, pack, tid) : null; if (t) quickClasses = [t.classId]; } catch (_e) { quickClasses = []; }
@@ -191,7 +194,8 @@ const T = (key, then = null) => ({ key, then });
 export function songFor(c, plan0) {
   if (!c) return null;
   const plan = c.run && plan0.zones && plan0.zones[c.run.region] ? { ...plan0, ...plan0.zones[c.run.region] } : plan0;
-  const battleClasses = () => (c.battle && c.battle.kind !== 'wild' && Number.isInteger(c.battle.stage) && c.run ? plan.stageClasses(c.battle.stage, c.run.starter) : []);
+  const battleClasses = () => (c.battle && c.battle.kind === 'trainer' && c.battle.trainer && plan.trainerClasses ? plan.trainerClasses(c.battle.trainer)   // (ow-sight)
+    : c.battle && c.battle.kind !== 'wild' && Number.isInteger(c.battle.stage) && c.battle.stage >= 0 && c.run ? plan.stageClasses(c.battle.stage, c.run.starter) : []);
   // the PRESENTED end (model.js's queued 'over' step: m.scene 'result', m.result.winner), NOT sim.over -- that is set the moment the last command is
   // applied, before its attack, HP drain, faint and "fainted!" line are shown, and the victory music must not run ahead of the picture
   // (tfix-4) ... or the VICTORY / defeat banner (the 'clear' step) that comes before it: the music of the end starts with the banner
@@ -204,6 +208,10 @@ export function songFor(c, plan0) {
     case 'world': case 'party': case 'member': case 'pc' /* [catch] */: return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('town');
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
+      if (c.scene === 'ow' && c.owWild) return T(battleKey([]));   // [ow-wild] the ROM starts the wild battle song with the transition (CreateBattleStartTask)
+      // [teach] the catching demonstration is the ROM's tutorial BATTLE: the wild battle's song (the site's wild battle key, as every wild battle here)
+      // until its caught line starts the ROM's own song (town.js sets ow.music from that line's {PLAY_BGM})
+      if (c.ow && c.ow.demo && c.ow.demo.step < 4) return T('battle_easy');
       if (!(c.ow && c.ow.music > 0)) return T('town');
       const z = c.run ? c.run.region : c.zone;
       const zp = plan0.zones && plan0.zones[z];
@@ -218,8 +226,9 @@ export function songFor(c, plan0) {
       // -- the very key the battle then asks for, so BEGIN continues it with no restart (the director: same index = no change). It used to play the
       // battle map's header music here (Oak's lab after the rival's encounter music: owner, "no battle music right when first rival battle starts").
       const p = c.pending;
-      if (p && p.kind === 'wild') return T(battleKey([]));
-      if (p && Number.isInteger(p.stage) && c.run) return T(battleKey(plan.stageClasses(p.stage, c.run.starter)));
+      if (p && p.kind === 'wild') return T(battleKey([]));   // [ow-wild] an overworld encounter (p.owf) too: the wild battle song goes on from the transition
+      if (p && p.kind === 'trainer') return T(battleKey(plan.trainerClasses ? plan.trainerClasses(p.trainer) : []));   // (ow-sight) a ROM trainer outside the stages: its battle song (ob-music order)
+      if (p && Number.isInteger(p.stage) && p.stage >= 0 && c.run) return T(battleKey(plan.stageClasses(p.stage, c.run.starter)));
       return c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : null;
     }
     case 'battle': {
@@ -380,7 +389,12 @@ export function catchSoundBetween(ma, mb) {
 /** [catch-fix] The ROM's own catch sounds, by SoulGold song-table index (the ROM's SE / MUS name table at 0x4CC990 / 0x4CCDC4 names them: 23 SE_BALL,
  *  254 SE_RG_BALL_CLICK, 531 MUS_RG_CAUGHT_INTRO). With another soundtrack in use the wobble falls back to the Arena's se_ball_bounce, and the click
  *  and fanfare are silent (that soundtrack's numbering is not decoded). */
-export const ROM_SE = Object.freeze({ se_ball_wobble: 23, se_ball_click: 254 });
+export const ROM_SE = Object.freeze({ se_ball_wobble: 23, se_ball_click: 254, se_ball_block: 134 /* [ballblock] SE_M_DOUBLE_SLAP: BallThrowTrainerBlock's playsewithpan (name table entry 133 = song 134) */ });
+/** [teach] PURE: the sound the catching demonstration's ball asks for between two campaign models (town.js ow.demo: sfx + the frame it was set). */
+export function demoSoundBetween(a, b) {
+  const da = a && a.ow && a.ow.demo, db = b && b.ow && b.ow.demo;
+  return db && db.sfx && !(da && da.sfxAt === db.sfxAt) ? db.sfx : null;
+}
 export const CAUGHT_FANFARE = 531;
 export const isFanfareKey = isFanfare;                                     // (integrated v1) one test for both key kinds
 // [catch] end
@@ -489,12 +503,12 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
   // [catch-fix] a catch sound: the ROM's own by its song-table index on the SoulGold soundtrack; the caught click also starts the ROM's caught fanfare,
   // which then hands back to the song that was playing (the fanfare is kept to its end by want()'s fanfare rule)
   const soundtrack = () => { try { return sys.mixer.soundtrack(); } catch (_e) { return null; } };
-  function catchSfx(key) {
+  function catchSfx(key, fanfare = true) {
     if (!(key in ROM_SE)) { sfx(key); return; }
     if (soundtrack() !== 'soulgold') { if (key === 'se_ball_wobble') sfx('se_ball_bounce'); else note({ op: 'sfx', key, played: false, why: 'soundtrack' }); return; }
     try { sys.director.playEffectIndex(ROM_SE[key], 0); } catch (_e) { /* a sound must never break the game */ }
     A.sfx++; note({ op: 'sfx', key, index: ROM_SE[key] });
-    if (key === 'se_ball_click') {
+    if (key === 'se_ball_click' && fanfare) {
       const d = sys.director.state(), back = d.want && !isFanfareKey(d.want.key) ? d.want.key : null;
       try { sys.director.set('jingle:' + CAUGHT_FANFARE, back || undefined); } catch (_e) { /* ignore */ }
       note({ op: 'jingle', key: 'jingle:' + CAUGHT_FANFARE, then: back });
@@ -538,7 +552,8 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
       for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'cry' && e.id > 0) { const zz = A.plan && A.plan.zones ? A.plan.zones[e.region] : null; const sp = zz && zz.cry ? zz.cry(e.id) : e.id; if (sp) cry(sp, 'normal'); }
       const h = hitSoundBetween(before && before.inner, after && after.inner);
       if (h) sfx(h);
-      const cs = catchSoundBetween(before && before.inner, after && after.inner); if (cs) catchSfx(cs);   // [catch] [catch-fix] the ROM's own wobble / click / fanfare
+      const cs = catchSoundBetween(before && before.inner, after && after.inner); if (cs) catchSfx(cs);
+      const ds = demoSoundBetween(before, after); if (ds) catchSfx(ds, false);   // [teach] the catching demonstration's ball (its caught song is the line's own)   // [catch] [catch-fix] the ROM's own wobble / click / fanfare
       const z = after && after.run && A.plan && A.plan.zones ? A.plan.zones[after.run.region] : null;      // a zone on the second ROM: its SoulGold twin's cry
       const cryOf = z && z.cry ? z.cry : null;
       const ib = before && before.inner, ia = after && after.inner;
