@@ -394,6 +394,8 @@ node tools/pokemonTactics_story_listmenu_test.mjs    # CERULEAN's badge house: t
 node tools/pokemonTactics_story_edge_test.mjs        # a step off the chapter's maps (a road, a door, a YES that sails off) says why, once a spot
 node tools/pokemonTactics_stages_test.mjs            # stat stages: Growl / Screech / Swords Dance stack to -6 / +6 by the ROM ratios; the forecast, unit window and STATUS show the stacked stage
 node tools/pokemonTactics_story_island_test.mjs      # the next stage's node can always be gone to after a CONTINUE (Route 20, Route 44)
+node tools/pokemonTactics_story_gymbadge_test.mjs    # a Johto Gym won through one of its trainers gives its badge (Morty: Ecruteak's friend comes)
+node tools/pokemonTactics_story_oldplace_test.mjs    # an older save opens in its chapter's maps (Union Cave, Route 34, Morty, Blackthorn), not the bedroom
 node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_walk_test.mjs        # Viridian -> Mt. Moon walked: Route 22 rival, forest, gym (intro first), Route 3, Mt. Moon, fossil; the pocket line; refused step pushes back
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
@@ -682,6 +684,14 @@ checks both and that no other file of the game writes the number.
   story could not go on. Now A on the next stage's own node takes the marker there when no open road does; the marker stays where it was saved
   (a side story there stays playable) and any other node with no road is still refused. Also checked: a save and CONTINUE before 41 story beats
   (Pallet to the S.S. Anne) and after each Kanto chapter replays no scene and gives nothing twice. Test: `node tools/pokemonTactics_story_island_test.mjs`.
+- **v1.1.16** (2026-12-18): no more stops after a Johto Gym or an older save (the same hunt). A Gym won through one of its trainers (in Morty's
+  Gym a trainer spots the player on the way to Morty) ran that trainer's script and never Morty's own: no Fog Badge, so Ecruteak's friend never
+  came and the story stopped until Morty was talked to again, which nothing said. Now the leader's own post-battle script runs when its badge is
+  missing (Bugsy, Whitney, Morty and Chuck checked; nothing given twice). A save from before the story mode, CONTINUEd in Union Cave's, Route 34's
+  or Morty's chapter, opened in the player's bedroom in New Bark, a region away; it now opens in the chapter's own maps. Blackthorn's opened on
+  Clair's platform with the Gym's bridges never built, walled in; it now opens in town. Also checked: every Kanto and Johto stage CONTINUEd from
+  an older save opens where the player can walk on. Tests: `node tools/pokemonTactics_story_gymbadge_test.mjs`,
+  `node tools/pokemonTactics_story_oldplace_test.mjs`.
 
 ## v1
 

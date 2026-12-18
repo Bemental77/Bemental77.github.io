@@ -42,9 +42,12 @@
 // furthest stage ({DOWN}3), STATUS shows Accuracy and Evasion both (display only: the battle already stacked -6..+6).
 // 1.1.15 = the next stage can always be gone to: a CONTINUE whose marker stood off Kanto's Route 20 or Johto's Route 44 (each open while its only
 // roads still wait) showed NEXT on a node every A refused; A on the next stage's own node now takes the marker there when no open road does.
+// 1.1.16 = no more stops after a Gym or an older save: a Johto Gym won through one of its trainers (Morty's) now gives its badge, so Ecruteak's
+// friend comes; an older save in Union Cave, Route 34 or Morty's chapter opens there, not in the bedroom; Blackthorn's opens in town, not on
+// Clair's walled-in platform.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.15';
+export const GAME_VERSION = '1.1.16';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

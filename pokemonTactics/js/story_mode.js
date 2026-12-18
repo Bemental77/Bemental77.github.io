@@ -17,7 +17,7 @@
 // (ow-sight) encounterMusic(trainerId) -> ROM song id, canFight(trainerId, scriptOffset) -> bool: the zone's trainer reader (campaign_game.js).
 // Everything in the model is plain JSON (campaign.js clones it on every press). NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module.
 
-import { createTown, newStory, inArea, FADE_STEPS } from './town.js';
+import { createTown, newStory, inArea, FADE_STEPS, mapConnections } from './town.js';
 import { loadBeats } from './beats.js';
 import { flagSet, flagGet, varRaw } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
@@ -425,9 +425,16 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (!inArea(a.area, mp)) return null;
     let m = null; try { m = world.map(mp.group, mp.num); } catch (_e) { m = null; }
     const ws = (m && m.events && m.events.warps) || [];
-    const w = (n.center && ws.find((q) => q.destGroup === n.center.group && q.destNum === n.center.num)) || ws[0];
-    if (!w || !m.inside(w.x, w.y + 1) || m.collision[(w.y + 1) * m.width + w.x]) return null;
-    return { map: mp, x: w.x, y: w.y + 1, dir: 'down' };
+    const c = n.center && ws.find((q) => q.destGroup === n.center.group && q.destNum === n.center.num);
+    // [playtest:oldsave] a route or a cave has no Pokemon Center: its first warp is used, and the tile beside it that the player can stand on (below
+    // first, as at a door) -- Union Cave's first ladder had a wall below it, so an old save there came back in the player's bedroom instead
+    const water = ops.waterBehaviors || [];
+    for (const w of c ? [c] : ws) for (const [dx, dy, dir] of [[0, 1, 'down'], [0, -1, 'up'], [-1, 0, 'left'], [1, 0, 'right']]) {
+      const x = w.x + dx, y = w.y + dy, i = y * m.width + x;
+      if (!m.inside(x, y) || m.collision[i] || water.includes(m.behavior[i]) || ws.some((q) => q.x === x && q.y === y)) continue;
+      return { map: mp, x, y, dir };
+    }
+    return null;
   }
   /** (the water fix, the owner: "Hitting story button in cerulean city before beating the rival spawns you in the water... it has be soft locked now") a
    *  saved place the player could not walk from: no map, outside it, a wall that is no warp (a door the player stands in after a warp is one), water
@@ -444,6 +451,26 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     while (q.length) {
       const [x, y] = q.shift();
       if (warp.has(x + ',' + y) || x === 0 || y === 0 || x === m.width - 1 || y === m.height - 1 || seen.size > 8) return false;
+      for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (seen.has(k) || !m.inside(nx, ny) || shut(nx, ny)) continue; seen.add(k); q.push([nx, ny]); }
+    }
+    return true;
+  }
+  /** [playtest:oldsave] the player cannot reach a warp or a map edge that leads on from where `ow` stands: every walkable cell of the map searched (the
+   *  cells a script has laid -- ow.tiles -- as town.js; objects, heights and ledges are left out, so this says walled-in only when no step could leave) */
+  function walledIn(ow, S) {
+    if (!ow || !ow.map || !ow.player) return false;
+    let m = null; try { m = world.map(ow.map.group, ow.map.num); } catch (_e) { m = null; }
+    if (!m || !m.inside(ow.player.x, ow.player.y)) return false;
+    const water = ops.waterBehaviors || [], surf = !!(ops.surfItem && S && S.items && (S.items[String(ops.surfItem)] | 0) > 0);
+    const warp = new Set(((m.events && m.events.warps) || []).map((w) => w.x + ',' + w.y));
+    let con = []; try { con = mapConnections(rom, ops, ow.map.group, ow.map.num) || []; } catch (_e) { con = null; }
+    if (con === null) return false;
+    const dirs = new Set(con.map((k) => k.dir));
+    const shut = (x, y) => { const i = y * m.width + x, t = ow.tiles && ow.tiles[x + ',' + y]; return ((t ? t.c : m.collision[i]) && !warp.has(x + ',' + y)) || (water.includes(m.behavior[i]) && !(surf && m.behavior[i] !== ops.waterfallBehavior)); };
+    const seen = new Set([ow.player.x + ',' + ow.player.y]), q = [[ow.player.x, ow.player.y]];
+    while (q.length) {
+      const [x, y] = q.shift();
+      if (warp.has(x + ',' + y) || (y === 0 && dirs.has('up')) || (y === m.height - 1 && dirs.has('down')) || (x === 0 && dirs.has('left')) || (x === m.width - 1 && dirs.has('right'))) return false;
       for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (seen.has(k) || !m.inside(nx, ny) || shut(nx, ny)) continue; seen.add(k); q.push([nx, ny]); }
     }
     return true;
@@ -467,7 +494,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (!a || !a.walk) return false;
     // only for a chapter with no start of its own (a chapter's designed start, e.g. Violet's gate with its EXP. SHARE scene, is never bypassed)
     const here = atNode && !a.start && S.at && inArea(a.area, S.at.map) && !(nodeOf(nodeId) || { maps: [] }).maps.some((q) => q[0] === S.at.map.group && q[1] === S.at.map.num) ? nodeSpot(a, nodeId) : null;
-    let at = here || (S.at && inArea(a.area, S.at.map) ? S.at : a.start || S.at || beatFile.start);
+    // [playtest:oldsave] a place outside the chapter's maps and no start of its own: the chapter's town (an older save settled on CONTINUE has no place,
+    // and the file's start -- the player's bedroom in New Bark -- left a Union Cave, Route 34 or Morty chapter a whole region away)
+    const home = (p) => !!(p && p.map && beatFile.start && beatFile.start.map && p.map.group === beatFile.start.map.group && p.map.num === beatFile.start.map.num);
+    let at = here || (S.at && inArea(a.area, S.at.map) ? S.at : a.start || (S.at && !home(S.at) ? S.at : null) || nodeSpot(a, nodeId) || S.at || beatFile.start);
     // (the water fix) a saved place the player cannot walk from (water: the Cerulean report) is never entered: the chapter's own start, else the town's
     // spot, else the file's start -- and the save is mended there, so a run already stuck that way walks again on its next STORY / CONTINUE
     if (stuckAt(S, at)) {
@@ -475,6 +505,12 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       if (to) { fx.push({ type: 'storyUnstuck', from: clone(at), to: clone(to), chapter: a.id }); at = to; S.at = clone(to); }
     }
     enterAt(c, at, a);
+    // [playtest:oldsave] a place walled in on every side (an older save settled on Clair's platform: the Gym's bridges are the player's own boulders,
+    // never pushed in that run) where nothing of the chapter is left to do: the chapter's town instead, and the save mended there
+    if (walledIn(c.ow, S) && !(a.beats || []).some((b) => !b.optional && !S.seen.includes(b.id) && b.map && b.map.group === c.ow.map.group && b.map.num === c.ow.map.num)) {
+      const to = firstFree(S, a.start, nodeSpot(a, nodeId), beatFile.start);
+      if (to && !(to.map.group === at.map.group && to.map.num === at.map.num && to.x === at.x && to.y === at.y)) { fx.push({ type: 'storyUnstuck', from: clone(at), to: clone(to), chapter: a.id }); at = to; S.at = clone(to); enterAt(c, at, a); }
+    }
     c.scene = 'ow';
     if (!(S.carded || []).includes(a.id)) card(c, a, 'ow');            // a chapter's first steps open on its card
     fx.push({ type: 'storyEnter', chapter: a.id });
@@ -819,6 +855,11 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       // the others are beaten (their flags) and each is played by talking to it (the "already beaten" branch: B3F's grunts tell the passwords).
       // Measured (story_rockets_test): run headless, the B3F grunts' beats were seen with no password told, the door stayed shut and the play stalled
       const several = B.beats.filter((b) => b.stage && stageIdx(b.stage) === i && b.kind === 'battle').length > 1;
+      // [playtest:gymbadge] a Gym won through one of its trainers (Morty's: a trainer spots the player on the way): that trainer's script went on, the
+      // leader's never did, and the leader's beat was already seen (the trainer is one of its alt triggers) -- the badge and the TM were not given, so
+      // Ecruteak's friend never came and the story stopped. The leader's own post-battle script runs now, headless, when its effects are missing
+      const boss = st && (st.trainers || []).find((t) => t && t.ai === 'boss');
+      if (boss && tObj && boss !== tObj && !several) for (const p of postsOf(i, c.run.starter)) if (p.trig && p.trig.object === boss.object && postMissing(S, p)) { runPost(S, p); if (fx) fx.push({ type: 'storyBeat', beat: p.b.id, headless: true }); }
       if (!beats.length || several) { setStageFlags(S, i); return; }
       for (const b of beats) { runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i, run: c.run }); if (fx) fx.push({ type: 'storyBeat', beat: b.id, headless: true }); }
       markPost(S, i);
