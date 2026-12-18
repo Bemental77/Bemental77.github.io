@@ -610,7 +610,13 @@ export function createTown(env) {
     for (const c of ce) {
       const s = addrOf(c.script);
       if (!(s > 0)) continue;
-      if (c.trigger === 0 || varRaw(S, c.trigger) === (c.index & 0xffff)) { ow.justWarped = false; ow.stepIn = p.dir; start(ow, S, s, { coord: c.i }); return; }
+      if (c.trigger === 0 || varRaw(S, c.trigger) === (c.index & 0xffff)) {
+        // (the Nugget Bridge fix) a step trigger whose battle the story refused a moment ago (NOT YET: the Rocket at the bridge's end, whose stage is the
+        // next chapter's) is not played again: the player steps back off it with the story's note, and the ROM's lines before that battle (the prize,
+        // "join Team Rocket") are not repeated on every step
+        if (hooks.holdCoord && hooks.holdCoord(ow, S, c.i)) { ow.justWarped = false; stepBack(ow, p.dir); ow.events.push({ type: 'held', coord: c.i, map: { ...ow.map } }); return; }
+        ow.justWarped = false; ow.stepIn = p.dir; start(ow, S, s, { coord: c.i }); return;
+      }
     }
     const w = warpAt(ow, p.x, p.y);
     if (w && !ow.justWarped) { warpTo(ow, S, w); return; }
@@ -905,6 +911,12 @@ export function createTown(env) {
     }
     return { stop: 'loop' };
   }
+  /** the player one tile back the way they came (`d0`: the step's direction), facing back, when that tile is free */
+  function stepBack(ow, d0) {
+    const p = ow.player; if (!DXY[d0]) return;
+    const [dx, dy] = DXY[d0], bx = p.x - dx, by = p.y - dy;
+    if (mapOf(ow.map).inside(bx, by) && !blockedAt(ow, bx, by)) { p.x = bx; p.y = by; p.dir = OPP[d0]; }
+  }
   function battleDone(ow, S, result, caught = false) {
     ow.events = [];
     ow.pending = null;
@@ -916,8 +928,8 @@ export function createTown(env) {
       if (result === 'refuse') {
         // a battle refused on a step trigger (a coord event: the rival on the road, Miguel before the fossils) does not let the player through: the
         // player steps back off the trigger tile, as if the way were still barred (the ROM has no way past such a battle but to win it)
-        const t = ow.trig, p = ow.player, d0 = ow.stepIn || p.dir;
-        if (t && 'coord' in t && DXY[d0]) { const [dx, dy] = DXY[d0], bx = p.x - dx, by = p.y - dy; if (mapOf(ow.map).inside(bx, by) && !blockedAt(ow, bx, by)) { p.x = bx; p.y = by; p.dir = OPP[d0]; } }
+        const t = ow.trig;
+        if (t && 'coord' in t) stepBack(ow, ow.stepIn || ow.player.dir);
         vmOf(ow, S).resume({ result: 'refuse' }); ow.vm.done = true; ow.vm.wait = null; end(ow);
       }
       else { vmOf(ow, S).resume({ result }); advance(ow, S); }

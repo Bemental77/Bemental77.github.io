@@ -557,11 +557,12 @@ function counterOnce(s, p, u, combat, events) {
     }
   }
   const pm = p.moves.find((x) => x.id === pick && x.kind === 'damage' && x.pp > 0);
+  const turnTo = fhOn(s) ? faceToward(s.terrain.w, p.cell, u.cell) : -1;   // [fh:sim] (read before the strike: a foe its counter faints has left the map, cell -1)
   const nC = events.length;                                  // [t5]
   pm.pp -= 1;
   const back = strike(s, p, u, pick, true, combat, events, !actOn(s) ? null : { hit: 0 });
   if (pm.struggle) { pm.pp = 1; struggleRecoil(s, p, pm, events, nC); }   // [t5] Struggle spends no PP; its recoil
-  if (fhOn(s) && p.alive) p.face = faceToward(s.terrain.w, p.cell, u.cell);   // [fh:sim] it turned to strike back (its own face plays no part in its own hit)
+  if (fhOn(s) && p.alive && turnTo >= 0) p.face = turnTo;   // [fh:sim] it turned to strike back (its own face plays no part in its own hit). Never -1: a counter that fainted its attacker once set face -1 and broke the next WAIT's facing picker
   if (p.alive && back > 0 && p.item > 0 && combat.itemAfter) itemHook(s, p, combat.itemAfter(p, back), 'after', events);
   return pick;
 }

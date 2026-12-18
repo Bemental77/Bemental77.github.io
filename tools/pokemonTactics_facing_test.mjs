@@ -177,6 +177,27 @@ function duel(base, aid, did, rel, { face = 0, cls = null, eA = null, eD = null 
   c.ok(ctr ? fu.face === FH.faceToward(D.s.terrain.w, D.d.cell, D.a.cell) : fu.face === 0, ctr ? 'a counter turns the counter-striker toward its attacker' : '(no counter came: the foe keeps its back turned)', J([fu.face, !!ctr]));
 }
 
+{
+  // (1.1.7) a counter that FAINTS its attacker: the attacker has left the map (cell -1) when the counter-striker turns, and the turn once read that
+  // cell and set face -1 -- the owner's Cerulean Gym battle (1.1.3) then threw "no word undefined" at that unit's next WAIT. The counter-striker
+  // turns toward where its attacker stood, and every face stays 0..3
+  const me = s0.units.find((u) => u.side === 0 && u.alive), foe = s0.units.find((u) => u.side === 1 && u.alive);
+  let got = null;
+  for (let r = 1; r < 400 && !got; r++) {
+    const D = duel(s0, me.id, foe.id, 'back', { face: 0 });
+    const k = D.a.moves.findIndex((m) => m.kind === 'damage' && m.contact);
+    D.d.hp = D.d.maxHp = 9999; D.a.hp = 1;                                 // (it survives; its counter, if it lands, faints the attacker)
+    const ev = S.step({ ...D.s, phase: 0, rng: r }, { t: 'fight', unit: me.id, move: k, target: D.d.cell }, combat);
+    if (ev.events.some((e) => e.t === 'hit' && e.counter) && ev.events.some((e) => e.t === 'faint' && e.unit === me.id)) got = { D, ev };
+  }
+  c.ok(!!got, 'a counter that faints its attacker comes up (400 draws)');
+  if (got) {
+    const fu = got.ev.state.units.find((u) => u.id === foe.id);
+    c.eq(fu.face, FH.faceToward(got.D.s.terrain.w, got.D.d.cell, got.D.a.cell), 'it turns toward where its fainted attacker stood (never -1)', J(fu.face));
+    c.ok(got.ev.state.units.every((u) => !Number.isInteger(u.face) || (u.face >= 0 && u.face <= 3)), 'every face is 0..3', J(got.ev.state.units.map((u) => [u.id, u.face])));
+  }
+}
+
 /* ------------------------------------------------------------------------------------------------ 3. combat: forecast = resolve */
 {
   const me = s0.units.find((u) => u.side === 0 && u.alive), foe = s0.units.find((u) => u.side === 1 && u.alive);

@@ -613,6 +613,12 @@ checks both and that no other file of the game writes the number.
   pickers, the START menu, a YES / NO, a world-map node's menu, the battle's action menu and map menu, and on every cell of the battle map
   (CLICK defaulted to ON). Now all of those are silent; CLICK is OFF unless the player turns it on. A, B, the START menu opening, a message's
   next page and a pick keep their sounds. Test: `node tools/pokemonTactics_dpad_test.mjs`.
+- **v1.1.7** (2026-12-18): Nugget Bridge (the owner: "I am able to get a nugget over and over and the rocket member keeps saying join rocket over
+  and over and the game says 'not yet'"). The Rocket on Route 24 is a step trigger whose battle belongs to the next chapter: every step onto it played
+  his whole scene again before the battle was refused. Now the first refusal holds that trigger while its stage waits: a step onto it only steps you
+  back, and the note says why (NOT YET / FINISH THIS CHAPTER FIRST: the Cerulean Gym and Misty come first). Also: a counter that faints its
+  attacker turned the counter-striker toward an empty cell (face -1), and that unit's next WAIT broke the facing select (found in the Cerulean Gym
+  on the owner's save). Tests: `node tools/pokemonTactics_story_nugget_test.mjs`, `pokemonTactics_facing_test`.
 
 ## v1
 
