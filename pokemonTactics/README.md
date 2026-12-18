@@ -603,6 +603,11 @@ checks both and that no other file of the game writes the number.
   be met", `meet.js`) opens such a stage on ground that meets every foe, or has each party you could not meet walk up onto your ground; SURVIVE and
   HOLD THE MARK stages are left as they are, and a battle saved before keeps its old opening. `deploy5_verify_test` now FAILS a bot game still on at
   turn 150 (it was excused when the first 4 did not win either). Tests: `node tools/pokemonTactics_afoot_test.mjs`, `deploy5_verify_test`.
+- **v1.1.5** (2026-12-17): the world map's wild list only after choosing WILD POKeMON (the owner: "World map has terrible overlap of which wild
+  pokemon are there, it should show that after choosing wild pokemon on that stage"). The map cursor no longer opens a WILD POKeMON window over the
+  map (it covered nodes and roads in a bottom corner); a node's menu shows who lives there, their levels, the arrival chance and how to catch once
+  the cursor is on its WILD POKeMON row, in a window beside the menu whose ROM frame meets the menu's (it lay 6 px over it), 3 Pokemon a row. The
+  marks of where wild Pokemon live stay on the nodes. Test: `node tools/pokemonTactics_teach_test.mjs`.
 
 ## v1
 

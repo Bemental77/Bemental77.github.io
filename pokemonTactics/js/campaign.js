@@ -101,7 +101,7 @@ export const CGEOM = Object.freeze({
   ask: Object.freeze({ x: 172, y: 74, w: 56, pitch: 16 }),                                   // a NO / YES window over the message box (erase, recruit, release)
   wmenu: Object.freeze({ x: 6, y: 26, w: 124, pitch: 16, max: 7 }),                         // a node's menu: 7 rows on screen, the rest scroll
   wprev: Object.freeze({ x: 142, y: 26, w: 92, h: 40 }),                                     // the stage under the cursor: objective, foes, levels (its ROM frame meets the menu's, never over CLEAR)
-  wildPrev: Object.freeze({ x: 142, y: 26, w: 92, h: 66 }),                                  // [teach] WILD POKeMON under the cursor: the route's ROM table (v1.1.5: its ROM frame meets the menu's, as wprev's does; it was 6 px over it)
+  wildPrev: Object.freeze({ x: 142, y: 26, w: 92, h: 66 }),                                  // [teach] WILD POKeMON under the cursor: the route's ROM table (its ROM frame meets the menu's, as wprev's does; it was 6 px over it)
   owWild: Object.freeze({ x: 6, y: 6, w: 124, h: 46 }),                                       // [teach] the overworld: who lives on this map
   detail: Object.freeze({ x: 4, w: 232, h: 50 }),                                            // RECRUIT: the candidate's types, stats, moves (under the grid)
   card: Object.freeze({ tabs: Object.freeze({ x: 180, y: 6, w: 54, h: 18 }), moves: Object.freeze({ x: 6, y: 28, w: 228, pitch: 18 }) }),
@@ -2276,7 +2276,7 @@ export function createCampaign(host) {
     v.walking = !!c.walk;
     v.hits = v.nodes.map((n, i) => ({ kind: 'node', i, x: n.box.x - 4, y: n.box.y - 4, w: n.box.w + 8, h: n.box.h + 8 })).filter((h) => v.nodes[h.i].open);
     // the objective (F38 / F63): NEXT: the place and the stage the story waits on
-    // [teach] v1.1.5: the map cursor no longer opens a WILD POKeMON box (the owner: "World map has terrible overlap of which wild pokemon are there, it
+    // [teach] the map cursor no longer opens a WILD POKeMON box (the owner: "World map has terrible overlap of which wild pokemon are there, it
     // should show that after choosing wild pokemon on that stage"); who lives at a node is shown once its menu's WILD POKeMON row is chosen (v.wildPrev)
     if (!c.wmenu && !c.walk && cl < N) { const k = nodeOfStage(region, cl); v.next = { label: word('nextGoal'), place: NODES[k] ? NODES[k].name : '', title: stageTitle(cl), node: k }; }
     if (c.wmenu) {

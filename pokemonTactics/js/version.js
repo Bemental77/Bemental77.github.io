@@ -20,9 +20,11 @@
 // 4 ticks (it was 8: the units and the cursor leapt); the ticks of one frame write the save once.
 // 1.1.4 = every battle can be won: Lake of Rage, Dragon's Den and the Victory Road rival no longer open with foes nobody can reach (rule feature
 // 'afoot': your side opens on ground that meets them, or their party walks up onto yours).
+// 1.1.5 = the world map's wild list only after choosing WILD POKeMON (the owner: "World map has terrible overlap of which wild pokemon are there"):
+// the map cursor no longer opens a list over the map; the node menu's WILD POKeMON row shows it, its window no longer over the menu's frame.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.4';
+export const GAME_VERSION = '1.1.5';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
