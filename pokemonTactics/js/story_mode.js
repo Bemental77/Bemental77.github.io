@@ -24,7 +24,7 @@ import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { MAX_ROSTER } from './progress.js';   // [story:wild]
 import { levelUpMoves } from './units.js';                      // [story:k3] partyMove
 import { decodeText } from '../../pokemonarena/js/charset.js';
-import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine, wildRand } from './wild_ow.js';   // [ow-wild]
+import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine, wildRand, scentEncounter } from './wild_ow.js';   // [ow-wild]
 import { FISH_ROM, bestRod, rodItem, biteOdds, fishStart, fishTick, rodTable, fishPick, fishTexts, fishDot } from './fishing.js';   // (fish)
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
 import { creditsPages, creditsStart, creditsFrame, creditsPress, creditsOver, pageLight } from './credits.js';   // [credits]
@@ -744,6 +744,34 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     fx.push({ type: 'owWild', species: enc.species, level: enc.level, area: enc.area, map: { ...e.map }, x: e.x, y: e.y, region: id });
     return true;
   }
+  /* ---- [field] A FIELD MOVE FROM THE PARTY MENU (campaign.js partyMenuPress): the model is back on the field; the move does what the ROM's does, or
+   *  says why not. kind: 'fly' (the WORLD MAP, as the START menu's row), 'escape' (DIG / TELEPORT: the Escape Rope's rule and warp), 'scent' (SWEET
+   *  SCENT: a wild Pokemon of the tile's table at once), 'surf' (a step onto the water ahead), 'face' / 'cut' (the ROM's own A on what is ahead: the
+   *  tree's, the boulder's, the rock's script asks its question). -> 'ok' | 'cantUse' | 'nothingToCut' | 'cantSurf' | 'alreadySurf' | 'nothing' */
+  function fieldMove(c, kind, api, fx) {
+    if (!c.ow || !c.run || c.replay) return 'cantUse';
+    const S = bind(c, api, fx), p = c.ow.player, m = world.map(c.ow.map.group, c.ow.map.num);
+    const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir] || [0, 1];
+    if (kind === 'fly') { if (!S.side) S.at = { map: { ...c.ow.map }, x: p.x, y: p.y, dir: p.dir }; c.ow = null; api.toWorld(true); return 'ok'; }
+    if (kind === 'escape') { if (!canEscape(c)) return 'cantUse'; escape(c, api, fx); return 'ok'; }
+    if (kind === 'scent') {
+      const k = tileKind(engine, m, p.x, p.y);
+      if (!WILD || (k !== 'land' && k !== 'water')) return 'nothing';
+      const W = wildOf(S, c), tod = engine === 'emer' ? timeOfDay(api.hour ? api.hour() : 12) : 0, h = wildHeader(rom, WILD, c.ow.map.group, c.ow.map.num, tod);
+      const enc = scentEncounter(W, h, k);
+      return enc && wildStart(c, { map: { ...c.ow.map }, x: p.x, y: p.y, beh: m.behavior[p.y * m.width + p.x] | 0 }, k, enc, h, W, fx) ? 'ok' : 'nothing';
+    }
+    if (kind === 'surf') {
+      if (tileKind(engine, m, p.x, p.y) === 'water') return 'alreadySurf';
+      const ok = ops.surfItem && S.items && (S.items[String(ops.surfItem)] | 0) > 0 && tileKind(engine, m, p.x + d[0], p.y + d[1]) === 'water';
+      if (!ok) return 'cantSurf';
+      handle(c, town.tick(c.ow, S, { b: false, start: false, dir: p.dir }), api, fx);   // the step onto the water (the engine's surf mount)
+      return 'ok';
+    }
+    const evs = town.press(c.ow, S, 'a');
+    handle(c, evs, api, fx);
+    return c.scene !== 'ow' || (c.ow && town.running(c.ow)) ? 'ok' : kind === 'cut' ? 'nothingToCut' : 'cantUse';
+  }
   /* ---- (fish) FISHING: A facing water, with nothing there for the ROM's own A, casts the best rod held (fishing.js) ---- */
   const FISHT = fishTexts(engine, rom, decodeText), FISHDOT = FISHT ? fishDot(engine, rom) : 0;
   function fishTry(c, api, fx) {
@@ -1017,5 +1045,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), openMenu, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
+    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
 }

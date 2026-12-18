@@ -787,6 +787,10 @@ checks both and that no other file of the game writes the number.
   device). Test: `node tools/pokemonTactics_textspeed_test.mjs`.
 - **v1.1.36** (2026-12-18): OPTIONS has BUTTON MODE, as in the games: NORMAL, or L=A (L does what A does, everywhere; kept on the device).
   OPTIONS now shows six rows at a time at the title's own spacing and scrolls. Test: `node tools/pokemonTactics_textspeed_test.mjs`.
+- **v1.1.37** (2026-12-18): the field moves on the party menu, as in the games: a Pokemon's field moves stand above Summary. SWEET SCENT meets a
+  wild Pokemon at once, FLY opens the world map, DIG / TELEPORT leave a cave, CUT, STRENGTH, ROCK SMASH, WHIRLPOOL, WATERFALL and HEADBUTT work on
+  what is ahead, SURF steps onto the water, SOFT-BOILED / MILK DRINK give HP to another Pokemon, each with the ROM's own lines ("There's nothing to
+  cut.", "You can't surf here.", "Can't use that here."). RULES.md "The party menu". Test: `node tools/pokemonTactics_field_test.mjs`.
 
 ## v1
 

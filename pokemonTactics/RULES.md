@@ -558,6 +558,7 @@ a save without them is read as before (the ROM order, nothing registered).
 | Summary | the member's card (INFO / MOVES), as before | as before |
 | Switch | picks the member up for the party swap that was already here (A on another member: the two change places) | as before |
 | Item | the ROM's "Do what with an item?" over **Give** / **Take** / **Cancel**. Give opens the BAG; A on an item that works held: the ROM's "<name> was given the <item> to hold." (an item that does nothing held is not given: NO EFFECT). Take: "Received the <item> from <name>." (back in the bag) or "<name> isn't holding anything." | ROM lines (itemDo, givenHold, takeItem, notHolding) |
+| Field moves (v1.1.37) | the moves the member knows that work on the field stand above Summary, by the ROM move's name (the list -- CUT, FLY, SURF, STRENGTH, ROCK SMASH, WHIRLPOOL, WATERFALL, ROCK CLIMB, HEADBUTT, DIG, TELEPORT, FLASH, SWEET SCENT, SOFT-BOILED, MILK DRINK -- is **inferred** from the games, not read from the ROM's table). Opened from the story's START menu: SWEET SCENT meets a wild Pokemon of the tile's table at once (no rate roll; "Looks like there's nothing here..." off grass and water); FLY opens the WORLD MAP (as its START row); DIG / TELEPORT leave the map as the Escape Rope does where the map allows it; CUT, STRENGTH, ROCK SMASH, WHIRLPOOL, WATERFALL, ROCK CLIMB, HEADBUTT run the ROM's own A on what is ahead (its script asks its question; with nothing there: "There's nothing to cut." / "Can't use that here.", and the menu stays); SURF steps onto the water ahead when the story holds the HM ("You can't surf here.", "You're already surfing."); FLASH: "Can't use that here." (no map here is dark). SOFT-BOILED / MILK DRINK, anywhere: "Use on which Pokemon?", a fifth of the user's max HP to another member, as much as it is missing ("<name>'s HP was restored by N point(s)."; "Not enough HP..." when the user has a fifth or less; NO EFFECT on a member at full HP or fainted). On the world map anything else: "Can't use that here." (DIG / TELEPORT on a dungeon node: back to the last Center, as the Escape Rope) | ROM lines (cantUseHere, nothingToCut, cantSurfHere, alreadySurfing, notEnoughHp, useOnWhich, hpRestoredBy, nothingHere); what each does is the games' rule on this site's field |
 | Move order | on the summary's MOVES page, A on a move: the ROM's "Move to where?" (the move in red); A on another move: the two change places with their PP; B leaves it. The order is saved (the member's own move list) | ROM line + Gen IV behaviour |
 | Touch | a tap on a menu row picks it, a tap off the menu closes it; on MOVES a tap on the move under the cursor is A | **site choice** |
 
@@ -1498,6 +1499,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.34**: the TM / HM discs as the BAG's icons (no rule changes).
 - **v1.1.35**: OPTIONS' TEXT SPEED (no rule changes).
 - **v1.1.36**: OPTIONS' BUTTON MODE (no rule changes).
+- **v1.1.37**: the field moves on the party menu ("The party menu": Field moves; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
