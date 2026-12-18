@@ -53,9 +53,11 @@
 // finished: walked from CINNABAR, BILL was gone and the ferry wanted the TRI-PASS).
 // 1.1.20 = the quick battle is 4 a side: Mareep joins the three starters, Bird Keeper Rod's Natu joins Falkner (a quick battle suspended before it
 // resumes 3 a side).
+// 1.1.21 = Johto's end credits: after Lance the Hall of Fame's ROM script asks for them (special 0x12E) and waits; the HALL OF FAME (each
+// Pokemon with its cry), the ROM's own 22 credits pages under MUS-CREDITS, THE END (js/credits.js).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.20';
+export const GAME_VERSION = '1.1.21';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

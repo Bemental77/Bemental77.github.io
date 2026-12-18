@@ -26,6 +26,7 @@ import { levelUpMoves } from './units.js';                      // [story:k3] pa
 import { decodeText } from '../../pokemonarena/js/charset.js';
 import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine } from './wild_ow.js';   // [ow-wild]
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
+import { creditsPages, creditsStart, creditsFrame, creditsPress, creditsOver, pageLight } from './credits.js';   // [credits]
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -130,6 +131,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       special: (meaning) => {
         // [teach] the ROM's tutorial battle (FireRed's old man): the demonstration town.js plays -- its Pokemon read from the ROM's own routine
         if (meaning === 'catchDemo') { const mon = demo(); return mon ? { kind: 'demo', species: mon.species, level: mon.level, item: ops.catchDemo.ball, song: mon.song, text: { ...ops.catchDemo.text } } : 0; }
+        // [credits] the Hall of Fame's GameClear: the end credits (credits.js), played by this story mode; the ROM script waits for them
+        if (meaning === 'credits') return ops.credits && pages().length ? { kind: 'credits' } : 0;
         if (meaning !== 'starter' || !starters || !ops.starterVars) return 0;
         return { kind: 'choice', choice: 'starter', values: starters.species.slice(), def: 0, noB: 1, give: starters.level || 5, sets: [[ops.starterVars.species, 'value'], [ops.starterVars.index, 'index']] };
       },
@@ -621,6 +624,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       else if (e.type === 'menu') c.owMenu = { cur: 0 };
       else if (e.type === 'chronicle') openChron(c, 'ow');
       else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id, region: id });
+      else if (e.type === 'credits') startCredits(c, fx);                                // [credits]
       else if (e.type === 'seen') fx.push({ type: 'storyBeat', beat: e.beat });
       else if (e.type === 'stop') fx.push({ type: 'storyStop', pc: e.pc, op: e.op });
     }
@@ -784,10 +788,41 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     c.ow = r.ow; c.chron = r.back; c.scene = 'chron';
   }
 
+  /* ---- [credits] THE END CREDITS (credits.js): the Hall of Fame's special 0x12E waits (town.js ow.credits) while they play over the overworld ---- */
+  let pagesMemo = null;
+  const pages = () => (pagesMemo || (pagesMemo = ops.credits ? creditsPages(rom, ops.credits) : []));
+  function startCredits(c, fx) {
+    const roster = c.run && Array.isArray(c.run.roster) ? c.run.roster : [];
+    c.owCredits = creditsStart(roster.map((m) => ({ species: m.species, level: m.level, name: m.nick || speciesName(m.species) })));
+    c.owMenu = null; c.owNote = null;
+    fx.push({ type: 'credits', region: id, party: c.owCredits.mons.length, pages: pages().length });
+  }
+  function creditsTick(c, held, api, fx) {
+    const ev = creditsFrame(c.owCredits, held, pages().length);
+    for (const e of ev) if (e.type === 'cry') fx.push({ type: 'owAudio', kind: 'cry', id: e.species, region: id });
+    creditsCheck(c, api, fx);
+  }
+  /** the credits over: the ROM script goes on (waitstate) from where it waited -- releaseall, end, the chapter done */
+  function creditsCheck(c, api, fx) {
+    if (!creditsOver(c.owCredits)) return;
+    c.owCredits = null;
+    fx.push({ type: 'creditsEnd', region: id });
+    if (c.ow) c.ow.credits = false;                                   // the next frame's tick resumes the wait
+  }
+  function creditsView(c, api) {
+    const st = c.owCredits, P = pages(), pg = st.phase === 'roll' ? P[st.page] || [] : [];
+    const words = { fame: api.word('creditsFame'), end: api.word('creditsEnd'), lv: api.word('creditsLv') };
+    return { phase: st.phase, t: st.t, i: st.i, mons: st.mons.map((m) => ({ ...m })), player: names(c).player, words,
+      page: st.page, pages: P.length, light: st.phase === 'roll' ? pageLight(st.t) : 16,
+      lines: pg.map((e) => ({ title: e.title, text: e.addr > 0 ? textAt(e.addr) : '' })),
+      walker: st.mons.length ? st.mons[st.page % st.mons.length].species : 0 };
+  }
+
   /* ---- entry points ---- */
   function press(c, action, api, fx) {
     const S = bind(c, api, fx);
     if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
+    if (c.owCredits) { creditsPress(c.owCredits, action, pages().length); creditsCheck(c, api, fx); return; }   // [credits] the credits own the buttons
     if (c.scene === 'card') { if ((action === 'a' || action === 'start' || action === 'b') && c.card.t >= CARD_MIN) { const then = c.card.then; c.card = null; if (then === 'world') api.toWorld(false); else c.scene = 'ow'; } return; }
     if (c.scene === 'chron') { chronPress(c, action, api, fx); return; }
     if (c.owNote) { if (action === 'a' || action === 'b' || action === 'start') c.owNote = null; return; }
@@ -827,6 +862,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     const S = bind(c, api, fx);
     if (c.scene === 'card') { c.card.t++; return; }
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
+    if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
     handle(c, town.tick(c.ow, S, held), api, fx);
     if (c.replay && c.ow && !town.running(c.ow) && !c.ow.pending && c.ow.fade.level === 0) replayEnd(c);
@@ -916,6 +952,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         v.hits = rows.map((_, i) => ({ kind: 'owrow', i, x: M.x, y: M.y + i * M.pitch, w: M.w, h: M.pitch }));   // a tap on a row picks it
       }
       if (c.owNote) v.owNote = c.owNote.lines || [c.owNote.text];
+      if (c.owCredits) v.owCredits = creditsView(c, api);           // [credits]
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
       v.replaying = !!c.replay;
@@ -928,5 +965,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), openMenu, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, trainerBeaten, trainerSpec };
+    state: SOf, stops: () => stops.slice(), openMenu, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, trainerBeaten, trainerSpec };
 }

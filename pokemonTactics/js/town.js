@@ -684,6 +684,7 @@ export function createTown(env) {
       else if (w.kind === 'stop') { ow.events.push({ type: 'stop', pc: w.pc, op: w.op }); vm.resume(); end(ow); }
       else if (w.kind === 'warp') { vm.resume(); end(ow); }
       else if (w.kind === 'demo') startDemo(ow, w);                         // [teach]
+      else if (w.kind === 'credits') { ow.credits = true; ow.events.push({ type: 'credits' }); }   // [credits] the story plays them (story_mode.js); the wait ends when it clears ow.credits
     } else end(ow);
   }
   function end(ow) {
@@ -743,6 +744,7 @@ export function createTown(env) {
       case 'delay': case 'sound': return ow.delay <= 0;
       case 'door': return !ow.door || ow.door.t <= 0;
       case 'demo': return !ow.demo;                                     // [teach] the demonstration has ended
+      case 'credits': return !ow.credits;                               // [credits] the end credits have ended
       default: return false;
     }
   }
@@ -854,7 +856,7 @@ export function createTown(env) {
         if (w) {
           if (w.kind === 'move') instantMoves(o2);
           if (w.kind === 'fade') o2.fade.level = o2.fade.target;
-          o2.delay = 0; if (o2.door) o2.door.t = 0; if (o2.demo) clearDemo(o2);
+          o2.delay = 0; if (o2.door) o2.door.t = 0; if (o2.demo) clearDemo(o2); o2.credits = false;   // [credits]
           if (o2.msg) { const sc = screensOf(o2); o2.msg.sc = sc.length - 1; o2.msg.ch = screenLen(sc[sc.length - 1]); }
           vmOf(o2, S2).resume();
         }
@@ -871,6 +873,7 @@ export function createTown(env) {
     for (let n = 0; n < 400 && running(ow); n++) {
       const w = ow.vm.wait;
       if (w && (w.kind === 'choice' || w.kind === 'battle')) { if (w.kind === 'choice' && ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); } break; }
+      if (w && w.kind === 'credits') break;                             // [credits] START skips the scene up to the credits; they have their own START
       if (w) {
         if (w.kind === 'move') instantMoves(ow);
         if (w.kind === 'fade') ow.fade.level = ow.fade.target;
@@ -917,6 +920,7 @@ export function createTown(env) {
       if (w.kind === 'move') instantMoves(ow);
       if (w.kind === 'fade') ow.fade.level = ow.fade.target;
       ow.delay = 0; if (ow.door) ow.door.t = 0; if (ow.demo) clearDemo(ow);   // [teach]
+      ow.credits = false;                                               // [credits] a headless run plays no credits
       if (ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); }
       vmOf(ow, S).resume(); advance(ow, S);
     }
