@@ -50,7 +50,7 @@ export function createGenre(env, api) {
   const typesOf = env.combat && env.combat.typesOf ? env.combat.typesOf : () => [];
 
   function fresh(m) {
-    m.gx = { speed: speedOf(env.speed || DEFAULT_SPEED), anim: animOf(env.anim), tick: env.tick !== false, danger: false, dk: null, dc: null, wheel: TW.fresh(), confirm: null, rw: null, fastUntil: 0, timeUp: 0, log: null, hold: 0, holdOk: false, list: 0 };
+    m.gx = { speed: speedOf(env.speed || DEFAULT_SPEED), anim: animOf(env.anim), tick: env.tick === true, danger: false, dk: null, dc: null, wheel: TW.fresh(), confirm: null, rw: null, fastUntil: 0, timeUp: 0, log: null, hold: 0, holdOk: false, list: 0 };
   }
   const gx = (m) => { if (!m.gx) fresh(m); return m.gx; };
   /** The timing table at this moment: the setting, or 4x while B is held in the enemy phase (SKIP stays SKIP). */
@@ -77,7 +77,7 @@ export function createGenre(env, api) {
     const g = gx(m);
     // (integration, tfix-all) OPTIONS: SPEED, ANIM and CLICK on a page of their own (Fire Emblem's Options), so the map menu keeps nine rows at the 16 px pitch
     if (g.sub === 'opt') return [{ id: 'gxSpeed', label: speedLabel(g.speed), disabled: false }, { id: 'gxAnim', label: word(ANIM_WORD[animOf(g.anim)]), disabled: false },
-      { id: 'gxTick', label: word(g.tick === false ? 'txTickOff' : 'txTickOn'), disabled: false }, base.find((r) => r.id === 'back')];
+      { id: 'gxTick', label: word(g.tick === true ? 'txTickOn' : 'txTickOff'), disabled: false }, base.find((r) => r.id === 'back')];
     const rows = [base.find((r) => r.id === 'end'), { id: 'gxUnits', label: word('txUnits'), disabled: false }, { id: 'gxStatus', label: word('status'), disabled: false }];
     rows.push({ id: 'gxMap', label: word('txMap'), disabled: false });                                     // the whole stage at a glance
     rows.push({ id: 'gxDanger', label: word(g.danger ? 'txDangerHide' : 'txDangerShow'), disabled: false });   // what choosing it DOES (touch has no SELECT: the same toggle)
@@ -104,7 +104,7 @@ export function createGenre(env, api) {
     if (id === 'gxDanger') { g.danger = !g.danger; g.dk = null; refreshDanger(m); fx.push({ type: 'danger', on: g.danger }); m.mode = 'free'; m.menu = null; return true; }
     if (id === 'gxSpeed') { g.speed = nextSpeed(g.speed, 1); fx.push({ type: 'speed', value: g.speed }); return true; }
     if (id === 'gxAnim') { g.anim = nextAnim(g.anim, 1); fx.push({ type: 'anim', value: g.anim }); return true; }
-    if (id === 'gxTick') { g.tick = g.tick === false; fx.push({ type: 'tick', value: g.tick }); return true; }
+    if (id === 'gxTick') { g.tick = g.tick !== true; fx.push({ type: 'tick', value: g.tick }); return true; }
     if (id === 'gxRetreat') { g.confirm = { what: 'retreat', cur: 1 }; m.mode = 'gxConfirm'; m.menu = null; return true; }
     if (id === 'gxRewind') {
       if (!(g.wheel.charges > 0 && TW.depth(g.wheel) > 0)) return true;
@@ -183,7 +183,7 @@ export function createGenre(env, api) {
       const rows = api.mapRows(m), r = rows[m.menu.cursor];
       if (r && r.id === 'gxSpeed') { g.speed = nextSpeed(g.speed, action === 'left' ? -1 : 1); fx.push({ type: 'speed', value: g.speed }); return true; }
       if (r && r.id === 'gxAnim') { g.anim = nextAnim(g.anim, action === 'left' ? -1 : 1); fx.push({ type: 'anim', value: g.anim }); return true; }
-      if (r && r.id === 'gxTick') { g.tick = g.tick === false; fx.push({ type: 'tick', value: g.tick }); return true; }
+      if (r && r.id === 'gxTick') { g.tick = g.tick !== true; fx.push({ type: 'tick', value: g.tick }); return true; }
     }
     return false;
   }

@@ -288,7 +288,7 @@ export function createCampaign(host) {
     return [{ id: 'controls', label: word('controls') }, speedRow(c), encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
   function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick !== false /* (tfix-4) */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -539,7 +539,7 @@ export function createCampaign(host) {
   // [mart] end
   /* ---- the stage ---- */
   /** (tfix-4) the settings the stage's map menu shows: the battle speed, the animation setting, the cursor sound */
-  const prefs = (T, m, c) => T.setPrefs(T.setSpeed(m, speedOf(c.speed)), { anim: animOf(c.anim), tick: c.ctick !== false });
+  const prefs = (T, m, c) => T.setPrefs(T.setSpeed(m, speedOf(c.speed)), { anim: animOf(c.anim), tick: c.ctick === true });
   /** [track-b] The battle record of pending p with these deployed members on this seed: what FIGHT begins and what PREPARATIONS' map shows (the same
    *  record, so the peek is the battle). The support ranks (support.js) ride on the deployed members (member.bond, by slot). */
   function battleOf(c, p, deploy, seed) {
@@ -1729,7 +1729,7 @@ export function createCampaign(host) {
       // [genre:campaign] begin -- SPEED set in a battle is the setting; RETREAT / TIME UP leave the stage as a loss's BACK does (the roster comes back as it went in: RULES.md)
       if (e.type === 'speed') c.speed = speedOf(e.value);
       if (e.type === 'anim') c.anim = animOf(e.value);
-      if (e.type === 'tick') c.ctick = e.value !== false;
+      if (e.type === 'tick') c.ctick = e.value === true;
       // the quick battle's RETREAT (its map menu, confirmed): the battle is given up and its suspend dropped (boot.js: effect quickQuit), back on the title
       if (e.type === 'retreat' && c.scene === 'quick') { fx.push(e, { type: 'quickQuit' }); c.scene = 'title'; c.inner = null; c.quickSave = null; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'quick')); return { model: c, effects: fx }; }
       if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { const b = c.battle; keepBag(c); /* [mart] */ const kept = keepOnLoss(c); /* [catch] */ fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); keptScreen(c, kept, 'world', fx); return { model: c, effects: fx }; }

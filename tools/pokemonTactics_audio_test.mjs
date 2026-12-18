@@ -218,7 +218,7 @@ if (JR) {
 }
 
 /* ---------------------------------------------------------------- 3. menus, the SOUND rows, the settings key */
-c.eq([A.menuSound('down', true, true), A.menuSound('down', true, false), A.menuSound('a', true, false), A.menuSound('b', true, true), A.menuSound('a', false, true)], ['se_cursor', null, 'se_select', 'se_back', null], 'menu sounds: cursor only in a menu, select on A, back on B, nothing when nothing changed');
+c.eq([A.menuSound('down', true, true), A.menuSound('down', true, false), A.menuSound('a', true, false), A.menuSound('b', true, true), A.menuSound('a', false, true)], [null, null, 'se_select', 'se_back', null], 'menu sounds: a D-pad move is silent (1.1.6), select on A, back on B, nothing when nothing changed');
 c.eq(WORDS.sound, 'SOUND', 'the SOUND row is a ledger word');
 { const t = C.view(C.init({ seed: 1 })); const rows = t.title.menu.rows.map((r) => r.id); c.eq(rows[rows.length - 1], 'options', 'the title ends with OPTIONS (F98: the title keeps 7 rows at most)');
   let o = C.init({ seed: 1 }); while (C.titleRows(o)[o.cur].id !== 'options') o = C.press(o, 'down').model; o = C.press(o, 'a').model;
