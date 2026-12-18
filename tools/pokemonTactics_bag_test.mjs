@@ -20,6 +20,7 @@ const { WORDS, isLedgerText, word } = await tmod('words.js');
 const { POCKET, POCKET_ORDER } = await tmod('items.js');
 const { encodeSave, decodeSave } = await tmod('progress.js');
 const { OW_MENU } = await tmod('story_mode.js');
+const { createBagArt } = await tmod('bag_rom.js');   // [bag-rom]
 
 const sg = readRom(), L = romLines(sg);
 /* ---- 1. the ROM's bag lines are where they are pinned ---- */
@@ -55,6 +56,15 @@ const at = (m) => { const v = C.view(m); return v.side ? v.side.item : 0; };
   c.eq([m.scene, m.bagUi.pocket, C.view(m).header], ['bag', first, PN(first)], 'the BAG opens on the first pocket that holds something, its ROM name in the header');
   c.ok(C.view(m).arrows, 'the header has its pocket arrows');
   png(G.render(m), 'pocket-first');
+  // [bag-rom] SoulGold's own bag screen: its two background layers and the bag picture, read from the ROM, under the list
+  {
+    const A = createBagArt(sg), scr = A.screen(), b0 = A.bag(0);
+    c.ok(scr && scr.width === 240 && scr.height === 160, 'the ROM bag screen reads (two smol tilemaps over 80 smol tiles)', J(scr && [scr.width, scr.height]));
+    c.ok(b0 && b0.width === 64 && [0, 1, 2, 3, 4, 5].every((k) => A.bag(k)), 'the ROM bag picture reads: six 64 x 64 frames', J(b0 && b0.width));
+    const fr = G.render(m).rgba, same = (x0, y0, w, hh) => { for (let y = y0; y < y0 + hh; y++) for (let x = x0; x < x0 + w; x++) for (let k = 0; k < 3; k++) if (fr[(y * 240 + x) * 4 + k] !== scr.rgba[(y * 240 + x) * 4 + k]) return false; return true; };
+    c.ok(same(0, 100, 106, 2) && same(108, 4, 128, 4) && same(0, 0, 240, 3), 'the screen is drawn from those ROM layers (the windows\' edges, pixel for pixel)');
+    c.ok(C.view(m).rom && C.view(m).rom.frame >= 1 && C.view(m).rom.frame < 6, 'the bag picture\'s frame follows the pocket', J(C.view(m).rom));
+  }
   const visited = [m.bagUi.pocket];
   for (let i = 0; i < 7; i++) { m = see(C.press(m, 'right').model); visited.push(m.bagUi.pocket); }
   c.eq(visited, POCKET_ORDER.slice(), 'RIGHT walks the eight ROM pockets in the kit\'s order');

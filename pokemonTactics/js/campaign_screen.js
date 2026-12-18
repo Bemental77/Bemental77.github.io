@@ -41,7 +41,7 @@ import { tintFrame } from './daynight.js';                           // (daynigh
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
 export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null, bagArt = null }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -114,6 +114,50 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   function header(f, text, x = 8, w = 156) {
     ui.drawWindow(f, x, 6, w, 14);
     h.text(f, h.fitFont(text, w - 4), text, x + 2, 5);
+  }
+  /** [bag-rom] SoulGold's bag screen (bag_rom.js): its two ROM layers, the ROM bag (one frame per pocket), the pocket's name in the ROM's top-left
+   *  window between the arrows, the list in the ROM's right window, the item's ROM icon in the icon box and its ROM description in the box below.
+   *  Without the ROM's bytes the same windows are drawn plainly, in the same places (the taps do not move). */
+  function romBag(f, v) {
+    const scr = bagArt ? bagArt.screen() : null;
+    if (scr) f.blit(scr.width, scr.height, scr.rgba, 0, 0);
+    else { bg(f, 0); ui.drawWindow(f, 33, 10, 62, 13); ui.drawWindow(f, 110, 10, 124, 146); ui.drawWindow(f, 5, 68, 28, 28); ui.drawWindow(f, 4, 104, 98, 52); }
+    const bag = bagArt ? bagArt.bag(v.rom.frame) : null;
+    if (bag) f.blit(bag.width, bag.height, bag.rgba, 40, 25);
+    if (v.arrows) { pocketArrow(f, 24, 13, -1); pocketArrow(f, 100, 13, 1); }
+    const hf = h.fitFont(v.header, 60, ['normal', 'small', 'smallNarrow']);
+    h.textCentre(f, hf, h.fitText(hf, v.header, 60), 64, 8);
+    const L = v.list;
+    L.rows.forEach((r, i) => {
+      const y = L.y + i * L.pitch, on = L.top + i === L.cursor;
+      const col = r.moving ? TEXT.red : r.grey ? ui.COL.line : TEXT.dark;
+      const cw = h.width('smallNarrow', r.count), room = L.w - 12 - cw - 3;
+      const nf = h.fitFont(r.name, room, ['small', 'smallNarrow']);
+      h.text(f, nf, h.fitText(nf, r.name, room), L.x + 9, y - 3, col);
+      h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, col);
+      if (on) h.text(f, 'small', '{CURSOR}', L.x, y - 3);
+    });
+    if (L.empty) h.textCentre(f, 'small', L.empty, L.x + L.w / 2, L.y + 40, ui.COL.line);
+    if (v.chip) h.chip(f, v.chip, v.chip.label, v.chip.on);
+    const S = v.side || {};
+    const big = items && S.item ? items.icon(S.item) : null;
+    if (big) f.blit(big.width, big.height, big.rgba, 7, 70);
+    if (S.tag) h.textCentre(f, 'smallNarrow', h.fitText('smallNarrow', S.tag, 64), 72, 86, S.grey ? ui.COL.line : TEXT.dark);
+    if (!v.msg && !v.ask) {                                                  // the ROM description: its own lines, re-wrapped only where one is too wide
+      const words = v.rom.desc.join(' ').split(/\s+/).filter(Boolean);
+      let lines = null, font = 'normal';
+      for (const fo of ['normal', 'small', 'smallNarrow']) {
+        const out = []; let cur = '';
+        for (const w of words) { const t = cur ? cur + ' ' + w : w; if (h.width(fo, t) <= 98 || !cur) cur = t; else { out.push(cur); cur = w; } }
+        if (cur) out.push(cur);
+        const rom = v.rom.desc.every((l) => h.width(fo, l) <= 98) && v.rom.desc.length <= 4;
+        lines = rom ? v.rom.desc : out; font = fo;
+        if (lines.length <= 4) break;
+      }
+      lines.slice(0, 4).forEach((l, i) => h.text(f, font, h.fitText(font, l, 100), 4, 102 + i * 13));
+    }
+    if (v.msg) h.drawMessage(f, v.msg);
+    if (v.qty) { const q = v.qty; ui.drawWindow(f, q.x, q.y, q.w, q.h); h.textRight(f, 'normal', q.text, q.x + q.w - 2, q.y - 1); }
   }
   /** [bag] a pocket arrow: a 4 x 7 triangle in the text colour (the ROM font has no left arrow), pointing `d` (-1 left, 1 right) */
   function pocketArrow(f, x, y, d) {
@@ -754,6 +798,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       case 'pcb': if (v.pcb) drawPcBox(f, v.pcb, { ui, h, bg: (fr) => bg(fr, 0), wall: pcWall ? (k) => pcWall(v.zone || v.region, k) : null, tick: v.tick | 0 }); break;   // (pc)
       case 'dex': if (v.dex) drawDex(f, v.dex, { ui, h, bg: (fr) => bg(fr, 0), art, ball: ui0.ballRGBA ? (fr) => ui0.ballRGBA(1, fr) : null, region: regionOfView(v), tick: v.tick | 0 }); break;   // (dex)
       case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
+        if (v.rom && v.list) { romBag(f, v); break; }                       // [bag-rom] SoulGold's own bag screen
         bg(f, 0);
         if (v.arrows) {                                                     // [bag] the ROM pocket's name between the ROM font's arrows (LEFT / RIGHT)
           ui.drawWindow(f, 8, 6, 150, 14);

@@ -92,7 +92,7 @@ function teachFlow(C, m, G, tag, shots) {
   m = bagGoTo(C, m, tm.item);
   const vs = C.view(m);
   c.eq([vs.side.tag, vs.side.grey], [word('teachTag'), false], 'its side panel says TEACH');
-  c.eq(vs.msg.join(' ').replace(/\s+/g, ' '), String(pack.moves[tm.move].desc).replace(/\s+/g, ' ').trim(), 'its description is the ROM move\'s');
+  c.eq(vs.rom.desc.join(' ').replace(/\s+/g, ' '), String(pack.moves[tm.move].desc).replace(/\s+/g, ' ').trim(), 'its description is the ROM move\'s');
   png(G.render(m), 'johto-bag-tm');
   // NO: back to the list, nothing spent
   let f = teachFlow(C, m, G, 'johto', true); m = f.m;
