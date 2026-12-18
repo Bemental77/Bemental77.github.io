@@ -127,7 +127,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
         return !!canFight(tid, o.script);
       },
       encounterMusic: (tid) => encounterMusic(tid) | 0,
-      mins: () => (cur0.mins ? cur0.mins() | 0 : 0),   // (berry) the device's clock in minutes: the berry trees grow by it
+      mins: () => (cur0.mins ? cur0.mins() | 0 : 0),
+      // (trade) the party screen of an in-game trade (each member's name: its nickname or its species) and the trade itself (trade.js: an entry)
+      roster: () => (cur && cur.c.run && Array.isArray(cur.c.run.roster) ? cur.c.run.roster.map((m) => ({ species: m.species, level: m.level, label: m.nick || speciesName(m.species) })) : []),
+      trade: (slot, e) => { if (cur && !cur.replay && cur0.tradeIn) { const nick = e.nickAt > 0 ? textAt(e.nickAt) : ''; cur0.tradeIn(slot, e.species, nick, e.held > 0 ? bagItem(e.held) : 0); } },   // (berry) the device's clock in minutes: the berry trees grow by it
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {

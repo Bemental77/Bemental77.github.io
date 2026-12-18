@@ -32,6 +32,7 @@
 
 import { FIELD_FX } from './field_fx.js';
 import { BERRY_ROM } from './berry.js';   // (berry)
+import { TRADE_ROM } from './trade.js';   // (trade)
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -162,7 +163,7 @@ export const OPS_EMER = Object.freeze({
    *  (showmonpic var 0x40B8) -- the hack's own starter screen (INFERRED from that script). The site answers it with its own choice of the region's
    *  three starters (story.manifest.json); the chosen species goes into var 0x40B8 and its index into var 0x4023, the var the Cherrygrove rival's
    *  script reads to pick his trainer (0, 1, 2 -> the manifest's rival trainers for Chikorita, Cyndaquil, Totodile: INFERRED from that script). */
-  natives: Object.freeze({ 0x8234f55: 'starter' }),
+  natives: Object.freeze({ 0x8234f55: 'starter', 0x810037d: 'choosePartyMon' /* (trade) ChoosePartyMon: the party screen (read where the trade scripts call it) */ }),
   starterVars: Object.freeze({ species: 0x40b8, index: 0x4023 }),
   textCodes: Object.freeze({ player: 1, str1: 2, str2: 3, str3: 4, rival: 6, scroll: 0xfa, box: 0xfb, line: 0xfe, ext: 0xfc, buf: 0xfd, end: 0xff,
     extLen: Object.freeze([1, 2, 2, 2, 4, 2, 2, 1, 2, 1, 1, 3, 2, 2, 2, 1, 3, 2, 2, 2, 2, 1, 1, 1, 1]) }),
@@ -178,7 +179,11 @@ export const OPS_EMER = Object.freeze({
     // the watering animation (nothing here)
     0x34: 'berryData', 0x35: 'berryName', 0x36: 'berryCount', 0x37: 'berryChoose', 0x38: 'berryPlant', 0x39: 'berryPick', 0x3a: 'berryClear',
     0x3b: 'berryWater', 0x3c: 'berryHave', 0x235: 'mulchHave', 0x236: 'mulchChoose', 0x237: 'mulchPut', 0x23c: 'berryCanWater',
-    0x17e: 'berryNone', 0x17f: 'berryNone', 0x69: 'berryNone' }),
+    0x17e: 'berryNone', 0x17f: 'berryNone', 0x69: 'berryNone',
+    // (trade) the in-game trade script's specials (gSpecials, each routine read: trade.js): GetInGameTradeSpeciesInfo, CreateInGameTradePokemon, the
+    // trade scene, the species in the chosen party slot
+    0x115: 'tradeInfo', 0x116: 'tradeMake', 0x117: 'tradeScene', 0x118: 'tradeSpecies' }),
+  trades: TRADE_ROM.emer,                      // (trade) the in-game trade table (trade.js)
   berry: BERRY_ROM.emer,                       // (berry) the berry trees' ROM numbers (berry.js)
   // [story:johto-2] begin -- THE FIELD MOVES (site rule, RULES.md "Story": HMs are key items): `checkpartymove move` answers "a Pokemon knows it"
   //   when the bag holds the HM the ROM's own gift script gave and the badge flag is set (tactics roster slots are not the game's move slots). The move

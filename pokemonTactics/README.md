@@ -764,6 +764,9 @@ checks both and that no other file of the game writes the number.
   put mulch down first, water it with the SQUIRTBOTTLE, and it grows by the device's clock through the ROM's stages (planted, sprouted, taller,
   flowering, berries), each drawn with the ROM's own pictures. Watering gives more berries. RULES.md "Berry trees". Test:
   `node tools/pokemonTactics_berry_test.mjs`.
+- **v1.1.32** (2026-12-18): IN-GAME TRADES. The people in Johto and Kanto who offer a Pokémon of theirs for one of yours now trade: say yes, pick the
+  Pokémon they asked for from your party, and theirs joins you at the same level with its own nickname and held item. RULES.md "In-game trades".
+  Test: `node tools/pokemonTactics_trade_test.mjs`.
 
 ## v1
 

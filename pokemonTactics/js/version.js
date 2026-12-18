@@ -65,9 +65,10 @@
 // 1.1.29 = the HALL OF FAME's records: the party recorded at the Hall of Fame, the PC's HALL OF FAME row at every Center.
 // 1.1.30 = FISHING: the ROM's rods, dots, bite odds and lines; A facing water casts; the fishing table's Pokemon on the hook.
 // 1.1.31 = BERRY TREES: SoulGold's trees picked, planted, mulched and watered; they grow by the device's clock in the ROM's stages.
+// 1.1.32 = IN-GAME TRADES: SoulGold's and Ultra Violet's traders take the Pokemon they ask for from the party and give theirs, nickname and held item.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.31';
+export const GAME_VERSION = '1.1.32';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

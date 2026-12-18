@@ -1430,6 +1430,23 @@ SoulGold's 54 berry-tree objects (graphics id 60, the tree's id in the object's 
 
 Test: `node tools/pokemonTactics_berry_test.mjs`.
 
+## In-game trades (2026-12-18, v1.1.32; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's trade scripts (the people who offer a Pokemon of theirs for one of yours) run unchanged; their specials (0x115 .. 0x118) and the party
+screen they open (native 0x810037D) are answered from the ROM's trade table, which `js/trade.js` reads. Kanto's (Ultra Violet: specials 0xFC,
+0x9F, 0xFF, 0xFD, 0xFE; its own trade table) the same way.
+
+| | Rule | Source |
+|---|---|---|
+| The trades | each ROM's table (SoulGold 15, Ultra Violet 9): each a nickname, the species offered, its held item and the species asked for | ROM (sIngameTrades) |
+| Asking | the trader's own lines; NO (or B on the party screen) is "Aww..." | ROM script |
+| The party screen | the roster listed by name (a nickname where it has one) over the field; the ROM opens its party screen | **site choice** (the list) |
+| The check | the ROM's own: the species in that slot must be the one asked for, else the trader's "That doesn't look like a ..." | ROM script |
+| The trade | the member in that slot leaves; the trade's Pokemon joins in its place at the same level, with its ROM nickname and held item; the dex marks it caught; the script's flag is set, so the trader asks after it from then on | ROM (CreateInGameTradePokemon), **site choice** (the site's member: its own moves for that level) |
+| Left out | the trade scene (the Pokemon crossing the screen), its original trainer, IVs, nature and ribbons | **site choice** |
+
+Test: `node tools/pokemonTactics_trade_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1468,6 +1485,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.29**: the HALL OF FAME's records ("The Hall of Fame"; no rule changes in battle).
 - **v1.1.30**: FISHING with the ROM's rods ("Fishing"; no rule changes in battle).
 - **v1.1.31**: BERRY TREES ("Berry trees"; no rule changes in battle).
+- **v1.1.32**: IN-GAME TRADES ("In-game trades"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

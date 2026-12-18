@@ -206,6 +206,18 @@ export function createCampaign(host) {
       // you may deploy, at most WILD_MAX: the world map's wild-battle rule), on the field cut round the player
       encMode() { return ENC_MODES.includes(c.enc) ? c.enc : 'rom'; },
       hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
+      // (trade) an in-game trade: the member in that party slot leaves, the trade's Pokemon joins in its place at the same level (its nickname, its
+      // held item where the pack has it); the dex marks it seen and caught
+      tradeIn(slot, species, nick, held) {
+        const r = c.run, m0 = r && r.roster[slot];
+        if (!m0 || !pack.species[species]) return false;
+        const m = newMember(pack, species, m0.level | 0 || 1);
+        if (typeof nick === 'string' && nick.length >= 1 && nick.length <= NICK_MAX) m.nick = nick;
+        if (held > 0 && pack.items && pack.items[held]) m.held = held;
+        r.roster[slot] = m;
+        if (SHOP) { const d = dexOf(r); d.seen = [...new Set([...d.seen, species])].sort((a, b) => a - b); d.caught = [...new Set([...d.caught, species])].sort((a, b) => a - b); r.dex = d; }
+        return true;
+      },
       mins() { return Number.isInteger(c.mins) ? c.mins : Math.floor(Date.now() / 60000); },   // (berry) the clock the berry trees grow by (a test sets c.mins)
       repelOffText() { const id = repelItem(); return SHOP && id ? SHOP.field('repelOff', [kit.info(id).name]) : ''; },
       openBag() { if (c.run) openBag(c, 'ow'); },

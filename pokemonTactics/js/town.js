@@ -15,7 +15,8 @@
 // env = { rom, ops (story_contract.js OpsTable), world (world_frlg.js / world_rom.js shape: map(g, n)), names() -> { player, rival },
 //         hooks: { givemon(species, level, item) -> u16, item(op, id, n) -> u16, special(meaning, id) -> u16, party() -> n, name(kind, id) -> text },
 //                  canSpot(tb, obj) -> bool (may this trainer spot the player now; absent = no trainer sight), encounterMusic(trainerId) -> ROM song id,
-//                  mins() -> the clock in minutes (berry.js: the berry trees grow by it) },
+//                  mins() -> the clock in minutes (berry.js: the berry trees grow by it), roster() -> [{ species, level, label }] and
+//                  trade(slot, trade) (trade.js: the in-game trades) },
 //         beats: { match(map, trig, addr) -> [beatId] } }
 //
 // THE RULES ARE THE GAME'S where they matter to the story (pokefirered src/field_control_avatar.c, event_object_movement.c, fieldmap.c):
@@ -55,6 +56,7 @@ import { createVm, newRec, varGet, varRaw, varSet, flagGet, flagSet, VAR } from 
 import { textScreens, screenLen, FAST, TEXT_RATE } from './scene_screen.js';
 import { FLDEFFOBJ, fxTemplate, animAt, animLength, behaviours, subOf, ELEV_PRIO } from './field_fx.js';
 import { newBerryState, advance as berryGrow, treeOf, treeData, plant, mulch, water, clear, itemOfBerry, berryOfItem, itemNameAt, STAGE } from './berry.js';   // (berry)
+import { tradeAt } from './trade.js';   // (trade)
 import { demoStart, demoFrame, demoPress, demoOver, demoBall, DEMO_STEPS } from './catch_demo.js';   // [teach] the ROM's catching demonstration
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
@@ -335,6 +337,7 @@ export function createTown(env) {
           return 0;
         }
         if (ops.berry && /^(berry|mulch)/.test(meaning)) return berrySpecial(ow, S, R, meaning, this);   // (berry) the berry trees
+        if (ops.trades && (/^trade/.test(meaning) || meaning === 'choosePartyMon')) return tradeSpecial(ow, S, R, meaning);   // (trade) the in-game trades
         const r = dry ? 0 : hooks.special ? hooks.special(meaning, id) : 0;
         return r && typeof r === 'object' ? r : r | 0;                       // an object: a wait (the starter choice the native screen was)
       },
@@ -394,6 +397,32 @@ export function createTown(env) {
     return { b: t ? t.b : 0, st: t ? t.st : 0 };
   }
   // (berry) end
+  // (trade) begin -- the in-game trade script's specials (trade.js): the trade is VAR 0x8005 (the script's own setvar); the party screen is a list of
+  // the roster (hooks.roster) answered into VAR 0x8004 (0xFF: B); the trade itself is the story mode's (hooks.trade: the member in that slot
+  // becomes the trade's Pokemon). The party screen is only shown where a trade script asked for it (ChoosePartyMon's other callers stay as before)
+  function tradeSpecial(ow, S, R, meaning) {
+    const T = ops.trades, V = T.vars;
+    if (meaning === 'tradeInfo') {
+      const e = tradeAt(rom, T, varGet(S, V.trade));
+      if (!e) return 0;
+      ow.trade = { k: e.k, entry: R.entry };
+      R.bufs[0] = { species: e.wants }; R.bufs[1] = { species: e.species };
+      return e.wants;
+    }
+    if (!ow.trade || ow.trade.entry !== R.entry) return 0;   // only inside the trade script that asked
+    const roster = hooks.roster ? hooks.roster() : [];
+    if (meaning === 'choosePartyMon') {
+      varSet(S, V.pick, 0xff);
+      if (!roster.length) return 0;
+      return { kind: 'choice', choice: 'dyn', list: 'party', x: 0, y: 0, noB: false, def: 0, values: roster.map((_m, i) => i), labels: roster.map((m) => m.label), sets: [[V.pick, 'value']] };
+    }
+    const slot = varGet(S, V.slot), m = roster[slot];
+    if (meaning === 'tradeSpecies') return m ? m.species : 0;
+    const e = tradeAt(rom, T, meaning === 'tradeMake' ? varGet(S, V.trade) : ow.trade.k);
+    if (meaning === 'tradeMake' && e && m) { if (hooks.trade) hooks.trade(slot, e); ow.events.push({ type: 'trade', k: e.k, slot }); }
+    return 0;                                              // the trade scene: not drawn
+  }
+  // (trade) end
   const vmOf = (ow, S) => createVm({ rom, ops, state: S, host: hostFor(ow, S), rec: ow.vm });
 
   /* ---- movement scripts ---- */
@@ -727,7 +756,7 @@ export function createTown(env) {
       if (w.kind === 'delay') ow.delay = w.frames;
       else if (w.kind === 'sound') ow.delay = w.frames;
       else if (w.kind === 'choice') {
-        ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}), ...(w.texts ? { texts: w.texts.slice() } : {}) };   // [story:parts] texts: a dynmultichoice's ROM rows
+        ow.choice = { kind: w.choice, cur: w.def | 0, list: w.list, x: w.x, y: w.y, noB: !!w.noB, ...(w.values ? { values: w.values.slice(), n: w.values.length } : {}), ...(w.texts ? { texts: w.texts.slice() } : {}), ...(w.labels ? { labels: w.labels.slice() } : {}) };   // [story:parts] texts: a dynmultichoice's ROM rows
         const rows = w.choice === 'multi' && !w.texts ? multiRows(w.list) : null;   // [story:parts] a ROM multichoice list's rows
         if (rows) { ow.choice.texts = rows; ow.choice.n = rows.length; }
       }
