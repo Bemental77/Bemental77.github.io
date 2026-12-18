@@ -3,7 +3,7 @@
   "seed": 1,
   "note": "FNV-1a 32 of the 240x160 RGBA of each named moment (tools/pokemonTactics_screen_test.mjs). Hashes only: no pixels.",
   "frames": {
-    "title": "767eb4af",
+    "title": "49d27d88",
     "stage-message": "829d0840",
     "typing": "717ec579",
     "sendout": "803ad2aa",

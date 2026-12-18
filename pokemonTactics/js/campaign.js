@@ -53,7 +53,7 @@ import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
 import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
-import { drawExtra, ENC_MODES } from './wild_ow.js';   // [ow-wild]
+import { drawExtra, ENC_MODES, timeOfDay } from './wild_ow.js';   // [ow-wild] (daynight: timeOfDay)
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip, bagTake } from './bag.js';   // [mart] (bagTake)
 import { POCKET } from './items.js';   // [teach] a Poke Ball in the BAG
@@ -356,6 +356,8 @@ export function createCampaign(host) {
 
   /* ---- the world map ---- */
   const here = (c) => idxOf(c.run.at);
+  /** (daynight) the time of day now (wild_ow.js timeOfDay of the device's hour, or c.hour where a test sets it): SoulGold's evolution conditions */
+  const todNow = (c) => timeOfDay(Number.isInteger(c.hour) ? c.hour : new Date().getHours());
   /** Back on the map; withMenu: true = the node's menu as it opens (openMenu), a row id = the menu with the cursor back on that row (PARTY, BAG, ...). */
   function toWorld(c, withMenu = false) {
     if (c.ow && SM()) {                                               // the story: back into the overworld (a handed-off battle's result, PARTY)
@@ -719,7 +721,7 @@ export function createCampaign(host) {
     c.loot = got.length ? { items: got } : null;
     // [track-b:promote] begin -- every member that levelled up and meets a ROM evolution's site rule (promote.js) is offered it, in deploy order
     const q = [];
-    for (const r of rows) { if (!r.levelled) continue; const o = FT('held') && holdOf(c.run.roster[r.ri].held | 0) === 37 ? [] /* [t5] Everstone */ : optionsAt(pack, c.run.roster[r.ri], c.run.bag); if (o.length) { q.push({ ri: r.ri, opts: o }); r.promo = true; } }
+    for (const r of rows) { if (!r.levelled) continue; const o = FT('held') && holdOf(c.run.roster[r.ri].held | 0) === 37 ? [] /* [t5] Everstone */ : optionsAt(pack, c.run.roster[r.ri], c.run.bag, todNow(c)); if (o.length) { q.push({ ri: r.ri, opts: o }); r.promo = true; } }
     c.promo = q.length ? { q, from: 'gain', phase: 'idle', cur: 0, t: 0, pick: null } : null;
     // [track-b:promote] end
     // [track-b:support] begin -- the points this battle earned (support.js pointsOf: a hit with a partner next to the attacker), the rank-ups
@@ -1451,7 +1453,7 @@ export function createCampaign(host) {
     if (action === 'a' && B.use) { fieldUse(c, B.pick, fieldKind(B.pick), B.mcur, fx); return out(); }      // [mart] a field item on a member
     if (action === 'a') {
       // [track-b:promote] an evolution item used on a member it evolves: the PROMOTION scene (the item is used up when the evolution completes)
-      const evo = B.pick ? optionsFor(pack, c.run.roster[B.mcur], B.pick) : [];
+      const evo = B.pick ? optionsFor(pack, c.run.roster[B.mcur], B.pick, todNow(c)) : [];
       if (evo.length) { B.mode = 'list'; c.promo = { q: [{ ri: B.mcur, opts: evo }], from: 'bag', phase: 'idle', cur: 0, t: 0, pick: null }; openPromo(c, fx); return out(); }
       if (B.pick && !kit.info(B.pick).hold) { B.note = 'noEffect'; return out(); }
       const r = B.pick ? equip(c.run, B.mcur, B.pick, kit) : unequip(c.run, B.mcur);
@@ -1534,7 +1536,7 @@ export function createCampaign(host) {
       c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
       say(SHOP.field('elevated', [name(r.member.species), r.member.level]));
       fx.push({ type: 'rareCandy', member: k0, level: r.member.level });
-      const evo = optionsAt(pack, r.member, c.run.bag);
+      const evo = optionsAt(pack, r.member, c.run.bag, todNow(c));
       if (evo.length) { B.mode = 'list'; B.use = false; B.next = { ri: k0, opts: evo }; return false; }
     } else if (k === 'hp') {
       const max = STATS(m).maxHp;
@@ -2445,7 +2447,7 @@ export function createCampaign(host) {
         // [v2] a chapter card that leads to the world map (the chapter is fought from its nodes, story_mode.js card(c, a, 'world')) is drawn over the
         // world map, as every other card is drawn over its overworld (it used to be drawn on a blank white picture)
         const bg = c.scene === 'card' && c.card && c.card.then === 'world' && !c.ow && c.run ? worldView(c, { ...v, scene: 'world', hits: [] }) : null;
-        const vv = SM() ? SM().view(c, v, { word: wordOf, lines: (t) => pagesOf(t)[0] || [t] /* [ow-wild] */ }) : v;
+        const vv = SM() ? SM().view(c, v, { word: wordOf, lines: (t) => pagesOf(t)[0] || [t] /* [ow-wild] */, hour: () => (Number.isInteger(c.hour) ? c.hour : new Date().getHours()) /* (daynight) */ }) : v;
         if (bg) { delete bg.hits; delete bg.menu; delete bg.msg; delete bg.next; delete bg.preview; delete bg.wildPrev; vv.worldBg = bg; }
         // [teach] a map with a ROM wild table: for OW_WILD_T frames after it is entered (the ROM's map-name popup's moment), while nothing runs, the box
         // of who lives here and how they are met. (integration) The view key is owWildBox -- v.owWild is the [ow-wild] encounter's intro. With
