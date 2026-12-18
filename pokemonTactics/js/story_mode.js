@@ -24,7 +24,8 @@ import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { MAX_ROSTER } from './progress.js';   // [story:wild]
 import { levelUpMoves } from './units.js';                      // [story:k3] partyMove
 import { decodeText } from '../../pokemonarena/js/charset.js';
-import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine } from './wild_ow.js';   // [ow-wild]
+import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine, wildRand } from './wild_ow.js';   // [ow-wild]
+import { FISH_ROM, bestRod, rodItem, biteOdds, fishStart, fishTick, rodTable, fishPick, fishTexts, fishDot } from './fishing.js';   // (fish)
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
 import { creditsPages, creditsStart, creditsFrame, creditsPress, creditsOver, pageLight } from './credits.js';   // [credits]
 
@@ -57,7 +58,7 @@ export function trainerField(m, p, f) {
   const inR = (c) => c[0] >= x && c[0] < x + w && c[1] >= y && c[1] < y + h;
   return inR(p) && inR(f) ? { x, y, w, h } : null;
 }
-export function createStoryMode({ id, rom, ops, world, beatFile, manifest, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, fieldMove = null /* [story:full-2] */, pack = null /* [story:k3] */, encounterMusic = () => 0, canFight = () => false /* (ow-sight) */ }) {
+export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abilityIdOf = () => 0 /* (fish) a roster member's ability id */, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, fieldMove = null /* [story:full-2] */, pack = null /* [story:k3] */, encounterMusic = () => 0, canFight = () => false /* (ow-sight) */ }) {
   const B = loadBeats(beatFile);
   const stageIds = manifest.stages.map((s) => s.id);
   const stageIdx = (sid) => stageIds.indexOf(sid);
@@ -728,6 +729,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     const h = wildHeader(rom, WILD, e.map.group, e.map.num, tod);
     const enc = stepCheck(engine, W, h, { kind, beh: e.beh, mode: api.encMode ? api.encMode() : 'rom', repel: c.run.repel | 0, lead: lead(c.run).level });
     if (!enc) return false;
+    return wildStart(c, e, kind, enc, h, W, fx);
+  }
+  /** the wild battle's intro (c.owWild) for `enc` met at e's cell (a step's encounter, or (fish) the Pokemon on the hook) -> false when no field fits */
+  function wildStart(c, e, kind, enc, h, W, fx) {
     const owf = owField(world, e.map, e.x, e.y, kind, engine);
     if (!owf) return false;
     c.ow.player.walk = null;                                          // the step the held key began this frame stops: the battle starts here
@@ -738,6 +743,45 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     c.owWildTab = { table: enc.table, odds: enc.odds.slice() };
     fx.push({ type: 'owWild', species: enc.species, level: enc.level, area: enc.area, map: { ...e.map }, x: e.x, y: e.y, region: id });
     return true;
+  }
+  /* ---- (fish) FISHING: A facing water, with nothing there for the ROM's own A, casts the best rod held (fishing.js) ---- */
+  const FISHT = fishTexts(engine, rom, decodeText), FISHDOT = FISHT ? fishDot(engine, rom) : 0;
+  function fishTry(c, api, fx) {
+    if (!FISHT || !WILD || c.replay || !c.run || !c.run.roster.length || !c.ow || town.running(c.ow) || c.ow.player.walk || c.ow.pending) return false;
+    const S = cur.S, rod = bestRod(engine, S && S.items);
+    if (!rod) return false;
+    const p = c.ow.player, d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.dir], m = world.map(c.ow.map.group, c.ow.map.num);
+    if (!d || tileKind(engine, m, p.x + d[0], p.y + d[1]) !== 'water') return false;
+    const W = wildOf(S, c), tod = engine === 'emer' ? timeOfDay(api.hour ? api.hour() : 12) : 0;
+    const hd = wildHeader(rom, WILD, c.ow.map.group, c.ow.map.num, tod), sub = hd ? rodTable(hd.fish, rod) : null;
+    c.owFish = fishStart(rod, wildRand(W), !!sub);
+    fx.push({ type: 'fish', rod, item: rodItem(engine, rod), region: id });
+    return true;
+  }
+  function fishTickOw(c, api, fx) {
+    const F = c.owFish, S = cur.S, W = wildOf(S, c), ab = abilityIdOf(lead(c.run));
+    const ph = fishTick(F, engine, () => wildRand(W), biteOdds(engine, F.rod, ab));
+    if (ph) fx.push({ type: 'fish' + ph[0].toUpperCase() + ph.slice(1), rod: F.rod, region: id });
+  }
+  function fishPress(c, action, api, fx) {
+    const F = c.owFish;
+    if (!(action === 'a' || action === 'b')) return;
+    if (F.phase === 'bite') { if (action === 'a') { F.phase = 'hook'; F.t = 0; fx.push({ type: 'fishHook', rod: F.rod, region: id }); } return; }   // SoulGold: A, no time limit
+    if (F.phase === 'nibble') { c.owFish = null; return; }
+    if (F.phase !== 'hook') return;
+    const S = cur.S, W = wildOf(S, c), tod = engine === 'emer' ? timeOfDay(api.hour ? api.hour() : 12) : 0;
+    const hd = wildHeader(rom, WILD, c.ow.map.group, c.ow.map.num, tod), sub = hd ? rodTable(hd.fish, F.rod) : null;
+    c.owFish = null;
+    if (!sub) return;
+    const g = fishPick(sub, wildRand(W), wildRand(W)), p = c.ow.player;
+    wildStart(c, { map: { ...c.ow.map }, x: p.x, y: p.y }, 'water', { area: 'fish', ...g, table: sub.table, odds: sub.odds }, hd, W, fx);
+  }
+  function fishView(c) {
+    const F = c.owFish;
+    if (F.phase === 'cast') return { dots: 0, glyph: FISHDOT, dotPx: FISH_ROM[engine].dotPx, lines: [] };
+    if (F.phase === 'dots') return { dots: F.dots, glyph: FISHDOT, dotPx: FISH_ROM[engine].dotPx, lines: [] };
+    if (F.phase === 'bite') return { dots: F.dots, glyph: FISHDOT, dotPx: FISH_ROM[engine].dotPx, lines: ['', FISHT.bite || ''] };
+    return { dots: 0, glyph: FISHDOT, dotPx: FISH_ROM[engine].dotPx, lines: [F.phase === 'nibble' ? FISHT.nibble : FISHT.hook], more: true };
   }
   function wildTick(c, api, fx) {
     const w = c.owWild; w.t++;
@@ -846,7 +890,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       return;
     }
     if (c.replay && action === 'start') { replayEnd(c); return; }
-    handle(c, town.press(c.ow, S, action), api, fx);
+    if (c.owFish) { fishPress(c, action, api, fx); return; }          // (fish) the cast owns the buttons
+    const evs = town.press(c.ow, S, action);
+    if (action === 'a' && c.scene === 'ow' && !evs.length && fishTry(c, api, fx)) return;   // (fish) nothing there for the ROM's A, and water ahead
+    handle(c, evs, api, fx);
     if (c.replay && c.ow && !town.running(c.ow)) replayEnd(c);
   }
   // (teachy) + BAG after PARTY (the TEACHY TV is used from it; OW_MENU may already hold it: the overworld track's row) and HOW TO PLAY when the run has
@@ -865,6 +912,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
+    if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
     handle(c, town.tick(c.ow, S, held), api, fx);
     if (c.replay && c.ow && !town.running(c.ow) && !c.ow.pending && c.ow.fade.level === 0) replayEnd(c);
   }
@@ -953,6 +1001,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         v.hits = rows.map((_, i) => ({ kind: 'owrow', i, x: M.x, y: M.y + i * M.pitch, w: M.w, h: M.pitch }));   // a tap on a row picks it
       }
       if (c.owNote) v.owNote = c.owNote.lines || [c.owNote.text];
+      if (c.owFish) v.owFish = fishView(c);                           // (fish)
       if (c.owCredits) v.owCredits = creditsView(c, api);           // [credits]
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
@@ -967,5 +1016,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), openMenu, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, trainerBeaten, trainerSpec };
+    state: SOf, stops: () => stops.slice(), openMenu, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
 }

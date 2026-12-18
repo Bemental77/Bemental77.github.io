@@ -1943,7 +1943,7 @@ export function createCampaign(host) {
     const v = view(c0), click = ev.kind === 'click';
     // (1.0.3) the overworld: a tap on a START menu row picks it (a hover moves the cursor), a tap off the menu closes it, a tap reads on past a note
     if (c0.scene === 'ow') {
-      if (c0.owNote) return click ? press(c0, 'a') : { model: c0, effects: [] };
+      if (c0.owNote || c0.owFish) return click ? press(c0, 'a') : { model: c0, effects: [] };   // (fish) a tap is A on the cast's box
       if (!c0.owMenu) return { model: c0, effects: [] };
       const row = (v.hits || []).find((r) => r.kind === 'owrow' && ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
       if (!row) return click ? press(c0, 'b') : { model: c0, effects: [] };
@@ -2470,7 +2470,7 @@ export function createCampaign(host) {
         // of who lives here and how they are met. (integration) The view key is owWildBox -- v.owWild is the [ow-wild] encounter's intro. With
         // ENCOUNTERS on, the hint says where the ROM's wild encounters happen on this map (tall grass; anywhere in a dungeon); OFF, the world map.
         const o = c.ow;
-        if (c.scene === 'ow' && o && c.run && vv.ow && !vv.ow.msg && !vv.ow.scene && !c.owMenu && !c.owNote && !c.owWild && ((o.tick | 0) - (o.loadTick | 0)) < OW_WILD_T) {
+        if (c.scene === 'ow' && o && c.run && vv.ow && !vv.ow.msg && !vv.ow.scene && !c.owMenu && !c.owNote && !c.owWild && !c.owFish && ((o.tick | 0) - (o.loadTick | 0)) < OW_WILD_T) {
           const n = NODES.find((q) => q.wild && q.field && q.wild.group === o.map.group && q.wild.num === o.map.num);
           if (n && isOpen(n, c.run.cleared)) {
             const wi = wildInfo(n), rows = Math.min(2, Math.ceil(wi.mons.length / 5));

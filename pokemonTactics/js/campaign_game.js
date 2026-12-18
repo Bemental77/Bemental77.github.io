@@ -126,6 +126,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         try { const t = rival ? (zk.zoneRom === 'uv' ? readFrlgTrainer(zk.rom, P, rival.trainer[0]) : readTrainer(zk.rom, P, rival.trainer[0])) : null; rivalName = t ? t.name : ''; } catch (_e) { rivalName = ''; }
         regions[id].rivalName = rivalName;   // (friend) DAISY's {RIVAL}
         regions[id].storyMode = createStoryMode({ id, rom: zk.rom, ops: OPS[bf.engine], world: zk.world, beatFile: bf, manifest: rm,
+          abilityIdOf: (m) => { const sl = Number.isInteger(m.abilitySlot) ? m.abilitySlot : Number.isInteger(m.ability) ? m.ability : 0, sp = P.species[m.species]; return (sp && Array.isArray(sp.abilities) && sp.abilities[sl]) | 0; },   // (fish)
           sectionName: (sec) => sectionName(zk.rom, rm.sectionNames, sec), rivalName: () => rivalName,
           speciesName: (sp) => (P.species[sp] ? P.species[sp].label || P.species[sp].name : ''), itemName: (it) => (zk.zoneRom === 'uv' ? (it > 0 && it < FRLG.items.count ? romName(zk.rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen) : '') : P.items && P.items[it] ? P.items[it].name : ''),
           // [B2] the run's BAG is numbered by the battle kit (kit.items), a FireRed-engine script by its own ROM: a gift reaches the bag as the kit item
