@@ -35,6 +35,8 @@ export function helpScreenOf(v, vs = 'game') {
   if (!v) return 'menu';
   switch (v.scene) {
     case 'ow':
+      if (v.owSlots) return 'slots';                                 // (slots) the slot machine owns the buttons
+      if (v.owSafari) return 'safari';                               // (safari) the safari battle owns the buttons
       if (v.owMenu) return 'menu';
       if (v.owNote || v.replaying || (v.ow && (v.ow.scene || v.ow.msg || v.ow.choice))) return 'scene';
       return 'walk';
@@ -51,7 +53,7 @@ const joinCaps = (labels) => (labels.every((l) => l.length === 1) ? labels.join(
 
 /**
  * The key caps of a row's keys on a device. io = { glyph(action, device), codes(action) -> the action's bound keyboard codes, label(code) }.
- * keys: an action ('a', 'start' ...), 'move' (the four directions), 'updown', 'lr', or a page key 'page:mute' | 'page:vol' | 'page:full'.
+ * keys: an action ('a', 'start' ...), 'move' (the four directions), 'updown', one direction ('down' ...), 'lr', or a page key 'page:mute' | 'page:vol' | 'page:full'.
  */
 export function capsOf(keys, device, io) {
   const g = (a) => { try { return io.glyph(a, device) || ''; } catch (_e) { return ''; } };
@@ -73,6 +75,10 @@ export function capsOf(keys, device, io) {
       if (out.length === 2) break;                                 // ... two sets at most: a list line, not the rebinding table
     }
     return out;
+  }
+  if (DIRS.includes(keys)) {                                      // one direction: its keys (arrow, then the letter), or the pad's
+    if (device === 'gamepad') return [HINTS.help.gamepadDir[keys]];
+    return codes(keys).slice(0, 2).map(label);
   }
   if (keys === 'lr') return [g('l'), g('r')].filter(Boolean);
   const one = g(keys);
