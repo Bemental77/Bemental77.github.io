@@ -31,7 +31,7 @@ const manifest = JSON.parse(fs.readFileSync(tfile('stage.manifest.json'), 'utf8'
 const textManifest = JSON.parse(fs.readFileSync(path.join(root, 'pokemonarena', 'text_manifest.json'), 'utf8'));
 const { buildGame } = await tmod('game.js');
 const { WORDS } = await tmod('words.js');
-const g = buildGame({ rom, manifest, textManifest });
+const g = buildGame({ rom, manifest, textManifest, team: 4 });   // (quick4) the page's QUICK BATTLE is 4 a side
 const T = g.tactics;
 
 const KEY = { up: ['ArrowUp', 'ArrowUp', 38], down: ['ArrowDown', 'ArrowDown', 40], left: ['ArrowLeft', 'ArrowLeft', 37], right: ['ArrowRight', 'ArrowRight', 39], a: ['m', 'KeyM', 77], b: ['n', 'KeyN', 78], start: ['p', 'KeyP', 80] };
@@ -207,9 +207,9 @@ async function mobileArm(page) {
   }
   const m = await page.eval(`${H}.model()`);
   console.log('tap turn: ' + taps + ' taps, ' + units + ' units waited');
-  c.eq(units, 3, 'mobile: all three player units were moved and waited by taps');
+  c.eq(units, 4, 'mobile: all four player units were moved and waited by taps (quick4: 4 a side)');
   c.ok(m.sim.phase === 1 || m.sim.turn > 1, 'mobile: after the taps the enemy phase began', 'phase ' + m.sim.phase + ' turn ' + m.sim.turn);
-  c.eq(m.log.filter((x) => x.t === 'wait').length >= 3, true, 'mobile: three wait commands were logged', J(m.log.map((x) => x.t)));
+  c.eq(m.log.filter((x) => x.t === 'wait').length >= 4, true, 'mobile: four wait commands were logged', J(m.log.map((x) => x.t)));
   await sleep(500); await shot(page, 'm04_enemy_phase');
   c.eq(errsOf(page), [], 'mobile: no page errors');
 

@@ -10,8 +10,9 @@ mean for a player. Names, numbers and lines that the ROM holds are not copied he
 | | | Source |
 |---|---|---|
 | Map | the Violet City gym (map 3.5), the gym's floor | ROM (`world_rom.js` map, collision, behaviours, elevation) |
-| Opponent | the gym leader (trainer 19) and his party: species, levels, moves, ability, nature, IVs | ROM (`trainers_rom.js`) |
-| Your squad | species 152, 155 and 158 at a fixed level | **site choice** (`stage.manifest.json` squad) |
+| Opponent | the gym leader (trainer 19) and his party: species, levels, moves, ability, nature, IVs; from 1.1.20 (the title's QUICK BATTLE, 4 a side) plus one Pokemon of his gym's own Bird Keeper Rod (trainer 9, party slot 1: Natu L10) | ROM (`trainers_rom.js`); the 4th foe is a **site choice** (`stage.manifest.json` `team4.foes`) |
+| Your squad | species 152, 155 and 158 at a fixed level; from 1.1.20 plus species 179 (Mareep) at the same level: **4 a side** | **site choice** (`stage.manifest.json` squad + `team4.squad`) |
+| A quick battle suspended before 1.1.20 | its record has no `team`: RESUME QUICK BATTLE plays it on to the end 3 a side (`game.js buildGame` team 3), so its replay is unchanged; the next QUICK BATTLE is 4 a side. A record written from 1.1.20 carries `team: 4` | **site choice** |
 | Your moves | the last four level-up moves at that level | ROM learnsets, Arena rule (`tower_sets.js` levelUpMoves, copied) |
 | IVs / EVs / nature | IV 31, EV 0, nature 0 -- except a campaign member with its own genes (rule feature `genes`: "Ported from tfix-5"), which plays its own IVs, EVs, nature, gender and ability | **site choice** (the Arena's famous sets use IV 31) |
 | Where units start | the entrance warp (you) and the leader's own object (him), spread out by a breadth-first search that skips a cell with a unit directly above or below it (a unit one cell south would hide the one north of it) | ROM positions + **site choice** (the spread) |
@@ -279,7 +280,7 @@ taking a different action, not for re-rolling the same one.
 
 ## The campaign (story v1)
 
-The title offers **NEW GAME** (the campaign), **QUICK BATTLE** (the one-stage Violet Gym battle above, unchanged), **CONTROLS**, and **CONTINUE**
+The title offers **NEW GAME** (the campaign), **QUICK BATTLE** (the one-stage Violet Gym battle above, 4 a side from 1.1.20), **CONTROLS**, and **CONTINUE**
 when a save exists (the newer of the campaign save and the quick battle's suspend save).
 
 | | | Source |
@@ -324,7 +325,7 @@ read from ONE table, `deploy_limit.js DEPLOY_BY_BADGES` (zone -> [badges held, l
 | Hidden SoulGold Kanto (`kanto`) | 4 | 5 | Misty's Cascade Badge: its story is Brock (Pewter) then Misty (Cerulean), so 2 badges = Misty beaten. It has no Mart, so its two gym-leader stages are listed in `deploy_limit.js BADGE_STAGES`; a run saved in it before it was hidden reaches 5 after Misty like Ultra Violet |
 
 - **A badge** is a cleared gym-leader stage, the Mart's own rule ("Money, Marts, items": `mart.js badgesOf`, Johto: Violet Gym; Kanto: Pewter Gym, Cerulean Gym).
-- **Not the campaign**: the quick battle (its manifest squad), VERSUS (a team of at most 4), and everything outside Tactics do not read the table. A
+- **Not the campaign**: the quick battle (its manifest squad: 4 a side), VERSUS (a team of at most 4), and everything outside Tactics do not read the table. A
   zone with no row stays at 4.
 - **Wild battles** keep their tie to the limit: after Misty a wild battle fields 5 wild Pokemon (if your roster has 5). The wild placement rule (`near`)
   holds with 5 + 5 on every wild field (`tools/pokemonTactics_deploy5_test.mjs`).

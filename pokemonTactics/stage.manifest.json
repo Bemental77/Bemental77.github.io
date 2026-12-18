@@ -9,6 +9,7 @@
       "foeObject": 1,
       "entryWarp": 0,
       "squad": { "species": [152, 155, 158], "level": 12 },
+      "team4": { "squad": [179], "foes": [{ "trainer": 9, "slot": 1 }] },
       "checks": {
         "size": [19, 21],
         "layoutId": 673,

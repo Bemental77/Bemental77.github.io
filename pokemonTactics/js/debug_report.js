@@ -155,7 +155,7 @@ export function battleOf({ camp = null, C = null, model = null, T = null, game =
   const out = { mode: camp.scene === 'quick' ? 'quick' : 'campaign', seed: model.seed >>> 0, feat, plain: !!model.sim.plain, commandCount: Array.isArray(commands) ? commands.length : null, commands,
     simHash: safe(() => T.hash(model), null), replayHash: game ? safe(() => game.replay(model.seed, commands, feat).hash, null) : null, over: model.sim.over || null, turn: model.sim.turn, phase: model.sim.phase };
   if (out.mode === 'quick') {
-    out.record = { v: 1, seed: model.seed >>> 0, commands, genre: safe(() => T.genreSave(model), null) };
+    out.record = { v: 1, ...(game && game.team === 4 ? { team: 4 } : {}) /* (quick4) as campaign.js saveRecord */, seed: model.seed >>> 0, commands, genre: safe(() => T.genreSave(model), null) };
   } else {
     out.record = C && typeof C.battleRecord === 'function' ? plain(safe(() => C.battleRecord(camp), null)) : null;
     out.run = camp.run ? plain(camp.run) : null;

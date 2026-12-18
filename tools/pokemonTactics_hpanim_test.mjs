@@ -70,7 +70,7 @@ function playCuts(seed, { mutate = null, maxCuts = 40, speed = null } = {}) {
     m = k === 'tick' ? T.tick(m).model : T.press(m, k).model;
     if (m.scene === 'result') break;
   }
-  close();
+  if (cuts.length < maxCuts) close();   // (quick4) a cut-in still open when maxCuts stopped the loop (a longer 4-a-side battle) was cut short: not recorded
   return cuts;
 }
 /** the values a box shows while its bar moves, deduplicated (one per change) */

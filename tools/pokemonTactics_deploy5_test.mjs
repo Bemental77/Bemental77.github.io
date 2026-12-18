@@ -264,7 +264,8 @@ const dp = makePlayer(G.C.stage(d.c).game);                                     
   const src = fs.readFileSync(new URL('../pokemonTactics/js/game.js', import.meta.url), 'utf8') + fs.readFileSync(new URL('../pokemonTactics/js/versus.js', import.meta.url), 'utf8');
   c.ok(!/deploy_limit/.test(src), 'the quick battle (game.js) and VERSUS (versus.js) do not read the campaign\'s deploy limit');
   const sq = JSON.parse(fs.readFileSync(new URL('../pokemonTactics/stage.manifest.json', import.meta.url), 'utf8')).stages[0].squad.species.length;
-  c.eq(G.quick.units.filter((u) => u.side === 0).length, sq, 'the quick battle fields its manifest squad (' + sq + '), as before');
+  c.eq(G.quick.units.filter((u) => u.side === 0).length, sq + 1, 'the quick battle fields its manifest squad + team4 (' + (sq + 1) + '), 4 a side (quick4)');   // (quick4) the 3-a-side game is G.quickOld()
+  c.eq(G.quickOld().units.filter((u) => u.side === 0).length, sq, 'the old quick battle (an older suspend) still fields its manifest squad (' + sq + ')');
   c.eq(VS_MAX, 4, 'VERSUS: a team is at most 4 (VS_MAX), as before');
 }
 

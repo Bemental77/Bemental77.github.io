@@ -15,6 +15,7 @@
 //   story,                                  // story.js loadStory
 //   pack,                                   // the ROM pack (names, EXP tables, learnsets, evolutions)
 //   quick,                                  // game.js buildGame(...) of the one-stage quick battle (stage.manifest.json)
+//   quickOld() -> the 3-a-side quick battle (quick4: a suspend record without `team`, written before it went 4 a side); absent: quick
 //   stageGame(index, starter, members),     // game.js buildCampaignStage for that stage, those deployed members (deterministic: the same arguments give
 //                                           //   the same stage, so a saved battle replays exactly)
 //   region,                                 // world.js loadRegion: the region map's nodes, roads, wild tables
@@ -148,6 +149,8 @@ export function titleGeom(n) {
 export function playClock(frames) { const min = Math.floor((frames | 0) / 59.7275 / 60); return { h: Math.floor(min / 60), m: min % 60 }; }
 
 export function createCampaign(host) {
+  // (quick4) the quick battle's game: 4 a side (host.quick), or the 3-a-side game an older suspend was played on (c.q3)
+  const quickOf = (c) => (c && c.q3 && host.quickOld ? host.quickOld() : host.quick);
   let pack = host.pack, STATS = host.stats;
   const SHOP = host.shop || null;                // [mart] money, marts, field items (absent: none of them)      // (zones) the zone's own: REG[id].pack / .stats when it has them (a zone on the second ROM)
   /* THE ZONES (story manifest schema 2): host.regions[id] = { story, region, stageGame, wildGame }, host.order = their ids (the zones that load). A host
@@ -1540,11 +1543,11 @@ export function createCampaign(host) {
         if (id === 'quick') {
           // RESUME QUICK BATTLE: the quick battle's suspend (its own row; the campaign's CONTINUE is never hidden by it)
           if (c.quickSave) {
-            try { c.inner = prefs(host.quick.tactics, host.quick.tactics.begin(c.quickSave.seed, c.quickSave), c) /* [genre:tempo] (tfix-4: + ANIM, CLICK) */; c.scene = 'quick'; c.seed = c.quickSave.seed >>> 0; c.quickSave = null; c.games++; fx.push({ type: 'continue', mode: 'quick' }); }
-            catch (_e) { c.quickSave = null; c.cur = 0; c.scene = 'title'; c.inner = null; c.note = [word('badQuick'), word('setAside')]; fx.push({ type: 'badSave', mode: 'quick' }); }
+            try { const q3 = c.quickSave.team !== 4, Q = quickOf({ q3 }); c.inner = prefs(Q.tactics, Q.tactics.begin(c.quickSave.seed, c.quickSave), c) /* [genre:tempo] (tfix-4: + ANIM, CLICK) */; c.scene = 'quick'; if (q3) c.q3 = true; else delete c.q3; c.seed = c.quickSave.seed >>> 0; c.quickSave = null; c.games++; fx.push({ type: 'continue', mode: 'quick' }); }
+            catch (_e) { delete c.q3; c.quickSave = null; c.cur = 0; c.scene = 'title'; c.inner = null; c.note = [word('badQuick'), word('setAside')]; fx.push({ type: 'badSave', mode: 'quick' }); }
             return out();
           }
-          c.scene = 'quick'; c.inner = prefs(host.quick.tactics, host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed), c) /* [genre:tempo] (tfix-4: + ANIM, CLICK) */; if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out();
+          delete c.q3; c.scene = 'quick'; c.inner = prefs(host.quick.tactics, host.quick.tactics.begin(c.games ? nextSeed(c.seed) : c.seed), c) /* [genre:tempo] (tfix-4: + ANIM, CLICK) */; if (c.games) c.seed = nextSeed(c.seed); c.games++; fx.push({ type: 'start', seed: c.inner.seed, mode: 'quick' }); return out();
         }
         if (id === 'continue') {
           try {
@@ -1751,7 +1754,7 @@ export function createCampaign(host) {
     }
   }
   function innerGame(c) {
-    if (c.scene === 'quick') return host.quick;
+    if (c.scene === 'quick') return quickOf(c);
     if (c.scene === 'prepmap' && c.prep && c.prep.b) return stageGameOf(c.prep.b, c.run.starter);   // [track-b:prep] the map peek's stage
     if ((c.scene === 'battle' || c.scene === 'lost' || c.scene === 'story' || c.scene === 'gain' || c.scene === 'loot' || c.scene === 'recruit' || c.scene === 'learn' /* [t5] */) && c.battle) return stageGameOf(c.battle, c.run.starter);
     return null;
@@ -1761,13 +1764,13 @@ export function createCampaign(host) {
     const r = f(g.tactics, c.inner);
     c.inner = r.model;
     for (const e of r.effects || []) {
-      if (c.scene === 'quick' && e.type === 'title') { c.scene = 'title'; c.inner = null; c.cur = 0; fx.push(e); continue; }
+      if (c.scene === 'quick' && e.type === 'title') { delete c.q3; c.scene = 'title'; c.inner = null; c.cur = 0; fx.push(e); continue; }
       // [genre:campaign] begin -- SPEED set in a battle is the setting; RETREAT / TIME UP leave the stage as a loss's BACK does (the roster comes back as it went in: RULES.md)
       if (e.type === 'speed') c.speed = speedOf(e.value);
       if (e.type === 'anim') c.anim = animOf(e.value);
       if (e.type === 'tick') c.ctick = e.value === true;
       // the quick battle's RETREAT (its map menu, confirmed): the battle is given up and its suspend dropped (boot.js: effect quickQuit), back on the title
-      if (e.type === 'retreat' && c.scene === 'quick') { fx.push(e, { type: 'quickQuit' }); c.scene = 'title'; c.inner = null; c.quickSave = null; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'quick')); return { model: c, effects: fx }; }
+      if (e.type === 'retreat' && c.scene === 'quick') { fx.push(e, { type: 'quickQuit' }); delete c.q3; c.scene = 'title'; c.inner = null; c.quickSave = null; c.cur = Math.max(0, titleRows(c).findIndex((r) => r.id === 'quick')); return { model: c, effects: fx }; }
       if (e.type === 'retreat' && c.scene === 'battle' && c.battle) { const b = c.battle; keepBag(c); /* [mart] */ const kept = keepOnLoss(c); /* [catch] */ fx.push(e, { type: 'retreated', stage: b.stage, kind: b.kind, why: e.why }); c.battle = null; c.inner = null; c.lost = null; c.run.at = b.node; toWorld(c); keptScreen(c, kept, 'world', fx); return { model: c, effects: fx }; }
       // [genre:campaign] end
       fx.push(e);
@@ -2361,8 +2364,9 @@ export function createCampaign(host) {
     if (c.scene === 'quick') {
       if (!c.inner || c.inner.scene !== 'map' || !c.inner.sim) return null;
       if (c.inner.sim.over) return { key: 'quick', record: null };
-      const cmds = host.quick.tactics.commands(c.inner);
-      return cmds.length ? { key: 'quick', record: { v: 1, seed: c.inner.seed >>> 0, commands: cmds, genre: host.quick.tactics.genreSave(c.inner) /* [genre:core] */ } } : null;
+      const Q = quickOf(c), cmds = Q.tactics.commands(c.inner);
+      // (quick4) team: 4 = played 4 a side; a record without it is a 3-a-side battle and resumes on that game
+      return cmds.length ? { key: 'quick', record: { v: 1, ...(c.q3 ? {} : { team: 4 }), seed: c.inner.seed >>> 0, commands: cmds, genre: Q.tactics.genreSave(c.inner) /* [genre:core] */ } } : null;
     }
     if (!c.run) return null;
     const run = clone(c.run);

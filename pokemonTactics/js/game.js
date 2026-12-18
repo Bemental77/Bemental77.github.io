@@ -112,19 +112,33 @@ function envFor(kit, stage, units, foeName, extra = {}) {
   };
 }
 
-export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, pack: pack0 = null, ui: ui0 = null, kit: kit0 = null }) {
+/**
+ * (quick4) `team`: 3 = the stage's manifest squad against the trainer's ROM party (the quick battle as it was before it went 4 a side; a quick battle suspended
+ * then resumes on it), 4 = THE QUICK BATTLE NOW: the manifest's `team4` adds one member to each side -- `team4.squad` (species at the squad's
+ * level) to yours, and `team4.foes` (a ROM trainer's party member, `{ trainer, slot }`: Violet Gym's own Bird Keeper Rod's Natu) to the leader's
+ * (RULES.md "Quick battle"). The added foe fights as the leader's (his name in the lines), slot 3.
+ */
+export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, pack: pack0 = null, ui: ui0 = null, kit: kit0 = null, team = 3 }) {
   const kit = kit0 || buildKit({ rom, textManifest, pack: pack0, ui: ui0 });
   const { pack, world, ui, art, text, combat } = kit;
   const entry = manifest.stages[stageIndex];
   const stage = loadStage(world, entry);
   const trainer = readTrainer(kit.rom, pack, stage.trainer);
   if (!trainer) throw new Error('stage ' + entry.id + ': trainer ' + stage.trainer + ' is not in the ROM');
-  const units = [...squadUnits(pack, stage.squad), ...foeUnits(pack, trainer)];
+  let squad = stage.squad, party = trainer;
+  if (team === 4) {
+    const t4 = entry.team4;
+    if (!t4 || !Array.isArray(t4.squad) || !Array.isArray(t4.foes)) throw new Error('stage ' + entry.id + ': no team4 in the manifest');
+    squad = { species: [...stage.squad.species, ...t4.squad], level: stage.squad.level };
+    const more = t4.foes.map((f) => { const t = readTrainer(kit.rom, pack, f.trainer); const p = t && t.party[f.slot]; if (!p) throw new Error('stage ' + entry.id + ': team4 foe ' + f.trainer + '/' + f.slot + ' is not in the ROM'); return p; });
+    party = { ...trainer, party: [...trainer.party, ...more] };
+  } else if (team !== 3) throw new RangeError('buildGame: team ' + team);
+  const units = [...squadUnits(pack, squad), ...foeUnits(pack, party)];
   const env = envFor(kit, stage, units, foeNameOf(kit, trainer), { foeWho: [trainer.className, trainer.name] });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items, balls: kit.balls /* [catch] */ });
   return {
-    kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen,
+    kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen, team,
     /** sim.replay of this stage: the same seed and commands give the same hash in Node and in the browser. */
     replay: (seed, commands, feat = RULE_FEATURES) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands, feat }, combat),   // [rules:features] (feat: a resumed save's own)
   };

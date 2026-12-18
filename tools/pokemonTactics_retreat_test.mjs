@@ -76,9 +76,9 @@ for (const seed of [2, 3]) {
   m = T.press(m, 'start').model;
   m.menu.cursor = T.view(m).menu.rows.findIndex((x) => x.id === 'end');
   m = T.press(m, 'a').model;
-  c.eq(m.mode, 'gxConfirm', 'END TURN with 3 ready units asks first');
+  c.eq(m.mode, 'gxConfirm', 'END TURN with 4 ready units asks first');
   const v = T.view(m);
-  c.eq(J(v.gx.confirm.lines), J(['3 READY. END TURN?']), '... "3 READY. END TURN?"');
+  c.eq(J(v.gx.confirm.lines), J(['4 READY. END TURN?']), '... "4 READY. END TURN?" (quick4: the quick battle is 4 a side)');
   c.eq(v.gx.confirm.menu.cursor, 1, '... NO first');
   const fr = quick.screen.render(v); gold.check(c, 'end-ready', frameHash(fr)); console.log('png', png(fr, 'end_ready'));
   const no = T.press(m, 'a').model;

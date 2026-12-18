@@ -30,7 +30,11 @@ const { reach, movOf, rangeOf } = await tmod('reach.js');
     c.ok(stops.every((s) => d.has(s)), 'foe ' + u.id + ': every move stop is in its danger range');
     let T = quick.tactics, mm = m; mm = { ...mm, cursor: u.cell };
     const r = T.press(mm, 'a').model, peek = r.peek ? new Set([...r.peek.stops, ...r.peek.strike]) : null;
-    c.ok(peek && [...peek].every((x) => d.has(x)) && [...d].every((x) => peek.has(x)), 'foe ' + u.id + ': A on it shows exactly its danger range (the old single-foe peek)', peek ? [...d].filter((x) => !peek.has(x)).length + ' extra' : 'no peek');
+    // (quick4) a foe with a stat-drop move (Natu's Leer) shows that move's reach on A too (model.js strikeArea, rules version 3), which the
+    // danger range leaves out (it threatens no HP or status): its peek holds the whole danger range and may add more
+    const drops = u.moves.some((mv) => mv.kind === 'foeStat' && mv.pp > 0);
+    const extra = peek ? [...peek].filter((x) => !d.has(x)).length : 0, missing = peek ? [...d].filter((x) => !peek.has(x)).length : 0;
+    c.ok(peek && missing === 0 && (drops || extra === 0), 'foe ' + u.id + ': A on it shows ' + (drops ? 'its whole danger range (plus its stat-drop reach)' : 'exactly its danger range (the old single-foe peek)'), peek ? missing + ' missing, ' + extra + ' extra' : 'no peek');
   }
 }
 /* 2. Sprout Tower 2F: a walled foe reaches no cell across its walls */
