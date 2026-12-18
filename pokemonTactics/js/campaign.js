@@ -451,11 +451,20 @@ export function createCampaign(host) {
   function repelDone(c, fx) { if (c.repelOff && SHOP && c.scene === 'world') { c.wmsg = pagesOf(SHOP.field('repelOff', [kit.info(repelItem()).name]))[0] || null; fx.push({ type: 'repelOff' }); } c.repelOff = false; }
   function repelItem() { for (let k = 1; k < 1000; k++) { const i = kit.info(k); if (!i) break; if (i.fieldUse === FIELD_USE.REPEL) return k; } return 0; }
   // [mart] end
+  /** [playtest:island] The NEXT stage can always be gone to: Kanto's Route 20 opens with its first battle while its only roads (Seafoam, Cinnabar)
+   *  wait for later stages, and Johto's Route 44 is the same. The story puts the marker there as the chapter starts, but a marker that stands
+   *  elsewhere (an older save; a CONTINUE) was refused on every A while the header said NEXT ROUTE 20. The next stage's own node, open, with its
+   *  battle open and no open road to it, is gone to straight (the marker crosses to it); any other node with no road is still refused. */
+  function nextCutOff(c, t) {
+    const cl = c.run.cleared | 0;
+    return cl < N && t === nodeOfStage(region, cl) && isOpen(NODES[t], cl) && (!SM() || SM().stageOpen(c, cl));
+  }
   function goTo(c, target, fx) {
     const at = here(c);
     if (target === at) { openMenu(c); return; }
     const path = pathBetween(region, at, target, c.run.cleared);
     if (path.length > 1) c.walk = { path, seg: 0, t: 0 };
+    else if (nextCutOff(c, target)) c.walk = { path: [at, target], seg: 0, t: 0 };   // [playtest:island]
     else fx.push({ type: 'blocked', node: NODES[target].id });
   }
   const n0 = (c) => NODES[here(c)].id;

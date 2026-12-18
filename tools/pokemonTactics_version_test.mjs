@@ -5,7 +5,7 @@
 //   TACTICS_BASE=https://caseybement.com TACTICS_BROWSER=1 node tools/...        the same page checks against a deployed site (no local server)
 //
 // Checks:
-//   ONE SOURCE   pokemonTactics/js/version.js exports GAME_VERSION (three whole numbers, '1.1.14' for this release; '1.1.13' before it) and is the ONLY file of the game's
+//   ONE SOURCE   pokemonTactics/js/version.js exports GAME_VERSION (three whole numbers, '1.1.15' for this release; '1.1.14' before it) and is the ONLY file of the game's
 //                code (pokemonTactics/**.js / .html / .json, pokemonTactics.html) that writes the number; words.js holds the label ('v' + the holes).
 //   THE TITLE    the start screen's view carries exactly 'v' + GAME_VERSION, and the renderer DRAWS it (said()) in the ROM font (a ledger entry), on the
 //                Johto title, the Johto + Kanto title, CONTINUE with a Johto run and with a Kanto run (the summary open), and the quick battle's title.
@@ -27,7 +27,7 @@ let V = null;
 try { V = await tmod('version.js'); } catch (e) { c.ok(false, 'pokemonTactics/js/version.js exists and loads', String(e && e.message)); }
 const GAME_VERSION = V ? V.GAME_VERSION : null;
 c.ok(typeof GAME_VERSION === 'string' && /^\d+\.\d+\.\d+$/.test(GAME_VERSION), 'GAME_VERSION is three whole numbers', J(GAME_VERSION));
-c.eq(GAME_VERSION, '1.1.14', 'this release is v1.1.14 (the patch after v1.1.13, a phone held sideways fills the screen\'s height; 1.1.12 was held and skipped: stat changes show as stacked stages)');
+c.eq(GAME_VERSION, '1.1.15', 'this release is v1.1.15 (the patch after v1.1.14, stat changes show as stacked stages: the next stage can always be walked to)');
 const W0 = await tmod('words.js');
 const LABEL = 'v' + GAME_VERSION;
 c.ok(typeof W0.versionLabel === 'function' && W0.versionLabel() === LABEL, "words.js versionLabel() is exactly 'v' + GAME_VERSION", J(W0.versionLabel && W0.versionLabel()));

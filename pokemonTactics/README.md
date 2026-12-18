@@ -393,6 +393,7 @@ node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == 
 node tools/pokemonTactics_story_listmenu_test.mjs    # CERULEAN's badge house: the ROM's scrolling list (specials 0x158 / 0x159) answered, shown again, left
 node tools/pokemonTactics_story_edge_test.mjs        # a step off the chapter's maps (a road, a door, a YES that sails off) says why, once a spot
 node tools/pokemonTactics_stages_test.mjs            # stat stages: Growl / Screech / Swords Dance stack to -6 / +6 by the ROM ratios; the forecast, unit window and STATUS show the stacked stage
+node tools/pokemonTactics_story_island_test.mjs      # the next stage's node can always be gone to after a CONTINUE (Route 20, Route 44)
 node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_walk_test.mjs        # Viridian -> Mt. Moon walked: Route 22 rival, forest, gym (intro first), Route 3, Mt. Moon, fossil; the pocket line; refused step pushes back
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
@@ -675,6 +676,12 @@ checks both and that no other file of the game writes the number.
   (Attack -1 {RIGHT}-3; NONE {RIGHT}-6 at the limit; Swords Dance +2 {RIGHT}+4), the unit window's arrow carries the furthest stage ({DOWN}3), and
   STATUS shows Accuracy and Evasion both when both are off 0 (Evasion was left out). Display only: the battle rules, saves and replays are the
   same, so a battle saved before it resumes unchanged. Test: `node tools/pokemonTactics_stages_test.mjs`.
+- **v1.1.15** (2026-12-18): the next stage can always be gone to (the same hunt). Kanto's Route 20 opens with its first battle while its only
+  roads, Seafoam and Cinnabar, wait for later stages (Johto's Route 44 is the same). The story puts the marker there as the chapter starts, but a
+  CONTINUE whose marker stood elsewhere (an older save, a save from the world map) showed NEXT ROUTE 20 and every A on it was refused: the main
+  story could not go on. Now A on the next stage's own node takes the marker there when no open road does; the marker stays where it was saved
+  (a side story there stays playable) and any other node with no road is still refused. Also checked: a save and CONTINUE before 41 story beats
+  (Pallet to the S.S. Anne) and after each Kanto chapter replays no scene and gives nothing twice. Test: `node tools/pokemonTactics_story_island_test.mjs`.
 
 ## v1
 
