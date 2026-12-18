@@ -70,7 +70,7 @@ async function main() {
   const [inputMod, nav] = await Promise.all([import('../../pokemonarena/js/input.js').catch(() => ({})), import('../../pokemonarena/js/uinav.js').catch(() => ({}))]);
   const $ = (id) => document.getElementById(id);
   const canvas = $('hub'), ctx = canvas.getContext('2d', { alpha: false });
-  const els = { exportBtn: $('exportBtn'), importBtn: $('importBtn'), exportRow: $('exportRowBtn'), importRow: $('importRowBtn'), saveRow: $('saveRow'), boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
+  const els = { exportBtn: $('exportBtn'), importBtn: $('importBtn'), exportRow: $('exportRowBtn'), importRow: $('importRowBtn'), exportDlg: $('exportDlgBtn'), importDlg: $('importDlgBtn'), saveRow: $('saveRow'), boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
   const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null, version: GAME_VERSION };
   const dlog = createDebugLog({ now: () => performance.now() });           // THE DEBUG REPORT's rings (faults, console, input, frames)
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
@@ -381,6 +381,10 @@ async function main() {
   // the header's pair (a wide window) and the save row's (a phone held upright: index.html #saveRow) do the same
   for (const b of [els.exportBtn, els.exportRow]) if (b) b.addEventListener('click', () => { if (camp) { exportSave(); draw(); } });
   for (const b of [els.importBtn, els.importRow]) if (b) b.addEventListener('click', () => { if (camp) importSave(); });
+  // ... and the Controls panel's pair: the panel closes first, so the game's note (SAVE FILE WRITTEN / SAVE IMPORTED) is seen
+  const closeCtl = () => { const c = document.getElementById('controlsClose'); if (c && els.dialog && !els.dialog.hidden) c.click(); };
+  if (els.exportDlg) els.exportDlg.addEventListener('click', () => { if (camp) { closeCtl(); exportSave(); draw(); } });
+  if (els.importDlg) els.importDlg.addEventListener('click', () => { if (camp) { importSave(); closeCtl(); } });
 
   /* ---- the saves (localStorage, keys under 'tactics.'):
    *   tactics.campaign.v1  the campaign (progress.js schema 2; a schema-1 save is migrated on load): the run (starter, roster with carried HP, stages
