@@ -85,10 +85,20 @@ export const LINES = Object.freeze({
   givenHold: Object.freeze({ at: 0xf43f44, has: ' was given the\n', roles: Object.freeze({ 2: 0, 3: 1 }) }),
   takeItem: Object.freeze({ at: 0xf43ec0, has: 'Received the ', roles: Object.freeze({ 2: 0, 3: 1 }) }),
   notHolding: Object.freeze({ at: 0xf43edc, has: " isn't holding\n", roles: Object.freeze({ 2: 0 }) }),
+  // [field] the party menu's field moves: the Emerald engine's lines for a field move that cannot be used, and SOFT-BOILED / MILK DRINK's
+  cantUseHere: Object.freeze({ at: 0xf43830, has: "Can't use that here.", roles: Object.freeze({}) }),
+  alreadySurfing: Object.freeze({ at: 0xf43848, has: "You're already surfing.", roles: Object.freeze({}) }),
+  cantSurfHere: Object.freeze({ at: 0xf43860, has: "You can't surf here.", roles: Object.freeze({}) }),
+  nothingToCut: Object.freeze({ at: 0xf43878, has: "There's nothing to cut.", roles: Object.freeze({}) }),
+  notEnoughHp: Object.freeze({ at: 0xf437b0, has: 'Not enough HP', roles: Object.freeze({}) }),
+  useOnWhich: Object.freeze({ at: 0xf438c0, has: 'Use on which ', roles: Object.freeze({}) }),
+  hpRestoredBy: Object.freeze({ at: 0xf43c14, has: "'s HP was restored\nby ", roles: Object.freeze({ 2: 0, 3: 1 }) }),
+  nothingHere: Object.freeze({ at: 0x337769, has: "Looks like there's nothing here", roles: Object.freeze({}) }),
 });
 /** [party] the party menu's words and lines, composed by L.party(key, ...args): givenHold(pk, item), takeItem(pk, item), notHolding(pk); Give / Cancel
  *  and "Move to where?" are the BAG's (the same ROM strings) */
-export const PARTY_KEYS = Object.freeze(['partyDo', 'partySummary', 'partySwitch', 'partyItem', 'partyTake', 'itemDo', 'givenHold', 'takeItem', 'notHolding', 'menuGive', 'menuCancel', 'moveWhere']);
+export const PARTY_KEYS = Object.freeze(['partyDo', 'partySummary', 'partySwitch', 'partyItem', 'partyTake', 'itemDo', 'givenHold', 'takeItem', 'notHolding', 'menuGive', 'menuCancel', 'moveWhere',
+  'cantUseHere', 'alreadySurfing', 'cantSurfHere', 'nothingToCut', 'notEnoughHp', 'useOnWhich', 'hpRestoredBy', 'nothingHere' /* [field] */]);
 /** [bag] the BAG's lines, composed by L.bag(key, ...args): isSelected(item), tossHowMany(item), throwAway(item), threwAway(item, n), the menu words */
 export const BAG_KEYS = Object.freeze(['menuUse', 'menuGive', 'menuToss', 'menuRegister', 'menuDeselect', 'menuCancel', 'isSelected', 'tossHowMany', 'throwAway', 'threwAway', 'moveWhere', 'sortHow', 'sortNone', 'sortName', 'sortType', 'sortAmount', 'sortIndex']);
 /** The rival speaks in the ROM's own scripts as "<name>: ..." (the SoulGold hack's rival dialogue); pinned at RIVAL_AT, checked to be letters + ':'. */

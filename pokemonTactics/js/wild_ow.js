@@ -139,6 +139,15 @@ export function stepCheck(engine, st, h, ctx) {
   return { area, ...g, table: tab, odds };
 }
 
+/** [field] SWEET SCENT (the Emerald engine's SweetScentWildEncounter): on a land or water tile whose map has that table, a wild Pokemon of it at once,
+ *  no rate roll and no Repel; else null ("Looks like there's nothing here..."). */
+export function scentEncounter(st, h, kind) {
+  const area = kind === 'water' ? 'water' : kind === 'land' ? 'land' : null, tab = h && area ? h[area] : null;
+  if (!tab) return null;
+  const odds = area === 'water' ? WATER_ODDS : LAND_ODDS;
+  return { area, ...generate(st, tab, odds), table: tab, odds };
+}
+
 /** `n` more wild Pokemon from the same table and odds (the site's extra wild Pokemon: the existing wild-battle rule, world.js drawWild). */
 export function drawExtra(tab, odds, seed, n) {
   const st = { r: seed >>> 0 || 1 }, foes = [];

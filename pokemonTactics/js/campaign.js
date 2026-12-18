@@ -1705,14 +1705,62 @@ export function createCampaign(host) {
   const partySay = (k, ...a) => romSay('party', k, ...a);
   const PARTY_ACTS = Object.freeze({ main: ['partySummary', 'partySwitch', 'partyItem', 'menuCancel'], item: ['menuGive', 'partyTake', 'menuCancel'] });
   const PARTY_WORD = Object.freeze({ partySummary: 'summary', partySwitch: 'swap', partyItem: 'item', partyTake: 'take', menuGive: 'bagGive', menuCancel: 'cancel' });
-  const partyLabel = (k) => partySay(k) || word(PARTY_WORD[k]);
+  const partyLabel = (k) => (k.startsWith('fm:') ? (pack.moves[Number(k.slice(3))] || {}).name || '' : partySay(k) || word(PARTY_WORD[k]));
+  /* [field] THE FIELD MOVES on the party menu (the Emerald engine's party menu lists them above Summary): the moves the member knows that work on the
+   * field, by the ROM move's name (**inferred**: the list is the Gen IV / expansion field moves, not read from the ROM's table). What each does:
+   * FIELD_KIND (story_mode.js fieldMove does the field's part). */
+  const FIELD_KIND = Object.freeze({ cut: 'cut', rocksmash: 'face', strength: 'face', headbutt: 'face', whirlpool: 'face', waterfall: 'face', rockclimb: 'face', surf: 'surf', fly: 'fly',
+    dig: 'escape', teleport: 'escape', flash: 'flash', softboiled: 'share', milkdrink: 'share', sweetscent: 'scent' });
+  const fieldKey = (id) => String((pack.moves[id] || {}).name || '').toLowerCase().replace(/[^a-z]/g, '');
+  const fieldMovesOf = (mb) => (mb ? movesOf(pack, mb).filter((id) => FIELD_KIND[fieldKey(id)]) : []);
+  const partyActs = (c, kind) => (kind === 'item' ? PARTY_ACTS.item : [...fieldMovesOf(c.run.roster[c.party.cur]).map((id) => 'fm:' + id), ...PARTY_ACTS.main]);
+  const itemRow = (c) => partyActs(c, 'main').indexOf('partyItem');
+  /** [field] use field move `id` of member i: on the field (the party opened from the story's START menu) story_mode.js does it; SOFT-BOILED / MILK DRINK
+   *  share HP anywhere; anything else here: the ROM's "Can't use that here." */
+  function fieldUseMove(c, i, id, fx) {
+    const P = c.party, kind = FIELD_KIND[fieldKey(id)], mb = c.run.roster[i], say = (k, ...a) => { P.say = sayLines(partySay(k, ...a), 'noEffect'); };
+    P.menu = null;
+    if (kind === 'share') {                                            // the ROM's: a fifth of the user's max HP to another member (not with that little left)
+      const h = hpOf(mb), n = Math.floor(h.max / 5);
+      if (h.hp <= n) { say('notEnoughHp'); return; }
+      P.share = { from: i, n }; return;
+    }
+    if (kind === 'flash' || !(P.from === 'ow' && c.ow && SM())) {
+      if (kind === 'escape' && !c.ow && NODES[here(c)].kind === 'dungeon') {   // on the world map: DIG / TELEPORT out of a dungeon node, as the Escape Rope
+        const to = c.run.center && NODES.some((n) => n.id === c.run.center) ? c.run.center : NODES[region.start].id;
+        c.run.at = to; toWorld(c); fx.push({ type: 'fieldMove', move: id, member: i, to }); return;
+      }
+      say('cantUseHere'); return;                                      // FLASH: no map here is dark
+    }
+    const t = clone(c), tf = [];
+    t.party = null; t.scene = 'ow';
+    const r = SM().fieldMove(t, kind, storyApi(t), tf);
+    if (r !== 'ok') { say({ nothingToCut: 'nothingToCut', cantSurf: 'cantSurfHere', alreadySurf: 'alreadySurfing', nothing: 'nothingHere' }[r] || 'cantUseHere'); return; }
+    for (const k of Object.keys(c)) delete c[k];
+    Object.assign(c, t);
+    fx.push({ type: 'fieldMove', move: id, member: i }, ...tf);
+  }
+  function sharePress(c, action, fx) {                                  // [field] SOFT-BOILED / MILK DRINK: "Use on which Pokemon?"
+    const P = c.party, S = P.share;
+    if (action === 'b') { P.share = null; return; }
+    if (action !== 'a' && action !== 'start') return;
+    const to = c.run.roster[P.cur], from = c.run.roster[S.from];
+    if (!to || P.cur === S.from) return;
+    const h = hpOf(to);
+    if (h.hp <= 0 || h.hp >= h.max) { P.share = null; P.say = [word('noEffect')]; return; }
+    const got = Math.min(S.n, h.max - h.hp);
+    from.hp = hpOf(from).hp - S.n; to.hp = h.hp + got;
+    P.share = null; P.say = sayLines(partySay('hpRestoredBy', name(to.species), String(got)), 'noEffect');
+    fx.push({ type: 'heal', member: P.cur, by: got });
+  }
   function partyMenuPress(c, action, fx) {
-    const P = c.party, M = P.menu, acts = PARTY_ACTS[M.kind], ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
+    const P = c.party, M = P.menu, acts = partyActs(c, M.kind), ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
     if (ud) { M.cur = ((M.cur | 0) + ud + acts.length) % acts.length; return; }
-    if (action === 'b') { P.menu = M.kind === 'item' ? { kind: 'main', cur: 2 } : null; return; }
+    if (action === 'b') { P.menu = M.kind === 'item' ? { kind: 'main', cur: itemRow(c) } : null; return; }
     if (action !== 'a' && action !== 'start') return;
     const act = acts[M.cur | 0], i = P.cur, mb = c.run.roster[i];
-    if (act === 'menuCancel') { P.menu = M.kind === 'item' ? { kind: 'main', cur: 2 } : null; return; }
+    if (act.startsWith('fm:')) { fieldUseMove(c, i, Number(act.slice(3)), fx); return; }   // [field]
+    if (act === 'menuCancel') { P.menu = M.kind === 'item' ? { kind: 'main', cur: itemRow(c) } : null; return; }
     if (act === 'partySummary') { P.menu = null; c.scene = 'member'; c.member = { i, page: 0, mv: 0, swap: -1 }; return; }
     if (act === 'partySwitch') { P.menu = null; P.hold = i; return; }
     if (act === 'partyItem') { P.menu = { kind: 'item', cur: 0 }; return; }
@@ -2067,6 +2115,7 @@ export function createCampaign(host) {
         const n = c.run.roster.length, G = CGEOM.grid, P = c.party, total = n + 1;    // the last cell is BACK
         if (P.say) { if (action === 'a' || action === 'b' || action === 'start') P.say = null; return out(); }   // [party] a ROM line is read first
         if (P.menu) { partyMenuPress(c, action, fx); return out(); }                   // [party] the member's menu (Summary / Switch / Item)
+        if (P.share && !ud && !lr) { sharePress(c, action, fx); return out(); }       // [field] SOFT-BOILED / MILK DRINK: the member to heal
         if (ud) { P.cur = Math.max(0, Math.min(total - 1, P.cur + ud * G.cols)); return out(); }
         if (lr) { P.cur = Math.max(0, Math.min(total - 1, P.cur + lr)); return out(); }
         if (action === 'b') { if (P.hold >= 0) P.hold = -1; else toWorld(c, 'party'); return out(); }
@@ -2544,8 +2593,9 @@ export function createCampaign(host) {
         v.hits = gridHits(v.cells.length, true);
         const P = c.party;                                                             // [party] the member's menu over the message box; a ROM line read
         if (P.say) { v.msg = P.say.slice(); v.hits = []; }
+        else if (P.share) v.msg = sayLines(partySay('useOnWhich'), 'party');   // [field] the member to heal
         else if (P.menu) {
-          const acts = PARTY_ACTS[P.menu.kind], g = { ...CGEOM.partyMenu, y: CGEOM.partyMenu.bottom - acts.length * CGEOM.partyMenu.pitch };
+          const acts = partyActs(c, P.menu.kind), g = { ...CGEOM.partyMenu, y: CGEOM.partyMenu.bottom - acts.length * CGEOM.partyMenu.pitch };
           const lines = P.menu.kind === 'item' ? sayLines(partySay('itemDo'), 'item') : sayLines(partySay('partyDo'), 'party');
           v.ask = { lines, menu: { rows: acts.map((k, i) => ({ id: String(i), label: partyLabel(k) })), cursor: P.menu.cur | 0, ...g } };
           v.hits = acts.map((_, i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
