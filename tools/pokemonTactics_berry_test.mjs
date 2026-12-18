@@ -158,6 +158,8 @@ c.eq([tree().m, tree().st, S().items['184'] | 0], [5, 1, 0], '... the tree keeps
 // no special left unknown, the trees saved
 c.ok(![0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x3c, 0x235, 0x236, 0x237, 0x23c].some((x) => (d.c.ow.unknown || []).includes(x)), 'every special of the berry script is known', J(d.c.ow.unknown));
 c.eq(JSON.parse(JSON.stringify(S().berry)).trees[treeObj().range], tree(), 'the trees are plain save data (S.berry)');
+c.eq(P.unpackStory(P.packStory(S())).berry, JSON.parse(JSON.stringify(S().berry)), '... kept through the save (packStory / unpackStory)');
+c.eq(P.unpackStory({ ...P.packStory(S()), berry: { trees: { 5: { b: -1 } }, at: 0 } }).berry, undefined, '... a bad record is dropped on load (the trees start again)');
 // the other trees: every berry-tree object on the map is its own tree
 const route30 = d.c.ow.objs.filter((o) => T.gfx.includes(o.gfx)).map((o) => o.range);
 c.eq(new Set(route30).size, route30.length, 'each tree on the map has its own id');
