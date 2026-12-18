@@ -71,9 +71,10 @@
 // remove the home back button"); the row under the pad and the header's Home link are gone.
 // 1.1.33 = SoulGold's own bag screen: the ROM's windows, sand and bag picture (one frame per pocket), the item's icon and ROM description in the
 // ROM's boxes (js/bag_rom.js).
+// 1.1.34 = TMs and HMs show the ROM's discs, in their move type's colours (js/items.js).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.33';
+export const GAME_VERSION = '1.1.34';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

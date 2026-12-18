@@ -2,7 +2,7 @@
 //
 //   const K = createItemKit(rom, pack);     // one per ROM (the icons are decoded on first use and kept)
 //   K.info(id)      -> { id, name, desc, pocket, holdEffect, param, hold: bool (works when held on the grid), heal: int (in-battle HP medicine, 0 = no) }
-//   K.icon(id)      -> { width: 24, height: 24, rgba }     the ROM's own item icon (a missing icon -- the TM/HM records -- draws item 0's "?" icon)
+//   K.icon(id)      -> { width: 24, height: 24, rgba }     the ROM's own item icon (a TM / HM: the ROM's disc in its move type's colours; a missing icon draws item 0's "?")
 //   K.mini(id)      -> { width: 12, height: 12, rgba }     the same icon at half size (every other ROM pixel): the map marker over a carrier
 //   pocketOf(rom, id), heldOf(pack, holdEffect)          the record fields read here (see ITEM_REC)
 //   [mart] K.info(id) also carries price (the record's +0 u32), battleUsage (+0x22), type (+0x21), ball (+6 secondaryId of a Poke Ball, else 0),
@@ -21,6 +21,7 @@ import { decompressAny, tilesToBitmap, readPalette, bitmapToRGBA } from '../../p
 import { itemReason } from '../../pokemonarena/js/engine_support.js';
 
 export const ITEM_REC = Object.freeze({ flags: 0x1e, icon: 0x24, pal: 0x28 });
+export const TM_ICON = Object.freeze({ tm: 0x67a8b0, hm: 0x67a994, typePal: 36 });   // [bag-rom] the TM / HM discs; the type record's TM / HM palette
 // [mart] begin -- the rest of the 44-byte record this track reads (pokeemerald-expansion struct Item, checked against this ROM's bytes: Poke Ball +6 = 1,
 // Potion +0x22 = 1, Revive +0x22 = 9, Escape Rope +0x21 = 2; the dump is in tools/pokemonTactics_mart_test.mjs)
 export const ITEM_REC3 = Object.freeze({ price: 0x00, secondary: 0x06, fieldUse: 0x08, effect: 0x10, type: 0x21, battleUsage: 0x22 });
@@ -106,8 +107,21 @@ export function createItemKit(rom, pack) {
     infos.set(id, v);
     return v;
   }
+  // [bag-rom] a TM / HM record has no icon of its own: the expansion's GetItemIconPic draws the TM or the HM disc (its literal pool at 0x189E7C:
+  // 0x67A8B0, 0x67A994) in the colours of the move's type (the type record's paletteTMHM, +36 in the 40-byte type table; raw, 16 colours)
+  const machOf = new Map((pack.machines || []).filter((m) => m && m.item > 0).map((m) => [m.item, m]));
+  function disc(id) {
+    const m = machOf.get(id), mv = m && pack.moves ? pack.moves[m.move] : null;
+    if (!m || !mv) return null;
+    const pal = u32(rom, LAYOUT.types.offset + (mv.type | 0) * LAYOUT.types.stride + TM_ICON.typePal);
+    if (pal < 0x08000000 || pal - 0x08000000 + 32 > rom.length) return null;
+    const d = decompressAny(rom, m.kind === 'HM' ? TM_ICON.hm : TM_ICON.tm);
+    if (!d || d.data.length < 288) return null;
+    return { width: 24, height: 24, rgba: bitmapToRGBA(tilesToBitmap(d.data, 3, 3), readPalette(rom, pal - 0x08000000, 16)) };
+  }
   function decode(id) {
     const a = recOf(id), pic = u32(rom, a + ITEM_REC.icon), pal = u32(rom, a + ITEM_REC.pal);
+    if (machOf.has(id)) { const dv = disc(id); if (dv) return dv; }
     if (pic < 0x08000000 || pal < 0x08000000 || pic - 0x08000000 >= rom.length || pal - 0x08000000 >= rom.length) return null;
     const d = decompressAny(rom, pic - 0x08000000);
     if (!d || d.data.length < 288) return null;

@@ -93,6 +93,12 @@ function teachFlow(C, m, G, tag, shots) {
   const vs = C.view(m);
   c.eq([vs.side.tag, vs.side.grey], [word('teachTag'), false], 'its side panel says TEACH');
   c.eq(vs.rom.desc.join(' ').replace(/\s+/g, ' '), String(pack.moves[tm.move].desc).replace(/\s+/g, ' ').trim(), 'its description is the ROM move\'s');
+  { // [bag-rom] the ROM's disc icon, in the colours of the move's type (not item 0's "?")
+    const q = K.icon(0), ti = K.icon(tm.item), hi = K.icon(hm.item), same = (a, b) => a && b && a.rgba.every((x, i) => x === b.rgba[i]);
+    c.ok(ti && !same(ti, q) && hi && !same(hi, q), 'a TM and an HM have the ROM\'s disc icons, not the "?"');
+    const other = pack.machines.find((x) => x && x.kind === 'TM' && x.item > 0 && pack.moves[x.move].type !== pack.moves[tm.move].type);
+    c.ok(other && !same(K.icon(other.item), ti), 'a TM of another type is another colour', J(other && pack.moves[other.move].type));
+  }
   png(G.render(m), 'johto-bag-tm');
   // NO: back to the list, nothing spent
   let f = teachFlow(C, m, G, 'johto', true); m = f.m;

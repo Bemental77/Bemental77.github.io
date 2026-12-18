@@ -1492,6 +1492,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.31**: the BAG's pockets and menus, TMs and HMs taught from the BAG, the party menu and the summary's move order ("The BAG's pockets and
   menus", "TMs and HMs", "The party menu"; the save keeps `run.bagOrder`, `run.reg` and each member's move order, no schema change).
 - **v1.1.33**: SoulGold's own bag screen ("The BAG's pockets and menus": The screen; no rule changes).
+- **v1.1.34**: the TM / HM discs as the BAG's icons (no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
