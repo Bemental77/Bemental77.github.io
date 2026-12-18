@@ -47,9 +47,10 @@
 // Clair's walled-in platform.
 // 1.1.17 = Export save / Import save always reachable on a phone held upright: with a saved custom touch layout the save row hid itself when it
 // met a control; it now moves to a free spot, and the Controls panel has the pair too.
+// 1.1.18 = the POKeDEX: the seen / caught list in the games' seven orders, each entry read from the zone's ROM, its area on the map.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.17';
+export const GAME_VERSION = '1.1.18';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

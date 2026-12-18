@@ -1231,6 +1231,21 @@ Where the directions are. None of this changes play: no rule feature, no save sc
 
 Test: `node tools/pokemonTactics_teachy_test.mjs` (`TACTICS_BROWSER=1` adds the page, phone and desktop).
 
+## The Pokedex (2026-12-18, v1.1.18; owner: "why the fuck are you skipping all the good menus and options and accessibilities that the roms have?")
+
+No rule of play changes and no save schema changes: the Pokedex reads the run's own seen / caught record (`run.dex`, pc.js `dexOf`).
+
+| | Rule | Source |
+|---|---|---|
+| Where it is | a POKeDEX row in the world map's node menu (beside the TEACHY TV / HOW TO PLAY row) and in the overworld START menu (after TITLE); B closes it back on that row | **site choice** (the games put it first on START) |
+| The list | one row per National number from the first seen to the highest seen; an unseen number between shows dashes; a caught one a small ROM Poke Ball; the cursor opens on the first Pokemon seen | FireRed / Gold layout |
+| The orders | SELECT (or X, or a tap on the heading) steps NUMERICAL, A TO Z, TYPE, HEAVIEST, LIGHTEST, TALLEST, SMALLEST; TYPE holds the seen Pokemon of one type (L / R steps the types seen, in the ROM's type order, its ROM badge shown); the four size orders hold caught Pokemon only (a size is known once caught) | the games' search orders |
+| An entry | the ROM front sprite, the cry (the ROM's), No. and name, the category (SoulGold: the species record's category, "Mouse Pokemon"; FireRed / Ultra Violet: `gPokedexEntries` `0x44E850`, 0x24 bytes a number, "MOUSE POKeMON"), HT in feet and inches, WT in pounds (from decimetres and hectograms, as the American games show them), the type badges and the ROM's Pokedex text; a Pokemon only seen shows ??'??" and ????.? lbs. and no text | ROM |
+| AREA | RIGHT / LEFT on an entry: the zone's own map picture, the nodes whose wild tables hold the species ringed and blinking, FOUND IN n PLACES (or AREA UNKNOWN) | **site choice** (the games' area map, on this game's world map) |
+| Input | UP / DOWN a row (on an entry: the next seen Pokemon), LEFT / RIGHT a page of 7, A open / cry, B back; every row, heading, picture and tab can be tapped | **site choice** |
+
+Test: `node tools/pokemonTactics_dex_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1258,6 +1273,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   from tfix-5"). Save schema 10 (8 the story track's stage order, 9 the overworld encounters, 10 the member's fields).
 - **v1.1.8**: a trainer battle whose cut window was too small for the trainers grows the window until it fits, in place of the whole map
   ("The window that grows", rule feature `win2`); a list that would cover the unit moves the map instead (no rule changes).
+- **v1.1.18**: the POKeDEX ("The Pokedex"; no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
