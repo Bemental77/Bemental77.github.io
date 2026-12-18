@@ -451,7 +451,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
   /** the first of `places` the player can walk from (stuckAt) -> a copy, or null */
   const firstFree = (S, ...places) => { for (const p of places) if (p && !stuckAt(S, p)) return clone(p); return null; };
   function enterNode(c, nodeId, api, fx, { atNode = false, chapter: chapterId = null } = {}) {
-    const S = SOf(c); repair(c, api, fx); bind(c, api, fx); held.clear();   // (merge: the Pewter fix) every won stage's ROM post-battle script run once
+    const S = SOf(c); repair(c, api, fx); bind(c, api, fx); held.clear(); edgeAt = null;   // (merge: the Pewter fix) every won stage's ROM post-battle script run once
     // [story:parts] a side chapter named by the STORY row: walked from its start; the world map again when its `until` holds (progress)
     const side = chapterId ? B.sides(S).find((ch) => ch.id === chapterId && ch.node === nodeId) : null;
     if (side) {
@@ -506,7 +506,23 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     return ch && here && ch.id !== here ? { text: a, lines: [a, api.word('storyLaterChapter')] } : { text: a };
   }
 
-  /* ---- the events of the overworld ---- */
+  /* ---- [playtest:edge] (the owner: "look for more issues like the nugget rocket, getting stuck on brock and the path to cerulean, places that feel like
+     its soft locked") a step off the chapter's maps -- a route's end, a door, a YES that sails away -- was refused with no word: the player walked into
+     nothing and stood. Now a note says why, once for that spot (one more push against it says nothing; a step elsewhere and back says it again):
+     NOT YET + FINISH THIS CHAPTER FIRST where a chapter of the story still to come walks there (a side chapter is the world map's), else THE STORY IS NOT THIS WAY + where the world map is (once there is a run: its START menu has WORLD MAP). ---- */
+  let edgeAt = null;
+  function edgeNote(c, e, api, fx) {
+    if (c.replay || !c.ow) return;
+    const o = c.ow, k = o.map.group + '.' + o.map.num + '@' + o.player.x + ',' + o.player.y + (e.choice ? '?' : o.player.dir);
+    if (k === edgeAt) return;
+    edgeAt = k;
+    const S = SOf(c), here = S && (S.side || S.chapterId), to = e.to;
+    const later = !!to && B.chapters.some((ch) => ch.id !== here && !ch.optional && Array.isArray(ch.area) && !(S && S.done || []).includes(ch.id) && inArea(ch.area, to));
+    const lines = later ? [api.word('storyLater'), api.word('storyLaterChapter')] : c.run ? [api.word('storyEdge'), api.word('storyEdgeWorld')] : [api.word('storyEdge')];   // (no run yet: no WORLD MAP row)
+    c.owNote = { text: lines[0], lines };
+    fx.push({ type: 'storyEdge', to: to || null, later });
+  }
+
   function handle(c, evs, api, fx) {
     const S = cur.S;
     for (const e of evs) {
@@ -559,7 +575,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
         return;
       }
       if (e.type === 'held') { const i = held.get(coordKey(e.map, e.coord)); c.owNote = laterNote(i, S, api); fx.push({ type: 'storyRefused', stage: i, held: true, coord: e.coord }); continue; }   // (the Nugget Bridge fix)
-      if (e.type === 'stepped') { if (owStep(c, e, api, fx)) return; continue; }   // [ow-wild]
+      if (e.type === 'bump') { if (e.why === 'area') edgeNote(c, e, api, fx); continue; }   // [playtest:edge]
+      if (e.type === 'stepped') { edgeAt = null; if (owStep(c, e, api, fx)) return; continue; }   // [ow-wild]
       if (e.type === 'map') { owMapChanged(c, e); continue; }                    // [ow-wild] the escape warp
       if (e.type === 'heal') api.heal();
       else if (e.type === 'menu') c.owMenu = { cur: 0 };

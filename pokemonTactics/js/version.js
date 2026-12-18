@@ -31,9 +31,11 @@
 // a battle window that grows to fit the trainers (rule feature win2), Pewter checked on a real v1.0.3 save.
 // 1.1.9 = the CERULEAN badge-explainer can be left (playtest of the owner's save): FireRed's scrolling list (specials 0x158 / 0x159) is a choice of
 // the ROM's own rows; it was unanswered, so he explained the BOULDERBADGE forever and the player could never walk again.
+// 1.1.10 = a step off a chapter's maps says why (soft-lock hunt): a route's end, a door or a YES that leaves the chapter's maps was refused with no
+// word; now NOT YET / FINISH THIS CHAPTER FIRST (a chapter to come walks there) or THE STORY IS NOT THIS WAY / THE WORLD MAP IS IN THE MENU.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.9';
+export const GAME_VERSION = '1.1.10';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

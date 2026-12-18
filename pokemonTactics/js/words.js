@@ -394,6 +394,8 @@ export const WORDS = Object.freeze({
   storyLater: 'NOT YET',                 // a ROM trainer whose stage comes later in the campaign order
   storyLaterChapter: 'FINISH THIS CHAPTER FIRST',   // (the Nugget Bridge fix) NOT YET's second line when that stage is a later chapter's
   storyNoStage: 'NO BATTLE HERE',        // a ROM trainer with no campaign stage
+  storyEdge: 'THE STORY IS NOT THIS WAY',   // [playtest:edge] a step off the chapter's maps that no chapter still to come walks
+  storyEdgeWorld: 'THE WORLD MAP IS IN THE MENU',   // ... its second line: how to go somewhere else
   ow_chronicle: 'CHRONICLE',
   ow_party: 'PARTY',
   ow_bag: 'BAG',                         // [ow-wild] the overworld menu's BAG (Repel, Escape Rope, medicine)

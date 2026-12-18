@@ -10,7 +10,7 @@
 //   T.view(ow, S) -> what scene.js draws
 //   T.runHeadless(ow, S, addr, ctx, answer) -> { stop: null | 'choice' | 'battle' | 'warp' | 'stop', wait }   (skip, the migration, the tests)
 //   events: { type: 'script', addr, trig } | { type: 'battle', tb, at, obj } | { type: 'sight', obj, trainer, dist, dir, song } | { type: 'sighted', obj, trainer } | { type: 'givemon', species, level } | { type: 'audio', kind, id }
-//           | { type: 'map', map } | { type: 'bump' } | { type: 'menu' } | { type: 'chronicle' } | { type: 'special', id, meaning } | { type: 'heal' }
+//           | { type: 'map', map } | { type: 'bump', why, to ([playtest:edge] why 'area': the map off the chapter it leads to), choice } | { type: 'menu' } | { type: 'chronicle' } | { type: 'special', id, meaning } | { type: 'heal' }
 //
 // env = { rom, ops (story_contract.js OpsTable), world (world_frlg.js / world_rom.js shape: map(g, n)), names() -> { player, rival },
 //         hooks: { givemon(species, level, item) -> u16, item(op, id, n) -> u16, special(meaning, id) -> u16, party() -> n, name(kind, id) -> text },
@@ -551,12 +551,12 @@ export function createTown(env) {
     // [story:full-2] a warp into map 127.127 goes where the last setdynamicwarp said (an elevator); none set: a wall
     if (w.destGroup === 127 && w.destNum === 127) {
       const dw = S.dynWarp;
-      if (!dw || !inArea(ow.area, dw)) { ow.events.push({ type: 'bump', why: dw ? 'area' : 'wall' }); return false; }
+      if (!dw || !inArea(ow.area, dw)) { ow.events.push(dw ? { type: 'bump', why: 'area', to: { group: dw.group, num: dw.num } } : { type: 'bump', why: 'wall' }); return false; }   // [playtest:edge] + where it leads
       ow.pending = { warp: { group: dw.group, num: dw.num, warpId: dw.warpId, x: dw.x, y: dw.y } };
       return true;
     }
     const dest = { group: w.destGroup, num: w.destNum };
-    if (!inArea(ow.area, dest)) { ow.events.push({ type: 'bump', why: 'area' }); return false; }
+    if (!inArea(ow.area, dest)) { ow.events.push({ type: 'bump', why: 'area', to: dest }); return false; }
     ow.pending = { warp: { group: dest.group, num: dest.num, warpId: w.warpId, x: -1, y: -1 } };
     return true;
   }
@@ -569,7 +569,7 @@ export function createTown(env) {
       const here = warpAt(ow, p.x, p.y);
       if (here) { warpTo(ow, S, here); return; }
       const c = mapConnections(rom, ops, ow.map.group, ow.map.num).find((k) => k.dir === dir);
-      if (!c || !inArea(ow.area, c)) { ow.events.push({ type: 'bump', why: c ? 'area' : 'edge' }); return; }
+      if (!c || !inArea(ow.area, c)) { ow.events.push(c ? { type: 'bump', why: 'area', to: { group: c.group, num: c.num } } : { type: 'bump', why: 'edge' }); return; }
       const cm = world.map(c.group, c.num);
       let tx = nx, ty = ny;
       if (dir === 'up') { ty = cm.height - 1; tx = nx - c.offset; } else if (dir === 'down') { ty = 0; tx = nx - c.offset; } else if (dir === 'left') { tx = cm.width - 1; ty = ny - c.offset; } else { tx = 0; ty = ny - c.offset; }
@@ -812,7 +812,8 @@ export function createTown(env) {
           const ans = C.kind === 'yesno' ? (action === 'a' && C.cur === 0 ? 1 : 0) : (action === 'b' ? 127 : C.cur);
           // the chapter's maps hold the scene too (playtest B1: Oak's "Would you rather catch your first POKeMON?" YES runs a script warp to maps off the
           // chapter, where a run soft-locks): an answer whose branch warps off the area is refused like a step off it, the choice stays open
-          if (C.kind === 'yesno' && ow.area && leavesArea(ow, S, ans)) { C.cur = ans ? 1 : 0; ow.events.push({ type: 'bump', why: 'area' }); return ow.events; }
+          const off = C.kind === 'yesno' && ow.area ? leavesArea(ow, S, ans) : null;
+          if (off) { C.cur = ans ? 1 : 0; ow.events.push({ type: 'bump', why: 'area', to: off, choice: true }); return ow.events; }
           if (C.list === 'listMenu') ow.listCur = C.cur;               // [playtest:listmenu] the list comes back with the cursor where it was
           ow.choice = null; vmOf(ow, S).resume(ans); advance(ow, S);
         }
@@ -837,7 +838,7 @@ export function createTown(env) {
     if (action === 'select') { ow.events.push({ type: 'chronicle' }); return ow.events; }
     return ow.events;
   }
-  /** Does answering the open choice `ans` run the script into a warp off the chapter's area? A dry run on a copy (no hook is called: no item, no
+  /** Does answering the open choice `ans` run the script into a warp off the chapter's area (-> that map, else null)? A dry run on a copy (no hook is called: no item, no
    *  Pokemon, no native screen), every wait done at once, up to a warp, a battle, another choice or the end. */
   let dry = false;
   function leavesArea(ow, S, ans) {
@@ -859,8 +860,9 @@ export function createTown(env) {
         }
         advance(o2, S2);
       }
-      return !!(o2.pending && o2.pending.warp && !inArea(ow.area, o2.pending.warp));
-    } catch (_e) { return false; } finally { dry = false; }
+      const w = o2.pending && o2.pending.warp;
+      return w && !inArea(ow.area, w) ? { group: w.group, num: w.num } : null;   // [playtest:edge] the map it leads to
+    } catch (_e) { return null; } finally { dry = false; }
   }
   /** START in a scene: the script runs on with every wait done at once -- every setvar, setflag, givemon and additem still happens -- up to a
    *  choice (the player answers it), a battle (the hand-off), a warp or the end. */
