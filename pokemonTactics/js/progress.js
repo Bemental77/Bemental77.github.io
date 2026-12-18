@@ -546,6 +546,7 @@ export function packStory(S) {
   const vars = {}; for (const k of Object.keys(S.vars || {})) { const v = S.vars[k] & 0xffff; if (v) vars[(+k).toString(16)] = v; }
   const out = { v: 1, vars, flags: bitsToB64(bytes), seen: (S.seen || []).slice(), chapter: S.chapter | 0, log: (S.log || []).map((e) => [e[0] | 0, e[1] | 0]) };
   for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'post', 'wild' /* [ow-wild] */]) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
+  if (S.sideAt) out.sideAt = JSON.parse(JSON.stringify(S.sideAt));   // [playtest:sides] where a side story was left (none: not written)
   // the flags above the bitset (an engine's private trainer flags, 0x10000 + trainer: script_ops_emer.js) were dropped here before the Pewter fix: kept as a list
   const hi = Object.keys(S.flags || {}).map(Number).filter((f) => S.flags[f] && f >= STORY_FLAGS && f <= 0xfffff).sort((a, b) => a - b);
   if (hi.length) out.hi = hi;
@@ -565,7 +566,10 @@ export function unpackStory(P) {
     carded: Array.isArray(P.carded) ? P.carded.filter((x) => typeof x === 'string') : [], items: P.items && typeof P.items === 'object' ? { ...P.items } : {},
     at: P.at && typeof P.at === 'object' ? P.at : null, chapterId: typeof P.chapterId === 'string' ? P.chapterId : null,
     ...(Array.isArray(P.post) ? { post: P.post.filter((x) => typeof x === 'string') } : {}),
-    ...(validWild(P.wild) ? { wild: JSON.parse(JSON.stringify(P.wild)) } : {}) /* [ow-wild] a bad one starts fresh */ };
+    ...(validWild(P.wild) ? { wild: JSON.parse(JSON.stringify(P.wild)) } : {}) /* [ow-wild] a bad one starts fresh */,
+    // [playtest:sides] where a side story was left (its chapter id, the map and tile): a bad one is dropped (the side story walks from its start)
+    ...(P.sideAt && typeof P.sideAt === 'object' && typeof P.sideAt.chapter === 'string' && P.sideAt.map && Number.isInteger(P.sideAt.map.group) && Number.isInteger(P.sideAt.map.num) && Number.isInteger(P.sideAt.x) && Number.isInteger(P.sideAt.y)
+      ? { sideAt: { chapter: P.sideAt.chapter, map: { group: P.sideAt.map.group, num: P.sideAt.map.num }, x: P.sideAt.x, y: P.sideAt.y, dir: typeof P.sideAt.dir === 'string' ? P.sideAt.dir : 'down' } } : {}) };
 }
 /** A schema-4 record in the schema-5 shape: no story state yet (run.story = {}: the campaign settles it from run.cleared). Pure, never refused. */
 export function migrateStory(s) {

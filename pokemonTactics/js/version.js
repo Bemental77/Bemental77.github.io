@@ -48,9 +48,12 @@
 // 1.1.17 = Export save / Import save always reachable on a phone held upright: with a saved custom touch layout the save row hid itself when it
 // met a control; it now moves to a free spot, and the Controls panel has the pair too.
 // 1.1.18 = the POKeDEX: the seen / caught list in the games' seven orders, each entry read from the zone's ROM, its area on the map.
+// 1.1.19 = side stories left halfway: WORLD MAP inside MEW, 4-POINTS ISLE or BURIED ALIVE no longer sends the main chapter back to its start (or
+// onto the side story's map), and a side story walked again goes on from where it was left (the SEVII trip left on ONE ISLAND could never be
+// finished: walked from CINNABAR, BILL was gone and the ferry wanted the TRI-PASS).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.18';
+export const GAME_VERSION = '1.1.19';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
