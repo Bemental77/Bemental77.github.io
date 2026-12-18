@@ -51,7 +51,7 @@
 
 import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */ } from './progress.js';   // [t5] (rollMember .. stageExp)
+import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { drawExtra, ENC_MODES } from './wild_ow.js';   // [ow-wild]
 import { draftOf, cycle, placeOf } from './trainer.js';
@@ -65,6 +65,7 @@ import { openDexAt, dexPress, dexPointer, dexView } from './dex.js';   // (dex) 
 import { cardView, cardPress } from './card.js';   // (card) the TRAINER CARD
 import { openPcBox, pcBoxPress, pcBoxPointer, pcBoxView } from './pcbox.js';   // (pc) the PC's boxes
 import { rename as renameBox, NAME_MAX as BOX_NAME_MAX } from './storage.js';   // (pc)
+import { raterAt, raterTalk } from './friend_rom.js';   // (friend) the friendship raters
 import { dayCareAt, walk as dcWalk, dcLine, STEPS_PER_ROAD } from './daycare.js';   // (daycare) the DAY-CARE
 import { openDayCare, dcPress, dcPointer, dcView } from './daycare_menu.js';   // (daycare)
 // [genre:campaign] begin
@@ -361,7 +362,7 @@ export function createCampaign(host) {
       else { c.scene = 'ow'; if (typeof withMenu === 'string') SM().openMenu(c, withMenu); }   // (1.0.3) PARTY's B: back on the START menu, on PARTY
       return;
     }
-    c.scene = 'world'; c.wsel = here(c); c.walk = null; c.wmsg = null; c.party = null; c.member = null; c.pending = null;
+    c.scene = 'world'; c.wsel = here(c); c.walk = null; c.wmsg = null; c.wmsgQ = null; c.party = null; c.member = null; c.pending = null;
     c.wmenu = null;
     if (withMenu === true) openMenu(c);
     else if (typeof withMenu === 'string') { const rows = menuRows(c, here(c)); c.wmenu = { cursor: Math.max(0, rows.findIndex((r) => r.id === withMenu)), top: 0 }; scrollMenu(c, rows.length); }
@@ -378,7 +379,8 @@ export function createCampaign(host) {
     if (n.center) rows.push({ id: 'reminder', label: word('reminder') });                                // [t5] the Move Reminder
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
     if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
-    if (dayCareAt(RID, n.id) && host.dcRom) rows.push({ id: 'daycare', label: word('dayCare') });   // (daycare) the road's DAY-CARE house
+    if (dayCareAt(RID, n.id) && host.dcRom) rows.push({ id: 'daycare', label: word('dayCare') });
+    if (raterAt(RID, n.id) && host.dcRom) rows.push({ id: 'rater', label: word('friendRow') });          // (friend) the friendship rater   // (daycare) the road's DAY-CARE house
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
     rows.push({ id: 'dex', label: word('dex') });                                                // (dex) the POKeDEX
     rows.push({ id: 'card', label: word('card') });                                              // (card) the TRAINER CARD
@@ -447,6 +449,7 @@ export function createCampaign(host) {
     c.walk = null; c.run.at = NODES[dest].id; c.wsel = dest;
     fx.push({ type: 'arrive', node: NODES[dest].id });
     const n = NODES[dest], pend = pendingAt(region, dest, c.run.cleared);
+    friendWalk(c, path.length - 1);                                                         // (friend) 128 steps a road: +1 friendship, half the time
     const hatch = dcSteps(c, path.length - 1, fx);                                          // (daycare) the steps walked: the Day-Care, the Eggs
     const repel = n.wild && n.field ? repelStep(c) : false;                                 // [mart] a Repel counts node arrivals [catch-fix] where a wild Pokemon can appear (a town / a stage stop uses none)
     if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); repelDone(c, fx); if (hatch) c.wmsg = hatch; return; }
@@ -486,7 +489,7 @@ export function createCampaign(host) {
   const n0 = (c) => NODES[here(c)].id;
   function worldPress(c, action, fx) {
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
-    if (c.wmsg) { if (action === 'a' || action === 'b' || action === 'start') c.wmsg = null; return; }
+    if (c.wmsg) { if (action === 'a' || action === 'b' || action === 'start') c.wmsg = (c.wmsgQ && c.wmsgQ.shift()) || null; return; }   // (friend) a talk of several pages reads on
     if (c.walk) { if (action === 'a' || action === 'b' || action === 'start') { c.walk.seg = c.walk.path.length - 1; arrive(c, fx); } return; }
     if (c.wmenu) {
       const rows = menuRows(c, here(c));
@@ -503,7 +506,8 @@ export function createCampaign(host) {
       else if (r.id === 'box') { c.wmenu = null; openBox(c); }
       else if (r.id === 'mart') { c.wmenu = null; openShop(c); fx.push({ type: 'mart', node: NODES[here(c)].id }); }   // [mart]
       else if (r.id === 'trainer') openProfile(c, 'world');
-      else if (r.id === 'daycare') { c.wmenu = null; openDc(c); }                              // (daycare)
+      else if (r.id === 'daycare') { c.wmenu = null; openDc(c); }
+      else if (r.id === 'rater') { const R = raterAt(RID, n0(c)), m = c.run.roster[0], t = raterTalk(host.dcRom(dcKind()), R, friendOf(pack, m), playerName(c), REG[RID].rivalName || ''); c.wmsgQ = t.flatMap((x) => pagesOf(x)); c.wmsg = c.wmsgQ.shift() || null; fx.push({ type: 'rater', species: m.species }); }   // (friend) the first Pokemon's friendship, in the ROM's words                              // (daycare)
       else if (r.id === 'pc') { c.wmenu = null; openPcb(c); }                                  // (pc) the PC's boxes
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
@@ -684,6 +688,7 @@ export function createCampaign(host) {
         if (endHp[k] !== null && endHp[k] < STATS(m).maxHp) m.hp = endHp[k];
       }
       c.run.roster[ri] = m;
+      if (u && !u.alive) { const top = Math.max(1, ...g.units.filter((x) => x.side === 1).map((x) => x.level | 0)); c.run.roster[ri] = friendAdd(pack, m, top - m.level >= 30 ? 'faintLarge' : 'faint'); }   // (friend) fainted in the battle
       for (const id of r.ask || []) learn.push({ ri, move: id });             // [t5] the learn prompt: a fifth level-up move
       // (tfix-4) what the EXP screen animates and the level-up window shows: the EXP before and after, the stats before and after, the moves that
       // came and went (the four newest level-up moves are the moveset: progress.js), so no move is ever replaced without the player being told
@@ -1339,6 +1344,10 @@ export function createCampaign(host) {
     const h = r.hatched[0], m = (h.to === 'box' ? c.run.box : c.run.roster)[h.index];
     const t = dcLine(host.dcRom ? host.dcRom(dcKind()) : null, dcKind(), 'hatched', [m ? memberView(m).name : name(h.species)], playerName(c));
     return t ? pagesOf(t)[0] || null : null;
+  }
+  /** (friend) each road walked is 128 steps: each party member +1 friendship half the time (pokeemerald: every 128 steps, Random() & 1) */
+  function friendWalk(c, roads) {
+    for (let k = 0; k < roads; k++) c.run.roster = c.run.roster.map((m, i) => ((nextSeed((c.seed ^ Math.imul(k * 7 + i + 1, 0x9e3779b1) ^ Math.imul(c.tick | 0, 0x85ebca6b)) >>> 0) >>> 16) & 1 ? m : friendAdd(pack, m, 'walk')));   // (its own draw: the map's encounters keep theirs)
   }
   const DAYCARE_OF = () => { for (const n of NODES) { const d = dayCareAt(RID, n.id); if (d) return d; } return null; };
   // (daycare) end

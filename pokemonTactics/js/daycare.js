@@ -143,7 +143,7 @@ export function walk(run0, pack, steps, { eggs = true, rand = () => 99, maxHpOf 
   let egg = false;
   if (steps <= 0) return { run: run0, grew, egg, hatched };
   for (const [i, cm] of C.mons.entries()) {
-    const g = gainExp(pack, cm.m, steps, { hold: true });
+    const g = gainExp(pack, cm.m, steps, { hold: true, friend: false });   // (friend) no friendship from the Day-Care's levels
     const m = g.member;
     for (const id of g.ask) { if (!Array.isArray(m.moves) || m.moves.includes(id)) continue; m.moves.shift(); m.pp.shift(); m.moves.push(id); m.pp.push(maxPpOf(pack, id)); }
     cm.m = m;

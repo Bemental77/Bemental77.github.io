@@ -1051,7 +1051,7 @@ evolving!" and the member stays as it was (as in the ROM). A or START skips the 
 Which evolution is offered when (promote.js; SoulGold method numbers, the Kanto zone's FireRed methods mapped the same way):
 - **LEVEL** (a level-up evolution with a level): at every level-up at or above that level. Its other ROM conditions (Tyrogue's Attack vs Defense,
   gender ...) are not checked: every form the level allows is offered and the player chooses.
-- **FRIEND** (a level-up evolution with no level: friendship, time of day, a known move, a place, beauty): at every level-up at or above **level 20**.
+- **FRIEND** (a level-up evolution with no level: friendship, time of day, a known move, a place, beauty): at every level-up at or above **level 20**. (v1.1.25, "Friendship") One that asks for friendship (SoulGold's condition [3, 160]; FireRed's 220) is offered at a level-up once the member's own friendship reaches that number, at any level, and never before.
   A held-item condition in the ROM entry is kept (the member must hold that item, which is used up).
 - **TRADE**: with a held item in the ROM entry, at a level-up while holding it (the item is used up); without one, at every level-up at or above
   **level 36** (there is no second player to trade with).
@@ -1316,6 +1316,22 @@ both. `js/daycare.js` (the rules), `js/daycare_menu.js` (the talk), `js/daycare_
 
 Test: `node tools/pokemonTactics_daycare_test.mjs`.
 
+## Friendship (2026-12-18, v1.1.25; owner: "get to fucking work there is so fucking much to add")
+
+Each Pokemon has its own friendship, 0 .. 255 (optional `member.fr`; a member without one has its species' ROM base friendship: SoulGold's
+table gives 50 to Pichu, for one). progress.js `friendOf` / `friendAdd`, promote.js, `js/friend_rom.js` (the raters).
+
+| | Rule | Source |
+|---|---|---|
+| A level gained | +5 below 100, +3 below 200, +2 from 200 (not in the Day-Care) | pokeemerald `sFriendshipEventModifiers` |
+| Walking | each road walked on the world map is 128 steps: each party member +1, half the time | pokeemerald (every 128 steps, `Random() & 1`); **site choice** (a road is 128 steps) |
+| A faint | a member down at the end of a won battle: -1, or -5 / -5 / -10 when the strongest foe was 30+ levels above it | pokeemerald `AdjustFriendshipOnBattleFaint` (the foe that knocked it out; **site choice**: the strongest foe) |
+| Friendship evolutions | Pichu, Cleffa, Igglybuff, Golbat, Chansey, Togepi, Johto's Eevee (Espeon, Umbreon, Sylveon), ...: offered at a level-up once friendship reaches the ROM's number (SoulGold: its condition, 160; Ultra Violet: FireRed's 220), at any level; their other conditions (the time of day, a Fairy move) are not checked, as before (the player chooses) | ROM; "Promotion" |
+| The raters | the first Pokemon rated in the ROM's seven lines (0; 1-49; 50-99; 100-149; 150-199; 200-254; 255): Johto at Goldenrod City (SoulGold `0x2DCF6B` ..), Kanto by DAISY in Pallet Town (FireRed's "Your POKeMON grow to love you ...", `0x18D9A5`, her lines `0x18DA16` ..); the row's word FRIENDSHIP is the site's | ROM lines |
+| An older save | its Pokemon start at their species' base friendship | **site choice** |
+
+Test: `node tools/pokemonTactics_friend_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1347,6 +1363,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.22**: the TRAINER CARD ("The trainer card"; no rule changes).
 - **v1.1.23**: THE PC ("The PC"; no rule changes).
 - **v1.1.24**: the DAY-CARE ("The Day Care"; no rule changes in battle).
+- **v1.1.25**: FRIENDSHIP ("Friendship"): a friendship evolution waits for the Pokemon's friendship, not level 20 ("Promotion").
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
