@@ -800,6 +800,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       else if (r === 'world' && c.run) { S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir }; c.ow = null; api.toWorld(true); }
       else if (r === 'title') { c.ow = null; c.scene = 'title'; c.cur = 0; if (c.run) c.saved = { run: clone(c.run), battle: null, at: 0 }; c.pre = null; }
       else if (r === 'howto' && api.openTv) api.openTv();               // (teachy) HOW TO PLAY: the run has no TEACHY TV
+      else if (r === 'dex' && api.openDex) api.openDex();               // (dex) the POKeDEX
       return;
     }
     if (c.replay && action === 'start') { replayEnd(c); return; }

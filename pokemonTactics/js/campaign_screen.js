@@ -32,6 +32,7 @@ import { hpBarColor, hpFillPixels } from '../../pokemonarena/js/battle_ui.js';
 import { createMartScreen } from './mart_screen.js';                 // [mart]
 import { pictureHints } from './ctrlhelp.js';                        // [ctrlhelp] the key hints in the picture
 import { drawTv } from './tv_screen.js';                              // (teachy) the TEACHY TV / HOW TO PLAY
+import { drawDex } from './dex_screen.js';                            // (dex) the POKeDEX
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
@@ -641,6 +642,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         break;
       }
       case 'tv': drawTv(f, v.tv, { ui, h, bg: (fr) => bg(fr, 0) }); break;     // (teachy)
+      case 'dex': if (v.dex) drawDex(f, v.dex, { ui, h, bg: (fr) => bg(fr, 0), art, ball: ui0.ballRGBA ? (fr) => ui0.ballRGBA(1, fr) : null, region: regionOfView(v), tick: v.tick | 0 }); break;   // (dex)
       case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
         bg(f, 0);
         header(f, v.header, 8, 150);

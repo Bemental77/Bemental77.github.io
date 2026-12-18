@@ -697,6 +697,11 @@ checks both and that no other file of the game writes the number.
   whenever it met a control or ran off the screen, so it never showed. It now finds the nearest free spot under the picture, clear of every
   button, and the Controls panel carries Export save / Import save too. On a short phone (568 tall) the row is slimmer so the ROM line stays on
   screen. Test: `node tools/pokemonTactics_saverow_test.mjs`.
+- **v1.1.18** (2026-12-18): the POKeDEX. Its own row in the world map's node menu and the overworld START menu. The list of every Pokemon seen
+  and caught (a ball beside the caught ones) in seven orders, as Gold / Silver / Crystal and FireRed have them: NUMERICAL, A TO Z, TYPE (L / R
+  for the type), HEAVIEST, LIGHTEST, TALLEST, SMALLEST. A opens a Pokemon's entry: its picture, cry, number, name, category, height and weight
+  and the ROM's own Pokedex text (SoulGold's in Johto, Ultra Violet's in Kanto); a Pokemon only seen shows ?? as the games do. RIGHT shows its
+  AREA: the places on the zone's map whose wild tables hold it. RULES.md "The Pokedex". Test: `node tools/pokemonTactics_dex_test.mjs`.
 
 ## v1
 
