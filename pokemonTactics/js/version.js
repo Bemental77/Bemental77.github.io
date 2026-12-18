@@ -82,9 +82,10 @@
 // 1.1.41 = THE SLOT MACHINES: Celadon's slot machines play by Ultra Violet's own reels, odds, lines and payouts, with the ROM's reel pictures.
 // 1.1.42 = THE SAFARI ZONE: Ultra Violet's entrance starts the SAFARI GAME; its battles are the ROM's BALL / BAIT / ROCK / RUN, its PA ends it.
 // 1.1.43 = THE BUG-CATCHING CONTEST: National Park's gate, the timer, the ROM's judging and prizes, the party given back.
+// 1.1.44 = the quick battle draws 4 random Pokemon a side at L15 from a pool of strong ones, new each battle (an older suspend resumes as it was).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.43';
+export const GAME_VERSION = '1.1.44';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

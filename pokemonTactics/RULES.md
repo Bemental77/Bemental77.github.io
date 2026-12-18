@@ -13,6 +13,7 @@ mean for a player. Names, numbers and lines that the ROM holds are not copied he
 | Opponent | the gym leader (trainer 19) and his party: species, levels, moves, ability, nature, IVs; from 1.1.20 (the title's QUICK BATTLE, 4 a side) plus one Pokemon of his gym's own Bird Keeper Rod (trainer 9, party slot 1: Natu L10) | ROM (`trainers_rom.js`); the 4th foe is a **site choice** (`stage.manifest.json` `team4.foes`) |
 | Your squad | species 152, 155 and 158 at a fixed level; from 1.1.20 plus species 179 (Mareep) at the same level: **4 a side** | **site choice** (`stage.manifest.json` squad + `team4.squad`) |
 | A quick battle suspended before 1.1.20 | its record has no `team`: RESUME QUICK BATTLE plays it on to the end 3 a side (`game.js buildGame` team 3), so its replay is unchanged; the next QUICK BATTLE is 4 a side. A record written from 1.1.20 carries `team: 4` | **site choice** |
+| The quick battle from 1.1.44 | **4 random Pokemon a side, all L15**: each new QUICK BATTLE draws 4 different species for you and 4 for the leader from `game.js QUICK_POOL` (53 fully evolved or strong Pokemon of many types, each knowing 2+ damaging moves at L15 in this ROM), with its own generator seeded by the battle's seed (`quickRoster`), so a seed always fields the same eight; both sides get the last four level-up moves at L15, IV 31, nature 0 (`units.js squadUnits`). The leader's name and lines stay Falkner's. Its suspend record says `team: 4, roster: 'r15'`; a record with `team: 4` and no `roster` (1.1.20 to 1.1.34) resumes on the fixed Mareep / Natu battle above | **site choice** (the owner: "quick battle should be way more interesting, better pokemon, say lvl 15s and have 4 random everytime") |
 | Your moves | the last four level-up moves at that level | ROM learnsets, Arena rule (`tower_sets.js` levelUpMoves, copied) |
 | IVs / EVs / nature | IV 31, EV 0, nature 0 -- except a campaign member with its own genes (rule feature `genes`: "Ported from tfix-5"), which plays its own IVs, EVs, nature, gender and ability | **site choice** (the Arena's famous sets use IV 31) |
 | Where units start | the entrance warp (you) and the leader's own object (him), spread out by a breadth-first search that skips a cell with a unit directly above or below it (a unit one cell south would hide the one north of it) | ROM positions + **site choice** (the spread) |
@@ -280,7 +281,7 @@ taking a different action, not for re-rolling the same one.
 
 ## The campaign (story v1)
 
-The title offers **NEW GAME** (the campaign), **QUICK BATTLE** (the one-stage Violet Gym battle above, 4 a side from 1.1.20), **CONTROLS**, and **CONTINUE**
+The title offers **NEW GAME** (the campaign), **QUICK BATTLE** (the one-stage Violet Gym battle above, 4 a side from 1.1.20, 4 random L15 Pokemon a side from 1.1.44), **CONTROLS**, and **CONTINUE**
 when a save exists (the newer of the campaign save and the quick battle's suspend save).
 
 | | | Source |
@@ -1630,6 +1631,8 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.41**: THE SLOT MACHINES ("The slot machines"; no rule changes in battle).
 - **v1.1.42**: THE SAFARI ZONE ("The Safari Zone"; no rule changes in battle).
 - **v1.1.43**: THE BUG-CATCHING CONTEST ("The Bug-Catching Contest"; no rule changes in battle).
+- **v1.1.44**: the quick battle draws 4 random Pokemon a side at L15 from a pool of strong ones (the quick battle table: "The quick battle from
+  1.1.44"; its suspend record adds `roster: 'r15'`, older records resume as they were).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

@@ -245,8 +245,9 @@ function makeUnit(pack, side, slot, rec) {
   };
 }
 
-/** The player's squad at one level: ids P0.., moves = levelUpMoves. */
-export function squadUnits(pack, squad) {
+/** The player's squad at one level: ids P0.., moves = levelUpMoves. (quickr) `side` 1: the same rule for the foe side (ids F0..: the random quick battle's
+ *  foes are built exactly like yours, so neither side is stronger by its IVs, nature or moves). */
+export function squadUnits(pack, squad, side = 0) {
   const level = squad.level;
   return squad.species.map((species, slot) => {
     const sp = pack.species[species];
@@ -254,7 +255,7 @@ export function squadUnits(pack, squad) {
     const moves = levelUpMoves(pack, species, level);
     if (!moves.length) throw new RangeError('species ' + species + ' knows no move at L' + level);
     const rec = { species, level, nature: 0, abilitySlot: 0, heldItem: 0, moves: moves.map((id) => ({ id, ppUps: 0 })), ev: STAT6(0), iv: STAT6(PLAYER_IV), gender: genderFor(sp) };
-    return makeUnit(pack, 0, slot, rec);
+    return makeUnit(pack, side, slot, rec);
   });
 }
 
