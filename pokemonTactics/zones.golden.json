@@ -14,7 +14,7 @@
   },
   "johtoIntended": {
     "title": {
-      "hash": "19ca4656",
+      "hash": "6db36705",
       "why": "the title menu moves up and tightens to fit (campaign.js titleGeom): before, its last row SOUND was cut by the bottom of the picture; and (genre track 68ba9345) the SPEED row between CONTROLS and SOUND: seven rows at pitch 13, the window's border still inside the picture; then (saves track, F98) CONTROLS / SPEED / SOUND move under one OPTIONS row so the menu never tightens under the font's height (pitch 16, border inside the picture); then (the version patch) the game's version, v + js/version.js GAME_VERSION, small in the bottom-right corner (owner: \"Should start showing the version on the start too\") ; then the version label in the corner reads the current GAME_VERSION (looked at: only the label differs); the Pewter patch: looked at, only the corner label differs; v1.0.5 (rout + the quest tracker): looked at, only the corner label differs; v1.0.6: looked at, only the corner label differs (GAME_VERSION set back to 1.0.5 gives e5f04bd9 again); the touch-controls editor patch: looked at, only the corner label differs (26 pixels, x 231-235, y 149-156, against origin/prod 1d517f39); the deploy-limit patch (deploy5): looked at, only the corner label differs (96 pixels of the 480x320 x2 picture, x 462-471, y 298-313 = x 231-235, y 149-156; GAME_VERSION set back to 1.0.7 gives 53e29e6e again); v1.0.9 (the quest tracker's fixes): looked at, only the corner label differs (v1.0.9); the placement patch (uiclear, one placement system for the boxes over the map): looked at, only the corner label differs (564 pixels of the 480x320 x2 picture, x 410-467, y 298-313 = x 205-233, y 149-156; the label is one digit longer); the full merge (the next minor): looked at, only the corner label differs (the new number for v1.0.10); the PC patch: looked at, only the corner label differs; the Day Care patch: looked at, only the corner label differs; the friendship patch: looked at, only the corner label differs; the Weekday family patch: looked at, only the corner label differs; the Name Rater and Move Deleter patch: looked at, only the corner label differs; the day and night patch: looked at, only the corner label differs; the Hall of Fame patch: looked at, only the corner label differs; the fishing patch: looked at, only the corner label differs"
     },
     "starter": {
@@ -51,7 +51,7 @@
     }
   },
   "frames": {
-    "title": "19ca4656",
+    "title": "6db36705",
     "zone-johto": "7974a5cc",
     "zone-kanto-loading": "bb4a3dd4",
     "kanto-world": "ee8e5b2a",

@@ -219,7 +219,15 @@
     body[data-pcfull="1"] #play { position: fixed; inset: 0; display: block; }
     body[data-pcfull="1"] #screenWrap { position: absolute; inset: 0; margin: 0; width: auto; max-width: none; display: flex; align-items: center; justify-content: center; background: #000; }
     /* the page's Export save / Import save (the save-link patch): a wide window only; a phone has OPTIONS > EXPORT SAVE / IMPORT SAVE and opens a save link directly */
-    @media (max-width: 760px) { #exportBtn, #importBtn { display: none; } }
+    /* (the owner, on a phone held upright: "Put export and import at the top, by controls, remove the home back button") upright they sit in the
+       header beside Controls, as on a wide window; held sideways on a phone they stay hidden (OPTIONS > EXPORT SAVE / IMPORT SAVE there) */
+    @media (max-width: 760px) { body:not([data-layout="portrait"]) #exportBtn, body:not([data-layout="portrait"]) #importBtn { display: none; } }
+    @media (max-width: 760px) { #top .tools { gap: 6px; } #top .tools .textbtn { padding-left: 10px; padding-right: 10px; } }
+    @media (max-width: 459px) { #top #exportBtn .long, #top #importBtn .long { display: none; } }   /* a narrow phone: Export / Import */
+    #exportBtn, #importBtn { white-space: nowrap; }
+    #exportBtn .long, #importBtn .long { margin-left: .3em; }
+    @media (max-width: 359px) { #top .tools { gap: 4px; } #top .tools .textbtn { padding-left: 7px; padding-right: 7px; } }
+    #top #homeLink { display: none !important; }                       /* no Home link in the header (the owner) */
     body[data-pcfull="1"] #exportBtn, body[data-pcfull="1"] #importBtn { display: none; }
     /* THE SAVE ROW (the owner, on a phone held upright: "Needs import and export save buttons on vertical"): where the header's two buttons are hidden (up
        to 760 px wide) and the page is upright, the same Export save / Import save sit in their own row between the touch pad and the ROM line, the pad's
@@ -230,7 +238,6 @@
     #ctlSave { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
     #note { overflow-wrap: anywhere; }                  /* the save link shown in the note (no share sheet, no clipboard) wraps instead of running off both sides */
     @media (max-width: 760px) {
-      body[data-state="ready"][data-layout="portrait"] #saveRow { display: flex; justify-content: center; gap: 12px; margin: 0; }
       body[data-state="ready"][data-layout="portrait"] #saveRow .textbtn { min-height: 40px; padding: 6px 14px; font-size: 14px; }
     }
     /* a short phone (an iPhone SE, 568 tall) has no 40 px to spare under the picture: a slimmer row keeps the ROM line on screen */
@@ -322,8 +329,8 @@
     <button id="fullBtn" class="textbtn iconbtn" type="button" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen"><svg class="ic ic-enter" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg><svg class="ic ic-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
     <div class="tools">
       <button id="controlsBtn" class="textbtn" type="button" title="Controls: what each button does, and your own keys">Controls</button>
-      <button id="exportBtn" class="textbtn" type="button" title="Export your save: a file, plus a link that carries it (text it to yourself to play on another device)">Export save</button>
-      <button id="importBtn" class="textbtn" type="button" title="Import a save file">Import save</button>
+      <button id="exportBtn" class="textbtn" type="button" title="Export your save: a file, plus a link that carries it (text it to yourself to play on another device)" aria-label="Export save">Export<span class="long">save</span></button>
+      <button id="importBtn" class="textbtn" type="button" title="Import a save file" aria-label="Import save">Import<span class="long">save</span></button>
     </div>
     <!-- THE DEBUG REPORT in fullscreen on a PC (the overlay hides Controls): shown only there (debug_ui.js names it; words.js DEBUG) -->
     <button id="debugPc" class="textbtn" type="button"></button>
