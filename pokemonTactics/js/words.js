@@ -409,6 +409,8 @@ export const WORDS = Object.freeze({
   chronEvents: 'EVENTS',
   chronLog: 'LOG',
   chronEmpty: 'NOTHING YET',
+  // [credits] the end credits (credits.js): the Hall of Fame's title, THE END, the level mark (site words in the ROM font)
+  creditsFame: 'HALL OF FAME', creditsEnd: 'THE END', creditsLv: 'Lv',
   ariaMenuStory: 'MENU: Chronicle, party, save, world map',   // the touch pad's MENU button in the story's overworld (screen readers)
   ariaMenuBattle: 'MENU: the menu (story mode: party, save, map; battle: the map menu, END TURN)',   // ... everywhere else: index.html's own label (= HINTS.pad.start; the full merge: was 'MENU: end turn')
   storySide: 'SIDE STORY',               // [story:parts] world-map menu: walk a side chapter (optional, FE's side chapters) at this node

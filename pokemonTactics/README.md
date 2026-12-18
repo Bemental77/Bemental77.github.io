@@ -47,10 +47,11 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `story.beats.johto.json` / `js/script_ops_emer.js` | THE STORY of the Johto zone: 6 chapters (New Bark Town .. Violet City, Falkner), SoulGold's own scripts through the Emerald command table (ids, offsets, var / flag numbers only) |
 | `story.part.johto-2.json` / `js/story_parts.js` | Johto's story, part 2 (RULES.md "The story (Johto part 2)"): 17 chapters, Route 32 .. Jasmine, with their 43 stages and 21 world nodes, appended to the zone's story at its pinned seam (`story.manifest.json` regions[z].parts; ids, map numbers and var / flag numbers only) |
 | `story.part.johto-rockets.json` / `js/story_parts.js` | Johto's later chapters in parts (RULES.md "Johto's later chapters in parts"): the Rockets' span, 7 chapters (Mahogany .. Blackthorn, Clair and the Dragon's Den), merged after the chapters before it. Parts are placed by `order` (or pinned by `after`) and merged by ONE loader |
-| `story.part.johto-league.json` | Johto's League part, order 40, 10 chapters after Blackthorn (`'@prev'`): Elm's Master Ball, the Dance Theater and the five Kimono Girls, the Tin Tower and Ho-Oh (Lugia in the Whirl Islands by the Radio Director's answer), Routes 27 and 26, the Victory Road gate and rival, the Elite Four, Lance and the Hall of Fame's map script (the credits are not played) |
+| `story.part.johto-league.json` | Johto's League part, order 40, 10 chapters after Blackthorn (`'@prev'`): Elm's Master Ball, the Dance Theater and the five Kimono Girls, the Tin Tower and Ho-Oh (Lugia in the Whirl Islands by the Radio Director's answer), Routes 27 and 26, the Victory Road gate and rival, the Elite Four, Lance and the Hall of Fame's map script, then the end credits (`js/credits.js`) |
 | `js/story_contract.js` | the pinned interface between the story engine and an engine table / beat file (OpsTable, createVm, Beat, Chapter, Cond, BeatFile) + the conformance checks |
 | `js/script_ops_frlg.js` | FireRed's field-script command set (0x00-0xD5), movement codes, trainerbattle layouts, text codes, map-script table address: the engine table for Ultra Violet |
 | `js/script_vm.js` | the field-script interpreter: runs the ROM's own event scripts against a story state of ROM vars and flags (plain JSON), every visible effect through a host |
+| `js/credits.js` | [credits] the end credits after Johto's Hall of Fame (special 0x12E): the ROM's own credits pages read from its entry table, the HALL OF FAME with each Pokemon's cry, THE END; a pure state machine the story mode plays over the overworld (RULES.md "The end credits") |
 | `js/wild_ow.js` | [ow-wild] the story overworld's wild Pokemon: the ROM wild headers (both engines, SoulGold's time of day), the cell's encounter type, the FireRed / Emerald step rules and Repel, the extra wild Pokemon, the battle field cut round the player, the ROM line |
 | `js/town.js` | the overworld: the ROM maps walked (collision, ledges, connections, warps, doors), the ROM's people, coord / object / sign / map-script triggers, messages, choices, fades, skip, headless runs |
 | `js/scene_screen.js` / `js/scene.js` | the ROM message box's screens (the typewriter); the overworld drawn from the ROM (maps with their connected maps, people and their walk frames, emotes, fades, the Pokemon picture, the yes / no box) and the chapter card |
@@ -404,6 +405,7 @@ node tools/pokemonTactics_story_johto_test.mjs       # JOHTO: the Emerald table 
 node tools/pokemonTactics_story_johto2_test.mjs      # JOHTO PART 2 (story.part.johto-2.json): Route 32 .. Jasmine -- the part vs its shape and seam, every beat script walked + its researched ROM lines, the rival per starter, the road PLAYED from Falkner's save to Jasmine (tools/pokemonTactics_story_autoplay.mjs; PNGs), every save after Falkner continues, (TACTICS_BROWSER=1) each chapter's start on the page = Node
 node tools/pokemonTactics_story_rockets_test.mjs     # JOHTO, the Rockets' span: the part, every beat script walked, every stage built and reachable, Mahogany .. Dragon's Den played by the autoplayer (PNGs), saves
 node tools/pokemonTactics_story_league_test.mjs      # JOHTO, the League: the part, every beat script walked, every stage built, Dragon's Den .. Hall of Fame played by the autoplayer (PNGs), saves
+node tools/pokemonTactics_credits_test.mjs           # the end credits: the ROM's credits table and special 0x12E, the state machine, the Hall of Fame to THE END played (cries, songs, PNGs), START, settle
 node tools/pokemonTactics_story_migration_test.mjs   # save schema 5: schemas 1-4 load, story packing, CONTINUE settles a run of k stages
 node tools/pokemonTactics_story_pewter_test.mjs      # a won story battle runs its ROM post-battle script by every path (Brock, Misty, Falkner); broken saves repaired
 TACTICS_PORT=11300 TACTICS_CDP=12500 TACTICS_BROWSER=1 node tools/pokemonTactics_story_phone_test.mjs   # the opening replayed on the page at 390x844: same state + pictures as Node
@@ -714,6 +716,10 @@ checks both and that no other file of the game writes the number.
   gym's own Bird Keeper Rod's Natu (L10) to his Pidgey, Gligar and Pidgeotto. Everyone starts on a cell of their own, the scripted player plays it
   to a result on every seed tried, and a quick battle suspended before this version still resumes, 3 a side, on the same replay (its save has no
   `team`; a new one says `team: 4`). Test: `node tools/pokemonTactics_quick4_test.mjs`.
+- **v1.1.21** (2026-12-18): Johto's end credits. After Lance, the Hall of Fame's ROM script asks for the credits (special 0x12E) and waits;
+  they now play: the HALL OF FAME (each Pokemon of the party with its cry, then the whole party), the ROM's own 22 credits pages (SoulGold's
+  staff and thanks, read from the ROM) under MUS-CREDITS, then THE END, before the script ends and the story is played through. START skips
+  to THE END, B held speeds the pages up. Kanto's credits are not played yet. Test: `node tools/pokemonTactics_credits_test.mjs`.
 
 ## v1
 

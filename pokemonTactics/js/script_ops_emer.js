@@ -168,8 +168,10 @@ export const OPS_EMER = Object.freeze({
   mapScriptsAt: 8,
   mapGroups: 0x1572e10,                        // gMapGroups (pokemonarena world_rom.js WORLD_OFFSETS.mapGroups)
   /** The specials the Johto beat path calls (the rest return 0, reported once). 0x0 HealPlayerParty is pokeemerald's gSpecials[0] (INFERRED); 0x25E is
-   *  the special the police scene calls where the rival is named (INFERRED from that scene: 'nameEntry' -- the site's rival name is used). */
-  specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry' }),
+   *  the special the police scene calls where the rival is named (INFERRED from that scene: 'nameEntry' -- the site's rival name is used). 0x12E is
+   *  the Hall of Fame's last special (`fadescreenspeed; special 0x12E; waitstate; releaseall; end`, its two paths at 0x3D1239 / 0x3D1282): pokeemerald's
+   *  GameClear, the Hall of Fame and the credits (INFERRED from that script: 'credits' -- credits.js). */
+  specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry', 0x12e: 'credits' }),
   // [story:johto-2] begin -- THE FIELD MOVES (site rule, RULES.md "Story": HMs are key items): `checkpartymove move` answers "a Pokemon knows it"
   //   when the bag holds the HM the ROM's own gift script gave and the badge flag is set (tactics roster slots are not the game's move slots). The move
   //   ids are the ones the ROM's field scripts ask for: the Cut tree 0x336F92 (move 0x100, the HM item 0x2AA Ilex Forest's charcoal man gives, Hive
@@ -211,6 +213,10 @@ export const OPS_EMER = Object.freeze({
    *  gives it: 0 Items, 1 Medicine, 3 Poke Balls, 4 TMs & HMs, 6 Berries, 7 Key Items) */
   itemPocket: (rom, item) => (item > 0 && item < 930 ? rom[0x7451c4 + item * 0x2c + 0x1e] >> 3 : 0),
   fieldFx: FIELD_FX.emer,                      // the ground field effects' ROM tables and behaviours (field_fx.js: town.js draws the grass, footprints, splashes)
+  /** [credits] the ROM's credits: 22 pages of 5 pointers to { u8, bool8 isTitle, u16, ptr text } entries (pokeemerald credits.c
+   *  sCreditsEntryPointerTable / struct CreditsEntry; MEASURED: the table at 0x487034 is the literal at 0x1122EC, 110 entry pointers end at 0x4871EC,
+   *  page 0 reads "Pokemon Soulgold" / "Credits") */
+  credits: Object.freeze({ table: 0x487034, pages: 22, per: 5 }),
   owInfoPointers: 0x4f1078, owInfoCount: 330,   // the graphics infos (pokemonarena world_rom.js WORLD_OFFSETS.owInfoPointers): +13 the tracks a person leaves (field_fx footprints)
 });
 export default OPS_EMER;

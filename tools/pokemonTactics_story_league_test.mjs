@@ -23,7 +23,7 @@
 // SITE CHOICES the part makes (each named in the part's chapters): Route 27's Jose (T617, on a land patch reached only by Surf from the others) is not a
 // stage; Victory Road 1F / 2F are not walked: the rival's chapter opens on 3F, the floor his ROM scene is on, once the gate's script has run; the
 // Ho-Oh / Lugia encounter special 0x158 is a no-op (no legendary battle), the legend's flag 0x2AF is the ROM script's own setflag; the credits
-// (special 0x12E) are not played: the Hall of Fame's ROM script runs to its end. The Kanto post-game (Elm's Mt. Silver call, S.S. Aqua, the Kanto
+// (special 0x12E) play before the Hall of Fame's ROM script runs to its end (pokemonTactics_credits_test.mjs). The Kanto post-game (Elm's Mt. Silver call, S.S. Aqua, the Kanto
 // gyms, Mt. Silver) is not in this part.
 import fs from 'node:fs';
 import path from 'node:path';

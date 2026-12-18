@@ -200,6 +200,15 @@ export const SE_NAMES = Object.freeze({ phase: ['SE-MUGSHOT', null], walk: ['SE-
 
 const T = (key, then = null) => ({ key, then });
 
+/** [credits] PURE: the end credits' song (credits.js phases), found BY ITS NAME in the ROM's song-name tables as the battle sounds are: the Hall of
+ *  Fame MUS-HALL-OF-FAME, the staff roll MUS-CREDITS, THE END MUS-END (pokeemerald's three; INFERRED that the hack's GameClear plays these). The Ultra
+ *  Violet soundtrack plays the title song; a name the ROM does not have: the title song. */
+export function creditsSong(st, plan) {
+  const name = !st ? null : st.phase === 'fame' || st.phase === 'party' ? 'MUS-HALL-OF-FAME' : st.phase === 'roll' ? 'MUS-CREDITS' : 'MUS-END';
+  const n = name && plan && plan.names ? plan.names[name] : 0;
+  return n > 0 ? 'sgsong:' + n + '|title' : 'title';
+}
+
 /** PURE: what should be playing for campaign model c. */
 export function songFor(c, plan0) {
   if (!c) return null;
@@ -219,6 +228,7 @@ export function songFor(c, plan0) {
     case 'profile': return c.prof && c.prof.from === 'world' && c.run ? T(plan.nodes[plan.nodeIndex(c.run.at)]) : T('title', 'title');
     case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
       if (c.scene === 'ow' && c.owWild) return T(battleKey([]));   // [ow-wild] the ROM starts the wild battle song with the transition (CreateBattleStartTask)
+      if (c.scene === 'ow' && c.owCredits) return T(creditsSong(c.owCredits, plan0));   // [credits] the end credits' songs, by their ROM names
       // [teach] the catching demonstration is the ROM's tutorial BATTLE: the wild battle's song (the site's wild battle key, as every wild battle here)
       // until its caught line starts the ROM's own song (town.js sets ow.music from that line's {PLAY_BGM})
       if (c.ow && c.ow.demo && c.ow.demo.step < 4) return T('battle_easy');

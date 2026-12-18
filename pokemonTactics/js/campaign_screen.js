@@ -76,6 +76,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owNote) h.drawMessage(f, Array.isArray(v.owNote) ? v.owNote : [v.owNote]);
       if (v.owWildBox) wildBox(f, v.owWildBox, v.owWildBox.t | 0);           // [teach] who lives on this map, and how they are met
       if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
+      if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -425,6 +426,41 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const fr = front64(w.species, 0);
     if (fr) { const x = Math.round(88 + Math.max(0, 1 - w.t / 16) * 152); f.blit(64, 64, fr.rgba, x, 28 + fr.yOffset - fr.elevation); }
     if (w.t >= 16) h.drawMessage(f, w.lines || [w.line], { more: !!w.ready, tick: w.t | 0 });   // (integration) the arrow on the intro's own clock: the page's campaign tick also counted the title
+  }
+  /* ---- [credits] THE END CREDITS (credits.js; RULES.md "The end credits"): black, the ROM font and windows, the party's own Pokemon ---- */
+  function credits(f, C) {
+    f.rect(0, 0, 240, 160, [0, 0, 0]);
+    const dim = (c, l) => (Array.isArray(c) ? c.map((x) => Math.round((x * l) / 16)) : c);
+    const white = TEXT.white, title = TEXT.orange, shade = [40, 40, 40];
+    const line = (s, y, col, l = 16, font = null) => { if (!s) return; const fo = font || h.fitFont(s, 224); h.textCentre(f, fo, h.fitText(fo, s, 224), 120, y, dim(col, l), dim(shade, l)); };
+    if (C.phase === 'fame') {
+      line(C.words.fame, 6, title);
+      const m = C.mons[C.i]; if (!m) return;
+      const fr = front64(m.species, 0), x = Math.round(88 + Math.max(0, 1 - C.t / 24) * 152);
+      if (fr) f.blit(64, 64, fr.rgba, x, 30 + fr.yOffset - fr.elevation);
+      if (C.t >= 24) {
+        ui.drawWindow(f, 40, 112, 160, 32);
+        h.text(f, h.fitFont(m.name, 100), h.fitText(h.fitFont(m.name, 100), m.name, 100), 48, 113);
+        h.textRight(f, 'normal', C.words.lv + ' ' + m.level, 192, 113);
+        h.textRight(f, 'small', (C.i + 1) + '/' + C.mons.length, 192, 129);
+      }
+      return;
+    }
+    if (C.phase === 'party') {
+      line(C.words.fame, 6, title);
+      const n = C.mons.length, gap = 36, x0 = 120 - (n * gap) / 2 + 2;
+      C.mons.forEach((m, i) => ui.drawIcon(f, m.species, x0 + i * gap, 52, { bob: ((C.t >> 4) + i) & 1 }));
+      if (C.player) { ui.drawWindow(f, 56, 112, 128, 16); h.textCentre(f, h.fitFont(C.player, 120), C.player, 120, 113); }
+      return;
+    }
+    if (C.phase === 'roll') {
+      C.lines.forEach((ln, i) => line(ln.text, 14 + i * 20, ln.title ? title : white, C.light));
+      if (C.walker) { const p = C.t / 210, x = Math.round(-32 + p * 272); ui.drawIcon(f, C.walker, x, 120, { bob: (C.t >> 3) & 1, clip: [116, 156] }); }
+      return;
+    }
+    line(C.words.end, 60, white, Math.min(16, Math.round(C.t / 4)));
+    const n = C.mons.length, gap = 30, x0 = 120 - (n * gap) / 2;
+    if (C.t >= 64) C.mons.forEach((m, i) => ui.drawIcon(f, m.species, x0 + i * gap, 96, { bob: ((C.t >> 4) + i) & 1 }));
   }
   function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */

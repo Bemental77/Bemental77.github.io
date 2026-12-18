@@ -929,8 +929,22 @@ in the order they will act; the one that acts next is underlined in red and name
   Route 27, 6 Route 26, 7 the Victory Road gate, 8 the rival on Victory Road 3F (his trainer by starter from var 0x4023), 9 the Elite Four (Will,
   Koga, Bruno, Karen, each a boss stage on its own ROM room), 10 Lance and the Hall of Fame's map script run to its end.
 - **Site choices:** Route 27's Jose (on a land patch reached only by Surf) is not a stage; Victory Road 1F / 2F are not walked; the legendary
-  encounter special 0x158 does nothing (no legendary battle); the credits (special 0x12E) are not played; the callnative before Ho-Oh's cry
+  encounter special 0x158 does nothing (no legendary battle); the credits (special 0x12E) play as "The end credits" says; the callnative before Ho-Oh's cry
   (0xA05BDC1) takes 8 inline bytes (MEASURED: the next command is playmoncry 250). The Kanto post-game is not in this part.
+
+## The end credits (`js/credits.js`, [credits]; Johto; ROM unless marked site choice)
+
+| | | Source |
+|---|---|---|
+| When | the Hall of Fame's map script (map 21.6, var 0x4082 = 6), after Lance: both of its endings run `special 0x12E; waitstate` (0x3D1239 and 0x3D1282). The special starts the credits; the script waits (`waitstate`) and goes on to `releaseall; end` once they are over, so the champion chapter ends after them, as before | ROM |
+| The pages | the ROM's own credits entry table (0x487034: 22 pages of 5 lines, each line `{ u8, bool8 isTitle, u16, text pointer }`, pokeemerald credits.c `CreditsEntry`): the hack's own staff and thanks, a title line in the ROM font's orange, a name in white, an empty line kept. The text is read from the ROM at run time, never written in the site | ROM |
+| The songs | MUS-HALL-OF-FAME under the Hall of Fame, MUS-CREDITS under the pages, MUS-END under THE END, each found by its name in the ROM's song table (audio.js `creditsSong`) | ROM |
+| The Hall of Fame | the party one by one (at most 6): its ROM front picture slides in on black with its ROM cry, a window with its name, level and place (1/3); then the whole party's icons and the player's name. A goes to the next Pokemon once it has slid in (24 frames); each stays 120 frames, the party 180 | **site choice** (Gold / Silver / Crystal's order; the ROM's own Hall of Fame screen is not run) |
+| The roll | each page fades in, stands and fades out (210 frames, 24 of fade each way) on black while a Pokemon of the party walks across under it (Gold and Silver's credits show Pokemon between the pages); B held runs it 4 times as fast | **site choice** |
+| The end | "THE END" (site words: the ROM has no such line) fades in, then the party's icons; it ends by itself after 420 frames, or by A / START after 60 | **site choice** |
+| Skip | START at any time goes straight to THE END | **site choice** |
+| Saves | the credits are not saved: the chapter's flag (2585) is set by the script before them, so a save closed during the credits CONTINUEs with the story played through, the credits not shown again. A settle (a save CONTINUEd past the League, a dry run) does not wait for them | **site choice** |
+| Kanto | not yet: Ultra Violet's Hall of Fame script (map 1.80) ends with its own `special 0x110; waitstate` (at 0x162DC7: by its place FireRed's Hall of Fame and credits in one special, **inferred**), which still does nothing; Kanto's credits are a later change | ROM (+ **inferred**) |
 
 ## Wild Pokemon in the story overworld (`wild_ow.js`, [ow-wild]; both zones; ROM unless marked site choice)
 
