@@ -109,7 +109,7 @@ c.eq(d.c.scene, 'bag', 'SELECT on the world map opens the BAG');
   const v = d.view(), row = v.list.rows.find((r) => r.id === TVK);
   c.ok(row && row.name === 'Teachy TV' && row.grey === false, 'the BAG lists the TEACHY TV (ROM name), not greyed', J(row));
   c.eq([v.side.item, v.side.tag, v.side.pocket, v.side.grey], [TVK, W.word('tvUse'), 'Key Items', false], 'its side panel: the ROM icon, USE, the ROM pocket "Key Items"');
-  c.ok(v.msg && v.msg.join(' ').includes('advice program'), 'its ROM description below', J(v.msg));
+  c.ok(v.rom && v.rom.desc.join(' ').includes('advice program'), 'its ROM description in the ROM bag screen\'s description box', J(v.rom));
   png(d.render(), '02-bag-teachy');
   d.press('a'); c.eq(d.c.bagUi.acts, ['use', 'reg', 'cancel'], 'A on it: Use / Register / Cancel');
   d.press('a');

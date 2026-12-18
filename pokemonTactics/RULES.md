@@ -545,6 +545,7 @@ offsets and rules only.
 | Sort | START: the hack's "Sort items how?" with Name / Type / Amount / Index / Cancel (Amount: the most first; Index: the ROM's item order; Type: the ROM item's type byte, then the name); one item or none: "There's nothing to sort!" | ROM lines (SoulGold v1.1.1's sort menu) |
 | Register | the TEACHY TV's Register puts it on SELECT: SELECT on the world map or in the story overworld watches it (the overworld's SELECT is the Chronicle again once nothing is registered). Saved as `run.reg` | Gen IV rule (one registered item) |
 | Touch | a tap on a menu row picks it; the count window's left / right thirds are one fewer / one more; while moving, a tap on a row moves the item there | **site choice** |
+| The screen (v1.1.33) | SoulGold's own bag screen, read from the ROM (`js/bag_rom.js`): its window layer over its sand layer, the grey bag (the boy's, as the ROM's player is), the pocket's name in the ROM's top-left window, the list in the ROM's right window (TAKE at its top), the item's ROM icon in the ROM's icon box, its ROM description in the box below (the ROM's own line breaks; re-wrapped only where a line is wider than the box). The bag's frame follows the pocket (frame 1 + the pocket's place, over the five open frames: **site choice**, the hack's own pocket-to-frame order was not read). Kanto's BAG is the same screen (the BAG holds the kit's SoulGold items in every zone) | ROM art + layout |
 
 **The save**: `run.bagOrder` (the item ids in the order the player set, at most 2048, each a ROM item, no repeats) and `run.reg` (a ROM item);
 a save without them is read as before (the ROM order, nothing registered).
@@ -1490,6 +1491,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.30**: FISHING with the ROM's rods ("Fishing"; no rule changes in battle).
 - **v1.1.31**: the BAG's pockets and menus, TMs and HMs taught from the BAG, the party menu and the summary's move order ("The BAG's pockets and
   menus", "TMs and HMs", "The party menu"; the save keeps `run.bagOrder`, `run.reg` and each member's move order, no schema change).
+- **v1.1.33**: SoulGold's own bag screen ("The BAG's pockets and menus": The screen; no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

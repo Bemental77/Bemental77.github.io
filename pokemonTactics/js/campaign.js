@@ -74,6 +74,7 @@ import { serviceAt, svLine, openService, svPress, svPointer, svView, svNamed } f
 import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fameView } from './fame.js';   // (fame) the Hall of Fame's records   // (services) the Name Rater, the Move Deleter
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
+import { BAG_FRAMES } from './bag_rom.js';   // [bag-rom]
 import { animOf, nextAnim } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
 import { specOf } from './objective.js';   // [blockers:rout]
@@ -134,7 +135,12 @@ export const CGEOM = Object.freeze({
   bagList: Object.freeze({ x: 8, y: 28, w: 152, h: 78, pitch: 13, rows: 6 }),         // (items track) the BAG screen's list, its detail window
   bagSide: Object.freeze({ x: 172, y: 28, w: 60, h: 78 }),
   bagHead: Object.freeze({ x: 8, y: 6, w: 150, h: 14 }),                                     // [bag] the pocket's name between its arrows (a tap on a half: that way)
-  bagQty: Object.freeze({ x: 172, y: 90, w: 60, h: 14 }),                                    // [bag] TOSS: how many (over the detail window's foot)
+  bagQty: Object.freeze({ x: 172, y: 90, w: 60, h: 14 }),
+  // [bag-rom] SoulGold's own bag screen (bag_rom.js): the pocket's name in the ROM's top-left window (a tap on the sand's left / right half: that
+  // way), the list in the ROM's right window under the TAKE chip, the item's icon in the ROM's icon box, its ROM description in the box below
+  bagRomHead: Object.freeze({ x: 0, y: 4, w: 106, h: 22 }),
+  bagRomList: Object.freeze({ x: 110, y: 28, w: 124, h: 130, pitch: 13, rows: 10 }),
+  bagRomChip: Object.freeze({ x: 174, y: 9, w: 58, h: 16 }),                                    // [bag] TOSS: how many (over the detail window's foot)
   zone: Object.freeze({ x: 6, y: 30, w: 100, pitch: 30 }),                    // CHOOSE A STARTING ZONE: the list; the preview is drawn right of it
   fmode: Object.freeze({ x: 20, y: 30, w: 200, pitch: 34 }),                  // [trackA:fainting] CLASSIC / CASUAL: the two rows (the hint in the message box)
   // [track-b] begin -- PREPARATIONS' chips (a story battle's deploy screen: MAP, ITEMS beside BEGIN), the map peek's BACK, the member card's SUPPORT
@@ -1521,7 +1527,7 @@ export function createCampaign(host) {
     const have = new Set(bagRows(c).map((r) => r.id)), keep = (Array.isArray(c.run.bagOrder) ? c.run.bagOrder : []).filter((id) => have.has(id) && !ids.includes(id));
     c.run.bagOrder = [...keep, ...ids.filter((id) => have.has(id))];
   }
-  function bagClamp(c) { const B = c.bagUi; if (!B) return; const k = pocketRows(c).length; B.cur = Math.max(0, Math.min(B.cur, k)); const L = CGEOM.bagList; B.top = Math.max(0, Math.min(B.top, Math.max(0, k - L.rows))); if (B.cur < B.top) B.top = B.cur; if (B.cur < k && B.cur >= B.top + L.rows) B.top = B.cur - L.rows + 1; }
+  function bagClamp(c) { const B = c.bagUi; if (!B) return; const k = pocketRows(c).length; B.cur = Math.max(0, Math.min(B.cur, k)); const L = CGEOM.bagRomList; B.top = Math.max(0, Math.min(B.top, Math.max(0, k - L.rows))); if (B.cur < B.top) B.top = B.cur; if (B.cur < k && B.cur >= B.top + L.rows) B.top = B.cur - L.rows + 1; }   // [bag-rom] the list's rows on SoulGold's screen
   function bagRemember(c) { const B = c.bagUi; if (!B) return; const last = c.bagLast && typeof c.bagLast === 'object' ? c.bagLast : { cur: {} }; c.bagLast = { pocket: B.pocket, cur: { ...(last.cur || {}), [B.pocket]: B.cur } }; }
   function openBag(c, from = 'world') {
     if (!c.run.bag) c.run.bag = {};
@@ -1719,22 +1725,24 @@ export function createCampaign(host) {
     return out0();
   }
   function bagView(c, v) {
-    const B = c.bagUi, rows0 = pocketRows(c), L = CGEOM.bagList;
+    const B = c.bagUi, rows0 = pocketRows(c), romBag = B.mode !== 'member' && B.mode !== 'tmMember', L = romBag ? CGEOM.bagRomList : CGEOM.bagList;   // [bag-rom]
     let rows = rows0;
     if (B.mode === 'move' && rows0[B.from0 | 0]) { rows = rows0.slice(); const [mv] = rows.splice(B.from0 | 0, 1); rows.splice(B.cur, 0, { ...mv, moving: true }); }   // the item rides with the cursor
     const tmRow = B.tm ? bagRows(c).find((r) => r.mach && r.mach.k === B.tm.k) || { id: kitMachine(B.tm), mach: B.tm, count: 1 } : null;   // [tm]
     const pocketed = B.mode === 'list' || B.mode === 'menu' || B.mode === 'qty' || B.mode === 'tossAsk' || B.mode === 'move' || B.mode === 'sort';
     v.header = B.mode === 'member' ? (B.pick ? kit.info(B.pick).name : word('take')) : (B.mode === 'tmAsk' || B.mode === 'tmMember') && tmRow ? machLabel(tmRow).name : pocketLabel(B.pocket);
-    if (pocketed) { v.arrows = pocketsOf().length > 1; if (B.mode === 'list') { const H = CGEOM.bagHead; v.headHits = [{ kind: 'pocket', i: -1, x: H.x, y: H.y, w: H.w / 2, h: H.h }, { kind: 'pocket', i: 1, x: H.x + H.w / 2, y: H.y, w: H.w / 2, h: H.h }]; } }
+    if (pocketed) { v.arrows = pocketsOf().length > 1; if (B.mode === 'list') { const H = CGEOM.bagRomHead; v.headHits = [{ kind: 'pocket', i: -1, x: H.x, y: H.y, w: H.w / 2, h: H.h }, { kind: 'pocket', i: 1, x: H.x + H.w / 2, y: H.y, w: H.w / 2, h: H.h }]; } }
     if (pocketed || B.mode === 'tmAsk') {
       v.list = { ...L, top: B.top, cursor: B.cur, rows: rows.slice(B.top, B.top + L.rows).map((r) => { if (r.mach) { const ml = machLabel(r); return { id: r.id, name: ml.name, count: ml.count, grey: false, moving: !!r.moving }; } const inf = kit.info(r.id); return { id: r.id, name: inf.name, count: word('times', { n: r.count }), grey: !inf.hold && !inf.heal && !fieldKind(r.id) /* [mart] */ && !isBall(r.id) /* [teach] */ && !canReg(c, r.id), moving: !!r.moving }; }) };
-      v.chip = { label: word('take'), ...CGEOM.chip, on: B.cur === rows.length && B.mode === 'list' };
+      v.chip = { label: word('take'), ...CGEOM.bagRomChip, on: B.cur === rows.length && B.mode === 'list' };   // [bag-rom] inside the list's window
       const cur = rows[B.cur], ci = cur && !cur.mach ? kit.info(cur.id) : null;
       if (cur && cur.mach) v.side = { ...CGEOM.bagSide, item: cur.id, grey: false, tag: word('teachTag') };   // [tm]
       else v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !ci.hold && !ci.heal && !fieldKind(cur.id) && !isBall(cur.id) && !canReg(c, cur.id), tag: cur ? (ci.hold ? word('hold') : ci.heal || fieldKind(cur.id) ? word('item') : isBall(cur.id) ? word('cThrow') /* [teach] */ : canReg(c, cur.id) && B.from !== 'deploy' ? word('tvUse') : word('noEffect')) : '' };   // [mart] (fieldKind)
-      v.msg = cur ? descLines(cur.mach ? (pack.moves[cur.mach.move] && pack.moves[cur.mach.move].desc) || (ci && ci.desc) : ci.desc) : rows.length ? [word('takeHint')] : [word('bagEmpty'), word('takeHint')];
+      // [bag-rom] the ROM description in the ROM's description box (its own line breaks); the screen's message box stays for the ROM's lines
+      const desc = cur ? (cur.mach ? (pack.moves[cur.mach.move] && pack.moves[cur.mach.move].desc) || (ci && ci.desc) : ci.desc) : null;
+      v.rom = { frame: 1 + Math.max(0, pocketsOf().indexOf(B.pocket)) % (BAG_FRAMES - 1), desc: desc ? String(desc).split('\n') : rows.length ? [word('takeHint')] : [word('bagEmpty'), word('takeHint')] };
       if (!rows.length) v.list.empty = word('noItems');          // (F37) an empty pocket says so in its list
-      v.hits = v.list.rows.map((_, i) => ({ i: B.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch })).concat(B.mode === 'list' ? [{ i: rows.length, ...CGEOM.chip }] : [], v.headHits || []);
+      v.hits = v.list.rows.map((_, i) => ({ i: B.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch })).concat(B.mode === 'list' ? [{ i: rows.length, ...CGEOM.bagRomChip }] : [], v.headHits || []);
       delete v.headHits;
       const r0 = rows0.find((x) => x.id === B.item), menuAt = (n, pitch = 14) => ({ x: CGEOM.bagSide.x, w: CGEOM.bagSide.w, pitch, y: CGEOM.bagSide.y + CGEOM.bagSide.h - n * pitch });
       const askOf = (lines, labels, cursor, g) => { v.ask = { lines, menu: { rows: labels.map((label, i) => ({ id: String(i), label })), cursor, ...g } }; delete v.msg; v.hits = labels.map((_, i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })); };
