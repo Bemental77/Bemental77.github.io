@@ -211,6 +211,19 @@
     /* the page's Export save / Import save (the save-link patch): a wide window only; a phone has OPTIONS > EXPORT SAVE / IMPORT SAVE and opens a save link directly */
     @media (max-width: 760px) { #exportBtn, #importBtn { display: none; } }
     body[data-pcfull="1"] #exportBtn, body[data-pcfull="1"] #importBtn { display: none; }
+    /* THE SAVE ROW (the owner, on a phone held upright: "Needs import and export save buttons on vertical"): where the header's two buttons are hidden (up
+       to 760 px wide) and the page is upright, the same Export save / Import save sit in their own row between the touch pad and the ROM line, the pad's
+       buttons' gap away (boot.js fit() counts the row under the picture, so the picture gives it the room and nothing overlaps). Held sideways the row
+       stays hidden (no room beside the pad): OPTIONS > EXPORT SAVE / IMPORT SAVE there. In the player's own touch layout it follows the picture as the
+       ROM line does (padlayout.js) and gives way to a control put there. */
+    #saveRow { display: none; }
+    #note { overflow-wrap: anywhere; }                  /* the save link shown in the note (no share sheet, no clipboard) wraps instead of running off both sides */
+    @media (max-width: 760px) {
+      body[data-state="ready"][data-layout="portrait"] #saveRow { display: flex; justify-content: center; gap: 12px; margin: 0; }
+      body[data-state="ready"][data-layout="portrait"] #saveRow .textbtn { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+    }
+    body[data-pcfull="1"] #saveRow { display: none !important; }
+    body[data-pad="on"][data-padlayout="custom"] #saveRow { position: fixed; z-index: 3; }
     body[data-pcfull="1"] canvas#hub { position: absolute; margin: 0; image-rendering: pixelated; image-rendering: crisp-edges; }
     /* the picture is the only thing on the screen and always has the keyboard here: no focus ring drawn over its edge (the overlay's buttons keep theirs) */
     body[data-pcfull="1"] canvas#hub:focus-visible { outline: none; }
@@ -345,6 +358,11 @@
   </main>
 
   <p id="note" class="warn" hidden role="status"></p>
+  <!-- the save row: Export save / Import save on a phone held upright, where the header has no room for them (see #saveRow above) -->
+  <div id="saveRow" role="group" aria-label="Save">
+    <button id="exportRowBtn" class="textbtn" type="button" title="Export your save: a file, plus a link that carries it (text it to yourself to play on another device)">Export save</button>
+    <button id="importRowBtn" class="textbtn" type="button" title="Import a save file">Import save</button>
+  </div>
   <p id="romStatus" class="dim" role="status"></p>
   <div id="keys" class="dim" role="region" aria-label="Keys">Arrows or WASD: move &middot; M: choose / talk &middot; N: back &middot; P: menu</div>
   <div id="live" class="sr" role="status" aria-live="polite"></div>
