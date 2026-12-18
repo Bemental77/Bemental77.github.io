@@ -1296,6 +1296,26 @@ reads as the games' new PC). `js/storage.js` (the boxes), `js/pcbox.js` (the scr
 
 Test: `node tools/pokemonTactics_pc_test.mjs`.
 
+## The Day Care (2026-12-18, v1.1.24; owner: "get to fucking work there is so fucking much to add")
+
+No save schema change: the optional `run.care` = { mons: [{ m, lv }], steps, egg } (the Pokemon left there, each with its level when left;
+the steps toward the next Egg check; an Egg waiting) and `run.eggs` = [{ species, left }] (the Eggs carried, at most 6). progress.js checks
+both. `js/daycare.js` (the rules), `js/daycare_menu.js` (the talk), `js/daycare_screen.js` (the drawing).
+
+| | Rule | Source |
+|---|---|---|
+| Where it is | a DAY-CARE row in the node menu of the road whose ROM maps hold the Day-Care house: Johto's Route 34 (map 22/5), Kanto's Route 5 | ROM maps; the row's word is the site's (the house's sign) |
+| Johto | two Pokemon; the Day-Care Lady and Man (SoulGold's Emerald script lines from `0x338502`) | Emerald / HGSS |
+| Kanto | one Pokemon, no Eggs; FireRed's Route 5 Day-Care Man (Ultra Violet lines from `0x19DD66`) | FireRed (its Eggs are on Four Island) |
+| Steps | each road walked on the world map counts 128 steps | **site choice** (the map is nodes, not tiles) |
+| Growing | 1 EXP a step; no evolution there; a move learned with four known pushes the oldest out | Emerald `daycare.c` |
+| Taking it back | $100 + $100 for each level grown; it comes back healed; refused with a full party ("Your Pokemon team is full ...") or too little money | Emerald / FireRed |
+| An Egg | every 256 steps, two Pokemon left together make one at their compatibility in percent: the same species 50, two species with an egg group in common 20, with Ditto 20 (the player's own: one trainer ID); never with an Undiscovered Pokemon, two Dittos, two of one gender, or a genderless one without Ditto. The Egg is the first of the mother's line (with Ditto: the other parent's) | Emerald `daycare.c` |
+| The Egg offered | before anything else: "Ah, it's you! ... You do want it, yes?"; YES carries it ("... received the Egg from the Day-Care Man."); NO leaves it there to be offered again | ROM lines; **site choice** (NO keeps it) |
+| Hatching | after the species' egg cycles x 256 steps, at level 5, into the party (the PC when the party is full), with the ROM's "... hatched from the Egg!" on the map; no wild Pokemon on that arrival | Emerald; **site choice** (Eggs are carried apart from the party) |
+
+Test: `node tools/pokemonTactics_daycare_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1326,6 +1346,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.18**: the POKeDEX ("The Pokedex"; no rule changes).
 - **v1.1.22**: the TRAINER CARD ("The trainer card"; no rule changes).
 - **v1.1.23**: THE PC ("The PC"; no rule changes).
+- **v1.1.24**: the DAY-CARE ("The Day Care"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

@@ -65,6 +65,8 @@ import { openDexAt, dexPress, dexPointer, dexView } from './dex.js';   // (dex) 
 import { cardView, cardPress } from './card.js';   // (card) the TRAINER CARD
 import { openPcBox, pcBoxPress, pcBoxPointer, pcBoxView } from './pcbox.js';   // (pc) the PC's boxes
 import { rename as renameBox, NAME_MAX as BOX_NAME_MAX } from './storage.js';   // (pc)
+import { dayCareAt, walk as dcWalk, dcLine, STEPS_PER_ROAD } from './daycare.js';   // (daycare) the DAY-CARE
+import { openDayCare, dcPress, dcPointer, dcView } from './daycare_menu.js';   // (daycare)
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { animOf } from './genre.js';
@@ -376,6 +378,7 @@ export function createCampaign(host) {
     if (n.center) rows.push({ id: 'reminder', label: word('reminder') });                                // [t5] the Move Reminder
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
     if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
+    if (dayCareAt(RID, n.id) && host.dcRom) rows.push({ id: 'daycare', label: word('dayCare') });   // (daycare) the road's DAY-CARE house
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
     rows.push({ id: 'dex', label: word('dex') });                                                // (dex) the POKeDEX
     rows.push({ id: 'card', label: word('card') });                                              // (card) the TRAINER CARD
@@ -444,8 +447,10 @@ export function createCampaign(host) {
     c.walk = null; c.run.at = NODES[dest].id; c.wsel = dest;
     fx.push({ type: 'arrive', node: NODES[dest].id });
     const n = NODES[dest], pend = pendingAt(region, dest, c.run.cleared);
+    const hatch = dcSteps(c, path.length - 1, fx);                                          // (daycare) the steps walked: the Day-Care, the Eggs
     const repel = n.wild && n.field ? repelStep(c) : false;                                 // [mart] a Repel counts node arrivals [catch-fix] where a wild Pokemon can appear (a town / a stage stop uses none)
-    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); repelDone(c, fx); return; }
+    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); repelDone(c, fx); if (hatch) c.wmsg = hatch; return; }
+    if (hatch) { repelDone(c, fx); c.wmsg = hatch; return; }                                 // (daycare) an Egg hatched: no wild Pokemon this time
     if (n.wild && n.field) {
       c.seed = nextSeed(c.seed);
       if (((c.seed >>> 16) % 100) < encounterChance(n.wild.rate)) {
@@ -498,6 +503,7 @@ export function createCampaign(host) {
       else if (r.id === 'box') { c.wmenu = null; openBox(c); }
       else if (r.id === 'mart') { c.wmenu = null; openShop(c); fx.push({ type: 'mart', node: NODES[here(c)].id }); }   // [mart]
       else if (r.id === 'trainer') openProfile(c, 'world');
+      else if (r.id === 'daycare') { c.wmenu = null; openDc(c); }                              // (daycare)
       else if (r.id === 'pc') { c.wmenu = null; openPcb(c); }                                  // (pc) the PC's boxes
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
@@ -1308,6 +1314,34 @@ export function createCampaign(host) {
       words: { party: word('pcParty'), close: word('pcClose'), keys: word('pcKeys'), yes: word('yes'), no: word('no') },
     };
   }
+  // (daycare) begin -- the DAY-CARE (daycare.js / daycare_menu.js): its talk, every line the zone ROM's own
+  const dcKind = () => (host.romOf ? host.romOf(RID) : 'sg');
+  function dcCtx(c) {
+    const kind = dcKind(), rom = host.dcRom ? host.dcRom(kind) : null;
+    return {
+      kind, pack,
+      say: (key, vals) => { const t = dcLine(rom, kind, key, vals, playerName(c)); return t ? pagesOf(t) : []; },
+      name: (m) => memberView(m).name,
+      label: (m) => { const mv = memberView(m); return { name: mv.name, level: word('pcLv', { a: mv.level }) }; },
+      words: { yes: word('yes'), no: word('no'), cancel: host.pcRom ? host.pcRom.text(kind).menu.cancel : word('back') },
+    };
+  }
+  function openDc(c) { const d = dayCareAt(RID, NODES[here(c)].id); if (!d) return; const r = openDayCare(c.run, d, dcCtx(c)); c.dc = r.ui; c.run = r.run; for (const e of r.effects) FX.push(e); c.scene = 'care'; }
+  function dcApply(c, r) { c.dc = r.ui; c.run = r.run; for (const e of r.effects || []) FX.push(e); if (r.close) { c.dc = null; toWorld(c, 'daycare'); } }
+  /** the roads walked: the Day-Care's Pokemon grow, an Egg may come, the Eggs carried hatch (the ROM's "... hatched from the Egg!") */
+  function dcSteps(c, roads, fx) {
+    if (!(roads > 0) || (!c.run.care && !c.run.eggs)) return null;
+    const d = DAYCARE_OF(), rand = () => { c.seed = nextSeed(c.seed); return (c.seed >>> 16) % 100; };
+    const r = dcWalk(c.run, pack, roads * STEPS_PER_ROAD, { eggs: !!(d && d.eggs), rand, maxHpOf: (m) => STATS(m).maxHp, seed: c.seed });
+    c.run = r.run;
+    if (!r.hatched.length) return null;
+    for (const h of r.hatched) fx.push({ type: 'hatch', species: h.species, to: h.to });
+    const h = r.hatched[0], m = (h.to === 'box' ? c.run.box : c.run.roster)[h.index];
+    const t = dcLine(host.dcRom ? host.dcRom(dcKind()) : null, dcKind(), 'hatched', [m ? memberView(m).name : name(h.species)], playerName(c));
+    return t ? pagesOf(t)[0] || null : null;
+  }
+  const DAYCARE_OF = () => { for (const n of NODES) { const d = dayCareAt(RID, n.id); if (d) return d; } return null; };
+  // (daycare) end
   function openPcb(c) { c.pcb = openPcBox(c.run); c.scene = 'pcb'; c.wmenu = null; }
   function pcbApply(c, r) {
     c.pcb = r.ui; c.run = r.run;
@@ -1764,6 +1798,7 @@ export function createCampaign(host) {
       case 'dex': if (!c.dexUi) { toWorld(c); return out(); } dexApply(c, dexPress(c.dexUi, action, dexCtx(c))); return out();   // (dex)
       case 'tcard': if (!c.cardUi || cardPress(action).close) closeCard(c); return out();   // (card)
       case 'pcb': if (!c.pcb) { toWorld(c, 'pc'); return out(); } pcbApply(c, pcBoxPress(c.pcb, c.run, action, pcbCtx(c))); return out();   // (pc)
+      case 'care': if (!c.dc) { toWorld(c, 'daycare'); return out(); } dcApply(c, dcPress(c.dc, c.run, action, dcCtx(c))); return out();   // (daycare)
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
         if (ud) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + ud * G.cols)); return out(); }
@@ -1866,6 +1901,12 @@ export function createCampaign(host) {
       const hit = ((v.pcb && v.pcb.hits) || []).find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
       if (!click) return { model: c0, effects: [] };
       const c = clone(c0); FX = []; pcbApply(c, pcBoxPointer(c.pcb, c.run, hit || null, pcbCtx(c))); return { model: c, effects: FX };
+    }
+    if (c0.scene === 'care' && c0.dc) {                                 // (daycare) a YES / NO row, a list row, the message
+      const hs = (v.dc && v.dc.hits) || [], inR = (r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h;
+      const hit = hs.find((r) => r.kind !== 'msg' && inR(r)) || hs.find((r) => r.kind === 'msg' && inR(r));
+      if (!click) return { model: c0, effects: [] };
+      const c = clone(c0); FX = []; dcApply(c, dcPointer(c.dc, c.run, hit || null, dcCtx(c))); return { model: c, effects: FX };
     }
     if (c0.scene === 'tcard') { if (!click) return { model: c0, effects: [] }; const c = clone(c0); FX = []; closeCard(c); return { model: c, effects: FX }; }   // (card) a tap closes it
     if (c0.scene === 'dex' && c0.dexUi) {                               // (dex) a list row, an order, the picture (its cry), INFO / AREA, BACK
@@ -2265,6 +2306,7 @@ export function createCampaign(host) {
       case 'dex': v.dex = c.dexUi ? dexView(c.dexUi, dexCtx(c)) : null; v.zone = RID; return v;   // (dex)
       case 'tcard': v.tcard = c.run ? cardView(cardCtx(c)) : null; return v;   // (card)
       case 'pcb': v.pcb = c.pcb ? pcBoxView(c.pcb, c.run, pcbCtx(c)) : null; v.zone = RID; return v;   // (pc)
+      case 'care': v.dc = c.dc ? dcView(c.dc, c.run, dcCtx(c)) : null; v.zone = RID; return v;   // (daycare)
       // [catch] begin
       case 'caught': {
         const U = c.caughtUi, p = U.list[U.i];
@@ -2438,7 +2480,7 @@ export function createCampaign(host) {
     }
     if (c.scene === 'lost' && c.battle) { run.at = c.battle.node; return { key: 'campaign', record: { run, battle: null } }; }
     if (c.scene === 'learn' && c.learn && c.learn.then === 'remind') return { key: 'campaign', record: { run, battle: null } };   // [t5] the Move Reminder's prompt (on the map)
-    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
+    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'care' /* (daycare) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
     return { key: 'campaign', record: { run, battle } };
   }
   /** The host wrote (or failed to write) the save the SAVE row asked for: SAVED, or NOT SAVED and why (F102). */
