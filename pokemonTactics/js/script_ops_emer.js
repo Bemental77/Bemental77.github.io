@@ -31,6 +31,9 @@
 // NOTHING ROM-DERIVED IS WRITTEN HERE: opcodes, layouts and addresses only. Pure ES module.
 
 import { FIELD_FX } from './field_fx.js';
+import { BERRY_ROM } from './berry.js';   // (berry)
+import { TRADE_ROM } from './trade.js';   // (trade)
+import { CONTEST_ROM } from './contest.js';   // (contest)
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -95,7 +98,10 @@ CALLNATIVE_ARGS.set(0xa23393d, 4).set(0xa13f479, 6).set(0xa13f395, 4);
  *  0xED: u16 var -- Route 34's friend scene (0x37D525) runs it right after "My grandparents found this strange egg", then compares VAR_RESULT with 2
  *  ("no space") and 1 ("sent to your PC") before "Received the Odd Egg." -- INFERRED to be the hack's give-random-egg; it runs as Emerald's `giveegg`
  *  (the VM: result 0, the Egg is the ROM's line only, as the Violet aide's Egg is). Length 3 MEASURED: the next byte decodes as callnative 0x815495D. */
-const HACK_CMDS = new Map([[0xed, ['giveegg', 'h']]]);
+// (contest) 0xE9: no argument -- the Bug-Catching Contest gate runs it right after special 0x30 (SavePlayerParty), then compares VAR_RESULT with 2
+// ("The first Pokemon in your party can't battle") before "...'s Pokemon were left with the Contest Helper." -- INFERRED to keep the first
+// Pokemon only (contest.js). Length 1 MEASURED: the next byte decodes as compare_var_to_value 0x800D 2 (0x39BBDC).
+const HACK_CMDS = new Map([[0xed, ['giveegg', 'h']], [0xe9, ['contesthold', '']]]);
 // [story:johto-2] end
 
 // [story:parts] 0xE3, the expansion's dynmultichoice (a list whose rows are ROM strings): u16 left, u16 top, u8 ignoreBPress, u8 maxBeforeScroll,
@@ -161,7 +167,7 @@ export const OPS_EMER = Object.freeze({
    *  (showmonpic var 0x40B8) -- the hack's own starter screen (INFERRED from that script). The site answers it with its own choice of the region's
    *  three starters (story.manifest.json); the chosen species goes into var 0x40B8 and its index into var 0x4023, the var the Cherrygrove rival's
    *  script reads to pick his trainer (0, 1, 2 -> the manifest's rival trainers for Chikorita, Cyndaquil, Totodile: INFERRED from that script). */
-  natives: Object.freeze({ 0x8234f55: 'starter' }),
+  natives: Object.freeze({ 0x8234f55: 'starter', 0x810037d: 'choosePartyMon' /* (trade) ChoosePartyMon: the party screen (read where the trade scripts call it) */ }),
   starterVars: Object.freeze({ species: 0x40b8, index: 0x4023 }),
   textCodes: Object.freeze({ player: 1, str1: 2, str2: 3, str3: 4, rival: 6, scroll: 0xfa, box: 0xfb, line: 0xfe, ext: 0xfc, buf: 0xfd, end: 0xff,
     extLen: Object.freeze([1, 2, 2, 2, 4, 2, 2, 1, 2, 1, 1, 3, 2, 2, 2, 1, 3, 2, 2, 2, 2, 1, 1, 1, 1]) }),
@@ -171,7 +177,23 @@ export const OPS_EMER = Object.freeze({
    *  the special the police scene calls where the rival is named (INFERRED from that scene: 'nameEntry' -- the site's rival name is used). 0x12E is
    *  the Hall of Fame's last special (`fadescreenspeed; special 0x12E; waitstate; releaseall; end`, its two paths at 0x3D1239 / 0x3D1282): pokeemerald's
    *  GameClear, the Hall of Fame and the credits (INFERRED from that script: 'credits' -- credits.js). */
-  specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry', 0x12e: 'credits' }),
+  specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry', 0x12e: 'credits',
+    // (berry) the berry-tree script's specials (gSpecials 0x2CFAB4, each routine read: berry.js): GetBerryTreeData, the berry's name, its name and
+    // count, the bag's berries, plant, pick, remove, water, has berries; has mulch, the bag's mulch, put mulch down, can water; two game stats and
+    // the watering animation (nothing here)
+    0x34: 'berryData', 0x35: 'berryName', 0x36: 'berryCount', 0x37: 'berryChoose', 0x38: 'berryPlant', 0x39: 'berryPick', 0x3a: 'berryClear',
+    0x3b: 'berryWater', 0x3c: 'berryHave', 0x235: 'mulchHave', 0x236: 'mulchChoose', 0x237: 'mulchPut', 0x23c: 'berryCanWater',
+    0x17e: 'berryNone', 0x17f: 'berryNone', 0x69: 'berryNone',
+    // (trade) the in-game trade script's specials (gSpecials, each routine read: trade.js): GetInGameTradeSpeciesInfo, CreateInGameTradePokemon, the
+    // trade scene, the species in the chosen party slot
+    0x115: 'tradeInfo', 0x116: 'tradeMake', 0x117: 'tradeScene', 0x118: 'tradeSpecies',
+    // (contest) the Bug-Catching Contest's specials (gSpecials, each routine read: contest.js): SavePlayerParty / LoadPlayerParty, the clock, the
+    // PA's party screen, the judging, the prize, the PC, the balls
+    ...CONTEST_ROM.emer.specials }),
+  contest: CONTEST_ROM.emer,                   // (contest) the Bug-Catching Contest (contest.js)
+  trades: TRADE_ROM.emer,                      // (trade) the in-game trade table (trade.js)
+  boxText: Object.freeze({ money: 0xf4156c, coins: 0xf448a0 }),   // (corner) the Money box's word, the Coins box's "{STR_VAR_1} Coins" (SoulGold)
+  berry: BERRY_ROM.emer,                       // (berry) the berry trees' ROM numbers (berry.js)
   // [story:johto-2] begin -- THE FIELD MOVES (site rule, RULES.md "Story": HMs are key items): `checkpartymove move` answers "a Pokemon knows it"
   //   when the bag holds the HM the ROM's own gift script gave and the badge flag is set (tactics roster slots are not the game's move slots). The move
   //   ids are the ones the ROM's field scripts ask for: the Cut tree 0x336F92 (move 0x100, the HM item 0x2AA Ilex Forest's charcoal man gives, Hive

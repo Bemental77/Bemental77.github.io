@@ -773,7 +773,6 @@ checks both and that no other file of the game writes the number.
   The party menu (RULES.md "The party menu"): A on a party member opens the ROM's menu (Summary, Switch, Item: Give / Take with the ROM's
   lines, Cancel). On the summary's MOVES page, A on a move and A on another swaps them (their PP too; saved). The title's OPTIONS has the
   battle scene (ANIM ON / MAP / OFF). Test: `node tools/pokemonTactics_party_test.mjs`.
-
 - **v1.1.32** (2026-12-18): Export save / Import save sit in the header beside Controls on a phone held upright, shortened to Export / Import
   on a narrow phone (the owner: "Put export and import at the top, by controls, remove the home back button"). The row under the touch pad is gone,
   and the header has no Home link. Test: `node tools/pokemonTactics_saverow_test.mjs`.
@@ -791,6 +790,24 @@ checks both and that no other file of the game writes the number.
   wild Pokemon at once, FLY opens the world map, DIG / TELEPORT leave a cave, CUT, STRENGTH, ROCK SMASH, WHIRLPOOL, WATERFALL and HEADBUTT work on
   what is ahead, SURF steps onto the water, SOFT-BOILED / MILK DRINK give HP to another Pokemon, each with the ROM's own lines ("There's nothing to
   cut.", "You can't surf here.", "Can't use that here."). RULES.md "The party menu". Test: `node tools/pokemonTactics_field_test.mjs`.
+- **v1.1.38** (2026-12-18): BERRY TREES. Johto's berry trees work as in SoulGold: pick the berries, plant one from the bag in the soft soil,
+  put mulch down first, water it with the SQUIRTBOTTLE, and it grows by the device's clock through the ROM's stages (planted, sprouted, taller,
+  flowering, berries), each drawn with the ROM's own pictures. Watering gives more berries. RULES.md "Berry trees". Test:
+  `node tools/pokemonTactics_berry_test.mjs`.
+- **v1.1.39** (2026-12-18): IN-GAME TRADES. The people in Johto and Kanto who offer a Pokémon of theirs for one of yours now trade: say yes, pick the
+  Pokémon they asked for from your party, and theirs joins you at the same level with its own nickname and held item. RULES.md "In-game trades".
+  Test: `node tools/pokemonTactics_trade_test.mjs`.
+- **v1.1.40** (2026-12-18): THE GAME CORNER'S COINS. The ROM's scripts now really take and give money, and the COIN CASE holds coins:
+  Celadon's clerk sells 50 or 500 COINS with the MONEY and COINS boxes on screen, the prize windows trade coins for their Pokémon and items,
+  and lists with a price column show it in two columns. RULES.md "Money and coins in scripts". Test: `node tools/pokemonTactics_corner_test.mjs`.
+- **v1.1.41** (2026-12-18): THE SLOT MACHINES. Celadon's Game Corner machines play with the ROM's reels, odds and payouts: bet up to three coins,
+  stop the reels one by one, and RIGHT shows the payouts. RULES.md "The slot machines". Test: `node tools/pokemonTactics_slots_test.mjs`.
+- **v1.1.42** (2026-12-18): THE SAFARI ZONE. Pay $500 at the entrance for 30 SAFARI BALLS and 600 steps; wild Pokémon inside are the ROM's
+  safari battle (BALL, BAIT, ROCK, RUN) with its own catch and flee odds, and the PA calls you out when the steps or the balls run out.
+  RULES.md "The Safari Zone". Test: `node tools/pokemonTactics_safari_test.mjs`.
+- **v1.1.43** (2026-12-18): THE BUG-CATCHING CONTEST. National Park's gate starts the contest with your first Pokémon and 30 SAFARI BALLS;
+  catch bugs in the park until the PA calls time, then pick one to be judged by the ROM's rules for a stone or an item. Your party comes back as it
+  was and the judged Pokémon goes to the PC. RULES.md "The Bug-Catching Contest". Test: `node tools/pokemonTactics_contest_test.mjs`.
 
 ## v1
 
