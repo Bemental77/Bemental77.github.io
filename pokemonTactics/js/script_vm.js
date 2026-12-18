@@ -12,7 +12,7 @@
 //
 // The interpreter's rules are the game's (pokefirered src/scrcmd.c, src/script.c): the 3-way comparison and the 6 conditions of goto_if, a call stack,
 // 4 data registers (loadword), VarGet's rule (an id below 0x4000 is the value itself), msgbox through the ROM's OWN std scripts (callstd), message 0 =
-// the text in register 0. Commands the story does not need (contests, decorations, the slot machine, RAM pokes, mystery events) do nothing; money
+// the text in register 0. Commands the story does not need (contests, decorations, RAM pokes, mystery events) do nothing; money
 // and coins go to the host's money() / coins() where it has them ((corner)).
 // A command the table does not know ends the script cleanly (rec.wait { kind: 'stop' }): the scene is skipped to its end, never a crash.
 // NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module: no DOM, no clock, no storage.
@@ -216,7 +216,8 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'bufferstdstring': R.bufs[a[0] % 3] = { std: vg(a[1]) }; return null;
       case 'bufferstring': R.bufs[a[0] % 3] = { text: a[1] }; return null;
       case 'pokemart': case 'pokemartdecoration': case 'pokemartdecoration2': if (host.mart) host.mart(a[0]); return null;
-      case 'playslotmachine': case 'setberrytree': case 'choosecontestmon': case 'startcontest': case 'showcontestresults': case 'contestlinktransfer': return null;
+      case 'playslotmachine': { const r = host.slots ? host.slots(vg(a[0])) : null; return r && r.kind ? wait(r) : null; }   // (slots) the slot machine (slots.js) the story plays
+      case 'setberrytree': case 'choosecontestmon': case 'startcontest': case 'showcontestresults': case 'contestlinktransfer': return null;
       case 'random': result(a[0] > 0 ? rand() % a[0] : 0); return null;
       // (corner) the money and the coins: a host with money() / coins() / box() keeps them (the story's run); without one (a headless run) money is
       // always enough and nothing is spent, as before, and there are no coins

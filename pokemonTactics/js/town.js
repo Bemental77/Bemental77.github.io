@@ -17,7 +17,7 @@
 //                  money(op, n) / coins(op, n) ('check' | 'add' | 'remove': (corner) the script's money and the COIN CASE's coins) },
 //                  canSpot(tb, obj) -> bool (may this trainer spot the player now; absent = no trainer sight), encounterMusic(trainerId) -> ROM song id,
 //                  mins() -> the clock in minutes (berry.js: the berry trees grow by it), roster() -> [{ species, level, label }] and
-//                  trade(slot, trade) (trade.js: the in-game trades) },
+//                  trade(slot, trade) (trade.js: the in-game trades), slots(machine) -> truthy when the story plays the slot machine (slots.js) },
 //         beats: { match(map, trig, addr) -> [beatId] } }
 //
 // THE RULES ARE THE GAME'S where they matter to the story (pokefirered src/field_control_avatar.c, event_object_movement.c, fieldmap.c):
@@ -301,6 +301,8 @@ export function createTown(env) {
       // (corner) the script's money and coins (the story's hooks.money / hooks.coins), and the MONEY / COINS boxes it shows over the field
       money(op, n) { if (!hooks.money || (dry && op !== 'check')) return 1; return hooks.money(op, n); },
       coins(op, n) { if (!hooks.coins) return 0; if (dry && op !== 'check') return 1; return hooks.coins(op, n); },
+      // (slots) playslotmachine: the story plays the game (slots.js) and the script waits for it, as for the credits; a dry or headless run plays none
+      slots(machine) { if (dry || !hooks.slots || !hooks.slots(machine)) return null; return { kind: 'slots', machine: machine | 0 }; },
       box(kind, on, x, y) { if (silent) return; if (on) ow.boxes = { ...(ow.boxes || {}), [kind]: { x: x | 0, y: y | 0 } }; else if (ow.boxes) { delete ow.boxes[kind]; if (!Object.keys(ow.boxes).length) delete ow.boxes; } },
       special(id, R) {
         const meaning = typeof id === 'string' ? id : ops.specials ? ops.specials[id] : undefined;      // a string: a native routine's meaning (ops.natives)
@@ -343,6 +345,7 @@ export function createTown(env) {
         }
         if (ops.berry && /^(berry|mulch)/.test(meaning)) return berrySpecial(ow, S, R, meaning, this);   // (berry) the berry trees
         if (ops.trades && (/^trade/.test(meaning) || meaning === 'choosePartyMon')) return tradeSpecial(ow, S, R, meaning);   // (trade) the in-game trades
+        if (meaning === 'slotMachineId' && ops.slots) { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return rom[ops.slots.ids + ((S.rng >>> 16) % ops.slots.idCount)] | 0; }   // (slots) the machine's odds
         const r = dry ? 0 : hooks.special ? hooks.special(meaning, id) : 0;
         return r && typeof r === 'object' ? r : r | 0;                       // an object: a wait (the starter choice the native screen was)
       },
@@ -769,6 +772,7 @@ export function createTown(env) {
       else if (w.kind === 'warp') { vm.resume(); end(ow); }
       else if (w.kind === 'demo') startDemo(ow, w);                         // [teach]
       else if (w.kind === 'credits') { ow.credits = true; ow.events.push({ type: 'credits' }); }   // [credits] the story plays them (story_mode.js); the wait ends when it clears ow.credits
+      else if (w.kind === 'slots') { ow.slots = true; ow.events.push({ type: 'slots', machine: w.machine }); }   // (slots) the story plays it; the wait ends when it clears ow.slots
     } else end(ow);
   }
   function end(ow) {
@@ -830,6 +834,7 @@ export function createTown(env) {
       case 'door': return !ow.door || ow.door.t <= 0;
       case 'demo': return !ow.demo;                                     // [teach] the demonstration has ended
       case 'credits': return !ow.credits;                               // [credits] the end credits have ended
+      case 'slots': return !ow.slots;                                   // (slots) the slot machine was left
       default: return false;
     }
   }
@@ -941,7 +946,7 @@ export function createTown(env) {
         if (w) {
           if (w.kind === 'move') instantMoves(o2);
           if (w.kind === 'fade') o2.fade.level = o2.fade.target;
-          o2.delay = 0; if (o2.door) o2.door.t = 0; if (o2.demo) clearDemo(o2); o2.credits = false;   // [credits]
+          o2.delay = 0; if (o2.door) o2.door.t = 0; if (o2.demo) clearDemo(o2); o2.credits = false; o2.slots = false;   // [credits] (slots)
           if (o2.msg) { const sc = screensOf(o2); o2.msg.sc = sc.length - 1; o2.msg.ch = screenLen(sc[sc.length - 1]); }
           vmOf(o2, S2).resume();
         }
@@ -958,7 +963,7 @@ export function createTown(env) {
     for (let n = 0; n < 400 && running(ow); n++) {
       const w = ow.vm.wait;
       if (w && (w.kind === 'choice' || w.kind === 'battle')) { if (w.kind === 'choice' && ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); } break; }
-      if (w && w.kind === 'credits') break;                             // [credits] START skips the scene up to the credits; they have their own START
+      if (w && (w.kind === 'credits' || w.kind === 'slots')) break;     // [credits] START skips the scene up to the credits (and the slot machine); they have their own START
       if (w) {
         if (w.kind === 'move') instantMoves(ow);
         if (w.kind === 'fade') ow.fade.level = ow.fade.target;
@@ -1005,7 +1010,7 @@ export function createTown(env) {
       if (w.kind === 'move') instantMoves(ow);
       if (w.kind === 'fade') ow.fade.level = ow.fade.target;
       ow.delay = 0; if (ow.door) ow.door.t = 0; if (ow.demo) clearDemo(ow);   // [teach]
-      ow.credits = false;                                               // [credits] a headless run plays no credits
+      ow.credits = false; ow.slots = false;                             // [credits] a headless run plays no credits (nor slots)
       if (ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); }
       vmOf(ow, S).resume(); advance(ow, S);
     }

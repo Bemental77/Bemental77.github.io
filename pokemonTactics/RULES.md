@@ -1460,9 +1460,29 @@ was always enough and never spent, and there were no coins.
 | The boxes | showmoneybox / showcoinsbox at the script's tile: the ROM's word over the amount (MONEY / Money), "{STR_VAR_1} COINS"; a box left up goes when the script ends | ROM words, **site choice** (the box's size) |
 | Two-column rows | a list row with the ROM's CLEAR_TO control ("50 COINS .. $1,000", the prize lists) is drawn in two columns where the ROM puts the second; the list window is as wide as its widest row | ROM text |
 | Settling the story | a replay or a headless run (the story caught up after a battle) spends no money and is never short | **site choice** |
-| The Game Corner | Celadon's coin clerk, its people who give coins and its prize windows work; the slot machines do not play yet | ROM scripts |
+| The Game Corner | Celadon's coin clerk, its people who give coins and its prize windows work; the slot machines play from v1.1.34 ("The slot machines") | ROM scripts |
 
 Test: `node tools/pokemonTactics_corner_test.mjs`.
+
+## The slot machines (2026-12-18, v1.1.34; owner: "get to fucking work there is so fucking much to add")
+
+The Game Corner's slot machines play (Ultra Violet's Celadon): sit at one facing it with a COIN CASE, say yes, and the ROM's own machine
+runs (js/slots.js), with the ROM's reels, payouts, lines, odds and symbols.
+
+| | Rule | Source |
+|---|---|---|
+| The seat | "A slot machine! Want to play?"; no COIN CASE: the ROM's refusal; the machine's number is the ROM's (a table picked at random, 0..5) | ROM script, special 0x11e |
+| Betting | DOWN bets one coin (taken at once), up to 3; the third coin, or running out of coins, starts the reels; A starts with any bet | ROM (PlaySlotMachine) |
+| Lines | 1 coin lights the middle line, 2 adds the top and bottom, 3 adds the diagonals; every lit line pays | ROM line table |
+| Stopping | A stops the reels left to right; the machine decides the outcome first from its odds table (per machine) and slides a reel up to 4 symbols to land it, as the ROM does | ROM odds and reel logic |
+| Payouts | cherry on the left: 2 (two cherries: 6); three of a kind: SHELLDER or MAGNEMITE 8, PIKACHU or PSYDUCK 15, ROCKET 100, 7 300 | ROM payout table |
+| The combos | RIGHT shows the payouts with the ROM's symbols | ROM pictures, **site choice** (the page's layout) |
+| Quitting | B: "Quit playing?"; YES gives back a bet not yet spun; no coins left: "You've run out of COINS. Game over!" | ROM words |
+| Coins | at most 9,999, kept with the story | ROM (MAX_COINS) |
+| Not kept | the ROM's "lucky" counter (it never changes an outcome in this ROM); R for the largest bet is not offered | **site choice** |
+| Replays | a replay or a headless run plays no slots | **site choice** |
+
+Test: `node tools/pokemonTactics_slots_test.mjs`.
 
 ## Versions
 
@@ -1504,6 +1524,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.31**: BERRY TREES ("Berry trees"; no rule changes in battle).
 - **v1.1.32**: IN-GAME TRADES ("In-game trades"; no rule changes in battle).
 - **v1.1.33**: MONEY AND COINS IN SCRIPTS ("Money and coins in scripts"; no rule changes in battle).
+- **v1.1.34**: THE SLOT MACHINES ("The slot machines"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

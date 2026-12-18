@@ -770,6 +770,8 @@ checks both and that no other file of the game writes the number.
 - **v1.1.33** (2026-12-18): THE GAME CORNER'S COINS. The ROM's scripts now really take and give money, and the COIN CASE holds coins:
   Celadon's clerk sells 50 or 500 COINS with the MONEY and COINS boxes on screen, the prize windows trade coins for their Pokémon and items,
   and lists with a price column show it in two columns. RULES.md "Money and coins in scripts". Test: `node tools/pokemonTactics_corner_test.mjs`.
+- **v1.1.34** (2026-12-18): THE SLOT MACHINES. Celadon's Game Corner machines play with the ROM's reels, odds and payouts: bet up to three coins,
+  stop the reels one by one, and RIGHT shows the payouts. RULES.md "The slot machines". Test: `node tools/pokemonTactics_slots_test.mjs`.
 
 ## v1
 

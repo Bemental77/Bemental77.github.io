@@ -41,7 +41,7 @@ import { tintFrame } from './daynight.js';                           // (daynigh
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
 export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null, slotArt = null }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -86,6 +86,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owWildBox) wildBox(f, v.owWildBox, v.owWildBox.t | 0);           // [teach] who lives on this map, and how they are met
       if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
       if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs
+      if (v.owSlots) slots(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -520,6 +521,80 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     line(C.words.end, 60, white, Math.min(16, Math.round(C.t / 4)));
     const n = C.mons.length, gap = 30, x0 = 120 - (n * gap) / 2;
     if (C.t >= 64) C.mons.forEach((m, i) => ui.drawIcon(f, m.species, x0 + i * gap, 96, { bob: ((C.t >> 4) + i) & 1 }));
+  }
+  /* ---- (slots) THE SLOT MACHINE (slots.js; RULES.md "The slot machines"): the ROM's reel symbols on three reels, the lines a bet lights, the
+   * COINS in the case, the ROM's controls bar; the payouts page (the ROM's payout table by its symbols); "Quit playing?"; the empty case ---- */
+  const SLOT = Object.freeze({ x: [64, 104, 144], y: 16, w: 32, row: 32 });
+  function slotIcon(f, ic, x, y, y0, y1, scale = 1) {
+    if (!ic) return;
+    for (let yy = 0; yy < ic.height / scale; yy++) {
+      const Y = y + yy; if (Y < y0 || Y >= y1 || Y < 0 || Y >= f.height) continue;
+      for (let xx = 0; xx < ic.width / scale; xx++) {
+        const X = x + xx, s = ((yy * scale) * ic.width + xx * scale) * 4; if (X < 0 || X >= f.width || !ic.rgba[s + 3]) continue;
+        const o = (Y * f.width + X) * 4; f.rgba[o] = ic.rgba[s]; f.rgba[o + 1] = ic.rgba[s + 1]; f.rgba[o + 2] = ic.rgba[s + 2]; f.rgba[o + 3] = 255;
+      }
+    }
+  }
+  function slotLine(f, x0, y0, x1, y1, c, th = 1) {
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1;
+    for (let i = 0; i <= n; i++) f.rect(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n), th, th, c);
+  }
+  /** the ROM's button pictures (F8 nn): drawn as the pad's own shapes (the arrows) and caps with the button's letter (A, B) */
+  function slotKey(f, key, x, y, W) {
+    const ink = [56, 56, 56], cap = [96, 96, 112], white = [248, 248, 248];
+    const tri = (cx, cy, dx, dy) => { for (let i = 0; i < 4; i++) { if (dx) f.rect(cx + dx * i, cy - (3 - i), 1, 2 * (3 - i) + 1, ink); else f.rect(cx - (3 - i), cy + dy * i, 2 * (3 - i) + 1, 1, ink); } };
+    if (key === 0x0b) { tri(x + 3, y + 7, -1, 0); tri(x + 9, y + 7, 1, 0); return 14; }      // DPAD_LEFTRIGHT
+    if (key === 0x07) { tri(x + 4, y + 5, 0, 1); return 10; }                                  // DPAD_DOWN
+    if (key === 0x00 || key === 0x01) {                                                        // A_BUTTON, B_BUTTON
+      f.rect(x + 1, y + 2, 10, 11, cap); f.rect(x, y + 3, 12, 9, cap);
+      h.textCentre(f, 'small', key ? W.b : W.a, x + 6, y + 1, white, cap);
+      return 14;
+    }
+    return 0;
+  }
+  function slots(f, G, zone, tick) {
+    let icons = null; try { icons = slotArt ? slotArt(zone) : null; } catch (_e) { icons = null; }
+    f.rect(0, 0, 240, 160, [24, 40, 72]);
+    const W = G.words, white = [248, 248, 248], gold = [248, 216, 64], red = [232, 64, 48];
+    if (G.phase === 'combos') {                                                       // the payouts: each win by its symbols, the coins it pays
+      ui.drawWindow(f, 8, 8, 224, 144);
+      const rows = [[[0, 0, 0], 6], [[1, 1, 1], 5], [[2, 2, 2], 4], [[3, 3, 3], 4], [[5, 5, 5], 3], [[6, 6, 6], 3], [[4, 4], 2], [[4], 1]];
+      rows.forEach(([sy, o], i) => {
+        const y = 12 + (i % 4) * 34, x = 16 + Math.floor(i / 4) * 112;
+        sy.forEach((k, j) => slotIcon(f, icons && icons[k], x + j * 18, y + 8, 0, 160, 2));
+        h.textRight(f, 'normal', String(G.payouts[o]), x + 100, y + 9);
+      });
+      return;
+    }
+    // the reels: three strips of the ROM's symbols, the one under each stop moving down while it spins
+    f.rect(SLOT.x[0] - 8, SLOT.y - 4, SLOT.x[2] + SLOT.w - SLOT.x[0] + 16, 3 * SLOT.row + 8, [56, 56, 56]);
+    const y0 = SLOT.y, y1 = SLOT.y + 3 * SLOT.row;
+    for (let r = 0; r < 3; r++) {
+      const x = SLOT.x[r];
+      f.rect(x, y0, SLOT.w, 3 * SLOT.row, white);
+      const n = G.reels[r].length, at = (k) => G.reels[r][(((G.pos[r] + 1 + k) % n) + n) % n];
+      for (let k = -1; k < 3; k++) slotIcon(f, icons && icons[at(k)], x, y0 + k * SLOT.row + G.off[r], y0, y1);
+    }
+    // the lines the bet lights (a winning one flashes)
+    const centre = (c) => [SLOT.x[Math.floor(c / 3)] + SLOT.w / 2, y0 + (c % 3) * SLOT.row + SLOT.row / 2];
+    G.lines.forEach((l, i) => {
+      const won = G.win && G.win.lines.includes(i), lit = won || (G.bet >= l.bet && G.phase !== 'pay' && G.phase !== 'lose');
+      if (!lit || (won && (tick >> 3) & 1)) return;
+      const a = centre(l.cells[0]), b = centre(l.cells[2]);
+      slotLine(f, a[0] - 20, a[1] + Math.sign(a[1] - b[1]) * 10, b[0] + 20, b[1] + Math.sign(b[1] - a[1]) * 10, won ? red : gold, won ? 2 : 1);
+    });
+    // the case and the bet
+    ui.drawWindow(f, 8, 120, 224, 32);
+    h.text(f, 'normal', String(G.coins) + ' ' + W.coins, 16, 121);
+    for (let i = 0; i < G.max; i++) { const on = i < G.bet; f.rect(196 + i * 10, 125, 8, 8, on ? gold : [120, 120, 120]); }
+    // the ROM's controls bar
+    let x = 16; for (const p of G.help) { if (p.key >= 0) x += slotKey(f, p.key, x, 135, W); if (p.text) { h.text(f, 'small', p.text, x, 136); x += h.width('small', p.text) + 6; } }
+    if (G.phase === 'quit') {
+      h.drawMessage(f, [W.quit]);
+      ui.drawWindow(f, 176, 72, 56, 32);
+      [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); });
+    }
+    if (G.phase === 'broke') h.drawMessage(f, String(W.broke).split('\n'));
   }
   function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */

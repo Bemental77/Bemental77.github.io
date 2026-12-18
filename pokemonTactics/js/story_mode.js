@@ -29,6 +29,7 @@ import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, ow
 import { FISH_ROM, bestRod, rodItem, biteOdds, fishStart, fishTick, rodTable, fishPick, fishTexts, fishDot } from './fishing.js';   // (fish)
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
 import { creditsPages, creditsStart, creditsFrame, creditsPress, creditsOver, pageLight } from './credits.js';   // [credits]
+import { readSlots, slotStart, slotPress, slotTick, MAX_BET } from './slots.js';   // (slots)
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -133,6 +134,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
         if (!cur.replay) { if (next) S.coins = next; else delete S.coins; }
         return 1;
       },
+      // (slots) playslotmachine: the player's own walk plays it (a replay or a headless run plays none: the script goes on at once)
+      slots: () => !!(cur && cur.live && !cur.replay && cur.c.run && slotTab()),
       // a trainer's intro box is shown in the field only before a battle that will be handed off (never before a NOT YET / NO BATTLE HERE refusal)
       canBattle: (t) => { if (!cur || cur.replay || !cur.c.run) return false; const i = trainerStage.get(t.trainer); return i !== undefined && i <= cur.c.run.cleared; },
       // (ow-sight) TRAINER SIGHT: a trainer whose story stage is open now spots the player (its stage is handed off); one outside the stages spots
@@ -666,6 +669,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       else if (e.type === 'chronicle') openChron(c, 'ow');
       else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id, region: id });
       else if (e.type === 'credits') startCredits(c, fx);                                // [credits]
+      else if (e.type === 'slots') startSlots(c, e.machine, fx);                         // (slots)
       else if (e.type === 'seen') fx.push({ type: 'storyBeat', beat: e.beat });
       else if (e.type === 'stop') fx.push({ type: 'storyStop', pc: e.pc, op: e.op });
     }
@@ -902,11 +906,44 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       walker: st.mons.length ? st.mons[st.page % st.mons.length].species : 0 };
   }
 
+  /* ---- (slots) THE SLOT MACHINE (slots.js): playslotmachine waits (town.js ow.slots) while the player plays; the COIN CASE is the story's S.coins ---- */
+  let slotMemo;
+  const slotTab = () => (slotMemo !== undefined ? slotMemo : (slotMemo = ops.slots ? readSlots(rom, ops.slots) : null));
+  function startSlots(c, machine, fx) {
+    const S = SOf(c);
+    c.owSlots = slotStart(machine, S ? S.coins | 0 : 0);
+    c.owMenu = null; c.owNote = null;
+    fx.push({ type: 'slots', region: id, machine: c.owSlots.machine, coins: c.owSlots.coins });
+  }
+  /** the case holds what the game holds (a bet leaves it at once, a win comes back coin by coin) */
+  function slotsSync(c, ev, fx) {
+    const G = c.owSlots, S = SOf(c);
+    if (S && !c.replay) { if (G.coins > 0) S.coins = G.coins; else delete S.coins; }
+    for (const e of ev) fx.push({ ...e, region: id });
+    if (!G.done) return;
+    c.owSlots = null;
+    if (c.ow) c.ow.slots = false;                                     // the next frame's tick resumes the script
+  }
+  function slotsRand(c) { const S = SOf(c), W = wildOf(S, c); return () => wildRand(W); }
+  function slotsView(c, api) {
+    const G = c.owSlots, T = ops.slots;
+    const word = (a) => (a > 0 ? textAt(a) : '');
+    // the ROM's controls bar: {LEFTRIGHT}COMBOS {DOWN}WAGER {A}STOP {B}EXIT, each word after its button (F8 nn)
+    const help = []; { let a = T.help, k = -1, w = []; const flush = () => { if (k >= 0 || w.length) help.push({ key: k, text: romText(Uint8Array.from([...w, 0xff]), 0) }); w = []; };
+      for (let n = 0; n < 64 && a < rom.length && rom[a] !== 0xff; n++) { if (rom[a] === 0xf8) { flush(); k = rom[a + 1]; a += 2; continue; } w.push(rom[a]); a++; } flush(); }
+    const tab = slotTab();
+    return { phase: G.phase, t: G.t, coins: G.coins, bet: G.bet, max: MAX_BET, pos: G.pos.slice(), off: G.off.slice(), reel: G.reel, cur: G.cur,
+      reels: tab.reels.map((r) => r.slice()), lines: tab.lines.map((l) => ({ cells: l.cells.slice(), bet: l.bet })), payouts: tab.payouts.slice(),
+      win: G.win ? { lines: G.win.lines.slice(), best: G.win.best } : null, owed: G.owed,
+      words: { coins: word(ops.boxText && ops.boxText.coins), quit: word(T.quit), broke: word(T.broke), yes: api.word('yes'), no: api.word('no'), a: api.word('slotA'), b: api.word('slotB') }, help };
+  }
+
   /* ---- entry points ---- */
   function press(c, action, api, fx) {
     const S = bind(c, api, fx);
     if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
     if (c.owCredits) { creditsPress(c.owCredits, action, pages().length); creditsCheck(c, api, fx); return; }   // [credits] the credits own the buttons
+    if (c.owSlots) { slotsSync(c, slotPress(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }   // (slots) the slot machine owns the buttons
     if (c.scene === 'card') { if ((action === 'a' || action === 'start' || action === 'b') && c.card.t >= CARD_MIN) { const then = c.card.then; c.card = null; if (then === 'world') api.toWorld(false); else c.scene = 'ow'; } return; }
     if (c.scene === 'chron') { chronPress(c, action, api, fx); return; }
     if (c.owNote) { if (action === 'a' || action === 'b' || action === 'start') c.owNote = null; return; }
@@ -951,6 +988,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.scene === 'card') { c.card.t++; return; }
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
+    if (c.owSlots) { slotsSync(c, slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
     if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
     handle(c, town.tick(c.ow, S, held), api, fx);
@@ -1048,6 +1086,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       if (c.owNote) v.owNote = c.owNote.lines || [c.owNote.text];
       if (c.owFish) v.owFish = fishView(c);                           // (fish)
       if (c.owCredits) v.owCredits = creditsView(c, api);           // [credits]
+      if (c.owSlots) v.owSlots = slotsView(c, api);                  // (slots)
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
       if (engine === 'emer' && OUTDOORS.includes(mapType(c.ow.map))) v.owTint = timeOfDay(api.hour ? api.hour() : 12);   // (daynight) Johto outdoors

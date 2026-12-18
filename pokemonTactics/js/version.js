@@ -67,9 +67,10 @@
 // 1.1.31 = BERRY TREES: SoulGold's trees picked, planted, mulched and watered; they grow by the device's clock in the ROM's stages.
 // 1.1.32 = IN-GAME TRADES: SoulGold's and Ultra Violet's traders take the Pokemon they ask for from the party and give theirs, nickname and held item.
 // 1.1.33 = MONEY AND COINS IN SCRIPTS: the scripts' money is the run's, the COIN CASE holds coins, the MONEY / COINS boxes; Celadon's Game Corner.
+// 1.1.34 = THE SLOT MACHINES: Celadon's slot machines play by Ultra Violet's own reels, odds, lines and payouts, with the ROM's reel pictures.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.33';
+export const GAME_VERSION = '1.1.34';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
