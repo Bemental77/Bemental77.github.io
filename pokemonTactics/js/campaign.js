@@ -51,7 +51,7 @@
 
 import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, swapMoves /* [party] */, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
+import { MONEY_CAP, newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, swapMoves /* [party] */, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { drawExtra, ENC_MODES, timeOfDay } from './wild_ow.js';   // [ow-wild] (daynight: timeOfDay)
 import { draftOf, cycle, placeOf } from './trainer.js';
@@ -90,7 +90,7 @@ import { pairKey, rankOf, bondsFor, pointsOf, addPoints, remapSwap, cleanSup, SU
 import { optionsAt, optionsFor, evoItems, romLines, EVO_END } from './promote.js';
 // [track-b] end
 // [catch] begin
-import { dexOf, seeAll, placeCatches, setNick, withdraw, deposit, swap as pcSwap, NICK_MAX } from './pc.js';
+import { dexOf, seeAll, placeCatches, setNick, withdraw, deposit, swap as pcSwap, NICK_MAX, BOX_MAX } from './pc.js';
 // [catch] end
 // [mart] begin
 import { martNode, openMart, martPress, martView, FIELD_USE } from './mart.js';
@@ -217,6 +217,28 @@ export function createCampaign(host) {
       encMode() { return ENC_MODES.includes(c.enc) ? c.enc : 'rom'; },
       textSpeed() { return tspdOf(c); },   // [options] TEXT SPEED (the overworld's letters a frame)
       hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
+      moneyText() { return c.run && SHOP && SHOP.text ? SHOP.text('money', [c.run.money | 0]) : ''; },   // (corner) the MONEY box's amount, as the mart shows it
+      // (corner) the script's money: 'check' (enough?), 'add', 'remove' on the run's money (the cap MONEY_CAP, never below 0)
+      money(op, n) {
+        if (!c.run) return op !== 'check';
+        const have = c.run.money | 0;
+        if (op === 'check') return have >= (n >>> 0);
+        c.run.money = op === 'add' ? Math.min(MONEY_CAP, have + (n >>> 0)) : Math.max(0, have - (n >>> 0));
+        return true;
+      },
+      // (trade) an in-game trade: the member in that party slot leaves, the trade's Pokemon joins in its place at the same level (its nickname, its
+      // held item where the pack has it); the dex marks it seen and caught
+      tradeIn(slot, species, nick, held) {
+        const r = c.run, m0 = r && r.roster[slot];
+        if (!m0 || !pack.species[species]) return false;
+        const m = newMember(pack, species, m0.level | 0 || 1);
+        if (typeof nick === 'string' && nick.length >= 1 && nick.length <= NICK_MAX) m.nick = nick;
+        if (held > 0 && pack.items && pack.items[held]) m.held = held;
+        r.roster[slot] = m;
+        if (SHOP) { const d = dexOf(r); d.seen = [...new Set([...d.seen, species])].sort((a, b) => a - b); d.caught = [...new Set([...d.caught, species])].sort((a, b) => a - b); r.dex = d; }
+        return true;
+      },
+      mins() { return Number.isInteger(c.mins) ? c.mins : Math.floor(Date.now() / 60000); },   // (berry) the clock the berry trees grow by (a test sets c.mins)
       repelOffText() { const id = repelItem(); return SHOP && id ? SHOP.field('repelOff', [kit.info(id).name]) : ''; },
       openBag() { if (c.run) openBag(c, 'ow'); },
       useRegistered() { return !!c.run && useReg(c, 'ow', FX); },        // [bag] SELECT in the overworld: the registered item, else the chronicle
@@ -227,6 +249,41 @@ export function createCampaign(host) {
         c.owBattle = { wild: 1 };
         toDeploy(c, { kind: 'wild', node: here(c), foes, owf: clone(owf) });
         return foes;
+      },
+      // (safari) the SAFARI ZONE: a PC box with room (the entrance's question), the POKeDEX's seen / caught, and a catch: the party or the box,
+      // then the CAUGHT screen (the nickname) and back to the field
+      boxRoom() { return !c.run || !Array.isArray(c.run.box) || c.run.box.length < BOX_MAX; },
+      dexCaught(sp) { return !!c.run && dexOf(c.run).caught.includes(sp); },
+      safariSeen(sp) { if (c.run) c.run = seeAll(c.run, [sp]); },
+      safariCatch(species, level) {
+        if (!c.run || !pack.species[species]) return;
+        const r = placeCatches(c.run, [{ species, level }], pack, (m) => STATS(m).maxHp);
+        c.run = r.run;
+        c.caughtUi = { list: r.placed, i: 0, cur: 1, ask: true, after: 'ow' };
+        c.scene = 'caught';
+      },
+      // (contest) THE BUG-CATCHING CONTEST's party (contest.js): the gate keeps the party (run.hold) and leaves its first Pokemon; the one that
+      // entered is marked (ct) so the PA's question can tell it from a catch; the kept catch goes to the PC; the end puts the party back
+      contest(op, k = 0) {
+        const r = c.run;
+        if (!r || !Array.isArray(r.roster)) return op === 'member' ? null : 0;
+        const plain = (m) => { const o = clone(m); delete o.ct; return o; };
+        switch (op) {
+          case 'save': r.hold = r.roster.map(plain); return 1;
+          case 'hold': if (!r.hold) return 0; r.roster = r.roster.slice(0, 1); return 1;
+          case 'load': if (!r.hold) return 0; r.roster = r.hold; delete r.hold; return 1;
+          case 'mark': if (r.roster[0]) r.roster[0].ct = 1; return 1;
+          case 'member': return r.roster[k] ? clone(r.roster[k]) : null;
+          case 'keep': {
+            const m = r.roster[k];
+            if (!m || m.ct) return 0;
+            if (!Array.isArray(r.box)) r.box = [];
+            if (r.box.length >= BOX_MAX) return 0;
+            r.box.push(plain(m)); r.roster.splice(k, 1); return 1;
+          }
+          case 'balls': return (r.bag || {})[k] | 0;
+          default: return 0;
+        }
       },
       // [ow-wild] end
     };
@@ -901,6 +958,7 @@ export function createCampaign(host) {
     c.caughtUi = null;
     if (U.after === 'lost') { c.scene = 'lost'; return; }                                       // [catch-fix] a lost battle's catches: then RETRY / BACK
     if (U.after === 'world') { toWorld(c); if (U.wmsg) c.wmsg = U.wmsg; return; }               // [catch-fix] a retreat / an escape item's catches: then the map
+    if (U.after === 'ow') { c.scene = 'ow'; return; }                                           // (safari) a safari catch: back to the field
     nextReward(c, fx);
   }
   /** The host's text entry closed with a nickname for the catch on screen. */

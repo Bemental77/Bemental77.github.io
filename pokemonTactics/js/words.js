@@ -422,6 +422,8 @@ export const WORDS = Object.freeze({
   chronEmpty: 'NOTHING YET',
   // [credits] the end credits (credits.js): the Hall of Fame's title, THE END, the level mark (site words in the ROM font)
   creditsFame: 'HALL OF FAME', creditsEnd: 'THE END', creditsLv: 'Lv',
+  // (slots) the slot machine's controls bar: the ROM writes its A and B buttons as pictures the site's font does not have; these are their letters
+  slotA: 'A', slotB: 'B',
   ariaMenuStory: 'MENU: Chronicle, party, save, world map',   // the touch pad's MENU button in the story's overworld (screen readers)
   ariaMenuBattle: 'MENU: the menu (story mode: party, save, map; battle: the map menu, END TURN)',   // ... everywhere else: index.html's own label (= HINTS.pad.start; the full merge: was 'MENU: end turn')
   storySide: 'SIDE STORY',               // [story:parts] world-map menu: walk a side chapter (optional, FE's side chapters) at this node
@@ -638,7 +640,7 @@ export const HINTS = Object.freeze({
   help: Object.freeze({
     hide: 'Hide', show: 'Keys', hideLabel: 'Hide the keys list', showLabel: 'Show the keys list',
     head: Object.freeze({ keyboard: 'Keys', gamepad: 'Controller', touch: 'Touch' }),
-    screens: Object.freeze({ walk: 'Story mode', scene: 'Story: talking', text: 'Reading', menu: 'Menus', world: 'World map', battle: 'Battle', lost: 'Battle lost', lobby: 'Versus', vsbattle: 'Versus battle' }),
+    screens: Object.freeze({ walk: 'Story mode', scene: 'Story: talking', text: 'Reading', menu: 'Menus', world: 'World map', battle: 'Battle', lost: 'Battle lost', lobby: 'Versus', vsbattle: 'Versus battle', slots: 'Slot machine', safari: 'Safari battle' }),
     rows: Object.freeze({
       walk: [['move', 'Walk'], ['a', 'Talk / check'], ['start', 'Menu: party, save, map'], ['select', 'Chronicle'], ['b', 'Hold: run']],
       scene: [['a', 'Next'], ['b', 'Hold: faster'], ['updown', 'Pick an answer'], ['start', 'Skip the scene']],
@@ -649,6 +651,8 @@ export const HINTS = Object.freeze({
       lost: [['a', 'Next / choose'], ['updown', 'RETRY or BACK']],
       lobby: [['move', 'Move'], ['a', 'Choose'], ['b', 'Back'], ['lr', 'Squad page'], ['start', 'READY']],
       vsbattle: [['move', 'Move the cursor'], ['a', 'Select a unit / act'], ['b', 'Back'], ['start', 'END TURN / FORFEIT'], ['l', 'Next ready unit'], ['r', 'Unit stats']],
+      slots: [['down', 'Bet a coin (up to 3)'], ['a', 'Spin, then stop each reel'], ['right', 'The payouts'], ['b', 'Quit']],
+      safari: [['move', 'BALL, BAIT, ROCK or RUN'], ['a', 'Choose / next'], ['b', 'Next']],
     }),
     // touch has no keys: the same screens in taps (the pad's buttons by their own names)
     touch: Object.freeze({
@@ -661,10 +665,13 @@ export const HINTS = Object.freeze({
       lost: [['a', 'Tap: next, then RETRY or BACK']],
       lobby: [['a', 'Tap a row: choose it'], ['lr', 'Tap the page name: next squad page']],
       vsbattle: [['a', 'Tap a unit: choose it'], ['start', 'MENU: END TURN / FORFEIT']],
+      slots: [['down', 'D-pad down: bet a coin'], ['a', 'A: spin, then stop each reel'], ['right', 'D-pad right: the payouts'], ['b', 'B: quit']],
+      safari: [['move', 'D-pad: BALL, BAIT, ROCK or RUN'], ['a', 'A: choose / next']],
     }),
     // ONE fixed line under the keyboard list: the mouse never changes the list
     mouse: 'Mouse: click = choose, right-click = back, drag or wheel: look around',
     gamepadMove: 'D-pad / stick',
+    gamepadDir: { up: 'D-pad up', down: 'D-pad down', left: 'D-pad left', right: 'D-pad right' },
   }),
   // THE CONTROLS PANEL'S GUIDE (boot.js, above the rebinding table): every control, what it does IN THIS GAME, grouped
   guide: Object.freeze({
