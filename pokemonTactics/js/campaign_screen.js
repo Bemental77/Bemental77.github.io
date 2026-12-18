@@ -78,6 +78,11 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (v.scene === 'ow') {
       if (v.owMenu) { const rows = v.owMenu.rows, M = v.owMenu.box, x = M.x, w = M.w, y = M.y, p = M.pitch; ui.drawWindow(f, x, y, w, rows.length * p); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, y + 1 + i * p); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, y + 1 + i * p); }); }
       if (v.owNote) h.drawMessage(f, Array.isArray(v.owNote) ? v.owNote : [v.owNote]);
+      if (v.owFish) {                                                // (fish) the dots on the box's first line (the ROM's x: a dot every dotPx), then its lines
+        const F = v.owFish, R = ui.R.msg;
+        h.drawMessage(f, F.lines, { more: !!F.more, tick: v.tick | 0 });
+        if (F.glyph) for (let i = 0; i < F.dots; i++) h.glyph(f, 'normal', F.glyph, R.x + 2 + i * F.dotPx, R.y + 1);
+      }
       if (v.owWildBox) wildBox(f, v.owWildBox, v.owWildBox.t | 0);           // [teach] who lives on this map, and how they are met
       if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
       if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs

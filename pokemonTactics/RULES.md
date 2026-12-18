@@ -1391,6 +1391,24 @@ then has the PC's HALL OF FAME row (FireRed's PC option), which shows the record
 
 Test: `node tools/pokemonTactics_fame_test.mjs`.
 
+## Fishing (2026-12-18, v1.1.30; owner: "get to fucking work there is so fucking much to add")
+
+Once the story's own ROM script has given a rod (SoulGold: an Old Rod, Good Rod or Super Rod into the story's items; Ultra Violet the same),
+A facing water casts it. Read from each ROM's own fishing task (its step table: SoulGold 0x5C8DE4, Ultra Violet 0x35B8CC). `js/fishing.js`.
+
+| | Rule | Source |
+|---|---|---|
+| The rod | the best rod held (Super, then Good, then Old): SoulGold items 711 / 712 / 713, Ultra Violet 262 / 263 / 264 | ROM items |
+| Casting | A facing water when nothing there answers the ROM's own A (no person, no sign); the ROM uses the rod from the BAG or SELECT, which are not drawn for this | **site choice** |
+| The dots | after 60 frames, a dot every 20 frames, 4 to 10 of them (rand % 10 + 4, at most 10); A while they show does nothing | ROM (both) |
+| The bite | none on a map with no fishing table ("Not even a nibble..."); SoulGold: 25 / 50 / 75 % by rod (Old / Good / Super), twice that (at most 100) when the lead has Suction Cups or Sticky Hold; Ultra Violet: 50 % (Random() & 1) | ROM (both) |
+| Reeling in | SoulGold: "Oh! A bite!" under the dots, then A, with no time limit; Ultra Violet: no press, straight to the hook. Both ROMs skip the third game's reel window and its extra rounds | ROM (both) |
+| The hook | "A Pokemon's on the hook!" (the ROM's line), then the wild battle's intro as in the grass: a Pokemon from the map's fishing table, the rod's slots at the ROM's odds (Old 0-1, Good 2-4, Super 5-9), its level within the slot's range | ROM |
+| ENCOUNTERS and Repel | fishing is not a random encounter: neither changes it | **site choice** |
+| The player | the player's sprite stays the walking one (no rod drawn) | **site choice** |
+
+Test: `node tools/pokemonTactics_fish_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1427,6 +1445,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.27**: the NAME RATER and the MOVE DELETER ("The Name Rater and the Move Deleter"; no rule changes in battle).
 - **v1.1.28**: DAY AND NIGHT ("Day and night"): a time-of-day evolution waits for its time ("Promotion").
 - **v1.1.29**: the HALL OF FAME's records ("The Hall of Fame"; no rule changes in battle).
+- **v1.1.30**: FISHING with the ROM's rods ("Fishing"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

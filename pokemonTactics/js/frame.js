@@ -138,5 +138,7 @@ export function makeHelpers(ui, say = () => {}) {
     const lw = on ? r.w - 16 : r.w - 6;
     textCentre(f, fitFont(label, lw), label, r.x + (on ? 5 : 0) + r.w / 2, r.y, TEXT.dark, TEXT.shadow);
   };
-  return Object.freeze({ text, textRight, textCentre, width, fitFont, fitText, drawMessage, chip, ring, msgPx: R.msg.w - 4, SCREEN_W, SCREEN_H });
+  /** (fish) one ROM glyph by its code, for a character the shared charset has no letter for (the fishing dot, 0xAF) */
+  const glyph = (f, font, code, x, y, fg, sh) => f.blitRoles(drawGlyphs(A.font(font), [code & 0x1ff]), x, y, fg || TEXT.dark, sh === undefined ? TEXT.shadow : sh);
+  return Object.freeze({ text, textRight, textCentre, width, fitFont, fitText, drawMessage, chip, ring, glyph, msgPx: R.msg.w - 4, SCREEN_W, SCREEN_H });
 }

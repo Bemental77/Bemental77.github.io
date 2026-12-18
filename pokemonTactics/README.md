@@ -757,6 +757,9 @@ checks both and that no other file of the game writes the number.
 - **v1.1.29** (2026-12-18): the HALL OF FAME's records. Each time you enter the Hall of Fame your party is recorded, and every Pokémon Center
   gets the PC's HALL OF FAME row: look back at each record ("Hall of Fame No. 1" in the ROM's words), each Pokémon with its level. RULES.md "The
   Hall of Fame". Test: `node tools/pokemonTactics_fame_test.mjs`.
+- **v1.1.30** (2026-12-18): FISHING. Once the story gives you a rod, A facing water casts it: the dots, then "Oh! A bite!" (Johto) or
+  straight to "A Pokémon's on the hook!", and a wild battle with a Pokémon from that water's fishing table. The bite odds and the rods' Pokémon are
+  each ROM's own. RULES.md "Fishing". Test: `node tools/pokemonTactics_fish_test.mjs`.
 
 ## v1
 
