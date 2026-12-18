@@ -692,6 +692,11 @@ checks both and that no other file of the game writes the number.
   Clair's platform with the Gym's bridges never built, walled in; it now opens in town. Also checked: every Kanto and Johto stage CONTINUEd from
   an older save opens where the player can walk on. Tests: `node tools/pokemonTactics_story_gymbadge_test.mjs`,
   `node tools/pokemonTactics_story_oldplace_test.mjs`.
+- **v1.1.17** (2026-12-18): Export save / Import save always reachable on a phone held upright (the owner, on Android: "Still not seeing the
+  export save on mobile vertical"). With a saved custom touch layout (Controls), the v1.1.11 save row followed the picture and hid itself
+  whenever it met a control or ran off the screen, so it never showed. It now finds the nearest free spot under the picture, clear of every
+  button, and the Controls panel carries Export save / Import save too. On a short phone (568 tall) the row is slimmer so the ROM line stays on
+  screen. Test: `node tools/pokemonTactics_saverow_test.mjs`.
 
 ## v1
 

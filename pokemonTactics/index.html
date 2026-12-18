@@ -227,10 +227,15 @@
        stays hidden (no room beside the pad): OPTIONS > EXPORT SAVE / IMPORT SAVE there. In the player's own touch layout it follows the picture as the
        ROM line does (padlayout.js) and gives way to a control put there. */
     #saveRow { display: none; }
+    #ctlSave { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
     #note { overflow-wrap: anywhere; }                  /* the save link shown in the note (no share sheet, no clipboard) wraps instead of running off both sides */
     @media (max-width: 760px) {
       body[data-state="ready"][data-layout="portrait"] #saveRow { display: flex; justify-content: center; gap: 12px; margin: 0; }
       body[data-state="ready"][data-layout="portrait"] #saveRow .textbtn { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+    }
+    /* a short phone (an iPhone SE, 568 tall) has no 40 px to spare under the picture: a slimmer row keeps the ROM line on screen */
+    @media (max-width: 760px) and (max-height: 600px) {
+      body[data-state="ready"][data-layout="portrait"] #saveRow .textbtn { min-height: 28px; padding: 2px 12px; font-size: 13px; }
     }
     body[data-pcfull="1"] #saveRow { display: none !important; }
     body[data-pad="on"][data-padlayout="custom"] #saveRow { position: fixed; z-index: 3; }
@@ -380,6 +385,9 @@
   <div id="controlsDialog" role="dialog" aria-modal="true" aria-labelledby="ctlTitle" hidden>
     <div class="dlg">
       <div class="dlg-head"><h2 id="ctlTitle">Controls</h2><button id="controlsClose" class="textbtn" type="button" data-nav-close>Close</button></div>
+      <!-- Export save / Import save in the Controls panel too: the header's Controls button is there on every screen, so the saves are always one tap away
+           even where the header has no room for its own pair and the save row finds no free place in the player's own touch layout -->
+      <div id="ctlSave" class="row" role="group" aria-label="Save"><span class="dim">Your save:</span><button id="exportDlgBtn" class="textbtn" type="button">Export save</button><button id="importDlgBtn" class="textbtn" type="button">Import save</button></div>
       <div id="controlsHost"></div>
       <div class="row"><button id="debugBtn" class="textbtn" type="button"></button><button id="controlsClose2" class="textbtn" type="button" data-nav-close>Close</button></div>
     </div>

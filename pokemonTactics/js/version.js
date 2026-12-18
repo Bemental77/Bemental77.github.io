@@ -45,9 +45,11 @@
 // 1.1.16 = no more stops after a Gym or an older save: a Johto Gym won through one of its trainers (Morty's) now gives its badge, so Ecruteak's
 // friend comes; an older save in Union Cave, Route 34 or Morty's chapter opens there, not in the bedroom; Blackthorn's opens in town, not on
 // Clair's walled-in platform.
+// 1.1.17 = Export save / Import save always reachable on a phone held upright: with a saved custom touch layout the save row hid itself when it
+// met a control; it now moves to a free spot, and the Controls panel has the pair too.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.16';
+export const GAME_VERSION = '1.1.17';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

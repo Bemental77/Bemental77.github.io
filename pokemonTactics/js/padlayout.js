@@ -379,21 +379,46 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
     if (rects.pic && canvas && !canvas.hidden) {
       const p = rects.pic;
       canvas.style.left = snapPx(p.left) + 'px'; canvas.style.top = snapPx(p.top) + 'px'; canvas.style.width = snapPx(p.w) + 'px'; canvas.style.height = snapPx(p.h) + 'px';
-      // under the picture: the save row first (upright on a phone: index.html #saveRow), then the ROM line; each gives way to a control the player put
-      // there or to the screen's edge (never text or a button under a button)
-      let under = p.top + p.h + 4;
-      const follow = (el) => {
-        if (!el || !vis(el)) return;
-        el.style.left = Math.round(p.left) + 'px'; el.style.top = Math.round(under) + 'px'; el.style.width = Math.round(p.w) + 'px'; el.style.visibility = '';
-        const r = el.getBoundingClientRect(), b = { left: r.left, top: r.top, w: r.width, h: r.height };
-        if (r.bottom > st.area.vh || ITEMS.some((id) => rects.items[id] && near(b, rects.items[id], 0))) el.style.visibility = 'hidden';
-        else under = r.bottom + 4;
-      };
-      follow(saveRow);
-      follow(status);
+      // under the picture: the ROM line, which gives way to a control the player put there or to the screen's edge (never text under a button)
+      if (status && vis(status)) {
+        status.style.left = Math.round(p.left) + 'px'; status.style.top = Math.round(p.top + p.h + 4) + 'px'; status.style.width = Math.round(p.w) + 'px'; status.style.visibility = '';
+        const r = status.getBoundingClientRect(), b = { left: r.left, top: r.top, w: r.width, h: r.height };
+        if (r.bottom > st.area.vh || ITEMS.some((id) => rects.items[id] && near(b, rects.items[id], 0))) status.style.visibility = 'hidden';
+      }
+      placeSaveRow(rects, p);
     }
     if (ed) sync();
   }
+  /* THE SAVE ROW in the player's own layout (the owner, after the first save row: "Still not seeing the export save on mobile vertical"): the first version put the row
+     under the picture and HID it when a control or the screen's edge was there, so a moved pad or picture lost it for good. Now it takes the free
+     place nearest under the picture: every height of the screen's area (4 px steps), centred under the picture, then centred on the screen, then
+     at either side, clear of every control, the picture, the ROM line and the corner buttons by 4 px. Only when no such place exists is it hidden
+     (the Controls panel keeps both buttons: index.html #ctlSave). */
+  function placeSaveRow(rects, p) {
+    if (!saveRow) return;
+    saveRow.style.width = ''; saveRow.style.visibility = '';
+    if (!vis(saveRow)) { placed.saveRow = { shown: false, why: 'not this layout' }; return; }
+    const r0 = saveRow.getBoundingClientRect(), w = Math.ceil(r0.width), h = Math.ceil(r0.height), A = st.area;
+    const obst = ITEMS.map((id) => rects.items[id]).filter(Boolean).concat(st.keep || [], [{ left: p.left, top: p.top, w: p.w, h: p.h }]);
+    if (status && vis(status)) { const sr = status.getBoundingClientRect(); if (sr.width && sr.height) obst.push({ left: sr.left, top: sr.top, w: sr.width, h: sr.height }); }
+    const free = (b) => b.left >= A.left && right(b) <= A.left + A.w && b.top >= A.top && bottom(b) <= A.top + A.h && !obst.some((o) => near(b, o, 4));
+    const clampX = (x) => Math.max(A.left, Math.min(A.left + A.w - w, x));
+    const xs = [clampX(p.left + (p.w - w) / 2), clampX((A.vw - w) / 2), A.left, A.left + A.w - w];
+    const want = p.top + p.h + 4, ys = [];
+    for (let y = A.top; y + h <= A.top + A.h; y += 4) ys.push(y);
+    ys.push(Math.max(A.top, Math.min(A.top + A.h - h, want)));
+    ys.sort((a, b) => Math.abs(a - want) - Math.abs(b - want));
+    for (const y of ys) for (const x of xs) {
+      const b = { left: x, top: y, w, h };
+      if (!free(b)) continue;
+      saveRow.style.left = Math.round(x) + 'px'; saveRow.style.top = Math.round(y) + 'px';
+      placed.saveRow = { shown: true, left: Math.round(x), top: Math.round(y), w, h };
+      return;
+    }
+    saveRow.style.visibility = 'hidden'; placed.saveRow = { shown: false, why: 'no free place' };
+  }
+  const placed = { saveRow: null };
+
   const repaint = (opts) => { if (st.defs && current()) paint(resolveLayout(current(), st.defs, st.area, st.keep, opts)); };
 
   function write() {
@@ -741,6 +766,7 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
     clear, apply, open, done, cancel, reset, select, picturePlace,
     setSize: (id, pct) => { setSize(id, pct / 100, true); }, setAll: (pct) => { setAll(pct / 100, true); }, setOpacity: (pct) => setOpacity(pct / 100),
     editing: () => st.editing,
+    saveRow: () => placed.saveRow,
     state: () => ({ from: st.from, editing: st.editing, ori: st.ori, fit: st.fit, changed: st.changed, custom: body.dataset.padlayout === 'custom', store: JSON.parse(JSON.stringify(st.store)), draft: st.editing ? JSON.parse(JSON.stringify(draft() || null)) : null, area: st.area, rects: st.rects ? JSON.parse(JSON.stringify(st.rects)) : null, keep: st.keep, sel, writeOk: st.writeOk }),
   };
 }
