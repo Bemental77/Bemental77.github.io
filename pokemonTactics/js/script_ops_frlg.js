@@ -148,6 +148,7 @@ export const OPS_FRLG = Object.freeze({
     // = the species asked for, special 0x9F the party screen into 0x8004, 0xFF the species in slot 0x8005, 0xFD the trade, 0xFE its scene)
     0xfc: 'tradeInfo', 0x9f: 'choosePartyMon', 0xff: 'tradeSpecies', 0xfd: 'tradeMake', 0xfe: 'tradeScene' }),
   trades: TRADE_ROM.frlg,   // (trade)
+  boxText: Object.freeze({ money: 0x1b7d27, coins: 0x4162c4 }),   // (corner) the MONEY box's word, the COINS box's "{STR_VAR_1} COINS" (Ultra Violet)
   /** [playtest:listmenu] the ListMenu special's rows (pokefirered sListMenuLabels: per list, 12 text pointers, the unused ones 0): found in the hack by its
    *  first row (BOULDERBADGE .. EARTHBADGE, EXIT) and read by the code at 0xCBA68; 7 lists (badges, SILPH CO. floors, ROCKET HIDEOUT floors, the
    *  DEPT. STORE floors, the wireless lecture, BERRY POWDER, TRAINER TOWER floors). The answer is the row's index, B 127 (LIST_CANCEL) */

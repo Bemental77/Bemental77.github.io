@@ -184,6 +184,7 @@ export const OPS_EMER = Object.freeze({
     // trade scene, the species in the chosen party slot
     0x115: 'tradeInfo', 0x116: 'tradeMake', 0x117: 'tradeScene', 0x118: 'tradeSpecies' }),
   trades: TRADE_ROM.emer,                      // (trade) the in-game trade table (trade.js)
+  boxText: Object.freeze({ money: 0xf4156c, coins: 0xf448a0 }),   // (corner) the Money box's word, the Coins box's "{STR_VAR_1} Coins" (SoulGold)
   berry: BERRY_ROM.emer,                       // (berry) the berry trees' ROM numbers (berry.js)
   // [story:johto-2] begin -- THE FIELD MOVES (site rule, RULES.md "Story": HMs are key items): `checkpartymove move` answers "a Pokemon knows it"
   //   when the bag holds the HM the ROM's own gift script gave and the badge flag is set (tactics roster slots are not the game's move slots). The move

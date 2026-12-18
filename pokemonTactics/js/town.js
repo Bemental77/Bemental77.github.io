@@ -13,7 +13,8 @@
 //           | { type: 'map', map } | { type: 'bump', why, to ([playtest:edge] why 'area': the map off the chapter it leads to), choice } | { type: 'menu' } | { type: 'chronicle' } | { type: 'special', id, meaning } | { type: 'heal' }
 //
 // env = { rom, ops (story_contract.js OpsTable), world (world_frlg.js / world_rom.js shape: map(g, n)), names() -> { player, rival },
-//         hooks: { givemon(species, level, item) -> u16, item(op, id, n) -> u16, special(meaning, id) -> u16, party() -> n, name(kind, id) -> text },
+//         hooks: { givemon(species, level, item) -> u16, item(op, id, n) -> u16, special(meaning, id) -> u16, party() -> n, name(kind, id) -> text,
+//                  money(op, n) / coins(op, n) ('check' | 'add' | 'remove': (corner) the script's money and the COIN CASE's coins) },
 //                  canSpot(tb, obj) -> bool (may this trainer spot the player now; absent = no trainer sight), encounterMusic(trainerId) -> ROM song id,
 //                  mins() -> the clock in minutes (berry.js: the berry trees grow by it), roster() -> [{ species, level, label }] and
 //                  trade(slot, trade) (trade.js: the in-game trades) },
@@ -297,6 +298,10 @@ export function createTown(env) {
       warp(g, n, warpId, x, y) { ow.pending = { warp: { group: g, num: n, warpId, x, y } }; },
       givemon(species, level, item) { if (dry) return 0; const r = hooks.givemon ? hooks.givemon(species, level, item) : 0; ow.events.push({ type: 'givemon', species, level }); return r; },
       item(op, id, n) { if (dry && op !== 'check') return 1; return hooks.item ? hooks.item(op, id, n) : (op === 'check' ? 0 : 1); },
+      // (corner) the script's money and coins (the story's hooks.money / hooks.coins), and the MONEY / COINS boxes it shows over the field
+      money(op, n) { if (!hooks.money || (dry && op !== 'check')) return 1; return hooks.money(op, n); },
+      coins(op, n) { if (!hooks.coins) return 0; if (dry && op !== 'check') return 1; return hooks.coins(op, n); },
+      box(kind, on, x, y) { if (silent) return; if (on) ow.boxes = { ...(ow.boxes || {}), [kind]: { x: x | 0, y: y | 0 } }; else if (ow.boxes) { delete ow.boxes[kind]; if (!Object.keys(ow.boxes).length) delete ow.boxes; } },
       special(id, R) {
         const meaning = typeof id === 'string' ? id : ops.specials ? ops.specials[id] : undefined;      // a string: a native routine's meaning (ops.natives)
         if (meaning === undefined) { if (!ow.unknown.includes(id)) { ow.unknown.push(id); ow.events.push({ type: 'special', id, meaning: null }); } return 0; }
@@ -767,6 +772,7 @@ export function createTown(env) {
     } else end(ow);
   }
   function end(ow) {
+    delete ow.boxes;                                                    // (corner) a box the script left up goes with it
     if (ow.demo) clearDemo(ow);                                         // [teach]
     ow.msg = null; ow.choice = null; ow.monpic = null; ow.trig = null; ow.ff = false; ow.events.push({ type: 'scriptEnd' });
     if (ow.encMusic) { ow.music = ow.savedBgm || ow.mapMusic; ow.encMusic = false; }

@@ -1447,6 +1447,23 @@ screen they open (native 0x810037D) are answered from the ROM's trade table, whi
 
 Test: `node tools/pokemonTactics_trade_test.mjs`.
 
+## Money and coins in scripts (2026-12-18, v1.1.33; owner: "get to fucking work there is so fucking much to add")
+
+The ROM's own scripts that take or give money (checkmoney / addmoney / removemoney) and the COIN CASE's coins (checkcoins / addcoins /
+removecoins) now use the run's money and the story's coins, and the MONEY and COINS boxes they open are drawn. Before this, a script's money
+was always enough and never spent, and there were no coins.
+
+| | Rule | Source |
+|---|---|---|
+| Money | the run's money (the mart's): checkmoney is "enough?", addmoney / removemoney change it (never below 0, at most 999,999) | ROM script commands |
+| Coins | the COIN CASE holds up to 9,999 (addcoins past it is refused, removecoins of more than you have is refused); kept with the story | ROM (MAX_COINS) |
+| The boxes | showmoneybox / showcoinsbox at the script's tile: the ROM's word over the amount (MONEY / Money), "{STR_VAR_1} COINS"; a box left up goes when the script ends | ROM words, **site choice** (the box's size) |
+| Two-column rows | a list row with the ROM's CLEAR_TO control ("50 COINS .. $1,000", the prize lists) is drawn in two columns where the ROM puts the second; the list window is as wide as its widest row | ROM text |
+| Settling the story | a replay or a headless run (the story caught up after a battle) spends no money and is never short | **site choice** |
+| The Game Corner | Celadon's coin clerk, its people who give coins and its prize windows work; the slot machines do not play yet | ROM scripts |
+
+Test: `node tools/pokemonTactics_corner_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1486,6 +1503,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.30**: FISHING with the ROM's rods ("Fishing"; no rule changes in battle).
 - **v1.1.31**: BERRY TREES ("Berry trees"; no rule changes in battle).
 - **v1.1.32**: IN-GAME TRADES ("In-game trades"; no rule changes in battle).
+- **v1.1.33**: MONEY AND COINS IN SCRIPTS ("Money and coins in scripts"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

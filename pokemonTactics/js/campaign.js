@@ -51,7 +51,7 @@
 
 import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
+import { MONEY_CAP, newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { drawExtra, ENC_MODES, timeOfDay } from './wild_ow.js';   // [ow-wild] (daynight: timeOfDay)
 import { draftOf, cycle, placeOf } from './trainer.js';
@@ -206,6 +206,15 @@ export function createCampaign(host) {
       // you may deploy, at most WILD_MAX: the world map's wild-battle rule), on the field cut round the player
       encMode() { return ENC_MODES.includes(c.enc) ? c.enc : 'rom'; },
       hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
+      moneyText() { return c.run && SHOP && SHOP.text ? SHOP.text('money', [c.run.money | 0]) : ''; },   // (corner) the MONEY box's amount, as the mart shows it
+      // (corner) the script's money: 'check' (enough?), 'add', 'remove' on the run's money (the cap MONEY_CAP, never below 0)
+      money(op, n) {
+        if (!c.run) return op !== 'check';
+        const have = c.run.money | 0;
+        if (op === 'check') return have >= (n >>> 0);
+        c.run.money = op === 'add' ? Math.min(MONEY_CAP, have + (n >>> 0)) : Math.max(0, have - (n >>> 0));
+        return true;
+      },
       // (trade) an in-game trade: the member in that party slot leaves, the trade's Pokemon joins in its place at the same level (its nickname, its
       // held item where the pack has it); the dex marks it seen and caught
       tradeIn(slot, species, nick, held) {

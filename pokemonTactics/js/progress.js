@@ -580,7 +580,7 @@ export function packStory(S) {
   for (const k of Object.keys(S.flags || {})) { const f = +k; if (S.flags[k] && f >= 0 && f < STORY_FLAGS) bytes[f >> 3] |= 1 << (f & 7); }
   const vars = {}; for (const k of Object.keys(S.vars || {})) { const v = S.vars[k] & 0xffff; if (v) vars[(+k).toString(16)] = v; }
   const out = { v: 1, vars, flags: bitsToB64(bytes), seen: (S.seen || []).slice(), chapter: S.chapter | 0, log: (S.log || []).map((e) => [e[0] | 0, e[1] | 0]) };
-  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'post', 'wild' /* [ow-wild] */, 'berry' /* (berry) */]) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
+  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'post', 'wild' /* [ow-wild] */, 'berry' /* (berry) */, 'coins' /* (corner) */]) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
   if (S.sideAt) out.sideAt = JSON.parse(JSON.stringify(S.sideAt));   // [playtest:sides] where a side story was left (none: not written)
   // the flags above the bitset (an engine's private trainer flags, 0x10000 + trainer: script_ops_emer.js) were dropped here before the Pewter fix: kept as a list
   const hi = Object.keys(S.flags || {}).map(Number).filter((f) => S.flags[f] && f >= STORY_FLAGS && f <= 0xfffff).sort((a, b) => a - b);
@@ -608,6 +608,7 @@ export function unpackStory(P) {
     at: P.at && typeof P.at === 'object' ? P.at : null, chapterId: typeof P.chapterId === 'string' ? P.chapterId : null,
     ...(Array.isArray(P.post) ? { post: P.post.filter((x) => typeof x === 'string') } : {}),
     ...(validWild(P.wild) ? { wild: JSON.parse(JSON.stringify(P.wild)) } : {}) /* [ow-wild] a bad one starts fresh */,
+    ...(Number.isInteger(P.coins) && P.coins > 0 && P.coins <= 9999 ? { coins: P.coins } : {}) /* (corner) the COIN CASE's coins */,
     ...(validBerry(P.berry) ? { berry: JSON.parse(JSON.stringify(P.berry)) } : {}) /* (berry) the berry trees: a bad record is dropped (the trees start again from the new game's) */,
     // [playtest:sides] where a side story was left (its chapter id, the map and tile): a bad one is dropped (the side story walks from its start)
     ...(P.sideAt && typeof P.sideAt === 'object' && typeof P.sideAt.chapter === 'string' && P.sideAt.map && Number.isInteger(P.sideAt.map.group) && Number.isInteger(P.sideAt.map.num) && Number.isInteger(P.sideAt.x) && Number.isInteger(P.sideAt.y)

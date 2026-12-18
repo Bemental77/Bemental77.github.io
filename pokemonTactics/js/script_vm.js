@@ -12,7 +12,8 @@
 //
 // The interpreter's rules are the game's (pokefirered src/scrcmd.c, src/script.c): the 3-way comparison and the 6 conditions of goto_if, a call stack,
 // 4 data registers (loadword), VarGet's rule (an id below 0x4000 is the value itself), msgbox through the ROM's OWN std scripts (callstd), message 0 =
-// the text in register 0. Commands the story does not need (contests, coins, decorations, the slot machine, RAM pokes, mystery events) do nothing.
+// the text in register 0. Commands the story does not need (contests, decorations, the slot machine, RAM pokes, mystery events) do nothing; money
+// and coins go to the host's money() / coins() where it has them ((corner)).
 // A command the table does not know ends the script cleanly (rec.wait { kind: 'stop' }): the scene is skipped to its end, never a crash.
 // NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module: no DOM, no clock, no storage.
 
@@ -217,9 +218,13 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'pokemart': case 'pokemartdecoration': case 'pokemartdecoration2': if (host.mart) host.mart(a[0]); return null;
       case 'playslotmachine': case 'setberrytree': case 'choosecontestmon': case 'startcontest': case 'showcontestresults': case 'contestlinktransfer': return null;
       case 'random': result(a[0] > 0 ? rand() % a[0] : 0); return null;
-      case 'addmoney': case 'removemoney': return null;
-      case 'checkmoney': result(1); return null;
-      case 'showmoneybox': case 'hidemoneybox': case 'updatemoneybox': return null;
+      // (corner) the money and the coins: a host with money() / coins() / box() keeps them (the story's run); without one (a headless run) money is
+      // always enough and nothing is spent, as before, and there are no coins
+      case 'addmoney': if (host.money) host.money('add', a[0] >>> 0); return null;
+      case 'removemoney': if (host.money) host.money('remove', a[0] >>> 0); return null;
+      case 'checkmoney': result(host.money ? (host.money('check', a[0] >>> 0) ? 1 : 0) : 1); return null;
+      case 'showmoneybox': case 'updatemoneybox': if (host.box) host.box('money', true, a[0], a[1]); return null;
+      case 'hidemoneybox': if (host.box) host.box('money', false); return null;
       case 'getpokenewsactive': result(0); return null;
       case 'fadescreen': host.fade(a[0]); return wait({ kind: 'fade', mode: a[0] });
       case 'fadescreenspeed': host.fade(a[0]); return wait({ kind: 'fade', mode: a[0] });
@@ -240,12 +245,15 @@ export function createVm({ rom, ops, state, host: host0 = null, rec }) {
       case 'closedoor': host.door('close', vg(a[0]), vg(a[1])); return null;
       case 'waitdooranim': return wait({ kind: 'door', frames: 16 });
       case 'setdooropen': case 'setdoorclosed': case 'addelevmenuitem': case 'showelevmenu': return null;
-      case 'checkcoins': result(0); return null;
-      case 'addcoins': case 'removecoins': return null;
+      case 'checkcoins': vs(a[0], host.coins ? host.coins('check', 0) : 0); return null;   // (corner) the coins into the var (GetCoins)
+      case 'addcoins': result(host.coins && host.coins('add', vg(a[0])) ? 0 : 1); return null;      // (corner) VAR_RESULT 0: done, 1: the COIN CASE is full
+      case 'removecoins': result(host.coins && host.coins('remove', vg(a[0])) ? 0 : 1); return null; // (corner) 1: not that many
       case 'setwildbattle': R.wild = { species: vg(a[0]), level: a[1], item: vg(a[2]) }; return null;
       case 'dowildbattle': host.battle({ wild: R.wild }); return wait({ kind: 'battle', wild: R.wild, next: R.pc });
       case 'setvaddress': case 'vgoto': case 'vcall': case 'vgoto_if': case 'vcall_if': case 'vmessage': case 'vbuffermessage': case 'vbufferstring': finish(); return null;
-      case 'showcoinsbox': case 'hidecoinsbox': case 'updatecoinsbox': case 'incrementgamestat': return null;
+      case 'showcoinsbox': case 'updatecoinsbox': if (host.box) host.box('coins', true, a[0], a[1]); return null;   // (corner)
+      case 'hidecoinsbox': if (host.box) host.box('coins', false); return null;
+      case 'incrementgamestat': return null;
       case 'textcolor': R.color = a[0]; return null;
       case 'loadhelp': case 'unloadhelp': return null;
       case 'signmsg': R.sign = 1; return null;

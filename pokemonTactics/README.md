@@ -767,6 +767,9 @@ checks both and that no other file of the game writes the number.
 - **v1.1.32** (2026-12-18): IN-GAME TRADES. The people in Johto and Kanto who offer a Pokémon of theirs for one of yours now trade: say yes, pick the
   Pokémon they asked for from your party, and theirs joins you at the same level with its own nickname and held item. RULES.md "In-game trades".
   Test: `node tools/pokemonTactics_trade_test.mjs`.
+- **v1.1.33** (2026-12-18): THE GAME CORNER'S COINS. The ROM's scripts now really take and give money, and the COIN CASE holds coins:
+  Celadon's clerk sells 50 or 500 COINS with the MONEY and COINS boxes on screen, the prize windows trade coins for their Pokémon and items,
+  and lists with a price column show it in two columns. RULES.md "Money and coins in scripts". Test: `node tools/pokemonTactics_corner_test.mjs`.
 
 ## v1
 

@@ -176,11 +176,31 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
     } else if (v.choice && v.choice.labels) {
       // a list choice (the starter case: the ROM's species names) at the right, above the message box
       // [playtest:listmenu] a long list (the ROM's ListMenu: 9 badges, 12 SILPH CO. floors) shows 6 rows at a time around the cursor, the ROM's own scroll
-      const p = 16, all = v.choice.labels, MAX = 6, cur = v.choice.cur | 0;
+      // (corner) a row with the ROM's CLEAR_TO column ('left\tright', v.choice.tabs: the right part's x) draws in two columns, and the window is as
+      // wide as its widest row (84 at least, the screen at most): the Game Corner's "50 COINS .. $1,000"
+      const p = 16, all = v.choice.labels, MAX = 6, cur = v.choice.cur | 0, tabs = v.choice.tabs || [];
       const top = all.length > MAX ? Math.max(0, Math.min(all.length - MAX, cur - MAX + 2)) : 0, rows = all.slice(top, top + MAX);
-      const w = 84, x = 240 - w - 4, y = Math.max(4, 112 - rows.length * p - 4);
+      const rowW = (lab, i) => { const k = lab.indexOf('\t'); return k < 0 ? h.width('normal', lab) : Math.max(tabs[i] | 0, h.width('normal', lab.slice(0, k)) + 6) + h.width('normal', lab.slice(k + 1)); };
+      const w = Math.min(232, Math.max(84, ...all.map((lab, i) => rowW(lab, i) + 14))), x = 240 - w - 4, y = Math.max(4, 112 - rows.length * p - 4);
       ui.drawWindow(f, x, y, w, rows.length * p);
-      rows.forEach((lab, i) => { h.text(f, h.fitFont(lab, w - 14), lab, x + 12, y + i * p + 1); if (top + i === cur) h.text(f, 'normal', '{CURSOR}', x + 2, y + i * p + 1); });
+      rows.forEach((lab, i) => {
+        const k = lab.indexOf('\t'), yy = y + i * p + 1;
+        if (k < 0) h.text(f, h.fitFont(lab, w - 14), lab, x + 12, yy);
+        else { const l = lab.slice(0, k); h.text(f, 'normal', l, x + 12, yy); h.text(f, 'normal', lab.slice(k + 1), x + 12 + Math.max(tabs[top + i] | 0, h.width('normal', l) + 6), yy); }
+        if (top + i === cur) h.text(f, 'normal', '{CURSOR}', x + 2, yy);
+      });
+    }
+    // (corner) the MONEY / COINS boxes a script shows (showmoneybox / showcoinsbox at its tile x, y): the word over the amount, the coins on one line
+    if (v.boxes && v.boxes.money) {
+      const b = v.boxes.money, x = b.x * 8 + 4, y = b.y * 8 + 4, w = 72;
+      ui.drawWindow(f, x, y, w, 32);
+      h.text(f, 'normal', b.label, x + 2, y + 1);
+      h.textRight(f, 'normal', b.value, x + w - 2, y + 17);
+    }
+    if (v.boxes && v.boxes.coins) {
+      const b = v.boxes.coins, x = b.x * 8 + 4, y = b.y * 8 + 4, w = 72;
+      ui.drawWindow(f, x, y, w, 16);
+      h.textRight(f, 'normal', b.value, x + w - 2, y + 1);
     }
   }
   /** The FFT chapter card: the chapter label (words.js) and the ROM's section name over the ROM map, darkened. */
