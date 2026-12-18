@@ -736,6 +736,11 @@ checks both and that no other file of the game writes the number.
   (the games' odds), which the Day-Care Man offers you; carried Eggs hatch at level 5 as you walk. Every line is the zone ROM's own (the
   Day-Care Lady and Man in SoulGold, FireRed's Route 5 man in Ultra Violet). RULES.md "The Day Care". Test:
   `node tools/pokemonTactics_daycare_test.mjs`.
+- **v1.1.25** (2026-12-18): FRIENDSHIP. Every Pokémon has its own friendship, as in the games: it rises with each level (+5, +3, +2 as it
+  grows) and as you walk the world map, and falls a little when it faints in battle. Pichu, Cleffa, Igglybuff, Golbat, Chansey, Togepi,
+  Johto's Eevee and the rest evolve when their friendship is high enough (the ROM's own number: 160 in Johto, 220 in Kanto), not at level 20 as
+  before. Goldenrod City's friendship checker and DAISY in Pallet Town tell you how much your first Pokémon likes you, in the ROM's own
+  lines. RULES.md "Friendship". Test: `node tools/pokemonTactics_friend_test.mjs`.
 
 ## v1
 

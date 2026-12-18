@@ -58,9 +58,10 @@
 // 1.1.22 = the TRAINER CARD: name, money, Pokedex, time, story and record, the trainer's picture, and the zone's eight badges in their ROM art.
 // 1.1.23 = THE PC: the games' storage system, 14 boxes of 30 with names and the zone's ROM wallpapers, MOVE / WITHDRAW / STORE / RELEASE.
 // 1.1.24 = the DAY-CARE: Route 34 (two Pokemon and Eggs) and Route 5 (one), 1 EXP a step, the ROM's own talk and price; Eggs hatch.
+// 1.1.25 = FRIENDSHIP: each Pokemon's own (levels, walking, faints), the friendship evolutions at the ROM's number, Goldenrod's checker and DAISY.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.24';
+export const GAME_VERSION = '1.1.25';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

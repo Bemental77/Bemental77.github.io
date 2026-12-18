@@ -312,6 +312,21 @@ export function reminderMoves(pack, m) {
  *   [t5] a member with its OWN move list learns each new ROM level-up move into a free slot; with four already the move is ASKED (ask: [move ids]:
  *        the campaign's learn prompt, the ROM's lines); a member without a list knows the newest four, as before.
  */
+// (friend) begin -- FRIENDSHIP (RULES.md "Friendship"): member.fr 0..255 (optional; none = the species' ROM base friendship), raised and lowered
+// by the games' events (pokeemerald AdjustFriendship, sFriendshipEventModifiers: the first number below 100 friendship, the second below 200, the
+// third from 200): a level gained +5 / +3 / +2, 128 steps walked +1 (half the time), a faint -1 (-5 / -5 / -10 when the foe is 30+ levels above).
+export const FRIEND_EVENT = Object.freeze({ level: Object.freeze([5, 3, 2]), walk: Object.freeze([1, 1, 1]), faint: Object.freeze([-1, -1, -1]), faintLarge: Object.freeze([-5, -5, -10]) });
+export const FRIEND_MAX = 255;
+/** a member's friendship (its own, or its species' ROM base friendship; 70, the games' usual base, when the pack has none) */
+export function friendOf(pack, m) { if (Number.isInteger(m.fr)) return m.fr; const b = (pack.species[m.species] || {}).friendship; return Number.isInteger(b) ? b : 70; }
+/** a member with an event's friendship change (a new member; the input is never changed) */
+export function friendAdd(pack, m, ev, times = 1) {
+  const t = FRIEND_EVENT[ev]; if (!t) return m;
+  let f = friendOf(pack, m);
+  for (let i = 0; i < times; i++) f = Math.max(0, Math.min(FRIEND_MAX, f + t[f < 100 ? 0 : f < 200 ? 1 : 2]));
+  return { ...m, fr: f };
+}
+// (friend) end
 export function gainExp(pack, member, exp, opts = null) {
   const m = { ...member, exp: member.exp + Math.max(0, exp | 0) };
   const levels = [], evolved = [], learned = [], ask = [];
@@ -322,6 +337,7 @@ export function gainExp(pack, member, exp, opts = null) {
   if (own) { m.moves = m.moves.slice(); m.pp = Array.isArray(m.pp) && m.pp.length === m.moves.length ? m.pp.slice() : m.moves.map((id) => maxPpOf(pack, id)); }
   while (m.level < 100 && m.exp >= expAt(pack, m.species, m.level + 1)) {
     m.level++; levels.push(m.level);
+    if (!(opts && opts.friend === false)) m.fr = friendAdd(pack, m, 'level').fr;   // (friend) a level gained (not in the Day-Care)
     const to = opts && opts.everstone ? null : evolutionAt(pack, m.species, m.level);
     if (to !== null && !(opts && opts.hold)) { evolved.push({ from: m.species, to, level: m.level }); m.species = to; }
     if (own) for (const id of learnAt(pack, m.species, m.level)) {
@@ -390,7 +406,7 @@ const okStat6 = (o, hi) => !!o && typeof o === 'object' && !Array.isArray(o) && 
 function okGenes(pack, m) {
   return (m.iv === undefined || okStat6(m.iv, 31)) && (m.ev === undefined || (okStat6(m.ev, EV_MAX) && STATK.reduce((a, k) => a + (m.ev[k] | 0), 0) <= EV_TOTAL))
     && (m.nature === undefined || isInt(m.nature, 0, 24)) && (m.gender === undefined || m.gender === 'M' || m.gender === 'F' || m.gender === '-')
-    && (m.ability === undefined || isInt(m.ability, 0, 2))
+    && (m.ability === undefined || isInt(m.ability, 0, 2)) && (m.fr === undefined || isInt(m.fr, 0, FRIEND_MAX))   // (friend)
     && (m.moves === undefined || (Array.isArray(m.moves) && m.moves.length >= 1 && m.moves.length <= 4 && new Set(m.moves).size === m.moves.length && m.moves.every((id) => isInt(id, 1, 65535) && !!pack.moves[id])))
     && (m.pp === undefined || (Array.isArray(m.moves) && Array.isArray(m.pp) && m.pp.length === m.moves.length && m.pp.every((v, k) => isInt(v, 0, Math.max(64, maxPpOf(pack, m.moves[k]))))))
     && (m.st === undefined || isInt(m.st, 0, 7)) && (m.sc === undefined || isInt(m.sc, 0, 15));

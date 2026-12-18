@@ -8,7 +8,7 @@
 //   hash differs, out of range it is the same; the rules feature tag ('sup') is in a campaign battle save, and a save without it resumes with no bonds
 // 3 PREPARATIONS: a story battle's deploy screen has MAP / ITEMS beside BEGIN (keys R, X); MAP is the battle itself (the same seed, the same units on
 //   the same cells as FIGHT then begins); X reads a foe's STATUS; A, A swaps two starting places; START fights; ITEMS opens the bag and B comes back
-// 4 PROMOTION: promote.js's site rule on ROM evolutions (level, Tyrogue's branch, Eevee's friendship branch, trade at 36 / with the held item, stones
+// 4 PROMOTION: promote.js's site rule on ROM evolutions (level, Tyrogue's branch, Eevee's friendship branch at the ROM's friendship, trade at 36 / with the held item, stones
 //   from the bag), the ROM's evolution lines, the scene (choose, flash, done; B stops it; A skips), a won stage queues the offer
 // 5 SUPPORTS after a won stage: points from the battle, the rank-up screen, the member card's supports page; the forecast shows SUP+n
 // 6 every new screen rendered (goldens: FNV-1a hashes only) and written as PNG for a person to look at
@@ -182,7 +182,11 @@ c.ok(!C.view({ ...m, pending: { kind: 'wild', node: G.region.start, foes: [{ spe
   c.eq(opt('CHIKORITA', 30), ['BAYLEEF:level'], 'a level passed and cancelled is offered again');
   c.eq(opt('TYROGUE', 20), ['HITMONCHAN:level', 'HITMONLEE:level', 'HITMONTOP:level'], 'Tyrogue L20: the three-way branch');
   c.eq(opt('EEVEE', 19), [], 'Eevee L19: none (friendship = L' + PR.PROMOTE.friendLevel + ')');
-  c.ok(opt('EEVEE', 20).length >= 3 && opt('EEVEE', 20).includes('ESPEON:friend') && opt('EEVEE', 20).includes('UMBREON:friend'), 'Eevee L20: the friendship branch (Espeon, Umbreon, ...)', J(opt('EEVEE', 20)));
+  // the friendship patch: Espeon and Umbreon wait for the ROM's friendship (160), not a level; the other friend-kind forms keep L20
+  c.ok(!opt('EEVEE', 20).includes('ESPEON:friend') && !opt('EEVEE', 20).includes('UMBREON:friend'), 'Eevee L20 at its hatch friendship: no Espeon / Umbreon yet', J(opt('EEVEE', 20)));
+  const optF = (n, lv, fr) => PR.optionsAt(pack, { species: sp(n), level: lv, held: 0, fr }, null).map((o) => nameOf(o.target).toUpperCase() + ':' + o.how).sort();
+  c.ok(optF('EEVEE', 6, 160).includes('ESPEON:friend') && optF('EEVEE', 6, 160).includes('UMBREON:friend'), 'Eevee at friendship 160: the friendship branch (Espeon, Umbreon), at any level', J(optF('EEVEE', 6, 160)));
+  c.ok(!optF('EEVEE', 6, 159).includes('ESPEON:friend'), 'Eevee at friendship 159: not yet');
   c.eq(opt('KADABRA', 35), [], 'Kadabra L35: no trade yet');
   c.eq(opt('KADABRA', 36), ['ALAKAZAM:trade'], 'Kadabra L36: the trade evolution (site rule: L' + PR.PROMOTE.tradeLevel + ')');
   const kr = pack.species[sp('SLOWPOKE')].evolutions.find((e) => e.method === 2).conditions[0][1];
@@ -245,7 +249,7 @@ function promoModel(roster, q, from = 'gain') {
   let x = promoModel([newMember(pack, sp('TYROGUE'), 20)], [{ ri: 0, opts }]);
   x = G.press(G.press(x, 'a').model, 'b').model; c.eq([x.scene, x.run.roster[0].species], ['world', sp('TYROGUE')], 'B at the choice: no evolution');
   // Eevee's branch by touch
-  const ee = newMember(pack, sp('EEVEE'), 20), eo = PR.optionsAt(pack, ee);
+  const ee = newMember(pack, sp('EEVEE'), 20); ee.fr = 160; const eo = PR.optionsAt(pack, ee); // friendship 160: every form is offered
   let y = G.press(promoModel([ee], [{ ri: 0, opts: eo }]), 'a').model;
   take('promote-choose-eevee', G.render(y).rgba);
   const hv = C.view(y).hits[2];
