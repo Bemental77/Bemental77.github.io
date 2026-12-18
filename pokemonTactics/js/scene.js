@@ -18,6 +18,7 @@ import { bldy } from './screen.js';
 import { readPalette } from '../../pokemonarena/js/gfxcodec.js';
 import { screenAt } from './scene_screen.js';
 import { FIELD_FX, fxTemplate } from './field_fx.js';
+import { BERRY_ROM, berryPic } from './berry.js';   // (berry) the berry trees' pictures
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const s16 = (b, o) => (u16(b, o) << 16) >> 16;
@@ -72,6 +73,16 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
     if (cache.size > 600) cache.delete(cache.keys().next().value);
     cache.set(k, s);
     return s;
+  }
+  // (berry) a berry tree: the ROM's picture for its berry and stage (berry.js berryPic), in the stage's palette, playing the stage's anim
+  const treeCache = new Map();
+  function treePic(be, tick) {
+    if (frlg || !rom || !world.ow || !world.ow.palette) return null;
+    const T = BERRY_ROM.emer, seq = T.anims[be.st - 1] || [0], k = be.b + ':' + be.st + ':' + (Math.floor((tick | 0) / T.animFrames[be.st - 1]) % seq.length);
+    if (treeCache.has(k)) return treeCache.get(k);
+    let p = null; try { p = berryPic(rom, T, be.b, be.st, tick, (tag) => world.ow.palette(tag)); } catch (_e) { p = null; }
+    treeCache.set(k, p);
+    return p;
   }
   const lookCache = new Map();
   function lookSprite(look, dir, step) {
@@ -128,7 +139,7 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
     const drawFx = (e) => { const px = fxPic(e); if (px) f.blit(e.w, e.h, px, e.x - cx, e.y - cy); };
     for (const a of v.actors) {
       while (fi < fxs.length && (fxs[fi].prio > a.prio || (fxs[fi].prio === a.prio && fxs[fi].sub >= a.sub))) drawFx(fxs[fi++]);
-      const s = a.player ? (look ? lookSprite(look, a.dir, a.frame) : person(playerGfx, a.dir, a.frame)) : person(a.gfx, a.dir, a.frame);
+      const s = a.player ? (look ? lookSprite(look, a.dir, a.frame) : person(playerGfx, a.dir, a.frame)) : a.berry ? treePic(a.berry, v.tick) : person(a.gfx, a.dir, a.frame);
       if (!s) continue;
       const dx = a.x - cx + ((16 - s.width) >> 1), dy = a.y - cy + 16 - s.height;
       f.blit(s.width, s.height, s.rgba, dx, dy);

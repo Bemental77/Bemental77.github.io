@@ -1409,6 +1409,27 @@ A facing water casts it. Read from each ROM's own fishing task (its step table: 
 
 Test: `node tools/pokemonTactics_fish_test.mjs`.
 
+## Berry trees (2026-12-18, v1.1.31; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's 54 berry-tree objects (graphics id 60, the tree's id in the object's trainer-range field) run the ROM's own berry-tree script
+(0x31CBF2) unchanged; its specials are the routines `js/berry.js` reads from the ROM. Kanto (Ultra Violet) is not covered yet.
+
+| | Rule | Source |
+|---|---|---|
+| The trees at the start | the new game's 42 setberrytree commands: each of those trees has berries, waiting to be talked to before it grows | ROM |
+| Picking | "You found N ... Berries!", YES picks them all into the bag, the soil is bare again (the tree is gone, nothing drawn) | ROM script |
+| Planting | at bare soil with berries in the bag: the bag's berries are listed by their ROM names over the field (the ROM opens its bag screen), one is planted | ROM script, **site choice** (the list) |
+| Mulch | with mulch in the bag the soil offers FERTILIZE first; the mulch is the item's id - 179 and stays on the planted tree | ROM |
+| Growth | five stages (planted, sprouted, taller, flowering, berries), each growth x 15 minutes (Cheri: 3 hours); GROWTH MULCH x 3/4, DAMP MULCH x 3/2; berries stay 4 stages (STABLE MULCH 6), then drop and the tree sprouts again, the 10th time (GOOEY MULCH 15th) it is gone | ROM |
+| The clock | the device's clock, as SoulGold's real-time clock; time passed while the site is closed counts when a map with trees is next entered or a tree is talked to | **site choice** |
+| Watering | the SQUIRTBOTTLE (item 722) waters the stage the tree is at (planted, sprouted, taller, flowering); berries take none | ROM |
+| The yield | worked out as the flowers turn to berries: the fewest with no water (+2 with RICH or AMAZE MULCH), each stage watered a share more, up to the most | ROM (CalcBerryYield) |
+| The flowers' line | "cutely" (none watered), "very beautifully" (all four), "prettily" (between) | ROM script |
+| The pictures | the ROM's picture table for the berry, the stage's anim and palette | ROM |
+| Left out | a tree left 71 stages dying at once, SURPRISE and BOOST MULCH, the soil's moisture: the ROM's script never asks for them | **site choice** |
+
+Test: `node tools/pokemonTactics_berry_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1446,6 +1467,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.28**: DAY AND NIGHT ("Day and night"): a time-of-day evolution waits for its time ("Promotion").
 - **v1.1.29**: the HALL OF FAME's records ("The Hall of Fame"; no rule changes in battle).
 - **v1.1.30**: FISHING with the ROM's rods ("Fishing"; no rule changes in battle).
+- **v1.1.31**: BERRY TREES ("Berry trees"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

@@ -14,7 +14,8 @@
 //
 // env = { rom, ops (story_contract.js OpsTable), world (world_frlg.js / world_rom.js shape: map(g, n)), names() -> { player, rival },
 //         hooks: { givemon(species, level, item) -> u16, item(op, id, n) -> u16, special(meaning, id) -> u16, party() -> n, name(kind, id) -> text },
-//                  canSpot(tb, obj) -> bool (may this trainer spot the player now; absent = no trainer sight), encounterMusic(trainerId) -> ROM song id },
+//                  canSpot(tb, obj) -> bool (may this trainer spot the player now; absent = no trainer sight), encounterMusic(trainerId) -> ROM song id,
+//                  mins() -> the clock in minutes (berry.js: the berry trees grow by it) },
 //         beats: { match(map, trig, addr) -> [beatId] } }
 //
 // THE RULES ARE THE GAME'S where they matter to the story (pokefirered src/field_control_avatar.c, event_object_movement.c, fieldmap.c):
@@ -53,6 +54,7 @@
 import { createVm, newRec, varGet, varRaw, varSet, flagGet, flagSet, VAR } from './script_vm.js';
 import { textScreens, screenLen, FAST, TEXT_RATE } from './scene_screen.js';
 import { FLDEFFOBJ, fxTemplate, animAt, animLength, behaviours, subOf, ELEV_PRIO } from './field_fx.js';
+import { newBerryState, advance as berryGrow, treeOf, treeData, plant, mulch, water, clear, itemOfBerry, berryOfItem, itemNameAt, STAGE } from './berry.js';   // (berry)
 import { demoStart, demoFrame, demoPress, demoOver, demoBall, DEMO_STEPS } from './catch_demo.js';   // [teach] the ROM's catching demonstration
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
@@ -121,6 +123,12 @@ export function createTown(env) {
     ow.objs = m.events.objects.map((o) => ({ id: o.localId, gfx: o.gfx, x: o.x, y: o.y, px: o.x, py: o.y, dir: o.facing || 'down', flag: o.flag | 0, script: addrOf(o.script),
       vis: !(o.flag && flagGet(S, o.flag)), gone: false, mv: null, walk: null, emote: null, mtype: o.movementType | 0,
       tt: o.trainerType | 0, range: o.trainerRange | 0, z: o.elevation | 0 }));
+    // (berry) a map with berry trees: the trees' save data seeded (the new game's list) and grown to the clock
+    if (ops.berry && ow.objs.some((o) => ops.berry.gfx.includes(o.gfx))) {
+      const T = ops.berry, rnd = () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; }, mins = hooks.mins ? hooks.mins() | 0 : 0;
+      if (!S.berry) S.berry = newBerryState(rom, T, mins, rnd);
+      berryGrow(rom, T, S.berry, mins, rnd);
+    }
   }
 
   /* ---- ground field effects (field_fx.js) ---- */
@@ -326,6 +334,7 @@ export function createTown(env) {
           if (k >= 0 && k < t.count) { const o = t.table + 4 * k; this.warp(rom[o], rom[o + 1], 255, rom[o + 2], rom[o + 3]); return { kind: 'warp', group: rom[o], num: rom[o + 1], warpId: 255, x: rom[o + 2], y: rom[o + 3], how: 'seagallop' }; }
           return 0;
         }
+        if (ops.berry && /^(berry|mulch)/.test(meaning)) return berrySpecial(ow, S, R, meaning, this);   // (berry) the berry trees
         const r = dry ? 0 : hooks.special ? hooks.special(meaning, id) : 0;
         return r && typeof r === 'object' ? r : r | 0;                       // an object: a wait (the starter choice the native screen was)
       },
@@ -344,6 +353,47 @@ export function createTown(env) {
       mart() { ow.events.push({ type: 'mart' }); },
     };
   }
+  // (berry) begin -- the berry-tree script's specials (berry.js): the tree is the talked-to object's trainer-range field (the ROM's tree id); the save
+  // data (S.berry, seeded from the new game's setberrytree list) grows to the clock (hooks.mins: the device's minutes) before each one
+  function berrySpecial(ow, S, R, meaning, host) {
+    const T = ops.berry, rnd = () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; };
+    const mins = hooks.mins ? hooks.mins() | 0 : 0;
+    if (!S.berry) S.berry = newBerryState(rom, T, mins, rnd);
+    berryGrow(rom, T, S.berry, mins, rnd);
+    const o = objById(ow, varGet(S, VAR.talked)), t = treeOf(S.berry, o && o !== ow.player ? o.range | 0 : 0);
+    const has = (it) => host.item('check', it, 1), berries = () => Array.from({ length: T.count }, (_v, i) => T.item0 + 1 + i).filter(has);
+    switch (meaning) {
+      case 'berryData': { const [st, w, y] = treeData(t); varSet(S, VAR.s4, st); varSet(S, VAR.s5, w); varSet(S, VAR.s6, y); return 0; }
+      case 'berryName': R.bufs[0] = { item: itemOfBerry(T, t.b) }; return 0;
+      case 'berryCount': { const n = t.st === STAGE.berries ? t.y : 1, it = itemOfBerry(T, t.b), pl = itemNameAt(rom, T, it, true); R.bufs[0] = n !== 1 && pl > 0 ? { text: pl } : { item: it }; return 0; }
+      case 'berryHave': return berries().length ? 1 : 0;
+      case 'mulchHave': return T.mulches.some(has) ? 1 : 0;
+      case 'berryChoose': case 'mulchChoose': {
+        // the bag's berries (its mulch): a list of the ROM's item names; the chosen item in VAR 0x800E (0: B, the script's cancel). The ROM fades to
+        // its bag screen and back; the list is drawn over the field, so the fade the script started is undone
+        varSet(S, VAR.item, 0);
+        const ids = meaning === 'berryChoose' ? berries() : T.mulches.filter(has);
+        ow.fade = { ...ow.fade, level: 0, target: 0 };
+        if (!ids.length) return 0;
+        return { kind: 'choice', choice: 'dyn', list: meaning, x: 0, y: 0, noB: false, def: 0, values: ids, texts: ids.map((it) => itemNameAt(rom, T, it, false)), sets: [[VAR.item, 'value']] };
+      }
+      case 'berryPlant': { const b = berryOfItem(T, varGet(S, VAR.item)); if (b) plant(rom, T, t, b, rnd); return 0; }
+      case 'mulchPut': { const it = varGet(S, VAR.item); mulch(T, t, it); R.bufs[0] = { item: it }; return 0; }
+      case 'berryPick': { const ok = t.st === STAGE.berries && t.y > 0 ? host.item('add', itemOfBerry(T, t.b), t.y) : 0; varSet(S, VAR.s4, ok ? 1 : 0); return 0; }
+      case 'berryClear': clear(t); return 0;
+      case 'berryWater': water(t); return 0;
+      case 'berryCanWater': return 1;
+      default: return 0;                                   // the game stats and the watering animation
+    }
+  }
+  /** (berry) the tree a berry-tree object shows ({ b, st }; st 0: bare soil, nothing drawn) */
+  function berryOf(S, o) {
+    if (!ops.berry || !ops.berry.gfx.includes(o.gfx)) return null;
+    if (!S.berry) return null;
+    const t = S.berry.trees[o.range | 0];
+    return { b: t ? t.b : 0, st: t ? t.st : 0 };
+  }
+  // (berry) end
   const vmOf = (ow, S) => createVm({ rom, ops, state: S, host: hostFor(ow, S), rec: ow.vm });
 
   /* ---- movement scripts ---- */
@@ -983,7 +1033,11 @@ export function createTown(env) {
     // (field effects) each actor's OAM priority and subpriority (ObjectEventUpdateSubpriority: SetObjectSubpriorityByElevation(elevation, sprite, 1),
     // the sprite's foot -- its tile's lower edge -- on the screen); scene.js draws the effects in that order among the actors
     const order = (o, q) => { const z = zOf(ow, o); return { prio: ELEV_PRIO[z & 15], sub: subOf(z, q.y0 + 16 - cam.y, 1), foot: q.y0 + 16 }; };
-    for (const o of ow.objs) if (o.vis && !o.hidden) { const q = pix(o); actors.push({ id: o.id, gfx: o.gfx, dir: o.dir, frame: q.frame, x: q.x, y: q.y, emote: o.emote ? o.emote.e : null, ...order(o, q) }); }
+    for (const o of ow.objs) if (o.vis && !o.hidden) {
+      const be = berryOf(S, o);                                       // (berry) a tree: its berry and stage (bare soil: not drawn)
+      if (be && !be.st) continue;
+      const q = pix(o); actors.push({ id: o.id, gfx: o.gfx, dir: o.dir, frame: q.frame, x: q.x, y: q.y, emote: o.emote ? o.emote.e : null, ...order(o, q), ...(be ? { berry: be } : {}) });
+    }
     if (!p.hidden) actors.push({ id: PLAYER, player: true, dir: p.dir, frame: pp.frame, x: pp.x, y: pp.y, emote: p.emote ? p.emote.e : null, ...order(p, pp) });
     actors.sort((a, b) => a.y - b.y || (a.player ? 1 : 0) - (b.player ? 1 : 0));
     const fx = fxView(ow, actors, cam);

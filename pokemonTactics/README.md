@@ -760,6 +760,10 @@ checks both and that no other file of the game writes the number.
 - **v1.1.30** (2026-12-18): FISHING. Once the story gives you a rod, A facing water casts it: the dots, then "Oh! A bite!" (Johto) or
   straight to "A Pokémon's on the hook!", and a wild battle with a Pokémon from that water's fishing table. The bite odds and the rods' Pokémon are
   each ROM's own. RULES.md "Fishing". Test: `node tools/pokemonTactics_fish_test.mjs`.
+- **v1.1.31** (2026-12-18): BERRY TREES. Johto's berry trees work as in SoulGold: pick the berries, plant one from the bag in the soft soil,
+  put mulch down first, water it with the SQUIRTBOTTLE, and it grows by the device's clock through the ROM's stages (planted, sprouted, taller,
+  flowering, berries), each drawn with the ROM's own pictures. Watering gives more berries. RULES.md "Berry trees". Test:
+  `node tools/pokemonTactics_berry_test.mjs`.
 
 ## v1
 

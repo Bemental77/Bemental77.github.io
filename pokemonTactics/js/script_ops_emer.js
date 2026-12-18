@@ -31,6 +31,7 @@
 // NOTHING ROM-DERIVED IS WRITTEN HERE: opcodes, layouts and addresses only. Pure ES module.
 
 import { FIELD_FX } from './field_fx.js';
+import { BERRY_ROM } from './berry.js';   // (berry)
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -171,7 +172,14 @@ export const OPS_EMER = Object.freeze({
    *  the special the police scene calls where the rival is named (INFERRED from that scene: 'nameEntry' -- the site's rival name is used). 0x12E is
    *  the Hall of Fame's last special (`fadescreenspeed; special 0x12E; waitstate; releaseall; end`, its two paths at 0x3D1239 / 0x3D1282): pokeemerald's
    *  GameClear, the Hall of Fame and the credits (INFERRED from that script: 'credits' -- credits.js). */
-  specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry', 0x12e: 'credits' }),
+  specials: Object.freeze({ 0x00: 'heal', 0x25e: 'nameEntry', 0x12e: 'credits',
+    // (berry) the berry-tree script's specials (gSpecials 0x2CFAB4, each routine read: berry.js): GetBerryTreeData, the berry's name, its name and
+    // count, the bag's berries, plant, pick, remove, water, has berries; has mulch, the bag's mulch, put mulch down, can water; two game stats and
+    // the watering animation (nothing here)
+    0x34: 'berryData', 0x35: 'berryName', 0x36: 'berryCount', 0x37: 'berryChoose', 0x38: 'berryPlant', 0x39: 'berryPick', 0x3a: 'berryClear',
+    0x3b: 'berryWater', 0x3c: 'berryHave', 0x235: 'mulchHave', 0x236: 'mulchChoose', 0x237: 'mulchPut', 0x23c: 'berryCanWater',
+    0x17e: 'berryNone', 0x17f: 'berryNone', 0x69: 'berryNone' }),
+  berry: BERRY_ROM.emer,                       // (berry) the berry trees' ROM numbers (berry.js)
   // [story:johto-2] begin -- THE FIELD MOVES (site rule, RULES.md "Story": HMs are key items): `checkpartymove move` answers "a Pokemon knows it"
   //   when the bag holds the HM the ROM's own gift script gave and the badge flag is set (tactics roster slots are not the game's move slots). The move
   //   ids are the ones the ROM's field scripts ask for: the Cut tree 0x336F92 (move 0x100, the HM item 0x2AA Ilex Forest's charcoal man gives, Hive

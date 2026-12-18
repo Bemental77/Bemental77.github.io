@@ -127,6 +127,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
         return !!canFight(tid, o.script);
       },
       encounterMusic: (tid) => encounterMusic(tid) | 0,
+      mins: () => (cur0.mins ? cur0.mins() | 0 : 0),   // (berry) the device's clock in minutes: the berry trees grow by it
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {

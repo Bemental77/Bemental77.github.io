@@ -206,6 +206,7 @@ export function createCampaign(host) {
       // you may deploy, at most WILD_MAX: the world map's wild-battle rule), on the field cut round the player
       encMode() { return ENC_MODES.includes(c.enc) ? c.enc : 'rom'; },
       hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
+      mins() { return Number.isInteger(c.mins) ? c.mins : Math.floor(Date.now() / 60000); },   // (berry) the clock the berry trees grow by (a test sets c.mins)
       repelOffText() { const id = repelItem(); return SHOP && id ? SHOP.field('repelOff', [kit.info(id).name]) : ''; },
       openBag() { if (c.run) openBag(c, 'ow'); },
       lines(text) { return pagesOf(text)[0] || [text]; },
