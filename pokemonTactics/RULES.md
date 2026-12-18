@@ -1274,6 +1274,28 @@ No rule of play changes and no save schema changes: the card reads the run (mone
 
 Test: `node tools/pokemonTactics_card_test.mjs`.
 
+## The PC (2026-12-18, v1.1.23; owner: "why the fuck are you skipping all the good menus and options and accessibilities that the roms have?")
+
+No rule of play changes and no save schema changes: `run.box` keeps every stored Pokemon (at most BOX_MAX = 420), each now with optional
+`bx` / `slot` (its box and place), and the optional `run.boxes` = { cur, names[14], walls[14] } (progress.js checks them; a save without them
+reads as the games' new PC). `js/storage.js` (the boxes), `js/pcbox.js` (the screen's state machine), `js/pcbox_rom.js` (the ROM pieces),
+`js/pcbox_screen.js` (the drawing).
+
+| | Rule | Source |
+|---|---|---|
+| Where it is | the PC row (the ROM's "Move Pokemon") in a Pokemon Center town's node menu; the old BOX row is gone (one storage system); B or CLOSE BOX close it back on that row | ROM word; **site choice** (one row) |
+| The boxes | 14 boxes of 30 places (6 x 5); a box's name is the ROM's word and its number (SoulGold `Box` at `0xF0A2E0`, Ultra Violet `BOX` at `0x4186CD`) until NAME sets one (8 letters, the text entry) | FireRed / Emerald storage system |
+| A catch or an old save's box | takes the first free place from the box shown last on | FireRed (a catch goes to the current box, then the next) |
+| The wallpapers | the zone ROM's own: SoulGold's 40 (table `0xF0DAB4`, 12 bytes each, smol: HEART .. POKeATHLON), Ultra Violet's 16 (`0x3D2A10`, LZ77: FOREST .. SIMPLE); a new box n gets FOREST, CITY, DESERT, SAVANNA by n % 4; WALLPAPER lists every name, the box showing the one under the cursor | ROM; FireRed's reset |
+| The words | the ROM's menu words (SoulGold `0xF0A6C4`, Ultra Violet `0x3D353C`: MOVE, WITHDRAW, STORE, RELEASE, CANCEL, JUMP, WALLPAPER, NAME, PLACE, SHIFT) and lines (SoulGold `0xF20278`, Ultra Violet `0x3CEA88`) | ROM |
+| A on a Pokemon | MOVE / WITHDRAW / RELEASE / CANCEL (a boxed one); MOVE / STORE / CANCEL (a party member); "What do you want to do?" | FireRed |
+| MOVE | picks it up; A on an empty place puts it down (PLACE), on another Pokemon changes them (SHIFT: the other is then held), in any box or the party; B puts a held one back | FireRed |
+| Refused | a full party ("Your party's full!"), a full box ("The BOX is full."), the last party member ("That's your last POKeMON!"), closing while holding ("You're holding a POKeMON!") | ROM lines |
+| RELEASE | asked ("Release this POKeMON?", the cursor on NO); YES: "... was released." then "Bye-bye, ...!"; a party member is not released here | ROM lines; **site choice** (NO first; party members stay) |
+| PARTY POKeMON / CLOSE BOX | buttons under the picture (the ROM draws them as pictures, so their words are the site's) | **site choice** |
+
+Test: `node tools/pokemonTactics_pc_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1303,6 +1325,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   ("The window that grows", rule feature `win2`); a list that would cover the unit moves the map instead (no rule changes).
 - **v1.1.18**: the POKeDEX ("The Pokedex"; no rule changes).
 - **v1.1.22**: the TRAINER CARD ("The trainer card"; no rule changes).
+- **v1.1.23**: THE PC ("The PC"; no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

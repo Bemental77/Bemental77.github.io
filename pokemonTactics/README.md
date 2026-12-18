@@ -724,6 +724,12 @@ checks both and that no other file of the game writes the number.
   trainer's name and picture, money, the POKeDEX count, play time, story progress and the won / lost record, and the zone's eight Gym badges
   in the ROM's own badge pictures (SoulGold's Johto badges in Johto, Ultra Violet's Kanto badges in Kanto), each in colour once its leader is
   beaten and a dim outline before. A, B or a tap close it. RULES.md "The trainer card". Test: `node tools/pokemonTactics_card_test.mjs`.
+- **v1.1.23** (2026-12-18): THE PC. A Pokémon Center's PC row opens the games' storage system: 14 boxes of 30 places, each with its name
+  on a banner and the zone's own ROM wallpaper (SoulGold's 40 in Johto, FireRed's 16 in Kanto), the Pokémon under the cursor shown with its
+  picture, name and level. A on a Pokémon: MOVE (pick it up, put it down in any box or in the party, or SHIFT with the one there), WITHDRAW,
+  STORE (a party member), RELEASE (asked, on NO) or CANCEL; on the banner: JUMP, WALLPAPER, NAME. L / R or the arrows turn the boxes. Every
+  word and message is the zone ROM's own ("The BOX is full.", "Your party's full!", "Bye-bye, ...!"). The old BOX row is folded into the PC
+  row. Old saves keep every stored Pokémon: they fill box 1 on. RULES.md "The PC". Test: `node tools/pokemonTactics_pc_test.mjs`.
 
 ## v1
 
