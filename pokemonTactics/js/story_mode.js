@@ -913,6 +913,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
     if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
+    if (town.setTextSpeed) town.setTextSpeed(api.textSpeed ? api.textSpeed() : 'mid');   // [options] TEXT SPEED
     handle(c, town.tick(c.ow, S, held), api, fx);
     if (c.replay && c.ow && !town.running(c.ow) && !c.ow.pending && c.ow.fade.level === 0) replayEnd(c);
   }

@@ -72,9 +72,10 @@
 // 1.1.33 = SoulGold's own bag screen: the ROM's windows, sand and bag picture (one frame per pocket), the item's icon and ROM description in the
 // ROM's boxes (js/bag_rom.js).
 // 1.1.34 = TMs and HMs show the ROM's discs, in their move type's colours (js/items.js).
+// 1.1.35 = OPTIONS' TEXT SPEED (SLOW / MID / FAST: the overworld's letters a frame), as in the games.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.34';
+export const GAME_VERSION = '1.1.35';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
