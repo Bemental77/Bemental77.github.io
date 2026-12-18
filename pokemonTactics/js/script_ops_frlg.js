@@ -138,7 +138,15 @@ export const OPS_FRLG = Object.freeze({
     0x156: 'marowak', 0x15b: 'trashCans', 0x187: 'questLog', 0x188: 'none', 0x8e: 'none',
     // [story:k3] 0x17B the Seagallop ferry (DoSeagallopFerryScene: every ferry script -- Bill's to ONE ISLAND, the VERMILION man's to 4-POINTS ISLE --
     // sets the destination in 0x8006 and calls it; meaning INFERRED from that use and pokefirered's gSpecials order)
-    0x17b: 'seagallop' }),
+    0x17b: 'seagallop',
+    // [playtest:listmenu] 0x158 ListMenu / 0x159 ReturnToListMenu (pokefirered gSpecials order, INFERRED from the ROM scripts that call them: the
+    // CERULEAN badge-explainer sets 0x8004 = 0, calls 0x158, waits, reads VAR_RESULT 0..8 or 127; after each answer 0x159 shows the list again).
+    // Unanswered they left VAR_RESULT at 0 and the conversation looped forever (a soft lock)
+    0x158: 'listMenu', 0x159: 'listMenuAgain' }),
+  /** [playtest:listmenu] the ListMenu special's rows (pokefirered sListMenuLabels: per list, 12 text pointers, the unused ones 0): found in the hack by its
+   *  first row (BOULDERBADGE .. EARTHBADGE, EXIT) and read by the code at 0xCBA68; 7 lists (badges, SILPH CO. floors, ROCKET HIDEOUT floors, the
+   *  DEPT. STORE floors, the wireless lecture, BERRY POWDER, TRAINER TOWER floors). The answer is the row's index, B 127 (LIST_CANCEL) */
+  listMenu: Object.freeze({ table: 0x3f5bcc, lists: 7, per: 12, caseVar: 0x8004 }),
   tmItem0: 289,                                // [story:full-2] ITEM_TM01's number; TM/HM k (the ROM's machine table order, HM01 = k 50) is item tmItem0 + k ([story:k3]: Giovanni's TM26 is 0x13A = 289 + 25)
   scopeItem: 0x167,                            // [story:full-2] the SILPH SCOPE's item number (the ghost battle's condition, pokefirered StartMarowakBattle)
   /** [story:k3] the Seagallop's spawn table ({group, num, x, y} bytes per destination, pokefirered sSeagallopSpawnLocations; found by its first entry
