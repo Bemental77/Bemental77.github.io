@@ -1,4 +1,4 @@
-// tools/pokemonTactics_story_nugget_test.mjs -- (1.1.5) A STEP TRIGGER WHOSE BATTLE IS REFUSED PLAYS ITS SCENE ONCE. The owner, on 1.1.3, at Nugget
+// tools/pokemonTactics_story_nugget_test.mjs -- (1.1.7) A STEP TRIGGER WHOSE BATTLE IS REFUSED PLAYS ITS SCENE ONCE. The owner, on 1.1.3, at Nugget
 // Bridge (Route 24) before the Cerulean Gym: "I am able to get a nugget over and over and the rocket member keeps saying join rocket over and over and
 // the game says 'not yet'", then: "it shouldnt give me a nugget everytime thats for sure, and shouldnt say the same shit over and over".
 // The Rocket's step trigger plays all of his lines and then his battle, which is the NEXT chapter's: the battle is refused (NOT YET) and the player

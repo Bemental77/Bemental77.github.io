@@ -24,9 +24,12 @@
 // the map cursor no longer opens a list over the map; the node menu's WILD POKeMON row shows it, its window no longer over the menu's frame.
 // 1.1.6 = no sound on a D-pad move, anywhere (the owner: "the noise on every dpad move"): menus, the START menu, YES / NO and the battle map's
 // cursor are silent; CLICK (the map cursor's tick) is OFF unless turned on. A, B, menus opening / closing, message pages and picks keep theirs.
+// 1.1.7 = Nugget Bridge (the owner: "the rocket member keeps saying join rocket over and over and the game says 'not yet'"): a step trigger whose
+// battle is a later chapter's plays its scene once, then only says NOT YET / FINISH THIS CHAPTER FIRST; a counter that faints its attacker no longer
+// leaves the counter-striker facing nowhere (the Cerulean Gym's WAIT broke on it).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.6';
+export const GAME_VERSION = '1.1.7';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

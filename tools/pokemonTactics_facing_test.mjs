@@ -178,7 +178,7 @@ function duel(base, aid, did, rel, { face = 0, cls = null, eA = null, eD = null 
 }
 
 {
-  // (1.1.5) a counter that FAINTS its attacker: the attacker has left the map (cell -1) when the counter-striker turns, and the turn once read that
+  // (1.1.7) a counter that FAINTS its attacker: the attacker has left the map (cell -1) when the counter-striker turns, and the turn once read that
   // cell and set face -1 -- the owner's Cerulean Gym battle (1.1.3) then threw "no word undefined" at that unit's next WAIT. The counter-striker
   // turns toward where its attacker stood, and every face stays 0..3
   const me = s0.units.find((u) => u.side === 0 && u.alive), foe = s0.units.find((u) => u.side === 1 && u.alive);
