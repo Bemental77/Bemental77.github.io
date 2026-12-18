@@ -24,10 +24,15 @@ import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { MAX_ROSTER } from './progress.js';   // [story:wild]
 import { levelUpMoves } from './units.js';                      // [story:k3] partyMove
 import { decodeText } from '../../pokemonarena/js/charset.js';
+import { romText } from './story.js';   // (corner) a list row's two columns
 import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine, wildRand } from './wild_ow.js';   // [ow-wild]
 import { FISH_ROM, bestRod, rodItem, biteOdds, fishStart, fishTick, rodTable, fishPick, fishTexts, fishDot } from './fishing.js';   // (fish)
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
 import { creditsPages, creditsStart, creditsFrame, creditsPress, creditsOver, pageLight } from './credits.js';   // [credits]
+import { readSlots, slotStart, slotPress, slotTick, MAX_BET } from './slots.js';   // (slots)
+import { textScreens } from './scene_screen.js';   // (safari) the battle's lines with their buffer codes
+import { safariOk, safariRates, safariStart, safariPress, safariTick, menuWords, noBallsWarp } from './safari.js';   // (safari)
+import { contestOk } from './contest.js';   // (contest)
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -58,6 +63,7 @@ export function trainerField(m, p, f) {
   const inR = (c) => c[0] >= x && c[0] < x + w && c[1] >= y && c[1] < y + h;
   return inR(p) && inR(f) ? { x, y, w, h } : null;
 }
+export const MAX_COINS = 9999;   // (corner) the COIN CASE holds 9,999 (the ROM's addcoins refuses past it)
 export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abilityIdOf = () => 0 /* (fish) a roster member's ability id */, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, fieldMove = null /* [story:full-2] */, pack = null /* [story:k3] */, encounterMusic = () => 0, canFight = () => false /* (ow-sight) */ }) {
   const B = loadBeats(beatFile);
   const stageIds = manifest.stages.map((s) => s.id);
@@ -115,6 +121,24 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
         return 1;                                                   // room in the bag: always
       },
       party: () => (cur && cur.c.run ? cur.c.run.roster.length : 0),
+      // (corner) the script's money is the run's (checkmoney / addmoney / removemoney); the COIN CASE's coins are the story's (S.coins, at most 9999)
+      money: (op, n) => {
+        if (!cur || !cur.live || !cur0.money || cur.replay) return 1;   // a replay or a headless run (settling the story) spends nothing and is never short
+        if (op === 'check') return cur0.money('check', n) ? 1 : 0;
+        if (!cur.replay) cur0.money(op, n);
+        return 1;
+      },
+      coins: (op, n) => {
+        if (!cur) return 0;
+        const S = cur.S, have = S.coins | 0;
+        if (op === 'check') return have;
+        const next = op === 'add' ? have + (n | 0) : have - (n | 0);
+        if (next < 0 || next > MAX_COINS) return 0;
+        if (!cur.replay) { if (next) S.coins = next; else delete S.coins; }
+        return 1;
+      },
+      // (slots) playslotmachine: the player's own walk plays it (a replay or a headless run plays none: the script goes on at once)
+      slots: () => !!(cur && cur.live && !cur.replay && cur.c.run && slotTab()),
       // a trainer's intro box is shown in the field only before a battle that will be handed off (never before a NOT YET / NO BATTLE HERE refusal)
       canBattle: (t) => { if (!cur || cur.replay || !cur.c.run) return false; const i = trainerStage.get(t.trainer); return i !== undefined && i <= cur.c.run.cleared; },
       // (ow-sight) TRAINER SIGHT: a trainer whose story stage is open now spots the player (its stage is handed off); one outside the stages spots
@@ -127,6 +151,16 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
         return !!canFight(tid, o.script);
       },
       encounterMusic: (tid) => encounterMusic(tid) | 0,
+      mins: () => (cur0.mins ? cur0.mins() | 0 : 0),
+      // (trade) the party screen of an in-game trade (each member's name: its nickname or its species) and the trade itself (trade.js: an entry)
+      // (contest) the Bug-Catching Contest's party (campaign.js api.contest): 'on' -- a contest under way; a replay changes nothing
+      contest: (op, k) => {
+        if (op === 'on') return cur && cur.S && cur.S.contest ? 1 : 0;
+        if (!cur || !cur.c.run || cur.replay || !cur0.contest) return op === 'member' ? null : 0;
+        return cur0.contest(op, k);
+      },
+      roster: () => (cur && cur.c.run && Array.isArray(cur.c.run.roster) ? cur.c.run.roster.map((m) => ({ species: m.species, level: m.level, label: m.nick || speciesName(m.species) })) : []),
+      trade: (slot, e) => { if (cur && !cur.replay && cur0.tradeIn) { const nick = e.nickAt > 0 ? textAt(e.nickAt) : ''; cur0.tradeIn(slot, e.species, nick, e.held > 0 ? bagItem(e.held) : 0); } },   // (berry) the device's clock in minutes: the berry trees grow by it
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {
@@ -134,6 +168,11 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
         if (meaning === 'catchDemo') { const mon = demo(); return mon ? { kind: 'demo', species: mon.species, level: mon.level, item: ops.catchDemo.ball, song: mon.song, text: { ...ops.catchDemo.text } } : 0; }
         // [credits] the Hall of Fame's GameClear: the end credits (credits.js), played by this story mode; the ROM script waits for them
         if (meaning === 'credits') return ops.credits && pages().length ? { kind: 'credits' } : 0;
+        // (safari) EnterSafariMode / ExitSafariMode: the SAFARI GAME's balls and steps in the story's save (S.safari); the entrance's question when
+        // the party is full: does a PC box have room (1)
+        if (meaning === 'safariEnter') { if (SAF && cur && !cur.replay) cur.S.safari = { balls: SAF.balls, steps: SAF.steps }; return 0; }
+        if (meaning === 'safariExit') { if (cur && !cur.replay) delete cur.S.safari; return 0; }
+        if (meaning === 'boxRoom') return cur0.boxRoom ? (cur0.boxRoom() ? 1 : 0) : 1;
         if (meaning !== 'starter' || !starters || !ops.starterVars) return 0;
         return { kind: 'choice', choice: 'starter', values: starters.species.slice(), def: 0, noB: 1, give: starters.level || 5, sets: [[ops.starterVars.species, 'value'], [ops.starterVars.index, 'index']] };
       },
@@ -161,10 +200,28 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       },
     },
   });
+  // (corner) a list row with the ROM's CLEAR_TO control (FC 13 x: the rest starts x pixels in): 'left\tright' and x; any other row: its text
+  function rowLabel(t) {
+    let e = t; while (e < rom.length && rom[e] !== 0xff && e - t < 200) e++;
+    for (let i = t; i < e - 2; i++) {
+      if (rom[i] !== 0xfc) continue;
+      if (rom[i + 1] !== 0x13) { i++; continue; }
+      const seg = (a, b) => romText(Uint8Array.from([...rom.subarray(a, b), 0xff]), 0);
+      return { label: seg(t, i) + '\t' + seg(i + 3, e), tab: rom[i + 2] };
+    }
+    return { label: textAt(t) };
+  }
+  // (corner) the boxes: the MONEY box (the ROM's word and the run's money as the mart shows it), the COINS box (the ROM's "{STR_VAR_1} COINS")
+  function boxView(c) {
+    const B = c.ow.boxes, T = ops.boxText || {}, out = {};
+    if (B.money && T.money > 0) out.money = { x: B.money.x, y: B.money.y, label: textAt(T.money), value: cur0.moneyText ? cur0.moneyText() : '' };
+    if (B.coins && T.coins > 0) out.coins = { x: B.coins.x, y: B.coins.y, value: String(((SOf(c) || {}).coins) | 0) + ' ' + textAt(T.coins) };
+    return out;
+  }
   const names = (c) => ({ player: (c.me && c.me.name) || cur0.word('playerDefault'), rival: rivalName() });
   let cur0 = { word: (k) => k };
   const SOf = (c) => (c.replay ? c.replay.S : c.run && c.run.story && c.run.story[id] ? c.run.story[id] : c.pre ? c.pre.S : null);
-  function bind(c, api, fx) { cur0 = api; cur = { c, S: SOf(c), names: names(c), given: [], replay: !!c.replay, fx }; return cur.S; }
+  function bind(c, api, fx) { cur0 = api; cur = { c, S: SOf(c), names: names(c), given: [], replay: !!c.replay, fx, live: true /* (corner) the player's own walk: the money hook is the run's */ }; return cur.S; }
 
   /** the script a beat's trigger runs (file offset; -1 none) */
   function beatScript(b, S, trig = b.trigger) {
@@ -626,6 +683,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       else if (e.type === 'chronicle') { if (!(api.useRegistered && api.useRegistered())) openChron(c, 'ow'); }   // [bag] SELECT: the registered item first
       else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id, region: id });
       else if (e.type === 'credits') startCredits(c, fx);                                // [credits]
+      else if (e.type === 'slots') startSlots(c, e.machine, fx);                         // (slots)
       else if (e.type === 'seen') fx.push({ type: 'storyBeat', beat: e.beat });
       else if (e.type === 'stop') fx.push({ type: 'storyStop', pc: e.pc, op: e.op });
     }
@@ -720,6 +778,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
   function owStep(c, e, api, fx) {
     if (c.replay || !c.run || !WILD || !c.run.roster.length || town.running(c.ow)) return false;
     const S = cur.S, W = wildOf(S, c);
+    if (safariStep(c, S, api, fx)) return false;                      // (safari) the step's count first (the ROM's TryStartStepCountScript)
     if (c.run.repel > 0) {
       W.rs = (W.rs | 0) + 1;
       if (W.rs >= 50) { W.rs = 0; c.run.repel--; if (c.run.repel === 0) { const t = api.repelOffText ? api.repelOffText() : ''; if (t) c.owNote = { text: t, lines: api.lines ? api.lines(t) : [t] }; fx.push({ type: 'repelOff', ow: true }); W.prev = e.beh | 0; return false; } }
@@ -793,6 +852,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (w.phase !== 'appear' || w.t < WILD_INTRO.appear || !(action === 'a' || action === 'b' || action === 'start')) return;
     const T = c.owWildTab; c.owWild = null; c.owWildTab = null;
     const S = SOf(c);
+    if (SAF && S.safari && !c.replay) { safariBegin(c, w, S, fx); return; }   // (safari) in the SAFARI GAME: the ROM's safari battle, not the board
     S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir };   // after the battle: back on this tile
     const foes = api.wildBattle({ first: { species: w.species, level: w.level }, table: T.table, odds: T.odds, owf: w.owf, seed: w.seed });
     fx.push({ type: 'wild', ow: true, foes: foes.map((f) => f.species) });
@@ -862,11 +922,113 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       walker: st.mons.length ? st.mons[st.page % st.mons.length].species : 0 };
   }
 
+  /* ---- (slots) THE SLOT MACHINE (slots.js): playslotmachine waits (town.js ow.slots) while the player plays; the COIN CASE is the story's S.coins ---- */
+  let slotMemo;
+  const slotTab = () => (slotMemo !== undefined ? slotMemo : (slotMemo = ops.slots ? readSlots(rom, ops.slots) : null));
+  function startSlots(c, machine, fx) {
+    const S = SOf(c);
+    c.owSlots = slotStart(machine, S ? S.coins | 0 : 0);
+    c.owMenu = null; c.owNote = null;
+    fx.push({ type: 'slots', region: id, machine: c.owSlots.machine, coins: c.owSlots.coins });
+  }
+  /** the case holds what the game holds (a bet leaves it at once, a win comes back coin by coin) */
+  function slotsSync(c, ev, fx) {
+    const G = c.owSlots, S = SOf(c);
+    if (S && !c.replay) { if (G.coins > 0) S.coins = G.coins; else delete S.coins; }
+    for (const e of ev) fx.push({ ...e, region: id });
+    if (!G.done) return;
+    c.owSlots = null;
+    if (c.ow) c.ow.slots = false;                                     // the next frame's tick resumes the script
+  }
+  function slotsRand(c) { const S = SOf(c), W = wildOf(S, c); return () => wildRand(W); }
+  function slotsView(c, api) {
+    const G = c.owSlots, T = ops.slots;
+    const word = (a) => (a > 0 ? textAt(a) : '');
+    // the ROM's controls bar: {LEFTRIGHT}COMBOS {DOWN}WAGER {A}STOP {B}EXIT, each word after its button (F8 nn)
+    const help = []; { let a = T.help, k = -1, w = []; const flush = () => { if (k >= 0 || w.length) help.push({ key: k, text: romText(Uint8Array.from([...w, 0xff]), 0) }); w = []; };
+      for (let n = 0; n < 64 && a < rom.length && rom[a] !== 0xff; n++) { if (rom[a] === 0xf8) { flush(); k = rom[a + 1]; a += 2; continue; } w.push(rom[a]); a++; } flush(); }
+    const tab = slotTab();
+    return { phase: G.phase, t: G.t, coins: G.coins, bet: G.bet, max: MAX_BET, pos: G.pos.slice(), off: G.off.slice(), reel: G.reel, cur: G.cur,
+      reels: tab.reels.map((r) => r.slice()), lines: tab.lines.map((l) => ({ cells: l.cells.slice(), bet: l.bet })), payouts: tab.payouts.slice(),
+      win: G.win ? { lines: G.win.lines.slice(), best: G.win.best } : null, owed: G.owed,
+      words: { coins: word(ops.boxText && ops.boxText.coins), quit: word(T.quit), broke: word(T.broke), yes: api.word('yes'), no: api.word('no'), a: api.word('slotA'), b: api.word('slotB') }, help };
+  }
+
+  /* ---- (safari) THE SAFARI ZONE (safari.js): the entrance's own script takes the $500 and calls EnterSafariMode; each step counts down (S.safari);
+   *  a wild Pokemon met with the game on is the ROM's safari battle (BALL BAIT / ROCK RUN), played here over the field; the PA's scripts end it ---- */
+  const SAF = ops.safari && safariOk(rom, ops.safari) ? ops.safari : null;
+  /** one step in the SAFARI GAME: the count down, and at 0 the PA's "Time's up!" script (it warps the player back to the entrance) -> true then */
+  function safariStep(c, S, api, fx) {
+    if (!SAF || !S || !S.safari || c.replay) return false;
+    S.safari.steps = Math.max(0, (S.safari.steps | 0) - 1);
+    if (S.safari.steps > 0) return false;
+    fx.push({ type: 'safariOver', why: 'steps', region: id });
+    handle(c, town.play(c.ow, S, SAF.timeUp), api, fx);
+    return true;
+  }
+  function safariBegin(c, w, S, fx) {
+    c.owSafari = safariStart({ species: w.species, level: w.level, balls: S.safari.balls, ...safariRates(rom, SAF, w.species) });
+    c.owMenu = null; c.owNote = null;
+    fx.push({ type: 'safari', region: id, species: w.species, level: w.level, balls: S.safari.balls });
+  }
+  function safariRand(c) { const S = SOf(c), W = wildOf(S, c); return () => wildRand(W); }
+  /** after a press / a frame: the balls kept in the save; a catch adds the POKeDEX line when the species is new; the battle over hands back to the field */
+  function safariSync(c, api, fx) {
+    const G = c.owSafari, S = SOf(c);
+    if (S && S.safari && !c.replay) S.safari.balls = G.balls;
+    if (G.result === 'caught' && !G.dexAsked) { G.dexAsked = true; if (api.dexCaught && !api.dexCaught(G.species)) G.queue.push({ t: 'dex' }); }
+    if (G.phase !== 'done') return;
+    c.owSafari = null;
+    fx.push({ type: 'safariEnd', region: id, result: G.result, species: G.species, level: G.level, balls: G.balls });
+    if (api.safariSeen) api.safariSeen(G.species);
+    if (G.result === 'noBalls') {                                     // CB2_EndSafariBattle: the out-of-balls script, then the field's own warp
+      handle(c, town.play(c.ow, S, SAF.noBalls), api, fx);
+      const dw = noBallsWarp(rom, SAF);
+      if (dw && c.ow) c.ow.pending = { warp: dw };
+    } else if (G.result === 'caught' && G.balls <= 0) handle(c, town.play(c.ow, S, SAF.lastBall), api, fx);   // the last ball caught it: the PA
+    if (G.result === 'caught' && api.safariCatch) api.safariCatch(G.species, G.level);   // the CAUGHT screen (party or box, the nickname)
+  }
+  let safariMenu;
+  const safariWords = () => safariMenu || (safariMenu = { menu: menuWords(rom, SAF.text.menu, decodeText, ops.textCodes.extLen), balls: menuWords(rom, SAF.text.balls, decodeText, ops.textCodes.extLen), left: menuWords(rom, SAF.text.left, decodeText, ops.textCodes.extLen) });
+  const SAFKEY = { used: 'used', throw: 'used', gotcha: 'gotcha', over: 'over', bait: 'bait', rock: 'rock', watch: 'watch', angry: 'angry', eating: 'eating', fled: 'fled', away: 'away', dex: 'dex' };
+  function safariView(c, api) {
+    const G = c.owSafari, T = SAF.text, mon = speciesName(G.species), nm = names(c);
+    const buf = { [SAF.buf.player]: nm.player, [SAF.buf.mon]: mon, [SAF.buf.one]: mon, [SAF.buf.item]: itemName(SAF.ballItem) };
+    const say = (a) => textScreens(rom, ops, a, { player: nm.player, buf })[0].lines.slice(0, 2);
+    const l = G.phase === 'msg' ? G.queue[0] : null;
+    let lines;
+    if (l) lines = say(l.t === 'broke' ? T.broke[Math.max(0, Math.min(3, l.k | 0))] : T[SAFKEY[l.t]]);
+    else lines = say(T.what);
+    const W = safariWords();
+    return { phase: G.phase, cur: G.cur, species: G.species, level: G.level, balls: G.balls, lines, more: !!l && l.t !== 'throw',
+      throw: l && l.t === 'throw' ? { t: G.wob, wob: l.wob } : null, caught: G.caught && (!l || l.t !== 'throw'),
+      words: { menu: W.menu, balls: (W.balls[0] || [''])[0], left: (W.left[0] || [''])[0] } };
+  }
+
+  /* ---- (contest) THE BUG-CATCHING CONTEST (contest.js): the gate's own script holds the party and starts the clock (S.contest); the clock counts the
+   *  frames the field runs (SITE CHOICE: a battle on the board takes far longer than the ROM's, so its time is not counted) and at 28800 runs the PA's
+   *  script, which asks for the catch to keep; the judging, the prize and the party's return are the ROM's own scripts ---- */
+  const CON = ops.contest && contestOk(rom, ops.contest) ? ops.contest : null;
+  function contestOver(c, S, api, fx, why) {
+    S.contest.on = 0;
+    fx.push({ type: 'contestOver', why, region: id });
+    handle(c, town.play(c.ow, S, CON.timeUp), api, fx);
+  }
+  /** one field frame of the contest: the clock; at the time, once the field is free, the PA's script -> true then */
+  function contestClock(c, S, api, fx) {
+    S.contest.t = Math.min(CON.frames, (S.contest.t | 0) + 1);
+    if (S.contest.t < CON.frames || town.busy(c.ow) || c.ow.pending || (c.ow.fade && c.ow.fade.level)) return false;
+    contestOver(c, S, api, fx, 'time');
+    return true;
+  }
+
   /* ---- entry points ---- */
   function press(c, action, api, fx) {
     const S = bind(c, api, fx);
     if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
     if (c.owCredits) { creditsPress(c.owCredits, action, pages().length); creditsCheck(c, api, fx); return; }   // [credits] the credits own the buttons
+    if (c.owSlots) { slotsSync(c, slotPress(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }   // (slots) the slot machine owns the buttons
+    if (c.owSafari) { safariPress(c.owSafari, action, safariRand(c)); safariSync(c, api, fx); return; }   // (safari) the safari battle owns the buttons
     if (c.scene === 'card') { if ((action === 'a' || action === 'start' || action === 'b') && c.card.t >= CARD_MIN) { const then = c.card.then; c.card = null; if (then === 'world') api.toWorld(false); else c.scene = 'ow'; } return; }
     if (c.scene === 'chron') { chronPress(c, action, api, fx); return; }
     if (c.owNote) { if (action === 'a' || action === 'b' || action === 'start') c.owNote = null; return; }
@@ -911,8 +1073,11 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.scene === 'card') { c.card.t++; return; }
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
+    if (c.owSlots) { slotsSync(c, slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
+    if (c.owSafari) { safariTick(c.owSafari); safariSync(c, api, fx); return; }   // (safari)
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
     if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
+    if (CON && S && S.contest && S.contest.on && !c.replay && contestClock(c, S, api, fx)) return;   // (contest)
     handle(c, town.tick(c.ow, S, held), api, fx);
     if (c.replay && c.ow && !town.running(c.ow) && !c.ow.pending && c.ow.fade.level === 0) replayEnd(c);
   }
@@ -923,6 +1088,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     // [story:k3] a wild Pokemon the player took into the roster after the win is CAUGHT for the ROM's script (LATIAS: caught -> LATIOS waits)
     const w = c.ow && c.ow.vm && c.ow.vm.wait, caught = result === 'won' && !!(w && w.wild) && c.caught === w.wild.species; c.caught = null;
     handle(c, town.battleDone(c.ow, S, result, caught), api, fx);
+    // (contest) after a battle with the contest on and no SAFARI BALL left: the PA's "Time's up!" (the ROM's 0x2483C8 -> 0x0FD17C)
+    if (CON && S && S.contest && S.contest.on && !c.replay && api.contest && !api.contest('balls', CON.ballItem) && c.ow && !town.busy(c.ow) && !c.ow.pending) contestOver(c, S, api, fx, 'balls');
   }
   function stageCleared(c, i, fromOw, fx = null) {
     const S = SOf(c); if (!S) return;
@@ -993,7 +1160,12 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       v.ow = town.view(c.ow, S);
       if (c.me && Number.isInteger(c.me.gfx)) v.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
       if (v.ow.choice && v.ow.choice.kind === 'yesno') v.ow.choice.labels = [api.word('yes'), api.word('no')];
-      if (v.ow.choice && Array.isArray(v.ow.choice.texts)) v.ow.choice.labels = v.ow.choice.texts.map((t) => (t > 0 ? textAt(t) : ''));   // [story:parts] dynmultichoice rows
+      if (v.ow.choice && Array.isArray(v.ow.choice.texts)) {   // [story:parts] dynmultichoice rows; (corner) a row's CLEAR_TO column ("50 COINS" .. "$1,000")
+        const rows = v.ow.choice.texts.map((t) => (t > 0 ? rowLabel(t) : { label: '' }));
+        v.ow.choice.labels = rows.map((r) => r.label);
+        if (rows.some((r) => r.tab)) v.ow.choice.tabs = rows.map((r) => r.tab | 0);
+      }
+      if (c.ow.boxes) v.ow.boxes = boxView(c);   // (corner) the MONEY / COINS boxes the script shows
       if (v.ow.choice && v.ow.choice.kind === 'starter') { v.ow.choice.labels = v.ow.choice.values.map((sp) => speciesName(sp)); v.ow.monpic = { species: v.ow.choice.values[v.ow.choice.cur], x: 10, y: 3 }; }
       if (c.owMenu) {
         const rows = menuRows(c), M = OW_MENU_BOX;
@@ -1003,6 +1175,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       if (c.owNote) v.owNote = c.owNote.lines || [c.owNote.text];
       if (c.owFish) v.owFish = fishView(c);                           // (fish)
       if (c.owCredits) v.owCredits = creditsView(c, api);           // [credits]
+      if (c.owSlots) v.owSlots = slotsView(c, api);                  // (slots)
+      if (c.owSafari) v.owSafari = safariView(c, api);               // (safari)
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
       if (engine === 'emer' && OUTDOORS.includes(mapType(c.ow.map))) v.owTint = timeOfDay(api.hour ? api.hour() : 12);   // (daynight) Johto outdoors
@@ -1016,5 +1190,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), openMenu, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
+    state: SOf, stops: () => stops.slice(), openMenu, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
 }
