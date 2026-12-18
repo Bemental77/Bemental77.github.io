@@ -202,12 +202,18 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     return x + hpLabel.width + b.w;
   }
   /** The stage arrows of a unit (stageMark: 1 up, -1 down, 2 both): the ROM font's {UP} / {DOWN}. -> the width drawn. */
-  function stageArrows(f, stg, x, y, font = 'small') {
-    if (!stg) return 0;
-    const ws = stg === 2 ? [word('stageUp'), word('stageDown')] : [word(stg > 0 ? 'stageUp' : 'stageDown')];
+  function stageArrows(f, stg, x, y, font = 'small', n = null) {
+    const ws = stageWords(stg, n);
     let dx = 0;
-    for (const s of ws) { h.text(f, font, s, x + dx, y, s === ws[0] && stg !== -1 ? COL.blue : TEXT.red); dx += h.width(font, s); }
+    ws.forEach((s, i) => { h.text(f, font, s, x + dx, y, i === 0 && stg !== -1 ? COL.blue : TEXT.red); dx += h.width(font, s); });
     return dx;
+  }
+  /** (stages) the stage arrows' words: with `n` ({ up, dn }: the furthest raise / drop, model.js stageReach) each arrow carries its count past 1
+   *  ({DOWN}3 after three Growls), so a stacked stage reads as stacked; without it the bare arrows (the map). */
+  function stageWords(stg, n = null) {
+    if (!stg) return [];
+    const one = (upw) => { const k = n ? (upw ? n.up : n.dn) | 0 : 0; return k > 1 ? word(upw ? 'stageUpN' : 'stageDownN', { n: k }) : word(upw ? 'stageUp' : 'stageDown'); };
+    return stg === 2 ? [one(true), one(false)] : [one(stg > 0)];
   }
   /** A unit window: the party icon; the name, its ROM status icon and stage arrows, the level (compact: the HP numbers in its place); the HP bar and
    *  (full) the HP numbers beside it -- the bar narrows rather than letting a 3-digit "114/114" run into it. */
@@ -220,7 +226,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     const right = compact ? '' : '{LV}' + u.level, rf = 'small';
     if (right) h.textRight(f, rf, right, x + w - 1, y - 3);
     const stIc = u.st ? statusIcon(u.st) : null, stW = stIc ? stIc.w + 2 : 0;
-    let sgW = u.stg ? (u.stg === 2 ? 2 : 1) * h.width('small', word('stageUp')) + 1 : 0;
+    let sgW = u.stg ? stageWords(u.stg, u.stgN).reduce((w0, s0) => w0 + h.width('small', s0), 0) + 1 : 0;
     const room = w - 26 - (right ? h.width(rf, right) + 3 : 0) - stW;                 // measured in the font it is drawn in
     // the NAME comes first: the stage arrow gives way when the name would not fit whole (the map and STATUS still show it)
     if (sgW && h.width('smallNarrow', u.name) > room - sgW) sgW = 0;
@@ -231,7 +237,7 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     let ex = nx + h.width(nf, shown) + 2;
     // the ROM status icon on the NAME row (it used to sit on the HP label: "SLP" covered "HP")
     if (stIc) { f.blit(stIc.w, stIc.h, stIc.rgba, ex, y + 1); ex += stW; }
-    if (sgW) stageArrows(f, u.stg, ex, y - 3);
+    if (sgW) stageArrows(f, u.stg, ex, y - 3, 'small', u.stgN);
     const nf2 = (t) => (h.width('small', nums) <= t ? 'small' : 'smallNarrow');
     let tiles = 6;
     while (tiles > 3 && nx + hpLabel.width + tiles * 8 + 2 > x + w - 1 - h.width(nf2(x + w - 1 - (nx + hpLabel.width + tiles * 8 + 2)), nums)) tiles--;
@@ -536,12 +542,19 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     if (fc.right) side(fc.right, fc.x + fc.w - 34, true);
     // a stat move: the stage change in the receiving side's EFFECT row (the ROM's stat word, then +n / -n; a second stat in the row below HIT)
     if (fc.effect) {
-      const right = fc.effect.right && fc.right, x0 = right ? fc.x + fc.w - 34 : fc.x + 34;
+      // (stages) a row that also shows where the stat lands is longer: it starts at the panel's edge (the ROM row frame runs there), and a label that
+      // would still reach the middle words (EFFECT) is cut rather than drawn over them
+      const wide = fc.effect.rows.some((r) => r.to), inset = wide ? 6 : 34;
+      const right = fc.effect.right && fc.right, x0 = right ? fc.x + fc.w - inset : fc.x + inset;
+      const room = (right ? x0 - mid : mid - x0) - (h.width('small', word('txEffect')) >> 1) - 4;
       fc.effect.rows.forEach((r, j) => {
-        const y = ry + (j === 0 ? 1 : 3) * 12 - 3, lw = h.width('smallNarrow', r.label), tw = h.width('small', r.text);
-        const bx = right ? x0 - tw - 3 - lw : x0;
-        h.text(f, 'smallNarrow', r.label, bx, y);
-        h.text(f, 'small', r.text, bx + lw + 3, y, r.text.charAt(0) === '-' ? TEXT.red : TEXT.dark);
+        // (stages) a stat that already stands off 0 also shows where it lands (-1 {RIGHT}-3), coloured by that stage
+        const y = ry + (j === 0 ? 1 : 3) * 12 - 3, tw = h.width('small', r.text), ow = r.to ? h.width('small', r.to) + 1 : 0;
+        const label = h.fitText('smallNarrow', r.label, Math.max(0, room - tw - ow - 3)), lw = h.width('smallNarrow', label);
+        const bx = right ? x0 - tw - ow - 3 - lw : x0;
+        h.text(f, 'smallNarrow', label, bx, y);
+        h.text(f, 'small', r.text, bx + lw + 3, y, r.text.charAt(0) === '-' && r.text !== word('none') ? TEXT.red : TEXT.dark);   // (stages) NONE at the limit is no drop: not red
+        if (r.to) h.text(f, 'small', r.to, bx + lw + 3 + tw + 1, y, r.stage < 0 ? TEXT.red : r.stage > 0 ? COL.blue : TEXT.dark);
       });
     }
     fc.labels.forEach((lb, i) => { if (lb) h.textCentre(f, 'small', lb, mid, ry + i * 12 - 3, TEXT.dark); });
@@ -736,7 +749,14 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
       h.textRight(f, 'small', String(r.value), x + 80, y, r.stage > 0 ? COL.blue : r.stage < 0 ? TEXT.red : TEXT.dark);
       if (r.stage) h.text(f, 'smallNarrow', word(r.stage > 0 ? 'stageUpN' : 'stageDownN', { n: Math.abs(r.stage) }), x + 84, y, r.stage > 0 ? COL.blue : TEXT.red);
     });
-    st.extra.forEach((r, i) => { const x = 124, y = 88 + i * 11; if (i === 0 && st.stats.length % 2) h.text(f, 'smallNarrow', r.label + ' ' + (r.stage > 0 ? '+' : '') + r.stage, x, y, r.stage > 0 ? COL.blue : TEXT.red); });
+    // accuracy / evasion off 0: the free cell after the five stats (Accuracy -1); (stages) both off 0: both, in the short words (ACC -1 EVA +2)
+    if (st.stats.length % 2 && st.extra.length) {
+      let x = 124;
+      for (const r of st.extra) {
+        const t = (st.extra.length > 1 ? r.short : r.label) + ' ' + (r.stage > 0 ? '+' : '') + r.stage;
+        h.text(f, 'smallNarrow', t, x, 88, r.stage > 0 ? COL.blue : TEXT.red); x += h.width('smallNarrow', t) + 6;
+      }
+    }
     st.moves.forEach((mv, i) => {
       const y = 101 + i * 12;
       const b = art.typeBadge(mv.type); f.blit(b.width, b.height, b.rgba, 14, y + 2);

@@ -36,11 +36,13 @@
 // 1.1.11 = Export save / Import save on a phone held upright (the owner: "Needs import and export save buttons on vertical"): a row of its own
 // between the touch pad and the ROM line; the header's pair stays for a wide window.
 // 1.1.13 = a phone held sideways FILLS the screen's height again (the owner, on 1.1.10: "WHY THE FUCK IS IT NOT FULL SCREEN???"): js/landfit.js gives
-// the picture the height first, the arms give way (52 .. 44 px), the ROM line takes no band under it, no whole-scale snap. (1.1.12 is taken by
-// the stat-stages change in flight.)
+// the picture the height first, the arms give way (52 .. 44 px), the ROM line takes no band under it, no whole-scale snap. (1.1.12 was held for
+// the stat-stages change, which shipped as 1.1.14.)
+// 1.1.14 = stat changes show as stacked stages: the forecast says where the stat lands (Attack -1 then -3), the unit window's arrow carries the
+// furthest stage ({DOWN}3), STATUS shows Accuracy and Evasion both (display only: the battle already stacked -6..+6).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.13';
+export const GAME_VERSION = '1.1.14';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
