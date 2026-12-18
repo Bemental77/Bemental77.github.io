@@ -38,7 +38,7 @@ import { drawDex } from './dex_screen.js';                            // (dex) t
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
 export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -383,6 +383,41 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     });
     if (v.msg) h.drawMessage(f, v.msg);
   }
+  /* (card) THE TRAINER CARD (card.js, RULES.md "The trainer card"): the card window, the player's name and lines, the trainer's front picture (or
+   * the walker when no front was chosen), and the zone's eight Gym badges in its ROM pictures. A badge not yet earned is its picture's outline,
+   * dimmed (a site choice: the games leave the slot empty). */
+  const badgeCache = new Map();
+  function badgePics(z) {
+    if (badgeCache.has(z)) return badgeCache.get(z);
+    let b = null; try { b = badgeArt ? badgeArt(z) : null; } catch (_e) { b = null; }
+    badgeCache.set(z, b); return b;
+  }
+  function ghost(s) {
+    const o = new Uint8Array(s.rgba.length);
+    for (let i = 0; i < o.length; i += 4) if (s.rgba[i + 3]) { o[i] = o[i + 1] = o[i + 2] = 96; o[i + 3] = 96; }
+    return { width: s.width, height: s.height, rgba: o };
+  }
+  const ghosts = new WeakMap();
+  function drawCard(f, v) {
+    const d = v.tcard, G = d.geom;
+    bg(f, 0);
+    ui.drawWindow(f, G.card.x, G.card.y, G.card.w, G.card.h);
+    const tf = h.fitFont(d.title, 120); h.text(f, tf, d.title, G.head.x, G.head.y + 4);
+    if (d.name) { const nf = h.fitFont(d.name, 80); h.textRight(f, nf, h.fitText(nf, d.name, 80), G.card.x + G.card.w - 4, G.head.y + 4); }
+    d.rows.forEach((r, i) => { const rf = h.fitFont(r, G.rows.w, ['normal', 'small', 'smallNarrow']); h.text(f, rf, r, G.rows.x, G.rows.y + i * G.rows.pitch); });   // (the money's $ is the ROM font's own sign: never through fitText)
+    const fr = front(d.front);
+    if (fr) f.blit(fr.width, fr.height, fr.rgba, G.pic.x, G.pic.y);
+    else if (d.look) { const w = walker(0, 'down', [1, 0, 2, 0][((v.tick | 0) >> 4) & 3], d.look); blitSprite(f, w, G.pic.x + 32 - (w.width >> 1), G.pic.y + 48 - w.height); }
+    h.text(f, 'small', d.badgeLine, G.badges.label.x, G.badges.label.y);
+    const pics = badgePics(v.region);
+    d.badges.forEach((b) => {
+      const s = pics && pics[b.i];
+      if (!s) return;
+      let g = s; if (!b.on) { g = ghosts.get(s); if (!g) { g = ghost(s); ghosts.set(s, g); } }
+      f.blit(g.width, g.height, g.rgba, b.x, b.y);
+    });
+    h.textRight(f, 'smallNarrow', d.keys, G.card.x + G.card.w - 4, G.card.y + G.card.h - 14);
+  }
   function battleIntro(f, it) {
     const fr = front(it.front);
     ui.drawWindow(f, 6, 34, 64, 64);
@@ -678,6 +713,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         break;
       }
       case 'tv': drawTv(f, v.tv, { ui, h, bg: (fr) => bg(fr, 0) }); break;     // (teachy)
+      case 'tcard': if (v.tcard) drawCard(f, v); break;   // (card)
       case 'dex': if (v.dex) drawDex(f, v.dex, { ui, h, bg: (fr) => bg(fr, 0), art, ball: ui0.ballRGBA ? (fr) => ui0.ballRGBA(1, fr) : null, region: regionOfView(v), tick: v.tick | 0 }); break;   // (dex)
       case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
         bg(f, 0);

@@ -720,6 +720,10 @@ checks both and that no other file of the game writes the number.
   they now play: the HALL OF FAME (each Pokemon of the party with its cry, then the whole party), the ROM's own 22 credits pages (SoulGold's
   staff and thanks, read from the ROM) under MUS-CREDITS, then THE END, before the script ends and the story is played through. START skips
   to THE END, B held speeds the pages up. Kanto's credits are not played yet. Test: `node tools/pokemonTactics_credits_test.mjs`.
+- **v1.1.22** (2026-12-18): the TRAINER CARD. Its own row in the world map's node menu and the overworld START menu. The card shows the
+  trainer's name and picture, money, the POKeDEX count, play time, story progress and the won / lost record, and the zone's eight Gym badges
+  in the ROM's own badge pictures (SoulGold's Johto badges in Johto, Ultra Violet's Kanto badges in Kanto), each in colour once its leader is
+  beaten and a dim outline before. A, B or a tap close it. RULES.md "The trainer card". Test: `node tools/pokemonTactics_card_test.mjs`.
 
 ## v1
 

@@ -562,6 +562,10 @@ export const WORDS = Object.freeze({
   // (dex) begin -- THE POKeDEX (dex.js, RULES.md "The Pokedex"): the menu rows, its orders (FireRed's and Ruby / Sapphire's mode names), its labels
   dex: 'POK{E}DEX',
   ow_dex: 'POK{E}DEX',
+  card: 'TRAINER CARD',                // (card)
+  ow_card: 'TRAINER CARD',
+  cardDex: 'POK{E}DEX {n}',
+  cardKeys: 'B: BACK',
   dexSeen: 'SEEN {n}',
   dexOwn: 'OWN {n}',
   dexMode_num: 'NUMERICAL MODE',

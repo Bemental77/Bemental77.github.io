@@ -21,6 +21,7 @@
 // Pure ES module: no DOM, no clock, no storage. NOTHING ROM-DERIVED IS WRITTEN HERE.
 
 import { createDexRom } from './dex_rom.js';   // (dex)
+import { createBadgeArt } from './badges_rom.js';   // (card)
 import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildTrainerStage, owBattleField, buildUvKit, fillPlayer, foeNameOf } from './game.js';
 import { encounterSong } from './audio.js';                 // (ow-sight) SoulGold's trainer encounter music
 import { uvEncounterSong } from './rom_frlg.js';           // (ow-sight) FireRed's (Ultra Violet's) trainer encounter music
@@ -50,7 +51,7 @@ import { waveWild } from './mapx_stage.js';   // [mapx:stage]
 import { pcLines } from './catch_art.js';   // [catch]
 import { createTeachyHost } from './teachy_game.js';   // (teachy) the TEACHY TV / HOW TO PLAY
 // [mart] begin
-import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode, badgesOf } from './mart.js';   // [t5] (badgesOf)
+import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode, badgesOf, badgeFlags } from './mart.js';   // [t5] (badgesOf)
 import { prizeOf, startMoney } from './money.js';
 // [mart] end
 
@@ -172,6 +173,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     bye: (zone) => { const M = MART_ROM[zone], r = M ? (M.rom === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) : null; return r ? romFill(r, M.bye) : ''; },
     room: (zone, node) => { const n = martNode(zone, node); return n ? { group: n.room[0], num: n.room[1] } : null; },
     badges: (zone, progress) => badgesOf(zone, progress),   // [t5] (F19 / F59) the TRAINER card's BADGES: the zone's cleared gym-leader stages (mart.js)
+    badgeFlags: (zone, progress) => badgeFlags(zone, progress),   // (card) the TRAINER CARD's eight badges, one flag each
   };
   // [mart] end
   // (teachy) the TEACHY TV's ROM programs and picture (Ultra Violet), SoulGold's pocket names, the HOW TO CATCH demo frames, the hints already shown
@@ -179,11 +181,13 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     wildAt: (zone, field, foes, members, bag) => buildWildStage(regions[zone].kit, { field, foes, members, bag, feat: RULE_FEATURES }) });
   // (dex) the POKeDEX's entries (category, height, weight, text) from the zone's own ROM (dex_rom.js)
   const DEX = createDexRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });
+  // (card) the TRAINER CARD's badge pictures from the zone's own ROM (badges_rom.js)
+  const BADGES = createBadgeArt({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });
   const C = createCampaign({ story, pack: kit.pack, quick, quickOld, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
     romOf, dexEntry: DEX.entry /* (dex) */ });
-  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art });
+  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */ });
   const slot = createEntrySlot();
   let done = null;
   function opened(r) {

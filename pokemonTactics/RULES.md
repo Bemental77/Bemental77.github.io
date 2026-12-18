@@ -1261,6 +1261,19 @@ No rule of play changes and no save schema changes: the Pokedex reads the run's 
 
 Test: `node tools/pokemonTactics_dex_test.mjs`.
 
+## The trainer card (2026-12-18, v1.1.22; owner: "get to fucking work there is so fucking much to add")
+
+No rule of play changes and no save schema changes: the card reads the run (money, `run.dex`, time, stages cleared) and the trainer (`c.me`).
+
+| | Rule | Source |
+|---|---|---|
+| Where it is | a TRAINER CARD row in the world map's node menu (after POKeDEX) and in the overworld START menu (after POKeDEX); A, B, START, SELECT or a tap close it back on that row | **site choice** (the games put it under the player's name on START) |
+| The lines | the trainer's name, money (the ROM's money string), POKeDEX n (caught), TIME, STORY a/b, WON a LOST b; the trainer's front picture (the walker when none is chosen) | Gold / FireRed card, with this game's story and record |
+| The badges | the zone's eight Gym badges, in order, from the ROM: SoulGold Johto badges (picture `0x13BBFA0`, palette `0x13BBCA8`, smol); Ultra Violet Kanto badges (picture `0x3CD5E8`, palette `0x3CD2E0`, LZ77; FireRed's stamped grey). A badge is earned when its leader's stage is won (mart.js `MART_ROM` badgeStages) | ROM |
+| A badge not earned | its picture's outline, dimmed | **site choice** (the games leave the slot empty) |
+
+Test: `node tools/pokemonTactics_card_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1289,6 +1302,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.8**: a trainer battle whose cut window was too small for the trainers grows the window until it fits, in place of the whole map
   ("The window that grows", rule feature `win2`); a list that would cover the unit moves the map instead (no rule changes).
 - **v1.1.18**: the POKeDEX ("The Pokedex"; no rule changes).
+- **v1.1.22**: the TRAINER CARD ("The trainer card"; no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
