@@ -69,7 +69,8 @@ import { raterAt, raterTalk } from './friend_rom.js';   // (friend) the friendsh
 import { dayCareAt, walk as dcWalk, dcLine, STEPS_PER_ROAD } from './daycare.js';   // (daycare) the DAY-CARE
 import { openDayCare, dcPress, dcPointer, dcView } from './daycare_menu.js';   // (daycare)
 import { weekdayAt, sibName, wkLine, openWeekday, wkPress, wkPointer, wkView } from './weekday.js';   // (weekday) the Weekday family
-import { serviceAt, svLine, openService, svPress, svPointer, svView, svNamed } from './services.js';   // (services) the Name Rater, the Move Deleter
+import { serviceAt, svLine, openService, svPress, svPointer, svView, svNamed } from './services.js';
+import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fameView } from './fame.js';   // (fame) the Hall of Fame's records   // (services) the Name Rater, the Move Deleter
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { animOf } from './genre.js';
@@ -362,7 +363,7 @@ export function createCampaign(host) {
   function toWorld(c, withMenu = false) {
     if (c.ow && SM()) {                                               // the story: back into the overworld (a handed-off battle's result, PARTY)
       c.party = null; c.member = null; c.wmenu = null; c.pending = null; c.bagUi = null; c.wmsg = null;
-      if (c.owBattle) { const res = c.owResult || 'refuse'; c.owResult = null; SM().battleDone(c, res, storyApi(c), FX); }
+      if (c.owBattle) { const res = c.owResult || 'refuse'; c.owResult = null; SM().battleDone(c, res, storyApi(c), FX); fameCheck(c, FX); }
       else { c.scene = 'ow'; if (typeof withMenu === 'string') SM().openMenu(c, withMenu); }   // (1.0.3) PARTY's B: back on the START menu, on PARTY
       return;
     }
@@ -382,6 +383,7 @@ export function createCampaign(host) {
     else if (i === region.start) rows.push({ id: 'home', label: word('home') });                          // [t5] HOME: the start town heals as a Center does
     if (n.center) rows.push({ id: 'reminder', label: word('reminder') });                                // [t5] the Move Reminder
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
+    if (n.center && host.dcRom && FAME_TEXT[RID] && Array.isArray(c.run.hof) && c.run.hof.length) rows.push({ id: 'hof', label: fameLine(host.dcRom(dcKind()), FAME_TEXT[RID].title) || word('creditsFame') });   // (fame) the PC's HALL OF FAME
     if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
     if (dayCareAt(RID, n.id) && host.dcRom) rows.push({ id: 'daycare', label: word('dayCare') });
     if (raterAt(RID, n.id) && host.dcRom) rows.push({ id: 'rater', label: word('friendRow') });
@@ -514,7 +516,8 @@ export function createCampaign(host) {
       else if (r.id === 'trainer') openProfile(c, 'world');
       else if (r.id === 'daycare') { c.wmenu = null; openDc(c); }
       else if (r.id === 'weekday') { c.wmenu = null; openWk(c); }   // (weekday)
-      else if (r.id === 'svc') { c.wmenu = null; openSv(c, r.kind); }   // (services)
+      else if (r.id === 'svc') { c.wmenu = null; openSv(c, r.kind); }
+      else if (r.id === 'hof') { c.wmenu = null; c.fame = openFame(c.run); c.scene = 'hof'; }   // (fame)   // (services)
       else if (r.id === 'rater') { const R = raterAt(RID, n0(c)), m = c.run.roster[0], t = raterTalk(host.dcRom(dcKind()), R, friendOf(pack, m), playerName(c), REG[RID].rivalName || ''); c.wmsgQ = t.flatMap((x) => pagesOf(x)); c.wmsg = c.wmsgQ.shift() || null; fx.push({ type: 'rater', species: m.species }); }   // (friend) the first Pokemon's friendship, in the ROM's words                              // (daycare)
       else if (r.id === 'pc') { c.wmenu = null; openPcb(c); }                                  // (pc) the PC's boxes
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
@@ -1378,6 +1381,13 @@ export function createCampaign(host) {
       words: { yes: word('yes'), no: word('no'), cancel: host.pcRom ? host.pcRom.text(kind).menu.cancel : word('back') },
     };
   }
+  /** (fame) the story reached the Hall of Fame (its beat seen, not replayed): the party is recorded */
+  function fameCheck(c, fx) {
+    if (!c.run || !fx.some((e) => e && e.type === 'storyBeat' && e.beat === 'hall-of-fame' && !e.headless)) return;
+    c.run = fameRecord(c.run, c.run.roster.map((m) => ({ species: m.species, level: m.level, name: memberView(m).name })));
+    fx.push({ type: 'fameRecord', n: c.run.hof.length });
+  }
+  function fameText(c) { const rom = host.dcRom ? host.dcRom(dcKind()) : null, T = FAME_TEXT[RID] || {}; return { no: (n) => fameLine(rom, T.no, [String(n)]) || word('creditsFame') + ' ' + n, lv: word('creditsLv') }; }
   function openSv(c, kind) { const sv = serviceAt(RID, NODES[here(c)].id).find((x) => x.kind === kind); if (!sv) return; const r = openService(c.run, kind, sv.cfg, svCtx(c)); c.sv = r.ui; c.run = r.run; for (const e of r.effects) FX.push(e); c.scene = 'svc'; }
   function svApply(c, r) { c.sv = r.ui; c.run = r.run; for (const e of r.effects || []) FX.push(e); if (r.close) { c.sv = null; toWorld(c, 'svc'); } }
   /** the Name Rater's text entry answered (effect raterEntry; null: cancelled) */
@@ -1751,7 +1761,7 @@ export function createCampaign(host) {
       }
       // [trackA:fainting] end
       case 'world': worldPress(c, action, fx); return out();
-      case 'ow': case 'card': case 'chron': if (SM()) SM().press(c, action, storyApi(c), fx); return out();
+      case 'ow': case 'card': case 'chron': if (SM()) { SM().press(c, action, storyApi(c), fx); fameCheck(c, fx); } return out();
       case 'profile': profilePress(c, action, fx); return out();
       case 'center': { if (action === 'a' || action === 'b' || action === 'start') { toWorld(c); openMenu(c); } return out(); }   // back on the menu at the stage that waits here
       case 'party': {
@@ -1846,6 +1856,7 @@ export function createCampaign(host) {
       case 'care': if (!c.dc) { toWorld(c, 'daycare'); return out(); } dcApply(c, dcPress(c.dc, c.run, action, dcCtx(c))); return out();   // (daycare)
       case 'wkd': if (!c.wk) { toWorld(c, 'weekday'); return out(); } wkApply(c, wkPress(c.wk, c.run, action, wkCtx(c))); return out();   // (weekday)
       case 'svc': if (!c.sv) { toWorld(c, 'svc'); return out(); } svApply(c, svPress(c.sv, c.run, action, svCtx(c))); return out();   // (services)
+      case 'hof': { if (!c.fame) { toWorld(c, 'hof'); return out(); } const r = famePress(c.fame, c.run, action); c.fame = r.ui; if (r.close) { c.fame = null; toWorld(c, 'hof'); } return out(); }   // (fame)
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
         if (ud) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + ud * G.cols)); return out(); }
@@ -1955,6 +1966,11 @@ export function createCampaign(host) {
       if (!click) return { model: c0, effects: [] };
       const c = clone(c0); FX = []; dcApply(c, dcPointer(c.dc, c.run, hit || null, dcCtx(c))); return { model: c, effects: FX };
     }
+    if (c0.scene === 'hof' && c0.fame) {                                // (fame) the arrows' halves, a Pokemon's icon
+      if (!click) return { model: c0, effects: [] };
+      const hs = (v.fame && v.fame.hits) || [], hit = hs.find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
+      const c = clone(c0); FX = []; const r = famePointer(c.fame, c.run, hit || null); c.fame = r.ui; if (r.close) { c.fame = null; toWorld(c, 'hof'); } return { model: c, effects: FX };
+    }
     if (c0.scene === 'svc' && c0.sv) {                                  // (services) a YES / NO row, a list row, the message
       const hs = (v.dc && v.dc.hits) || [], inR = (r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h;
       const hit = hs.find((r) => r.kind !== 'msg' && inR(r)) || hs.find((r) => r.kind === 'msg' && inR(r));
@@ -2038,7 +2054,7 @@ export function createCampaign(host) {
     if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); c.tick = (c.tick + 1) >>> 0; if (counts(c)) c.run.time = Math.min(0x7fffffff, (c.run.time | 0) + 1); return inner(c, [], (T, m) => T.tick(m, held)); }
     const c = clone(c0), fx = []; c.tick = (c.tick + 1) >>> 0; FX = fx;
     if (counts(c)) c.run.time = Math.min(0x7fffffff, (c.run.time | 0) + 1);
-    if ((c.scene === 'ow' || c.scene === 'card') && SM()) SM().tick(c, held, storyApi(c), fx);
+    if ((c.scene === 'ow' || c.scene === 'card') && SM()) { SM().tick(c, held, storyApi(c), fx); fameCheck(c, fx); }
     // [track-b] begin -- the evolution scene runs on ticks; the map peek's cursor pulses
     if (c.scene === 'promote' && c.promo && c.promo.phase === 'anim') { c.promo.t++; if (c.promo.t >= EVO_END) promoApply(c, fx); }
     if (c.scene === 'prepmap' && c.inner) { const g = innerGame(c); if (g) c.inner = g.tactics.tick(c.inner).model; }
@@ -2367,7 +2383,8 @@ export function createCampaign(host) {
       case 'pcb': v.pcb = c.pcb ? pcBoxView(c.pcb, c.run, pcbCtx(c)) : null; v.zone = RID; return v;   // (pc)
       case 'care': v.dc = c.dc ? dcView(c.dc, c.run, dcCtx(c)) : null; v.zone = RID; return v;   // (daycare)
       case 'wkd': v.dc = c.wk ? wkView(c.wk, c.run, wkCtx(c)) : null; v.zone = RID; return v;   // (weekday)
-      case 'svc': v.dc = c.sv ? svView(c.sv, c.run, svCtx(c)) : null; v.zone = RID; return v;   // (weekday) drawn as the DAY-CARE's talk
+      case 'svc': v.dc = c.sv ? svView(c.sv, c.run, svCtx(c)) : null; v.zone = RID; return v;
+      case 'hof': v.fame = c.fame ? fameView(c.fame, c.run, fameText(c)) : null; v.zone = RID; return v;   // (fame)   // (weekday) drawn as the DAY-CARE's talk
       // [catch] begin
       case 'caught': {
         const U = c.caughtUi, p = U.list[U.i];
@@ -2541,7 +2558,7 @@ export function createCampaign(host) {
     }
     if (c.scene === 'lost' && c.battle) { run.at = c.battle.node; return { key: 'campaign', record: { run, battle: null } }; }
     if (c.scene === 'learn' && c.learn && c.learn.then === 'remind') return { key: 'campaign', record: { run, battle: null } };   // [t5] the Move Reminder's prompt (on the map)
-    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'care' /* (daycare) */, 'wkd' /* (weekday) */, 'svc' /* (services) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
+    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'care' /* (daycare) */, 'wkd' /* (weekday) */, 'svc' /* (services) */, 'hof' /* (fame) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
     return { key: 'campaign', record: { run, battle } };
   }
   /** The host wrote (or failed to write) the save the SAVE row asked for: SAVED, or NOT SAVED and why (F102). */

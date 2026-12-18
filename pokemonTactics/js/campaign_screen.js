@@ -467,6 +467,21 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (w.t >= 16) h.drawMessage(f, w.lines || [w.line], { more: !!w.ready, tick: w.t | 0 });   // (integration) the arrow on the intro's own clock: the page's campaign tick also counted the title
   }
   /* ---- [credits] THE END CREDITS (credits.js; RULES.md "The end credits"): black, the ROM font and windows, the party's own Pokemon ---- */
+  /** (fame) one Hall of Fame record: its ROM number, the chosen Pokemon's front picture, its name and level, the party's icons (the credits' look) */
+  function fame(f, V, tick) {
+    f.rect(0, 0, 240, 160, [0, 0, 0]);
+    const G = V.geom;
+    h.textCentre(f, h.fitFont(V.head, 224), h.fitText(h.fitFont(V.head, 224), V.head, 224), 120, G.head.y, TEXT.orange, [40, 40, 40]);
+    const fr = front64(V.mon.species, 0);
+    if (fr) f.blit(64, 64, fr.rgba, G.pic.x, G.pic.y + fr.yOffset - fr.elevation);
+    const I = G.info, nf = h.fitFont(V.mon.name, 100);
+    ui.drawWindow(f, I.x, I.y, I.w, I.h);
+    h.text(f, nf, h.fitText(nf, V.mon.name, 100), I.x + 8, I.y + 1);
+    h.textRight(f, 'normal', V.mon.lv, I.x + I.w - 8, I.y + 1);
+    h.textRight(f, 'small', (V.i + 1) + '/' + V.n, I.x + I.w - 8, I.y + 17);
+    if (V.recs > 1) h.text(f, 'small', (V.rec + 1) + '/' + V.recs, I.x + 8, I.y + 17);
+    V.icons.forEach((m) => ui.drawIcon(f, m.species, m.x, G.icons.y, { bob: m.on ? (tick >> 4) & 1 : 0 }));
+  }
   function credits(f, C) {
     f.rect(0, 0, 240, 160, [0, 0, 0]);
     const dim = (c, l) => (Array.isArray(c) ? c.map((x) => Math.round((x * l) / 16)) : c);
@@ -719,7 +734,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       case 'tv': drawTv(f, v.tv, { ui, h, bg: (fr) => bg(fr, 0) }); break;     // (teachy)
       case 'tcard': if (v.tcard) drawCard(f, v); break;   // (card)
       case 'care': if (v.dc) drawDayCare(f, v.dc, { ui, h, bg: (fr) => bg(fr, 0), tick: v.tick | 0 }); break;   // (daycare)
-      case 'svc': if (v.dc) drawDayCare(f, v.dc, { ui, h, bg: (fr) => bg(fr, 0), tick: v.tick | 0 }); break;   // (services) the Name Rater's / Move Deleter's talk
+      case 'svc': if (v.dc) drawDayCare(f, v.dc, { ui, h, bg: (fr) => bg(fr, 0), tick: v.tick | 0 }); break;
+      case 'hof': if (v.fame) fame(f, v.fame, v.tick | 0); break;   // (fame) the PC's HALL OF FAME   // (services) the Name Rater's / Move Deleter's talk
       case 'wkd': if (v.dc) drawDayCare(f, v.dc, { ui, h, bg: (fr) => bg(fr, 0), tick: v.tick | 0 }); break;   // (weekday) the Weekday family's talk, in the DAY-CARE's windows
       case 'pcb': if (v.pcb) drawPcBox(f, v.pcb, { ui, h, bg: (fr) => bg(fr, 0), wall: pcWall ? (k) => pcWall(v.zone || v.region, k) : null, tick: v.tick | 0 }); break;   // (pc)
       case 'dex': if (v.dex) drawDex(f, v.dex, { ui, h, bg: (fr) => bg(fr, 0), art, ball: ui0.ballRGBA ? (fr) => ui0.ballRGBA(1, fr) : null, region: regionOfView(v), tick: v.tick | 0 }); break;   // (dex)
