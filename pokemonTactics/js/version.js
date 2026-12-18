@@ -67,9 +67,11 @@
 // 1.1.31 = the BAG as in the games (one ROM pocket at a time, the item menu USE / GIVE / TOSS / REGISTER, TOSS by count, SELECT to move,
 // START to sort, the pocket remembered, the TEACHY TV on SELECT), TMs / HMs taught from it (the ROM's own lines and TM / HM table), the party
 // menu (Summary / Switch / Item: Give, Take), the summary's move order, OPTIONS' battle scene.
+// 1.1.32 = Export / Import save in the header beside Controls on a phone held upright (the owner: "Put export and import at the top, by controls,
+// remove the home back button"); the row under the pad and the header's Home link are gone.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.31';
+export const GAME_VERSION = '1.1.32';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

@@ -774,6 +774,10 @@ checks both and that no other file of the game writes the number.
   lines, Cancel). On the summary's MOVES page, A on a move and A on another swaps them (their PP too; saved). The title's OPTIONS has the
   battle scene (ANIM ON / MAP / OFF). Test: `node tools/pokemonTactics_party_test.mjs`.
 
+- **v1.1.32** (2026-12-18): Export save / Import save sit in the header beside Controls on a phone held upright, shortened to Export / Import
+  on a narrow phone (the owner: "Put export and import at the top, by controls, remove the home back button"). The row under the touch pad is gone,
+  and the header has no Home link. Test: `node tools/pokemonTactics_saverow_test.mjs`.
+
 ## v1
 
 v1 (commit 73448c98, pushed to prod 2026-12-16) is the first live release with catching: THROW a Poké Ball at a wild foe unit
