@@ -23,6 +23,7 @@
 import { createDexRom } from './dex_rom.js';   // (dex)
 import { createBadgeArt } from './badges_rom.js';   // (card)
 import { createBagArt } from './bag_rom.js';   // [bag-rom]
+import { createSlotArt } from './slots.js';   // (slots)
 import { createPcRom } from './pcbox_rom.js';         // (pc) the PC's ROM wallpapers and words
 import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildTrainerStage, owBattleField, buildUvKit, fillPlayer, foeNameOf } from './game.js';
 import { encounterSong } from './audio.js';                 // (ow-sight) SoulGold's trainer encounter music
@@ -50,7 +51,8 @@ import { createEntrySlot } from '../../pokemonarena/js/textentry.js';
 import { extraFoes } from './genre_stage.js';
 // [genre:stage] end
 import { waveWild } from './mapx_stage.js';   // [mapx:stage]
-import { pcLines } from './catch_art.js';   // [catch]
+import { pcLines, ballIdOf } from './catch_art.js';   // [catch] (safari) ballIdOf
+const SAFARI_BALL_ITEM = 5;   // (safari) SoulGold's SAFARI BALL item (its ball picture: the ball every zone's catches use)
 import { createTeachyHost } from './teachy_game.js';   // (teachy) the TEACHY TV / HOW TO PLAY
 // [mart] begin
 import { stockOf, romFill, SHOP_TEXT, FIELD_TEXT, MART_ROM, martNode, badgesOf, badgeFlags } from './mart.js';   // [t5] (badgesOf)
@@ -191,12 +193,13 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   // (card) the TRAINER CARD's badge pictures from the zone's own ROM (badges_rom.js)
   const BADGES = createBadgeArt({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });
   const BAGART = createBagArt(kit.rom);   // [bag-rom] SoulGold's bag screen and bag (the BAG is the kit's, SoulGold's, in every zone)
+  const SLOTART = createSlotArt({ uv: () => (kits.uv ? kits.uv.rom : null) });   // (slots) the slot machine's reel symbols
   const PCROM = createPcRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });   // (pc)
   const C = createCampaign({ story, pack: kit.pack, quick, quickOld, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
     romOf, dexEntry: DEX.entry /* (dex) */, pcRom: PCROM /* (pc) */, dcRom: (k) => (k === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) /* (daycare) */ });
-  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */, bagArt: BAGART /* [bag-rom] */, pcWall: (z, k) => PCROM.wall(romOf(z), k) /* (pc) */ });
+  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */, bagArt: BAGART /* [bag-rom] */, pcWall: (z, k) => PCROM.wall(romOf(z), k) /* (pc) */, slotArt: (z) => SLOTART.icons(romOf(z)) /* (slots) */, safariBall: () => kit.balls.frames(ballIdOf(kit.rom, SAFARI_BALL_ITEM)) /* (safari) */ });
   const slot = createEntrySlot();
   let done = null;
   function opened(r) {

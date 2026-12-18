@@ -76,9 +76,15 @@
 // 1.1.36 = OPTIONS' BUTTON MODE (NORMAL / L=A, the games' accessibility setting); OPTIONS scrolls, six rows at a time.
 // 1.1.37 = the field moves on the party menu (CUT, FLY, SURF, STRENGTH, ROCK SMASH, WHIRLPOOL, WATERFALL, HEADBUTT, DIG, TELEPORT, FLASH, SWEET SCENT,
 // SOFT-BOILED, MILK DRINK) with the ROM's own lines.
+// 1.1.38 = BERRY TREES: SoulGold's trees picked, planted, mulched and watered; they grow by the device's clock in the ROM's stages.
+// 1.1.39 = IN-GAME TRADES: SoulGold's and Ultra Violet's traders take the Pokemon they ask for from the party and give theirs, nickname and held item.
+// 1.1.40 = MONEY AND COINS IN SCRIPTS: the scripts' money is the run's, the COIN CASE holds coins, the MONEY / COINS boxes; Celadon's Game Corner.
+// 1.1.41 = THE SLOT MACHINES: Celadon's slot machines play by Ultra Violet's own reels, odds, lines and payouts, with the ROM's reel pictures.
+// 1.1.42 = THE SAFARI ZONE: Ultra Violet's entrance starts the SAFARI GAME; its battles are the ROM's BALL / BAIT / ROCK / RUN, its PA ends it.
+// 1.1.43 = THE BUG-CATCHING CONTEST: National Park's gate, the timer, the ROM's judging and prizes, the party given back.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.37';
+export const GAME_VERSION = '1.1.43';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

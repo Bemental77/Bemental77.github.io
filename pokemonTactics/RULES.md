@@ -1456,6 +1456,130 @@ A facing water casts it. Read from each ROM's own fishing task (its step table: 
 
 Test: `node tools/pokemonTactics_fish_test.mjs`.
 
+## Berry trees (2026-12-18, v1.1.38; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's 54 berry-tree objects (graphics id 60, the tree's id in the object's trainer-range field) run the ROM's own berry-tree script
+(0x31CBF2) unchanged; its specials are the routines `js/berry.js` reads from the ROM. Kanto (Ultra Violet) is not covered yet.
+
+| | Rule | Source |
+|---|---|---|
+| The trees at the start | the new game's 42 setberrytree commands: each of those trees has berries, waiting to be talked to before it grows | ROM |
+| Picking | "You found N ... Berries!", YES picks them all into the bag, the soil is bare again (the tree is gone, nothing drawn) | ROM script |
+| Planting | at bare soil with berries in the bag: the bag's berries are listed by their ROM names over the field (the ROM opens its bag screen), one is planted | ROM script, **site choice** (the list) |
+| Mulch | with mulch in the bag the soil offers FERTILIZE first; the mulch is the item's id - 179 and stays on the planted tree | ROM |
+| Growth | five stages (planted, sprouted, taller, flowering, berries), each growth x 15 minutes (Cheri: 3 hours); GROWTH MULCH x 3/4, DAMP MULCH x 3/2; berries stay 4 stages (STABLE MULCH 6), then drop and the tree sprouts again, the 10th time (GOOEY MULCH 15th) it is gone | ROM |
+| The clock | the device's clock, as SoulGold's real-time clock; time passed while the site is closed counts when a map with trees is next entered or a tree is talked to | **site choice** |
+| Watering | the SQUIRTBOTTLE (item 722) waters the stage the tree is at (planted, sprouted, taller, flowering); berries take none | ROM |
+| The yield | worked out as the flowers turn to berries: the fewest with no water (+2 with RICH or AMAZE MULCH), each stage watered a share more, up to the most | ROM (CalcBerryYield) |
+| The flowers' line | "cutely" (none watered), "very beautifully" (all four), "prettily" (between) | ROM script |
+| The pictures | the ROM's picture table for the berry, the stage's anim and palette | ROM |
+| Left out | a tree left 71 stages dying at once, SURPRISE and BOOST MULCH, the soil's moisture: the ROM's script never asks for them | **site choice** |
+
+Test: `node tools/pokemonTactics_berry_test.mjs`.
+
+## In-game trades (2026-12-18, v1.1.39; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's trade scripts (the people who offer a Pokemon of theirs for one of yours) run unchanged; their specials (0x115 .. 0x118) and the party
+screen they open (native 0x810037D) are answered from the ROM's trade table, which `js/trade.js` reads. Kanto's (Ultra Violet: specials 0xFC,
+0x9F, 0xFF, 0xFD, 0xFE; its own trade table) the same way.
+
+| | Rule | Source |
+|---|---|---|
+| The trades | each ROM's table (SoulGold 15, Ultra Violet 9): each a nickname, the species offered, its held item and the species asked for | ROM (sIngameTrades) |
+| Asking | the trader's own lines; NO (or B on the party screen) is "Aww..." | ROM script |
+| The party screen | the roster listed by name (a nickname where it has one) over the field; the ROM opens its party screen | **site choice** (the list) |
+| The check | the ROM's own: the species in that slot must be the one asked for, else the trader's "That doesn't look like a ..." | ROM script |
+| The trade | the member in that slot leaves; the trade's Pokemon joins in its place at the same level, with its ROM nickname and held item; the dex marks it caught; the script's flag is set, so the trader asks after it from then on | ROM (CreateInGameTradePokemon), **site choice** (the site's member: its own moves for that level) |
+| Left out | the trade scene (the Pokemon crossing the screen), its original trainer, IVs, nature and ribbons | **site choice** |
+
+Test: `node tools/pokemonTactics_trade_test.mjs`.
+
+## Money and coins in scripts (2026-12-18, v1.1.40; owner: "get to fucking work there is so fucking much to add")
+
+The ROM's own scripts that take or give money (checkmoney / addmoney / removemoney) and the COIN CASE's coins (checkcoins / addcoins /
+removecoins) now use the run's money and the story's coins, and the MONEY and COINS boxes they open are drawn. Before this, a script's money
+was always enough and never spent, and there were no coins.
+
+| | Rule | Source |
+|---|---|---|
+| Money | the run's money (the mart's): checkmoney is "enough?", addmoney / removemoney change it (never below 0, at most 999,999) | ROM script commands |
+| Coins | the COIN CASE holds up to 9,999 (addcoins past it is refused, removecoins of more than you have is refused); kept with the story | ROM (MAX_COINS) |
+| The boxes | showmoneybox / showcoinsbox at the script's tile: the ROM's word over the amount (MONEY / Money), "{STR_VAR_1} COINS"; a box left up goes when the script ends | ROM words, **site choice** (the box's size) |
+| Two-column rows | a list row with the ROM's CLEAR_TO control ("50 COINS .. $1,000", the prize lists) is drawn in two columns where the ROM puts the second; the list window is as wide as its widest row | ROM text |
+| Settling the story | a replay or a headless run (the story caught up after a battle) spends no money and is never short | **site choice** |
+| The Game Corner | Celadon's coin clerk, its people who give coins and its prize windows work; the slot machines play from v1.1.41 ("The slot machines") | ROM scripts |
+
+Test: `node tools/pokemonTactics_corner_test.mjs`.
+
+## The slot machines (2026-12-18, v1.1.41; owner: "get to fucking work there is so fucking much to add")
+
+The Game Corner's slot machines play (Ultra Violet's Celadon): sit at one facing it with a COIN CASE, say yes, and the ROM's own machine
+runs (js/slots.js), with the ROM's reels, payouts, lines, odds and symbols.
+
+| | Rule | Source |
+|---|---|---|
+| The seat | "A slot machine! Want to play?"; no COIN CASE: the ROM's refusal; the machine's number is the ROM's (a table picked at random, 0..5) | ROM script, special 0x11e |
+| Betting | DOWN bets one coin (taken at once), up to 3; the third coin, or running out of coins, starts the reels; A starts with any bet | ROM (PlaySlotMachine) |
+| Lines | 1 coin lights the middle line, 2 adds the top and bottom, 3 adds the diagonals; every lit line pays | ROM line table |
+| Stopping | A stops the reels left to right; the machine decides the outcome first from its odds table (per machine) and slides a reel up to 4 symbols to land it, as the ROM does | ROM odds and reel logic |
+| Payouts | cherry on the left: 2 (two cherries: 6); three of a kind: SHELLDER or MAGNEMITE 8, PIKACHU or PSYDUCK 15, ROCKET 100, 7 300 | ROM payout table |
+| The combos | RIGHT shows the payouts with the ROM's symbols | ROM pictures, **site choice** (the page's layout) |
+| Quitting | B: "Quit playing?"; YES gives back a bet not yet spun; no coins left: "You've run out of COINS. Game over!" | ROM words |
+| Coins | at most 9,999, kept with the story | ROM (MAX_COINS) |
+| Not kept | the ROM's "lucky" counter (it never changes an outcome in this ROM); R for the largest bet is not offered | **site choice** |
+| Replays | a replay or a headless run plays no slots | **site choice** |
+
+Test: `node tools/pokemonTactics_slots_test.mjs`.
+
+## The Safari Zone (2026-12-18, v1.1.42; owner: "get to fucking work there is so fucking much to add")
+
+Ultra Violet's SAFARI ZONE plays its SAFARI GAME (js/safari.js): the entrance's own script takes the $500 and starts it, and a wild Pokémon met
+inside is the ROM's safari battle, not a battle on the board.
+
+| | Rule | Source |
+|---|---|---|
+| The entrance | the counter's own script: the welcome, $500 paid, "Excuse me! Your PC BOX is full." when the party is full and the PC has no room, then 30 SAFARI BALLS and 600 steps | ROM script, specials 0xCD and 0x130 |
+| Steps | each step in the game counts down; at 0 the PA's "Ding-dong! Time's up!" and the player is sent back to the entrance | ROM (SafariZoneTakeStep), ROM script |
+| The battle | BALL, BAIT, ROCK, RUN (the ROM's menu words), the SAFARI BALLS left beside it, the ROM's battle lines | ROM strings |
+| The factors | catch factor = the species' catch rate x 100 / 1275; escape factor = its safari flee rate x 100 / 1275, at least 2 | ROM (the battle's start) |
+| BAIT | eating + (2..6, at most 6), angry gone, catch factor halved (at least 3) | ROM |
+| ROCK | angry + (2..6, at most 6), eating gone, catch factor doubled (at most 20) | ROM |
+| Its turn | angry: one less, and at 0 the catch factor is the species' again ("watching carefully"); eating: one less; else "watching carefully" | ROM (HandleAction_WatchesCarefully) |
+| Fleeing | each turn it flees when Random() % 100 < 5 x (angry: 2 x escape, at most 20; eating: escape / 4, at least 1; else escape) | ROM (the AI's safari flee) |
+| A throw | one SAFARI BALL (x1.5), the Pokémon at full health: the Gen III shake checks ("Catching") | ROM |
+| A catch | the party, else the PC box; the CAUGHT screen (the nickname); a new species: "... data was added to the POKéDEX." | ROM words, "Catching" |
+| Out of balls | the last ball missing: "You're out of SAFARI BALLS! Game over!", then the entrance ("Did you catch your fair share?"); the last ball catching: the PA's "You are out of SAFARI BALLS!" | ROM scripts |
+| Leaving early | walking out through the entrance: the ROM's "Are you going to leave the SAFARI ZONE early?" | ROM script |
+| Not drawn | the ROM's throw and bait animations: the ball rocks where the Pokémon was, once a shake | **site choice** |
+| Kept | the balls and steps left are saved with the story while the game is on | **site choice** |
+
+Test: `node tools/pokemonTactics_safari_test.mjs`.
+
+## The Bug-Catching Contest (2026-12-18, v1.1.43; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's National Park holds the Bug-Catching Contest (js/contest.js): the gate attendant's own script starts it, the park's own scripts end
+and judge it, and the hack's routines behind its specials (gSpecials 0x256..0x25C) are read from the ROM and played the same way.
+
+| | Rule | Source |
+|---|---|---|
+| The gate | the attendant's own script: the rules, the party's first Pokémon only (the rest left with the Contest Helper), 30 SAFARI BALLS, into the park | ROM script, specials 0x30 and 0x256, command 0xE9 |
+| The time | 28,800 frames from the start; then the PA's "Ding-dong! Time's up!" | ROM (0x0FD1FC), ROM script |
+| Out of balls | after a battle with no SAFARI BALL left: the same "Time's up!" | ROM (0x0FD17C) |
+| Wild Pokémon | the park's own wild table (the bugs, by time of day); a wild battle there is one on one | ROM table, the overworld's wild battle |
+| Nothing caught | "Time's up!" with only the Pokémon that came in: the ROM's "you didn't catch anything" and back to the gate | ROM script |
+| The pick | the Pokémon to be judged, picked from the party; the Pokémon that came in is refused and the pick asked again | ROM script, special 0x25B |
+| Judging | shiny: first; level 40 or less: third; 41..46: second when Random() % 100 is 0..49, else third; 47: first when 0..74, else second; 48 and up: first | ROM (0x0FD294) |
+| Prizes | first: one of seven stones (the ROM's list); second: one of three; third: one of the table's eight items at 0x47F2C4 | ROM scripts, ROM table |
+| After | the judged Pokémon to the PC, the party given back as it was before the contest (Exp gained in the park undone), the SAFARI BALLS taken away, back at the gate | ROM script, specials 0x258, 0x31, 0x25A |
+| One kept | only the Pokémon picked for judging stays; any other caught in the park goes with the contest (the ROM holds one caught Pokémon at a time) | ROM (as played) |
+| The party screen | the pick is a list of the party's names in a box | **site choice** |
+| The clock | counts only frames on the field (not menus, battles or boxes) | **site choice** |
+| Shiny | no Pokémon here is shiny, so the shiny win never happens | **site choice** |
+| A lost battle | is RETRY or BACK, as everywhere, so the ROM's "out of usable Pokémon" end is never reached | **site choice** |
+| Kept | the clock and the party the gate holds are saved while the contest is on | **site choice** |
+
+Test: `node tools/pokemonTactics_contest_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1500,6 +1624,12 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.35**: OPTIONS' TEXT SPEED (no rule changes).
 - **v1.1.36**: OPTIONS' BUTTON MODE (no rule changes).
 - **v1.1.37**: the field moves on the party menu ("The party menu": Field moves; no rule changes in battle).
+- **v1.1.38**: BERRY TREES ("Berry trees"; no rule changes in battle).
+- **v1.1.39**: IN-GAME TRADES ("In-game trades"; no rule changes in battle).
+- **v1.1.40**: MONEY AND COINS IN SCRIPTS ("Money and coins in scripts"; no rule changes in battle).
+- **v1.1.41**: THE SLOT MACHINES ("The slot machines"; no rule changes in battle).
+- **v1.1.42**: THE SAFARI ZONE ("The Safari Zone"; no rule changes in battle).
+- **v1.1.43**: THE BUG-CATCHING CONTEST ("The Bug-Catching Contest"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
