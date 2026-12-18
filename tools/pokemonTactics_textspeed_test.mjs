@@ -1,4 +1,5 @@
-// tools/pokemonTactics_textspeed_test.mjs -- [options] TEXT SPEED (RULES.md "The party menu", OPTIONS): the title's OPTIONS has the games' TEXT
+// tools/pokemonTactics_textspeed_test.mjs -- [options] TEXT SPEED and BUTTON MODE (RULES.md "The party menu", OPTIONS; L=A: L does what A does,
+// everywhere; OPTIONS scrolls, six rows at a time): the title's OPTIONS has the games' TEXT
 // SLOW / MID / FAST; the overworld's message box prints its letters one every other frame (SLOW), one a frame (MID: as before, the default) or
 // three a frame (FAST); B held in a script still prints a box at once. The setting is kept by the page (effect textSpeed), not in the save.
 //   node tools/pokemonTactics_textspeed_test.mjs
@@ -20,7 +21,10 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   const rows = C.view(m).title.menu.rows, ti = rows.findIndex((r) => r.id === 'tspd');
   c.ok(ti >= 0 && rows[ti].label === word('txtMid'), 'OPTIONS has TEXT SPEED, on MID', J(rows.map((r) => r.label)));
   const g = C.view(m).title.menu;
-  c.ok(g.y + rows.length * g.pitch + 6 <= 160 && g.pitch >= 11, 'its rows and the window\'s ring fit the picture', J({ y: g.y, pitch: g.pitch, n: rows.length }));
+  c.ok(g.y + g.shown * g.pitch + 6 <= 160 && g.pitch >= 14, 'its rows (the title\'s pitch) and the window\'s ring fit the picture', J({ y: g.y, pitch: g.pitch, shown: g.shown, n: rows.length }));
+  { let s2 = m; for (let i = 0; i < rows.length - 1; i++) s2 = C.press(s2, 'down').model; const mv = C.view(s2).title.menu;
+    c.ok(mv.cursor === rows.length - 1 && mv.top > 0 && mv.cursor >= mv.top && mv.cursor < mv.top + mv.shown, 'the window scrolls with the cursor to the last row', J({ cur: mv.cursor, top: mv.top, shown: mv.shown }));
+    const hit = C.view(s2).hits.find((h) => h.i === rows.length - 1); c.ok(hit && hit.y + hit.h <= 160, 'and its rows are tapped where they are drawn', J(hit)); }
   m.opt = ti;
   let r = C.press(m, 'right'); c.ok(r.model.tspd === 'fast' && r.effects.some((e) => e.type === 'textSpeed' && e.value === 'fast'), 'RIGHT: FAST (saved by the page)', J(r.effects));
   c.eq(C.view(r.model).title.menu.rows[ti].label, word('txtFast'), 'the row says so');
@@ -28,6 +32,22 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   r = C.press(r.model, 'left'); c.eq(r.model.tspd, 'fast', 'LEFT: back');
   c.eq(C.init({ seed: 1, tspd: 'slow' }).tspd, 'slow', 'the page hands the kept setting back');
   c.eq(C.init({ seed: 1, tspd: 'warp' }).tspd, 'mid', 'anything else: MID');
+}
+
+/* ---- 1b. BUTTON MODE (the games' NORMAL / L=A) ---- */
+{
+  let m = C.init({ seed: 1 });
+  const k = C.view(m).title.menu.rows.findIndex((r) => r.id === 'options'); m.cur = k; m = C.press(m, 'a').model;
+  const rows = C.view(m).title.menu.rows, bi = rows.findIndex((r) => r.id === 'btn');
+  c.ok(bi >= 0 && rows[bi].label === word('btnNormal'), 'OPTIONS has BUTTON MODE, on NORMAL', J(rows.map((r) => r.label)));
+  m.opt = bi;
+  const r = C.press(m, 'a'); c.ok(r.model.btn === 'la' && r.effects.some((e) => e.type === 'buttonMode' && e.value === 'la'), 'A: L=A (saved by the page)', J(r.effects));
+  c.eq(C.view(r.model).title.menu.rows[bi].label, word('btnLA'), 'the row says so');
+  c.eq(C.press(r.model, 'right').model.btn, 'normal', 'RIGHT: back to NORMAL');
+  const t0 = C.init({ seed: 1, btn: 'la' }), t1 = C.init({ seed: 1 });
+  c.ok(C.press(t0, 'l').model.scene === C.press(t0, 'a').model.scene && C.press(t0, 'a').model.scene !== 'title', 'L=A: L on the title does what A does', J(C.press(t0, 'l').model.scene));
+  c.eq(C.press(t1, 'l').model.scene, 'title', 'NORMAL: L is L');
+  c.eq(C.init({ seed: 1, btn: 'zz' }).btn, 'normal', 'anything else: NORMAL');
 }
 
 /* ---- 2. the overworld's letters ---- */

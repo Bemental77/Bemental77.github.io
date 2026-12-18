@@ -406,6 +406,7 @@ async function main() {
   const LAST_KEY = 'tactics.stats.last';                                        // the id of the last battle counted WON / LOST (counted once)
   const SPEED_KEY = 'tactics.speed';                                             // [genre:tempo]
   const ANIM_KEY = 'tactics.anim', TICK_KEY = 'tactics.cursorSe';                 // (tfix-4) the battle-animation setting, the map cursor's sound
+  const BTN_KEY = 'tactics.buttonMode';                                         // [options] OPTIONS > BUTTON MODE (normal / la)
   const TSPD_KEY = 'tactics.textSpeed';                                         // [options] OPTIONS > TEXT SPEED (slow / mid / fast)
   const ENC_KEY = 'tactics.encounters';                                         // [ow-wild] OPTIONS > ENCOUNTERS (rom / less / off)
   const store = (() => { try { const s = window.localStorage; s.getItem(SAVE_KEY); return s; } catch (_e) { return null; } })();
@@ -678,7 +679,8 @@ async function main() {
       if (e.type === 'speed') put(SPEED_KEY, String(e.value));                    // [genre:tempo] the battle speed is kept
       if (e.type === 'anim') put(ANIM_KEY, String(e.value));
       if (e.type === 'encounters') put(ENC_KEY, String(e.value));
-      if (e.type === 'textSpeed') put(TSPD_KEY, String(e.value));                // [options]                // [ow-wild]
+      if (e.type === 'textSpeed') put(TSPD_KEY, String(e.value));
+      if (e.type === 'buttonMode') put(BTN_KEY, String(e.value));                // [options]                // [options]                // [ow-wild]
       if (e.type === 'tick') put(TICK_KEY, e.value === false ? '0' : '1');
       if (e.type === 'start' && anim) anim.reset();
       if ((e.type === 'won' || e.type === 'lost') && (camp.battle || camp.reward)) bump(e.type === 'won', e.id || null);
@@ -1115,7 +1117,7 @@ async function main() {
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       arrangeSaves();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
       claim();
       model = null;
       makeHook(seed);

@@ -785,6 +785,8 @@ checks both and that no other file of the game writes the number.
   icons; before, a "?"). Test: `node tools/pokemonTactics_tm_test.mjs`.
 - **v1.1.35** (2026-12-18): OPTIONS has TEXT SPEED, as in the games: SLOW, MID (as before) or FAST, for the overworld's message box (kept on the
   device). Test: `node tools/pokemonTactics_textspeed_test.mjs`.
+- **v1.1.36** (2026-12-18): OPTIONS has BUTTON MODE, as in the games: NORMAL, or L=A (L does what A does, everywhere; kept on the device).
+  OPTIONS now shows six rows at a time at the title's own spacing and scrolls. Test: `node tools/pokemonTactics_textspeed_test.mjs`.
 
 ## v1
 
