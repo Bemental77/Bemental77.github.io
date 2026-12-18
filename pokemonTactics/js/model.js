@@ -217,8 +217,16 @@ export function createTactics(env) {
   function stageRows(ch, on) {
     return STAGE_KEYS.filter((k) => ch && Number.isInteger(ch[k]) && ch[k] !== 0).map((k) => {
       const now = (on.stages && on.stages[k]) | 0, to = Math.max(-6, Math.min(6, now + ch[k]));
-      return { label: env.msg('stat.' + k, {}), n: to - now, want: ch[k] };
+      return { label: env.msg('stat.' + k, {}), n: to - now, want: ch[k], now, to };
     });
+  }
+
+  /** (stages) a stageRows row as the forecast's EFFECT row writes it: the change (+n / -n, NONE at the limit) and, when the stat already stands off
+   *  0, where it lands ({RIGHT}-3: a second Growl reads -1 {RIGHT}-2), so stacked stages show as stacked (Gen III's -6..+6). */
+  function stageText(r) {
+    const out = { label: r.label, text: r.n > 0 ? word('txPlus', { n: r.n }) : r.n < 0 ? word('txMinus', { n: -r.n }) : word('none') };
+    if (r.now) { out.to = r.to > 0 ? word('stageAtUp', { n: r.to }) : r.to < 0 ? word('stageAtDown', { n: -r.to }) : word('stageAtZero'); out.stage = r.to; }
+    return out;
   }
 
   /* ------------------------------------------------------------------------------------------------ the shown units */
@@ -1666,6 +1674,12 @@ export function createTactics(env) {
 
   /* ------------------------------------------------------------------------------------------------ the view */
   /** A unit's stat stages in one mark: 1 = only raised, -1 = only lowered, 2 = both, 0 = none (the map and the unit window show {UP} / {DOWN}). */
+  /** (stages) the furthest raise and the furthest drop among a unit's stages: { up: 0..6, dn: 0..6 } (the unit window writes {UP}2 / {DOWN}3). */
+  function stageReach(u) {
+    let up = 0, dn = 0;
+    for (const k of ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']) { const v = (u.stages && u.stages[k]) | 0; if (v > up) up = v; if (-v > dn) dn = -v; }
+    return { up, dn };
+  }
   function stageMark(u) {
     let up = false, dn = false;
     for (const k of ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva']) { const v = (u.stages && u.stages[k]) | 0; if (v > 0) up = true; if (v < 0) dn = true; }
@@ -1673,7 +1687,7 @@ export function createTactics(env) {
   }
   function unitInfo(m, u, hp) {
     const sh = m.shown && m.shown[u.id];
-    return { id: u.id, side: rel(u.side), species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species), st: sh ? sh.st | 0 : u.st | 0, stg: stageMark(u) };
+    return { id: u.id, side: rel(u.side), species: u.species, name: nameOf(u), level: u.level, hp, maxHp: u.maxHp, types: env.speciesTypes(u.species), st: sh ? sh.st | 0 : u.st | 0, stg: stageMark(u), stgN: stageReach(u) };
   }
   /** Why a move is greyed (or null): a move this game does not run yet, no PP left, nothing in range. */
   function whyOff(s, u, k, from) {
@@ -1842,7 +1856,7 @@ export function createTactics(env) {
       const cf = cid !== null ? combat.forecast(d, F.turned(s, u, tc), cid, s) : null;         // [genre:terrain] [fh:model] (the attacker turned to its target)
       // (integrated: tfix-0's stage forecast + the act rules' self heals) a Recover / Rest-type self move: the HP it gives, in the HP row's word
       const healN = selfSt && (mk.sx === 'heal' || mk.sx === 'rest') ? (mk.sx === 'rest' ? u.maxHp - u.hp : Math.min(u.maxHp - u.hp, Math.max(1, Math.floor(u.maxHp / (mk.frac || 2))))) : -1;
-      const effect = foeSt || selfSt ? { right: foeSt, rows: healN >= 0 ? [{ label: word('hp'), text: healN > 0 ? word('txPlus', { n: healN }) : word('none') }] : stageRows(foeSt ? mk.foe : mk.self, foeSt ? d : u).slice(0, 2).map((r) => ({ label: r.label, text: r.n > 0 ? word('txPlus', { n: r.n }) : r.n < 0 ? word('txMinus', { n: -r.n }) : word('none') })) } : null;
+      const effect = foeSt || selfSt ? { right: foeSt, rows: healN >= 0 ? [{ label: word('hp'), text: healN > 0 ? word('txPlus', { n: healN }) : word('none') }] : stageRows(foeSt ? mk.foe : mk.self, foeSt ? d : u).slice(0, 2).map(stageText) } : null;
       const g = forecastGeom(m), ch = moveChoice(m);
       const labels = [word('hp'), effect ? word('txEffect') : word('dmg'), word('hit'), word('crit')];
       if (effect && effect.rows.length > 1) labels[3] = '';
@@ -1900,7 +1914,7 @@ export function createTactics(env) {
         }
         v.status = { ...unitInfo(m, u, u.hp), mov: movOf(u), page: m.status.page | 0, pages: STATUS_PAGES, mv: m.status.mv | 0,
           stats: ['atk', 'def', 'spa', 'spd', 'spe'].map((k) => { const st = (u.stages && u.stages[k]) | 0; return { key: k, label: statLabel(k), value: staged(u.stats[k], st), base: u.stats[k], stage: st }; }),
-          extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: statLabel(k), stage: u.stages[k] })),
+          extra: ['acc', 'eva'].filter((k) => u.stages && u.stages[k]).map((k) => ({ label: statLabel(k), short: word(k), stage: u.stages[k] })),
           ability: ab ? { label: word('ability'), name: ab.name, desc: ab.desc } : null,
           nature: na ? { label: word('nature'), name: na.name, up: na.up !== na.down ? statLabel(na.up) : null, down: na.up !== na.down ? statLabel(na.down) : null } : null,
           exp: exp ? { label: word('exp'), pts: exp.pts, next: word('toNextN', { n: exp.next }), into: exp.into, span: exp.span } : null,

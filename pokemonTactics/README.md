@@ -392,6 +392,7 @@ node tools/pokemonTactics_teach_test.mjs             # the old man's catching de
 node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
 node tools/pokemonTactics_story_listmenu_test.mjs    # CERULEAN's badge house: the ROM's scrolling list (specials 0x158 / 0x159) answered, shown again, left
 node tools/pokemonTactics_story_edge_test.mjs        # a step off the chapter's maps (a road, a door, a YES that sails off) says why, once a spot
+node tools/pokemonTactics_stages_test.mjs            # stat stages: Growl / Screech / Swords Dance stack to -6 / +6 by the ROM ratios; the forecast, unit window and STATUS show the stacked stage
 node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_walk_test.mjs        # Viridian -> Mt. Moon walked: Route 22 rival, forest, gym (intro first), Route 3, Mt. Moon, fossil; the pocket line; refused step pushes back
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
@@ -666,8 +667,14 @@ checks both and that no other file of the game writes the number.
   IT NOT FULL SCREEN??? WE ALREADY DID THIS!!!"). The 2026-12-15 pad rebuild had undone the Arena's sideways fill (52 px columns, a 44 px band kept for
   the ROM line, the whole-scale snap). js/landfit.js gives the picture the height first: the arms go 52 .. 44 px, the ROM line shows under the picture
   only where it fits, the exact fit on whole device pixels. The owner's phone: 457x305 -> 533x355 css in fullscreen. See "Touch controls: research and
-  decisions". PC fullscreen (v1.0.3's fill) and portrait are unchanged. Test: `node tools/pokemonTactics_landfit_test.mjs`. (1.1.12: the stat-stages
-  change in flight.)
+  decisions". PC fullscreen (v1.0.3's fill) and portrait are unchanged. Test: `node tools/pokemonTactics_landfit_test.mjs`. (1.1.12 was held for the
+  stat-stages change, which shipped as v1.1.14.)
+- **v1.1.14** (2026-12-18): stat changes show as stacked stages (the owner's report: "the modifier only ever shows -1"). The battle already ran
+  Gen III's stages (-6..+6, stacking, the ROM ratios; the ROM lines fell / harshly fell / won't go any lower), but the screens only ever said the
+  one change: the forecast read Attack -1 for every Growl, and the unit window showed a bare arrow. Now the forecast also says where the stat lands
+  (Attack -1 {RIGHT}-3; NONE {RIGHT}-6 at the limit; Swords Dance +2 {RIGHT}+4), the unit window's arrow carries the furthest stage ({DOWN}3), and
+  STATUS shows Accuracy and Evasion both when both are off 0 (Evasion was left out). Display only: the battle rules, saves and replays are the
+  same, so a battle saved before it resumes unchanged. Test: `node tools/pokemonTactics_stages_test.mjs`.
 
 ## v1
 

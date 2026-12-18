@@ -124,6 +124,9 @@ export const WORDS = Object.freeze({
   stageDown: '{DOWN}',
   stageUpN: '{UP}{n}',
   stageDownN: '{DOWN}{n}',
+  stageAtUp: '{RIGHT}+{n}',               // (stages) where a stat move leaves the stat: -1 then {RIGHT}-3 (the forecast's EFFECT row)
+  stageAtDown: '{RIGHT}-{n}',
+  stageAtZero: '{RIGHT}0',
   next: 'NEXT',
   pageOf: '{LEFT}{a}/{b}{RIGHT}',
   ability: 'ABILITY',
@@ -133,6 +136,7 @@ export const WORDS = Object.freeze({
   expPts: '{n}',
   pow: 'POW',
   acc: 'ACC',
+  eva: 'EVA',                             // (stages) the STATUS page's short evasion word, beside ACC when both stages stand off 0
   powVal: 'POW {n}',
   accVal: 'ACC {n}',
   accNever: 'ACC --',

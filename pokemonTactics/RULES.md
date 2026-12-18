@@ -46,7 +46,8 @@ shows the STATUS of the unit under the cursor; L puts the cursor on the next rea
 opens it with FIGHT / BACK, and FIGHT fires. A damaging move shows HP, damage, hit and crit for both sides; a status move its hit chance (terrain
 AVO included) and the ROM icon of what it gives; a move that lowers a foe's stat its hit chance (terrain AVO included: the exact `hitPct` the sim
 rolls) and, on the foe's side, the stat in the ROM's own word with the stage change (Defense -1; NONE at the limit); a move that raises the user's
-own stat shows the change on the user and cannot miss. When more than one of the unit's moves reaches that foe, the box between FIGHT and BACK says
+own stat shows the change on the user and cannot miss. Stages stack, Gen III's -6..+6: when the stat already stands off 0 the row also says where
+it lands (a second Growl: Attack -1 {RIGHT}-2; at the limit NONE {RIGHT}-6; Swords Dance at +2: +2 {RIGHT}+4) (v1.1.14). When more than one of the unit's moves reaches that foe, the box between FIGHT and BACK says
 which (2/3); L / R, UP / DOWN or a tap on it (or on the move's name) shows the next. A tapped foe's forecast opens on the move with the most
 expected damage, and B from it goes straight back to the chosen unit.
 
@@ -201,7 +202,8 @@ taking a different action, not for re-rolling the same one.
 - **The side mark** (Fire Emblem blue / red, Three Houses' bar under the unit): under every unit the cell's pixels at its feet are blended toward
   its side's colour (yours blue, a foe red) in an ellipse, and a 14x4 HP gauge sits at its feet: a frame in the side colour around the ROM HP bar's
   own fill colour (green / yellow / red by the ROM rule). Two Totodiles on opposite sides never look alike. A unit with raised or lowered stats
-  shows the ROM font's {UP} / {DOWN} beside its gauge (blue up, red down); a unit's status icon sits at its sprite's top-left.
+  shows the ROM font's {UP} / {DOWN} beside its gauge (blue up, red down); a unit's status icon sits at its sprite's top-left. The unit window's
+  arrows carry the furthest stage past 1 ({UP}2 {DOWN}3: some stat at +2, some at -3; v1.1.14); STATUS has each stat's own.
 - The cursor is the four corners of the ROM's window frame, each with a 1-px halo in the ROM's white (it reads on dark tiles and on the tints),
   and the ROM font's {DOWN} arrow bobbing over the cell (over the unit's head when one stands there). The unit under the cursor is drawn on top.
 - Your units' window opens on the left, a foe's on the right. Its name row carries the ROM status icon and the stage arrows; the HP numbers sit
@@ -212,7 +214,8 @@ taking a different action, not for re-rolling the same one.
   window when it looks for a free corner, so it never covers a type badge.
 - **The STATUS screen** has three pages (LEFT / RIGHT, L / R, or a tap on the page arrows at its top right; R on the last page closes it, as R opened it; UP / DOWN pick a move on page 3):
   1. the ROM front sprite, name, level, HP, types, status, MOV, the held item, the five stats as they stand (the stage applied by the Gen III ratio
-     (2+n)/2 or 2/(2-n), the number blue when raised and red when lowered, with {UP}n / {DOWN}n), and every move with its range and PP;
+     (2+n)/2 or 2/(2-n), the number blue when raised and red when lowered, with {UP}n / {DOWN}n; Accuracy / Evasion off 0 in the cell after them,
+     both as ACC n EVA n when both are: v1.1.14), and every move with its range and PP;
   2. the ROM ability (name and the ROM's long description), the ROM nature (the stat it raises in blue, lowers in red), and for your units EXP,
      EXP to the next level (the ROM growth-rate table) and the ROM EXP bar; for a foe, its AI tag in plain words;
   3. every move: the ROM type badge, name, the ROM category icon (physical / special / status), POW, ACC (-- for a move that never misses or has no
