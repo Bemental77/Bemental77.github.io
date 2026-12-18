@@ -163,9 +163,12 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
       rows.forEach((lab, i) => { h.text(f, 'normal', lab, x + 12, y + i * p + 1); if (i === v.choice.cur) h.text(f, 'normal', '{CURSOR}', x + 2, y + i * p + 1); });
     } else if (v.choice && v.choice.labels) {
       // a list choice (the starter case: the ROM's species names) at the right, above the message box
-      const p = 16, rows = v.choice.labels, w = 84, x = 240 - w - 4, y = Math.max(4, 112 - rows.length * p - 4);
+      // [playtest:listmenu] a long list (the ROM's ListMenu: 9 badges, 12 SILPH CO. floors) shows 6 rows at a time around the cursor, the ROM's own scroll
+      const p = 16, all = v.choice.labels, MAX = 6, cur = v.choice.cur | 0;
+      const top = all.length > MAX ? Math.max(0, Math.min(all.length - MAX, cur - MAX + 2)) : 0, rows = all.slice(top, top + MAX);
+      const w = 84, x = 240 - w - 4, y = Math.max(4, 112 - rows.length * p - 4);
       ui.drawWindow(f, x, y, w, rows.length * p);
-      rows.forEach((lab, i) => { h.text(f, h.fitFont(lab, w - 14), lab, x + 12, y + i * p + 1); if (i === v.choice.cur) h.text(f, 'normal', '{CURSOR}', x + 2, y + i * p + 1); });
+      rows.forEach((lab, i) => { h.text(f, h.fitFont(lab, w - 14), lab, x + 12, y + i * p + 1); if (top + i === cur) h.text(f, 'normal', '{CURSOR}', x + 2, y + i * p + 1); });
     }
   }
   /** The FFT chapter card: the chapter label (words.js) and the ROM's section name over the ROM map, darkened. */

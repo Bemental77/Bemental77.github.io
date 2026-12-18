@@ -29,9 +29,11 @@
 // leaves the counter-striker facing nowhere (the Cerulean Gym's WAIT broke on it).
 // 1.1.8 = the audit's small fixes: a list moves the map instead of going see-through, Hide in the touch-controls editor, the wild list pages,
 // a battle window that grows to fit the trainers (rule feature win2), Pewter checked on a real v1.0.3 save.
+// 1.1.9 = the CERULEAN badge-explainer can be left (playtest of the owner's save): FireRed's scrolling list (specials 0x158 / 0x159) is a choice of
+// the ROM's own rows; it was unanswered, so he explained the BOULDERBADGE forever and the player could never walk again.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.8';
+export const GAME_VERSION = '1.1.9';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

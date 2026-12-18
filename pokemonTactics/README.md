@@ -377,6 +377,7 @@ node tools/pokemonTactics_story_lines_test.mjs       # each beat's ROM lines vs 
 node tools/pokemonTactics_story_gate_test.mjs        # chapters in order on the ROM vars, stage gates, NOT YET, the world map's STORY "!"
 node tools/pokemonTactics_teach_test.mjs             # the old man's catching demonstration (ROM code, lines, sounds, START), where wild Pokemon live, the BAG's balls, THROW's reason
 node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
+node tools/pokemonTactics_story_listmenu_test.mjs    # CERULEAN's badge house: the ROM's scrolling list (specials 0x158 / 0x159) answered, shown again, left
 node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_walk_test.mjs        # Viridian -> Mt. Moon walked: Route 22 rival, forest, gym (intro first), Route 3, Mt. Moon, fossil; the pocket line; refused step pushes back
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
@@ -626,7 +627,13 @@ checks both and that no other file of the game writes the number.
   attacker turned the counter-striker toward an empty cell (face -1), and that unit's next WAIT broke the facing select (found in the Cerulean Gym
   on the owner's save). Tests: `node tools/pokemonTactics_story_nugget_test.mjs`, `pokemonTactics_facing_test`.
 - **v1.1.8** (2026-12-18): the audit's small fixes. A list over the map (moves, items, balls, a target, the forecast) that would cover the unit or the cursor slides the map so the list sits clear, where the map's edge allows (`model.js listCam`), in place of going see-through. The touch-controls editor has Hide / Show for one control; a hidden control stays in the editor as a dotted box (R1). The deploy screen's wild list shows 4 foes (6 in two columns) a page and turns its pages, so 7 or more no longer cut names off. Trainer battles whose cut window was too small for the trainers (Viridian Forest north, Misty in Ultra Violet's Kanto, Rocket Hideout B3F, Silph 7F, the Mansion 1F, Victory Road 2F east) now grow the window until it fits (rule feature `win2`; older saves keep the whole map). Pewter's gym guide checked on a real v1.0.3 save. Tests: `node tools/pokemonTactics_uiclear_test.mjs`, `pokemonTactics_padedit_test.mjs`, `pokemonTactics_deploy5_test.mjs`, `pokemonTactics_win_test.mjs`, `pokemonTactics_oldsave_pewter_test.mjs`.
-
+- **v1.1.9** (2026-12-18): the man in CERULEAN's badge house can be left (found playing the owner's Cerulean save). He asks which BADGE to explain
+  with FireRed's scrolling list (specials 0x158 ListMenu / 0x159 ReturnToListMenu), which the story did not know: the answer stayed 0, so he
+  explained the BOULDERBADGE again and again and the player could never walk away. The list is now a choice of the ROM's own rows (BOULDERBADGE ..
+  EARTHBADGE, EXIT; `OPS_FRLG.listMenu`, 6 rows shown at a time), the answer the row, B the ROM's cancel, and it comes back with the cursor where
+  it was. A sweep of every person and sign on every Kanto and Johto map (a fresh story; Kanto also the owner's save), answering each choice with
+  its default and again with NO / B, found no other talk in a chapter's walkable area that cannot be ended (the Johto ones that loop -- the Porygon
+  remote PCs, a move tutor's list -- are on maps no chapter walks). Test: `node tools/pokemonTactics_story_listmenu_test.mjs`.
 
 ## v1
 

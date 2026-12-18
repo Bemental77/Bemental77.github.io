@@ -313,6 +313,14 @@ export function createTown(env) {
         }
         // [story:full-2] end
         // [story:k3] the Seagallop ferry: the ROM's own spawn table (ops.seagallop) indexed by the destination var (FireRed VAR_0x8006), a warp
+        // [playtest:listmenu] the ROM's scrolling list (ops.listMenu): a choice of its rows, the answer the row's index (B: 127); shown again keeps the cursor
+        if ((meaning === 'listMenu' || meaning === 'listMenuAgain') && ops.listMenu) {
+          const L = ops.listMenu, k = varRaw(S, L.caseVar) | 0, texts = [];
+          if (k >= 0 && k < L.lists) for (let i = 0; i < L.per; i++) { const t = u32(rom, L.table + 4 * (k * L.per + i)) - 0x08000000; if (t > 0 && t < rom.length) texts.push(t); else break; }
+          if (!texts.length) { varSet(S, VAR.result, 127); return 0; }   // an unknown list: cancelled (the script's own way out), never a loop
+          const def = meaning === 'listMenuAgain' ? Math.min(texts.length - 1, ow.listCur | 0) : 0;
+          return { kind: 'choice', choice: 'dyn', list: 'listMenu', x: 0, y: 0, noB: false, def, values: texts.map((_t, i) => i), texts };
+        }
         if (meaning === 'seagallop' && ops.seagallop) {
           const k = varRaw(S, ops.seagallop.destVar), t = ops.seagallop;
           if (k >= 0 && k < t.count) { const o = t.table + 4 * k; this.warp(rom[o], rom[o + 1], 255, rom[o + 2], rom[o + 3]); return { kind: 'warp', group: rom[o], num: rom[o + 1], warpId: 255, x: rom[o + 2], y: rom[o + 3], how: 'seagallop' }; }
@@ -805,6 +813,7 @@ export function createTown(env) {
           // the chapter's maps hold the scene too (playtest B1: Oak's "Would you rather catch your first POKeMON?" YES runs a script warp to maps off the
           // chapter, where a run soft-locks): an answer whose branch warps off the area is refused like a step off it, the choice stays open
           if (C.kind === 'yesno' && ow.area && leavesArea(ow, S, ans)) { C.cur = ans ? 1 : 0; ow.events.push({ type: 'bump', why: 'area' }); return ow.events; }
+          if (C.list === 'listMenu') ow.listCur = C.cur;               // [playtest:listmenu] the list comes back with the cursor where it was
           ow.choice = null; vmOf(ow, S).resume(ans); advance(ow, S);
         }
         return ow.events;
