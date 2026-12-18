@@ -35,9 +35,12 @@
 // word; now NOT YET / FINISH THIS CHAPTER FIRST (a chapter to come walks there) or THE STORY IS NOT THIS WAY / THE WORLD MAP IS IN THE MENU.
 // 1.1.11 = Export save / Import save on a phone held upright (the owner: "Needs import and export save buttons on vertical"): a row of its own
 // between the touch pad and the ROM line; the header's pair stays for a wide window.
+// 1.1.13 = a phone held sideways FILLS the screen's height again (the owner, on 1.1.10: "WHY THE FUCK IS IT NOT FULL SCREEN???"): js/landfit.js gives
+// the picture the height first, the arms give way (52 .. 44 px), the ROM line takes no band under it, no whole-scale snap. (1.1.12 is taken by
+// the stat-stages change in flight.)
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.11';
+export const GAME_VERSION = '1.1.13';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

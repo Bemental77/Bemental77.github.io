@@ -8,6 +8,7 @@
 // screenfit.js lays out as portrait, since it is not under 560 px tall), each in the normal layout and in fullscreen (body[data-full="1"]):
 //   P3  every pad button's rect is fully inside the viewport and does not overlap the picture; the ROM line too, and it overlaps no button
 //   S1  d-pad arms, A, B >= 52 x 52 CSS px            S2  L, R, INFO, MENU >= 48 x 48 CSS px
+//       (held sideways, 1.1.13: arms >= 44, A / B >= 48 -- js/landfit.js gives the picture the screen's height first)
 //   G1  >= 12 px between any two targets of different functions (the picture, the header buttons -- the audio bar's speaker included -- and the floating exit
 //       button and speaker count as targets)
 //   G2  >= 32 px between MENU and A / B
@@ -30,7 +31,7 @@ const shots = process.env.TACTICS_ERGO_OUT || outDir('controls');
 fs.mkdirSync(shots, { recursive: true });
 const MM = 0.1875;                       // mm per CSS px: INFERRED from Google's "48x48dp ... about 9mm"
 const SIZES = [[320, 568], [360, 780], [375, 667], [390, 844], [412, 917], [430, 932], [568, 320], [667, 375], [844, 390], [932, 430], [768, 1024], [1024, 768]];
-const S1 = 52, S2 = 48, G1 = 12, G2 = 32, LI_MIN = 13.8 / MM, LI_MAX = 27.5 / MM, BOTTOM = 12;
+const S1 = 52, S1_SIDEWAYS = 44, S2 = 48, G1 = 12, G2 = 32, LI_MIN = 13.8 / MM, LI_MAX = 27.5 / MM, BOTTOM = 12;
 const GROUP = { bUp: 'dpad', bDown: 'dpad', bLeft: 'dpad', bRight: 'dpad', bA: 'a', bB: 'b', bL: 'l', bR: 'r', bX: 'info', bStart: 'menu' };
 
 const MEASURE = `(() => {
@@ -58,8 +59,10 @@ function judge(tag, g) {
     const r = B[id]; if (!r) continue;
     c.ok(r.left >= 0 && r.top >= 0 && r.right <= g.vw + 0.5 && r.bottom <= g.vh + 0.5, tag + ' P3: ' + id + ' is fully on screen', J(r) + ' vw ' + g.vw + ' vh ' + g.vh);
     c.ok(!cv || gapOf(r, cv) > 0, tag + ' P3: ' + id + ' does not overlap the picture', J({ r, cv }));
-    const min = GROUP[id] === 'dpad' || GROUP[id] === 'a' || GROUP[id] === 'b' ? S1 : S2;
-    c.ok(r.w >= min - 0.01 && r.h >= min - 0.01, tag + ' ' + (min === S1 ? 'S1' : 'S2') + ': ' + id + ' >= ' + min + ' px', f1(r.w) + 'x' + f1(r.h));
+    // (js/landfit.js, the sideways fill) held sideways the arms give way to the picture, never under 44 px (A / B: the arm + 4)
+    const s1 = g.layout === 'landscape' ? (GROUP[id] === 'dpad' ? S1_SIDEWAYS : S1_SIDEWAYS + 4) : S1;
+    const min = GROUP[id] === 'dpad' || GROUP[id] === 'a' || GROUP[id] === 'b' ? s1 : S2;
+    c.ok(r.w >= min - 0.01 && r.h >= min - 0.01, tag + ' ' + (min === s1 ? 'S1' : 'S2') + ': ' + id + ' >= ' + min + ' px', f1(r.w) + 'x' + f1(r.h));
     rows.push(id + ' ' + f1(r.w) + 'x' + f1(r.h) + '@' + f1(r.left) + ',' + f1(r.top));
   }
   // G1 / G2 over every pair of targets of different functions (pad buttons + the picture + header / exit buttons)

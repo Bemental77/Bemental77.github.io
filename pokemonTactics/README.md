@@ -26,6 +26,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
 | `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
 | `js/boot.js` | page glue: ROM load + error screen, the 59.7275 Hz clock, input, fullscreen, Controls panel, live region, the test hook `window.__tacticsHub` |
+| `js/landfit.js` | A PHONE HELD SIDEWAYS (`landFit`): the picture fills the height between the pad columns, the arms give way (52 .. 44 px), the ROM line only where it fits; README "Touch controls: research and decisions" |
 | `js/pcfull.js` | FULLSCREEN ON A PC (the whole-number scale rule `pcFullScale`, the overlay + idle cursor `createPcOverlay`) and the page keys (`pageKeyOf`: F fullscreen, - / = volume); README "Volume and fullscreen on a PC" |
 | `js/game.js` | builds one stage from the ROM: pack, world, ROM art, battle text, units, combat, the model and the renderer (the same in Node and Chrome) |
 | `js/model.js` | the state machine: `press` / `pointer` / `tick` / `view`, pure (a model in, a new model + effects out). Holds the sim state, the animation queue, the cursor, menus, camera |
@@ -221,7 +222,7 @@ given phone is not measured.
 
 | Decision | Rule it follows | Source |
 |---|---|---|
-| S1: d-pad arms, A, B are at least 52 px at every size (portrait 56 / 64, 52 / 56 under 360 px wide, where the page gutter drops to 8 px instead; landscape 52 / 56, not the Arena's 44) | 9.6 mm for serial thumb tapping (Parhi et al. 2006); Apple's 44 pt plus Hoober's "about 20% larger"; Li et al. 2021: 12 mm buttons were 100 % accurate two-thumbed | https://www.telerik.com/docs/default-source/blogs-docs/parhi-mobilehci06-pdf , https://developer.apple.com/design/human-interface-guidelines/game-controls , https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php , https://arxiv.org/pdf/2110.08753 |
+| S1: d-pad arms, A, B are at least 52 px at every size (portrait 56 / 64, 52 / 56 under 360 px wide, where the page gutter drops to 8 px instead; landscape 52 / 56 where the picture still fills the height, down to 44 / 48 where it would not: js/landfit.js, 1.1.13) | 9.6 mm for serial thumb tapping (Parhi et al. 2006); Apple's 44 pt plus Hoober's "about 20% larger"; Li et al. 2021: 12 mm buttons were 100 % accurate two-thumbed | https://www.telerik.com/docs/default-source/blogs-docs/parhi-mobilehci06-pdf , https://developer.apple.com/design/human-interface-guidelines/game-controls , https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php , https://arxiv.org/pdf/2110.08753 |
 | S2: L, R, INFO, MENU are at least 48 x 48 px | Google "at least 48x48dp"; WCAG 2.5.5 44 x 44; Apple menus at least 28 x 28 pt | https://support.google.com/accessibility/android/answer/7101858 , https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html |
 | G1: at least 12 px between targets of different functions (the picture, header and exit buttons included); the four d-pad arms are one control. This takes Apple's padding at its smallest: Apple asks for about 12 pt AROUND each bezelled element, which between two such elements reads as up to 24 pt. Centre to centre the closest pair (A / B, or B / the right arm) is 69-77 px, about 13-14 mm (measured) | Apple "about 12 points of padding around elements that include a bezel" (more than Google's 8dp; NN/g's 2 mm); Delta's d-pad is "only one [mapping] for the entire D-Pad" | https://developer.apple.com/design/human-interface-guidelines/accessibility , https://www.nngroup.com/articles/touch-target-size/ , https://noah978.gitbook.io/delta-docs/skins |
 | G2: the map menu opens with its cursor on BACK (`model.js`), so MENU then A, or A then A on an empty cell, goes back and never ends the turn; END TURN always takes a deliberate second choice. MENU also keeps at least 32 px (about 6 mm, my inference from Hoober's 12 mm) from A and B and sits on the d-pad side | NN/g: "consider a confirmation dialog before actions that cannot be undone" (a default on BACK is the lighter form of that guard); Hoober: accuracy is 12 mm at the corners (a 6 mm radius); "design to avoid catastrophic actions" next to frequent ones; Microsoft: targets "that have severe consequences if touched in error should have greater padding" | https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php , https://learn.microsoft.com/en-us/windows/apps/design/input/guidelines-for-targeting |
@@ -241,8 +242,20 @@ this game (`words.js` HINTS.ctl: INFO is "Unit stats (INFO)", L "Next ready unit
 fullscreen button hands the keyboard back to the picture, and the hint line names the stats key, the long press and the drag. L / R keep their
 letters (the game's own text says L / R); their buttons read "L ▶" (next ready unit) and "R STATS".
 
-Not done, and why: small landscape phones in the normal layout still get a small picture (568x320: 192x128; 667x375: 291x194), because the two 164 px pad
-columns take the width; fullscreen does not help there either, since the picture is width-limited.
+**Held sideways, the picture comes first (1.1.13, js/landfit.js; the owner on 1.1.10: "WHY THE FUCK IS IT NOT FULL SCREEN??? WE ALREADY DID THIS!!!").**
+The Arena's own sideways fullscreen gave the picture the rest of the screen after compact 44 px pads; this page's pad rebuild (2026-12-15) put 52 px arms
+in every sideways layout, kept a 44 px band under the picture for the ROM line and snapped the scale down to a whole number (up to 6 %), so on the owner's
+phone (2244x1008 at 2.625) the picture was 457x305 css with a 79 px black band. Now, for the touch pad held sideways (normal and fullscreen):
+- the picture's room is the whole height the page gives it (fullscreen: the top and bottom edges, only the safe area kept) and the width between the columns;
+- the arm is the LARGEST of 52 .. 44 px that still lets the picture fill that height; where even 44 px does not, it is 44 (A / B the arm + 4, their inset
+  the arm - 32) and the picture fills the width;
+- the exact fit, cut to whole device pixels, drawn nearest neighbour (no whole-scale snap);
+- the ROM line takes no height: it sits under the picture where it fits, else it is hidden and the picture is centred in the height (never over it, P3).
+Measured by the model (`node tools/pokemonTactics_landfit_test.mjs`), fullscreen: 855x384 (the owner) 533x355 (92 % of the height, was 79 %), 915x412
+592x395 (96 %), 851x393 528x352 (90 %), 800x360 478x319 (88 %), 932x430 610x407 (95 %); the normal layout fills its height under the header at every
+size 800 px wide and up. Not measured in a browser here (no Chrome on the build machine): the controls test (`tools/pokemonTactics_controls_test.mjs`, S1 now
+44 / 48 held sideways) is the browser half. The picture is still width-limited in fullscreen on these phones: filling the last 4-12 % of the height
+would need the d-pad or A / B over the picture's edges (P3 forbids it).
 
 ## Touch controls: the layout editor
 
@@ -649,6 +662,12 @@ checks both and that no other file of the game writes the number.
   and it never covers a control (checked at 320x568, 360x780, 375x667, 390x844, 412x917; 768x1024 and wider keep the header's pair only). In the
   player's own touch layout the row follows the picture as the ROM line does and gives way to a control put there. Held sideways it stays hidden
   (OPTIONS there). The save link shown in the note when there is no share sheet or clipboard now wraps instead of running off the screen.
+- **v1.1.13** (2026-12-18): a phone held sideways fills the screen's height again (the owner, on an Android phone in fullscreen: "WHY THE FUCK IS
+  IT NOT FULL SCREEN??? WE ALREADY DID THIS!!!"). The 2026-12-15 pad rebuild had undone the Arena's sideways fill (52 px columns, a 44 px band kept for
+  the ROM line, the whole-scale snap). js/landfit.js gives the picture the height first: the arms go 52 .. 44 px, the ROM line shows under the picture
+  only where it fits, the exact fit on whole device pixels. The owner's phone: 457x305 -> 533x355 css in fullscreen. See "Touch controls: research and
+  decisions". PC fullscreen (v1.0.3's fill) and portrait are unchanged. Test: `node tools/pokemonTactics_landfit_test.mjs`. (1.1.12: the stat-stages
+  change in flight.)
 
 ## v1
 
