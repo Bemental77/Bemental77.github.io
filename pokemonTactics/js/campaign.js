@@ -68,6 +68,7 @@ import { rename as renameBox, NAME_MAX as BOX_NAME_MAX } from './storage.js';   
 import { raterAt, raterTalk } from './friend_rom.js';   // (friend) the friendship raters
 import { dayCareAt, walk as dcWalk, dcLine, STEPS_PER_ROAD } from './daycare.js';   // (daycare) the DAY-CARE
 import { openDayCare, dcPress, dcPointer, dcView } from './daycare_menu.js';   // (daycare)
+import { weekdayAt, sibName, wkLine, openWeekday, wkPress, wkPointer, wkView } from './weekday.js';   // (weekday) the Weekday family
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { animOf } from './genre.js';
@@ -380,7 +381,8 @@ export function createCampaign(host) {
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
     if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
     if (dayCareAt(RID, n.id) && host.dcRom) rows.push({ id: 'daycare', label: word('dayCare') });
-    if (raterAt(RID, n.id) && host.dcRom) rows.push({ id: 'rater', label: word('friendRow') });          // (friend) the friendship rater   // (daycare) the road's DAY-CARE house
+    if (raterAt(RID, n.id) && host.dcRom) rows.push({ id: 'rater', label: word('friendRow') });
+    if (weekdayAt(RID, n.id) && host.dcRom && host.dcRom('sg')) rows.push({ id: 'weekday', label: sibName(host.dcRom('sg'), weekdayAt(RID, n.id)) });   // (weekday) the Weekday family member on this road (their ROM name)          // (friend) the friendship rater   // (daycare) the road's DAY-CARE house
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
     rows.push({ id: 'dex', label: word('dex') });                                                // (dex) the POKeDEX
     rows.push({ id: 'card', label: word('card') });                                              // (card) the TRAINER CARD
@@ -507,6 +509,7 @@ export function createCampaign(host) {
       else if (r.id === 'mart') { c.wmenu = null; openShop(c); fx.push({ type: 'mart', node: NODES[here(c)].id }); }   // [mart]
       else if (r.id === 'trainer') openProfile(c, 'world');
       else if (r.id === 'daycare') { c.wmenu = null; openDc(c); }
+      else if (r.id === 'weekday') { c.wmenu = null; openWk(c); }   // (weekday)
       else if (r.id === 'rater') { const R = raterAt(RID, n0(c)), m = c.run.roster[0], t = raterTalk(host.dcRom(dcKind()), R, friendOf(pack, m), playerName(c), REG[RID].rivalName || ''); c.wmsgQ = t.flatMap((x) => pagesOf(x)); c.wmsg = c.wmsgQ.shift() || null; fx.push({ type: 'rater', species: m.species }); }   // (friend) the first Pokemon's friendship, in the ROM's words                              // (daycare)
       else if (r.id === 'pc') { c.wmenu = null; openPcb(c); }                                  // (pc) the PC's boxes
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
@@ -1351,6 +1354,15 @@ export function createCampaign(host) {
   }
   const DAYCARE_OF = () => { for (const n of NODES) { const d = dayCareAt(RID, n.id); if (d) return d; } return null; };
   // (daycare) end
+  // (weekday) begin -- the Weekday family (weekday.js): their talk, the ROM's day list, their item
+  function wkCtx(c) {
+    const rom = host.dcRom ? host.dcRom('sg') : null;
+    return { rom, say: (at, vals) => { const t = wkLine(rom, at, vals, playerName(c)); return t ? pagesOf(t) : []; }, itemName: (id) => (kit.info(id) ? kit.info(id).name : ''),
+      words: { cancel: host.pcRom ? host.pcRom.text('sg').menu.cancel : word('back') } };
+  }
+  function openWk(c) { const s = weekdayAt(RID, NODES[here(c)].id); if (!s) return; const r = openWeekday(c.run, s, wkCtx(c)); c.wk = r.ui; c.run = r.run; for (const e of r.effects) FX.push(e); c.scene = 'wkd'; }
+  function wkApply(c, r) { c.wk = r.ui; c.run = r.run; for (const e of r.effects || []) FX.push(e); if (r.close) { c.wk = null; toWorld(c, 'weekday'); } }
+  // (weekday) end
   function openPcb(c) { c.pcb = openPcBox(c.run); c.scene = 'pcb'; c.wmenu = null; }
   function pcbApply(c, r) {
     c.pcb = r.ui; c.run = r.run;
@@ -1808,6 +1820,7 @@ export function createCampaign(host) {
       case 'tcard': if (!c.cardUi || cardPress(action).close) closeCard(c); return out();   // (card)
       case 'pcb': if (!c.pcb) { toWorld(c, 'pc'); return out(); } pcbApply(c, pcBoxPress(c.pcb, c.run, action, pcbCtx(c))); return out();   // (pc)
       case 'care': if (!c.dc) { toWorld(c, 'daycare'); return out(); } dcApply(c, dcPress(c.dc, c.run, action, dcCtx(c))); return out();   // (daycare)
+      case 'wkd': if (!c.wk) { toWorld(c, 'weekday'); return out(); } wkApply(c, wkPress(c.wk, c.run, action, wkCtx(c))); return out();   // (weekday)
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
         if (ud) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + ud * G.cols)); return out(); }
@@ -1916,6 +1929,12 @@ export function createCampaign(host) {
       const hit = hs.find((r) => r.kind !== 'msg' && inR(r)) || hs.find((r) => r.kind === 'msg' && inR(r));
       if (!click) return { model: c0, effects: [] };
       const c = clone(c0); FX = []; dcApply(c, dcPointer(c.dc, c.run, hit || null, dcCtx(c))); return { model: c, effects: FX };
+    }
+    if (c0.scene === 'wkd' && c0.wk) {                                  // (weekday) a day row, the message
+      const hs = (v.dc && v.dc.hits) || [], inR = (r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h;
+      const hit = hs.find((r) => r.kind !== 'msg' && inR(r)) || hs.find((r) => r.kind === 'msg' && inR(r));
+      if (!click) return { model: c0, effects: [] };
+      const c = clone(c0); FX = []; wkApply(c, wkPointer(c.wk, c.run, hit || null, wkCtx(c))); return { model: c, effects: FX };
     }
     if (c0.scene === 'tcard') { if (!click) return { model: c0, effects: [] }; const c = clone(c0); FX = []; closeCard(c); return { model: c, effects: FX }; }   // (card) a tap closes it
     if (c0.scene === 'dex' && c0.dexUi) {                               // (dex) a list row, an order, the picture (its cry), INFO / AREA, BACK
@@ -2316,6 +2335,7 @@ export function createCampaign(host) {
       case 'tcard': v.tcard = c.run ? cardView(cardCtx(c)) : null; return v;   // (card)
       case 'pcb': v.pcb = c.pcb ? pcBoxView(c.pcb, c.run, pcbCtx(c)) : null; v.zone = RID; return v;   // (pc)
       case 'care': v.dc = c.dc ? dcView(c.dc, c.run, dcCtx(c)) : null; v.zone = RID; return v;   // (daycare)
+      case 'wkd': v.dc = c.wk ? wkView(c.wk, c.run, wkCtx(c)) : null; v.zone = RID; return v;   // (weekday) drawn as the DAY-CARE's talk
       // [catch] begin
       case 'caught': {
         const U = c.caughtUi, p = U.list[U.i];
@@ -2489,7 +2509,7 @@ export function createCampaign(host) {
     }
     if (c.scene === 'lost' && c.battle) { run.at = c.battle.node; return { key: 'campaign', record: { run, battle: null } }; }
     if (c.scene === 'learn' && c.learn && c.learn.then === 'remind') return { key: 'campaign', record: { run, battle: null } };   // [t5] the Move Reminder's prompt (on the map)
-    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'care' /* (daycare) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
+    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'care' /* (daycare) */, 'wkd' /* (weekday) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
     return { key: 'campaign', record: { run, battle } };
   }
   /** The host wrote (or failed to write) the save the SAVE row asked for: SAVED, or NOT SAVED and why (F102). */

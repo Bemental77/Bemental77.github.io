@@ -1332,6 +1332,22 @@ table gives 50 to Pichu, for one). progress.js `friendOf` / `friendAdd`, promote
 
 Test: `node tools/pokemonTactics_friend_test.mjs`.
 
+## The Weekday family (2026-12-18, v1.1.26; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's seven brothers and sisters (Monica, Tuscany, Wesley, Arthur, Frieda, Santos, Sunny), each with a row under their ROM name on the
+road the ROM's notice names (`0x3BFEB7`: "Monday, Monica / Route 40 ..."). `js/weekday.js`; the talk is drawn in the DAY-CARE's windows.
+
+| | Rule | Source |
+|---|---|---|
+| Where | Monica Route 40, Tuscany Route 29, Wesley Lake of Rage, Arthur Route 36, Frieda Route 32, Santos Blackthorn City, Sunny Route 37 | the ROM's notice |
+| The talk | their intro; the ROM's day list (Sunday .. Saturday, CANCEL); the right day: their line, the ROM's "obtained" line with the item, what it does; a wrong day: their own line ("Not that one."); B or CANCEL ends it | SoulGold v1.1.1's scripts (multichoice `0x73`, a compare of the choice); every line the ROM's |
+| The gift | once each, into the bag: Sharp Beak, Silk Scarf, Black Belt, Hard Stone, Poison Barb, Spell Tag, Magnet (the ROM's item names) | each script's `giveitem` |
+| The clock | none: this ROM's scripts check no clock (they stand there every day; the guess is the game) | the scripts |
+| Kanto | none (Ultra Violet has no Weekday family) | |
+| The save | `run.wk`: one bit each (0 .. 127) | **site choice** |
+
+Test: `node tools/pokemonTactics_weekday_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1364,6 +1380,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.23**: THE PC ("The PC"; no rule changes).
 - **v1.1.24**: the DAY-CARE ("The Day Care"; no rule changes in battle).
 - **v1.1.25**: FRIENDSHIP ("Friendship"): a friendship evolution waits for the Pokemon's friendship, not level 20 ("Promotion").
+- **v1.1.26**: the WEEKDAY FAMILY ("The Weekday family"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

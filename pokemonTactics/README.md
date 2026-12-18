@@ -741,6 +741,11 @@ checks both and that no other file of the game writes the number.
   Johto's Eevee and the rest evolve when their friendship is high enough (the ROM's own number: 160 in Johto, 220 in Kanto), not at level 20 as
   before. Goldenrod City's friendship checker and DAISY in Pallet Town tell you how much your first Pokémon likes you, in the ROM's own
   lines. RULES.md "Friendship". Test: `node tools/pokemonTactics_friend_test.mjs`.
+- **v1.1.26** (2026-12-18): the WEEKDAY FAMILY. SoulGold's seven brothers and sisters stand on their roads (Monica on Route 40, Tuscany on
+  Route 29, Wesley at the Lake of Rage, Arthur on Route 36, Frieda on Route 32, Santos in Blackthorn City, Sunny on Route 37), each with a row
+  under their name. Guess their favorite day from the ROM's day list and they give you their item (Sharp Beak, Silk Scarf, Black Belt, Hard
+  Stone, Poison Barb, Spell Tag, Magnet), once. Every line is the ROM's own. RULES.md "The Weekday family". Test:
+  `node tools/pokemonTactics_weekday_test.mjs`.
 
 ## v1
 
