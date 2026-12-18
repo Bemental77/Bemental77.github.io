@@ -724,6 +724,42 @@ checks both and that no other file of the game writes the number.
   trainer's name and picture, money, the POKeDEX count, play time, story progress and the won / lost record, and the zone's eight Gym badges
   in the ROM's own badge pictures (SoulGold's Johto badges in Johto, Ultra Violet's Kanto badges in Kanto), each in colour once its leader is
   beaten and a dim outline before. A, B or a tap close it. RULES.md "The trainer card". Test: `node tools/pokemonTactics_card_test.mjs`.
+- **v1.1.23** (2026-12-18): THE PC. A Pokémon Center's PC row opens the games' storage system: 14 boxes of 30 places, each with its name
+  on a banner and the zone's own ROM wallpaper (SoulGold's 40 in Johto, FireRed's 16 in Kanto), the Pokémon under the cursor shown with its
+  picture, name and level. A on a Pokémon: MOVE (pick it up, put it down in any box or in the party, or SHIFT with the one there), WITHDRAW,
+  STORE (a party member), RELEASE (asked, on NO) or CANCEL; on the banner: JUMP, WALLPAPER, NAME. L / R or the arrows turn the boxes. Every
+  word and message is the zone ROM's own ("The BOX is full.", "Your party's full!", "Bye-bye, ...!"). The old BOX row is folded into the PC
+  row. Old saves keep every stored Pokémon: they fill box 1 on. RULES.md "The PC". Test: `node tools/pokemonTactics_pc_test.mjs`.
+- **v1.1.24** (2026-12-18): the DAY-CARE. Johto's Route 34 and Kanto's Route 5 have a DAY-CARE row. Leave a Pokémon there (two in
+  Johto, one in Kanto) and it gains 1 EXP for every step you take on the world map (each road counts 128 steps); it never evolves there.
+  Taking it back costs $100 plus $100 for each level it grew, and it comes back healed. In Johto two Pokémon left together can make an Egg
+  (the games' odds), which the Day-Care Man offers you; carried Eggs hatch at level 5 as you walk. Every line is the zone ROM's own (the
+  Day-Care Lady and Man in SoulGold, FireRed's Route 5 man in Ultra Violet). RULES.md "The Day Care". Test:
+  `node tools/pokemonTactics_daycare_test.mjs`.
+- **v1.1.25** (2026-12-18): FRIENDSHIP. Every Pokémon has its own friendship, as in the games: it rises with each level (+5, +3, +2 as it
+  grows) and as you walk the world map, and falls a little when it faints in battle. Pichu, Cleffa, Igglybuff, Golbat, Chansey, Togepi,
+  Johto's Eevee and the rest evolve when their friendship is high enough (the ROM's own number: 160 in Johto, 220 in Kanto), not at level 20 as
+  before. Goldenrod City's friendship checker and DAISY in Pallet Town tell you how much your first Pokémon likes you, in the ROM's own
+  lines. RULES.md "Friendship". Test: `node tools/pokemonTactics_friend_test.mjs`.
+- **v1.1.26** (2026-12-18): the WEEKDAY FAMILY. SoulGold's seven brothers and sisters stand on their roads (Monica on Route 40, Tuscany on
+  Route 29, Wesley at the Lake of Rage, Arthur on Route 36, Frieda on Route 32, Santos in Blackthorn City, Sunny on Route 37), each with a row
+  under their name. Guess their favorite day from the ROM's day list and they give you their item (Sharp Beak, Silk Scarf, Black Belt, Hard
+  Stone, Poison Barb, Spell Tag, Magnet), once. Every line is the ROM's own. RULES.md "The Weekday family". Test:
+  `node tools/pokemonTactics_weekday_test.mjs`.
+- **v1.1.27** (2026-12-18): the NAME RATER and the MOVE DELETER. Goldenrod City (Lavender Town in Kanto) has a NAME RATER row: pick a
+  Pokémon and type it a new nickname. Blackthorn City (Fuchsia City in Kanto) has a MOVE DELETER row: pick a Pokémon and one of its moves to
+  forget, any move, HMs too. Every line is the ROM's own. RULES.md "The Name Rater and the Move Deleter". Test:
+  `node tools/pokemonTactics_services_test.mjs`.
+- **v1.1.28** (2026-12-18): DAY AND NIGHT. Johto follows your device's clock: outdoors the map is drawn in morning light, plain by day, and dark
+  blue at night (menus and the message box keep their colours). Eevee becomes Espeon by day and Umbreon at night, and the other SoulGold
+  evolutions that ask for a time (Gligar, Sneasel, Riolu, Budew, Chingling, Happiny and the rest) wait for it. Kanto has no clock and is unchanged.
+  RULES.md "Day and night". Test: `node tools/pokemonTactics_daynight_test.mjs`.
+- **v1.1.29** (2026-12-18): the HALL OF FAME's records. Each time you enter the Hall of Fame your party is recorded, and every Pokémon Center
+  gets the PC's HALL OF FAME row: look back at each record ("Hall of Fame No. 1" in the ROM's words), each Pokémon with its level. RULES.md "The
+  Hall of Fame". Test: `node tools/pokemonTactics_fame_test.mjs`.
+- **v1.1.30** (2026-12-18): FISHING. Once the story gives you a rod, A facing water casts it: the dots, then "Oh! A bite!" (Johto) or
+  straight to "A Pokémon's on the hook!", and a wild battle with a Pokémon from that water's fishing table. The bite odds and the rods' Pokémon are
+  each ROM's own. RULES.md "Fishing". Test: `node tools/pokemonTactics_fish_test.mjs`.
 
 ## v1
 

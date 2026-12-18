@@ -22,6 +22,7 @@
 
 import { createDexRom } from './dex_rom.js';   // (dex)
 import { createBadgeArt } from './badges_rom.js';   // (card)
+import { createPcRom } from './pcbox_rom.js';         // (pc) the PC's ROM wallpapers and words
 import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildTrainerStage, owBattleField, buildUvKit, fillPlayer, foeNameOf } from './game.js';
 import { encounterSong } from './audio.js';                 // (ow-sight) SoulGold's trainer encounter music
 import { uvEncounterSong } from './rom_frlg.js';           // (ow-sight) FireRed's (Ultra Violet's) trainer encounter music
@@ -123,7 +124,9 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         let rivalName = '';
         // {RIVAL} is the rival trainer's ROM name (SoulGold: the name his trainer entry carries; the ROM's name-entry screen is not drawn here)
         try { const t = rival ? (zk.zoneRom === 'uv' ? readFrlgTrainer(zk.rom, P, rival.trainer[0]) : readTrainer(zk.rom, P, rival.trainer[0])) : null; rivalName = t ? t.name : ''; } catch (_e) { rivalName = ''; }
+        regions[id].rivalName = rivalName;   // (friend) DAISY's {RIVAL}
         regions[id].storyMode = createStoryMode({ id, rom: zk.rom, ops: OPS[bf.engine], world: zk.world, beatFile: bf, manifest: rm,
+          abilityIdOf: (m) => { const sl = Number.isInteger(m.abilitySlot) ? m.abilitySlot : Number.isInteger(m.ability) ? m.ability : 0, sp = P.species[m.species]; return (sp && Array.isArray(sp.abilities) && sp.abilities[sl]) | 0; },   // (fish)
           sectionName: (sec) => sectionName(zk.rom, rm.sectionNames, sec), rivalName: () => rivalName,
           speciesName: (sp) => (P.species[sp] ? P.species[sp].label || P.species[sp].name : ''), itemName: (it) => (zk.zoneRom === 'uv' ? (it > 0 && it < FRLG.items.count ? romName(zk.rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen) : '') : P.items && P.items[it] ? P.items[it].name : ''),
           // [B2] the run's BAG is numbered by the battle kit (kit.items), a FireRed-engine script by its own ROM: a gift reaches the bag as the kit item
@@ -183,11 +186,12 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const DEX = createDexRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });
   // (card) the TRAINER CARD's badge pictures from the zone's own ROM (badges_rom.js)
   const BADGES = createBadgeArt({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });
+  const PCROM = createPcRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });   // (pc)
   const C = createCampaign({ story, pack: kit.pack, quick, quickOld, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
-    romOf, dexEntry: DEX.entry /* (dex) */ });
-  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */ });
+    romOf, dexEntry: DEX.entry /* (dex) */, pcRom: PCROM /* (pc) */, dcRom: (k) => (k === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) /* (daycare) */ });
+  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */, pcWall: (z, k) => PCROM.wall(romOf(z), k) /* (pc) */ });
   const slot = createEntrySlot();
   let done = null;
   function opened(r) {
@@ -195,6 +199,10 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
       slot.open({ id: 'name', title: word('yourName'), value: e.value || '', max: NAME_MAX, charset: 'name' }, (res) => { done = { res, thenSave: !!e.thenSave }; return []; });
     } else if (e.type === 'nickEntry') {                                                     // [catch] a catch's nickname (the CAUGHT screen)
       slot.open({ id: 'nick', title: word('cNickname'), value: e.value || '', max: e.max || 10, charset: 'name' }, (res) => { done = { res, nick: true }; return []; });
+    } else if (e.type === 'raterEntry') {                                                    // (services) the Name Rater's new nickname
+      slot.open({ id: 'rater', title: word('cNickname'), value: e.value || '', max: 10, charset: 'name' }, (res) => { done = { res, rater: true }; return []; });
+    } else if (e.type === 'boxNameEntry') {                                                  // (pc) a box's NAME
+      slot.open({ id: 'boxname', title: word('pcBoxName'), value: e.value || '', max: e.max || 8, charset: 'name' }, (res) => { done = { res, boxName: true }; return []; });
     }
     return r;
   }
@@ -203,6 +211,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     if (!done) return { model: c, effects: [] };
     const d = done; done = null;
     if (d.nick) { const r = C.setNick(c, d.res.ok ? d.res.value : ''); return { model: r.model, effects: [{ type: 'nickDone', value: d.res.ok ? d.res.value : '' }, ...r.effects] }; }   // [catch] (cancel = no nickname)
+    if (d.rater) return C.setRaterName(c, d.res.ok ? d.res.value : null);   // (services) (cancel: the goodbye line)
+    if (d.boxName) return d.res.ok ? C.setBoxName(c, d.res.value) : { model: c, effects: [] };   // (pc) (cancel = the name as it was)
     if (!d.res.ok) return { model: c, effects: [{ type: 'nameCancel' }] };
     const r = C.setName(c, d.res.value, d.thenSave);
     return { model: r.model, effects: [{ type: 'nameDone', value: d.res.value }, ...r.effects] };

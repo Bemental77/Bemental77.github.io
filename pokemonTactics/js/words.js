@@ -566,6 +566,13 @@ export const WORDS = Object.freeze({
   ow_card: 'TRAINER CARD',
   cardDex: 'POK{E}DEX {n}',
   cardKeys: 'B: BACK',
+  // (pc) THE PC's boxes: the screen's two buttons (pictures in the ROM, not text), its keys, a level, the NAME entry's title (RULES.md "The PC")
+  pcParty: 'PARTY POK{E}MON', pcClose: 'CLOSE BOX', pcKeys: 'L R: BOX', pcLv: 'Lv{a}', pcBoxName: 'BOX NAME?',
+  // (daycare) the node menu's DAY-CARE row (RULES.md "The Day Care"; the house's sign: every other word there is the ROM's own)
+  dayCare: 'DAY-CARE',
+  nameRater: 'NAME RATER', moveDeleter: 'MOVE DELETER',   // (services) the two houses' rows
+  // (friend) the node menu's row for the friendship rater (RULES.md "Friendship"; the rater's words are the ROM's own)
+  friendRow: 'FRIENDSHIP',
   dexSeen: 'SEEN {n}',
   dexOwn: 'OWN {n}',
   dexMode_num: 'NUMERICAL MODE',

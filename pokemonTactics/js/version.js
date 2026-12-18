@@ -56,9 +56,17 @@
 // 1.1.21 = Johto's end credits: after Lance the Hall of Fame's ROM script asks for them (special 0x12E) and waits; the HALL OF FAME (each
 // Pokemon with its cry), the ROM's own 22 credits pages under MUS-CREDITS, THE END (js/credits.js).
 // 1.1.22 = the TRAINER CARD: name, money, Pokedex, time, story and record, the trainer's picture, and the zone's eight badges in their ROM art.
+// 1.1.23 = THE PC: the games' storage system, 14 boxes of 30 with names and the zone's ROM wallpapers, MOVE / WITHDRAW / STORE / RELEASE.
+// 1.1.24 = the DAY-CARE: Route 34 (two Pokemon and Eggs) and Route 5 (one), 1 EXP a step, the ROM's own talk and price; Eggs hatch.
+// 1.1.25 = FRIENDSHIP: each Pokemon's own (levels, walking, faints), the friendship evolutions at the ROM's number, Goldenrod's checker and DAISY.
+// 1.1.26 = the WEEKDAY FAMILY: SoulGold's seven siblings on their roads, the ROM's day list, their items.
+// 1.1.27 = the NAME RATER and the MOVE DELETER: a new nickname, a move forgotten, in the ROMs' own lines.
+// 1.1.28 = DAY AND NIGHT: Johto's light by the device's hour outdoors; SoulGold's time-of-day evolutions (Espeon by day, Umbreon at night).
+// 1.1.29 = the HALL OF FAME's records: the party recorded at the Hall of Fame, the PC's HALL OF FAME row at every Center.
+// 1.1.30 = FISHING: the ROM's rods, dots, bite odds and lines; A facing water casts; the fishing table's Pokemon on the hook.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.22';
+export const GAME_VERSION = '1.1.30';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

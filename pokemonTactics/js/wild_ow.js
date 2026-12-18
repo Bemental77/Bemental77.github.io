@@ -51,6 +51,8 @@ export const OW_FIELD = Object.freeze({ w: 20, h: 15, near: 4, far: 9, want: 6 }
 
 /** The GBA's Random(): the LCG's high half. */
 const rand = (st) => { st.r = nextSeed(st.r); return st.r >>> 16; };
+/** (fish) the same Random() on a wild state: the fishing cast's numbers come from the save's own wild RNG */
+export const wildRand = (st) => rand(st);
 /** FireRed's WildEncounterRandom: ISO_RANDOMIZE2 (1103515245 x + 12345), the high half. */
 const wrand = (st) => { st.w = (Math.imul(st.w >>> 0, 1103515245) + 12345) >>> 0; return st.w >>> 16; };
 

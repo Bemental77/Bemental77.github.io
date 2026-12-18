@@ -118,7 +118,7 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
   const fxT = rom ? (frlg ? FIELD_FX.frlg : FIELD_FX.emer) : null;
   function fxPic(e) { try { return fxTemplate(rom, fxT, e.obj).frame(e.frame, e.hflip, e.vflip); } catch (_e) { return null; } }
   const emoteOf = (e) => { const em = (sgWorld || world).emotes || []; return e === '?' ? (em[1] || em[0]) : em[0]; };
-  function draw(f, v, { look = null, playerGfx = 0 } = {}) {
+  function draw(f, v, { look = null, playerGfx = 0, light = null } = {}) {
     const m = world.map(v.map.group, v.map.num), cx = v.cam.x, cy = v.cam.y;
     const r = world.renderView(m, cx, cy, SCREEN_W, SCREEN_H);
     joinConnections(m, cx, cy, r);
@@ -136,6 +136,7 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
     }
     while (fi < fxs.length) drawFx(fxs[fi++]);
     f.blit(SCREEN_W, SCREEN_H, r.over, 0, 0);
+    if (light) light(f);                                   // (daynight) the map's light: the map, its people, the player; not the boxes below
     shadeAll(f, v.fade.level, v.fade.color);
     if (v.monpic) {
       const x = v.monpic.x * 8, y = v.monpic.y * 8;

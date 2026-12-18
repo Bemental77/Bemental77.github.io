@@ -33,12 +33,15 @@ import { createMartScreen } from './mart_screen.js';                 // [mart]
 import { pictureHints } from './ctrlhelp.js';                        // [ctrlhelp] the key hints in the picture
 import { drawTv } from './tv_screen.js';                              // (teachy) the TEACHY TV / HOW TO PLAY
 import { drawDex } from './dex_screen.js';                            // (dex) the POKeDEX
+import { drawDayCare } from './daycare_screen.js';                    // (daycare) the DAY-CARE
+import { drawPcBox } from './pcbox_screen.js';                       // (pc) the PC's boxes
+import { tintFrame } from './daynight.js';                           // (daynight) the Johto overworld's light
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
 export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -68,12 +71,18 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   }
   function story(f, v) {
     const A = artOf();
-    if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null });
+    const light = Number.isInteger(v.owTint) ? (fr) => tintFrame(fr.rgba, v.owTint) : null;   // (daynight) the map's light, under the boxes
+    if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null, light });
     else if (v.scene === 'card' && v.worldBg) worldMap(f, { ...v.worldBg, tick: v.tick });   // [v2] a card that leads to the world map: drawn over it
     if (v.scene === 'card' && v.card) A.card(f, v.card);
     if (v.scene === 'ow') {
       if (v.owMenu) { const rows = v.owMenu.rows, M = v.owMenu.box, x = M.x, w = M.w, y = M.y, p = M.pitch; ui.drawWindow(f, x, y, w, rows.length * p); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, y + 1 + i * p); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, y + 1 + i * p); }); }
       if (v.owNote) h.drawMessage(f, Array.isArray(v.owNote) ? v.owNote : [v.owNote]);
+      if (v.owFish) {                                                // (fish) the dots on the box's first line (the ROM's x: a dot every dotPx), then its lines
+        const F = v.owFish, R = ui.R.msg;
+        h.drawMessage(f, F.lines, { more: !!F.more, tick: v.tick | 0 });
+        if (F.glyph) for (let i = 0; i < F.dots; i++) h.glyph(f, 'normal', F.glyph, R.x + 2 + i * F.dotPx, R.y + 1);
+      }
       if (v.owWildBox) wildBox(f, v.owWildBox, v.owWildBox.t | 0);           // [teach] who lives on this map, and how they are met
       if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
       if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs
@@ -463,6 +472,21 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (w.t >= 16) h.drawMessage(f, w.lines || [w.line], { more: !!w.ready, tick: w.t | 0 });   // (integration) the arrow on the intro's own clock: the page's campaign tick also counted the title
   }
   /* ---- [credits] THE END CREDITS (credits.js; RULES.md "The end credits"): black, the ROM font and windows, the party's own Pokemon ---- */
+  /** (fame) one Hall of Fame record: its ROM number, the chosen Pokemon's front picture, its name and level, the party's icons (the credits' look) */
+  function fame(f, V, tick) {
+    f.rect(0, 0, 240, 160, [0, 0, 0]);
+    const G = V.geom;
+    h.textCentre(f, h.fitFont(V.head, 224), h.fitText(h.fitFont(V.head, 224), V.head, 224), 120, G.head.y, TEXT.orange, [40, 40, 40]);
+    const fr = front64(V.mon.species, 0);
+    if (fr) f.blit(64, 64, fr.rgba, G.pic.x, G.pic.y + fr.yOffset - fr.elevation);
+    const I = G.info, nf = h.fitFont(V.mon.name, 100);
+    ui.drawWindow(f, I.x, I.y, I.w, I.h);
+    h.text(f, nf, h.fitText(nf, V.mon.name, 100), I.x + 8, I.y + 1);
+    h.textRight(f, 'normal', V.mon.lv, I.x + I.w - 8, I.y + 1);
+    h.textRight(f, 'small', (V.i + 1) + '/' + V.n, I.x + I.w - 8, I.y + 17);
+    if (V.recs > 1) h.text(f, 'small', (V.rec + 1) + '/' + V.recs, I.x + 8, I.y + 17);
+    V.icons.forEach((m) => ui.drawIcon(f, m.species, m.x, G.icons.y, { bob: m.on ? (tick >> 4) & 1 : 0 }));
+  }
   function credits(f, C) {
     f.rect(0, 0, 240, 160, [0, 0, 0]);
     const dim = (c, l) => (Array.isArray(c) ? c.map((x) => Math.round((x * l) / 16)) : c);
@@ -714,6 +738,11 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       }
       case 'tv': drawTv(f, v.tv, { ui, h, bg: (fr) => bg(fr, 0) }); break;     // (teachy)
       case 'tcard': if (v.tcard) drawCard(f, v); break;   // (card)
+      case 'care': if (v.dc) drawDayCare(f, v.dc, { ui, h, bg: (fr) => bg(fr, 0), tick: v.tick | 0 }); break;   // (daycare)
+      case 'svc': if (v.dc) drawDayCare(f, v.dc, { ui, h, bg: (fr) => bg(fr, 0), tick: v.tick | 0 }); break;
+      case 'hof': if (v.fame) fame(f, v.fame, v.tick | 0); break;   // (fame) the PC's HALL OF FAME   // (services) the Name Rater's / Move Deleter's talk
+      case 'wkd': if (v.dc) drawDayCare(f, v.dc, { ui, h, bg: (fr) => bg(fr, 0), tick: v.tick | 0 }); break;   // (weekday) the Weekday family's talk, in the DAY-CARE's windows
+      case 'pcb': if (v.pcb) drawPcBox(f, v.pcb, { ui, h, bg: (fr) => bg(fr, 0), wall: pcWall ? (k) => pcWall(v.zone || v.region, k) : null, tick: v.tick | 0 }); break;   // (pc)
       case 'dex': if (v.dex) drawDex(f, v.dex, { ui, h, bg: (fr) => bg(fr, 0), art, ball: ui0.ballRGBA ? (fr) => ui0.ballRGBA(1, fr) : null, region: regionOfView(v), tick: v.tick | 0 }); break;   // (dex)
       case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
         bg(f, 0);

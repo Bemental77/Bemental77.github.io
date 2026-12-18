@@ -51,9 +51,9 @@
 
 import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */ } from './progress.js';   // [t5] (rollMember .. stageExp)
+import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
-import { drawExtra, ENC_MODES } from './wild_ow.js';   // [ow-wild]
+import { drawExtra, ENC_MODES, timeOfDay } from './wild_ow.js';   // [ow-wild] (daynight: timeOfDay)
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip, bagTake } from './bag.js';   // [mart] (bagTake)
 import { POCKET } from './items.js';   // [teach] a Poke Ball in the BAG
@@ -63,6 +63,14 @@ import { word as wordOf } from './words.js';
 import { newTv, tvPress, tvPointer, tvView } from './tv.js';   // (teachy) the TEACHY TV / HOW TO PLAY
 import { openDexAt, dexPress, dexPointer, dexView } from './dex.js';   // (dex) the POKeDEX
 import { cardView, cardPress } from './card.js';   // (card) the TRAINER CARD
+import { openPcBox, pcBoxPress, pcBoxPointer, pcBoxView } from './pcbox.js';   // (pc) the PC's boxes
+import { rename as renameBox, NAME_MAX as BOX_NAME_MAX } from './storage.js';   // (pc)
+import { raterAt, raterTalk } from './friend_rom.js';   // (friend) the friendship raters
+import { dayCareAt, walk as dcWalk, dcLine, STEPS_PER_ROAD } from './daycare.js';   // (daycare) the DAY-CARE
+import { openDayCare, dcPress, dcPointer, dcView } from './daycare_menu.js';   // (daycare)
+import { weekdayAt, sibName, wkLine, openWeekday, wkPress, wkPointer, wkView } from './weekday.js';   // (weekday) the Weekday family
+import { serviceAt, svLine, openService, svPress, svPointer, svView, svNamed } from './services.js';
+import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fameView } from './fame.js';   // (fame) the Hall of Fame's records   // (services) the Name Rater, the Move Deleter
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { animOf } from './genre.js';
@@ -349,15 +357,17 @@ export function createCampaign(host) {
 
   /* ---- the world map ---- */
   const here = (c) => idxOf(c.run.at);
+  /** (daynight) the time of day now (wild_ow.js timeOfDay of the device's hour, or c.hour where a test sets it): SoulGold's evolution conditions */
+  const todNow = (c) => timeOfDay(Number.isInteger(c.hour) ? c.hour : new Date().getHours());
   /** Back on the map; withMenu: true = the node's menu as it opens (openMenu), a row id = the menu with the cursor back on that row (PARTY, BAG, ...). */
   function toWorld(c, withMenu = false) {
     if (c.ow && SM()) {                                               // the story: back into the overworld (a handed-off battle's result, PARTY)
       c.party = null; c.member = null; c.wmenu = null; c.pending = null; c.bagUi = null; c.wmsg = null;
-      if (c.owBattle) { const res = c.owResult || 'refuse'; c.owResult = null; SM().battleDone(c, res, storyApi(c), FX); }
+      if (c.owBattle) { const res = c.owResult || 'refuse'; c.owResult = null; SM().battleDone(c, res, storyApi(c), FX); fameCheck(c, FX); }
       else { c.scene = 'ow'; if (typeof withMenu === 'string') SM().openMenu(c, withMenu); }   // (1.0.3) PARTY's B: back on the START menu, on PARTY
       return;
     }
-    c.scene = 'world'; c.wsel = here(c); c.walk = null; c.wmsg = null; c.party = null; c.member = null; c.pending = null;
+    c.scene = 'world'; c.wsel = here(c); c.walk = null; c.wmsg = null; c.wmsgQ = null; c.party = null; c.member = null; c.pending = null;
     c.wmenu = null;
     if (withMenu === true) openMenu(c);
     else if (typeof withMenu === 'string') { const rows = menuRows(c, here(c)); c.wmenu = { cursor: Math.max(0, rows.findIndex((r) => r.id === withMenu)), top: 0 }; scrollMenu(c, rows.length); }
@@ -369,11 +379,16 @@ export function createCampaign(host) {
     if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word(ch.optional ? 'storySide' : 'storyRow') });   // [story:parts] a side chapter's row
     for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: stageTitle(s), place: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
-    if (n.center) rows.push({ id: 'center', label: word('center') }, { id: 'box', label: word('box') });     // (saves track) the BOX
+    if (n.center) rows.push({ id: 'center', label: word('center') });   // (pc) the BOX row is now the PC's (one storage system, as in the games)
     else if (i === region.start) rows.push({ id: 'home', label: word('home') });                          // [t5] HOME: the start town heals as a Center does
     if (n.center) rows.push({ id: 'reminder', label: word('reminder') });                                // [t5] the Move Reminder
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
+    if (n.center && host.dcRom && FAME_TEXT[RID] && Array.isArray(c.run.hof) && c.run.hof.length) rows.push({ id: 'hof', label: fameLine(host.dcRom(dcKind()), FAME_TEXT[RID].title) || word('creditsFame') });   // (fame) the PC's HALL OF FAME
     if (SHOP && martNode(RID, n.id)) rows.push({ id: 'mart', label: word('mart') });                // [mart] the town's POKe MART
+    if (dayCareAt(RID, n.id) && host.dcRom) rows.push({ id: 'daycare', label: word('dayCare') });
+    if (raterAt(RID, n.id) && host.dcRom) rows.push({ id: 'rater', label: word('friendRow') });
+    if (host.dcRom) for (const sv of serviceAt(RID, n.id)) rows.push({ id: 'svc', kind: sv.kind, label: word(sv.kind === 'rater' ? 'nameRater' : 'moveDeleter') });   // (services) the Name Rater's / the Move Deleter's house
+    if (weekdayAt(RID, n.id) && host.dcRom && host.dcRom('sg')) rows.push({ id: 'weekday', label: sibName(host.dcRom('sg'), weekdayAt(RID, n.id)) });   // (weekday) the Weekday family member on this road (their ROM name)          // (friend) the friendship rater   // (daycare) the road's DAY-CARE house
     if (n.center && host.looks) rows.push({ id: 'trainer', label: word('trainer') });
     rows.push({ id: 'dex', label: word('dex') });                                                // (dex) the POKeDEX
     rows.push({ id: 'card', label: word('card') });                                              // (card) the TRAINER CARD
@@ -442,8 +457,11 @@ export function createCampaign(host) {
     c.walk = null; c.run.at = NODES[dest].id; c.wsel = dest;
     fx.push({ type: 'arrive', node: NODES[dest].id });
     const n = NODES[dest], pend = pendingAt(region, dest, c.run.cleared);
+    friendWalk(c, path.length - 1);                                                         // (friend) 128 steps a road: +1 friendship, half the time
+    const hatch = dcSteps(c, path.length - 1, fx);                                          // (daycare) the steps walked: the Day-Care, the Eggs
     const repel = n.wild && n.field ? repelStep(c) : false;                                 // [mart] a Repel counts node arrivals [catch-fix] where a wild Pokemon can appear (a town / a stage stop uses none)
-    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); repelDone(c, fx); return; }
+    if (pend >= 0 || (SM() && SM().storyRows(c, n.id).length)) { openMenu(c); repelDone(c, fx); if (hatch) c.wmsg = hatch; return; }
+    if (hatch) { repelDone(c, fx); c.wmsg = hatch; return; }                                 // (daycare) an Egg hatched: no wild Pokemon this time
     if (n.wild && n.field) {
       c.seed = nextSeed(c.seed);
       if (((c.seed >>> 16) % 100) < encounterChance(n.wild.rate)) {
@@ -479,7 +497,7 @@ export function createCampaign(host) {
   const n0 = (c) => NODES[here(c)].id;
   function worldPress(c, action, fx) {
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
-    if (c.wmsg) { if (action === 'a' || action === 'b' || action === 'start') c.wmsg = null; return; }
+    if (c.wmsg) { if (action === 'a' || action === 'b' || action === 'start') c.wmsg = (c.wmsgQ && c.wmsgQ.shift()) || null; return; }   // (friend) a talk of several pages reads on
     if (c.walk) { if (action === 'a' || action === 'b' || action === 'start') { c.walk.seg = c.walk.path.length - 1; arrive(c, fx); } return; }
     if (c.wmenu) {
       const rows = menuRows(c, here(c));
@@ -496,7 +514,12 @@ export function createCampaign(host) {
       else if (r.id === 'box') { c.wmenu = null; openBox(c); }
       else if (r.id === 'mart') { c.wmenu = null; openShop(c); fx.push({ type: 'mart', node: NODES[here(c)].id }); }   // [mart]
       else if (r.id === 'trainer') openProfile(c, 'world');
-      else if (r.id === 'pc') { c.wmenu = null; openPc(c); }                                   // [catch]
+      else if (r.id === 'daycare') { c.wmenu = null; openDc(c); }
+      else if (r.id === 'weekday') { c.wmenu = null; openWk(c); }   // (weekday)
+      else if (r.id === 'svc') { c.wmenu = null; openSv(c, r.kind); }
+      else if (r.id === 'hof') { c.wmenu = null; c.fame = openFame(c.run); c.scene = 'hof'; }   // (fame)   // (services)
+      else if (r.id === 'rater') { const R = raterAt(RID, n0(c)), m = c.run.roster[0], t = raterTalk(host.dcRom(dcKind()), R, friendOf(pack, m), playerName(c), REG[RID].rivalName || ''); c.wmsgQ = t.flatMap((x) => pagesOf(x)); c.wmsg = c.wmsgQ.shift() || null; fx.push({ type: 'rater', species: m.species }); }   // (friend) the first Pokemon's friendship, in the ROM's words                              // (daycare)
+      else if (r.id === 'pc') { c.wmenu = null; openPcb(c); }                                  // (pc) the PC's boxes
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
       else if (r.id === 'tv') openTv(c, 'world', fx);                                         // (teachy)
@@ -676,6 +699,7 @@ export function createCampaign(host) {
         if (endHp[k] !== null && endHp[k] < STATS(m).maxHp) m.hp = endHp[k];
       }
       c.run.roster[ri] = m;
+      if (u && !u.alive) { const top = Math.max(1, ...g.units.filter((x) => x.side === 1).map((x) => x.level | 0)); c.run.roster[ri] = friendAdd(pack, m, top - m.level >= 30 ? 'faintLarge' : 'faint'); }   // (friend) fainted in the battle
       for (const id of r.ask || []) learn.push({ ri, move: id });             // [t5] the learn prompt: a fifth level-up move
       // (tfix-4) what the EXP screen animates and the level-up window shows: the EXP before and after, the stats before and after, the moves that
       // came and went (the four newest level-up moves are the moveset: progress.js), so no move is ever replaced without the player being told
@@ -700,7 +724,7 @@ export function createCampaign(host) {
     c.loot = got.length ? { items: got } : null;
     // [track-b:promote] begin -- every member that levelled up and meets a ROM evolution's site rule (promote.js) is offered it, in deploy order
     const q = [];
-    for (const r of rows) { if (!r.levelled) continue; const o = FT('held') && holdOf(c.run.roster[r.ri].held | 0) === 37 ? [] /* [t5] Everstone */ : optionsAt(pack, c.run.roster[r.ri], c.run.bag); if (o.length) { q.push({ ri: r.ri, opts: o }); r.promo = true; } }
+    for (const r of rows) { if (!r.levelled) continue; const o = FT('held') && holdOf(c.run.roster[r.ri].held | 0) === 37 ? [] /* [t5] Everstone */ : optionsAt(pack, c.run.roster[r.ri], c.run.bag, todNow(c)); if (o.length) { q.push({ ri: r.ri, opts: o }); r.promo = true; } }
     c.promo = q.length ? { q, from: 'gain', phase: 'idle', cur: 0, t: 0, pick: null } : null;
     // [track-b:promote] end
     // [track-b:support] begin -- the points this battle earned (support.js pointsOf: a hit with a partner next to the attacker), the rank-ups
@@ -1296,6 +1320,96 @@ export function createCampaign(host) {
     };
   }
   // (card) end
+  // (pc) begin -- THE PC (pcbox.js over storage.js, RULES.md "The PC"): 14 boxes of 30 places, each with a name and the zone's ROM wallpaper,
+  // MOVE / WITHDRAW / STORE / RELEASE and the box's JUMP / WALLPAPER / NAME, in the zone's ROM words (host.pcRom: pcbox_rom.js)
+  function pcbCtx(c) {
+    const kind = host.romOf ? host.romOf(RID) : 'sg', R = host.pcRom || null;
+    return {
+      text: R ? R.text(kind) : null, wallCount: R ? R.count(kind) : 0, defaultWall: (b) => (R ? R.defaultWall(kind, b) : 0),
+      label: (m) => { const mv = memberView(m); return { name: mv.name, level: word('pcLv', { a: mv.level }) }; },
+      words: { party: word('pcParty'), close: word('pcClose'), keys: word('pcKeys'), yes: word('yes'), no: word('no') },
+    };
+  }
+  // (daycare) begin -- the DAY-CARE (daycare.js / daycare_menu.js): its talk, every line the zone ROM's own
+  const dcKind = () => (host.romOf ? host.romOf(RID) : 'sg');
+  function dcCtx(c) {
+    const kind = dcKind(), rom = host.dcRom ? host.dcRom(kind) : null;
+    return {
+      kind, pack,
+      say: (key, vals) => { const t = dcLine(rom, kind, key, vals, playerName(c)); return t ? pagesOf(t) : []; },
+      name: (m) => memberView(m).name,
+      label: (m) => { const mv = memberView(m); return { name: mv.name, level: word('pcLv', { a: mv.level }) }; },
+      words: { yes: word('yes'), no: word('no'), cancel: host.pcRom ? host.pcRom.text(kind).menu.cancel : word('back') },
+    };
+  }
+  function openDc(c) { const d = dayCareAt(RID, NODES[here(c)].id); if (!d) return; const r = openDayCare(c.run, d, dcCtx(c)); c.dc = r.ui; c.run = r.run; for (const e of r.effects) FX.push(e); c.scene = 'care'; }
+  function dcApply(c, r) { c.dc = r.ui; c.run = r.run; for (const e of r.effects || []) FX.push(e); if (r.close) { c.dc = null; toWorld(c, 'daycare'); } }
+  /** the roads walked: the Day-Care's Pokemon grow, an Egg may come, the Eggs carried hatch (the ROM's "... hatched from the Egg!") */
+  function dcSteps(c, roads, fx) {
+    if (!(roads > 0) || (!c.run.care && !c.run.eggs)) return null;
+    const d = DAYCARE_OF(), rand = () => { c.seed = nextSeed(c.seed); return (c.seed >>> 16) % 100; };
+    const r = dcWalk(c.run, pack, roads * STEPS_PER_ROAD, { eggs: !!(d && d.eggs), rand, maxHpOf: (m) => STATS(m).maxHp, seed: c.seed });
+    c.run = r.run;
+    if (!r.hatched.length) return null;
+    for (const h of r.hatched) fx.push({ type: 'hatch', species: h.species, to: h.to });
+    const h = r.hatched[0], m = (h.to === 'box' ? c.run.box : c.run.roster)[h.index];
+    const t = dcLine(host.dcRom ? host.dcRom(dcKind()) : null, dcKind(), 'hatched', [m ? memberView(m).name : name(h.species)], playerName(c));
+    return t ? pagesOf(t)[0] || null : null;
+  }
+  /** (friend) each road walked is 128 steps: each party member +1 friendship half the time (pokeemerald: every 128 steps, Random() & 1) */
+  function friendWalk(c, roads) {
+    for (let k = 0; k < roads; k++) c.run.roster = c.run.roster.map((m, i) => ((nextSeed((c.seed ^ Math.imul(k * 7 + i + 1, 0x9e3779b1) ^ Math.imul(c.tick | 0, 0x85ebca6b)) >>> 0) >>> 16) & 1 ? m : friendAdd(pack, m, 'walk')));   // (its own draw: the map's encounters keep theirs)
+  }
+  const DAYCARE_OF = () => { for (const n of NODES) { const d = dayCareAt(RID, n.id); if (d) return d; } return null; };
+  // (daycare) end
+  // (weekday) begin -- the Weekday family (weekday.js): their talk, the ROM's day list, their item
+  function wkCtx(c) {
+    const rom = host.dcRom ? host.dcRom('sg') : null;
+    return { rom, say: (at, vals) => { const t = wkLine(rom, at, vals, playerName(c)); return t ? pagesOf(t) : []; }, itemName: (id) => (kit.info(id) ? kit.info(id).name : ''),
+      words: { cancel: host.pcRom ? host.pcRom.text('sg').menu.cancel : word('back') } };
+  }
+  function openWk(c) { const s = weekdayAt(RID, NODES[here(c)].id); if (!s) return; const r = openWeekday(c.run, s, wkCtx(c)); c.wk = r.ui; c.run = r.run; for (const e of r.effects) FX.push(e); c.scene = 'wkd'; }
+  function wkApply(c, r) { c.wk = r.ui; c.run = r.run; for (const e of r.effects || []) FX.push(e); if (r.close) { c.wk = null; toWorld(c, 'weekday'); } }
+  // (weekday) end
+  // (services) begin -- the Name Rater and the Move Deleter (services.js): their talk, every line the zone ROM's own
+  function svCtx(c) {
+    const kind = dcKind(), rom = host.dcRom ? host.dcRom(kind) : null;
+    return {
+      pack, say: (at, vals) => { const t = svLine(rom, at, vals, playerName(c)); return t ? pagesOf(t) : []; },
+      name: (m) => memberView(m).name, speciesName: (m) => name(m.species), moveName,
+      label: (m) => { const mv = memberView(m); return { name: mv.name, level: word('pcLv', { a: mv.level }) }; },
+      words: { yes: word('yes'), no: word('no'), cancel: host.pcRom ? host.pcRom.text(kind).menu.cancel : word('back') },
+    };
+  }
+  /** (fame) the story reached the Hall of Fame (its beat seen, not replayed): the party is recorded */
+  function fameCheck(c, fx) {
+    if (!c.run || !fx.some((e) => e && e.type === 'storyBeat' && e.beat === 'hall-of-fame' && !e.headless)) return;
+    c.run = fameRecord(c.run, c.run.roster.map((m) => ({ species: m.species, level: m.level, name: memberView(m).name })));
+    fx.push({ type: 'fameRecord', n: c.run.hof.length });
+  }
+  function fameText(c) { const rom = host.dcRom ? host.dcRom(dcKind()) : null, T = FAME_TEXT[RID] || {}; return { no: (n) => fameLine(rom, T.no, [String(n)]) || word('creditsFame') + ' ' + n, lv: word('creditsLv') }; }
+  function openSv(c, kind) { const sv = serviceAt(RID, NODES[here(c)].id).find((x) => x.kind === kind); if (!sv) return; const r = openService(c.run, kind, sv.cfg, svCtx(c)); c.sv = r.ui; c.run = r.run; for (const e of r.effects) FX.push(e); c.scene = 'svc'; }
+  function svApply(c, r) { c.sv = r.ui; c.run = r.run; for (const e of r.effects || []) FX.push(e); if (r.close) { c.sv = null; toWorld(c, 'svc'); } }
+  /** the Name Rater's text entry answered (effect raterEntry; null: cancelled) */
+  function setRaterNameOf(c0, nick) {
+    const c = clone(c0); FX = [];
+    if (c.scene === 'svc' && c.sv && c.run) svApply(c, svNamed(c.sv, c.run, nick == null ? null : String(nick).slice(0, NICK_MAX), svCtx(c)));
+    return { model: c, effects: FX };
+  }
+  // (services) end
+  function openPcb(c) { c.pcb = openPcBox(c.run); c.scene = 'pcb'; c.wmenu = null; }
+  function pcbApply(c, r) {
+    c.pcb = r.ui; c.run = r.run;
+    for (const e of r.effects || []) FX.push(e);
+    if (r.close) { c.pcb = null; toWorld(c, 'pc'); }
+  }
+  /** the box's NAME (effect boxNameEntry: the host's text entry answers here; an empty name gives the box its ROM name back) */
+  function setBoxNameOf(c0, nm) {
+    const c = clone(c0); FX = [];
+    if (c.scene === 'pcb' && c.pcb && c.run) c.run = renameBox(c.run, c.pcb.b, String(nm || '').slice(0, BOX_NAME_MAX));
+    return { model: c, effects: FX };
+  }
+  // (pc) end
   /** THE FIRST BALLS (a site hint): the press / tap / tick that takes the run's Poke Balls from none to some (bought, given by a story script, a drop)
    *  marks a hint, shown once per zone (host.tipSeen: the browser's record, boot.js) at the next quiet moment on the world map or the overworld */
   const ballsIn = (c) => Object.entries((c && c.run && c.run.bag) || {}).reduce((a, [id, n]) => { const inf = kit.info(Number(id)); return a + (inf && inf.ball > 0 ? n | 0 : 0); }, 0);
@@ -1349,7 +1463,7 @@ export function createCampaign(host) {
     if (action === 'a' && B.use) { fieldUse(c, B.pick, fieldKind(B.pick), B.mcur, fx); return out(); }      // [mart] a field item on a member
     if (action === 'a') {
       // [track-b:promote] an evolution item used on a member it evolves: the PROMOTION scene (the item is used up when the evolution completes)
-      const evo = B.pick ? optionsFor(pack, c.run.roster[B.mcur], B.pick) : [];
+      const evo = B.pick ? optionsFor(pack, c.run.roster[B.mcur], B.pick, todNow(c)) : [];
       if (evo.length) { B.mode = 'list'; c.promo = { q: [{ ri: B.mcur, opts: evo }], from: 'bag', phase: 'idle', cur: 0, t: 0, pick: null }; openPromo(c, fx); return out(); }
       if (B.pick && !kit.info(B.pick).hold) { B.note = 'noEffect'; return out(); }
       const r = B.pick ? equip(c.run, B.mcur, B.pick, kit) : unequip(c.run, B.mcur);
@@ -1432,7 +1546,7 @@ export function createCampaign(host) {
       c.run.bag = bagTake(c.run.bag, id, 1) || c.run.bag;
       say(SHOP.field('elevated', [name(r.member.species), r.member.level]));
       fx.push({ type: 'rareCandy', member: k0, level: r.member.level });
-      const evo = optionsAt(pack, r.member, c.run.bag);
+      const evo = optionsAt(pack, r.member, c.run.bag, todNow(c));
       if (evo.length) { B.mode = 'list'; B.use = false; B.next = { ri: k0, opts: evo }; return false; }
     } else if (k === 'hp') {
       const max = STATS(m).maxHp;
@@ -1647,7 +1761,7 @@ export function createCampaign(host) {
       }
       // [trackA:fainting] end
       case 'world': worldPress(c, action, fx); return out();
-      case 'ow': case 'card': case 'chron': if (SM()) SM().press(c, action, storyApi(c), fx); return out();
+      case 'ow': case 'card': case 'chron': if (SM()) { SM().press(c, action, storyApi(c), fx); fameCheck(c, fx); } return out();
       case 'profile': profilePress(c, action, fx); return out();
       case 'center': { if (action === 'a' || action === 'b' || action === 'start') { toWorld(c); openMenu(c); } return out(); }   // back on the menu at the stage that waits here
       case 'party': {
@@ -1738,6 +1852,11 @@ export function createCampaign(host) {
       case 'tv': tvApply(c, tvPress(c.tv, action, tvRomView(c))); return out();   // (teachy)
       case 'dex': if (!c.dexUi) { toWorld(c); return out(); } dexApply(c, dexPress(c.dexUi, action, dexCtx(c))); return out();   // (dex)
       case 'tcard': if (!c.cardUi || cardPress(action).close) closeCard(c); return out();   // (card)
+      case 'pcb': if (!c.pcb) { toWorld(c, 'pc'); return out(); } pcbApply(c, pcBoxPress(c.pcb, c.run, action, pcbCtx(c))); return out();   // (pc)
+      case 'care': if (!c.dc) { toWorld(c, 'daycare'); return out(); } dcApply(c, dcPress(c.dc, c.run, action, dcCtx(c))); return out();   // (daycare)
+      case 'wkd': if (!c.wk) { toWorld(c, 'weekday'); return out(); } wkApply(c, wkPress(c.wk, c.run, action, wkCtx(c))); return out();   // (weekday)
+      case 'svc': if (!c.sv) { toWorld(c, 'svc'); return out(); } svApply(c, svPress(c.sv, c.run, action, svCtx(c))); return out();   // (services)
+      case 'hof': { if (!c.fame) { toWorld(c, 'hof'); return out(); } const r = famePress(c.fame, c.run, action); c.fame = r.ui; if (r.close) { c.fame = null; toWorld(c, 'hof'); } return out(); }   // (fame)
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
         if (ud) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + ud * G.cols)); return out(); }
@@ -1824,7 +1943,7 @@ export function createCampaign(host) {
     const v = view(c0), click = ev.kind === 'click';
     // (1.0.3) the overworld: a tap on a START menu row picks it (a hover moves the cursor), a tap off the menu closes it, a tap reads on past a note
     if (c0.scene === 'ow') {
-      if (c0.owNote) return click ? press(c0, 'a') : { model: c0, effects: [] };
+      if (c0.owNote || c0.owFish) return click ? press(c0, 'a') : { model: c0, effects: [] };   // (fish) a tap is A on the cast's box
       if (!c0.owMenu) return { model: c0, effects: [] };
       const row = (v.hits || []).find((r) => r.kind === 'owrow' && ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
       if (!row) return click ? press(c0, 'b') : { model: c0, effects: [] };
@@ -1835,6 +1954,34 @@ export function createCampaign(host) {
       const hit = ((v.tv && v.tv.hits) || []).find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
       if (!click || !hit) return { model: c0, effects: [] };
       const c = clone(c0); FX = []; tvApply(c, tvPointer(c.tv, hit, tvRomView(c))); return { model: c, effects: FX };
+    }
+    if (c0.scene === 'pcb' && c0.pcb) {                                 // (pc) a place, a button, a menu row, YES / NO
+      const hit = ((v.pcb && v.pcb.hits) || []).find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
+      if (!click) return { model: c0, effects: [] };
+      const c = clone(c0); FX = []; pcbApply(c, pcBoxPointer(c.pcb, c.run, hit || null, pcbCtx(c))); return { model: c, effects: FX };
+    }
+    if (c0.scene === 'care' && c0.dc) {                                 // (daycare) a YES / NO row, a list row, the message
+      const hs = (v.dc && v.dc.hits) || [], inR = (r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h;
+      const hit = hs.find((r) => r.kind !== 'msg' && inR(r)) || hs.find((r) => r.kind === 'msg' && inR(r));
+      if (!click) return { model: c0, effects: [] };
+      const c = clone(c0); FX = []; dcApply(c, dcPointer(c.dc, c.run, hit || null, dcCtx(c))); return { model: c, effects: FX };
+    }
+    if (c0.scene === 'hof' && c0.fame) {                                // (fame) the arrows' halves, a Pokemon's icon
+      if (!click) return { model: c0, effects: [] };
+      const hs = (v.fame && v.fame.hits) || [], hit = hs.find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
+      const c = clone(c0); FX = []; const r = famePointer(c.fame, c.run, hit || null); c.fame = r.ui; if (r.close) { c.fame = null; toWorld(c, 'hof'); } return { model: c, effects: FX };
+    }
+    if (c0.scene === 'svc' && c0.sv) {                                  // (services) a YES / NO row, a list row, the message
+      const hs = (v.dc && v.dc.hits) || [], inR = (r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h;
+      const hit = hs.find((r) => r.kind !== 'msg' && inR(r)) || hs.find((r) => r.kind === 'msg' && inR(r));
+      if (!click) return { model: c0, effects: [] };
+      const c = clone(c0); FX = []; svApply(c, svPointer(c.sv, c.run, hit || null, svCtx(c))); return { model: c, effects: FX };
+    }
+    if (c0.scene === 'wkd' && c0.wk) {                                  // (weekday) a day row, the message
+      const hs = (v.dc && v.dc.hits) || [], inR = (r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h;
+      const hit = hs.find((r) => r.kind !== 'msg' && inR(r)) || hs.find((r) => r.kind === 'msg' && inR(r));
+      if (!click) return { model: c0, effects: [] };
+      const c = clone(c0); FX = []; wkApply(c, wkPointer(c.wk, c.run, hit || null, wkCtx(c))); return { model: c, effects: FX };
     }
     if (c0.scene === 'tcard') { if (!click) return { model: c0, effects: [] }; const c = clone(c0); FX = []; closeCard(c); return { model: c, effects: FX }; }   // (card) a tap closes it
     if (c0.scene === 'dex' && c0.dexUi) {                               // (dex) a list row, an order, the picture (its cry), INFO / AREA, BACK
@@ -1907,7 +2054,7 @@ export function createCampaign(host) {
     if (c0.scene === 'battle' || c0.scene === 'quick') { const c = clone(c0); c.tick = (c.tick + 1) >>> 0; if (counts(c)) c.run.time = Math.min(0x7fffffff, (c.run.time | 0) + 1); return inner(c, [], (T, m) => T.tick(m, held)); }
     const c = clone(c0), fx = []; c.tick = (c.tick + 1) >>> 0; FX = fx;
     if (counts(c)) c.run.time = Math.min(0x7fffffff, (c.run.time | 0) + 1);
-    if ((c.scene === 'ow' || c.scene === 'card') && SM()) SM().tick(c, held, storyApi(c), fx);
+    if ((c.scene === 'ow' || c.scene === 'card') && SM()) { SM().tick(c, held, storyApi(c), fx); fameCheck(c, fx); }
     // [track-b] begin -- the evolution scene runs on ticks; the map peek's cursor pulses
     if (c.scene === 'promote' && c.promo && c.promo.phase === 'anim') { c.promo.t++; if (c.promo.t >= EVO_END) promoApply(c, fx); }
     if (c.scene === 'prepmap' && c.inner) { const g = innerGame(c); if (g) c.inner = g.tactics.tick(c.inner).model; }
@@ -2233,6 +2380,11 @@ export function createCampaign(host) {
       case 'tv': v.tv = tvView(c.tv, tvRomView(c)); return v;          // (teachy)
       case 'dex': v.dex = c.dexUi ? dexView(c.dexUi, dexCtx(c)) : null; v.zone = RID; return v;   // (dex)
       case 'tcard': v.tcard = c.run ? cardView(cardCtx(c)) : null; return v;   // (card)
+      case 'pcb': v.pcb = c.pcb ? pcBoxView(c.pcb, c.run, pcbCtx(c)) : null; v.zone = RID; return v;   // (pc)
+      case 'care': v.dc = c.dc ? dcView(c.dc, c.run, dcCtx(c)) : null; v.zone = RID; return v;   // (daycare)
+      case 'wkd': v.dc = c.wk ? wkView(c.wk, c.run, wkCtx(c)) : null; v.zone = RID; return v;   // (weekday)
+      case 'svc': v.dc = c.sv ? svView(c.sv, c.run, svCtx(c)) : null; v.zone = RID; return v;
+      case 'hof': v.fame = c.fame ? fameView(c.fame, c.run, fameText(c)) : null; v.zone = RID; return v;   // (fame)   // (weekday) drawn as the DAY-CARE's talk
       // [catch] begin
       case 'caught': {
         const U = c.caughtUi, p = U.list[U.i];
@@ -2312,13 +2464,13 @@ export function createCampaign(host) {
         // [v2] a chapter card that leads to the world map (the chapter is fought from its nodes, story_mode.js card(c, a, 'world')) is drawn over the
         // world map, as every other card is drawn over its overworld (it used to be drawn on a blank white picture)
         const bg = c.scene === 'card' && c.card && c.card.then === 'world' && !c.ow && c.run ? worldView(c, { ...v, scene: 'world', hits: [] }) : null;
-        const vv = SM() ? SM().view(c, v, { word: wordOf, lines: (t) => pagesOf(t)[0] || [t] /* [ow-wild] */ }) : v;
+        const vv = SM() ? SM().view(c, v, { word: wordOf, lines: (t) => pagesOf(t)[0] || [t] /* [ow-wild] */, hour: () => (Number.isInteger(c.hour) ? c.hour : new Date().getHours()) /* (daynight) */ }) : v;
         if (bg) { delete bg.hits; delete bg.menu; delete bg.msg; delete bg.next; delete bg.preview; delete bg.wildPrev; vv.worldBg = bg; }
         // [teach] a map with a ROM wild table: for OW_WILD_T frames after it is entered (the ROM's map-name popup's moment), while nothing runs, the box
         // of who lives here and how they are met. (integration) The view key is owWildBox -- v.owWild is the [ow-wild] encounter's intro. With
         // ENCOUNTERS on, the hint says where the ROM's wild encounters happen on this map (tall grass; anywhere in a dungeon); OFF, the world map.
         const o = c.ow;
-        if (c.scene === 'ow' && o && c.run && vv.ow && !vv.ow.msg && !vv.ow.scene && !c.owMenu && !c.owNote && !c.owWild && ((o.tick | 0) - (o.loadTick | 0)) < OW_WILD_T) {
+        if (c.scene === 'ow' && o && c.run && vv.ow && !vv.ow.msg && !vv.ow.scene && !c.owMenu && !c.owNote && !c.owWild && !c.owFish && ((o.tick | 0) - (o.loadTick | 0)) < OW_WILD_T) {
           const n = NODES.find((q) => q.wild && q.field && q.wild.group === o.map.group && q.wild.num === o.map.num);
           if (n && isOpen(n, c.run.cleared)) {
             const wi = wildInfo(n), rows = Math.min(2, Math.ceil(wi.mons.length / 5));
@@ -2406,7 +2558,7 @@ export function createCampaign(host) {
     }
     if (c.scene === 'lost' && c.battle) { run.at = c.battle.node; return { key: 'campaign', record: { run, battle: null } }; }
     if (c.scene === 'learn' && c.learn && c.learn.then === 'remind') return { key: 'campaign', record: { run, battle: null } };   // [t5] the Move Reminder's prompt (on the map)
-    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
+    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'care' /* (daycare) */, 'wkd' /* (weekday) */, 'svc' /* (services) */, 'hof' /* (fame) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
     return { key: 'campaign', record: { run, battle } };
   }
   /** The host wrote (or failed to write) the save the SAVE row asked for: SAVED, or NOT SAVED and why (F102). */
@@ -2434,5 +2586,5 @@ export function createCampaign(host) {
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
     nodeOfStage: (i, id = ORD()[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORD()[0]].region, i), setMe, setName, saved, PROF_ROWS,
-    setNick: zoned(setNickOf) /* [catch] */, battleInfo: zoned(battleInfo) /* present.js */, battleRecord: zoned(battleRecord) /* debug_report.js */ };
+    setNick: zoned(setNickOf) /* [catch] */, setBoxName: zoned(setBoxNameOf) /* (pc) */, setRaterName: zoned(setRaterNameOf) /* (services) */, battleInfo: zoned(battleInfo) /* present.js */, battleRecord: zoned(battleRecord) /* debug_report.js */ };
 }

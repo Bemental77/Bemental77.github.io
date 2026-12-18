@@ -1051,7 +1051,7 @@ evolving!" and the member stays as it was (as in the ROM). A or START skips the 
 Which evolution is offered when (promote.js; SoulGold method numbers, the Kanto zone's FireRed methods mapped the same way):
 - **LEVEL** (a level-up evolution with a level): at every level-up at or above that level. Its other ROM conditions (Tyrogue's Attack vs Defense,
   gender ...) are not checked: every form the level allows is offered and the player chooses.
-- **FRIEND** (a level-up evolution with no level: friendship, time of day, a known move, a place, beauty): at every level-up at or above **level 20**.
+- **FRIEND** (a level-up evolution with no level: friendship, time of day, a known move, a place, beauty): at every level-up at or above **level 20**. (v1.1.25, "Friendship") One that asks for friendship (SoulGold's condition [3, 160]; FireRed's 220) is offered at a level-up once the member's own friendship reaches that number, at any level, and never before. (v1.1.28, "Day and night") In Johto, one that asks for a time of day (SoulGold's condition [1, t] / [2, t]: Espeon by day, Umbreon at night) is offered only at that time, by the device's clock; this holds for a level, item or held-item evolution with such a condition too.
   A held-item condition in the ROM entry is kept (the member must hold that item, which is used up).
 - **TRADE**: with a held item in the ROM entry, at a level-up while holding it (the item is used up); without one, at every level-up at or above
   **level 36** (there is no second player to trade with).
@@ -1274,6 +1274,141 @@ No rule of play changes and no save schema changes: the card reads the run (mone
 
 Test: `node tools/pokemonTactics_card_test.mjs`.
 
+## The PC (2026-12-18, v1.1.23; owner: "why the fuck are you skipping all the good menus and options and accessibilities that the roms have?")
+
+No rule of play changes and no save schema changes: `run.box` keeps every stored Pokemon (at most BOX_MAX = 420), each now with optional
+`bx` / `slot` (its box and place), and the optional `run.boxes` = { cur, names[14], walls[14] } (progress.js checks them; a save without them
+reads as the games' new PC). `js/storage.js` (the boxes), `js/pcbox.js` (the screen's state machine), `js/pcbox_rom.js` (the ROM pieces),
+`js/pcbox_screen.js` (the drawing).
+
+| | Rule | Source |
+|---|---|---|
+| Where it is | the PC row (the ROM's "Move Pokemon") in a Pokemon Center town's node menu; the old BOX row is gone (one storage system); B or CLOSE BOX close it back on that row | ROM word; **site choice** (one row) |
+| The boxes | 14 boxes of 30 places (6 x 5); a box's name is the ROM's word and its number (SoulGold `Box` at `0xF0A2E0`, Ultra Violet `BOX` at `0x4186CD`) until NAME sets one (8 letters, the text entry) | FireRed / Emerald storage system |
+| A catch or an old save's box | takes the first free place from the box shown last on | FireRed (a catch goes to the current box, then the next) |
+| The wallpapers | the zone ROM's own: SoulGold's 40 (table `0xF0DAB4`, 12 bytes each, smol: HEART .. POKeATHLON), Ultra Violet's 16 (`0x3D2A10`, LZ77: FOREST .. SIMPLE); a new box n gets FOREST, CITY, DESERT, SAVANNA by n % 4; WALLPAPER lists every name, the box showing the one under the cursor | ROM; FireRed's reset |
+| The words | the ROM's menu words (SoulGold `0xF0A6C4`, Ultra Violet `0x3D353C`: MOVE, WITHDRAW, STORE, RELEASE, CANCEL, JUMP, WALLPAPER, NAME, PLACE, SHIFT) and lines (SoulGold `0xF20278`, Ultra Violet `0x3CEA88`) | ROM |
+| A on a Pokemon | MOVE / WITHDRAW / RELEASE / CANCEL (a boxed one); MOVE / STORE / CANCEL (a party member); "What do you want to do?" | FireRed |
+| MOVE | picks it up; A on an empty place puts it down (PLACE), on another Pokemon changes them (SHIFT: the other is then held), in any box or the party; B puts a held one back | FireRed |
+| Refused | a full party ("Your party's full!"), a full box ("The BOX is full."), the last party member ("That's your last POKeMON!"), closing while holding ("You're holding a POKeMON!") | ROM lines |
+| RELEASE | asked ("Release this POKeMON?", the cursor on NO); YES: "... was released." then "Bye-bye, ...!"; a party member is not released here | ROM lines; **site choice** (NO first; party members stay) |
+| PARTY POKeMON / CLOSE BOX | buttons under the picture (the ROM draws them as pictures, so their words are the site's) | **site choice** |
+
+Test: `node tools/pokemonTactics_pc_test.mjs`.
+
+## The Day Care (2026-12-18, v1.1.24; owner: "get to fucking work there is so fucking much to add")
+
+No save schema change: the optional `run.care` = { mons: [{ m, lv }], steps, egg } (the Pokemon left there, each with its level when left;
+the steps toward the next Egg check; an Egg waiting) and `run.eggs` = [{ species, left }] (the Eggs carried, at most 6). progress.js checks
+both. `js/daycare.js` (the rules), `js/daycare_menu.js` (the talk), `js/daycare_screen.js` (the drawing).
+
+| | Rule | Source |
+|---|---|---|
+| Where it is | a DAY-CARE row in the node menu of the road whose ROM maps hold the Day-Care house: Johto's Route 34 (map 22/5), Kanto's Route 5 | ROM maps; the row's word is the site's (the house's sign) |
+| Johto | two Pokemon; the Day-Care Lady and Man (SoulGold's Emerald script lines from `0x338502`) | Emerald / HGSS |
+| Kanto | one Pokemon, no Eggs; FireRed's Route 5 Day-Care Man (Ultra Violet lines from `0x19DD66`) | FireRed (its Eggs are on Four Island) |
+| Steps | each road walked on the world map counts 128 steps | **site choice** (the map is nodes, not tiles) |
+| Growing | 1 EXP a step; no evolution there; a move learned with four known pushes the oldest out | Emerald `daycare.c` |
+| Taking it back | $100 + $100 for each level grown; it comes back healed; refused with a full party ("Your Pokemon team is full ...") or too little money | Emerald / FireRed |
+| An Egg | every 256 steps, two Pokemon left together make one at their compatibility in percent: the same species 50, two species with an egg group in common 20, with Ditto 20 (the player's own: one trainer ID); never with an Undiscovered Pokemon, two Dittos, two of one gender, or a genderless one without Ditto. The Egg is the first of the mother's line (with Ditto: the other parent's) | Emerald `daycare.c` |
+| The Egg offered | before anything else: "Ah, it's you! ... You do want it, yes?"; YES carries it ("... received the Egg from the Day-Care Man."); NO leaves it there to be offered again | ROM lines; **site choice** (NO keeps it) |
+| Hatching | after the species' egg cycles x 256 steps, at level 5, into the party (the PC when the party is full), with the ROM's "... hatched from the Egg!" on the map; no wild Pokemon on that arrival | Emerald; **site choice** (Eggs are carried apart from the party) |
+
+Test: `node tools/pokemonTactics_daycare_test.mjs`.
+
+## Friendship (2026-12-18, v1.1.25; owner: "get to fucking work there is so fucking much to add")
+
+Each Pokemon has its own friendship, 0 .. 255 (optional `member.fr`; a member without one has its species' ROM base friendship: SoulGold's
+table gives 50 to Pichu, for one). progress.js `friendOf` / `friendAdd`, promote.js, `js/friend_rom.js` (the raters).
+
+| | Rule | Source |
+|---|---|---|
+| A level gained | +5 below 100, +3 below 200, +2 from 200 (not in the Day-Care) | pokeemerald `sFriendshipEventModifiers` |
+| Walking | each road walked on the world map is 128 steps: each party member +1, half the time | pokeemerald (every 128 steps, `Random() & 1`); **site choice** (a road is 128 steps) |
+| A faint | a member down at the end of a won battle: -1, or -5 / -5 / -10 when the strongest foe was 30+ levels above it | pokeemerald `AdjustFriendshipOnBattleFaint` (the foe that knocked it out; **site choice**: the strongest foe) |
+| Friendship evolutions | Pichu, Cleffa, Igglybuff, Golbat, Chansey, Togepi, Johto's Eevee (Espeon, Umbreon, Sylveon), ...: offered at a level-up once friendship reaches the ROM's number (SoulGold: its condition, 160; Ultra Violet: FireRed's 220), at any level; a Fairy move is not checked, as before (the player chooses); the time of day is ("Day and night") | ROM; "Promotion" |
+| The raters | the first Pokemon rated in the ROM's seven lines (0; 1-49; 50-99; 100-149; 150-199; 200-254; 255): Johto at Goldenrod City (SoulGold `0x2DCF6B` ..), Kanto by DAISY in Pallet Town (FireRed's "Your POKeMON grow to love you ...", `0x18D9A5`, her lines `0x18DA16` ..); the row's word FRIENDSHIP is the site's | ROM lines |
+| An older save | its Pokemon start at their species' base friendship | **site choice** |
+
+Test: `node tools/pokemonTactics_friend_test.mjs`.
+
+## The Weekday family (2026-12-18, v1.1.26; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's seven brothers and sisters (Monica, Tuscany, Wesley, Arthur, Frieda, Santos, Sunny), each with a row under their ROM name on the
+road the ROM's notice names (`0x3BFEB7`: "Monday, Monica / Route 40 ..."). `js/weekday.js`; the talk is drawn in the DAY-CARE's windows.
+
+| | Rule | Source |
+|---|---|---|
+| Where | Monica Route 40, Tuscany Route 29, Wesley Lake of Rage, Arthur Route 36, Frieda Route 32, Santos Blackthorn City, Sunny Route 37 | the ROM's notice |
+| The talk | their intro; the ROM's day list (Sunday .. Saturday, CANCEL); the right day: their line, the ROM's "obtained" line with the item, what it does; a wrong day: their own line ("Not that one."); B or CANCEL ends it | SoulGold v1.1.1's scripts (multichoice `0x73`, a compare of the choice); every line the ROM's |
+| The gift | once each, into the bag: Sharp Beak, Silk Scarf, Black Belt, Hard Stone, Poison Barb, Spell Tag, Magnet (the ROM's item names) | each script's `giveitem` |
+| The clock | none: this ROM's scripts check no clock (they stand there every day; the guess is the game) | the scripts |
+| Kanto | none (Ultra Violet has no Weekday family) | |
+| The save | `run.wk`: one bit each (0 .. 127) | **site choice** |
+
+Test: `node tools/pokemonTactics_weekday_test.mjs`.
+
+## The Name Rater and the Move Deleter (2026-12-18, v1.1.27; owner: "get to fucking work there is so fucking much to add")
+
+The ROMs' two houses that change a Pokemon you already have: a NAME RATER row (Goldenrod City; Lavender Town in Kanto) and a MOVE DELETER row
+(Blackthorn City; Fuchsia City in Kanto). `js/services.js`; the talk is drawn in the DAY-CARE's windows, the new name typed in the nickname entry.
+
+| | Rule | Source |
+|---|---|---|
+| Name Rater | his intro, "Which POKeMON should I rate?", the party, his offer ("... a better name?"); YES opens the nickname entry (10 letters); a new name: his "better name" line; the same name, or none typed: his "same" line; NO or B: his goodbye | SoulGold v1.1.1 and Ultra Violet's scripts; every line the ROM's |
+| The name | the species' own name, or an empty name, takes the nickname off | **site choice** |
+| Move Deleter | his intro, the party, "Which move should be forgotten?" with the Pokemon's moves and CANCEL, his "Hm! ... forget?" line; YES: the move is gone, his "done" line; a Pokemon that knows one move: his "only one move" line | the ROMs' scripts |
+| Which moves | any move, HMs too (SoulGold's line that keeps Surf is not used) | **site choice** |
+| PP | the moves kept keep their PP | **site choice** |
+| The save | the member's own nickname and move list, as before (no new field) | |
+
+Test: `node tools/pokemonTactics_services_test.mjs`.
+
+## Day and night (2026-12-18, v1.1.28; owner: "get to fucking work there is so fucking much to add")
+
+Johto's clock is the device's: SoulGold's time of day (`wild_ow.js` timeOfDay: morning 4:00-9:59, day 10:00-19:59, night 20:00-3:59), the
+same block that already picks the ROM's wild tables. `js/daynight.js`.
+
+| | Rule | Source |
+|---|---|---|
+| The light | outdoors in Johto (a town, a city, a route, the sea: the map header's type), the map, its people and the player are drawn in the time's light: morning warm, day as the ROM draws it, night dark blue; the message box and every menu keep their colours; indoors, caves and Kanto keep the ROM's colours | **site choice** (the ROM's own lighting code is not run; the colours are this site's) |
+| Evolutions | a SoulGold evolution with a time-of-day condition is offered only at that time: Espeon, Lucario, Roselia, Tyrantrum, Happiny's Chansey by day or morning; Umbreon, Chimecho, Gliscor, Weavile, Aurorus at night; Dewott, Bergmite, Dartrix, Rockruff, Cosmoem take the form of the time; an evening condition (the dusk Rockruff) is not checked (the ROM's wild tables have no evening) | SoulGold v1.1.1's evolution table: condition `[1, t]` the time is t, `[2, t]` it is not (INFERRED from the species that carry them) |
+| Kanto | none: Ultra Violet (FireRed) has no clock | |
+
+Test: `node tools/pokemonTactics_daynight_test.mjs`.
+
+## The Hall of Fame (2026-12-18, v1.1.29; owner: "get to fucking work there is so fucking much to add")
+
+Each time the story reaches the Hall of Fame (the `hall-of-fame` beat, both zones), the party that entered it is recorded; every Pokemon Center
+then has the PC's HALL OF FAME row (FireRed's PC option), which shows the records again. `js/fame.js`.
+
+| | Rule | Source |
+|---|---|---|
+| The record | the party (at most 6): each Pokemon's species, level and name; the newest 50 kept | FireRed's HALL_OF_FAME_MAX_TEAMS (50) |
+| The row | at every Pokemon Center once there is a record, named by the ROM ("Hall of Fame"; Ultra Violet "HALL OF FAME") | SoulGold v1.1.1 / Ultra Violet text |
+| The viewer | "Hall of Fame No. n" (the ROM's line), the Pokemon's front picture, its name and level, the party's icons; LEFT / RIGHT, A or a tap: the Pokemon; UP / DOWN or L / R: the record; B: back | **site choice** (drawn in the credits' look; the ROM's own screen is not run) |
+| The save | `run.hof`: [{ mons: [{ species, level, name }] }] | **site choice** |
+
+Test: `node tools/pokemonTactics_fame_test.mjs`.
+
+## Fishing (2026-12-18, v1.1.30; owner: "get to fucking work there is so fucking much to add")
+
+Once the story's own ROM script has given a rod (SoulGold: an Old Rod, Good Rod or Super Rod into the story's items; Ultra Violet the same),
+A facing water casts it. Read from each ROM's own fishing task (its step table: SoulGold 0x5C8DE4, Ultra Violet 0x35B8CC). `js/fishing.js`.
+
+| | Rule | Source |
+|---|---|---|
+| The rod | the best rod held (Super, then Good, then Old): SoulGold items 711 / 712 / 713, Ultra Violet 262 / 263 / 264 | ROM items |
+| Casting | A facing water when nothing there answers the ROM's own A (no person, no sign); the ROM uses the rod from the BAG or SELECT, which are not drawn for this | **site choice** |
+| The dots | after 60 frames, a dot every 20 frames, 4 to 10 of them (rand % 10 + 4, at most 10); A while they show does nothing | ROM (both) |
+| The bite | none on a map with no fishing table ("Not even a nibble..."); SoulGold: 25 / 50 / 75 % by rod (Old / Good / Super), twice that (at most 100) when the lead has Suction Cups or Sticky Hold; Ultra Violet: 50 % (Random() & 1) | ROM (both) |
+| Reeling in | SoulGold: "Oh! A bite!" under the dots, then A, with no time limit; Ultra Violet: no press, straight to the hook. Both ROMs skip the third game's reel window and its extra rounds | ROM (both) |
+| The hook | "A Pokemon's on the hook!" (the ROM's line), then the wild battle's intro as in the grass: a Pokemon from the map's fishing table, the rod's slots at the ROM's odds (Old 0-1, Good 2-4, Super 5-9), its level within the slot's range | ROM |
+| ENCOUNTERS and Repel | fishing is not a random encounter: neither changes it | **site choice** |
+| The player | the player's sprite stays the walking one (no rod drawn) | **site choice** |
+
+Test: `node tools/pokemonTactics_fish_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1303,6 +1438,14 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   ("The window that grows", rule feature `win2`); a list that would cover the unit moves the map instead (no rule changes).
 - **v1.1.18**: the POKeDEX ("The Pokedex"; no rule changes).
 - **v1.1.22**: the TRAINER CARD ("The trainer card"; no rule changes).
+- **v1.1.23**: THE PC ("The PC"; no rule changes).
+- **v1.1.24**: the DAY-CARE ("The Day Care"; no rule changes in battle).
+- **v1.1.25**: FRIENDSHIP ("Friendship"): a friendship evolution waits for the Pokemon's friendship, not level 20 ("Promotion").
+- **v1.1.26**: the WEEKDAY FAMILY ("The Weekday family"; no rule changes in battle).
+- **v1.1.27**: the NAME RATER and the MOVE DELETER ("The Name Rater and the Move Deleter"; no rule changes in battle).
+- **v1.1.28**: DAY AND NIGHT ("Day and night"): a time-of-day evolution waits for its time ("Promotion").
+- **v1.1.29**: the HALL OF FAME's records ("The Hall of Fame"; no rule changes in battle).
+- **v1.1.30**: FISHING with the ROM's rods ("Fishing"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

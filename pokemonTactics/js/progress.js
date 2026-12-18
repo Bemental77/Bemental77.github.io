@@ -39,6 +39,7 @@
 
 import { levelUpMoves } from './units.js';
 import { limitFor, DEPLOY_MAX } from './deploy_limit.js';   // [deploy5]
+import { fameOk } from './fame.js';                           // (fame)
 
 export const SAVE_SCHEMA = 10;                              // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track); 8 = the Route 22 / Johto friend stage order (story track)
 //                                                             9 = [ow-wild] a wild battle may be an overworld encounter (battle.owf) and a story state may keep its wild-step state (S.wild);
@@ -312,6 +313,21 @@ export function reminderMoves(pack, m) {
  *   [t5] a member with its OWN move list learns each new ROM level-up move into a free slot; with four already the move is ASKED (ask: [move ids]:
  *        the campaign's learn prompt, the ROM's lines); a member without a list knows the newest four, as before.
  */
+// (friend) begin -- FRIENDSHIP (RULES.md "Friendship"): member.fr 0..255 (optional; none = the species' ROM base friendship), raised and lowered
+// by the games' events (pokeemerald AdjustFriendship, sFriendshipEventModifiers: the first number below 100 friendship, the second below 200, the
+// third from 200): a level gained +5 / +3 / +2, 128 steps walked +1 (half the time), a faint -1 (-5 / -5 / -10 when the foe is 30+ levels above).
+export const FRIEND_EVENT = Object.freeze({ level: Object.freeze([5, 3, 2]), walk: Object.freeze([1, 1, 1]), faint: Object.freeze([-1, -1, -1]), faintLarge: Object.freeze([-5, -5, -10]) });
+export const FRIEND_MAX = 255;
+/** a member's friendship (its own, or its species' ROM base friendship; 70, the games' usual base, when the pack has none) */
+export function friendOf(pack, m) { if (Number.isInteger(m.fr)) return m.fr; const b = (pack.species[m.species] || {}).friendship; return Number.isInteger(b) ? b : 70; }
+/** a member with an event's friendship change (a new member; the input is never changed) */
+export function friendAdd(pack, m, ev, times = 1) {
+  const t = FRIEND_EVENT[ev]; if (!t) return m;
+  let f = friendOf(pack, m);
+  for (let i = 0; i < times; i++) f = Math.max(0, Math.min(FRIEND_MAX, f + t[f < 100 ? 0 : f < 200 ? 1 : 2]));
+  return { ...m, fr: f };
+}
+// (friend) end
 export function gainExp(pack, member, exp, opts = null) {
   const m = { ...member, exp: member.exp + Math.max(0, exp | 0) };
   const levels = [], evolved = [], learned = [], ask = [];
@@ -322,6 +338,7 @@ export function gainExp(pack, member, exp, opts = null) {
   if (own) { m.moves = m.moves.slice(); m.pp = Array.isArray(m.pp) && m.pp.length === m.moves.length ? m.pp.slice() : m.moves.map((id) => maxPpOf(pack, id)); }
   while (m.level < 100 && m.exp >= expAt(pack, m.species, m.level + 1)) {
     m.level++; levels.push(m.level);
+    if (!(opts && opts.friend === false)) m.fr = friendAdd(pack, m, 'level').fr;   // (friend) a level gained (not in the Day-Care)
     const to = opts && opts.everstone ? null : evolutionAt(pack, m.species, m.level);
     if (to !== null && !(opts && opts.hold)) { evolved.push({ from: m.species, to, level: m.level }); m.species = to; }
     if (own) for (const id of learnAt(pack, m.species, m.level)) {
@@ -382,6 +399,7 @@ function okMember(pack, m) {
     && (m.hp === undefined || isInt(m.hp, 1, 9999))
     && (m.held === undefined || m.held === 0 || okItem(pack, m.held))
     && (m.nick === undefined || (typeof m.nick === 'string' && m.nick.length >= 1 && m.nick.length <= NICK_MAX))   // [mart] schema 6
+    && (m.bx === undefined || isInt(m.bx, 0, 13)) && (m.slot === undefined || isInt(m.slot, 0, 29))                 // (pc) its PC place (storage.js; optional)
     && okGenes(pack, m);                                                                                            // [t5]
 }
 // [t5] the optional gene / move / status fields (each checked only when present)
@@ -389,7 +407,7 @@ const okStat6 = (o, hi) => !!o && typeof o === 'object' && !Array.isArray(o) && 
 function okGenes(pack, m) {
   return (m.iv === undefined || okStat6(m.iv, 31)) && (m.ev === undefined || (okStat6(m.ev, EV_MAX) && STATK.reduce((a, k) => a + (m.ev[k] | 0), 0) <= EV_TOTAL))
     && (m.nature === undefined || isInt(m.nature, 0, 24)) && (m.gender === undefined || m.gender === 'M' || m.gender === 'F' || m.gender === '-')
-    && (m.ability === undefined || isInt(m.ability, 0, 2))
+    && (m.ability === undefined || isInt(m.ability, 0, 2)) && (m.fr === undefined || isInt(m.fr, 0, FRIEND_MAX))   // (friend)
     && (m.moves === undefined || (Array.isArray(m.moves) && m.moves.length >= 1 && m.moves.length <= 4 && new Set(m.moves).size === m.moves.length && m.moves.every((id) => isInt(id, 1, 65535) && !!pack.moves[id])))
     && (m.pp === undefined || (Array.isArray(m.moves) && Array.isArray(m.pp) && m.pp.length === m.moves.length && m.pp.every((v, k) => isInt(v, 0, Math.max(64, maxPpOf(pack, m.moves[k]))))))
     && (m.st === undefined || isInt(m.st, 0, 7)) && (m.sc === undefined || isInt(m.sc, 0, 15));
@@ -400,6 +418,23 @@ export function validDex(pack, d) { return !!d && typeof d === 'object' && !Arra
 function okCatchFields(pack, run, world) {
   if (run.money !== undefined && !isInt(run.money, 0, MONEY_CAP)) return false;
   if (run.box !== undefined && !(Array.isArray(run.box) && run.box.length <= BOX_MAX && run.box.every((m) => okMember(pack, m)))) return false;
+  if (run.boxes !== undefined) {                                                 // (pc) the boxes' record (storage.js; optional): the box shown, the names, the wallpapers
+    const B = run.boxes;
+    if (!B || typeof B !== 'object' || Array.isArray(B)) return false;
+    if (B.cur !== undefined && !isInt(B.cur, 0, 13)) return false;
+    if (B.names != null && !(Array.isArray(B.names) && B.names.length === 14 && B.names.every((x) => typeof x === 'string' && x.length <= 8))) return false;
+    if (B.walls != null && !(Array.isArray(B.walls) && B.walls.length === 14 && B.walls.every((w) => isInt(w, -1, 63)))) return false;
+  }
+  if (run.care !== undefined) {                                                  // (daycare) the Day-Care's Pokemon (daycare.js; optional): at most two, each with its level when left
+    const C = run.care;
+    if (!C || typeof C !== 'object' || Array.isArray(C)) return false;
+    if (!Array.isArray(C.mons) || C.mons.length > 2 || !C.mons.every((cm) => cm && okMember(pack, cm.m) && isInt(cm.lv, 1, 100) && cm.lv <= cm.m.level)) return false;
+    if (C.steps !== undefined && !isInt(C.steps, 0, 1e9)) return false;
+    if (C.egg != null && !(C.egg && isInt(C.egg.species, 1, 65535) && pack.species[C.egg.species])) return false;
+  }
+  if (run.eggs !== undefined && !(Array.isArray(run.eggs) && run.eggs.length <= 6 && run.eggs.every((e) => e && isInt(e.species, 1, 65535) && !!pack.species[e.species] && isInt(e.left, 1, 1e9)))) return false;   // (daycare) the Eggs carried
+  if (run.wk !== undefined && !isInt(run.wk, 0, 127)) return false;            // (weekday) the Weekday family's gifts given (weekday.js; optional): one bit each
+  if (run.hof !== undefined && !fameOk(run.hof)) return false;                // (fame) the Hall of Fame's records (fame.js; optional)
   if (run.dex !== undefined && !validDex(pack, run.dex)) return false;
   if (run.repel !== undefined && !isInt(run.repel, 0, REPEL_MAX)) return false;
   if (run.center !== undefined && (typeof run.center !== 'string' || (world && !world.ids.includes(run.center)))) return false;

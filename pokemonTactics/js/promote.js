@@ -9,20 +9,26 @@
 //            chooses (the branch choice).
 //   FRIEND   a level-up evolution with no level (friendship, time of day, a known move, a place, beauty: SoulGold method 1 with param 0, FireRed 1-3,
 //            15): offered at every level-up at or above PROMOTE.friendLevel. A held-item condition (SoulGold [7, item]) is kept: the member must hold it.
+//            (friend) One that asks for friendship (SoulGold's condition [3, n]; FireRed 1-3: 220) is offered at a level-up once the member's
+//            friendship (progress.js friendOf) reaches it, at any level.
 //   TRADE    a trade evolution (SoulGold 2, FireRed 5 / 6): with a held-item condition, offered at a level-up while the member holds that item; without
 //            one, at every level-up at or above PROMOTE.tradeLevel. (No second player to trade with: the level stands in for the trade.)
 //   ITEM     a use-an-item evolution (SoulGold 3, FireRed 7: the stones): offered when that item is used on the member from the BAG.
 //   A held item an evolution names is used up by it (as the ROM's trade-with-item evolution takes it). CANCEL (B during the scene) keeps the member as
 //   it is; a level / friend / trade evolution is offered again at its next level-up (the ROM's rule), an item is not used up.
 //
-//   optionsAt(pack, member, bag?)         -> [{ target, how, held?, item? }] what a level-up at member.level offers (deduplicated by target; an ITEM
+//   optionsAt(pack, member, bag?, tod?)   -> [{ target, how, held?, item? }] what a level-up at member.level offers (deduplicated by target; an ITEM
 //                                            evolution whose item the bag holds is offered too, and uses one up)
-//   optionsFor(pack, member, itemId)      -> [{ target, how: 'item', item }] what using itemId on the member offers
+//   optionsFor(pack, member, itemId, tod?) -> [{ target, how: 'item', item }] what using itemId on the member offers
+//   (daynight) tod: the time of day (wild_ow.js timeOfDay); a SoulGold evolution with a time-of-day condition is offered only at that time
 //   evoItems(pack, species)               -> the item ids that evolve that species (the BAG's USE)
 //   romLines(rom)                         -> { evolving(a), stopped(a), done(a, b) } the ROM's evolution lines (found in the ROM at run time) or null
 // Pure ES module: no DOM, no clock, no randomness.
 
 import { defaultCodec } from '../../pokemonarena/js/charset.js';
+import { friendOf } from './progress.js';   // (friend)
+/** (friend) FireRed's friendship evolutions need 220 (pokefirered GetEvolutionTargetSpecies: friendship >= 220) */
+export const FRLG_FRIEND = 220;
 
 export const PROMOTE = Object.freeze({ friendLevel: 20, tradeLevel: 36 });
 /** The scene's timeline in ticks (60 a second): the old form, its flash to white, the flashing between the two forms (the ROM's evolution scene:
@@ -39,29 +45,42 @@ function kindOf(pack, e) {
     if (m === 1) return { how: 'level', level: e.param | 0 };
     const f = m - 100;
     if ([8, 9, 10, 11, 12, 13, 14].includes(f)) return { how: 'level', level: e.param | 0 };
-    if ([1, 2, 3, 15].includes(f)) return { how: 'friend' };
+    if ([1, 2, 3].includes(f)) return { how: 'friend', min: FRLG_FRIEND };            // (friend) FireRed's EVO_FRIENDSHIP (/ _DAY / _NIGHT): 220
+    if (f === 15) return { how: 'friend' };
     if (f === 5) return { how: 'trade' };
     if (f === 6) return { how: 'trade', held: bridge[e.param] | 0 };
     if (f === 7) return { how: 'item', item: bridge[e.param] | 0 };
     return null;
   }
-  if (m === 1) return e.param > 0 ? { how: 'level', level: e.param | 0 } : { how: 'friend', held };
-  if (m === 2) return { how: 'trade', held };
-  if (m === 3) return { how: 'item', item: e.param | 0 };
-  return null;
+  const frC = cond.find((c) => Array.isArray(c) && c[0] === 3);                // (friend) SoulGold's friendship condition [3, the friendship it needs]
+  // (daynight) SoulGold's time-of-day conditions: [1, t] the time of day is t, [2, t] it is not (Umbreon [1, 3] at night, Espeon [2, 3] by day;
+  // t is wild_ow.js timeOfDay's block, 3 night). INFERRED from the species that carry them (Umbreon, Chingling, Gligar, Sneasel: [1, 3];
+  // Espeon, Riolu, Budew, Happiny: [2, 3]).
+  const tC = cond.find((c) => Array.isArray(c) && (c[0] === 1 || c[0] === 2));
+  const time = tC ? (tC[0] === 1 ? { is: tC[1] | 0 } : { not: tC[1] | 0 }) : null;
+  const k = m === 1 ? (e.param > 0 ? { how: 'level', level: e.param | 0 } : frC ? { how: 'friend', held, min: frC[1] | 0 } : { how: 'friend', held })
+    : m === 2 ? { how: 'trade', held } : m === 3 ? { how: 'item', item: e.param | 0 } : null;
+  if (k && time) k.time = time;
+  return k;
+}
+/** (daynight) a ROM time-of-day condition against the time of day `tod` (null: no clock, not checked, as before) */
+function timeOk(k, tod) {
+  if (!k.time || !Number.isInteger(tod)) return true;
+  if (![0, 1, 3].includes('is' in k.time ? k.time.is : k.time.not)) return true;   // a block timeOfDay never gives (2, the dusk Rockruff's evening): not checked
+  return 'is' in k.time ? tod === k.time.is : tod !== k.time.not;
 }
 
-export function optionsAt(pack, member, bag = null) {
+export function optionsAt(pack, member, bag = null, tod = null) {
   const sp = pack.species[member.species], out = [], seen = new Set();
   if (!sp) return out;
   const L = member.level | 0, holding = member.held | 0;
   for (const e of sp.evolutions || []) {
     if (!pack.species[e.target] || seen.has(e.target)) continue;
     const k = kindOf(pack, e);
-    if (!k) continue;
+    if (!k || !timeOk(k, tod)) continue;                                        // (daynight)
     let ok = false;
     if (k.how === 'level') ok = k.level > 0 && L >= k.level;
-    else if (k.how === 'friend') ok = k.held ? holding === k.held : L >= PROMOTE.friendLevel;
+    else if (k.how === 'friend') ok = k.held ? holding === k.held : k.min > 0 ? friendOf(pack, member) >= k.min : L >= PROMOTE.friendLevel;   // (friend) its friendship, where the ROM asks for it
     else if (k.how === 'trade') ok = k.held ? holding === k.held : L >= PROMOTE.tradeLevel;
     else if (k.how === 'item') ok = !!bag && k.item > 0 && (bag[k.item] | 0) > 0;          // a stone the bag holds is offered at the level-up too
     if (!ok) continue;
@@ -70,13 +89,13 @@ export function optionsAt(pack, member, bag = null) {
   }
   return out;
 }
-export function optionsFor(pack, member, itemId) {
+export function optionsFor(pack, member, itemId, tod = null) {
   const sp = pack.species[member.species], out = [], seen = new Set();
   if (!sp || !(itemId > 0)) return out;
   for (const e of sp.evolutions || []) {
     if (!pack.species[e.target] || seen.has(e.target)) continue;
     const k = kindOf(pack, e);
-    if (k && k.how === 'item' && k.item === itemId) { seen.add(e.target); out.push({ target: e.target, how: 'item', item: itemId }); }
+    if (k && k.how === 'item' && k.item === itemId && timeOk(k, tod)) { seen.add(e.target); out.push({ target: e.target, how: 'item', item: itemId }); }
   }
   return out;
 }
