@@ -198,6 +198,8 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
       slot.open({ id: 'name', title: word('yourName'), value: e.value || '', max: NAME_MAX, charset: 'name' }, (res) => { done = { res, thenSave: !!e.thenSave }; return []; });
     } else if (e.type === 'nickEntry') {                                                     // [catch] a catch's nickname (the CAUGHT screen)
       slot.open({ id: 'nick', title: word('cNickname'), value: e.value || '', max: e.max || 10, charset: 'name' }, (res) => { done = { res, nick: true }; return []; });
+    } else if (e.type === 'raterEntry') {                                                    // (services) the Name Rater's new nickname
+      slot.open({ id: 'rater', title: word('cNickname'), value: e.value || '', max: 10, charset: 'name' }, (res) => { done = { res, rater: true }; return []; });
     } else if (e.type === 'boxNameEntry') {                                                  // (pc) a box's NAME
       slot.open({ id: 'boxname', title: word('pcBoxName'), value: e.value || '', max: e.max || 8, charset: 'name' }, (res) => { done = { res, boxName: true }; return []; });
     }
@@ -208,6 +210,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     if (!done) return { model: c, effects: [] };
     const d = done; done = null;
     if (d.nick) { const r = C.setNick(c, d.res.ok ? d.res.value : ''); return { model: r.model, effects: [{ type: 'nickDone', value: d.res.ok ? d.res.value : '' }, ...r.effects] }; }   // [catch] (cancel = no nickname)
+    if (d.rater) return C.setRaterName(c, d.res.ok ? d.res.value : null);   // (services) (cancel: the goodbye line)
     if (d.boxName) return d.res.ok ? C.setBoxName(c, d.res.value) : { model: c, effects: [] };   // (pc) (cancel = the name as it was)
     if (!d.res.ok) return { model: c, effects: [{ type: 'nameCancel' }] };
     const r = C.setName(c, d.res.value, d.thenSave);
