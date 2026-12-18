@@ -1943,7 +1943,7 @@ export function createTactics(env) {
       // [tracker] begin -- also kept clear: the mark to reach / hold (the goal the tracker names), and the units of the action being played: a walk's whole
       // path (so the tag does not hop corners mid-walk) and the walker as drawn, a strike's attacker and target, a faint / drain / stat change's unit.
       const ob = s.objective;
-      if (ob && (ob.kind === 'seize' || ob.kind === 'defend') && Number.isInteger(ob.cell) && ob.cell >= 0) { const p = screenOf(m, ob.cell); keep.push({ x: p.x, y: p.y, w: CELL, h: CELL }); }
+      if (ob && (ob.kind === 'seize' || ob.kind === 'defend' || ob.kind === 'hill' /* [vsmodes] */) && Number.isInteger(ob.cell) && ob.cell >= 0) { const p = screenOf(m, ob.cell); keep.push({ x: p.x, y: p.y, w: CELL, h: CELL }); }
       if (a && a.k === 'walk' && Array.isArray(a.path)) for (const c of a.path) if (c >= 0) keep.push(cellBox(c));
       if (a && ['strike', 'walk', 'faint', 'drain', 'statfx', 'snap', 'hold'].includes(a.k)) {
         for (const id of [a.unit, a.target]) {
@@ -1967,8 +1967,8 @@ export function createTactics(env) {
       const at = freeOf(keep) || (foeTop ? null : freeOf(keep.filter((k) => k.win))) || null;
       const peekLine = m.mode === 'peek' && idle ? word('foeRange') : null;      // a foe's reach on show: the tag says whose range it is
       if (at) v.turnTag = { side: rel(s.phase), place: at[1] ? 'top' : 'bottom', left: at[0], y: at[1] ? topY : VIEW_H - 10 - T.h, w: T.w, foes: word('foesTag', { n: foes }), peek: !!peekLine, lines: VS
-        ? (s.phase === ME ? [word('vsYourTurn'), peekLine || word('squadReady', { a: rdy, b: mine.length })] : [word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
-        : [trk ? trk.turn : word('turn', { n: s.turn }), peekLine || (s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy'))] };
+        ? (s.phase === ME ? [word('vsYourTurn'), peekLine || word('squadReady', { a: rdy, b: mine.length })] : [s.objective && s.objective.kind === 'timed' ? G.turnWord(s, s.turn) /* [vsmodes] TURN a/5 */ : word('turn', { n: s.turn }), word('vsTurnOf', { n: FOE_NO })])   // VERSUS: whose turn, by name
+        : [trk ? trk.turn : s.objective && s.objective.kind === 'timed' ? G.turnWord(s, s.turn) /* [vsmodes] PRACTICE */ : word('turn', { n: s.turn }), peekLine || (s.phase === ME ? word('readyCount', { a: rdy, b: mine.length }) : word('enemy'))] };
       if (v.turnTag) { v.turnTag.topY = topY; v.turnTag.avoid = keep.filter((k) => !k.win).map((k) => ({ x: k.x, y: k.y, w: k.w, h: k.h })); }   // [uiclear] place.js keeps the tag off these too (the mark, the acting units)
       if (trk && v.turnTag) { v.turnTag.goal = trk.goal; v.turnTag.h = T.h; }                // [tracker] the objective, over the TURN (a/b) and FOES line
     }

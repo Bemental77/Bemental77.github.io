@@ -32,10 +32,10 @@ const sends = (fx) => (fx || []).filter((e) => e.type === 'send').map((e) => e.m
 /** Deliver every 'send' in fx from -> to, and the answers back, until quiet. */
 function pump(from, to, fx) { for (const m of sends(fx)) pump(to, from, to.net({ k: 'msg', msg: JSON.parse(JSON.stringify(m)) })); }
 
-/** Host + guest to the room (host: CREATE, pick cell 0, READY, map 0; guest: JOIN, pick cell 0, READY -> room-code entry, bypassed by net). */
+/** Host + guest to the room (host: CREATE, pick cell 0, READY, mode BATTLE, map 0; guest: JOIN, pick cell 0, READY -> room-code entry, bypassed by net). */
 function lobby() {
   const H = mk(), Gs = mk();
-  H.press('a'); H.press('a'); H.press('start'); H.press('a');
+  H.press('a'); H.press('a'); H.press('start'); H.press('a'); H.press('a');   // CREATE, pick, READY, mode BATTLE, map 0
   Gs.press('down'); Gs.press('a'); Gs.press('up'); Gs.press('right'); Gs.press('down'); Gs.press('a'); Gs.press('start');
   H.net({ k: 'room', code: 'ABCDE' });
   return { H, Gs };
@@ -207,7 +207,7 @@ function endTurn(V) { tickUntilIdle(V); const fx = [...V.press('start'), ...V.pr
   c.eq(V.state().picks, [[0, 0], [1, 0]], 'picks survive a page change: a squad can mix pages');
   c.eq(V.view().ready.label, 'READY 2/4', 'READY counts both');
   const fx = V.press('start');
-  c.ok(V.state().scene === 'map' && fx.length === 0, 'READY with a mixed squad');
+  c.ok(V.state().scene === 'mode' && fx.length === 0, 'READY with a mixed squad (the host chooses the mode next)');
   c.eq(V.state().team.map((m) => m.species), [155, 6], 'the mixed squad');
   const names = V.maps.map((m) => m.name);
   c.eq(names.length, new Set(names).size, 'no two maps share a name', J(names));
@@ -217,7 +217,7 @@ function endTurn(V) { tickUntilIdle(V); const fx = [...V.press('start'), ...V.pr
 {
   const V = mk({ room: 'QWERT', role: 'host' });
   c.eq(V.state().scene, 'squad', 'a host reload with no match: the squad picker');
-  V.press('a'); V.press('start');
+  V.press('a'); V.press('start'); V.press('a');      // pick, READY, mode BATTLE
   const fx = V.press('a');
   c.eq(fx, [{ type: 'create', room: 'QWERT' }], 'the map pick re-opens the SAME room code');
 }

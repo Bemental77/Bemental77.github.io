@@ -84,9 +84,10 @@
 // 1.1.43 = THE BUG-CATCHING CONTEST: National Park's gate, the timer, the ROM's judging and prizes, the party given back.
 // 1.1.44 = the quick battle draws 4 random Pokemon a side at L15 from a pool of strong ones, new each battle (an older suspend resumes as it was).
 // 1.1.45 = OPTIONS' FRAME: SoulGold's twenty window frames, read from the ROM (js/frames_rom.js), round every window.
+// 1.1.46 = VERSUS MODES (BATTLE, CAPTAIN, KING OF THE HILL, 5-TURN SCORE), PRACTICE against the CPU, eight RENTAL SETS and BUILD A SET.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.45';
+export const GAME_VERSION = '1.1.46';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

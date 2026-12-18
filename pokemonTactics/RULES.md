@@ -697,11 +697,12 @@ A town with a PC and a MART has ten menu rows: the menu shows eight and scrolls 
 
 | Rule | Value | Source |
 |---|---|---|
-| Lobby | title VERSUS -> CREATE ROOM (host) or JOIN ROOM (guest), drawn in the picture. The host's room shows its code large, with COPY LINK / SHARE / COPY CODE / CLOSE THE ROOM rows (the Arena's pattern; B never closes a room). The invite link is `/pokemonTactics/?room=CODE`; opening it goes straight to the squad picker as that room's guest; JOIN ROOM types the code with the Arena's in-picture text entry | **site choice** |
+| Lobby | title VERSUS -> CREATE ROOM (host), JOIN ROOM (guest), PRACTICE (against the CPU, below) or BUILD A SET (below), drawn in the picture. The host's room shows its code large, with COPY LINK / SHARE / COPY CODE / CLOSE THE ROOM rows (the Arena's pattern; B never closes a room). The invite link is `/pokemonTactics/?room=CODE`; opening it goes straight to the squad picker as that room's guest; JOIN ROOM types the code with the Arena's in-picture text entry | **site choice** |
 | Transport | `lib/netplay.js` `Netplay.Session` exactly as the Arena's online battles use it (`ui:false`, the first player to knock is admitted, `t:'lstactics'` messages through the session's room-message router) | the Arena's |
-| Squad | up to 4, picked in the picture from: the campaign roster (`tactics.campaign.v1`, read-only), every saved team of the Pokemon Arena account (IndexedDB `pokemonarena`, read-only, opened only if it exists), the saved Tactics teams (`tactics.teams.v1`), and RENTAL. SAVE stores the picked squad as a Tactics team (`{ v: 1, teams: [{ name: 'TEAM n', mons: [{ species, moves }] }] }`) | **site choice** |
+| Squad | up to 4, picked in the picture from: the campaign roster (`tactics.campaign.v1`, read-only), every saved team of the Pokemon Arena account (IndexedDB `pokemonarena`, read-only, opened only if it exists), the saved Tactics teams (`tactics.teams.v1`), the RENTAL SETS (below) and RENTAL (the story's starters and a few more). READY on a rental set's page with nothing picked takes the whole set (the chip reads READY 4/4). SAVE stores the picked squad as a Tactics team (`{ v: 1, teams: [{ name: 'TEAM n', mons: [{ species, moves }] }] }`) | **site choice** |
 | Levels | **every unit fights at L50** (the Arena's level), nature 0, ability slot 0, no item, IV 31, EV 0, whatever its level in the campaign or the Arena | **site choice** |
-| Moves | an Arena team keeps the moves it has that the species can know at L50 (ROM level-up <= 50, TM/HM, tutor, egg); a campaign or rental member knows its last four L50 level-up moves. Both machines judge BOTH squads with the same check (`versus_rules.js judgeTeam`: 1-4 Pokemon, national dex 1-493, 1-4 distinct legal moves, nothing else in the record); an illegal squad is refused | ROM + **site choice** |
+| Moves | an Arena team keeps the moves it has that the species can know at L50 (ROM level-up <= 50, TM/HM, tutor, egg); a campaign or RENTAL member knows its last four L50 level-up moves; a RENTAL SET or BUILD A SET member knows the moves `versus_sets.js autoMoves` gives it (below). Both machines judge BOTH squads with the same check (`versus_rules.js judgeTeam`: 1-4 Pokemon, national dex 1-493, 1-4 distinct legal moves, nothing else in the record); an illegal squad is refused | ROM + **site choice** |
+| Mode | after READY the host picks the MODE (below), then the map; the hello carries it (`mode`), and so do `resume` and the saved match. A mode a peer does not know is refused; a guest build that plays no modes is OUT OF SYNC at the start (the start hash covers the objective) | **site choice** |
 | Map | the host picks one of the ROM stage maps: Violet Gym (the quick battle's) or any campaign stage. The host (side 0) starts at the map's entry warp and moves first; the guest (side 1) starts at the stage's trainer | **site choice** |
 | Squad size | both squads are cut to the smaller one's size when the match starts (each side keeps its first members); the battle then opens saying so on both pages (BOTH SIDES PLAY n POKEMON. / THE SQUADS WERE a AND b.) until the first key or tap, which still acts | **site choice** |
 | Seat token | the guest sends a random token in every hello; the host keeps it with the match (and its record). Once a match has a token, a hello with another token is refused (`bad`, why `seat`), so a third party with the room code cannot take the guest's seat; a rejoin from the guest's own record carries the token | **site choice** |
@@ -709,6 +710,45 @@ A town with a PC and a MART has ten menu rows: the menu shows eight and scrolls 
 | Lockstep | only the side whose phase it is can act. Every sim command is sent with the sender's `sim.hash` after it; the receiver steps the same command through the same `sim.js` and answers with its own hash. A different hash, or an illegal command, stops the match as OUT OF SYNC (shown in the picture) | **site choice** |
 | Disconnect | LINK LOST is shown in the picture; the match is kept in `tactics.versus.v1` (seed, map, squads, every command). Opening the same link again (or reloading) replays the command list and must land on the other machine's hash; commands made while the link was down are sent when it comes back | **site choice** |
 | End | the ROM's win / lose line naming the other player (PLAYER 1 = host, PLAYER 2 = guest); TITLE leaves VERSUS and forgets the match | ROM + **site choice** |
+
+### Versus modes, PRACTICE, rental sets and BUILD A SET (v1.1.46, site choices)
+
+Chosen from the two series' versus play: Final Fantasy Tactics: The War of the Lions' Melee (last side standing, or a turn limit after which the
+side with more fighters left wins), Fire Emblem's Link Arena (Survival or Points) and Fire Emblem Heroes' Summoner Duels (the first slot is the
+captain, a capture area, a 5-turn limit, a rout still wins at once). Every mode is an objective in the sim state (objective.js), so it is replayed,
+hashed and checked by both machines like any command. A rout (every unit of one side down) ends every mode.
+
+| Mode | Win | Lose |
+|---|---|---|
+| BATTLE | every unit of the other side down (as before) | yours all down |
+| CAPTAIN | the other side's CAPTAIN (its first squad member) down | your captain down; both in one exchange: the side whose phase it is wins |
+| KING OF THE HILL | when your phase begins, a unit of yours stands on the MARK (you held it through the other side's whole phase) | the other side does that first |
+| 5-TURN SCORE | at the start of turn 6: more units standing; equal: the larger sum of each unit's HP share (per mille, rounded down); equal again: PLAYER 2 (PLAYER 1 moved first) | the other side scores more |
+
+The MARK (versus_rules.js `hillCell`) is the ground cell a plain walker (no Flying, Water or Surf) reaches on foot from both starting anchors with
+the step counts from each as near equal as there is, then the fewest steps, then the lowest cell; it blinks as the story's marks do. The match
+opens with the mode's banner (KO THE CAPTAIN + the other captain's ROM name; HOLD THE MARK; MOST LEFT AFTER 5 TURNS), and 5-TURN SCORE's turn
+box reads TURN a/5. The MODE screen explains each mode in the message box under the list.
+
+**PRACTICE** (VERSUS menu): your squad against a rental set the game picks at random (not the same four as yours), played by the game's own AI on
+this machine only: no room, no link, nothing kept. You pick the mode and the map as a host does. The map menu is the single-player one (END TURN,
+REWIND, RETREAT ...); RETREAT goes back to the VERSUS menu; at the end REMATCH starts a new match at once (a new seed), TITLE leaves VERSUS.
+
+**RENTAL SETS** (`versus_sets.js RENTAL_SETS`, squads of four): STARTER SET (Charizard, Blastoise, Venusaur, Pikachu), KANTO CLASSICS (Snorlax,
+Gengar, Alakazam, Dragonite), JOHTO SET (Typhlosion, Feraligatr, Meganium, Ampharos), HOENN SET (Blaziken, Swampert, Sceptile, Gardevoir),
+SINNOH SET (Infernape, Garchomp, Lucario, Togekiss), EEVEE SET (Vaporeon, Jolteon, Flareon, Umbreon), STEEL WALL (Steelix, Skarmory, Scizor,
+Metagross), HEAVY HITTERS (Tyranitar, Salamence, Gyarados, Machamp).
+
+**Moves of a set** (`autoMoves`): from the moves the species may know at L50 (versus_rules.js `legalMoves`), the strongest hit of each of its own
+types (power x accuracy x 1.5 x its Attack or Sp. Atk, by the move's category), then a hit of a type it has none of yet, then a boost or heal it
+knows (Swords Dance, Dragon Dance or Bulk Up for a physical attacker, Calm Mind or Nasty Plot for a special one, Recover, Roost and the like),
+then more hits. Only plain hits of power 50+ and accuracy 70+ (multi-strike and hit-and-run allowed); never a recharge, charge, self-KO, OHKO,
+drain or recoil move, and never one that needs a set-up or weakens its user each time (Dream Eater, Last Resort, Overheat, Superpower ...).
+
+**BUILD A SET** (VERSUS menu, for a first squad): six pages of eight well-known Pokemon (KANTO 1, KANTO 2, JOHTO 1, JOHTO 2, HOENN, SINNOH);
+the message box shows the four moves of the one under the cursor. A picks (up to 4), AUTO fills the set to four with the Pokemon that add the
+most types the set does not have yet, SAVE (or START) keeps it as a saved team SET n (`tactics.teams.v1`) and goes back to the menu, where
+PRACTICE / CREATE ROOM / JOIN ROOM open the squad picker on that set, all of it picked.
 
 ## Genre track: terrain, objectives, speed, rewind (site choices)
 
@@ -756,7 +796,7 @@ DEFEAT; Route 3 west is HOLD THE MARK 7 TURNS (the gate you came in by); Mt. Moo
 trainers of the floor it joins); Mt. Moon B2F is DEFEAT (the trainer at the fossils, ROM trainer 170); Nugget Bridge is SEIZE its north end; Viridian Forest east
 fields 4 foes. Every story stage has a CHARGE party (or charging wild Pokemon). Every stage's foes can be walked to from where you start
 (`tools/pokemonTactics_ai_test.mjs` for Johto and `tools/pokemonTactics_uv_test.mjs` for Kanto check it on the ROM), or, in the parts' stages, met
-("Every foe can be met", rule feature `afoot`). VERSUS and the quick battle are ROUT.
+("Every foe can be met", rule feature `afoot`). VERSUS's BATTLE mode and the quick battle are ROUT (VERSUS's other modes: "Versus modes" above).
 
 ### Turn limit, TIME UP and RETREAT
 
@@ -1638,6 +1678,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.44**: the quick battle draws 4 random Pokemon a side at L15 from a pool of strong ones (the quick battle table: "The quick battle from
   1.1.44"; its suspend record adds `roster: 'r15'`, older records resume as they were).
 - **v1.1.45**: OPTIONS' FRAME (no rule changes).
+- **v1.1.46**: VERSUS modes (objective.js `captain`, `hill`, `timed`, VERSUS only), PRACTICE, RENTAL SETS, BUILD A SET ("Versus modes, PRACTICE, rental sets and BUILD A SET"). Story, quick battle and saves unchanged.
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

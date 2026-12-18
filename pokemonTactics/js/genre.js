@@ -279,7 +279,7 @@ export function createGenre(env, api) {
     if (g.timeUp === 2 && !api.busy(m)) { g.timeUp = 3; fx.push({ type: 'retreat', why: 'timeUp' }); }
   }
   /** model.js newGame: the objective banner after the first PLAYER PHASE banner. */
-  function onNewGame(m) { fresh(m); if (!VS) m.queue.push({ k: 'gxObjective', t: 0 }); }
+  function onNewGame(m) { fresh(m); if (!VS || (m.sim && m.sim.objective) /* [vsmodes] a VERSUS mode's goal opens the match too */) m.queue.push({ k: 'gxObjective', t: 0 }); }
   /** A save's genre part ({ danger, rewinds }) back on a resumed model. */
   function restore(m, save) {
     const g = gx(m), s = save && save.genre;
@@ -297,10 +297,11 @@ export function createGenre(env, api) {
   }
   /* ---- the view ---- */
   /** The turn count shown: of a survive / defend objective's own turns, else of the stage's limit (none: the plain TURN n). */
-  function turnWord(s, t) { const ob = s.objective, k = kindOf(ob); const b = k === 'survive' || k === 'defend' ? ob.turns | 0 : limit; return b ? word('txTurn', { a: t, b }) : word('turn', { n: t }); }
+  function turnWord(s, t) { const ob = s.objective, k = kindOf(ob); const b = k === 'survive' || k === 'defend' || k === 'timed' /* [vsmodes] */ ? ob.turns | 0 : limit; return b ? word('txTurn', { a: t, b }) : word('turn', { n: t }); }
   function objectiveWords(s) {
     const ob = s.objective, L = objLabel(ob), out = { line: word(L.key, L.vars), boss: null };
     if (kindOf(ob) === 'boss') { const b = s.units.find((u) => u.id === ob.unit); if (b) out.boss = { name: env.bossName || env.foeName, species: b.species, mon: env.speciesName(b.species) }; }
+    if (kindOf(ob) === 'captain') { const b = s.units.find((u) => u.id === (ob.units || [])[ME === 0 ? 1 : 0]); if (b) out.boss = { name: env.speciesName(b.species), species: b.species, mon: env.speciesName(b.species) }; }   // [vsmodes] the OTHER side's captain, by its ROM name
     return out;
   }
   // [tracker] begin -- THE QUEST TRACKER: the objective and its live progress on the turn tag (model.js), in every phase of a campaign battle (never
@@ -356,7 +357,7 @@ export function createGenre(env, api) {
       out.danger = { cells: g.dc.filter((c) => !skip.has(c)), edges: edges(g.dc, W, env.stage.h) };
     }
     const ob = s.objective;
-    if (ob && (ob.kind === 'seize' || ob.kind === 'defend')) out.mark = { cell: ob.cell, on: ((m.tick >> 4) & 1) === 0 };
+    if (ob && (ob.kind === 'seize' || ob.kind === 'defend' || ob.kind === 'hill' /* [vsmodes] */)) out.mark = { cell: ob.cell, on: ((m.tick >> 4) & 1) === 0 };
     if (idle && m.mode === 'free' && !v.status && !s.plain) { const t = terrainWin(m, v); if (t) out.terrain = t; }
     const hid = hiddenIds(s);                                                                  // [mapx:genre] fog: the foes you cannot see are in no list
     if (!VS && s.phase !== ME && !s.over) out.strip = nextActors(s, 1 - ME).filter((id) => !hid.has(id)).map((id) => { const u = s.units.find((x) => x.id === id); return { id, species: u.species, name: env.speciesName(u.species) }; });
@@ -404,5 +405,5 @@ export function createGenre(env, api) {
     v.mode = m.mode;
   }
 
-  return { fresh, T, mapRows, mapPick, pressEarly, press, pointer, beforeCmd, afterEvents, anim, tick, onNewGame, restore, saveOf, view, refreshDanger, limit, rewindWhy, tracker /* [tracker] */, why /* [tracker] */ };
+  return { fresh, T, mapRows, mapPick, pressEarly, press, pointer, beforeCmd, afterEvents, anim, tick, onNewGame, restore, saveOf, view, refreshDanger, limit, rewindWhy, tracker /* [tracker] */, why /* [tracker] */, turnWord /* [vsmodes] */ };
 }
