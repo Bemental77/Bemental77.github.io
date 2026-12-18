@@ -79,7 +79,9 @@ c.ok(runs['1x'].m.scene === 'result', 'the seed-1 quick battle is played to its 
     let j = i; while (j > 0 && !(L1[j].m.cur && L1[j].m.cur.k === 'msg')) j--;
     const msg = L1[j].m.cur;
     if (msg && msg.emote === h.from && L1[j].m.shown[h.from].emote) emoteBefore++; else bad.push('no emote before strike ' + i);
-    if (h.hit && !h.smove) {
+    // (quick4) a hit on an immune target (the 4-a-side quick battle's Mareep: Thunder Shock on Gligar) is the ROM's "It doesn't affect..." line, no drain
+    const immune = !!(m.shown && m.shown[h.unit] && m.shown[h.unit].pop && m.shown[h.unit].pop.kind === 'immune');
+    if (h.hit && !h.smove && !immune) {
       // within two ticks the drain is on with its hit sound
       const k = L1.slice(i, i + 3).findIndex((x) => x.m.cur && x.m.cur.k === 'drain' && A.hitSoundBetween(x.prev, x.m));
       if (k >= 0) hitsAfter++; else bad.push('no drain right after contact ' + i);

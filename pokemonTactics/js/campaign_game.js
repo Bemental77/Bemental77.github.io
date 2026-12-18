@@ -72,7 +72,10 @@ export function frlgToKit(rom, K) {
 export function buildCampaignGame({ rom, manifest, storyManifest, textManifest = null, kit: kit0 = null, uv = null, beatFiles = null, opsTables = null }) {
   const OPS = { frlg: OPS_FRLG, emer: OPS_EMER, ...(opsTables || {}) };
   const kit = kit0 || buildKit({ rom, textManifest });
-  const quick = buildGame({ rom, manifest, kit });
+  const quick = buildGame({ rom, manifest, kit, team: 4 });   // (quick4) the title's QUICK BATTLE: 4 a side
+  // (quick4) an older quick battle suspend (its record has no `team`) resumes on the 3-a-side game it was played on (built when first needed)
+  let quick3 = null;
+  const quickOld = () => quick3 || (quick3 = buildGame({ rom, manifest, kit, team: 3 }));
   // THE ZONES: every region of the story manifest that LOADS (its story and its world from its ROM); one that throws is left out (regionErrors), never
   // offered. The first region of the manifest's order must load (it is the game as it was before the zones: G.story / G.region are its).
   const regions = {}, order = [], regionErrors = {}, kits = { sg: kit }, failed = new Set();
@@ -176,7 +179,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     wildAt: (zone, field, foes, members, bag) => buildWildStage(regions[zone].kit, { field, foes, members, bag, feat: RULE_FEATURES }) });
   // (dex) the POKeDEX's entries (category, height, weight, text) from the zone's own ROM (dex_rom.js)
   const DEX = createDexRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });
-  const C = createCampaign({ story, pack: kit.pack, quick, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
+  const C = createCampaign({ story, pack: kit.pack, quick, quickOld, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
     romOf, dexEntry: DEX.entry /* (dex) */ });
@@ -234,7 +237,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   /** The zone ROM a region needs ('sg' or 'uv'), or null for an id the manifest does not have. */
   const romFor = (id) => (all.includes(id) ? romOf(id) : null);
   if (uv) addRom('uv', uv);
-  return { kit, quick, story, region, regions, order, regionErrors, stageGame, wildGame, stats, saveWorld, C, screen, render, setHelp, help: () => help, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close(),
+  return { kit, quick, quickOld /* (quick4) the 3-a-side quick battle (old suspends) */, story, region, regions, order, regionErrors, stageGame, wildGame, stats, saveWorld, C, screen, render, setHelp, help: () => help, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close(),
     /** (saves track) how much of a zone ROM has arrived (boot.js's download progress): the zone list shows it */
     romProgress: (romId, got, total) => { romPct[romId] = total > 0 ? Math.max(0, Math.min(99, Math.floor((got * 100) / total))) : 0; },
     addRom, failRom: (romId) => { failed.add(romId); }, romsWanted, zones, packFor, romFor, teachyHost: TV /* (teachy) */ };

@@ -106,7 +106,8 @@ const far = S.anchors[1];
   const dz = dangerCells(st, 1), dzAll = dangerCells({ ...st, fog: undefined }, 1);
   c.ok(dz.length < dzAll.length || hid.size === 0, 'the danger zone leaves the hidden foes out', dz.length + ' vs ' + dzAll.length);
   // an eye bonus widens the sight by one
-  const st2 = JSON.parse(JSON.stringify(st)); st2.units.find((u) => u.side === 0).eye = 1;
+  // (quick4) every unit of yours gets the bonus: with 4 a side one unit's extra ring can fall wholly inside the others' sight
+  const st2 = JSON.parse(JSON.stringify(st)); for (const u of st2.units) if (u.side === 0) u.eye = 1;
   c.ok(seenSet(st2, 0).size > seen.size, 'unit.eye 1 sees one step further');
 }
 {

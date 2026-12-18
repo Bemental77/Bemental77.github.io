@@ -23,7 +23,7 @@ The rules, with every site choice marked, are in `RULES.md`. The module contract
 | `js/world_frlg.js` | Ultra Violet's overworld in world_rom.js's shape (maps, tilesets, 2-layer metatiles, people, Centers, connections) + FireRed's region map picture and section grid |
 | `js/progress.js` | EXP (the knock-out split: `expSplit`), level-ups, learnsets, evolution, recruits (ROM tables) and the campaign save (schema 9 = schema 8 (schema 7 (schema 6 = schema 5's story state + the MART fields: money, the PC box, nicknames, the dex, Repel, the last Center) + stages by id + manifest sums, play time, the result screens as `after`) + the story track's stage order (Kanto's Route 22 rival before the forest, Johto's friend as stage 0)) + the overworld's wild-step state, an overworld encounter's battle field and the `trainer` battle of a trainer who spotted you; schemas 1-8 migrated on load, `decodeSave` never throws) |
 | `js/campaign.js` / `js/campaign_screen.js` / `js/campaign_game.js` | the campaign state machine around the stage game (title + OPTIONS + CONTINUE's summary, the erase question, starter, WORLD MAP, scrolling node menu + stage preview + NEXT, Pokemon Center, BOX, PC, POKe MART, party + the INFO / MOVES summary, deploy, story text, EXP, recruit / catches, wild battles, the other-tab screen), its ROM-drawn screens, and the wiring |
-| `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), SHA-1 checks of what the ROM must contain |
+| `stage.manifest.json` | the quick battle's stage: map 3.5, the rectangle, trainer 19, the squad (species ids + level), `team4` (the 4th member each side, 1.1.20), SHA-1 checks of what the ROM must contain |
 | `screen.golden.json` | FNV-1a 32 hashes of key frames (`tools/pokemonTactics_screen_test.mjs --update` writes it) |
 | `js/boot.js` | page glue: ROM load + error screen, the 59.7275 Hz clock, input, fullscreen, Controls panel, live region, the test hook `window.__tacticsHub` |
 | `js/landfit.js` | A PHONE HELD SIDEWAYS (`landFit`): the picture fills the height between the pad columns, the arms give way (52 .. 44 px), the ROM line only where it fits; README "Touch controls: research and decisions" |
@@ -540,7 +540,7 @@ checks both and that no other file of the game writes the number.
   allowed to have out is based on badges, maybe it goes to 5 pokemon out at a time after misty, maybe later, maybe just part of the campaign"):
   4, and 5 once you hold Misty's Cascade Badge (Johto: the 2nd badge, Bugsy's Hive Badge, the equivalent point; the Johto story does not reach
   it yet). ONE table, `js/deploy_limit.js DEPLOY_BY_BADGES`; a wild battle in the campaign fields as many wild Pokemon as you may deploy, so 5
-  after Misty. Quick battle, VERSUS, the Tower, the Trainer Center and online keep 4. The deploy grid reads n/5, PREPARATIONS swaps any two of
+  after Misty. Quick battle (4 a side from 1.1.20), VERSUS, the Tower, the Trainer Center and online keep 4. The deploy grid reads n/5, PREPARATIONS swaps any two of
   the 5, the EXP screen shows 5 bars (its KO / ASSIST breakdown on a page of its own). Rule feature `deploy5` (RULES.md "The deploy limit"); a
   battle saved before it keeps the members it was saved with, and no older save is refused. Tests: `node tools/pokemonTactics_deploy5_test.mjs`,
   `node tools/pokemonTactics_deploy5_verify_test.mjs`.
@@ -710,6 +710,10 @@ checks both and that no other file of the game writes the number.
   ONE ISLAND (WORLD MAP, or a save) came back at CINNABAR with BILL gone and the ferry asking for the TRI-PASS, so it could never be finished.
   Now a side story goes on from where it was left (the place is kept in the save). Also checked: 4-POINTS ISLE played to its end right after
   Cerulean, and the main story picks up where it was. Test: `node tools/pokemonTactics_story_sideplace_test.mjs`.
+- **v1.1.20** (2026-12-18): the quick battle is 4 a side (the owner's ask). Your squad adds Mareep (L12) to the three starters, and Falkner adds his
+  gym's own Bird Keeper Rod's Natu (L10) to his Pidgey, Gligar and Pidgeotto. Everyone starts on a cell of their own, the scripted player plays it
+  to a result on every seed tried, and a quick battle suspended before this version still resumes, 3 a side, on the same replay (its save has no
+  `team`; a new one says `team: 4`). Test: `node tools/pokemonTactics_quick4_test.mjs`.
 
 ## v1
 

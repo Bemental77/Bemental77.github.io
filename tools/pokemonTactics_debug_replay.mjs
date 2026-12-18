@@ -67,7 +67,7 @@ export function replayReport(report, { G, sha256 = null, upto = null } = {}) {
   const C = G.C;
   let game = null, model = null;
   if (b.mode === 'quick') {
-    game = G.quick;
+    game = b.record && b.record.team === 4 ? G.quick : G.quickOld();   // (quick4) a record without team: the 3-a-side battle
     const feat = Array.isArray(b.feat) ? b.feat : RULE_FEATURES;
     const r = game.replay(b.seed >>> 0, commands, feat);
     out.state = r.state; out.hash = r.hash;

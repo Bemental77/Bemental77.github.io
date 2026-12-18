@@ -66,7 +66,8 @@ const manifest = JSON.parse(fs.readFileSync(tfile('stage.manifest.json'), 'utf8'
 const KEYS = ['.schema', '.stages', '.stages[].id', '.stages[].map', '.stages[].map.group', '.stages[].map.num', '.stages[].rect', '.stages[].rect.x', '.stages[].rect.y',
   '.stages[].rect.w', '.stages[].rect.h', '.stages[].trainer', '.stages[].foeObject', '.stages[].entryWarp', '.stages[].squad', '.stages[].squad[]', '.stages[].squad.species',
   '.stages[].squad.level', '.stages[].checks', '.stages[].checks.size', '.stages[].checks.layoutId', '.stages[].checks.blocksSha1', '.stages[].checks.trainerNameSha1',
-  '.stages[].checks.classNameSha1', '.stages[].checks.partySize'];
+  '.stages[].checks.classNameSha1', '.stages[].checks.partySize',
+  '.stages[].team4', '.stages[].team4.squad', '.stages[].team4.foes', '.stages[].team4.foes[].trainer', '.stages[].team4.foes[].slot'];   // (quick4) species ids, a trainer id and a party slot
 const seen = new Set(), strings = [];
 (function walk(o, p) {
   if (Array.isArray(o)) { for (const x of o) walk(x, p.endsWith('[]') ? p : p + '[]'); return; }

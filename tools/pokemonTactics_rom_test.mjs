@@ -37,7 +37,7 @@ console.log('pack verified', pack.rom.verified, pack.rom.sha256);
 {
   const keysOk = (o, allowed) => Object.keys(o).every((k) => allowed.includes(k));
   t.ok(keysOk(manifest, ['schema', 'stages']) && manifest.schema === 1 && manifest.stages.length === 1, 'B1 manifest top-level keys whitelisted', J(Object.keys(manifest)));
-  t.ok(keysOk(entry, ['id', 'map', 'rect', 'trainer', 'foeObject', 'entryWarp', 'squad', 'checks']), 'B2 stage keys whitelisted', J(Object.keys(entry)));
+  t.ok(keysOk(entry, ['id', 'map', 'rect', 'trainer', 'foeObject', 'entryWarp', 'squad', 'team4', 'checks']), 'B2 stage keys whitelisted', J(Object.keys(entry)));
   t.ok(keysOk(entry.checks, ['size', 'layoutId', 'blocksSha1', 'trainerNameSha1', 'classNameSha1', 'partySize']), 'B3 checks keys whitelisted', J(Object.keys(entry.checks)));
   const h = await F.stageHashes(world, entry);
   console.log('stageHashes', J(h));
@@ -57,6 +57,7 @@ console.log('pack verified', pack.rom.verified, pack.rom.sha256);
   t.eq(st.anchors, { 0: 19 * 19 + 9, 1: 4 * 19 + 9 }, 'B13 anchors: entry warp (9,19), Falkner (9,4)');
   t.eq(st.trainer, 19, 'B14 stage trainer 19');
   t.eq(st.squad, { species: [152, 155, 158], level: 12 }, 'B15 stage squad');
+  t.eq(entry.team4, { squad: [179], foes: [{ trainer: 9, slot: 1 }] }, 'B16 team4 (quick4): Mareep for you, Bird Keeper Rod\'s 2nd Pokemon for Falkner');
   // a sub-rect crops correctly and rebases anchors
   const sub = F.loadStage(world, { ...entry, rect: { x: 2, y: 2, w: 15, h: 18 } });
   t.ok(sub.raw.b[0] === m.behavior[2 * 19 + 2] && sub.raw.b[15 * 18 - 1] === m.behavior[19 * 19 + 16], 'B16 sub-rect crops from (2,2)');
