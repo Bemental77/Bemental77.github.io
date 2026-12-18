@@ -51,12 +51,13 @@
 
 import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
-import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
+import { newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, swapMoves /* [party] */, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { drawExtra, ENC_MODES, timeOfDay } from './wild_ow.js';   // [ow-wild] (daynight: timeOfDay)
 import { draftOf, cycle, placeOf } from './trainer.js';
 import { bagAdd, bagList, equip, unequip, bagTake } from './bag.js';   // [mart] (bagTake)
-import { POCKET } from './items.js';   // [teach] a Poke Ball in the BAG
+import { POCKET, POCKET_ORDER } from './items.js';   // [teach] a Poke Ball in the BAG [tm] (POCKET_ORDER)
+import { machineRows, compat, spendMachine } from './machines.js';   // [tm] TMs and HMs from the BAG
 import { hpGain } from './item_use.js';   // [mart]
 import { wildHeld, dropDraw } from './drops.js';
 import { word as wordOf } from './words.js';
@@ -73,7 +74,7 @@ import { serviceAt, svLine, openService, svPress, svPointer, svView, svNamed } f
 import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fameView } from './fame.js';   // (fame) the Hall of Fame's records   // (services) the Name Rater, the Move Deleter
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
-import { animOf } from './genre.js';
+import { animOf, nextAnim } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
 import { specOf } from './objective.js';   // [blockers:rout]
 import { layout } from './place.js';   // [uiclear] the formation map's boxes join the battle's placement
@@ -109,7 +110,8 @@ export const CGEOM = Object.freeze({
   summary: Object.freeze({ x: 116, y: 54, w: 116, h: 74 }),                                  // CONTINUE's run summary, beside the menu
   starter: Object.freeze({ y: 28, w: 60, h: 64, xs: Object.freeze([14, 90, 166]), nameH: 14, typeY: 112 }),
   yesNo: Object.freeze({ x: 180, y: 78, w: 44, pitch: 16 }),                                  // above the message box's right end (HGSS), never a sliver beside it (F142)
-  ask: Object.freeze({ x: 172, y: 74, w: 56, pitch: 16 }),                                   // a NO / YES window over the message box (erase, recruit, release)
+  ask: Object.freeze({ x: 172, y: 74, w: 56, pitch: 16 }),
+  partyMenu: Object.freeze({ x: 160, w: 74, pitch: 14, bottom: 114 }),                       // [party] the member's menu: right-aligned above the message box                                   // a NO / YES window over the message box (erase, recruit, release)
   wmenu: Object.freeze({ x: 6, y: 26, w: 124, pitch: 16, max: 7 }),                         // a node's menu: 7 rows on screen, the rest scroll
   wprev: Object.freeze({ x: 142, y: 26, w: 92, h: 40 }),                                     // the stage under the cursor: objective, foes, levels (its ROM frame meets the menu's, never over CLEAR)
   wildPrev: Object.freeze({ x: 142, y: 26, w: 92, h: 66 }),                                  // [teach] WILD POKeMON under the cursor: the route's ROM table (its ROM frame meets the menu's, as wprev's does; it was 6 px over it)
@@ -131,6 +133,8 @@ export const CGEOM = Object.freeze({
   prof: Object.freeze({ x: 102, y: 24, w: 134, pitch: 16 }),
   bagList: Object.freeze({ x: 8, y: 28, w: 152, h: 78, pitch: 13, rows: 6 }),         // (items track) the BAG screen's list, its detail window
   bagSide: Object.freeze({ x: 172, y: 28, w: 60, h: 78 }),
+  bagHead: Object.freeze({ x: 8, y: 6, w: 150, h: 14 }),                                     // [bag] the pocket's name between its arrows (a tap on a half: that way)
+  bagQty: Object.freeze({ x: 172, y: 90, w: 60, h: 14 }),                                    // [bag] TOSS: how many (over the detail window's foot)
   zone: Object.freeze({ x: 6, y: 30, w: 100, pitch: 30 }),                    // CHOOSE A STARTING ZONE: the list; the preview is drawn right of it
   fmode: Object.freeze({ x: 20, y: 30, w: 200, pitch: 34 }),                  // [trackA:fainting] CLASSIC / CASUAL: the two rows (the hint in the message box)
   // [track-b] begin -- PREPARATIONS' chips (a story battle's deploy screen: MAP, ITEMS beside BEGIN), the map peek's BACK, the member card's SUPPORT
@@ -149,10 +153,10 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
  *  file live under OPTIONS, so the menu always fits at a pitch of at least 14 (the font's height) with its border on the picture. */
 export const TITLE_MAX = 7;
 /** The title menu for n rows: at y 54, pitch 16 while that fits above the picture's bottom; else tightened, never under CGEOM.titleMenu.min. */
-export function titleGeom(n) {
-  const g = CGEOM.titleMenu, room = g.bottom - g.top;
-  const pitch = Math.max(g.min, n * g.pitch <= room ? g.pitch : Math.floor(room / Math.max(1, n)));
-  return { x: g.x, y: Math.max(g.top, Math.min(g.y, g.bottom - n * pitch)), w: g.w, pitch };
+export function titleGeom(n, tight = false) {                       // [options] tight: OPTIONS' eight rows, 12 px apart (its rows are capitals, 10 px tall)
+  const g = CGEOM.titleMenu, top = g.top, bottom = g.bottom, min = tight ? 12 : g.min, room = bottom - top;
+  const pitch = Math.max(min, n * g.pitch <= room ? g.pitch : Math.floor(room / Math.max(1, n)));
+  return { x: g.x, y: Math.max(top, Math.min(g.y, bottom - n * pitch)), w: g.w, pitch };
 }
 /** A play time (frames at 59.7275 Hz) as hours and minutes. */
 export function playClock(frames) { const min = Math.floor((frames | 0) / 59.7275 / 60); return { h: Math.floor(min / 60), m: min % 60 }; }
@@ -208,6 +212,7 @@ export function createCampaign(host) {
       hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
       repelOffText() { const id = repelItem(); return SHOP && id ? SHOP.field('repelOff', [kit.info(id).name]) : ''; },
       openBag() { if (c.run) openBag(c, 'ow'); },
+      useRegistered() { return !!c.run && useReg(c, 'ow', FX); },        // [bag] SELECT in the overworld: the registered item, else the chronicle
       lines(text) { return pagesOf(text)[0] || [text]; },
       wildBattle({ first, table, odds, owf, seed }) {
         const count = Math.max(1, Math.min(WILD_MAX, DEPLOY, c.run.roster.length));
@@ -298,9 +303,10 @@ export function createCampaign(host) {
   const encOf = (c) => (ENC_MODES.includes(c.enc) ? c.enc : 'rom');
   const encRow = (c) => ({ id: 'enc', label: word({ rom: 'encRom', less: 'encLess', off: 'encOff' }[encOf(c)]) });
   const nextEnc = (c, d) => { const i = ENC_MODES.indexOf(encOf(c)); c.enc = ENC_MODES[(i + ENC_MODES.length + (d < 0 ? -1 : 1)) % ENC_MODES.length]; return c.enc; };
+  const animRow = (c) => ({ id: 'gxAnim', label: word({ on: 'txAnimOn', map: 'txAnimMap', off: 'txAnimOff' }[animOf(c.anim)]) });   // [options] BATTLE SCENE: the same three as the battle map's menu
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
-    return [{ id: 'controls', label: word('controls') }, speedRow(c), encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    return [{ id: 'controls', label: word('controls') }, speedRow(c), animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
   function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null } = {}) {
     const c = { speed: speedOf(speed) /* [genre:tempo] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
@@ -532,6 +538,7 @@ export function createCampaign(host) {
       else if (r.id === 'back') { c.wmenu = null; }
       return;
     }
+    if (action === 'select' && useReg(c, 'map', fx)) return;                                 // [bag] SELECT: the registered item (the TEACHY TV)
     if (action === 'x' || action === 'select' || action === 'r') { openBag(c); return; }      // (items track) the BAG from the world map
     if (action === 'up' || action === 'down' || action === 'left' || action === 'right') { c.wsel = nodeToward(region, c.wsel, action, c.run.cleared); return; }
     if (action === 'a' || action === 'start') { goTo(c, c.wsel, fx); return; }
@@ -1001,6 +1008,7 @@ export function createCampaign(host) {
     if (L.q.length) { openLearn(c); return; }
     const then = L.then; c.learn = null;
     if (then === 'remind') { c.scene = 'remind'; return; }
+    if (then === 'bagtm') { c.scene = 'bag'; if (c.bagUi) { c.bagUi.mode = 'list'; c.bagUi.tm = null; bagClamp(c); } return; }   // [tm] back to the BAG
     nextReward(c, fx);
   }
   function learnNote(c, lines, fx) {
@@ -1037,6 +1045,7 @@ export function createCampaign(host) {
     if (action !== 'a' && action !== 'start') return;
     const old = rows[L.cur].id;
     c.run.roster[e.ri] = teach(pack, m, e.move, L.cur);
+    if (L.then === 'bagtm' && L.tm) c.run = spendMachine(c.run, RID, L.tm);   // [tm] a TM is used up once its move is learned (an HM is kept)
     fx.push({ type: 'learn', member: e.ri, move: e.move, forgot: old });
     learnNote(c, [romSay('forgot', nm, moveName(old)), romSay('learned', nm, moveName(e.move))].filter(Boolean), fx);
   }
@@ -1279,6 +1288,7 @@ export function createCampaign(host) {
     const from = c.tv.from; c.tv = null;
     if (from === 'bag') { c.scene = 'bag'; return; }
     if (from === 'ow' && c.ow) { c.scene = 'ow'; return; }
+    if (from === 'map') { toWorld(c); return; }                         // [bag] SELECT's registered TEACHY TV: back on the map itself
     toWorld(c, 'tv');                                                   // back on the node menu, on its TEACHY TV / HOW TO PLAY row
   }
   function tvApply(c, r) { c.tv = r.tv; if (r.close) closeTv(c); }
@@ -1430,30 +1440,230 @@ export function createCampaign(host) {
   // (teachy) end
   /* ---- (items track) the BAG: the run's items (ROM icons, names, descriptions) and EQUIP / TAKE onto the roster (Fire Emblem's preparations) ---- */
   const kit = host.items;
-  function bagRows(c) { return bagList(c.run.bag || {}, kit); }
-  function openBag(c, from = 'world') { if (!c.run.bag) c.run.bag = {}; c.scene = 'bag'; c.bagUi = { cur: 0, top: 0, mode: 'list', pick: 0, mcur: 0, note: null, from }; }   // [track-b:prep] from: 'deploy' = PREPARATIONS' ITEMS
+  /* ---- [tm] TMs AND HMs (RULES.md "TMs and HMs"; machines.js): a SoulGold TM / HM is a bag item, and its row carries its machine; a FireRed-engine
+   * zone's lives in the zone's story bag only (item tmItem0 + k), and joins the list as a row of its own where the TMs pocket stands (its icon: the
+   * kit's TM / HM of the same number; its name: the ROM move; its count: the zone ROM's item name). ---- */
+  function machinesOf(c) { const S = c.run.story && c.run.story[RID]; return machineRows(pack, { bag: c.run.bag, storyItems: S && S.items, storyItem0: (REG[RID] && REG[RID].machineItem0) | 0 }); }
+  const kitMachine = (e) => { const m = ((host.pack && host.pack.machines) || []).find((x) => x && x.kind === e.kind && x.number === e.number); return m && kit.info(m.item | 0) ? m.item | 0 : 0; };
+  const machOf = (e) => ({ k: e.k, kind: e.kind, number: e.number, move: e.move, item: e.item, sid: e.sid });          // (the model's copy: no Infinity)
+  function bagRows(c) {
+    const rows = bagList(c.run.bag || {}, kit), ms = machinesOf(c);
+    if (!ms.length) return rows;
+    const at = new Map(ms.filter((e) => e.item > 0).map((e) => [e.item, e]));
+    for (const r of rows) if (at.has(r.id)) r.mach = machOf(at.get(r.id));
+    const extra = ms.filter((e) => !(e.item > 0)).map((e) => ({ id: kitMachine(e), count: e.count === Infinity ? 1 : e.count, pocket: POCKET.TMS, mach: machOf(e) }));
+    if (!extra.length) return rows;
+    const rank = (q) => { const i = POCKET_ORDER.indexOf(q); return i < 0 ? 99 : i; }, k = rows.findIndex((r) => rank(r.pocket) > rank(POCKET.TMS));
+    rows.splice(k < 0 ? rows.length : k, 0, ...extra);
+    return rows;
+  }
+  /** a machine row's name and count: SoulGold's ROM item ("TM01 Work Up") and x n (an HM: none); a story-bag one's ROM move and the zone ROM's item name */
+  function machLabel(r) {
+    const e = r.mach;
+    if (e.item > 0) return { name: kit.info(r.id).name, count: e.kind === 'HM' ? '' : word('times', { n: r.count }) };
+    const rn = REG[RID] && REG[RID].romItemName ? REG[RID].romItemName(REG[RID].machineItem0 + e.k) : '';
+    return { name: moveName(e.move), count: rn };
+  }
+  const rowInfo = (r) => (r && r.id ? kit.info(r.id) : null);
+  /** A on a TM / HM: the ROM's "Booted up a TM." / "It contained M. Teach M to a Pokemon?" over NO / YES, then the party with ABLE / NOT ABLE / LEARNED */
+  function tmOpen(c, e) {
+    const B = c.bagUi, mv = moveName(e.move);
+    const txt = [romSay(e.kind === 'HM' ? 'bootHm' : 'bootTm'), romSay('tmContains', mv)].filter(Boolean).join('\\p');
+    B.tm = e; B.pages = txt ? pagesOf(txt) : []; B.i = 0; B.yn = 0;
+    if (B.pages.length) { B.mode = 'tmAsk'; B.tphase = B.pages.length > 1 ? 'pages' : 'yn'; } else { B.mode = 'tmMember'; B.mcur = 0; }
+  }
+  const tmState = (c, mb, e) => compat(pack, mb, e.move, movesOf(pack, mb));
+  function tmTeach(c, ri, fx) {
+    const B = c.bagUi, e = B.tm, m = c.run.roster[ri];
+    if (!m || !e) return;
+    const nm = name(m.species), mv = moveName(e.move);
+    const say = (t) => { const p = t ? pagesOf(t) : []; B.say = p[0] || null; B.sayMore = p.slice(1); };
+    const st = tmState(c, m, e);
+    if (st === 'not') { say(romSay('notCompat', nm, mv) || word('notAble')); return; }      // the ROM's "X and M are not compatible. M can't be learned."
+    if (st === 'learned') { say(romSay('knowsMove', nm, mv) || word('learnedTag')); return; }   // "X already knows M."
+    fx.push({ type: 'tm', member: ri, move: e.move, kind: e.kind });
+    if (movesOf(pack, m).length < 4) {
+      c.run.roster[ri] = teach(pack, m, e.move);
+      c.run = spendMachine(c.run, RID, e);                                // a TM is used up, an HM is kept
+      fx.push({ type: 'learn', member: ri, move: e.move });
+      B.mode = 'list'; B.tm = null; bagClamp(c);
+      say(romSay('learned', nm, mv));
+      return;
+    }
+    B.mode = 'list';                                                      // four moves: the learn prompt (the TM is spent when a move is forgotten for it)
+    c.learn = { q: [{ ri, move: e.move }], cur: 0, phase: 'ask', pages: null, i: 0, then: 'bagtm', tm: e };
+    openLearn(c);
+  }
+  /* ---- [bag] THE BAG'S POCKETS AND MENUS (RULES.md "The BAG"), SoulGold's own: one ROM pocket at a time (LEFT / RIGHT, or a tap on the header's
+   * halves: the ROM's pocket names), A on an item = the ROM item menu (Use / Give / Toss / Register / Cancel, each only where it does something here)
+   * under "<item> is selected.", TOSS with a quantity ("Toss out how many <item>?", UP / DOWN 1, LEFT / RIGHT 10, then "Throw away this <item>?" over
+   * NO / YES and "Threw away <n> <item>."), SELECT = MOVE ("Move to where?": the pocket's order, kept in run.bagOrder), START = the hack's sort menu
+   * ("Sort items how?": Name / Type / Amount / Index), and Register: the TEACHY TV on SELECT (world map, overworld; run.reg). The pocket and the
+   * cursor in each are kept while the game runs (c.bagLast). Nothing here is site dialogue but the fallbacks when a ROM line did not read. ---- */
+  const bagSay = (k, ...a) => romSay('bag', k, ...a);
+  const BAG_WORD = Object.freeze({ menuUse: 'bagUse', menuGive: 'bagGive', menuToss: 'bagToss', menuRegister: 'bagReg', menuDeselect: 'bagDesel', menuCancel: 'cancel', sortName: 'sortName', sortType: 'sortType', sortAmount: 'sortAmount', sortIndex: 'sortIndex' });
+  const bagLabel = (k) => bagSay(k) || word(BAG_WORD[k]);
+  const sayLines = (t, k) => (t ? pagesOf(t)[0] || [] : k ? [word(k)] : []);
+  const SORTS = Object.freeze(['sortName', 'sortType', 'sortAmount', 'sortIndex']);
+  /** the pockets: every pocket the ROM names, in the kit's order (items.js POCKET_ORDER); without the ROM's table, all of them */
+  function pocketsOf() { const named = POCKET_ORDER.filter((p) => host.pocketName && host.pocketName(p)); return named.length ? named : POCKET_ORDER.slice(); }
+  const pocketLabel = (p) => (host.pocketName && host.pocketName(p)) || word('bag');
+  const rowName = (r) => (r.mach ? machLabel(r).name : (kit.info(r.id) || {}).name || '');
+  /** one pocket's rows, in the run's own order (run.bagOrder: MOVE / SORT), the rest by the ROM's index after them */
+  function pocketRows(c, p = c.bagUi ? c.bagUi.pocket : POCKET_ORDER[0]) {
+    const rows = bagRows(c).filter((r) => r.pocket === p), o = Array.isArray(c.run.bagOrder) ? c.run.bagOrder : [];
+    if (!o.length) return rows;
+    const at = new Map(o.map((id, i) => [id, i])), rk = (r) => (at.has(r.id) ? at.get(r.id) : Infinity);
+    return rows.map((r, i) => [r, i]).sort((a, b) => (rk(a[0]) - rk(b[0])) || (a[1] - b[1])).map((x) => x[0]);
+  }
+  /** a pocket's new order: its ids first in `ids` order, the other pockets' kept (the order holds only items the bag still has) */
+  function setOrder(c, ids) {
+    const have = new Set(bagRows(c).map((r) => r.id)), keep = (Array.isArray(c.run.bagOrder) ? c.run.bagOrder : []).filter((id) => have.has(id) && !ids.includes(id));
+    c.run.bagOrder = [...keep, ...ids.filter((id) => have.has(id))];
+  }
+  function bagClamp(c) { const B = c.bagUi; if (!B) return; const k = pocketRows(c).length; B.cur = Math.max(0, Math.min(B.cur, k)); const L = CGEOM.bagList; B.top = Math.max(0, Math.min(B.top, Math.max(0, k - L.rows))); if (B.cur < B.top) B.top = B.cur; if (B.cur < k && B.cur >= B.top + L.rows) B.top = B.cur - L.rows + 1; }
+  function bagRemember(c) { const B = c.bagUi; if (!B) return; const last = c.bagLast && typeof c.bagLast === 'object' ? c.bagLast : { cur: {} }; c.bagLast = { pocket: B.pocket, cur: { ...(last.cur || {}), [B.pocket]: B.cur } }; }
+  function openBag(c, from = 'world') {
+    if (!c.run.bag) c.run.bag = {};
+    const ps = pocketsOf(), last = c.bagLast && typeof c.bagLast === 'object' ? c.bagLast : null;
+    const p = last && ps.includes(last.pocket) ? last.pocket : ps.find((q) => pocketRows(c, q).length) ?? ps[0];
+    c.scene = 'bag'; c.bagUi = { cur: last && last.cur ? last.cur[p] | 0 : 0, top: 0, mode: 'list', pick: 0, mcur: 0, note: null, from, pocket: p };   // [track-b:prep] from: 'deploy' = PREPARATIONS' ITEMS
+    bagClamp(c);
+  }
+  function setPocket(c, d) {
+    const B = c.bagUi, ps = pocketsOf(), i = Math.max(0, ps.indexOf(B.pocket));
+    bagRemember(c);
+    B.pocket = ps[(i + d + ps.length) % ps.length];
+    B.cur = c.bagLast && c.bagLast.cur ? c.bagLast.cur[B.pocket] | 0 : 0; B.top = 0;
+    bagClamp(c);
+  }
   /** [track-b:promote] an item some member of the roster evolves with (the BAG's USE on a member: promote.js optionsFor) */
   const evoItem = (c, id) => c.run.roster.some((m) => evoItems(pack, m.species).includes(id));
-  function bagPress(c, action, fx, out) {
-    const B = c.bagUi, rows = bagRows(c), n = rows.length, total = n + 1;              // the last cell is TAKE (a held item back into the bag)
-    const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
-    B.note = null;
-    if (B.say) { B.say = null; if (B.next) { const e = B.next; B.next = null; c.promo = { q: [e], from: 'bag', phase: 'idle', cur: 0, t: 0, pick: null }; openPromo(c, fx); } return out(); }   // [mart] a ROM line read: the next press closes it (a Rare Candy's level may offer its evolution)
-    if (B.mode === 'list' && action === 'a' && rows[B.cur] && tvRom(c) && rows[B.cur].id === tvRom(c).item && B.from !== 'deploy') { openTv(c, 'bag', fx); return out(); }   // (teachy) A on the TEACHY TV: watch it
+  const canReg = (c, id) => !!tvRom(c) && id === tvRom(c).item;                    // (Register: the TEACHY TV, the one key item used here)
+  /** the item menu's entries for row r: what each does here (USE where the item is used, GIVE a held item, TOSS all but a key item or an HM) */
+  function itemActs(c, r) {
+    const B = c.bagUi, inf = r.mach ? null : kit.info(r.id), out = [];
+    const tv = !r.mach && canReg(c, r.id);
+    if (r.mach || (tv && B.from !== 'deploy') || fieldKind(r.id) || evoItem(c, r.id) || (inf && inf.pocket === POCKET.BALLS)) out.push('use');
+    if (inf && inf.hold) out.push('give');
+    if (r.mach ? r.mach.item > 0 && r.mach.kind !== 'HM' : inf && inf.pocket !== POCKET.KEY) out.push('toss');
+    if (tv) out.push(c.run.reg === r.id ? 'dereg' : 'reg');
+    if (out.length) out.push('cancel');
+    return out;
+  }
+  const ACT_KEY = Object.freeze({ use: 'menuUse', give: 'menuGive', toss: 'menuToss', reg: 'menuRegister', dereg: 'menuDeselect', cancel: 'menuCancel' });
+  /** USE on row r */
+  function useRow(c, r, fx, out) {
+    const B = c.bagUi, id = r.id;
+    if (r.mach) { tmOpen(c, r.mach); return out(); }                                 // [tm]
+    if (canReg(c, id) && B.from !== 'deploy') { openTv(c, 'bag', fx); return out(); }   // (teachy) the TEACHY TV: watch it
+    const k = fieldKind(id);
+    if (k === 'rope' || k === 'repel') { fieldUse(c, id, k, -1, fx); return out(); }   // [mart]
+    if (k) { B.mode = 'member'; B.pick = id; B.use = true; B.act = 'use'; B.mcur = 0; return out(); }
+    if (evoItem(c, id)) { B.mode = 'member'; B.pick = id; B.act = 'use'; B.mcur = 0; return out(); }   // [track-b:promote]
+    B.note = isBall(id) ? 'ballHint' : 'noEffect';                                  // [teach] a Poke Ball: where and how it is used
+    return out();
+  }
+  /** SELECT on the world map / the overworld: the registered item (the TEACHY TV), when the bag still holds it */
+  function useReg(c, from, fx) {
+    const id = c.run && c.run.reg | 0;
+    if (!id || !((c.run.bag || {})[id] > 0) || !canReg(c, id)) return false;
+    openTv(c, from, fx); return true;
+  }
+  function sortPocket(c, how) {
+    const rows = pocketRows(c), nm = (r) => String(rowName(r)).toLowerCase(), byName = (a, b) => (nm(a) < nm(b) ? -1 : nm(a) > nm(b) ? 1 : a.id - b.id);
+    const ty = (r) => (r.mach ? (r.mach.kind === 'HM' ? 1 : 0) : (kit.info(r.id) || {}).type | 0);
+    const cmp = how === 'sortName' ? byName : how === 'sortType' ? (a, b) => ty(a) - ty(b) || byName(a, b) : how === 'sortAmount' ? (a, b) => b.count - a.count || a.id - b.id : (a, b) => a.id - b.id;
+    setOrder(c, rows.slice().sort(cmp).map((r) => r.id));
+  }
+  function tossName(c, r, n) { const nm = rowName(r); return n > 1 ? nm + ' ' + word('times', { n }) : nm; }
+  function bagPress(c, action, fx, out0) {
+    const B = c.bagUi, rows = pocketRows(c), n = rows.length, total = n + 1;              // the last cell is TAKE (a held item back into the bag)
+    const out = () => { if (c.bagUi) bagRemember(c); return out0(); };
+    const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' || action === 'l' ? -1 : action === 'right' || action === 'r' ? 1 : 0;
+    if (B.note) { B.note = null; if (action === 'a' || action === 'b') return out(); }   // a note on the list (NO EFFECT, a ball's hint) is read first: A or B closes it
+    if (B.say) { if (B.sayMore && B.sayMore.length) { B.say = B.sayMore.shift(); return out(); } B.say = null; B.sayMore = null; if (B.next) { const e = B.next; B.next = null; c.promo = { q: [e], from: 'bag', phase: 'idle', cur: 0, t: 0, pick: null }; openPromo(c, fx); } return out(); }   // [mart] a ROM line read: the next press closes it (a Rare Candy's level may offer its evolution)
     if (B.mode === 'list') {
-      if (ud) { B.cur = Math.max(0, Math.min(total - 1, B.cur + ud)); }
-      else if (lr) { B.cur = lr > 0 ? n : Math.min(B.cur, Math.max(0, n - 1)); }
-      else if (action === 'b') { const from = B.from; c.bagUi = null; if (from === 'deploy') { c.scene = 'deploy'; return out(); } toWorld(c, 'bag'); return out(); }   // [track-b:prep]
+      if (ud) B.cur = Math.max(0, Math.min(total - 1, B.cur + ud));
+      else if (lr) { setPocket(c, lr); fx.push({ type: 'pocket', pocket: B.pocket }); return out(); }
+      else if (action === 'b') { const from = B.from; bagRemember(c); c.bagUi = null; if (from === 'deploy') { c.scene = 'deploy'; return out0(); } if (from === 'party') { c.scene = 'party'; return out0(); } toWorld(c, 'bag'); return out0(); }   // [track-b:prep] [party]
+      else if (action === 'select' && B.cur < n && n > 1) { B.mode = 'move'; B.from0 = B.cur; return out(); }
+      else if (action === 'start') { if (n < 2) { B.say = sayLines(bagSay('sortNone'), 'noItems'); return out(); } B.mode = 'sort'; B.scur = 0; return out(); }
+      else if (action === 'a' && B.giveTo >= 0) { if (rows[B.cur]) return giveFromParty(c, rows[B.cur], fx, out0); }   // [party] Item > Give: the item chosen is held
       else if (action === 'a') {
-        if (B.cur === n) { B.mode = 'member'; B.pick = 0; B.mcur = 0; }
-        else if (rows[B.cur] && (kit.info(rows[B.cur].id).hold || evoItem(c, rows[B.cur].id) /* [track-b:promote] */)) { B.mode = 'member'; B.pick = rows[B.cur].id; B.mcur = 0; }
-        else if (rows[B.cur] && fieldKind(rows[B.cur].id)) { const id = rows[B.cur].id, k = fieldKind(id); if (k === 'rope' || k === 'repel') { if (fieldUse(c, id, k, -1, fx)) return out(); } else { B.mode = 'member'; B.pick = id; B.use = true; B.mcur = 0; } }   // [mart]
-        else if (rows[B.cur] && isBall(rows[B.cur].id)) B.note = 'ballHint';   // [teach] a Poke Ball: where and how it is used
-        else B.note = 'noEffect';
+        if (B.cur === n) { B.mode = 'member'; B.pick = 0; B.act = 'take'; B.mcur = 0; }
+        else if (rows[B.cur]) { const acts = itemActs(c, rows[B.cur]); if (acts.length) { B.mode = 'menu'; B.acts = acts; B.acur = 0; B.item = rows[B.cur].id; } else B.note = 'noEffect'; }
       }
-      B.cur = Math.max(0, Math.min(total - 1, B.cur));
-      const L = CGEOM.bagList;
-      if (B.cur < n) { if (B.cur < B.top) B.top = B.cur; if (B.cur >= B.top + L.rows) B.top = B.cur - L.rows + 1; }
+      bagClamp(c);
+      return out();
+    }
+    if (B.mode === 'menu') {
+      const acts = B.acts || ['cancel'], r = rows.find((x) => x.id === B.item);
+      if (ud) { B.acur = ((B.acur | 0) + ud + acts.length) % acts.length; return out(); }
+      if (action === 'b' || !r) { B.mode = 'list'; return out(); }
+      if (action !== 'a' && action !== 'start') return out();
+      const act = acts[B.acur | 0]; B.mode = 'list';
+      if (act === 'use') return useRow(c, r, fx, out);
+      if (act === 'give') { B.mode = 'member'; B.pick = r.id; B.act = 'give'; B.mcur = 0; return out(); }
+      if (act === 'toss') { B.qn = 1; B.yn = 0; B.mode = r.count > 1 ? 'qty' : 'tossAsk'; return out(); }
+      if (act === 'reg') { c.run.reg = r.id; fx.push({ type: 'register', item: r.id }); }
+      if (act === 'dereg') { delete c.run.reg; fx.push({ type: 'register', item: 0 }); }
+      return out();
+    }
+    if (B.mode === 'qty') {                                               // TOSS: how many (the mart's quantity keys)
+      const r = rows.find((x) => x.id === B.item), max = r ? r.count : 1;
+      if (ud || lr) { const d = ud ? -ud : lr * 10; B.qn = (((B.qn | 0) - 1 + d) % max + max) % max + 1; if (lr) B.qn = Math.max(1, Math.min(max, (B.qn | 0))); return out(); }
+      if (action === 'b' || !r) { B.mode = 'list'; return out(); }
+      if (action === 'a' || action === 'start') { B.mode = 'tossAsk'; B.yn = 0; }
+      return out();
+    }
+    if (B.mode === 'tossAsk') {                                           // "Throw away this <item>?" over NO / YES (NO first)
+      const r = rows.find((x) => x.id === B.item);
+      if (ud) { B.yn = 1 - (B.yn | 0); return out(); }
+      if (action !== 'a' && action !== 'b' && action !== 'start') return out();
+      B.mode = 'list';
+      if (action === 'b' || (B.yn | 0) !== 1 || !r) return out();
+      const k = Math.max(1, Math.min(r.count, B.qn | 0));
+      if (r.mach && r.mach.item > 0) for (let i = 0; i < k; i++) c.run = spendMachine(c.run, RID, r.mach);   // [tm] a TM tossed: from the run's story copy too
+      else c.run.bag = bagTake(c.run.bag, r.id, k) || c.run.bag;
+      fx.push({ type: 'toss', item: r.id, n: k });
+      B.say = sayLines(bagSay('threwAway', rowName(r), k)); if (!B.say.length) B.say = null;
+      if (Array.isArray(c.run.bagOrder)) setOrder(c, pocketRows(c).map((x) => x.id));
+      bagClamp(c);
+      return out();
+    }
+    if (B.mode === 'move') {                                              // SELECT: "Move to where?" (A / SELECT puts it there, B leaves it)
+      if (ud) { B.cur = Math.max(0, Math.min(n - 1, B.cur + ud)); bagClamp(c); return out(); }
+      if (action === 'b') { B.cur = B.from0 | 0; B.mode = 'list'; bagClamp(c); return out(); }
+      if (action === 'a' || action === 'select' || action === 'start') {
+        const ids = rows.map((r) => r.id), [id] = ids.splice(B.from0 | 0, 1); ids.splice(B.cur, 0, id);
+        setOrder(c, ids); B.mode = 'list'; fx.push({ type: 'bagMove', item: id, to: B.cur });
+      }
+      return out();
+    }
+    if (B.mode === 'sort') {                                              // START: the hack's sort menu
+      const opts = [...SORTS, 'menuCancel'];
+      if (ud) { B.scur = ((B.scur | 0) + ud + opts.length) % opts.length; return out(); }
+      if (action === 'b') { B.mode = 'list'; return out(); }
+      if (action !== 'a' && action !== 'start') return out();
+      const how = opts[B.scur | 0]; B.mode = 'list';
+      if (how !== 'menuCancel') { sortPocket(c, how); B.cur = 0; B.top = 0; fx.push({ type: 'bagSort', how }); }
+      return out();
+    }
+    if (B.mode === 'tmAsk') {                                             // [tm] the ROM's lines; the last one's question over NO / YES (NO first)
+      const go = action === 'a' || action === 'b' || action === 'start';
+      if (B.tphase === 'pages') { if (!go) return out(); B.i++; if (B.i >= B.pages.length - 1) { B.i = B.pages.length - 1; B.tphase = 'yn'; B.yn = 0; } return out(); }
+      if (ud) { B.yn = 1 - (B.yn | 0); return out(); }
+      if (!go) return out();
+      if (action !== 'b' && (B.yn | 0) === 1) { B.mode = 'tmMember'; B.mcur = 0; return out(); }
+      B.mode = 'list'; B.tm = null; return out();
+    }
+    if (B.mode === 'tmMember') {                                          // [tm] the party: ABLE / NOT ABLE / LEARNED; A teaches
+      const G = CGEOM.grid, m = c.run.roster.length;
+      if (ud) { B.mcur = Math.max(0, Math.min(m - 1, B.mcur + ud * G.cols)); return out(); }
+      if (lr) { B.mcur = Math.max(0, Math.min(m - 1, B.mcur + lr)); return out(); }
+      if (action === 'b') { B.mode = 'list'; B.tm = null; return out(); }
+      if (action === 'a' || action === 'start') tmTeach(c, B.mcur, fx);
       return out();
     }
     const G = CGEOM.grid, m = c.run.roster.length;
@@ -1462,36 +1672,100 @@ export function createCampaign(host) {
     if (action === 'b') { B.mode = 'list'; B.use = false; return out(); }
     if (action === 'a' && B.use) { fieldUse(c, B.pick, fieldKind(B.pick), B.mcur, fx); return out(); }      // [mart] a field item on a member
     if (action === 'a') {
-      // [track-b:promote] an evolution item used on a member it evolves: the PROMOTION scene (the item is used up when the evolution completes)
-      const evo = B.pick ? optionsFor(pack, c.run.roster[B.mcur], B.pick, todNow(c)) : [];
+      // [track-b:promote] an evolution item USED on a member it evolves: the PROMOTION scene (the item is used up when the evolution completes)
+      const evo = B.pick && B.act !== 'give' ? optionsFor(pack, c.run.roster[B.mcur], B.pick, todNow(c)) : [];
       if (evo.length) { B.mode = 'list'; c.promo = { q: [{ ri: B.mcur, opts: evo }], from: 'bag', phase: 'idle', cur: 0, t: 0, pick: null }; openPromo(c, fx); return out(); }
-      if (B.pick && !kit.info(B.pick).hold) { B.note = 'noEffect'; return out(); }
+      if (B.pick && (B.act === 'use' || !kit.info(B.pick).hold)) { B.note = 'noEffect'; return out(); }
       const r = B.pick ? equip(c.run, B.mcur, B.pick, kit) : unequip(c.run, B.mcur);
-      if (r.ok) { c.run = r.run; fx.push({ type: B.pick ? 'equip' : 'unequip', member: B.mcur, item: B.pick || 0 }); B.mode = 'list'; const k = bagRows(c).length; B.cur = Math.min(B.cur, k); B.top = Math.max(0, Math.min(B.top, k - 1)); }
+      if (r.ok) { c.run = r.run; fx.push({ type: B.pick ? 'equip' : 'unequip', member: B.mcur, item: B.pick || 0 }); B.mode = 'list'; bagClamp(c); }
       else B.note = r.why === 'nothing-held' ? 'noneHeld' : 'noEffect';
     }
     return out();
   }
+  /* ---- [party] THE PARTY MENU (RULES.md "The party menu"): A on a member opens the Emerald engine's party menu, "Do what with this PKMN?" over
+   * Summary / Switch / Item / Cancel (the ROM's words); Item opens "Do what with an item?" over Give / Take / Cancel. Give opens the BAG on the member:
+   * the item chosen is held ("<pk> was given the <item> to hold."; what it held goes back to the bag); Take puts the held item in the bag ("Received
+   * the <item> from <pk>." / "<pk> isn't holding anything."). ---- */
+  const partySay = (k, ...a) => romSay('party', k, ...a);
+  const PARTY_ACTS = Object.freeze({ main: ['partySummary', 'partySwitch', 'partyItem', 'menuCancel'], item: ['menuGive', 'partyTake', 'menuCancel'] });
+  const PARTY_WORD = Object.freeze({ partySummary: 'summary', partySwitch: 'swap', partyItem: 'item', partyTake: 'take', menuGive: 'bagGive', menuCancel: 'cancel' });
+  const partyLabel = (k) => partySay(k) || word(PARTY_WORD[k]);
+  function partyMenuPress(c, action, fx) {
+    const P = c.party, M = P.menu, acts = PARTY_ACTS[M.kind], ud = action === 'up' ? -1 : action === 'down' ? 1 : 0;
+    if (ud) { M.cur = ((M.cur | 0) + ud + acts.length) % acts.length; return; }
+    if (action === 'b') { P.menu = M.kind === 'item' ? { kind: 'main', cur: 2 } : null; return; }
+    if (action !== 'a' && action !== 'start') return;
+    const act = acts[M.cur | 0], i = P.cur, mb = c.run.roster[i];
+    if (act === 'menuCancel') { P.menu = M.kind === 'item' ? { kind: 'main', cur: 2 } : null; return; }
+    if (act === 'partySummary') { P.menu = null; c.scene = 'member'; c.member = { i, page: 0, mv: 0, swap: -1 }; return; }
+    if (act === 'partySwitch') { P.menu = null; P.hold = i; return; }
+    if (act === 'partyItem') { P.menu = { kind: 'item', cur: 0 }; return; }
+    if (act === 'menuGive') { P.menu = null; openBag(c, 'party'); c.bagUi.giveTo = i; return; }
+    if (act === 'partyTake') {
+      P.menu = null;
+      const held = mb && mb.held | 0, r = held ? unequip(c.run, i) : { ok: false };
+      if (r.ok) { c.run = r.run; fx.push({ type: 'unequip', member: i, item: held }); P.say = sayLines(partySay('takeItem', name(mb.species), kit.info(held).name), 'take'); }
+      else P.say = sayLines(partySay('notHolding', name(mb.species)), 'noneHeld');
+    }
+  }
+  function giveFromParty(c, row, fx, out0) {
+    const B = c.bagUi, i = B.giveTo, mb = c.run.roster[i], inf = row.mach ? null : kit.info(row.id);
+    if (!mb || !inf || !inf.hold) { B.note = 'noEffect'; return out0(); }                  // only an item that works held can be held (RULES.md "Items and drops")
+    const r = equip(c.run, i, row.id, kit);
+    if (!r.ok) { B.note = 'noEffect'; return out0(); }
+    c.run = r.run; fx.push({ type: 'equip', member: i, item: row.id });
+    bagRemember(c); c.bagUi = null; c.scene = 'party';
+    c.party.say = sayLines(partySay('givenHold', name(mb.species), inf.name), 'hold');
+    return out0();
+  }
   function bagView(c, v) {
-    const B = c.bagUi, rows = bagRows(c), L = CGEOM.bagList;
-    v.header = B.mode === 'member' ? (B.pick ? kit.info(B.pick).name : word('take')) : word('bag');
-    if (B.mode === 'list') {
-      v.list = { ...L, top: B.top, cursor: B.cur, rows: rows.slice(B.top, B.top + L.rows).map((r) => { const inf = kit.info(r.id); return { id: r.id, name: inf.name, count: word('times', { n: r.count }), grey: !inf.hold && !inf.heal && !fieldKind(r.id) /* [mart] */ && !isBall(r.id) /* [teach] */ }; }) };
-      v.chip = { label: word('take'), ...CGEOM.chip, on: B.cur === rows.length };
-      const cur = rows[B.cur];
-      v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !kit.info(cur.id).hold && !kit.info(cur.id).heal && !fieldKind(cur.id) && !isBall(cur.id), tag: cur ? (kit.info(cur.id).hold ? word('hold') : kit.info(cur.id).heal || fieldKind(cur.id) ? word('item') : isBall(cur.id) ? word('cThrow') /* [teach] */ : word('noEffect')) : '' };   // [mart] (fieldKind)
-      v.msg = cur ? descLines(kit.info(cur.id).desc) : rows.length ? [word('takeHint')] : [word('bagEmpty'), word('takeHint')];
-      if (!rows.length) v.list.empty = word('noItems');          // (F37) an empty bag says so in its list
-      v.hits = v.list.rows.map((_, i) => ({ i: B.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch })).concat([{ i: rows.length, ...CGEOM.chip }]);
+    const B = c.bagUi, rows0 = pocketRows(c), L = CGEOM.bagList;
+    let rows = rows0;
+    if (B.mode === 'move' && rows0[B.from0 | 0]) { rows = rows0.slice(); const [mv] = rows.splice(B.from0 | 0, 1); rows.splice(B.cur, 0, { ...mv, moving: true }); }   // the item rides with the cursor
+    const tmRow = B.tm ? bagRows(c).find((r) => r.mach && r.mach.k === B.tm.k) || { id: kitMachine(B.tm), mach: B.tm, count: 1 } : null;   // [tm]
+    const pocketed = B.mode === 'list' || B.mode === 'menu' || B.mode === 'qty' || B.mode === 'tossAsk' || B.mode === 'move' || B.mode === 'sort';
+    v.header = B.mode === 'member' ? (B.pick ? kit.info(B.pick).name : word('take')) : (B.mode === 'tmAsk' || B.mode === 'tmMember') && tmRow ? machLabel(tmRow).name : pocketLabel(B.pocket);
+    if (pocketed) { v.arrows = pocketsOf().length > 1; if (B.mode === 'list') { const H = CGEOM.bagHead; v.headHits = [{ kind: 'pocket', i: -1, x: H.x, y: H.y, w: H.w / 2, h: H.h }, { kind: 'pocket', i: 1, x: H.x + H.w / 2, y: H.y, w: H.w / 2, h: H.h }]; } }
+    if (pocketed || B.mode === 'tmAsk') {
+      v.list = { ...L, top: B.top, cursor: B.cur, rows: rows.slice(B.top, B.top + L.rows).map((r) => { if (r.mach) { const ml = machLabel(r); return { id: r.id, name: ml.name, count: ml.count, grey: false, moving: !!r.moving }; } const inf = kit.info(r.id); return { id: r.id, name: inf.name, count: word('times', { n: r.count }), grey: !inf.hold && !inf.heal && !fieldKind(r.id) /* [mart] */ && !isBall(r.id) /* [teach] */ && !canReg(c, r.id), moving: !!r.moving }; }) };
+      v.chip = { label: word('take'), ...CGEOM.chip, on: B.cur === rows.length && B.mode === 'list' };
+      const cur = rows[B.cur], ci = cur && !cur.mach ? kit.info(cur.id) : null;
+      if (cur && cur.mach) v.side = { ...CGEOM.bagSide, item: cur.id, grey: false, tag: word('teachTag') };   // [tm]
+      else v.side = { ...CGEOM.bagSide, item: cur ? cur.id : 0, grey: !!cur && !ci.hold && !ci.heal && !fieldKind(cur.id) && !isBall(cur.id) && !canReg(c, cur.id), tag: cur ? (ci.hold ? word('hold') : ci.heal || fieldKind(cur.id) ? word('item') : isBall(cur.id) ? word('cThrow') /* [teach] */ : canReg(c, cur.id) && B.from !== 'deploy' ? word('tvUse') : word('noEffect')) : '' };   // [mart] (fieldKind)
+      v.msg = cur ? descLines(cur.mach ? (pack.moves[cur.mach.move] && pack.moves[cur.mach.move].desc) || (ci && ci.desc) : ci.desc) : rows.length ? [word('takeHint')] : [word('bagEmpty'), word('takeHint')];
+      if (!rows.length) v.list.empty = word('noItems');          // (F37) an empty pocket says so in its list
+      v.hits = v.list.rows.map((_, i) => ({ i: B.top + i, x: L.x, y: L.y + i * L.pitch, w: L.w, h: L.pitch })).concat(B.mode === 'list' ? [{ i: rows.length, ...CGEOM.chip }] : [], v.headHits || []);
+      delete v.headHits;
+      const r0 = rows0.find((x) => x.id === B.item), menuAt = (n, pitch = 14) => ({ x: CGEOM.bagSide.x, w: CGEOM.bagSide.w, pitch, y: CGEOM.bagSide.y + CGEOM.bagSide.h - n * pitch });
+      const askOf = (lines, labels, cursor, g) => { v.ask = { lines, menu: { rows: labels.map((label, i) => ({ id: String(i), label })), cursor, ...g } }; delete v.msg; v.hits = labels.map((_, i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })); };
+      if (B.mode === 'menu' && r0) askOf(sayLines(bagSay('isSelected', rowName(r0))), B.acts.map((a) => bagLabel(ACT_KEY[a])), B.acur | 0, menuAt(B.acts.length));
+      else if (B.mode === 'sort') askOf(sayLines(bagSay('sortHow')), [...SORTS, 'menuCancel'].map(bagLabel), B.scur | 0, menuAt(SORTS.length + 1, 15));   // five rows: the whole side panel
+      else if (B.mode === 'tossAsk' && r0) askOf(sayLines(bagSay('throwAway', tossName(c, r0, B.qn | 0))), [word('no'), word('yes')], B.yn | 0, CGEOM.ask);
+      else if (B.mode === 'qty' && r0) { const q = CGEOM.bagQty; v.msg = sayLines(bagSay('tossHowMany', rowName(r0))); v.qty = { ...q, text: word('times', { n: B.qn | 0 }) }; const t = Math.floor(q.w / 3); v.hits = [{ kind: 'bqty', i: -1, x: q.x, y: q.y, w: t, h: q.h }, { kind: 'bqty', i: 0, x: q.x + t, y: q.y, w: q.w - 2 * t, h: q.h }, { kind: 'bqty', i: 1, x: q.x + q.w - t, y: q.y, w: t, h: q.h }]; }
+      else if (B.mode === 'move') { v.msg = sayLines(bagSay('moveWhere')); v.hits = v.hits.filter((h) => h.kind === undefined && h.i < rows.length); }
+      if (B.mode === 'tmAsk') {                                           // [tm] the ROM's lines; the question over the site's NO / YES window (learnView's)
+        v.msg = (B.pages[B.i] || []).slice(); v.hits = [];
+        if (B.tphase === 'yn') {
+          const g = CGEOM.ask;
+          v.ask = { lines: v.msg, menu: { rows: [{ id: 'no', label: word('no') }, { id: 'yes', label: word('yes') }], cursor: B.yn | 0, ...g } };
+          delete v.msg; if (v.side) v.side.tag = '';
+          v.hits = [0, 1].map((i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+        }
+      }
+    } else if (B.mode === 'tmMember') {                                   // [tm] who can learn it: the ROM's TM / HM table (and what each knows now)
+      const TAG = { able: 'able', not: 'notAble', learned: 'learnedTag' };
+      v.cells = c.run.roster.map((mb) => { const st = tmState(c, mb, B.tm); return { species: mb.species, name: name(mb.species), level: mb.level, tag: word(TAG[st]), out: st === 'not', held: mb.held | 0 }; });
+      v.grid = CGEOM.grid; v.cursor = B.mcur;
+      v.hits = gridHits(v.cells.length, false);
     } else {
       v.cells = c.run.roster.map((mb) => ({ species: mb.species, name: name(mb.species), level: mb.level, exp: B.use ? word('hpOf', { a: hpOf(mb).hp, b: hpOf(mb).max }) /* [mart] */ : mb.held ? kit.info(mb.held).name : word('none'), held: mb.held | 0 }));
       v.grid = CGEOM.grid; v.cursor = B.mcur;
       v.hits = gridHits(v.cells.length, false);
     }
-    if (B.note) v.msg = [word(B.note)];
-    if (B.say) v.msg = B.say.slice();                                                           // [mart] a ROM line (field items)
-    // (teachy) the TEACHY TV is not greyed: A watches it (USE); the side panel names the ROM pocket of the item under the cursor (KEY ITEMS ...)
-    if (B.mode === 'list') { const t = tvRom(c), cur = rows[B.cur]; if (t && v.list) for (const r of v.list.rows) if (r.id === t.item) r.grey = false; if (cur && t && cur.id === t.item && v.side && B.from !== 'deploy') { v.side.grey = false; v.side.tag = word('tvUse'); } if (cur && v.side && host.pocketName) v.side.pocket = host.pocketName(kit.info(cur.id).pocket) || ''; }
+    if (B.note) { v.msg = [word(B.note)]; delete v.ask; }
+    if (B.say) { v.msg = B.say.slice(); delete v.ask; delete v.qty; }                          // [mart] a ROM line (field items, TOSS)
+    // the side panel names the ROM pocket of the item under the cursor (TMs & HMs ...)
+    if (pocketed && v.side) { const cur = rows[B.cur]; if (cur && host.pocketName) v.side.pocket = host.pocketName(cur.mach ? POCKET.TMS : kit.info(cur.id).pocket) || ''; if (v.ask || v.qty) { v.side.tag = ''; v.side.pocket = ''; } }   // (a menu over the detail window: its words make room)
     return v;
   }
   /** [teach] a Poke Ball (the ROM's Balls pocket): the BAG says THROW and how, not NO EFFECT */
@@ -1558,7 +1832,7 @@ export function createCampaign(host) {
       fx.push({ type: 'fieldHeal', member: k0, hp: got });
     }
     B.mode = 'list'; B.use = false;
-    const n = bagRows(c).length; B.cur = Math.min(B.cur, n); B.top = Math.max(0, Math.min(B.top, n - 1));
+    bagClamp(c);
     return false;
   }
   // [mart] end
@@ -1709,6 +1983,7 @@ export function createCampaign(host) {
         const rows = optionRows(c);
         if (ud) { c.opt = (c.opt + rows.length + ud) % rows.length; return out(); }
         if (lr && rows[c.opt].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
+        if (lr && rows[c.opt].id === 'gxAnim') { c.anim = nextAnim(c.anim, lr); fx.push({ type: 'anim', value: c.anim }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'enc') { fx.push({ type: 'encounters', value: nextEnc(c, lr) }); return out(); }   // [ow-wild]
         if (action === 'b') { c.scene = 'title'; c.cur = titleRows(c).findIndex((r) => r.id === 'options'); return out(); }
         if (action !== 'a' && action !== 'start') return out();
@@ -1716,6 +1991,7 @@ export function createCampaign(host) {
         if (id === 'controls') fx.push({ type: 'controls' });
         else if (id === 'sound') fx.push({ type: 'sound' });
         else if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); }   // [genre:tempo]
+        else if (id === 'gxAnim') { c.anim = nextAnim(c.anim, 1); fx.push({ type: 'anim', value: c.anim }); }   // [options]
         else if (id === 'enc') fx.push({ type: 'encounters', value: nextEnc(c, 1) });   // [ow-wild]
         else if (id === 'export') fx.push({ type: 'exportSave' });
         else if (id === 'import') fx.push({ type: 'importSave' });
@@ -1766,6 +2042,8 @@ export function createCampaign(host) {
       case 'center': { if (action === 'a' || action === 'b' || action === 'start') { toWorld(c); openMenu(c); } return out(); }   // back on the menu at the stage that waits here
       case 'party': {
         const n = c.run.roster.length, G = CGEOM.grid, P = c.party, total = n + 1;    // the last cell is BACK
+        if (P.say) { if (action === 'a' || action === 'b' || action === 'start') P.say = null; return out(); }   // [party] a ROM line is read first
+        if (P.menu) { partyMenuPress(c, action, fx); return out(); }                   // [party] the member's menu (Summary / Switch / Item)
         if (ud) { P.cur = Math.max(0, Math.min(total - 1, P.cur + ud * G.cols)); return out(); }
         if (lr) { P.cur = Math.max(0, Math.min(total - 1, P.cur + lr)); return out(); }
         if (action === 'b') { if (P.hold >= 0) P.hold = -1; else toWorld(c, 'party'); return out(); }
@@ -1775,20 +2053,26 @@ export function createCampaign(host) {
           if (P.hold !== P.cur) { const r = c.run.roster, t = r[P.hold]; r[P.hold] = r[P.cur]; r[P.cur] = t; if (c.run.sup) c.run.sup = remapSwap(c.run.sup, P.hold, P.cur) /* [track-b:support] */; fx.push({ type: 'swap' }); }
           P.hold = -1; return out();
         }
-        c.scene = 'member'; c.member = { i: P.cur, page: 0, mv: 0 }; return out();
+        P.menu = { kind: 'main', cur: 0 }; fx.push({ type: 'partyMenu' }); return out();   // [party] A: the member's menu, as in the games
       }
       // THE SUMMARY (HGSS's pages): LEFT / RIGHT turn the page (INFO: types, item, ability, nature, EXP and to the next level, the stats; MOVES: one
       // move per row, type, PP, power, accuracy, the ROM description of the move under the cursor); UP / DOWN: the next member (on MOVES: the move
       // cursor); L / R: the next member on any page; A on INFO: SWAP; B: back
       case 'member': {
         const n = c.run.roster.length, M = c.member;
-        const next = (d) => { M.i = (M.i + n + d) % n; c.party.cur = M.i; M.mv = 0; };
+        const next = (d) => { M.i = (M.i + n + d) % n; c.party.cur = M.i; M.mv = 0; M.swap = -1; };
         // [track-b:support] X / SELECT (or the SUPPORT chip): the member's supports; B, A or X again: back to the card (any direction: the next member)
         if (action === 'x' || action === 'select') { M.sup = !M.sup; return out(); }
         if (M.sup) { if (action === 'b' || action === 'a' || action === 'start') M.sup = false; else if (lr || ud || action === 'l' || action === 'r') next(lr || ud || (action === 'l' ? -1 : 1)); return out(); }
-        if (lr) { M.page = ((M.page | 0) + 2 + lr) % 2; return out(); }
+        if (lr) { M.page = ((M.page | 0) + 2 + lr) % 2; M.swap = -1; return out(); }
         if (action === 'l' || action === 'r') { next(action === 'l' ? -1 : 1); return out(); }
         if (ud) { if ((M.page | 0) === 1) { const k = STATS(c.run.roster[M.i]).moves.length; M.mv = Math.max(0, Math.min(k - 1, (M.mv | 0) + ud)); } else next(ud); return out(); }
+        if ((M.page | 0) === 1 && M.swap >= 0) {                                       // [party] a move picked up: A puts it where the cursor is, B leaves it
+          if (action === 'a' || action === 'start') { if (M.swap !== (M.mv | 0)) { c.run.roster[M.i] = swapMoves(pack, c.run.roster[M.i], M.swap, M.mv | 0); fx.push({ type: 'moveOrder', member: M.i }); } M.swap = -1; }
+          else if (action === 'b') M.swap = -1;
+          return out();
+        }
+        if ((M.page | 0) === 1 && (action === 'a' || action === 'start')) { if (STATS(c.run.roster[M.i]).moves.length > 1) M.swap = M.mv | 0; return out(); }   // [party] A on a move: move it
         if (action === 'b') { c.scene = 'party'; return out(); }
         if ((action === 'a' || action === 'start') && (M.page | 0) === 0) { c.party.hold = M.i; c.party.cur = M.i; c.scene = 'party'; return out(); }
         return out();
@@ -1940,6 +2224,7 @@ export function createCampaign(host) {
     if ((c0.scene === 'promote' && c0.promo && c0.promo.phase !== 'choose') || c0.scene === 'bond') return ev.kind === 'click' ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'member' && c0.member && c0.member.sup) return ev.kind === 'click' ? press(c0, 'b') : { model: c0, effects: [] };
     // [track-b] end
+    if (c0.scene === 'party' && c0.party && c0.party.say) return ev.kind === 'click' ? press(c0, 'a') : { model: c0, effects: [] };   // [party] a line: a tap reads on
     const v = view(c0), click = ev.kind === 'click';
     // (1.0.3) the overworld: a tap on a START menu row picks it (a hover moves the cursor), a tap off the menu closes it, a tap reads on past a note
     if (c0.scene === 'ow') {
@@ -1994,7 +2279,7 @@ export function createCampaign(host) {
     if (c0.scene === 'world' && (c0.wmsg || c0.walk)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'profile' && (c0.prof.msg || c0.prof.busy)) return click ? press(c0, 'a') : { model: c0, effects: [] };
     if (c0.scene === 'mart' && c0.shop.st.mode === 'msg') return click ? press(c0, 'a') : { model: c0, effects: [] };     // [mart] a ROM line: a tap reads on
-    if (c0.scene === 'bag' && c0.bagUi && c0.bagUi.say) return click ? press(c0, 'a') : { model: c0, effects: [] };       // [mart] a field item's ROM line
+    if (c0.scene === 'bag' && c0.bagUi && (c0.bagUi.say || (c0.bagUi.mode === 'tmAsk' && c0.bagUi.tphase === 'pages'))) return click ? press(c0, 'a') : { model: c0, effects: [] };       // [mart] a field item's ROM line
     if ((c0.scene === 'learn' && c0.learn && c0.learn.phase !== 'pick' && c0.learn.phase !== 'yn') || (c0.scene === 'remind' && c0.remind && c0.remind.note)) return click ? press(c0, 'a') : { model: c0, effects: [] };   // [t5] a ROM line: a tap reads on
     if ((c0.scene === 'title' && c0.note) || c0.scene === 'away') return click ? press(c0, 'a') : { model: c0, effects: [] };
     const under = (v.hits || []).filter((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
@@ -2006,7 +2291,7 @@ export function createCampaign(host) {
     const rowHit = under.find((r) => r.kind !== 'node');
     const hit = rowHit || (own.length ? own.reduce((a, b) => (area(b) < area(a) || (area(b) === area(a) && d2(b) < d2(a)) ? b : a)) : under.length ? under.reduce((a, b) => (d2(b) < d2(a) ? b : a)) : undefined);
     if (!hit) {
-      if (click && ((c0.scene === 'world' && c0.wmenu) || c0.scene === 'member')) return press(c0, 'b');     // a tap off the menu / the card closes it
+      if (click && ((c0.scene === 'world' && c0.wmenu) || c0.scene === 'member' || (c0.scene === 'party' && c0.party.menu))) return press(c0, 'b');     // a tap off the menu / the card closes it
       return { model: c0, effects: [] };
     }
     const c = clone(c0);
@@ -2028,15 +2313,24 @@ export function createCampaign(host) {
     else if (c.scene === 'pc') { if (c.pcUi.ask) { if (hit.kind !== 'yn') return { model: c0, effects: [] }; c.pcUi.ask.cur = hit.i; } else if (hit.kind === 'yn') return { model: c0, effects: [] }; else c.pcUi.cur = hit.i; }   // [catch] [catch-fix] the move's YES / NO
     else if (c.scene === 'lost') c.lost.cur = hit.i;
     else if (c.scene === 'world') { if (hit.kind === 'row') c.wmenu.cursor = hit.i; else if (hit.kind === 'node') { if (c.wmenu) return click ? press(c0, 'b') : { model: c0, effects: [] }; c.wsel = hit.i; } }
-    else if (c.scene === 'party') c.party.cur = hit.i;
+    else if (c.scene === 'party') { if (c.party.menu) { if (hit.kind !== 'ask') return { model: c0, effects: [] }; c.party.menu.cur = hit.i; } else if (hit.kind === 'ask') return { model: c0, effects: [] }; else c.party.cur = hit.i; }   // [party] the member's menu rows
     else if (c.scene === 'profile') { c.prof.row = hit.i; if (click && hit.arrow) return press(c, hit.arrow); }
     else if (c.scene === 'member') {
       if (hit.kind === 'tab') return click ? press(c0, 'right') : { model: c0, effects: [] };          // the page tab: the other page
-      if (hit.kind === 'mv') { c.member.mv = hit.i; return { model: c, effects: [] }; }                // a move row: its description
+      if (hit.kind === 'mv') { if (click && hit.i === c.member.mv && (c.member.page | 0) === 1) return press(c, 'a'); c.member.mv = hit.i; return { model: c, effects: [] }; }   // a move row: its description; [party] a tap on the shown one picks it up / puts it there
       if (hit.i === 1) return click ? press(c, 'x') : { model: c, effects: [] };                     // [track-b:support] the SUPPORT chip; i 0: the SWAP chip
     }
     else if (c.scene === 'promote') c.promo.cur = hit.i;          // [track-b:promote] the branch choice
-    else if (c.scene === 'bag') { if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i; }
+    else if (c.scene === 'bag') {
+      const B = c.bagUi;
+      if (hit.kind === 'pocket') return click ? press(c0, hit.i < 0 ? 'left' : 'right') : { model: c0, effects: [] };   // [bag] a half of the pocket's header
+      if (B.mode === 'menu' || B.mode === 'sort' || B.mode === 'tossAsk') { if (hit.kind !== 'ask') return { model: c0, effects: [] }; if (B.mode === 'menu') B.acur = hit.i; else if (B.mode === 'sort') B.scur = hit.i; else B.yn = hit.i; }   // [bag] the item menu, the sort menu, NO / YES
+      else if (B.mode === 'qty') { if (hit.kind !== 'bqty' || !click) return { model: c0, effects: [] }; return press(c, hit.i < 0 ? 'down' : hit.i > 0 ? 'up' : 'a'); }   // [bag] TOSS: the mart's quantity thirds
+      else if (B.mode === 'move') { if (hit.kind !== undefined) return { model: c0, effects: [] }; B.cur = hit.i; }   // [bag] MOVE: a tap puts it there
+      else if (c.bagUi.mode === 'tmAsk') { if (hit.kind !== 'ask') return { model: c0, effects: [] }; c.bagUi.yn = hit.i; }   // [tm] NO / YES
+      else if (c.bagUi.mode === 'tmMember' && hit.i !== c.bagUi.mcur) { c.bagUi.mcur = hit.i; return { model: c, effects: [] }; }   // [tm] a first tap selects (a TM is never spent by one stray tap)
+      else if (c.bagUi.mode === 'list') c.bagUi.cur = hit.i; else c.bagUi.mcur = hit.i;
+    }
     else if (c.scene === 'fmode' && hit.i !== c.cur) { c.cur = hit.i; return { model: c, effects: [] }; }   // [fix:fmode] a first tap on the other mode shows its rule in the message box; a tap on the shown one picks it
     else if (c.scene === 'mart') {                                                                  // [mart] the shop's menu, list, YES / NO, quantity
       const S = c.shop.st;
@@ -2139,7 +2433,7 @@ export function createCampaign(host) {
         return v;
       }
       case 'options': {
-        const rows = optionRows(c), g = titleGeom(rows.length);
+        const rows = optionRows(c), g = titleGeom(rows.length, true);
         v.title = { text: word('title'), sub: word('options'), menu: { rows, cursor: c.opt, ...g } };
         v.hits = rows.map((_, i) => ({ i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
         return v;
@@ -2224,6 +2518,14 @@ export function createCampaign(host) {
         v.chip = { label: word('back'), ...CGEOM.chip };
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
         v.hits = gridHits(v.cells.length, true);
+        const P = c.party;                                                             // [party] the member's menu over the message box; a ROM line read
+        if (P.say) { v.msg = P.say.slice(); v.hits = []; }
+        else if (P.menu) {
+          const acts = PARTY_ACTS[P.menu.kind], g = { ...CGEOM.partyMenu, y: CGEOM.partyMenu.bottom - acts.length * CGEOM.partyMenu.pitch };
+          const lines = P.menu.kind === 'item' ? sayLines(partySay('itemDo'), 'item') : sayLines(partySay('partyDo'), 'party');
+          v.ask = { lines, menu: { rows: acts.map((k, i) => ({ id: String(i), label: partyLabel(k) })), cursor: P.menu.cur | 0, ...g } };
+          v.hits = acts.map((_, i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+        }
         return v;
       }
       case 'member': {
@@ -2237,6 +2539,7 @@ export function createCampaign(host) {
           const mv = card.moves[Math.min(M.mv | 0, card.moves.length - 1)];
           v.mv = Math.min(M.mv | 0, card.moves.length - 1);
           v.msg = mv ? descLines(pack.moves[mv.id].desc) : [];
+          if (M.swap >= 0) { v.swapMv = M.swap; v.msg = sayLines(partySay('moveWhere'), 'moveWhere'); }   // [party] a move picked up: "Move to where?"
           const g = CGEOM.card.moves;
           v.hits = card.moves.map((_, i) => ({ kind: 'mv', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch })).concat([{ kind: 'tab', i: 0, ...CGEOM.card.tabs }]);
         } else {
@@ -2557,7 +2860,7 @@ export function createCampaign(host) {
         ...(c.learn && !c.learn.then && c.learn.q.length ? { learn: { q: clone(c.learn.q) } } : {}) /* [t5] the moves still to ask about */ } } };
     }
     if (c.scene === 'lost' && c.battle) { run.at = c.battle.node; return { key: 'campaign', record: { run, battle: null } }; }
-    if (c.scene === 'learn' && c.learn && c.learn.then === 'remind') return { key: 'campaign', record: { run, battle: null } };   // [t5] the Move Reminder's prompt (on the map)
+    if (c.scene === 'learn' && c.learn && (c.learn.then === 'remind' || c.learn.then === 'bagtm' /* [tm] */)) return { key: 'campaign', record: { run, battle: null } };   // [t5] the Move Reminder's prompt (on the map)
     if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'care' /* (daycare) */, 'wkd' /* (weekday) */, 'svc' /* (services) */, 'hof' /* (fame) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
     return { key: 'campaign', record: { run, battle } };
   }

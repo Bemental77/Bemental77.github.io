@@ -623,7 +623,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       if (e.type === 'map') { owMapChanged(c, e); continue; }                    // [ow-wild] the escape warp
       if (e.type === 'heal') api.heal();
       else if (e.type === 'menu') c.owMenu = { cur: 0 };
-      else if (e.type === 'chronicle') openChron(c, 'ow');
+      else if (e.type === 'chronicle') { if (!(api.useRegistered && api.useRegistered())) openChron(c, 'ow'); }   // [bag] SELECT: the registered item first
       else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id, region: id });
       else if (e.type === 'credits') startCredits(c, fx);                                // [credits]
       else if (e.type === 'seen') fx.push({ type: 'storyBeat', beat: e.beat });

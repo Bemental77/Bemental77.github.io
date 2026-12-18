@@ -221,13 +221,14 @@ function worldAt(at, cleared) {
   const d = worldAt('viridian', 5);
   d.press('a'); const rows = G.C.menuRows(d.c, d.c.wsel); d.c.wmenu.cursor = rows.findIndex((r) => r.id === 'bag'); d.press('a');
   c.eq(d.c.scene, 'bag', 'the BAG from the world map');
-  for (let i = 0; i < 4; i++) d.press('left');
+  for (let i = 0; i < 8 && !(d.view().list.rows || []).some((q) => q.id === 1); i++) d.press('right');   // [bag] the Poke Balls pocket
   const v = d.view(), ball = v.list.rows.find((q) => q.id === 1);
   c.ok(ball && !ball.grey && ball.count === word('times', { n: 3 }), 'a Poke Ball is listed with its count, not greyed', J(ball));
   d.c.bagUi.cur = v.list.rows.findIndex((q) => q.id === 1);
   c.eq(d.view().side.tag, word('cThrow'), 'its tag says THROW (was NO EFFECT)');
+  d.press('a'); c.eq(d.c.bagUi.acts && d.c.bagUi.acts[0], 'use', 'A on it: the item menu, Use first');
   d.press('a');
-  c.eq(d.view().msg, [word('ballHint')], 'A on it says where it is used');
+  c.eq(d.view().msg, [word('ballHint')], 'Use on it says where it is used');
   png(d.render(), 'bag-ball');
 }
 {

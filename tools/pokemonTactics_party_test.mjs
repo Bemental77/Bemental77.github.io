@@ -1,0 +1,145 @@
+// tools/pokemonTactics_party_test.mjs -- THE PARTY MENU (RULES.md "The party menu"): A on a party member = SoulGold's own menu under "Do what with
+// this <name>?" (Summary / Switch / Item / Cancel, the ROM's words), Item = Give / Take / Cancel under "Do what with an item?" (Give opens the BAG and
+// the item chosen is held: "<name> was given the <item> to hold."; Take: "Received the <item> from <name>." or "<name> isn't holding anything."),
+// the summary's MOVES page reorders moves ("Move to where?", A on a move, A on another: the two change places with their PP, saved), and the title's
+// OPTIONS gets the battle scene (ANIM ON / MAP / OFF, the battle map menu's setting).
+//   node tools/pokemonTactics_party_test.mjs          (PNGs for a person to look at: TACTICS_OUT/party)
+// NOTHING ROM-DERIVED IS WRITTEN HERE: expected values are read from the ROM at run time.
+import fs from 'node:fs';
+import path from 'node:path';
+import { makeCounter, tmod, tfile, readRom, J, outDir, root, bagGoTo } from './pokemonTactics_lib.mjs';
+import { writePNG, scaleRGBA } from './arena_png.mjs';
+
+const c = makeCounter('party');
+const SHOTS = outDir('party');
+const png = (frame, name) => { writePNG(path.join(SHOTS, name + '.png'), 480, 320, scaleRGBA(240, 160, frame.rgba, 2).rgba); };
+const { newMember, encodeSave, decodeSave, movesOf } = await tmod('progress.js');
+const { romLines, PARTY_KEYS } = await tmod('romlines.js');
+const { word } = await tmod('words.js');
+
+const sg = readRom(), L = romLines(sg);
+/* ---- 1. the ROM's party lines are where they are pinned ---- */
+{
+  const rep = L.report();
+  for (const k of PARTY_KEYS) c.ok(rep[k] === 'pinned', 'ROM line ' + k + ' is at its pinned offset', rep[k]);
+  c.eq(['partySummary', 'partySwitch', 'partyItem', 'menuCancel'].map((k) => L.party(k)), ['Summary', 'Switch', 'Item', 'Cancel'], 'the party menu\'s ROM words');
+  c.eq(['menuGive', 'partyTake', 'menuCancel'].map((k) => L.party(k)), ['Give', 'Take', 'Cancel'], 'the item menu\'s ROM words');
+  c.eq(L.party('partyDo'), 'Do what with this\nPok\u00e9mon?'.replace('\n', L.party('partyDo').includes('\n') ? '\n' : ' '), 'the menu\'s question, the PKMN ligature written out', L.party('partyDo'));
+  c.ok(/Leftovers/.test(L.party('givenHold', 'Cyndaquil', 'Leftovers')) && /Cyndaquil/.test(L.party('givenHold', 'Cyndaquil', 'Leftovers')), 'Give\'s line names both', L.party('givenHold', 'Cyndaquil', 'Leftovers'));
+  c.ok(/^Received the Leftovers/.test(L.party('takeItem', 'Cyndaquil', 'Leftovers').replace(/\n/g, ' ')), 'Take\'s line', L.party('takeItem', 'Cyndaquil', 'Leftovers'));
+  c.ok(/Cyndaquil/.test(L.party('notHolding', 'Cyndaquil')), 'nothing held: the ROM line names it', L.party('notHolding', 'Cyndaquil'));
+  c.eq(L.party('nope'), null, 'a key that is not the party\'s: nothing');
+}
+
+/* ---- 2. the menus, in the campaign ---- */
+const { buildCampaignGame } = await tmod('campaign_game.js');
+const rd = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const G = buildCampaignGame({ rom: sg, manifest: rd(tfile('stage.manifest.json')), storyManifest: rd(tfile('story.manifest.json')), textManifest: rd(path.join(root, 'pokemonarena', 'text_manifest.json')) });
+const C = G.C, pack = G.kit.pack, K = G.kit.items;
+const ID = {}; pack.items.forEach((it, i) => { if (it && it.name && !ID[it.name]) ID[it.name] = i; });
+const P = (m, ...keys) => { for (const k of keys) m = C.press(m, k).model; return m; };
+const ask = (m) => { const v = C.view(m); return v.ask ? { lines: v.ask.lines.join('\n'), rows: v.ask.menu.rows.map((r) => r.label), cur: v.ask.menu.cursor } : null; };
+const nameOf = (m, i) => pack.species[m.run.roster[i].species].name;
+function toParty(bag, roster) {
+  const run = { starter: 155, roster, cleared: 1, at: 'route29', bag };
+  let m = C.press(C.init({ seed: 3, saved: { run, battle: null, at: 0 } }), 'a').model;
+  if (!m.wmenu) m = C.press(m, 'a').model;
+  for (let g = 0; g < 20 && C.menuRows(m, m.wsel)[m.wmenu.cursor].id !== 'party'; g++) m = C.press(m, 'down').model;
+  return C.press(m, 'a').model;
+}
+{
+  const roster = [newMember(pack, 155, 14), newMember(pack, 16, 9), newMember(pack, 19, 6)];
+  let m = toParty({ [ID.Leftovers]: 1, [ID.Potion]: 3 }, roster);
+  c.eq(m.scene, 'party', 'PARTY opens the party');
+  // A: the menu
+  m = P(m, 'a');
+  let a = ask(m);
+  c.ok(m.party.menu && m.party.menu.kind === 'main', 'A on a member opens its menu (not straight to the summary)', J(m.party));
+  c.eq(a && a.lines, L.party('partyDo'), 'the question is the ROM\'s');
+  c.eq(a && a.rows, ['Summary', 'Switch', 'Item', 'Cancel'], 'the rows are the ROM\'s words');
+  png(G.render(m), 'party-menu');
+  c.eq(P(m, 'b').party.menu, null, 'B closes the menu');
+  c.eq(P(m, 'up', 'a').party.menu, null, 'UP wraps to Cancel; A on it closes the menu');
+  // Summary
+  const s = P(m, 'a');
+  c.ok(s.scene === 'member' && s.member.i === 0 && s.member.page === 0, 'Summary opens the member\'s card', J(s.member));
+  c.eq(P(s, 'b').scene, 'party', 'B from the card: back on the party');
+  // Switch
+  let w = P(m, 'down', 'a');
+  c.eq([w.party.menu, w.party.hold], [null, 0], 'Switch picks the member up (the swap that was already here)');
+  w = P(w, 'right', 'a');
+  c.eq(w.run.roster.map((x) => x.species), [16, 155, 19], 'A on another member: the two change places');
+  // Item -> Give
+  let it = P(m, 'down', 'down', 'a');
+  a = ask(it);
+  c.eq([it.party.menu.kind, a.rows], ['item', ['Give', 'Take', 'Cancel']], 'Item: Give / Take / Cancel');
+  c.eq(a.lines, L.party('itemDo'), 'under the ROM\'s own question');
+  png(G.render(it), 'party-item-menu');
+  c.eq(P(it, 'b').party.menu, { kind: 'main', cur: 2 }, 'B from the item menu: back on the first menu, on Item');
+  let g = P(it, 'a');
+  c.ok(g.scene === 'bag' && g.bagUi.giveTo === 0, 'Give opens the BAG for that member', J(g.bagUi && { from: g.bagUi.from, giveTo: g.bagUi.giveTo }));
+  c.eq(P(g, 'b').scene, 'party', 'B from that BAG: back on the party');
+  const gp = P(bagGoTo(C, g, ID.Potion), 'a');
+  c.ok(gp.scene === 'bag' && gp.run.roster[0].held === 0 && gp.run.bag[ID.Potion] === 3, 'a Potion does nothing held: not given (the item stays)', J({ s: gp.scene, h: gp.run.roster[0].held }));
+  g = P(bagGoTo(C, g, ID.Leftovers), 'a');
+  c.ok(g.scene === 'party' && g.run.roster[0].held === ID.Leftovers && !g.run.bag[ID.Leftovers], 'Leftovers: given; back on the party; out of the bag', J({ s: g.scene, h: g.run.roster[0].held, bag: g.run.bag }));
+  c.eq((C.view(g).msg || []).join('\n'), L.party('givenHold', nameOf(g, 0), K.info(ID.Leftovers).name), 'the ROM\'s line says it');
+  png(G.render(g), 'party-given');
+  g = P(g, 'a');
+  c.ok(!g.party.say, 'A reads on past the line');
+  // Take
+  let t = P(g, 'a', 'down', 'down', 'a', 'down', 'a');
+  c.ok(t.run.roster[0].held === 0 && t.run.bag[ID.Leftovers] === 1, 'Take: the item goes back in the bag', J({ h: t.run.roster[0].held, bag: t.run.bag }));
+  c.eq((C.view(t).msg || []).join('\n'), L.party('takeItem', nameOf(t, 0), K.info(ID.Leftovers).name), 'with the ROM\'s line');
+  t = P(t, 'a', 'a', 'down', 'down', 'a', 'down', 'a');
+  c.eq((C.view(t).msg || []).join('\n'), L.party('notHolding', nameOf(t, 0)), 'Take on a member holding nothing: the ROM says so');
+  // pointer: a tap on a menu row picks it; a tap off the menu closes it
+  const tap = (mm, x, y) => C.pointer(mm, { kind: 'click', x, y }).model;
+  const rowHit = (mm, i) => C.view(mm).hits.find((h) => h.kind === 'ask' && h.i === i);
+  const h1 = rowHit(m, 1);
+  c.ok(h1 && tap(m, h1.x + 4, h1.y + 4).party.hold === 0, 'a tap on Switch picks the member up', J(h1));
+  c.eq(tap(m, 2, 2).party.menu, null, 'a tap off the menu closes it');
+  // the summary's MOVES page: reorder
+  let mv = P(m, 'a', 'right');
+  const before = movesOf(pack, mv.run.roster[0]);
+  c.ok(before.length >= 2, 'the member knows two moves or more', J(before));
+  mv = P(mv, 'a');
+  c.eq(mv.member.swap, 0, 'A on a move picks it up');
+  c.eq((C.view(mv).msg || []).join('\n'), L.party('moveWhere'), 'the ROM asks "Move to where?"');
+  png(G.render(mv), 'summary-move-where');
+  c.eq(P(mv, 'b').member.swap, -1, 'B leaves it where it was');
+  mv = P(mv, 'down', 'a');
+  const after = mv.run.roster[0].moves;
+  c.eq(after.slice(0, 2), [before[1], before[0]], 'A on another move: the two change places');
+  c.eq(mv.member.swap, -1, 'and the move is put down');
+  const pp = mv.run.roster[0].pp.slice(); pp[0] = 1;
+  mv.run.roster[0].pp = pp;
+  const sw = P(mv, 'up', 'a', 'down', 'a');
+  c.eq(sw.run.roster[0].pp.slice(0, 2), [pp[1], 1], 'each move keeps its own PP');
+  const rec = C.saveRecord(sw), rt = decodeSave(pack, encodeSave(rec.record.run, rec.record.battle, 1), 99);
+  c.eq(rt && rt.run.roster[0].moves, sw.run.roster[0].moves, 'the new order is saved');
+  const one = toParty({}, [newMember(pack, 129, 5)]);
+  const om = P(one, 'a', 'a', 'right', 'a');
+  c.ok(movesOf(pack, om.run.roster[0]).length > 1 || om.member.swap === -1, 'a member with one move: nothing to move');
+}
+
+/* ---- 3. OPTIONS: the battle scene ---- */
+{
+  let m = C.init({ seed: 1 });
+  const rows0 = C.view(m);
+  void rows0;
+  for (let g = 0; g < 10 && m.scene !== 'options'; g++) { const tv = C.view(m).title; const k = tv.menu.rows.findIndex((r) => r.id === 'options'); m.cur = k; m = C.press(m, 'a').model; }
+  c.eq(m.scene, 'options', 'the title\'s OPTIONS');
+  const rows = C.view(m).title.menu.rows;
+  const ai = rows.findIndex((r) => r.id === 'gxAnim');
+  c.ok(ai > 0 && rows[ai].label === word('txAnimOn'), 'OPTIONS has the battle scene row, on ANIM ON', J(rows.map((r) => r.label)));
+  m.opt = ai;
+  let r = C.press(m, 'right');
+  c.ok(r.model.anim === 'map' && r.effects.some((e) => e.type === 'anim' && e.value === 'map'), 'RIGHT: ANIM MAP (saved by the page)', J(r.effects));
+  c.eq(C.view(r.model).title.menu.rows[ai].label, word('txAnimMap'), 'the row says so');
+  r = C.press(r.model, 'a'); c.eq(r.model.anim, 'off', 'A: the next one (ANIM OFF)');
+  r = C.press(r.model, 'left'); c.eq(r.model.anim, 'map', 'LEFT: back');
+  png(G.render(r.model), 'options-battle-scene');
+}
+
+c.finish();

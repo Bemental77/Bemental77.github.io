@@ -180,6 +180,7 @@ export const WORDS = Object.freeze({
   party: 'PARTY',
   save: 'SAVE',
   swap: 'SWAP',
+  summary: 'SUMMARY',                     // [party] the party menu's first row when the ROM's own word cannot be read
   healed: 'YOUR POK{E}MON ARE HEALED',
   home: 'HOME',                  // [t5] the start town heals as a Center does (no Center there)
   reminder: 'MOVE REMINDER',     // [t5] a Center's Move Reminder
@@ -215,6 +216,13 @@ export const WORDS = Object.freeze({
   noEffect: 'NO EFFECT',
   noneHeld: 'NO ITEM HELD',
   takeHint: 'TAKE A HELD ITEM BACK',
+  teachTag: 'TEACH',             // [tm] a TM / HM in the BAG (RULES.md "TMs and HMs")
+  able: 'ABLE',                  // [tm] the party, a TM's move: the ROM's TM / HM table says the species learns it
+  notAble: 'NOT ABLE',
+  learnedTag: 'LEARNED',         // [tm] it knows the move now
+  // [bag] the BAG's item menu and sort menu when a ROM word did not read (RULES.md "The BAG": the ROM's own words are drawn otherwise)
+  bagUse: 'USE', bagGive: 'GIVE', bagToss: 'TOSS', bagReg: 'REGISTER', bagDesel: 'DESELECT',
+  sortName: 'NAME', sortType: 'TYPE', sortAmount: 'AMOUNT', sortIndex: 'INDEX',
   obtained: 'OBTAINED',
   dropped: 'DROP',
   spoils: 'SPOILS',

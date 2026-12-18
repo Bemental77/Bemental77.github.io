@@ -279,7 +279,7 @@ function tileOf(d) { return { map: { ...d.c.ow.map }, x: d.c.ow.player.x, y: d.c
   d.c.run.bag = { [ROPE]: 1 };
   d.press('start'); d.c.owMenu.cur = d.view().owMenu.rows.findIndex((r) => r.id === 'bag'); d.press('a');
   c.eq(d.c.scene, 'bag', 'the overworld menu opens the BAG');
-  d.c.bagUi.cur = 0; d.press('a');
+  d.c.bagUi.cur = 0; d.press('a'); c.eq(d.c.bagUi && d.c.bagUi.acts && d.c.bagUi.acts[0], 'use', 'A on it: the item menu, Use first'); d.press('a');
   c.eq([d.c.scene, d.c.ow.map, d.c.ow.player.x, d.c.ow.player.y], ['ow', esc.map, esc.x, esc.y], 'USE: back at the escape point', J(esc));
   shot(d, 'uv-7-rope');
   c.eq(d.c.run.bag[ROPE] | 0, 0, 'the rope is used up');

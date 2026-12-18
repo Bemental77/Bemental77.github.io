@@ -14,7 +14,7 @@
 // 7 screens: goldens + PNGs; 8 (TACTICS_BROWSER=1) the browser: buy in Cherrygrove, reload, the money and the bag are kept.
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeCounter, readRom, tmod, tfile, outDir, fnv, root, J, startServer, stopServer, reapLeaks, BASE, CDP0, sleep } from './pokemonTactics_lib.mjs';
+import { makeCounter, readRom, tmod, tfile, outDir, fnv, root, J, startServer, stopServer, reapLeaks, BASE, CDP0, sleep, bagGoTo, bagAct } from './pokemonTactics_lib.mjs';
 import { makePlayer } from './pokemonTactics_play.mjs';
 import { writePNG, scaleRGBA } from './arena_png.mjs';
 
@@ -313,10 +313,7 @@ function openRow(m, id) {
   const bagRun = { ...base, bag: { [ID.Repel]: 1, [ID['Escape Rope']]: 2, [ID['Rare Candy']]: 1, [ID.Potion]: 1 }, roster: [{ ...P.newMember(pack, 155, 12), hp: 5 }, P.newMember(pack, 16, 10)] };
   const useBag = (run, id, member) => {
     let m = C.press(atNode(run), 'r').model;
-    const list = BAGMOD.bagList(m.run.bag, K).map((r) => r.id);
-    const k = list.findIndex((r) => r === id);
-    while (m.bagUi.cur < k) m = C.press(m, 'down').model;
-    m = C.press(m, 'a').model;
+    m = bagAct(C, bagGoTo(C, m, id), 'use');                          // [bag] the item's pocket, then its menu's Use
     if (member !== undefined) { while (m.bagUi.mcur < member) m = C.press(m, 'right').model; m = C.press(m, 'a').model; }
     return m;
   };

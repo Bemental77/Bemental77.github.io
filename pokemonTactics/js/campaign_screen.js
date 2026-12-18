@@ -115,6 +115,15 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     ui.drawWindow(f, x, 6, w, 14);
     h.text(f, h.fitFont(text, w - 4), text, x + 2, 5);
   }
+  /** [bag] a pocket arrow: a 4 x 7 triangle in the text colour (the ROM font has no left arrow), pointing `d` (-1 left, 1 right) */
+  function pocketArrow(f, x, y, d) {
+    const c = TEXT.dark;
+    for (let i = 0; i < 4; i++) for (let j = -i; j <= i; j++) {
+      const px = x + (d > 0 ? 3 - i : i), py = y + 3 + j;
+      if (px < 0 || py < 0 || px >= SCREEN_W || py >= SCREEN_H) continue;
+      const o = (py * SCREEN_W + px) * 4; f.rgba[o] = c[0]; f.rgba[o + 1] = c[1]; f.rgba[o + 2] = c[2]; f.rgba[o + 3] = 255;
+    }
+  }
   function menu(f, m) {
     const p = m.pitch || 16;
     ui.drawWindow(f, m.x, m.y, m.w, m.rows.length * p);
@@ -324,7 +333,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         if (i === v.mv) h.text(f, 'normal', '{CURSOR}', 7, y);
         if (art) { const b = art.typeBadge(mv.type); f.blit(b.width, b.height, b.rgba, 16, y + 1); const ci = art.categoryIcon(mv.cat); f.blit(ci.width, ci.height, ci.rgba, 48, y + 1); }
         const nf = h.fitFont(mv.name, 62, ['small', 'smallNarrow']);
-        h.text(f, nf, h.fitText(nf, mv.name, 62), 66, y - 1);
+        h.text(f, nf, h.fitText(nf, mv.name, 62), 66, y - 1, i === v.swapMv ? TEXT.red : TEXT.dark);   // [party] the move picked up to be moved
         h.textRight(f, 'smallNarrow', mv.pp + '/' + mv.maxPp, 158, y - 1);
         h.textRight(f, 'smallNarrow', mv.power > 1 ? String(mv.power) : L.none, 194, y - 1);
         h.textRight(f, 'smallNarrow', mv.acc > 0 ? String(mv.acc) : L.none, 229, y - 1);
@@ -746,7 +755,12 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       case 'dex': if (v.dex) drawDex(f, v.dex, { ui, h, bg: (fr) => bg(fr, 0), art, ball: ui0.ballRGBA ? (fr) => ui0.ballRGBA(1, fr) : null, region: regionOfView(v), tick: v.tick | 0 }); break;   // (dex)
       case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
         bg(f, 0);
-        header(f, v.header, 8, 150);
+        if (v.arrows) {                                                     // [bag] the ROM pocket's name between the ROM font's arrows (LEFT / RIGHT)
+          ui.drawWindow(f, 8, 6, 150, 14);
+          const hf = h.fitFont(v.header, 150 - 28);
+          h.textCentre(f, hf, h.fitText(hf, v.header, 150 - 28), 8 + 75, 5);
+          pocketArrow(f, 12, 9, -1); pocketArrow(f, 8 + 150 - 8, 9, 1);
+        } else header(f, v.header, 8, 150);
         if (v.list) {
           const L = v.list;
           ui.drawWindow(f, L.x, L.y, L.w, L.h);
@@ -754,8 +768,9 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
             const y = L.y + i * L.pitch, on = L.top + i === L.cursor;
             const ic = items && r.id ? items.mini(r.id) : null; if (ic) f.blit(ic.width, ic.height, ic.rgba, L.x + 10, y);   // [t5] (a move row: no icon)
             const nf = h.fitFont(r.name, L.w - 60, ['small', 'smallNarrow']);
-            h.text(f, nf, h.fitText(nf, r.name, L.w - 60), L.x + 24, y - 3, r.grey ? ui.COL.line : TEXT.dark);
-            h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, r.grey ? ui.COL.line : TEXT.dark);
+            const col = r.moving ? TEXT.red : r.grey ? ui.COL.line : TEXT.dark;      // [bag] MOVE: the item being moved in red
+            h.text(f, nf, h.fitText(nf, r.name, L.w - 60), L.x + 24, y - 3, col);
+            h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, col);
             if (on) h.text(f, 'small', '{CURSOR}', L.x + 1, y - 3);
           });
           if (L.empty) h.textCentre(f, 'small', L.empty, L.x + L.w / 2, L.y + L.h / 2 - 8, ui.COL.line);      // (F37) an empty bag says so
@@ -769,6 +784,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
           if (v.chip) h.chip(f, v.chip, v.chip.label, v.chip.on);
         } else grid(f, v);
         if (v.msg) h.drawMessage(f, v.msg);
+        if (v.qty) { const q = v.qty; ui.drawWindow(f, q.x, q.y, q.w, q.h); h.textRight(f, 'normal', q.text, q.x + q.w - 2, q.y - 1); }   // [bag] TOSS: how many
         break;
       }
       case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: case 'box': case 'caught': case 'pc': /* [catch] */ {

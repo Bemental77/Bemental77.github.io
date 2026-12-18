@@ -13,7 +13,7 @@
 // headless Chrome (muted, throwaway profile): win, equip, reload, still equipped.
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeCounter, readRom, tmod, tfile, outDir, fnv, root, J, startServer, stopServer, reapLeaks, BASE, CDP0, sleep } from './pokemonTactics_lib.mjs';
+import { makeCounter, readRom, tmod, tfile, outDir, fnv, root, J, startServer, stopServer, reapLeaks, BASE, CDP0, sleep, bagGoTo, bagAct } from './pokemonTactics_lib.mjs';
 import { makePlayer } from './pokemonTactics_play.mjs';
 import { writePNG, scaleRGBA } from './arena_png.mjs';
 
@@ -270,14 +270,15 @@ if (gym) {
   // equip from the BAG (R on the story map opens it)
   let m = C.press(gym.m, 'r').model;
   c.eq(m.scene, 'bag', 'R on the story map opens the BAG');
-  const rows = bagList(m.run.bag, K), at = rows.findIndex((r) => r.id === ID['Oran Berry']);
-  while (m.bagUi.cur < at) m = C.press(m, 'down').model;
+  m = bagGoTo(C, m, ID['Oran Berry']);                                                // [bag] its pocket (RIGHT), its row
+  c.eq(m.bagUi.pocket, K.info(ID['Oran Berry']).pocket, '[bag] the BAG shows one ROM pocket at a time: RIGHT reaches the Oran Berry\'s');
   m = C.press(m, 'a').model;
-  c.eq([m.bagUi.mode, m.bagUi.pick], ['member', ID['Oran Berry']], 'A on the Oran Berry: choose who holds it');
+  c.eq([m.bagUi.mode, m.bagUi.acts], ['menu', ['use', 'give', 'toss', 'cancel']], '[bag] A on the Oran Berry: the ROM item menu (Use / Give / Toss / Cancel)');
+  m = C.press(m, 'down').model; m = C.press(m, 'a').model;
+  c.eq([m.bagUi.mode, m.bagUi.pick], ['member', ID['Oran Berry']], 'GIVE on the Oran Berry: choose who holds it');
   m = C.press(m, 'a').model;
   c.eq([m.run.roster[0].held, m.run.bag[ID['Oran Berry']] | 0, m.bagUi.mode], [ID['Oran Berry'], 0, 'list'], 'A on member 1: it holds the Oran Berry, the bag no longer has it');
-  const potionRow = bagList(m.run.bag, K).findIndex((r) => r.id === ID.Potion);
-  m.bagUi.cur = potionRow; m = C.press(m, 'a').model;
+  m = bagGoTo(C, m, ID.Potion); m = bagAct(C, m, 'use');
   c.eq([m.bagUi.mode, m.bagUi.use, m.run.bag[ID.Potion]], ['member', true, 1], 'A on a Potion: [mart] a field medicine -- choose who it heals (it cannot be held), nothing spent yet');   // [mart] (was: NO EFFECT)
   m = C.press(m, 'b').model;
   c.eq(m.bagUi.mode, 'list', 'B: back to the list');                                  // [mart]
@@ -307,11 +308,13 @@ function take(name, rgba) { frames[name] = fnv(rgba); png(name, rgba); }
   let m = C.press(C.init({ seed: 2, saved }), 'a').model;
   take('hub-bag-chip', G.render(m).rgba);
   m = C.press(m, 'r').model; take('bag-list', G.render(m).rgba);
-  m = C.press(m, 'down').model; m = C.press(m, 'down').model; m = C.press(m, 'down').model; m = C.press(m, 'down').model; m = C.press(m, 'down').model; m = C.press(m, 'down').model;
-  take('bag-list-scrolled', G.render(m).rgba);
-  const ev = bagList(m.run.bag, K).findIndex((r) => r.id === ID['Choice Band']); m.bagUi.cur = ev; m.bagUi.top = Math.max(0, ev - 5); m = C.press(m, 'a').model; take('bag-no-effect', G.render(m).rgba);
-  m.bagUi.cur = 0; m.bagUi.top = 0; m = C.press(m, 'down').model; m = C.press(m, 'a').model; take('bag-member', G.render(m).rgba);
-  m = C.press(m, 'b').model; m = C.press(m, 'right').model; take('bag-take-chip', G.render(m).rgba);
+  m = bagGoTo(C, m, ID['Life Orb']); take('bag-list-scrolled', G.render(m).rgba);        // [bag] the held items' pocket
+  m = bagGoTo(C, m, ID['Choice Band']); m = C.press(m, 'a').model; take('bag-no-effect', G.render(m).rgba);   // [bag] (now: the ROM item menu)
+  c.eq(m.bagUi && [m.bagUi.mode, m.bagUi.acts], ['menu', ['toss', 'cancel']], '[bag] A on the Choice Band (it does nothing here): Toss / Cancel only');
+  m = C.press(m, 'b').model; m = bagGoTo(C, m, ID.Leftovers); m = C.press(m, 'a').model;
+  c.eq(m.bagUi && m.bagUi.acts, ['give', 'toss', 'cancel'], '[bag] A on Leftovers: Give / Toss / Cancel');
+  m = C.press(m, 'a').model; take('bag-member', G.render(m).rgba);   // GIVE
+  m = C.press(m, 'b').model; c.eq([m.scene, m.bagUi && m.bagUi.mode], ['bag', 'list'], '[bag] B: back to the pocket'); for (let i = 0; i < 9 && !(C.view(m).chip || {}).on; i++) m = C.press(m, 'down').model; take('bag-take-chip', G.render(m).rgba);
   m = C.press(m, 'a').model; m = C.press(m, 'right').model; take('bag-take-member', G.render(m).rgba);
   // the loot screen
   if (gym) {
@@ -360,9 +363,12 @@ function take(name, rgba) { frames[name] = fnv(rgba); png(name, rgba); }
   for (const s of story.stages) names.add(s.name);
   for (let p = 0; p < 8; p++) if (G.teachyHost && G.teachyHost.pocketName(p)) names.add(G.teachyHost.pocketName(p));   // (teachy) the BAG's pocket name: SoulGold's ROM table
   const descs = pack.items.map((it) => (it && it.desc ? it.desc.replace(/\s+/g, ' ') : '')).join(' | ');
-  const token = (s) => /^[\s0-9/%\-x+.]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
+  const token = (s) => /^[\s0-9/%\-x+.←→]*(\{(LV|PP|CURSOR)\}[0-9]*)?[\s0-9/%\-x+.]*$/.test(s);
   const romLine = (s) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length > 0 && descs.includes(t); };
-  const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || romLine(s) || s.length === 0));
+  const RLm = await tmod('romlines.js'), RL = RLm.romLines(readRom());   // [bag] the BAG's ROM lines and words (romlines.js BAG_KEYS)
+  const bagRe = RLm.BAG_KEYS.flatMap((k) => (RL.bag(k, '\u0001', '\u0002') || '').split(/\n|\\p/)).filter(Boolean).map((t) => new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('\u0001', '.+').replace('\u0002', '[0-9]+') + '$'));
+  const bagLine = (s) => bagRe.some((re) => re.test(s.trim()));
+  const bad = said.filter((s) => !(names.has(s) || isLedgerText(s) || token(s) || romLine(s) || bagLine(s) || s.length === 0));
   c.ok(said.length > 10, 'the item screens drew strings', said.length);
   // (battle messages are ROM lines composed by battle_text.js; they are checked by the rule audit, so only the bag/loot/status words are judged here)
   const notMsg = bad.filter((s) => !/used|restored|obtained|Pok|Pidg|HP|Falkner|Leader|[a-z]{3,} [a-z]{3,}/.test(s));
