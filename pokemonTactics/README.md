@@ -322,7 +322,7 @@ The Pokemon Arena's sound system (`pokemonarena/js/sound_system.js`: the mixer, 
 | Lost | 391 (the ROM's only sad fanfare; a design choice) | music_map.js `defeat` |
 | Pokemon Center | heal fanfare 946, then 400 MUS-POKE-CENTER | sFanfares, name table |
 
-Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's cursor / select / back SE in menus; the map cursor ticks too while CLICK is on (the map menu). A tap on the picture is not always A: a tap that only moves the cursor (the first tap on an empty map cell, on another row of a picker, on a world-map node) is silent on the map and the cursor sound in a menu, and a tap that picks something is the select sound (`audio.js tapSound`; test: `node tools/pokemonTactics_tapsound_test.mjs`). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only). The battle song from the first frame of the battle start (every story stage, both zones, the lab rival played through, a world-map start): `node tools/pokemonTactics_battle_music_test.mjs`.
+Cries: a unit sent out, a unit that faints, a Pokemon that joins (starter, recruit), a STATUS / member / recruit card, the starter at YES / NO. Menu sounds: the ROM's select / back SE on A and B in menus. A D-pad move makes NO sound on any screen (the owner: "the noise on every dpad move"): moving a menu's cursor, the START menu's, a YES / NO's or the battle map's is silent, and the map cursor's tick plays only when CLICK is turned ON in the map menu's OPTIONS (OFF on a fresh profile since v1.1.6; test: `node tools/pokemonTactics_dpad_test.mjs`). A tap on the picture is not always A: a tap that only moves the cursor (the first tap on an empty map cell, on another row of a picker, on a world-map node) is silent, and a tap that picks something is the select sound (`audio.js tapSound`; test: `node tools/pokemonTactics_tapsound_test.mjs`). Test: `node tools/pokemonTactics_audio_test.mjs` (Node + a muted headless Chrome; `TACTICS_NO_BROWSER=1` for Node only). The battle song from the first frame of the battle start (every story stage, both zones, the lab rival played through, a world-map start): `node tools/pokemonTactics_battle_music_test.mjs`.
 
 **The battle presentation's sounds (tfix-4)** are found BY NAME in the ROM's own song-name tables (the SoulGold build keeps the sound-test names: 269
 SE names from song 1 at 0x4CC990, 210 music names from song 349 at 0x4CCDC4; `audio.js romSongNames`), so no number is written in the code:
@@ -608,6 +608,11 @@ checks both and that no other file of the game writes the number.
   map (it covered nodes and roads in a bottom corner); a node's menu shows who lives there, their levels, the arrival chance and how to catch once
   the cursor is on its WILD POKeMON row, in a window beside the menu whose ROM frame meets the menu's (it lay 6 px over it), 3 Pokemon a row. The
   marks of where wild Pokemon live stay on the nodes. Test: `node tools/pokemonTactics_teach_test.mjs`.
+- **v1.1.6** (2026-12-18): no sound on a D-pad move, anywhere (the owner: "the noise on every dpad move"). Before, the arrow keys, the touch
+  pad's arrows and a gamepad's D-pad played the cursor sound (SE-SELECT) on every move in the title, OPTIONS, the zone and CLASSIC / CASUAL
+  pickers, the START menu, a YES / NO, a world-map node's menu, the battle's action menu and map menu, and on every cell of the battle map
+  (CLICK defaulted to ON). Now all of those are silent; CLICK is OFF unless the player turns it on. A, B, the START menu opening, a message's
+  next page and a pick keep their sounds. Test: `node tools/pokemonTactics_dpad_test.mjs`.
 
 ## v1
 

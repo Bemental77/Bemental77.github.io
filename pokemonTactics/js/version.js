@@ -22,9 +22,11 @@
 // 'afoot': your side opens on ground that meets them, or their party walks up onto yours).
 // 1.1.5 = the world map's wild list only after choosing WILD POKeMON (the owner: "World map has terrible overlap of which wild pokemon are there"):
 // the map cursor no longer opens a list over the map; the node menu's WILD POKeMON row shows it, its window no longer over the menu's frame.
+// 1.1.6 = no sound on a D-pad move, anywhere (the owner: "the noise on every dpad move"): menus, the START menu, YES / NO and the battle map's
+// cursor are silent; CLICK (the map cursor's tick) is OFF unless turned on. A, B, menus opening / closing, message pages and picks keep theirs.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.5';
+export const GAME_VERSION = '1.1.6';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

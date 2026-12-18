@@ -56,7 +56,7 @@
 //   the phase banner       SE-MUGSHOT, as the banner sweeps in
 //   the send-out           a trainer's / your Pokemon: se_ball_open and its cry as it appears; a wild Pokemon: its cry
 //   a step on the map      SE-BRIDGE-WALK each cell, SE-LEDGE over a ledge
-//   the map cursor         se_cursor each cell, when CLICK is ON (the map menu; default ON)
+//   the map cursor         se_cursor each cell, only when CLICK is turned ON (the map menu's OPTIONS; default OFF)
 //   a miss                 se_flee (the ROM's dodge whoosh) on the contact frame
 //   a stat change          SE-M-STAT-INCREASE / SE-M-STAT-DECREASE before its line
 //   an item used           se_use_item
@@ -339,7 +339,7 @@ export function cuesBetween(ma, mb, me = 0, action = null) {
   }
   if (cb && cb.k === 'endDuel' && !(ca && ca.k === 'endDuel')) out.push({ lowStop: true });
   // the map cursor: a cell moved in the free map (CLICK, the map menu)
-  if (action && /^(up|down|left|right)$/.test(action) && ma && ma.mode === 'free' && mb.mode === 'free' && ma.cursor !== mb.cursor && (!mb.gx || mb.gx.tick !== false)) out.push({ se: 'se_cursor' });
+  if (action && /^(up|down|left|right)$/.test(action) && ma && ma.mode === 'free' && mb.mode === 'free' && ma.cursor !== mb.cursor && mb.gx && mb.gx.tick === true) out.push({ se: 'se_cursor' });   // [dpad-silent] only when CLICK was turned ON (default OFF)
   // a STATUS card opens: its Pokemon's cry
   if (mb.mode === 'status' && mb.status && !(ma && ma.mode === 'status' && ma.status && ma.status.unit === mb.status.unit)) { const u = mb.sim.units.find((x) => x.id === mb.status.unit); if (u) out.push({ cry: u.species, mode: 'normal' }); }
   return out;
@@ -442,7 +442,7 @@ export function menuSound(action, changed, inMenu) {
   if (!changed) return null;
   if (action === 'b') return 'se_back';
   if (action === 'a' || action === 'start') return 'se_select';
-  if (inMenu && (action === 'up' || action === 'down' || action === 'left' || action === 'right')) return 'se_cursor';
+  // [dpad-silent] a D-pad move makes no sound, in a menu or anywhere (the owner: "the noise on every dpad move")
   return null;
 }
 
@@ -468,7 +468,7 @@ export function pointedOnly(b, a) { return onlyPointed(b, a); }
  */
 export function tapSound(b, a, inMenu) {
   if (JSON.stringify(b) === JSON.stringify(a)) return null;
-  if (pointedOnly(b, a)) return inMenu ? 'se_cursor' : null;
+  if (pointedOnly(b, a)) return null;                                // [dpad-silent] a tap that only moves a cursor is a cursor move: silent
   return 'se_select';
 }
 
@@ -485,7 +485,7 @@ export function owSound(b, a, action) {
   if (!action || !b || !a || b.scene !== 'ow') return null;
   if (b.owNote) return null;                                         // a note closing (the saved line): the last page of a message, silent
   if (b.owMenu) {                                                    // the START menu
-    if (action === 'up' || action === 'down') return a.owMenu && a.owMenu.cur !== b.owMenu.cur ? { se: 'se_cursor' } : null;
+    if (action === 'up' || action === 'down') return null;          // [dpad-silent] moving the START menu's cursor: silent
     return action === 'a' || action === 'b' || action === 'start' ? { se: 'se_select' } : null;
   }
   if (action === 'start' && a.owMenu) return { sg: 'SE-WIN-OPEN' };
@@ -493,7 +493,7 @@ export function owSound(b, a, action) {
   if (!ob) return null;
   if (ob.choice) {                                                   // a YES / NO or a multichoice on screen
     const same = !!(oa && oa.choice && oa.choice.kind === ob.choice.kind && JSON.stringify(oa.choice.list) === JSON.stringify(ob.choice.list));
-    if (action === 'up' || action === 'down') return same && oa.choice.cur !== ob.choice.cur ? { se: 'se_cursor' } : null;
+    if (action === 'up' || action === 'down' || action === 'left' || action === 'right') return null;   // [dpad-silent] moving YES / NO's cursor: silent
     if ((action === 'a' || action === 'b') && !same) return { se: 'se_select' };   // answered (a refused answer leaves it open: silent)
     return null;
   }

@@ -200,13 +200,13 @@ c.eq([A.owSound(null, null, 'a'), A.owSound({ scene: 'world' }, { scene: 'world'
   const pages = by(['page']);
   c.ok(pages.length >= 1 && pages.every((r) => J(r.got) === J(['se_select'])), 'a message\'s next page plays SE-SELECT (the ROM\'s text printer) (' + pages.length + ')', J(pages.slice(0, 3)));
   const ch = by(['choice']);
-  c.ok(ch.length >= 1 && ch.every((r) => r.got.every((k) => k === 'se_cursor' || k === 'se_select')), 'a YES / NO or multichoice plays SE-SELECT only (' + ch.length + ')', J(ch.slice(0, 3)));
-  c.eq(by(['start', 'menu']).map((r) => r.got), [['SE-WIN-OPEN'], ['se_cursor'], ['se_select']], 'the START menu: SE-WIN-OPEN as it opens, SE-SELECT to move and to close');
+  c.ok(ch.length >= 1 && ch.every((r) => (/^(up|down|left|right)$/.test(r.action) ? r.got.length === 0 : r.got.every((k) => k === 'se_select'))), 'a YES / NO or multichoice: moving its cursor is silent, the answer plays SE-SELECT (' + ch.length + ')', J(ch.slice(0, 3)));
+  c.eq(by(['start', 'menu']).map((r) => r.got), [['SE-WIN-OPEN'], [], ['se_select']], 'the START menu: SE-WIN-OPEN as it opens, silent to move (1.1.6: no D-pad sound), SE-SELECT to close');
   c.eq(rows.filter((r) => !['walk', 'turn', 'blocked', 'nothing', 'talk', 'msg-other', 'note', 'page', 'choice', 'start', 'menu', 'other'].includes(r.kind)), [], 'every press was classified', J(rows.slice(0, 5)));
   const scr = S.au.state().log.filter((e) => e.op === 'sfx' && /^rom:/.test(e.key));
   console.log('presses by kind: ' + J(Object.fromEntries([...new Set(rows.map((r) => r.kind))].map((k) => [k, rows.filter((r) => r.kind === k).length]))) + '; ROM script playse: ' + J(scr.map((e) => e.key)));
   // the old rule, for the record: the same walking presses through menuSound (what the page played before) -- the bell
-  c.ok(walks.filter((r) => r.kind === 'walk').every(() => A.menuSound('down', true, true) === 'se_cursor'), 'the old menu rule rang se_cursor (SE-SELECT, ROM song ' + MM.songFor('soulgold', 'se_cursor').index + ') on every step');
+  c.ok(walks.filter((r) => r.kind === 'walk').every(() => A.menuSound('down', true, true) === null), 'the menu rule plays nothing for a direction now (1.1.6); the old menu rule rang se_cursor (SE-SELECT, ROM song ' + MM.songFor('soulgold', 'se_cursor').index + ') on every step');
 }
 // a ROM script's playse: its song index, on its own ROM's soundtrack only
 {

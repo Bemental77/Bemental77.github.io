@@ -27,14 +27,14 @@ const plan = A.buildSongPlan({ rom, G, manifest });
 
 /* ------------------------------------------------------------------------------------------------ 1. the rule, by itself */
 c.eq(A.tapSound({ cur: 0 }, { cur: 0 }, true), null, 'a tap that changed nothing: silent');
-c.eq(A.tapSound({ scene: 'fmode', cur: 1 }, { scene: 'fmode', cur: 0 }, true), 'se_cursor', 'a tap that only moved a menu\'s highlight: the cursor sound');
+c.eq(A.tapSound({ scene: 'fmode', cur: 1 }, { scene: 'fmode', cur: 0 }, true), null, 'a tap that only moved a menu\'s highlight: silent (1.1.6: a cursor move makes no sound)');
 c.eq(A.tapSound({ inner: { cursor: 3, tapCell: -1, camFree: false } }, { inner: { cursor: 9, tapCell: 9, camFree: true } }, false), null, 'a tap that only moved the map cursor: silent');
 c.eq(A.tapSound({ scene: 'fmode', cur: 1 }, { scene: 'card', cur: 1 }, true), 'se_select', 'a tap that picked something: SE-SELECT');
 c.eq(A.tapSound({ inner: { mode: 'free', cursor: 3 } }, { inner: { mode: 'mapmenu', cursor: 3, menu: { cursor: 8 } } }, false), 'se_select', 'a tap that opened a menu: SE-SELECT');
 c.eq([A.pointedOnly({ a: [1, 2] }, { a: [1, 3] }), A.pointedOnly({ list: [1, 2] }, { list: [1, 3] })], [false, true], 'pointedOnly: only the pointing keys are ignored');
 // the keys are unchanged
 c.eq([A.menuSound('a', true, true), A.menuSound('b', true, true), A.menuSound('down', true, true), A.menuSound('down', true, false), A.menuSound('a', false, true)],
-  ['se_select', 'se_back', 'se_cursor', null, null], 'the keys and the pad\'s buttons keep the menu sounds (A select, B back, a direction in a menu the cursor)');
+  ['se_select', 'se_back', null, null, null], 'the keys and the pad\'s buttons: A select, B back, a direction silent (1.1.6)');
 // boot.js hands a tap to the sound as 'tap' (the campaign; VERSUS keeps its own)
 const boot = fs.readFileSync(tfile('js/boot.js'), 'utf8');
 c.ok(/lastAction = ev\.kind === 'click' \? 'tap' : null/.test(boot), 'boot.js: a tap on the picture reaches audio.step as \'tap\', not as A');
@@ -66,7 +66,7 @@ t = tapRow(t.m, 0, 'zone: Johto');
 c.eq([t.m.scene, t.got], ['fmode', ['se_select']], 'a tap on the zone picks it: SE-SELECT');
 const other = t.m.cur === 0 ? 1 : 0;
 t = tapRow(t.m, other, 'fmode: the other row, first tap');
-c.eq([t.m.scene, t.m.cur, t.got], ['fmode', other, ['se_cursor']], 'the first tap on the other CLASSIC / CASUAL row only moves the highlight: the cursor sound, not SE-SELECT');
+c.eq([t.m.scene, t.m.cur, t.got], ['fmode', other, []], 'the first tap on the other CLASSIC / CASUAL row only moves the highlight: silent');
 t = tapRow(t.m, other, 'fmode: the same row again');
 c.eq([t.m.scene, t.got], ['card', ['se_select']], 'the second tap picks it: SE-SELECT');
 // a QUICK BATTLE from the same empty profile: the map
