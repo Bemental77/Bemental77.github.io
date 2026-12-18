@@ -486,7 +486,7 @@ schema-1/2/3 save is migrated to Johto (the only zone there was). ~~One save slo
 
 | Rule | Value |
 |---|---|
-| Title | at most 7 rows (`campaign.js TITLE_MAX`), 16 px apart and never under 14 (the ROM font is 13 tall): CONTINUE (when a run is saved), NEW GAME, the held run's zone (when one is held), QUICK BATTLE (RESUME QUICK BATTLE when one is suspended: its own row, so a suspended quick battle never hides CONTINUE), VERSUS, TRAINER, OPTIONS. OPTIONS holds CONTROLS, SPEED, SOUND, EXPORT SAVE, IMPORT SAVE, BACK |
+| Title | at most 7 rows (`campaign.js TITLE_MAX`), 16 px apart and never under 14 (the ROM font is 13 tall): CONTINUE (when a run is saved), NEW GAME, the held run's zone (when one is held), QUICK BATTLE (RESUME QUICK BATTLE when one is suspended: its own row, so a suspended quick battle never hides CONTINUE), VERSUS, TRAINER, OPTIONS. OPTIONS holds CONTROLS, SPEED, the battle scene (ANIM ON / MAP / OFF, v1.1.31), ENCOUNTERS, SOUND, EXPORT SAVE, IMPORT SAVE, BACK |
 | CONTINUE's summary | beside the menu while CONTINUE (or the held run's row) is under the cursor: the zone, the place you stand on, STORY a/b, TIME h:mm (the run's play time: frames on the map, menus and battles, not the title) and the party's ROM icons |
 | One run per zone | NEW GAME in the zone of a saved run asks YOUR JOHTO (KANTO) RUN WILL BE ERASED. / START A NEW GAME? on NO. A run in another zone is never erased: it moves to the held slot (`tactics.campaign.v1.held`). A replaced run is kept aside, never deleted (`.old`, `.old.2`, `.old.3`) |
 | Schema 7 (integrated v1: 5 = the story, 6 = the MART / catch fields, so the saves track's fields are 7) | `run.last` = the id of the last cleared stage (cleared is restored from it, so a reordered story keeps your progress); a story battle carries `stageId` and `sum` (FNV-1a of the stage's manifest entry): a battle whose stage changed is set aside (CONTINUE says THIS STAGE CHANGED SINCE IT WAS SAVED. / THE BATTLE WAS SET ASIDE.) and the run still loads. Optional `run.time` (play-time frames), `run.box` (at most 36), `after` (below). A schema-4 save is migrated |
@@ -498,7 +498,7 @@ schema-1/2/3 save is migrated to Johto (the only zone there was). ~~One save slo
 | One selection rule | the cursor's panel is the only highlighted one (the ROM `sel` fill + the ROM red ring); a state is a word on the panel (DEPLOY: IN / OUT; PARTY: SWAP, and the header asks MOVE TO WHERE?). The dark ROM text measures >= 4.5:1 on both fills (`pokemonTactics_saves_test.mjs`) |
 | The node menu | at most 7 rows, scrolling with the ROM {UP} / {DOWN} arrows; a stage row is its number (right-aligned) and its own title: the stage's last ROM trainer (class + name) and +N for the others. The stage under the cursor is previewed: the place, the objective (and its boss), FOES n and their level range |
 | The map | the squares that are no node of this game are dimmed (BLDY EVY 9); NEXT shows where the story waits and whom |
-| Summary | PARTY -> a member: INFO (ROM type badges, held item, ROM ability name + its ROM short text, nature, EXP. POINTS, NEXT LV., the five stats) and MOVES (LEFT / RIGHT; each move's ROM type badge and category icon, PP, POW, ACC; the ROM description of the move under the cursor). L / R: the next member. Its top row: the page name, SWAP (INFO only), SUPPORT, the other page's tab (nothing is drawn over the stats or the move text). Nature and ability are the record rule's (nature 0, ability slot 0) |
+| Summary | PARTY -> a member -> Summary (v1.1.31: the party menu, see "The party menu"): INFO (ROM type badges, held item, ROM ability name + its ROM short text, nature, EXP. POINTS, NEXT LV., the five stats) and MOVES (LEFT / RIGHT; each move's ROM type badge and category icon, PP, POW, ACC; the ROM description of the move under the cursor). L / R: the next member. Its top row: the page name, SWAP (INFO only), SUPPORT, the other page's tab (nothing is drawn over the stats or the move text). Nature and ability are the record rule's (nature 0, ability slot 0) |
 | RECRUIT | shows the candidate under the cursor: its ROM types, HP, stats and the moves it would know |
 | BOX | at a Pokemon Center: the one PC box `run.box` it shares with the [catch] PC row (420 places, the ROM PC's 14 x 30; was 36 before integrated v1); A on a party member boxes it (never the last one), A on a boxed one takes it back, SELECT releases (asked, on NO). A recruit with a full party (12) goes to the box (THE PARTY IS FULL. / IT WAS SENT TO THE BOX.) |
 | Other screens | an empty BAG says NO ITEMS; a zone whose ROM has not arrived says CHOOSE TO LOAD, then LOADING n%; a wild DEPLOY names each wild Pokemon and its level; the starters show their ROM type badges and level under their name window |
@@ -518,8 +518,50 @@ offsets and rules only.
 | Spoils | a won stage also gives, for every foe knocked out, its species' ROM wild held item at the same 50 % / 5 % rates (seeded by the battle) | **site choice** over ROM data |
 | The stage's end | the loot and the spoils go into the BAG; the bag as the battle left it (medicines spent) and each deployed member's held item as it ended (a berry eaten is gone) are kept. A lost stage changes nothing (with the rule feature `catch`: its catches and the bag as it left it are kept, "Catching"; under the rule feature `items3` the bag stays as the battle left it, except that an item used on a Pokemon comes back, since the roster does: "Money, Marts, items") | **site choice** |
 | The ITEM action | in a campaign stage, a unit may spend its action on an HP medicine from the bag (Potion 20, Super Potion 60, Hyper Potion 120, Max Potion all: the ROM's holdEffectParam, checked against the ROM descriptions), on itself (Fire Emblem's Vulnerary). Greyed at full HP | ROM amounts + **site choice** |
-| The BAG | from the story map (the BAG chip, or R / Select / X): the ROM pockets in the order Medicine, Berries, Battle items, Items, Balls, TMs, Mega stones, Key items; A on an item that works held -> choose who holds it (what that member held goes back to the bag); TAKE -> a member's held item back to the bag | **site choice** |
+| The BAG | from the story map (the BAG chip, or R / X; SELECT when nothing is registered): one ROM pocket at a time, in the order Medicine, Berries, Battle items, Items, Balls, TMs, Mega stones, Key items ("The BAG's pockets and menus"); USE / GIVE from an item's menu; TAKE -> a member's held item back to the bag | **site choice** (the order) |
 | Messages | the ROM's own battle lines: "... restored its health using its ...!" (a berry), "... restored a little HP using its ...!" (Leftovers, Shell Bell), "... hung on using its ...!" (Focus Sash), "... was hurt by the ...!" (Life Orb), "... used ...!" + "...'s HP was restored." (a medicine), "... obtained ...." (a drop) | ROM |
+
+### TMs and HMs (2026-12-18, v1.1.31; `js/machines.js`; ROM rules and lines unless marked site choice)
+
+| Rule | What | Source |
+|---|---|---|
+| Where they are | Johto: a TM / HM is a bag item (the SoulGold machine table's item, its ROM name such as TM01 Work Up), in the TMs pocket's place. Kanto: the Ultra Violet scripts give a TM / HM to the zone's story bag only (FireRed's item `tmItem0 + k`, k the machine table order); the BAG lists it there as its ROM move with the zone ROM's item name (TM01) beside it | ROM |
+| Booting it up | A on a TM / HM: the ROM's party-menu lines "Booted up a TM." (or "an HM."), "It contained M.", then "Teach M to a Pokemon?" over NO / YES (NO first; B is NO) | ROM lines (`romlines.js` bootTm, bootHm, tmContains) |
+| Who can learn it | YES: the party, each marked ABLE / NOT ABLE (red) / LEARNED by the zone ROM's TM / HM table (`species.teachable`) and the moves it knows now | ROM table; the three words are **site** words |
+| NOT ABLE / LEARNED | A on one: the ROM's "X and M are not compatible. M can't be learned." / "X already knows M."; nothing is used | ROM lines (notCompat, knowsMove) |
+| Learning | a member with a free slot learns M at once ("X learned M!"); one with four goes through the learn prompt ("Moves"): a move forgotten learns M, NO keeps all four | ROM lines |
+| Used up | a TM is used once its move is learned (gone from the BAG at 0); an HM is never used up and shows no count | Gen III rule |
+| Touch | a tap reads a line on and answers NO / YES; on the party, a first tap on a member only selects it (a TM is never spent by one stray tap) | **site choice** |
+
+### The BAG's pockets and menus (2026-12-18, v1.1.31; ROM words and lines unless marked site choice)
+
+| Rule | What | Source |
+|---|---|---|
+| Pockets | one pocket at a time under a header with its ROM name (SoulGold's pocket-name table) and two arrows; LEFT / RIGHT (and L / R) or a tap on the header's left / right half go to the pocket before / after, wrapping; an empty pocket says NO ITEMS | ROM names, Gen IV layout; the order is the **site's** |
+| Remembered | the BAG opens on the pocket and the item it was left on (each pocket keeps its own cursor; not saved); a first visit opens on the first pocket that holds something | ROM behaviour (Gen IV) |
+| The item menu | A on an item: the ROM's "<item> is selected." over a menu with the ROM's words, holding only what does something here: **Use** (medicine, field items, Rare Candy, an evolution stone, a TM / HM, a Poke Ball's hint), **Give** (an item that works held), **Toss**, **Register** / **Deselect** (the TEACHY TV), **Cancel**. Key items and HMs have no Toss. An item that does nothing here offers Toss and Cancel only (its side panel says NO EFFECT); a key item with nothing to do says NO EFFECT | ROM words (`romlines.js` menuUse ...); which rows show is a **site choice** |
+| Toss | more than one: the ROM's "Toss out how many <item>?" with a count (UP / DOWN 1, wrapping; LEFT / RIGHT 10), then "Throw away this <item> xN?" over NO / YES (NO first), then "Threw away N <item>."; one: straight to the question | ROM lines (tossHowMany, throwAway, threwAway); the xN is the site's count |
+| Move | SELECT on an item: the ROM's "Move to where?"; the item rides with the cursor, A puts it there, B leaves it. The order is saved (`run.bagOrder`) | ROM line + Gen IV behaviour |
+| Sort | START: the hack's "Sort items how?" with Name / Type / Amount / Index / Cancel (Amount: the most first; Index: the ROM's item order; Type: the ROM item's type byte, then the name); one item or none: "There's nothing to sort!" | ROM lines (SoulGold v1.1.1's sort menu) |
+| Register | the TEACHY TV's Register puts it on SELECT: SELECT on the world map or in the story overworld watches it (the overworld's SELECT is the Chronicle again once nothing is registered). Saved as `run.reg` | Gen IV rule (one registered item) |
+| Touch | a tap on a menu row picks it; the count window's left / right thirds are one fewer / one more; while moving, a tap on a row moves the item there | **site choice** |
+
+**The save**: `run.bagOrder` (the item ids in the order the player set, at most 2048, each a ROM item, no repeats) and `run.reg` (a ROM item);
+a save without them is read as before (the ROM order, nothing registered).
+
+### The party menu (2026-12-18, v1.1.31; ROM words and lines unless marked site choice)
+
+| Rule | What | Source |
+|---|---|---|
+| The menu | A on a party member: the ROM's "Do what with this Pokémon?" (the ROM's PKMN ligature written out) over **Summary** / **Switch** / **Item** / **Cancel**; B or Cancel closes it. Field moves are not on it (the overworld has no field-move use here) | ROM words and line (`romlines.js` partyDo, partySummary ...) |
+| Summary | the member's card (INFO / MOVES), as before | as before |
+| Switch | picks the member up for the party swap that was already here (A on another member: the two change places) | as before |
+| Item | the ROM's "Do what with an item?" over **Give** / **Take** / **Cancel**. Give opens the BAG; A on an item that works held: the ROM's "<name> was given the <item> to hold." (an item that does nothing held is not given: NO EFFECT). Take: "Received the <item> from <name>." (back in the bag) or "<name> isn't holding anything." | ROM lines (itemDo, givenHold, takeItem, notHolding) |
+| Move order | on the summary's MOVES page, A on a move: the ROM's "Move to where?" (the move in red); A on another move: the two change places with their PP; B leaves it. The order is saved (the member's own move list) | ROM line + Gen IV behaviour |
+| Touch | a tap on a menu row picks it, a tap off the menu closes it; on MOVES a tap on the move under the cursor is A | **site choice** |
+
+**OPTIONS** (the title's) now holds the battle scene too: ANIM ON / ANIM MAP / ANIM OFF, the same setting as the battle map menu's (stored on the
+device, not in the save). OPTIONS' eight rows are 12 px apart (its rows are capitals). **Site choice** (the games' OPTIONS has BATTLE SCENE).
 
 **The save, schema 2**: as schema 1 plus `run.bag = { [itemId]: count 1..999 }`, `run.roster[i].held` and, for a battle in progress, `battle.bag`
 (the bag the stage began with, so the replay is exact). A schema-1 save is MIGRATED on load (an empty bag, nothing held), not refused. A bag with an id
@@ -1232,7 +1274,7 @@ Where the directions are. None of this changes play: no rule feature, no save sc
 | The gift | the old man in Viridian (Kanto) gives the TEACHY TV; the run's bag holds it as the kit item with its ROM name (Teachy TV, pocket 7: Key Items) | ROM script |
 | The item-get line | the std script's `checkitemtype` now answers the item's ROM pocket (byte +26 of the 44-byte item record; 2 = KEY ITEMS), so the line reads "PLAYER put the TEACHY TV in the KEY ITEMS POCKET." (it said ITEMS POCKET: the command answered 1 for every item) | ROM (record layout **inferred** from pokefirered; checked on this ROM by the test) |
 | The BAG | the TEACHY TV is listed with its ROM icon, name and description, not greyed; its side panel says USE and the ROM pocket name (SoulGold's pocket-name table `0xF445C0`: Items .. Key Items; shown for every item) | ROM names, **site** placement |
-| Where it is used | A on it in the BAG (from the world map: R / Select / X, or the node menu's BAG; from the story overworld: START, BAG); the world map's node menu also has a row with its ROM item name, beside PARTY and BAG | **site choice** |
+| Where it is used | A on it in the BAG, then Use (from the world map: R / Select / X, or the node menu's BAG; from the story overworld: START, BAG); the world map's node menu also has a row with its ROM item name, beside PARTY and BAG | **site choice** |
 | The overworld START menu | CHRONICLE, PARTY, **BAG**, SAVE, WORLD MAP, TITLE (+ HOW TO PLAY when the run has no TEACHY TV) | **site choice** (BAG is the same row the overworld track adds) |
 | HOW TO PLAY | a run with no TEACHY TV (Johto always: SoulGold has none; Kanto before the old man) gets a HOW TO PLAY row instead, in the node menu and the overworld START menu: the site programs alone, on the campaign background with the ROM message box | **site choice** |
 | The TV screen | the ROM's own Teachy TV picture (Ultra Violet: tiles `0xE86240`, frame map `0xE86BE8`, screen map `0xE86D6C`, palettes `0xE86F98`, all LZ77, decoded at run time); the list in the ROM window ring on its screen, the ROM programs' lines in its dark message box | ROM |
@@ -1446,6 +1488,8 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.28**: DAY AND NIGHT ("Day and night"): a time-of-day evolution waits for its time ("Promotion").
 - **v1.1.29**: the HALL OF FAME's records ("The Hall of Fame"; no rule changes in battle).
 - **v1.1.30**: FISHING with the ROM's rods ("Fishing"; no rule changes in battle).
+- **v1.1.31**: the BAG's pockets and menus, TMs and HMs taught from the BAG, the party menu and the summary's move order ("The BAG's pockets and
+  menus", "TMs and HMs", "The party menu"; the save keeps `run.bagOrder`, `run.reg` and each member's move order, no schema change).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

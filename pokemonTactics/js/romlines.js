@@ -14,6 +14,18 @@
 //   L.replaceAsk(move)               "Should another move be forgotten and replaced with <move>?"  (0x443773)
 //   L.notLearn(name, move)           "<name> did not learn <move>."           (0x443717)
 //   L.whichForget()                  "Which move should be forgotten?"         (0x3bf4dc)
+//   [tm] A TM / HM FROM THE BAG, the party menu's own lines:
+//   L.bootTm() / L.bootHm()          "Booted up a TM." / "Booted up an HM."    (0x75f3b1 / 0x75f3a0)
+//   L.tmContains(move)               "It contained <move>. / Teach <move> to a Pokemon?"   (0x75f3c4)
+//   L.notCompat(name, move)          "<name> and <move> are not compatible. / <move> can't be learned."   (0xf43d70)
+//   L.knowsMove(name, move)          "<name> already knows <move>."           (0xf43c3b)
+//   [bag] THE BAG'S MENUS: L.bag(key, ...args), key one of BAG_KEYS -- the item menu's words (Use 0xf4497c, Give 0xf44960, Toss 0xf44974, Register
+//   0xf44968, Deselect 0x75ed88, Cancel 0xf44950), "<item> is selected." (0xf44884), "Toss out how many <item>?" (0xf4480c), "Throw away this <item>?"
+//   (0xf43968), "Threw away <n> <item>." (0xf447f8), "Move to where?" (0xf438f0), the hack's sort menu "Sort items how?" (0x75e2e0), "There's nothing to
+//   sort!" (0x75e2f0) and its words Name / Type / Amount / Index (0x75ed6c / 0x75ed64 / 0x75ed5c / 0x75ed54)
+//   [party] THE PARTY MENU: L.party(key, ...args), key one of PARTY_KEYS -- "Do what with this PKMN?" (0xf43890), Summary / Switch / Item
+//   (0x73c2c0 / 0x73c2b8 / 0x73c2b0), Take (0x73c2a0), "Do what with an item?" (0xf437ec), "<pk> was given the <item> to hold." (0xf43f44),
+//   "Received the <item> from <pk>." (0xf43ec0), "<pk> isn't holding anything." (0xf43edc)
 //   L.rival                          the rival's name as the ROM's own dialogue spells it ("<name>: ..." at 0x378451), or null
 //   L.report()                       { key: 'pinned' | 'found' | 'missing' }
 //
@@ -39,7 +51,46 @@ export const LINES = Object.freeze({
   replaceAsk: Object.freeze({ at: 0x443773, has: 'Should another move be forgotten', roles: Object.freeze({ 1: 0 }) }),
   notLearn: Object.freeze({ at: 0x443717, has: 'did not learn', roles: Object.freeze({ 0: 0, 1: 1 }) }),
   whichForget: Object.freeze({ at: 0x3bf4dc, has: 'Which move should be forgotten?', roles: Object.freeze({}) }),
+  // [tm] TEACHING A TM / HM FROM THE BAG (RULES.md "TMs and HMs"): the party menu's own lines (pokeemerald strings.c's, in the hack's text)
+  bootTm: Object.freeze({ at: 0x75f3b1, has: 'Booted up a TM.', roles: Object.freeze({}) }),
+  bootHm: Object.freeze({ at: 0x75f3a0, has: 'Booted up an HM.', roles: Object.freeze({}) }),
+  tmContains: Object.freeze({ at: 0x75f3c4, has: 'It contained', roles: Object.freeze({ 2: 0 }) }),
+  notCompat: Object.freeze({ at: 0xf43d70, has: 'are not compatible', roles: Object.freeze({ 2: 0, 3: 1 }) }),
+  knowsMove: Object.freeze({ at: 0xf43c3b, has: ' already knows\n', roles: Object.freeze({ 2: 0, 3: 1 }) }),
+  // [bag] THE BAG'S OWN MENUS (RULES.md "The BAG"): the item menu's words and lines, TOSS, MOVE, and the hack's SORT (its bag sort menu)
+  menuUse: Object.freeze({ at: 0xf4497c, has: 'Use', roles: Object.freeze({}) }),
+  menuGive: Object.freeze({ at: 0xf44960, has: 'Give', roles: Object.freeze({}) }),
+  menuToss: Object.freeze({ at: 0xf44974, has: 'Toss', roles: Object.freeze({}) }),
+  menuRegister: Object.freeze({ at: 0xf44968, has: 'Register', roles: Object.freeze({}) }),
+  menuDeselect: Object.freeze({ at: 0x75ed88, has: 'Deselect', roles: Object.freeze({}) }),
+  menuCancel: Object.freeze({ at: 0xf44950, has: 'Cancel', roles: Object.freeze({}) }),
+  isSelected: Object.freeze({ at: 0xf44884, has: 'is selected.', roles: Object.freeze({ 2: 0 }) }),
+  tossHowMany: Object.freeze({ at: 0xf4480c, has: 'Toss out how many', roles: Object.freeze({ 2: 0 }) }),
+  throwAway: Object.freeze({ at: 0xf43968, has: 'Throw away this', roles: Object.freeze({ 2: 0 }) }),
+  threwAway: Object.freeze({ at: 0xf447f8, has: 'Threw away', roles: Object.freeze({ 2: 0, 3: 1 }) }),
+  moveWhere: Object.freeze({ at: 0xf438f0, has: 'Move to where?', roles: Object.freeze({}) }),
+  sortHow: Object.freeze({ at: 0x75e2e0, has: 'Sort items how?', roles: Object.freeze({}) }),
+  sortNone: Object.freeze({ at: 0x75e2f0, has: "There's nothing to sort!", roles: Object.freeze({}) }),
+  sortName: Object.freeze({ at: 0x75ed6c, has: 'Name', roles: Object.freeze({}) }),
+  sortType: Object.freeze({ at: 0x75ed64, has: 'Type', roles: Object.freeze({}) }),
+  sortAmount: Object.freeze({ at: 0x75ed5c, has: 'Amount', roles: Object.freeze({}) }),
+  sortIndex: Object.freeze({ at: 0x75ed54, has: 'Index', roles: Object.freeze({}) }),
+  // [party] THE PARTY MENU (RULES.md "The party menu"): the Emerald engine's party actions (Summary / Switch / Item, then Give / Take), its lines
+  partyDo: Object.freeze({ at: 0xf43890, has: 'Do what with this ', roles: Object.freeze({}) }),
+  partySummary: Object.freeze({ at: 0x73c2c0, has: 'Summary', roles: Object.freeze({}) }),
+  partySwitch: Object.freeze({ at: 0x73c2b8, has: 'Switch', roles: Object.freeze({}) }),
+  partyItem: Object.freeze({ at: 0x73c2b0, has: 'Item', roles: Object.freeze({}) }),
+  partyTake: Object.freeze({ at: 0x73c2a0, has: 'Take', roles: Object.freeze({}) }),
+  itemDo: Object.freeze({ at: 0xf437ec, has: 'Do what with an item?', roles: Object.freeze({}) }),
+  givenHold: Object.freeze({ at: 0xf43f44, has: ' was given the\n', roles: Object.freeze({ 2: 0, 3: 1 }) }),
+  takeItem: Object.freeze({ at: 0xf43ec0, has: 'Received the ', roles: Object.freeze({ 2: 0, 3: 1 }) }),
+  notHolding: Object.freeze({ at: 0xf43edc, has: " isn't holding\n", roles: Object.freeze({ 2: 0 }) }),
 });
+/** [party] the party menu's words and lines, composed by L.party(key, ...args): givenHold(pk, item), takeItem(pk, item), notHolding(pk); Give / Cancel
+ *  and "Move to where?" are the BAG's (the same ROM strings) */
+export const PARTY_KEYS = Object.freeze(['partyDo', 'partySummary', 'partySwitch', 'partyItem', 'partyTake', 'itemDo', 'givenHold', 'takeItem', 'notHolding', 'menuGive', 'menuCancel', 'moveWhere']);
+/** [bag] the BAG's lines, composed by L.bag(key, ...args): isSelected(item), tossHowMany(item), throwAway(item), threwAway(item, n), the menu words */
+export const BAG_KEYS = Object.freeze(['menuUse', 'menuGive', 'menuToss', 'menuRegister', 'menuDeselect', 'menuCancel', 'isSelected', 'tossHowMany', 'throwAway', 'threwAway', 'moveWhere', 'sortHow', 'sortNone', 'sortName', 'sortType', 'sortAmount', 'sortIndex']);
 /** The rival speaks in the ROM's own scripts as "<name>: ..." (the SoulGold hack's rival dialogue); pinned at RIVAL_AT, checked to be letters + ':'. */
 export const RIVAL_AT = 0x378451;
 
@@ -66,6 +117,9 @@ function parse(rom, o) {
 const plain = (parts) => parts.map((p) => (p.text !== undefined ? p.text : '{}')).join('');
 /** The start of the 0xFF-terminated string that holds byte `h` (back to the previous 0xFF, at most 200 bytes). */
 function startOf(rom, h) { let s = h; while (s > 0 && rom[s - 1] !== 0xff && h - s < 200) s--; return s; }
+
+/** [party] the ROM's PKMN ligature ({PK}{MN}: two mini glyphs the game font does not have) written out, as game.js does for trainer classes. */
+const pkmn = (s) => (typeof s === 'string' ? s.split('{PK}{MN}').join('Pok\u00e9mon') : s);
 
 export function romLines(rom) {
   const report = {}, found = {};
@@ -108,6 +162,13 @@ export function romLines(rom) {
     replaceAsk: (move) => compose('replaceAsk', [move]),
     notLearn: (name, move) => compose('notLearn', [name, move]),
     whichForget: () => compose('whichForget', []),
+    bootTm: () => compose('bootTm', []),                              // [tm]
+    bootHm: () => compose('bootHm', []),
+    tmContains: (move) => compose('tmContains', [move]),
+    notCompat: (name, move) => compose('notCompat', [name, move]),
+    knowsMove: (name, move) => compose('knowsMove', [name, move]),
+    bag: (key, ...a) => (BAG_KEYS.includes(key) ? compose(key, a) : null),   // [bag] the BAG's words and lines (BAG_KEYS)
+    party: (key, ...a) => (PARTY_KEYS.includes(key) ? pkmn(compose(key, a)) : null),   // [party] the party menu's words and lines (PARTY_KEYS)
     rival,
     report: () => ({ ...report, rival: rival ? 'pinned' : 'missing' }),
   };

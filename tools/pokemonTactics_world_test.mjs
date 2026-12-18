@@ -21,6 +21,7 @@ const W = await tmod('world.js');
 const { encodeSave, decodeSave, newMember, expGain, SAVE_SCHEMA } = await tmod('progress.js');
 const { WORDS, isLedgerText, word } = await tmod('words.js');
 const { pcLines } = await tmod('catch_art.js');   // [catch]
+const { romLines, PARTY_KEYS } = await tmod('romlines.js');   // [party]
 const { classifyGrid, stepTo } = await tmod('terrain.js');
 const { spawnCells } = await tmod('reach.js');
 const { loadFieldStage } = await tmod('field.js');
@@ -234,7 +235,7 @@ if (J1) {
   snap(m, 'n9_party');
   c.eq(m.scene, 'party', 'PARTY opens the roster');
   const order0 = m.run.roster.map((x) => x.species);
-  m = C.press(m, 'a').model; snap(m, 'n10_member');
+  m = C.press(m, 'a').model; c.ok(m.scene === 'party' && !!m.party.menu, '[party] A on a member: its menu'); m = C.press(m, 'a').model; snap(m, 'n10_member');
   const mv = C.view(m);
   c.eq(m.scene, 'member', 'A on a member shows its card');
   c.ok(mv.member.stats.length === 5 && mv.member.stats.every((s) => s.value > 0 && s.label.length > 0) && mv.member.moves.length >= 1, 'the card shows the five ROM stat names with values and the moves', J(mv.member));
@@ -263,6 +264,7 @@ if (J1) {
   for (const s of story.stages) names.add(s.name); for (const n of NODES) names.add(n.name);
   for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) names.add(G.kit.text.compose('stat.' + k, {}));
   for (const t of Object.values(pcLines(G.kit.rom))) names.add(t);                     // [catch] the PC row is the ROM's "Move Pokemon"
+  { const RL = romLines(G.kit.rom); for (const k of PARTY_KEYS) for (const t of String(RL.party(k) || '').split('\n')) names.add(t); }   // [party] the party menu's ROM words and question
   // (saves track) the summary's ROM ability name + short text and ROM nature names; a stage row's title: its last ROM trainer (class + name) + the words.js +N
   for (const a of pack.abilities || []) if (a) { names.add(a.name); names.add(String(a.short || '').replace(/\n/g, ' ')); }
   for (const n of pack.natures || []) if (n) names.add(n.name);

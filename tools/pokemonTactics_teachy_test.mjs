@@ -104,12 +104,14 @@ toWorld();
 d.press('select');
 c.eq(d.c.scene, 'bag', 'SELECT on the world map opens the BAG');
 {
+  for (let i = 0; i < 10 && d.view().list && !d.view().list.rows.some((r) => r.id === TVK); i++) d.press('right');   // [bag] the Key Items pocket
   for (let i = 0; i < 20 && d.view().list && d.view().side.item !== TVK; i++) d.press('down');
   const v = d.view(), row = v.list.rows.find((r) => r.id === TVK);
   c.ok(row && row.name === 'Teachy TV' && row.grey === false, 'the BAG lists the TEACHY TV (ROM name), not greyed', J(row));
   c.eq([v.side.item, v.side.tag, v.side.pocket, v.side.grey], [TVK, W.word('tvUse'), 'Key Items', false], 'its side panel: the ROM icon, USE, the ROM pocket "Key Items"');
   c.ok(v.msg && v.msg.join(' ').includes('advice program'), 'its ROM description below', J(v.msg));
   png(d.render(), '02-bag-teachy');
+  d.press('a'); c.eq(d.c.bagUi.acts, ['use', 'reg', 'cancel'], 'A on it: Use / Register / Cancel');
   d.press('a');
   c.eq([d.c.scene, d.c.tv && d.c.tv.kind, d.c.tv && d.c.tv.from], ['tv', 'teachy', 'bag'], 'A on it opens the TEACHY TV');
   png(d.render(), '03-tv-list');
@@ -146,8 +148,9 @@ d.press('a');
   png(d.render(), '05-ow-menu');
   d.c.owMenu.cur = om.rows.findIndex((r) => r.id === 'bag'); d.press('a');
   c.eq(d.c.scene, 'bag', 'BAG opens the bag from the overworld');
+  for (let i = 0; i < 10 && !d.view().list.rows.some((r) => r.id === TVK); i++) d.press('right');
   for (let i = 0; i < 20 && d.view().side.item !== TVK; i++) d.press('down');
-  d.press('a');
+  d.press('a'); d.press('a');
   c.eq([d.c.scene, d.c.tv && d.c.tv.kind], ['tv', 'teachy'], 'A on the TEACHY TV opens it');
   d.press('b'); d.press('b');
   c.eq(d.c.scene, 'ow', 'B, B: back in the overworld');
@@ -395,12 +398,13 @@ if (process.env.TACTICS_BROWSER === '1') {
     await key('b');
     await page.press('c', 'KeyC', 67); await sleep(30); await ev(HK + '.tick(2)');   // the X button: key C (pokemonarena/js/input.js DEFAULT_KEYS; the keyboard's X key is B)
     c.eq((await camp()).scene, 'bag', tag + ': the X button (key C) opens the BAG');
+    for (let i = 0; i < 10 && !(await ev(HK + '.cview()')).list.rows.some((r) => r.id === TVK); i++) await key('right');
     for (let i = 0; i < 12 && (await ev(HK + '.cview()')).side.item !== TVK; i++) await key('down');
     await shot('05-bag');
     const sv = (await ev(HK + '.cview()')).side;
     c.eq([sv.item, sv.pocket], [TVK, 'Key Items'], tag + ': the BAG shows the TEACHY TV in Key Items', J(sv));
-    await key('a');
-    c.eq((await camp()).scene, 'tv', tag + ': A on it opens the TV');
+    await key('a'); await key('a');
+    c.eq((await camp()).scene, 'tv', tag + ': A, then Use, opens the TV');
     await key('b'); await key('b');
     // JOHTO: HOW TO PLAY
     await boot(saveJ);

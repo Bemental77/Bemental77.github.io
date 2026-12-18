@@ -203,7 +203,7 @@ const pick = (id) => { const k = ROWS.indexOf(id); while (d.c.owMenu && d.c.owMe
   pick('party');
   CASE('row-party', d.c.scene === 'party');
   c.eq(d.c.scene, 'party', 'PARTY opens the party');
-  d.press('a'); c.eq(d.c.scene, 'member', 'PARTY -> A: the member\'s card'); d.press('b'); c.eq(d.c.scene, 'party', 'the card -> B: the party');
+  d.press('a'); c.ok(d.c.scene === 'party' && !!d.c.party.menu, '[party] PARTY -> A: the member\'s menu'); d.press('a'); c.eq(d.c.scene, 'member', 'PARTY -> A, SUMMARY: the member\'s card'); d.press('b'); c.eq(d.c.scene, 'party', 'the card -> B: the party');
   d.press('b');
   c.ok(d.c.scene === 'ow' && menu() && d.c.owMenu.cur === 1, 'PARTY -> B: back on the START menu, on PARTY (the ROM\'s START menu comes back after its POKeMON screen)', J({ s: d.c.scene, m: d.c.owMenu }));
   d.press('b'); c.ok(!menu() && d.c.scene === 'ow', 'B closes the menu');

@@ -261,14 +261,15 @@ function promoModel(roster, q, from = 'gain') {
   let q = runAt(stageIdx, [ee]); q = G.press(q, 'b').model; q = G.press(q, 'b').model;
   q.run.bag = { [stone]: 1 };
   q = G.press(q, 'x').model; c.eq(q.scene, 'bag', 'the bag from the world map');
-  q = G.press(q, 'a').model; c.eq(q.bagUi.mode, 'member', 'the stone: choose a member');
+  q = G.press(q, 'a').model; c.eq([q.bagUi.mode, q.bagUi.acts], ['menu', ['use', 'toss', 'cancel']], 'the stone: its item menu, Use first');
+  q = G.press(q, 'a').model; c.eq(q.bagUi.mode, 'member', 'Use: choose a member');
   q = G.press(q, 'a').model; c.eq([q.scene, q.promo.phase], ['promote', 'anim'], 'used on Eevee: the evolution scene');
   take('promote-stone', G.render(q).rgba);
   q = G.press(q, 'a').model; const to = PR.optionsFor(pack, ee, stone)[0].target;
   c.eq([q.run.roster[0].species, q.run.bag[stone] | 0], [to, 0], 'Eevee is ' + nameOf(to) + ', the stone is used up');
   q = G.press(q, 'a').model; c.eq(q.scene, 'bag', 'back in the bag');
   let s = runAt(stageIdx, [newMember(pack, sp('EEVEE'), 5)]); s = G.press(G.press(s, 'b').model, 'b').model; s.run.bag = { [stone]: 1 };
-  s = G.press(G.press(G.press(G.press(s, 'x').model, 'a').model, 'a').model, 'b').model;
+  s = G.press(G.press(G.press(G.press(G.press(s, 'x').model, 'a').model, 'a').model, 'a').model, 'b').model;
   c.eq([s.run.roster[0].species, s.run.bag[stone]], [sp('EEVEE'), 1], 'stopped: the stone is kept');
 }
 
@@ -318,7 +319,7 @@ function promoModel(roster, q, from = 'gain') {
   take('bond-screen', G.render(q).rgba);
   q = G.press(q, 'a').model; c.eq(q.scene, 'world', 'A: on');
   let mc = G.press(q, 'a').model;                         // the node menu
-  const rows = C.menuRows(mc, mc.wsel); mc.wmenu.cursor = rows.findIndex((r) => r.id === 'party'); mc = G.press(mc, 'a').model; mc = G.press(mc, 'a').model;
+  const rows = C.menuRows(mc, mc.wsel); mc.wmenu.cursor = rows.findIndex((r) => r.id === 'party'); mc = G.press(mc, 'a').model; mc = G.press(mc, 'a').model; mc = G.press(mc, 'a').model;   // [party] PARTY, a member, SUMMARY
   c.eq(mc.scene, 'member', 'the member card');
   take('member-card-support-chip', G.render(mc).rgba);
   mc = G.press(mc, 'x').model; const sv = C.view(mc);
@@ -329,7 +330,7 @@ function promoModel(roster, q, from = 'gain') {
   mc = C.pointer(mc, { kind: 'click', x: ch.x + 4, y: ch.y + 4 }).model; c.ok(mc.member.sup, 'tap SUPPORT: the page');
   // the party SWAP moves the points with the members
   let pp = JSON.parse(JSON.stringify(mc)); pp.member.sup = false; pp = G.press(pp, 'b').model;      // party
-  pp.party.cur = 0; pp = G.press(pp, 'a').model; pp = G.press(pp, 'a').model; pp.party.cur = 2; pp = G.press(pp, 'a').model;
+  pp.party.cur = 0; pp = G.press(pp, 'a').model; pp = G.press(pp, 'down').model; pp = G.press(pp, 'a').model; pp.party.cur = 2; pp = G.press(pp, 'a').model;   // [party] A, Switch
   c.eq(pp.run.sup, { '1-2': 16, '0-2': 3 }, 'party SWAP 0 <-> 2: the points follow', J(pp.run.sup));
 }
 {

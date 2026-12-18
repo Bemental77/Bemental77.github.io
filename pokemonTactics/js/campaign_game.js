@@ -125,6 +125,9 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
         // {RIVAL} is the rival trainer's ROM name (SoulGold: the name his trainer entry carries; the ROM's name-entry screen is not drawn here)
         try { const t = rival ? (zk.zoneRom === 'uv' ? readFrlgTrainer(zk.rom, P, rival.trainer[0]) : readTrainer(zk.rom, P, rival.trainer[0])) : null; rivalName = t ? t.name : ''; } catch (_e) { rivalName = ''; }
         regions[id].rivalName = rivalName;   // (friend) DAISY's {RIVAL}
+        // [tm] a FireRed-engine zone's TMs / HMs are its story bag's items tmItem0 + k (the machine table order): the BAG lists them by that number and
+        // names their item from the zone's own ROM (campaign.js bagRows; machines.js)
+        if (zk.zoneRom === 'uv' && OPS[bf.engine].tmItem0 > 0) { regions[id].machineItem0 = OPS[bf.engine].tmItem0; regions[id].romItemName = (it) => (it > 0 && it < FRLG.items.count ? romName(zk.rom, FRLG.items.offset + it * FRLG.items.stride, FRLG.items.nameLen) : ''); }
         regions[id].storyMode = createStoryMode({ id, rom: zk.rom, ops: OPS[bf.engine], world: zk.world, beatFile: bf, manifest: rm,
           abilityIdOf: (m) => { const sl = Number.isInteger(m.abilitySlot) ? m.abilitySlot : Number.isInteger(m.ability) ? m.ability : 0, sp = P.species[m.species]; return (sp && Array.isArray(sp.abilities) && sp.abilities[sl]) | 0; },   // (fish)
           sectionName: (sec) => sectionName(zk.rom, rm.sectionNames, sec), rivalName: () => rivalName,

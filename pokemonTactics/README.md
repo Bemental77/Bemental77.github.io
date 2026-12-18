@@ -760,6 +760,19 @@ checks both and that no other file of the game writes the number.
 - **v1.1.30** (2026-12-18): FISHING. Once the story gives you a rod, A facing water casts it: the dots, then "Oh! A bite!" (Johto) or
   straight to "A Pokémon's on the hook!", and a wild battle with a Pokémon from that water's fishing table. The bite odds and the rods' Pokémon are
   each ROM's own. RULES.md "Fishing". Test: `node tools/pokemonTactics_fish_test.mjs`.
+- **v1.1.31** (2026-12-18): the BAG, the party menu and TMs as in the games (the owner's ask: the ROMs' menus, options and conveniences).
+  The BAG works as in the games (RULES.md "The BAG's pockets and menus"). One ROM pocket at a time, switched with
+  LEFT / RIGHT or a tap on the header; A on an item opens the ROM's item menu (Use, Give, Toss, Register, Cancel, only where each does
+  something); TOSS asks how many and NO / YES with the ROM's lines; SELECT moves an item (the order is saved); START sorts the pocket by name,
+  type, amount or index; the BAG reopens on the pocket and item it was left on; the TEACHY TV can be registered to SELECT. Test:
+  `node tools/pokemonTactics_bag_test.mjs`.
+  TMs and HMs teach from the BAG (RULES.md "TMs and HMs"). A on a TM or HM boots it up with the ROM's own lines ("Booted up a TM.", "It
+  contained M. Teach M to a Pokemon?"), then the party shows ABLE / NOT ABLE / LEARNED from the ROM's TM / HM table; a free slot learns it at
+  once, four moves go through the learn prompt; a TM is used up, an HM is kept. Kanto's TMs, which the Ultra Violet scripts gave to the story
+  bag only and the BAG never listed, now show in it. Test: `node tools/pokemonTactics_tm_test.mjs`.
+  The party menu (RULES.md "The party menu"): A on a party member opens the ROM's menu (Summary, Switch, Item: Give / Take with the ROM's
+  lines, Cancel). On the summary's MOVES page, A on a move and A on another swaps them (their PP too; saved). The title's OPTIONS has the
+  battle scene (ANIM ON / MAP / OFF). Test: `node tools/pokemonTactics_party_test.mjs`.
 
 ## v1
 

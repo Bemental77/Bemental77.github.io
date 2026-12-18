@@ -292,6 +292,16 @@ export function teach(pack, m, id, forget = -1) {
   else if (forget >= 0 && forget < 4) { out.moves[forget] = id; out.pp[forget] = maxPpOf(pack, id); }
   return out;
 }
+/** [party] Two of a member's moves change places (the summary's MOVES page, as in the games), each with its PP. Pure; a member without its own list
+ *  gets one first (its four ROM moves at full PP), as teach does. */
+export function swapMoves(pack, m, a, b) {
+  const out = { ...m, moves: movesOf(pack, m) };
+  out.pp = Array.isArray(m.pp) && m.pp.length === out.moves.length ? m.pp.slice() : out.moves.map((x) => maxPpOf(pack, x));
+  if (a === b || a < 0 || b < 0 || a >= out.moves.length || b >= out.moves.length) return out;
+  [out.moves[a], out.moves[b]] = [out.moves[b], out.moves[a]];
+  [out.pp[a], out.pp[b]] = [out.pp[b], out.pp[a]];
+  return out;
+}
 /** The Move Reminder's list: every ROM level-up move of the species at or below the member's level that it does not know now (learnset order, no
  *  duplicates). (tfix-5's version read levelUp entries as objects and so was always empty; they are [move, level] pairs.) */
 export function reminderMoves(pack, m) {
@@ -484,6 +494,8 @@ export function validRun(pack, run, storyLen0, world0 = null) {
   if (!isInt(run.cleared, 0, storyLen)) return false;
   if (world && !world.ids.includes(run.at)) return false;
   if (run.bag !== undefined && !validBag(pack, run.bag)) return false;          // (no bag yet: an empty one)
+  if (run.bagOrder !== undefined && !(Array.isArray(run.bagOrder) && run.bagOrder.length <= 2048 && new Set(run.bagOrder).size === run.bagOrder.length && run.bagOrder.every((id) => okItem(pack, id)))) return false;   // [bag] the BAG's own order (MOVE / SORT)
+  if (run.reg !== undefined && !okItem(pack, run.reg)) return false;            // [bag] the item registered to SELECT
   if (!okCatchFields(pack, run, world)) return false;                          // [mart] schema 6 (run.box: the PC, at most BOX_MAX = MAX_BOX)
   if (run.time !== undefined && !isInt(run.time, 0, 0x7fffffff)) return false;  // (schema 7) the play time in frames
   if (run.last !== undefined && run.last !== null && typeof run.last !== 'string') return false;

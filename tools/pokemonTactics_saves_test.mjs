@@ -239,7 +239,9 @@ function journey(seed, k) {
   let m = newRun(); m = C.press(m, 'a').model;
   for (let g = 0; g < 20 && C.menuRows(m, m.wsel)[m.wmenu.cursor].id !== 'party'; g++) m = C.press(m, 'down').model;
   m = press(m, 'a', 'a');
-  c.eq(m.scene, 'member', 'F21: PARTY -> a member opens its summary');
+  c.ok(m.scene === 'party' && m.party.menu && m.party.menu.cur === 0, '[party] PARTY -> A on a member: its menu (SUMMARY / SWITCH / ITEM / CANCEL), on SUMMARY', J(m.party));
+  m = press(m, 'a');
+  c.eq(m.scene, 'member', 'F21: PARTY -> a member -> SUMMARY opens its summary');
   const v0 = C.view(m);
   c.ok(v0.page === 0 && v0.member.types.length && v0.member.ability && v0.member.nature && v0.member.stats.length === 5 && Number.isInteger(v0.member.toNext), 'F21: INFO: types, ability, nature, EXP, to next, stats', J(v0.member && { t: v0.member.types, a: v0.member.ability, n: v0.member.nature }));
   const m1 = C.press(m, 'right').model, v1 = C.view(m1);

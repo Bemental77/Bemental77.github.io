@@ -61,3 +61,22 @@ export function stopServer(child) {
 }
 /** Kill browsers whose owner process is gone (tools/browser_leak_guard.js reap: never touches a live run or the user's own browser). */
 export function reapLeaks() { spawnSync(process.execPath, [path.join(root, 'tools', 'browser_leak_guard.js'), 'reap'], { stdio: 'inherit', cwd: root }); }
+
+// [bag] THE BAG's pockets and item menu, for tests (RULES.md "The BAG"): bagGoTo puts the BAG's cursor on item `id` (LEFT / RIGHT through the pockets,
+// UP / DOWN through each), bagAct presses A on it and picks `key` in the item menu ('use' | 'give' | 'toss' | 'reg' | 'dereg' | 'cancel').
+export function bagGoTo(C, m, id) {
+  for (let p = 0; p < 10; p++) {
+    for (let i = 0; i < 99 && m.bagUi.cur > 0; i++) m = C.press(m, 'up').model;
+    for (let i = 0; i < 99; i++) { const v = C.view(m); if (v.side && v.side.item === id && !(v.chip && v.chip.on)) return m; if (v.chip && v.chip.on) break; m = C.press(m, 'down').model; }
+    m = C.press(m, 'right').model;
+  }
+  return m;
+}
+export function bagAct(C, m, key) {
+  m = C.press(m, 'a').model;
+  if (!m.bagUi || m.bagUi.mode !== 'menu') return m;
+  const k = m.bagUi.acts.indexOf(key);
+  if (k < 0) return C.press(m, 'b').model;
+  for (let i = 0; i < k; i++) m = C.press(m, 'down').model;
+  return C.press(m, 'a').model;
+}
