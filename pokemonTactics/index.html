@@ -15,7 +15,9 @@
     /* TACTICS TOUCH PAD (the Arena's shared CSS is unchanged; everything here is the page's own). Every number traces to a documented rule; the full
        table with URLs is README.md "Touch controls: research and decisions", and tools/pokemonTactics_controls_test.mjs measures each rule at 12 sizes x
        normal / fullscreen. 1 CSS px ~ 0.1875 mm on a phone is INFERRED from Google's "48x48dp ... about 9mm".
-       S1  d-pad arms, A, B (frequent, serial taps) >= 52 px at EVERY size (Parhi 2006: 9.6 mm serial ~ 51 px; Apple 44 pt + Hoober's 20 % ~ 53).
+       S1  d-pad arms, A, B (frequent, serial taps) >= 52 px at EVERY size (Parhi 2006: 9.6 mm serial ~ 51 px; Apple 44 pt + Hoober's 20 % ~ 53),
+           EXCEPT a phone held sideways where 52 px columns would keep the picture from the screen's height (js/landfit.js): there the arms
+           go down, never under 44 px (Apple's 44 pt; the Arena's own compact sideways size), and A / B to the arm + 4 px.
        S2  L, R, INFO, MENU >= 48 x 48 px (Google 48dp; WCAG 2.5.5 44; Apple menus 28 pt).
        G1  >= 12 px between controls of different functions (Apple HIG: "about 12 points of padding around elements that include a bezel"; > Google 8dp).
        G2  MENU keeps >= 32 px (~6 mm) from A and B and sits on the d-pad side (Hoober / Microsoft: keep consequential targets away from frequent ones).
@@ -70,7 +72,7 @@
     body[data-pad="on"][data-layout="landscape"] #play { flex: 1 1 auto; align-items: stretch; column-gap: 12px; }       /* G1 between the inner arms and the picture */
     body[data-pad="on"][data-layout="landscape"] #screenWrap { align-self: start; }
     body[data-pad="on"][data-layout="landscape"] #dpad, body[data-pad="on"][data-layout="landscape"] #ab {
-      --arm: 52px; --sh: 64px; align-self: stretch; padding-top: 8px; padding-bottom: 4px; display: grid; row-gap: 4px; column-gap: 4px; width: calc(3 * var(--arm) + 8px);
+      --arm: var(--larm, 52px); --sh: 64px; align-self: stretch; padding-top: 8px; padding-bottom: 4px; display: grid; row-gap: 4px; column-gap: 4px; width: calc(3 * var(--arm) + 8px);
       grid-template-rows: 52px minmax(12px, 1fr) repeat(3, var(--arm));
     }
     body[data-pad="on"][data-layout="landscape"] #dpad { grid-template-columns: repeat(3, var(--arm)); grid-template-areas: "top top top" ". . ." ". up ." "left . right" ". down ."; }
@@ -81,11 +83,19 @@
     body[data-pad="on"][data-layout="landscape"] #ab #bR { grid-area: top; justify-self: end; align-self: start; width: var(--sh); height: 52px; }
     body[data-pad="on"][data-layout="landscape"] #ab #bX { grid-area: top; justify-self: end; align-self: start; margin-right: calc(var(--sh) + 16px); width: 48px; height: 48px; }
     /* A's centre is held >= 13.8 mm from the corner (Li: nearer the corner is outside the comfortable zones): A sits 20 px in from the edge and B 32 px lower */
-    body[data-pad="on"][data-layout="landscape"] #ab .abrow { grid-area: ab; justify-self: end; align-self: end; gap: 12px; padding-right: 20px; }
-    body[data-pad="on"][data-layout="landscape"] #ab .abrow .pbtn { width: 56px; height: 56px; border-radius: 28px; }
+    /* (the sideways fill) the arm is js/landfit.js's (--larm on the body, 52 .. 44 px): A / B are the arm + 4 px, and the inset shrinks with them (20 px at 52, 12 at 44) */
+    body[data-pad="on"][data-layout="landscape"] #ab .abrow { grid-area: ab; justify-self: end; align-self: end; gap: 12px; padding-right: calc(var(--arm) - 32px); }
+    body[data-pad="on"][data-layout="landscape"] #ab .abrow .pbtn { width: calc(var(--arm) + 4px); height: calc(var(--arm) + 4px); border-radius: calc(var(--arm) / 2 + 2px); }
     body[data-pad="on"][data-layout="landscape"] #ab .abrow #bB { margin-top: 32px; }
     /* fullscreen sideways: the header is gone and the floating exit button (44 px at the top left) takes the corner, so both columns start 60 px down (G1 from it) */
-    body[data-pad="on"][data-full="1"][data-layout="landscape"] #dpad, body[data-pad="on"][data-full="1"][data-layout="landscape"] #ab { padding-top: 60px; }
+    body[data-pad="on"][data-full="1"][data-layout="landscape"] #dpad, body[data-pad="on"][data-full="1"][data-layout="landscape"] #ab { padding-top: 60px; padding-bottom: 12px; }
+    /* (the sideways fill, the owner: "WHY THE FUCK IS IT NOT FULL SCREEN???") fullscreen sideways: the picture runs from the top edge to the bottom edge (only the safe
+       area is kept), so the body drops its 6 / 8 px top and bottom padding; the columns keep the d-pad and A / B 12 px off the bottom (P4) themselves */
+    body[data-pad="on"][data-full="1"][data-layout="landscape"] { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    /* where the picture is as wide as the columns let it be and the ROM line does not fit under it (js/landfit.js romLine), the line is hidden and the
+       picture is centred in the height (the line never covers the picture, P3) */
+    body[data-pad="on"][data-layout="landscape"][data-romline="off"]:not([data-padlayout="custom"]) #romStatus { visibility: hidden; }
+    body[data-pad="on"][data-layout="landscape"][data-romline="off"]:not([data-padlayout="custom"]) #screenWrap { align-self: center; }
     /* THE DEBUG REPORT's corner button: only where the header is hidden (fullscreen held sideways). The top left corner is the exit button's and the floating
        speaker's (audiobar.css .ab-float), so it takes the top RIGHT corner, the exit button's mirror (as tall, the same inset, the same 60 px above the A / B
        column); a word, not a drawn icon (the only icons are the Fullscreen ones) */
@@ -98,7 +108,7 @@
     #controlsDialog .dlg > .row { justify-content: space-between; gap: 12px; }
     body[data-pad="on"][data-layout="landscape"] #romStatus {
       position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); margin: 0; max-width: none; font-size: 11px; line-height: 1.3;
-      left: calc(max(8px, env(safe-area-inset-left)) + 3 * 52px + 8px + 12px); right: calc(max(8px, env(safe-area-inset-right)) + 3 * 52px + 8px + 12px);
+      left: calc(max(8px, env(safe-area-inset-left)) + 3 * var(--larm, 52px) + 8px + 12px); right: calc(max(8px, env(safe-area-inset-right)) + 3 * var(--larm, 52px) + 8px + 12px);
     }
 
     /* THE PLAYER'S OWN LAYOUT (js/padlayout.js; body[data-padlayout="custom"]). The rules above stay the STANDARD layout: every fit lays it out first and

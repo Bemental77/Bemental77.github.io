@@ -27,6 +27,7 @@
 import { loadVerifiedRom } from '../../pokemonarena/js/romfetch.js';
 import { describeRomError, showRomError } from '../../pokemonarena/js/rom_error.js';
 import { fitPicture, createFullscreen, stackBelow } from '../../pokemonarena/js/screenfit.js';
+import { landFit } from './landfit.js';
 import { createControlsDialog } from '../../pokemonarena/js/controls_dialog.js';
 import { deviceAfter, helpScreenOf, helpList, listText, guideRows, sideRoom, fullRoom } from './ctrlhelp.js';   // THE KEYS LIST + the Controls panel's guide
 import { speakEntry } from '../../pokemonarena/js/textentry.js';
@@ -215,6 +216,20 @@ async function main() {
     const lay0 = body.dataset.layout + '/' + body.dataset.pad;
     hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: hintNow() });
     if (body.dataset.layout + '/' + body.dataset.pad !== lay0) hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: hintNow() });
+    // (the sideways fill) A PHONE HELD SIDEWAYS (js/landfit.js): the picture fills the height between the columns; the arms give way to it (52 .. 44 px), the ROM
+    // line takes no height and shows under the picture only where it fits. fitPicture above set data-layout, so the stylesheet is already the sideways one.
+    if (touchPad && !pc && body.dataset.layout === 'landscape') {
+      const px = (v) => parseFloat(v) || 0, bs = window.getComputedStyle(body), topH = els.top ? els.top.offsetHeight : 0;
+      const room = { vw: document.documentElement.clientWidth, vh: window.innerHeight, dpr: window.devicePixelRatio || 1, header: topH > 0 ? topH + (px(bs.rowGap) || 8) : 0,
+        padTop: px(bs.paddingTop), padBottom: px(bs.paddingBottom), sideX: px(bs.paddingLeft) + px(bs.paddingRight) };
+      let lf = landFit(room);
+      body.style.setProperty('--larm', lf.arm + 'px');
+      const st = els.status;
+      if (st && ready) lf = landFit({ ...room, romH: st.offsetHeight, romBottom: px(window.getComputedStyle(st).bottom) });
+      body.dataset.romline = !ready || lf.romLine ? 'on' : 'off';
+      canvas.style.width = lf.cssW + 'px'; canvas.style.height = lf.cssH + 'px';
+      hook.scale = { k: lf.k, cssW: lf.cssW, cssH: lf.cssH, whole: Math.abs(lf.k - Math.round(lf.k)) < 1e-9, arm: lf.arm, fills: lf.fills };
+    } else { body.style.removeProperty('--larm'); delete body.dataset.romline; }
     if (beside) { canvas.style.width = side.scale.cssW + 'px'; canvas.style.height = side.scale.cssH + 'px'; hook.scale = side.scale; }
     // (v2 playtest) the touch pad's hint: the pad's ROM line keeps a fixed height (index.html) and the picture leaves it
     if (pc) {
