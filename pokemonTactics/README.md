@@ -378,6 +378,7 @@ node tools/pokemonTactics_story_gate_test.mjs        # chapters in order on the 
 node tools/pokemonTactics_teach_test.mjs             # the old man's catching demonstration (ROM code, lines, sounds, START), where wild Pokemon live, the BAG's balls, THROW's reason
 node tools/pokemonTactics_story_skip_test.mjs        # START-skipped opening == played opening (vars, flags, beats, run, tile)
 node tools/pokemonTactics_story_listmenu_test.mjs    # CERULEAN's badge house: the ROM's scrolling list (specials 0x158 / 0x159) answered, shown again, left
+node tools/pokemonTactics_story_edge_test.mjs        # a step off the chapter's maps (a road, a door, a YES that sails off) says why, once a spot
 node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_walk_test.mjs        # Viridian -> Mt. Moon walked: Route 22 rival, forest, gym (intro first), Route 3, Mt. Moon, fossil; the pocket line; refused step pushes back
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
@@ -634,6 +635,13 @@ checks both and that no other file of the game writes the number.
   it was. A sweep of every person and sign on every Kanto and Johto map (a fresh story; Kanto also the owner's save), answering each choice with
   its default and again with NO / B, found no other talk in a chapter's walkable area that cannot be ended (the Johto ones that loop -- the Porygon
   remote PCs, a move tutor's list -- are on maps no chapter walks). Test: `node tools/pokemonTactics_story_listmenu_test.mjs`.
+- **v1.1.10** (2026-12-18): a step off a chapter's maps says why (a hunt for places that feel soft locked, after the Nugget Bridge, Brock and
+  Cerulean reports). A chapter walks its own maps, and a road's end, a door or a YES that leads off them was refused with no word at all: the player
+  pushed into nothing and stood (Cerulean's road south before Misty, Route 4 into Cerulean before Mt. Moon is done, Lavender's, Celadon's and
+  Fuchsia's roads, Diglett's Cave from Route 2, Johto's roads out of Violet). Now a note says why, once for that spot: NOT YET / FINISH THIS
+  CHAPTER FIRST where a chapter of the story still to come walks there, else THE STORY IS NOT THIS WAY / THE WORLD MAP IS IN THE MENU (before the
+  first Pokemon, the first line alone). Also checked in this hunt: random play from every Kanto chapter, later trainers never spotting the player,
+  and every point of both stories having a STORY row or the next stage open. Test: `node tools/pokemonTactics_story_edge_test.mjs`.
 
 ## v1
 
