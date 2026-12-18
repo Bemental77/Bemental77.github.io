@@ -69,9 +69,11 @@
 // menu (Summary / Switch / Item: Give, Take), the summary's move order, OPTIONS' battle scene.
 // 1.1.32 = Export / Import save in the header beside Controls on a phone held upright (the owner: "Put export and import at the top, by controls,
 // remove the home back button"); the row under the pad and the header's Home link are gone.
+// 1.1.33 = SoulGold's own bag screen: the ROM's windows, sand and bag picture (one frame per pocket), the item's icon and ROM description in the
+// ROM's boxes (js/bag_rom.js).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.32';
+export const GAME_VERSION = '1.1.33';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

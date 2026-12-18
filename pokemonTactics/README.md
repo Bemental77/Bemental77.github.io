@@ -777,6 +777,10 @@ checks both and that no other file of the game writes the number.
 - **v1.1.32** (2026-12-18): Export save / Import save sit in the header beside Controls on a phone held upright, shortened to Export / Import
   on a narrow phone (the owner: "Put export and import at the top, by controls, remove the home back button"). The row under the touch pad is gone,
   and the header has no Home link. Test: `node tools/pokemonTactics_saverow_test.mjs`.
+- **v1.1.33** (2026-12-18): the BAG FROM THE ROM (the owner: "THE BAG FROM THE ROMS!!!"). The BAG is now SoulGold's own bag screen,
+  read from the ROM: its windows over the sand, the bag picture (a frame for each pocket), the pocket's name in the ROM's top-left window,
+  the list in the ROM's right window, the item's icon in the ROM's icon box and its ROM description in the box under it (RULES.md "The BAG's
+  pockets and menus"). Test: `node tools/pokemonTactics_bag_test.mjs`.
 
 ## v1
 
