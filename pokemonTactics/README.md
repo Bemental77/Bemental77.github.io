@@ -781,6 +781,8 @@ checks both and that no other file of the game writes the number.
   read from the ROM: its windows over the sand, the bag picture (a frame for each pocket), the pocket's name in the ROM's top-left window,
   the list in the ROM's right window, the item's icon in the ROM's icon box and its ROM description in the box under it (RULES.md "The BAG's
   pockets and menus"). Test: `node tools/pokemonTactics_bag_test.mjs`.
+- **v1.1.34** (2026-12-18): TMs and HMs show the ROM's discs in the BAG, in the colours of their move's type (the expansion's TM / HM
+  icons; before, a "?"). Test: `node tools/pokemonTactics_tm_test.mjs`.
 
 ## v1
 
