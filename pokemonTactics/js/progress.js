@@ -408,6 +408,14 @@ function okCatchFields(pack, run, world) {
     if (B.names != null && !(Array.isArray(B.names) && B.names.length === 14 && B.names.every((x) => typeof x === 'string' && x.length <= 8))) return false;
     if (B.walls != null && !(Array.isArray(B.walls) && B.walls.length === 14 && B.walls.every((w) => isInt(w, -1, 63)))) return false;
   }
+  if (run.care !== undefined) {                                                  // (daycare) the Day-Care's Pokemon (daycare.js; optional): at most two, each with its level when left
+    const C = run.care;
+    if (!C || typeof C !== 'object' || Array.isArray(C)) return false;
+    if (!Array.isArray(C.mons) || C.mons.length > 2 || !C.mons.every((cm) => cm && okMember(pack, cm.m) && isInt(cm.lv, 1, 100) && cm.lv <= cm.m.level)) return false;
+    if (C.steps !== undefined && !isInt(C.steps, 0, 1e9)) return false;
+    if (C.egg != null && !(C.egg && isInt(C.egg.species, 1, 65535) && pack.species[C.egg.species])) return false;
+  }
+  if (run.eggs !== undefined && !(Array.isArray(run.eggs) && run.eggs.length <= 6 && run.eggs.every((e) => e && isInt(e.species, 1, 65535) && !!pack.species[e.species] && isInt(e.left, 1, 1e9)))) return false;   // (daycare) the Eggs carried
   if (run.dex !== undefined && !validDex(pack, run.dex)) return false;
   if (run.repel !== undefined && !isInt(run.repel, 0, REPEL_MAX)) return false;
   if (run.center !== undefined && (typeof run.center !== 'string' || (world && !world.ids.includes(run.center)))) return false;

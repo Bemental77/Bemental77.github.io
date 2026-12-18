@@ -188,7 +188,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const C = createCampaign({ story, pack: kit.pack, quick, quickOld, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
-    romOf, dexEntry: DEX.entry /* (dex) */, pcRom: PCROM /* (pc) */ });
+    romOf, dexEntry: DEX.entry /* (dex) */, pcRom: PCROM /* (pc) */, dcRom: (k) => (k === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) /* (daycare) */ });
   const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */, pcWall: (z, k) => PCROM.wall(romOf(z), k) /* (pc) */ });
   const slot = createEntrySlot();
   let done = null;

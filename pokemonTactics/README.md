@@ -730,6 +730,12 @@ checks both and that no other file of the game writes the number.
   STORE (a party member), RELEASE (asked, on NO) or CANCEL; on the banner: JUMP, WALLPAPER, NAME. L / R or the arrows turn the boxes. Every
   word and message is the zone ROM's own ("The BOX is full.", "Your party's full!", "Bye-bye, ...!"). The old BOX row is folded into the PC
   row. Old saves keep every stored Pokémon: they fill box 1 on. RULES.md "The PC". Test: `node tools/pokemonTactics_pc_test.mjs`.
+- **v1.1.24** (2026-12-18): the DAY-CARE. Johto's Route 34 and Kanto's Route 5 have a DAY-CARE row. Leave a Pokémon there (two in
+  Johto, one in Kanto) and it gains 1 EXP for every step you take on the world map (each road counts 128 steps); it never evolves there.
+  Taking it back costs $100 plus $100 for each level it grew, and it comes back healed. In Johto two Pokémon left together can make an Egg
+  (the games' odds), which the Day-Care Man offers you; carried Eggs hatch at level 5 as you walk. Every line is the zone ROM's own (the
+  Day-Care Lady and Man in SoulGold, FireRed's Route 5 man in Ultra Violet). RULES.md "The Day Care". Test:
+  `node tools/pokemonTactics_daycare_test.mjs`.
 
 ## v1
 
