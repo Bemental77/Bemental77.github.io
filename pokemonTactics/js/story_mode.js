@@ -842,6 +842,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       else if (r === 'title') { c.ow = null; c.scene = 'title'; c.cur = 0; if (c.run) c.saved = { run: clone(c.run), battle: null, at: 0 }; c.pre = null; }
       else if (r === 'howto' && api.openTv) api.openTv();               // (teachy) HOW TO PLAY: the run has no TEACHY TV
       else if (r === 'dex' && api.openDex) api.openDex();               // (dex) the POKeDEX
+      else if (r === 'card' && api.openCard) api.openCard();            // (card) the TRAINER CARD
       return;
     }
     if (c.replay && action === 'start') { replayEnd(c); return; }

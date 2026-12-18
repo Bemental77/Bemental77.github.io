@@ -36,7 +36,7 @@ const menu = () => !!d.c.owMenu;
 const P = () => d.c.ow.player;
 const at = () => [P().x, P().y];
 const map = () => d.c.ow.map.group + '.' + d.c.ow.map.num;
-const ROWS = ['chronicle', 'party', 'bag', 'save', 'world', 'title', 'dex', 'howto'];   // (merge) + BAG ([ow-wild] / teachy), POKeDEX (dex) and HOW TO PLAY (teachy: a run with no TEACHY TV)
+const ROWS = ['chronicle', 'party', 'bag', 'save', 'world', 'title', 'dex', 'card', 'howto'];   // (merge) + BAG ([ow-wild] / teachy), POKeDEX (dex), TRAINER CARD (card) and HOW TO PLAY (teachy: a run with no TEACHY TV)
 const rowsNow = () => { const v = d.view().owMenu; return v ? v.rows.map((r) => r.id) : null; };
 /** the straight run of free tiles from the player in `dir` */
 const free = (dir) => { const [dx, dy] = DXY[dir]; let n = 0; for (let k = 1; k < 10; k++) { const p = d.path(P().x + dx * k, P().y + dy * k); if (p && p.length === k && p.every((s) => s === dir)) n = k; else break; } return n; };
@@ -47,7 +47,7 @@ c.ok(UP >= 4, 'the lab has a straight walk north to test on', UP);
 fresh(); d.press('start');
 CASE('idle', menu());
 c.ok(menu(), 'idle: START opens the menu');
-c.eq(rowsNow(), ROWS, 'the story menu\'s rows (a run is made): CHRONICLE, PARTY, BAG, SAVE, WORLD, TITLE, POKeDEX, HOW TO PLAY');
+c.eq(rowsNow(), ROWS, 'the story menu\'s rows (a run is made): CHRONICLE, PARTY, BAG, SAVE, WORLD, TITLE, POKeDEX, TRAINER CARD, HOW TO PLAY');
 
 // 2-4. one step (a tapped direction), START on its first frame / halfway / its last frame: the step finishes, then the menu opens (no frame later)
 for (const [name, k] of [['step-first-frame', 0], ['step-middle', WALK_FRAMES >> 1], ['step-last-frame', WALK_FRAMES - 1]]) {

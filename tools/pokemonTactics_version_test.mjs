@@ -5,7 +5,7 @@
 //   TACTICS_BASE=https://caseybement.com TACTICS_BROWSER=1 node tools/...        the same page checks against a deployed site (no local server)
 //
 // Checks:
-//   ONE SOURCE   pokemonTactics/js/version.js exports GAME_VERSION (three whole numbers, '1.1.21' for this release; '1.1.20' before it) and is the ONLY file of the game's
+//   ONE SOURCE   pokemonTactics/js/version.js exports GAME_VERSION (three whole numbers, '1.1.22' for this release; '1.1.21' before it) and is the ONLY file of the game's
 //                code (pokemonTactics/**.js / .html / .json, pokemonTactics.html) that writes the number; words.js holds the label ('v' + the holes).
 //   THE TITLE    the start screen's view carries exactly 'v' + GAME_VERSION, and the renderer DRAWS it (said()) in the ROM font (a ledger entry), on the
 //                Johto title, the Johto + Kanto title, CONTINUE with a Johto run and with a Kanto run (the summary open), and the quick battle's title.
@@ -27,7 +27,7 @@ let V = null;
 try { V = await tmod('version.js'); } catch (e) { c.ok(false, 'pokemonTactics/js/version.js exists and loads', String(e && e.message)); }
 const GAME_VERSION = V ? V.GAME_VERSION : null;
 c.ok(typeof GAME_VERSION === 'string' && /^\d+\.\d+\.\d+$/.test(GAME_VERSION), 'GAME_VERSION is three whole numbers', J(GAME_VERSION));
-c.eq(GAME_VERSION, '1.1.21', 'this release is v1.1.21 (the patch after v1.1.20: Johto\'s end credits after the Hall of Fame)');
+c.eq(GAME_VERSION, '1.1.22', 'this release is v1.1.22 (the patch after v1.1.21: the TRAINER CARD)');
 const W0 = await tmod('words.js');
 const LABEL = 'v' + GAME_VERSION;
 c.ok(typeof W0.versionLabel === 'function' && W0.versionLabel() === LABEL, "words.js versionLabel() is exactly 'v' + GAME_VERSION", J(W0.versionLabel && W0.versionLabel()));

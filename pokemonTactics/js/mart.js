@@ -125,6 +125,13 @@ export function badgesOf(zoneId, progress) {
   const ids = progress.clearedIds || [];
   return z.badgeStages.filter((s) => ids.includes(s)).length;
 }
+/** (card) Which of the zone's eight badges a run has, in the ROM's badge order (its leaders' stages, MART_ROM badgeStages). */
+export function badgeFlags(zoneId, progress) {
+  const z = MART_ROM[zoneId];
+  if (!z) return [];
+  const ids = (progress && progress.clearedIds) || [];
+  return z.badgeStages.map((s) => ids.includes(s));
+}
 /** The items a town's mart sells now (SoulGold ids, each once, in clerk order, only what usable() allows). */
 export function stockOf(ctx, zoneId, nodeId, progress) {
   const z = MART_ROM[zoneId], node = martNode(zoneId, nodeId);
