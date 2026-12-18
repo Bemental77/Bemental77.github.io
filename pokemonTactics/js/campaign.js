@@ -159,8 +159,8 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
  *  file live under OPTIONS, so the menu always fits at a pitch of at least 14 (the font's height) with its border on the picture. */
 export const TITLE_MAX = 7;
 /** The title menu for n rows: at y 54, pitch 16 while that fits above the picture's bottom; else tightened, never under CGEOM.titleMenu.min. */
-export function titleGeom(n, tight = false) {                       // [options] tight: OPTIONS' eight rows, 12 px apart (its rows are capitals, 10 px tall)
-  const g = CGEOM.titleMenu, top = g.top, bottom = g.bottom, min = tight ? 12 : g.min, room = bottom - top;
+export function titleGeom(n, tight = false) {                       // [options] tight: OPTIONS' nine rows, 11 px apart (its rows are capitals, 10 px tall)
+  const g = CGEOM.titleMenu, top = g.top, bottom = g.bottom, min = tight ? 11 : g.min, room = bottom - top;
   const pitch = Math.max(min, n * g.pitch <= room ? g.pitch : Math.floor(room / Math.max(1, n)));
   return { x: g.x, y: Math.max(top, Math.min(g.y, bottom - n * pitch)), w: g.w, pitch };
 }
@@ -215,6 +215,7 @@ export function createCampaign(host) {
       // day), the Repel line, the BAG, and the hand-off: the encountered Pokemon plus the site's extra wild Pokemon from the same ROM table (as many as
       // you may deploy, at most WILD_MAX: the world map's wild-battle rule), on the field cut round the player
       encMode() { return ENC_MODES.includes(c.enc) ? c.enc : 'rom'; },
+      textSpeed() { return tspdOf(c); },   // [options] TEXT SPEED (the overworld's letters a frame)
       hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
       repelOffText() { const id = repelItem(); return SHOP && id ? SHOP.field('repelOff', [kit.info(id).name]) : ''; },
       openBag() { if (c.run) openBag(c, 'ow'); },
@@ -307,15 +308,19 @@ export function createCampaign(host) {
   const speedRow = (c) => ({ id: 'gxSpeed', label: c.speed === 'skip' ? word('txSpeedSkip') : word('txSpeedRow', { n: { '1x': 1, '2x': 2, '4x': 4 }[speedOf(c.speed)] }) });   // [genre:tempo]
   // [ow-wild] OPTIONS > ENCOUNTERS (site choice): the story overworld's wild Pokemon at the ROM's rate, at half of it, or none
   const encOf = (c) => (ENC_MODES.includes(c.enc) ? c.enc : 'rom');
+  const TSPDS = Object.freeze(['slow', 'mid', 'fast']);   // [options] TEXT SPEED: the games' SLOW / MID / FAST
+  const tspdOf = (c) => (TSPDS.includes(c.tspd) ? c.tspd : 'mid');
+  const tspdRow = (c) => ({ id: 'tspd', label: word({ slow: 'txtSlow', mid: 'txtMid', fast: 'txtFast' }[tspdOf(c)]) });
+  const nextTspd = (c, d) => { const i = TSPDS.indexOf(tspdOf(c)); c.tspd = TSPDS[(i + TSPDS.length + (d < 0 ? -1 : 1)) % TSPDS.length]; return c.tspd; };
   const encRow = (c) => ({ id: 'enc', label: word({ rom: 'encRom', less: 'encLess', off: 'encOff' }[encOf(c)]) });
   const nextEnc = (c, d) => { const i = ENC_MODES.indexOf(encOf(c)); c.enc = ENC_MODES[(i + ENC_MODES.length + (d < 0 ? -1 : 1)) % ENC_MODES.length]; return c.enc; };
   const animRow = (c) => ({ id: 'gxAnim', label: word({ on: 'txAnimOn', map: 'txAnimMap', off: 'txAnimOff' }[animOf(c.anim)]) });   // [options] BATTLE SCENE: the same three as the battle map's menu
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
-    return [{ id: 'controls', label: word('controls') }, speedRow(c), animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, speedRow(c), animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -1991,6 +1996,7 @@ export function createCampaign(host) {
         const rows = optionRows(c);
         if (ud) { c.opt = (c.opt + rows.length + ud) % rows.length; return out(); }
         if (lr && rows[c.opt].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
+        if (lr && rows[c.opt].id === 'tspd') { fx.push({ type: 'textSpeed', value: nextTspd(c, lr) }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'gxAnim') { c.anim = nextAnim(c.anim, lr); fx.push({ type: 'anim', value: c.anim }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'enc') { fx.push({ type: 'encounters', value: nextEnc(c, lr) }); return out(); }   // [ow-wild]
         if (action === 'b') { c.scene = 'title'; c.cur = titleRows(c).findIndex((r) => r.id === 'options'); return out(); }
@@ -1999,6 +2005,7 @@ export function createCampaign(host) {
         if (id === 'controls') fx.push({ type: 'controls' });
         else if (id === 'sound') fx.push({ type: 'sound' });
         else if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); }   // [genre:tempo]
+        else if (id === 'tspd') fx.push({ type: 'textSpeed', value: nextTspd(c, 1) });   // [options]
         else if (id === 'gxAnim') { c.anim = nextAnim(c.anim, 1); fx.push({ type: 'anim', value: c.anim }); }   // [options]
         else if (id === 'enc') fx.push({ type: 'encounters', value: nextEnc(c, 1) });   // [ow-wild]
         else if (id === 'export') fx.push({ type: 'exportSave' });

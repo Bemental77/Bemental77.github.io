@@ -775,7 +775,15 @@ export function createTown(env) {
     const p = ow.player;
     if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], px = p.x, py = p.y, from = [p.x, p.y], jump = !!p.walk.jump; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; fxFinish(ow, p, from, jump); stepDone(ow, S, px, py); } }
     fxTick(ow);
-    if (ow.msg) { const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)]; if (ow.msg.ch < screenLen(cur)) ow.msg.ch = ow.ff ? screenLen(cur) : ow.msg.ch + TEXT_RATE; }
+    if (ow.msg) {   // [options] the TEXT SPEED setting: MID is the letter a frame it always was, SLOW one every other frame, FAST three a frame
+      const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)], len = screenLen(cur);
+      if (ow.msg.ch < len) {
+        if (ow.ff) ow.msg.ch = len;
+        else if (textSpeed === 'fast') ow.msg.ch = Math.min(len, ow.msg.ch + 3 * TEXT_RATE);
+        else if (textSpeed === 'slow') { ow.msg.tk = ((ow.msg.tk | 0) + 1) & 1; if (ow.msg.tk) ow.msg.ch += TEXT_RATE; }
+        else ow.msg.ch += TEXT_RATE;
+      }
+    }
     if (running(ow)) {
       ow.startQ = false;                                                               // a script took over (the step's coord event, a trigger): no menu
       if (ow.demo) demoTick(ow);                                        // [teach]
@@ -795,6 +803,7 @@ export function createTown(env) {
     if (ow.startQ) { ow.startQ = false; ow.events.push({ type: 'menu' }); return; }
     if (held && held.dir && !ow.hold) tryStep(ow, S, held.dir, !!held.b);
   }
+  let textSpeed = 'mid';                                                             // [options] TEXT SPEED (story_mode.js sets it from OPTIONS each frame)
   function tick(ow, S, held = null) {
     ow.events = [];
     ow.ff = running(ow) && !!(held && held.b);
@@ -1032,6 +1041,6 @@ export function createTown(env) {
   /** play a script in the open (the Chronicle's replay of a beat): as if its trigger had fired */
   function play(ow, S, addr, trig = { script: addr }, ctx = {}) { ow.events = []; if (addr > 0) start(ow, S, addr, trig, ctx); return ow.events; }
   const busy = (ow) => running(ow) || !!ow.sight;
-  return { enter, press, tick, view, battleDone, runHeadless, skip, running, busy, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num),
+  return { setTextSpeed: (v) => { textSpeed = v === 'slow' || v === 'fast' ? v : 'mid'; }, enter, press, tick, view, battleDone, runHeadless, skip, running, busy, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num),
     sightDistance: (ow, o, dir) => sightDistance(ow, o, dir), sightBattle };
 }

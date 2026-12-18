@@ -783,6 +783,8 @@ checks both and that no other file of the game writes the number.
   pockets and menus"). Test: `node tools/pokemonTactics_bag_test.mjs`.
 - **v1.1.34** (2026-12-18): TMs and HMs show the ROM's discs in the BAG, in the colours of their move's type (the expansion's TM / HM
   icons; before, a "?"). Test: `node tools/pokemonTactics_tm_test.mjs`.
+- **v1.1.35** (2026-12-18): OPTIONS has TEXT SPEED, as in the games: SLOW, MID (as before) or FAST, for the overworld's message box (kept on the
+  device). Test: `node tools/pokemonTactics_textspeed_test.mjs`.
 
 ## v1
 

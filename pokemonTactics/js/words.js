@@ -386,6 +386,9 @@ export const WORDS = Object.freeze({
   victory: 'VICTORY',                     // the end-of-stage banner and the EXP screen's header (FE's map-clear banner)
   foesLeft: 'FOES LEFT {n}',              // the loss summary (F80)
   rivalName: 'RIVAL',                     // the rival's name when the ROM's own spelling of it cannot be read (the ROM writes it as a placeholder)
+  txtSlow: 'TEXT SLOW',                   // [options] the games' TEXT SPEED: SLOW / MID / FAST (the overworld's letters)
+  txtMid: 'TEXT MID',
+  txtFast: 'TEXT FAST',
   txAnimOn: 'ANIM ON',                    // the ROM move animations as a cut-in (FE's battle animations ON)
   txAnimMap: 'ANIM MAP',                  // on the map only: the strike, the blink, the number, and the move's ROM sounds
   txAnimOff: 'ANIM OFF',                  // on the map only, the move's ROM sounds off (the hit sound stays)

@@ -486,7 +486,7 @@ schema-1/2/3 save is migrated to Johto (the only zone there was). ~~One save slo
 
 | Rule | Value |
 |---|---|
-| Title | at most 7 rows (`campaign.js TITLE_MAX`), 16 px apart and never under 14 (the ROM font is 13 tall): CONTINUE (when a run is saved), NEW GAME, the held run's zone (when one is held), QUICK BATTLE (RESUME QUICK BATTLE when one is suspended: its own row, so a suspended quick battle never hides CONTINUE), VERSUS, TRAINER, OPTIONS. OPTIONS holds CONTROLS, SPEED, the battle scene (ANIM ON / MAP / OFF, v1.1.31), ENCOUNTERS, SOUND, EXPORT SAVE, IMPORT SAVE, BACK |
+| Title | at most 7 rows (`campaign.js TITLE_MAX`), 16 px apart and never under 14 (the ROM font is 13 tall): CONTINUE (when a run is saved), NEW GAME, the held run's zone (when one is held), QUICK BATTLE (RESUME QUICK BATTLE when one is suspended: its own row, so a suspended quick battle never hides CONTINUE), VERSUS, TRAINER, OPTIONS. OPTIONS holds CONTROLS, TEXT SPEED (v1.1.35), SPEED, the battle scene (ANIM ON / MAP / OFF, v1.1.31), ENCOUNTERS, SOUND, EXPORT SAVE, IMPORT SAVE, BACK |
 | CONTINUE's summary | beside the menu while CONTINUE (or the held run's row) is under the cursor: the zone, the place you stand on, STORY a/b, TIME h:mm (the run's play time: frames on the map, menus and battles, not the title) and the party's ROM icons |
 | One run per zone | NEW GAME in the zone of a saved run asks YOUR JOHTO (KANTO) RUN WILL BE ERASED. / START A NEW GAME? on NO. A run in another zone is never erased: it moves to the held slot (`tactics.campaign.v1.held`). A replaced run is kept aside, never deleted (`.old`, `.old.2`, `.old.3`) |
 | Schema 7 (integrated v1: 5 = the story, 6 = the MART / catch fields, so the saves track's fields are 7) | `run.last` = the id of the last cleared stage (cleared is restored from it, so a reordered story keeps your progress); a story battle carries `stageId` and `sum` (FNV-1a of the stage's manifest entry): a battle whose stage changed is set aside (CONTINUE says THIS STAGE CHANGED SINCE IT WAS SAVED. / THE BATTLE WAS SET ASIDE.) and the run still loads. Optional `run.time` (play-time frames), `run.box` (at most 36), `after` (below). A schema-4 save is migrated |
@@ -562,7 +562,9 @@ a save without them is read as before (the ROM order, nothing registered).
 | Touch | a tap on a menu row picks it, a tap off the menu closes it; on MOVES a tap on the move under the cursor is A | **site choice** |
 
 **OPTIONS** (the title's) now holds the battle scene too: ANIM ON / ANIM MAP / ANIM OFF, the same setting as the battle map menu's (stored on the
-device, not in the save). OPTIONS' eight rows are 12 px apart (its rows are capitals). **Site choice** (the games' OPTIONS has BATTLE SCENE).
+device, not in the save). **Site choice** (the games' OPTIONS has BATTLE SCENE). v1.1.35: and TEXT SPEED, the games' SLOW / MID / FAST: the overworld's
+message box prints a letter every other frame, one a frame (MID, as before) or three a frame (stored on the device; B held in a script still prints a
+box at once). The frame counts are a **site choice**. OPTIONS' nine rows are 11 px apart (its rows are capitals, 10 px tall).
 
 **The save, schema 2**: as schema 1 plus `run.bag = { [itemId]: count 1..999 }`, `run.roster[i].held` and, for a battle in progress, `battle.bag`
 (the bag the stage began with, so the replay is exact). A schema-1 save is MIGRATED on load (an empty bag, nothing held), not refused. A bag with an id
@@ -1493,6 +1495,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   menus", "TMs and HMs", "The party menu"; the save keeps `run.bagOrder`, `run.reg` and each member's move order, no schema change).
 - **v1.1.33**: SoulGold's own bag screen ("The BAG's pockets and menus": The screen; no rule changes).
 - **v1.1.34**: the TM / HM discs as the BAG's icons (no rule changes).
+- **v1.1.35**: OPTIONS' TEXT SPEED (no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
