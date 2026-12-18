@@ -73,9 +73,10 @@
 // ROM's boxes (js/bag_rom.js).
 // 1.1.34 = TMs and HMs show the ROM's discs, in their move type's colours (js/items.js).
 // 1.1.35 = OPTIONS' TEXT SPEED (SLOW / MID / FAST: the overworld's letters a frame), as in the games.
+// 1.1.36 = OPTIONS' BUTTON MODE (NORMAL / L=A, the games' accessibility setting); OPTIONS scrolls, six rows at a time.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.35';
+export const GAME_VERSION = '1.1.36';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

@@ -255,10 +255,12 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     return Math.max(base, Math.min(cap, need));
   }
   function drawMenu(f, menu) {
-    const n = menu.rows.length, p = menu.pitch || 16;
+    const top = menu.top | 0, n = Math.min(menu.rows.length - top, menu.shown || menu.rows.length), p = menu.pitch || 16;   // [options] shown: a window of rows that scrolls with the cursor
     ui.drawWindow(f, menu.x, menu.y, menu.w, n * p);
-    menu.rows.forEach((row, i) => {
-      const y = menu.y + i * p;
+    if (top > 0) h.textCentre(f, 'small', '{UP}', menu.x + menu.w + 3, menu.y - 7);              // on the ring, clear of the rows' words
+    if (top + n < menu.rows.length) h.textCentre(f, 'small', '{DOWN}', menu.x + menu.w + 3, menu.y + n * p - 5);
+    menu.rows.slice(top, top + n).forEach((row, j) => {
+      const i = top + j, y = menu.y + j * p;
       h.text(f, h.fitFont(row.label, menu.w - 14), row.label, menu.x + 12, y + 1, row.disabled ? COL.line : TEXT.dark);
       if (i === menu.cursor) h.text(f, 'normal', '{CURSOR}', menu.x + 2, y + 1, TEXT.dark);
     });

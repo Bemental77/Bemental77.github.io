@@ -159,8 +159,9 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
  *  file live under OPTIONS, so the menu always fits at a pitch of at least 14 (the font's height) with its border on the picture. */
 export const TITLE_MAX = 7;
 /** The title menu for n rows: at y 54, pitch 16 while that fits above the picture's bottom; else tightened, never under CGEOM.titleMenu.min. */
-export function titleGeom(n, tight = false) {                       // [options] tight: OPTIONS' nine rows, 11 px apart (its rows are capitals, 10 px tall)
-  const g = CGEOM.titleMenu, top = g.top, bottom = g.bottom, min = tight ? 11 : g.min, room = bottom - top;
+export const OPT_SHOWN = 6;                                          // [options] OPTIONS shows six rows at a time (pitch 16, as the title's), scrolling
+export function titleGeom(n) {
+  const g = CGEOM.titleMenu, top = g.top, bottom = g.bottom, min = g.min, room = bottom - top;
   const pitch = Math.max(min, n * g.pitch <= room ? g.pitch : Math.floor(room / Math.max(1, n)));
   return { x: g.x, y: Math.max(top, Math.min(g.y, bottom - n * pitch)), w: g.w, pitch };
 }
@@ -310,6 +311,10 @@ export function createCampaign(host) {
   const encOf = (c) => (ENC_MODES.includes(c.enc) ? c.enc : 'rom');
   const TSPDS = Object.freeze(['slow', 'mid', 'fast']);   // [options] TEXT SPEED: the games' SLOW / MID / FAST
   const tspdOf = (c) => (TSPDS.includes(c.tspd) ? c.tspd : 'mid');
+  const BTNS = Object.freeze(['normal', 'la']);              // [options] BUTTON MODE: the games' NORMAL / L=A
+  const btnOf = (c) => (BTNS.includes(c.btn) ? c.btn : 'normal');
+  const btnRow = (c) => ({ id: 'btn', label: word(btnOf(c) === 'la' ? 'btnLA' : 'btnNormal') });
+  const nextBtn = (c) => { c.btn = btnOf(c) === 'la' ? 'normal' : 'la'; return c.btn; };
   const tspdRow = (c) => ({ id: 'tspd', label: word({ slow: 'txtSlow', mid: 'txtMid', fast: 'txtFast' }[tspdOf(c)]) });
   const nextTspd = (c, d) => { const i = TSPDS.indexOf(tspdOf(c)); c.tspd = TSPDS[(i + TSPDS.length + (d < 0 ? -1 : 1)) % TSPDS.length]; return c.tspd; };
   const encRow = (c) => ({ id: 'enc', label: word({ rom: 'encRom', less: 'encLess', off: 'encOff' }[encOf(c)]) });
@@ -317,10 +322,10 @@ export function createCampaign(host) {
   const animRow = (c) => ({ id: 'gxAnim', label: word({ on: 'txAnimOn', map: 'txAnimMap', off: 'txAnimOff' }[animOf(c.anim)]) });   // [options] BATTLE SCENE: the same three as the battle map's menu
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
-    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, speedRow(c), animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, btnRow(c) /* [options] */, speedRow(c), animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -1937,6 +1942,7 @@ export function createCampaign(host) {
   /* ---- input ---- */
   function deployCount(c) { return c.run ? c.run.roster.length : 0; }
   function press(c0, action) {
+    if (action === 'l' && c0 && c0.btn === 'la') action = 'a';        // [options] BUTTON MODE L=A: L is A everywhere (the games' accessibility setting)
     const c = clone(c0), fx = []; FX = fx;
     const out = () => ({ model: c, effects: fx });
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
@@ -1996,6 +2002,7 @@ export function createCampaign(host) {
         const rows = optionRows(c);
         if (ud) { c.opt = (c.opt + rows.length + ud) % rows.length; return out(); }
         if (lr && rows[c.opt].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
+        if (lr && rows[c.opt].id === 'btn') { fx.push({ type: 'buttonMode', value: nextBtn(c) }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'tspd') { fx.push({ type: 'textSpeed', value: nextTspd(c, lr) }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'gxAnim') { c.anim = nextAnim(c.anim, lr); fx.push({ type: 'anim', value: c.anim }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'enc') { fx.push({ type: 'encounters', value: nextEnc(c, lr) }); return out(); }   // [ow-wild]
@@ -2005,6 +2012,7 @@ export function createCampaign(host) {
         if (id === 'controls') fx.push({ type: 'controls' });
         else if (id === 'sound') fx.push({ type: 'sound' });
         else if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); }   // [genre:tempo]
+        else if (id === 'btn') fx.push({ type: 'buttonMode', value: nextBtn(c) });   // [options]
         else if (id === 'tspd') fx.push({ type: 'textSpeed', value: nextTspd(c, 1) });   // [options]
         else if (id === 'gxAnim') { c.anim = nextAnim(c.anim, 1); fx.push({ type: 'anim', value: c.anim }); }   // [options]
         else if (id === 'enc') fx.push({ type: 'encounters', value: nextEnc(c, 1) });   // [ow-wild]
@@ -2448,9 +2456,10 @@ export function createCampaign(host) {
         return v;
       }
       case 'options': {
-        const rows = optionRows(c), g = titleGeom(rows.length, true);
-        v.title = { text: word('title'), sub: word('options'), menu: { rows, cursor: c.opt, ...g } };
-        v.hits = rows.map((_, i) => ({ i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
+        // [options] at most OPT_SHOWN rows at the title's own pitch; the window scrolls with the cursor (the ROM's arrow glyphs say there is more)
+        const rows = optionRows(c), shown = Math.min(rows.length, OPT_SHOWN), g = titleGeom(shown), top = Math.max(0, Math.min(rows.length - shown, c.opt - shown + 2));
+        v.title = { text: word('title'), sub: word('options'), menu: { rows, cursor: c.opt, top, shown, ...g } };
+        v.hits = rows.slice(top, top + shown).map((_, j) => ({ i: top + j, x: g.x, y: g.y + j * g.pitch, w: g.w, h: g.pitch }));
         return v;
       }
       case 'away': {                                       // (F96) another tab of the game took over: this one stops writing until A plays here again
