@@ -414,35 +414,23 @@ function playThrowing(cm, ball, log = null, maxTurns = 12) {
   shot(G.render(cm), 'catch-town-menu');
   cm.wmenu.cursor = rows.findIndex((x) => x.id === 'pc');
   cm = G.press(cm, 'a').model;
-  c.eq([cm.scene, cm.pcUi.view], ['pc', 'box'], 'the PC opens on the box');
+  // (pc) the PC is the games' box screen now (pokemonTactics_pc_test.mjs checks it in full): the catches are in box 1, from its first place
+  c.ok(cm.scene === 'pcb' && C.view(cm).pcb.count === cm.run.box.length && C.view(cm).pcb.cells[0], 'the PC opens on box 1, the catches in its first places');
   shot(G.render(cm), 'catch-pc-box');
   const boxSp = cm.run.box[0].species, party0 = cm.run.roster[0].species;
-  cm = G.press(cm, 'a').model;                                     // A on a box member with a full party -> pick a party member to swap
-  c.eq([cm.pcUi.view, cm.pcUi.swap], ['party', 0], 'a full party: withdrawing asks which party member to swap');
-  cm = G.press(cm, 'a').model;
-  c.ok(!!cm.pcUi.ask && cm.pcUi.ask.cur === 0 && cm.run.roster[0].species === party0, 'A on a party member asks SWAP? first (YES / NO, the cursor on YES); nothing moved yet');
-  c.eq(C.view(cm).msg && C.view(cm).msg[0], 'SWAP?', 'the PC shows the question');
+  cm = G.press(G.press(G.press(cm, 'a').model, 'down').model, 'a').model;          // WITHDRAW with a full party
+  c.ok(!!C.view(cm).pcb.msg && cm.run.roster.length === 12, 'a full party: WITHDRAW says the ROM\'s "Your party\'s full!"', C.view(cm).pcb.msg);
   shot(G.render(cm), 'catch-pc-ask');
-  cm = G.press(cm, 'a').model;                                     // YES
-  c.ok(cm.run.roster[0].species === boxSp && cm.run.box[0].species === party0, 'swap: the box member and the party member trade places');
-  cm.pcUi.view = 'party'; cm.pcUi.cur = 0;
-  { const box0 = cm.run.box.length;
-    let t = G.press(cm, 'a').model; t = G.press(t, 'b').model;   // deposit? -> B: nothing moves
-    c.ok(t.run.box.length === box0 && !t.pcUi.ask, 'B at the question: nothing moves');
-    t = G.press(t, 'a').model; t = G.press(t, 'down').model; t = G.press(t, 'a').model;   // deposit? -> NO
-    c.ok(t.run.box.length === box0 && !t.pcUi.ask, 'NO at the question: nothing moves'); }
-  cm = G.press(G.press(cm, 'a').model, 'a').model;                // deposit, YES
-  c.ok(cm.run.roster.length === 11 && cm.run.box.length >= 2, 'deposit: a party member into the box');
-  cm.pcUi.view = 'box'; cm.pcUi.cur = cm.run.box.length - 1;
-  cm = G.press(G.press(cm, 'a').model, 'a').model;                // withdraw, YES
-  c.eq(cm.run.roster.length, 12, 'withdraw: a box member back into the party');
-  { // an emptied box stays on the BOX view (THE BOX IS EMPTY), never flips to DEPOSIT under the player's thumb
-    let t = cm; t.run.roster = t.run.roster.slice(0, 5); t.run.box = t.run.box.slice(0, 1); t.pcUi.view = 'box'; t.pcUi.cur = 0;
-    t = G.press(G.press(t, 'a').model, 'a').model;
-    c.ok(t.run.box.length === 0 && t.pcUi.view === 'box' && t.pcUi.cur === 0, 'the last box member withdrawn: the view stays on the box, the cursor on the chip', J([t.run.box.length, t.pcUi.view, t.pcUi.cur]));
-    const r5 = t.run.roster.length; t = G.press(t, 'a').model;
-    c.ok(t.pcUi.view === 'party' && t.run.roster.length === r5, 'A on the chip only switches the view; nothing moved'); }
-  cm = G.press(cm, 'b').model;
+  cm = G.press(cm, 'a').model;
+  cm = G.press(G.press(cm, 'a').model, 'a').model;                                  // MOVE it
+  for (let i = 0; i < 5; i++) cm = G.press(cm, 'down').model;
+  cm = G.press(cm, 'a').model;                                                      // PARTY POKeMON
+  cm = G.press(cm, 'a').model;                                                      // put it on the first party member: SHIFT
+  c.ok(cm.run.roster[0].species === boxSp && cm.pcb.held, 'MOVE onto a party member: the two change places (SHIFT)');
+  cm = G.press(cm, 'b').model;                                                      // the other one stays where the first was
+  c.ok(cm.run.box.some((m) => m.species === party0), '... the party member is in the box place');
+  { const r0 = cm.run.roster.length; cm = G.press(G.press(G.press(cm, 'a').model, 'down').model, 'a').model; c.eq(cm.run.roster.length, r0 - 1, 'STORE: a party member into the box'); }
+  cm = G.press(G.press(cm, 'b').model, 'b').model;
   c.eq(cm.scene, 'world', 'B leaves the PC');
 }
 // a battle left by RETREAT (as a loss is) keeps its catches and the bag as it left it

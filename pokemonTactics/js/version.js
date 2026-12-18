@@ -56,9 +56,10 @@
 // 1.1.21 = Johto's end credits: after Lance the Hall of Fame's ROM script asks for them (special 0x12E) and waits; the HALL OF FAME (each
 // Pokemon with its cry), the ROM's own 22 credits pages under MUS-CREDITS, THE END (js/credits.js).
 // 1.1.22 = the TRAINER CARD: name, money, Pokedex, time, story and record, the trainer's picture, and the zone's eight badges in their ROM art.
+// 1.1.23 = THE PC: the games' storage system, 14 boxes of 30 with names and the zone's ROM wallpapers, MOVE / WITHDRAW / STORE / RELEASE.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.22';
+export const GAME_VERSION = '1.1.23';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

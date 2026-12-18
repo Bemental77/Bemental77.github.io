@@ -33,12 +33,13 @@ import { createMartScreen } from './mart_screen.js';                 // [mart]
 import { pictureHints } from './ctrlhelp.js';                        // [ctrlhelp] the key hints in the picture
 import { drawTv } from './tv_screen.js';                              // (teachy) the TEACHY TV / HOW TO PLAY
 import { drawDex } from './dex_screen.js';                            // (dex) the POKeDEX
+import { drawPcBox } from './pcbox_screen.js';                       // (pc) the PC's boxes
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
 export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -714,6 +715,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       }
       case 'tv': drawTv(f, v.tv, { ui, h, bg: (fr) => bg(fr, 0) }); break;     // (teachy)
       case 'tcard': if (v.tcard) drawCard(f, v); break;   // (card)
+      case 'pcb': if (v.pcb) drawPcBox(f, v.pcb, { ui, h, bg: (fr) => bg(fr, 0), wall: pcWall ? (k) => pcWall(v.zone || v.region, k) : null, tick: v.tick | 0 }); break;   // (pc)
       case 'dex': if (v.dex) drawDex(f, v.dex, { ui, h, bg: (fr) => bg(fr, 0), art, ball: ui0.ballRGBA ? (fr) => ui0.ballRGBA(1, fr) : null, region: regionOfView(v), tick: v.tick | 0 }); break;   // (dex)
       case 'bag': case 'learn': case 'remind': {                            // (items track) the BAG: ROM item icons, names, counts; the ROM description below ([t5] + the learn prompt, the Move Reminder: the same list)
         bg(f, 0);

@@ -382,6 +382,7 @@ function okMember(pack, m) {
     && (m.hp === undefined || isInt(m.hp, 1, 9999))
     && (m.held === undefined || m.held === 0 || okItem(pack, m.held))
     && (m.nick === undefined || (typeof m.nick === 'string' && m.nick.length >= 1 && m.nick.length <= NICK_MAX))   // [mart] schema 6
+    && (m.bx === undefined || isInt(m.bx, 0, 13)) && (m.slot === undefined || isInt(m.slot, 0, 29))                 // (pc) its PC place (storage.js; optional)
     && okGenes(pack, m);                                                                                            // [t5]
 }
 // [t5] the optional gene / move / status fields (each checked only when present)
@@ -400,6 +401,13 @@ export function validDex(pack, d) { return !!d && typeof d === 'object' && !Arra
 function okCatchFields(pack, run, world) {
   if (run.money !== undefined && !isInt(run.money, 0, MONEY_CAP)) return false;
   if (run.box !== undefined && !(Array.isArray(run.box) && run.box.length <= BOX_MAX && run.box.every((m) => okMember(pack, m)))) return false;
+  if (run.boxes !== undefined) {                                                 // (pc) the boxes' record (storage.js; optional): the box shown, the names, the wallpapers
+    const B = run.boxes;
+    if (!B || typeof B !== 'object' || Array.isArray(B)) return false;
+    if (B.cur !== undefined && !isInt(B.cur, 0, 13)) return false;
+    if (B.names != null && !(Array.isArray(B.names) && B.names.length === 14 && B.names.every((x) => typeof x === 'string' && x.length <= 8))) return false;
+    if (B.walls != null && !(Array.isArray(B.walls) && B.walls.length === 14 && B.walls.every((w) => isInt(w, -1, 63)))) return false;
+  }
   if (run.dex !== undefined && !validDex(pack, run.dex)) return false;
   if (run.repel !== undefined && !isInt(run.repel, 0, REPEL_MAX)) return false;
   if (run.center !== undefined && (typeof run.center !== 'string' || (world && !world.ids.includes(run.center)))) return false;

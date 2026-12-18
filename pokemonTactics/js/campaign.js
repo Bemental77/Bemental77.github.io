@@ -63,6 +63,8 @@ import { word as wordOf } from './words.js';
 import { newTv, tvPress, tvPointer, tvView } from './tv.js';   // (teachy) the TEACHY TV / HOW TO PLAY
 import { openDexAt, dexPress, dexPointer, dexView } from './dex.js';   // (dex) the POKeDEX
 import { cardView, cardPress } from './card.js';   // (card) the TRAINER CARD
+import { openPcBox, pcBoxPress, pcBoxPointer, pcBoxView } from './pcbox.js';   // (pc) the PC's boxes
+import { rename as renameBox, NAME_MAX as BOX_NAME_MAX } from './storage.js';   // (pc)
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { animOf } from './genre.js';
@@ -369,7 +371,7 @@ export function createCampaign(host) {
     if (SM()) for (const ch of SM().storyRows(c, n.id)) rows.push({ id: 'story', chapter: ch.id, label: word(ch.optional ? 'storySide' : 'storyRow') });   // [story:parts] a side chapter's row
     for (const s of n.stages) if (s <= c.run.cleared && (!SM() || SM().stageOpen(c, s))) rows.push({ id: 'stage', stage: s, no: word('stageNo', { n: s + 1 }), label: stageTitle(s), place: story.stages[s].name, clear: s < c.run.cleared ? word('cleared') : '' });
     if (n.wild && n.field) rows.push({ id: 'wild', label: word('wild') });
-    if (n.center) rows.push({ id: 'center', label: word('center') }, { id: 'box', label: word('box') });     // (saves track) the BOX
+    if (n.center) rows.push({ id: 'center', label: word('center') });   // (pc) the BOX row is now the PC's (one storage system, as in the games)
     else if (i === region.start) rows.push({ id: 'home', label: word('home') });                          // [t5] HOME: the start town heals as a Center does
     if (n.center) rows.push({ id: 'reminder', label: word('reminder') });                                // [t5] the Move Reminder
     if (n.center) rows.push({ id: 'pc', label: host.pcText ? host.pcText.move : word('cBox') });   // [catch] the PC (the ROM's "Move Pokemon")
@@ -496,7 +498,7 @@ export function createCampaign(host) {
       else if (r.id === 'box') { c.wmenu = null; openBox(c); }
       else if (r.id === 'mart') { c.wmenu = null; openShop(c); fx.push({ type: 'mart', node: NODES[here(c)].id }); }   // [mart]
       else if (r.id === 'trainer') openProfile(c, 'world');
-      else if (r.id === 'pc') { c.wmenu = null; openPc(c); }                                   // [catch]
+      else if (r.id === 'pc') { c.wmenu = null; openPcb(c); }                                  // (pc) the PC's boxes
       else if (r.id === 'party') { c.scene = 'party'; c.party = { cur: 0, hold: -1 }; c.wmenu = null; }
       else if (r.id === 'bag') { c.wmenu = null; openBag(c); }
       else if (r.id === 'tv') openTv(c, 'world', fx);                                         // (teachy)
@@ -1296,6 +1298,29 @@ export function createCampaign(host) {
     };
   }
   // (card) end
+  // (pc) begin -- THE PC (pcbox.js over storage.js, RULES.md "The PC"): 14 boxes of 30 places, each with a name and the zone's ROM wallpaper,
+  // MOVE / WITHDRAW / STORE / RELEASE and the box's JUMP / WALLPAPER / NAME, in the zone's ROM words (host.pcRom: pcbox_rom.js)
+  function pcbCtx(c) {
+    const kind = host.romOf ? host.romOf(RID) : 'sg', R = host.pcRom || null;
+    return {
+      text: R ? R.text(kind) : null, wallCount: R ? R.count(kind) : 0, defaultWall: (b) => (R ? R.defaultWall(kind, b) : 0),
+      label: (m) => { const mv = memberView(m); return { name: mv.name, level: word('pcLv', { a: mv.level }) }; },
+      words: { party: word('pcParty'), close: word('pcClose'), keys: word('pcKeys'), yes: word('yes'), no: word('no') },
+    };
+  }
+  function openPcb(c) { c.pcb = openPcBox(c.run); c.scene = 'pcb'; c.wmenu = null; }
+  function pcbApply(c, r) {
+    c.pcb = r.ui; c.run = r.run;
+    for (const e of r.effects || []) FX.push(e);
+    if (r.close) { c.pcb = null; toWorld(c, 'pc'); }
+  }
+  /** the box's NAME (effect boxNameEntry: the host's text entry answers here; an empty name gives the box its ROM name back) */
+  function setBoxNameOf(c0, nm) {
+    const c = clone(c0); FX = [];
+    if (c.scene === 'pcb' && c.pcb && c.run) c.run = renameBox(c.run, c.pcb.b, String(nm || '').slice(0, BOX_NAME_MAX));
+    return { model: c, effects: FX };
+  }
+  // (pc) end
   /** THE FIRST BALLS (a site hint): the press / tap / tick that takes the run's Poke Balls from none to some (bought, given by a story script, a drop)
    *  marks a hint, shown once per zone (host.tipSeen: the browser's record, boot.js) at the next quiet moment on the world map or the overworld */
   const ballsIn = (c) => Object.entries((c && c.run && c.run.bag) || {}).reduce((a, [id, n]) => { const inf = kit.info(Number(id)); return a + (inf && inf.ball > 0 ? n | 0 : 0); }, 0);
@@ -1738,6 +1763,7 @@ export function createCampaign(host) {
       case 'tv': tvApply(c, tvPress(c.tv, action, tvRomView(c))); return out();   // (teachy)
       case 'dex': if (!c.dexUi) { toWorld(c); return out(); } dexApply(c, dexPress(c.dexUi, action, dexCtx(c))); return out();   // (dex)
       case 'tcard': if (!c.cardUi || cardPress(action).close) closeCard(c); return out();   // (card)
+      case 'pcb': if (!c.pcb) { toWorld(c, 'pc'); return out(); } pcbApply(c, pcBoxPress(c.pcb, c.run, action, pcbCtx(c))); return out();   // (pc)
       case 'recruit': {
         const n = c.recruit.options.length, total = n + 1, G = CGEOM.grid;     // the last cell is SKIP
         if (ud) { c.recruit.cursor = Math.max(0, Math.min(total - 1, c.recruit.cursor + ud * G.cols)); return out(); }
@@ -1835,6 +1861,11 @@ export function createCampaign(host) {
       const hit = ((v.tv && v.tv.hits) || []).find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
       if (!click || !hit) return { model: c0, effects: [] };
       const c = clone(c0); FX = []; tvApply(c, tvPointer(c.tv, hit, tvRomView(c))); return { model: c, effects: FX };
+    }
+    if (c0.scene === 'pcb' && c0.pcb) {                                 // (pc) a place, a button, a menu row, YES / NO
+      const hit = ((v.pcb && v.pcb.hits) || []).find((r) => ev.x >= r.x && ev.y >= r.y && ev.x < r.x + r.w && ev.y < r.y + r.h);
+      if (!click) return { model: c0, effects: [] };
+      const c = clone(c0); FX = []; pcbApply(c, pcBoxPointer(c.pcb, c.run, hit || null, pcbCtx(c))); return { model: c, effects: FX };
     }
     if (c0.scene === 'tcard') { if (!click) return { model: c0, effects: [] }; const c = clone(c0); FX = []; closeCard(c); return { model: c, effects: FX }; }   // (card) a tap closes it
     if (c0.scene === 'dex' && c0.dexUi) {                               // (dex) a list row, an order, the picture (its cry), INFO / AREA, BACK
@@ -2233,6 +2264,7 @@ export function createCampaign(host) {
       case 'tv': v.tv = tvView(c.tv, tvRomView(c)); return v;          // (teachy)
       case 'dex': v.dex = c.dexUi ? dexView(c.dexUi, dexCtx(c)) : null; v.zone = RID; return v;   // (dex)
       case 'tcard': v.tcard = c.run ? cardView(cardCtx(c)) : null; return v;   // (card)
+      case 'pcb': v.pcb = c.pcb ? pcBoxView(c.pcb, c.run, pcbCtx(c)) : null; v.zone = RID; return v;   // (pc)
       // [catch] begin
       case 'caught': {
         const U = c.caughtUi, p = U.list[U.i];
@@ -2406,7 +2438,7 @@ export function createCampaign(host) {
     }
     if (c.scene === 'lost' && c.battle) { run.at = c.battle.node; return { key: 'campaign', record: { run, battle: null } }; }
     if (c.scene === 'learn' && c.learn && c.learn.then === 'remind') return { key: 'campaign', record: { run, battle: null } };   // [t5] the Move Reminder's prompt (on the map)
-    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
+    if (!['battle', 'world', 'deploy', 'title', 'options', 'party', 'member', 'center', 'profile', 'bag', 'box', 'pc' /* [catch] */, 'pcb' /* (pc) */, 'mart' /* [mart] */, 'remind' /* [t5] */].includes(c.scene)) return null;     // mid-reward (no after record): the save waits for the map
     return { key: 'campaign', record: { run, battle } };
   }
   /** The host wrote (or failed to write) the save the SAVE row asked for: SAVED, or NOT SAVED and why (F102). */
@@ -2434,5 +2466,5 @@ export function createCampaign(host) {
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
     nodeOfStage: (i, id = ORD()[0]) => nodeOfStage(REG[id] ? REG[id].region : REG[ORD()[0]].region, i), setMe, setName, saved, PROF_ROWS,
-    setNick: zoned(setNickOf) /* [catch] */, battleInfo: zoned(battleInfo) /* present.js */, battleRecord: zoned(battleRecord) /* debug_report.js */ };
+    setNick: zoned(setNickOf) /* [catch] */, setBoxName: zoned(setBoxNameOf) /* (pc) */, battleInfo: zoned(battleInfo) /* present.js */, battleRecord: zoned(battleRecord) /* debug_report.js */ };
 }
