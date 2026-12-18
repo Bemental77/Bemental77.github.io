@@ -25,6 +25,7 @@
 import { FIELD_FX } from './field_fx.js';
 import { TRADE_ROM } from './trade.js';   // (trade)
 import { SLOT_ROM } from './slots.js';     // (slots)
+import { SAFARI_ROM } from './safari.js';   // (safari)
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -149,9 +150,13 @@ export const OPS_FRLG = Object.freeze({
     // = the species asked for, special 0x9F the party screen into 0x8004, 0xFF the species in slot 0x8005, 0xFD the trade, 0xFE its scene)
     0xfc: 'tradeInfo', 0x9f: 'choosePartyMon', 0xff: 'tradeSpecies', 0xfd: 'tradeMake', 0xfe: 'tradeScene',
     // (slots) 0x11E the machine a seat plays (read from its code at 0x0CAABC: a byte of slots.js ids, Random() % 22), into VAR_RESULT for playslotmachine
-    0x11e: 'slotMachineId' }),
+    0x11e: 'slotMachineId',
+    // (safari) the SAFARI ZONE (safari.js; gSpecials 0x15FD60 read: 0xCD EnterSafariMode, 0xCE ExitSafariMode; 0x130 the entrance asks it when the
+    // party is full, VAR_RESULT 1 = a PC box has room)
+    0xcd: 'safariEnter', 0xce: 'safariExit', 0x130: 'boxRoom' }),
   trades: TRADE_ROM.frlg,   // (trade)
   slots: SLOT_ROM.frlg,     // (slots) the Game Corner's slot machines (playslotmachine)
+  safari: SAFARI_ROM.frlg,  // (safari) the SAFARI ZONE's game
   boxText: Object.freeze({ money: 0x1b7d27, coins: 0x4162c4 }),   // (corner) the MONEY box's word, the COINS box's "{STR_VAR_1} COINS" (Ultra Violet)
   /** [playtest:listmenu] the ListMenu special's rows (pokefirered sListMenuLabels: per list, 12 text pointers, the unused ones 0): found in the hack by its
    *  first row (BOULDERBADGE .. EARTHBADGE, EXIT) and read by the code at 0xCBA68; 7 lists (badges, SILPH CO. floors, ROCKET HIDEOUT floors, the

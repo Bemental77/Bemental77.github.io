@@ -89,7 +89,7 @@ import { pairKey, rankOf, bondsFor, pointsOf, addPoints, remapSwap, cleanSup, SU
 import { optionsAt, optionsFor, evoItems, romLines, EVO_END } from './promote.js';
 // [track-b] end
 // [catch] begin
-import { dexOf, seeAll, placeCatches, setNick, withdraw, deposit, swap as pcSwap, NICK_MAX } from './pc.js';
+import { dexOf, seeAll, placeCatches, setNick, withdraw, deposit, swap as pcSwap, NICK_MAX, BOX_MAX } from './pc.js';
 // [catch] end
 // [mart] begin
 import { martNode, openMart, martPress, martView, FIELD_USE } from './mart.js';
@@ -242,6 +242,18 @@ export function createCampaign(host) {
         c.owBattle = { wild: 1 };
         toDeploy(c, { kind: 'wild', node: here(c), foes, owf: clone(owf) });
         return foes;
+      },
+      // (safari) the SAFARI ZONE: a PC box with room (the entrance's question), the POKeDEX's seen / caught, and a catch: the party or the box,
+      // then the CAUGHT screen (the nickname) and back to the field
+      boxRoom() { return !c.run || !Array.isArray(c.run.box) || c.run.box.length < BOX_MAX; },
+      dexCaught(sp) { return !!c.run && dexOf(c.run).caught.includes(sp); },
+      safariSeen(sp) { if (c.run) c.run = seeAll(c.run, [sp]); },
+      safariCatch(species, level) {
+        if (!c.run || !pack.species[species]) return;
+        const r = placeCatches(c.run, [{ species, level }], pack, (m) => STATS(m).maxHp);
+        c.run = r.run;
+        c.caughtUi = { list: r.placed, i: 0, cur: 1, ask: true, after: 'ow' };
+        c.scene = 'caught';
       },
       // [ow-wild] end
     };
@@ -912,6 +924,7 @@ export function createCampaign(host) {
     c.caughtUi = null;
     if (U.after === 'lost') { c.scene = 'lost'; return; }                                       // [catch-fix] a lost battle's catches: then RETRY / BACK
     if (U.after === 'world') { toWorld(c); if (U.wmsg) c.wmsg = U.wmsg; return; }               // [catch-fix] a retreat / an escape item's catches: then the map
+    if (U.after === 'ow') { c.scene = 'ow'; return; }                                           // (safari) a safari catch: back to the field
     nextReward(c, fx);
   }
   /** The host's text entry closed with a nickname for the catch on screen. */

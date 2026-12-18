@@ -785,6 +785,9 @@ checks both and that no other file of the game writes the number.
   and lists with a price column show it in two columns. RULES.md "Money and coins in scripts". Test: `node tools/pokemonTactics_corner_test.mjs`.
 - **v1.1.35** (2026-12-18): THE SLOT MACHINES. Celadon's Game Corner machines play with the ROM's reels, odds and payouts: bet up to three coins,
   stop the reels one by one, and RIGHT shows the payouts. RULES.md "The slot machines". Test: `node tools/pokemonTactics_slots_test.mjs`.
+- **v1.1.36** (2026-12-18): THE SAFARI ZONE. Pay $500 at the entrance for 30 SAFARI BALLS and 600 steps; wild Pokémon inside are the ROM's
+  safari battle (BALL, BAIT, ROCK, RUN) with its own catch and flee odds, and the PA calls you out when the steps or the balls run out.
+  RULES.md "The Safari Zone". Test: `node tools/pokemonTactics_safari_test.mjs`.
 
 ## v1
 

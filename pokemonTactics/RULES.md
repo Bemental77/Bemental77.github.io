@@ -1526,6 +1526,30 @@ runs (js/slots.js), with the ROM's reels, payouts, lines, odds and symbols.
 
 Test: `node tools/pokemonTactics_slots_test.mjs`.
 
+## The Safari Zone (2026-12-18, v1.1.36; owner: "get to fucking work there is so fucking much to add")
+
+Ultra Violet's SAFARI ZONE plays its SAFARI GAME (js/safari.js): the entrance's own script takes the $500 and starts it, and a wild Pokémon met
+inside is the ROM's safari battle, not a battle on the board.
+
+| | Rule | Source |
+|---|---|---|
+| The entrance | the counter's own script: the welcome, $500 paid, "Excuse me! Your PC BOX is full." when the party is full and the PC has no room, then 30 SAFARI BALLS and 600 steps | ROM script, specials 0xCD and 0x130 |
+| Steps | each step in the game counts down; at 0 the PA's "Ding-dong! Time's up!" and the player is sent back to the entrance | ROM (SafariZoneTakeStep), ROM script |
+| The battle | BALL, BAIT, ROCK, RUN (the ROM's menu words), the SAFARI BALLS left beside it, the ROM's battle lines | ROM strings |
+| The factors | catch factor = the species' catch rate x 100 / 1275; escape factor = its safari flee rate x 100 / 1275, at least 2 | ROM (the battle's start) |
+| BAIT | eating + (2..6, at most 6), angry gone, catch factor halved (at least 3) | ROM |
+| ROCK | angry + (2..6, at most 6), eating gone, catch factor doubled (at most 20) | ROM |
+| Its turn | angry: one less, and at 0 the catch factor is the species' again ("watching carefully"); eating: one less; else "watching carefully" | ROM (HandleAction_WatchesCarefully) |
+| Fleeing | each turn it flees when Random() % 100 < 5 x (angry: 2 x escape, at most 20; eating: escape / 4, at least 1; else escape) | ROM (the AI's safari flee) |
+| A throw | one SAFARI BALL (x1.5), the Pokémon at full health: the Gen III shake checks ("Catching") | ROM |
+| A catch | the party, else the PC box; the CAUGHT screen (the nickname); a new species: "... data was added to the POKéDEX." | ROM words, "Catching" |
+| Out of balls | the last ball missing: "You're out of SAFARI BALLS! Game over!", then the entrance ("Did you catch your fair share?"); the last ball catching: the PA's "You are out of SAFARI BALLS!" | ROM scripts |
+| Leaving early | walking out through the entrance: the ROM's "Are you going to leave the SAFARI ZONE early?" | ROM script |
+| Not drawn | the ROM's throw and bait animations: the ball rocks where the Pokémon was, once a shake | **site choice** |
+| Kept | the balls and steps left are saved with the story while the game is on | **site choice** |
+
+Test: `node tools/pokemonTactics_safari_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1569,6 +1593,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.33**: IN-GAME TRADES ("In-game trades"; no rule changes in battle).
 - **v1.1.34**: MONEY AND COINS IN SCRIPTS ("Money and coins in scripts"; no rule changes in battle).
 - **v1.1.35**: THE SLOT MACHINES ("The slot machines"; no rule changes in battle).
+- **v1.1.36**: THE SAFARI ZONE ("The Safari Zone"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

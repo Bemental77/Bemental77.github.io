@@ -36,6 +36,7 @@ export function helpScreenOf(v, vs = 'game') {
   switch (v.scene) {
     case 'ow':
       if (v.owSlots) return 'slots';                                 // (slots) the slot machine owns the buttons
+      if (v.owSafari) return 'safari';                               // (safari) the safari battle owns the buttons
       if (v.owMenu) return 'menu';
       if (v.owNote || v.replaying || (v.ow && (v.ow.scene || v.ow.msg || v.ow.choice))) return 'scene';
       return 'walk';

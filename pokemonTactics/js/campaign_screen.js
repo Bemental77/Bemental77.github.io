@@ -41,7 +41,7 @@ import { tintFrame } from './daynight.js';                           // (daynigh
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
 export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null, slotArt = null }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null, slotArt = null, safariBall = null /* (safari) the SAFARI BALL's three frames */ }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -87,6 +87,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
       if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs
       if (v.owSlots) slots(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
+      if (v.owSafari) safari(f, v.owSafari, v.tick | 0);             // (safari) the safari battle: the screen is its
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -604,6 +605,35 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); });
     }
     if (G.phase === 'broke') h.drawMessage(f, String(W.broke).split('\n'));
+  }
+  /* ---- (safari) THE SAFARI BATTLE (safari.js; RULES.md "The Safari Zone"): the wild Pokemon on black as its intro left it, the ROM's lines in the
+   *  message box, the menu (BALL BAIT / ROCK RUN) beside the "What will ... throw?" line, the SAFARI BALLS left above it; a throw: the ball where the
+   *  Pokemon was, rocking once a wobble ---- */
+  function safari(f, G, tick) {
+    f.rect(0, 0, 240, 160, [0, 0, 0]);
+    let ball = null; try { ball = safariBall ? safariBall() : null; } catch (_e) { ball = null; }
+    const inBall = !!G.throw || G.caught, fr = inBall ? null : front64(G.species, 0);
+    if (fr) f.blit(64, 64, fr.rgba, 88, 28 + fr.yOffset - fr.elevation);
+    if (inBall && ball) {
+      const t = G.throw ? G.throw.t : 0, k = Math.floor(t / 24), ph = t % 24, rock = G.throw && k >= 1 && k <= G.throw.wob ? (ph < 6 ? -2 : ph < 12 ? 0 : ph < 18 ? 2 : 0) : 0;
+      const s = ball[G.throw && k === 0 ? Math.min(2, (ph >> 3)) : 0];
+      if (s) f.blit(16, 16, s.rgba, 112 + rock, 68);
+    }
+    const W = G.words;
+    ui.drawWindow(f, 8, 82, 76, 24);                                   // the SAFARI BALLS left (clear of the Pokemon and the menu)
+    h.text(f, 'small', W.balls, 13, 81);
+    h.text(f, 'small', W.left + ' ' + G.balls, 13, 92);
+    if (G.phase === 'menu') {
+      h.drawMessage(f, G.lines);
+      ui.drawWindow(f, 128, 116, 104, 36);
+      (W.menu || []).forEach((row, ri) => row.forEach((w, ci) => {
+        const x = 142 + ci * 48, y = 116 + ri * 16;
+        h.text(f, 'normal', w, x, y);
+        if (G.cur === ri * 2 + ci) h.text(f, 'normal', '{CURSOR}', x - 10, y);
+      }));
+      return;
+    }
+    h.drawMessage(f, G.lines, { more: !!G.more, tick });
   }
   function fadeFrame(f, evy) { for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], evy); f.rgba[i + 1] = bldy(f.rgba[i + 1], evy); f.rgba[i + 2] = bldy(f.rgba[i + 2], evy); } }
   /* ---- [track-b] PREPARATIONS' map, the PROMOTION scene, the supports page ---- */

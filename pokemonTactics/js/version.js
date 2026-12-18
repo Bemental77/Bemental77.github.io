@@ -71,9 +71,10 @@
 // 1.1.33 = IN-GAME TRADES: SoulGold's and Ultra Violet's traders take the Pokemon they ask for from the party and give theirs, nickname and held item.
 // 1.1.34 = MONEY AND COINS IN SCRIPTS: the scripts' money is the run's, the COIN CASE holds coins, the MONEY / COINS boxes; Celadon's Game Corner.
 // 1.1.35 = THE SLOT MACHINES: Celadon's slot machines play by Ultra Violet's own reels, odds, lines and payouts, with the ROM's reel pictures.
+// 1.1.36 = THE SAFARI ZONE: Ultra Violet's entrance starts the SAFARI GAME; its battles are the ROM's BALL / BAIT / ROCK / RUN, its PA ends it.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.35';
+export const GAME_VERSION = '1.1.36';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

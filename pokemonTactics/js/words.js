@@ -637,7 +637,7 @@ export const HINTS = Object.freeze({
   help: Object.freeze({
     hide: 'Hide', show: 'Keys', hideLabel: 'Hide the keys list', showLabel: 'Show the keys list',
     head: Object.freeze({ keyboard: 'Keys', gamepad: 'Controller', touch: 'Touch' }),
-    screens: Object.freeze({ walk: 'Story mode', scene: 'Story: talking', text: 'Reading', menu: 'Menus', world: 'World map', battle: 'Battle', lost: 'Battle lost', lobby: 'Versus', vsbattle: 'Versus battle', slots: 'Slot machine' }),
+    screens: Object.freeze({ walk: 'Story mode', scene: 'Story: talking', text: 'Reading', menu: 'Menus', world: 'World map', battle: 'Battle', lost: 'Battle lost', lobby: 'Versus', vsbattle: 'Versus battle', slots: 'Slot machine', safari: 'Safari battle' }),
     rows: Object.freeze({
       walk: [['move', 'Walk'], ['a', 'Talk / check'], ['start', 'Menu: party, save, map'], ['select', 'Chronicle'], ['b', 'Hold: run']],
       scene: [['a', 'Next'], ['b', 'Hold: faster'], ['updown', 'Pick an answer'], ['start', 'Skip the scene']],
@@ -649,6 +649,7 @@ export const HINTS = Object.freeze({
       lobby: [['move', 'Move'], ['a', 'Choose'], ['b', 'Back'], ['lr', 'Squad page'], ['start', 'READY']],
       vsbattle: [['move', 'Move the cursor'], ['a', 'Select a unit / act'], ['b', 'Back'], ['start', 'END TURN / FORFEIT'], ['l', 'Next ready unit'], ['r', 'Unit stats']],
       slots: [['down', 'Bet a coin (up to 3)'], ['a', 'Spin, then stop each reel'], ['right', 'The payouts'], ['b', 'Quit']],
+      safari: [['move', 'BALL, BAIT, ROCK or RUN'], ['a', 'Choose / next'], ['b', 'Next']],
     }),
     // touch has no keys: the same screens in taps (the pad's buttons by their own names)
     touch: Object.freeze({
@@ -662,6 +663,7 @@ export const HINTS = Object.freeze({
       lobby: [['a', 'Tap a row: choose it'], ['lr', 'Tap the page name: next squad page']],
       vsbattle: [['a', 'Tap a unit: choose it'], ['start', 'MENU: END TURN / FORFEIT']],
       slots: [['down', 'D-pad down: bet a coin'], ['a', 'A: spin, then stop each reel'], ['right', 'D-pad right: the payouts'], ['b', 'B: quit']],
+      safari: [['move', 'D-pad: BALL, BAIT, ROCK or RUN'], ['a', 'A: choose / next']],
     }),
     // ONE fixed line under the keyboard list: the mouse never changes the list
     mouse: 'Mouse: click = choose, right-click = back, drag or wheel: look around',
