@@ -1451,6 +1451,81 @@ A facing water casts it. Read from each ROM's own fishing task (its step table: 
 
 Test: `node tools/pokemonTactics_fish_test.mjs`.
 
+## Berry trees (2026-12-18, v1.1.32; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's 54 berry-tree objects (graphics id 60, the tree's id in the object's trainer-range field) run the ROM's own berry-tree script
+(0x31CBF2) unchanged; its specials are the routines `js/berry.js` reads from the ROM. Kanto (Ultra Violet) is not covered yet.
+
+| | Rule | Source |
+|---|---|---|
+| The trees at the start | the new game's 42 setberrytree commands: each of those trees has berries, waiting to be talked to before it grows | ROM |
+| Picking | "You found N ... Berries!", YES picks them all into the bag, the soil is bare again (the tree is gone, nothing drawn) | ROM script |
+| Planting | at bare soil with berries in the bag: the bag's berries are listed by their ROM names over the field (the ROM opens its bag screen), one is planted | ROM script, **site choice** (the list) |
+| Mulch | with mulch in the bag the soil offers FERTILIZE first; the mulch is the item's id - 179 and stays on the planted tree | ROM |
+| Growth | five stages (planted, sprouted, taller, flowering, berries), each growth x 15 minutes (Cheri: 3 hours); GROWTH MULCH x 3/4, DAMP MULCH x 3/2; berries stay 4 stages (STABLE MULCH 6), then drop and the tree sprouts again, the 10th time (GOOEY MULCH 15th) it is gone | ROM |
+| The clock | the device's clock, as SoulGold's real-time clock; time passed while the site is closed counts when a map with trees is next entered or a tree is talked to | **site choice** |
+| Watering | the SQUIRTBOTTLE (item 722) waters the stage the tree is at (planted, sprouted, taller, flowering); berries take none | ROM |
+| The yield | worked out as the flowers turn to berries: the fewest with no water (+2 with RICH or AMAZE MULCH), each stage watered a share more, up to the most | ROM (CalcBerryYield) |
+| The flowers' line | "cutely" (none watered), "very beautifully" (all four), "prettily" (between) | ROM script |
+| The pictures | the ROM's picture table for the berry, the stage's anim and palette | ROM |
+| Left out | a tree left 71 stages dying at once, SURPRISE and BOOST MULCH, the soil's moisture: the ROM's script never asks for them | **site choice** |
+
+Test: `node tools/pokemonTactics_berry_test.mjs`.
+
+## In-game trades (2026-12-18, v1.1.33; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's trade scripts (the people who offer a Pokemon of theirs for one of yours) run unchanged; their specials (0x115 .. 0x118) and the party
+screen they open (native 0x810037D) are answered from the ROM's trade table, which `js/trade.js` reads. Kanto's (Ultra Violet: specials 0xFC,
+0x9F, 0xFF, 0xFD, 0xFE; its own trade table) the same way.
+
+| | Rule | Source |
+|---|---|---|
+| The trades | each ROM's table (SoulGold 15, Ultra Violet 9): each a nickname, the species offered, its held item and the species asked for | ROM (sIngameTrades) |
+| Asking | the trader's own lines; NO (or B on the party screen) is "Aww..." | ROM script |
+| The party screen | the roster listed by name (a nickname where it has one) over the field; the ROM opens its party screen | **site choice** (the list) |
+| The check | the ROM's own: the species in that slot must be the one asked for, else the trader's "That doesn't look like a ..." | ROM script |
+| The trade | the member in that slot leaves; the trade's Pokemon joins in its place at the same level, with its ROM nickname and held item; the dex marks it caught; the script's flag is set, so the trader asks after it from then on | ROM (CreateInGameTradePokemon), **site choice** (the site's member: its own moves for that level) |
+| Left out | the trade scene (the Pokemon crossing the screen), its original trainer, IVs, nature and ribbons | **site choice** |
+
+Test: `node tools/pokemonTactics_trade_test.mjs`.
+
+## Money and coins in scripts (2026-12-18, v1.1.34; owner: "get to fucking work there is so fucking much to add")
+
+The ROM's own scripts that take or give money (checkmoney / addmoney / removemoney) and the COIN CASE's coins (checkcoins / addcoins /
+removecoins) now use the run's money and the story's coins, and the MONEY and COINS boxes they open are drawn. Before this, a script's money
+was always enough and never spent, and there were no coins.
+
+| | Rule | Source |
+|---|---|---|
+| Money | the run's money (the mart's): checkmoney is "enough?", addmoney / removemoney change it (never below 0, at most 999,999) | ROM script commands |
+| Coins | the COIN CASE holds up to 9,999 (addcoins past it is refused, removecoins of more than you have is refused); kept with the story | ROM (MAX_COINS) |
+| The boxes | showmoneybox / showcoinsbox at the script's tile: the ROM's word over the amount (MONEY / Money), "{STR_VAR_1} COINS"; a box left up goes when the script ends | ROM words, **site choice** (the box's size) |
+| Two-column rows | a list row with the ROM's CLEAR_TO control ("50 COINS .. $1,000", the prize lists) is drawn in two columns where the ROM puts the second; the list window is as wide as its widest row | ROM text |
+| Settling the story | a replay or a headless run (the story caught up after a battle) spends no money and is never short | **site choice** |
+| The Game Corner | Celadon's coin clerk, its people who give coins and its prize windows work; the slot machines play from v1.1.35 ("The slot machines") | ROM scripts |
+
+Test: `node tools/pokemonTactics_corner_test.mjs`.
+
+## The slot machines (2026-12-18, v1.1.35; owner: "get to fucking work there is so fucking much to add")
+
+The Game Corner's slot machines play (Ultra Violet's Celadon): sit at one facing it with a COIN CASE, say yes, and the ROM's own machine
+runs (js/slots.js), with the ROM's reels, payouts, lines, odds and symbols.
+
+| | Rule | Source |
+|---|---|---|
+| The seat | "A slot machine! Want to play?"; no COIN CASE: the ROM's refusal; the machine's number is the ROM's (a table picked at random, 0..5) | ROM script, special 0x11e |
+| Betting | DOWN bets one coin (taken at once), up to 3; the third coin, or running out of coins, starts the reels; A starts with any bet | ROM (PlaySlotMachine) |
+| Lines | 1 coin lights the middle line, 2 adds the top and bottom, 3 adds the diagonals; every lit line pays | ROM line table |
+| Stopping | A stops the reels left to right; the machine decides the outcome first from its odds table (per machine) and slides a reel up to 4 symbols to land it, as the ROM does | ROM odds and reel logic |
+| Payouts | cherry on the left: 2 (two cherries: 6); three of a kind: SHELLDER or MAGNEMITE 8, PIKACHU or PSYDUCK 15, ROCKET 100, 7 300 | ROM payout table |
+| The combos | RIGHT shows the payouts with the ROM's symbols | ROM pictures, **site choice** (the page's layout) |
+| Quitting | B: "Quit playing?"; YES gives back a bet not yet spun; no coins left: "You've run out of COINS. Game over!" | ROM words |
+| Coins | at most 9,999, kept with the story | ROM (MAX_COINS) |
+| Not kept | the ROM's "lucky" counter (it never changes an outcome in this ROM); R for the largest bet is not offered | **site choice** |
+| Replays | a replay or a headless run plays no slots | **site choice** |
+
+Test: `node tools/pokemonTactics_slots_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1490,6 +1565,10 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.30**: FISHING with the ROM's rods ("Fishing"; no rule changes in battle).
 - **v1.1.31**: the BAG's pockets and menus, TMs and HMs taught from the BAG, the party menu and the summary's move order ("The BAG's pockets and
   menus", "TMs and HMs", "The party menu"; the save keeps `run.bagOrder`, `run.reg` and each member's move order, no schema change).
+- **v1.1.32**: BERRY TREES ("Berry trees"; no rule changes in battle).
+- **v1.1.33**: IN-GAME TRADES ("In-game trades"; no rule changes in battle).
+- **v1.1.34**: MONEY AND COINS IN SCRIPTS ("Money and coins in scripts"; no rule changes in battle).
+- **v1.1.35**: THE SLOT MACHINES ("The slot machines"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

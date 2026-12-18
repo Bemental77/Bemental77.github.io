@@ -67,9 +67,13 @@
 // 1.1.31 = the BAG as in the games (one ROM pocket at a time, the item menu USE / GIVE / TOSS / REGISTER, TOSS by count, SELECT to move,
 // START to sort, the pocket remembered, the TEACHY TV on SELECT), TMs / HMs taught from it (the ROM's own lines and TM / HM table), the party
 // menu (Summary / Switch / Item: Give, Take), the summary's move order, OPTIONS' battle scene.
+// 1.1.32 = BERRY TREES: SoulGold's trees picked, planted, mulched and watered; they grow by the device's clock in the ROM's stages.
+// 1.1.33 = IN-GAME TRADES: SoulGold's and Ultra Violet's traders take the Pokemon they ask for from the party and give theirs, nickname and held item.
+// 1.1.34 = MONEY AND COINS IN SCRIPTS: the scripts' money is the run's, the COIN CASE holds coins, the MONEY / COINS boxes; Celadon's Game Corner.
+// 1.1.35 = THE SLOT MACHINES: Celadon's slot machines play by Ultra Violet's own reels, odds, lines and payouts, with the ROM's reel pictures.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.31';
+export const GAME_VERSION = '1.1.35';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

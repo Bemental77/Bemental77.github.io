@@ -773,6 +773,18 @@ checks both and that no other file of the game writes the number.
   The party menu (RULES.md "The party menu"): A on a party member opens the ROM's menu (Summary, Switch, Item: Give / Take with the ROM's
   lines, Cancel). On the summary's MOVES page, A on a move and A on another swaps them (their PP too; saved). The title's OPTIONS has the
   battle scene (ANIM ON / MAP / OFF). Test: `node tools/pokemonTactics_party_test.mjs`.
+- **v1.1.32** (2026-12-18): BERRY TREES. Johto's berry trees work as in SoulGold: pick the berries, plant one from the bag in the soft soil,
+  put mulch down first, water it with the SQUIRTBOTTLE, and it grows by the device's clock through the ROM's stages (planted, sprouted, taller,
+  flowering, berries), each drawn with the ROM's own pictures. Watering gives more berries. RULES.md "Berry trees". Test:
+  `node tools/pokemonTactics_berry_test.mjs`.
+- **v1.1.33** (2026-12-18): IN-GAME TRADES. The people in Johto and Kanto who offer a Pokémon of theirs for one of yours now trade: say yes, pick the
+  Pokémon they asked for from your party, and theirs joins you at the same level with its own nickname and held item. RULES.md "In-game trades".
+  Test: `node tools/pokemonTactics_trade_test.mjs`.
+- **v1.1.34** (2026-12-18): THE GAME CORNER'S COINS. The ROM's scripts now really take and give money, and the COIN CASE holds coins:
+  Celadon's clerk sells 50 or 500 COINS with the MONEY and COINS boxes on screen, the prize windows trade coins for their Pokémon and items,
+  and lists with a price column show it in two columns. RULES.md "Money and coins in scripts". Test: `node tools/pokemonTactics_corner_test.mjs`.
+- **v1.1.35** (2026-12-18): THE SLOT MACHINES. Celadon's Game Corner machines play with the ROM's reels, odds and payouts: bet up to three coins,
+  stop the reels one by one, and RIGHT shows the payouts. RULES.md "The slot machines". Test: `node tools/pokemonTactics_slots_test.mjs`.
 
 ## v1
 

@@ -24,10 +24,12 @@ import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { MAX_ROSTER } from './progress.js';   // [story:wild]
 import { levelUpMoves } from './units.js';                      // [story:k3] partyMove
 import { decodeText } from '../../pokemonarena/js/charset.js';
+import { romText } from './story.js';   // (corner) a list row's two columns
 import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine, wildRand } from './wild_ow.js';   // [ow-wild]
 import { FISH_ROM, bestRod, rodItem, biteOdds, fishStart, fishTick, rodTable, fishPick, fishTexts, fishDot } from './fishing.js';   // (fish)
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
 import { creditsPages, creditsStart, creditsFrame, creditsPress, creditsOver, pageLight } from './credits.js';   // [credits]
+import { readSlots, slotStart, slotPress, slotTick, MAX_BET } from './slots.js';   // (slots)
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -58,6 +60,7 @@ export function trainerField(m, p, f) {
   const inR = (c) => c[0] >= x && c[0] < x + w && c[1] >= y && c[1] < y + h;
   return inR(p) && inR(f) ? { x, y, w, h } : null;
 }
+export const MAX_COINS = 9999;   // (corner) the COIN CASE holds 9,999 (the ROM's addcoins refuses past it)
 export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abilityIdOf = () => 0 /* (fish) a roster member's ability id */, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, fieldMove = null /* [story:full-2] */, pack = null /* [story:k3] */, encounterMusic = () => 0, canFight = () => false /* (ow-sight) */ }) {
   const B = loadBeats(beatFile);
   const stageIds = manifest.stages.map((s) => s.id);
@@ -115,6 +118,24 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
         return 1;                                                   // room in the bag: always
       },
       party: () => (cur && cur.c.run ? cur.c.run.roster.length : 0),
+      // (corner) the script's money is the run's (checkmoney / addmoney / removemoney); the COIN CASE's coins are the story's (S.coins, at most 9999)
+      money: (op, n) => {
+        if (!cur || !cur.live || !cur0.money || cur.replay) return 1;   // a replay or a headless run (settling the story) spends nothing and is never short
+        if (op === 'check') return cur0.money('check', n) ? 1 : 0;
+        if (!cur.replay) cur0.money(op, n);
+        return 1;
+      },
+      coins: (op, n) => {
+        if (!cur) return 0;
+        const S = cur.S, have = S.coins | 0;
+        if (op === 'check') return have;
+        const next = op === 'add' ? have + (n | 0) : have - (n | 0);
+        if (next < 0 || next > MAX_COINS) return 0;
+        if (!cur.replay) { if (next) S.coins = next; else delete S.coins; }
+        return 1;
+      },
+      // (slots) playslotmachine: the player's own walk plays it (a replay or a headless run plays none: the script goes on at once)
+      slots: () => !!(cur && cur.live && !cur.replay && cur.c.run && slotTab()),
       // a trainer's intro box is shown in the field only before a battle that will be handed off (never before a NOT YET / NO BATTLE HERE refusal)
       canBattle: (t) => { if (!cur || cur.replay || !cur.c.run) return false; const i = trainerStage.get(t.trainer); return i !== undefined && i <= cur.c.run.cleared; },
       // (ow-sight) TRAINER SIGHT: a trainer whose story stage is open now spots the player (its stage is handed off); one outside the stages spots
@@ -127,6 +148,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
         return !!canFight(tid, o.script);
       },
       encounterMusic: (tid) => encounterMusic(tid) | 0,
+      mins: () => (cur0.mins ? cur0.mins() | 0 : 0),
+      // (trade) the party screen of an in-game trade (each member's name: its nickname or its species) and the trade itself (trade.js: an entry)
+      roster: () => (cur && cur.c.run && Array.isArray(cur.c.run.roster) ? cur.c.run.roster.map((m) => ({ species: m.species, level: m.level, label: m.nick || speciesName(m.species) })) : []),
+      trade: (slot, e) => { if (cur && !cur.replay && cur0.tradeIn) { const nick = e.nickAt > 0 ? textAt(e.nickAt) : ''; cur0.tradeIn(slot, e.species, nick, e.held > 0 ? bagItem(e.held) : 0); } },   // (berry) the device's clock in minutes: the berry trees grow by it
       // a native starter screen (SoulGold's case: ops.natives) -> the site's choice of the region's three starters; the answer sets the vars the ROM's
       // script reads next (ops.starterVars) and gives the Pokemon (script_vm.js resume)
       special: (meaning) => {
@@ -161,10 +186,28 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       },
     },
   });
+  // (corner) a list row with the ROM's CLEAR_TO control (FC 13 x: the rest starts x pixels in): 'left\tright' and x; any other row: its text
+  function rowLabel(t) {
+    let e = t; while (e < rom.length && rom[e] !== 0xff && e - t < 200) e++;
+    for (let i = t; i < e - 2; i++) {
+      if (rom[i] !== 0xfc) continue;
+      if (rom[i + 1] !== 0x13) { i++; continue; }
+      const seg = (a, b) => romText(Uint8Array.from([...rom.subarray(a, b), 0xff]), 0);
+      return { label: seg(t, i) + '\t' + seg(i + 3, e), tab: rom[i + 2] };
+    }
+    return { label: textAt(t) };
+  }
+  // (corner) the boxes: the MONEY box (the ROM's word and the run's money as the mart shows it), the COINS box (the ROM's "{STR_VAR_1} COINS")
+  function boxView(c) {
+    const B = c.ow.boxes, T = ops.boxText || {}, out = {};
+    if (B.money && T.money > 0) out.money = { x: B.money.x, y: B.money.y, label: textAt(T.money), value: cur0.moneyText ? cur0.moneyText() : '' };
+    if (B.coins && T.coins > 0) out.coins = { x: B.coins.x, y: B.coins.y, value: String(((SOf(c) || {}).coins) | 0) + ' ' + textAt(T.coins) };
+    return out;
+  }
   const names = (c) => ({ player: (c.me && c.me.name) || cur0.word('playerDefault'), rival: rivalName() });
   let cur0 = { word: (k) => k };
   const SOf = (c) => (c.replay ? c.replay.S : c.run && c.run.story && c.run.story[id] ? c.run.story[id] : c.pre ? c.pre.S : null);
-  function bind(c, api, fx) { cur0 = api; cur = { c, S: SOf(c), names: names(c), given: [], replay: !!c.replay, fx }; return cur.S; }
+  function bind(c, api, fx) { cur0 = api; cur = { c, S: SOf(c), names: names(c), given: [], replay: !!c.replay, fx, live: true /* (corner) the player's own walk: the money hook is the run's */ }; return cur.S; }
 
   /** the script a beat's trigger runs (file offset; -1 none) */
   function beatScript(b, S, trig = b.trigger) {
@@ -626,6 +669,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       else if (e.type === 'chronicle') { if (!(api.useRegistered && api.useRegistered())) openChron(c, 'ow'); }   // [bag] SELECT: the registered item first
       else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id, region: id });
       else if (e.type === 'credits') startCredits(c, fx);                                // [credits]
+      else if (e.type === 'slots') startSlots(c, e.machine, fx);                         // (slots)
       else if (e.type === 'seen') fx.push({ type: 'storyBeat', beat: e.beat });
       else if (e.type === 'stop') fx.push({ type: 'storyStop', pc: e.pc, op: e.op });
     }
@@ -862,11 +906,44 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       walker: st.mons.length ? st.mons[st.page % st.mons.length].species : 0 };
   }
 
+  /* ---- (slots) THE SLOT MACHINE (slots.js): playslotmachine waits (town.js ow.slots) while the player plays; the COIN CASE is the story's S.coins ---- */
+  let slotMemo;
+  const slotTab = () => (slotMemo !== undefined ? slotMemo : (slotMemo = ops.slots ? readSlots(rom, ops.slots) : null));
+  function startSlots(c, machine, fx) {
+    const S = SOf(c);
+    c.owSlots = slotStart(machine, S ? S.coins | 0 : 0);
+    c.owMenu = null; c.owNote = null;
+    fx.push({ type: 'slots', region: id, machine: c.owSlots.machine, coins: c.owSlots.coins });
+  }
+  /** the case holds what the game holds (a bet leaves it at once, a win comes back coin by coin) */
+  function slotsSync(c, ev, fx) {
+    const G = c.owSlots, S = SOf(c);
+    if (S && !c.replay) { if (G.coins > 0) S.coins = G.coins; else delete S.coins; }
+    for (const e of ev) fx.push({ ...e, region: id });
+    if (!G.done) return;
+    c.owSlots = null;
+    if (c.ow) c.ow.slots = false;                                     // the next frame's tick resumes the script
+  }
+  function slotsRand(c) { const S = SOf(c), W = wildOf(S, c); return () => wildRand(W); }
+  function slotsView(c, api) {
+    const G = c.owSlots, T = ops.slots;
+    const word = (a) => (a > 0 ? textAt(a) : '');
+    // the ROM's controls bar: {LEFTRIGHT}COMBOS {DOWN}WAGER {A}STOP {B}EXIT, each word after its button (F8 nn)
+    const help = []; { let a = T.help, k = -1, w = []; const flush = () => { if (k >= 0 || w.length) help.push({ key: k, text: romText(Uint8Array.from([...w, 0xff]), 0) }); w = []; };
+      for (let n = 0; n < 64 && a < rom.length && rom[a] !== 0xff; n++) { if (rom[a] === 0xf8) { flush(); k = rom[a + 1]; a += 2; continue; } w.push(rom[a]); a++; } flush(); }
+    const tab = slotTab();
+    return { phase: G.phase, t: G.t, coins: G.coins, bet: G.bet, max: MAX_BET, pos: G.pos.slice(), off: G.off.slice(), reel: G.reel, cur: G.cur,
+      reels: tab.reels.map((r) => r.slice()), lines: tab.lines.map((l) => ({ cells: l.cells.slice(), bet: l.bet })), payouts: tab.payouts.slice(),
+      win: G.win ? { lines: G.win.lines.slice(), best: G.win.best } : null, owed: G.owed,
+      words: { coins: word(ops.boxText && ops.boxText.coins), quit: word(T.quit), broke: word(T.broke), yes: api.word('yes'), no: api.word('no'), a: api.word('slotA'), b: api.word('slotB') }, help };
+  }
+
   /* ---- entry points ---- */
   function press(c, action, api, fx) {
     const S = bind(c, api, fx);
     if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
     if (c.owCredits) { creditsPress(c.owCredits, action, pages().length); creditsCheck(c, api, fx); return; }   // [credits] the credits own the buttons
+    if (c.owSlots) { slotsSync(c, slotPress(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }   // (slots) the slot machine owns the buttons
     if (c.scene === 'card') { if ((action === 'a' || action === 'start' || action === 'b') && c.card.t >= CARD_MIN) { const then = c.card.then; c.card = null; if (then === 'world') api.toWorld(false); else c.scene = 'ow'; } return; }
     if (c.scene === 'chron') { chronPress(c, action, api, fx); return; }
     if (c.owNote) { if (action === 'a' || action === 'b' || action === 'start') c.owNote = null; return; }
@@ -911,6 +988,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.scene === 'card') { c.card.t++; return; }
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
+    if (c.owSlots) { slotsSync(c, slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
     if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
     handle(c, town.tick(c.ow, S, held), api, fx);
@@ -993,7 +1071,12 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       v.ow = town.view(c.ow, S);
       if (c.me && Number.isInteger(c.me.gfx)) v.look = { gfx: c.me.gfx, paint: c.me.paint, hair: c.me.hair };
       if (v.ow.choice && v.ow.choice.kind === 'yesno') v.ow.choice.labels = [api.word('yes'), api.word('no')];
-      if (v.ow.choice && Array.isArray(v.ow.choice.texts)) v.ow.choice.labels = v.ow.choice.texts.map((t) => (t > 0 ? textAt(t) : ''));   // [story:parts] dynmultichoice rows
+      if (v.ow.choice && Array.isArray(v.ow.choice.texts)) {   // [story:parts] dynmultichoice rows; (corner) a row's CLEAR_TO column ("50 COINS" .. "$1,000")
+        const rows = v.ow.choice.texts.map((t) => (t > 0 ? rowLabel(t) : { label: '' }));
+        v.ow.choice.labels = rows.map((r) => r.label);
+        if (rows.some((r) => r.tab)) v.ow.choice.tabs = rows.map((r) => r.tab | 0);
+      }
+      if (c.ow.boxes) v.ow.boxes = boxView(c);   // (corner) the MONEY / COINS boxes the script shows
       if (v.ow.choice && v.ow.choice.kind === 'starter') { v.ow.choice.labels = v.ow.choice.values.map((sp) => speciesName(sp)); v.ow.monpic = { species: v.ow.choice.values[v.ow.choice.cur], x: 10, y: 3 }; }
       if (c.owMenu) {
         const rows = menuRows(c), M = OW_MENU_BOX;
@@ -1003,6 +1086,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       if (c.owNote) v.owNote = c.owNote.lines || [c.owNote.text];
       if (c.owFish) v.owFish = fishView(c);                           // (fish)
       if (c.owCredits) v.owCredits = creditsView(c, api);           // [credits]
+      if (c.owSlots) v.owSlots = slotsView(c, api);                  // (slots)
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
       if (engine === 'emer' && OUTDOORS.includes(mapType(c.ow.map))) v.owTint = timeOfDay(api.hour ? api.hour() : 12);   // (daynight) Johto outdoors

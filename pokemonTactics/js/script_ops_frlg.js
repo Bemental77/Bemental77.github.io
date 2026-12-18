@@ -23,6 +23,8 @@
 // NOTHING ROM-DERIVED IS WRITTEN HERE: opcodes, layouts and addresses only. Pure ES module.
 
 import { FIELD_FX } from './field_fx.js';
+import { TRADE_ROM } from './trade.js';   // (trade)
+import { SLOT_ROM } from './slots.js';     // (slots)
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -142,7 +144,15 @@ export const OPS_FRLG = Object.freeze({
     // [playtest:listmenu] 0x158 ListMenu / 0x159 ReturnToListMenu (pokefirered gSpecials order, INFERRED from the ROM scripts that call them: the
     // CERULEAN badge-explainer sets 0x8004 = 0, calls 0x158, waits, reads VAR_RESULT 0..8 or 127; after each answer 0x159 shows the list again).
     // Unanswered they left VAR_RESULT at 0 and the conversation looped forever (a soft lock)
-    0x158: 'listMenu', 0x159: 'listMenuAgain' }),
+    0x158: 'listMenu', 0x159: 'listMenuAgain',
+    // (trade) the in-game trades (trade.js; meanings read from the ROM's trade scripts: setvar 0x8008 = the trade, 0x8004 = it, specialvar 0xFC
+    // = the species asked for, special 0x9F the party screen into 0x8004, 0xFF the species in slot 0x8005, 0xFD the trade, 0xFE its scene)
+    0xfc: 'tradeInfo', 0x9f: 'choosePartyMon', 0xff: 'tradeSpecies', 0xfd: 'tradeMake', 0xfe: 'tradeScene',
+    // (slots) 0x11E the machine a seat plays (read from its code at 0x0CAABC: a byte of slots.js ids, Random() % 22), into VAR_RESULT for playslotmachine
+    0x11e: 'slotMachineId' }),
+  trades: TRADE_ROM.frlg,   // (trade)
+  slots: SLOT_ROM.frlg,     // (slots) the Game Corner's slot machines (playslotmachine)
+  boxText: Object.freeze({ money: 0x1b7d27, coins: 0x4162c4 }),   // (corner) the MONEY box's word, the COINS box's "{STR_VAR_1} COINS" (Ultra Violet)
   /** [playtest:listmenu] the ListMenu special's rows (pokefirered sListMenuLabels: per list, 12 text pointers, the unused ones 0): found in the hack by its
    *  first row (BOULDERBADGE .. EARTHBADGE, EXIT) and read by the code at 0xCBA68; 7 lists (badges, SILPH CO. floors, ROCKET HIDEOUT floors, the
    *  DEPT. STORE floors, the wireless lecture, BERRY POWDER, TRAINER TOWER floors). The answer is the row's index, B 127 (LIST_CANCEL) */
