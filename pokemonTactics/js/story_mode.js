@@ -483,7 +483,10 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     const side = chapterId ? B.sides(S).find((ch) => ch.id === chapterId && ch.node === nodeId) : null;
     if (side) {
       S.side = side.id;
-      enterAt(c, side.start || beatFile.start, side);
+      // [playtest:sides] a side story left halfway (WORLD MAP, or a save and CONTINUE) is walked on from where it was left, not from its start: the
+      // SEVII trip left on ONE ISLAND before CELIO's TRI-PASS came back at CINNABAR with BILL gone and no ferry, and could never be finished
+      const was = S.sideAt && S.sideAt.chapter === side.id && S.sideAt.map && inArea(side.area, S.sideAt.map) && !stuckAt(S, S.sideAt) ? S.sideAt : null;
+      enterAt(c, was ? { map: { ...was.map }, x: was.x, y: was.y, dir: was.dir } : side.start || beatFile.start, side);
       c.scene = 'ow';
       if (!(S.carded || []).includes(side.id)) card(c, side, 'ow');
       fx.push({ type: 'storyEnter', chapter: side.id, side: true });
@@ -656,8 +659,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
     if (S.side) {
       const sc = B.chapterOf(S.side);
       // [story:k3] a side chapter left by the ROM's own way out (the ferry home lands off its area): the world map again, not done
-      if (sc && !B.done(sc, S) && sc.area && sc.area.length && c.ow.map && !inArea(sc.area, c.ow.map) && !c.ow.pending) { S.side = null; fx.push({ type: 'storyLeave', chapter: sc.id }); if (c.run) { c.ow = null; api.toWorld(false); } return; }
-      if (sc && !B.done(sc, S)) return;
+      if (sc && !B.done(sc, S) && sc.area && sc.area.length && c.ow.map && !inArea(sc.area, c.ow.map) && !c.ow.pending) { S.side = null; S.sideAt = null; fx.push({ type: 'storyLeave', chapter: sc.id }); if (c.run) { c.ow = null; api.toWorld(false); } return; }
+      if (sc && !B.done(sc, S)) { if (!c.ow.player.walk && !c.ow.pending) S.sideAt = { chapter: sc.id, map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir }; return; }
+      S.sideAt = null;
       if (sc && !S.done.includes(sc.id)) S.done.push(sc.id);
       S.side = null;
       fx.push({ type: 'chapter', chapter: S.chapterId, side: sc ? sc.id : null });
@@ -797,7 +801,9 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       else if (r === 'party' && c.run) { c.scene = 'party'; c.party = { cur: 0, hold: -1, from: 'ow' }; }
       else if (r === 'bag' && c.run && api.openBag) api.openBag();      // [ow-wild]
       else if (r === 'save' && c.run) { c.owNote = { text: api.word('saved') }; fx.push({ type: 'save' }); }
-      else if (r === 'world' && c.run) { S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir }; c.ow = null; api.toWorld(true); }
+      // [playtest:sides] the place is the main story's: WORLD MAP from inside a side story (MEW, 4-POINTS ISLE...) kept the side's map as it, so the
+      // next STORY / CONTINUE put the main chapter back at its start, or (a chapter with no start of its own) on the side story's island
+      else if (r === 'world' && c.run) { if (!S.side) S.at = { map: { ...c.ow.map }, x: c.ow.player.x, y: c.ow.player.y, dir: c.ow.player.dir }; c.ow = null; api.toWorld(true); }
       else if (r === 'title') { c.ow = null; c.scene = 'title'; c.cur = 0; if (c.run) c.saved = { run: clone(c.run), battle: null, at: 0 }; c.pre = null; }
       else if (r === 'howto' && api.openTv) api.openTv();               // (teachy) HOW TO PLAY: the run has no TEACHY TV
       else if (r === 'dex' && api.openDex) api.openDex();               // (dex) the POKeDEX

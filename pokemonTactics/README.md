@@ -396,6 +396,7 @@ node tools/pokemonTactics_stages_test.mjs            # stat stages: Growl / Scre
 node tools/pokemonTactics_story_island_test.mjs      # the next stage's node can always be gone to after a CONTINUE (Route 20, Route 44)
 node tools/pokemonTactics_story_gymbadge_test.mjs    # a Johto Gym won through one of its trainers gives its badge (Morty: Ecruteak's friend comes)
 node tools/pokemonTactics_story_oldplace_test.mjs    # an older save opens in its chapter's maps (Union Cave, Route 34, Morty, Blackthorn), not the bedroom
+node tools/pokemonTactics_story_sideplace_test.mjs   # side stories left halfway: the main story's place kept, the side story goes on where it was left (SEVII)
 node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_walk_test.mjs        # Viridian -> Mt. Moon walked: Route 22 rival, forest, gym (intro first), Route 3, Mt. Moon, fossil; the pocket line; refused step pushes back
 node tools/pokemonTactics_story_scene_test.mjs       # every story scene picture vs story.scene.golden.json (PNGs written to look at)
@@ -702,6 +703,13 @@ checks both and that no other file of the game writes the number.
   for the type), HEAVIEST, LIGHTEST, TALLEST, SMALLEST. A opens a Pokemon's entry: its picture, cry, number, name, category, height and weight
   and the ROM's own Pokedex text (SoulGold's in Johto, Ultra Violet's in Kanto); a Pokemon only seen shows ?? as the games do. RIGHT shows its
   AREA: the places on the zone's map whose wild tables hold it. RULES.md "The Pokedex". Test: `node tools/pokemonTactics_dex_test.mjs`.
+- **v1.1.19** (2026-12-18): side stories left halfway (the same hunt, side stories played out of order). MEW, 4-POINTS ISLE and BURIED ALIVE
+  open long before the main story gets near them. The START menu's WORLD MAP inside one saved the side story's map as the main story's place, so
+  the next STORY row or CONTINUE put the main chapter back at its start (the walking since lost) or, for a chapter with no start of its own, on
+  the side story's map. Now the main story's place is kept. And a side story walked again started over from its start: the SEVII trip left on
+  ONE ISLAND (WORLD MAP, or a save) came back at CINNABAR with BILL gone and the ferry asking for the TRI-PASS, so it could never be finished.
+  Now a side story goes on from where it was left (the place is kept in the save). Also checked: 4-POINTS ISLE played to its end right after
+  Cerulean, and the main story picks up where it was. Test: `node tools/pokemonTactics_story_sideplace_test.mjs`.
 
 ## v1
 
