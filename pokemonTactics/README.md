@@ -642,6 +642,13 @@ checks both and that no other file of the game writes the number.
   CHAPTER FIRST where a chapter of the story still to come walks there, else THE STORY IS NOT THIS WAY / THE WORLD MAP IS IN THE MENU (before the
   first Pokemon, the first line alone). Also checked in this hunt: random play from every Kanto chapter, later trainers never spotting the player,
   and every point of both stories having a STORY row or the next stage open. Test: `node tools/pokemonTactics_story_edge_test.mjs`.
+- **v1.1.11** (2026-12-18): Export save / Import save on a phone held upright (the owner, on Android: "Needs import and export save buttons on
+  vertical"). The header's pair is hidden up to 760 px wide (no room in its one row), so an upright phone had them only in OPTIONS. Now they have a
+  row of their own (`index.html` #saveRow) between the touch pad and the ROM line, 40 px tall, the same buttons and the same actions (a file plus a
+  save link; a file read back, the runs it replaces kept aside). `boot.js` fit() counts the row under the picture, so the picture gives it the room
+  and it never covers a control (checked at 320x568, 360x780, 375x667, 390x844, 412x917; 768x1024 and wider keep the header's pair only). In the
+  player's own touch layout the row follows the picture as the ROM line does and gives way to a control put there. Held sideways it stays hidden
+  (OPTIONS there). The save link shown in the note when there is no share sheet or clipboard now wraps instead of running off the screen.
 
 ## v1
 

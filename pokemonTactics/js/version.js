@@ -33,9 +33,11 @@
 // the ROM's own rows; it was unanswered, so he explained the BOULDERBADGE forever and the player could never walk again.
 // 1.1.10 = a step off a chapter's maps says why (soft-lock hunt): a route's end, a door or a YES that leaves the chapter's maps was refused with no
 // word; now NOT YET / FINISH THIS CHAPTER FIRST (a chapter to come walks there) or THE STORY IS NOT THIS WAY / THE WORLD MAP IS IN THE MENU.
+// 1.1.11 = Export save / Import save on a phone held upright (the owner: "Needs import and export save buttons on vertical"): a row of its own
+// between the touch pad and the ROM line; the header's pair stays for a wide window.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.10';
+export const GAME_VERSION = '1.1.11';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

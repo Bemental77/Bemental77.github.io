@@ -69,7 +69,7 @@ async function main() {
   const [inputMod, nav] = await Promise.all([import('../../pokemonarena/js/input.js').catch(() => ({})), import('../../pokemonarena/js/uinav.js').catch(() => ({}))]);
   const $ = (id) => document.getElementById(id);
   const canvas = $('hub'), ctx = canvas.getContext('2d', { alpha: false });
-  const els = { exportBtn: $('exportBtn'), importBtn: $('importBtn'), boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
+  const els = { exportBtn: $('exportBtn'), importBtn: $('importBtn'), exportRow: $('exportRowBtn'), importRow: $('importRowBtn'), saveRow: $('saveRow'), boot: $('boot'), bar: $('bar'), bootText: $('bootText'), err: $('error'), errTitle: $('errTitle'), errMsg: $('errMsg'), errDetail: $('errDetail'), retry: $('retry'), status: $('romStatus'), top: $('top'), padA: $('dpad'), padB: $('ab'), controls: $('controlsBtn'), live: $('live'), dialog: $('controlsDialog'), keys: $('keys'), note: $('note') };
   const hook = window.__tacticsHub = { state: 'boot', kind: null, error: null, version: GAME_VERSION };
   const dlog = createDebugLog({ now: () => performance.now() });           // THE DEBUG REPORT's rings (faults, console, input, frames)
   const input = typeof inputMod.createInput === 'function' ? inputMod.createInput({ storageKey: BINDINGS_KEY }) : null;
@@ -209,7 +209,12 @@ async function main() {
     const side = ready && !pc && !touchPad && kh.device !== 'touch' ? sideRoomNow() : null, beside = !!(side && side.side);
     khPlace(pc ? 'full' : beside ? 'side' : 'below');
     padLayout.clear();
-    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: ready ? (touchPad ? Math.max(44, stackBelow(window, [els.status])) : stackBelow(window, beside ? [els.status] : [els.status, els.keys])) : 0 });
+    // the lines under the picture: the ROM line, the save row (upright only: it is measured as the layout it is in, so a turn of the phone that changes
+    // the layout lays the page out once more), the keys list
+    const hintNow = () => (ready ? (touchPad ? Math.max(44, stackBelow(window, [els.status])) + stackBelow(window, [els.saveRow]) : stackBelow(window, beside ? [els.status, els.saveRow] : [els.status, els.saveRow, els.keys])) : 0);
+    const lay0 = body.dataset.layout + '/' + body.dataset.pad;
+    hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: hintNow() });
+    if (body.dataset.layout + '/' + body.dataset.pad !== lay0) hook.scale = fitPicture({ doc: document, win: window, canvas, top: els.top, padA: els.padA, padB: els.padB, touchPad, hint: hintNow() });
     if (beside) { canvas.style.width = side.scale.cssW + 'px'; canvas.style.height = side.scale.cssH + 'px'; hook.scale = side.scale; }
     // (v2 playtest) the touch pad's hint: the pad's ROM line keeps a fixed height (index.html) and the picture leaves it
     if (pc) {
@@ -358,8 +363,9 @@ async function main() {
   }
   els.controls.addEventListener('click', (e) => { openControls(); if (e.detail > 0 && !dialogOpen) focusCanvas(); });
   // (the save-link patch) the page's Export save / Import save: the same as OPTIONS > EXPORT SAVE / IMPORT SAVE (export also gives the save link)
-  if (els.exportBtn) els.exportBtn.addEventListener('click', () => { if (camp) { exportSave(); draw(); } });
-  if (els.importBtn) els.importBtn.addEventListener('click', () => { if (camp) importSave(); });
+  // the header's pair (a wide window) and the save row's (a phone held upright: index.html #saveRow) do the same
+  for (const b of [els.exportBtn, els.exportRow]) if (b) b.addEventListener('click', () => { if (camp) { exportSave(); draw(); } });
+  for (const b of [els.importBtn, els.importRow]) if (b) b.addEventListener('click', () => { if (camp) importSave(); });
 
   /* ---- the saves (localStorage, keys under 'tactics.'):
    *   tactics.campaign.v1  the campaign (progress.js schema 2; a schema-1 save is migrated on load): the run (starter, roster with carried HP, stages

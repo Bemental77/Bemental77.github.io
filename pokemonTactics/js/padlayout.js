@@ -272,7 +272,7 @@ const px = (v) => parseFloat(v) || 0;
 export function createPadLayout({ doc, win, storage = null, words, refit = () => {}, onEditing = () => {}, blocked = () => false } = {}) {
   const W = words;
   const $ = (id) => doc.getElementById(id);
-  const body = doc.body, canvas = $('hub'), top = $('top'), status = $('romStatus');
+  const body = doc.body, canvas = $('hub'), top = $('top'), status = $('romStatus'), saveRow = $('saveRow');
   const els = {}; for (const id of ITEMS) els[id] = ITEM_IDS[id].map($).filter(Boolean);
   const read = () => { try { return storage ? storage.getItem(PAD_LAYOUT_KEY) : null; } catch (_e) { return null; } };
   const loaded = parseStore(read());
@@ -291,6 +291,7 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
     for (const b of buttons()) for (const p of ['left', 'top', 'width', 'height', 'font-size', 'border-radius', 'opacity', 'display']) b.style.removeProperty(p);   // (display: R1's hidden control, so measure() sees it)
     if (canvas) for (const p of ['left', 'top']) canvas.style.removeProperty(p);
     if (status) for (const p of ['left', 'top', 'width', 'visibility']) status.style.removeProperty(p);
+    if (saveRow) for (const p of ['left', 'top', 'width', 'visibility']) saveRow.style.removeProperty(p);
   }
 
   /* ---- measuring the standard layout as the stylesheet just laid it out ---- */
@@ -378,12 +379,18 @@ export function createPadLayout({ doc, win, storage = null, words, refit = () =>
     if (rects.pic && canvas && !canvas.hidden) {
       const p = rects.pic;
       canvas.style.left = snapPx(p.left) + 'px'; canvas.style.top = snapPx(p.top) + 'px'; canvas.style.width = snapPx(p.w) + 'px'; canvas.style.height = snapPx(p.h) + 'px';
-      if (status) {
-        status.style.left = Math.round(p.left) + 'px'; status.style.top = Math.round(p.top + p.h + 4) + 'px'; status.style.width = Math.round(p.w) + 'px'; status.style.visibility = '';
-        // the ROM line under the picture gives way to a control the player put there (never text under a button)
-        const sr = status.getBoundingClientRect(), sb = { left: sr.left, top: sr.top, w: sr.width, h: sr.height };
-        if (sr.bottom > st.area.vh || ITEMS.some((id) => rects.items[id] && near(sb, rects.items[id], 0))) status.style.visibility = 'hidden';
-      }
+      // under the picture: the save row first (upright on a phone: index.html #saveRow), then the ROM line; each gives way to a control the player put
+      // there or to the screen's edge (never text or a button under a button)
+      let under = p.top + p.h + 4;
+      const follow = (el) => {
+        if (!el || !vis(el)) return;
+        el.style.left = Math.round(p.left) + 'px'; el.style.top = Math.round(under) + 'px'; el.style.width = Math.round(p.w) + 'px'; el.style.visibility = '';
+        const r = el.getBoundingClientRect(), b = { left: r.left, top: r.top, w: r.width, h: r.height };
+        if (r.bottom > st.area.vh || ITEMS.some((id) => rects.items[id] && near(b, rects.items[id], 0))) el.style.visibility = 'hidden';
+        else under = r.bottom + 4;
+      };
+      follow(saveRow);
+      follow(status);
     }
     if (ed) sync();
   }
