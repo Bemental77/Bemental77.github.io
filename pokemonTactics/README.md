@@ -746,6 +746,10 @@ checks both and that no other file of the game writes the number.
   under their name. Guess their favorite day from the ROM's day list and they give you their item (Sharp Beak, Silk Scarf, Black Belt, Hard
   Stone, Poison Barb, Spell Tag, Magnet), once. Every line is the ROM's own. RULES.md "The Weekday family". Test:
   `node tools/pokemonTactics_weekday_test.mjs`.
+- **v1.1.27** (2026-12-18): the NAME RATER and the MOVE DELETER. Goldenrod City (Lavender Town in Kanto) has a NAME RATER row: pick a
+  Pokémon and type it a new nickname. Blackthorn City (Fuchsia City in Kanto) has a MOVE DELETER row: pick a Pokémon and one of its moves to
+  forget, any move, HMs too. Every line is the ROM's own. RULES.md "The Name Rater and the Move Deleter". Test:
+  `node tools/pokemonTactics_services_test.mjs`.
 
 ## v1
 

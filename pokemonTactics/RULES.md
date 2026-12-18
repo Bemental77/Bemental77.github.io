@@ -1348,6 +1348,22 @@ road the ROM's notice names (`0x3BFEB7`: "Monday, Monica / Route 40 ..."). `js/w
 
 Test: `node tools/pokemonTactics_weekday_test.mjs`.
 
+## The Name Rater and the Move Deleter (2026-12-18, v1.1.27; owner: "get to fucking work there is so fucking much to add")
+
+The ROMs' two houses that change a Pokemon you already have: a NAME RATER row (Goldenrod City; Lavender Town in Kanto) and a MOVE DELETER row
+(Blackthorn City; Fuchsia City in Kanto). `js/services.js`; the talk is drawn in the DAY-CARE's windows, the new name typed in the nickname entry.
+
+| | Rule | Source |
+|---|---|---|
+| Name Rater | his intro, "Which POKeMON should I rate?", the party, his offer ("... a better name?"); YES opens the nickname entry (10 letters); a new name: his "better name" line; the same name, or none typed: his "same" line; NO or B: his goodbye | SoulGold v1.1.1 and Ultra Violet's scripts; every line the ROM's |
+| The name | the species' own name, or an empty name, takes the nickname off | **site choice** |
+| Move Deleter | his intro, the party, "Which move should be forgotten?" with the Pokemon's moves and CANCEL, his "Hm! ... forget?" line; YES: the move is gone, his "done" line; a Pokemon that knows one move: his "only one move" line | the ROMs' scripts |
+| Which moves | any move, HMs too (SoulGold's line that keeps Surf is not used) | **site choice** |
+| PP | the moves kept keep their PP | **site choice** |
+| The save | the member's own nickname and move list, as before (no new field) | |
+
+Test: `node tools/pokemonTactics_services_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1381,6 +1397,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.24**: the DAY-CARE ("The Day Care"; no rule changes in battle).
 - **v1.1.25**: FRIENDSHIP ("Friendship"): a friendship evolution waits for the Pokemon's friendship, not level 20 ("Promotion").
 - **v1.1.26**: the WEEKDAY FAMILY ("The Weekday family"; no rule changes in battle).
+- **v1.1.27**: the NAME RATER and the MOVE DELETER ("The Name Rater and the Move Deleter"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
