@@ -754,6 +754,9 @@ checks both and that no other file of the game writes the number.
   blue at night (menus and the message box keep their colours). Eevee becomes Espeon by day and Umbreon at night, and the other SoulGold
   evolutions that ask for a time (Gligar, Sneasel, Riolu, Budew, Chingling, Happiny and the rest) wait for it. Kanto has no clock and is unchanged.
   RULES.md "Day and night". Test: `node tools/pokemonTactics_daynight_test.mjs`.
+- **v1.1.29** (2026-12-18): the HALL OF FAME's records. Each time you enter the Hall of Fame your party is recorded, and every Pokémon Center
+  gets the PC's HALL OF FAME row: look back at each record ("Hall of Fame No. 1" in the ROM's words), each Pokémon with its level. RULES.md "The
+  Hall of Fame". Test: `node tools/pokemonTactics_fame_test.mjs`.
 
 ## v1
 

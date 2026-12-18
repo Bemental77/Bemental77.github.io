@@ -1377,6 +1377,20 @@ same block that already picks the ROM's wild tables. `js/daynight.js`.
 
 Test: `node tools/pokemonTactics_daynight_test.mjs`.
 
+## The Hall of Fame (2026-12-18, v1.1.29; owner: "get to fucking work there is so fucking much to add")
+
+Each time the story reaches the Hall of Fame (the `hall-of-fame` beat, both zones), the party that entered it is recorded; every Pokemon Center
+then has the PC's HALL OF FAME row (FireRed's PC option), which shows the records again. `js/fame.js`.
+
+| | Rule | Source |
+|---|---|---|
+| The record | the party (at most 6): each Pokemon's species, level and name; the newest 50 kept | FireRed's HALL_OF_FAME_MAX_TEAMS (50) |
+| The row | at every Pokemon Center once there is a record, named by the ROM ("Hall of Fame"; Ultra Violet "HALL OF FAME") | SoulGold v1.1.1 / Ultra Violet text |
+| The viewer | "Hall of Fame No. n" (the ROM's line), the Pokemon's front picture, its name and level, the party's icons; LEFT / RIGHT, A or a tap: the Pokemon; UP / DOWN or L / R: the record; B: back | **site choice** (drawn in the credits' look; the ROM's own screen is not run) |
+| The save | `run.hof`: [{ mons: [{ species, level, name }] }] | **site choice** |
+
+Test: `node tools/pokemonTactics_fame_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1412,6 +1426,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.26**: the WEEKDAY FAMILY ("The Weekday family"; no rule changes in battle).
 - **v1.1.27**: the NAME RATER and the MOVE DELETER ("The Name Rater and the Move Deleter"; no rule changes in battle).
 - **v1.1.28**: DAY AND NIGHT ("Day and night"): a time-of-day evolution waits for its time ("Promotion").
+- **v1.1.29**: the HALL OF FAME's records ("The Hall of Fame"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

@@ -39,6 +39,7 @@
 
 import { levelUpMoves } from './units.js';
 import { limitFor, DEPLOY_MAX } from './deploy_limit.js';   // [deploy5]
+import { fameOk } from './fame.js';                           // (fame)
 
 export const SAVE_SCHEMA = 10;                              // 5 = the story (run.story); [mart] 6 = money, the PC box, nicknames, the dex, Repel steps, the last Center; 7 = stage ids, play time, result screens (saves track); 8 = the Route 22 / Johto friend stage order (story track)
 //                                                             9 = [ow-wild] a wild battle may be an overworld encounter (battle.owf) and a story state may keep its wild-step state (S.wild);
@@ -433,6 +434,7 @@ function okCatchFields(pack, run, world) {
   }
   if (run.eggs !== undefined && !(Array.isArray(run.eggs) && run.eggs.length <= 6 && run.eggs.every((e) => e && isInt(e.species, 1, 65535) && !!pack.species[e.species] && isInt(e.left, 1, 1e9)))) return false;   // (daycare) the Eggs carried
   if (run.wk !== undefined && !isInt(run.wk, 0, 127)) return false;            // (weekday) the Weekday family's gifts given (weekday.js; optional): one bit each
+  if (run.hof !== undefined && !fameOk(run.hof)) return false;                // (fame) the Hall of Fame's records (fame.js; optional)
   if (run.dex !== undefined && !validDex(pack, run.dex)) return false;
   if (run.repel !== undefined && !isInt(run.repel, 0, REPEL_MAX)) return false;
   if (run.center !== undefined && (typeof run.center !== 'string' || (world && !world.ids.includes(run.center)))) return false;
