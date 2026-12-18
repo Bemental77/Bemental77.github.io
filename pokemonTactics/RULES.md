@@ -1051,7 +1051,7 @@ evolving!" and the member stays as it was (as in the ROM). A or START skips the 
 Which evolution is offered when (promote.js; SoulGold method numbers, the Kanto zone's FireRed methods mapped the same way):
 - **LEVEL** (a level-up evolution with a level): at every level-up at or above that level. Its other ROM conditions (Tyrogue's Attack vs Defense,
   gender ...) are not checked: every form the level allows is offered and the player chooses.
-- **FRIEND** (a level-up evolution with no level: friendship, time of day, a known move, a place, beauty): at every level-up at or above **level 20**. (v1.1.25, "Friendship") One that asks for friendship (SoulGold's condition [3, 160]; FireRed's 220) is offered at a level-up once the member's own friendship reaches that number, at any level, and never before.
+- **FRIEND** (a level-up evolution with no level: friendship, time of day, a known move, a place, beauty): at every level-up at or above **level 20**. (v1.1.25, "Friendship") One that asks for friendship (SoulGold's condition [3, 160]; FireRed's 220) is offered at a level-up once the member's own friendship reaches that number, at any level, and never before. (v1.1.28, "Day and night") In Johto, one that asks for a time of day (SoulGold's condition [1, t] / [2, t]: Espeon by day, Umbreon at night) is offered only at that time, by the device's clock; this holds for a level, item or held-item evolution with such a condition too.
   A held-item condition in the ROM entry is kept (the member must hold that item, which is used up).
 - **TRADE**: with a held item in the ROM entry, at a level-up while holding it (the item is used up); without one, at every level-up at or above
   **level 36** (there is no second player to trade with).
@@ -1326,7 +1326,7 @@ table gives 50 to Pichu, for one). progress.js `friendOf` / `friendAdd`, promote
 | A level gained | +5 below 100, +3 below 200, +2 from 200 (not in the Day-Care) | pokeemerald `sFriendshipEventModifiers` |
 | Walking | each road walked on the world map is 128 steps: each party member +1, half the time | pokeemerald (every 128 steps, `Random() & 1`); **site choice** (a road is 128 steps) |
 | A faint | a member down at the end of a won battle: -1, or -5 / -5 / -10 when the strongest foe was 30+ levels above it | pokeemerald `AdjustFriendshipOnBattleFaint` (the foe that knocked it out; **site choice**: the strongest foe) |
-| Friendship evolutions | Pichu, Cleffa, Igglybuff, Golbat, Chansey, Togepi, Johto's Eevee (Espeon, Umbreon, Sylveon), ...: offered at a level-up once friendship reaches the ROM's number (SoulGold: its condition, 160; Ultra Violet: FireRed's 220), at any level; their other conditions (the time of day, a Fairy move) are not checked, as before (the player chooses) | ROM; "Promotion" |
+| Friendship evolutions | Pichu, Cleffa, Igglybuff, Golbat, Chansey, Togepi, Johto's Eevee (Espeon, Umbreon, Sylveon), ...: offered at a level-up once friendship reaches the ROM's number (SoulGold: its condition, 160; Ultra Violet: FireRed's 220), at any level; a Fairy move is not checked, as before (the player chooses); the time of day is ("Day and night") | ROM; "Promotion" |
 | The raters | the first Pokemon rated in the ROM's seven lines (0; 1-49; 50-99; 100-149; 150-199; 200-254; 255): Johto at Goldenrod City (SoulGold `0x2DCF6B` ..), Kanto by DAISY in Pallet Town (FireRed's "Your POKeMON grow to love you ...", `0x18D9A5`, her lines `0x18DA16` ..); the row's word FRIENDSHIP is the site's | ROM lines |
 | An older save | its Pokemon start at their species' base friendship | **site choice** |
 
@@ -1364,6 +1364,19 @@ The ROMs' two houses that change a Pokemon you already have: a NAME RATER row (G
 
 Test: `node tools/pokemonTactics_services_test.mjs`.
 
+## Day and night (2026-12-18, v1.1.28; owner: "get to fucking work there is so fucking much to add")
+
+Johto's clock is the device's: SoulGold's time of day (`wild_ow.js` timeOfDay: morning 4:00-9:59, day 10:00-19:59, night 20:00-3:59), the
+same block that already picks the ROM's wild tables. `js/daynight.js`.
+
+| | Rule | Source |
+|---|---|---|
+| The light | outdoors in Johto (a town, a city, a route, the sea: the map header's type), the map, its people and the player are drawn in the time's light: morning warm, day as the ROM draws it, night dark blue; the message box and every menu keep their colours; indoors, caves and Kanto keep the ROM's colours | **site choice** (the ROM's own lighting code is not run; the colours are this site's) |
+| Evolutions | a SoulGold evolution with a time-of-day condition is offered only at that time: Espeon, Lucario, Roselia, Tyrantrum, Happiny's Chansey by day or morning; Umbreon, Chimecho, Gliscor, Weavile, Aurorus at night; Dewott, Bergmite, Dartrix, Rockruff, Cosmoem take the form of the time; an evening condition (the dusk Rockruff) is not checked (the ROM's wild tables have no evening) | SoulGold v1.1.1's evolution table: condition `[1, t]` the time is t, `[2, t]` it is not (INFERRED from the species that carry them) |
+| Kanto | none: Ultra Violet (FireRed) has no clock | |
+
+Test: `node tools/pokemonTactics_daynight_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1398,6 +1411,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.25**: FRIENDSHIP ("Friendship"): a friendship evolution waits for the Pokemon's friendship, not level 20 ("Promotion").
 - **v1.1.26**: the WEEKDAY FAMILY ("The Weekday family"; no rule changes in battle).
 - **v1.1.27**: the NAME RATER and the MOVE DELETER ("The Name Rater and the Move Deleter"; no rule changes in battle).
+- **v1.1.28**: DAY AND NIGHT ("Day and night"): a time-of-day evolution waits for its time ("Promotion").
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

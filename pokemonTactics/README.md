@@ -750,6 +750,10 @@ checks both and that no other file of the game writes the number.
   Pokémon and type it a new nickname. Blackthorn City (Fuchsia City in Kanto) has a MOVE DELETER row: pick a Pokémon and one of its moves to
   forget, any move, HMs too. Every line is the ROM's own. RULES.md "The Name Rater and the Move Deleter". Test:
   `node tools/pokemonTactics_services_test.mjs`.
+- **v1.1.28** (2026-12-18): DAY AND NIGHT. Johto follows your device's clock: outdoors the map is drawn in morning light, plain by day, and dark
+  blue at night (menus and the message box keep their colours). Eevee becomes Espeon by day and Umbreon at night, and the other SoulGold
+  evolutions that ask for a time (Gligar, Sneasel, Riolu, Budew, Chingling, Happiny and the rest) wait for it. Kanto has no clock and is unchanged.
+  RULES.md "Day and night". Test: `node tools/pokemonTactics_daynight_test.mjs`.
 
 ## v1
 

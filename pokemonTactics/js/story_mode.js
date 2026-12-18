@@ -956,6 +956,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, secti
       if (c.owCredits) v.owCredits = creditsView(c, api);           // [credits]
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
+      if (engine === 'emer' && OUTDOORS.includes(mapType(c.ow.map))) v.owTint = timeOfDay(api.hour ? api.hour() : 12);   // (daynight) Johto outdoors
       v.replaying = !!c.replay;
     }
     if (c.scene === 'chron' && c.chron) {

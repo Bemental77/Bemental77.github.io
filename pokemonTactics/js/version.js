@@ -61,9 +61,10 @@
 // 1.1.25 = FRIENDSHIP: each Pokemon's own (levels, walking, faints), the friendship evolutions at the ROM's number, Goldenrod's checker and DAISY.
 // 1.1.26 = the WEEKDAY FAMILY: SoulGold's seven siblings on their roads, the ROM's day list, their items.
 // 1.1.27 = the NAME RATER and the MOVE DELETER: a new nickname, a move forgotten, in the ROMs' own lines.
+// 1.1.28 = DAY AND NIGHT: Johto's light by the device's hour outdoors; SoulGold's time-of-day evolutions (Espeon by day, Umbreon at night).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.27';
+export const GAME_VERSION = '1.1.28';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

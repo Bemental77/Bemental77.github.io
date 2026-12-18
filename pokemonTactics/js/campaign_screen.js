@@ -35,6 +35,7 @@ import { drawTv } from './tv_screen.js';                              // (teachy
 import { drawDex } from './dex_screen.js';                            // (dex) the POKeDEX
 import { drawDayCare } from './daycare_screen.js';                    // (daycare) the DAY-CARE
 import { drawPcBox } from './pcbox_screen.js';                       // (pc) the PC's boxes
+import { tintFrame } from './daynight.js';                           // (daynight) the Johto overworld's light
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
@@ -70,7 +71,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   }
   function story(f, v) {
     const A = artOf();
-    if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null });
+    const light = Number.isInteger(v.owTint) ? (fr) => tintFrame(fr.rgba, v.owTint) : null;   // (daynight) the map's light, under the boxes
+    if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null, light });
     else if (v.scene === 'card' && v.worldBg) worldMap(f, { ...v.worldBg, tick: v.tick });   // [v2] a card that leads to the world map: drawn over it
     if (v.scene === 'card' && v.card) A.card(f, v.card);
     if (v.scene === 'ow') {
