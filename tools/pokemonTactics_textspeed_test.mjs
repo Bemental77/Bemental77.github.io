@@ -50,6 +50,28 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   c.eq(C.init({ seed: 1, btn: 'zz' }).btn, 'normal', 'anything else: NORMAL');
 }
 
+/* ---- 1c. FRAME: SoulGold's twenty window frames (frames_rom.js) ---- */
+{
+  const { readFrames, FRAME_ROM } = await tmod('frames_rom.js');
+  const F = readFrames(G.kit.rom);
+  c.ok(F && F.length === 20 && F.every((x) => x.tiles.length === 9), 'the ROM\'s 20 window frames read (9 tiles each)', J(F && F.length));
+  let m = C.init({ seed: 1 });
+  const k = C.view(m).title.menu.rows.findIndex((r) => r.id === 'options'); m.cur = k; m = C.press(m, 'a').model;
+  const rows = C.view(m).title.menu.rows, fi = rows.findIndex((r) => r.id === 'frame');
+  c.ok(fi >= 0 && rows[fi].label === word('frameClassic'), 'OPTIONS has FRAME, on CLASSIC (the site\'s own ring)', J(rows.map((r) => r.label)));
+  m.opt = fi;
+  let r = C.press(m, 'right'); c.ok(r.model.frame === 1 && r.effects.some((e) => e.type === 'frame' && e.value === 1), 'RIGHT: TYPE 1 (saved by the page)', J(r.effects));
+  c.eq(C.view(r.model).title.menu.rows[fi].label, word('frameType', { n: 1 }), 'the row says so');
+  c.eq(C.press(m, 'left').model.frame, FRAME_ROM.count, 'LEFT from CLASSIC: TYPE 20 (wrapping)');
+  // the menu window's top-left corner is the frame's tile 0, pixel for pixel
+  const t5 = { ...m, frame: 5 }, fr = G.render(t5).rgba, g = C.view(t5).title.menu, T = F[4].tiles[0];
+  let same = true; for (let y = 0; y < 6 && same; y++) for (let x = 0; x < 6 && same; x++) { const o = ((g.y - 8 + y) * 240 + g.x - 8 + x) * 4, q = (y * 8 + x) * 4; if (T[q + 3] && (fr[o] !== T[q] || fr[o + 1] !== T[q + 1] || fr[o + 2] !== T[q + 2])) same = false; }
+  c.ok(same, 'TYPE 5: the window\'s corner is the ROM frame\'s own tile');
+  c.ok(G.render(m).rgba.some((v, i) => v !== fr[i]), 'and the picture differs from CLASSIC');
+  c.eq(C.init({ seed: 1, frame: 7 }).frame, 7, 'the page hands the kept frame back');
+  c.eq(C.init({ seed: 1, frame: 99 }).frame, 0, 'anything else: CLASSIC');
+}
+
 /* ---- 2. the overworld's letters ---- */
 {
   const d = makeDriver(G);

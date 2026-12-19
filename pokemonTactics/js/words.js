@@ -386,6 +386,8 @@ export const WORDS = Object.freeze({
   victory: 'VICTORY',                     // the end-of-stage banner and the EXP screen's header (FE's map-clear banner)
   foesLeft: 'FOES LEFT {n}',              // the loss summary (F80)
   rivalName: 'RIVAL',                     // the rival's name when the ROM's own spelling of it cannot be read (the ROM writes it as a placeholder)
+  frameClassic: 'FRAME CLASSIC',          // [frame] OPTIONS > FRAME: the site's own window ring, or SoulGold's TYPE 1..20
+  frameType: 'FRAME TYPE {n}',
   btnNormal: 'BUTTONS NORMAL',           // [options] the games' BUTTON MODE: NORMAL, or L=A (L does what A does)
   btnLA: 'BUTTONS L=A',
   txtSlow: 'TEXT SLOW',                   // [options] the games' TEXT SPEED: SLOW / MID / FAST (the overworld's letters)

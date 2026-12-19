@@ -24,6 +24,7 @@ import { createDexRom } from './dex_rom.js';   // (dex)
 import { createBadgeArt } from './badges_rom.js';   // (card)
 import { createBagArt } from './bag_rom.js';   // [bag-rom]
 import { createSlotArt } from './slots.js';   // (slots)
+import { createFrameArt } from './frames_rom.js';   // [frame]
 import { createPcRom } from './pcbox_rom.js';         // (pc) the PC's ROM wallpapers and words
 import { buildKit, buildGame, quickRoster, buildCampaignStage, buildWildStage, buildTrainerStage, owBattleField, buildUvKit, fillPlayer, foeNameOf } from './game.js';
 import { encounterSong } from './audio.js';                 // (ow-sight) SoulGold's trainer encounter music
@@ -242,7 +243,15 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   // on a keyboard (G.setHelp); null = none (a touch screen, a controller, every Node test that does not ask for them)
   let help = null;
   const setHelp = (x) => { help = x && typeof x === 'object' ? { keys: x.keys && typeof x.keys === 'object' ? { a: String(x.keys.a || ''), start: String(x.keys.start || '') } : null, note: !!x.note } : null; };
-  const render = (c) => { const s = C.stage(c); return screen.render(TV.attach(c, C.view(c)) /* (teachy) */, s ? s.game.screen : null, slot.view(), help); };
+  // [frame] OPTIONS > FRAME: SoulGold's twenty window frames (frames_rom.js) round every window the tactics screens draw (each zone's ui); 0 = the
+  // site's own ring. The frame of the model being drawn is the one used (render sets it).
+  const FRAMES = createFrameArt(kit.rom);
+  let frameNow = 0;
+  for (const u of new Set([kit.ui, ...Object.values(regions || {}).map((z) => z && z.ui)].filter(Boolean))) {
+    const base = u.drawWindow, draw = FRAMES.drawWindow(base, (u.TEXT && u.TEXT.white) || [255, 255, 255]);
+    u.drawWindow = (f, x, y, w, h, o) => (frameNow ? draw(f, frameNow, x, y, w, h, o) : base(f, x, y, w, h, o));
+  }
+  const render = (c) => { frameNow = c && Number.isInteger(c.frame) ? c.frame : 0; const s = C.stage(c); return screen.render(TV.attach(c, C.view(c)) /* (teachy) */, s ? s.game.screen : null, slot.view(), help); };
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };
   /** progress.js decodeSave's world argument: the node ids, the start, each stage's node, which nodes hold wild battles. */
