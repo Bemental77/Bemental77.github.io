@@ -94,6 +94,19 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   r = C.press({ ...m, opt: ai }, 'a'); c.ok(r.model.auto === 'on' && r.effects.some((e) => e.type === 'autorun' && e.value === 'on'), 'A: AUTORUN ON (saved by the page)', J(r.effects));
   c.eq(C.view(r.model).title.menu.rows[ai].label, word('autoOn'), 'the row says ON');
   c.eq(C.init({ seed: 1, auto: 'on', mono: true }).auto + '/' + C.init({ seed: 1, auto: 'on', mono: true }).mono, 'on/true', 'the page hands both back');
+  // [bagdark] BAG UI: SoulGold's Battle/Bag UI LIGHT / DARK, after the battle SPEED as in its menu
+  const di = ids.indexOf('dark');
+  c.ok(di > ids.indexOf('gxSpeed') && rows[di].label === word('bagLight'), 'BAG UI follows SPEED, on LIGHT', J(ids));
+  r = C.press({ ...m, opt: di }, 'right'); c.ok(r.model.dark === true && r.effects.some((e) => e.type === 'bagDark' && e.value === true), 'RIGHT: DARK (saved by the page)', J(r.effects));
+  c.eq(C.view(r.model).title.menu.rows[di].label, word('bagDark'), 'the row says DARK');
+  c.eq(C.init({ seed: 1, dark: true }).dark, true, 'the page hands it back');
+  { const o = C.press({ ...m, opt: di }, 'select').model, gd = C.view(o).title.guide; c.ok(gd && !gd.rom && gd.lines[0] === word('guideDark'), 'its guide: the site\'s own line (SoulGold\'s also names the battle boxes)'); }
+  // [owspeed] OW SPEED 1x..4x, after AUTORUN as in its menu
+  const oi = ids.indexOf('ows');
+  c.ok(oi === ids.indexOf('auto') + 1 && rows[oi].label === word('owSpeed', { n: 1 }), 'OW SPEED follows AUTORUN, on 1x', J(ids));
+  r = C.press({ ...m, opt: oi }, 'left'); c.ok(r.model.ows === 4 && r.effects.some((e) => e.type === 'owSpeed' && e.value === 4), 'LEFT: 4x (wrapping; saved by the page)', J(r.effects));
+  c.eq(C.press(r.model, 'a').model.ows, 1, 'A: 1x again');
+  c.eq([C.init({ seed: 1, ows: 3 }).ows, C.init({ seed: 1, ows: 9 }).ows], [3, 1], 'the page hands it back; anything else: 1x');
   // the guide: SELECT opens the ROM's description of the row under the cursor
   const L = G.kit.lines;
   for (const [id, key] of [['tspd', 'optTextSpeed'], ['gxAnim', 'optBattleScene'], ['stereo', 'optSound'], ['btn', 'optButton'], ['frame', 'optFrame'], ['auto', 'optAutorun'], ['back', 'optClose']]) {
@@ -135,6 +148,21 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     c.eq(stepWith('off', true), RUN_FRAMES, 'AUTORUN OFF: B held runs');
     c.eq(stepWith('on', false), RUN_FRAMES, 'AUTORUN ON: a held direction runs');
     c.eq(stepWith('on', true), WALK_FRAMES, 'AUTORUN ON: B held walks');
+    // [owspeed] OW SPEED: n frames of the overworld a tick; R held plays it at 1x
+    const ticksFor = (ows, r) => {
+      for (const dir of ['down', 'up', 'left', 'right']) {
+        d.c = { ...clone(base), ows }; d.tick(1, { b: false, start: false, r, dir });
+        if (!d.c.ow || !d.c.ow.player.walk) continue;
+        let n = 1; while (n < 100 && d.c.ow.player.walk) { d.tick(1, { b: false, start: false, r, dir: null }); n++; }
+        return n;
+      }
+      return null;
+    };
+    const t1 = ticksFor(1, false), t4 = ticksFor(4, false), t4r = ticksFor(4, true), t2 = ticksFor(2, false);
+    c.ok(t1 >= WALK_FRAMES - 1 && t1 <= WALK_FRAMES + 1, 'OW SPEED 1x: a step takes its ROM frames', J(t1));
+    c.ok(Math.abs(t2 - WALK_FRAMES / 2) <= 1, 'OW SPEED 2x: half the ticks', J(t2));
+    c.ok(Math.abs(t4 - WALK_FRAMES / 4) <= 1, 'OW SPEED 4x: a quarter of the ticks', J(t4));
+    c.eq(t4r, t1, 'R held: 1x');
     d.c = base;
   }
   // a ROM text box in the overworld: FireRed's catching demonstration's "what" line (script_ops_frlg.js catchDemo.text), as the town prints any

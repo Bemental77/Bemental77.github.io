@@ -16,6 +16,10 @@
 import { decompressAny, smolTilemapDecode, renderTilemap } from '../../pokemonarena/js/gfxcodec.js';
 
 export const BAG_ROM = Object.freeze({ tiles: 0x6a1ea0, front: 0x6a1df0, back: 0x6a1b2c, frontPal: 0x6a2210, backPal: 0x6a1814, bag: 0x6a2744, bagPal: 0x6a2270 });
+// [bagdark] the hack's Battle/Bag UI DARK: the same bag code's second literal pool (0x18CB80..0x18CBB8) loads one of four window palettes, the light
+//   pair 0x6A21D0 / 0x6A2210 or the dark pair 0x6A2150 / 0x6A2190 (the player's: 0x6A2190, dark grey windows); each is followed by its text
+//   palette (+0x20): colour 1 the letters, colour 2 their shadow (light: black on 0xD0D0C8; dark: white on 0x707888)
+export const BAG_DARK_PAL = 0x6a2190;
 export const BAG_FRAMES = 6;
 const W = 240, H = 160;
 
@@ -69,10 +73,22 @@ export function readBagFrames(rom, at = BAG_ROM) {
   return out;
 }
 
+/** [bagdark] the bag's letters: the window palette's text palette (+0x20), colour 1 and 2 -> { fg, shadow } ([r,g,b] each), or null */
+export function readBagText(rom, dark = false) {
+  const at = (dark ? BAG_DARK_PAL : BAG_ROM.frontPal) + 0x20;
+  if (!rom || rom.length < at + 32) return null;
+  const p = pal16(rom, at);
+  return { fg: p[1], shadow: p[2] };
+}
+
 export function createBagArt(rom) {
-  let scr, frames;
+  let scr, dk, frames, txt = {};
   return {
-    screen() { if (scr === undefined) { try { scr = readBagScreen(rom); } catch (_e) { scr = null; } } return scr; },
+    screen(dark = false) {
+      if (dark) { if (dk === undefined) { try { dk = readBagScreen(rom, { ...BAG_ROM, frontPal: BAG_DARK_PAL }); } catch (_e) { dk = null; } } return dk; }
+      if (scr === undefined) { try { scr = readBagScreen(rom); } catch (_e) { scr = null; } } return scr;
+    },
+    text(dark = false) { const k = dark ? 'd' : 'l'; if (!(k in txt)) { try { txt[k] = readBagText(rom, dark); } catch (_e) { txt[k] = null; } } return txt[k]; },
     bag(k) { if (frames === undefined) { try { frames = readBagFrames(rom); } catch (_e) { frames = null; } } return frames ? frames[((k | 0) % BAG_FRAMES + BAG_FRAMES) % BAG_FRAMES] : null; },
   };
 }

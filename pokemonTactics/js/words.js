@@ -439,6 +439,11 @@ export const WORDS = Object.freeze({
   autoOff: 'AUTORUN OFF',
   sndStereo: 'SOUND STEREO',              // [optguide] SoulGold's SOUND: MONO / STEREO
   sndMono: 'SOUND MONO',
+  owSpeed: 'OW SPEED {n}x',               // [owspeed] SoulGold's OW SPEED 1x..4x
+  guideOws: 'Sets how fast the overworld moves. Hold R for 1x.',
+  bagLight: 'BAG UI LIGHT',               // [bagdark] SoulGold's Battle/Bag UI: the bag's screen LIGHT / DARK
+  bagDark: 'BAG UI DARK',
+  guideDark: 'Light uses the standard Bag screen. Dark uses the dark Bag screen.',
   guideHint: 'SELECT: HELP',              // [optguide] the guide: SELECT opens it; the site's own rows' lines
   guideControls: 'Sets which keys and touch buttons do what.',
   guideSpeed: 'Sets how fast battles on the map play out.',

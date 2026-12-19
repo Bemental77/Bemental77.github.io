@@ -824,6 +824,9 @@ checks both and that no other file of the game writes the number.
 - **v1.1.47** (2026-12-19): OPTIONS follows SoulGold's own options menu: its order, TEXT SPEED NORMAL / FAST / INST, SOUND MONO / STEREO, BUTTON
   MODE NORMAL / LR / L=A, AUTORUN, and SELECT opens its OPTIONS GUIDE with the ROM's own description of each setting. Test:
   `node tools/pokemonTactics_textspeed_test.mjs`.
+- **v1.1.48** (2026-12-19): OPTIONS has SoulGold's BAG UI LIGHT / DARK (DARK draws the hack's own dark bag screen, read from the ROM, with its
+  white letters) and OW SPEED 1x / 2x / 3x / 4x (the overworld plays that many frames a tick; R held plays it at 1x). Tests:
+  `node tools/pokemonTactics_bag_test.mjs`, `node tools/pokemonTactics_textspeed_test.mjs`.
 
 ## v1
 

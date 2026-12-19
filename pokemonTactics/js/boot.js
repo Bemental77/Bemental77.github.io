@@ -416,7 +416,9 @@ async function main() {
   const ANIM_KEY = 'tactics.anim', TICK_KEY = 'tactics.cursorSe';                 // (tfix-4) the battle-animation setting, the map cursor's sound
   const FRAME_KEY = 'tactics.frame';                                            // [frame] OPTIONS > FRAME (0 the classic ring, 1..20 SoulGold's)
   const AUTO_KEY = 'tactics.autorun';                                           // [optguide] OPTIONS > AUTORUN (on / off)
-  const MONO_KEY = 'tactics.mono';                                              // [optguide] OPTIONS > SOUND (mono / stereo)
+  const MONO_KEY = 'tactics.mono';
+  const OWS_KEY = 'tactics.owSpeed';                                            // [owspeed] OPTIONS > OW SPEED (1..4)
+  const DARK_KEY = 'tactics.bagDark';                                           // [bagdark] OPTIONS > BAG UI (light / dark)                                              // [optguide] OPTIONS > SOUND (mono / stereo)
   const BTN_KEY = 'tactics.buttonMode';                                         // [options] OPTIONS > BUTTON MODE (normal / la)
   const TSPD_KEY = 'tactics.textSpeed';                                         // [options] OPTIONS > TEXT SPEED (slow / mid / fast)
   const ENC_KEY = 'tactics.encounters';                                         // [ow-wild] OPTIONS > ENCOUNTERS (rom / less / off)
@@ -693,6 +695,8 @@ async function main() {
       if (e.type === 'textSpeed') put(TSPD_KEY, String(e.value));
       if (e.type === 'buttonMode') put(BTN_KEY, String(e.value));
       if (e.type === 'autorun') put(AUTO_KEY, String(e.value));                   // [optguide]
+      if (e.type === 'bagDark') put(DARK_KEY, e.value ? '1' : '0');               // [bagdark]
+      if (e.type === 'owSpeed') put(OWS_KEY, String(e.value));                    // [owspeed]
       if (e.type === 'stereo') { put(MONO_KEY, e.value === 'mono' ? '1' : '0'); applyMono(); }   // [optguide]
       if (e.type === 'frame') put(FRAME_KEY, String(e.value));                    // [frame]                // [options]                // [options]                // [ow-wild]
       if (e.type === 'tick') put(TICK_KEY, e.value === false ? '0' : '1');
@@ -920,7 +924,7 @@ async function main() {
   /* ---- the clock: a fixed 59.7275 Hz step whatever the display rate; nothing that throws in a frame stops it ---- */
   function loopFault(where, e) { try { dlog.fault(where, e); } catch (_e) { /* never in the way */ } const msg = where + ': ' + String(e && e.message ? e.message : e); if (hook.loopError !== msg) { hook.loopError = msg; console.error('[tactics] a frame failed (' + where + ')', e); } }
   // [genre:tempo] begin -- the keys held down this frame (A, B and START never repeat, so a hold is read here, not counted from presses)
-  const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start'), select: !!input.isDown('select'), dir: ['up', 'down', 'left', 'right'].find((d) => input.isDown(d)) || null /* (story) the overworld keeps walking */ } : null; } catch (_e) { return null; } };
+  const heldNow = () => { try { return input && typeof input.isDown === 'function' ? { b: !!input.isDown('b'), start: !!input.isDown('start'), select: !!input.isDown('select'), r: !!input.isDown('r') /* [owspeed] R held: 1x */, dir: ['up', 'down', 'left', 'right'].find((d) => input.isDown(d)) || null /* (story) the overworld keeps walking */ } : null; } catch (_e) { return null; } };
   // [genre:tempo] end
   // (tfix-4) ONE STAGE FRAME: the ROM move animation decides first (anim.js: a cut-in holds the stage still while it plays; when it ends the strike
   // goes to its contact frame), then the stage ticks -- (hpanim) under the battle scene, which stays up for the drain and the lines of the exchange
@@ -1131,7 +1135,7 @@ async function main() {
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       arrangeSaves();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, frame: get(FRAME_KEY) === null ? null : Number(get(FRAME_KEY)) /* [frame] */, auto: get(AUTO_KEY), mono: get(MONO_KEY) === '1' /* [optguide] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, frame: get(FRAME_KEY) === null ? null : Number(get(FRAME_KEY)) /* [frame] */, auto: get(AUTO_KEY), mono: get(MONO_KEY) === '1' /* [optguide] */, dark: get(DARK_KEY) === '1' /* [bagdark] */, ows: get(OWS_KEY) === null ? null : Number(get(OWS_KEY)) /* [owspeed] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
       claim();
       model = null;
       makeHook(seed);

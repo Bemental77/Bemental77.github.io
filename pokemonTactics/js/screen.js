@@ -782,7 +782,8 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     // [optguide] OPTIONS: the ROM's "SELECT Help" above the version; SELECT opens the guide -- the setting's description in a box over the menu
     if (t.guideHint && !t.guide) h.textRight(f, 'smallNarrow', t.guideHint, SCREEN_W - 4, SCREEN_H - 27, COL.line);
     if (t.guide) {
-      const lines = t.guide.lines.slice(0, 4), W = 224, H = 20 + lines.length * 12, x = (SCREEN_W - W) / 2, y = Math.max(8, Math.round((SCREEN_H - H) / 2));
+      const W = 224, wrapIn = (l) => { const out = []; let cur = ''; for (const w of String(l).split(' ')) { const tt = cur ? cur + ' ' + w : w; if (!cur || h.width('small', tt) <= W - 4) cur = tt; else { out.push(cur); cur = w; } } if (cur) out.push(cur); return out; };
+      const lines = (t.guide.rom ? t.guide.lines : t.guide.lines.flatMap(wrapIn)).slice(0, 4), H = 20 + lines.length * 12, x = (SCREEN_W - W) / 2, y = Math.max(8, Math.round((SCREEN_H - H) / 2));
       ui.drawWindow(f, x, y, W, H);
       h.text(f, 'normal', h.fitText('normal', t.guide.head, W - 4), x + 2, y - 2, TEXT.red);
       lines.forEach((l, i) => { const lf = h.fitFont(l, W - 4, ['small', 'smallNarrow']); h.text(f, lf, h.fitText(lf, l, W - 4), x + 2, y + 14 + i * 12, TEXT.dark); });
