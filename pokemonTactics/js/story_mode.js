@@ -19,7 +19,7 @@
 
 import { createTown, newStory, inArea, FADE_STEPS, mapConnections } from './town.js';
 import { loadBeats } from './beats.js';
-import { flagSet, flagGet, varRaw } from './script_vm.js';
+import { flagSet, flagGet, varRaw, varSet, VAR } from './script_vm.js';
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { MAX_ROSTER } from './progress.js';   // [story:wild]
 import { levelUpMoves } from './units.js';                      // [story:k3] partyMove
@@ -33,6 +33,7 @@ import { readSlots, slotStart, slotPress, slotTick, MAX_BET } from './slots.js';
 import { textScreens } from './scene_screen.js';   // (safari) the battle's lines with their buffer codes
 import { safariOk, safariRates, safariStart, safariPress, safariTick, menuWords, noBallsWarp } from './safari.js';   // (safari)
 import { contestOk } from './contest.js';   // (contest)
+import { vflipOk, boardTable, deal, hints, vflipStart, vflipPress, vflipTick, MODES as VF_MODES } from './voltorb.js';   // (vflip)
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -139,6 +140,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       },
       // (slots) playslotmachine: the player's own walk plays it (a replay or a headless run plays none: the script goes on at once)
       slots: () => !!(cur && cur.live && !cur.replay && cur.c.run && slotTab()),
+      vflip: () => !!(cur && cur.live && !cur.replay && cur.c.run && VF),   // (vflip) Voltorb Flip: the player's own walk plays it
       // a trainer's intro box is shown in the field only before a battle that will be handed off (never before a NOT YET / NO BATTLE HERE refusal)
       canBattle: (t) => { if (!cur || cur.replay || !cur.c.run) return false; const i = trainerStage.get(t.trainer); return i !== undefined && i <= cur.c.run.cleared; },
       // (ow-sight) TRAINER SIGHT: a trainer whose story stage is open now spots the player (its stage is handed off); one outside the stages spots
@@ -683,7 +685,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       else if (e.type === 'chronicle') { if (!(api.useRegistered && api.useRegistered())) openChron(c, 'ow'); }   // [bag] SELECT: the registered item first
       else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id, region: id });
       else if (e.type === 'credits') startCredits(c, fx);                                // [credits]
-      else if (e.type === 'slots') startSlots(c, e.machine, fx);                         // (slots)
+      else if (e.type === 'slots') startSlots(c, e.machine, fx);
+      else if (e.type === 'vflip') startVflip(c, fx);                                   // (vflip)                         // (slots)
       else if (e.type === 'seen') fx.push({ type: 'storyBeat', beat: e.beat });
       else if (e.type === 'stop') fx.push({ type: 'storyStop', pc: e.pc, op: e.op });
     }
@@ -982,6 +985,35 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       words: { coins: word(ops.boxText && ops.boxText.coins), quit: word(T.quit), broke: word(T.broke), yes: api.word('yes'), no: api.word('no'), a: api.word('slotA'), b: api.word('slotB') }, help };
   }
 
+  /* ---- (vflip) VOLTORB FLIP (voltorb.js): special 0x08 waits (town.js ow.voltorb) while the player plays one board; the board's VARs (0x410C the
+   *  level, 0x410E the session's coins, VAR_RESULT) are set as the ROM's routine sets them, and the script goes on ---- */
+  const VF = ops.vflip && vflipOk(rom, ops.vflip) ? ops.vflip : null;
+  let vfTab = null;
+  function startVflip(c, fx) {
+    const S = SOf(c); if (!VF || !S) { if (c.ow) c.ow.voltorb = false; return; }
+    vfTab = vfTab || boardTable(rom, VF);
+    const rnd = () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 0; };   // the story's Random()
+    const lv = varRaw(S, VF.vars.level), b = deal(vfTab, lv, rnd);
+    c.owVflip = vflipStart(b, varRaw(S, VF.vars.won), lv);
+    c.owMenu = null; c.owNote = null;
+    fx.push({ type: 'vflip', region: id, level: b.level });
+  }
+  function vflipSync(c, ev, fx) {
+    const G = c.owVflip, S = SOf(c);
+    for (const e of ev) fx.push({ ...e, region: id });
+    if (G.phase !== 'done') return;
+    if (S && G.result) { varSet(S, VAR.result, G.result.result); varSet(S, VF.vars.level, G.result.level); varSet(S, VF.vars.won, G.result.won); }
+    fx.push({ type: 'vflipOver', region: id, result: G.result ? G.result.result : 0 });
+    c.owVflip = null;
+    if (c.ow) c.ow.voltorb = false;                                   // the next frame's tick resumes the script
+  }
+  function vflipView(c, api) {
+    const G = c.owVflip;
+    return { phase: G.phase, t: G.t, level: G.level, x: G.x, y: G.y, mode: G.mode, modes: VF_MODES, shown: G.shown, hit: G.hit,
+      cells: G.cells.map((v, i) => (G.open[i] || G.phase !== 'play' ? v : -1)), open: G.open.slice(), memo: G.memo.map((m) => m.slice()), hints: hints(G.cells),
+      words: { coins: ops.boxText && ops.boxText.coins ? textAt(ops.boxText.coins) : '', lv: api.word('creditsLv'), l: api.word('vflipL'), r: api.word('vflipR') } };
+  }
+
   /* ---- (safari) THE SAFARI ZONE (safari.js): the entrance's own script takes the $500 and calls EnterSafariMode; each step counts down (S.safari);
    *  a wild Pokemon met with the game on is the ROM's safari battle (BALL BAIT / ROCK RUN), played here over the field; the PA's scripts end it ---- */
   const SAF = ops.safari && safariOk(rom, ops.safari) ? ops.safari : null;
@@ -1055,7 +1087,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     const S = bind(c, api, fx);
     if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
     if (c.owCredits) { creditsPress(c.owCredits, action, pages().length); creditsCheck(c, api, fx); return; }   // [credits] the credits own the buttons
-    if (c.owSlots) { slotsSync(c, slotPress(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }   // (slots) the slot machine owns the buttons
+    if (c.owSlots) { slotsSync(c, slotPress(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }
+    if (c.owVflip) { vflipSync(c, vflipPress(c.owVflip, action), fx); return; }   // (vflip) the board owns the buttons   // (slots) the slot machine owns the buttons
     if (c.owSafari) { safariPress(c.owSafari, action, safariRand(c)); safariSync(c, api, fx); return; }   // (safari) the safari battle owns the buttons
     if (c.scene === 'card') { if ((action === 'a' || action === 'start' || action === 'b') && c.card.t >= CARD_MIN) { const then = c.card.then; c.card = null; if (then === 'world') api.toWorld(false); else c.scene = 'ow'; } return; }
     if (c.scene === 'chron') { chronPress(c, action, api, fx); return; }
@@ -1102,6 +1135,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
     if (c.owSlots) { slotsSync(c, slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
+    if (c.owVflip) { vflipTick(c.owVflip); vflipSync(c, [], fx); return; }   // (vflip)
     if (c.owSafari) { safariTick(c.owSafari); safariSync(c, api, fx); return; }   // (safari)
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
     if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
@@ -1207,6 +1241,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       if (c.owFish) v.owFish = fishView(c);                           // (fish)
       if (c.owCredits) v.owCredits = creditsView(c, api);           // [credits]
       if (c.owSlots) v.owSlots = slotsView(c, api);                  // (slots)
+      if (c.owVflip) v.owVflip = vflipView(c, api);                  // (vflip)
       if (c.owSafari) v.owSafari = safariView(c, api);               // (safari)
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
@@ -1221,5 +1256,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
+    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari && !c.owVflip, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
 }

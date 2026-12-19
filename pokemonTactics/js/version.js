@@ -87,9 +87,10 @@
 // 1.1.46 = VERSUS MODES (BATTLE, CAPTAIN, KING OF THE HILL, 5-TURN SCORE), PRACTICE against the CPU, eight RENTAL SETS and BUILD A SET.
 // 1.1.47 = SoulGold's OPTIONS: its order, TEXT SPEED INST, SOUND MONO / STEREO, BUTTON MODE LR, AUTORUN, and the OPTIONS GUIDE (SELECT).
 // 1.1.48 = OPTIONS' BAG UI DARK (the hack's dark bag screen, read from the ROM) and OW SPEED 1x..4x (R held: 1x).
+// 1.1.49 = VOLTORB FLIP: the Goldenrod Game Corner's tables play SoulGold's game (boards, scoring and levels from the ROM).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.48';
+export const GAME_VERSION = '1.1.49';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));
