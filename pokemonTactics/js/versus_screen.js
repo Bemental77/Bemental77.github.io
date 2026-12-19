@@ -78,6 +78,17 @@ export function createVersusScreen({ ui }) {
         break;
       }
       case 'map': header(f, v.header, 8, 156); menu(f, v.menu); break;
+      case 'mode': header(f, v.header, 8, 156); menu(f, v.menu); h.drawMessage(f, v.msg); break;   // [vsmodes] the mode's rule under the list
+      case 'build': {                                    // [vsmodes] BUILD A SET: the pool page, AUTO and SAVE, the moves of the Pokemon under the cursor
+        const G = v.grid;
+        header(f, v.pages > 1 ? '{LEFT}' + v.header + '{RIGHT}' : v.header, 8, 100);
+        v.cells.forEach((c, i) => cell(f, G.x + (i % G.cols) * (G.w + 4), G.y + ((i / G.cols) | 0) * G.pitch, G.w, G.h, c, i === v.cursor, v.tick | 0));
+        h.chip(f, v.save, v.save.label, v.save.on);
+        h.chip(f, v.ready, v.ready.label, v.ready.on);
+        h.drawMessage(f, v.msg);
+        if (v.moves) { const M = ui.R.msg, cw = Math.floor((M.w - 4) / 2); v.moves.forEach((row, li) => row.forEach((name, k) => h.text(f, h.fitFont(name, cw - 4), name, M.x + 2 + k * cw, M.y + 1 + li * 16))); }
+        break;
+      }
       case 'room': case 'connecting': {
         header(f, v.header, 8, 40);
         ui.drawWindow(f, 70, 6, 162, 32);

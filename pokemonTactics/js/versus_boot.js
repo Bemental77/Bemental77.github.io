@@ -18,6 +18,7 @@ import { createVersus } from './versus.js';
 import { createVersusScreen } from './versus_screen.js';
 import { decodeSave } from './progress.js';
 import { word } from './words.js';
+import { rentalPages } from './versus_sets.js';   // [vsmodes]
 
 export const TEAMS_KEY = 'tactics.teams.v1';
 export const MATCH_KEY = 'tactics.versus.v1';
@@ -92,9 +93,11 @@ export function createVersusHost({ G, win, romSha, onExit }) {
     } catch (_e) { /* bad save: ignored */ }
     return [];
   }
+  /** [vsmodes] the RENTAL SETS (versus_sets.js): ready squads of 4 with their moves set; READY on one with nothing picked takes the whole set. The
+   *  old single RENTAL page (the story's starters and a few more, with their L50 level-up moves) stays last. */
   function rental() {
     const sp = [...new Set([...G.story.starters.map((s) => s.species), ...G.quick.stage.squad.species, 25, 133, 147, 246])];
-    return { kind: 'rental', name: word('rental'), mons: sp.map((s) => ({ species: s, moves: [] })) };
+    return [...rentalPages(G.kit.pack), { kind: 'rental', name: word('rental'), mons: sp.map((s) => ({ species: s, moves: [] })) }];
   }
   const inviteLink = () => win.location.origin + '/pokemonTactics/?room=' + encodeURIComponent(room) + passOn;
 
@@ -176,7 +179,7 @@ export function createVersusHost({ G, win, romSha, onExit }) {
     let resume = null;
     try { resume = JSON.parse(get(MATCH_KEY) || 'null'); } catch (_e) { resume = null; }
     const arena = arenaPages(await readArenaProfiles(win));
-    const all = [...pages(), ...arena, ...savedPages(), rental()];
+    const all = [...pages(), ...arena, ...savedPages(), ...rental()];
     const u = new Uint32Array(1);
     V = createVersus({ G, pages: all, rng: () => { win.crypto.getRandomValues(u); return u[0]; }, romSha, room: r, role: ro, resume, canShare: !!(win.navigator && typeof win.navigator.share === 'function') });
     hook.inviteLink = () => inviteLink();

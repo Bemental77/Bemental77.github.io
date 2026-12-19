@@ -12,7 +12,7 @@ import { loadStage, loadCampaignStage } from './field.js';
 import { createTactics } from './model.js';
 import { createScreen } from './screen.js';
 import { replay, RULE_FEATURES } from './sim.js';   // [rules:features]
-import { versusUnits } from './versus_rules.js';
+import { versusUnits, modeObjective } from './versus_rules.js';
 import { word } from './words.js';
 
 /** The maps a host can pick: the quick battle's stage (Violet Gym), then every campaign stage, in story order. */
@@ -27,9 +27,10 @@ export function versusMaps(G) {
 }
 export { loadStage };
 
-export function buildVersusStage(kit, { stage, teams, names, me }) {
+export function buildVersusStage(kit, { stage, teams, names, me, mode = 'rout', cpu = false }) {   // [vsmodes] mode: versus_rules.js VS_MODES; cpu: PRACTICE (side 1 is the game's AI, no link)
   const { pack, ui, world, art, combat, text } = kit;
   const units = versusUnits(pack, teams);
+  const objective = modeObjective(mode, stage, units);   // [vsmodes] null for BATTLE (rout)
   const uniq = (xs) => [...new Set(xs)];
   const env = {
     stage: { w: stage.raw.w, h: stage.raw.h, raw: stage.raw, anchors: { 0: stage.anchors[0], 1: stage.anchors[1] } },
@@ -48,12 +49,13 @@ export function buildVersusStage(kit, { stage, teams, names, me }) {
     foeName: names[1 - me],
     measure: (font, s) => ui.measure(font, s),
     msgPx: ui.R.msg.w - 4,
-    me, versus: true,
+    me: cpu ? 0 : me, versus: !cpu,
+    objective,                                            // [vsmodes]
   };
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage });
   return {
-    stage, units, env, tactics, screen,
-    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: env.stage.anchors, units, commands, feat: RULE_FEATURES /* [rules:features] both peers play this build's features (the hello refuses others) */ }, combat),
+    stage, units, env, tactics, screen, objective, mode,
+    replay: (seed, commands) => replay({ seed, raw: stage.raw, anchors: env.stage.anchors, units, commands, objective /* [vsmodes] */, feat: RULE_FEATURES /* [rules:features] both peers play this build's features (the hello refuses others) */ }, combat),
   };
 }

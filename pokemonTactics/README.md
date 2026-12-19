@@ -815,6 +815,12 @@ checks both and that no other file of the game writes the number.
   `node tools/pokemonTactics_quickr_test.mjs`.
 - **v1.1.45** (2026-12-19): OPTIONS has FRAME, as in the games: SoulGold's own twenty window frames, read from the ROM, round every window
   (CLASSIC, the site's own ring, stays the default; kept on the device). Test: `node tools/pokemonTactics_textspeed_test.mjs`.
+- **v1.1.46** (2026-12-19): VERSUS has MODES, chosen by the host after READY (the owner: "VS mode should [have] multiple modes - check what other modes FFT or FE have done"):
+  BATTLE (every foe down), CAPTAIN (KO the other side's first Pokemon), KING OF THE HILL (hold the mark through the other side's turn) and
+  5-TURN SCORE (after 5 turns, more Pokemon standing wins), from FFT's Melee, Fire Emblem's Link Arena and Fire Emblem Heroes' Summoner Duels.
+  PRACTICE plays any mode against the CPU on your own device. Eight RENTAL SETS of four (READY takes the whole set) and BUILD A SET (pick from
+  48 well-known Pokemon, AUTO fills by type, the moves are chosen for you) give a first-time player a squad (RULES.md "Versus modes, PRACTICE,
+  rental sets and BUILD A SET"). Test: `node tools/pokemonTactics_vsmodes_test.mjs`.
 
 ## v1
 

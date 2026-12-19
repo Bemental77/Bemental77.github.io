@@ -6,6 +6,11 @@
 //                                                    species cannot know at L50 are dropped, and a record left with none takes its last four L50 level-up moves
 //   judgeTeam(pack, team) -> { ok, why }             the check BOTH machines run on BOTH squads (a modified client cannot field an illegal one)
 //   versusUnits(pack, teams) -> Unit[]               side 0 (the host) P0.., side 1 (the guest) F0..; nature 0, ability slot 0, no item, IV 31, EV 0, L50
+//   [vsmodes] VS_MODES                               the match modes the host picks (RULES.md "Versus modes"): rout (BATTLE), captain, hill, timed
+//   modeObjective(mode, stage, units) -> obj | null  the sim objective (objective.js) of a mode on a map: captain = both slot-0 units, hill = hillCell,
+//                                                    timed = TIMED_TURNS
+//   hillCell(stage) -> cell                          the mark of HILL: a ground cell a plain walker reaches from both anchors, as near the same number of
+//                                                    steps from each as there is (then the fewest steps, then the lowest cell)
 //   mixSeed(a, b) -> u32                             the shared seed from the host's revealed number and the guest's
 //   sha256hex(str) -> hex                            synchronous SHA-256 (the host's commitment to its number before it sees the guest's)
 //
@@ -14,6 +19,7 @@
 import { foeUnits, levelUpMoves, moveMeta } from './units.js';
 import { learnableMoves } from '../../pokemonarena/js/tables.js';
 import { fnv1a } from './sim.js';
+import { classifyGrid, stepTo, canStand, DIRS } from './terrain.js';   // [vsmodes]
 
 export const VS_LEVEL = 50;
 export const VS_MAX = 4;
@@ -73,6 +79,48 @@ export function versusUnits(pack, teams) {
   const b = foeUnits(pack, party(teams[1]));
   return [...a, ...b];
 }
+
+/* ---- [vsmodes] begin: the match modes ---- */
+export const VS_MODES = Object.freeze(['rout', 'captain', 'hill', 'timed']);
+export const TIMED_TURNS = 5;
+const WALKER = { traits: {} };                // a plain ground walker (no Flying, no Water, no Surf): the mark is somewhere every squad can stand
+function stepsFrom(t, from) {
+  const d = new Array(t.w * t.h).fill(-1);
+  if (!(from >= 0 && from < d.length)) return d;
+  d[from] = 0;
+  const q = [from];
+  for (let i = 0; i < q.length; i++) for (const dir of DIRS) { const s = stepTo(t, WALKER, q[i], dir); if (s && d[s.to] < 0) { d[s.to] = d[q[i]] + 1; q.push(s.to); } }
+  return d;
+}
+export function hillCell(stage) {
+  const t = classifyGrid(stage.raw), a = stepsFrom(t, stage.anchors[0]), b = stepsFrom(t, stage.anchors[1]);
+  let best = -1, key = null;
+  for (let c = 0; c < a.length; c++) {
+    if (a[c] < 0 || b[c] < 0 || !canStand(t, WALKER, c) || c === stage.anchors[0] || c === stage.anchors[1]) continue;
+    const k = [Math.abs(a[c] - b[c]), Math.max(a[c], b[c]), c];
+    if (!key || k[0] < key[0] || (k[0] === key[0] && (k[1] < key[1] || (k[1] === key[1] && k[2] < key[2])))) { key = k; best = c; }
+  }
+  if (best < 0) {                              // no ground both reach on foot: the cell midway between the anchors (as the crow flies) that a walker stands on
+    const W = stage.raw.w, ax = stage.anchors[0] % W, ay = (stage.anchors[0] / W) | 0, bx = stage.anchors[1] % W, by = (stage.anchors[1] / W) | 0;
+    let bd = Infinity;
+    for (let c = 0; c < t.w * t.h; c++) {
+      if (!canStand(t, WALKER, c)) continue;
+      const x = c % W, y = (c / W) | 0, dd = Math.abs(2 * x - ax - bx) + Math.abs(2 * y - ay - by);
+      if (dd < bd) { bd = dd; best = c; }
+    }
+  }
+  return best;
+}
+export function modeObjective(mode, stage, units) {
+  if (mode === 'captain') {
+    const cap = (side) => (units.find((u) => u.side === side && u.slot === 0) || units.find((u) => u.side === side) || {}).id;
+    return { kind: 'captain', units: [cap(0), cap(1)] };
+  }
+  if (mode === 'hill') return { kind: 'hill', cell: hillCell(stage) };
+  if (mode === 'timed') return { kind: 'timed', turns: TIMED_TURNS };
+  return null;
+}
+/* ---- [vsmodes] end ---- */
 
 export function mixSeed(a, b) { return parseInt(fnv1a('tactics-vs|' + (a >>> 0) + '|' + (b >>> 0)), 16) >>> 0; }
 
