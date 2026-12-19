@@ -904,6 +904,7 @@ export function createTown(env) {
       const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)], len = screenLen(cur);
       if (ow.msg.ch < len) {
         if (ow.ff) ow.msg.ch = len;
+        else if (textSpeed === 'inst') ow.msg.ch = len;                              // [optguide] INST: the whole page at once
         else if (textSpeed === 'fast') ow.msg.ch = Math.min(len, ow.msg.ch + 3 * TEXT_RATE);
         else if (textSpeed === 'slow') { ow.msg.tk = ((ow.msg.tk | 0) + 1) & 1; if (ow.msg.tk) ow.msg.ch += TEXT_RATE; }
         else ow.msg.ch += TEXT_RATE;
@@ -926,8 +927,9 @@ export function createTown(env) {
       if (i >= 0 && e.table[i].script > 0) { ow.startQ = false; start(ow, S, e.table[i].script, { mapScript: { type: 2, var: e.table[i].var, value: e.table[i].value } }); return; }
     }
     if (ow.startQ) { ow.startQ = false; ow.events.push({ type: 'menu' }); return; }
-    if (held && held.dir && !ow.hold) tryStep(ow, S, held.dir, !!held.b);
+    if (held && held.dir && !ow.hold) tryStep(ow, S, held.dir, autorun ? !held.b : !!held.b);   // [optguide] AUTORUN: B held walks
   }
+  let autorun = false;                                                               // [optguide] AUTORUN (story_mode.js sets it from OPTIONS each frame)
   let textSpeed = 'mid';                                                             // [options] TEXT SPEED (story_mode.js sets it from OPTIONS each frame)
   function tick(ow, S, held = null) {
     ow.events = [];
@@ -1170,6 +1172,6 @@ export function createTown(env) {
   /** play a script in the open (the Chronicle's replay of a beat): as if its trigger had fired */
   function play(ow, S, addr, trig = { script: addr }, ctx = {}) { ow.events = []; if (addr > 0) start(ow, S, addr, trig, ctx); return ow.events; }
   const busy = (ow) => running(ow) || !!ow.sight;
-  return { setTextSpeed: (v) => { textSpeed = v === 'slow' || v === 'fast' ? v : 'mid'; }, enter, press, tick, view, battleDone, runHeadless, skip, running, busy, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num),
+  return { setTextSpeed: (v) => { textSpeed = v === 'slow' || v === 'fast' || v === 'inst' ? v : 'mid'; }, setAutorun: (v) => { autorun = !!v; }, enter, press, tick, view, battleDone, runHeadless, skip, running, busy, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num),
     sightDistance: (ow, o, dir) => sightDistance(ow, o, dir), sightBattle };
 }

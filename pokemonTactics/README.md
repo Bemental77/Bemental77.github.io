@@ -821,6 +821,9 @@ checks both and that no other file of the game writes the number.
   PRACTICE plays any mode against the CPU on your own device. Eight RENTAL SETS of four (READY takes the whole set) and BUILD A SET (pick from
   48 well-known Pokemon, AUTO fills by type, the moves are chosen for you) give a first-time player a squad (RULES.md "Versus modes, PRACTICE,
   rental sets and BUILD A SET"). Test: `node tools/pokemonTactics_vsmodes_test.mjs`.
+- **v1.1.47** (2026-12-19): OPTIONS follows SoulGold's own options menu: its order, TEXT SPEED NORMAL / FAST / INST, SOUND MONO / STEREO, BUTTON
+  MODE NORMAL / LR / L=A, AUTORUN, and SELECT opens its OPTIONS GUIDE with the ROM's own description of each setting. Test:
+  `node tools/pokemonTactics_textspeed_test.mjs`.
 
 ## v1
 

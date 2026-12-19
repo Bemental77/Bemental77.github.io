@@ -779,6 +779,14 @@ export function createScreen({ ui, world, art, stage, items = null, balls = null
     // the game's version (js/version.js through words.js 'version'), small in the bottom-right corner: under the sprite, clear of the menu (x <= 108),
     // CONTINUE's summary (y <= 128) and the title window
     if (t.version) h.textRight(f, 'smallNarrow', t.version, SCREEN_W - 4, SCREEN_H - 15, COL.line);
+    // [optguide] OPTIONS: the ROM's "SELECT Help" above the version; SELECT opens the guide -- the setting's description in a box over the menu
+    if (t.guideHint && !t.guide) h.textRight(f, 'smallNarrow', t.guideHint, SCREEN_W - 4, SCREEN_H - 27, COL.line);
+    if (t.guide) {
+      const lines = t.guide.lines.slice(0, 4), W = 224, H = 20 + lines.length * 12, x = (SCREEN_W - W) / 2, y = Math.max(8, Math.round((SCREEN_H - H) / 2));
+      ui.drawWindow(f, x, y, W, H);
+      h.text(f, 'normal', h.fitText('normal', t.guide.head, W - 4), x + 2, y - 2, TEXT.red);
+      lines.forEach((l, i) => { const lf = h.fitFont(l, W - 4, ['small', 'smallNarrow']); h.text(f, lf, h.fitText(lf, l, W - 4), x + 2, y + 14 + i * 12, TEXT.dark); });
+    }
   }
 
   let fillSet = null;
