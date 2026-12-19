@@ -77,6 +77,7 @@ import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fame
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { BAG_FRAMES } from './bag_rom.js';   // [bag-rom]
+import { FRAME_ROM } from './frames_rom.js';   // [frame]
 import { animOf, nextAnim } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
 import { specOf } from './objective.js';   // [blockers:rout]
@@ -371,6 +372,9 @@ export function createCampaign(host) {
   const encOf = (c) => (ENC_MODES.includes(c.enc) ? c.enc : 'rom');
   const TSPDS = Object.freeze(['slow', 'mid', 'fast']);   // [options] TEXT SPEED: the games' SLOW / MID / FAST
   const tspdOf = (c) => (TSPDS.includes(c.tspd) ? c.tspd : 'mid');
+  const frameOf = (c) => (Number.isInteger(c.frame) && c.frame >= 0 && c.frame <= FRAME_ROM.count ? c.frame : 0);   // [frame] 0: the site's ring, 1..20: SoulGold's
+  const frameRow = (c) => ({ id: 'frame', label: frameOf(c) ? word('frameType', { n: frameOf(c) }) : word('frameClassic') });
+  const nextFrame = (c, d) => { c.frame = (frameOf(c) + (FRAME_ROM.count + 1) + (d < 0 ? -1 : 1)) % (FRAME_ROM.count + 1); return c.frame; };
   const BTNS = Object.freeze(['normal', 'la']);              // [options] BUTTON MODE: the games' NORMAL / L=A
   const btnOf = (c) => (BTNS.includes(c.btn) ? c.btn : 'normal');
   const btnRow = (c) => ({ id: 'btn', label: word(btnOf(c) === 'la' ? 'btnLA' : 'btnNormal') });
@@ -382,10 +386,10 @@ export function createCampaign(host) {
   const animRow = (c) => ({ id: 'gxAnim', label: word({ on: 'txAnimOn', map: 'txAnimMap', off: 'txAnimOff' }[animOf(c.anim)]) });   // [options] BATTLE SCENE: the same three as the battle map's menu
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
-    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, btnRow(c) /* [options] */, speedRow(c), animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, speedRow(c), animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -2111,6 +2115,7 @@ export function createCampaign(host) {
         const rows = optionRows(c);
         if (ud) { c.opt = (c.opt + rows.length + ud) % rows.length; return out(); }
         if (lr && rows[c.opt].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
+        if (lr && rows[c.opt].id === 'frame') { fx.push({ type: 'frame', value: nextFrame(c, lr) }); return out(); }   // [frame]
         if (lr && rows[c.opt].id === 'btn') { fx.push({ type: 'buttonMode', value: nextBtn(c) }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'tspd') { fx.push({ type: 'textSpeed', value: nextTspd(c, lr) }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'gxAnim') { c.anim = nextAnim(c.anim, lr); fx.push({ type: 'anim', value: c.anim }); return out(); }   // [options]
@@ -2121,6 +2126,7 @@ export function createCampaign(host) {
         if (id === 'controls') fx.push({ type: 'controls' });
         else if (id === 'sound') fx.push({ type: 'sound' });
         else if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); }   // [genre:tempo]
+        else if (id === 'frame') fx.push({ type: 'frame', value: nextFrame(c, 1) });   // [frame]
         else if (id === 'btn') fx.push({ type: 'buttonMode', value: nextBtn(c) });   // [options]
         else if (id === 'tspd') fx.push({ type: 'textSpeed', value: nextTspd(c, 1) });   // [options]
         else if (id === 'gxAnim') { c.anim = nextAnim(c.anim, 1); fx.push({ type: 'anim', value: c.anim }); }   // [options]

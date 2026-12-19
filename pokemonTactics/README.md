@@ -813,6 +813,8 @@ checks both and that no other file of the game writes the number.
   of 53 strong Pokemon of many types (`game.js QUICK_POOL`), each with at least two damaging moves at L15, both sides by the same rule. The draw
   comes from the battle's seed, so a suspended battle resumes on the same eight; an older suspend resumes as it was. Test:
   `node tools/pokemonTactics_quickr_test.mjs`.
+- **v1.1.45** (2026-12-19): OPTIONS has FRAME, as in the games: SoulGold's own twenty window frames, read from the ROM, round every window
+  (CLASSIC, the site's own ring, stays the default; kept on the device). Test: `node tools/pokemonTactics_textspeed_test.mjs`.
 
 ## v1
 
