@@ -221,6 +221,7 @@ export function createCampaign(host) {
       // you may deploy, at most WILD_MAX: the world map's wild-battle rule), on the field cut round the player
       encMode() { return ENC_MODES.includes(c.enc) ? c.enc : 'rom'; },
       textSpeed() { return tspdOf(c); },   // [options] TEXT SPEED (the overworld's letters a frame)
+      autorun() { return c.auto === 'on'; },   // [optguide] AUTORUN: B held walks
       hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
       moneyText() { return c.run && SHOP && SHOP.text ? SHOP.text('money', [c.run.money | 0]) : ''; },   // (corner) the MONEY box's amount, as the mart shows it
       // (corner) the script's money: 'check' (enough?), 'add', 'remove' on the run's money (the cap MONEY_CAP, never below 0)
@@ -370,26 +371,40 @@ export function createCampaign(host) {
   const speedRow = (c) => ({ id: 'gxSpeed', label: c.speed === 'skip' ? word('txSpeedSkip') : word('txSpeedRow', { n: { '1x': 1, '2x': 2, '4x': 4 }[speedOf(c.speed)] }) });   // [genre:tempo]
   // [ow-wild] OPTIONS > ENCOUNTERS (site choice): the story overworld's wild Pokemon at the ROM's rate, at half of it, or none
   const encOf = (c) => (ENC_MODES.includes(c.enc) ? c.enc : 'rom');
-  const TSPDS = Object.freeze(['slow', 'mid', 'fast']);   // [options] TEXT SPEED: the games' SLOW / MID / FAST
+  const TSPDS = Object.freeze(['mid', 'fast', 'inst']);   // [options] TEXT SPEED: SoulGold's NORMAL / FAST / INST (an older 'slow' reads as NORMAL)
   const tspdOf = (c) => (TSPDS.includes(c.tspd) ? c.tspd : 'mid');
   const frameOf = (c) => (Number.isInteger(c.frame) && c.frame >= 0 && c.frame <= FRAME_ROM.count ? c.frame : 0);   // [frame] 0: the site's ring, 1..20: SoulGold's
   const frameRow = (c) => ({ id: 'frame', label: frameOf(c) ? word('frameType', { n: frameOf(c) }) : word('frameClassic') });
   const nextFrame = (c, d) => { c.frame = (frameOf(c) + (FRAME_ROM.count + 1) + (d < 0 ? -1 : 1)) % (FRAME_ROM.count + 1); return c.frame; };
-  const BTNS = Object.freeze(['normal', 'la']);              // [options] BUTTON MODE: the games' NORMAL / L=A
+  const BTNS = Object.freeze(['normal', 'lr', 'la']);        // [options] BUTTON MODE: SoulGold's NORMAL / LR / L=A
   const btnOf = (c) => (BTNS.includes(c.btn) ? c.btn : 'normal');
-  const btnRow = (c) => ({ id: 'btn', label: word(btnOf(c) === 'la' ? 'btnLA' : 'btnNormal') });
-  const nextBtn = (c) => { c.btn = btnOf(c) === 'la' ? 'normal' : 'la'; return c.btn; };
-  const tspdRow = (c) => ({ id: 'tspd', label: word({ slow: 'txtSlow', mid: 'txtMid', fast: 'txtFast' }[tspdOf(c)]) });
+  const btnRow = (c) => ({ id: 'btn', label: word({ normal: 'btnNormal', lr: 'btnLR', la: 'btnLA' }[btnOf(c)]) });
+  const nextBtn = (c, d = 1) => { const i = BTNS.indexOf(btnOf(c)); c.btn = BTNS[(i + BTNS.length + (d < 0 ? -1 : 1)) % BTNS.length]; return c.btn; };
+  const autoRow = (c) => ({ id: 'auto', label: word(c.auto === 'on' ? 'autoOn' : 'autoOff') });   // [optguide] AUTORUN: SoulGold's ON / OFF
+  const nextAuto = (c) => { c.auto = c.auto === 'on' ? 'off' : 'on'; return c.auto; };
+  const stereoRow = (c) => ({ id: 'stereo', label: word(c.mono ? 'sndMono' : 'sndStereo') });   // [optguide] SOUND: SoulGold's MONO / STEREO
+  const nextStereo = (c) => { c.mono = !c.mono; return c.mono ? 'mono' : 'stereo'; };
+  /** [optguide] SELECT on OPTIONS: the guide box -- the ROM's own description where SoulGold's options menu has the setting, the site's own line otherwise */
+  const OPT_GUIDE = Object.freeze({ tspd: 'optTextSpeed', gxAnim: 'optBattleScene', stereo: 'optSound', btn: 'optButton', frame: 'optFrame', auto: 'optAutorun', back: 'optClose' });
+  const OPT_OWN = Object.freeze({ controls: 'guideControls', gxSpeed: 'guideSpeed', enc: 'guideEnc', sound: 'guideSound', export: 'guideExport', import: 'guideImport' });
+  function guideOf(row) {
+    const k = OPT_GUIDE[row.id], L = LL(), rom = k && L && typeof L.opt === 'function' ? L.opt(k) : null;
+    const head = (L && typeof L.opt === 'function' && L.opt('optGuide')) || word('options');
+    if (rom) return { head, lines: rom.split('\n'), rom: true };
+    return OPT_OWN[row.id] ? { head, lines: [word(OPT_OWN[row.id])], rom: false } : null;
+  }
+  const tspdRow = (c) => ({ id: 'tspd', label: word({ mid: 'txtMid', fast: 'txtFast', inst: 'txtInst' }[tspdOf(c)]) });
   const nextTspd = (c, d) => { const i = TSPDS.indexOf(tspdOf(c)); c.tspd = TSPDS[(i + TSPDS.length + (d < 0 ? -1 : 1)) % TSPDS.length]; return c.tspd; };
   const encRow = (c) => ({ id: 'enc', label: word({ rom: 'encRom', less: 'encLess', off: 'encOff' }[encOf(c)]) });
   const nextEnc = (c, d) => { const i = ENC_MODES.indexOf(encOf(c)); c.enc = ENC_MODES[(i + ENC_MODES.length + (d < 0 ? -1 : 1)) % ENC_MODES.length]; return c.enc; };
   const animRow = (c) => ({ id: 'gxAnim', label: word({ on: 'txAnimOn', map: 'txAnimMap', off: 'txAnimOff' }[animOf(c.anim)]) });   // [options] BATTLE SCENE: the same three as the battle map's menu
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
-    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, speedRow(c), animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    // [optguide] SoulGold's order: TEXT SPEED, BATTLE SCENE, SOUND, BUTTON MODE, FRAME, .. AUTORUN; then the site's own rows
+    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, stereoRow(c) /* [optguide] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, autoRow(c) /* [optguide] */, speedRow(c), encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null, auto = null, mono = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -2053,9 +2068,11 @@ export function createCampaign(host) {
   }
 
   /* ---- input ---- */
+  const LR_MENUS = new Set(['options', 'bag', 'mart', 'party', 'member', 'box', 'pc', 'pcb', 'dex', 'learn', 'remind']);   // [optguide] BUTTON MODE LR's menus
   function deployCount(c) { return c.run ? c.run.roster.length : 0; }
   function press(c0, action) {
     if (action === 'l' && c0 && c0.btn === 'la') action = 'a';        // [options] BUTTON MODE L=A: L is A everywhere (the games' accessibility setting)
+    else if ((action === 'l' || action === 'r') && c0 && c0.btn === 'lr' && LR_MENUS.has(c0.scene)) action = action === 'l' ? 'left' : 'right';   // [optguide] LR: L / R are left / right in the menus
     const c = clone(c0), fx = []; FX = fx;
     const out = () => ({ model: c, effects: fx });
     const ud = action === 'up' ? -1 : action === 'down' ? 1 : 0, lr = action === 'left' ? -1 : action === 'right' ? 1 : 0;
@@ -2113,14 +2130,18 @@ export function createCampaign(host) {
       }
       case 'options': {
         const rows = optionRows(c);
+        if (c.guide) { if (['a', 'b', 'select', 'start'].includes(action)) c.guide = false; return out(); }   // [optguide] any of A / B / SELECT / START closes the guide
+        if (action === 'select') { if (guideOf(rows[c.opt])) c.guide = true; return out(); }
         if (ud) { c.opt = (c.opt + rows.length + ud) % rows.length; return out(); }
         if (lr && rows[c.opt].id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), lr); fx.push({ type: 'speed', value: c.speed }); return out(); }   // [genre:tempo]
         if (lr && rows[c.opt].id === 'frame') { fx.push({ type: 'frame', value: nextFrame(c, lr) }); return out(); }   // [frame]
-        if (lr && rows[c.opt].id === 'btn') { fx.push({ type: 'buttonMode', value: nextBtn(c) }); return out(); }   // [options]
+        if (lr && rows[c.opt].id === 'btn') { fx.push({ type: 'buttonMode', value: nextBtn(c, lr) }); return out(); }   // [options]
+        if (lr && rows[c.opt].id === 'auto') { fx.push({ type: 'autorun', value: nextAuto(c) }); return out(); }   // [optguide]
+        if (lr && rows[c.opt].id === 'stereo') { fx.push({ type: 'stereo', value: nextStereo(c) }); return out(); }   // [optguide]
         if (lr && rows[c.opt].id === 'tspd') { fx.push({ type: 'textSpeed', value: nextTspd(c, lr) }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'gxAnim') { c.anim = nextAnim(c.anim, lr); fx.push({ type: 'anim', value: c.anim }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'enc') { fx.push({ type: 'encounters', value: nextEnc(c, lr) }); return out(); }   // [ow-wild]
-        if (action === 'b') { c.scene = 'title'; c.cur = titleRows(c).findIndex((r) => r.id === 'options'); return out(); }
+        if (action === 'b') { c.scene = 'title'; c.guide = false; c.cur = titleRows(c).findIndex((r) => r.id === 'options'); return out(); }
         if (action !== 'a' && action !== 'start') return out();
         const id = rows[c.opt].id;
         if (id === 'controls') fx.push({ type: 'controls' });
@@ -2128,6 +2149,8 @@ export function createCampaign(host) {
         else if (id === 'gxSpeed') { c.speed = nextSpeed(speedOf(c.speed), 1); fx.push({ type: 'speed', value: c.speed }); }   // [genre:tempo]
         else if (id === 'frame') fx.push({ type: 'frame', value: nextFrame(c, 1) });   // [frame]
         else if (id === 'btn') fx.push({ type: 'buttonMode', value: nextBtn(c) });   // [options]
+        else if (id === 'auto') fx.push({ type: 'autorun', value: nextAuto(c) });   // [optguide]
+        else if (id === 'stereo') fx.push({ type: 'stereo', value: nextStereo(c) });   // [optguide]
         else if (id === 'tspd') fx.push({ type: 'textSpeed', value: nextTspd(c, 1) });   // [options]
         else if (id === 'gxAnim') { c.anim = nextAnim(c.anim, 1); fx.push({ type: 'anim', value: c.anim }); }   // [options]
         else if (id === 'enc') fx.push({ type: 'encounters', value: nextEnc(c, 1) });   // [ow-wild]
@@ -2575,6 +2598,8 @@ export function createCampaign(host) {
         // [options] at most OPT_SHOWN rows at the title's own pitch; the window scrolls with the cursor (the ROM's arrow glyphs say there is more)
         const rows = optionRows(c), shown = Math.min(rows.length, OPT_SHOWN), g = titleGeom(shown), top = Math.max(0, Math.min(rows.length - shown, c.opt - shown + 2));
         v.title = { text: word('title'), sub: word('options'), menu: { rows, cursor: c.opt, top, shown, ...g } };
+        if (c.guide) { const gd = guideOf(rows[c.opt]); if (gd) v.title.guide = gd; }   // [optguide] the guide box over the menu
+        else if (guideOf(rows[c.opt])) v.title.guideHint = word('guideHint');            // [optguide] the ROM's "SELECT Help" in the corner
         v.hits = rows.slice(top, top + shown).map((_, j) => ({ i: top + j, x: g.x, y: g.y + j * g.pitch, w: g.w, h: g.pitch }));
         return v;
       }

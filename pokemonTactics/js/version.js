@@ -85,9 +85,10 @@
 // 1.1.44 = the quick battle draws 4 random Pokemon a side at L15 from a pool of strong ones, new each battle (an older suspend resumes as it was).
 // 1.1.45 = OPTIONS' FRAME: SoulGold's twenty window frames, read from the ROM (js/frames_rom.js), round every window.
 // 1.1.46 = VERSUS MODES (BATTLE, CAPTAIN, KING OF THE HILL, 5-TURN SCORE), PRACTICE against the CPU, eight RENTAL SETS and BUILD A SET.
+// 1.1.47 = SoulGold's OPTIONS: its order, TEXT SPEED INST, SOUND MONO / STEREO, BUTTON MODE LR, AUTORUN, and the OPTIONS GUIDE (SELECT).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.46';
+export const GAME_VERSION = '1.1.47';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

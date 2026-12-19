@@ -430,10 +430,22 @@ export const WORDS = Object.freeze({
   frameClassic: 'FRAME CLASSIC',          // [frame] OPTIONS > FRAME: the site's own window ring, or SoulGold's TYPE 1..20
   frameType: 'FRAME TYPE {n}',
   btnNormal: 'BUTTONS NORMAL',           // [options] the games' BUTTON MODE: NORMAL, or L=A (L does what A does)
+  btnLR: 'BUTTONS LR',                    // [optguide] SoulGold's LR: L / R are left / right in the menus
   btnLA: 'BUTTONS L=A',
-  txtSlow: 'TEXT SLOW',                   // [options] the games' TEXT SPEED: SLOW / MID / FAST (the overworld's letters)
-  txtMid: 'TEXT MID',
+  txtMid: 'TEXT NORMAL',                  // [options] SoulGold's TEXT SPEED: NORMAL / FAST / INST (the overworld's letters)
   txtFast: 'TEXT FAST',
+  txtInst: 'TEXT INST',
+  autoOn: 'AUTORUN ON',                   // [optguide] SoulGold's AUTORUN
+  autoOff: 'AUTORUN OFF',
+  sndStereo: 'SOUND STEREO',              // [optguide] SoulGold's SOUND: MONO / STEREO
+  sndMono: 'SOUND MONO',
+  guideHint: 'SELECT: HELP',              // [optguide] the guide: SELECT opens it; the site's own rows' lines
+  guideControls: 'Sets which keys and touch buttons do what.',
+  guideSpeed: 'Sets how fast battles on the map play out.',
+  guideEnc: 'Sets how often wild Pokemon appear in the overworld.',
+  guideSound: 'Opens the volume and soundtrack settings.',
+  guideExport: 'Saves every run to a file on this device.',
+  guideImport: 'Loads runs back from a saved file.',
   txAnimOn: 'ANIM ON',                    // the ROM move animations as a cut-in (FE's battle animations ON)
   txAnimMap: 'ANIM MAP',                  // on the map only: the strike, the blink, the number, and the move's ROM sounds
   txAnimOff: 'ANIM OFF',                  // on the map only, the move's ROM sounds off (the hit sound stays)

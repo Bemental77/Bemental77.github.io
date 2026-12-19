@@ -487,7 +487,7 @@ schema-1/2/3 save is migrated to Johto (the only zone there was). ~~One save slo
 
 | Rule | Value |
 |---|---|
-| Title | at most 7 rows (`campaign.js TITLE_MAX`), 16 px apart and never under 14 (the ROM font is 13 tall): CONTINUE (when a run is saved), NEW GAME, the held run's zone (when one is held), QUICK BATTLE (RESUME QUICK BATTLE when one is suspended: its own row, so a suspended quick battle never hides CONTINUE), VERSUS, TRAINER, OPTIONS. OPTIONS holds CONTROLS, TEXT SPEED (v1.1.35), BUTTON MODE (v1.1.36), FRAME (v1.1.45), SPEED, the battle scene (ANIM ON / MAP / OFF, v1.1.31), ENCOUNTERS, SOUND, EXPORT SAVE, IMPORT SAVE, BACK |
+| Title | at most 7 rows (`campaign.js TITLE_MAX`), 16 px apart and never under 14 (the ROM font is 13 tall): CONTINUE (when a run is saved), NEW GAME, the held run's zone (when one is held), QUICK BATTLE (RESUME QUICK BATTLE when one is suspended: its own row, so a suspended quick battle never hides CONTINUE), VERSUS, TRAINER, OPTIONS. OPTIONS holds CONTROLS, TEXT SPEED (v1.1.35), the battle scene (ANIM ON / MAP / OFF, v1.1.31), SOUND MONO / STEREO (v1.1.47), BUTTON MODE (v1.1.36), FRAME (v1.1.45), AUTORUN (v1.1.47), SPEED, ENCOUNTERS, SOUND, EXPORT SAVE, IMPORT SAVE, BACK |
 | CONTINUE's summary | beside the menu while CONTINUE (or the held run's row) is under the cursor: the zone, the place you stand on, STORY a/b, TIME h:mm (the run's play time: frames on the map, menus and battles, not the title) and the party's ROM icons |
 | One run per zone | NEW GAME in the zone of a saved run asks YOUR JOHTO (KANTO) RUN WILL BE ERASED. / START A NEW GAME? on NO. A run in another zone is never erased: it moves to the held slot (`tactics.campaign.v1.held`). A replaced run is kept aside, never deleted (`.old`, `.old.2`, `.old.3`) |
 | Schema 7 (integrated v1: 5 = the story, 6 = the MART / catch fields, so the saves track's fields are 7) | `run.last` = the id of the last cleared stage (cleared is restored from it, so a reordered story keeps your progress); a story battle carries `stageId` and `sum` (FNV-1a of the stage's manifest entry): a battle whose stage changed is set aside (CONTINUE says THIS STAGE CHANGED SINCE IT WAS SAVED. / THE BATTLE WAS SET ASIDE.) and the run still loads. Optional `run.time` (play-time frames), `run.box` (at most 36), `after` (below). A schema-4 save is migrated |
@@ -568,10 +568,17 @@ device, not in the save). **Site choice** (the games' OPTIONS has BATTLE SCENE).
 message box prints a letter every other frame, one a frame (MID, as before) or three a frame (stored on the device; B held in a script still prints a
 box at once). The frame counts are a **site choice**. v1.1.36: and BUTTON MODE, the games' NORMAL / L=A (L does what A does, everywhere; stored on the device).
 OPTIONS shows six rows at a time at the title's pitch (16) and scrolls with the cursor (the ROM's arrow glyphs on its ring say there is more).
-v1.1.44: and FRAME: CLASSIC (the site's own ring, the default) or TYPE 1..20, SoulGold's own window frames read from the ROM (`js/frames_rom.js`:
+v1.1.45: and FRAME: CLASSIC (the site's own ring, the default) or TYPE 1..20, SoulGold's own window frames read from the ROM (`js/frames_rom.js`:
 the expansion's gWindowFrames at 0x111B918, found by its shape and looked at), drawn round every window the tactics screens draw; the frame's 8-px
 ring stands where the site's 6-px ring stands (its inner 2 px under the interior), so no layout moves (stored on the device). The ROM message box
 keeps its own art.
+v1.1.47: OPTIONS follows SoulGold's own options menu (its row names at 0x78BEF5..0x78BEBB): the rows run in its order, TEXT SPEED, BATTLE SCENE,
+SOUND, BUTTON MODE, FRAME, AUTORUN, then the site's own (SPEED, ENCOUNTERS, the SOUND panel, the save file). TEXT SPEED is its NORMAL / FAST / INST
+(INST prints the whole box at once; an older SLOW reads as NORMAL). SOUND is its MONO / STEREO (MONO mixes the speakers down to one channel, the Web
+Audio destination's own down-mix). BUTTON MODE is its NORMAL / LR / L=A (LR: L and R are LEFT and RIGHT in OPTIONS, the BAG, the MART, the party,
+the summary, the PC and the POKeDEX). AUTORUN ON: a held direction runs and B held walks (OFF: as before). SELECT opens its OPTIONS GUIDE: the ROM's
+heading "Options guide" and the row's own description, read from the ROM (`romlines.js` L.opt), or for a row SoulGold has not, the site's own one
+line; A, B, SELECT or START closes it. All stored on the device.
 
 **The save, schema 2**: as schema 1 plus `run.bag = { [itemId]: count 1..999 }`, `run.roster[i].held` and, for a battle in progress, `battle.bag`
 (the bag the stage began with, so the replay is exact). A schema-1 save is MIGRATED on load (an empty bag, nothing held), not refused. A bag with an id
@@ -1679,6 +1686,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   1.1.44"; its suspend record adds `roster: 'r15'`, older records resume as they were).
 - **v1.1.45**: OPTIONS' FRAME (no rule changes).
 - **v1.1.46**: VERSUS modes (objective.js `captain`, `hill`, `timed`, VERSUS only), PRACTICE, RENTAL SETS, BUILD A SET ("Versus modes, PRACTICE, rental sets and BUILD A SET"). Story, quick battle and saves unchanged.
+- **v1.1.47**: SoulGold's OPTIONS: its order, TEXT SPEED INST, SOUND MONO / STEREO, BUTTON MODE LR, AUTORUN, the OPTIONS GUIDE (no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

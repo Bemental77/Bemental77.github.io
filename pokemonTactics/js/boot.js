@@ -120,6 +120,14 @@ async function main() {
   // FULLSCREEN ON A PC (pcfull.js): the touch pad off, the full layout on, not a phone held sideways -> body[data-pcfull="1"]: the whole screen is the
   // picture's (the largest whole scale, centred on black), the header becomes the overlay (volume + exit) that shows on a mouse move, the cursor hides when idle
   const pcOverlay = createPcOverlay({ doc: document, win: window, top: els.top });
+  // [optguide] OPTIONS > SOUND MONO: the speakers' input mixed down to one channel (the Web Audio destination's own down-mix); STEREO: as the music sends it
+  function applyMono() {
+    try {
+      const mono = !!(camp && camp.mono), ax = audio && audio.sys && audio.sys.mixer && typeof audio.sys.mixer.ctx === 'function' ? audio.sys.mixer.ctx() : null;
+      if (!ax || !ax.destination || ax.__tacticsMono === mono) return;
+      ax.destination.channelCountMode = 'explicit'; ax.destination.channelInterpretation = 'speakers'; ax.destination.channelCount = mono ? 1 : 2; ax.__tacticsMono = mono;
+    } catch (_e) { /* ignore */ }
+  }
   let mixFns = null;                                                           // audio_mixer.js { toPercent, fromPercent, VOLUME_STEP }, once the sound is up
   const pcFullWanted = () => { const b = document.body.dataset; const de = document.documentElement; return b.full === '1' && !touchPad && b.state !== 'error' && !(de.clientWidth > window.innerHeight && window.innerHeight < 560); };
   /* ---- THE KEYS LIST (ctrlhelp.js): one action a line, the bound key as a key cap + plain words, for the SCREEN in use and the DEVICE CLASS in use
@@ -407,6 +415,8 @@ async function main() {
   const SPEED_KEY = 'tactics.speed';                                             // [genre:tempo]
   const ANIM_KEY = 'tactics.anim', TICK_KEY = 'tactics.cursorSe';                 // (tfix-4) the battle-animation setting, the map cursor's sound
   const FRAME_KEY = 'tactics.frame';                                            // [frame] OPTIONS > FRAME (0 the classic ring, 1..20 SoulGold's)
+  const AUTO_KEY = 'tactics.autorun';                                           // [optguide] OPTIONS > AUTORUN (on / off)
+  const MONO_KEY = 'tactics.mono';                                              // [optguide] OPTIONS > SOUND (mono / stereo)
   const BTN_KEY = 'tactics.buttonMode';                                         // [options] OPTIONS > BUTTON MODE (normal / la)
   const TSPD_KEY = 'tactics.textSpeed';                                         // [options] OPTIONS > TEXT SPEED (slow / mid / fast)
   const ENC_KEY = 'tactics.encounters';                                         // [ow-wild] OPTIONS > ENCOUNTERS (rom / less / off)
@@ -682,6 +692,8 @@ async function main() {
       if (e.type === 'encounters') put(ENC_KEY, String(e.value));
       if (e.type === 'textSpeed') put(TSPD_KEY, String(e.value));
       if (e.type === 'buttonMode') put(BTN_KEY, String(e.value));
+      if (e.type === 'autorun') put(AUTO_KEY, String(e.value));                   // [optguide]
+      if (e.type === 'stereo') { put(MONO_KEY, e.value === 'mono' ? '1' : '0'); applyMono(); }   // [optguide]
       if (e.type === 'frame') put(FRAME_KEY, String(e.value));                    // [frame]                // [options]                // [options]                // [ow-wild]
       if (e.type === 'tick') put(TICK_KEY, e.value === false ? '0' : '1');
       if (e.type === 'start' && anim) anim.reset();
@@ -746,7 +758,7 @@ async function main() {
     if (!vsOn() && camp) presKey = keyOf(camp, !!cut);
     if (hook.paused && !vsOn() && camp) pres.reset();             // the clock stopped by the test hook: the picture as it is (see presBusy)
     const f = vsOn() || !camp ? raw : pres.frame(raw, presKey, () => C.battleInfo(camp));   // present.js: the fade / battle transition
-    img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++;
+    img.data.set(f.rgba); ctx.putImageData(img, 0, 0); renders++; applyMono();
     if (audio) { try { if (vsOn()) { const V = vs.V(); if (V) audio.updateVersus(V.state(), V.view()); } else audio.update(camp); } catch (e) { loopFault('sound', e); } }
     const cv = !vsOn() && camp ? C.view(camp) : null;
     if (cv) speak(cv);
@@ -1119,7 +1131,7 @@ async function main() {
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       arrangeSaves();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, frame: get(FRAME_KEY) === null ? null : Number(get(FRAME_KEY)) /* [frame] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, frame: get(FRAME_KEY) === null ? null : Number(get(FRAME_KEY)) /* [frame] */, auto: get(AUTO_KEY), mono: get(MONO_KEY) === '1' /* [optguide] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
       claim();
       model = null;
       makeHook(seed);

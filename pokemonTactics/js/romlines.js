@@ -94,7 +94,18 @@ export const LINES = Object.freeze({
   useOnWhich: Object.freeze({ at: 0xf438c0, has: 'Use on which ', roles: Object.freeze({}) }),
   hpRestoredBy: Object.freeze({ at: 0xf43c14, has: "'s HP was restored\nby ", roles: Object.freeze({ 2: 0, 3: 1 }) }),
   nothingHere: Object.freeze({ at: 0x337769, has: "Looks like there's nothing here", roles: Object.freeze({}) }),
+  // [optguide] THE OPTIONS GUIDE: the hack's options menu's help box (SELECT) -- its heading, and each setting's own description
+  optGuide: Object.freeze({ at: 0x78b40f, has: 'Options guide', roles: Object.freeze({}) }),
+  optClose: Object.freeze({ at: 0x78b3ce, has: 'Saves the current settings and', roles: Object.freeze({}) }),
+  optTextSpeed: Object.freeze({ at: 0x78bd74, has: 'Controls how quickly dialogue', roles: Object.freeze({}) }),
+  optBattleScene: Object.freeze({ at: 0x78bd15, has: 'Controls move animations in', roles: Object.freeze({}) }),
+  optSound: Object.freeze({ at: 0x78bc44, has: 'Mono mixes audio', roles: Object.freeze({}) }),
+  optButton: Object.freeze({ at: 0x78bbca, has: 'Normal uses standard controls.', roles: Object.freeze({}) }),
+  optFrame: Object.freeze({ at: 0x78bb6c, has: 'Changes dialogue and text-window', roles: Object.freeze({}) }),
+  optAutorun: Object.freeze({ at: 0x78ba43, has: 'runs automatically once', roles: Object.freeze({}) }),
 });
+/** [optguide] the options guide's lines, by L.opt(key) */
+export const OPT_KEYS = Object.freeze(['optGuide', 'optClose', 'optTextSpeed', 'optBattleScene', 'optSound', 'optButton', 'optFrame', 'optAutorun']);
 /** [party] the party menu's words and lines, composed by L.party(key, ...args): givenHold(pk, item), takeItem(pk, item), notHolding(pk); Give / Cancel
  *  and "Move to where?" are the BAG's (the same ROM strings) */
 export const PARTY_KEYS = Object.freeze(['partyDo', 'partySummary', 'partySwitch', 'partyItem', 'partyTake', 'itemDo', 'givenHold', 'takeItem', 'notHolding', 'menuGive', 'menuCancel', 'moveWhere',
@@ -179,6 +190,7 @@ export function romLines(rom) {
     knowsMove: (name, move) => compose('knowsMove', [name, move]),
     bag: (key, ...a) => (BAG_KEYS.includes(key) ? compose(key, a) : null),   // [bag] the BAG's words and lines (BAG_KEYS)
     party: (key, ...a) => (PARTY_KEYS.includes(key) ? pkmn(compose(key, a)) : null),   // [party] the party menu's words and lines (PARTY_KEYS)
+    opt: (key) => (OPT_KEYS.includes(key) ? pkmn(compose(key, [])) : null),   // [optguide] the options guide (OPT_KEYS)
     rival,
     report: () => ({ ...report, rival: rival ? 'pinned' : 'missing' }),
   };

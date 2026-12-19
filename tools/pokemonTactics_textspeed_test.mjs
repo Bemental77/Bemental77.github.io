@@ -19,7 +19,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   const k = C.view(m).title.menu.rows.findIndex((r) => r.id === 'options'); m.cur = k; m = C.press(m, 'a').model;
   c.eq(m.scene, 'options', 'the title\'s OPTIONS');
   const rows = C.view(m).title.menu.rows, ti = rows.findIndex((r) => r.id === 'tspd');
-  c.ok(ti >= 0 && rows[ti].label === word('txtMid'), 'OPTIONS has TEXT SPEED, on MID', J(rows.map((r) => r.label)));
+  c.ok(ti >= 0 && rows[ti].label === word('txtMid'), 'OPTIONS has TEXT SPEED, on NORMAL', J(rows.map((r) => r.label)));
   const g = C.view(m).title.menu;
   c.ok(g.y + g.shown * g.pitch + 6 <= 160 && g.pitch >= 14, 'its rows (the title\'s pitch) and the window\'s ring fit the picture', J({ y: g.y, pitch: g.pitch, shown: g.shown, n: rows.length }));
   { let s2 = m; for (let i = 0; i < rows.length - 1; i++) s2 = C.press(s2, 'down').model; const mv = C.view(s2).title.menu;
@@ -28,10 +28,13 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   m.opt = ti;
   let r = C.press(m, 'right'); c.ok(r.model.tspd === 'fast' && r.effects.some((e) => e.type === 'textSpeed' && e.value === 'fast'), 'RIGHT: FAST (saved by the page)', J(r.effects));
   c.eq(C.view(r.model).title.menu.rows[ti].label, word('txtFast'), 'the row says so');
-  r = C.press(r.model, 'a'); c.eq(r.model.tspd, 'slow', 'A: the next one (SLOW, wrapping)');
-  r = C.press(r.model, 'left'); c.eq(r.model.tspd, 'fast', 'LEFT: back');
-  c.eq(C.init({ seed: 1, tspd: 'slow' }).tspd, 'slow', 'the page hands the kept setting back');
-  c.eq(C.init({ seed: 1, tspd: 'warp' }).tspd, 'mid', 'anything else: MID');
+  r = C.press(r.model, 'a'); c.eq(r.model.tspd, 'inst', 'A: the next one (INST)');
+  c.eq(C.view(r.model).title.menu.rows[ti].label, word('txtInst'), 'the row says INST');
+  r = C.press(r.model, 'right'); c.eq(r.model.tspd, 'mid', 'RIGHT: NORMAL again (wrapping)');
+  r = C.press(r.model, 'left'); c.eq(r.model.tspd, 'inst', 'LEFT: back');
+  c.eq(C.init({ seed: 1, tspd: 'inst' }).tspd, 'inst', 'the page hands the kept setting back');
+  c.eq(C.init({ seed: 1, tspd: 'slow' }).tspd, 'mid', 'an older SLOW reads as NORMAL (SoulGold has none)');
+  c.eq(C.init({ seed: 1, tspd: 'warp' }).tspd, 'mid', 'anything else: NORMAL');
 }
 
 /* ---- 1b. BUTTON MODE (the games' NORMAL / L=A) ---- */
@@ -41,9 +44,12 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   const rows = C.view(m).title.menu.rows, bi = rows.findIndex((r) => r.id === 'btn');
   c.ok(bi >= 0 && rows[bi].label === word('btnNormal'), 'OPTIONS has BUTTON MODE, on NORMAL', J(rows.map((r) => r.label)));
   m.opt = bi;
-  const r = C.press(m, 'a'); c.ok(r.model.btn === 'la' && r.effects.some((e) => e.type === 'buttonMode' && e.value === 'la'), 'A: L=A (saved by the page)', J(r.effects));
+  const r0 = C.press(m, 'a'); c.ok(r0.model.btn === 'lr' && r0.effects.some((e) => e.type === 'buttonMode' && e.value === 'lr'), 'A: LR (SoulGold\'s NORMAL / LR / L=A)', J(r0.effects));
+  const r = C.press(r0.model, 'a'); c.ok(r.model.btn === 'la' && r.effects.some((e) => e.type === 'buttonMode' && e.value === 'la'), 'A: L=A (saved by the page)', J(r.effects));
   c.eq(C.view(r.model).title.menu.rows[bi].label, word('btnLA'), 'the row says so');
-  c.eq(C.press(r.model, 'right').model.btn, 'normal', 'RIGHT: back to NORMAL');
+  c.eq(C.press(r.model, 'right').model.btn, 'normal', 'RIGHT: back to NORMAL (wrapping)');
+  c.eq(C.press(r.model, 'left').model.btn, 'lr', 'LEFT: LR');
+  c.eq(C.view(C.press(r.model, 'left').model).title.menu.rows[bi].label, word('btnLR'), 'the row says LR');
   const t0 = C.init({ seed: 1, btn: 'la' }), t1 = C.init({ seed: 1 });
   c.ok(C.press(t0, 'l').model.scene === C.press(t0, 'a').model.scene && C.press(t0, 'a').model.scene !== 'title', 'L=A: L on the title does what A does', J(C.press(t0, 'l').model.scene));
   c.eq(C.press(t1, 'l').model.scene, 'title', 'NORMAL: L is L');
@@ -72,11 +78,65 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   c.eq(C.init({ seed: 1, frame: 99 }).frame, 0, 'anything else: CLASSIC');
 }
 
+/* ---- 1d. SoulGold's options menu: SOUND MONO / STEREO, AUTORUN, BUTTON MODE LR, and the guide (SELECT: the ROM's own descriptions) ---- */
+{
+  let m = C.init({ seed: 1 });
+  const k = C.view(m).title.menu.rows.findIndex((r) => r.id === 'options'); m.cur = k; m = C.press(m, 'a').model;
+  const rows = C.view(m).title.menu.rows, ids = rows.map((r) => r.id);
+  c.ok(ids.indexOf('tspd') < ids.indexOf('gxAnim') && ids.indexOf('gxAnim') < ids.indexOf('stereo') && ids.indexOf('stereo') < ids.indexOf('btn') && ids.indexOf('btn') < ids.indexOf('frame') && ids.indexOf('frame') < ids.indexOf('auto'),
+    'the rows in SoulGold\'s order: TEXT SPEED, BATTLE SCENE, SOUND, BUTTON MODE, FRAME, AUTORUN', J(ids));
+  const si = ids.indexOf('stereo'), ai = ids.indexOf('auto');
+  c.eq(rows[si].label, word('sndStereo'), 'SOUND starts on STEREO');
+  let r = C.press({ ...m, opt: si }, 'right'); c.ok(r.model.mono === true && r.effects.some((e) => e.type === 'stereo' && e.value === 'mono'), 'RIGHT: MONO (saved by the page)', J(r.effects));
+  c.eq(C.view(r.model).title.menu.rows[si].label, word('sndMono'), 'the row says MONO');
+  c.eq(C.press(r.model, 'a').model.mono, false, 'A: STEREO again');
+  c.eq(rows[ai].label, word('autoOff'), 'AUTORUN starts OFF');
+  r = C.press({ ...m, opt: ai }, 'a'); c.ok(r.model.auto === 'on' && r.effects.some((e) => e.type === 'autorun' && e.value === 'on'), 'A: AUTORUN ON (saved by the page)', J(r.effects));
+  c.eq(C.view(r.model).title.menu.rows[ai].label, word('autoOn'), 'the row says ON');
+  c.eq(C.init({ seed: 1, auto: 'on', mono: true }).auto + '/' + C.init({ seed: 1, auto: 'on', mono: true }).mono, 'on/true', 'the page hands both back');
+  // the guide: SELECT opens the ROM's description of the row under the cursor
+  const L = G.kit.lines;
+  for (const [id, key] of [['tspd', 'optTextSpeed'], ['gxAnim', 'optBattleScene'], ['stereo', 'optSound'], ['btn', 'optButton'], ['frame', 'optFrame'], ['auto', 'optAutorun'], ['back', 'optClose']]) {
+    const t = L.opt(key), mm = { ...m, opt: ids.indexOf(id) };
+    c.ok(typeof t === 'string' && t.length > 20, key + ': the ROM line is read', J(t));
+    c.ok(C.view(mm).title.guideHint === word('guideHint') && !C.view(mm).title.guide, id + ': the corner says SELECT opens the guide');
+    const o = C.press(mm, 'select').model, gd = C.view(o).title.guide;
+    c.ok(gd && gd.rom && gd.lines.join('\n') === t && gd.head === L.opt('optGuide'), id + ': SELECT shows the ROM\'s own description under its own heading', J(gd));
+  }
+  c.eq(L.opt('optGuide'), 'Options guide', 'the heading is the ROM\'s "Options guide"');
+  const mg = C.press({ ...m, opt: ids.indexOf('tspd') }, 'select').model;
+  c.eq(C.press(mg, 'down').model.opt, mg.opt, 'while the guide is up, the cursor stays');
+  for (const a of ['a', 'b', 'select', 'start']) { const o = C.press(mg, a).model; c.ok(!o.guide && o.scene === 'options' && o.tspd === mg.tspd, a.toUpperCase() + ' closes the guide (and changes nothing)'); }
+  const own = C.press({ ...m, opt: ids.indexOf('enc') }, 'select').model;
+  c.ok(C.view(own).title.guide && !C.view(own).title.guide.rom && C.view(own).title.guide.lines[0] === word('guideEnc'), 'a row SoulGold has not: the site\'s own line');
+  const p0 = G.render(mg).rgba, p1 = G.render({ ...mg, guide: false }).rgba;
+  c.ok(p0.some((v, i) => v !== p1[i]), 'the guide box is drawn');
+  // BUTTON MODE LR: L / R are left / right in the menus (in OPTIONS: L steps TEXT SPEED back like LEFT); NORMAL leaves them alone
+  const lr = { ...m, btn: 'lr', opt: ids.indexOf('tspd') };
+  c.eq(C.press(lr, 'l').model.tspd, C.press(lr, 'left').model.tspd, 'LR: L in OPTIONS does what LEFT does');
+  c.eq(C.press(lr, 'r').model.tspd, C.press(lr, 'right').model.tspd, 'LR: R does what RIGHT does');
+  const t0 = C.init({ seed: 1, btn: 'lr' });
+  c.eq(C.press(t0, 'l').model.scene, 'title', 'LR: on the title (not a menu of the list) L is L');
+}
+
 /* ---- 2. the overworld's letters ---- */
 {
   const d = makeDriver(G);
   d.newGame();
   d.idle();
+  // [optguide] AUTORUN: a held direction runs (RUN_FRAMES), B held walks; OFF: as before
+  {
+    const { RUN_FRAMES, WALK_FRAMES } = await tmod('town.js');
+    const base = clone(d.c), stepWith = (auto, b) => {
+      for (const dir of ['down', 'up', 'left', 'right']) { d.c = { ...clone(base), auto }; d.tick(1, { b, start: false, dir }); const w = d.c.ow && d.c.ow.player.walk; if (w) return w.frames; }
+      return null;
+    };
+    c.eq(stepWith('off', false), WALK_FRAMES, 'AUTORUN OFF: a held direction walks');
+    c.eq(stepWith('off', true), RUN_FRAMES, 'AUTORUN OFF: B held runs');
+    c.eq(stepWith('on', false), RUN_FRAMES, 'AUTORUN ON: a held direction runs');
+    c.eq(stepWith('on', true), WALK_FRAMES, 'AUTORUN ON: B held walks');
+    d.c = base;
+  }
   // a ROM text box in the overworld: FireRed's catching demonstration's "what" line (script_ops_frlg.js catchDemo.text), as the town prints any
   const c0 = clone(d.c); c0.ow.msg = { addr: FRLG_OPS.catchDemo.text.what, bufs: [], color: 0, sign: 0, sc: 0, ch: 0 }; d.c = c0;
   c.ok(d.c.ow && d.c.ow.msg && d.c.ow.msg.ch === 0, 'a message box starts printing', d.where());
@@ -87,11 +147,11 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     for (; n < 2000 && still < 3; n++) { d.tick(); const ch = d.c.ow && d.c.ow.msg ? d.c.ow.msg.ch : -1; if (ch === last) still++; else { still = 0; last = ch; } }
     return { n: n - 3, ch: last };
   };
-  const mid = frames('mid'), slow = frames('slow'), fast = frames('fast');
-  c.ok(mid.ch > 6 && slow.ch === mid.ch && fast.ch === mid.ch, 'each speed prints the whole box', J({ mid, slow, fast }));
-  c.ok(Math.abs(mid.n - mid.ch) <= 2, 'MID: a letter a frame (as before)', J(mid));
-  c.ok(Math.abs(slow.n - 2 * mid.ch) <= 3, 'SLOW: a letter every other frame', J(slow));
+  const mid = frames('mid'), inst = frames('inst'), fast = frames('fast');
+  c.ok(mid.ch > 6 && inst.ch === mid.ch && fast.ch === mid.ch, 'each speed prints the whole box', J({ mid, inst, fast }));
+  c.ok(Math.abs(mid.n - mid.ch) <= 2, 'NORMAL: a letter a frame (as before)', J(mid));
   c.ok(Math.abs(fast.n - Math.ceil(mid.ch / 3)) <= 2, 'FAST: three letters a frame', J(fast));
+  c.ok(inst.n <= 1, 'INST: the whole box at once', J(inst));
   // (B held inside a script still prints a box at once at every speed: town.js checks ow.ff before the speed)
 }
 
