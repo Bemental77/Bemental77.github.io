@@ -25,7 +25,7 @@ const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 
 const ptrOf = (b, o) => { const p = u32(b, o); return p >= 0x08000000 && p - 0x08000000 < b.length ? p - 0x08000000 : -1; };
 /** sScriptConditionTable: goto_if / call_if conditions 0 '<', 1 '==', 2 '>', 3 '<=', 4 '>=', 5 '!=' against the comparison result 0 / 1 / 2. */
 const COND = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1], [1, 0, 1]];
-const isVar = (id) => (id >= 0x4000 && id < 0x4100) || (id >= 0x8000 && id <= 0x8016);
+const isVar = (id) => (id >= 0x4000 && id < 0x4200) || (id >= 0x8000 && id <= 0x8016);   // (vflip) to 0x41FF: SoulGold's own vars (the Game Corner's 0x410C / 0x410E)
 
 export function varGet(st, id) { return isVar(id) ? (st.vars[id] | 0) & 0xffff : id & 0xffff; }
 export function varRaw(st, id) { return isVar(id) ? (st.vars[id] | 0) & 0xffff : 0; }

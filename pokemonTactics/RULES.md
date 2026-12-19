@@ -1636,6 +1636,29 @@ and judge it, and the hack's routines behind its specials (gSpecials 0x256..0x25
 
 Test: `node tools/pokemonTactics_contest_test.mjs`.
 
+## Voltorb Flip (2026-12-19, v1.1.49; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's Goldenrod Game Corner has Voltorb Flip at its tables (js/voltorb.js): the table's own script takes the coins and asks to go on, and the
+board between is the hack's own game (special 0x08), read from its code and its board table and played the same way.
+
+| | Rule | Source |
+|---|---|---|
+| The table | a COIN CASE and 50 coins; the ROM's "It's Voltorb Flip! It costs 50 Coins to play." | ROM script |
+| The level | VAR 0x410C: 0 and 1 play level 1, 8 and up level 8; a board cleared adds one; a Voltorb, B or taking the coins sets it to 0 | ROM (0x226EAA, 0x22682A, 0x2267BE) |
+| The board | one of the level's five boards (Random() % 5), from the table at 0x08F2C96C: its Voltorbs, 2s and 3s placed in that order on cells drawn at random (a taken cell drawn again); the rest are 1s | ROM (0x226E94), ROM table |
+| The hints | each row and column: its points without the Voltorbs, and its Voltorbs | ROM (0x226070) |
+| The coins | the first card's value, then each 2 doubles and each 3 triples; the screen shows the session's coins and this board's, 9,999 at most | ROM (0x2268BA) |
+| Cleared | every 2 and 3 turned over: "You've made N Coins. Keep going?"; YES deals the next board, NO puts the coins in the COIN CASE | ROM, ROM script |
+| A Voltorb | the board ends: "Too bad. Try again soon!", the session's coins lost | ROM, ROM script |
+| The buttons | the D-pad moves, A turns the card over or (in a memo mode) marks it, L and R change the mode, B ends the game as a Voltorb does | ROM (0x2265EA) |
+| Memos | four marks a card can carry (a Voltorb, 1, 2, 3), shown in its corners | ROM (the cell's mark bits) |
+| SELECT | also steps round the modes, for a pad without L and R | **site choice** |
+| The pictures | plain cards, digits in the ROM font and a red-and-white ball for a Voltorb; the ROM's board art is not drawn | **site choice** |
+| The end | the board stays a moment after the last card (A goes on at once) | **site choice** |
+| VARs | the script engine reads VARs up to 0x41FF (SoulGold's own vars) | ROM (GetVarPointer) |
+
+Test: `node tools/pokemonTactics_vflip_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1692,6 +1715,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.46**: VERSUS modes (objective.js `captain`, `hill`, `timed`, VERSUS only), PRACTICE, RENTAL SETS, BUILD A SET ("Versus modes, PRACTICE, rental sets and BUILD A SET"). Story, quick battle and saves unchanged.
 - **v1.1.47**: SoulGold's OPTIONS: its order, TEXT SPEED INST, SOUND MONO / STEREO, BUTTON MODE LR, AUTORUN, the OPTIONS GUIDE (no rule changes).
 - **v1.1.48**: OPTIONS' BAG UI DARK and OW SPEED (no rule changes).
+- **v1.1.49**: VOLTORB FLIP ("Voltorb Flip"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

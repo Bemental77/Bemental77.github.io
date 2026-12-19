@@ -34,6 +34,7 @@ import { FIELD_FX } from './field_fx.js';
 import { BERRY_ROM } from './berry.js';   // (berry)
 import { TRADE_ROM } from './trade.js';   // (trade)
 import { CONTEST_ROM } from './contest.js';   // (contest)
+import { VFLIP_ROM } from './voltorb.js';   // (vflip)
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -189,8 +190,9 @@ export const OPS_EMER = Object.freeze({
     0x115: 'tradeInfo', 0x116: 'tradeMake', 0x117: 'tradeScene', 0x118: 'tradeSpecies',
     // (contest) the Bug-Catching Contest's specials (gSpecials, each routine read: contest.js): SavePlayerParty / LoadPlayerParty, the clock, the
     // PA's party screen, the judging, the prize, the PC, the balls
-    ...CONTEST_ROM.emer.specials }),
+    ...CONTEST_ROM.emer.specials, [VFLIP_ROM.emer.special]: 'voltorbFlip' /* (vflip) */ }),
   contest: CONTEST_ROM.emer,                   // (contest) the Bug-Catching Contest (contest.js)
+  vflip: VFLIP_ROM.emer,                       // (vflip) Voltorb Flip (voltorb.js)
   trades: TRADE_ROM.emer,                      // (trade) the in-game trade table (trade.js)
   boxText: Object.freeze({ money: 0xf4156c, coins: 0xf448a0 }),   // (corner) the Money box's word, the Coins box's "{STR_VAR_1} Coins" (SoulGold)
   berry: BERRY_ROM.emer,                       // (berry) the berry trees' ROM numbers (berry.js)

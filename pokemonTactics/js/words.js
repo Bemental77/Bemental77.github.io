@@ -486,6 +486,7 @@ export const WORDS = Object.freeze({
   creditsFame: 'HALL OF FAME', creditsEnd: 'THE END', creditsLv: 'Lv',
   // (slots) the slot machine's controls bar: the ROM writes its A and B buttons as pictures the site's font does not have; these are their letters
   slotA: 'A', slotB: 'B',
+  vflipL: 'L', vflipR: 'R',   // (vflip) Voltorb Flip's mode keys (the ROM's board has no words)
   ariaMenuStory: 'MENU: Chronicle, party, save, world map',   // the touch pad's MENU button in the story's overworld (screen readers)
   ariaMenuBattle: 'MENU: the menu (story mode: party, save, map; battle: the map menu, END TURN)',   // ... everywhere else: index.html's own label (= HINTS.pad.start; the full merge: was 'MENU: end turn')
   storySide: 'SIDE STORY',               // [story:parts] world-map menu: walk a side chapter (optional, FE's side chapters) at this node

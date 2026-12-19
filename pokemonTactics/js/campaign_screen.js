@@ -88,6 +88,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs
       if (v.owSlots) slots(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
       if (v.owSafari) safari(f, v.owSafari, v.tick | 0);             // (safari) the safari battle: the screen is its
+      if (v.owVflip) vflip(f, v.owVflip, v.tick | 0);                // (vflip) Voltorb Flip: the screen is the board's
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -652,6 +653,51 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); });
     }
     if (G.phase === 'broke') h.drawMessage(f, String(W.broke).split('\n'));
+  }
+  /* ---- (vflip) VOLTORB FLIP (voltorb.js; RULES.md "Voltorb Flip"): the 5 x 5 cards, each row's and column's hint (its points, its Voltorbs), the
+   *  memo marks in a card's corners, the mode (turn over / the four marks), the level and the coins. The ROM's board pictures are not drawn: plain
+   *  cards and a red-and-white ball for a Voltorb (site choice) ---- */
+  function vball(f, cx, cy, r) {
+    for (let dy = -r; dy <= r; dy++) { const w = Math.floor(Math.sqrt(r * r - dy * dy)); f.rect(cx - w, cy + dy, 2 * w + 1, 1, dy < 0 ? [224, 48, 40] : dy === 0 ? [40, 40, 40] : [248, 248, 248]); }
+  }
+  const VF = { x: 8, y: 6, cell: 22, card: 20 };
+  function vflip(f, G, tick) {
+    f.rect(0, 0, 240, 160, [40, 120, 88]);
+    const W = G.words, dark = [40, 40, 40], white = [248, 248, 248], gold = [248, 216, 64];
+    const at = (r, c) => [VF.x + c * VF.cell, VF.y + r * VF.cell];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+      const i = r * 5 + c, [x, y] = at(r, c), v = G.cells[i];
+      f.rect(x, y, VF.card, VF.card, dark);
+      if (v < 0) {
+        f.rect(x + 1, y + 1, VF.card - 2, VF.card - 2, [96, 176, 128]);
+        const m = G.memo[i];
+        if (m[0]) vball(f, x + 5, y + 5, 3);
+        ['1', '2', '3'].forEach((d, k) => { if (m[k + 1]) h.text(f, 'small', d, x + (k === 0 ? 13 : k === 1 ? 2 : 13), y + (k === 0 ? -1 : 9), dark); });
+      } else {
+        f.rect(x + 1, y + 1, VF.card - 2, VF.card - 2, i === G.hit ? [248, 168, 120] : white);
+        if (v === 3) vball(f, x + 10, y + 10, 7); else h.textCentre(f, 'normal', String(v + 1), x + 10, y + 1, dark);
+      }
+      if (G.phase === 'play' && r === G.y && c === G.x && ((tick >> 4) & 1) === 0) { f.rect(x - 1, y - 1, VF.card + 2, 2, gold); f.rect(x - 1, y + VF.card - 1, VF.card + 2, 2, gold); f.rect(x - 1, y - 1, 2, VF.card + 2, gold); f.rect(x + VF.card - 1, y - 1, 2, VF.card + 2, gold); }
+    }
+    const hint = (x, y, hv) => {
+      f.rect(x, y, VF.card, VF.card, dark); f.rect(x + 1, y + 1, VF.card - 2, VF.card - 2, [248, 232, 176]);
+      h.textRight(f, 'small', String(hv.sum).padStart(2, '0'), x + 18, y - 2, dark);
+      vball(f, x + 5, y + 14, 3); h.text(f, 'small', String(hv.volt), x + 11, y + 8, dark);
+    };
+    G.hints.rows.forEach((hv, r) => hint(VF.x + 5 * VF.cell, VF.y + r * VF.cell, hv));
+    G.hints.cols.forEach((hv, c) => hint(VF.x + c * VF.cell, VF.y + 5 * VF.cell, hv));
+    // the panel: the level, the coins, the five modes, the keys
+    const px = 148;
+    ui.drawWindow(f, px, 8, 84, 40);
+    h.text(f, 'normal', W.lv + ' ' + G.level, px + 4, 7);
+    h.text(f, 'normal', String(G.shown) + ' ' + W.coins, px + 4, 23);
+    h.text(f, 'small', W.l, px, 61, white);                             // L / R step the mode (SELECT too)
+    for (let k = 0; k < G.modes; k++) {
+      const x = px + 9 + k * 14, y = 60, on = k === G.mode;
+      f.rect(x, y, 13, 13, on ? gold : dark); f.rect(x + 1, y + 1, 11, 11, on ? white : [96, 176, 128]);
+      if (k === 1) vball(f, x + 6, y + 6, 4); else if (k > 1) h.textCentre(f, 'small', String(k - 1), x + 6, y, dark);
+    }
+    h.text(f, 'small', W.r, px + 9 + G.modes * 14 + 1, 61, white);
   }
   /* ---- (safari) THE SAFARI BATTLE (safari.js; RULES.md "The Safari Zone"): the wild Pokemon on black as its intro left it, the ROM's lines in the
    *  message box, the menu (BALL BAIT / ROCK RUN) beside the "What will ... throw?" line, the SAFARI BALLS left above it; a throw: the ball where the
