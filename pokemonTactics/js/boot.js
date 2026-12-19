@@ -418,7 +418,9 @@ async function main() {
   const AUTO_KEY = 'tactics.autorun';                                           // [optguide] OPTIONS > AUTORUN (on / off)
   const MONO_KEY = 'tactics.mono';
   const OWS_KEY = 'tactics.owSpeed';                                            // [owspeed] OPTIONS > OW SPEED (1..4)
-  const DARK_KEY = 'tactics.bagDark';                                           // [bagdark] OPTIONS > BAG UI (light / dark)                                              // [optguide] OPTIONS > SOUND (mono / stereo)
+  const DARK_KEY = 'tactics.bagDark';
+  const SURF_KEY = 'tactics.surfMusic';                                         // [surfmus] OPTIONS > SURF MUSIC (on / off)
+  const BINTRO_KEY = 'tactics.battleIntro';                                     // [bintro] OPTIONS > BATTLE INTRO (on / off)                                           // [bagdark] OPTIONS > BAG UI (light / dark)                                              // [optguide] OPTIONS > SOUND (mono / stereo)
   const BTN_KEY = 'tactics.buttonMode';                                         // [options] OPTIONS > BUTTON MODE (normal / la)
   const TSPD_KEY = 'tactics.textSpeed';                                         // [options] OPTIONS > TEXT SPEED (slow / mid / fast)
   const ENC_KEY = 'tactics.encounters';                                         // [ow-wild] OPTIONS > ENCOUNTERS (rom / less / off)
@@ -697,6 +699,8 @@ async function main() {
       if (e.type === 'autorun') put(AUTO_KEY, String(e.value));                   // [optguide]
       if (e.type === 'bagDark') put(DARK_KEY, e.value ? '1' : '0');               // [bagdark]
       if (e.type === 'owSpeed') put(OWS_KEY, String(e.value));                    // [owspeed]
+      if (e.type === 'surfMusic') put(SURF_KEY, String(e.value));                 // [surfmus]
+      if (e.type === 'battleIntro') put(BINTRO_KEY, String(e.value));             // [bintro]
       if (e.type === 'stereo') { put(MONO_KEY, e.value === 'mono' ? '1' : '0'); applyMono(); }   // [optguide]
       if (e.type === 'frame') put(FRAME_KEY, String(e.value));                    // [frame]                // [options]                // [options]                // [ow-wild]
       if (e.type === 'tick') put(TICK_KEY, e.value === false ? '0' : '1');
@@ -1135,7 +1139,7 @@ async function main() {
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       arrangeSaves();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, frame: get(FRAME_KEY) === null ? null : Number(get(FRAME_KEY)) /* [frame] */, auto: get(AUTO_KEY), mono: get(MONO_KEY) === '1' /* [optguide] */, dark: get(DARK_KEY) === '1' /* [bagdark] */, ows: get(OWS_KEY) === null ? null : Number(get(OWS_KEY)) /* [owspeed] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, frame: get(FRAME_KEY) === null ? null : Number(get(FRAME_KEY)) /* [frame] */, auto: get(AUTO_KEY), mono: get(MONO_KEY) === '1' /* [optguide] */, dark: get(DARK_KEY) === '1' /* [bagdark] */, ows: get(OWS_KEY) === null ? null : Number(get(OWS_KEY)) /* [owspeed] */, surfMus: get(SURF_KEY), bintro: get(BINTRO_KEY) /* [surfmus] [bintro] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
       claim();
       model = null;
       makeHook(seed);

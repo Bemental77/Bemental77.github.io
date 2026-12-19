@@ -830,6 +830,8 @@ checks both and that no other file of the game writes the number.
 - **v1.1.49** (2026-12-19): VOLTORB FLIP. The Goldenrod Game Corner's tables play SoulGold's Voltorb Flip: 50 coins a game, turn over the
   cards for coins and find the 2s and 3s without hitting a Voltorb, mark cards with memos, and go on to harder boards or take the coins.
   RULES.md "Voltorb Flip". Test: `node tools/pokemonTactics_vflip_test.mjs`.
+- **v1.1.50** (2026-12-19): OPTIONS has SoulGold's SURF MUSIC (ON, the default: the ROM's own surf song while you surf; OFF keeps the map's
+  song) and BATTLE INTRO (OFF skips the overworld wild battle's transition). Test: `node tools/pokemonTactics_textspeed_test.mjs`.
 
 ## v1
 

@@ -107,9 +107,16 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   r = C.press({ ...m, opt: oi }, 'left'); c.ok(r.model.ows === 4 && r.effects.some((e) => e.type === 'owSpeed' && e.value === 4), 'LEFT: 4x (wrapping; saved by the page)', J(r.effects));
   c.eq(C.press(r.model, 'a').model.ows, 1, 'A: 1x again');
   c.eq([C.init({ seed: 1, ows: 3 }).ows, C.init({ seed: 1, ows: 9 }).ows], [3, 1], 'the page hands it back; anything else: 1x');
+  // [surfmus] [bintro] SURF MUSIC and BATTLE INTRO, ON by default
+  for (const [id, key, on, off, eff] of [['surfmus', 'surfMus', 'surfMusOn', 'surfMusOff', 'surfMusic'], ['bintro', 'bintro', 'bIntroOn', 'bIntroOff', 'battleIntro']]) {
+    const i = ids.indexOf(id); c.ok(i >= 0 && rows[i].label === word(on), id + ': ON by default', J(ids));
+    const o = C.press({ ...m, opt: i }, 'a'); c.ok(o.model[key] === 'off' && o.effects.some((e) => e.type === eff && e.value === 'off'), id + ': A turns it OFF (saved by the page)', J(o.effects));
+    c.eq(C.view(o.model).title.menu.rows[i].label, word(off), id + ': the row says OFF');
+    c.eq(C.init({ seed: 1, [key]: 'off' })[key], 'off', id + ': the page hands it back');
+  }
   // the guide: SELECT opens the ROM's description of the row under the cursor
   const L = G.kit.lines;
-  for (const [id, key] of [['tspd', 'optTextSpeed'], ['gxAnim', 'optBattleScene'], ['stereo', 'optSound'], ['btn', 'optButton'], ['frame', 'optFrame'], ['auto', 'optAutorun'], ['back', 'optClose']]) {
+  for (const [id, key] of [['surfmus', 'optSurfMusic'], ['bintro', 'optBattleIntro'], ['tspd', 'optTextSpeed'], ['gxAnim', 'optBattleScene'], ['stereo', 'optSound'], ['btn', 'optButton'], ['frame', 'optFrame'], ['auto', 'optAutorun'], ['back', 'optClose']]) {
     const t = L.opt(key), mm = { ...m, opt: ids.indexOf(id) };
     c.ok(typeof t === 'string' && t.length > 20, key + ': the ROM line is read', J(t));
     c.ok(C.view(mm).title.guideHint === word('guideHint') && !C.view(mm).title.guide, id + ': the corner says SELECT opens the guide');
@@ -137,6 +144,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   const d = makeDriver(G);
   d.newGame();
   d.idle();
+  const base0 = clone(d.c);
   // [optguide] AUTORUN: a held direction runs (RUN_FRAMES), B held walks; OFF: as before
   {
     const { RUN_FRAMES, WALK_FRAMES } = await tmod('town.js');
@@ -164,6 +172,27 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     c.ok(Math.abs(t4 - WALK_FRAMES / 4) <= 1, 'OW SPEED 4x: a quarter of the ticks', J(t4));
     c.eq(t4r, t1, 'R held: 1x');
     d.c = base;
+  }
+  // [surfmus] SURF MUSIC: on the water the ROM's surf song by its name (Kanto: MUS-RG-SURF), with the map's song as the fallback; OFF: the map's song
+  {
+    const A = await tmod('audio.js'), fs = await import('node:fs'), { tfile } = await import('./pokemonTactics_lib.mjs');
+    const plan = A.buildSongPlan({ rom: G.kit.rom, G, manifest: JSON.parse(fs.readFileSync(tfile('stage.manifest.json'), 'utf8')) });
+    c.eq([plan.names['MUS-SURF'], plan.names['MUS-RG-SURF']], [365, 517], 'the ROM names its surf songs (MUS-SURF 365, MUS-RG-SURF 517)');
+    const land = A.songFor(d.c, plan).key, wet = { ...clone(d.c), ow: { ...clone(d.c.ow), onWater: true } };
+    c.ok(!/^sgsong:517/.test(land), 'on land: the map\'s song', land);
+    c.eq(A.songFor(wet, plan).key, 'sgsong:517|' + land, 'on the water: MUS-RG-SURF, the map\'s song as the fallback');
+    c.eq(A.songFor({ ...wet, surfMus: 'off' }, plan).key, land, 'SURF MUSIC OFF: the map\'s song');
+    c.eq(d.c.ow.onWater, false, 'the town says when the player is on the water (here: not)');
+  }
+  // [bintro] BATTLE INTRO OFF: the overworld wild battle's transition is skipped
+  {
+    const { WILD_INTRO } = await tmod('story_mode.js');
+    const w0 = { phase: 'blink', t: 0, species: 16, level: 3, fx: 'bars', line: '' };
+    const on = { ...clone(d.c), owWild: { ...w0 } }; d.c = on; d.tick();
+    c.eq(d.c.owWild && d.c.owWild.phase, 'blink', 'BATTLE INTRO ON: the transition plays');
+    d.c = { ...clone(base0), owWild: { ...w0 }, bintro: 'off' }; d.tick();
+    c.ok(d.c.owWild && d.c.owWild.phase === 'appear' && d.c.owWild.t >= WILD_INTRO.appear && d.fx.some((e) => e.type === 'owAudio' && e.kind === 'cry'), 'BATTLE INTRO OFF: the Pokemon is there at once (its cry), A starts the battle', J(d.c.owWild));
+    d.c = base0;
   }
   // a ROM text box in the overworld: FireRed's catching demonstration's "what" line (script_ops_frlg.js catchDemo.text), as the town prints any
   const c0 = clone(d.c); c0.ow.msg = { addr: FRLG_OPS.catchDemo.text.what, bufs: [], color: 0, sign: 0, sc: 0, ch: 0 }; d.c = c0;

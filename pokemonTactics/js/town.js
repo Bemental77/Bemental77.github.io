@@ -940,6 +940,7 @@ export function createTown(env) {
     ow.ff = running(ow) && !!(held && held.b);
     const n = ow.ff ? FAST : held && held.r ? 1 : owSpeed;                          // [owspeed] OW SPEED: frames a tick (R held: 1x)
     for (let i = 0; i < n; i++) frame(ow, S, held);
+    try { const m = mapOf(ow.map), p = ow.player; ow.onWater = !!(m.inside(p.x, p.y) && isWater(m, p.y * m.width + p.x)); } catch (_e) { ow.onWater = false; }   // [surfmus] surfing now
     return ow.events;
   }
   function press(ow, S, action) {
