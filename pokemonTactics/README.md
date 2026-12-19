@@ -542,7 +542,7 @@ checks both and that no other file of the game writes the number.
   allowed to have out is based on badges, maybe it goes to 5 pokemon out at a time after misty, maybe later, maybe just part of the campaign"):
   4, and 5 once you hold Misty's Cascade Badge (Johto: the 2nd badge, Bugsy's Hive Badge, the equivalent point; the Johto story does not reach
   it yet). ONE table, `js/deploy_limit.js DEPLOY_BY_BADGES`; a wild battle in the campaign fields as many wild Pokemon as you may deploy, so 5
-  after Misty. Quick battle (4 a side from 1.1.20), VERSUS, the Tower, the Trainer Center and online keep 4. The deploy grid reads n/5, PREPARATIONS swaps any two of
+  after Misty. Quick battle (4 a side from 1.1.20, random L15 from 1.1.44), VERSUS, the Tower, the Trainer Center and online keep 4. The deploy grid reads n/5, PREPARATIONS swaps any two of
   the 5, the EXP screen shows 5 bars (its KO / ASSIST breakdown on a page of its own). Rule feature `deploy5` (RULES.md "The deploy limit"); a
   battle saved before it keeps the members it was saved with, and no older save is refused. Tests: `node tools/pokemonTactics_deploy5_test.mjs`,
   `node tools/pokemonTactics_deploy5_verify_test.mjs`.
@@ -808,6 +808,11 @@ checks both and that no other file of the game writes the number.
 - **v1.1.43** (2026-12-18): THE BUG-CATCHING CONTEST. National Park's gate starts the contest with your first Pokémon and 30 SAFARI BALLS;
   catch bugs in the park until the PA calls time, then pick one to be judged by the ROM's rules for a stone or an item. Your party comes back as it
   was and the judged Pokémon goes to the PC. RULES.md "The Bug-Catching Contest". Test: `node tools/pokemonTactics_contest_test.mjs`.
+- **v1.1.44** (2026-12-19): the quick battle draws 4 random Pokemon a side, all at L15 (the owner: "quick battle should be way more interesting,
+  better pokemon, say lvl 15s and have 4 random everytime"). Each new QUICK BATTLE picks 4 different species for you and 4 for Falkner from a pool
+  of 53 strong Pokemon of many types (`game.js QUICK_POOL`), each with at least two damaging moves at L15, both sides by the same rule. The draw
+  comes from the battle's seed, so a suspended battle resumes on the same eight; an older suspend resumes as it was. Test:
+  `node tools/pokemonTactics_quickr_test.mjs`.
 
 ## v1
 

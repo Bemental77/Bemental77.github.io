@@ -113,12 +113,35 @@ function envFor(kit, stage, units, foeName, extra = {}) {
 }
 
 /**
+ * (quickr) THE RANDOM QUICK BATTLE: each new quick battle draws 4 Pokemon for each side from QUICK_POOL, all at QUICK_LEVEL, with the games' own rule
+ * for moves (the last four level-up moves learned by that level) and your squad's IVs and nature on BOTH sides. The pool is fully evolved or strong
+ * Pokemon of many types that each know at least two damaging moves at QUICK_LEVEL in this ROM. The draw comes from the battle's seed (its own
+ * generator, not the battle's), so a seed always gives the same eight Pokemon: a suspended quick battle and a replay rebuild the same battle.
+ */
+export const QUICK_LEVEL = 15;
+export const QUICK_SIDE = 4;
+export const QUICK_POOL = Object.freeze([
+  6, 9, 18, 28, 31, 34, 38, 51, 53, 57, 59, 62, 68, 76, 78, 82, 87, 91, 94, 101, 103, 105, 106, 107, 110, 112, 115, 121, 123, 125, 126, 128,
+  130, 143, 149, 157, 160, 169, 171, 182, 184, 186, 197, 203, 208, 212, 214, 217, 226, 227, 232, 237, 248,
+]);
+/** The eight Pokemon a quick battle on `seed` fields: { squad: [4 species], foes: [4 species] } (no species twice on one side). */
+export function quickRoster(seed) {
+  let a = ((seed >>> 0) ^ 0x9e3779b9) >>> 0;
+  const next = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };   // mulberry32
+  const draw = () => { const bag = QUICK_POOL.slice(), out = []; while (out.length < QUICK_SIDE) out.push(bag.splice(Math.floor(next() * bag.length), 1)[0]); return out; };
+  const squad = draw();
+  return { squad, foes: draw() };
+}
+
+/**
+ * (quickr) `roster` ({ squad, foes } from quickRoster): THE QUICK BATTLE NOW -- those species at QUICK_LEVEL on each side (the leader's name and lines
+ * stay the stage trainer's). Without `roster`, as before:
  * (quick4) `team`: 3 = the stage's manifest squad against the trainer's ROM party (the quick battle as it was before it went 4 a side; a quick battle suspended
  * then resumes on it), 4 = THE QUICK BATTLE NOW: the manifest's `team4` adds one member to each side -- `team4.squad` (species at the squad's
  * level) to yours, and `team4.foes` (a ROM trainer's party member, `{ trainer, slot }`: Violet Gym's own Bird Keeper Rod's Natu) to the leader's
  * (RULES.md "Quick battle"). The added foe fights as the leader's (his name in the lines), slot 3.
  */
-export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, pack: pack0 = null, ui: ui0 = null, kit: kit0 = null, team = 3 }) {
+export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, pack: pack0 = null, ui: ui0 = null, kit: kit0 = null, team = 3, roster = null }) {
   const kit = kit0 || buildKit({ rom, textManifest, pack: pack0, ui: ui0 });
   const { pack, world, ui, art, text, combat } = kit;
   const entry = manifest.stages[stageIndex];
@@ -133,12 +156,15 @@ export function buildGame({ rom, manifest, textManifest = null, stageIndex = 0, 
     const more = t4.foes.map((f) => { const t = readTrainer(kit.rom, pack, f.trainer); const p = t && t.party[f.slot]; if (!p) throw new Error('stage ' + entry.id + ': team4 foe ' + f.trainer + '/' + f.slot + ' is not in the ROM'); return p; });
     party = { ...trainer, party: [...trainer.party, ...more] };
   } else if (team !== 3) throw new RangeError('buildGame: team ' + team);
-  const units = [...squadUnits(pack, squad), ...foeUnits(pack, party)];
+  const units = roster
+    ? [...squadUnits(pack, { species: roster.squad.slice(), level: QUICK_LEVEL }), ...squadUnits(pack, { species: roster.foes.slice(), level: QUICK_LEVEL }, 1)]
+    : [...squadUnits(pack, squad), ...foeUnits(pack, party)];
+  if (roster) team = QUICK_SIDE;
   const env = envFor(kit, stage, units, foeNameOf(kit, trainer), { foeWho: [trainer.className, trainer.name] });
   const tactics = createTactics(env);
   const screen = createScreen({ ui, world, art, stage, items: kit.items, balls: kit.balls /* [catch] */ });
   return {
-    kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen, team,
+    kit, pack, world, ui, art, text, entry, stage, trainer, units, combat, env, tactics, screen, team, roster: roster ? { squad: roster.squad.slice(), foes: roster.foes.slice() } : null,
     /** sim.replay of this stage: the same seed and commands give the same hash in Node and in the browser. */
     replay: (seed, commands, feat = RULE_FEATURES) => replay({ seed, raw: stage.raw, anchors: stage.anchors, units, commands, feat }, combat),   // [rules:features] (feat: a resumed save's own)
   };

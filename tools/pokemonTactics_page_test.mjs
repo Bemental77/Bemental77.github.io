@@ -29,9 +29,9 @@ const shot = (page, name) => page.screenshot(path.join(shots, name + '.png'));
 const rom = readRom();
 const manifest = JSON.parse(fs.readFileSync(tfile('stage.manifest.json'), 'utf8'));
 const textManifest = JSON.parse(fs.readFileSync(path.join(root, 'pokemonarena', 'text_manifest.json'), 'utf8'));
-const { buildGame } = await tmod('game.js');
+const { buildGame, quickRoster } = await tmod('game.js');
 const { WORDS } = await tmod('words.js');
-const g = buildGame({ rom, manifest, textManifest, team: 4 });   // (quick4) the page's QUICK BATTLE is 4 a side
+const g = buildGame({ rom, manifest, textManifest, roster: quickRoster(SEED) });   // (quick4, quickr) the page's first QUICK BATTLE: 4 random a side, drawn from its seed
 const T = g.tactics;
 
 const KEY = { up: ['ArrowUp', 'ArrowUp', 38], down: ['ArrowDown', 'ArrowDown', 40], left: ['ArrowLeft', 'ArrowLeft', 37], right: ['ArrowRight', 'ArrowRight', 39], a: ['m', 'KeyM', 77], b: ['n', 'KeyN', 78], start: ['p', 'KeyP', 80] };

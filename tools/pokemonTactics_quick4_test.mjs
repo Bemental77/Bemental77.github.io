@@ -1,6 +1,7 @@
 // tools/pokemonTactics_quick4_test.mjs -- (quick4, 1.1.20) THE QUICK BATTLE IS 4 A SIDE: the title's QUICK BATTLE puts four Pokemon on each side
 // (the manifest squad + team4.squad against Falkner's ROM party + team4.foes), every one on its own standable cell; the scripted player plays it to a
-// result on many seeds (no stand-off); a 4-a-side suspend record carries team 4 and resumes on the same sim hash; a quick battle suspended before 1.1.20
+// result on many seeds (no stand-off); ((quickr) the title's QUICK BATTLE is now 4 RANDOM a side: quickr_test; this game stays for a suspend from
+// 1.1.20 on) a 4-a-side suspend record carries team 4 and resumes on the same sim hash; a quick battle suspended before 1.1.20
 // (a record with no team) still resumes on the 3-a-side game it was played on. Node + ROM, no browser.
 //   node tools/pokemonTactics_quick4_test.mjs
 import fs from 'node:fs';
@@ -44,11 +45,11 @@ const startQuick = (seed, quick = null) => {
 for (const seed of [1, 2, 7, 42, 1234, 99991, 0xdeadbeef]) {
   const c = startQuick(seed), st = C.stage(c);
   const us = st && st.model.sim ? st.model.sim.units : [];
-  t.ok(c.scene === 'quick' && st && st.game === Q, 'B1 QUICK BATTLE starts the 4-a-side game (seed ' + seed + ')');
+  t.ok(c.scene === 'quick' && st && st.game.team === 4, 'B1 QUICK BATTLE starts a 4-a-side game (seed ' + seed + ')');
   t.eq([side(us, 0).length, side(us, 1).length], [4, 4], 'B2 4 v 4 on the map (seed ' + seed + ')');
   const cells = us.map((u) => u.cell);
   t.ok(new Set(cells).size === cells.length && cells.every((x) => x >= 0), 'B3 every unit on its own cell (seed ' + seed + ')', J(cells));
-  const ter = classifyGrid(Q.stage.raw);
+  const ter = classifyGrid(st.game.stage.raw);
   t.ok(us.every((u) => canStand(ter, u, u.cell)), 'B4 every unit stands where it may (seed ' + seed + ')');
 }
 
@@ -61,25 +62,24 @@ for (const seed of [1, 7, 42, 2025, 31337]) {
   t.eq(Q.replay(r.model.seed, log, r.model.sim.feat || []).hash, Q.tactics.hash(r.model), 'C3 sim.replay of the log = the live hash (seed ' + seed + ')');
 }
 
-// D. suspend + resume (4 a side): the record carries team 4 and RESUME QUICK BATTLE comes back on the same hash
+// D. suspend + resume (4 a side, (quickr) a record from 1.1.20 on: team 4 and no roster) comes back on the fixed battle with the same hash
 {
-  let c = startQuick(77);
-  // drive with the scripted player until a few commands exist
   const { makePlayer } = await import('./pokemonTactics_play.mjs');
   const p = makePlayer(Q);
-  for (let i = 0; i < 20000 && Q.tactics.commands(C.stage(c).model).length < 8; i++) { const k = p.next(C.stage(c).model); if (k === null) break; c = (k === 'tick' ? C.tick(c, null) : C.press(c, k)).model; }
-  for (let i = 0; i < 5000 && (C.stage(c).model.scene !== 'map' || Q.tactics.busy(C.stage(c).model)); i++) c = C.tick(c, null).model;
-  const rec = C.saveRecord(c);
-  t.ok(rec && rec.key === 'quick' && rec.record && rec.record.team === 4 && rec.record.commands.length >= 8, 'D1 the suspend record says team 4', J(rec && rec.record && { team: rec.record.team, n: rec.record.commands.length }));
-  const h0 = Q.tactics.hash(C.stage(c).model);
+  let m = Q.tactics.begin(77);
+  for (let i = 0; i < 20000 && Q.tactics.commands(m).length < 8; i++) { const k = p.next(m); if (k === null) break; m = (k === 'tick' ? Q.tactics.tick(m) : Q.tactics.press(m, k)).model; }
+  for (let i = 0; i < 5000 && (m.scene !== 'map' || Q.tactics.busy(m)); i++) m = Q.tactics.tick(m).model;
+  const rec = { key: 'quick', record: { v: 1, team: 4, seed: 77, commands: Q.tactics.commands(m), genre: Q.tactics.genreSave(m) } };
+  t.ok(rec.record.commands.length >= 8, 'D1 a 4-a-side record of 8+ commands', rec.record.commands.length);
+  const h0 = Q.tactics.hash(m);
   const back = JSON.parse(JSON.stringify(rec.record));
   const c2 = startQuick(5, back);
   const st2 = C.stage(c2);
-  t.ok(c2.scene === 'quick' && st2 && st2.game === Q && !c2.q3, 'D2 RESUME QUICK BATTLE comes back on the 4-a-side game');
+  t.ok(c2.scene === 'quick' && st2 && st2.game === Q && !c2.q3 && c2.q4 === true, 'D2 RESUME QUICK BATTLE comes back on the 4-a-side game');
   t.eq(st2 && Q.tactics.hash(st2.model), h0, 'D3 the resumed battle has the same sim hash');
   t.eq(side(st2.model.sim.units, 0).length + side(st2.model.sim.units, 1).length, 8, 'D4 eight units after the resume');
   const rec2 = C.saveRecord(c2);
-  t.ok(rec2 && rec2.record && rec2.record.team === 4, 'D5 saved again: still team 4');
+  t.ok(rec2 && rec2.record && rec2.record.team === 4 && rec2.record.roster === undefined, 'D5 saved again: still team 4, no roster');
 }
 
 // E. a quick battle suspended before 1.1.20 (no team): resumes on the 3-a-side game, and keeps saving as one
@@ -103,15 +103,15 @@ for (const seed of [1, 7, 42, 2025, 31337]) {
   // RETREAT / the end leaves it: the next QUICK BATTLE is 4 a side
   const after = C.press(C.init({ seed: 3 }), 'a');
   const c3 = startQuick(9);
-  t.ok(C.stage(c3).game === Q && !c3.q3, 'E5 a new QUICK BATTLE after it is 4 a side');
+  t.ok(C.stage(c3).game.team === 4 && !c3.q3, 'E5 a new QUICK BATTLE after it is 4 a side');
   void after;
 }
 
 // F. the debug report's record follows the game
 {
   const { battleOf } = await tmod('debug_report.js');
-  const c = startQuick(21), st = C.stage(c);
-  let m = st.model; const p = (await import('./pokemonTactics_play.mjs')).makePlayer(Q);
+  const c = { ...startQuick(21), q4: true };   // (quickr) the fixed 4-a-side battle (an older suspend resumed)
+  let m = Q.tactics.begin(21); const p = (await import('./pokemonTactics_play.mjs')).makePlayer(Q);
   for (let i = 0; i < 20000 && Q.tactics.commands(m).length < 3; i++) { const k = p.next(m); if (k === null) break; m = (k === 'tick' ? Q.tactics.tick(m) : Q.tactics.press(m, k)).model; }
   const b = battleOf({ camp: { ...c, inner: m }, C, model: m, T: Q.tactics, game: Q });
   t.ok(b.record && b.record.team === 4 && b.replayHash === b.simHash, 'F1 the debug report\'s quick record says team 4 and replays', J({ team: b.record && b.record.team, ok: b.replayHash === b.simHash }));

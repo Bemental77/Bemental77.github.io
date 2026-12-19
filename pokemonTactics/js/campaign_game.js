@@ -25,7 +25,7 @@ import { createBadgeArt } from './badges_rom.js';   // (card)
 import { createBagArt } from './bag_rom.js';   // [bag-rom]
 import { createSlotArt } from './slots.js';   // (slots)
 import { createPcRom } from './pcbox_rom.js';         // (pc) the PC's ROM wallpapers and words
-import { buildKit, buildGame, buildCampaignStage, buildWildStage, buildTrainerStage, owBattleField, buildUvKit, fillPlayer, foeNameOf } from './game.js';
+import { buildKit, buildGame, quickRoster, buildCampaignStage, buildWildStage, buildTrainerStage, owBattleField, buildUvKit, fillPlayer, foeNameOf } from './game.js';
 import { encounterSong } from './audio.js';                 // (ow-sight) SoulGold's trainer encounter music
 import { uvEncounterSong } from './rom_frlg.js';           // (ow-sight) FireRed's (Ultra Violet's) trainer encounter music
 import { loadStory, regionIds, regionManifest, sectionName, romText, scaleTrainers } from './story.js';
@@ -81,6 +81,15 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   // (quick4) an older quick battle suspend (its record has no `team`) resumes on the 3-a-side game it was played on (built when first needed)
   let quick3 = null;
   const quickOld = () => quick3 || (quick3 = buildGame({ rom, manifest, kit, team: 3 }));
+  // (quickr) THE QUICK BATTLE NOW: 4 random Pokemon a side at L15, drawn from the battle's seed (game.js quickRoster); the last few are kept
+  const quickR = new Map();
+  const quickFor = (seed) => {
+    const k = seed >>> 0;
+    if (quickR.has(k)) return quickR.get(k);
+    const g = buildGame({ rom, manifest, kit, roster: quickRoster(k) });
+    quickR.set(k, g); if (quickR.size > 4) quickR.delete(quickR.keys().next().value);
+    return g;
+  };
   // THE ZONES: every region of the story manifest that LOADS (its story and its world from its ROM); one that throws is left out (regionErrors), never
   // offered. The first region of the manifest's order must load (it is the game as it was before the zones: G.story / G.region are its).
   const regions = {}, order = [], regionErrors = {}, kits = { sg: kit }, failed = new Set();
@@ -195,7 +204,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const BAGART = createBagArt(kit.rom);   // [bag-rom] SoulGold's bag screen and bag (the BAG is the kit's, SoulGold's, in every zone)
   const SLOTART = createSlotArt({ uv: () => (kits.uv ? kits.uv.rom : null) });   // (slots) the slot machine's reel symbols
   const PCROM = createPcRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });   // (pc)
-  const C = createCampaign({ story, pack: kit.pack, quick, quickOld, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
+  const C = createCampaign({ story, pack: kit.pack, quick, quickOld, quickFor, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
     romOf, dexEntry: DEX.entry /* (dex) */, pcRom: PCROM /* (pc) */, dcRom: (k) => (k === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) /* (daycare) */ });
@@ -259,7 +268,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   /** The zone ROM a region needs ('sg' or 'uv'), or null for an id the manifest does not have. */
   const romFor = (id) => (all.includes(id) ? romOf(id) : null);
   if (uv) addRom('uv', uv);
-  return { kit, quick, quickOld /* (quick4) the 3-a-side quick battle (old suspends) */, story, region, regions, order, regionErrors, stageGame, wildGame, stats, saveWorld, C, screen, render, setHelp, help: () => help, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close(),
+  return { kit, quick, quickOld /* (quick4) the 3-a-side quick battle (old suspends) */, quickFor /* (quickr) the quick battle of a seed */, story, region, regions, order, regionErrors, stageGame, wildGame, stats, saveWorld, C, screen, render, setHelp, help: () => help, said, looks, press, pointer, type, tick, entry: () => slot.view(), closeEntry: () => slot.close(),
     /** (saves track) how much of a zone ROM has arrived (boot.js's download progress): the zone list shows it */
     romProgress: (romId, got, total) => { romPct[romId] = total > 0 ? Math.max(0, Math.min(99, Math.floor((got * 100) / total))) : 0; },
     addRom, failRom: (romId) => { failed.add(romId); }, romsWanted, zones, packFor, romFor, teachyHost: TV /* (teachy) */ };
