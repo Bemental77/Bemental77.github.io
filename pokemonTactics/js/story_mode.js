@@ -1107,6 +1107,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
     if (town.setTextSpeed) town.setTextSpeed(api.textSpeed ? api.textSpeed() : 'mid');   // [options] TEXT SPEED
     if (town.setAutorun) town.setAutorun(api.autorun ? api.autorun() : false);   // [optguide] AUTORUN
+    if (town.setOwSpeed) town.setOwSpeed(c.replay ? 1 : api.owSpeed ? api.owSpeed() : 1);   // [owspeed] OW SPEED (a replay plays at 1x)
     if (CON && S && S.contest && S.contest.on && !c.replay && contestClock(c, S, api, fx)) return;   // (contest)
     handle(c, town.tick(c.ow, S, held), api, fx);
     if (c.replay && c.ow && !town.running(c.ow) && !c.ow.pending && c.ow.fade.level === 0) replayEnd(c);

@@ -929,12 +929,13 @@ export function createTown(env) {
     if (ow.startQ) { ow.startQ = false; ow.events.push({ type: 'menu' }); return; }
     if (held && held.dir && !ow.hold) tryStep(ow, S, held.dir, autorun ? !held.b : !!held.b);   // [optguide] AUTORUN: B held walks
   }
+  let owSpeed = 1;                                                                   // [owspeed] OW SPEED 1..4 (story_mode.js sets it each frame)
   let autorun = false;                                                               // [optguide] AUTORUN (story_mode.js sets it from OPTIONS each frame)
   let textSpeed = 'mid';                                                             // [options] TEXT SPEED (story_mode.js sets it from OPTIONS each frame)
   function tick(ow, S, held = null) {
     ow.events = [];
     ow.ff = running(ow) && !!(held && held.b);
-    const n = ow.ff ? FAST : 1;
+    const n = ow.ff ? FAST : held && held.r ? 1 : owSpeed;                          // [owspeed] OW SPEED: frames a tick (R held: 1x)
     for (let i = 0; i < n; i++) frame(ow, S, held);
     return ow.events;
   }
@@ -1172,6 +1173,6 @@ export function createTown(env) {
   /** play a script in the open (the Chronicle's replay of a beat): as if its trigger had fired */
   function play(ow, S, addr, trig = { script: addr }, ctx = {}) { ow.events = []; if (addr > 0) start(ow, S, addr, trig, ctx); return ow.events; }
   const busy = (ow) => running(ow) || !!ow.sight;
-  return { setTextSpeed: (v) => { textSpeed = v === 'slow' || v === 'fast' || v === 'inst' ? v : 'mid'; }, setAutorun: (v) => { autorun = !!v; }, enter, press, tick, view, battleDone, runHeadless, skip, running, busy, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num),
+  return { setTextSpeed: (v) => { textSpeed = v === 'slow' || v === 'fast' || v === 'inst' ? v : 'mid'; }, setAutorun: (v) => { autorun = !!v; }, setOwSpeed: (v) => { owSpeed = Number.isInteger(v) && v >= 1 && v <= 4 ? v : 1; }, enter, press, tick, view, battleDone, runHeadless, skip, running, busy, load, instantMoves, objById, play, mapScripts: (m) => mapScripts(rom, ops, m.group, m.num),
     sightDistance: (ow, o, dir) => sightDistance(ow, o, dir), sightBattle };
 }

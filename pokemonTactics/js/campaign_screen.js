@@ -121,23 +121,26 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
    *  window between the arrows, the list in the ROM's right window, the item's ROM icon in the icon box and its ROM description in the box below.
    *  Without the ROM's bytes the same windows are drawn plainly, in the same places (the taps do not move). */
   function romBag(f, v) {
-    const scr = bagArt ? bagArt.screen() : null;
+    const dark = !!(v.rom && v.rom.dark), tc = dark && bagArt && bagArt.text ? bagArt.text(true) : null;   // [bagdark] the ROM's dark bag: its windows, white letters
+    const ink = (c) => (tc && (!c || c === TEXT.dark) ? tc.fg : c || undefined), sh = tc ? tc.shadow : undefined;
+    const scr = bagArt ? bagArt.screen(dark) : null;
     if (scr) f.blit(scr.width, scr.height, scr.rgba, 0, 0);
     else { bg(f, 0); ui.drawWindow(f, 33, 10, 62, 13); ui.drawWindow(f, 110, 10, 124, 146); ui.drawWindow(f, 5, 68, 28, 28); ui.drawWindow(f, 4, 104, 98, 52); }
     const bag = bagArt ? bagArt.bag(v.rom.frame) : null;
     if (bag) f.blit(bag.width, bag.height, bag.rgba, 40, 25);
-    if (v.arrows) { pocketArrow(f, 24, 13, -1); pocketArrow(f, 100, 13, 1); }
+    if (v.arrows) { pocketArrow(f, 24, 13, -1, ink(TEXT.dark)); pocketArrow(f, 100, 13, 1, ink(TEXT.dark)); }
     const hf = h.fitFont(v.header, 60, ['normal', 'small', 'smallNarrow']);
-    h.textCentre(f, hf, h.fitText(hf, v.header, 60), 64, 8);
+    if (tc) h.text(f, hf, h.fitText(hf, v.header, 60), 64 - Math.round(h.width(hf, h.fitText(hf, v.header, 60)) / 2), 8, tc.fg, sh);
+    else h.textCentre(f, hf, h.fitText(hf, v.header, 60), 64, 8);
     const L = v.list;
     L.rows.forEach((r, i) => {
       const y = L.y + i * L.pitch, on = L.top + i === L.cursor;
-      const col = r.moving ? TEXT.red : r.grey ? ui.COL.line : TEXT.dark;
+      const col = ink(r.moving ? TEXT.red : r.grey ? ui.COL.line : TEXT.dark);
       const cw = h.width('smallNarrow', r.count), room = L.w - 12 - cw - 3;
       const nf = h.fitFont(r.name, room, ['small', 'smallNarrow']);
-      h.text(f, nf, h.fitText(nf, r.name, room), L.x + 9, y - 3, col);
-      h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, col);
-      if (on) h.text(f, 'small', '{CURSOR}', L.x, y - 3);
+      h.text(f, nf, h.fitText(nf, r.name, room), L.x + 9, y - 3, col, sh);
+      if (tc) h.text(f, 'smallNarrow', r.count, L.x + L.w - 1 - cw, y - 3, col, sh); else h.textRight(f, 'smallNarrow', r.count, L.x + L.w - 1, y - 3, col);
+      if (on) h.text(f, 'small', '{CURSOR}', L.x, y - 3, ink(null), sh);
     });
     if (L.empty) h.textCentre(f, 'small', L.empty, L.x + L.w / 2, L.y + 40, ui.COL.line);
     if (v.chip) h.chip(f, v.chip, v.chip.label, v.chip.on);
@@ -156,14 +159,14 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         lines = rom ? v.rom.desc : out; font = fo;
         if (lines.length <= 4) break;
       }
-      lines.slice(0, 4).forEach((l, i) => h.text(f, font, h.fitText(font, l, 100), 4, 102 + i * 13));
+      lines.slice(0, 4).forEach((l, i) => h.text(f, font, h.fitText(font, l, 100), 4, 102 + i * 13, ink(null), sh));
     }
     if (v.msg) h.drawMessage(f, v.msg);
     if (v.qty) { const q = v.qty; ui.drawWindow(f, q.x, q.y, q.w, q.h); h.textRight(f, 'normal', q.text, q.x + q.w - 2, q.y - 1); }
   }
   /** [bag] a pocket arrow: a 4 x 7 triangle in the text colour (the ROM font has no left arrow), pointing `d` (-1 left, 1 right) */
-  function pocketArrow(f, x, y, d) {
-    const c = TEXT.dark;
+  function pocketArrow(f, x, y, d, col = null) {
+    const c = col || TEXT.dark;
     for (let i = 0; i < 4; i++) for (let j = -i; j <= i; j++) {
       const px = x + (d > 0 ? 3 - i : i), py = y + 3 + j;
       if (px < 0 || py < 0 || px >= SCREEN_W || py >= SCREEN_H) continue;

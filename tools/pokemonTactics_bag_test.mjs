@@ -64,6 +64,18 @@ const at = (m) => { const v = C.view(m); return v.side ? v.side.item : 0; };
     const fr = G.render(m).rgba, same = (x0, y0, w, hh) => { for (let y = y0; y < y0 + hh; y++) for (let x = x0; x < x0 + w; x++) for (let k = 0; k < 3; k++) if (fr[(y * 240 + x) * 4 + k] !== scr.rgba[(y * 240 + x) * 4 + k]) return false; return true; };
     c.ok(same(0, 100, 106, 2) && same(108, 4, 128, 4) && same(0, 0, 240, 3), 'the screen is drawn from those ROM layers (the windows\' edges, pixel for pixel)');
     c.ok(C.view(m).rom && C.view(m).rom.frame >= 1 && C.view(m).rom.frame < 6, 'the bag picture\'s frame follows the pocket', J(C.view(m).rom));
+    // [bagdark] OPTIONS > BAG UI DARK: the hack's dark window palette (0x6A2190) and its white letters
+    const { readBagText, BAG_DARK_PAL } = await tmod('bag_rom.js');
+    const dk = A.screen(true), md = { ...m, dark: true }, frd = G.render(md).rgba, tl = readBagText(sg, false), td = readBagText(sg, true);
+    c.ok(dk && dk.rgba.some((v, i) => v !== scr.rgba[i]), 'the dark bag screen reads, and differs from the light one');
+    c.ok(C.view(md).rom.dark === true && C.view(m).rom.dark === false, 'the bag\'s view says which');
+    const sameD = (x0, y0, w, hh) => { for (let y = y0; y < y0 + hh; y++) for (let x = x0; x < x0 + w; x++) for (let k = 0; k < 3; k++) if (frd[(y * 240 + x) * 4 + k] !== dk.rgba[(y * 240 + x) * 4 + k]) return false; return true; };
+    c.ok(sameD(0, 100, 106, 2) && sameD(108, 4, 128, 4) && sameD(0, 0, 240, 3), 'DARK: the screen is drawn from the dark ROM layers, pixel for pixel');
+    c.eq(J([tl && tl.fg, td && td.fg]), J([[0, 0, 0], [248, 248, 248]]), 'the ROM\'s letters: black on LIGHT, white on DARK');
+    const count = (fr, col) => { let n = 0; for (let i = 0; i < fr.length; i += 4) if (fr[i] === col[0] && fr[i + 1] === col[1] && fr[i + 2] === col[2]) { const x = (i / 4) % 240, y = Math.floor(i / 960); if (x > 112 && x < 232 && y > 28 && y < 150) n++; } return n; };
+    c.ok(count(frd, td.fg) > count(dk.rgba, td.fg) + 50, 'DARK: the list is written in the ROM\'s white letters', J([count(frd, td.fg), count(dk.rgba, td.fg)]));
+    c.eq(BAG_DARK_PAL, 0x6a2190, 'the dark palette is the player\'s (the bag code\'s literal pool)');
+    png(G.render(md), 'pocket-first-dark');
   }
   const visited = [m.bagUi.pocket];
   for (let i = 0; i < 7; i++) { m = see(C.press(m, 'right').model); visited.push(m.bagUi.pocket); }
