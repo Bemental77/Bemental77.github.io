@@ -103,9 +103,11 @@ export const LINES = Object.freeze({
   optButton: Object.freeze({ at: 0x78bbca, has: 'Normal uses standard controls.', roles: Object.freeze({}) }),
   optFrame: Object.freeze({ at: 0x78bb6c, has: 'Changes dialogue and text-window', roles: Object.freeze({}) }),
   optAutorun: Object.freeze({ at: 0x78ba43, has: 'runs automatically once', roles: Object.freeze({}) }),
+  optSurfMusic: Object.freeze({ at: 0x78b5f6, has: 'plays the Surf theme', roles: Object.freeze({}) }),
+  optBattleIntro: Object.freeze({ at: 0x78b7be, has: 'plays the sliding entrance', roles: Object.freeze({}) }),
 });
 /** [optguide] the options guide's lines, by L.opt(key) */
-export const OPT_KEYS = Object.freeze(['optGuide', 'optClose', 'optTextSpeed', 'optBattleScene', 'optSound', 'optButton', 'optFrame', 'optAutorun']);
+export const OPT_KEYS = Object.freeze(['optGuide', 'optClose', 'optTextSpeed', 'optBattleScene', 'optSound', 'optButton', 'optFrame', 'optAutorun', 'optSurfMusic', 'optBattleIntro']);
 /** [party] the party menu's words and lines, composed by L.party(key, ...args): givenHold(pk, item), takeItem(pk, item), notHolding(pk); Give / Cancel
  *  and "Move to where?" are the BAG's (the same ROM strings) */
 export const PARTY_KEYS = Object.freeze(['partyDo', 'partySummary', 'partySwitch', 'partyItem', 'partyTake', 'itemDo', 'givenHold', 'takeItem', 'notHolding', 'menuGive', 'menuCancel', 'moveWhere',

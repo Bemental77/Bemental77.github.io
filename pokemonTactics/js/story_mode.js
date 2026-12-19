@@ -875,6 +875,8 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
   }
   function wildTick(c, api, fx) {
     const w = c.owWild; w.t++;
+    // [bintro] OPTIONS > BATTLE INTRO OFF (SoulGold's): the transition is skipped, the Pokemon is there (its cry) and A starts the battle at once
+    if (w.phase !== 'appear' && api.battleIntro && !api.battleIntro() && !c.replay) { w.phase = 'appear'; w.t = WILD_INTRO.appear; fx.push({ type: 'owAudio', kind: 'cry', id: w.species, region: id }); return; }
     if (w.phase === 'blink' && w.t >= WILD_INTRO.blink) { w.phase = 'wipe'; w.t = 0; }
     else if (w.phase === 'wipe' && w.t >= WILD_INTRO.wipe) { w.phase = 'appear'; w.t = 0; fx.push({ type: 'owAudio', kind: 'cry', id: w.species, region: id }); }
   }

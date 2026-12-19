@@ -235,8 +235,11 @@ export function songFor(c, plan0) {
       if (!(c.ow && c.ow.music > 0)) return T('town');
       const z = c.run ? c.run.region : c.zone;
       const zp = plan0.zones && plan0.zones[z];
-      if (zp && zp.owKey) return T(zp.owKey(c.ow.music, c.ow.map));
-      return z === 'johto' ? T(songKey(c.ow.music)) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(uvKey(c.ow.music, 'town')) : T('town');
+      // [surfmus] SURF MUSIC ON (the default; SoulGold's option): on the water the ROM's surf song by its name (MUS-SURF; in Kanto MUS-RG-SURF, HGSS's
+      // Kanto one), keyed sgsong with the map's own song as the other soundtracks' fallback; OFF keeps the map's song
+      const surf = (k) => { if (!(c.scene === 'ow' && c.ow.onWater && c.surfMus !== 'off' && plan0.names)) return k; const n = plan0.names[z === 'johto' ? 'MUS-SURF' : 'MUS-RG-SURF']; return n ? 'sgsong:' + n + '|' + k : k; };
+      if (zp && zp.owKey) return T(surf(zp.owKey(c.ow.music, c.ow.map)));
+      return z === 'johto' ? T(surf(songKey(c.ow.music))) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(surf(uvKey(c.ow.music, 'town'))) : T('town');
     }
     case 'center': return T('heal', 'pokecenter');
     // [martmusic] the POKe MART: the song of the mart's own ROM map (plan.marts), the same key on every sub-screen (BUY / SELL / the list / the quantity
@@ -545,7 +548,7 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     },
     resolveSong: (st, key) => {
       const g = /^sg(se|song|fan):(\d+)(?:\|(.*))?$/.exec(key);
-      if (g) return st === 'soulgold' ? { key, requested: key, index: +g[2], loops: g[1] === 'song', jingle: g[1] === 'fan', label: 'SoulGold song ' + g[2], confidence: 'high' } : mm.resolveSong(st, g[3] || 'town');
+      if (g) return st === 'soulgold' ? { key, requested: key, index: +g[2], loops: g[1] === 'song', jingle: g[1] === 'fan', label: 'SoulGold song ' + g[2], confidence: 'high' } : (wrapped || mm).resolveSong(st, g[3] || 'town');   // [surfmus] the fallback may be a uvsong key
       const u = /^uvsong:(\d+)\|(.*)$/.exec(key);
       if (u) return st === 'ultraviolet' ? { key, requested: key, index: +u[1], loops: true, jingle: false, label: 'Ultra Violet map music ' + u[1], confidence: 'high' } : wrapped.resolveSong(st, u[2]);
       const m = /^song:(\d+)$/.exec(key); if (m) return st === 'soulgold' ? { key, requested: key, index: +m[1], loops: true, jingle: false, label: 'ROM map music ' + m[1], confidence: 'high' } : mm.resolveSong(st, 'town');

@@ -441,6 +441,10 @@ export const WORDS = Object.freeze({
   sndMono: 'SOUND MONO',
   owSpeed: 'OW SPEED {n}x',               // [owspeed] SoulGold's OW SPEED 1x..4x
   guideOws: 'Sets how fast the overworld moves. Hold R for 1x.',
+  surfMusOn: 'SURF MUSIC ON',             // [surfmus] SoulGold's SURF MUSIC
+  surfMusOff: 'SURF MUSIC OFF',
+  bIntroOn: 'BATTLE INTRO ON',            // [bintro] SoulGold's BATTLE INTRO (the overworld's wild battle transition)
+  bIntroOff: 'BATTLE INTRO OFF',
   bagLight: 'BAG UI LIGHT',               // [bagdark] SoulGold's Battle/Bag UI: the bag's screen LIGHT / DARK
   bagDark: 'BAG UI DARK',
   guideDark: 'Light uses the standard Bag screen. Dark uses the dark Bag screen.',
