@@ -644,6 +644,7 @@ export const WORDS = Object.freeze({
   ow_dex: 'POK{E}DEX',
   card: 'TRAINER CARD',                // (card)
   ow_card: 'TRAINER CARD',
+  ow_gear: 'POK{E}GEAR',                 // (gear) the START menu's Pokégear row (the ROM's own row is mixed case: the menu's other rows are capitals)
   cardDex: 'POK{E}DEX {n}',
   cardKeys: 'B: BACK',
   // (pc) THE PC's boxes: the screen's two buttons (pictures in the ROM, not text), its keys, a level, the NAME entry's title (RULES.md "The PC")

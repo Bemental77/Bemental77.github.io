@@ -20,6 +20,8 @@
 import { createTown, newStory, inArea, FADE_STEPS, mapConnections } from './town.js';
 import { loadBeats } from './beats.js';
 import { flagSet, flagGet, varRaw, varSet, VAR } from './script_vm.js';
+import { gearOk, stationAt, tune, radioStart, noKeys } from './gear.js';   // (gear) the Pokégear
+import { romFill } from './mart.js';   // (gear) a ROM line with its buffers filled
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { MAX_ROSTER } from './progress.js';   // [story:wild]
 import { levelUpMoves } from './units.js';                      // [story:k3] partyMove
@@ -1016,6 +1018,45 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       words: { coins: ops.boxText && ops.boxText.coins ? textAt(ops.boxText.coins) : '', lv: api.word('creditsLv'), l: api.word('vflipL'), r: api.word('vflipR') } };
   }
 
+  /* ---- (gear) THE POKeGEAR (gear.js): the START menu's row (flag 0x98E) opens it on its radio; the dial, the station's lines one at a time, its song
+   *  (audio.js plays owGear.radio.song); B closes it ---- */
+  const GEAR = engine === 'emer' && ops.gear && gearOk(rom, ops.gear) ? ops.gear : null;
+  const gearHeld = (c) => { const S = SOf(c); return !!S && flagGet(S, GEAR.flag); };
+  const gearText = (a, vals = []) => romFill(rom, a, vals).trim();
+  const gearSlice = ([a, b]) => romFill(Uint8Array.from([...rom.subarray(a, b), 0xff]), 0).trim();
+  function openGear(c, fx) {
+    if (!GEAR || !c.ow) return;
+    c.owGear = { app: 'radio', radio: radioStart() };
+    fx.push({ type: 'gear', region: id });
+  }
+  function gearTune(c, api) {
+    const S = SOf(c), G = c.owGear.radio, R = GEAR.radio;
+    const m = c.ow ? world.map(c.ow.map.group, c.ow.map.num) : null;
+    const st = stationAt(R, G.dial, { section: m ? m.regionSection : -1, rocketVar: S ? varRaw(S, R.rocketVar) : 0 });
+    if (st === G.state) return;
+    const rand = () => { if (!S) return 0; S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 0; };
+    const t = tune(R, st, { rom, text: gearText, slice: gearSlice, rand, days: api.day ? api.day() : 0, hour: api.hour ? api.hour() : 12 });
+    Object.assign(G, { state: st, lines: t.lines, line: 0, t: 0, song: t.song | 0 });
+  }
+  function gearPress(c, action, api, fx) {
+    const G = c.owGear.radio, R = GEAR.radio;
+    if (action === 'b' || action === 'start') { c.owGear = null; fx.push({ type: 'gearClose', region: id }); return; }
+    if (action === 'left' && G.dial > 0) G.dial--;
+    else if (action === 'right' && G.dial < R.dialMax) G.dial++;
+    else return;
+    gearTune(c, api);
+  }
+  function gearTick(c) {
+    const G = c.owGear.radio;
+    if (G.state < 0) gearTune(c, cur0);
+    if (G.lines.length > 1 && ++G.t >= GEAR.radio.lineFrames) { G.t = 0; G.line = (G.line + 1) % G.lines.length; }
+  }
+  function gearView(c, api) {
+    const G = c.owGear.radio, R = GEAR.radio;
+    return { app: c.owGear.app, dial: G.dial, max: R.dialMax, state: G.state, name: G.state >= 0 ? gearText(R.names[G.state]) : '', line: G.lines[G.line] || '', song: G.song,
+      words: { title: gearText(R.title), back: romFill(noKeys(rom, R.back), 0).trim(), b: api.word('slotB') } };
+  }
+
   /* ---- (safari) THE SAFARI ZONE (safari.js): the entrance's own script takes the $500 and calls EnterSafariMode; each step counts down (S.safari);
    *  a wild Pokemon met with the game on is the ROM's safari battle (BALL BAIT / ROCK RUN), played here over the field; the PA's scripts end it ---- */
   const SAF = ops.safari && safariOk(rom, ops.safari) ? ops.safari : null;
@@ -1092,6 +1133,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owSlots) { slotsSync(c, slotPress(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }
     if (c.owVflip) { vflipSync(c, vflipPress(c.owVflip, action), fx); return; }   // (vflip) the board owns the buttons   // (slots) the slot machine owns the buttons
     if (c.owSafari) { safariPress(c.owSafari, action, safariRand(c)); safariSync(c, api, fx); return; }   // (safari) the safari battle owns the buttons
+    if (c.owGear) { gearPress(c, action, api, fx); return; }        // (gear) the Pokégear owns the buttons
     if (c.scene === 'card') { if ((action === 'a' || action === 'start' || action === 'b') && c.card.t >= CARD_MIN) { const then = c.card.then; c.card = null; if (then === 'world') api.toWorld(false); else c.scene = 'ow'; } return; }
     if (c.scene === 'chron') { chronPress(c, action, api, fx); return; }
     if (c.owNote) { if (action === 'a' || action === 'b' || action === 'start') c.owNote = null; return; }
@@ -1112,6 +1154,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       else if (r === 'howto' && api.openTv) api.openTv();               // (teachy) HOW TO PLAY: the run has no TEACHY TV
       else if (r === 'dex' && api.openDex) api.openDex();               // (dex) the POKeDEX
       else if (r === 'card' && api.openCard) api.openCard();            // (card) the TRAINER CARD
+      else if (r === 'gear') openGear(c, fx);                           // (gear) the Pokégear
       return;
     }
     if (c.replay && action === 'start') { replayEnd(c); return; }
@@ -1126,6 +1169,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
   const menuRows = (c) => {
     const rows = OW_MENU.filter((r) => c.run || r === 'chronicle' || r === 'title');
     if (c.run && !rows.includes('bag')) rows.splice(rows.indexOf('party') + 1, 0, 'bag');
+    if (c.run && GEAR && gearHeld(c)) rows.splice(rows.indexOf('bag') + 1, 0, 'gear');   // (gear) the ROM's Pokégear row, after the Bag, once flag 0x98E is set
     return [...rows, ...(cur0.owRows ? cur0.owRows(c) : [])];
   };
   /** the START menu open again with the cursor on `row` (back from the screen that row opened -- PARTY, the Chronicle -- as the ROM's START menu
@@ -1139,6 +1183,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owSlots) { slotsSync(c, slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
     if (c.owVflip) { vflipTick(c.owVflip); vflipSync(c, [], fx); return; }   // (vflip)
     if (c.owSafari) { safariTick(c.owSafari); safariSync(c, api, fx); return; }   // (safari)
+    if (c.owGear) { gearTick(c); return; }                            // (gear)
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
     if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
     if (town.setTextSpeed) town.setTextSpeed(api.textSpeed ? api.textSpeed() : 'mid');   // [options] TEXT SPEED
@@ -1245,6 +1290,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       if (c.owSlots) v.owSlots = slotsView(c, api);                  // (slots)
       if (c.owVflip) v.owVflip = vflipView(c, api);                  // (vflip)
       if (c.owSafari) v.owSafari = safariView(c, api);               // (safari)
+      if (c.owGear) v.owGear = gearView(c, api);                     // (gear)
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
       if (engine === 'emer' && OUTDOORS.includes(mapType(c.ow.map))) v.owTint = timeOfDay(api.hour ? api.hour() : 12);   // (daynight) Johto outdoors
@@ -1258,5 +1304,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari && !c.owVflip, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
+    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari && !c.owVflip && !c.owGear, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
 }

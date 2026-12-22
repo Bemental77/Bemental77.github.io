@@ -18,7 +18,7 @@ c.eq(ops.specials[0x159], 'listMenuAgain', 'special 0x159 shows it again');
 /** the badge man: Cerulean's chapter, the player in his house facing him, A */
 function talk() {
   const d = makeWalker(K).cont(10); d.idle();
-  if (d.c.scene === 'ow') { d.press('start'); for (let i = 0; i < 4; i++) d.press('down'); d.press('a'); }   // START -> WORLD MAP
+  if (d.c.scene === 'ow') { d.press('start'); { const w = d.view().owMenu.rows.findIndex((r) => r.id === 'world'); for (let i = 0; i < w; i++) d.press('down'); } d.press('a'); }   // START -> WORLD MAP
   d.S().at = { map: { group: 7, num: 0 }, x: 6, y: 6, dir: 'up' };
   if (d.c.wmenu) d.press('b');
   d.c.run.at = 'cerulean'; d.c.wsel = d.view().nodes.findIndex((n) => n.id === 'cerulean');
