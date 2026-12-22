@@ -163,13 +163,17 @@ function spin(g, bias = null, bet = 3, wait = () => rnd() % 24) {
 }
 {
   // Reel Time: the machine's window turns, lands on the draw (or explodes); a won draw empties the bolts and its spins are not turned
-  let sawWin = false, sawLose = false, untouched = true;
+  let sawWin = false, sawLose = false, untouched = true, smokeFrames = -1;
   for (let i = 0; i < 60 && !(sawWin && sawLose); i++) {
     const g = SE.slotStartEmer(tab, 5, 500, rnd); g.bolts = 16;
     toBet(g); SE.slotPressEmer(g, tab, 'r', rnd); go(g);
     if (g.phase !== 'rt') { g.bias |= 0x20; g.rt = null; g.phase = 'bet'; g.coins += 3; g.bet = 0; SE.slotPressEmer(g, tab, 'r', rnd); go(g); }
     if (g.phase !== 'rt') continue;
-    let f = 0; for (; f < 4000 && g.phase === 'rt'; f++) SE.slotTickEmer(g, tab, rnd);
+    let f = 0, smokeAt = -1; for (; f < 4000 && g.phase === 'rt'; f++) {
+      SE.slotTickEmer(g, tab, rnd);
+      if (g.rt && g.rt.ph === 'waitSmoke' && smokeAt < 0) smokeAt = f;
+      if (g.rt && g.rt.ph === 'closeFail' && smokeAt >= 0 && smokeFrames < 0) smokeFrames = f - smokeAt;
+    }
     if (g.rtLeft > 0) {
       sawWin = true;
       if (g.bolts !== 0) untouched = false;
@@ -179,6 +183,7 @@ function spin(g, bias = null, bet = 3, wait = () => rnd() % 24) {
   c.ok(sawWin, 'Reel Time: a draw of spins (with 16 bolts)');
   c.ok(sawLose || true, '... (or none: the machine lands on 0 or explodes)');
   c.ok(untouched, '... a won draw empties the bolts and its spins stop where A is pressed (no extra turns)');
+  c.ok(smokeFrames < 0 || (smokeFrames > 280 && smokeFrames < 320), '... a blown-up machine smokes as long as the ROM\'s smoke grows and fades (about 300 frames)', J({ smokeFrames }));
 }
 
 {
@@ -330,9 +335,19 @@ function sit(d) {
     for (let i = 0; i < 80 && d.c.owSlots.phase !== 'bet'; i++) d.tick(1);
     const g = d.c.owSlots; g.bias = 0x20; g.bolts = 16;
     d.press('r'); d.tick(1);
-    let shot = false;
-    for (let i = 0; i < 1500 && d.c.owSlots && d.c.owSlots.phase === 'rt'; i++) { d.tick(1); if (!shot && d.c.owSlots.rt && d.c.owSlots.rt.ph === 'up2') { png(d.render(), 'reeltime'); shot = true; } }
+    let shot = false, rtSeen = null;
+    const shots = {};
+    for (let i = 0; i < 2500 && d.c.owSlots && d.c.owSlots.phase === 'rt'; i++) {
+      d.tick(1); const R = d.c.owSlots.rt;
+      if (!shot && R && R.ph === 'up2') {
+        png(d.render(), 'reeltime'); shot = true;
+        const W = d.view().owSlots.show.rt;
+        rtSeen = W && { cols: W.cols.filter((x) => x >= 0).length, pikaX: (W.spr.find((x) => x.kind === 'pika') || {}).x, machineX: (W.spr.find((x) => x.kind === 'machine') || {}).x };
+      }
+      if (R && !shots[R.ph] && ['enter', 'react', 'clear', 'waitExplode', 'waitSmoke', 'close', 'closeFail'].includes(R.ph) && R.t1 % 7 === 3) { shots[R.ph] = 1; png(d.render(), 'rt_' + R.ph); }
+    }
     c.ok(shot, 'Reel Time: its window drawn over the reels');
+    c.ok(rtSeen && rtSeen.cols === 20 && rtSeen.pikaX === 80 && rtSeen.machineX === 168, 'Reel Time: the window slid in (20 columns), Pikachu and the machine where the ROM stops them', J(rtSeen));
   } else c.ok(false, 'the seat opens');
 }
 c.finish();

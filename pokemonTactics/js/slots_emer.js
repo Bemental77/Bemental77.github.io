@@ -26,7 +26,9 @@
 // Pure ES module: no DOM, no clock, no storage. The random numbers come in (rnd: 0..65535, the GBA's Random()).
 
 import { SLOT_SHOW_ROM, readSlotShow, showNew, fadeBegin, fading, createScene, destroyScene, sceneDone, DIG, lightBet, flashLine,
-  linesDoneFlashing, tryStopLines, startLights, tryStopLights, addBolt, resetBolts, setMeter, pressButton, showTick } from './slots_emer_show.js';
+  linesDoneFlashing, tryStopLines, startLights, tryStopLights, addBolt, resetBolts, setMeter, pressButton, showTick,
+  rtShowInit, rtCol, rtClearCol, rtStartBolts, rtSetDelays, rtPikaAnim, rtEndBolts, rtExplode, rtAfterBlast, rtSmokeDone, rtKillSmoke, rtSuccessDone,
+  rtEnd } from './slots_emer_show.js';
 
 export const SLOT_EMER_ROM = Object.freeze({
   emer: Object.freeze({ kind: 'emer', reels: 0xf390f4, payouts: 0xf39654, symToMatch: 0xf39388, biasSyms: 0xf38f8c, drawOdds: 0xf39320,
@@ -75,6 +77,7 @@ export function readSlotsEmer(rom, T) {
   if (ids.some((m) => m >= MACHINES)) return null;
   const show = readSlotShow(rom, SLOT_SHOW_ROM.emer);                 // the machine's own show (slots_emer_show.js): the game waits on it
   if (!show) return null;
+  show.rtSyms = rtSyms;                                                // the Reel Time numbers' order (its sprites show them)
   return { reels, payouts, symToMatch, biasSyms, drawOdds, special, specialOdds, regular, regularOdds, rtNormal, rtLucky, explode, rtSyms, speed, quarter,
     shocks, initPos, seats, ids, show };
 }
@@ -340,7 +343,7 @@ function startSpin(tab, G, rnd, ev) {                                 // SLOTTAS
   drawBias(tab, G, rnd);
   destroyScene(SH(G));
   G.moving = [true, true, true]; G.stopping = [false, false, false]; G.reel = 0; G.t = 0; G.win = null;
-  if (G.bias & BIAS.REELTIME) { G.rt = rtBegin(tab, G, rnd); G.phase = 'rt'; ev.push({ type: 'slotReelTime' }); }
+  if (G.bias & BIAS.REELTIME) { G.rt = rtBegin(tab, G, rnd); G.phase = 'rt'; ev.push({ type: 'slotReelTime' }); }   // BeginReelTime: Init now, its first step later this frame
   else { createScene(SH(G), tab.show, DIG.STOP_REEL); G.phase = 'wait'; }
   G.speed = SPEED;
   if (G.rtLeft) G.speed = rtSpeed(tab, G, rnd);
@@ -415,31 +418,48 @@ export function slotPressEmer(G, tab, action, rnd) {
 }
 function endGame(G, ev) { G.phase = 'end'; fadeBegin(SH(G), 0, 16); ev.push({ type: 'slotEnding' }); }   // SLOTTASK_END: the fade out
 /* ---- the Reel Time machine (the ROM's ReelTime tasks): its six numbers turn, slow down and land on the draw, or (a draw of 0) it may explode ---- */
-function rtBegin(tab, G, rnd) {
+function rtBegin(tab, G, rnd) {                                        // ReelTime_Init
   G.rtLeft = 0;
-  return { ph: 'enter', t: 0, spd: 1280, pix: 0, checks: 0, draw: rtDraw(tab, G, rnd), target: 0, quake: 0 };
+  rtShowInit(G.show);
+  return { ph: 'enter', t: 0, spd: 1280, pix: 0, checks: 0, draw: rtDraw(tab, G, rnd), target: 0, quake: 0, d1: 0, d2: 30, d3: 0, t1: 0, t2: 0, t3: 0 };
 }
 const rtPos = (R) => RT_SYMBOLS - Math.floor(R.pix / RT_ROW);
 /** the Reel Time number on the window's middle (GetReelTimeSymbol(1)) */
 export const rtSymbol = (tab, R, offset = 1) => tab.rtSyms[mod(rtPos(R) + offset, RT_SYMBOLS)];
 function rtAdvance(R, v) { R.pix = mod(R.pix + v, RT_H); }
 function rtToNext(R, v) { let o = R.pix % RT_ROW; if (o) { rtAdvance(R, o < v ? o : v); o = R.pix % RT_ROW; } return o; }
+/** one frame of the ROM's Task_ReelTime (its window slides in, Pikachu charges, the numbers turn and land, or the machine blows up) */
 function rtTick(tab, G, rnd, ev) {
-  const R = G.rt; R.t++;
+  const R = G.rt, S = G.show, W = S.rt, X = tab.show.rt; R.t++;
   const turn = () => rtAdvance(R, R.spd >> 8);
+  const slide = () => { W.offX -= 8; R.d1 += 8; };
   switch (R.ph) {
-    case 'enter': turn(); if (R.t >= 25) { R.ph = 'start'; R.t = 0; } break;
-    case 'start': turn(); if (R.t >= 60) { R.ph = 'up1'; R.t = 0; } break;
-    case 'up1': turn(); R.spd -= 4; if (R.spd <= 0x100) { R.spd = 0x100; R.ph = 'up2'; R.t = 0; } break;
-    case 'up2': turn(); if (R.t >= 80) { R.ph = 'reel'; R.t = 0; } break;
-    case 'reel': turn(); R.spd = (R.spd & 0xff) + 0x80; if (R.t >= 80) { R.ph = 'check'; R.t = 0; } break;
+    case 'enter': {                                                   // ReelTime_WindowEnter: 8 px a frame, a window column at a time
+      slide();
+      const r3 = ((R.d1 + 240) & 0xff) >> 3;
+      W.hofs = R.d1 & 0x1ff;
+      if (r3 !== R.d2 && R.d3 <= 18) { R.d2 = r3; R.d3 = R.d1 >> 3; rtCol(S, r3, R.d3); }
+      if (R.d1 >= 200) { R.ph = 'start'; R.d3 = 0; }
+      turn();
+      break;
+    }
+    case 'start': turn(); if (++R.t1 >= 60) { R.ph = 'up1'; rtStartBolts(S); } break;   // ReelTime_WaitStartPikachu
+    case 'up1': {                                                     // ReelTime_PikachuSpeedUp1: the reel slows, Pikachu charges faster
+      turn(); R.spd -= 4;
+      const i = Math.max(0, Math.min(3, 4 - (R.spd >> 8)));
+      rtSetDelays(S, X.boltDelays[i], X.auraDelays[i]); rtPikaAnim(S, X.pikaIds[i]);
+      if (R.spd <= 0x100) { R.ph = 'up2'; R.spd = 0x100; R.t1 = 0; }
+      break;
+    }
+    case 'up2': turn(); if (++R.t1 >= 80) { R.ph = 'reel'; R.t1 = 0; rtSetDelays(S, null, 2); rtPikaAnim(S, 3); } break;
+    case 'reel': turn(); R.spd = (R.spd & 0xff) + 0x80; if (++R.t1 >= 80) { R.ph = 'check'; R.t1 = 0; } break;
     case 'check':
       turn(); R.spd = (R.spd & 0xff) + 0x40;
-      if (R.t >= 40) {
-        R.t = 0;
+      if (++R.t1 >= 40) {
+        R.t1 = 0;
         if (R.draw) { if (G.rtLeft <= R.checks) R.ph = 'land'; }
         else if (R.checks > 3) R.ph = 'land';
-        else if ((rnd() & 0xff) < tab.explode[R.checks]) { R.ph = 'explode'; R.quake = 4; ev.push({ type: 'slotExplode' }); }
+        else if ((rnd() & 0xff) < tab.explode[R.checks]) { R.ph = 'explode'; ev.push({ type: 'slotExplode' }); }
         R.checks++;
       }
       break;
@@ -447,40 +467,50 @@ function rtTick(tab, G, rnd, ev) {
       let o = R.pix % RT_ROW;
       if (o) { o = rtToNext(R, R.spd >> 8); R.spd = (R.spd & 0xff) + 0x40; }
       else if (rtSymbol(tab, R) !== R.draw) { turn(); o = R.pix % RT_ROW; R.spd = (R.spd & 0xff) + 0x40; }
-      if (o === 0 && rtSymbol(tab, R) === R.draw) { R.ph = 'react'; R.t = 0; }
+      if (o === 0 && rtSymbol(tab, R) === R.draw) { R.spd = 0; R.t2 = 0; R.ph = 'react'; }
       break;
     }
-    case 'react':
-      if (R.t >= 60) {
-        R.ph = 'clear'; R.t = 0; R.wait = R.draw ? 0xc0 : 0xa0;
-        if (R.draw && G.bolts) { resetBolts(G.show); G.bolts = 0; }   // the POWER meter empties, a cell each 20 frames
+    case 'react':                                                     // ReelTime_PikachuReact
+      if (++R.t2 >= 60) {
+        rtEndBolts(S);
+        R.ph = 'clear';
+        if (!R.draw) { R.t2 = 0xa0; rtPikaAnim(S, 5); }
+        else { R.t2 = 0xc0; rtPikaAnim(S, 4, true); if (G.bolts) { resetBolts(S); G.bolts = 0; } }   // the POWER meter empties, a cell each 20 frames
         ev.push({ type: R.draw ? 'slotReelTimeWin' : 'slotReelTimeLose', spins: R.draw });
       }
       break;
-    case 'clear': if ((R.wait === 0 || --R.wait === 0) && !G.show.bolt.busy) { R.ph = 'close'; R.t = 0; } break;   // ReelTime_WaitClearPikaPower
-    case 'close':
-      if (R.t >= 26) {
-        G.rtUsed = 0; G.rtLeft = R.draw; G.speed = SPEED;
-        if (!G.rtLeft) return rtEnd(G);
-        R.ph = 'speed'; R.target = rtSpeed(tab, G, rnd); R.t = 0;
-      }
+    case 'clear': if ((R.t2 === 0 || --R.t2 === 0) && !S.bolt.busy) R.ph = 'close'; break;   // ReelTime_WaitClearPikaPower
+    case 'close': case 'closeFail': {                                 // ReelTime_CloseWindow: the window slides out, cleared a column at a time
+      slide(); R.d3 += 8;
+      const r4 = ((R.d1 - 8) & 0xff) >> 3;
+      W.hofs = R.d1 & 0x1ff;
+      if (R.d3 >> 3 <= 25) rtClearCol(S, r4);
+      else R.ph = R.ph === 'close' ? 'destroy' : 'endFail';
       break;
-    case 'speed':
-      if (G.speed === R.target) return rtEnd(G);
-      if (G.pix[0] % ROW === 0 && (R.t & 7) === 0) G.speed >>= 1;
+    }
+    case 'destroy':                                                   // ReelTime_DestroySprites
+      G.rtUsed = 0; G.rtLeft = R.draw; W.offX = 0; W.hofs = 0; G.speed = SPEED; rtSuccessDone(S);
+      if (!G.rtLeft) { rtEnd(S); G.rt = null; break; }
+      createScene(S, tab.show, DIG.REEL_TIME); R.target = rtSpeed(tab, G, rnd); R.t3 = 0; R.d3 = 0; R.ph = 'speed';
       break;
-    case 'explode':
-      if (R.t & 1) R.quake = -R.quake;
-      if ((R.t & 0x1f) === 0) R.quake = Math.trunc(R.quake / 2);
-      if (R.quake === 0) { R.ph = 'smoke'; R.t = 0; }
+    case 'speed':                                                     // ReelTime_SetReelSpeed: the reels slow to the drawn speed
+      if (G.speed === R.target) R.ph = 'endSuccess';
+      else if (G.pix[0] % ROW === 0 && (++R.t3 & 7) === 0) G.speed >>= 1;
       break;
-    case 'smoke': if (R.t >= 60) { R.ph = 'shut'; R.t = 0; } break;
-    case 'shut': if (R.t >= 26) return rtEnd(G); break;
+    case 'endSuccess': if (sceneDone(S)) { rtEnd(S); G.rt = null; } break;
+    case 'explode': rtExplode(S); R.ph = 'waitExplode'; R.quake = 4; R.t1 = 0; ev.push({ type: 'slotBlast' }); break;   // ReelTime_ExplodeMachine
+    case 'waitExplode':                                               // ReelTime_WaitExplode: the screen shakes
+      W.offY = R.quake; W.vofs = R.quake;
+      if (R.t1 & 1) R.quake = -R.quake;
+      if ((++R.t1 & 0x1f) === 0) R.quake >>= 1;
+      if (R.quake === 0) { rtAfterBlast(S); R.ph = 'waitSmoke'; R.t1 = 0; }
+      break;
+    case 'waitSmoke': W.offY = 0; W.vofs = 0; if (rtSmokeDone(S)) { R.ph = 'closeFail'; rtKillSmoke(S); } break;   // ReelTime_WaitSmoke
+    case 'endFail': W.offX = 0; W.hofs = 0; rtEnd(S); G.rt = null; break;   // ReelTime_EndFailure
     default: break;
   }
   return null;
 }
-function rtEnd(G) { G.bias &= ~BIAS.REELTIME; G.rt = null; G.phase = 'wait'; G.t = 0; return null; }
 
 /** One frame. -> events */
 export function slotTickEmer(G, tab, rnd) {
@@ -515,7 +545,9 @@ export function slotTickEmer(G, tab, rnd) {
     case 'reset': for (let i = 0; i < MAX_BET; i++) lightBet(S, T, i, false); G.phase = 'ready'; break;      // SLOTTASK_RESET_BET_TILES
     case 'lose': if (++G.loseT > 64) { G.loseT = 0; G.phase = 'reset'; } break;                                 // SLOTTASK_NO_MATCHES
     case 'end': if (!fading(S)) { G.done = true; ev.push({ type: 'slotEnd' }); } break;
-    case 'rt': rtTick(tab, G, rnd, ev); if (!G.rt) { createScene(S, T, DIG.STOP_REEL); G.phase = 'wait'; G.t = 0; } break;
+    case 'rt':                                                        // SLOTTASK_START_RT_SPIN: the Reel Time task gone, the stop scene
+      if (!G.rt) { createScene(S, T, DIG.STOP_REEL); G.bias &= ~BIAS.REELTIME; G.phase = 'wait'; G.t = 0; }
+      break;
     case 'wait':
       if (G.t === 30) G.didNotFail = !!G.bias;                        // SlotTask_ResetBiasFailure (30 frames after the spin starts)
       if (G.t > 30 && G.reel < 3 && !G.stopping[G.reel] && !G.moving[G.reel]) {   // SLOTTASK_WAIT_ALL_REELS_STOP: the next reel, or the judging
@@ -525,8 +557,6 @@ export function slotTickEmer(G, tab, rnd) {
       break;
     default: break;
   }
-  // the payout task (PayoutTask_*)
-  if (G.pay) payStep(G, S);
   // the reels (Task_Reel)
   for (let r = 0; r < 3; r++) {
     if (!G.moving[r]) continue;
@@ -542,6 +572,9 @@ export function slotTickEmer(G, tab, rnd) {
       if (G.mag[r] === 0) { G.moving[r] = false; G.stopping[r] = false; G.shake[r] = 0; G.shakeT[r] = 0; }
     }
   }
+  // the payout task (PayoutTask_*), the Reel Time task (Task_ReelTime): after the reels (their task runs first)
+  if (G.pay) payStep(G, S);
+  if (G.rt) rtTick(tab, G, rnd, ev);
   showTick(S, T, G);
   return ev;
 }

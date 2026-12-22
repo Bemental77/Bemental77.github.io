@@ -895,6 +895,9 @@ checks both and that no other file of the game writes the number.
   bet badges that light, the flashing won line and top lights, the POWER bolt spinning into its meter, the stop buttons, and the screen on the
   right playing its own INSERT, STOP, WIN, LOSE, REEL TIME and BONUS scenes. SELECT opens the game's own info box. RULES.md "Goldenrod's slot
   machines". Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
+- **v1.1.66** (2026-12-22): the slot machine's Reel Time is the game's own: its window slides in with Pikachu and the little number machine,
+  Pikachu charges up as the numbers slow, then cheers or falls over, and the machine can blow up with the shake, the circling ducks and the
+  smoke. RULES.md "Goldenrod's slot machines". Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
 
 ## v1
 
