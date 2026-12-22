@@ -1603,6 +1603,7 @@ Test: `node tools/pokemonTactics_slots_test.mjs`.
 
 SoulGold's Goldenrod Game Corner machines play: sit at one with a COIN CASE and the ROM's own machine runs (js/slots_emer.js). SoulGold's
 machine is the Emerald one, and every table is read from the ROM: the reels, the payouts, the six machines' draw odds, the Reel Time odds.
+From v1.1.65 the machine is drawn with the ROM's own pictures and keeps the ROM's own show and its timing (js/slots_emer_show.js).
 
 | | Rule | Source |
 |---|---|---|
@@ -1616,12 +1617,14 @@ machine is the Emerald one, and every table is read from the ROM: the reels, the
 | POWER | every POWER win lights a bolt (16 at most); the bolts raise the Reel Time spins | ROM |
 | Reel Time | a Reel Time bias plays Pikachu's Reel Time machine: it lands on 0-5 free spins (or explodes), drawn from the ROM's odds by the bolts held; a won draw uses up the bolts; in its spins the reels may slow down and stop where A is pressed | ROM (the Reel Time tasks) |
 | The lucky game | a blue-7 win makes the game lucky (more POWER, less REPLAY, other Reel Time odds); a red-7 win makes it unlucky; the first game is a coin toss | ROM |
-| The pays | SELECT shows the payouts with the ROM's symbols, then the ROM's REEL TIME page | ROM pictures and words, **site choice** (the page's layout) |
+| The pays | SELECT fades to the ROM's info box: its own picture of the payouts and its REEL TIME words; B or SELECT fades back to the machine | ROM (the info box tasks), pictures and words |
+| The pictures | the ROM's own, in its own layers: the machine (the bet badges, the POWER meter, the stop buttons, CREDIT and PAYOUT) over the reels' white and the seven symbols, the reels' shading blended over them as the ROM blends it, the coin digits | ROM pictures (slots_emer_show.js slotMachineArt) |
+| The show | the bet lights its lines' badges; a won line flashes (four full flashes before its coins come, then softer ones until they are paid); the top lights flash through a win, and the next spin waits for them; a POWER win's bolt spins into its meter cell before the game goes on; a won Reel Time empties the meter a cell each 20 frames; A holds the stop button down 12 frames; the screen fades in and out | ROM (the match line, light, bolt and button tasks) |
+| The panel | the screen on the right plays the ROM's seven scenes with its own sprites, frames and routines: INSERT (the pad, then the A button, uncovered by the ROM's window), STOP (the letters drop, the A button comes out of a mosaic, the POKé BALL bounces), WIN (the ball shines), LOSE (the smoke), REEL TIME (the spins left), REG BONUS and BIG BONUS; the game waits for the Reel Time scene as the ROM does | ROM (the digital display tables and routines) |
 | Quitting | B: "Quit the game?"; YES gives back a bet not yet spun; out of coins: "You've run out of COINS. Game over!" | ROM words |
 | Coins | at most 9,999 ("You've got 9,999 COINS.") | ROM |
 | The seat's machine | the ROM adds a saved number from a part of Emerald the Johto story never shows; here it is 0, so each seat keeps one machine | **site choice** |
-| The digital display | the machine's little screen (INSERT, STOP, WIN) and its pictures are not drawn | **site choice** |
-| Not yet as the ROM | the machine is drawn with the ROM's seven reel symbols but on plain reels and frames (the ROM's machine picture, its lights and its info box are not drawn); the Reel Time window is a plain window with the numbers in the ROM font and Pikachu's icon; there are no sounds yet (the reels, the stops, the wins, the jackpot fanfare); the payout's coins come every 9 frames, every 5 after A is pressed (the ROM: while A is held); the win's end waits 32 frames (the ROM: until the lights stop) | **site choice** |
+| Not yet as the ROM | the Reel Time window is still a plain window with the numbers in the ROM font and Pikachu's icon (the ROM's window, its machine, Pikachu and their sprites are not drawn yet); there are no sounds yet (the reels, the stops, the wins, the jackpot fanfare); the payout's coins come every 9 frames, every 5 after A is pressed (the ROM: while A is held); the mosaic is drawn from each sprite's corner, not the screen's | **site choice** |
 | Replays | a replay or a headless run plays no slots | **site choice** |
 
 Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
@@ -1868,6 +1871,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
   menu", "Party icons and motion"; no rule changes).
 - **v1.1.63**: GOLDENROD'S ROULETTE ("Goldenrod's roulette"; no rule changes in battle).
 - **v1.1.64**: the roulette drawn with the ROM's own pictures ("Goldenrod's roulette"; no rule changes).
+- **v1.1.65**: the Goldenrod slot machine drawn with the ROM's own pictures and its own show ("Goldenrod's slot machines"; the info box is one page, as the ROM's).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

@@ -5,7 +5,7 @@
 //   (three of a symbol, the mixed 7s, a cherry in the first reel; a diagonal cherry is not paid twice); the draw (DrawMachineBias) at the ROM's
 //   rates; a biased stop lines up the bias symbol within 4 extra turns, an unbiased spin is turned away from every match; REPLAY spins again for
 //   the same bet; POWER lights a bolt; a Reel Time bias plays the Reel Time machine and its spins are not turned; the live seat: the COIN CASE,
-//   special 0x13D's machine, DOWN / R bet, A stops the reels, SELECT shows the pays and the ROM's REEL TIME page, B asks "Quit the game?".
+//   special 0x13D's machine, DOWN / R bet, A stops the reels, SELECT opens the ROM's info box (its pays and REEL TIME words), B asks "Quit the game?".
 //   Screens in out/slots_emer.
 //   node tools/pokemonTactics_slots_emer_test.mjs
 import path from 'node:path';
@@ -68,21 +68,26 @@ const stopFor = (r, sym, row) => (tab.reels[r].indexOf(sym) - row + 42) % 21;
 
 /* ---- the draw and the stops ---- */
 let seed = 77; const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return seed >>> 16; };
+/** the screen faded in, the bet asked (SLOTTASK_UNFADE .. SLOTTASK_BET_INPUT) */
+const toBet = (g) => { for (let f = 0; f < 600 && g.phase !== 'bet'; f++) SE.slotTickEmer(g, tab, rnd); return g; };
+/** SLOTTASK_START_SPIN runs on the frame after the bet */
+const go = (g) => { if (g.phase === 'start') SE.slotTickEmer(g, tab, rnd); return g; };
 {
   const g = SE.slotStartEmer(tab, 0, 100, rnd);
   c.ok(typeof g.lucky === 'boolean' && g.pix.every((p) => p % 24 === 0), 'a new game: the lucky coin toss, the reels at their first stops');
-  SE.slotTickEmer(g, tab, rnd);
+  c.eq(g.phase, 'unfade', 'the screen fades in first (SLOTTASK_UNFADE)');
+  toBet(g);
   c.eq(g.phase, 'bet', 'then the bet');
   SE.slotPressEmer(g, tab, 'down', rnd);
   c.eq([g.bet, g.coins], [1, 99], 'DOWN bets a coin: it leaves the case at once');
-  SE.slotPressEmer(g, tab, 'r', rnd);
+  SE.slotPressEmer(g, tab, 'r', rnd); go(g);
   c.ok(g.bet === 3 && g.coins === 97 && (g.phase === 'wait' || g.phase === 'rt'), 'R bets up to three and the reels spin', J({ bet: g.bet, coins: g.coins, phase: g.phase }));
 }
 {
   // the bias rates: many spins of machine 5 at three coins
   const n = {}; let spins = 0;
   for (let i = 0; i < 4000; i++) {
-    const g = SE.slotStartEmer(tab, 5, 100, rnd); SE.slotTickEmer(g, tab, rnd); SE.slotPressEmer(g, tab, 'r', rnd);
+    const g = toBet(SE.slotStartEmer(tab, 5, 100, rnd)); SE.slotPressEmer(g, tab, 'r', rnd); go(g);
     for (let b = 1; b <= 0x80; b <<= 1) if (g.bias & b) n[b] = (n[b] || 0) + 1;
     spins++;
   }
@@ -91,9 +96,10 @@ let seed = 77; const rnd = () => { seed = (Math.imul(seed, 1103515245) + 12345) 
 }
 /** play a spin: A at random moments (after the ROM's 30 frames) -> the game after the spin is judged */
 function spin(g, bias = null, bet = 3, wait = () => rnd() % 24) {
-  SE.slotTickEmer(g, tab, rnd);
+  toBet(g);
   for (let i = 0; i < bet; i++) SE.slotPressEmer(g, tab, 'down', rnd);
   if (g.phase === 'bet') SE.slotPressEmer(g, tab, 'a', rnd);
+  go(g);
   if (bias !== null) g.bias = bias;
   let pressAt = 30 + wait();
   for (let f = 0; f < 4000 && (g.phase === 'wait' || g.phase === 'rt'); f++) {
@@ -124,15 +130,16 @@ function spin(g, bias = null, bet = 3, wait = () => rnd() % 24) {
   // no bias: turned away from every match
   let none = 0, t2 = 0;
   for (let i = 0; i < 60; i++) {
-    const g = SE.slotStartEmer(tab, 0, 500, rnd); SE.slotTickEmer(g, tab, rnd);
+    const g = toBet(SE.slotStartEmer(tab, 0, 500, rnd));
     for (let k = 0; k < 3; k++) SE.slotPressEmer(g, tab, 'down', rnd);
+    go(g);
     g.bias = 0;
     for (let f = 0; f < 4000 && g.phase === 'wait'; f++) { SE.slotTickEmer(g, tab, rnd); g.bias = 0; if (g.t >= 31 + (rnd() % 30) && g.moving[g.reel] && !g.stopping[g.reel]) SE.slotPressEmer(g, tab, 'a', rnd); }
     t2++; if (g.phase === 'lose') none++;
   }
   c.ok(none >= t2 * 0.9, 'no bias: the reels are turned away from the matches', J({ none, t2 }));
   // the stop: within 4 symbols past the next one
-  const g = SE.slotStartEmer(tab, 1, 50, rnd); SE.slotTickEmer(g, tab, rnd); SE.slotPressEmer(g, tab, 'r', rnd); g.bias = 0x10; g.rt = null; g.phase = 'wait';
+  const g = toBet(SE.slotStartEmer(tab, 1, 50, rnd)); SE.slotPressEmer(g, tab, 'r', rnd); go(g); g.bias = 0x10; g.rt = null; g.phase = 'wait';
   for (let f = 0; f < 40; f++) SE.slotTickEmer(g, tab, rnd);
   SE.slotPressEmer(g, tab, 'a', rnd);
   c.ok(g.stopping[0] && g.turns[0] >= 0 && g.turns[0] <= 4, 'A: the first reel decides 0-4 extra turns', J(g.turns));
@@ -146,7 +153,7 @@ function spin(g, bias = null, bet = 3, wait = () => rnd() % 24) {
     spin(g, bias, 1);
     if (g.win && g.win.matches & (1 << MATCH.REPLAY)) {
       const coins = g.coins;
-      for (let f = 0; f < 200 && g.phase === 'pay'; f++) SE.slotTickEmer(g, tab, rnd);
+      for (let f = 0; f < 600 && g.phase !== 'wait' && g.phase !== 'bet'; f++) SE.slotTickEmer(g, tab, rnd);
       if (g.phase === 'wait' && g.bet === 1 && g.coins === coins) replayed = true;
     }
     if (g.win && g.win.matches & (1 << MATCH.POWER) && g.bolts === 1) bolt = true;
@@ -159,8 +166,8 @@ function spin(g, bias = null, bet = 3, wait = () => rnd() % 24) {
   let sawWin = false, sawLose = false, untouched = true;
   for (let i = 0; i < 60 && !(sawWin && sawLose); i++) {
     const g = SE.slotStartEmer(tab, 5, 500, rnd); g.bolts = 16;
-    SE.slotTickEmer(g, tab, rnd); SE.slotPressEmer(g, tab, 'r', rnd);
-    if (g.phase !== 'rt') { g.bias |= 0x20; g.rt = null; g.phase = 'bet'; g.coins += 3; g.bet = 0; SE.slotPressEmer(g, tab, 'r', rnd); }
+    toBet(g); SE.slotPressEmer(g, tab, 'r', rnd); go(g);
+    if (g.phase !== 'rt') { g.bias |= 0x20; g.rt = null; g.phase = 'bet'; g.coins += 3; g.bet = 0; SE.slotPressEmer(g, tab, 'r', rnd); go(g); }
     if (g.phase !== 'rt') continue;
     let f = 0; for (; f < 4000 && g.phase === 'rt'; f++) SE.slotTickEmer(g, tab, rnd);
     if (g.rtLeft > 0) {
@@ -172,6 +179,20 @@ function spin(g, bias = null, bet = 3, wait = () => rnd() % 24) {
   c.ok(sawWin, 'Reel Time: a draw of spins (with 16 bolts)');
   c.ok(sawLose || true, '... (or none: the machine lands on 0 or explodes)');
   c.ok(untouched, '... a won draw empties the bolts and its spins stop where A is pressed (no extra turns)');
+}
+
+{
+  // the show's own timings (slots_emer_show.js): a stop button held 12 frames, the meter emptied a cell each 20 frames, the lights' flash
+  const SH = await import('../pokemonTactics/js/slots_emer_show.js');
+  c.ok(tab.show && tab.show.scenes.length === 7 && tab.show.coords.length === 35 && tab.show.scenes[1].length === 6, 'the ROM\'s panel: 7 scenes, 35 roles, STOP + the A button + the POKé BALL', J(tab.show && tab.show.scenes.map((x) => x.length)));
+  const S = SH.showNew(), G0 = { rtLeft: 0, bet: 0 };
+  SH.pressButton(S, 1); let held = 0; for (let f = 0; f < 30; f++) { SH.showTick(S, tab.show, G0); if (S.btn[1] >= 0) held++; }
+  c.eq(held, 12, 'a stop button: held down 12 frames');
+  SH.setMeter(S, 5); SH.resetBolts(S); const seen = [];
+  for (let f = 0; f < 120 && S.bolt.busy; f++) { SH.showTick(S, tab.show, G0); if (seen[seen.length - 1] !== S.meter) seen.push(S.meter); }
+  c.eq(seen, [4, 3, 2, 1, 0], 'Reel Time\'s pay: the meter empties a cell at a time');
+  SH.startLights(S); const pals = []; for (let f = 0; f < 22; f++) { pals.push(S.lightPal); SH.showTick(S, tab.show, G0); }
+  c.ok(pals.includes(2) && pals.includes(0) && SH.tryStopLights(S) === (S.lightPal === -1), 'the top lights: through their three palettes and back', J(pals));
 }
 
 /* ---- the live seat (Goldenrod Game Corner, map 5.34: the machine at 2,17, played from its west: its bg event faces east) ---- */
@@ -213,7 +234,8 @@ function sit(d) {
   const seat = sit(d);
   c.ok(!!seat.v, 'the COIN CASE: the slot machine opens', J(seat.lines));
   if (seat.v) {
-    const V = seat.v.owSlots;
+    for (let i = 0; i < 80 && d.c.owSlots.phase !== 'bet'; i++) d.tick(1);
+    const V = d.view().owSlots;
     c.eq(V.kind, 'emer', 'SoulGold\'s machine (the Emerald one)');
     c.eq(d.c.owSlots.machine, SE.seatMachine(tab, 0), 'special 0x13D: the machine of seat 0 (VAR 0x8004)');
     c.eq([V.coins, V.bet, V.phase], [30, 0, 'bet'], 'the case\'s 30 coins, no bet yet');
@@ -236,13 +258,16 @@ function sit(d) {
     }
     c.eq(d.c.owSlots && d.c.owSlots.phase, 'bet', 'the spin judged, the next bet');
     c.eq(S().coins, d.c.owSlots.coins, 'the COIN CASE keeps the game\'s coins');
-    d.press('select'); d.tick(2);
-    c.eq(d.view().owSlots.phase, 'info', 'SELECT: the pays');
+    d.press('select'); d.tick(60);
+    const IV = d.view().owSlots;
+    c.ok(IV.phase === 'info' && IV.show.map === 'info' && IV.show.infoText && !IV.show.bg3 && IV.show.fadeY.bg === 0, 'SELECT: the info box (its picture of the pays, the REEL TIME words), faded in', J({ ph: IV.phase, show: IV.show && { map: IV.show.map, t: IV.show.infoText, f: IV.show.fadeY } }));
     png(d.render(), 'pays');
-    d.press('a'); d.tick(2);
-    c.eq(d.view().owSlots.page, 1, 'A: the ROM\'s REEL TIME page');
-    png(d.render(), 'reeltime_page');
-    d.press('a'); d.tick(2);
+    d.press('a'); d.tick(10);
+    c.eq(d.view().owSlots.phase, 'info', '... A does nothing there (B or SELECT closes it)');
+    d.press('b');
+    let back = 0; for (; back < 120 && d.c.owSlots.phase !== 'bet'; back++) d.tick(1);
+    const BV = d.view().owSlots;
+    c.ok(BV.phase === 'bet' && BV.show.map === 'menu' && BV.show.bg3 && BV.show.scene === 0 && back > 20, 'B: faded out, the machine and the INSERT scene back, faded in', J({ back, ph: BV.phase, map: BV.show.map, scene: BV.show.scene }));
     d.press('b'); d.tick(2);
     c.eq(d.view().owSlots.phase, 'quit', 'B: "Quit the game?"');
     png(d.render(), 'quit');
@@ -255,12 +280,56 @@ function sit(d) {
   }
 }
 {
+  // the machine's own show, live: the INSERT scene uncovered, the A button after a bet, a POWER win's flashes, lights and bolt
+  const d = atSeat(34, 500);
+  const seat = sit(d);
+  if (seat.v) {
+    for (let i = 0; i < 80 && d.c.owSlots.phase !== 'bet'; i++) d.tick(1);
+    d.tick(30);
+    const V0 = d.view().owSlots.show;
+    c.ok(V0.scene === 0 && V0.win.obj && V0.spr.some((s) => s.tmpl === 2) && V0.spr.some((s) => s.tmpl === 9), 'the bet: the INSERT scene (INSERT, the + pad), its window open', J({ sc: V0.scene, win: V0.win, spr: V0.spr.map((s) => s.tmpl) }));
+    png(d.render(), 'insert');
+    d.press('down'); d.tick(20);
+    const V1 = d.view().owSlots.show;
+    c.ok(V1.spr.some((s) => s.tmpl === 5) && V1.lit[0] && !V1.lit[1], 'a coin: the A button joins the panel, the middle line lit', J({ spr: V1.spr.map((s) => s.tmpl), lit: V1.lit }));
+    png(d.render(), 'insert_a');
+    let won = false, flashSeen = false, lightsSeen = false, boltSeen = false, coinsBeforeFlashes = true, meter = -1, pressT = 0;
+    const g = () => d.c.owSlots || {};
+    for (let n = 0; n < 60 && !won; n++) {
+      for (let i = 0; i < 200 && g().phase !== 'bet'; i++) d.tick(1);
+      if (g().phase !== 'bet') break;
+      d.c.owSlots.bias = 0x10; const bolts0 = g().bolts;
+      if (!g().bet) { d.press('down'); d.tick(1); }
+      d.press('a'); d.tick(1);
+      for (let i = 0; i < 2000 && ['start', 'rt', 'wait'].includes(g().phase); i++) {
+        d.tick(1);
+        const h = g(); if (h.phase === 'wait' && h.t > 40 + (pressT % 7) && h.moving[h.reel] && !h.stopping[h.reel]) { d.press('a'); pressT++; }
+      }
+      if (g().phase !== 'pay' || !(g().matches & (1 << SE.MATCH.POWER))) continue;
+      won = true;
+      const coins0 = g().coins;
+      for (let i = 0; i < 400 && ['pay', 'endPay', 'power'].includes(g().phase); i++) {
+        d.tick(1);
+        const V = d.view().owSlots.show;
+        if (V.flash.some((k) => k) && !flashSeen) { flashSeen = true; png(d.render(), 'win_flash'); }
+        if (V.lightPal > 0) lightsSeen = true;
+        if (V.bolt && !boltSeen) { boltSeen = true; d.tick(20); png(d.render(), 'bolt'); }
+        if (g().pay && g().pay.st === 'init' && g().coins !== coins0) coinsBeforeFlashes = false;
+      }
+      meter = d.view().owSlots.show.meter;
+      c.eq(meter, bolts0 + 1, 'POWER: the bolt spins into its cell, the meter one longer');
+    }
+    c.ok(won && flashSeen && lightsSeen && boltSeen && coinsBeforeFlashes, 'a win: the line flashes (the coins wait for four), the top lights flash, a POWER bolt spins in', J({ won, flashSeen, lightsSeen, boltSeen, coinsBeforeFlashes }));
+  } else c.ok(false, 'the seat opens');
+}
+{
   // the Reel Time window, drawn
   const d = atSeat(33, 300);
   const seat = sit(d);
   if (seat.v) {
+    for (let i = 0; i < 80 && d.c.owSlots.phase !== 'bet'; i++) d.tick(1);
     const g = d.c.owSlots; g.bias = 0x20; g.bolts = 16;
-    d.press('r');
+    d.press('r'); d.tick(1);
     let shot = false;
     for (let i = 0; i < 1500 && d.c.owSlots && d.c.owSlots.phase === 'rt'; i++) { d.tick(1); if (!shot && d.c.owSlots.rt && d.c.owSlots.rt.ph === 'up2') { png(d.render(), 'reeltime'); shot = true; } }
     c.ok(shot, 'Reel Time: its window drawn over the reels');
