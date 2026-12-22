@@ -1,7 +1,7 @@
 // tools/pokemonTactics_field_test.mjs -- [field] THE FIELD MOVES ON THE PARTY MENU (RULES.md "The party menu"): a member's field moves stand above
 // Summary in its menu, by the ROM move's name. From the story's START menu: SWEET SCENT meets a wild Pokemon of the tile at once ("Looks like there's
 // nothing here..." where there is none), FLY opens the WORLD MAP, DIG / TELEPORT leave a cave as the Escape Rope does, CUT / STRENGTH / ROCK SMASH /
-// WHIRLPOOL / WATERFALL / HEADBUTT run the ROM's own A on what is ahead (CUT: "There's nothing to cut."), SURF steps onto the water ahead ("You can't
+// WHIRLPOOL / WATERFALL run the ROM's own A on what is ahead (CUT: "There's nothing to cut."), SURF steps onto the water ahead ("You can't
 // surf here."), FLASH: "Can't use that here." (no map here is dark). SOFT-BOILED / MILK DRINK give a fifth of the user's max HP to another member
 // ("Use on which Pokemon?", "<name>'s HP was restored by N point(s).", "Not enough HP..."). On the world map: "Can't use that here."
 //   node tools/pokemonTactics_field_test.mjs
@@ -46,6 +46,20 @@ const name = (k) => pack.moves[ID[k]].name;
   const it = P(party(base), 'a', 'down', 'down', 'down', 'down', 'down', 'down', 'a');
   c.eq(it.party.menu && it.party.menu.kind, 'item', 'Item is still there under them');
   c.eq(P(it, 'b').party.menu, { kind: 'main', cur: 6 }, 'B from Item: back on the Item row');
+}
+
+/* ---- [field-rom] the list is the ROM's own table (read at run time, not written here) ---- */
+{
+  const { readFieldMoves } = await import('../pokemonTactics/js/party_rom.js');
+  const T = readFieldMoves(G.kit.rom) || [], names = T.map((e) => String((pack.moves[e.move] || {}).name || '').toLowerCase().replace(/[^a-z]/g, ''));
+  c.ok(T.length === 16 && names[0] === 'cut' && names.includes('dive') && names.includes('secretpower') && !names.includes('headbutt'), 'the ROM\'s field-move table: 16 moves, CUT first, DIVE and SECRET POWER in it, HEADBUTT not', J(names));
+  const msgOf = (n) => (T[names.indexOf(n)] || {}).msg;
+  c.eq([msgOf('cut'), msgOf('surf'), msgOf('softboiled'), msgOf('flash')], [7, 8, 16, 13], 'each entry\'s party message: nothing to cut, can\'t surf, not enough HP, can\'t use here (the lines the menu answers with)');
+  const hb = mv('headbutt'), dv = mv('dive');
+  const m = clone(base); m.scene = 'party'; m.party = { cur: 0, hold: -1, from: 'ow' }; m.run.roster[0].moves = [hb, dv, ID.tackle];
+  const rows = C.view(P(m, 'a')).ask.menu.rows.map((r) => r.label);
+  c.eq(rows.slice(0, 2), [pack.moves[dv].name, 'Summary'], 'a member knowing HEADBUTT and DIVE: only DIVE stands above Summary (the ROM\'s list)', J(rows));
+  c.ok(/use that here/i.test(lines(P(m, 'a', 'a'))), 'DIVE used: the ROM\'s "Can\'t use that here."', lines(P(m, 'a', 'a')));
 }
 
 /* ---- on the field ---- */

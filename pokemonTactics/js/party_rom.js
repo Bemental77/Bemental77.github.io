@@ -258,9 +258,77 @@ export function readCustomScreen(rom, at = PARTY_STYLES.custom) {
 
 export function createPartyArt(rom) {
   const s = {};
+  let A;
   return { screen(style = 'hgss') {
     const k = PARTY_STYLES[style] ? style : 'hgss';
     if (!(k in s)) { try { s[k] = k === 'custom' ? readCustomScreen(rom, PARTY_STYLES[k]) : readPartyScreen(rom, PARTY_STYLES[k]); } catch (_e) { s[k] = null; } }
     return s[k];
-  } };
+  }, iconAnims() { if (A === undefined) { try { A = readIconAnims(rom); } catch (_e) { A = null; } } return A; } };
+}
+
+/** [party-icons] THE PARTY ICONS' ANIMATION (every style), as the running game shows it (OAM and the icons' VRAM, frame by frame): every member's
+ *  icon flips between its two frames, faster the more HP it has, by the ROM's five animations (the pointer table at 0xF076E8: full HP, more than
+ *  half, more than a fifth, the rest, fainted; each command a u32 { frame: 16 bits, duration: 6 bits }, ended by 0xFFFE). A command shows for its
+ *  duration + 1 frames, the last one a frame more (the game's end-of-loop command takes a frame): full HP 7 / 8, more than half 9 / 10, more than a
+ *  fifth 15 / 16, the rest 23 / 24, fainted frame 0 for 30 / 31. The cursor's icon (and only it) moves with the command: 3 up on the first, 1 down
+ *  on the second (a fainted one too, though its picture stays), from the first command that begins once it is the cursor's; in the HGSS and BW
+ *  styles it also stands 4 px right. */
+export const ICON_ANIMS = 0xf076e8;
+export function readIconAnims(rom, at = ICON_ANIMS) {
+  if (!rom || rom.length < at + 20) return null;
+  const u32 = (o) => (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0, out = [];
+  for (let a = 0; a < 5; a++) {
+    const p = u32(at + a * 4) - 0x08000000; if (p < 0 || p + 4 > rom.length) return null;
+    const cmds = [];
+    for (let o = p; o + 4 <= rom.length && cmds.length < 16; o += 4) { const v = u32(o), img = v & 0xffff; if (img >= 0xfffd) break; cmds.push({ frame: img, dur: (v >>> 16) & 63 }); }
+    if (!cmds.length) return null;
+    out.push(cmds);
+  }
+  return out;
+}
+/** [party-icons] a member's animation: 0 full HP, 1 more than half, 2 more than a fifth, 3 the rest, 4 fainted (the HP bar's own colour rule) */
+export const iconAnimOf = (ratio, fainted) => (fainted || !(ratio > 0) ? 4 : ratio >= 1 ? 0 : ratio > 0.5 ? 1 : ratio > 0.2 ? 2 : 3);
+/** [party-icons] animation cmds at frame t of the screen -> { frame, k, since } (k: the command's index, which moves the cursor's icon; since: frames
+ *  since it began. An icon that becomes the cursor's keeps its place until its next command begins: the game moves it only then) */
+export function iconAt(cmds, t) {
+  const len = (k) => cmds[k].dur + 1 + (k === cmds.length - 1 ? 1 : 0);
+  let L = 0; for (let k = 0; k < cmds.length; k++) L += len(k);
+  let r = ((t | 0) % L + L) % L;
+  for (let k = 0; k < cmds.length; k++) { if (r < len(k)) return { frame: cmds[k].frame, k, since: r }; r -= len(k); }
+  return { frame: cmds[0].frame, k: 0, since: 0 };
+}
+
+/** [field-rom] THE PARTY MENU'S FIELD MOVES, as SoulGold lists them: the ROM's table at 0x5B11A8, 12-byte entries { the move's field routine (a
+ *  THUMB pointer), its check routine (one), the move id (u16), the party message shown when it cannot be used (u16) }, read until an entry whose
+ *  routines are not code. -> [{ move, msg }] in the ROM's order, or null. (0x5B11B0 holds the first move, CUT; the table lists 16.) */
+export const FIELD_MOVE_TABLE = 0x5b11a8;
+export function readFieldMoves(rom, at = FIELD_MOVE_TABLE) {
+  if (!rom || rom.length < at + 12) return null;
+  const u32 = (o) => (rom[o] | (rom[o + 1] << 8) | (rom[o + 2] << 16) | (rom[o + 3] << 24)) >>> 0;
+  const code = (p) => (p & 1) === 1 && p >= 0x08000000 && p < 0x08000000 + rom.length;
+  const out = [];
+  for (let o = at; o + 12 <= rom.length && out.length < 64; o += 12) {
+    const move = u16(rom, o + 8), msg = u16(rom, o + 10);
+    if (!code(u32(o)) || !code(u32(o + 4)) || move < 1 || move > 0x7ff) break;
+    out.push({ move, msg });
+  }
+  return out.length ? out : null;
+}
+
+/** [party-motion] THE CUSTOM SCREEN'S MOTION, measured frame by frame on the running game (OAM and the rows' place on screen; no table of the ROM
+ *  holds it): when the highlighted row changes, it slides 8 px out to the left and the one it leaves slides back, along SLIDE (the share of the
+ *  way gone on each frame, of 256: 2, 3, 5, 6, 6, 7, 7, 8 px for a whole slide), and the cursor arrow glides to its new row along GLIDE (the
+ *  share of 256 on each frame; pos = start + round(distance x share / 256), the same curve for every distance, 1 to 5 rows, up or down, and for a
+ *  glide that starts again from where an earlier one had got to). The screen's first frame is the slide's first: the highlighted row slides
+ *  out as the screen opens; the arrow starts on its row. */
+export const CUSTOM_SLIDE = Object.freeze([56, 96, 146, 180, 202, 220, 236, 256]);
+export const CUSTOM_GLIDE = Object.freeze([35, 69, 99, 125, 148, 168, 186, 201, 213, 224, 233, 240, 245, 250, 252, 254, 256]);
+const outRow = (P) => (P.hold >= 0 ? P.hold : P.cur);
+const ease = (a, b, T, t) => (t < 0 ? a : a + Math.round(((b - a) * T[Math.min(T.length - 1, t)]) / 256));
+/** P: the model's party { cur, hold, t0, mv: { at, o: [row offsets], ay: arrow row y or null } }; tick -> { rows: [px left of its place], ay } */
+export function customMotion(P, tick) {
+  const mv = P.mv || { at: P.t0 | 0, o: [0, 0, 0, 0, 0, 0], ay: null }, t = (tick | 0) - mv.at, out = outRow(P);
+  const rows = CUSTOM_ROWS.map((_r, i) => ease(mv.o[i] | 0, i === out ? 8 : 0, CUSTOM_SLIDE, t));
+  const to = CUSTOM_ROWS[Math.max(0, Math.min(CUSTOM_ROWS.length - 1, P.cur | 0))].y;
+  return { rows, ay: mv.ay === null || mv.ay === undefined ? to : ease(mv.ay, to, CUSTOM_GLIDE, t) };
 }

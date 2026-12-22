@@ -878,6 +878,13 @@ checks both and that no other file of the game writes the number.
   Emerald one): DOWN or R to bet, A to stop each reel, SELECT for the pays. Each machine has its own odds; it may line up a symbol for you,
   REPLAY spins again, POWER lights bolts, and Reel Time with Pikachu can give free spins. RULES.md "Goldenrod's slot machines".
   Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
+- **v1.1.62** (2026-12-22): the party screens checked against the running game frame by frame. Every member's icon now flips between its
+  two pictures at the speed the ROM gives for its HP (full, more than half, more than a fifth, less, fainted), not only the cursor's; in
+  the HGSS and BW styles the cursor's icon stands 4 px right. CUSTOM: the highlighted row slides 8 px out over 8 frames and the one left
+  slides back, the arrow glides to its new row along the game's curve (for any distance, and from wherever a glide had got to), and the
+  screen holds for one frame as each new member's panel loads, as the game does. The party menu's field moves are now the ROM's own list
+  (16 moves: DIVE and SECRET POWER are on it, HEADBUTT is not). RULES.md "The party menu". Tests: `node tools/pokemonTactics_party_test.mjs`,
+  `node tools/pokemonTactics_field_test.mjs`.
 
 ## v1
 

@@ -36,6 +36,7 @@ import { drawDex } from './dex_screen.js';                            // (dex) t
 import { drawDayCare } from './daycare_screen.js';                    // (daycare) the DAY-CARE
 import { drawPcBox } from './pcbox_screen.js';                       // (pc) the PC's boxes
 import { tintFrame } from './daynight.js';                           // (daynight) the Johto overworld's light
+import { iconAt, iconAnimOf } from './party_rom.js';                  // [party-icons] the party icons' ROM animations
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
@@ -198,11 +199,20 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     }
     shrunk.set(id, out); return out;
   }
+  /** [party-icons] member i's icon now: the ROM's animation for its HP at the party screen's own clock (party_rom.js iconAt) -> { frame, k } */
+  function iconOf(R, i) {
+    const A = partyArt && partyArt.iconAnims ? partyArt.iconAnims() : null;
+    if (!A) return { frame: 0, k: 0 };
+    return iconAt(A[iconAnimOf(R.hp[i], R.fainted[i])], R.t | 0);
+  }
+  /** [party-icons] the cursor's icon hops from the first command that begins once it is the cursor's (R.curT: the frame it became the cursor's) */
+  const hopOf = (R, an) => (R.t | 0) - (an.since | 0) >= (R.curT | 0);
   function romCustom(f, v, S) {
     const R = v.partyRom, n = v.cells.length, hold = R.hold, swap = hold >= 0, cur = Math.max(0, Math.min(n - 1, v.cursor));
     const hiOf = (i) => i === cur || (swap && i === hold), outOf = (i) => (swap ? i === hold : i === cur);
     const optsOf = (i) => ({ hi: hiOf(i), grey: !!R.fainted[i], gender: R.gender && R.gender[i] === 'F' ? 'F' : 'M' });
-    const xOf = (i) => R.rows[i].x - (outOf(i) ? 8 : 0);
+    const xOf = (i) => R.rows[i].x - (R.motion ? R.motion.rows[i] : outOf(i) ? 8 : 0);   // [party-motion] the slides, as the game moves them
+    const arrowY = R.motion ? R.motion.ay : R.rows[cur].y;
     UI_HOOK.run(() => {                                   // [darkui] the screen and its windows are UI pieces (UI DARK darkens them)
       f.blit(240, 160, S.bg(), 0, 0);
       for (let i = 0; i < n; i++) f.blit(112, 24, S.row(optsOf(i), R.hp[i]), xOf(i), R.rows[i].y);
@@ -221,9 +231,9 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       }
       if (!R.fainted[i] && !c.st) h.text(f, 'small', '{LV}' + c.level, x + CU.lv[0], y + CU.lv[1], T.fg, T.shadow);
     });
-    const m = v.cells[cur];                               // beside the list: the highlighted member's species, level, held item, picture
+    const pc = R.lag >= 0 && v.cells[R.lag] ? R.lag : cur, m = v.cells[pc];   // beside the list: the highlighted member's species, level, held item, picture
     if (m) {
-      const P = S.panel, sp = R.kind[cur] || m.name, item = R.heldName[cur] || S.noneLabel;
+      const P = S.panel, sp = R.kind[pc] || m.name, item = R.heldName[pc] || S.noneLabel;
       h.text(f, 'normal', h.fitText('normal', sp, 78), CU.pName[0], CU.pName[1], P.name.fg, P.name.shadow);
       h.text(f, 'small', '{LV}' + m.level, CU.pLv[0], CU.pLv[1], P.level.fg, P.level.shadow);
       if (!R.panelOff) {
@@ -240,9 +250,9 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       }
     }
     v.cells.forEach((c, i) => {                           // the sprites: the icons, the status marks, the held items, the cursor arrow
-      const x = xOf(i), y = R.rows[i].y, on = i === cur && !(swap && i === hold);   // the member picked up to SWITCH sits still
-      const up = on && ((v.tick >> 4) & 1) === 1;         // the cursor's icon hops: 2 right, 3 up / 1 down (OAM on the running game's screen)
-      ui.drawIcon(f, c.species, x + CU.icon[0] + (on ? 2 : 0), y + CU.icon[1] + (on ? (up ? -3 : 1) : 0), { bob: on && !up });
+      const x = xOf(i), y = R.rows[i].y, on = i === (R.lag >= 0 ? R.lag : cur) && !(swap && i === hold);   // the member picked up to SWITCH sits still
+      const an = iconOf(R, i), hop = on && hopOf(R, an);  // [party-icons] every icon flips by its HP; the cursor's: 2 right, 3 up / 1 down by the command
+      ui.drawIcon(f, c.species, x + CU.icon[0] + (on ? 2 : 0), y + CU.icon[1] + (hop ? (an.k === 0 ? -3 : 1) : 0), { bob: an.frame === 1 });
       // [party-more] a held item: the style's own mark; while an item is being moved, the others' items shown as their icons, the moving one's none
       if (c.held && R.moving) { const pi = i === hold ? null : itemSmall(c.held); if (pi) f.blit(32, 32, pi, x + 8, y + 4); }
       else if (c.held && S.mark) f.blit(8, 8, S.mark, x + CU.mark[0], y + CU.mark[1]);
@@ -250,8 +260,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (st) f.blit(32, 8, st, x + CU.st[0], y + CU.st[1]);
     });
     const mv = R.moving && items ? items.icon(R.moving) : null;           // [party-more] MOVE: the item rides with the cursor in the arrow's place
-    if (mv) f.blit(mv.width, mv.height, mv.rgba, 2, R.rows[cur].y - 6);
-    else if (S.arrow) f.blit(16, 16, S.arrow, CU.arrow[0], R.rows[cur].y + CU.arrow[1]);
+    if (mv) f.blit(mv.width, mv.height, mv.rgba, 2, arrowY - 6);
+    else if (S.arrow) f.blit(16, 16, S.arrow, CU.arrow[0], arrowY + CU.arrow[1]);
     if (v.msg && S.msgBox && S.msgBox() && S.msgText) {                   // [party-more] its lines in the style's own dark box (no frame window)
       f.blit(240, 48, S.msgBox(), 0, 112);
       v.msg.slice(0, 2).forEach((ln, k) => { const lf = h.fitFont(ln, 224); h.text(f, lf, h.fitText(lf, ln, 224), CU.msg[0], CU.msg[1] + k * 16, S.msgText.fg, S.msgText.shadow); });
@@ -302,7 +312,8 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     v.cells.forEach((c, i) => {
       const s = R.slots[i], on = i === v.cursor;
       if (bOff) f.blit(32, 32, on ? bOn : bOff, s.x, s.y);
-      ui.drawIcon(f, c.species, s.x + 6, s.y - 3, { bob: on && ((v.tick >> 4) & 1) === 1 });
+      const an = iconOf(R, i), hop = on && hopOf(R, an);  // [party-icons] every icon flips by its HP; the cursor's: 4 right, 3 up / 1 down by the command
+      ui.drawIcon(f, c.species, s.x + 6 + (on ? 4 : 0), s.y - 3 + (hop ? (an.k === 0 ? -3 : 1) : 0), { bob: an.frame === 1 });
       if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, s.x + 26, s.y + 20); }
       const ic = R.fainted[i] ? stIcon(8) : c.st ? stIcon(c.st) : null;
       if (ic) f.blit(ic.w, ic.h, ic.rgba, s.x + 2, s.y + 29);
