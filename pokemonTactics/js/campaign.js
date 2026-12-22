@@ -53,6 +53,7 @@
 
 import { word, versionLabel } from './words.js';
 import { nextSeed } from './model.js';
+import { LVCAPS, readLevelCaps, capNow, stepDone, capExp, partyLevel, draw as lvDraw, scaleWildLevel } from './battle_opts.js';   // [battleopts]
 import { MONEY_CAP, newMember, gainExp, expGain, expSplit, recruitOptions, wildRecruitOptions, starterFamilies, expAt, sumOf, MAX_ROSTER, MAX_BOX, rollMember, addEvs, teach, swapMoves /* [party] */, reminderMoves, movesOf, stageExp, foughtBy, carriedStatus /* [t5-fix] */, friendAdd, friendOf /* (friend) */ } from './progress.js';   // [t5] (rollMember .. stageExp)
 import { isOpen, pathBetween, nodeToward, nodeOfStage, pendingAt, drawWild, encounterChance } from './world.js';
 import { drawExtra, ENC_MODES, timeOfDay } from './wild_ow.js';   // [ow-wild] (daynight: timeOfDay)
@@ -177,6 +178,7 @@ export function createCampaign(host) {
   // (quickr) and now, with neither mark: the random battle of the seed (host.quickFor); c.q4 = the fixed 4-a-side battle an older suspend was played on
   const quickOf = (c, seed) => (c && c.q3 && host.quickOld ? host.quickOld() : c && c.q4 ? host.quick : host.quickFor ? host.quickFor(seed !== undefined ? seed : c && c.inner ? c.inner.seed : 0) : host.quick);
   let pack = host.pack, STATS = host.stats;
+  const CAPS = host.levelCaps || null;          // [battleopts] SoulGold's level cap table (battle_opts.js readLevelCaps), or none
   const SHOP = host.shop || null;                // [mart] money, marts, field items (absent: none of them)      // (zones) the zone's own: REG[id].pack / .stats when it has them (a zone on the second ROM)
   /* THE ZONES (story manifest schema 2): host.regions[id] = { story, region, stageGame, wildGame }, host.order = their ids (the zones that load). A host
    * with no regions is the one region 'johto' (host.story, host.region, ...). The run carries its zone (run.region); every function below reads the
@@ -310,7 +312,8 @@ export function createCampaign(host) {
   const memo = new Map();
   function stageGameOf(b, starter) {
     const cx = { dex: b.dex || null, barred: [...new Set([...BARRED, ...(b.noRecruit && Array.isArray(b.foes) ? b.foes.map((f) => f.species) : [])])].sort((x, y) => x - y) /* (v2+v1) the Tower ghost is no catch either */, dungeon: NODES[idxOf(b.node)] ? NODES[idxOf(b.node)].kind === 'dungeon' : false };   // [catch] the battle's dex snapshot, the barred species, a dungeon map
-    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + JSON.stringify(b.field || null) /* [story:k3] */ + '|' + JSON.stringify(b.owf || null) /* [ow-wild] */ + '|' + JSON.stringify(b.trainer || null) /* (ow-sight) */ + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0) + '|' + (b.feat || []).join(',') + '|' + JSON.stringify(cx);   // [genre:campaign] (plain) [rules:features] (feat) [catch] (cx)
+    if (b.lvs) cx.lvs = b.lvs;   // [battleopts]
+    const key = RID + '|' + ME + '|' + (b.kind || 'story') + '|' + b.stage + '|' + b.node + '|' + JSON.stringify(b.foes || null) + '|' + JSON.stringify(b.field || null) + '|' + JSON.stringify(b.lvs || null) /* [battleopts] */ /* [story:k3] */ + '|' + JSON.stringify(b.owf || null) /* [ow-wild] */ + '|' + JSON.stringify(b.trainer || null) /* (ow-sight) */ + '|' + starter + '|' + JSON.stringify(b.roster) + '|' + JSON.stringify(b.bag || null) + '|' + (b.plain ? 1 : 0) + '|' + (b.feat || []).join(',') + '|' + JSON.stringify(cx);   // [genre:campaign] (plain) [rules:features] (feat) [catch] (cx)
     let g = memo.get(key);
     if (!g) {
       g = b.kind === 'trainer' ? REG[RID].trainerGame(b.trainer, b.roster, b.bag || {}, !!b.plain, b.feat || [], cx)   // (ow-sight)
@@ -332,6 +335,15 @@ export function createCampaign(host) {
     if (Array.isArray(m.moves) && m.moves.length) m.pp = m.moves.map((id) => (pack.moves[id] ? pack.moves[id].pp | 0 : 0));
   }
   /** The badges a run has: the cleared gym-leader stages of its zone (mart.js badgesOf, through host.shop). */
+  /** [battleopts] OPTIONS > LEVEL CAPS: the cap now for a SoulGold run (battle_opts.js capNow; the ROM's table, each flag read from the run's own story
+   *  state, else from the step of this story it stands for), or 0 (no cap: NONE, another zone's ROM, no table read). */
+  function levelCapFor(c) {
+    const run = c && c.run, z = (run && run.region) || RID, R = REG[z];
+    if (!run || !CAPS || !LVCAPS.includes(c.lvcap) || c.lvcap === 'none' || !R || !R.story || R.rom === 'uv') return 0;
+    const clearedIds = R.story.stages.slice(0, run.cleared | 0).map((st) => (st.entry ? st.entry.id : st.id)), S = run.story && run.story[z];
+    const p = { flags: (S && S.flags) || null, badges: SHOP && SHOP.badgeFlags ? SHOP.badgeFlags(z, { cleared: run.cleared | 0, clearedIds }) : [], cleared: clearedIds, seen: (S && S.seen) || [] };
+    return capNow(CAPS, (flag) => stepDone(flag, p));
+  }
   function badgesFor(run) {
     if (!run || !SHOP || !SHOP.badges) return 0;
     const z = run.region || RID, R = REG[z];
@@ -391,13 +403,18 @@ export function createCampaign(host) {
   const nextOws = (c, d) => { c.ows = ((owsOf(c) - 1 + 4 + (d < 0 ? -1 : 1)) % 4) + 1; return c.ows; };
   const pstyleRow = (c) => ({ id: 'pstyle', label: word(c.pstyle === 'bw' ? 'pstyleBw' : 'pstyleHgss') });   // [party-styles] SoulGold's PARTY MENU (HGSS / BW)
   const surfRow = (c) => ({ id: 'surfmus', label: word(c.surfMus === 'off' ? 'surfMusOff' : 'surfMusOn') });   // [surfmus] SoulGold's SURF MUSIC ON / OFF
+  // [battleopts] SoulGold's LEVEL CAPS, TRAINER SCALING, WILD SCALING and DIFFICULTY (battle_opts.js): off by default, so a run plays as before
+  const lvcapRow = (c) => ({ id: 'lvcap', label: word({ none: 'lvCapNone', soft: 'lvCapSoft', hard: 'lvCapHard' }[LVCAPS.includes(c.lvcap) ? c.lvcap : 'none']) });
+  const tscaleRow = (c) => ({ id: 'tscale', label: word(c.tscale === 'on' ? 'tScaleOn' : 'tScaleOff') });
+  const wscaleRow = (c) => ({ id: 'wscale', label: word(c.wscale === 'on' ? 'wScaleOn' : 'wScaleOff') });
+  const diffRow = (c) => ({ id: 'diff', label: word(c.diff === 'hard' ? 'diffHard' : 'diffNormal') });
   const bintroRow = (c) => ({ id: 'bintro', label: word(c.bintro === 'off' ? 'bIntroOff' : 'bIntroOn') });   // [bintro] SoulGold's BATTLE INTRO ON / OFF
   const darkRow = (c) => ({ id: 'dark', label: word(c.dark ? 'bagDark' : 'bagLight') });   // [bagdark] [darkui] SoulGold's Battle/Bag UI: LIGHT / DARK (every screen: dark_ui.js)
   const stereoRow = (c) => ({ id: 'stereo', label: word(c.mono ? 'sndMono' : 'sndStereo') });   // [optguide] SOUND: SoulGold's MONO / STEREO
   const nextStereo = (c) => { c.mono = !c.mono; return c.mono ? 'mono' : 'stereo'; };
   /** [optguide] SELECT on OPTIONS: the guide box -- the ROM's own description where SoulGold's options menu has the setting, the site's own line otherwise */
-  const OPT_GUIDE = Object.freeze({ surfmus: 'optSurfMusic' /* [surfmus] */, bintro: 'optBattleIntro' /* [bintro] */, tspd: 'optTextSpeed', gxAnim: 'optBattleScene', stereo: 'optSound', btn: 'optButton', frame: 'optFrame', auto: 'optAutorun', back: 'optClose' });
-  const OPT_OWN = Object.freeze({ dark: 'guideDark' /* [bagdark] */, pstyle: 'guidePstyle' /* [party-styles] */, ows: 'guideOws' /* [owspeed] */, controls: 'guideControls', gxSpeed: 'guideSpeed', enc: 'guideEnc', sound: 'guideSound', export: 'guideExport', import: 'guideImport' });
+  const OPT_GUIDE = Object.freeze({ lvcap: 'optLevelCaps', tscale: 'optTrainerScale', wscale: 'optWildScale' /* [battleopts] */, surfmus: 'optSurfMusic' /* [surfmus] */, bintro: 'optBattleIntro' /* [bintro] */, tspd: 'optTextSpeed', gxAnim: 'optBattleScene', stereo: 'optSound', btn: 'optButton', frame: 'optFrame', auto: 'optAutorun', back: 'optClose' });
+  const OPT_OWN = Object.freeze({ diff: 'guideDiff' /* [battleopts] */, dark: 'guideDark' /* [bagdark] */, pstyle: 'guidePstyle' /* [party-styles] */, ows: 'guideOws' /* [owspeed] */, controls: 'guideControls', gxSpeed: 'guideSpeed', enc: 'guideEnc', sound: 'guideSound', export: 'guideExport', import: 'guideImport' });
   function guideOf(row) {
     const k = OPT_GUIDE[row.id], L = LL(), rom = k && L && typeof L.opt === 'function' ? L.opt(k) : null;
     const head = (L && typeof L.opt === 'function' && L.opt('optGuide')) || word('options');
@@ -412,10 +429,10 @@ export function createCampaign(host) {
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
     // [optguide] SoulGold's order: TEXT SPEED, BATTLE SCENE, SOUND, BUTTON MODE, FRAME, .. AUTORUN; then the site's own rows
-    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, stereoRow(c) /* [optguide] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, autoRow(c) /* [optguide] */, owsRow(c) /* [owspeed] */, speedRow(c), bintroRow(c) /* [bintro] */, darkRow(c) /* [bagdark] */, pstyleRow(c) /* [party-styles] */, surfRow(c) /* [surfmus] */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, stereoRow(c) /* [optguide] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, lvcapRow(c) /* [battleopts] */, autoRow(c) /* [optguide] */, owsRow(c) /* [owspeed] */, speedRow(c), tscaleRow(c), wscaleRow(c), diffRow(c) /* [battleopts] */, bintroRow(c) /* [bintro] */, darkRow(c) /* [bagdark] */, pstyleRow(c) /* [party-styles] */, surfRow(c) /* [surfmus] */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null, auto = null, mono = null, dark = null, ows = null, surfMus = null, bintro = null, pstyle = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, dark: dark === true /* [bagdark] */, ows: Number.isInteger(ows) && ows >= 1 && ows <= 4 ? ows : 1 /* [owspeed] */, surfMus: surfMus === 'off' ? 'off' : 'on' /* [surfmus] */, bintro: bintro === 'off' ? 'off' : 'on' /* [bintro] */, pstyle: pstyle === 'bw' ? 'bw' : 'hgss' /* [party-styles] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null, auto = null, mono = null, dark = null, ows = null, surfMus = null, bintro = null, pstyle = null, lvcap = null, tscale = null, wscale = null, diff = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, dark: dark === true /* [bagdark] */, ows: Number.isInteger(ows) && ows >= 1 && ows <= 4 ? ows : 1 /* [owspeed] */, surfMus: surfMus === 'off' ? 'off' : 'on' /* [surfmus] */, bintro: bintro === 'off' ? 'off' : 'on' /* [bintro] */, pstyle: pstyle === 'bw' ? 'bw' : 'hgss' /* [party-styles] */, lvcap: LVCAPS.includes(lvcap) ? lvcap : 'none', tscale: tscale === 'on' ? 'on' : 'off', wscale: wscale === 'on' ? 'on' : 'off', diff: diff === 'hard' ? 'hard' : 'normal' /* [battleopts] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -710,6 +727,11 @@ export function createCampaign(host) {
     if (p.kind === 'wild' && p.owf) b.owf = clone(p.owf);                 // [ow-wild] an overworld encounter: the field round the player
     if (p.kind === 'trainer') b.trainer = clone(p.trainer);                                     // (ow-sight, schema 8) the trainer and its field
     if (RULE_FEATURES.includes('catch')) b.dex = dexOf(c.run).caught;   // [catch] the dex as it is now (the Repeat Ball)
+    // [battleopts] TRAINER SCALING / DIFFICULTY HARD: what the trainers are built with, kept with the battle (a resumed battle is built the same);
+    // WILD SCALING: the wild Pokemon's levels themselves (a legendary on its own field is the game's scripted one: as it is)
+    const stat = partyLevel(c.run.roster.map((m) => m.level));
+    if (p.kind !== 'wild' && (c.tscale === 'on' || c.diff === 'hard')) b.lvs = { seed: b.seed, ...(c.tscale === 'on' && stat > 0 ? { stat } : {}), ...(c.diff === 'hard' ? { hard: 1 } : {}) };
+    if (p.kind === 'wild' && c.wscale === 'on' && !p.field && stat > 0) b.foes = b.foes.map((f, i) => ({ ...f, level: scaleWildLevel(f.level, stat, lvDraw(b.seed, 0x100 + i, 3)) }));
     return b;
   }
   /** (present.js) the battle about to start, for its ROM battle transition: trainer or wild, and the LEAD's level on each side (battle_setup.c
@@ -747,6 +769,7 @@ export function createCampaign(host) {
     if (Array.isArray(b.dex)) c.battle.dex = b.dex.slice();   // [catch] the dex the battle began with (the Repeat Ball replays the same)
     if (b.kind === 'wild' && b.field) c.battle.field = clone(b.field);   // [story:k3]
     if (b.side === 1) c.battle.side = 1;                                  // [story:side]
+    if (b.lvs && typeof b.lvs === 'object') c.battle.lvs = clone(b.lvs);   // [battleopts] the trainers as they were built
     c.inner = stageGameOf(c.battle, c.run.starter).tactics.begin(c.battle.seed, { seed: c.battle.seed, commands: b.commands, genre: b.genre || null /* [genre:core] */ });
     c.inner = prefs(stageGameOf(c.battle, c.run.starter).tactics, c.inner, c);   // [genre:tempo]
     c.scene = 'battle'; c.lost = null;
@@ -778,6 +801,15 @@ export function createCampaign(host) {
       // EXP (RULES.md "EXP"): each fainted foe's ROM EXP split among the units that fought it, the KO-er taking a kill bonus of half (progress.js expSplit)
       split = expSplit(ev, poolOf, b.roster.length);
     }
+    // [battleopts] OPTIONS > LEVEL CAPS (SoulGold's EXP rule, battle_opts.js capExp): each member's EXP at its level against the cap now; the KO and
+    // ASSIST parts the gain screen shows are cut the same way (KO EXP + ASSIST EXP = EXP still)
+    const capL = levelCapFor(c);
+    if (capL) split = split.map((x, k) => {
+      const lv = b.roster[k].level | 0, e = capExp(c.lvcap, lv, capL, x.exp, CAPS.div);
+      if (e === x.exp) return x;
+      const ko = Math.min(e, capExp(c.lvcap, lv, capL, x.ko | 0, CAPS.div));
+      return { ...x, exp: e, ko, assist: e - ko, act: 0, share: 0 };
+    });
     const exp = split.map((x) => x.exp);
     const endHp = b.roster.map((_, k) => { const u = unitEnd(k); return u ? (u.alive && u.hp > 0 ? u.hp : 1) : null; });
     // [t5] (rule feature 'genes') EVs: each foe knocked out (not caught) gives its species' ROM EV yield; [t5-fix] only to the members that FOUGHT
@@ -2149,6 +2181,10 @@ export function createCampaign(host) {
         if (lr && rows[c.opt].id === 'btn') { fx.push({ type: 'buttonMode', value: nextBtn(c, lr) }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'auto') { fx.push({ type: 'autorun', value: nextAuto(c) }); return out(); }   // [optguide]
         if (lr && rows[c.opt].id === 'stereo') { fx.push({ type: 'stereo', value: nextStereo(c) }); return out(); }   // [optguide]
+        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'lvcap') { const i = LVCAPS.indexOf(LVCAPS.includes(c.lvcap) ? c.lvcap : 'none'); c.lvcap = LVCAPS[(i + (action === 'left' ? LVCAPS.length - 1 : 1)) % LVCAPS.length]; fx.push({ type: 'levelCaps', value: c.lvcap }); return out(); }   // [battleopts]
+        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'tscale') { c.tscale = c.tscale === 'on' ? 'off' : 'on'; fx.push({ type: 'trainerScale', value: c.tscale }); return out(); }
+        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'wscale') { c.wscale = c.wscale === 'on' ? 'off' : 'on'; fx.push({ type: 'wildScale', value: c.wscale }); return out(); }
+        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'diff') { c.diff = c.diff === 'hard' ? 'normal' : 'hard'; fx.push({ type: 'difficulty', value: c.diff }); return out(); }
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'pstyle') { c.pstyle = c.pstyle === 'bw' ? 'hgss' : 'bw'; fx.push({ type: 'partyStyle', value: c.pstyle }); return out(); }   // [party-styles]
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'surfmus') { c.surfMus = c.surfMus === 'off' ? 'on' : 'off'; fx.push({ type: 'surfMusic', value: c.surfMus }); return out(); }   // [surfmus]
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'bintro') { c.bintro = c.bintro === 'off' ? 'on' : 'off'; fx.push({ type: 'battleIntro', value: c.bintro }); return out(); }   // [bintro]
@@ -3018,6 +3054,7 @@ export function createCampaign(host) {
     const battle = { kind: b.kind, stage: b.stage, node: b.node, deploy: b.deploy.slice(), roster: clone(b.roster), seed: b.seed, bag: clone(b.bag || {}), commands: stageGameOf(b, c.run.starter).tactics.commands(c.inner) };
     if (b.kind === 'story') { battle.stageId = story.stages[b.stage].id; battle.sum = sumOf(JSON.stringify(story.stages[b.stage].entry)); }
     if (b.kind === 'trainer') battle.trainer = clone(b.trainer);                         // (ow-sight)
+    if (b.lvs) battle.lvs = clone(b.lvs);                                  // [battleopts]
     const gs = stageGameOf(b, c.run.starter).tactics.genreSave(c.inner); if (gs) battle.genre = gs;   // [genre:core] the danger toggle, the Turnwheel charges
     if (b.kind === 'wild') battle.foes = clone(b.foes);
     if (b.kind === 'wild' && b.owf) battle.owf = clone(b.owf);           // [ow-wild] (schema 9)

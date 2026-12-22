@@ -36,6 +36,7 @@ import { createStoryMode } from './story_mode.js';
 import { OPS_FRLG } from './script_ops_frlg.js';
 import { OPS_EMER } from './script_ops_emer.js';
 import { readTrainer } from './trainers_rom.js';
+import { scaleTrainerParty, draw as lvDraw, readLevelCaps } from './battle_opts.js';   // [battleopts]
 import { readFrlgTrainer, FRLG, romName } from './rom_frlg.js';
 // [curve] begin
 import { curveEntry, curveTrainers } from './curve.js';
@@ -117,18 +118,27 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
       for (const stg of st.stages) for (const s0 of st.starters) stg.trainers(s0.species);     // every stage's ROM trainers and lines read now: a zone that does not load is not offered
       const rg = loadRegion(zk.rom, zk.world, storyManifest, st);
       const named = (list) => (zk.zoneRom ? list.map((t) => ({ ...t, intro: fillPlayer(t.intro, playerName), defeat: fillPlayer(t.defeat, playerName) })) : list);
+      // [battleopts] OPTIONS' DIFFICULTY HARD and TRAINER SCALING for this battle (cx.lvs, set when it began: battle_opts.js): a SoulGold trainer
+      // with a hard team fights with it (a party the curve already scaled keeps its own); then the party's levels go by the player's party level
+      const lvApply = (list, lvs) => (!lvs ? list : list.map((x) => {
+        let t = x.trainer;
+        if (!t || !Array.isArray(t.party)) return x;
+        if (lvs.hard && zk.zoneRom !== 'uv' && Number.isInteger(t.id) && !t.party.some((m) => m.romLevel)) { const h = readTrainer(zk.rom, zk.pack, t.id, { hard: true }); if (h) t = { ...t, party: h.party }; }
+        if (lvs.stat > 0) t = { ...t, party: scaleTrainerParty(t.party, lvs.stat, lvDraw(lvs.seed, t.id | 0, 2)) };
+        return t === x.trainer ? x : { ...x, trainer: t };
+      }));
       regions[id] = {
         id, story: st, region: rg, kit: zk, pack: zk.pack, ui: zk.ui, world: zk.world, rom: romOf(id), hidden: hiddenOf(id), stats: statsOf(zk),
         // [genre:stage] plain: a battle saved before the genre rules (sim.js RULES_VERSION): the old unit list (no foe cap, no extra wild Pokemon) and the old rules
         // [curve] feat: the rules features the battle is played under (sim.js RULE_FEATURES; a saved battle: its own) -- 'curve' patches the entry (curve.js)
         // [mapx:stage] fog + waves only when the battle's features hold 'mapx' (a battle saved before it: none)
         // [catch] cx = { dex, barred, dungeon } (campaign.js stageGameOf): the battle's dex snapshot, the starter families, a dungeon map (read only under 'catch')
-        stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) }, ...(cx || {}) }); },
+        stageGame: (i, starter, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => { const e0 = st.stages[i].entry, e = curveEntry(id, e0, plain ? [] : feat); return buildCampaignStage(zk, { entry: e, trainers: lvApply(named(curveTrainers(id, e0, st.stages[i].trainers(starter), plain ? [] : feat, (t, lv) => scaleTrainers(t, lv, zk.pack))), cx && cx.lvs), members, bag, extra: plain ? [] : extraFoes(e, rg, i), plain, feat, mapx: plain || !(feat || []).includes('mapx') ? null : { wild: waveWild(e, rg, i) }, ...(cx || {}) }); },
         wildGame: (nodeIdx, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}, field = null) => buildWildStage(zk, { field: field ? { id: 'wild-story', ...field } : rg.nodes[nodeIdx].field, foes, members, bag, plain, feat, ...(cx || {}) }),   // [story:k3] (field: a legendary's own field)
         // [ow-wild] a story-overworld encounter: the field cut round the player (wild_ow.js owField: { map, rect, player, foe })
         owWildGame: (owf, foes, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildWildStage(zk, { field: owBattleField('ow-' + owf.map.group + '.' + owf.map.num + '-' + owf.player.join('.'), owf) /* the overworld field, shared with ow-sight */, foes, members, bag, plain, feat, ...(cx || {}), dungeon: true /* an indoor map with wild Pokemon (Sprout Tower) is a dungeon: game.js darkMap */ }),
         // (ow-sight) a ROM trainer outside the stages, fought where it stands (spec: story_mode.js trainerSpec); its name for the screens' headers
-        trainerGame: (spec, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildTrainerStage(zk, { spec, trainer: named([st.trainerAt(spec.id, spec.at)])[0], members, bag, plain, feat, ...(cx || {}) }),
+        trainerGame: (spec, members, bag = null, plain = false, feat = RULE_FEATURES, cx = {}) => buildTrainerStage(zk, { spec, trainer: lvApply(named([st.trainerAt(spec.id, spec.at)]), cx && cx.lvs)[0], members, bag, plain, feat, ...(cx || {}) }),
         trainerName: (spec) => { try { return foeNameOf(zk, st.trainerAt(spec.id, spec.at).trainer); } catch (_e) { return ''; } },
         trainerClass: (spec) => { try { return st.trainerAt(spec.id, spec.at).trainer.classId | 0; } catch (_e) { return -1; } },
       };
@@ -207,7 +217,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   const BAGART = createBagArt(kit.rom);   // [bag-rom] SoulGold's bag screen and bag (the BAG is the kit's, SoulGold's, in every zone)
   const SLOTART = createSlotArt({ uv: () => (kits.uv ? kits.uv.rom : null) });   // (slots) the slot machine's reel symbols
   const PCROM = createPcRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });   // (pc)
-  const C = createCampaign({ story, pack: kit.pack, quick, quickOld, quickFor, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */,
+  const C = createCampaign({ story, pack: kit.pack, quick, quickOld, quickFor, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */, levelCaps: readLevelCaps(kit.rom) /* [battleopts] */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
     romOf, dexEntry: DEX.entry /* (dex) */, pcRom: PCROM /* (pc) */, dcRom: (k) => (k === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) /* (daycare) */ });

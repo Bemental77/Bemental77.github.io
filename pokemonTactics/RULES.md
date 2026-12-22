@@ -1692,6 +1692,23 @@ the trophies) are not built yet.
 
 Test: `node tools/pokemonTactics_gear_test.mjs`.
 
+## SoulGold's battle options (2026-12-22, v1.1.56; owner: "everything!!!!")
+
+SoulGold's OPTIONS has four settings that change battles. Each is read from the ROM's own code (`js/battle_opts.js` names the routines) and
+each is OFF by default, so a run plays as before until it is turned on. A battle keeps what it began with: a saved battle resumes with the same
+trainers and wild Pokémon, whatever the options say later.
+
+| Option | What it does here (as the ROM's code does it) |
+|---|---|
+| LEVEL CAPS NONE / SOFT / HARD | The cap is the first entry of the ROM's cap table (11 caps, each tied to a story flag) whose step is not behind the run; all behind: 100. The steps: the first four badges, the fifth, sixth and seventh badge in any order, the Radio Tower freed, Clair's badge, Ho-Oh met or the Hall of Fame, the Hall of Fame. A flag the run's story state set counts, else this story's own step. EXP from a battle won: NONE as it is; HARD none for a member at or past the cap; SOFT as it is below the cap, and at or past it divided by the ROM's table (4, 8, 16, 32, 64 by levels past; 4 or more: 64). Each member's EXP is cut at its level when the battle began; the KO and ASSIST parts of the EXP screen are cut too and still add up. Johto (SoulGold) only: the Kanto zone is another game's story and has no cap. |
+| TRAINER SCALING OFF / ON | The party level: the average level of your Pokémon within 6 levels of your highest. Each trainer's target: that level + 1, less 0 or 1 (a draw seeded by the battle). Each of its Pokémon: the target less how far it stood below the trainer's highest (at most 2), at least 1, at most 100: up or down. Moves and species stay the trainer's. Every zone. |
+| WILD SCALING OFF / ON | A wild Pokémon: the party level less 8, less 0..2 more (a draw), never below its own encounter level (3 for level 2 or less), at most 100. A legendary on its own field is the game's scripted one and keeps its level. Every zone. |
+| DIFFICULTY NORMAL / HARD | HARD: a SoulGold trainer with a team in the ROM's hard table (the trainer table's second copy, right after the first: Gym Leaders, the Elite Four, Team Rocket's admins and others) fights with that team; a trainer the difficulty curve already scaled keeps its own. The ROM's Hard also makes those battles Doubles: a tactics map has no singles or doubles, so that part is left out. |
+
+Left out, with why: BATTLE STYLE SHIFT / SET (a free switch when a foe faints: every member fights on the map, nobody waits to switch in);
+TRAINER FORMAT DEFAULT / SINGLES / DOUBLES (no singles or doubles on a map); BATTLE SPEED (the site's own SPEED row already sets it); FAST
+MEGAS and FAST WEATHER (the battles here have no Mega Evolution and no weather); UI ANIMATIONS and FOLLOWERS (not battle options; not built yet).
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1755,6 +1772,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.53**: THE POKéGEAR'S RADIO ("The Pokégear"; no rule changes in battle).
 - **v1.1.54**: a Gym won through one of its trainers runs its leader's post-battle script once, not twice (story_mode.js stageCleared; no rule changes).
 - **v1.1.55**: OPTIONS' PARTY MENU: SoulGold's HGSS and BW party screens ("The screen" in the party table; no rule changes).
+- **v1.1.56**: SoulGold's battle options: LEVEL CAPS, TRAINER SCALING, WILD SCALING, DIFFICULTY ("SoulGold's battle options"; all OFF by default: no rule changes unless turned on).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
