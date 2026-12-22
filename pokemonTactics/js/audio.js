@@ -210,6 +210,8 @@ export function creditsSong(st, plan) {
 }
 
 /** PURE: what should be playing for campaign model c. */
+/** (slots-emer) is the Reel Time music on (its window up, before Pikachu's reaction)? */
+export const slotReelTimeMusic = (G) => !!(G && G.rt && ['enter', 'start', 'up1', 'up2', 'reel', 'check', 'land', 'react'].includes(G.rt.ph));
 export function songFor(c, plan0) {
   if (!c) return null;
   const plan = c.run && plan0.zones && plan0.zones[c.run.region] ? { ...plan0, ...plan0.zones[c.run.region] } : plan0;
@@ -238,7 +240,10 @@ export function songFor(c, plan0) {
       const zp = plan0.zones && plan0.zones[z];
       // [surfmus] SURF MUSIC ON (the default; SoulGold's option): on the water the ROM's surf song by its name (MUS-SURF; in Kanto MUS-RG-SURF, HGSS's
       // Kanto one), keyed sgsong with the map's own song as the other soundtracks' fallback; OFF keeps the map's song
-      const surf = (k) => { if (!(c.scene === 'ow' && c.ow.onWater && c.surfMus !== 'off' && plan0.names)) return k; const n = plan0.names[z === 'johto' ? 'MUS-SURF' : 'MUS-RG-SURF']; return n ? 'sgsong:' + n + '|' + k : k; };
+      // (slots-emer) Reel Time plays MUS-ROULETTE from its start until Pikachu's reaction (ReelTime_Init's PlayNewMapMusic ... StopMapMusic), then
+      // the map's song again
+      const rtMus = c.scene === 'ow' && slotReelTimeMusic(c.owSlots) && plan0.names ? plan0.names['MUS-ROULETTE'] : 0;
+      const surf = (k) => { if (rtMus) return 'sgsong:' + rtMus + '|' + k; if (!(c.scene === 'ow' && c.ow.onWater && c.surfMus !== 'off' && plan0.names)) return k; const n = plan0.names[z === 'johto' ? 'MUS-SURF' : 'MUS-RG-SURF']; return n ? 'sgsong:' + n + '|' + k : k; };
       if (zp && zp.owKey) return T(surf(zp.owKey(c.ow.music, c.ow.map)));
       return z === 'johto' ? T(surf(songKey(c.ow.music))) : (!c.run || c.run.region === 'kanto-uv' || c.zone === 'kanto-uv') ? T(surf(uvKey(c.ow.music, 'town'))) : T('town');
     }
@@ -617,6 +622,7 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     try { sys.director.playEffectIndex(e.id, 0); } catch (_e) { /* a sound must never break the game */ }
     A.sfx++; note({ op: 'sfx', key: 'rom:' + e.id, index: e.id });
   }
+  const fanfareOn = () => { try { const d = sys.director.state(); return !!(d && d.want && isFanfareKey(d.want.key)); } catch (_e) { return false; } };
   const cry = (species, mode) => { try { sys.playCry(species, mode); A.cries++; note({ op: 'cry', species, mode }); } catch (_e) { /* a cry must never break the game */ } };
   /** a ROM-named SoulGold sound (romSongNames): silent when the name is not in the ROM or the soundtrack is not SoulGold's */
   const named = (nm) => { const n = A.plan && A.plan.names ? A.plan.names[nm] : 0; note({ op: 'sg', name: nm, index: n || 0 }); if (!n) return null; A.sfx++; try { return sys.director.playSfx('sgse:' + n); } catch (_e) { return null; } };
@@ -653,6 +659,11 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
     step(before, after, action, inMenu, effects = null) {
       // the overworld's ROM script asked for a cry (playmoncry: the species in that ROM's numbering; a zone on the second ROM: its SoulGold twin's)
       for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'se' && e.id > 0) romSe(e);   // [martmusic] the ROM script's playse
+      // (slots-emer) (roulette) the Game Corner games' own sounds by their ROM names; a coin's SE-PIN waits out a fanfare (IsFanfareTaskInactive)
+      for (const e of effects || []) {
+        if (e.sound && !(e.quiet === 'fanfare' && fanfareOn())) named(e.sound);
+        if (e.fan) cue({ fan: e.fan }, null, after);
+      }
       for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'cry' && e.id > 0) { const zz = A.plan && A.plan.zones ? A.plan.zones[e.region] : null; const sp = zz && zz.cry ? zz.cry(e.id) : e.id; if (sp) cry(sp, 'normal'); }
       const h = hitSoundBetween(before && before.inner, after && after.inner);
       if (h) sfx(h);

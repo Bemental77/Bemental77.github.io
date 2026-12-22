@@ -898,6 +898,9 @@ checks both and that no other file of the game writes the number.
 - **v1.1.66** (2026-12-22): the slot machine's Reel Time is the game's own: its window slides in with Pikachu and the little number machine,
   Pikachu charges up as the numbers slow, then cheers or falls over, and the machine can blow up with the shake, the circling ducks and the
   smoke. RULES.md "Goldenrod's slot machines". Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
+- **v1.1.67** (2026-12-22): the Game Corner games now sound like the game's: the slots' coin, stop and payout sounds, the win and jackpot
+  fanfares and Reel Time's own music; the roulette's ball rolling, dropping, bouncing and landing, the hit fanfares and the miss. RULES.md
+  "Goldenrod's slot machines", "Goldenrod's roulette". Tests: `node tools/pokemonTactics_slots_emer_test.mjs`, `node tools/pokemonTactics_roulette_test.mjs`.
 
 ## v1
 

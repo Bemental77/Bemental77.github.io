@@ -21,7 +21,28 @@ const P = await tmod('progress.js');
 const { OPS_EMER } = await tmod('script_ops_emer.js');
 
 const G = await buildJohtoGame();
-if (!G) { console.log('  (no SoulGold ROM: the Goldenrod slot machine checks skipped)'); c.finish(); process.exit(0); }
+if (!G) { console.log('  (no SoulGold ROM: the Goldenrod slot machine checks skipped)'); {
+  // the sounds (audio.js on a stand-in sound system): each event's ROM-named sound and fanfare, Reel Time's own music
+  const fs = await import('node:fs');
+  const { readRom, tfile } = await import('./pokemonTactics_lib.mjs');
+  const A = await tmod('audio.js');
+  const MM = await import(new URL('file:///' + path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'pokemonarena', 'js', 'music_map.js').replace(/\\/g, '/')).href);
+  const plan = A.buildSongPlan({ rom: readRom(), G, manifest: JSON.parse(fs.readFileSync(tfile('stage.manifest.json'), 'utf8')) });
+  const sets = [], sfx = [];
+  const director = { state: () => ({}), set: (k, t) => sets.push(k + (t ? '>' + t : '')), stop() {}, playSfx: (k) => { sfx.push(k); return true; }, playEffectIndex() {} };
+  const soundMod = { createSoundSystem: () => ({ director, sfx: (k) => { sfx.push(k); return true; }, playCry() {}, setRom() {}, state: () => ({}), openPanel() {}, mixer: { soundtrack: () => 'soulgold' } }) };
+  const au = A.createTacticsAudio({ soundMod, mapMod: MM, input: null, storage: null });
+  au.setRom({ bytes: readRom(), pack: G.kit.pack, plan });
+  const N = plan.names || {};
+  const fx = [{ type: 'slotBet', sound: 'SE-SHOP' }, { type: 'slotStop', sound: 'SE-CONTEST-PLACE' }, { type: 'slotCoin', sound: 'SE-PIN', quiet: 'fanfare' }, { type: 'rouletteRoll', sound: 'SE-ROULETTE-BALL' }];
+  au.step({ scene: 'ow' }, { scene: 'ow' }, null, false, fx);
+  c.eq(sfx, ['SE-SHOP', 'SE-CONTEST-PLACE', 'SE-PIN', 'SE-ROULETTE-BALL'].map((k) => 'sgse:' + N[k]), 'the bet, the stop, a coin, the roulette ball: the ROM\'s own sounds by their names', J({ sfx }));
+  au.step({ scene: 'ow' }, { scene: 'ow' }, null, false, [{ type: 'slotWin', fan: 'MUS-SLOTS-WIN' }]);
+  c.ok(sets.some((k) => k.startsWith('sgfan:' + N['MUS-SLOTS-WIN'] + '|')), 'a win: the ROM\'s MUS-SLOTS-WIN fanfare', J(sets));
+  const g0 = { rt: { ph: 'up2' } }, g1 = { rt: { ph: 'clear' } };
+  c.ok(A.slotReelTimeMusic(g0) && !A.slotReelTimeMusic(g1) && N['MUS-ROULETTE'] > 0, 'Reel Time: MUS-ROULETTE until Pikachu reacts');
+}
+c.finish(); process.exit(0); }
 const R = G.regions[JOHTO], M = R.storyMode, rom = R.kit.rom, T = SE.SLOT_EMER_ROM.emer, tab = SE.readSlotsEmer(rom, T);
 const { SYM, MATCH } = SE;
 
@@ -349,5 +370,26 @@ function sit(d) {
     c.ok(shot, 'Reel Time: its window drawn over the reels');
     c.ok(rtSeen && rtSeen.cols === 20 && rtSeen.pikaX === 80 && rtSeen.machineX === 168, 'Reel Time: the window slid in (20 columns), Pikachu and the machine where the ROM stops them', J(rtSeen));
   } else c.ok(false, 'the seat opens');
+}
+{
+  // the sounds (audio.js on a stand-in sound system): each event's ROM-named sound and fanfare, Reel Time's own music
+  const fs = await import('node:fs');
+  const { readRom, tfile } = await import('./pokemonTactics_lib.mjs');
+  const A = await tmod('audio.js');
+  const MM = await import(new URL('file:///' + path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'pokemonarena', 'js', 'music_map.js').replace(/\\/g, '/')).href);
+  const plan = A.buildSongPlan({ rom: readRom(), G, manifest: JSON.parse(fs.readFileSync(tfile('stage.manifest.json'), 'utf8')) });
+  const sets = [], sfx = [];
+  const director = { state: () => ({}), set: (k, t) => sets.push(k + (t ? '>' + t : '')), stop() {}, playSfx: (k) => { sfx.push(k); return true; }, playEffectIndex() {} };
+  const soundMod = { createSoundSystem: () => ({ director, sfx: (k) => { sfx.push(k); return true; }, playCry() {}, setRom() {}, state: () => ({}), openPanel() {}, mixer: { soundtrack: () => 'soulgold' } }) };
+  const au = A.createTacticsAudio({ soundMod, mapMod: MM, input: null, storage: null });
+  au.setRom({ bytes: readRom(), pack: G.kit.pack, plan });
+  const N = plan.names || {};
+  const fx = [{ type: 'slotBet', sound: 'SE-SHOP' }, { type: 'slotStop', sound: 'SE-CONTEST-PLACE' }, { type: 'slotCoin', sound: 'SE-PIN', quiet: 'fanfare' }, { type: 'rouletteRoll', sound: 'SE-ROULETTE-BALL' }];
+  au.step({ scene: 'ow' }, { scene: 'ow' }, null, false, fx);
+  c.eq(sfx, ['SE-SHOP', 'SE-CONTEST-PLACE', 'SE-PIN', 'SE-ROULETTE-BALL'].map((k) => 'sgse:' + N[k]), 'the bet, the stop, a coin, the roulette ball: the ROM\'s own sounds by their names', J({ sfx }));
+  au.step({ scene: 'ow' }, { scene: 'ow' }, null, false, [{ type: 'slotWin', fan: 'MUS-SLOTS-WIN' }]);
+  c.ok(sets.some((k) => k.startsWith('sgfan:' + N['MUS-SLOTS-WIN'] + '|')), 'a win: the ROM\'s MUS-SLOTS-WIN fanfare', J(sets));
+  const g0 = { rt: { ph: 'up2' } }, g1 = { rt: { ph: 'clear' } };
+  c.ok(A.slotReelTimeMusic(g0) && !A.slotReelTimeMusic(g1) && N['MUS-ROULETTE'] > 0, 'Reel Time: MUS-ROULETTE until Pikachu reacts');
 }
 c.finish();
