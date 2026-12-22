@@ -389,7 +389,7 @@ export function createCampaign(host) {
   const nextOws = (c, d) => { c.ows = ((owsOf(c) - 1 + 4 + (d < 0 ? -1 : 1)) % 4) + 1; return c.ows; };
   const surfRow = (c) => ({ id: 'surfmus', label: word(c.surfMus === 'off' ? 'surfMusOff' : 'surfMusOn') });   // [surfmus] SoulGold's SURF MUSIC ON / OFF
   const bintroRow = (c) => ({ id: 'bintro', label: word(c.bintro === 'off' ? 'bIntroOff' : 'bIntroOn') });   // [bintro] SoulGold's BATTLE INTRO ON / OFF
-  const darkRow = (c) => ({ id: 'dark', label: word(c.dark ? 'bagDark' : 'bagLight') });   // [bagdark] SoulGold's Battle/Bag UI: LIGHT / DARK (the bag's screen)
+  const darkRow = (c) => ({ id: 'dark', label: word(c.dark ? 'bagDark' : 'bagLight') });   // [bagdark] [darkui] SoulGold's Battle/Bag UI: LIGHT / DARK (every screen: dark_ui.js)
   const stereoRow = (c) => ({ id: 'stereo', label: word(c.mono ? 'sndMono' : 'sndStereo') });   // [optguide] SOUND: SoulGold's MONO / STEREO
   const nextStereo = (c) => { c.mono = !c.mono; return c.mono ? 'mono' : 'stereo'; };
   /** [optguide] SELECT on OPTIONS: the guide box -- the ROM's own description where SoulGold's options menu has the setting, the site's own line otherwise */

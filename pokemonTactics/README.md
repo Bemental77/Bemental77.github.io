@@ -832,6 +832,10 @@ checks both and that no other file of the game writes the number.
   RULES.md "Voltorb Flip". Test: `node tools/pokemonTactics_vflip_test.mjs`.
 - **v1.1.50** (2026-12-19): OPTIONS has SoulGold's SURF MUSIC (ON, the default: the ROM's own surf song while you surf; OFF keeps the map's
   song) and BATTLE INTRO (OFF skips the overworld wild battle's transition). Test: `node tools/pokemonTactics_textspeed_test.mjs`.
+- **v1.1.51** (2026-12-22): dark mode for the whole game (the owner: "dark mode for all the ui should be added"). OPTIONS > UI DARK now darkens
+  every window, menu, panel, message box and button on every screen (the title, the world map, the overworld, the party, the battle map), with
+  light letters; Pokemon, icons and maps keep their colours, and the bag keeps SoulGold's own dark screen. Test:
+  `node tools/pokemonTactics_darkui_test.mjs`.
 
 ## v1
 
