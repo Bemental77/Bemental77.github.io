@@ -216,7 +216,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   // (card) the TRAINER CARD's badge pictures from the zone's own ROM (badges_rom.js)
   const BADGES = createBadgeArt({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });
   const BAGART = createBagArt(kit.rom);   // [bag-rom] SoulGold's bag screen and bag (the BAG is the kit's, SoulGold's, in every zone)
-  const SLOTART = createSlotArt({ uv: () => (kits.uv ? kits.uv.rom : null) });   // (slots) the slot machine's reel symbols
+  const SLOTART = createSlotArt({ uv: () => (kits.uv ? kits.uv.rom : null), sg: () => kit.rom });   // (slots) the slot machine's reel symbols
   const PCROM = createPcRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });   // (pc)
   const C = createCampaign({ story, pack: kit.pack, quick, quickOld, quickFor, stageGame, region, wildGame, regions, order, zones, stats, looks, items: kit.items, evoLines: romLines(kit.rom) /* [track-b:promote] */, pcText: pcLines(kit.rom) /* [catch] */, measure: (font, s) => kit.ui.measure(font, s), msgPx: kit.ui.R.msg.w - 4, msg: (k, r) => kit.text.compose(k, r), lines: kit.lines /* (tfix-4) */, levelCaps: readLevelCaps(kit.rom) /* [battleopts] */,
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,

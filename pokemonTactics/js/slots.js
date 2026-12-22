@@ -18,6 +18,7 @@
 // Pure ES module: no DOM, no clock, no storage. The random numbers come in (rnd: the GBA's Random(), 0..65535).
 
 import { decompressAny } from '../../pokemonarena/js/gfxcodec.js';
+import { SLOT_EMER_ROM, slotIconsEmer } from './slots_emer.js';   // (slots-emer) SoulGold's reel symbols
 
 export const SLOT_ROM = Object.freeze({
   frlg: Object.freeze({ reels: 0x464926, payouts: 0x464966, odds: 0x4648d2, lines: 0x4648bd, icons: 0x464a14, pals: 0x464974, iconPal: 0x465608,
@@ -200,11 +201,12 @@ export function slotTick(G, tab) {
   return ev;
 }
 
-/** The reel symbols of a zone's ROM, read once (Ultra Violet's: the only zone with a Game Corner of slot machines). */
-export function createSlotArt({ uv = () => null } = {}) {
-  let memo = null;
+/** The reel symbols of a zone's ROM, read once: Ultra Violet's (Fire Red's machine) and SoulGold's (the Emerald machine: slots_emer.js). */
+export function createSlotArt({ uv = () => null, sg = () => null } = {}) {
+  let memo = null, memoSg;
   return {
     icons(kind) {
+      if (kind === 'sg') { if (memoSg !== undefined) return memoSg; const rom = sg(); if (!rom) return null; memoSg = slotIconsEmer(rom, SLOT_EMER_ROM.emer); return memoSg; }
       if (kind !== 'uv') return null;
       if (memo) return memo;
       const rom = uv(); if (!rom) return null;

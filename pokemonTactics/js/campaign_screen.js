@@ -89,7 +89,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owWildBox) wildBox(f, v.owWildBox, v.owWildBox.t | 0);           // [teach] who lives on this map, and how they are met
       if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
       if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs
-      if (v.owSlots) slots(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
+      if (v.owSlots) (v.owSlots.kind === 'emer' ? slotsEmer : slots)(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
       if (v.owSafari) safari(f, v.owSafari, v.tick | 0);             // (safari) the safari battle: the screen is its
       if (v.owVflip) vflip(f, v.owVflip, v.tick | 0);                // (vflip) Voltorb Flip: the screen is the board's
       if (v.owDexnav && v.ow && !v.owGear) {                         // (dexnav) the hiding cell: the ROM's "!" emote, bobbing (site choice: the ROM shakes the grass)
@@ -803,6 +803,76 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       ui.drawWindow(f, 176, 72, 56, 32);
       [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); });
     }
+    if (G.phase === 'broke') h.drawMessage(f, String(W.broke).split('\n'));
+  }
+  /* ---- (slots-emer) SOULGOLD'S GOLDENROD MACHINES (slots_emer.js; RULES.md "The slot machines"): the ROM's seven symbols on three reels of
+   *  24-pixel rows, the five lines a bet lights (a winning one flashes), the POWER bolts, the case; the Reel Time window (its six numbers turn and
+   *  land, or the machine shakes and smokes); SELECT's pays (the ROM's payout table by its symbols) and the ROM's REEL TIME page ---- */
+  const SE = Object.freeze({ x: [60, 104, 148], y: 22, row: 24 });
+  function slotsEmer(f, G, zone, tick) {
+    let icons = null; try { icons = slotArt ? slotArt(zone) : null; } catch (_e) { icons = null; }
+    f.rect(0, 0, 240, 160, [40, 24, 72]);
+    const W = G.words, white = [248, 248, 248], gold = [248, 216, 64], red = [232, 64, 48], dark = [56, 56, 56], S = G.sym;
+    if (G.phase === 'info') {
+      ui.drawWindow(f, 8, 8, 224, 144);
+      if (G.page === 1) { String(W.info).split('\n').forEach((t, i) => h.text(f, 'normal', t, 16, 12 + i * 16)); return; }
+      const M = { CHERRY: 0, TOPBOT: 1, LOTAD: 3, AZURILL: 4, POWER: 5, MIXED: 6, RED: 7, BLUE: 8, REPLAY: 2 };
+      const rows = [[[S.RED, S.RED, S.RED], M.RED], [[S.BLUE, S.BLUE, S.BLUE], M.BLUE], [[S.RED, S.RED, S.BLUE], M.MIXED], [[S.AZURILL, S.AZURILL, S.AZURILL], M.AZURILL],
+        [[S.LOTAD, S.LOTAD, S.LOTAD], M.LOTAD], [[S.POWER, S.POWER, S.POWER], M.POWER], [[S.CHERRY], M.TOPBOT], [[S.REPLAY, S.REPLAY, S.REPLAY], M.REPLAY]];
+      rows.forEach(([sy, m], i) => {
+        const y = 14 + (i % 4) * 34, x = 16 + Math.floor(i / 4) * 112;
+        sy.forEach((k, j) => slotIcon(f, icons && icons[k], x + j * 18, y + 8, 0, 160, 2));
+        const pay = m === M.TOPBOT ? G.payouts[M.CHERRY] + '/' + G.payouts[M.TOPBOT] : String(G.payouts[m]);
+        h.textRight(f, 'normal', pay, x + 100, y + 9);
+      });
+      return;
+    }
+    // the bolts (16 at most) down the left, the Reel Time spins left over them
+    for (let i = 0; i < G.maxBolts; i++) f.rect(16, 116 - i * 6, 20, 4, i < G.bolts ? gold : [88, 72, 112]);
+    if (G.rtLeft) h.textCentre(f, 'normal', String(G.rtLeft), 26, 4, gold);
+    // the reels: the symbol under each stop slides down by the reel's pixels; a stopped reel shakes
+    const y0 = SE.y, y1 = SE.y + 3 * SE.row;
+    f.rect(SE.x[0] - 6, y0 - 4, SE.x[2] + 32 - SE.x[0] + 12, 3 * SE.row + 8, dark);
+    for (let r = 0; r < 3; r++) {
+      const x = SE.x[r], n = G.reels[r].length, pos = n - Math.floor(G.pix[r] / SE.row), off = G.pix[r] % SE.row;
+      f.rect(x, y0, 32, 3 * SE.row, white);
+      for (let k = 0; k <= 3; k++) slotIcon(f, icons && icons[G.reels[r][(((pos + k) % n) + n) % n]], x, y0 + (k - 1) * SE.row + off - 4 + (G.shake[r] | 0), y0, y1);
+    }
+    const centre = (r, row) => [SE.x[r] + 16, y0 + (row - 1) * SE.row + SE.row / 2];
+    G.lines.forEach((l, i) => {
+      const won = G.win && G.win.lines.includes(i), lit = won || (G.bet >= l.bet && G.phase !== 'lose');
+      if (!lit || (won && (tick >> 3) & 1)) return;
+      const a = centre(0, l.rows[0]), b = centre(2, l.rows[2]), dy = Math.sign(b[1] - a[1]);
+      slotLine(f, a[0] - 22, a[1] - dy * 12, b[0] + 22, b[1] + dy * 12, won ? red : gold, won ? 2 : 1);
+    });
+    // the case: the coins, the bet's three lights, a win's coins still to come
+    ui.drawWindow(f, 8, 120, 224, 32);
+    h.text(f, 'normal', String(G.coins) + ' ' + W.coins, 16, 128);
+    if (G.owed > 0) h.textRight(f, 'normal', '+' + G.owed, 180, 128, gold);
+    for (let i = 0; i < G.max; i++) f.rect(196 + i * 10, 131, 8, 8, i < G.bet ? gold : [120, 120, 120]);
+    // the Reel Time window over the reels
+    const R = G.rt;
+    if (R) {
+      const q = R.quake | 0, wx = 72 + q, wy = 30;
+      ui.drawWindow(f, wx, wy, 96, 56);
+      h.textCentre(f, 'small', String(W.info).split('\n')[0], wx + 48, wy + 2);
+      if (R.ph === 'smoke' || R.ph === 'shut') {
+        for (let i = 0; i < 5; i++) { const rr = 4 + ((R.t + i * 7) % 12); f.rect(wx + 20 + i * 12 - rr / 2, wy + 40 - rr - (R.t >> 2), rr, rr, [136, 136, 136]); }
+      } else {
+        const off = R.pix % 20, nx = wx + 62;
+        f.rect(nx, wy + 16, 24, 36, white);
+        R.nums.forEach((nmb, k) => { const y = wy + 16 + (k - 1) * 20 + off - 2; if (y >= wy + 12 && y < wy + 50) h.textCentre(f, 'normal', String(nmb), nx + 12, y, k === 2 && R.draw >= 0 && !off ? red : dark); });
+        f.rect(nx - 2, wy + 24, 2, 20, red); f.rect(nx + 24, wy + 24, 2, 20, red);
+        ui.drawIcon(f, 25, wx + 20, wy + 24, { bob: (tick >> 3) & 1 });
+      }
+    }
+    if (G.phase === 'quit') {
+      h.drawMessage(f, [W.quit]);
+      ui.drawWindow(f, 176, 72, 56, 32);
+      [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); });
+    }
+    if (G.phase === 'need3') h.drawMessage(f, String(W.need3).split('\n'));
+    if (G.phase === 'max') h.drawMessage(f, String(W.max).split('\n'));
     if (G.phase === 'broke') h.drawMessage(f, String(W.broke).split('\n'));
   }
   /* ---- (vflip) VOLTORB FLIP (voltorb.js; RULES.md "Voltorb Flip"): the 5 x 5 cards, each row's and column's hint (its points, its Voltorbs), the

@@ -35,6 +35,7 @@ import { BERRY_ROM } from './berry.js';   // (berry)
 import { TRADE_ROM } from './trade.js';   // (trade)
 import { CONTEST_ROM } from './contest.js';   // (contest)
 import { VFLIP_ROM } from './voltorb.js';   // (vflip)
+import { SLOT_EMER_ROM } from './slots_emer.js';   // (slots-emer)
 import { GEAR_ROM } from './gear.js';   // (gear)
 import { TROPHY_ROM } from './trophy.js';   // (trophy)
 import { DEXNAV_ROM } from './dexnav.js';   // (dexnav)
@@ -193,9 +194,12 @@ export const OPS_EMER = Object.freeze({
     0x115: 'tradeInfo', 0x116: 'tradeMake', 0x117: 'tradeScene', 0x118: 'tradeSpecies',
     // (contest) the Bug-Catching Contest's specials (gSpecials, each routine read: contest.js): SavePlayerParty / LoadPlayerParty, the clock, the
     // PA's party screen, the judging, the prize, the PC, the balls
-    ...CONTEST_ROM.emer.specials, [VFLIP_ROM.emer.special]: 'voltorbFlip' /* (vflip) */ }),
+    ...CONTEST_ROM.emer.specials, [VFLIP_ROM.emer.special]: 'voltorbFlip' /* (vflip) */,
+    // (slots-emer) 0x13D GetSlotMachineId (0x15CBE8): the machine the seat in VAR 0x8004 plays, into VAR_RESULT for playslotmachine
+    0x13d: 'slotMachineId' }),
   contest: CONTEST_ROM.emer,                   // (contest) the Bug-Catching Contest (contest.js)
   vflip: VFLIP_ROM.emer,                       // (vflip) Voltorb Flip (voltorb.js)
+  slots: SLOT_EMER_ROM.emer,                   // (slots-emer) the Goldenrod Game Corner's slot machines (slots_emer.js)
   gear: GEAR_ROM.emer,                         // (gear) the Pokégear (gear.js)
   trophy: TROPHY_ROM.emer,                     // (trophy) the Pokégear's trophies (trophy.js)
   dexnav: DEXNAV_ROM.emer,                     // (dexnav) the Pokégear's DexNav (dexnav.js)

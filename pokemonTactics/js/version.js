@@ -99,9 +99,10 @@
 // 1.1.58 = the Pokégear opens on its apps: the map, the DexNav and the trophies (SoulGold's 121) beside the radio.
 // 1.1.59 = the party menu's POKeDEX and the item menu's MOVE, as SoulGold has them; the Custom screen's held items and its own message box.
 // 1.1.60 = OPTIONS' UI ANIMATIONS (the START menu and a conversation's box slide as the game's do) and FOLLOWERS (the lead Pokemon walks behind).
+// 1.1.61 = Goldenrod's slot machines: SoulGold's own machine (the Emerald one), its draw, its stops, REPLAY, POWER and Reel Time.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.60';
+export const GAME_VERSION = '1.1.61';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

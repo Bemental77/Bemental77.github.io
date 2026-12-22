@@ -349,6 +349,7 @@ export function createTown(env) {
         if (ops.contest && hooks.contest && (/^contest/.test(meaning) || meaning === 'partySave' || meaning === 'partyLoad' || (meaning === 'choosePartyMon' && !ow.trade && hooks.contest('on')))) return contestSpecial(ow, S, R, meaning, this);   // (contest) the Bug-Catching Contest
         if (ops.trades && (/^trade/.test(meaning) || meaning === 'choosePartyMon')) return tradeSpecial(ow, S, R, meaning);   // (trade) the in-game trades
         if (meaning === 'voltorbFlip' && ops.vflip) return dry || !hooks.vflip || !hooks.vflip() ? 0 : { kind: 'vflip' };   // (vflip) the story plays Voltorb Flip (voltorb.js); the script waits
+        if (meaning === 'slotMachineId' && ops.slots && ops.slots.kind === 'emer') { const T = ops.slots, seat = varGet(S, 0x8004); return seat < T.idCount ? rom[T.ids + (rom[T.seats + seat] % T.idCount)] | 0 : 0; }   // (slots-emer) the seat's machine (slots_emer.js seatMachine)
         if (meaning === 'slotMachineId' && ops.slots) { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return rom[ops.slots.ids + ((S.rng >>> 16) % ops.slots.idCount)] | 0; }   // (slots) the machine's odds
         const r = dry ? 0 : hooks.special ? hooks.special(meaning, id) : 0;
         return r && typeof r === 'object' ? r : r | 0;                       // an object: a wait (the starter choice the native screen was)

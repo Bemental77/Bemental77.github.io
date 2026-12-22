@@ -874,6 +874,10 @@ checks both and that no other file of the game writes the number.
   your first Pokémon with HP walks behind you in the overworld, in its own sprite from the ROM, a tile behind and turning every corner after
   you (SoulGold's zones; the Kanto zone's ROM has no follower sprites). RULES.md "UI animations and followers". Tests:
   `node tools/pokemonTactics_uianim_test.mjs`, `node tools/pokemonTactics_follow_test.mjs`.
+- **v1.1.61** (2026-12-22): GOLDENROD'S SLOT MACHINES. The Goldenrod Game Corner's slot machines play, with SoulGold's own machine (the
+  Emerald one): DOWN or R to bet, A to stop each reel, SELECT for the pays. Each machine has its own odds; it may line up a symbol for you,
+  REPLAY spins again, POWER lights bolts, and Reel Time with Pikachu can give free spins. RULES.md "Goldenrod's slot machines".
+  Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
 
 ## v1
 

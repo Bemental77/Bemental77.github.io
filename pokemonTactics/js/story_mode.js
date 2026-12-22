@@ -35,6 +35,7 @@ import { FISH_ROM, bestRod, rodItem, biteOdds, fishStart, fishTick, rodTable, fi
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
 import { creditsPages, creditsStart, creditsFrame, creditsPress, creditsOver, pageLight } from './credits.js';   // [credits]
 import { readSlots, slotStart, slotPress, slotTick, MAX_BET } from './slots.js';   // (slots)
+import { readSlotsEmer, slotStartEmer, slotPressEmer, slotTickEmer, LINES as EMER_LINES, MAX_BET as EMER_BET, MAX_BOLTS, SYM as EMER_SYM, rtSymbol } from './slots_emer.js';   // (slots-emer) SoulGold's Goldenrod machines
 import { textScreens } from './scene_screen.js';   // (safari) the battle's lines with their buffer codes
 import { safariOk, safariRates, safariStart, safariPress, safariTick, menuWords, noBallsWarp } from './safari.js';   // (safari)
 import { contestOk } from './contest.js';   // (contest)
@@ -963,10 +964,11 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
 
   /* ---- (slots) THE SLOT MACHINE (slots.js): playslotmachine waits (town.js ow.slots) while the player plays; the COIN CASE is the story's S.coins ---- */
   let slotMemo;
-  const slotTab = () => (slotMemo !== undefined ? slotMemo : (slotMemo = ops.slots ? readSlots(rom, ops.slots) : null));
+  const EMER = !!(ops.slots && ops.slots.kind === 'emer');           // (slots-emer) the Emerald machine (slots_emer.js), else Fire Red's (slots.js)
+  const slotTab = () => (slotMemo !== undefined ? slotMemo : (slotMemo = !ops.slots ? null : EMER ? readSlotsEmer(rom, ops.slots) : readSlots(rom, ops.slots)));
   function startSlots(c, machine, fx) {
     const S = SOf(c);
-    c.owSlots = slotStart(machine, S ? S.coins | 0 : 0);
+    c.owSlots = EMER ? slotStartEmer(slotTab(), machine, S ? S.coins | 0 : 0, slotsRand(c)) : slotStart(machine, S ? S.coins | 0 : 0);
     c.owMenu = null; c.owNote = null;
     fx.push({ type: 'slots', region: id, machine: c.owSlots.machine, coins: c.owSlots.coins });
   }
@@ -980,8 +982,22 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.ow) c.ow.slots = false;                                     // the next frame's tick resumes the script
   }
   function slotsRand(c) { const S = SOf(c), W = wildOf(S, c); return () => wildRand(W); }
+  /** (slots-emer) the Emerald machine's screen: the reels by their pixels, the lines the bet lights, the case, the bolts, the Reel Time window */
+  function slotsViewEmer(c, api) {
+    const G = c.owSlots, T = ops.slots, tab = slotTab(), R = G.rt;
+    const word = (a) => (a > 0 ? textAt(a) : '');
+    return { kind: 'emer', phase: G.phase, t: G.t, coins: G.coins, bet: G.bet, max: EMER_BET, pix: G.pix.slice(), shake: G.shake.slice(), reel: G.reel,
+      moving: G.moving.slice(), cur: G.cur, page: G.page, reels: tab.reels.map((r) => r.slice()), lines: EMER_LINES.map((l) => ({ rows: l.rows.slice(), bet: l.bet })),
+      payouts: tab.payouts.slice(), win: G.win ? { lines: G.win.lines.slice(), matches: G.win.matches, coins: G.win.coins } : null, owed: G.payout,
+      bolts: G.bolts, maxBolts: MAX_BOLTS, rtLeft: G.rtLeft, sym: EMER_SYM,
+      rt: R ? { ph: R.ph, t: R.t, pix: R.pix, quake: R.quake | 0, draw: R.ph === 'react' || R.ph === 'clear' || R.ph === 'close' || R.ph === 'speed' ? R.draw : -1,
+        nums: [-1, 0, 1, 2, 3].map((k) => rtSymbol(tab, R, k)) } : null,
+      words: { coins: ops.boxText && ops.boxText.coins ? textAt(ops.boxText.coins).trim() : '', quit: word(T.quit), need3: word(T.need3), max: word(T.max),
+        broke: word(T.broke), info: word(T.rtInfo), yes: api.word('yes'), no: api.word('no') } };
+  }
   function slotsView(c, api) {
     const G = c.owSlots, T = ops.slots;
+    if (EMER) return slotsViewEmer(c, api);                           // (slots-emer)
     const word = (a) => (a > 0 ? textAt(a) : '');
     // the ROM's controls bar: {LEFTRIGHT}COMBOS {DOWN}WAGER {A}STOP {B}EXIT, each word after its button (F8 nn)
     const help = []; { let a = T.help, k = -1, w = []; const flush = () => { if (k >= 0 || w.length) help.push({ key: k, text: romText(Uint8Array.from([...w, 0xff]), 0) }); w = []; };
@@ -1275,7 +1291,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     const S = bind(c, api, fx);
     if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
     if (c.owCredits) { creditsPress(c.owCredits, action, pages().length); creditsCheck(c, api, fx); return; }   // [credits] the credits own the buttons
-    if (c.owSlots) { slotsSync(c, slotPress(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }
+    if (c.owSlots) { slotsSync(c, (EMER ? slotPressEmer : slotPress)(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }
     if (c.owVflip) { vflipSync(c, vflipPress(c.owVflip, action), fx); return; }   // (vflip) the board owns the buttons   // (slots) the slot machine owns the buttons
     if (c.owSafari) { safariPress(c.owSafari, action, safariRand(c)); safariSync(c, api, fx); return; }   // (safari) the safari battle owns the buttons
     if (c.owGear) { gearPress(c, action, api, fx); return; }        // (gear) the Pokégear owns the buttons
@@ -1326,7 +1342,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.scene === 'card') { c.card.t++; return; }
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
-    if (c.owSlots) { slotsSync(c, slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
+    if (c.owSlots) { slotsSync(c, EMER ? slotTickEmer(c.owSlots, slotTab(), slotsRand(c)) : slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
     if (c.owVflip) { vflipTick(c.owVflip); vflipSync(c, [], fx); return; }   // (vflip)
     if (c.owSafari) { safariTick(c.owSafari); safariSync(c, api, fx); return; }   // (safari)
     if (c.owGear) { gearTick(c); return; }                            // (gear)
