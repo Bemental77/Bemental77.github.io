@@ -1625,6 +1625,27 @@ machine is the Emerald one, and every table is read from the ROM: the reels, the
 
 Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
 
+## Goldenrod's roulette (2026-12-22, v1.1.63; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's Goldenrod roulette tables play: special 0xAD is the Emerald roulette, and its tables, wheel, board and lines are read from the
+ROM (js/roulette.js). The ball's roll is the ROM's own arithmetic, in its 32-bit floats.
+
+| | Rule | Source |
+|---|---|---|
+| The tables | the left table's wager is 1 coin, the right's 3; the game asks "The minimum wager at this table is N. Do you want to play?"; too few coins: "You don't have enough COINS." | ROM script (VAR 0x8004), tables and words |
+| Betting | the pad moves over the board: a column (one Pokemon in every colour), a row (one colour's four Pokemon) or one square; A bets the wager; a space already hit can't be bet on | ROM (the board's input) |
+| Multipliers | a square 12; a column 4, then 6 and 12 as its other squares are hit; a row 3, then 4, 6 and 12 | ROM (GetMultiplier) |
+| The wheel | it turns all the time; while you choose it slows, and when you bet the ball rolls in from one of four places by the clock's hour and a random draw | ROM (Task_SpinWheel, Task_InitBallRoll) |
+| The roll | the ball slows, drops toward the centre and lands in the slot under it; a slot already hit bounces it to a neighbour; if that is hit too, Shroomish or Taillow carries it 2-6 slots on to an empty one (toward your bet 3 times in 4 when that Pokemon is in your party) | ROM (the ball's sprite routines, SetBallStuck) |
+| A hit | "It's a hit!" (a square: "Jackpot!") and the wager times the multiplier, coin by coin; a miss: "Nothing doing!" | ROM words |
+| The board | six balls, then "The ROULETTE board will be cleared."; "Keep playing?" after each ball; NO ends it; "No COINS left..." ends it; the case holds 9,999 at most | ROM |
+| The ending | VAR 0x8004 comes back 1 when the case holds less than the wager | ROM (ExitRoulette) |
+| The pictures | the ROM's wheel and board pictures are not drawn: plain wedges and squares in the board's three colours, each column's Pokemon shown by its number 1-4 (two of Emerald's four are not in this ROM) | **site choice** |
+| A stuck ball | Shroomish's and Taillow's flights are not drawn: the ball waits, then lands in the slot the ROM chose for it | **site choice** |
+| Replays | a replay or a headless run plays no roulette | **site choice** |
+
+Test: `node tools/pokemonTactics_roulette_test.mjs`.
+
 ## The Safari Zone (2026-12-18, v1.1.42; owner: "get to fucking work there is so fucking much to add")
 
 Ultra Violet's SAFARI ZONE plays its SAFARI GAME (js/safari.js): the entrance's own script takes the $500 and starts it, and a wild Pokémon met
@@ -1843,6 +1864,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.61**: GOLDENROD'S SLOT MACHINES ("Goldenrod's slot machines"; no rule changes in battle).
 - **v1.1.62**: the party screens' icons and Custom's motion as the running game shows them, the field moves from the ROM's table ("The party
   menu", "Party icons and motion"; no rule changes).
+- **v1.1.63**: GOLDENROD'S ROULETTE ("Goldenrod's roulette"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
