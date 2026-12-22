@@ -397,6 +397,7 @@ node tools/pokemonTactics_stages_test.mjs            # stat stages: Growl / Scre
 node tools/pokemonTactics_story_island_test.mjs      # the next stage's node can always be gone to after a CONTINUE (Route 20, Route 44)
 node tools/pokemonTactics_story_gymbadge_test.mjs    # a Johto Gym won through one of its trainers gives its badge (Morty: Ecruteak's friend comes)
 node tools/pokemonTactics_story_oldplace_test.mjs    # an older save opens in its chapter's maps (Union Cave, Route 34, Morty, Blackthorn), not the bedroom
+node tools/pokemonTactics_story_lostback_test.mjs   # a story battle lost on a step trigger: one step back, facing it; the next step fights it again (EUSINE, the Cerulean rival)
 node tools/pokemonTactics_story_sideplace_test.mjs   # side stories left halfway: the main story's place kept, the side story goes on where it was left (SEVII)
 node tools/pokemonTactics_menuwalk_test.mjs          # START while walking: the step finishes, then the menu (held direction, wall, script, warp, fade, coord event); every row; the pointer (TACTICS_BROWSER=1: P key, phone MENU, a tap)
 node tools/pokemonTactics_story_walk_test.mjs        # Viridian -> Mt. Moon walked: Route 22 rival, forest, gym (intro first), Route 3, Mt. Moon, fossil; the pocket line; refused step pushes back
@@ -864,6 +865,10 @@ checks both and that no other file of the game writes the number.
   evolutions, money, the contest, the rematches and more. The ones for places this game doesn't have (the Battle Tower and the other battle
   facilities) stay locked. RULES.md "The Pokégear". Tests: `node tools/pokemonTactics_gear_test.mjs`, `node tools/pokemonTactics_trophy_test.mjs`,
   `node tools/pokemonTactics_dexnav_test.mjs`.
+- **v1.1.59** (2026-12-22): a story battle that starts when you step on a spot comes again after you lose it. Losing to Eusine on Cianwood's
+  beach left you standing on his spot, which only starts the battle when you step onto it, so the story waited on a battle nothing offered and
+  Chuck would not fight. Now you stand one step back, facing the spot: step on and the battle starts again (the same for the rival on Nugget
+  Bridge). Test: `node tools/pokemonTactics_story_lostback_test.mjs`.
 
 ## v1
 

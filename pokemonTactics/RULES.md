@@ -945,6 +945,9 @@ in the order they will act; the one that acts next is underlined in red and name
   changed) is not resumed. Johto's friend battle became stage 0: a Johto run is renumbered + 1, unless its saved story had not reached the friend.
 - A TRAINER'S APPROACH: a ROM trainer who will battle shows the ROM's intro line in the field before the deploy screen (a refused one does not).
   A step trigger refused (NOT YET) puts the player back on the tile they came from, so the way past stays shut until its stage is next.
+  A step trigger's battle LOST (BACK on the loss screen) puts the player back on the tile they came from, facing the trigger, so the next step onto it
+  plays the scene and the battle again (the ROM whites out with the trigger still on the road); a battle the ROM lets you lose and go on (trainerbattle
+  type 9) is left as it is. **Site choice** (playtest:lostback: Eusine in Cianwood, the Cerulean rival).
 - ITEM LINES: the ROM's checkitemtype reads the item's pocket from the ROM's item record and bufferstdstring names it (the ROM's own pocket
   strings: "PLAYER put the TM39 in the TM CASE."). The Emerald-engine (SoulGold) addresses are **inferred** by the table layout, not from source.
 - Interpreter choices: a special the table does not list does nothing and answers 0; an unknown multichoice answers its default; a door animation

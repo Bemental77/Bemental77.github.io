@@ -1070,10 +1070,10 @@ export function createTown(env) {
     return { stop: 'loop' };
   }
   /** the player one tile back the way they came (`d0`: the step's direction), facing back, when that tile is free */
-  function stepBack(ow, d0) {
+  function stepBack(ow, d0, face = false) {
     const p = ow.player; if (!DXY[d0]) return;
     const [dx, dy] = DXY[d0], bx = p.x - dx, by = p.y - dy;
-    if (mapOf(ow.map).inside(bx, by) && !blockedAt(ow, bx, by)) { p.x = bx; p.y = by; p.dir = OPP[d0]; }
+    if (mapOf(ow.map).inside(bx, by) && !blockedAt(ow, bx, by)) { p.x = bx; p.y = by; p.dir = face ? d0 : OPP[d0]; }
   }
   function battleDone(ow, S, result, caught = false) {
     ow.events = [];
@@ -1090,7 +1090,15 @@ export function createTown(env) {
         if (t && 'coord' in t) stepBack(ow, ow.stepIn || ow.player.dir);
         vmOf(ow, S).resume({ result: 'refuse' }); ow.vm.done = true; ow.vm.wait = null; end(ow);
       }
-      else { vmOf(ow, S).resume({ result }); advance(ow, S); }
+      else {
+        // [playtest:lostback] a trainer battle a step trigger started (Eusine on Cianwood's beach, the rival on Nugget Bridge) lost and left with BACK:
+        // the ROM whites out to a Center and the trigger waits on the road; here the player stayed ON the trigger tile, where it never fires again
+        // (it fires on a step), and the story waited on a battle nothing offered -- Cianwood's Gym would not fight. The player now stands one step back,
+        // facing the tile: the next step onto it plays the scene again. A battle the ROM lets you lose and go on (trainerbattle type 9) is left as it is
+        const t = ow.trig, tb = ow.vm.wait.tb, ce = t && 'coord' in t ? (mapOf(ow.map).events.coords || [])[t.coord] : null;
+        if (result === 'lost' && ce && ce.x === ow.player.x && ce.y === ow.player.y && !(tb && tb.type === 9)) stepBack(ow, ow.stepIn || ow.player.dir, true);
+        vmOf(ow, S).resume({ result }); advance(ow, S);
+      }
     }
     return ow.events;
   }
