@@ -92,9 +92,10 @@
 // 1.1.51 = OPTIONS' UI DARK on every screen (js/dark_ui.js): windows, menus, panels, message boxes and their letters; the bag keeps its ROM dark art.
 // 1.1.52 = SoulGold's own PARTY screen (js/party_rom.js): its background, six slots, HP bars, CANCEL and "Choose a Pokemon.".
 // 1.1.53 = THE POKeGEAR: its START row and its radio (stations, Oak's shows, Buena's passwords, the songs), read from SoulGold.
+// 1.1.54 = a Gym won through one of its trainers runs its leader's post-battle script once (it ran twice; the story_johto check's Falkner).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.53';
+export const GAME_VERSION = '1.1.54';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

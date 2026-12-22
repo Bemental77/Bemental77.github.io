@@ -1753,6 +1753,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.51**: OPTIONS' UI DARK on every screen (no rule changes).
 - **v1.1.52**: SoulGold's own PARTY screen (no rule changes).
 - **v1.1.53**: THE POKéGEAR'S RADIO ("The Pokégear"; no rule changes in battle).
+- **v1.1.54**: a Gym won through one of its trainers runs its leader's post-battle script once, not twice (story_mode.js stageCleared; no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

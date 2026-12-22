@@ -1228,9 +1228,11 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       const several = B.beats.filter((b) => b.stage && stageIdx(b.stage) === i && b.kind === 'battle').length > 1;
       // [playtest:gymbadge] a Gym won through one of its trainers (Morty's: a trainer spots the player on the way): that trainer's script went on, the
       // leader's never did, and the leader's beat was already seen (the trainer is one of its alt triggers) -- the badge and the TM were not given, so
-      // Ecruteak's friend never came and the story stopped. The leader's own post-battle script runs now, headless, when its effects are missing
+      // Ecruteak's friend never came and the story stopped. The leader's own post-battle script runs now, headless, when its effects are missing.
+      // (falkner-twice) Not when the leader's battle beat is about to run headless below (the beat not seen yet: Violet, a gym trainer beaten on the
+      // way to Falkner): that run plays the same post-battle script, and both ran (the beat twice in the effects and the Chronicle's log)
       const boss = st && (st.trainers || []).find((t) => t && t.ai === 'boss');
-      if (boss && tObj && boss !== tObj && !several) for (const p of postsOf(i, c.run.starter)) if (p.trig && p.trig.object === boss.object && postMissing(S, p)) { runPost(S, p); if (fx) fx.push({ type: 'storyBeat', beat: p.b.id, headless: true }); }
+      if (boss && tObj && boss !== tObj && !several) for (const p of postsOf(i, c.run.starter)) if (p.trig && p.trig.object === boss.object && !beats.some((b) => b.id === p.b.id) && postMissing(S, p)) { runPost(S, p); if (fx) fx.push({ type: 'storyBeat', beat: p.b.id, headless: true }); }
       if (!beats.length || several) { setStageFlags(S, i); return; }
       for (const b of beats) { runBeat(S, b, { pick: c.run.starter, won: (j) => j <= i, run: c.run }); if (fx) fx.push({ type: 'storyBeat', beat: b.id, headless: true }); }
       markPost(S, i);
