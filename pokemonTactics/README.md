@@ -839,6 +839,9 @@ checks both and that no other file of the game writes the number.
 - **v1.1.52** (2026-12-22): the PARTY screen is SoulGold's own, read from the ROM: its background with six slots in two staggered columns, each
   member's icon, name, level, HP bar (in the ROM party palette's green / yellow / red) and HP, the ROM's "Choose a Pokémon." and its CANCEL button
   (taps land on the ROM slots). UI DARK darkens it too. Test: `node tools/pokemonTactics_party_test.mjs`.
+- **v1.1.53** (2026-12-22): THE POKéGEAR. Once the game gives it, the START menu has POKéGEAR after the BAG. It opens on SoulGold's radio:
+  turn the dial for Oak's Pokémon Talk, DJ Ben's Pokémon Music, Buena's Password (6 PM to midnight) and, at the right time and place, Team
+  Rocket and the Unown, each with its own lines and music. RULES.md "The Pokégear". Test: `node tools/pokemonTactics_gear_test.mjs`.
 
 ## v1
 

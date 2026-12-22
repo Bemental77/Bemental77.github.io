@@ -89,6 +89,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owSlots) slots(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
       if (v.owSafari) safari(f, v.owSafari, v.tick | 0);             // (safari) the safari battle: the screen is its
       if (v.owVflip) vflip(f, v.owVflip, v.tick | 0);                // (vflip) Voltorb Flip: the screen is the board's
+      if (v.owGear) gear(f, v.owGear, v.tick | 0);                   // (gear) the Pokégear: the screen is its
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -729,6 +730,23 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (k === 1) vball(f, x + 6, y + 6, 4); else if (k > 1) h.textCentre(f, 'small', String(k - 1), x + 6, y, dark);
     }
     h.text(f, 'small', W.r, px + 9 + G.modes * 14 + 1, 61, white);
+  }
+  /* ---- (gear) THE POKeGEAR'S RADIO (gear.js; RULES.md "The Pokégear"): the ROM's word "Radio", the dial (0..63) with its needle, the station's
+   *  name, its line of the moment in the message box, B and the ROM's "Back". The ROM's Pokégear pictures are not drawn (site choice) ---- */
+  function gear(f, G, tick) {
+    f.rect(0, 0, 240, 160, [48, 64, 104]);
+    const W = G.words, white = [248, 248, 248], dark = [40, 40, 40], red = [232, 64, 48];
+    ui.drawWindow(f, 8, 8, 224, 24);
+    h.text(f, 'normal', W.title, 16, 7);
+    // the dial: a scale of 64 steps, a tick at each station's place, the needle where the dial is
+    const x0 = 24, x1 = 216, y = 52, at = (d) => x0 + Math.round(((x1 - x0) * d) / G.max);
+    f.rect(x0 - 4, y - 8, x1 - x0 + 8, 24, dark); f.rect(x0 - 3, y - 7, x1 - x0 + 6, 22, [232, 224, 200]);
+    for (let d = 0; d <= G.max; d += 1) f.rect(at(d), y + (d % 8 === 0 ? 2 : 6), 1, d % 8 === 0 ? 8 : 4, dark);
+    f.rect(at(G.dial) - 1, y - 6, 3, 20, red);
+    ui.drawWindow(f, 8, 80, 224, 24);
+    if (G.name) h.textCentre(f, 'normal', G.name, 120, 79);
+    if (G.line) h.drawMessage(f, [G.line]);
+    h.textRight(f, 'normal', W.b + ' ' + W.back, 224, 7);
   }
   /* ---- (safari) THE SAFARI BATTLE (safari.js; RULES.md "The Safari Zone"): the wild Pokemon on black as its intro left it, the ROM's lines in the
    *  message box, the menu (BALL BAIT / ROCK RUN) beside the "What will ... throw?" line, the SAFARI BALLS left above it; a throw: the ball where the

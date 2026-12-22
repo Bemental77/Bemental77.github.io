@@ -35,6 +35,7 @@ import { BERRY_ROM } from './berry.js';   // (berry)
 import { TRADE_ROM } from './trade.js';   // (trade)
 import { CONTEST_ROM } from './contest.js';   // (contest)
 import { VFLIP_ROM } from './voltorb.js';   // (vflip)
+import { GEAR_ROM } from './gear.js';   // (gear)
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
@@ -193,6 +194,7 @@ export const OPS_EMER = Object.freeze({
     ...CONTEST_ROM.emer.specials, [VFLIP_ROM.emer.special]: 'voltorbFlip' /* (vflip) */ }),
   contest: CONTEST_ROM.emer,                   // (contest) the Bug-Catching Contest (contest.js)
   vflip: VFLIP_ROM.emer,                       // (vflip) Voltorb Flip (voltorb.js)
+  gear: GEAR_ROM.emer,                         // (gear) the Pokégear (gear.js)
   trades: TRADE_ROM.emer,                      // (trade) the in-game trade table (trade.js)
   boxText: Object.freeze({ money: 0xf4156c, coins: 0xf448a0 }),   // (corner) the Money box's word, the Coins box's "{STR_VAR_1} Coins" (SoulGold)
   berry: BERRY_ROM.emer,                       // (berry) the berry trees' ROM numbers (berry.js)

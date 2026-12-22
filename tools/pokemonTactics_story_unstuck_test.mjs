@@ -25,7 +25,7 @@ function waterNear(W0, g, n) {
 }
 /** the world map's node menu at `node`, then its STORY row */
 function storyAt(d, node, at = null) {
-  if (d.c.scene === 'ow') { d.press('start'); for (let i = 0; i < 4; i++) d.press('down'); d.press('a'); }   // START -> WORLD MAP (story_mode OW_MENU: chronicle, party, bag, save, world)
+  if (d.c.scene === 'ow') { d.press('start'); { const w = d.view().owMenu.rows.findIndex((r) => r.id === 'world'); for (let i = 0; i < w; i++) d.press('down'); } d.press('a'); }   // START -> WORLD MAP (story_mode OW_MENU: chronicle, party, bag, save, world)
   c.eq(d.c.scene, 'world', 'on the world map');
   if (at) d.S().at = { ...at };                                // the saved place (WORLD MAP keeps the tile it was picked on: set after it)
   if (d.c.wmenu) d.press('b');
@@ -99,7 +99,7 @@ async function everyChapter(G, zone) {
     d.c = G.C.init({ seed: 7, saved: P.decodeSave(Rz.pack, JSON.stringify(save), Rz.story.stages.length, G.saveWorld) });
     d.press('a'); d.card(); d.idle();
     if (!d.c.ow || d.S().chapterId !== ch.id) continue;      // a chapter CONTINUE does not open at (its stages settle elsewhere): not this check's
-    d.press('start'); for (let i = 0; i < 4; i++) d.press('down'); d.press('a');
+    d.press('start'); { const w = d.view().owMenu.rows.findIndex((r) => r.id === 'world'); for (let i = 0; i < w; i++) d.press('down'); } d.press('a');
     d.S().at = { ...wet };
     const node = ch.node; d.c.run.at = node; d.c.wsel = d.view().nodes.findIndex((x) => x.id === node);
     if (d.c.wsel < 0) continue;

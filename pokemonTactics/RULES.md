@@ -1670,6 +1670,28 @@ board between is the hack's own game (special 0x08), read from its code and its 
 
 Test: `node tools/pokemonTactics_vflip_test.mjs`.
 
+## The Pokégear (2026-12-22, v1.1.53; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's Pokégear (js/gear.js) is on the START menu once the game has given it, and opens on its radio. Its other apps (the map, the Dexnav and
+the trophies) are not built yet.
+
+| | Rule | Source |
+|---|---|---|
+| The START row | after the Bag, once flag 0x98E is set | ROM (the START table at 0x08F3C7CC, 0x248092) |
+| The dial | 0 to 63, LEFT and RIGHT | ROM (0x1EAA6C) |
+| The stations | 13 Oak's Pokémon Talk, 22 Pokémon Music, 32 Buena's Password; 41 the Unown's signal in the Ruins of Alph (map section 0xFA); anywhere else "- - - -" | ROM (0x1EA36C) |
+| Team Rocket | their broadcast in place of Oak's while VAR 0x4059 is 6 to 9 | ROM |
+| Oak's Pokémon Talk | one of the ROM's 8 shows, drawn at random each time the station is found | ROM (Random() >> 16 & 7, the table at 0x087C6118) |
+| Pokémon Music | DJ Ben, then March on an even day, Lullaby on an odd one | ROM |
+| Buena's Password | from 18:00 to midnight, today's password (one of the ROM's 30, by the day); else "Buena's Password is off air." | ROM (0x0FD038, 0x0FD0D8) |
+| The lines | a station's lines one at a time, the next every 90 frames, round again | ROM (0x1EAA50) |
+| The music | each station's ROM song (Oak, March, Lullaby, Buena, the Unown, Team Rocket); noise plays the map's song | ROM |
+| The day | the device's day count stands for the ROM's clock days; the password's per-save number is 0 | **site choice** |
+| The pictures | plain windows and a drawn dial; the ROM's Pokégear art is not drawn | **site choice** |
+| The row's word | POKéGEAR in capitals, as the menu's other rows | **site choice** |
+
+Test: `node tools/pokemonTactics_gear_test.mjs`.
+
 ## Versions
 
 `js/version.js` holds the game's version (`GAME_VERSION`), the only place it is written; the title screen shows `v` + that number in its
@@ -1730,6 +1752,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.50**: OPTIONS' SURF MUSIC and BATTLE INTRO (no rule changes).
 - **v1.1.51**: OPTIONS' UI DARK on every screen (no rule changes).
 - **v1.1.52**: SoulGold's own PARTY screen (no rule changes).
+- **v1.1.53**: THE POKéGEAR'S RADIO ("The Pokégear"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

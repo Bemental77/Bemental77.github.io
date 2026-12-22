@@ -226,6 +226,7 @@ export function createCampaign(host) {
       owSpeed() { return owsOf(c); },   // [owspeed] OW SPEED
       battleIntro() { return c.bintro !== 'off'; },   // [bintro] BATTLE INTRO
       hour() { return Number.isInteger(c.hour) ? c.hour : new Date().getHours(); },
+      day() { return Number.isInteger(c.day) ? c.day : Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000); },   // (gear) the device's day count (the radio's days)
       moneyText() { return c.run && SHOP && SHOP.text ? SHOP.text('money', [c.run.money | 0]) : ''; },   // (corner) the MONEY box's amount, as the mart shows it
       // (corner) the script's money: 'check' (enough?), 'add', 'remove' on the run's money (the cap MONEY_CAP, never below 0)
       money(op, n) {

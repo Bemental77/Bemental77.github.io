@@ -229,6 +229,7 @@ export function songFor(c, plan0) {
     case 'ow': case 'card': case 'chron': {                       // (story) the ROM map's own song: Ultra Violet's (uvKey), or SoulGold's own (songKey)
       if (c.scene === 'ow' && c.owWild) return T(battleKey([]));   // [ow-wild] the ROM starts the wild battle song with the transition (CreateBattleStartTask)
       if (c.scene === 'ow' && c.owCredits) return T(creditsSong(c.owCredits, plan0));   // [credits] the end credits' songs, by their ROM names
+      if (c.scene === 'ow' && c.owGear && c.owGear.radio && c.owGear.radio.song > 0) return T(songKey(c.owGear.radio.song));   // (gear) the radio station's ROM song
       // [teach] the catching demonstration is the ROM's tutorial BATTLE: the wild battle's song (the site's wild battle key, as every wild battle here)
       // until its caught line starts the ROM's own song (town.js sets ow.music from that line's {PLAY_BGM})
       if (c.ow && c.ow.demo && c.ow.demo.step < 4) return T('battle_easy');

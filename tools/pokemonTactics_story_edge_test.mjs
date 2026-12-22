@@ -21,7 +21,7 @@ const edges = (d) => d.fx.filter((e) => e.type === 'storyEdge');
 
 /** STORY at `node` with the saved place `at` (START -> WORLD MAP first when walking) */
 function storyAt(d, node, at) {
-  if (d.c.scene === 'ow') { d.press('start'); for (let i = 0; i < 4; i++) d.press('down'); d.press('a'); }
+  if (d.c.scene === 'ow') { d.press('start'); const w = d.view().owMenu.rows.findIndex((r) => r.id === 'world'); for (let i = 0; i < w; i++) d.press('down'); d.press('a'); }   // (gear) WORLD MAP by its id: the Pokégear row comes before it once the game gives it
   d.S().at = { ...at };
   if (d.c.wmenu) d.press('b');
   d.c.run.at = node; d.c.wsel = d.view().nodes.findIndex((n) => n.id === node);
