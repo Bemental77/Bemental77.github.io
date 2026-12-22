@@ -57,7 +57,7 @@ function toParty(bag, roster) {
   // [party-rom] SoulGold's own party screen: the ROM background, the members in its six slots in reading order, its CANCEL and prompt
   {
     const { readPartyScreen, PARTY_SLOTS, PARTY_CANCEL } = await tmod('party_rom.js');
-    const S = readPartyScreen(G.kit.rom), V = C.view(m), fr = G.render(m).rgba;
+    const S = readPartyScreen(G.kit.rom), V = C.view(m), fr = G.render({ ...m, tick: (m.tick | 0) + 20 }).rgba;   // [party-fade] after the fade in
     c.ok(S && V.partyRom && V.partyRom.slots.length === 6, 'the ROM party screen reads, and the view uses it', J(V.partyRom && V.partyRom.slots.length));
     const bgp = S.draw(['sel', 'normal', 'normal', 'empty', 'empty', 'empty'], false), at = (r, x, y) => [r[(y * 240 + x) * 4], r[(y * 240 + x) * 4 + 1], r[(y * 240 + x) * 4 + 2]].join();
     c.ok([[2, 2], [236, 60], [234, 4], [200, 131]].every(([x, y]) => at(fr, x, y) === at(bgp, x, y)), 'the screen around the slots is the ROM\'s, pixel for pixel');
@@ -75,14 +75,15 @@ function toParty(bag, roster) {
     const A = createPartyArt(G.kit.rom);
     c.eq(C.view(m).partyRom.style, 'hgss', 'the party screen is HGSS by default');
     for (const style of ['hgss', 'bw']) {
-      const S = A.screen(style), mm = { ...m, pstyle: style }, V = C.view(mm), fr = G.render(mm).rgba, bg = S.bg(false);
+      const S = A.screen(style), mm = { ...m, pstyle: style, tick: (m.tick | 0) + 20 }, V = C.view(mm), fr = G.render(mm).rgba, bg = S.bg(false);
       c.ok(S && S.blend === (PARTY_STYLES[style].blend || null), style + ': the screen reads', J(S && S.blend));
       let bad = 0, n = 0;
+      const w8 = (x) => { const c5 = x >> 3; return (c5 << 3) | (c5 >> 2); };   // the site's mGBA blends 5-bit colours widened to 8 bits
       V.partyRom.slots.forEach((sl, i) => {
         const st = i >= V.cells.length ? 'empty' : i === V.cursor ? 'sel' : 'normal', w = S.slot(st, i < V.cells.length ? V.partyRom.hp[i] : 0);
         for (let y = 0; y < 40; y++) for (let x = 104; x < 112; x++) {         // the window's right edge: nothing is drawn over it
           const q = (y * 112 + x) * 4; if (!w[q + 3]) continue; n++;
-          const o = ((sl.y + y) * 240 + sl.x + x) * 4, want = S.blend ? [0, 1, 2].map((k) => Math.min(248, (w[q + k] * S.blend[0] + bg[o + k] * S.blend[1]) >> 4)) : [w[q], w[q + 1], w[q + 2]];
+          const o = ((sl.y + y) * 240 + sl.x + x) * 4, want = S.blend ? [0, 1, 2].map((k) => Math.min(255, (w8(w[q + k]) * S.blend[0] + w8(bg[o + k]) * S.blend[1]) >> 4)) : [w[q], w[q + 1], w[q + 2]];
           if (want.some((v, k) => v !== fr[o + k])) bad++;
         }
       });
@@ -277,6 +278,41 @@ function toParty(bag, roster) {
   c.eq(at(d, 0).lag, 0, 'Custom: on the press\'s own frame the panel still shows the member left');
   const w = P({ ...m, tick: (m.tick | 0) + 60 }, 'up');
   c.eq([at(w, 1).motion.ay, at(w, 17).motion.ay], [16 + Math.round(120 * 35 / 256), 136], 'Custom: UP from the first wraps to the last, gliding 120 px the same way');
+  // [party-fastpress] the game's own tweens (its code at 0x8100E40 / 0x8101150, values read from its RAM frame by frame): a row 0 to -8 px over 12
+  // frames, the arrow 29 to 53 px over 20, and a row sent back from where it stood (-1976, 1/256 px) after a quick second press
+  const tw = (s0, e0, fr, n) => Array.from({ length: n }, (_x, k) => PR.tweenAt({ s: s0, e: e0, at: 0 }, k + 1, fr));
+  c.eq(tw(0, -2048, 12, 11), [-472, -864, -1184, -1440, -1648, -1792, -1904, -1976, -2016, -2040, -2048], 'a row\'s tween: the game\'s values, frame by frame');
+  c.eq(tw(7424, 13568, 20, 8), [8264, 9080, 9800, 10424, 10976, 11456, 11888, 12248], 'the arrow\'s tween: the game\'s values');
+  c.eq(tw(-1976, 0, 12, 7), [-1521, -1143, -834, -587, -386, -247, -139], 'a row sent back mid-way: the game\'s values');
+  // two presses three frames apart: the rows on each frame as the running game shows them (the press frames show the rows two frames back)
+  const q = P({ ...m, tick: (m.tick | 0) + 60 }, 'down'), q2 = P({ ...q, tick: (q.tick | 0) + 3 }, 'down');
+  const seen = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((k) => (k < 3 ? at(q, k) : at(q2, k - 3)).motion.rows.slice(0, 3));
+  c.eq(seen, [[6, 2, 0], [5, 3, 0], [6, 2, 0], [3, 3, 2], [2, 2, 3], [2, 1, 5], [1, 1, 6], [1, 1, 6], [0, 0, 7], [0, 0, 7], [0, 0, 8]], 'Custom: two presses 3 frames apart: every frame as on the running game', J(seen));
+  c.eq(at(q2, 0).motion.obj && at(q2, 0).motion.obj.rows.slice(0, 3), [5, 3, 0], 'on the second press\'s frame the sprites stand where they stood a frame before');
+  // [party-fade] the screen fades in from black: the first frame black, the palette two frames a step, all there from frame 15
+  c.eq(Array.from({ length: 17 }, (_x, k) => PR.openFade(k)), [16, 14, 14, 12, 12, 10, 10, 8, 8, 6, 6, 4, 4, 2, 2, 0, 0], 'the fade in: the game\'s steps');
+  const lit = (mm) => { const f = G.render(mm).rgba; let n = 0; for (let i = 0; i < f.length; i += 4) n += f[i] + f[i + 1] + f[i + 2]; return n; };
+  const l0 = lit(m), l7 = lit({ ...m, tick: (m.tick | 0) + 7 }), l20 = lit({ ...m, tick: (m.tick | 0) + 20 });
+  c.ok(C.view(m).partyRom.open === 0 && l0 === 0 && l7 > 0 && l7 < l20, 'the screen\'s first frame is black, then it fades in', J([l0, l7, l20]));
+  { const one = new Uint8Array([224, 248, 0, 255]); PR.fadeToBlack(one, 12); c.eq([...one], [56, 56, 0, 255], 'a colour faded as the game blends its palette (5-bit: c + (-c x 12 >> 4))'); }
+  // [party-half] the press's own frame: the old member's picture in the new member's colours (the game loads the palette a frame before the picture)
+  {
+    const { createBattleUi } = await import('../pokemonarena/js/battle_ui.js');
+    const { speciesGfx } = await import('../pokemonarena/js/speciesgfx.js');
+    const { bitmapToRGBA } = await import('../pokemonarena/js/gfxcodec.js');
+    const ui = createBattleUi(sg), mix = [newMember(pack, 155, 14), newMember(pack, 16, 9)]; mix.forEach((x, i) => { x.nick = 'H' + i; });
+    let h = toParty({}, mix); h = P({ ...h, pstyle: 'custom', tick: (h.tick | 0) + 60 }, 'down');
+    const fr = G.render(h).rgba, want = { rgba: bitmapToRGBA(speciesGfx(sg, 155, {}).front.frames[0], speciesGfx(sg, 16, {}).palettes.normal, { transparent0: true }) };
+    let n = 0; for (let i = 0; i < want.rgba.length; i += 4) if (want.rgba[i + 3]) n++;
+    const pal = new Set(); for (let i = 0; i < want.rgba.length; i += 4) if (want.rgba[i + 3]) pal.add(want.rgba[i] + ',' + want.rgba[i + 1] + ',' + want.rgba[i + 2]);
+    const own = new Set(); { const o = ui.sprite(155, 'foe', { frame: 0 }).rgba; for (let i = 0; i < o.length; i += 4) if (o[i + 3]) own.add(o[i] + ',' + o[i + 1] + ',' + o[i + 2]); }
+    let inNew = 0, inOld = 0; for (let y = 0; y < 112; y++) for (let x = 150; x < 240; x++) { const i = (y * 240 + x) * 4, k = fr[i] + ',' + fr[i + 1] + ',' + fr[i + 2]; if (pal.has(k) && !own.has(k)) inNew++; if (own.has(k) && !pal.has(k)) inOld++; }
+    c.ok(n > 300 && inNew > 100 && inOld === 0, 'the press\'s own frame: the old picture (Cyndaquil) in the new member\'s colours (Pidgey)', J({ n, inNew, inOld }));
+    const after = G.render({ ...h, tick: (h.tick | 0) + 1 }).rgba, plain = ui.sprite(16, 'foe', { frame: 0 }).rgba; let shape = 0, opaque = 0;
+    for (let i = 0; i < plain.length; i += 4) if (plain[i + 3]) opaque++;
+    for (let y = 0; y < 112; y++) for (let x = 150; x < 240; x++) { const i = (y * 240 + x) * 4; if (after[i] !== fr[i] || after[i + 1] !== fr[i + 1] || after[i + 2] !== fr[i + 2]) shape++; }
+    c.ok(opaque > 100 && shape > 100, 'the next frame: the new member\'s own picture (the panel changes again)', J({ opaque, shape }));
+  }
   const ics = [0, 30].map((k) => { const R = at(d, 40 + k); return PR.iconAt(A[PR.iconAnimOf(R.hp[3], R.fainted[3])], R.t).frame; });
   c.ok(ics[0] !== ics[1] || PR.iconAt(A[0], 1).frame !== PR.iconAt(A[0], 8).frame, 'every member\'s icon flips, not only the cursor\'s', J(ics));
 }

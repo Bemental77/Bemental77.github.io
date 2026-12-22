@@ -78,7 +78,8 @@ import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fame
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { BAG_FRAMES } from './bag_rom.js';   // [bag-rom]
-import { PARTY_SLOTS, PARTY_CANCEL, PARTY_STYLE_IDS, CUSTOM_ROWS, customMotion } from './party_rom.js';   // [party-rom] [party-custom]
+import { PARTY_SLOTS, PARTY_CANCEL, PARTY_STYLE_IDS, CUSTOM_ROWS, customMotion, customPress } from './party_rom.js';   // [party-rom] [party-custom] [party-fastpress]
+import { RELEASE, RECALL } from './follower_ball.js';   // [follow-ball]
 import { FRAME_ROM } from './frames_rom.js';   // [frame]
 import { animOf, nextAnim } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
@@ -2784,7 +2785,7 @@ export function createCampaign(host) {
         v.hits = gridHits(v.cells.length, true);
         // [party-rom] SoulGold's own party screen (party_rom.js): the six ROM slots in reading order, the ROM's CANCEL, its prompt at the bottom left
         const custom = c.pstyle === 'custom';
-        v.partyRom = { style: PARTY_STYLE_IDS.includes(c.pstyle) ? c.pstyle : 'hgss' /* [party-styles] */, t: iconClock(c.party, c.tick | 0), curT: iconClock(c.party, c.party && c.party.mv && (c.tick | 0) < c.party.mv.at ? c.party.mv.prevAt | 0 : (c.party && c.party.curAt) | 0) /* [party-icons] */, lag: c.party && c.party.mv && (c.tick | 0) < c.party.mv.at ? c.party.mv.prev : -1 /* [party-motion] the press's own frame: the cursor's icon and the panel still the member left */, motion: c.party ? customMotion(c.party, c.tick | 0) : null /* [party-motion] */, ...(custom ? { rows: CUSTOM_ROWS.slice(0, 6), kind: c.run.roster.map((m) => name(m.species)),
+        v.partyRom = { style: PARTY_STYLE_IDS.includes(c.pstyle) ? c.pstyle : 'hgss' /* [party-styles] */, open: c.party && Number.isInteger(c.party.t0) ? (c.tick | 0) - c.party.t0 : -1 /* [party-fade] frames since the screen was built */, t: iconClock(c.party, c.tick | 0), curT: iconClock(c.party, c.party && c.party.mv && (c.tick | 0) < c.party.mv.at ? c.party.mv.prevAt | 0 : (c.party && c.party.curAt) | 0) /* [party-icons] */, lag: c.party && c.party.mv && (c.tick | 0) < c.party.mv.at ? c.party.mv.prev : -1 /* [party-motion] the press's own frame: the cursor's icon and the panel still the member left */, motion: c.party ? customMotion(c.party, c.tick | 0) : null /* [party-motion] */, ...(custom ? { rows: CUSTOM_ROWS.slice(0, 6), kind: c.run.roster.map((m) => name(m.species)),
             heldName: c.run.roster.map((m) => (m.held && host.items && host.items.info(m.held) ? host.items.info(m.held).name : null)) } : {}) /* [party-custom] the list beside the highlighted member */, hold: holdAt, ...(itemAt >= 0 ? { moving: c.run.roster[itemAt].held | 0 } : {}) /* [party-more] the item riding with the cursor */, slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
           line: holdAt >= 0 ? partySay('moveWhere') || word('moveWhere') : c.party.share ? partySay('useOnWhich') || word('party') : partySay('chooseMon') || word('party'),
           hp: c.run.roster.map((m) => { const h = hpOf(m); return h.max > 0 ? h.hp / h.max : 0; }), hpN: c.run.roster.map((m) => { const h = hpOf(m); return [h.hp, h.max]; }), gender: c.run.roster.map((m) => m.gender || '-'), fainted: c.run.roster.map((m) => hpOf(m).hp <= 0) };
@@ -3206,62 +3207,113 @@ export function createCampaign(host) {
   }
   // [follow] FOLLOWERS ON (SoulGold's option: "Shows your first usable Pokemon behind you in the overworld"): the first member with HP walks a tile
   // behind the player, in the ROM's own follower sprite (world_rom.js GFX.MON | species, female / its own pictures where the ROM has them). It
-  // takes the tile the player leaves, a step at a time with the player's own step, so it trails every turn; after a warp it waits on the
-  // player's tile (unseen) until the player walks off. Hidden on water (surfing) and while the player is hidden. Only the SoulGold zones: the
-  // Kanto zone's ROM (Ultra Violet) has no follower sprites. c.fol: { map, x, y, dir, step: { from: [x, y], to: [x, y], dir } | null }.
+  // takes the tile the player leaves, a step at a time with the player's own step, so it trails every turn; after a door, a warp or a battle it
+  // waits in its ball (unseen) and comes out on the player's first step; it goes back in to surf. Hidden while the player is hidden. Only the SoulGold zones: the
+  // Kanto zone's ROM (Ultra Violet) has no follower sprites. c.fol: { map, x, y, dir, step: { from: [x, y], to: [x, y], dir } | null, inBall, rel / rec (coming out / going back: { at }), an (its clock) }.
   const FOL_MON = 0x4000, FOL_FEMALE = 0x2000;
   function folMember(c) { const r = c.run && c.run.roster; if (!r) return null; for (const m of r) if (m && hpOf(m).hp > 0) return m; return null; }
+  /* [follow-anim] the follower as the running game shows it (measured frame by frame; RULES.md "Followers"): its picture flips between its stand
+   * and walk frames and bobs 1 px, on a clock of its own. A step (starting at s): the bob turns at s + 2 and every 8 frames; the picture turns at
+   * s + 5 and every 8 (a running step, 8 frames) or s + 7 and every 16 (a walking step, 16 frames). Standing (from the frame the last step ends,
+   * e): the bob turns at e + 6 and every 8, the picture at e + 7 and every 16. */
+  const FOL_WATER = (c) => { const R = REG[RID], W = R && R.world, ops = SM() && SM().ops; const map = W && W.map && c.ow ? W.map(c.ow.map.group, c.ow.map.num) : null; return (x, y) => !!(map && ops && map.inside(x, y) && (ops.waterBehaviors || []).includes(map.behavior[y * map.width + x])); };
+  const folAt = (A, T) => {                                                      // the anchor's picture (0 stand / 1 walk) and bob (0 / -1) at frame T
+    if (!A) return { g: 0, b: 0 };
+    const n = (first, per) => (T >= A.at + first ? Math.floor((T - A.at - first) / per) + 1 : 0);
+    const g = T < A.at + (A.gStart | 0) ? A.gPrev : (A.g0 ^ (n(A.gFirst, A.gPer) & 1)) & 1;
+    return { g, b: (n(A.bFirst, 8) & 1) ? (A.b0 ? 0 : -1) : A.b0 };
+  };
+  const FOL_BATTLE = new Set(['deploy', 'battle', 'prepmap']);
   function follow(c0, r) {
     const c = r && r.model; if (!c || c === c0) return r;
     if (c.follow !== 'on') { if (c.fol) c.fol = null; return r; }
+    if (FOL_BATTLE.has(c.scene) && c.fol && !c.fol.inBall) c.fol = { ...c.fol, inBall: true, home: true };   // [follow-ball] a battle: back in its ball
     if (c.scene !== 'ow' || !c.ow || !c.ow.player || !c.ow.map) return r;
     const R = REG[RID]; if (!R || R.rom === 'uv') { if (c.fol) c.fol = null; return r; }
-    const p = c.ow.player, mp = c.ow.map;
+    const p = c.ow.player, mp = c.ow.map, T = c.tick | 0, wet = FOL_WATER(c);
     let F = c.fol;
     const same = F && F.map && F.map.group === mp.group && F.map.num === mp.num;
-    if (!same) F = { map: { group: mp.group, num: mp.num }, x: p.x, y: p.y, dir: p.dir, step: null };
+    // a new map: through a door or a warp (standing) it waits in its ball; across a map's edge (walking on) it is behind the player at once
+    if (!same) F = { map: { group: mp.group, num: mp.num }, x: p.x, y: p.y, dir: p.dir, step: null, inBall: !p.walk, an: null };
     else F = { ...F, step: F.step ? { ...F.step } : null };
+    if (F.home) { F.x = p.x; F.y = p.y; F.step = null; F.home = false; }       // [follow-ball] after the battle: on the player's tile, in its ball
     if (F.step && (p.x !== F.step.to[0] || p.y !== F.step.to[1] || !p.walk)) { F.x = F.step.to[0]; F.y = F.step.to[1]; F.dir = F.step.dir; F.step = null; }   // the step ended
-    if (p.walk && !F.step && (F.x !== p.x || F.y !== p.y)) {                    // the player has just set off from (p.x, p.y): the follower takes that tile
-      const dx = p.x - F.x, dy = p.y - F.y;
-      if (Math.abs(dx) + Math.abs(dy) === 1) F.step = { from: [F.x, F.y], to: [p.x, p.y], dir: dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up' };
-      else { F.x = p.x; F.y = p.y; F.dir = p.dir; }                              // too far behind (a jump, a slide, a script's move): it waits where the player was
+    if (p.walk) {
+      const s = T - (p.walk.t | 0), [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[p.walk.dir] || [0, 0];
+      const onto = wet(p.x + dx * (p.walk.tiles || 1), p.y + dy * (p.walk.tiles || 1)), from = wet(p.x, p.y);
+      if (!from && onto && !F.inBall) { F.rec = { at: s, x: F.x, y: F.y, dir: F.dir, an: F.an }; F.inBall = true; F.step = null; }   // starting to surf: back into its ball
+      if (F.inBall && !from && !onto && !F.rel && (!F.rec || T - F.rec.at >= RECALL.length) && s !== F.relDone) {
+        F.inBall = false; F.rel = { at: s }; F.x = p.x; F.y = p.y; F.dir = p.walk.dir; F.step = null; F.relDone = s;   // the first step on land: it comes out
+        F.an = { mode: 'walk', at: s, n: p.walk.frames, g0: 1, b0: -1, gFirst: p.walk.frames <= 8 ? 5 : 7, gPer: p.walk.frames <= 8 ? 8 : 16, bFirst: 2 };
+      }
+      if (F.inBall) { F.x = p.x; F.y = p.y; }
+      else if (!F.step && (F.x !== p.x || F.y !== p.y) && !(F.rel && F.rel.at === s)) {   // the player has just set off from (p.x, p.y): the follower takes that tile
+        const ddx = p.x - F.x, ddy = p.y - F.y;
+        if (Math.abs(ddx) + Math.abs(ddy) === 1) F.step = { from: [F.x, F.y], to: [p.x, p.y], dir: ddx > 0 ? 'right' : ddx < 0 ? 'left' : ddy > 0 ? 'down' : 'up' };
+        else { F.x = p.x; F.y = p.y; F.dir = p.dir; }                            // too far behind (a jump, a slide, a script's move): it waits where the player was
+      }
+      if (!F.an || F.an.mode !== 'walk' || F.an.at !== s) {                     // a step begins: the clock turns from here
+        const v = folAt(F.an, s), fresh = !F.an || F.an.mode !== 'walk' || s > F.an.at + (F.an.n | 0);
+        // from standing, the picture is set to its stand frame the frame after (it then turns to walk at s + 5 / s + 7); a step straight after
+        // another carries on (the game's checks: steps from standing at four phases of its idle clock, and runs of steps)
+        F.an = { mode: 'walk', at: s, n: p.walk.frames, gPrev: v.g, gStart: fresh ? 1 : 0, g0: fresh ? 0 : v.g, b0: v.b, gFirst: p.walk.frames <= 8 ? 5 : 7, gPer: p.walk.frames <= 8 ? 8 : 16, bFirst: 2 };
+      }
+    } else if (F.an && F.an.mode === 'walk') {                                   // the last step ended (at an + its length): standing
+      const e = F.an.at + (F.an.n | 0), v = folAt(F.an, e);
+      F.an = { mode: 'idle', at: e, g0: v.g, b0: v.b, gFirst: 7, gPer: 16, bFirst: 6 };
     }
+    if (!p.walk && wet(p.x, p.y)) { F.inBall = true; F.x = p.x; F.y = p.y; F.step = null; }
+    if (F.rel && T - F.rel.at >= 8) F.rel = null;
+    if (F.rec && T - F.rec.at >= RECALL.length) F.rec = null;
     c.fol = F;
     return r;
   }
   function folView(c, vv) {
     const F = c.fol, o = vv.ow, p = c.ow && c.ow.player; if (!F || !o || !p || c.follow !== 'on' || p.hidden) return;
     const m = folMember(c); if (!m || !pack.species[m.species]) return;
-    const R = REG[RID], W = R && R.world, map = W && W.map ? W.map(c.ow.map.group, c.ow.map.num) : null, ops = SM() && SM().ops;
-    const wet = (x, y) => !!(map && ops && map.inside(x, y) && (ops.waterBehaviors || []).includes(map.behavior[y * map.width + x]));
-    if (wet(F.x, F.y) || wet(p.x, p.y)) return;                                  // surfing: the follower rides in its ball
-    let x = F.x * 16, y = F.y * 16, frame = 0;
+    const T = c.tick | 0, gfx = FOL_MON | (m.species & 0x1fff) | (m.gender === 'F' ? FOL_FEMALE : 0), ball = Number.isInteger(m.ball) ? m.ball : 1;
+    const pl = (o.actors || []).find((a) => a.player);
+    const put = (act) => { o.actors = [...(o.actors || []), { id: 'follower', follower: true, emote: null, prio: pl ? pl.prio : 2, sub: pl ? pl.sub + (act.y < pl.y ? 1 : -1) : 0, foot: act.y + 16, ...act }].sort((a, b) => a.y - b.y || (a.player ? 1 : 0) - (b.player ? 1 : 0)); };
+    if (F.rec) {                                                                 // [follow-ball] going back into its ball on its tile
+      const k = T - F.rec.at, st = RECALL[k], v = folAt(F.rec.an, T); if (st === undefined) return;
+      if (st === 'white') put({ gfx, dir: F.rec.dir, frame: v.g, x: F.rec.x * 16, y: F.rec.y * 16, bob: v.b, white: true });
+      else put({ gfx, ball, ballFrame: st.ball, dir: F.rec.dir, frame: 0, x: F.rec.x * 16, y: F.rec.y * 16 });
+      return;
+    }
+    if (F.inBall) return;
+    const v = folAt(F.an, T);
+    if (F.rel) {                                                                 // [follow-ball] coming out of its ball on the tile the player left
+      const k = T - F.rel.at, st = RELEASE[k];
+      if (st === null) return;
+      if (st && st !== 'white') { put({ gfx, ball, ballFrame: st.ball, dir: F.dir, frame: 0, x: F.x * 16, y: F.y * 16 }); return; }
+      put({ gfx, dir: F.dir, frame: v.g, x: F.x * 16, y: F.y * 16, bob: v.b, white: st === 'white' });
+      return;
+    }
+    let x = F.x * 16, y = F.y * 16;
     if (F.step && p.walk) {
       const f = p.walk.t / p.walk.frames, [sx, sy] = F.step.from, [tx, ty] = F.step.to;
       x = Math.round((sx + (tx - sx) * f) * 16); y = Math.round((sy + (ty - sy) * f) * 16);
-      frame = p.walk.t < p.walk.frames / 2 ? (((sx + sy) & 1) ? 1 : 2) : 0;
-    } else if (F.x === p.x && F.y === p.y) return;                                // on the player's tile (after a warp): not seen yet
-    const pl = (o.actors || []).find((a) => a.player);
-    const gfx = FOL_MON | (m.species & 0x1fff) | (m.gender === 'F' ? FOL_FEMALE : 0);
-    const act = { id: 'follower', follower: true, gfx, dir: F.step ? F.step.dir : F.dir, frame, x, y, emote: null, prio: pl ? pl.prio : 2, sub: pl ? pl.sub + (y < pl.y ? 1 : -1) : 0, foot: y + 16 };
-    o.actors = [...(o.actors || []), act].sort((a, b) => a.y - b.y || (a.player ? 1 : 0) - (b.player ? 1 : 0));
+    } else if (F.x === p.x && F.y === p.y && !p.walk) return;                   // on the player's tile, the player standing: not seen (out of its ball,
+                                                                                 // it stays on the tile the player is leaving until that step is done)
+    put({ gfx, dir: F.step && p.walk.t >= 1 ? F.step.dir : F.dir, frame: v.g, x, y, bob: v.b });
   }
-  /** [party-icons] the party screen's own clock: the frame it opened on (its icons' animations start there, as the game's sprites do when the
-   *  screen is built; coming back from the summary or the Pokedex builds it again) */
   /** [party-icons] the icons' clock at tick: frames since the screen opened, less one for each new member the panel loaded (from that frame on) */
   const iconClock = (P, tick) => (P ? tick - (P.t0 | 0) - ((P.lags | 0) - (tick < (P.lagAt | 0) ? 1 : 0)) : 0);
+  /** [party-icons] the party screen's own clock: the frame it opened on (its icons' animations start there, as the game's sprites do when the
+   *  screen is built; coming back from the summary or the Pokedex builds it again; [party-fade] the screen fades in from there) */
   function partyClock(c0, r) {
     const c = r && r.model;
     if (!c || c === c0 || c.scene !== 'party' || !c.party) return r;
     const P = c.party, T = c.tick | 0;
-    if (!c0 || c0.scene !== 'party' || !c0.party || P.t0 === undefined) { P.t0 = T; P.mv = null; P.curAt = T; P.lags = 0; P.lagAt = T; return r; }
+    if (!c0 || c0.scene !== 'party' || !c0.party || P.t0 === undefined) { P.t0 = T; P.mv = null; P.tw = null; P.lag = null; P.curAt = T; P.lags = 0; P.lagAt = T; return r; }
     // [party-motion] the cursor or the row out (the member picked up to SWITCH) changed: the slides and the glide start from where they were
     const P0 = c0.party, out0 = P0.hold >= 0 ? P0.hold : P0.cur, out1 = P.hold >= 0 ? P.hold : P.cur;
     if (P0.cur === P.cur && out0 === out1) return r;
     // the press's own frame: the rows' colours change at once, all else holds (the panel still names the member left); the motion begins the next
-    const was = customMotion(P0, T - 1);
-    P.mv = { at: T + 1, o: was.rows, ay: was.ay, prev: P0.cur, prevAt: P0.curAt | 0 };
+    // [party-fastpress] the rows' and the arrow's tweens as the game runs them (party_rom.js customPress): the press's frame stops the rows' clock,
+    // a row whose way changes starts again from where it stands, the arrow from its pixel; that frame shows the rows two frames back
+    const pr = customPress(P0, P, T); P.tw = pr.tw; P.lag = pr.lag;
+    P.mv = { at: T + 1, prev: P0.cur, prevAt: P0.curAt | 0 };
     // a new member in the panel costs the game a frame (its picture loads): the icons' animations stand still for it
     if (P0.cur !== P.cur) { P.curAt = T + 1; P.lags = (P0.lags | 0) + 1; P.lagAt = T; }
     return r;

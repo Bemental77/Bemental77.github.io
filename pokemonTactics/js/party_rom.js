@@ -26,7 +26,8 @@
 // or 5 (red); its empty part colours 2 and 13; its length 48 x HP / max HP, rounded down, at least 1. Its place, x 56..103, y 22..24 of the window; the letters colour 3 on shadow colour 2. The windows
 // stand at tile x 1 / 15, y 0 / 5 / 10 (left) and 1 / 6 / 11 (right), slots in reading order (1 left, 2 right, 3 left ..).
 // BW draws its windows' layer (BG0: the windows and their words) blended over the background: the running game's BLDCNT 0x3F41, BLDALPHA 0x0810,
-// colour = layer x 16/16 + background x 8/16 (5-bit, capped at 31); HGSS blends nothing. The Poke Balls are sprites from the tables beside each
+// colour = layer x 16/16 + background x 8/16, as the site's mGBA core draws it (each 5-bit colour widened to 8 bits, c << 3 | c >> 2, then
+// summed and capped at 255; checked pixel by pixel on the running game); HGSS blends nothing. The Poke Balls are sprites from the tables beside each
 // style's ball palette pointer (0x73BA70, 0x79E7E0): sheet 0x73C42C (closed, open) in palette 0x73C368; BW's sheet 0x79F19C is blank.
 // Pure ES module: no DOM, no clock, no storage.
 
@@ -315,20 +316,60 @@ export function readFieldMoves(rom, at = FIELD_MOVE_TABLE) {
   return out.length ? out : null;
 }
 
-/** [party-motion] THE CUSTOM SCREEN'S MOTION, measured frame by frame on the running game (OAM and the rows' place on screen; no table of the ROM
- *  holds it): when the highlighted row changes, it slides 8 px out to the left and the one it leaves slides back, along SLIDE (the share of the
- *  way gone on each frame, of 256: 2, 3, 5, 6, 6, 7, 7, 8 px for a whole slide), and the cursor arrow glides to its new row along GLIDE (the
- *  share of 256 on each frame; pos = start + round(distance x share / 256), the same curve for every distance, 1 to 5 rows, up or down, and for a
- *  glide that starts again from where an earlier one had got to). The screen's first frame is the slide's first: the highlighted row slides
- *  out as the screen opens; the arrow starts on its row. */
-export const CUSTOM_SLIDE = Object.freeze([56, 96, 146, 180, 202, 220, 236, 256]);
-export const CUSTOM_GLIDE = Object.freeze([35, 69, 99, 125, 148, 168, 186, 201, 213, 224, 233, 240, 245, 250, 252, 254, 256]);
+/** [party-motion] THE CUSTOM SCREEN'S MOTION, as the running game computes it (its code and RAM read frame by frame): every row and the cursor
+ *  arrow are moved by the game's tweens (code 0x8100E40): a value in 1/256 px goes from `s` to `e` over a number of frames along the cubic
+ *  ease-out at 0x8101150, ease(t) = 256 - ((u x u / 256) x u / 256) with u = 256 - t and t = elapsed x 256 / frames (all truncated), the value
+ *  s + (e - s) x ease / 256 (truncated toward zero) and the screen place (value + 128) >> 8. A row's tween: 12 frames, 0 to -8 px (out to the left)
+ *  or back; the arrow's: 20 frames between rows. When the highlighted row changes, the frame of the press updates no row (the screen's own clock
+ *  stops a frame), a row whose way changes starts a new tween from where it stands (its exact 1/256 value), the others carry on a frame later,
+ *  and the arrow starts its new tween from the pixel it stands on. The screen's first frame shows the highlighted row's first step out; the arrow
+ *  starts on its row. Durations measured; nothing here is read from the ROM. */
+export const CUSTOM_ROW_FRAMES = 12, CUSTOM_ARROW_FRAMES = 20, CUSTOM_OUT = -2048;
+export const easeCubic = (t) => { const u = 256 - t, a = Math.floor((u * u) / 256), b = Math.floor((a * u) / 256); return 256 - b; };
+const trunc8 = (p) => (p < 0 ? -Math.floor(-p / 256) : Math.floor(p / 256));
+/** a tween { s, e, at } (at: the tick that shows it before its first step) at tick -> its value */
+export function tweenAt(tw, tick, frames) {
+  const el = (tick | 0) - tw.at;
+  if (el <= 0) return tw.s;
+  if (el >= frames) return tw.e;
+  return tw.s + trunc8((tw.e - tw.s) * easeCubic(Math.floor((el * 256) / frames)));
+}
+const px8 = (v) => Math.floor((v + 128) / 256);           // (value + 128) >> 8
 const outRow = (P) => (P.hold >= 0 ? P.hold : P.cur);
-const ease = (a, b, T, t) => (t < 0 ? a : a + Math.round(((b - a) * T[Math.min(T.length - 1, t)]) / 256));
-/** P: the model's party { cur, hold, t0, mv: { at, o: [row offsets], ay: arrow row y or null } }; tick -> { rows: [px left of its place], ay } */
+/** the tweens of a party screen that has had no press since it opened (the highlighted row stepping out from the first frame) */
+export function customTweens(P) {
+  const t0 = P.t0 | 0, out = outRow(P), cur = Math.max(0, Math.min(CUSTOM_ROWS.length - 1, P.cur | 0)), y = CUSTOM_ROWS[cur].y * 256;
+  return { rows: CUSTOM_ROWS.map((_r, i) => ({ s: 0, e: i === out ? CUSTOM_OUT : 0, at: t0 - 1 })), ar: { s: y, e: y, at: t0 } };
+}
+/** P: the model's party { cur, hold, t0, tw: the tweens (customTweens), lag: the press's own frame { at, rows, ay, obj } }; tick ->
+ *  { rows: [px left of its place], ay, obj? } (obj: where the sprites stand, on the press's own frame only) */
 export function customMotion(P, tick) {
-  const mv = P.mv || { at: P.t0 | 0, o: [0, 0, 0, 0, 0, 0], ay: null }, t = (tick | 0) - mv.at, out = outRow(P);
-  const rows = CUSTOM_ROWS.map((_r, i) => ease(mv.o[i] | 0, i === out ? 8 : 0, CUSTOM_SLIDE, t));
-  const to = CUSTOM_ROWS[Math.max(0, Math.min(CUSTOM_ROWS.length - 1, P.cur | 0))].y;
-  return { rows, ay: mv.ay === null || mv.ay === undefined ? to : ease(mv.ay, to, CUSTOM_GLIDE, t) };
+  const T = tick | 0;
+  if (P.lag && P.lag.at === T) return { rows: P.lag.rows, ay: P.lag.ay, obj: P.lag.obj };
+  const tw = P.tw || customTweens(P);
+  return { rows: tw.rows.map((r) => -px8(tweenAt(r, T, CUSTOM_ROW_FRAMES))), ay: px8(tweenAt(tw.ar, T, CUSTOM_ARROW_FRAMES)) };
+}
+/** the press that moves the highlight or the row out (at tick T): -> the party's new tweens and the press frame's picture. On that frame the game
+ *  shows the rows where they stood two frames before and the sprites where they stood one frame before (its scroll table is not refreshed) */
+export function customPress(P0, P, T) {
+  const tw0 = P0.tw || customTweens(P0), out = outRow(P), cur = Math.max(0, Math.min(CUSTOM_ROWS.length - 1, P.cur | 0));
+  const rows = tw0.rows.map((r, i) => {
+    const e = i === out ? CUSTOM_OUT : 0;
+    return e !== r.e ? { s: tweenAt(r, T - 1, CUSTOM_ROW_FRAMES), e, at: T } : { ...r, at: r.at + 1 };
+  });
+  const ay0 = tweenAt(tw0.ar, T - 1, CUSTOM_ARROW_FRAMES), ey = CUSTOM_ROWS[cur].y * 256;
+  const ar = ey !== tw0.ar.e ? { s: px8(ay0) * 256, e: ey, at: T } : tw0.ar;
+  const w = customMotion(P0, T - 1), was = w.obj || w, two = customMotion(P0, T - 2);   // (what the screen showed on those frames)
+  return { tw: { rows, ar }, lag: { at: T, rows: two.rows, ay: two.ay, obj: { rows: was.rows, ay: was.ay } } };
+}
+/** [party-fade] the screen's fade in from black when it is built (all three styles; the running game, frame by frame): on the first frame its
+ *  sprites exist (k = 0, the frame the icons' clock starts) everything is black; then the palette fades in, two frames a step, blending each colour
+ *  toward black by 14/16, 12/16 ... 2/16 (k 1-2, 3-4 ... 13-14), and from k = 15 it is all there. The overworld's fade out before it (16 frames)
+ *  and the black frames while the screen loads are not drawn here. -> the blend toward black, 0..16 */
+export const openFade = (k) => (!(k >= 0) ? 0 : k === 0 ? 16 : Math.max(0, 16 - 2 * Math.ceil(k / 2)));
+/** the game's palette blend toward black on a drawn frame (BlendPalette: c + ((0 - c) * coeff >> 4) on each 5-bit channel); a channel keeps the way it
+ *  was widened to 8 bits (c << 3, or c << 3 | c >> 2), so the last step of the fade meets the screen as drawn */
+export function fadeToBlack(rgba, coeff) {
+  if (!(coeff > 0)) return;
+  for (let i = 0; i < rgba.length; i += 4) for (let q = 0; q < 3; q++) { const x = rgba[i + q], c = x >> 3, v = c + ((-c * coeff) >> 4); rgba[i + q] = (v << 3) | (x & 7 ? v >> 2 : 0); }
 }

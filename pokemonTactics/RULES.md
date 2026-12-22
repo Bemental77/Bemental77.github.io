@@ -1786,8 +1786,20 @@ Two more of SoulGold's OPTIONS rows, each OFF by default (today's screens), each
 | Row | ON | Source |
 |---|---|---|
 | UI ANIMATIONS (after BATTLE INTRO) | The overworld's START menu slides in from the right, x 42, 30, 21, 21, 9, 5, 3, 1 px right of its place on its first eight frames, and out again on B (3, 9, 9, 21, then gone); a conversation's box rises from below the screen (28, 20, 14, 9, 6, 3, 3, 1 px low, no words yet) and sinks with its last words when it ends (2, 14, 28, then gone). | the running game, frame by frame |
-| FOLLOWERS (after LEVEL CAPS) | The first party member with HP walks a tile behind the player in its ROM follower sprite (the species' own overworld pictures; female pictures where the ROM has them). It takes the tile the player leaves, a step with each of the player's, so it turns every corner after the player; after a warp it waits, unseen, on the player's tile until the player walks off; hidden on water (surfing) and while the player is hidden. The SoulGold zones only: the Kanto zone's ROM (Ultra Violet) has no follower sprites. The follower is not an obstacle and cannot be talked to (the game's follower emotes and lines are not built). | ROM sprites; the trail as the running game shows it |
+| FOLLOWERS (after LEVEL CAPS) | The first party member with HP walks a tile behind the player in its ROM follower sprite (the species' own overworld pictures; female pictures where the ROM has them). It takes the tile the player leaves, a step with each of the player's, so it turns every corner after the player; after a door, a warp or a battle it waits in its Poke Ball and comes out on the player's first step (v1.1.69); it goes back into its ball as the player starts to surf and rides in it while surfing; hidden while the player is hidden. The SoulGold zones only: the Kanto zone's ROM (Ultra Violet) has no follower sprites. The follower is not an obstacle and cannot be talked to (the game's follower emotes and lines are not built). | ROM sprites; the trail as the running game shows it |
 
+
+The follower from v1.1.69, frame by frame on the running game (`js/follower_ball.js`, the follower part of `js/campaign.js`):
+
+| What | As the game does it | Source |
+|---|---|---|
+| Out of its ball | On the player's first step after a door, a warp, a battle or surfing, on the tile the player leaves: the ball's frames 1, 2, 3 (a frame each), a blank frame, its picture all white for two frames, then its picture; it stays on that tile until the player's next step | the running game |
+| Back into its ball | As the player sets off onto water, on its own tile: its picture all white for four frames, the ball's frames 4, 3, 2, 1, frame 0 for four, then nothing | the running game |
+| The ball | The one it was caught in (a catch keeps its ball; none recorded: the POKE BALL), the ball's own overworld pictures and palette, 27 balls | ROM (0x4EAEE0, 0x4EA01C, the palette table 0x4E9C84) |
+| Its walk and bob | Its picture turns between its stand and walk frames and it bobs 1 px on its own clock: in a step starting at frame s the bob turns at s + 2 and every 8 frames, the picture at s + 5 and every 8 (a running step) or s + 7 and every 16 (a walking step), from its stand frame when the step starts from standing; standing, from the frame the last step ended (e), the bob turns at e + 6 and every 8, the picture at e + 7 and every 16 | the running game |
+
+Not checked on the running game: crossing a map's edge (the follower keeps its tile there); the game asks before surfing and plays the HM
+picture, the site's surf has neither, so the ball's frames come as the step onto the water starts.
 ## Party icons and motion (2026-12-22, v1.1.62; owner: "everything is exact")
 
 Measured frame by frame on the running game (OAM, the icons' VRAM, the rows' place on screen); `js/party_rom.js` says how each is read.
@@ -1799,10 +1811,19 @@ Measured frame by frame on the running game (OAM, the icons' VRAM, the rows' pla
 | CUSTOM's arrow | Glides to its new row along one curve for every distance (3, 6, 9, 12, 14 .. px of 24), from wherever it is | the running game |
 | A new member in CUSTOM's panel | The press's own frame: the rows' colours change, everything else holds (the game spends the frame loading the picture), then all moves on | the running game |
 
-Not built, with why: the CUSTOM panel's picture plays the species' own front animation each time it changes (a different routine of the
-engine's code for each kind of animation, not a table to read); the half-loaded picture the game shows on the press's frame; the fade from
-black as the screen opens (the site's own screen changes do that part). A press while a row is still sliding (inside 8 frames of the last)
-can put a row 1 px from the game's place for a frame or two.
+From v1.1.69 (the game's code and RAM read frame by frame, and every frame compared with the running game's picture):
+
+| What | As the game does it | Source |
+|---|---|---|
+| CUSTOM's rows and arrow | The game's own tweens (its code at 0x8100E40): a cubic ease-out, `256 - (u x u / 256) x u / 256` with `u = 256 - elapsed x 256 / frames`, all truncated; a row goes 0 to -8 px in 12 frames, the arrow between rows in 20, the place on screen `(value + 128) >> 8`. A press stops the rows' clock for its frame; a row whose way changes starts again from where it stands (to 1/256 px), the others carry on; the arrow starts again from its pixel. The press's frame shows the rows where they stood two frames before and the sprites one frame before. Two and three presses 3 to 9 frames apart, and wraps, match the game on every frame | ROM code + the running game |
+| The half-loaded picture | On the press's frame the CUSTOM panel shows the old member's picture in the new member's colours (the palette is loaded a frame before the picture) | the running game |
+| The fade in | All three styles: the screen's first frame is black; the palette then fades in two frames a step (blended toward black by 14/16, 12/16 .. 2/16, as the game's palette blend: `c + (-c x coeff >> 4)` on each 5-bit colour); the sprites fade a frame behind the rest; from frame 15 it is all there. BW's windows blend over its background on the faded colours | the running game |
+| HGSS's HP numbers | Each number right-aligned in three places of 5 px (the font's digit) | the running game |
+
+Not built, with why: the CUSTOM panel's picture plays the species' own front animation each time it changes: the ROM has 154 of these
+animations (its table at 0xF07430, one routine of the engine's code each; 84 of them used by the species' front pictures), code to port, not a
+table to read. The overworld's 16-frame fade out before the party screen and the black frames while it loads, and the game ignoring presses for
+the screen's first 21 frames, are not drawn or kept (the site opens the screen at once).
 
 ## Versions
 
@@ -1881,6 +1902,8 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.66**: Reel Time's window drawn with the ROM's own pictures and sprites, at its own timing ("Goldenrod's slot machines"; a blown-up machine now smokes as long as the ROM's does).
 - **v1.1.67**: the slot machines' and the roulette's own sounds and fanfares, and Reel Time's music ("Goldenrod's slot machines", "Goldenrod's roulette"; no rule changes).
 - **v1.1.68**: the roulette frame by frame as the ROM: Shroomish and Taillow clearing a stuck ball, the wheel's flashes, the blinking selection box, the question over the field and the fades ("Goldenrod's roulette"; no rule changes).
+- **v1.1.69**: the follower's own Poke Ball, its walk and bob on the game's clock; the party screen's fade in, half-loaded picture and
+  slides as the game's own tweens ("UI animations and followers", "Party icons and motion"; no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

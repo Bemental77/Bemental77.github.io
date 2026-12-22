@@ -37,6 +37,7 @@ export function memberOfCatch(pack, c, maxHpOf, seed = null) {   // [t5] seed (a
   const max = maxHpOf ? maxHpOf(m) : c.maxHp;
   if (Number.isInteger(c.hp) && c.hp >= 1 && c.hp < c.maxHp) m.hp = Math.max(1, Math.min(max, c.hp));       // a Heal Ball's catch comes with full HP (catch.js)
   if (Number.isInteger(c.held) && c.held > 0 && pack.items && pack.items[c.held]) m.held = c.held;
+  if (Number.isInteger(c.ball) && c.ball >= 1 && c.ball <= 27) m.ball = c.ball;   // [follow-ball] the ball it was caught in (its follower comes out of it)
   return m;
 }
 export function placeCatches(run, caught, pack, maxHpOf = null, seed = null) {   // [t5] seed: genes rolled per catch (seed + its index)
