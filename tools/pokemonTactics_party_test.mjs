@@ -51,6 +51,20 @@ function toParty(bag, roster) {
   const roster = [newMember(pack, 155, 14), newMember(pack, 16, 9), newMember(pack, 19, 6)];
   let m = toParty({ [ID.Leftovers]: 1, [ID.Potion]: 3 }, roster);
   c.eq(m.scene, 'party', 'PARTY opens the party');
+  // [party-rom] SoulGold's own party screen: the ROM background, the members in its six slots in reading order, its CANCEL and prompt
+  {
+    const { readPartyScreen, PARTY_SLOTS, PARTY_CANCEL } = await tmod('party_rom.js');
+    const S = readPartyScreen(G.kit.rom), V = C.view(m), fr = G.render(m).rgba;
+    c.ok(S && V.partyRom && V.partyRom.slots.length === 6, 'the ROM party screen reads, and the view uses it', J(V.partyRom && V.partyRom.slots.length));
+    const bgp = S.draw(['sel', 'normal', 'normal', 'empty', 'empty', 'empty'], false), at = (r, x, y) => [r[(y * 240 + x) * 4], r[(y * 240 + x) * 4 + 1], r[(y * 240 + x) * 4 + 2]].join();
+    c.ok([[2, 2], [236, 60], [234, 4], [200, 131]].every(([x, y]) => at(fr, x, y) === at(bgp, x, y)), 'the screen around the slots is the ROM\'s, pixel for pixel');
+    c.eq(V.partyRom.line, L.party('chooseMon'), 'its prompt is the ROM\'s "Choose a Pokemon."');
+    c.eq(V.partyRom.cancel.label, L.party('menuCancel'), 'its CANCEL is the ROM\'s word');
+    c.eq(J(V.hits.map((h) => [h.x, h.y])), J([...PARTY_SLOTS.slice(0, 3), PARTY_CANCEL].map((h) => [h.x, h.y])), 'the taps are the ROM slots (1 left, 2 right, 3 left) and CANCEL');
+    const t = C.pointer(m, { x: PARTY_SLOTS[1].x + 50, y: PARTY_SLOTS[1].y + 20, kind: 'click' }).model;
+    c.ok(t.party.cur === 1 || (t.party.menu && t.party.cur === 1), 'a tap on the right slot picks member 2', J(t.party));
+    c.eq(C.press(C.press(m, 'down').model, 'down').model.party.cur, 3, 'DOWN twice from slot 1: CANCEL (the last cell; three members)');
+  }
   // A: the menu
   m = P(m, 'a');
   let a = ask(m);

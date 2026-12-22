@@ -555,6 +555,7 @@ a save without them is read as before (the ROM order, nothing registered).
 
 | Rule | What | Source |
 |---|---|---|
+| The screen (v1.1.52) | SoulGold's own party screen (`js/party_rom.js`): the ROM background (tilemap 0x73C564, tiles 0x73C850, palette 0x73C650, named by the party menu code's literal pool at 0x17F080) with its six slot panels in two staggered columns, members in reading order (1 left, 2 right, 3 left ..); each slot: the ROM icon, name, level, held item, an HP bar in the ROM party palette's green / yellow / red (banks 3 / 4 / 5) and the HP numbers; a fainted member's slot in the ROM's grey bank; the slot under the cursor lit (panel index 2 as the frame's light index 4: no selected-slot art was found) and ringed; the ROM's CANCEL (bank 2 when under the cursor) and its "Choose a Pokémon." ("Move to where?" while a member is held). Taps land on the ROM slots. More than six members: the old grid. | ROM; the lit slot a site choice |
 | The menu | A on a party member: the ROM's "Do what with this Pokémon?" (the ROM's PKMN ligature written out) over **Summary** / **Switch** / **Item** / **Cancel**; B or Cancel closes it. Field moves are not on it (the overworld has no field-move use here) | ROM words and line (`romlines.js` partyDo, partySummary ...) |
 | Summary | the member's card (INFO / MOVES), as before | as before |
 | Switch | picks the member up for the party swap that was already here (A on another member: the two change places) | as before |
@@ -1728,6 +1729,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.49**: VOLTORB FLIP ("Voltorb Flip"; no rule changes in battle).
 - **v1.1.50**: OPTIONS' SURF MUSIC and BATTLE INTRO (no rule changes).
 - **v1.1.51**: OPTIONS' UI DARK on every screen (no rule changes).
+- **v1.1.52**: SoulGold's own PARTY screen (no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

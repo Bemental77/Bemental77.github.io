@@ -23,6 +23,7 @@
 import { createDexRom } from './dex_rom.js';   // (dex)
 import { createBadgeArt } from './badges_rom.js';   // (card)
 import { createBagArt } from './bag_rom.js';   // [bag-rom]
+import { createPartyArt } from './party_rom.js';   // [party-rom]
 import { createSlotArt } from './slots.js';   // (slots)
 import { createFrameArt } from './frames_rom.js';   // [frame]
 import { darkBegin, darkFinish, darkKit } from './dark_ui.js';   // [darkui]
@@ -210,7 +211,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
     romOf, dexEntry: DEX.entry /* (dex) */, pcRom: PCROM /* (pc) */, dcRom: (k) => (k === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) /* (daycare) */ });
-  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */, bagArt: BAGART /* [bag-rom] */, pcWall: (z, k) => PCROM.wall(romOf(z), k) /* (pc) */, slotArt: (z) => SLOTART.icons(romOf(z)) /* (slots) */, safariBall: () => kit.balls.frames(ballIdOf(kit.rom, SAFARI_BALL_ITEM)) /* (safari) */ });
+  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */, bagArt: BAGART /* [bag-rom] */, partyArt: createPartyArt(kit.rom) /* [party-rom] */, pcWall: (z, k) => PCROM.wall(romOf(z), k) /* (pc) */, slotArt: (z) => SLOTART.icons(romOf(z)) /* (slots) */, safariBall: () => kit.balls.frames(ballIdOf(kit.rom, SAFARI_BALL_ITEM)) /* (safari) */ });
   const slot = createEntrySlot();
   let done = null;
   function opened(r) {

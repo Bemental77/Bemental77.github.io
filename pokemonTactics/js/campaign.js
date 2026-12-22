@@ -77,6 +77,7 @@ import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fame
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { BAG_FRAMES } from './bag_rom.js';   // [bag-rom]
+import { PARTY_SLOTS, PARTY_CANCEL } from './party_rom.js';   // [party-rom]
 import { FRAME_ROM } from './frames_rom.js';   // [frame]
 import { animOf, nextAnim } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
@@ -2697,6 +2698,11 @@ export function createCampaign(host) {
         v.chip = { label: word('back'), ...CGEOM.chip };
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
         v.hits = gridHits(v.cells.length, true);
+        // [party-rom] SoulGold's own party screen (party_rom.js): the six ROM slots in reading order, the ROM's CANCEL, its prompt at the bottom left
+        v.partyRom = { slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
+          line: c.party.hold >= 0 ? partySay('moveWhere') || word('moveWhere') : c.party.share ? partySay('useOnWhich') || word('party') : partySay('chooseMon') || word('party'),
+          hp: c.run.roster.map((m) => { const h = hpOf(m); return h.max > 0 ? h.hp / h.max : 0; }), fainted: c.run.roster.map((m) => hpOf(m).hp <= 0) };
+        if (c.run.roster.length <= 6) v.hits = v.cells.map((_, i) => ({ i, ...PARTY_SLOTS[i] })).concat([{ i: v.cells.length, ...PARTY_CANCEL }]);
         const P = c.party;                                                             // [party] the member's menu over the message box; a ROM line read
         if (P.say) { v.msg = P.say.slice(); v.hits = []; }
         else if (P.share) v.msg = sayLines(partySay('useOnWhich'), 'party');   // [field] the member to heal

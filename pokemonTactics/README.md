@@ -836,6 +836,9 @@ checks both and that no other file of the game writes the number.
   every window, menu, panel, message box and button on every screen (the title, the world map, the overworld, the party, the battle map), with
   light letters; Pokemon, icons and maps keep their colours, and the bag keeps SoulGold's own dark screen. Test:
   `node tools/pokemonTactics_darkui_test.mjs`.
+- **v1.1.52** (2026-12-22): the PARTY screen is SoulGold's own, read from the ROM: its background with six slots in two staggered columns, each
+  member's icon, name, level, HP bar (in the ROM party palette's green / yellow / red) and HP, the ROM's "Choose a Pokémon." and its CANCEL button
+  (taps land on the ROM slots). UI DARK darkens it too. Test: `node tools/pokemonTactics_party_test.mjs`.
 
 ## v1
 
