@@ -40,7 +40,7 @@ import { textScreens } from './scene_screen.js';   // (safari) the battle's line
 import { safariOk, safariRates, safariStart, safariPress, safariTick, menuWords, noBallsWarp } from './safari.js';   // (safari)
 import { contestOk } from './contest.js';   // (contest)
 import { vflipOk, boardTable, deal, hints, vflipStart, vflipPress, vflipTick, MODES as VF_MODES } from './voltorb.js';   // (vflip)
-import { readRoulette, rouletteStart, roulettePress, rouletteTick, multiplier as rouletteMult, relAngle as rouletteRel, SEL as RL_SEL, BALLS as RL_BALLS } from './roulette.js';   // (roulette)
+import { readRoulette, rouletteStart, roulettePress, rouletteTick, rouletteLayout, multiplier as rouletteMult, BALLS as RL_BALLS } from './roulette.js';   // (roulette)
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -1036,15 +1036,17 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
   function rouletteRand(c) { const S = SOf(c); return () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; }; }
   function rouletteView(c, api) {
     const G = c.owRoulette, T = rlTab(), W = ops.roulette.words, B = G.ball;
-    const fill = (a, vals) => romFill(rom, a, vals).trim();
-    const ball = B ? (B.landed ? { angle: (G.wheelAngle + B.wheel) % 360, dist: 30 } : { angle: B.sAngle, dist: B.sDist, helper: B.st === 'rescue' ? B.helper : null }) : null;
+    const fill = (a, vals) => romFill(rom, a, vals).trim(), MID = { 0: 0, 3: 1, 4: 2, 6: 3, 12: 4 };   // GetMultiplierAnimId: a multiplier's picture
+    const won = (G.phase === 'show' && G.t >= 32) || ['result', 'pay', 'paid'].includes(G.phase);   // ShowHideWinSlotCursor: from the board's return to the turn's end
     return { phase: G.phase, t: G.t, table: G.table, minBet: G.minBet, coins: G.coins, cur: G.cur, sel: G.sel, bet: G.bet, mult: G.mult, payout: G.payout,
-      wheelAngle: G.wheelAngle, slots: T.slots.map((s) => s.square), hitFlags: G.hitFlags, hitSquares: G.hitSquares.slice(), balls: RL_BALLS - G.ballNum,
-      selMult: rouletteMult(T, G, G.sel), won: G.won, result: G.result, win: G.winSquare, ball, sel0: RL_SEL,
-      words: { coins: ops.boxText && ops.boxText.coins ? textAt(ops.boxText.coins).trim() : '', wager: fill(W.wager, [G.minBet]), short: fill(W.short),
-        won: fill(W.won, [G.minBet * G.mult]), keep: fill(W.keep), jackpot: fill(W.jackpot), hit: fill(W.hit), miss: fill(W.miss), cleared: fill(W.cleared),
-        full: fill(W.full), broke: fill(W.broke), yes: api.word('yes'), no: api.word('no'), x: api.word('rouletteX') } };
+      wheelAngle: G.wheelAngle, slots: T.slots.map((s) => s.square), grid: T.grid.map((g) => ({ x: g.x, y: g.y, tmo: g.tmo })), hitFlags: G.hitFlags,
+      hitSquares: G.hitSquares.slice(), landed: G.landed.slice(), balls: RL_BALLS - G.ballNum, layout: rouletteLayout(G),
+      selMult: rouletteMult(T, G, G.sel), selMultId: MID[rouletteMult(T, G, G.sel)] | 0, multId: MID[G.mult] | 0, won: G.won, result: G.result,
+      cursor: won ? G.winSquare : 0, ball: B && !B.landed ? { angle: B.sAngle, dist: B.sDist, landed: false } : null,
+      words: { wager: fill(W.wager, [G.minBet]), short: fill(W.short), won: fill(W.won, [G.minBet * G.mult]), keep: fill(W.keep), jackpot: fill(W.jackpot),
+        hit: fill(W.hit), miss: fill(W.miss), cleared: fill(W.cleared), full: fill(W.full), broke: fill(W.broke), yes: api.word('yes'), no: api.word('no') } };
   }
+
 
   /* ---- (vflip) VOLTORB FLIP (voltorb.js): special 0x08 waits (town.js ow.voltorb) while the player plays one board; the board's VARs (0x410C the
    *  level, 0x410E the session's coins, VAR_RESULT) are set as the ROM's routine sets them, and the script goes on ---- */
