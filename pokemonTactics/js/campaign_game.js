@@ -25,6 +25,7 @@ import { createBadgeArt } from './badges_rom.js';   // (card)
 import { createBagArt } from './bag_rom.js';   // [bag-rom]
 import { createSlotArt } from './slots.js';   // (slots)
 import { createFrameArt } from './frames_rom.js';   // [frame]
+import { darkBegin, darkFinish, darkKit } from './dark_ui.js';   // [darkui]
 import { createPcRom } from './pcbox_rom.js';         // (pc) the PC's ROM wallpapers and words
 import { buildKit, buildGame, quickRoster, buildCampaignStage, buildWildStage, buildTrainerStage, owBattleField, buildUvKit, fillPlayer, foeNameOf } from './game.js';
 import { encounterSong } from './audio.js';                 // (ow-sight) SoulGold's trainer encounter music
@@ -250,8 +251,15 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   for (const u of new Set([kit.ui, ...Object.values(regions || {}).map((z) => z && z.ui)].filter(Boolean))) {
     const base = u.drawWindow, draw = FRAMES.drawWindow(base, (u.TEXT && u.TEXT.white) || [255, 255, 255]);
     u.drawWindow = (f, x, y, w, h, o) => (frameNow ? draw(f, frameNow, x, y, w, h, o) : base(f, x, y, w, h, o));
+    darkKit(u);   // [darkui] the ring (any FRAME) and the panels are UI pieces
   }
-  const render = (c) => { frameNow = c && Number.isInteger(c.frame) ? c.frame : 0; const s = C.stage(c); return screen.render(TV.attach(c, C.view(c)) /* (teachy) */, s ? s.game.screen : null, slot.view(), help); };
+  const render = (c) => {
+    frameNow = c && Number.isInteger(c.frame) ? c.frame : 0; const s = C.stage(c);
+    darkBegin(!!(c && c.dark));   // [darkui] OPTIONS > UI DARK: the picture's UI pieces recoloured (dark_ui.js)
+    const r = screen.render(TV.attach(c, C.view(c)) /* (teachy) */, s ? s.game.screen : null, slot.view(), help);
+    if (!(c && c.dark)) return r;
+    const out = { ...r, rgba: darkFinish(new Uint8Array(r.rgba)) }; darkBegin(false); return out;
+  };
   /** Every string drawn by the campaign's own screens and the stage screens used so far. */
   const said = (c) => { const s = C.stage(c); return [...screen.said(), ...quick.screen.said(), ...(s && s.game !== quick ? s.game.screen.said() : [])]; };
   /** progress.js decodeSave's world argument: the node ids, the start, each stage's node, which nodes hold wild battles. */

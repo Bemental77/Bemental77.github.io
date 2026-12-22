@@ -57,6 +57,8 @@ export class Frame {
  *   chip(f, r, label, on)   a ROM party-menu panel with a centred label (on: + the ROM selection ring and {CURSOR} arrow)
  *   ring(f, x, y, w, h)     the ROM's selected-button ring (the bank-2 CANCEL's red outline) around any rect
  */
+/** [darkui] the UI pieces' hook: dark_ui.js sets run to mark what a piece draws (the message box) as chrome; by default it just draws */
+export const UI_HOOK = { run: (fn) => fn() };
 export function makeHelpers(ui, say = () => {}) {
   const TEXT = ui.TEXT, A = ui.assets, R = ui.R;
   const textbox = A.get('textbox.message');
@@ -140,5 +142,6 @@ export function makeHelpers(ui, say = () => {}) {
   };
   /** (fish) one ROM glyph by its code, for a character the shared charset has no letter for (the fishing dot, 0xAF) */
   const glyph = (f, font, code, x, y, fg, sh) => f.blitRoles(drawGlyphs(A.font(font), [code & 0x1ff]), x, y, fg || TEXT.dark, sh === undefined ? TEXT.shadow : sh);
-  return Object.freeze({ text, textRight, textCentre, width, fitFont, fitText, drawMessage, chip, ring, glyph, msgPx: R.msg.w - 4, SCREEN_W, SCREEN_H });
+  const drawMessageUI = (f, lines, opts = null) => UI_HOOK.run(() => drawMessage(f, lines, opts));   // [darkui] the message box is a UI piece
+  return Object.freeze({ text, textRight, textCentre, width, fitFont, fitText, drawMessage: drawMessageUI, chip, ring, glyph, msgPx: R.msg.w - 4, SCREEN_W, SCREEN_H });
 }

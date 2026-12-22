@@ -89,9 +89,10 @@
 // 1.1.48 = OPTIONS' BAG UI DARK (the hack's dark bag screen, read from the ROM) and OW SPEED 1x..4x (R held: 1x).
 // 1.1.49 = VOLTORB FLIP: the Goldenrod Game Corner's tables play SoulGold's game (boards, scoring and levels from the ROM).
 // 1.1.50 = OPTIONS' SURF MUSIC (the ROM's surf songs on the water) and BATTLE INTRO (OFF skips the wild battle's transition).
+// 1.1.51 = OPTIONS' UI DARK on every screen (js/dark_ui.js): windows, menus, panels, message boxes and their letters; the bag keeps its ROM dark art.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.50';
+export const GAME_VERSION = '1.1.51';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

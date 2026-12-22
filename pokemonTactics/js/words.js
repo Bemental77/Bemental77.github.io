@@ -445,9 +445,9 @@ export const WORDS = Object.freeze({
   surfMusOff: 'SURF MUSIC OFF',
   bIntroOn: 'BATTLE INTRO ON',            // [bintro] SoulGold's BATTLE INTRO (the overworld's wild battle transition)
   bIntroOff: 'BATTLE INTRO OFF',
-  bagLight: 'BAG UI LIGHT',               // [bagdark] SoulGold's Battle/Bag UI: the bag's screen LIGHT / DARK
-  bagDark: 'BAG UI DARK',
-  guideDark: 'Light uses the standard Bag screen. Dark uses the dark Bag screen.',
+  bagLight: 'UI LIGHT',                   // [bagdark] [darkui] SoulGold's Battle/Bag UI LIGHT / DARK, on every screen
+  bagDark: 'UI DARK',
+  guideDark: 'Dark uses dark windows, menus, panels and message boxes on every screen, and the dark Bag screen.',
   guideHint: 'SELECT: HELP',              // [optguide] the guide: SELECT opens it; the site's own rows' lines
   guideControls: 'Sets which keys and touch buttons do what.',
   guideSpeed: 'Sets how fast battles on the map play out.',
