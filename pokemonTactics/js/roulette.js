@@ -197,13 +197,13 @@ export function relAngle(G, a) { if (G.wheelAngle > a) { let r = 360 - G.wheelAn
 const slotUnder = (G, B) => Math.trunc(f(relAngle(G, B.sAngle)) / f(DEG));
 function toMidpoint(G, B) { const a = relAngle(G, B.sAngle) % DEG; return a === MID ? 0 : a >= MID ? DEG - 1 + MID - a : MID - a; }
 /** one frame of the rolling ball -> the slot it lands in, or -1 */
-function rollBall(tab, G, rnd) {
+function rollBall(tab, G, rnd, ev = []) {
   const B = G.ball, T = tab.tables[G.table];
   switch (B.st) {
     case 'start': ballPos(B); B.st = 'fast'; return -1;
     case 'fast':
       ballPos(B); if (B.dist > 60) return -1;
-      B.fall = f(-f(f(20) / f(B.med))); B.accel = f(f(f(1) - B.speed) / f(B.med)); B.st = 'med'; return -1;
+      B.fall = f(-f(f(20) / f(B.med))); B.accel = f(f(f(1) - B.speed) / f(B.med)); B.st = 'med'; ev.push({ type: 'rouletteDrop', sound: 'SE-ROULETTE-BALL2' }); return -1;
     case 'med':
       ballPos(B); if (B.dist > 40) return -1;
       B.fall = f(-f(f(4) / f(B.slow))); B.accel = f(-f(B.speed / f(B.slow))); B.st = 'slow'; return -1;
@@ -216,6 +216,7 @@ function rollBall(tab, G, rnd) {
     case 'land': {
       ballPos(B); B.slot = slotUnder(G, B);
       if (!(tab.slots[B.slot].flag & G.hitFlags)) return B.slot;
+      ev.push({ type: 'rouletteBounce', sound: 'SE-BALL-BOUNCE-1' });
       const right = rnd() & 1;                                         // the space is taken: it bounces toward a neighbour
       let to;
       if (right) { B.speed = f(0); to = B.stuckSlot = (B.slot + 1) % SLOTS; }
@@ -234,7 +235,7 @@ function rollBall(tab, G, rnd) {
       if (B.n-- === 16) B.fall = f(B.fall * f(-1));
       if (B.n !== 0) return -1;
       if (!B.still) return B.to;                                       // it falls into the free neighbour
-      stuck(tab, G, rnd); return -1;
+      ev.push({ type: 'rouletteBounce', sound: 'SE-BALL-BOUNCE-1' }); stuck(tab, G, rnd); return -1;
     case 'rescue':                                                     // Shroomish or Taillow carries the stuck ball (site: a fixed wait)
       if (--B.wait <= 0) return B.to;
       return -1;
@@ -280,17 +281,17 @@ export function roulettePress(G, tab, action, rnd) {
     case 'short': if (wantKey(action)) { G.v8004 = 1; G.done = true; ev.push({ type: 'rouletteEnd' }); } break;
     case 'grid': {
       const dir = ['up', 'down', 'left', 'right'].indexOf(action);
-      if (dir >= 0) { G.sel = moveSel(G.sel, dir); ev.push({ type: 'rouletteMove', sel: G.sel }); break; }
+      if (dir >= 0) { const was = G.sel; G.sel = moveSel(G.sel, dir); if (G.sel !== was) ev.push({ type: 'rouletteMove', sel: G.sel, sound: 'SE-SELECT' }); break; }
       if (action !== 'a') break;
-      if (G.hitFlags & tab.grid[G.sel].flag) { ev.push({ type: 'rouletteBoo' }); break; }
+      if (G.hitFlags & tab.grid[G.sel].flag) { ev.push({ type: 'rouletteBoo', sound: 'SE-BOO' }); break; }
       G.bet = G.sel; G.mult = multiplier(tab, G, G.bet); G.coins = Math.max(0, G.coins - G.minBet);
       G.wheelDelay = G.minBet === 1 ? 1 : 0; G.wheelTimer = 0; G.phase = 'out'; G.t = 0;
-      ev.push({ type: 'rouletteBet', sel: G.bet, mult: G.mult });
+      ev.push({ type: 'rouletteBet', sel: G.bet, mult: G.mult, sound: 'SE-SHOP' });
       break;
     }
     case 'landed': if (action === 'a' && G.t <= 60) G.t = 60; break;
     case 'result': case 'paid': case 'cleared': case 'full':
-      if (wantKey(action)) next(tab, G, ev);
+      if (wantKey(action)) { ev.push({ type: 'rouletteNext', sound: 'SE-SELECT' }); next(tab, G, ev); }   // StartTaskAfterDelayOrInput's key
       break;
     case 'keep':                                                       // "Keep playing?" (YES first)
       if (action === 'up' || action === 'down') G.cur ^= 1;
@@ -329,23 +330,24 @@ export function rouletteTick(G, tab, rnd) {
   spinWheel(G);
   G.t++;
   switch (G.phase) {
-    case 'out': if (G.t > 33) { initBall(tab, G, rnd); G.ballNum++; G.totalBalls++; G.phase = 'roll'; G.t = 0; ev.push({ type: 'rouletteRoll' }); } break;
+    case 'out': if (G.t > 33) { initBall(tab, G, rnd); G.ballNum++; G.totalBalls++; G.phase = 'roll'; G.t = 0; ev.push({ type: 'rouletteRoll', sound: 'SE-ROULETTE-BALL' }); } break;
     case 'roll': {
-      const s = rollBall(tab, G, rnd);
+      const s = rollBall(tab, G, rnd, ev);
       if (s >= 0) {
         const B = G.ball; B.landed = true; B.slot = s; B.wheel = (relAngle(G, B.sAngle) - (relAngle(G, B.sAngle) % DEG)) + 15;
         G.landed.push(B.wheel);                                        // the ball stays in its slot, turning with the wheel
         const sq = recordHit(tab, G, s);
         G.won = isHit(sq, G.bet); G.phase = 'landed'; G.t = 0;
         if (G.won) { G.consecutive++; G.best = Math.max(G.best, G.consecutive); } else G.consecutive = 0;
-        ev.push({ type: 'rouletteLand', slot: s, square: sq, won: G.won });
+        ev.push({ type: 'rouletteLand', slot: s, square: sq, won: G.won, sound: 'SE-BRIDGE-WALK' });
       }
       break;
     }
     case 'landed': if (G.t > 60) { G.phase = 'show'; G.t = 0; } break;
-    case 'show': if (G.t > 32 + (G.won ? 121 : 61) + 30) { G.phase = 'result'; G.result = G.won ? (G.mult === MULT[MULT.length - 1] ? 2 : 1) : 0; ev.push({ type: G.won ? 'rouletteHit' : 'rouletteMiss', jackpot: G.result === 2 }); } break;
+    case 'show': if (G.t > 32 + (G.won ? 121 : 61) + 30) { G.phase = 'result'; G.result = G.won ? (G.mult === MULT[MULT.length - 1] ? 2 : 1) : 0; ev.push({ type: G.won ? 'rouletteHit' : 'rouletteMiss', jackpot: G.result === 2, ...(G.won ? { fan: G.result === 2 ? 'MUS-SLOTS-JACKPOT' : 'MUS-SLOTS-WIN' } : { sound: 'SE-FAILURE' }) }); } break;
     case 'pay':                                                        // a coin every 4 frames (Task_GivePayout)
       if (G.t % 4 === 1) {
+        ev.push({ type: 'rouletteCoin', sound: 'SE-PIN' });
         G.coins++;
         if (G.coins >= MAX_COINS) { G.coins = MAX_COINS; G.payout = 0; } else G.payout--;
       }

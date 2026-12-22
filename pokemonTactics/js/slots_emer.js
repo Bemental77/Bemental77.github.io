@@ -349,7 +349,7 @@ function startSpin(tab, G, rnd, ev) {                                 // SLOTTAS
   if (G.rtLeft) G.speed = rtSpeed(tab, G, rnd);
   ev.push({ type: 'slotSpin', bet: G.bet });
 }
-function betCoin(tab, G, ev) { lightBet(SH(G), tab.show, G.bet, true); G.coins--; G.bet++; ev.push({ type: 'slotBet', bet: G.bet }); }
+function betCoin(tab, G, ev) { lightBet(SH(G), tab.show, G.bet, true); G.coins--; G.bet++; ev.push({ type: 'slotBet', bet: G.bet, sound: 'SE-SHOP' }); }
 
 /* ---- the pays (SELECT: the info box; its fades, the ROM's payout picture and its REEL TIME words; B or SELECT goes back) ---- */
 function infoStep(tab, G) {
@@ -377,7 +377,7 @@ export function slotPressEmer(G, tab, action, rnd) {
       if (action === 'r') {
         if (G.coins - (MAX_BET - G.bet) >= 0) {
           for (let i = G.bet; i < MAX_BET; i++) lightBet(SH(G), tab.show, i, true);
-          G.coins -= MAX_BET - G.bet; G.bet = MAX_BET; ev.push({ type: 'slotBet', bet: G.bet }); G.phase = 'start';
+          G.coins -= MAX_BET - G.bet; G.bet = MAX_BET; ev.push({ type: 'slotBet', bet: G.bet, sound: 'SE-SHOP' }); G.phase = 'start';
         } else G.phase = 'need3';
         break;
       }
@@ -395,12 +395,12 @@ export function slotPressEmer(G, tab, action, rnd) {
       if (action === 'a' && G.reel < 3 && G.moving[G.reel] && !G.stopping[G.reel] && G.t >= 30) {
         decideStop(tab, G, G.reel); G.stopping[G.reel] = true; G.shakeT[G.reel] = 0;
         pressButton(SH(G), G.reel);
-        ev.push({ type: 'slotStop', reel: G.reel });
+        ev.push({ type: 'slotStop', reel: G.reel, sound: 'SE-CONTEST-PLACE' });
       }
       break;
     case 'pay':
       if (action === 'a') G.fast = true;
-      if (action === 'start' && G.pay && G.pay.st === 'give') { G.coins = Math.min(MAX_COINS, G.coins + G.payout); G.payout = 0; }
+      if (action === 'start' && G.pay && G.pay.st === 'give') { G.coins = Math.min(MAX_COINS, G.coins + G.payout); G.payout = 0; ev.push({ type: 'slotCoin', sound: 'SE-PIN', quiet: 'fanfare' }); }
       break;
     case 'quit':                                                      // SLOTTASK_HANDLE_QUIT_INPUT
       if (action === 'up' || action === 'down') G.cur ^= 1;
@@ -476,7 +476,7 @@ function rtTick(tab, G, rnd, ev) {
         R.ph = 'clear';
         if (!R.draw) { R.t2 = 0xa0; rtPikaAnim(S, 5); }
         else { R.t2 = 0xc0; rtPikaAnim(S, 4, true); if (G.bolts) { resetBolts(S); G.bolts = 0; } }   // the POWER meter empties, a cell each 20 frames
-        ev.push({ type: R.draw ? 'slotReelTimeWin' : 'slotReelTimeLose', spins: R.draw });
+        ev.push({ type: R.draw ? 'slotReelTimeWin' : 'slotReelTimeLose', spins: R.draw, fan: R.draw ? 'MUS-SLOTS-WIN' : 'MUS-TOO-BAD' });
       }
       break;
     case 'clear': if ((R.t2 === 0 || --R.t2 === 0) && !S.bolt.busy) R.ph = 'close'; break;   // ReelTime_WaitClearPikaPower
@@ -498,7 +498,7 @@ function rtTick(tab, G, rnd, ev) {
       else if (G.pix[0] % ROW === 0 && (++R.t3 & 7) === 0) G.speed >>= 1;
       break;
     case 'endSuccess': if (sceneDone(S)) { rtEnd(S); G.rt = null; } break;
-    case 'explode': rtExplode(S); R.ph = 'waitExplode'; R.quake = 4; R.t1 = 0; ev.push({ type: 'slotBlast' }); break;   // ReelTime_ExplodeMachine
+    case 'explode': rtExplode(S); R.ph = 'waitExplode'; R.quake = 4; R.t1 = 0; ev.push({ type: 'slotBlast', sound: 'SE-M-EXPLOSION', fan: 'MUS-TOO-BAD' }); break;   // ReelTime_ExplodeMachine
     case 'waitExplode':                                               // ReelTime_WaitExplode: the screen shakes
       W.offY = R.quake; W.vofs = R.quake;
       if (R.t1 & 1) R.quake = -R.quake;
@@ -573,18 +573,18 @@ export function slotTickEmer(G, tab, rnd) {
     }
   }
   // the payout task (PayoutTask_*), the Reel Time task (Task_ReelTime): after the reels (their task runs first)
-  if (G.pay) payStep(G, S);
+  if (G.pay) payStep(G, S, ev);
   if (G.rt) rtTick(tab, G, rnd, ev);
   showTick(S, T, G);
   return ev;
 }
 
 /** PayoutTask_Init / _GivePayout / _Free */
-function payStep(G, S) {
+function payStep(G, S, ev) {
   const P = G.pay;
-  if (P.st === 'init') { if (linesDoneFlashing(S)) P.st = G.payout === 0 ? 'free' : 'give'; else return; if (P.st === 'free') return payStep(G, S); return; }
+  if (P.st === 'init') { if (linesDoneFlashing(S)) P.st = G.payout === 0 ? 'free' : 'give'; else return; if (P.st === 'free') return payStep(G, S, ev); return; }
   if (P.st === 'give') {
-    if (!P.timer--) { G.payout--; if (G.coins < MAX_COINS) G.coins++; P.timer = G.fast ? 4 : 8; }
+    if (!P.timer--) { ev.push({ type: 'slotCoin', sound: 'SE-PIN', quiet: 'fanfare' }); G.payout--; if (G.coins < MAX_COINS) G.coins++; P.timer = G.fast ? 4 : 8; }
     if (G.payout <= 0) { G.payout = 0; P.st = 'free'; }
     return;
   }
@@ -616,5 +616,5 @@ function settle(tab, G, ev) {
     if (m & sevens) { G.rtLeft = 0; G.rtUsed = 0; G.lucky = !!(m & (1 << MATCH.BLUE_7)); }
   }
   if (m & (1 << MATCH.POWER) && G.bolts < MAX_BOLTS) { G.bolts++; addBolt(S); }
-  ev.push({ type: 'slotWin', coins: w.payout, matches: m, big: !!(m & sevens), reg: !(m & sevens) && !!(m & (1 << MATCH.MIXED_7)) });
+  ev.push({ type: 'slotWin', coins: w.payout, matches: m, big: !!(m & sevens), reg: !(m & sevens) && !!(m & (1 << MATCH.MIXED_7)), fan: m & (sevens | (1 << MATCH.MIXED_7)) ? 'MUS-SLOTS-JACKPOT' : 'MUS-SLOTS-WIN' });
 }

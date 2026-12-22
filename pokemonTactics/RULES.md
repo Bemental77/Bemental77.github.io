@@ -1625,7 +1625,8 @@ From v1.1.65 the machine is drawn with the ROM's own pictures and keeps the ROM'
 | Coins | at most 9,999 ("You've got 9,999 COINS.") | ROM |
 | The seat's machine | the ROM adds a saved number from a part of Emerald the Johto story never shows; here it is 0, so each seat keeps one machine | **site choice** |
 | Reel Time's window | from v1.1.66 the ROM's own: the window slides in a column at a time with Pikachu, the machine (its antennae, its number reel, the gap), the shadows; Pikachu charges faster as the numbers slow, the bolts and the aura flash by the ROM's delays; Pikachu cheers or falls over; the machine may blow up (the screen shakes, the ducks circle, the broken machine smokes until the ROM's smoke has grown and faded) and the window slides out; every step keeps the ROM's own timing | ROM (the Reel Time tasks, sprites and pictures) |
-| Not yet as the ROM | there are no sounds yet (the reels, the stops, the wins, the jackpot fanfare, the Reel Time music); the payout's coins come every 9 frames, every 5 after A is pressed (the ROM: while A is held); the mosaic is drawn from each sprite's corner, not the screen's | **site choice** |
+| The sounds | from v1.1.67 the ROM's own, found by their names in the ROM: a coin bet SE-SHOP, a stop SE-CONTEST-PLACE, each coin paid SE-PIN (not while a fanfare plays), a win MUS-SLOTS-WIN, a 7s win MUS-SLOTS-JACKPOT; Reel Time plays MUS-ROULETTE until Pikachu reacts, then MUS-SLOTS-WIN or MUS-TOO-BAD; the blast SE-M-EXPLOSION | ROM (the slot tasks' PlaySE / PlayFanfare / PlayNewMapMusic) |
+| Not yet as the ROM | START's quick payout does not wait for the fanfare to end (the ROM: only once it has); the payout's coins come every 9 frames, every 5 after A is pressed (the ROM: while A is held); the mosaic is drawn from each sprite's corner, not the screen's | **site choice** |
 | Replays | a replay or a headless run plays no slots | **site choice** |
 
 Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
@@ -1647,7 +1648,8 @@ ROM (js/roulette.js); from v1.1.64 it is drawn with the ROM's own pictures. The 
 | The ending | VAR 0x8004 comes back 1 when the case holds less than the wager | ROM (ExitRoulette) |
 | The pictures | the ROM's own: the wheel (its 8bpp background, turned by the wheel's angle as the ROM's affine background) with its twelve Pokemon icons and its centre, the board (its background and the highlight pieces on the choice), the Pokemon and colour headers, the icons of the squares not yet hit, the balls, CREDIT and its digits, the multiplier, the ball counter and the cursor on the square hit, each where the ROM puts it, sliding as the ROM slides them; the backdrop the code's red or green | ROM pictures (roulette.js rouletteArt) |
 | A stuck ball | Shroomish's and Taillow's flights are not drawn: the ball waits, then lands in the slot the ROM chose for it | **site choice** |
-| Not yet as the ROM | the wheel's colour flashes on the choice and on a hit are not drawn; a ball bounced to a free neighbour lands in it without the bounce's own arithmetic; the result's waits (the board's return, the win flash) are the ROM's counts but the fanfares' lengths are not waited for; there are no sounds (the roll, the bounce, the fanfares, the Reel Time music) yet; the helpers in the party are found by their national numbers (285 SHROOMISH, 276 TAILLOW), not read from the ROM's code | **site choice** |
+| The sounds | from v1.1.67 the ROM's own, by their names: the cursor SE-SELECT, a bet SE-SHOP (on a square already hit SE-BOO), the roll SE-ROULETTE-BALL, the drop toward the centre SE-ROULETTE-BALL2, a bounce SE-BALL-BOUNCE-1, the landing SE-BRIDGE-WALK, a hit MUS-SLOTS-WIN (a square: MUS-SLOTS-JACKPOT), a miss SE-FAILURE, each coin paid SE-PIN, A past a message SE-SELECT | ROM (the roulette's PlaySE / m4aSongNumStart / PlayFanfare) |
+| Not yet as the ROM | the wheel's colour flashes on the choice and on a hit are not drawn; a ball bounced to a free neighbour lands in it without the bounce's own arithmetic; the result's waits (the board's return, the win flash) are the ROM's counts but the fanfares' lengths are not waited for; the helpers' flights are not drawn, so their sounds (the throw, the wing flaps, the cries, the fall) are not played either; the helpers in the party are found by their national numbers (285 SHROOMISH, 276 TAILLOW), not read from the ROM's code | **site choice** |
 | Replays | a replay or a headless run plays no roulette | **site choice** |
 
 Test: `node tools/pokemonTactics_roulette_test.mjs`.
@@ -1874,6 +1876,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.64**: the roulette drawn with the ROM's own pictures ("Goldenrod's roulette"; no rule changes).
 - **v1.1.65**: the Goldenrod slot machine drawn with the ROM's own pictures and its own show ("Goldenrod's slot machines"; the info box is one page, as the ROM's).
 - **v1.1.66**: Reel Time's window drawn with the ROM's own pictures and sprites, at its own timing ("Goldenrod's slot machines"; a blown-up machine now smokes as long as the ROM's does).
+- **v1.1.67**: the slot machines' and the roulette's own sounds and fanfares, and Reel Time's music ("Goldenrod's slot machines", "Goldenrod's roulette"; no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
