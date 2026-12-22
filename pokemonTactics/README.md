@@ -848,6 +848,10 @@ checks both and that no other file of the game writes the number.
   both read from the ROM and matched to the running game: each slot's colours for the cursor, a fainted member and a switch, the Poké Balls,
   the gender marks, the HP numbers, every word at the game's own place, BW's see-through windows, and the prompt in the player's FRAME.
   Tests: `node tools/pokemonTactics_party_test.mjs`, `node tools/pokemonTactics_textspeed_test.mjs`.
+- **v1.1.56** (2026-12-22): SoulGold's battle options in OPTIONS, each read from the game's own code and off by default: LEVEL CAPS
+  (NONE / SOFT / HARD: the game's story caps and its EXP cut), TRAINER SCALING and WILD SCALING (trainers and wild Pokémon set by your party's
+  level, as the game sets them) and DIFFICULTY HARD (the game's tougher teams for Gym Leaders, the Elite Four and other bosses).
+  RULES.md "SoulGold's battle options". Test: `node tools/pokemonTactics_battleopts_test.mjs`.
 
 ## v1
 

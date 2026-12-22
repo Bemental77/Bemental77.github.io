@@ -443,6 +443,16 @@ export const WORDS = Object.freeze({
   guideOws: 'Sets how fast the overworld moves. Hold R for 1x.',
   surfMusOn: 'SURF MUSIC ON',             // [surfmus] SoulGold's SURF MUSIC
   surfMusOff: 'SURF MUSIC OFF',
+  lvCapNone: 'LEVEL CAPS NONE',           // [battleopts] SoulGold's battle options (battle_opts.js)
+  lvCapSoft: 'LEVEL CAPS SOFT',
+  lvCapHard: 'LEVEL CAPS HARD',
+  tScaleOff: 'TRAINER SCALING OFF',
+  tScaleOn: 'TRAINER SCALING ON',
+  wScaleOff: 'WILD SCALING OFF',
+  wScaleOn: 'WILD SCALING ON',
+  diffNormal: 'DIFFICULTY NORMAL',
+  diffHard: 'DIFFICULTY HARD',
+  guideDiff: 'Normal uses standard trainer teams. Hard uses tougher teams for Gym Leaders, the Elite Four and other bosses.',
   pstyleHgss: 'PARTY MENU HGSS',          // [party-styles] SoulGold's OPTIONS > Party menu: the two DS-style screens
   pstyleBw: 'PARTY MENU BW',
   guidePstyle: 'HGSS and BW use their respective DS-style layouts wherever the party menu is opened.',

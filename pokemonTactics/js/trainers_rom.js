@@ -33,13 +33,16 @@ export function nameBytes(rom, tid) { return okTid(tid) ? field(rom, rowOf(tid) 
 /** A trainer class's name field: raw bytes up to the first 0xFF (at most CLASS_NAME_MAX). [] for a class outside the table. */
 export function classNameBytes(rom, classId) { return Number.isInteger(classId) && classId >= 0 && classId < CLASS_TABLE.count ? field(rom, CLASS_TABLE.offset + classId * CLASS_TABLE.stride, CLASS_NAME_MAX) : []; }
 
-/** One ROM trainer and its party as the ROM has it, or null (id outside the table, no name, bad party pointer or size, unknown species). */
-export function readTrainer(rom, pack, tid) {
+/** One ROM trainer and its party as the ROM has it, or null (id outside the table, no name, bad party pointer or size, unknown species).
+ *  [battleopts] { hard: true }: the trainer's row in the HARD table, the table's second copy right after the first (SoulGold's difficulty code,
+ *  0x8126038, reads it there); null when that row has no party (the trainer has no hard team). */
+export function readTrainer(rom, pack, tid, { hard = false } = {}) {
   if (!rom || !pack || !Array.isArray(pack.species) || !okTid(tid)) return null;
-  if (rom.length < TRAINER_TABLE.offset + TRAINER_TABLE.stride * TRAINER_TABLE.count) return null;
-  const o = rowOf(tid);
+  const tableEnd = TRAINER_TABLE.offset + TRAINER_TABLE.stride * TRAINER_TABLE.count * (hard ? 2 : 1);
+  if (rom.length < tableEnd) return null;
+  const o = rowOf(tid) + (hard ? TRAINER_TABLE.stride * TRAINER_TABLE.count : 0);
   const classId = rom[o + TRAINER_TABLE.classAt];
-  const name = text(nameBytes(rom, tid));
+  const name = text(field(rom, o + TRAINER_TABLE.nameAt, NAME_MAX));
   if (!name) return null;
   const n = rom[o + PARTY.sizeAt], at = ptrOf(rom, o + PARTY.ptrAt);
   if (n < 1 || n > 6 || at < 0 || at + n * PARTY.stride > rom.length) return null;

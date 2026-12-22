@@ -526,6 +526,8 @@ function validBattle(pack, run, b, storyLen0, world0) {
   if (b.deploy.length > cap) return false;
   if (!isInt(b.seed, 0, 0xffffffff) || !Array.isArray(b.commands) || !b.commands.every((c) => c && typeof c === 'object' && typeof c.t === 'string')) return false;
   if (!Array.isArray(b.roster) || b.roster.length !== b.deploy.length || !b.roster.every((m) => okMember(pack, m))) return false;
+  // [battleopts] what a trainer battle's trainers were built with (campaign.js battleOf): { seed, stat? (the party level), hard? }
+  if (b.lvs !== undefined && !(b.lvs && typeof b.lvs === 'object' && isInt(b.lvs.seed, 0, 0xffffffff) && (b.lvs.stat === undefined || isInt(b.lvs.stat, 1, 100)) && (b.lvs.hard === undefined || b.lvs.hard === 1))) return false;
   if (world && !world.ids.includes(b.node)) return false;
   if (b.kind === 'trainer') return b.stage === -1 && validTrainerSpec(b.trainer);     // (schema 8, ow-sight)
   if (b.kind === 'wild') {
