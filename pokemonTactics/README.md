@@ -869,6 +869,11 @@ checks both and that no other file of the game writes the number.
   nothing, or the two items swapped, each with the game's own line). The Custom screen now shows held items as the game does (its own mark
   on the row, the item's icon beside "Held Item") and its lines in its own dark box. Lines name the Pokémon by its nickname, as the game does.
   Tests: `node tools/pokemonTactics_party_test.mjs`, `node tools/pokemonTactics_field_test.mjs`.
+- **v1.1.60** (2026-12-22): the last two of SoulGold's OPTIONS rows that mean something here, both OFF by default. UI ANIMATIONS: the
+  START menu slides in from the right and a conversation's box rises from below the screen, frame by frame as the game does it. FOLLOWERS:
+  your first Pokémon with HP walks behind you in the overworld, in its own sprite from the ROM, a tile behind and turning every corner after
+  you (SoulGold's zones; the Kanto zone's ROM has no follower sprites). RULES.md "UI animations and followers". Tests:
+  `node tools/pokemonTactics_uianim_test.mjs`, `node tools/pokemonTactics_follow_test.mjs`.
 
 ## v1
 

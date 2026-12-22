@@ -94,10 +94,10 @@ export function makeHelpers(ui, say = () => {}) {
     }
     return out;
   })();
-  /** opts: { more: the ROM arrow after the last line (the box waits for A), tick, who: the speaker's name on a ROM window plate over the box,
+  /** opts: { more: the ROM arrow after the last line (the box waits for A), tick, who: the speaker's name on a ROM window plate over the box, slide,
    *  top: the box at the TOP of the picture (the speaker stands where the bottom box would cover them) }. */
   function drawMessage(f, lines, opts = null) {
-    const o = opts || {}, by = o.top ? 0 : 112, dy = by - 112;
+    const o = opts || {}, by = (o.top ? 0 : 112) + (o.slide | 0), dy = by - 112;   // [uianim] slide: the box this far below its place (UI ANIMATIONS)
     f.blit(240, 48, boxRGBA, 0, by);
     f.rect(R.msg.x, R.msg.y + dy, R.msg.w, R.msg.h, TEXT.white);
     const ls = lines || [];

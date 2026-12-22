@@ -1718,7 +1718,17 @@ trainers and wild Pokémon, whatever the options say later.
 
 Left out, with why: BATTLE STYLE SHIFT / SET (a free switch when a foe faints: every member fights on the map, nobody waits to switch in);
 TRAINER FORMAT DEFAULT / SINGLES / DOUBLES (no singles or doubles on a map); BATTLE SPEED (the site's own SPEED row already sets it); FAST
-MEGAS and FAST WEATHER (the battles here have no Mega Evolution and no weather); UI ANIMATIONS and FOLLOWERS (not battle options; not built yet).
+MEGAS and FAST WEATHER (the battles here have no Mega Evolution and no weather); UI ANIMATIONS and FOLLOWERS (not battle options: built in
+v1.1.60, below).
+
+## UI animations and followers (2026-12-22, v1.1.60; owner: "everything!!!!")
+
+Two more of SoulGold's OPTIONS rows, each OFF by default (today's screens), each with the ROM's own guide line (SELECT).
+
+| Row | ON | Source |
+|---|---|---|
+| UI ANIMATIONS (after BATTLE INTRO) | The overworld's START menu slides in from the right, x 42, 30, 21, 21, 9, 5, 3, 1 px right of its place on its first eight frames, and out again on B (3, 9, 9, 21, then gone); a conversation's box rises from below the screen (28, 20, 14, 9, 6, 3, 3, 1 px low, no words yet) and sinks with its last words when it ends (2, 14, 28, then gone). | the running game, frame by frame |
+| FOLLOWERS (after LEVEL CAPS) | The first party member with HP walks a tile behind the player in its ROM follower sprite (the species' own overworld pictures; female pictures where the ROM has them). It takes the tile the player leaves, a step with each of the player's, so it turns every corner after the player; after a warp it waits, unseen, on the player's tile until the player walks off; hidden on water (surfing) and while the player is hidden. The SoulGold zones only: the Kanto zone's ROM (Ultra Violet) has no follower sprites. The follower is not an obstacle and cannot be talked to (the game's follower emotes and lines are not built). | ROM sprites; the trail as the running game shows it |
 
 ## Versions
 
@@ -1787,6 +1797,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.57**: OPTIONS' PARTY MENU: SoulGold's third style, CUSTOM ("The screen" in the party table; no rule changes).
 - **v1.1.58**: THE POKéGEAR'S MAP, DEXNAV AND TROPHIES ("The Pokégear"; no rule changes in battle).
 - **v1.1.59**: the party menu's Pokédex and Move ("The party menu"; held items move between members, no rule changes in battle).
+- **v1.1.60**: OPTIONS' UI ANIMATIONS and FOLLOWERS ("UI animations and followers"; both OFF by default, no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
