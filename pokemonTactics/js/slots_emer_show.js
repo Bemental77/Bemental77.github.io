@@ -28,8 +28,16 @@ export const SLOT_SHOW_ROM = Object.freeze({
     linePalOffs: 0xf393c0, betLines: 0xf393fc, linesPerBet: 0xf393f8, litPals: 0xf39404, lightPals: 0xf390d0, shinePals: 0xf392f8,
     pikaTiles: 0xf390dc, buttonOffs: 0xf390ba, boltAffine: 0xf39b18,   // the bolt's affine animations (one: its spin)
    
+    // Reel Time (its window, Pikachu, the machine and their sprites): their animation tables, the smoke's growth, the pieces' tables
+    rt: Object.freeze({ pikaAnims: 0xf39430, numAnims: 0xf39bc8, boltAnims: 0xf39bc4, explAnims: 0xf39bc0, duckAnims: 0xf39be0, smokeAffine: 0xf39b6c,
+      pikaAnimIds: 0x23e180 /* the code's literal {1, 1, 2, 2} */, boltDelays: 0xf39308, auraDelays: 0xf39310 }),
     art: Object.freeze({ menuGfx: 0x6621b4, menuPal: 0x662c5c, menuPals: 5, unkPal: 0xf39560, menuMap: 0x661cb4, infoMap: 0x6617b4, reelBg: 0x65f030,
-      digGfx: 0x660290, sheets: 0xf39ff8, sprPals: 0xf395bc, bolt: 0x65fff0, symTag: 0, numTag: 7 }) }),
+      digGfx: 0x660290, sheets: 0xf39ff8, sprPals: 0xf395bc, bolt: 0x65fff0, symTag: 0, numTag: 7,
+      // Reel Time: its picture (compressed: Pikachu's five frames, the machine's antennae, the machine, the broken machine), its window's
+      // tilemap (11 rows x 20), its sprites' frame tables (in their templates) and piece tables
+      rtGfx: 0xf3a0a8, rtWindow: 0xf39e40, rtTemplates: Object.freeze({ num: [0xf39448, 6], shadow: [0xf39460, 1], gap: [0xf39480, 1], bolt: [0xf39390, 2],
+        aura: [0xf393a8, 1], explosion: [0xf393e0, 2], duck: [0xf3923c, 1], smoke: [0xf39268, 1] }),
+      rtPieces: Object.freeze({ antennae: 0xf39418, machine: 0xf39420, broken: 0xf39260, shadow: 0xf39478, gap: 0xf39498 }) }) }),
 });
 export const DIG = Object.freeze({ INSERT_BET: 0, STOP_REEL: 1, WIN: 2, LOSE: 3, REEL_TIME: 4, BONUS_REG: 5, BONUS_BIG: 6 });
 const ROLES = 35, TEMPLATES = 26, SCENES = 7, EMPTY = 25, A_BUTTON = 5;
@@ -87,7 +95,30 @@ export function readSlotShow(rom, S) {
   const ba = ptr(rom, S.boltAffine);
   for (let i = 0; i < 16 && ba >= 0; i++) { const o = ba + 8 * i; if (u16(rom, o) === 0x7fff) break; bolt.push({ rot: (rom[o + 4] << 24) >> 24, dur: rom[o + 5] }); }
   if (!bolt.length) return null;
-  return { coords, cbs, scenes, anims, linePalOffs, betLines, linesPerBet, pikaTiles, buttonOffs, bolt };
+  const rt = readRt(rom, S.rt); if (!rt) return null;
+  return { coords, cbs, scenes, anims, linePalOffs, betLines, linesPerBet, pikaTiles, buttonOffs, bolt, rt };
+}
+
+/** Reel Time's tables: its sprites' animations (Pikachu's six, the numbers' six, the bolt's, the explosion's, the ducks'), the smoke's growth
+ *  (an affine animation: frames, a loop), Pikachu's animation and the bolts' and the aura's delays by speed */
+function readRt(rom, X) {
+  if (!X) return null;
+  const table = (a, n) => { const out = []; for (let k = 0; k < n; k++) { const p = ptr(rom, a + 4 * k); if (p < 0) return null; out.push(readAnim(rom, p)); } return out; };
+  const pika = table(X.pikaAnims, 6), nums = table(X.numAnims, 6), bolt = table(X.boltAnims, 1), expl = table(X.explAnims, 1), duck = table(X.duckAnims, 1);
+  if (!pika || !nums || !bolt || !expl || !duck) return null;
+  const sa = ptr(rom, X.smokeAffine); if (sa < 0) return null;
+  const smoke = [];
+  for (let i = 0; i < 16; i++) {
+    const o = sa + 8 * i, t = s16(rom, o);
+    if (t === 0x7fff) { smoke.push({ end: true }); break; }
+    if (t === 0x7ffd) { smoke.push({ loop: s16(rom, o + 2) }); continue; }
+    if (t === 0x7ffe) { smoke.push({ jump: s16(rom, o + 2) }); break; }
+    smoke.push({ x: t, y: s16(rom, o + 2), rot: (rom[o + 4] << 24) >> 24, dur: rom[o + 5] });
+  }
+  const pikaIds = Array.from(rom.subarray(X.pikaAnimIds, X.pikaAnimIds + 4));
+  const boltDelays = [0, 1, 2, 3].map((i) => s16(rom, X.boltDelays + 2 * i)), auraDelays = [0, 1, 2, 3].map((i) => s16(rom, X.auraDelays + 2 * i));
+  if (pikaIds.some((v) => v > 5) || boltDelays.some((v) => v <= 0) || auraDelays.some((v) => v <= 0)) return null;
+  return { pika, nums, bolt, expl, duck, smoke, pikaIds, boltDelays, auraDelays };
 }
 
 /* ---- the sine table (gSineTable: 256 steps of a turn, 256 at the peak) ---- */
@@ -99,7 +130,7 @@ export function showNew() {
   return { scene: -1, spr: [], win: { l: 0, r: 240, t: 0, b: 160, obj: true }, shine: -1, mosaic: 0,
     lit: [false, false, false, false, false], flash: [0, 1, 2, 3, 4].map(() => ({ on: false, full: 0, delay: 0, color: 0, incr: 0, orig: false })),
     lights: null, lightPal: -1, bolt: { st: 'idle', n: 0, t: 0, spr: null, busy: false }, meter: 0, meterOn: true, btn: [-1, -1, -1],
-    fade: null, fadeY: { bg: 0, obj: 0 }, map: 'menu', bg3: true, infoText: false };
+    fade: null, fadeY: { bg: 0, obj: 0 }, map: 'menu', bg3: true, infoText: false, rt: null };
 }
 
 /* ---- the screen's fades (BeginNormalPaletteFade / UpdateNormalPaletteFade: 2 levels a frame pair, the BG palettes, then the OBJ ones) ---- */
@@ -334,13 +365,127 @@ function boltSpriteStep(B, T) {
 export function pressButton(S, reel) { S.btn[reel] = 0; }
 function buttonStep(S) { for (let r = 0; r < 3; r++) if (S.btn[r] >= 0) { if (++S.btn[r] > 12) S.btn[r] = -1; } }
 
+/* ---- Reel Time's window and sprites (ReelTime_*, CreateReelTime*Sprite(s), their routines) ---- */
+// the window: BG1's tilemap rows 4-14 (a 20-column picture), scrolled by BG1HOFS / VOFS; the sprites that move with the window use
+// gSpriteCoordOffsetX / Y (`coord`)
+function rtSprite(kind, x, y, sub, extra = {}) {
+  return { kind, x, y, x2: 0, y2: 0, sub, inv: false, hf: false, vf: false, coord: false, anim: animNew(), d: [0, 0, 0, 0, 0, 0, 0, 0], ...extra };
+}
+export function rtShowInit(S) {                                       // ReelTime_Init's pictures: the window's first column, its sprites
+  const W = { offX: 0, offY: 0, hofs: 0, vofs: 0, cols: new Array(32).fill(-1), spr: [], aura: false };
+  W.cols[30] = 0;                                                     // LoadReelTimeWindowTilemap(REG_OFFSET_BG3VOFS = 30, 0)
+  W.spr.push(rtSprite('antennae', 368, 52, 7, { coord: true }), rtSprite('machine', 368, 84, 7, { coord: true }), rtSprite('pika', 280, 80, 1, { coord: true }));
+  for (let i = 0; i < 3; i++) { const n = rtSprite('num', 368, 0, 10, { coord: true }); n.d[7] = 20 * i; W.spr.push(n); }
+  W.spr.push(rtSprite('shadow', 368, 100, 9, { coord: true, id: 0 }), rtSprite('shadow', 288, 104, 4, { coord: true, id: 1 }), rtSprite('gap', 368, 76, 11, { coord: true }));
+  S.rt = W;
+}
+const rtKill = (W, ...kinds) => { W.spr = W.spr.filter((s) => !kinds.includes(s.kind)); };
+export function rtCol(S, bgCol, col) { if (S.rt) S.rt.cols[bgCol & 31] = col; }
+export function rtClearCol(S, bgCol) { if (S.rt) S.rt.cols[bgCol & 31] = -1; }
+export function rtStartBolts(S) {                                     // CreateReelTimeBoltSprites + CreateReelTimePikachuAuraSprites
+  const W = S.rt; if (!W) return;
+  const a = rtSprite('bolt', 152, 32, 5, { hf: true }); a.d[0] = 8; a.d[1] = -1; a.d[2] = -1; a.d[7] = 32;
+  const b = rtSprite('bolt', 184, 32, 5); b.d[1] = 1; b.d[2] = -1; b.d[7] = 32;
+  const l = rtSprite('aura', 72, 80, 3); l.d[0] = 1; l.d[5] = 0; l.d[6] = 16; l.d[7] = 8;
+  const r = rtSprite('aura', 104, 80, 3, { hf: true });
+  W.spr.push(a, b, l, r);
+}
+export function rtSetDelays(S, bolt, aura) {
+  const W = S.rt; if (!W) return;
+  if (bolt !== null) W.spr.filter((s) => s.kind === 'bolt').forEach((s) => { s.d[7] = bolt; });
+  const l = W.spr.find((s) => s.kind === 'aura' && s.d[0]); if (l && aura !== null) l.d[7] = aura;
+}
+export function rtPikaAnim(S, n, restart = false) { const p = S.rt && S.rt.spr.find((s) => s.kind === 'pika'); if (p) { if (restart) startAnim(p.anim, n); else startAnimIfDifferent(p.anim, n); } }
+export function rtEndBolts(S) { const W = S.rt; if (!W) return; rtKill(W, 'bolt', 'aura'); W.aura = false; }   // the aura's colour back
+export function rtExplode(S) {                                        // ReelTime_ExplodeMachine
+  const W = S.rt; if (!W) return;
+  rtKill(W, 'antennae', 'machine', 'gap', 'num', 'bolt', 'aura'); W.aura = false;
+  W.spr.push(rtSprite('explosion', 168, 80, 6));
+  const sh = W.spr.find((s) => s.kind === 'shadow' && s.id === 0); if (sh) sh.inv = true;
+  rtPikaAnim(S, 5);
+}
+export function rtAfterBlast(S) {                                     // the explosion gone: the ducks, the broken machine, the smoke
+  const W = S.rt; if (!W) return;
+  rtKill(W, 'explosion');
+  [0, 0x40, 0x80, 0xc0].forEach((a) => { const d = rtSprite('duck', 80 - W.offX, 68, 0, { coord: true }); d.d[0] = a; W.spr.push(d); });
+  W.spr.push(rtSprite('broken', 168 - W.offX, 80, 7, { coord: true }));
+  W.spr.push(rtSprite('smoke', 168, 60, 8, { aff: { begin: true, idx: 0, delay: 0, loop: 0, x: 0x100, y: 0x100, ended: false } }));
+  const sh = W.spr.find((s) => s.kind === 'shadow' && s.id === 0); if (sh) sh.inv = false;
+}
+export const rtSmokeDone = (S) => { const m = S.rt && S.rt.spr.find((s) => s.kind === 'smoke'); return !!(m && m.d[7]); };
+export function rtKillSmoke(S) { if (S.rt) rtKill(S.rt, 'smoke'); }
+export function rtSuccessDone(S) { if (S.rt) rtKill(S.rt, 'pika', 'antennae', 'machine', 'gap', 'num', 'shadow'); }   // ReelTime_DestroySprites
+export function rtEnd(S) { S.rt = null; }                              // the window and its sprites gone
+
+/** the smoke's growth (AffineAnimCmd frames, a loop): BeginAffineAnim / ContinueAffineAnim */
+function affStep(A, L) {
+  const frame = (c) => { if (c.dur) { A.delay = c.dur - 1; A.x += c.x; A.y += c.y; } else { A.x = c.x; A.y = c.y; A.delay = 0; } };
+  if (A.begin) { A.begin = false; A.idx = 0; A.loop = 0; A.ended = false; frame(L[0]); return; }
+  if (A.delay) { A.delay--; const c = L[A.idx]; A.x += c.x; A.y += c.y; return; }
+  for (let guard = 0; guard < 16; guard++) {
+    A.idx++;
+    const c = L[A.idx];
+    if (!c || c.end) { A.ended = true; A.idx--; return; }
+    if (c.loop !== undefined) {
+      if (A.loop) A.loop--; else A.loop = c.loop;
+      if (A.loop) { A.idx--; while (A.idx > 0 && !(L[A.idx - 1] && L[A.idx - 1].loop !== undefined)) A.idx--; A.idx--; }
+      continue;                                                        // ContinueAffineAnim: the next command now
+    }
+    if (c.jump !== undefined) { A.idx = c.jump; frame(L[A.idx]); return; }
+    frame(c); return;
+  }
+}
+/** one frame of Reel Time's sprites: their routines, then their animations */
+function rtSpritesStep(S, T, G) {
+  const W = S.rt, X = T.rt; if (!W) return;
+  for (const s of W.spr) {
+    switch (s.kind) {
+      case 'pika':                                                     // SpriteCB_ReelTimePikachu: the cheer's hop
+        s.x2 = 0; s.y2 = 0;
+        if (s.anim.num === 4) { s.x2 = 8; s.y2 = 8; if ((s.anim.idx !== 0 && s.anim.delay !== 0) || (s.anim.idx === 0 && s.anim.delay === 0)) s.y2 = -8; }
+        break;
+      case 'num': {                                                    // SpriteCB_ReelTimeNumbers
+        const r0 = ((((G.rt ? G.rt.pix : 0) + s.d[7]) & 0xffff) << 16 >> 16) % 40;
+        const pos = 6 - Math.floor((G.rt ? G.rt.pix : 0) / 20), syms = T.rtSyms || [0, 1, 2, 3, 4, 5];   // GetReelTimeSymbol
+        s.y = r0 + 59; startAnimIfDifferent(s.anim, syms[(((pos + Math.trunc(r0 / 20)) % 6) + 6) % 6]);
+        break;
+      }
+      case 'bolt':                                                     // SpriteCB_ReelTimeBolt
+        if (s.d[0] !== 0) { s.d[0]--; s.x2 = 0; s.y2 = 0; s.inv = true; }
+        else { s.inv = false; s.x2 += s.d[1]; s.y2 += s.d[2]; if (++s.d[3] >= 8) { s.d[0] = s.d[7]; s.d[3] = 0; } }
+        break;
+      case 'aura':                                                     // SpriteCB_ReelTimePikachuAura: colour 3 flashes white
+        if (s.d[0] && --s.d[6] <= 0) { W.aura = s.d[5] === 0; s.d[5] = (s.d[5] + 1) & 1; s.d[6] = s.d[7]; }
+        break;
+      case 'explosion': s.y2 = W.offY; break;
+      case 'duck':                                                     // SpriteCB_ReelTimeDuck: round Pikachu
+        s.d[0] = (s.d[0] - 2) & 0xff; s.x2 = Cos(s.d[0], 20); s.y2 = Sin(s.d[0], 6); s.sub = s.d[0] >= 0x80 ? 2 : 0;
+        if (++s.d[1] >= 16) { s.hf = !s.hf; s.d[1] = 0; }
+        break;
+      case 'smoke':                                                    // SpriteCB_ReelTimeSmoke
+        if (s.d[0] === 0) { if (s.aff.ended) s.d[0]++; }
+        else if (s.d[0] === 1) { s.inv = !s.inv; if (++s.d[2] >= 24) { s.d[0]++; s.d[2] = 0; } }
+        else { s.inv = true; if (++s.d[2] >= 16) s.d[7] = 1; }
+        s.d[1] = (s.d[1] & 0xff) + 16; s.y2 -= s.d[1] >> 8;
+        break;
+      default: break;
+    }
+    const anims = s.kind === 'pika' ? X.pika : s.kind === 'num' ? X.nums : s.kind === 'bolt' ? X.bolt : s.kind === 'explosion' ? X.expl : s.kind === 'duck' ? X.duck : null;
+    if (anims) animStep(s.anim, anims);
+    if (s.aff) affStep(s.aff, X.smoke);
+  }
+}
+
 /** What the screen draws of the show (plain data). */
 export function showView(S) {
   if (!S) return null;
   return { scene: S.scene, win: { ...S.win }, shine: S.shine, mosaic: S.mosaic, lit: S.lit.slice(), flash: S.flash.map((F) => (F.on ? F.color : 0)),
     lightPal: S.lightPal, meter: S.meter, meterOn: S.meterOn, btn: S.btn.map((b) => b >= 0), fadeY: { ...S.fadeY }, map: S.map, bg3: S.bg3, infoText: S.infoText,
     bolt: S.bolt.spr ? { x: S.bolt.spr.x, y: S.bolt.spr.y, rot: S.bolt.spr.rot } : null,
-    spr: S.spr.map((s) => ({ tmpl: s.tmpl, x: s.x + s.x2, y: s.y + s.y2, inv: s.inv, sub: s.sub, img: s.anim.img, hf: s.hf !== s.anim.hf, vf: s.vf !== s.anim.vf, mosaic: s.mosaic })) };
+    spr: S.spr.map((s) => ({ tmpl: s.tmpl, x: s.x + s.x2, y: s.y + s.y2, inv: s.inv, sub: s.sub, img: s.anim.img, hf: s.hf !== s.anim.hf, vf: s.vf !== s.anim.vf, mosaic: s.mosaic })),
+    rt: S.rt ? { hofs: S.rt.hofs, vofs: S.rt.vofs, cols: S.rt.cols.slice(), aura: S.rt.aura,
+      spr: S.rt.spr.map((s) => ({ kind: s.kind, x: s.x + s.x2 + (s.coord ? S.rt.offX : 0), y: s.y + s.y2 + (s.coord ? S.rt.offY : 0), sub: s.sub, inv: s.inv,
+        img: s.anim.img, hf: s.hf !== s.anim.hf, vf: s.vf !== s.anim.vf, scale: s.aff ? s.aff.x : 0 })) } : null };
 }
 
 /** One frame of the show, after the game's own tasks (the tasks, then the sprites, then the fade: CB2_SlotMachine). */
@@ -352,6 +497,7 @@ export function showTick(S, T, G) {
   for (const F of S.flash) flashStep(F);
   for (let i = 0; i < S.spr.length; i++) { const s = S.spr[i]; digRoutine(S, s, G); animStep(s.anim, T.anims[s.tmpl] || []); }   // a sprite made now runs now
   boltSpriteStep(S.bolt, T);
+  rtSpritesStep(S, T, G);
   fadeStep(S);
 }
 
@@ -400,6 +546,24 @@ export function slotMachineArt(rom, S = SLOT_SHOW_ROM.emer) {
     }
     tmpl.push({ shape, size, tables, frames: DIG_IMAGES[t].map((o) => dig.subarray(o)) });
   }
-  return { tiles, bgPal, menuMap: map(A.menuMap), infoMap: map(A.infoMap), reelBg: (() => { const t = new Uint8Array(64 * 32); for (let i = 0; i < 64; i++) t.set(rom.subarray(A.reelBg, A.reelBg + 32), 32 * i); return t; })() /* LoadReelBackground: its 32 bytes, 64 times */, litPals, lightPals, shinePals,
+  // Reel Time's pictures
+  const rtg = dec(A.rtGfx); if (!rtg || rtg.length < 0x3600) return null;
+  const rtWindow = []; for (let i = 0; i < 11 * 20; i++) rtWindow.push(u16(rom, A.rtWindow + 2 * i));
+  const rtFrames = {};
+  for (const [k, [t, n]] of Object.entries(A.rtTemplates)) {
+    const it = ptr(rom, t + 12); if (it < 0) return null;
+    const fr = []; for (let i = 0; i < n; i++) { const p = ptr(rom, it + 8 * i); if (p < 0) return null; fr.push(rom.subarray(p, p + u16(rom, it + 8 * i + 4))); }
+    rtFrames[k] = fr;
+  }
+  for (let i = 0; i < 5; i++) (rtFrames.pika = rtFrames.pika || []).push(rtg.subarray(0x800 * i, 0x800 * (i + 1)));   // CreateReelTimePikachuSprite's offsets
+  rtFrames.antennae = [rtg.subarray(0x2800)]; rtFrames.machine = [rtg.subarray(0x2b00)]; rtFrames.broken = [rtg.subarray(0x3000)];
+  const rtPieces = {};
+  for (const [k, t] of Object.entries(A.rtPieces)) {
+    const n = rom[t], pp = ptr(rom, t + 4), pieces = [];
+    for (let j = 0; j < n && pp >= 0; j++) { const o = pp + 4 * j, b = u16(rom, o + 2); pieces.push({ x: (rom[o] << 24) >> 24, y: (rom[o + 1] << 24) >> 24, shape: b & 3, size: (b >> 2) & 3, tile: (b >> 4) & 1023 }); }
+    if (!pieces.length) return null;
+    rtPieces[k] = pieces;
+  }
+  return { rtWindow, rtFrames, rtPieces, tiles, bgPal, menuMap: map(A.menuMap), infoMap: map(A.infoMap), reelBg: (() => { const t = new Uint8Array(64 * 32); for (let i = 0; i < 64; i++) t.set(rom.subarray(A.reelBg, A.reelBg + 32), 32 * i); return t; })() /* LoadReelBackground: its 32 bytes, 64 times */, litPals, lightPals, shinePals,
     sprPal, syms, nums, bolt: rom.subarray(A.bolt, A.bolt + 32), tmpl };
 }

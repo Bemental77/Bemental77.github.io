@@ -984,6 +984,37 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       }
       layer(m3, true);
     }
+    // Reel Time: BG1 its window (the machine's tiles, rows 4-14, scrolled), then its sprites at priority 1 (the lower subpriority on top)
+    const RT = V.rt;
+    if (RT) {
+      for (let Y = 0; Y < 160; Y++) {
+        const by = (Y + RT.vofs) & 255, row = by >> 3; if (row < 4 || row > 14) continue;
+        for (let X = 0; X < 240; X++) {
+          const bx = (X + RT.hofs) & 255, col = RT.cols[bx >> 3]; if (col < 0) continue;
+          const e = A.rtWindow[(row - 4) * 20 + col]; if (e === undefined) continue;
+          const v = tileAt(A.tiles, e & 0x3ff, e & 0x400 ? 7 - (bx & 7) : bx & 7, e & 0x800 ? 7 - (by & 7) : by & 7); if (!v) continue;
+          put(X, Y, bg[(e >> 12) * 16 + v], false);
+        }
+      }
+      const PAL = { pika: 1, antennae: 2, machine: 3, broken: 3, num: 4, shadow: 4, gap: 4, bolt: 4, duck: 4, smoke: 4, aura: 7, explosion: 5 };
+      const DIM = { pika: [64, 64], num: [16, 16], bolt: [16, 32], aura: [32, 64], explosion: [32, 32], duck: [8, 8] };
+      const auraPal = sp(7).slice(); if (RT.aura) auraPal[3] = [31, 31, 31];   // MultiplyInvertedPaletteRGBComponents(colour 3, 16): white
+      for (const s of RT.spr.slice().sort((a, b) => b.sub - a.sub)) {
+        if (s.inv) continue;
+        const fr = A.rtFrames[s.kind]; if (!fr) continue;
+        const data = fr[Math.min(s.img, fr.length - 1)], pal = s.kind === 'aura' ? auraPal : sp(PAL[s.kind]);
+        if (A.rtPieces[s.kind]) {
+          for (const pc of A.rtPieces[s.kind]) { const [w, h] = OAM_DIMS[pc.shape][pc.size]; sprite(data, pal, pc.tile, w, h, s.x + (s.hf ? -(pc.x + w) : pc.x), s.y + (s.vf ? -(pc.y + h) : pc.y), s.hf, s.vf); }
+        } else if (s.kind === 'smoke') {                                // 16x16, double size, grown by its affine scale (256 = full size)
+          const k = Math.max(1, s.scale);
+          for (let dy = -16; dy < 16; dy++) for (let dx = -16; dx < 16; dx++) {
+            const X = s.x + dx, Y = s.y + dy; if (X < 0 || Y < 0 || X >= 240 || Y >= 160) continue;
+            const tx = Math.floor((dx * 256) / k) + 8, ty = Math.floor((dy * 256) / k) + 8; if (tx < 0 || ty < 0 || tx > 15 || ty > 15) continue;
+            const v = tileAt(data, (ty >> 3) * 2 + (tx >> 3), tx & 7, ty & 7); if (v) put(X, Y, pal[v], true);
+          }
+        } else { const [w, h] = DIM[s.kind]; sprite(data, pal, 0, w, h, s.x - (w >> 1), s.y - (h >> 1), s.hf, s.vf); }
+      }
+    }
     // to the frame
     for (let o = 0; o < N; o++) { f.rgba[4 * o] = buf[3 * o] << 3; f.rgba[4 * o + 1] = buf[3 * o + 1] << 3; f.rgba[4 * o + 2] = buf[3 * o + 2] << 3; f.rgba[4 * o + 3] = 255; }
     // BG0: the info box's REEL TIME words (window 1, 3; text at 2, 5: white on the box's grey, a black shadow)
@@ -993,8 +1024,6 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       const y = obj[o] ? V.fadeY.obj : V.fadeY.bg; if (!y) continue;
       for (let k = 0; k < 3; k++) { const c = f.rgba[4 * o + k] >> 3; f.rgba[4 * o + k] = (c - ((c * y) >> 4)) << 3; }
     }
-    // the Reel Time window over the reels (not yet in its own pictures)
-    if (G.rt) slotsReelTimePlain(f, G, tick);
     // the ROM's lines
     if (G.phase === 'quit') {
       h.drawMessage(f, [W.quit]);

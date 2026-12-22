@@ -1624,7 +1624,8 @@ From v1.1.65 the machine is drawn with the ROM's own pictures and keeps the ROM'
 | Quitting | B: "Quit the game?"; YES gives back a bet not yet spun; out of coins: "You've run out of COINS. Game over!" | ROM words |
 | Coins | at most 9,999 ("You've got 9,999 COINS.") | ROM |
 | The seat's machine | the ROM adds a saved number from a part of Emerald the Johto story never shows; here it is 0, so each seat keeps one machine | **site choice** |
-| Not yet as the ROM | the Reel Time window is still a plain window with the numbers in the ROM font and Pikachu's icon (the ROM's window, its machine, Pikachu and their sprites are not drawn yet); there are no sounds yet (the reels, the stops, the wins, the jackpot fanfare); the payout's coins come every 9 frames, every 5 after A is pressed (the ROM: while A is held); the mosaic is drawn from each sprite's corner, not the screen's | **site choice** |
+| Reel Time's window | from v1.1.66 the ROM's own: the window slides in a column at a time with Pikachu, the machine (its antennae, its number reel, the gap), the shadows; Pikachu charges faster as the numbers slow, the bolts and the aura flash by the ROM's delays; Pikachu cheers or falls over; the machine may blow up (the screen shakes, the ducks circle, the broken machine smokes until the ROM's smoke has grown and faded) and the window slides out; every step keeps the ROM's own timing | ROM (the Reel Time tasks, sprites and pictures) |
+| Not yet as the ROM | there are no sounds yet (the reels, the stops, the wins, the jackpot fanfare, the Reel Time music); the payout's coins come every 9 frames, every 5 after A is pressed (the ROM: while A is held); the mosaic is drawn from each sprite's corner, not the screen's | **site choice** |
 | Replays | a replay or a headless run plays no slots | **site choice** |
 
 Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
@@ -1872,6 +1873,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.63**: GOLDENROD'S ROULETTE ("Goldenrod's roulette"; no rule changes in battle).
 - **v1.1.64**: the roulette drawn with the ROM's own pictures ("Goldenrod's roulette"; no rule changes).
 - **v1.1.65**: the Goldenrod slot machine drawn with the ROM's own pictures and its own show ("Goldenrod's slot machines"; the info box is one page, as the ROM's).
+- **v1.1.66**: Reel Time's window drawn with the ROM's own pictures and sprites, at its own timing ("Goldenrod's slot machines"; a blown-up machine now smokes as long as the ROM's does).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
