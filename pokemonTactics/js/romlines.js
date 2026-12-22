@@ -94,6 +94,8 @@ export const LINES = Object.freeze({
   useOnWhich: Object.freeze({ at: 0xf438c0, has: 'Use on which ', roles: Object.freeze({}) }),
   hpRestoredBy: Object.freeze({ at: 0xf43c14, has: "'s HP was restored\nby ", roles: Object.freeze({ 2: 0, 3: 1 }) }),
   nothingHere: Object.freeze({ at: 0x337769, has: "Looks like there's nothing here", roles: Object.freeze({}) }),
+  // [party-rom] the party screen's own prompt (the party menu's message table 0x73C2D0, its first line)
+  chooseMon: Object.freeze({ at: 0xf43900, has: 'Choose a ', roles: Object.freeze({}) }),
   // [optguide] THE OPTIONS GUIDE: the hack's options menu's help box (SELECT) -- its heading, and each setting's own description
   optGuide: Object.freeze({ at: 0x78b40f, has: 'Options guide', roles: Object.freeze({}) }),
   optClose: Object.freeze({ at: 0x78b3ce, has: 'Saves the current settings and', roles: Object.freeze({}) }),
@@ -111,7 +113,7 @@ export const OPT_KEYS = Object.freeze(['optGuide', 'optClose', 'optTextSpeed', '
 /** [party] the party menu's words and lines, composed by L.party(key, ...args): givenHold(pk, item), takeItem(pk, item), notHolding(pk); Give / Cancel
  *  and "Move to where?" are the BAG's (the same ROM strings) */
 export const PARTY_KEYS = Object.freeze(['partyDo', 'partySummary', 'partySwitch', 'partyItem', 'partyTake', 'itemDo', 'givenHold', 'takeItem', 'notHolding', 'menuGive', 'menuCancel', 'moveWhere',
-  'cantUseHere', 'alreadySurfing', 'cantSurfHere', 'nothingToCut', 'notEnoughHp', 'useOnWhich', 'hpRestoredBy', 'nothingHere' /* [field] */]);
+  'cantUseHere', 'alreadySurfing', 'cantSurfHere', 'nothingToCut', 'notEnoughHp', 'useOnWhich', 'hpRestoredBy', 'nothingHere' /* [field] */, 'chooseMon' /* [party-rom] */]);
 /** [bag] the BAG's lines, composed by L.bag(key, ...args): isSelected(item), tossHowMany(item), throwAway(item), threwAway(item, n), the menu words */
 export const BAG_KEYS = Object.freeze(['menuUse', 'menuGive', 'menuToss', 'menuRegister', 'menuDeselect', 'menuCancel', 'isSelected', 'tossHowMany', 'throwAway', 'threwAway', 'moveWhere', 'sortHow', 'sortNone', 'sortName', 'sortType', 'sortAmount', 'sortIndex']);
 /** The rival speaks in the ROM's own scripts as "<name>: ..." (the SoulGold hack's rival dialogue); pinned at RIVAL_AT, checked to be letters + ':'. */

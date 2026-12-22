@@ -15,7 +15,7 @@
 // units and windows are drawn by that stage's own screen.js. Words: ROM names (species, map sections) come in the view, the site's in words.js.
 // Pure ES module (browser + Node): no DOM, no timers.
 
-import { Frame, makeHelpers, SCREEN_W, SCREEN_H } from './frame.js';
+import { Frame, makeHelpers, SCREEN_W, SCREEN_H, UI_HOOK } from './frame.js';
 import { bldy, statusIconsOf } from './screen.js';
 import { seeThrough } from './place.js';   // [uiclear]
 import { GFX } from '../../pokemonarena/js/world_rom.js';
@@ -41,7 +41,7 @@ import { tintFrame } from './daynight.js';                           // (daynigh
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
 export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null, bagArt = null, slotArt = null, safariBall = null /* (safari) the SAFARI BALL's three frames */ }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null, bagArt = null, partyArt = null /* [party-rom] */, slotArt = null, safariBall = null /* (safari) the SAFARI BALL's three frames */ }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -164,6 +164,37 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     }
     if (v.msg) h.drawMessage(f, v.msg);
     if (v.qty) { const q = v.qty; ui.drawWindow(f, q.x, q.y, q.w, q.h); h.textRight(f, 'normal', q.text, q.x + q.w - 2, q.y - 1); }
+  }
+  /** [party-rom] SoulGold's party screen (party_rom.js): the ROM background with its six slots and CANCEL; each member in its slot: the ROM icon,
+   *  the name and level, a held item, the HP bar in the ROM party palette's colours and the HP numbers; the slot under the cursor lit and ringed.
+   *  -> false when the ROM's bytes are not there (the old grid is drawn instead) */
+  function romParty(f, v) {
+    const S = partyArt ? partyArt.screen() : null, R = v.partyRom;
+    if (!S || v.cells.length > 6) return false;
+    const n = v.cells.length, states = R.slots.map((_, i) => (i >= n ? 'empty' : i === v.cursor ? 'sel' : R.fainted[i] ? 'grey' : 'normal'));
+    UI_HOOK.run(() => f.blit(240, 160, S.draw(states, v.cursor === n), 0, 0));   // [darkui] the screen is a UI piece (UI DARK darkens it)
+    v.cells.forEach((c, i) => {
+      const s = R.slots[i], on = i === v.cursor, grey = R.fainted[i], fg = grey ? TEXT.white : TEXT.dark, sh = grey ? TEXT.dark : undefined;
+      ui.drawIcon(f, c.species, s.x + 2, s.y + 3, { bob: on && ((v.tick >> 4) & 1) === 1, clip: [s.y, s.y + s.h], centerIn: [s.y + 2, s.y + s.h - 2] });
+      if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, s.x + 22, s.y + 24); }
+      const lv = '{LV}' + c.level, lvw = h.width('small', lv), nf = h.fitFont(c.name, s.w - 40 - lvw, ['small', 'smallNarrow']);
+      h.text(f, nf, h.fitText(nf, c.name, s.w - 40 - lvw), s.x + 36, s.y + 2, fg, sh);
+      h.textRight(f, 'small', lv, s.x + s.w - 6, s.y + 2, fg, sh);
+      const r = Math.max(0, Math.min(1, R.hp[i] || 0)), bx = s.x + 36, by = s.y + 20, bw = 48;
+      f.rect(bx - 1, by - 1, bw + 2, 5, S.hp.edge); f.rect(bx, by, bw, 3, S.hp.empty);
+      if (r > 0) f.rect(bx, by, Math.max(1, Math.round(bw * r)), 3, r > 0.5 ? S.hp.green : r > 0.2 ? S.hp.yellow : S.hp.red);
+      const hpT = String(c.exp || '').replace(/^\D*/, '');
+      h.textRight(f, 'smallNarrow', hpT, s.x + s.w - 6, s.y + 23, fg, sh);
+      if (c.st) { const ic = stIcon(c.st); if (ic) f.blit(ic.w, ic.h, ic.rgba, s.x + 36, s.y + 27); }
+      if (c.tag) h.text(f, 'smallNarrow', c.tag, s.x + 60, s.y + 24, TEXT.red);
+      if (on) h.ring(f, s.x + 1, s.y + 1, s.w - 2, s.h - 2);
+    });
+    const C = R.cancel;
+    h.textCentre(f, h.fitFont(C.label, C.w - 6), C.label, C.x + C.w / 2, C.y, TEXT.white, TEXT.dark);
+    ui.drawWindow(f, 8, 140, 170, 14);
+    const lf = h.fitFont(R.line, 168, ['normal', 'small', 'smallNarrow']);
+    h.text(f, lf, h.fitText(lf, R.line, 168), 10, 139);
+    return true;
   }
   /** [bag] a pocket arrow: a 4 x 7 triangle in the text colour (the ROM font has no left arrow), pointing `d` (-1 left, 1 right) */
   function pocketArrow(f, x, y, d, col = null) {
@@ -987,6 +1018,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         break;
       }
       case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: case 'box': case 'caught': case 'pc': /* [catch] */ {
+        if (v.scene === 'party' && v.partyRom && romParty(f, v)) { if (v.msg) h.drawMessage(f, v.msg); break; }   // [party-rom] SoulGold's own party screen
         bg(f, 0);
         if (v.prepChips) for (const ch of v.prepChips) h.chip(f, ch, ch.label, ch.on);   // [track-b:prep] PREPARATIONS: MAP, ITEMS (the stage name is on the MAP)
         else header(f, v.header, 8, v.count ? 98 : 156);
