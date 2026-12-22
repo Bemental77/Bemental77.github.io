@@ -98,9 +98,10 @@
 // 1.1.57 = OPTIONS' PARTY MENU gets SoulGold's third style, CUSTOM (the hack's list beside the highlighted member), matched to the running game.
 // 1.1.58 = the Pokégear opens on its apps: the map, the DexNav and the trophies (SoulGold's 121) beside the radio.
 // 1.1.59 = the party menu's POKeDEX and the item menu's MOVE, as SoulGold has them; the Custom screen's held items and its own message box.
+// 1.1.60 = OPTIONS' UI ANIMATIONS (the START menu and a conversation's box slide as the game's do) and FOLLOWERS (the lead Pokemon walks behind).
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.59';
+export const GAME_VERSION = '1.1.60';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

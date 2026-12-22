@@ -459,6 +459,10 @@ export const WORDS = Object.freeze({
   pstyleCustom: 'PARTY MENU CUSTOM',     // [party-custom] the hack's own list
   bIntroOn: 'BATTLE INTRO ON',            // [bintro] SoulGold's BATTLE INTRO (the overworld's wild battle transition)
   bIntroOff: 'BATTLE INTRO OFF',
+  uiAnimOn: 'UI ANIMATIONS ON',           // [uianim] SoulGold's UI ANIMATIONS: the START menu slides in, a conversation's box slides up
+  uiAnimOff: 'UI ANIMATIONS OFF',
+  followOn: 'FOLLOWERS ON',               // [follow] SoulGold's FOLLOWERS: the first Pokemon with HP walks behind you
+  followOff: 'FOLLOWERS OFF',
   bagLight: 'UI LIGHT',                   // [bagdark] [darkui] SoulGold's Battle/Bag UI LIGHT / DARK, on every screen
   bagDark: 'UI DARK',
   guideDark: 'Dark uses dark windows, menus, panels and message boxes on every screen, and the dark Bag screen.',

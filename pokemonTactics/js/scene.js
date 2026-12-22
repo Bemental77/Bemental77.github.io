@@ -129,7 +129,7 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
   const fxT = rom ? (frlg ? FIELD_FX.frlg : FIELD_FX.emer) : null;
   function fxPic(e) { try { return fxTemplate(rom, fxT, e.obj).frame(e.frame, e.hflip, e.vflip); } catch (_e) { return null; } }
   const emoteOf = (e) => { const em = (sgWorld || world).emotes || []; return e === '?' ? (em[1] || em[0]) : em[0]; };
-  function draw(f, v, { look = null, playerGfx = 0, light = null } = {}) {
+  function draw(f, v, { look = null, playerGfx = 0, light = null, msgDy = 0 } = {}) {   // [uianim] msgDy: the message box still rising (no words yet)
     const m = world.map(v.map.group, v.map.num), cx = v.cam.x, cy = v.cam.y;
     const r = world.renderView(m, cx, cy, SCREEN_W, SCREEN_H);
     joinConnections(m, cx, cy, r);
@@ -162,7 +162,8 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
       if (D.mon) { let sp = null; try { sp = ui.sprite(D.species, 'foe', { frame: 0 }); } catch (_e) { sp = null; } if (sp) f.blit(64, 64, sp.rgba, W.x, W.y + sp.yOffset - sp.elevation); }
       if (D.ball && ball) { let b = null; try { b = ball(D.ball.frame | 0); } catch (_e) { b = null; } if (b) f.blit(b.w || 16, b.h || 16, b.rgba, D.ball.x, D.ball.y); }
     }
-    if (v.msg) {
+    if (v.msg && msgDy > 0) h.drawMessage(f, [], { slide: msgDy });
+    else if (v.msg) {
       const lines = screenAt(v.msg.screen, v.msg.shown);
       h.drawMessage(f, []);
       const R = ui.R.msg, col = v.msg.color === 1 ? TEXT.red : TEXT.dark;

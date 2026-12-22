@@ -405,16 +405,18 @@ export function createCampaign(host) {
   const pstyleRow = (c) => ({ id: 'pstyle', label: word(c.pstyle === 'bw' ? 'pstyleBw' : c.pstyle === 'custom' ? 'pstyleCustom' : 'pstyleHgss') });   // [party-styles] SoulGold's PARTY MENU (HGSS / BW / CUSTOM)
   const surfRow = (c) => ({ id: 'surfmus', label: word(c.surfMus === 'off' ? 'surfMusOff' : 'surfMusOn') });   // [surfmus] SoulGold's SURF MUSIC ON / OFF
   // [battleopts] SoulGold's LEVEL CAPS, TRAINER SCALING, WILD SCALING and DIFFICULTY (battle_opts.js): off by default, so a run plays as before
+  const followRow = (c) => ({ id: 'follow', label: word(c.follow === 'on' ? 'followOn' : 'followOff') });   // [follow] SoulGold's FOLLOWERS (OFF: today's overworld)
   const lvcapRow = (c) => ({ id: 'lvcap', label: word({ none: 'lvCapNone', soft: 'lvCapSoft', hard: 'lvCapHard' }[LVCAPS.includes(c.lvcap) ? c.lvcap : 'none']) });
   const tscaleRow = (c) => ({ id: 'tscale', label: word(c.tscale === 'on' ? 'tScaleOn' : 'tScaleOff') });
   const wscaleRow = (c) => ({ id: 'wscale', label: word(c.wscale === 'on' ? 'wScaleOn' : 'wScaleOff') });
   const diffRow = (c) => ({ id: 'diff', label: word(c.diff === 'hard' ? 'diffHard' : 'diffNormal') });
   const bintroRow = (c) => ({ id: 'bintro', label: word(c.bintro === 'off' ? 'bIntroOff' : 'bIntroOn') });   // [bintro] SoulGold's BATTLE INTRO ON / OFF
+  const uianimRow = (c) => ({ id: 'uianim', label: word(c.uianim === 'on' ? 'uiAnimOn' : 'uiAnimOff') });   // [uianim] SoulGold's UI ANIMATIONS (OFF: today's screens)
   const darkRow = (c) => ({ id: 'dark', label: word(c.dark ? 'bagDark' : 'bagLight') });   // [bagdark] [darkui] SoulGold's Battle/Bag UI: LIGHT / DARK (every screen: dark_ui.js)
   const stereoRow = (c) => ({ id: 'stereo', label: word(c.mono ? 'sndMono' : 'sndStereo') });   // [optguide] SOUND: SoulGold's MONO / STEREO
   const nextStereo = (c) => { c.mono = !c.mono; return c.mono ? 'mono' : 'stereo'; };
   /** [optguide] SELECT on OPTIONS: the guide box -- the ROM's own description where SoulGold's options menu has the setting, the site's own line otherwise */
-  const OPT_GUIDE = Object.freeze({ pstyle: 'optPartyMenu' /* [party-custom] all three styles built: the ROM's own line */, lvcap: 'optLevelCaps', tscale: 'optTrainerScale', wscale: 'optWildScale' /* [battleopts] */, surfmus: 'optSurfMusic' /* [surfmus] */, bintro: 'optBattleIntro' /* [bintro] */, tspd: 'optTextSpeed', gxAnim: 'optBattleScene', stereo: 'optSound', btn: 'optButton', frame: 'optFrame', auto: 'optAutorun', back: 'optClose' });
+  const OPT_GUIDE = Object.freeze({ pstyle: 'optPartyMenu' /* [party-custom] all three styles built: the ROM's own line */, lvcap: 'optLevelCaps', tscale: 'optTrainerScale', wscale: 'optWildScale' /* [battleopts] */, surfmus: 'optSurfMusic' /* [surfmus] */, bintro: 'optBattleIntro' /* [bintro] */, uianim: 'optUiAnim' /* [uianim] */, follow: 'optFollow' /* [follow] */, tspd: 'optTextSpeed', gxAnim: 'optBattleScene', stereo: 'optSound', btn: 'optButton', frame: 'optFrame', auto: 'optAutorun', back: 'optClose' });
   const OPT_OWN = Object.freeze({ diff: 'guideDiff' /* [battleopts] */, dark: 'guideDark' /* [bagdark] */, ows: 'guideOws' /* [owspeed] */, controls: 'guideControls', gxSpeed: 'guideSpeed', enc: 'guideEnc', sound: 'guideSound', export: 'guideExport', import: 'guideImport' });
   function guideOf(row) {
     const k = OPT_GUIDE[row.id], L = LL(), rom = k && L && typeof L.opt === 'function' ? L.opt(k) : null;
@@ -430,10 +432,10 @@ export function createCampaign(host) {
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
     // [optguide] SoulGold's order: TEXT SPEED, BATTLE SCENE, SOUND, BUTTON MODE, FRAME, .. AUTORUN; then the site's own rows
-    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, stereoRow(c) /* [optguide] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, lvcapRow(c) /* [battleopts] */, autoRow(c) /* [optguide] */, owsRow(c) /* [owspeed] */, speedRow(c), tscaleRow(c), wscaleRow(c), diffRow(c) /* [battleopts] */, bintroRow(c) /* [bintro] */, darkRow(c) /* [bagdark] */, pstyleRow(c) /* [party-styles] */, surfRow(c) /* [surfmus] */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, stereoRow(c) /* [optguide] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, lvcapRow(c) /* [battleopts] */, followRow(c) /* [follow] */, autoRow(c) /* [optguide] */, owsRow(c) /* [owspeed] */, speedRow(c), tscaleRow(c), wscaleRow(c), diffRow(c) /* [battleopts] */, bintroRow(c) /* [bintro] */, uianimRow(c) /* [uianim] */, darkRow(c) /* [bagdark] */, pstyleRow(c) /* [party-styles] */, surfRow(c) /* [surfmus] */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null, auto = null, mono = null, dark = null, ows = null, surfMus = null, bintro = null, pstyle = null, lvcap = null, tscale = null, wscale = null, diff = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, dark: dark === true /* [bagdark] */, ows: Number.isInteger(ows) && ows >= 1 && ows <= 4 ? ows : 1 /* [owspeed] */, surfMus: surfMus === 'off' ? 'off' : 'on' /* [surfmus] */, bintro: bintro === 'off' ? 'off' : 'on' /* [bintro] */, pstyle: PARTY_STYLE_IDS.includes(pstyle) ? pstyle : 'hgss' /* [party-styles] */, lvcap: LVCAPS.includes(lvcap) ? lvcap : 'none', tscale: tscale === 'on' ? 'on' : 'off', wscale: wscale === 'on' ? 'on' : 'off', diff: diff === 'hard' ? 'hard' : 'normal' /* [battleopts] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null, auto = null, mono = null, dark = null, ows = null, surfMus = null, bintro = null, uianim = null, follow = null, pstyle = null, lvcap = null, tscale = null, wscale = null, diff = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, dark: dark === true /* [bagdark] */, ows: Number.isInteger(ows) && ows >= 1 && ows <= 4 ? ows : 1 /* [owspeed] */, surfMus: surfMus === 'off' ? 'off' : 'on' /* [surfmus] */, bintro: bintro === 'off' ? 'off' : 'on' /* [bintro] */, uianim: uianim === 'on' ? 'on' : 'off' /* [uianim] */, follow: follow === 'on' ? 'on' : 'off' /* [follow] */, pstyle: PARTY_STYLE_IDS.includes(pstyle) ? pstyle : 'hgss' /* [party-styles] */, lvcap: LVCAPS.includes(lvcap) ? lvcap : 'none', tscale: tscale === 'on' ? 'on' : 'off', wscale: wscale === 'on' ? 'on' : 'off', diff: diff === 'hard' ? 'hard' : 'normal' /* [battleopts] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -2219,6 +2221,8 @@ export function createCampaign(host) {
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'diff') { c.diff = c.diff === 'hard' ? 'normal' : 'hard'; fx.push({ type: 'difficulty', value: c.diff }); return out(); }
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'pstyle') { const k = PARTY_STYLE_IDS.length, at = Math.max(0, PARTY_STYLE_IDS.indexOf(c.pstyle)); c.pstyle = PARTY_STYLE_IDS[(at + (lr || 1) + k) % k]; fx.push({ type: 'partyStyle', value: c.pstyle }); return out(); }   // [party-styles] HGSS / BW / CUSTOM
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'surfmus') { c.surfMus = c.surfMus === 'off' ? 'on' : 'off'; fx.push({ type: 'surfMusic', value: c.surfMus }); return out(); }   // [surfmus]
+        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'follow') { c.follow = c.follow === 'on' ? 'off' : 'on'; c.fol = null; fx.push({ type: 'followers', value: c.follow }); return out(); }   // [follow]
+        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'uianim') { c.uianim = c.uianim === 'on' ? 'off' : 'on'; c.uia = null; fx.push({ type: 'uiAnim', value: c.uianim }); return out(); }   // [uianim]
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'bintro') { c.bintro = c.bintro === 'off' ? 'on' : 'off'; fx.push({ type: 'battleIntro', value: c.bintro }); return out(); }   // [bintro]
         if (lr && rows[c.opt].id === 'ows') { fx.push({ type: 'owSpeed', value: nextOws(c, lr) }); return out(); }   // [owspeed]
         if (lr && rows[c.opt].id === 'dark') { c.dark = !c.dark; fx.push({ type: 'bagDark', value: c.dark }); return out(); }   // [bagdark]
@@ -3052,6 +3056,7 @@ export function createCampaign(host) {
             vv.owWildBox = { ...wi, mons: wi.mons.slice(0, 10), label: word('wild'), hint, ...CGEOM.owWild, h: 24 + 22 * rows, rows, t: (o.tick | 0) - (o.loadTick | 0) /* the icons bob on the map's own clock (the page's campaign tick also counted the title) */ };
           }
         }
+        if (c.scene === 'ow') { const sl = uiSlideOf(c); if (sl) vv.uiSlide = sl; folView(c, vv); }   // [uianim] [follow]
         return vv;
       }
       default: return v;
@@ -3170,7 +3175,76 @@ export function createCampaign(host) {
     if (evolved) sm.trophyCount(c, 0xf6, evolved);
     return r;
   }
-  const tipped = (f) => zoned((c, ...a) => tipAfter(c, trophyNote(c, f(c, ...a))));   // (teachy) the first-ball hint
+  // [uianim] UI ANIMATIONS ON (SoulGold's option, measured frame by frame on the running game): the overworld's START menu slides in from the right
+  // (its x this much right of its place, a frame each) and out again; a conversation's box rises from below the screen and sinks when it ends, its
+  // words with it (none while it rises). A press or tick that opens or closes one stamps the frame (c.uia); the view turns it into offsets.
+  const UIA = Object.freeze({ menuIn: [42, 30, 21, 21, 9, 5, 3, 1], menuOut: [3, 9, 9, 21], msgIn: [28, 20, 14, 9, 6, 3, 3, 1], msgOut: [2, 14, 28] });
+  function uiAnim(c0, r) {
+    const c = r && r.model; if (!c || c === c0 || !c0) return r;
+    if (c.uianim !== 'on') { if (c.uia) c.uia = null; return r; }
+    const t = c.tick | 0, u = { ...(c.uia || {}) }, ow = (m) => m.scene === 'ow';
+    const menu0 = ow(c0) && !!c0.owMenu, menu1 = ow(c) && !!c.owMenu, msg0 = ow(c0) && !!(c0.ow && c0.ow.msg), msg1 = ow(c) && !!(c.ow && c.ow.msg);
+    if (!menu0 && menu1) { u.menuIn = t; delete u.menuOut; }
+    if (menu0 && !menu1 && ow(c)) { const v0 = view(c0); if (v0.owMenu) u.menuOut = { at: t, menu: v0.owMenu }; }
+    if (!msg0 && msg1) { u.msgIn = t; delete u.msgOut; }
+    if (msg0 && !msg1 && ow(c)) { const v0 = view(c0), M = v0.ow && v0.ow.msg; if (M && M.screen) u.msgOut = { at: t, lines: (M.screen.lines || []).slice(0, 2), color: M.color | 0 }; }
+    for (const k of ['menuIn', 'msgIn']) if (u[k] !== undefined && t - u[k] >= UIA[k].length) delete u[k];
+    for (const k of ['menuOut', 'msgOut']) if (u[k] && t - u[k].at >= UIA[k].length) delete u[k];
+    c.uia = Object.keys(u).length ? u : null;
+    return r;
+  }
+  function uiSlideOf(c) {
+    const u = c.uia, t = c.tick | 0; if (!u || c.uianim !== 'on') return null;
+    const at = (tab, s) => (s === undefined || t - s < 0 || t - s >= tab.length ? 0 : tab[t - s]);
+    const s = { menuDx: at(UIA.menuIn, u.menuIn), msgDy: at(UIA.msgIn, u.msgIn) };
+    if (u.menuOut && t - u.menuOut.at < UIA.menuOut.length && !c.owMenu) s.menuOut = { dx: UIA.menuOut[t - u.menuOut.at], menu: u.menuOut.menu };
+    if (u.msgOut && t - u.msgOut.at < UIA.msgOut.length && !(c.ow && c.ow.msg)) s.msgOut = { dy: UIA.msgOut[t - u.msgOut.at], lines: u.msgOut.lines, color: u.msgOut.color };
+    return s.menuDx || s.msgDy || s.menuOut || s.msgOut ? s : null;
+  }
+  // [follow] FOLLOWERS ON (SoulGold's option: "Shows your first usable Pokemon behind you in the overworld"): the first member with HP walks a tile
+  // behind the player, in the ROM's own follower sprite (world_rom.js GFX.MON | species, female / its own pictures where the ROM has them). It
+  // takes the tile the player leaves, a step at a time with the player's own step, so it trails every turn; after a warp it waits on the
+  // player's tile (unseen) until the player walks off. Hidden on water (surfing) and while the player is hidden. Only the SoulGold zones: the
+  // Kanto zone's ROM (Ultra Violet) has no follower sprites. c.fol: { map, x, y, dir, step: { from: [x, y], to: [x, y], dir } | null }.
+  const FOL_MON = 0x4000, FOL_FEMALE = 0x2000;
+  function folMember(c) { const r = c.run && c.run.roster; if (!r) return null; for (const m of r) if (m && hpOf(m).hp > 0) return m; return null; }
+  function follow(c0, r) {
+    const c = r && r.model; if (!c || c === c0) return r;
+    if (c.follow !== 'on') { if (c.fol) c.fol = null; return r; }
+    if (c.scene !== 'ow' || !c.ow || !c.ow.player || !c.ow.map) return r;
+    const R = REG[RID]; if (!R || R.rom === 'uv') { if (c.fol) c.fol = null; return r; }
+    const p = c.ow.player, mp = c.ow.map;
+    let F = c.fol;
+    const same = F && F.map && F.map.group === mp.group && F.map.num === mp.num;
+    if (!same) F = { map: { group: mp.group, num: mp.num }, x: p.x, y: p.y, dir: p.dir, step: null };
+    else F = { ...F, step: F.step ? { ...F.step } : null };
+    if (F.step && (p.x !== F.step.to[0] || p.y !== F.step.to[1] || !p.walk)) { F.x = F.step.to[0]; F.y = F.step.to[1]; F.dir = F.step.dir; F.step = null; }   // the step ended
+    if (p.walk && !F.step && (F.x !== p.x || F.y !== p.y)) {                    // the player has just set off from (p.x, p.y): the follower takes that tile
+      const dx = p.x - F.x, dy = p.y - F.y;
+      if (Math.abs(dx) + Math.abs(dy) === 1) F.step = { from: [F.x, F.y], to: [p.x, p.y], dir: dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up' };
+      else { F.x = p.x; F.y = p.y; F.dir = p.dir; }                              // too far behind (a jump, a slide, a script's move): it waits where the player was
+    }
+    c.fol = F;
+    return r;
+  }
+  function folView(c, vv) {
+    const F = c.fol, o = vv.ow, p = c.ow && c.ow.player; if (!F || !o || !p || c.follow !== 'on' || p.hidden) return;
+    const m = folMember(c); if (!m || !pack.species[m.species]) return;
+    const R = REG[RID], W = R && R.world, map = W && W.map ? W.map(c.ow.map.group, c.ow.map.num) : null, ops = SM() && SM().ops;
+    const wet = (x, y) => !!(map && ops && map.inside(x, y) && (ops.waterBehaviors || []).includes(map.behavior[y * map.width + x]));
+    if (wet(F.x, F.y) || wet(p.x, p.y)) return;                                  // surfing: the follower rides in its ball
+    let x = F.x * 16, y = F.y * 16, frame = 0;
+    if (F.step && p.walk) {
+      const f = p.walk.t / p.walk.frames, [sx, sy] = F.step.from, [tx, ty] = F.step.to;
+      x = Math.round((sx + (tx - sx) * f) * 16); y = Math.round((sy + (ty - sy) * f) * 16);
+      frame = p.walk.t < p.walk.frames / 2 ? (((sx + sy) & 1) ? 1 : 2) : 0;
+    } else if (F.x === p.x && F.y === p.y) return;                                // on the player's tile (after a warp): not seen yet
+    const pl = (o.actors || []).find((a) => a.player);
+    const gfx = FOL_MON | (m.species & 0x1fff) | (m.gender === 'F' ? FOL_FEMALE : 0);
+    const act = { id: 'follower', follower: true, gfx, dir: F.step ? F.step.dir : F.dir, frame, x, y, emote: null, prio: pl ? pl.prio : 2, sub: pl ? pl.sub + (y < pl.y ? 1 : -1) : 0, foot: y + 16 };
+    o.actors = [...(o.actors || []), act].sort((a, b) => a.y - b.y || (a.player ? 1 : 0) - (b.player ? 1 : 0));
+  }
+  const tipped = (f) => zoned((c, ...a) => follow(c, uiAnim(c, tipAfter(c, trophyNote(c, f(c, ...a))))));   // (teachy) the first-ball hint; [uianim] the slides; [follow]
   return { init, press: tipped(press), pointer: tipped(pointer), tick: tipped(tick), view, saveRecord: zoned(saveRecord), stage: zoned(stage), titleRows, optionRows, menuRows: zoned(menuRows), CGEOM,
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,

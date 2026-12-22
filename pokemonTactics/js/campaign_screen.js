@@ -72,11 +72,14 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   function story(f, v) {
     const A = artOf();
     const light = Number.isInteger(v.owTint) ? (fr) => tintFrame(fr.rgba, v.owTint) : null;   // (daynight) the map's light, under the boxes
-    if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null, light });
+    const SL = v.uiSlide || null;                                         // [uianim] UI ANIMATIONS: the START menu and the conversation box sliding
+    if (v.ow) A.draw(f, v.scene === 'card' ? { ...v.ow, fade: { level: 0, target: 0, color: 'black' } } : v.ow, { look: v.look || null, light, msgDy: SL ? SL.msgDy | 0 : 0 });
     else if (v.scene === 'card' && v.worldBg) worldMap(f, { ...v.worldBg, tick: v.tick });   // [v2] a card that leads to the world map: drawn over it
+    if (SL && SL.msgOut) { const R = ui.R.msg, col = SL.msgOut.color === 1 ? TEXT.red : TEXT.dark; h.drawMessage(f, [], { slide: SL.msgOut.dy }); SL.msgOut.lines.forEach((ln, i) => { if (ln) h.text(f, h.fitFont(ln, R.w - 4), ln, R.x + 2, R.y + 1 + i * 16 + SL.msgOut.dy, col); }); }
     if (v.scene === 'card' && v.card) A.card(f, v.card);
     if (v.scene === 'ow') {
-      if (v.owMenu) { const rows = v.owMenu.rows, M = v.owMenu.box, x = M.x, w = M.w, y = M.y, p = M.pitch; ui.drawWindow(f, x, y, w, rows.length * p); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, y + 1 + i * p); if (i === v.owMenu.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, y + 1 + i * p); }); }
+      const owm = v.owMenu || (SL && SL.menuOut ? SL.menuOut.menu : null), mdx = v.owMenu ? (SL ? SL.menuDx | 0 : 0) : SL && SL.menuOut ? SL.menuOut.dx : 0;
+      if (owm) { const rows = owm.rows, M = owm.box, x = M.x + mdx, w = M.w, y = M.y, p = M.pitch; ui.drawWindow(f, x, y, w, rows.length * p); rows.forEach((r, i) => { h.text(f, h.fitFont(r.label, w - 14), r.label, x + 12, y + 1 + i * p); if (i === owm.cursor) h.text(f, 'normal', '{CURSOR}', x + 2, y + 1 + i * p); }); }
       if (v.owNote) h.drawMessage(f, Array.isArray(v.owNote) ? v.owNote : [v.owNote]);
       if (v.owFish) {                                                // (fish) the dots on the box's first line (the ROM's x: a dot every dotPx), then its lines
         const F = v.owFish, R = ui.R.msg;

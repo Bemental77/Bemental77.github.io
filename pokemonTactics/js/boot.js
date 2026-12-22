@@ -422,6 +422,8 @@ async function main() {
   const LVCAP_KEY = 'tactics.levelCaps', TSCALE_KEY = 'tactics.trainerScale', WSCALE_KEY = 'tactics.wildScale', DIFF_KEY = 'tactics.difficulty';   // [battleopts]
   const PSTYLE_KEY = 'tactics.partyStyle';                                      // [party-styles] OPTIONS > PARTY MENU (hgss / bw)
   const SURF_KEY = 'tactics.surfMusic';                                         // [surfmus] OPTIONS > SURF MUSIC (on / off)
+  const FOLLOW_KEY = 'tactics.followers';                                       // [follow] OPTIONS > FOLLOWERS (on / off)
+  const UIANIM_KEY = 'tactics.uiAnim';                                          // [uianim] OPTIONS > UI ANIMATIONS (on / off)
   const BINTRO_KEY = 'tactics.battleIntro';                                     // [bintro] OPTIONS > BATTLE INTRO (on / off)                                           // [bagdark] OPTIONS > BAG UI (light / dark)                                              // [optguide] OPTIONS > SOUND (mono / stereo)
   const BTN_KEY = 'tactics.buttonMode';                                         // [options] OPTIONS > BUTTON MODE (normal / la)
   const TSPD_KEY = 'tactics.textSpeed';                                         // [options] OPTIONS > TEXT SPEED (slow / mid / fast)
@@ -708,6 +710,8 @@ async function main() {
       if (e.type === 'partyStyle') put(PSTYLE_KEY, String(e.value));              // [party-styles]
       if (e.type === 'surfMusic') put(SURF_KEY, String(e.value));                 // [surfmus]
       if (e.type === 'battleIntro') put(BINTRO_KEY, String(e.value));             // [bintro]
+      if (e.type === 'uiAnim') put(UIANIM_KEY, String(e.value));                  // [uianim]
+      if (e.type === 'followers') put(FOLLOW_KEY, String(e.value));               // [follow]
       if (e.type === 'stereo') { put(MONO_KEY, e.value === 'mono' ? '1' : '0'); applyMono(); }   // [optguide]
       if (e.type === 'frame') put(FRAME_KEY, String(e.value));                    // [frame]                // [options]                // [options]                // [ow-wild]
       if (e.type === 'tick') put(TICK_KEY, e.value === false ? '0' : '1');
@@ -1146,7 +1150,7 @@ async function main() {
       const q = seedFromQuery(location.search);
       const seed = q !== null ? q : (() => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; })();
       arrangeSaves();
-      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, frame: get(FRAME_KEY) === null ? null : Number(get(FRAME_KEY)) /* [frame] */, auto: get(AUTO_KEY), mono: get(MONO_KEY) === '1' /* [optguide] */, dark: get(DARK_KEY) === '1' /* [bagdark] */, ows: get(OWS_KEY) === null ? null : Number(get(OWS_KEY)) /* [owspeed] */, surfMus: get(SURF_KEY), bintro: get(BINTRO_KEY) /* [surfmus] [bintro] */, pstyle: get(PSTYLE_KEY) /* [party-styles] */, lvcap: get(LVCAP_KEY), tscale: get(TSCALE_KEY), wscale: get(WSCALE_KEY), diff: get(DIFF_KEY) /* [battleopts] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
+      camp = C.init({ seed, saved: readCampaign(), quick: readSave(), held: readHeld(), speed: get(SPEED_KEY) /* [genre:tempo] */, enc: get(ENC_KEY) /* [ow-wild] */, tspd: get(TSPD_KEY) /* [options] */, btn: get(BTN_KEY) /* [options] */, frame: get(FRAME_KEY) === null ? null : Number(get(FRAME_KEY)) /* [frame] */, auto: get(AUTO_KEY), mono: get(MONO_KEY) === '1' /* [optguide] */, dark: get(DARK_KEY) === '1' /* [bagdark] */, ows: get(OWS_KEY) === null ? null : Number(get(OWS_KEY)) /* [owspeed] */, surfMus: get(SURF_KEY), bintro: get(BINTRO_KEY) /* [surfmus] [bintro] */, uianim: get(UIANIM_KEY) /* [uianim] */, follow: get(FOLLOW_KEY) /* [follow] */, pstyle: get(PSTYLE_KEY) /* [party-styles] */, lvcap: get(LVCAP_KEY), tscale: get(TSCALE_KEY), wscale: get(WSCALE_KEY), diff: get(DIFF_KEY) /* [battleopts] */, anim: get(ANIM_KEY), tick: get(TICK_KEY) === '1' /* (tfix-4) [dpad-silent] CLICK is OFF unless turned on */, note: bootNote ? bootNote.map((k) => word(k)) : null });
       claim();
       model = null;
       makeHook(seed);
