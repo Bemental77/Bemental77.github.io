@@ -1034,96 +1034,121 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (G.phase === 'max') h.drawMessage(f, String(W.max).split('\n'));
     if (G.phase === 'broke') h.drawMessage(f, String(W.broke).split('\n'));
   }
-  /* ---- (roulette) THE GOLDENROD ROULETTE (roulette.js; RULES.md "Goldenrod's roulette"): the ROM's own pictures where the ROM puts them: the
-   *  wheel (its 8bpp background turned by the wheel's angle, its twelve Pokemon icons turning with it, its centre), the balls rolling and
-   *  resting in their slots, the board (its background, the highlight pieces on the choice, the Pokemon and colour headers, the icons of the
-   *  squares not yet hit, a ball on each square hit), CREDIT and its digits, the multiplier, the ball counter and the cursor on the square
-   *  hit; the ROM's lines in the message box ---- */
-  /** a 4bpp sprite frame (1D tiles from `tile`), w x h pixels, its centre at (cx, cy); index 0 clear */
-  function rlSprite(f, sh, pal, tile, w, h, cx, cy) {
+  /* ---- (roulette) THE GOLDENROD ROULETTE (roulette.js; RULES.md "Goldenrod's roulette"): the wager asked over the field (its COINS box is
+   *  the field's), the field's fade to black, then the ROM's own screen where the ROM puts it, layer by layer: the wheel (its 8bpp background
+   *  turned by the wheel's angle as UpdateWheelPosition sets BG2, its centre and twelve icons, the balls; Shroomish, Taillow and their shadows
+   *  over it), the board (its background with the highlight, its sprites: headers, icons, the balls on the squares hit, the cursor, the
+   *  multiplier, CREDIT and its digits, the ball counter), the blinking selection box, the message box; the wheel's flashes in its palettes;
+   *  the screen's fades by BLDY ---- */
+  /** a 4bpp sprite frame (1D tiles from `tile`), w x h pixels, its centre at (cx, cy); index 0 clear; `col(v)` its colours */
+  function rlSprite(f, sh, pal, tile, w, h, cx, cy, hf = false, blend = null) {
     if (!sh) return;
-    const tw = w >> 3, x0 = Math.round(cx - w / 2), y0 = Math.round(cy - h / 2);
+    const tw = w >> 3, x0 = cx - (w >> 1), y0 = cy - (h >> 1);
     for (let y = 0; y < h; y++) {
       const Y = y0 + y; if (Y < 0 || Y >= f.height) continue;
       for (let x = 0; x < w; x++) {
         const X = x0 + x; if (X < 0 || X >= f.width) continue;
-        const t = tile + (y >> 3) * tw + (x >> 3), b = sh[t * 32 + (y & 7) * 4 + ((x & 7) >> 1)], v = x & 1 ? b >> 4 : b & 15;
+        const sx = hf ? w - 1 - x : x, t = tile + (y >> 3) * tw + (sx >> 3), b = sh[t * 32 + (y & 7) * 4 + ((sx & 7) >> 1)], v = sx & 1 ? b >> 4 : b & 15;
         if (!v) continue;
-        const c = pal[v], o = (Y * f.width + X) * 4; f.rgba[o] = c[0]; f.rgba[o + 1] = c[1]; f.rgba[o + 2] = c[2]; f.rgba[o + 3] = 255;
+        const c = typeof pal === 'function' ? pal(v) : pal[v], o = (Y * f.width + X) * 4;
+        if (blend) { for (let k = 0; k < 3; k++) { const top = c[k] >> 3, bot = f.rgba[o + k] >> 3, r = Math.min(31, (top * blend[0] + bot * blend[1]) >> 4); f.rgba[o + k] = (r << 3) | (r >> 2); } }
+        else { f.rgba[o] = c[0]; f.rgba[o + 1] = c[1]; f.rgba[o + 2] = c[2]; }
+        f.rgba[o + 3] = 255;
       }
     }
   }
-  /** an affine sprite (double size): the screen point (dx, dy) from its centre reads the frame at M (dx, dy) + (w / 2, h / 2), M = [a b; c d] / 256 */
-  function rlAffine(f, sh, pal, tile, w, h, cx, cy, a, b, c, d) {
-    const tw = w >> 3;
-    for (let dy = -h; dy < h; dy++) {
-      const Y = Math.round(cy) + dy; if (Y < 0 || Y >= f.height) continue;
-      for (let dx = -w; dx < w; dx++) {
-        const X = Math.round(cx) + dx; if (X < 0 || X >= f.width) continue;
+  /** an affine sprite: the screen point (dx, dy) from its centre reads the frame at M (dx, dy) + (w / 2, h / 2), M = [a b; c d] / 256; a
+   *  double-size sprite shows 2w x 2h, a normal one w x h */
+  function rlAffine(f, sh, pal, tile, w, h, cx, cy, a, b, c, d, double = true) {
+    const tw = w >> 3, hw = double ? w : w >> 1, hh = double ? h : h >> 1;
+    for (let dy = -hh; dy < hh; dy++) {
+      const Y = cy + dy; if (Y < 0 || Y >= f.height) continue;
+      for (let dx = -hw; dx < hw; dx++) {
+        const X = cx + dx; if (X < 0 || X >= f.width) continue;
         const tx = ((a * dx + b * dy) >> 8) + (w >> 1), ty = ((c * dx + d * dy) >> 8) + (h >> 1);
         if (tx < 0 || ty < 0 || tx >= w || ty >= h) continue;
         const t = tile + (ty >> 3) * tw + (tx >> 3), bb = sh[t * 32 + (ty & 7) * 4 + ((tx & 7) >> 1)], v = tx & 1 ? bb >> 4 : bb & 15;
         if (!v) continue;
-        const col = pal[v], o = (Y * f.width + X) * 4; f.rgba[o] = col[0]; f.rgba[o + 1] = col[1]; f.rgba[o + 2] = col[2]; f.rgba[o + 3] = 255;
+        const col = typeof pal === 'function' ? pal(v) : pal[v], o = (Y * f.width + X) * 4; f.rgba[o] = col[0]; f.rgba[o + 1] = col[1]; f.rgba[o + 2] = col[2]; f.rgba[o + 3] = 255;
       }
     }
   }
-  const rlSin = (deg) => Math.trunc(Math.sin(deg * Math.PI / 180) * 4096), rlCos = (deg) => Math.trunc(Math.cos(deg * Math.PI / 180) * 4096);
+  /** a palette fade to black (BlendPalette) of the whole picture, `y` of 16 */
+  function rlToBlack(f, y) { if (!y) return; for (let i = 0; i < f.rgba.length; i += 4) for (let k = 0; k < 3; k++) { const c = f.rgba[i + k] >> 3, o = c + ((-c * y) >> 4); f.rgba[i + k] = (o << 3) | (o >> 2); } }
   function roulette(f, G, tick, A) {
-    const W = G.words, white = [248, 248, 248];
-    if (!A) { f.rect(0, 0, 240, 160, [40, 40, 48]); h.drawMessage(f, [W.wager]); return; }
-    const back = A.backdrop[G.minBet === 1 ? 0 : 1], L = G.layout, S = A.sheets;
+    const W = G.words;
+    const msg = () => { if (G.msg && W[G.msg]) h.drawMessage(f, String(W[G.msg]).split('\n')); };
+    const yesno = () => { if (!G.yesno) return; ui.drawWindow(f, 168, 72, 40, 32); [W.yes, W.no].forEach((s, i) => { h.text(f, 'normal', s, 176, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 168, 72 + i * 16); }); };
+    if (G.field) {                                                    // PlayRoulette: over the field; then the field fades to black
+      if (G.black) { f.rect(0, 0, 240, 160, [0, 0, 0]); return; }
+      if (G.ff) rlToBlack(f, G.ff.bg);
+      msg(); yesno(); return;
+    }
+    if (!A) { f.rect(0, 0, 240, 160, [40, 40, 48]); msg(); return; }
+    const L = G.layout, S = A.sheets, sine = A.sine;
+    const sin2 = (a) => { a = ((a % 360) + 360) % 360; const v = sine ? sine[a % 180] : 0; return (Math.floor(a / 180) & 1) ? -v : v; }, cos2 = (a) => sin2(a + 90);
+    const bgCol = (i) => G.pal[i] || A.bgPal[i];                      // BG palette RAM as the flashes left it
+    const back = A.backdrop[G.minBet === 1 ? 0 : 1];
     f.rect(0, 0, 240, 160, back);
-    // BG2: the wheel, the ROM's affine background turned by the wheel's angle (UpdateWheelPosition); index 0 and 0x51 show the backdrop
-    const ca = rlCos(G.wheelAngle) >> 4, sa = rlSin(G.wheelAngle) >> 4, cx = 116 + L.offX, cy = 80;
+    // BG2: the wheel (UpdateWheelPosition: its matrix from Sin2 / Cos2 / 16, centred on the sprites' offset); index 0 and 0x51 the backdrop
+    const sn = Math.trunc(sin2(G.wheelAngle) / 16), cs = Math.trunc(cos2(G.wheelAngle) / 16), ox = L.offX + 116, oy = L.offY + 80;
+    const bx = 0x7400 - cs * ox - sn * oy, by = 0x5400 + sn * ox - cs * oy;
     for (let Y = 0; Y < 160; Y++) for (let X = 0; X < 240; X++) {
-      const dx = X - cx, dy = Y - cy, tx = ((ca * dx + sa * dy) >> 8) + 116, ty = ((-sa * dx + ca * dy) >> 8) + 84;
+      const tx = (bx + cs * X + sn * Y) >> 8, ty = (by - sn * X + cs * Y) >> 8;
       if (tx < 0 || ty < 0 || tx >= 256 || ty >= 256) continue;
       const v = A.wheel.tiles[A.wheel.map[(ty >> 3) * 32 + (tx >> 3)] * 64 + (ty & 7) * 8 + (tx & 7)];
       if (!v || v === 0x51) continue;
-      const c = A.bgPal[v], o = (Y * 240 + X) * 4; f.rgba[o] = c[0]; f.rgba[o + 1] = c[1]; f.rgba[o + 2] = c[2]; f.rgba[o + 3] = 255;
+      const c = bgCol(v), o = (Y * 240 + X) * 4; f.rgba[o] = c[0]; f.rgba[o + 1] = c[1]; f.rgba[o + 2] = c[2]; f.rgba[o + 3] = 255;
     }
-    // the wheel's centre and its twelve icons (16x32, double size, turning with it at 40 px)
-    rlAffine(f, S.center.data, S.center.pal, 0, 64, 64, cx, 80, ca, sa, -sa, ca);
+    // the wheel's sprites (priority 2, by subpriority): its centre, its twelve icons (16x32, double size, 40 px out; a hit slot's hidden once
+    // its turn is over), the balls (at rest in their slots or rolling), the ball's shadow, Shroomish's shadow (blended), Taillow's, the helper
+    const cx = 116 + L.offX, cy = 80 + L.offY;
+    rlAffine(f, S.center.data, S.center.pal, 0, 64, 64, cx, cy, cs, sn, -sn, cs);
     for (let k = 0; k < 12; k++) {
-      const ang = (G.wheelAngle + 15 + 30 * k) % 360, s = rlSin(ang), c = rlCos(ang), col = (G.slots[k] % 5) - 1;
-      rlAffine(f, S.wheel.data, A.wheelPals[col], A.wheelFrames[k], 16, 32, cx + ((s * 40) >> 12), 80 + ((-c * 40) >> 12), c >> 4, s >> 4, -s >> 4, c >> 4);
+      if (!G.wheelIcons[k]) continue;
+      let ang = G.wheelAngle + 15 + 30 * k; if (ang >= 360) ang -= 360;
+      const s = sin2(ang), c = cos2(ang), col = (G.slots[k] % 5) - 1, ip = (v) => G.pal[256 + (8 + col) * 16 + v] || A.wheelPals[col][v];
+      rlAffine(f, S.wheel.data, ip, A.wheelFrames[k], 16, 32, cx + ((s * 40) >> 12), cy + ((-c * 40) >> 12), Math.trunc(c / 16), Math.trunc(s / 16), -Math.trunc(s / 16), Math.trunc(c / 16));
     }
-    // the balls: those at rest in their slots (30 px out, turning with the wheel), the rolling one
-    G.landed.forEach((wa) => { const a = (G.wheelAngle + wa) % 360; rlSprite(f, S.ball.data, S.ball.pal, 0, 16, 16, cx + ((rlSin(a) * 30) >> 12), 80 + ((-rlCos(a) * 30) >> 12)); });
-    if (G.ball && !G.ball.landed) rlSprite(f, S.ball.data, S.ball.pal, 4 * ((tick >> 2) & 3), 16, 16, cx + ((rlSin(G.ball.angle) * G.ball.dist) >> 12), 80 + ((-rlCos(G.ball.angle) * G.ball.dist) >> 12));
-    // BG1: the board (16 x 13 tiles at tile 14, 7, moved by the slide), its highlight pieces on the choice (DrawGridBackground)
+    const HL = G.helpers || [], hp = (k) => HL.find((s) => s.kind === k && !s.inv);
+    const bs = hp('bshadow'); if (bs && S.shadow) rlSprite(f, S.shadow.data, S.shadow.pal, bs.img, 16, 16, bs.x + L.offX, bs.y + L.offY);
+    for (let k = 5; k >= 0; k--) { const w = G.wheelBalls[k]; if (!w.inv) rlSprite(f, S.ball.data, S.ball.pal, w.img, 16, 16, 116 + w.x2 + L.offX, 80 + w.y2 + L.offY); }
+    const ms = hp('mshadow'); if (ms && S.shadow) rlSprite(f, S.shadow.data, S.shadow.pal, ms.img, 32, 16, ms.x, ms.y, false, [Math.min(16, G.bldalpha & 31), Math.min(16, (G.bldalpha >> 8) & 31)]);
+    const ts = hp('tshadow'); if (ts && S.shadow && ts.aff) rlAffine(f, S.shadow.data, S.shadow.pal, ts.img, 32, 16, ts.x, ts.y, Math.trunc(0x10000 / ts.aff.x), 0, 0, Math.trunc(0x10000 / ts.aff.y), false);
+    for (const k of ['shroomish', 'taillow']) { const m = hp(k); if (m && S.tilt) rlSprite(f, S.tilt.data, S.tilt.pals[k], m.img, 32, 32, m.x, m.y, m.hf); }
+    // BG1: the board (16 x 13 tiles at tile 14, 7, moved by the slide), the highlight on the choice DrawGridBackground last drew
     const map = A.grid.map.slice(0, 208), put = (tx, ty, e) => { if (tx >= 14 && tx < 30 && ty >= 7 && ty < 20) map[(ty - 7) * 16 + (tx - 14)] = e; };
-    if (G.phase === 'grid' && G.sel) {
-      const ids = G.sel >= 1 && G.sel <= 4 ? [0, 1, 2, 3].map((i) => i * 5 + G.sel) : G.sel % 5 === 0 ? [0, 1, 2, 3, 4].map((i) => i + G.sel) : [G.sel];
+    if (G.hl) {
+      const ids = G.hl >= 1 && G.hl <= 4 ? [0, 1, 2, 3].map((i) => i * 5 + G.hl) : G.hl % 5 === 0 ? [0, 1, 2, 3, 4].map((i) => i + G.hl) : [G.hl];
       for (const id of ids) { const q = G.grid[id]; for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) put(q.x + k, q.y + j, A.grid.map[(q.tmo + j) * 3 + 208 + k]); }
     }
-    const gx = 112 + L.gridX;
-    for (let ty = 0; ty < 13; ty++) for (let tx = 0; tx < 16; tx++) {
-      const e = map[ty * 16 + tx], t = e & 0x3ff, hf = e & 0x400, vf = e & 0x800, p = e >> 12;
-      for (let y = 0; y < 8; y++) {
-        const Y = 56 + ty * 8 + y; if (Y >= 160) continue;
-        for (let x = 0; x < 8; x++) {
-          const X = gx + tx * 8 + x; if (X >= 240) continue;
-          const sx = hf ? 7 - x : x, sy = vf ? 7 - y : y, b = A.grid.tiles[t * 32 + sy * 4 + (sx >> 1)], v = sx & 1 ? b >> 4 : b & 15;
-          if (!v) continue;
-          const c = A.bgPal[p * 16 + v], o = (Y * 240 + X) * 4; f.rgba[o] = c[0]; f.rgba[o + 1] = c[1]; f.rgba[o + 2] = c[2]; f.rgba[o + 3] = 255;
+    const tiles = (mp, w, hgt, tx0, ty0, dx) => {
+      for (let ty = 0; ty < hgt; ty++) for (let tx = 0; tx < w; tx++) {
+        const e = mp[ty * w + tx] | 0, t = e & 0x3ff, hf = e & 0x400, vf = e & 0x800, p = e >> 12; if (!e) continue;
+        for (let y = 0; y < 8; y++) {
+          const Y = (ty0 + ty) * 8 + y; if (Y < 0 || Y >= 160) continue;
+          for (let x = 0; x < 8; x++) {
+            const X = dx + (tx0 + tx) * 8 + x; if (X < 0 || X >= 240) continue;
+            const sx = hf ? 7 - x : x, sy = vf ? 7 - y : y, b = A.grid.tiles[t * 32 + sy * 4 + (sx >> 1)], v = sx & 1 ? b >> 4 : b & 15;
+            if (!v) continue;
+            const c = bgCol(p * 16 + v), o = (Y * 240 + X) * 4; f.rgba[o] = c[0]; f.rgba[o + 1] = c[1]; f.rgba[o + 2] = c[2]; f.rgba[o + 3] = 255;
+          }
         }
       }
-    }
-    // the board's sprites (they move with it): the Pokemon headers (filled on a chosen column with a square left), the colour headers, the
-    // icons of the squares not yet hit, a ball on each square hit
-    for (let i = 0; i < 4; i++) rlSprite(f, S.heads.data, S.heads.pal, 16 * (2 * i + (G.phase === 'grid' && G.sel === i + 1 && G.selMult ? 1 : 0)), 32, 32, 148 + 24 * i + L.gridX, 70);
+    };
+    tiles(map, 16, 13, 14, 7, L.gridX);
+    // the board's sprites (they move with it): the Pokemon headers (the chosen column's filled), the colour headers, the icons (by slot), a
+    // ball (still) on each square hit, the cursor on the square hit, the multiplier, CREDIT and its digits, the ball counter
+    for (let i = 0; i < 4; i++) rlSprite(f, S.heads.data, S.heads.pal, 16 * (2 * i + (G.head === i ? 1 : 0)), 32, 32, 148 + 24 * i + L.gridX, 70);
     for (let i = 0; i < 3; i++) rlSprite(f, S.heads.data, S.heads.pal, 16 * (8 + i), 32, 32, 126 + L.gridX, 92 + 24 * i);
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
-      const sq = 6 + 5 * r + c, x = 148 + 24 * c + L.gridX, y = 92 + 24 * r;
-      if (G.hitSquares.includes(sq)) rlSprite(f, S.ball.data, S.ball.pal, 0, 16, 16, x, y);
-      else rlSprite(f, S.icons.data, S.icons.pal, 4 * c, 16, 16, x, y);
+    for (let k = 0; k < 12; k++) {
+      if (!G.iconShow[k]) continue;
+      const q = G.grid[G.slots[k]], c = (G.slots[k] % 5) - 1, r = Math.floor(G.slots[k] / 5) - 1;
+      rlSprite(f, S.icons.data, S.icons.pal, 4 * c, 16, 16, 148 + 24 * c + L.gridX, 92 + 24 * r); void q;
     }
+    for (let i = 0; i < 6; i++) { if (!G.gridBalls[i]) continue; const q = G.grid[G.hitSquares[i]]; rlSprite(f, S.ball.data, S.ball.pal, 12, 16, 16, (q.x + 1) * 8 + 4 + L.gridX, (q.y + 1) * 8 + 3); }
     if (G.cursor) rlSprite(f, S.cursor.data, S.cursor.pal, 0, 32, 32, (G.grid[G.cursor].x + 2) * 8 + L.gridX, (G.grid[G.cursor].y + 2) * 8);
-    // the multiplier (the choice's, or the bet's), CREDIT and its digits, the ball counter
-    const mi = G.phase === 'grid' ? G.selMultId : G.bet ? G.multId : 0;
-    rlSprite(f, S.mult.data, S.mult.pal, 8 * mi, 32, 16, 120 + Math.min(L.gridX, 104), 68);   // it stops following the board at 104 (the slides' own check)
+    rlSprite(f, S.mult.data, S.mult.pal, 8 * G.multId, 32, 16, 120 + L.multX, 68);
     rlSprite(f, S.credit.data, S.credit.pal, 0, 64, 32, 208, 16);
     const digits = String(G.coins).padStart(4, ' ');
     for (let i = 0; i < 4; i++) if (digits[i] !== ' ') rlSprite(f, S.digits.data, S.digits.pal, 2 * Number(digits[i]), 8, 16, 196 + 8 * i, 24);
@@ -1132,18 +1157,15 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       const n = G.balls, fr = n === 6 ? 0 : n >= 2 * (k + 1) ? 0 : n === 2 * k + 1 ? t + 1 : t + 2;
       rlSprite(f, S.counter.data, S.counter.pal, 2 * fr, 16, 8, 192 + 16 * k, 36);
     }
-    // the ROM's lines
-    const msg = (s) => h.drawMessage(f, String(s).split('\n'));
-    const yesno = () => { ui.drawWindow(f, 176, 72, 56, 32); [W.yes, W.no].forEach((s, i) => { h.text(f, 'normal', s, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); }); };
-    if (G.phase === 'ask') { msg(W.wager); yesno(); }
-    else if (G.phase === 'short') msg(W.short);
-    else if (G.phase === 'result') msg(G.result === 2 ? W.jackpot : G.result === 1 ? W.hit : W.miss);
-    else if (G.phase === 'pay' || G.phase === 'paid') msg(W.won);
-    else if (G.phase === 'cleared') msg(W.cleared);
-    else if (G.phase === 'full') msg(W.full);
-    else if (G.phase === 'keep') { msg(W.keep); yesno(); }
-    else if (G.phase === 'broke') msg(W.broke);
-    void white;
+    // BG0: the selection box (UpdateGridSelectionRect: the board's own pieces 272 a square, 281 a column, 320 a row), blinking each 30 frames
+    if (G.rect) {
+      const sel = G.rect, gm = A.grid.map;
+      if (sel >= 1 && sel <= 4) tiles(gm.slice(281, 281 + 39), 3, 13, sel * 3 + 14, 7, 0);
+      else if (sel % 5 === 0) tiles(gm.slice(320, 320 + 48), 16, 3, 14, Math.floor((sel - 1) / 5) * 3 + 10, 0);
+      else tiles(gm.slice(272, 281), 3, 3, (sel % 5) * 3 + 14, Math.floor((sel - 1) / 5) * 3 + 7, 0);
+    }
+    msg(); yesno();
+    if (G.bld && (G.bld.cnt & 0xc0) === 0xc0 && G.bld.y) { const y = Math.min(16, G.bld.y); for (let i = 0; i < f.rgba.length; i += 4) { f.rgba[i] = bldy(f.rgba[i], y); f.rgba[i + 1] = bldy(f.rgba[i + 1], y); f.rgba[i + 2] = bldy(f.rgba[i + 2], y); } }
   }
   /* ---- (vflip) VOLTORB FLIP (voltorb.js; RULES.md "Voltorb Flip"): the 5 x 5 cards, each row's and column's hint (its points, its Voltorbs), the
    *  memo marks in a card's corners, the mode (turn over / the four marks), the level and the coins. The ROM's board pictures are not drawn: plain

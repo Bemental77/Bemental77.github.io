@@ -564,7 +564,7 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
   });
   let wrapped = null;
   const sys = soundMod.createSoundSystem({ page: 'tactics', effects: true, bar: false, input: () => input, storage, enableDomNav, ownNav: true, loadMap: async () => (wrapped = wrapMap(mapMod || await import('../../pokemonarena/js/music_map.js'))), onPanelOpen, onPanelClose });
-  const A = { want: null, plan: null, cries: 0, sfx: 0, log: [], low: null, lows: 0, deferred: null };
+  const A = { want: null, plan: null, cries: 0, sfx: 0, log: [], low: null, lows: 0, deferred: null, named: {} };
   const note = (rec) => { A.log.push(rec); if (A.log.length > 5000) A.log.shift(); };   // (a whole battle: footsteps and move-animation cues fill 300 in one stage)
   function want(s) {
     const d = sys.director.state();
@@ -625,7 +625,9 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
   const fanfareOn = () => { try { const d = sys.director.state(); return !!(d && d.want && isFanfareKey(d.want.key)); } catch (_e) { return false; } };
   const cry = (species, mode) => { try { sys.playCry(species, mode); A.cries++; note({ op: 'cry', species, mode }); } catch (_e) { /* a cry must never break the game */ } };
   /** a ROM-named SoulGold sound (romSongNames): silent when the name is not in the ROM or the soundtrack is not SoulGold's */
-  const named = (nm) => { const n = A.plan && A.plan.names ? A.plan.names[nm] : 0; note({ op: 'sg', name: nm, index: n || 0 }); if (!n) return null; A.sfx++; try { return sys.director.playSfx('sgse:' + n); } catch (_e) { return null; } };
+  const named = (nm, pan) => { const n = A.plan && A.plan.names ? A.plan.names[nm] : 0; note({ op: 'sg', name: nm, index: n || 0, ...(pan ? { pan } : {}) }); if (!n) return null; A.sfx++; try { const h = sys.director.playSfx('sgse:' + n, pan ? { pan } : undefined); A.named[nm] = h; return h; } catch (_e) { return null; } };
+  /** (roulette) a ROM sound cut short (m4aSongNumStop): the last one of that name */
+  const stopNamed = (nm) => { const h = A.named[nm]; A.named[nm] = null; note({ op: 'sgStop', name: nm }); if (h && typeof h === 'object' && typeof h.stop === 'function') { try { h.stop(); } catch (_e) { /* already silent */ } } };
   const stopLow = () => { const h = A.low; A.low = null; if (h && typeof h === 'object' && typeof h.stop === 'function') { try { h.stop(); } catch (_e) { /* already silent */ } } };
   /** play one cue (cuesBetween / campaignCues); cryOf maps a species to the SoulGold one (a zone on the second ROM) */
   function cue(q, cryOf, after) {
@@ -661,7 +663,9 @@ export function createTacticsAudio({ soundMod, mapMod, input, storage, enableDom
       for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'se' && e.id > 0) romSe(e);   // [martmusic] the ROM script's playse
       // (slots-emer) (roulette) the Game Corner games' own sounds by their ROM names; a coin's SE-PIN waits out a fanfare (IsFanfareTaskInactive)
       for (const e of effects || []) {
-        if (e.sound && !(e.quiet === 'fanfare' && fanfareOn())) named(e.sound);
+        if (e.sound && !(e.quiet === 'fanfare' && fanfareOn())) named(e.sound, e.pan);
+        if (e.stop) stopNamed(e.stop);
+        if (e.cry && e.type && /^roulette/.test(e.type)) cry(e.cry, 'normal');   // (roulette) Shroomish's or Taillow's cry (the species by number)
         if (e.fan) cue({ fan: e.fan }, null, after);
       }
       for (const e of effects || []) if (e.type === 'owAudio' && e.kind === 'cry' && e.id > 0) { const zz = A.plan && A.plan.zones ? A.plan.zones[e.region] : null; const sp = zz && zz.cry ? zz.cry(e.id) : e.id; if (sp) cry(sp, 'normal'); }

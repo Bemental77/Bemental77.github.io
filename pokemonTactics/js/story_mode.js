@@ -41,7 +41,7 @@ import { textScreens } from './scene_screen.js';   // (safari) the battle's line
 import { safariOk, safariRates, safariStart, safariPress, safariTick, menuWords, noBallsWarp } from './safari.js';   // (safari)
 import { contestOk } from './contest.js';   // (contest)
 import { vflipOk, boardTable, deal, hints, vflipStart, vflipPress, vflipTick, MODES as VF_MODES } from './voltorb.js';   // (vflip)
-import { readRoulette, rouletteStart, roulettePress, rouletteTick, rouletteLayout, multiplier as rouletteMult, BALLS as RL_BALLS } from './roulette.js';   // (roulette)
+import { readRoulette, rouletteStart, roulettePress, rouletteTick, rouletteLayout, BALLS as RL_BALLS } from './roulette.js';   // (roulette)
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -1019,33 +1019,49 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
    *  story's S.coins; VAR 0x8004 picks the table and comes back 1 when the case is left short of its wager ---- */
   let rlMemo;
   const rlTab = () => (rlMemo !== undefined ? rlMemo : (rlMemo = ops.roulette ? readRoulette(rom, ops.roulette) : null));
-  const RL_HELPERS = Object.freeze({ shroomish: 285, taillow: 276 });   // the national numbers of the ROM's two helpers (SPECIES_SHROOMISH, SPECIES_TAILLOW)
   function startRoulette(c, fx) {
     const S = SOf(c), T = rlTab(); if (!S || !T) { if (c.ow) c.ow.roulette = false; return; }
-    const roster = (c.run && c.run.roster) || [], has = (n) => roster.some((m) => m && m.species === n);
-    c.owRoulette = rouletteStart(T, varRaw(S, 0x8004), S.coins | 0, (c.hour | 0) || 12, { shroomish: has(RL_HELPERS.shroomish), taillow: has(RL_HELPERS.taillow) });
+    const roster = (c.run && c.run.roster) || [], has = (n) => !!n && roster.some((m) => m && m.species === n);
+    const sp = T.helpers ? T.helpers.species : {};                    // the ROM's own party check: SHROOMISH and TAILLOW by number (its code's literals)
+    c.owRoulette = rouletteStart(T, varRaw(S, 0x8004), S.coins | 0, (c.hour | 0) || 12, { shroomish: has(sp.shroomish), taillow: has(sp.taillow) });
     c.owMenu = null; c.owNote = null;
+    rouletteBox(c);
     fx.push({ type: 'roulette', region: id, table: c.owRoulette.table });
+  }
+  /** PlayRoulette's COINS box over the field (ShowCoinsWindow at tile 1, 1) while the wager is asked */
+  function rouletteBox(c) {
+    const G = c.owRoulette; if (!c.ow) return;
+    const B = { ...(c.ow.boxes || {}) };
+    if (G && G.coinsBox) B.coins = { x: 1, y: 1 }; else delete B.coins;
+    c.ow.boxes = B;
   }
   function rouletteSync(c, ev, fx) {
     const G = c.owRoulette, S = SOf(c);
     if (S && !c.replay) { if (G.coins > 0) S.coins = G.coins; else delete S.coins; }
     for (const e of ev) fx.push({ ...e, region: id });
+    rouletteBox(c);
     if (!G.done) return;
-    if (S) varSet(S, 0x8004, G.v8004);
+    if (S && G.v8004 !== null) varSet(S, 0x8004, G.v8004);         // a NO to the wager leaves VAR 0x8004 as the script set it
     c.owRoulette = null;
-    if (c.ow) c.ow.roulette = false;                                  // the next frame's tick resumes the script
+    if (!c.ow) return;
+    if (G.field) { c.ow.roulette = false; return; }                   // the next frame's tick resumes the script
+    c.ow.fade = { ...c.ow.fade, level: FADE_STEPS, target: 0, color: 'black' };   // back on the field: it fades in from black first
+    c.ow.roulette = 'fade';
   }
   function rouletteRand(c) { const S = SOf(c); return () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; }; }
   function rouletteView(c, api) {
-    const G = c.owRoulette, T = rlTab(), W = ops.roulette.words, B = G.ball;
-    const fill = (a, vals) => romFill(rom, a, vals).trim(), MID = { 0: 0, 3: 1, 4: 2, 6: 3, 12: 4 };   // GetMultiplierAnimId: a multiplier's picture
-    const won = (G.phase === 'show' && G.t >= 32) || ['result', 'pay', 'paid'].includes(G.phase);   // ShowHideWinSlotCursor: from the board's return to the turn's end
-    return { phase: G.phase, t: G.t, table: G.table, minBet: G.minBet, coins: G.coins, cur: G.cur, sel: G.sel, bet: G.bet, mult: G.mult, payout: G.payout,
-      wheelAngle: G.wheelAngle, slots: T.slots.map((s) => s.square), grid: T.grid.map((g) => ({ x: g.x, y: g.y, tmo: g.tmo })), hitFlags: G.hitFlags,
-      hitSquares: G.hitSquares.slice(), landed: G.landed.slice(), balls: RL_BALLS - G.ballNum, layout: rouletteLayout(G),
-      selMult: rouletteMult(T, G, G.sel), selMultId: MID[rouletteMult(T, G, G.sel)] | 0, multId: MID[G.mult] | 0, won: G.won, result: G.result,
-      cursor: won ? G.winSquare : 0, ball: B && !B.landed ? { angle: B.sAngle, dist: B.sDist, landed: false } : null,
+    const G = c.owRoulette, T = rlTab(), W = ops.roulette.words, L = rouletteLayout(G);
+    const fill = (a, vals) => romFill(rom, a, vals).trim();
+    const pal = {};                                                   // the faded colours the flashes left (palette offset -> [r, g, b])
+    for (const k of Object.keys(G.fpal)) { const v = G.fpal[k]; pal[k] = [(v & 31) << 3, ((v >> 5) & 31) << 3, ((v >> 10) & 31) << 3]; }
+    const img = (s) => ({ img: s.anim.img, hf: !!s.anim.hf });
+    return { phase: G.phase, task: G.task, field: G.field, black: G.task === 'load', ff: G.ff ? { bg: G.ff.y2.bg, obj: G.ff.y2.obj } : null, bld: { ...G.bld },
+      t: G.t, table: G.table, minBet: G.minBet, coins: G.coins, cur: G.cur, sel: G.sel, bet: G.bet, mult: G.mult, payout: G.payout,
+      msg: G.msg, yesno: G.yesno, wheelAngle: G.wheelAngle, slots: T.slots.map((s) => s.square), grid: T.grid.map((g) => ({ x: g.x, y: g.y, tmo: g.tmo })),
+      hitFlags: G.hitFlags, hitSquares: G.hitSquares.slice(), balls: RL_BALLS - G.ballNum, layout: L, multId: G.multId, head: G.head, hl: G.hl,
+      rect: G.rect.shown, cursor: G.cursor, iconShow: G.iconShow.slice(), gridBalls: G.gridBalls.slice(), wheelIcons: G.wheelIcons.slice(),
+      wheelBalls: G.wb.map((w) => ({ inv: w.inv, x2: w.x2, y2: w.y2, ...img(w) })), won: G.won, result: G.result, pal, bldalpha: G.bldalpha,
+      helpers: G.H.map((s) => ({ kind: s.kind, x: s.x + s.x2, y: s.y + s.y2, inv: s.inv, off: s.off, blend: s.blend, ...img(s), aff: s.aff ? { x: s.aff.x, y: s.aff.y } : null })),
       words: { wager: fill(W.wager, [G.minBet]), short: fill(W.short), won: fill(W.won, [G.minBet * G.mult]), keep: fill(W.keep), jackpot: fill(W.jackpot),
         hit: fill(W.hit), miss: fill(W.miss), cleared: fill(W.cleared), full: fill(W.full), broke: fill(W.broke), yes: api.word('yes'), no: api.word('no') } };
   }
@@ -1334,7 +1350,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
     if (c.owCredits) { creditsPress(c.owCredits, action, pages().length); creditsCheck(c, api, fx); return; }   // [credits] the credits own the buttons
     if (c.owSlots) { slotsSync(c, (EMER ? slotPressEmer : slotPress)(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }
-    if (c.owRoulette) { rouletteSync(c, roulettePress(c.owRoulette, rlTab(), action, rouletteRand(c)), fx); return; }   // (roulette) the table owns the buttons
+    if (c.owRoulette) { rouletteSync(c, roulettePress(c.owRoulette, rlTab(), action), fx); return; }   // (roulette) the table owns the buttons (read on its next frame)
     if (c.owVflip) { vflipSync(c, vflipPress(c.owVflip, action), fx); return; }   // (vflip) the board owns the buttons   // (slots) the slot machine owns the buttons
     if (c.owSafari) { safariPress(c.owSafari, action, safariRand(c)); safariSync(c, api, fx); return; }   // (safari) the safari battle owns the buttons
     if (c.owGear) { gearPress(c, action, api, fx); return; }        // (gear) the Pokégear owns the buttons
@@ -1387,6 +1403,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
     if (c.owSlots) { slotsSync(c, EMER ? slotTickEmer(c.owSlots, slotTab(), slotsRand(c)) : slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
     if (c.owRoulette) { rouletteSync(c, rouletteTick(c.owRoulette, rlTab(), rouletteRand(c)), fx); return; }   // (roulette)
+    if (c.ow && c.ow.roulette === 'fade' && c.ow.fade.level === c.ow.fade.target) c.ow.roulette = false;   // (roulette) the field faded back in: the script goes on
     if (c.owVflip) { vflipTick(c.owVflip); vflipSync(c, [], fx); return; }   // (vflip)
     if (c.owSafari) { safariTick(c.owSafari); safariSync(c, api, fx); return; }   // (safari)
     if (c.owGear) { gearTick(c); return; }                            // (gear)
