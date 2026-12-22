@@ -36,6 +36,7 @@ import { TRADE_ROM } from './trade.js';   // (trade)
 import { CONTEST_ROM } from './contest.js';   // (contest)
 import { VFLIP_ROM } from './voltorb.js';   // (vflip)
 import { SLOT_EMER_ROM } from './slots_emer.js';   // (slots-emer)
+import { ROULETTE_ROM } from './roulette.js';   // (roulette)
 import { GEAR_ROM } from './gear.js';   // (gear)
 import { TROPHY_ROM } from './trophy.js';   // (trophy)
 import { DEXNAV_ROM } from './dexnav.js';   // (dexnav)
@@ -196,10 +197,13 @@ export const OPS_EMER = Object.freeze({
     // PA's party screen, the judging, the prize, the PC, the balls
     ...CONTEST_ROM.emer.specials, [VFLIP_ROM.emer.special]: 'voltorbFlip' /* (vflip) */,
     // (slots-emer) 0x13D GetSlotMachineId (0x15CBE8): the machine the seat in VAR 0x8004 plays, into VAR_RESULT for playslotmachine
-    0x13d: 'slotMachineId' }),
+    0x13d: 'slotMachineId',
+    // (roulette) 0xAD PlayRoulette (0x22C0E0): the table in VAR 0x8004 (roulette.js); the script waits
+    [ROULETTE_ROM.emer.special]: 'roulette' }),
   contest: CONTEST_ROM.emer,                   // (contest) the Bug-Catching Contest (contest.js)
   vflip: VFLIP_ROM.emer,                       // (vflip) Voltorb Flip (voltorb.js)
   slots: SLOT_EMER_ROM.emer,                   // (slots-emer) the Goldenrod Game Corner's slot machines (slots_emer.js)
+  roulette: ROULETTE_ROM.emer,                 // (roulette) the Goldenrod Game Corner's roulette tables (roulette.js)
   gear: GEAR_ROM.emer,                         // (gear) the Pokégear (gear.js)
   trophy: TROPHY_ROM.emer,                     // (trophy) the Pokégear's trophies (trophy.js)
   dexnav: DEXNAV_ROM.emer,                     // (dexnav) the Pokégear's DexNav (dexnav.js)

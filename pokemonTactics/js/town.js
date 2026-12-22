@@ -348,7 +348,8 @@ export function createTown(env) {
         if (ops.berry && /^(berry|mulch)/.test(meaning)) return berrySpecial(ow, S, R, meaning, this);   // (berry) the berry trees
         if (ops.contest && hooks.contest && (/^contest/.test(meaning) || meaning === 'partySave' || meaning === 'partyLoad' || (meaning === 'choosePartyMon' && !ow.trade && hooks.contest('on')))) return contestSpecial(ow, S, R, meaning, this);   // (contest) the Bug-Catching Contest
         if (ops.trades && (/^trade/.test(meaning) || meaning === 'choosePartyMon')) return tradeSpecial(ow, S, R, meaning);   // (trade) the in-game trades
-        if (meaning === 'voltorbFlip' && ops.vflip) return dry || !hooks.vflip || !hooks.vflip() ? 0 : { kind: 'vflip' };   // (vflip) the story plays Voltorb Flip (voltorb.js); the script waits
+        if (meaning === 'voltorbFlip' && ops.vflip) return dry || !hooks.vflip || !hooks.vflip() ? 0 : { kind: 'vflip' };
+        if (meaning === 'roulette' && ops.roulette) return dry || !hooks.roulette || !hooks.roulette() ? 0 : { kind: 'roulette' };   // (roulette) the story plays the table (roulette.js); the script waits   // (vflip) the story plays Voltorb Flip (voltorb.js); the script waits
         if (meaning === 'slotMachineId' && ops.slots && ops.slots.kind === 'emer') { const T = ops.slots, seat = varGet(S, 0x8004); return seat < T.idCount ? rom[T.ids + (rom[T.seats + seat] % T.idCount)] | 0 : 0; }   // (slots-emer) the seat's machine (slots_emer.js seatMachine)
         if (meaning === 'slotMachineId' && ops.slots) { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return rom[ops.slots.ids + ((S.rng >>> 16) % ops.slots.idCount)] | 0; }   // (slots) the machine's odds
         const r = dry ? 0 : hooks.special ? hooks.special(meaning, id) : 0;
@@ -812,7 +813,8 @@ export function createTown(env) {
       else if (w.kind === 'demo') startDemo(ow, w);                         // [teach]
       else if (w.kind === 'credits') { ow.credits = true; ow.events.push({ type: 'credits' }); }   // [credits] the story plays them (story_mode.js); the wait ends when it clears ow.credits
       else if (w.kind === 'slots') { ow.slots = true; ow.events.push({ type: 'slots', machine: w.machine }); }   // (slots) the story plays it; the wait ends when it clears ow.slots
-      else if (w.kind === 'vflip') { ow.voltorb = true; ow.events.push({ type: 'vflip' }); }   // (vflip) the story plays Voltorb Flip; the wait ends when it clears ow.voltorb
+      else if (w.kind === 'vflip') { ow.voltorb = true; ow.events.push({ type: 'vflip' }); }
+      else if (w.kind === 'roulette') { ow.roulette = true; ow.events.push({ type: 'roulette' }); }   // (roulette) the wait ends when the story clears ow.roulette   // (vflip) the story plays Voltorb Flip; the wait ends when it clears ow.voltorb
     } else end(ow);
   }
   function end(ow) {
@@ -875,6 +877,7 @@ export function createTown(env) {
       case 'demo': return !ow.demo;                                     // [teach] the demonstration has ended
       case 'credits': return !ow.credits;                               // [credits] the end credits have ended
       case 'slots': return !ow.slots;                                   // (slots) the slot machine was left
+      case 'roulette': return !ow.roulette;                              // (roulette) the table was left
       case 'vflip': return !ow.voltorb;                                  // (vflip) the Voltorb Flip board was left
       default: return false;
     }
@@ -1017,7 +1020,7 @@ export function createTown(env) {
     for (let n = 0; n < 400 && running(ow); n++) {
       const w = ow.vm.wait;
       if (w && (w.kind === 'choice' || w.kind === 'battle')) { if (w.kind === 'choice' && ow.msg) { const sc = screensOf(ow); ow.msg.sc = sc.length - 1; ow.msg.ch = screenLen(sc[sc.length - 1]); } break; }
-      if (w && (w.kind === 'credits' || w.kind === 'slots' || w.kind === 'vflip')) break;     // [credits] START skips the scene up to the credits (and the slot machine); they have their own START
+      if (w && (w.kind === 'credits' || w.kind === 'slots' || w.kind === 'vflip' || w.kind === 'roulette')) break;     // [credits] START skips the scene up to the credits (and the slot machine); they have their own START
       if (w) {
         if (w.kind === 'move') instantMoves(ow);
         if (w.kind === 'fade') ow.fade.level = ow.fade.target;

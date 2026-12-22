@@ -885,6 +885,9 @@ checks both and that no other file of the game writes the number.
   screen holds for one frame as each new member's panel loads, as the game does. The party menu's field moves are now the ROM's own list
   (16 moves: DIVE and SECRET POWER are on it, HEADBUTT is not). RULES.md "The party menu". Tests: `node tools/pokemonTactics_party_test.mjs`,
   `node tools/pokemonTactics_field_test.mjs`.
+- **v1.1.63** (2026-12-22): GOLDENROD'S ROULETTE. The Goldenrod Game Corner's two roulette tables play (1 coin and 3 coins a ball), with
+  SoulGold's own game: bet on a square, a column or a colour, the ball rolls in and lands where the turning wheel puts it, and a hit pays the
+  wager times its multiplier (up to 12). Six balls a board. RULES.md "Goldenrod's roulette". Test: `node tools/pokemonTactics_roulette_test.mjs`.
 
 ## v1
 

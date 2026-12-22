@@ -92,6 +92,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs
       if (v.owSlots) (v.owSlots.kind === 'emer' ? slotsEmer : slots)(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
       if (v.owSafari) safari(f, v.owSafari, v.tick | 0);             // (safari) the safari battle: the screen is its
+      if (v.owRoulette) roulette(f, v.owRoulette, v.tick | 0);       // (roulette) the Goldenrod roulette: the screen is the table's
       if (v.owVflip) vflip(f, v.owVflip, v.tick | 0);                // (vflip) Voltorb Flip: the screen is the board's
       if (v.owDexnav && v.ow && !v.owGear) {                         // (dexnav) the hiding cell: the ROM's "!" emote, bobbing (site choice: the ROM shakes the grass)
         const em = world.emotes && world.emotes[0], x = v.owDexnav.x - v.ow.cam.x, y = v.owDexnav.y - v.ow.cam.y - 14 - ((v.tick >> 3) & 1);
@@ -885,6 +886,69 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (G.phase === 'need3') h.drawMessage(f, String(W.need3).split('\n'));
     if (G.phase === 'max') h.drawMessage(f, String(W.max).split('\n'));
     if (G.phase === 'broke') h.drawMessage(f, String(W.broke).split('\n'));
+  }
+  /* ---- (roulette) THE GOLDENROD ROULETTE (roulette.js; RULES.md "Goldenrod's roulette"): the wheel's twelve slots in their colours with their
+   *  Pokemon, turning; the ball rolling in and resting in its slot; the board (four Pokemon columns, three colour rows, twelve squares) with the
+   *  cursor, the spaces already hit and the bet's multiplier; the balls left and the case; the ROM's lines. The ROM's wheel and board pictures
+   *  are not drawn: plain shapes, each column's Pokemon shown by its number 1-4 (site choice: two of Emerald's four are not in this ROM) ---- */
+  const RW = Object.freeze({ cx: 60, cy: 70, r: 58, r0: 24, x: 120, y: 8, cw: 25, rh: 28, head: 16,
+    rows: [[232, 128, 48], [80, 176, 64], [152, 88, 200]] });
+  function rouletteBall(f, x, y) { const w = [248, 248, 248], d = [120, 120, 136]; f.rect(x - 2, y - 3, 5, 7, w); f.rect(x - 3, y - 2, 7, 5, w); f.rect(x + 1, y + 1, 2, 2, d); }
+  function roulette(f, G, tick) {
+    const W = G.words, white = [248, 248, 248], dark = [40, 40, 48], gold = [248, 216, 64], sq = (s) => ({ row: Math.floor(s / 5) - 1, col: (s % 5) - 1 });
+    f.rect(0, 0, 240, 160, G.table ? [80, 152, 48] : [192, 32, 80]);                 // Task's own backdrop: red at the 1-coin table, green at the other
+    // the wheel: slot s covers 30 degrees from the wheel's angle (0 at the top, clockwise), coloured by its square's row
+    const hit = (s) => G.hitSquares.includes(s);
+    for (let y = RW.cy - RW.r; y <= RW.cy + RW.r; y++) for (let x = RW.cx - RW.r; x <= RW.cx + RW.r; x++) {
+      const dx = x - RW.cx, dy = y - RW.cy, d2 = dx * dx + dy * dy;
+      if (d2 > RW.r * RW.r || x < 0 || y < 0 || y >= 160) continue;
+      if (d2 < RW.r0 * RW.r0) { f.rect(x, y, 1, 1, dark); continue; }
+      const a = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360, rel = (a - G.wheelAngle + 720) % 360, s = G.slots[Math.floor(rel / 30) % 12];
+      const edge = rel % 30 < 1 || d2 > (RW.r - 2) * (RW.r - 2);
+      const c = edge ? dark : RW.rows[sq(s).row];
+      f.rect(x, y, 1, 1, hit(s) ? c.map((v) => v >> 1) : c);
+    }
+    for (let k = 0; k < 12; k++) {                                                    // each slot's Pokemon, at the middle of its wedge
+      const a = ((G.wheelAngle + k * 30 + 15) % 360) * Math.PI / 180, x = RW.cx + Math.sin(a) * 44, y = RW.cy - Math.cos(a) * 44;
+      h.textCentre(f, 'normal', String(sq(G.slots[k]).col + 1), Math.round(x), Math.round(y) - 7, white);
+    }
+    if (G.ball) {
+      const a = G.ball.angle * Math.PI / 180, r = Math.min(RW.r - 4, G.ball.dist * 0.9);
+      rouletteBall(f, Math.round(RW.cx + Math.sin(a) * r), Math.round(RW.cy - Math.cos(a) * r));
+    }
+    // the board
+    const X = (c) => RW.x + RW.head + c * RW.cw, Y = (r) => RW.y + RW.head + r * RW.rh;
+    for (let c = 0; c < 4; c++) { f.rect(X(c), RW.y, RW.cw - 2, RW.head - 2, dark); h.textCentre(f, 'normal', String(c + 1), X(c) + 12, RW.y - 1, white); }
+    for (let r = 0; r < 3; r++) {
+      f.rect(RW.x, Y(r), RW.head - 2, RW.rh - 2, RW.rows[r]);
+      for (let c = 0; c < 4; c++) {
+        const s = 6 + r * 5 + c;
+        f.rect(X(c), Y(r), RW.cw - 2, RW.rh - 2, white);
+        f.rect(X(c) + 2, Y(r) + 2, RW.cw - 6, RW.rh - 6, RW.rows[r]);
+        if (hit(s)) rouletteBall(f, X(c) + 12, Y(r) + 13);
+        else h.textCentre(f, 'normal', String(c + 1), X(c) + 12, Y(r) + 5, white);
+      }
+    }
+    const on = G.phase === 'grid' && ((tick >> 4) & 1) === 0, s0 = G.sel, box = (x, y, w, h) => { f.rect(x, y, w, 2, gold); f.rect(x, y + h - 2, w, 2, gold); f.rect(x, y, 2, h, gold); f.rect(x + w - 2, y, 2, h, gold); };
+    if (on && s0 >= 1 && s0 <= 4) box(X(s0 - 1) - 1, RW.y - 2, RW.cw, RW.head + 3 * RW.rh);
+    else if (on && s0 % 5 === 0 && s0 >= 5) box(RW.x - 1, Y(s0 / 5 - 1) - 1, RW.head + 4 * RW.cw, RW.rh);
+    else if (on && s0 > 5) { const p = sq(s0); box(X(p.col) - 1, Y(p.row) - 1, RW.cw, RW.rh); }
+    if (G.phase === 'grid') h.text(f, 'normal', W.x + String(G.selMult), RW.x + 2, RW.y + RW.head + 3 * RW.rh + 2, white);
+    else if (G.bet) h.text(f, 'normal', W.x + String(G.mult), RW.x + 2, RW.y + RW.head + 3 * RW.rh + 2, white);
+    for (let i = 0; i < G.balls; i++) rouletteBall(f, RW.x + 60 + i * 10, RW.y + RW.head + 3 * RW.rh + 10);
+    ui.drawWindow(f, 120, 134, 112, 22);
+    h.text(f, 'normal', String(G.coins) + ' ' + W.coins, 128, 136);
+    // the ROM's lines
+    const msg = (t) => h.drawMessage(f, String(t).split('\n'));
+    const yesno = () => { ui.drawWindow(f, 176, 72, 56, 32); [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); }); };
+    if (G.phase === 'ask') { msg(W.wager); yesno(); }
+    else if (G.phase === 'short') msg(W.short);
+    else if (G.phase === 'result') msg(G.result === 2 ? W.jackpot : G.result === 1 ? W.hit : W.miss);
+    else if (G.phase === 'pay' || G.phase === 'paid') msg(W.won);
+    else if (G.phase === 'cleared') msg(W.cleared);
+    else if (G.phase === 'full') msg(W.full);
+    else if (G.phase === 'keep') { msg(W.keep); yesno(); }
+    else if (G.phase === 'broke') msg(W.broke);
   }
   /* ---- (vflip) VOLTORB FLIP (voltorb.js; RULES.md "Voltorb Flip"): the 5 x 5 cards, each row's and column's hint (its points, its Voltorbs), the
    *  memo marks in a card's corners, the mode (turn over / the four marks), the level and the coins. The ROM's board pictures are not drawn: plain

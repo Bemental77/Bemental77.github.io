@@ -40,6 +40,7 @@ import { textScreens } from './scene_screen.js';   // (safari) the battle's line
 import { safariOk, safariRates, safariStart, safariPress, safariTick, menuWords, noBallsWarp } from './safari.js';   // (safari)
 import { contestOk } from './contest.js';   // (contest)
 import { vflipOk, boardTable, deal, hints, vflipStart, vflipPress, vflipTick, MODES as VF_MODES } from './voltorb.js';   // (vflip)
+import { readRoulette, rouletteStart, roulettePress, rouletteTick, multiplier as rouletteMult, relAngle as rouletteRel, SEL as RL_SEL, BALLS as RL_BALLS } from './roulette.js';   // (roulette)
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const addrOf = (p) => (p >= 0x08000000 ? p - 0x08000000 : -1);
@@ -146,6 +147,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       },
       // (slots) playslotmachine: the player's own walk plays it (a replay or a headless run plays none: the script goes on at once)
       slots: () => !!(cur && cur.live && !cur.replay && cur.c.run && slotTab()),
+      roulette: () => !!(cur && cur.live && !cur.replay && cur.c.run && rlTab()),   // (roulette) the Goldenrod tables: the player's own walk plays them
       vflip: () => !!(cur && cur.live && !cur.replay && cur.c.run && VF),   // (vflip) Voltorb Flip: the player's own walk plays it
       // a trainer's intro box is shown in the field only before a battle that will be handed off (never before a NOT YET / NO BATTLE HERE refusal)
       canBattle: (t) => { if (!cur || cur.replay || !cur.c.run) return false; const i = trainerStage.get(t.trainer); return i !== undefined && i <= cur.c.run.cleared; },
@@ -692,6 +694,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       else if (e.type === 'audio') fx.push({ type: 'owAudio', kind: e.kind, id: e.id, region: id });
       else if (e.type === 'credits') startCredits(c, fx);                                // [credits]
       else if (e.type === 'slots') startSlots(c, e.machine, fx);
+      else if (e.type === 'roulette') startRoulette(c, fx);                             // (roulette)
       else if (e.type === 'vflip') startVflip(c, fx);                                   // (vflip)                         // (slots)
       else if (e.type === 'seen') fx.push({ type: 'storyBeat', beat: e.beat });
       else if (e.type === 'stop') fx.push({ type: 'storyStop', pc: e.pc, op: e.op });
@@ -1009,6 +1012,40 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       words: { coins: word(ops.boxText && ops.boxText.coins), quit: word(T.quit), broke: word(T.broke), yes: api.word('yes'), no: api.word('no'), a: api.word('slotA'), b: api.word('slotB') }, help };
   }
 
+  /* ---- (roulette) THE GOLDENROD ROULETTE (roulette.js): special 0xAD waits (town.js ow.roulette) while the player plays; the COIN CASE is the
+   *  story's S.coins; VAR 0x8004 picks the table and comes back 1 when the case is left short of its wager ---- */
+  let rlMemo;
+  const rlTab = () => (rlMemo !== undefined ? rlMemo : (rlMemo = ops.roulette ? readRoulette(rom, ops.roulette) : null));
+  const RL_HELPERS = Object.freeze({ shroomish: 285, taillow: 276 });   // the national numbers of the ROM's two helpers (SPECIES_SHROOMISH, SPECIES_TAILLOW)
+  function startRoulette(c, fx) {
+    const S = SOf(c), T = rlTab(); if (!S || !T) { if (c.ow) c.ow.roulette = false; return; }
+    const roster = (c.run && c.run.roster) || [], has = (n) => roster.some((m) => m && m.species === n);
+    c.owRoulette = rouletteStart(T, varRaw(S, 0x8004), S.coins | 0, (c.hour | 0) || 12, { shroomish: has(RL_HELPERS.shroomish), taillow: has(RL_HELPERS.taillow) });
+    c.owMenu = null; c.owNote = null;
+    fx.push({ type: 'roulette', region: id, table: c.owRoulette.table });
+  }
+  function rouletteSync(c, ev, fx) {
+    const G = c.owRoulette, S = SOf(c);
+    if (S && !c.replay) { if (G.coins > 0) S.coins = G.coins; else delete S.coins; }
+    for (const e of ev) fx.push({ ...e, region: id });
+    if (!G.done) return;
+    if (S) varSet(S, 0x8004, G.v8004);
+    c.owRoulette = null;
+    if (c.ow) c.ow.roulette = false;                                  // the next frame's tick resumes the script
+  }
+  function rouletteRand(c) { const S = SOf(c); return () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; }; }
+  function rouletteView(c, api) {
+    const G = c.owRoulette, T = rlTab(), W = ops.roulette.words, B = G.ball;
+    const fill = (a, vals) => romFill(rom, a, vals).trim();
+    const ball = B ? (B.landed ? { angle: (G.wheelAngle + B.wheel) % 360, dist: 30 } : { angle: B.sAngle, dist: B.sDist, helper: B.st === 'rescue' ? B.helper : null }) : null;
+    return { phase: G.phase, t: G.t, table: G.table, minBet: G.minBet, coins: G.coins, cur: G.cur, sel: G.sel, bet: G.bet, mult: G.mult, payout: G.payout,
+      wheelAngle: G.wheelAngle, slots: T.slots.map((s) => s.square), hitFlags: G.hitFlags, hitSquares: G.hitSquares.slice(), balls: RL_BALLS - G.ballNum,
+      selMult: rouletteMult(T, G, G.sel), won: G.won, result: G.result, win: G.winSquare, ball, sel0: RL_SEL,
+      words: { coins: ops.boxText && ops.boxText.coins ? textAt(ops.boxText.coins).trim() : '', wager: fill(W.wager, [G.minBet]), short: fill(W.short),
+        won: fill(W.won, [G.minBet * G.mult]), keep: fill(W.keep), jackpot: fill(W.jackpot), hit: fill(W.hit), miss: fill(W.miss), cleared: fill(W.cleared),
+        full: fill(W.full), broke: fill(W.broke), yes: api.word('yes'), no: api.word('no'), x: api.word('rouletteX') } };
+  }
+
   /* ---- (vflip) VOLTORB FLIP (voltorb.js): special 0x08 waits (town.js ow.voltorb) while the player plays one board; the board's VARs (0x410C the
    *  level, 0x410E the session's coins, VAR_RESULT) are set as the ROM's routine sets them, and the script goes on ---- */
   const VF = ops.vflip && vflipOk(rom, ops.vflip) ? ops.vflip : null;
@@ -1292,6 +1329,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owWild) { wildPress(c, action, api, fx); return; }          // [ow-wild] the encounter's intro owns the buttons
     if (c.owCredits) { creditsPress(c.owCredits, action, pages().length); creditsCheck(c, api, fx); return; }   // [credits] the credits own the buttons
     if (c.owSlots) { slotsSync(c, (EMER ? slotPressEmer : slotPress)(c.owSlots, slotTab(), action, slotsRand(c)), fx); return; }
+    if (c.owRoulette) { rouletteSync(c, roulettePress(c.owRoulette, rlTab(), action, rouletteRand(c)), fx); return; }   // (roulette) the table owns the buttons
     if (c.owVflip) { vflipSync(c, vflipPress(c.owVflip, action), fx); return; }   // (vflip) the board owns the buttons   // (slots) the slot machine owns the buttons
     if (c.owSafari) { safariPress(c.owSafari, action, safariRand(c)); safariSync(c, api, fx); return; }   // (safari) the safari battle owns the buttons
     if (c.owGear) { gearPress(c, action, api, fx); return; }        // (gear) the Pokégear owns the buttons
@@ -1343,6 +1381,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
     if (c.owSlots) { slotsSync(c, EMER ? slotTickEmer(c.owSlots, slotTab(), slotsRand(c)) : slotTick(c.owSlots, slotTab()), fx); return; }   // (slots)
+    if (c.owRoulette) { rouletteSync(c, rouletteTick(c.owRoulette, rlTab(), rouletteRand(c)), fx); return; }   // (roulette)
     if (c.owVflip) { vflipTick(c.owVflip); vflipSync(c, [], fx); return; }   // (vflip)
     if (c.owSafari) { safariTick(c.owSafari); safariSync(c, api, fx); return; }   // (safari)
     if (c.owGear) { gearTick(c); return; }                            // (gear)
@@ -1453,6 +1492,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       if (c.owFish) v.owFish = fishView(c);                           // (fish)
       if (c.owCredits) v.owCredits = creditsView(c, api);           // [credits]
       if (c.owSlots) v.owSlots = slotsView(c, api);                  // (slots)
+      if (c.owRoulette) v.owRoulette = rouletteView(c, api);            // (roulette)
       if (c.owVflip) v.owVflip = vflipView(c, api);                  // (vflip)
       if (c.owSafari) v.owSafari = safariView(c, api);               // (safari)
       if (c.owGear) v.owGear = gearView(c, api);                     // (gear)
@@ -1470,5 +1510,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari && !c.owVflip && !c.owGear, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec, trophyCount /* (trophy) */, trophyOn: !!TRO };
+    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari && !c.owVflip && !c.owRoulette && !c.owGear, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec, trophyCount /* (trophy) */, trophyOn: !!TRO };
 }
