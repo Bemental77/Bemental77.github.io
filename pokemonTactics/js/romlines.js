@@ -81,6 +81,10 @@ export const LINES = Object.freeze({
   partySwitch: Object.freeze({ at: 0x73c2b8, has: 'Switch', roles: Object.freeze({}) }),
   partyItem: Object.freeze({ at: 0x73c2b0, has: 'Item', roles: Object.freeze({}) }),
   partyTake: Object.freeze({ at: 0x73c2a0, has: 'Take', roles: Object.freeze({}) }),
+  partyMove: Object.freeze({ at: 0x73c298, has: 'Move', roles: Object.freeze({}) }),          // [party-more] the item menu's Move
+  partyDex: Object.freeze({ at: 0x73c2a8, has: 'Pok', roles: Object.freeze({}) }),             // [party-more] the member menu's Pokedex
+  swapAnd: Object.freeze({ at: 0xf45338, has: "'s ", roles: Object.freeze({ 2: 0, 3: 1 }) }),   // [party-more] "<pk>'s <item> and" ..
+  swapped: Object.freeze({ at: 0xf451c8, has: ' were swapped!', roles: Object.freeze({ 2: 0, 3: 1 }) }),   // .. "<pk>'s <item> were swapped!"
   itemDo: Object.freeze({ at: 0xf437ec, has: 'Do what with an item?', roles: Object.freeze({}) }),
   givenHold: Object.freeze({ at: 0xf43f44, has: ' was given the\n', roles: Object.freeze({ 2: 0, 3: 1 }) }),
   takeItem: Object.freeze({ at: 0xf43ec0, has: 'Received the ', roles: Object.freeze({ 2: 0, 3: 1 }) }),
@@ -117,7 +121,7 @@ export const OPT_KEYS = Object.freeze(['optGuide', 'optClose', 'optTextSpeed', '
 /** [party] the party menu's words and lines, composed by L.party(key, ...args): givenHold(pk, item), takeItem(pk, item), notHolding(pk); Give / Cancel
  *  and "Move to where?" are the BAG's (the same ROM strings) */
 export const PARTY_KEYS = Object.freeze(['partyDo', 'partySummary', 'partySwitch', 'partyItem', 'partyTake', 'itemDo', 'givenHold', 'takeItem', 'notHolding', 'menuGive', 'menuCancel', 'moveWhere',
-  'cantUseHere', 'alreadySurfing', 'cantSurfHere', 'nothingToCut', 'notEnoughHp', 'useOnWhich', 'hpRestoredBy', 'nothingHere' /* [field] */, 'chooseMon' /* [party-rom] */]);
+  'cantUseHere', 'alreadySurfing', 'cantSurfHere', 'nothingToCut', 'notEnoughHp', 'useOnWhich', 'hpRestoredBy', 'nothingHere' /* [field] */, 'chooseMon' /* [party-rom] */, 'partyMove', 'partyDex', 'swapAnd', 'swapped' /* [party-more] */]);
 /** [bag] the BAG's lines, composed by L.bag(key, ...args): isSelected(item), tossHowMany(item), throwAway(item), threwAway(item, n), the menu words */
 export const BAG_KEYS = Object.freeze(['menuUse', 'menuGive', 'menuToss', 'menuRegister', 'menuDeselect', 'menuCancel', 'isSelected', 'tossHowMany', 'throwAway', 'threwAway', 'moveWhere', 'sortHow', 'sortNone', 'sortName', 'sortType', 'sortAmount', 'sortIndex']);
 /** The rival speaks in the ROM's own scripts as "<name>: ..." (the SoulGold hack's rival dialogue); pinned at RIVAL_AT, checked to be letters + ':'. */

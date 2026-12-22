@@ -62,6 +62,15 @@ export function openDexAt(from, ctx) {
   d.cur = Math.max(0, i); scroll(d, rows.length); d.top = d.cur; scroll(d, rows.length);
   return d;
 }
+/** [party-more] the party menu's POKeDEX: the dex opened straight on member species `sp`'s INFO page (on its row of the list, as the running game
+ *  does: B goes to that row, B again back to the party); a species the book has not seen opens the list as usual. */
+export function openDexEntryAt(from, ctx, sp) {
+  const d = openDexAt(from, ctx), rows = rowsOf(d, ctx).rows, no = ctx.pack.species[sp] ? ctx.pack.species[sp].natDex | 0 : 0;
+  const i = rows.findIndex((r) => r.seen && r.no === no);
+  if (i < 0) return d;
+  d.cur = i; d.top = i; scroll(d, rows.length); d.page = 'info'; d.sp = rows[i].sp;
+  return d;
+}
 
 /** The types the TYPE order steps through: the ones some seen Pokemon has, in the ROM's type order. */
 function typesSeen(book, pack) {

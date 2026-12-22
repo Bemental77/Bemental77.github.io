@@ -29,6 +29,8 @@ const sg = readRom(), L = romLines(sg);
   c.ok(/^Received the Leftovers/.test(L.party('takeItem', 'Cyndaquil', 'Leftovers').replace(/\n/g, ' ')), 'Take\'s line', L.party('takeItem', 'Cyndaquil', 'Leftovers'));
   c.ok(/Cyndaquil/.test(L.party('notHolding', 'Cyndaquil')), 'nothing held: the ROM line names it', L.party('notHolding', 'Cyndaquil'));
   c.eq(L.party('nope'), null, 'a key that is not the party\'s: nothing');
+  c.eq([L.party('partyMove'), L.party('partyDex')], ['Move', 'Pok\u00e9dex'], '[party-more] Move and Pokedex: the ROM\'s words');
+  c.eq([L.party('swapAnd', 'Bob', 'Leftovers'), L.party('swapped', 'Ann', 'Oran Berry')], ["Bob's Leftovers and", "Ann's Oran Berry were swapped!"], '[party-more] the swap\'s two ROM lines');
 }
 
 const V0hold = (C, m) => C.view(m).partyRom.hold;
@@ -128,17 +130,47 @@ function toParty(bag, roster) {
       const ws = S.row({ hi: true, gender: Vs.partyRom.gender[0] === 'F' ? 'F' : 'M' }, Vs.partyRom.hp[0]), q0 = (12 * 112 + 108) * 4;
       c.ok([ws[q0], ws[q0 + 1], ws[q0 + 2]].join() === [frs[((16 + 12) * 240 + 8 + 108) * 4], frs[((16 + 12) * 240 + 8 + 108) * 4 + 1], frs[((16 + 12) * 240 + 8 + 108) * 4 + 2]].join(), 'custom: the member picked up stays highlighted, 8 px left');
       png(G.render(mm), 'party-custom'); png(G.render(ma), 'party-custom-menu');
+      // [party-more] a held item: the style's mark on the row; its line in the style's own dark box, white on the ROM message colours
+      const rh = r0.map((x, i) => ({ ...x, held: i === 1 ? ID.Leftovers : 0 })), mh = { ...mm, run: { ...mm.run, roster: rh } }, fh = G.render(mh).rgba;
+      let mk = !!S.mark && S.mark.some((v, k) => k % 4 === 3 && v);
+      for (let y = 0; y < 8 && mk; y++) for (let x = 0; x < 8; x++) { const q = (y * 8 + x) * 4; if (S.mark[q + 3] && [S.mark[q], S.mark[q + 1], S.mark[q + 2]].join() !== [fh[((CUSTOM_ROWS[1].y + 16 + y) * 240 + 36 + x) * 4], fh[((CUSTOM_ROWS[1].y + 16 + y) * 240 + 36 + x) * 4 + 1], fh[((CUSTOM_ROWS[1].y + 16 + y) * 240 + 36 + x) * 4 + 2]].join()) { mk = false; break; } }
+      c.ok(mk, 'custom: a held item: the style\'s ROM mark at the row\'s icon');
+      const mt = P(mh, 'down', 'a', 'down', 'down', 'a', 'down', 'a'), fm = G.render(mt).rgba, box = S.msgBox();
+      c.ok(mt.party.say && box && [0, 30, 100, 200].every((x) => { const q = (40 * 240 + x) * 4, o = ((112 + 40) * 240 + x) * 4; return !box[q + 3] || [box[q], box[q + 1], box[q + 2]].join() === [fm[o], fm[o + 1], fm[o + 2]].join(); }), 'custom: Take\'s line in the style\'s dark box', J(mt.party.say));
+      let white = 0; for (let y = 120; y < 152; y++) for (let x = 8; x < 200; x++) if ([fm[(y * 240 + x) * 4], fm[(y * 240 + x) * 4 + 1], fm[(y * 240 + x) * 4 + 2]].join() === S.msgText.fg.join()) white++;
+      c.ok(white > 100, 'custom: its words in the ROM\'s message colours', J(white));
     }
     const S = A.screen('hgss'), g = S.gender('M'), gf = S.gender('F');
     c.ok(g.fg.join() !== gf.fg.join(), 'the gender marks: the male and female colours of the ROM palette', J([g, gf]));
     c.eq(V0hold(C, m), -1, 'nobody picked up to switch');
+  }
+  // [party-more] POKeDEX: the member's own entry; B to its row of the list, B again back on the member's menu
+  {
+    const d = P(m, 'right', 'a', 'down', 'down', 'down', 'a');
+    c.ok(d.scene === 'dex' && d.dexUi && d.dexUi.from === 'party' && d.dexUi.page === 'info' && d.dexUi.sp === d.run.roster[1].species, 'Pokedex opens member 2\'s own entry', J(d.dexUi));
+    const d1 = P(d, 'b'), d2 = P(d1, 'b');
+    c.ok(d1.scene === 'dex' && !d1.dexUi.page && d2.scene === 'party' && d2.party.menu && d2.party.menu.kind === 'main' && d2.party.menu.cur === 0 && d2.party.cur === 1, 'B: the list; B again: back on the member\'s menu', J([d1.scene, d2.scene, d2.party]));
+  }
+  // [party-more] MOVE: the held item rides with the cursor; to an empty member: given; to a member holding one: the two swapped; to itself: nothing
+  {
+    const r0 = m.run.roster.map((x, i) => ({ ...x, held: i === 0 ? ID.Leftovers : i === 1 ? ID.Potion : 0 }));
+    const mm = { ...m, run: { ...m.run, roster: r0 } }, mv = P(mm, 'a', 'down', 'down', 'a', 'down', 'down', 'a');
+    c.ok(mv.party.item === 0 && !mv.party.menu && C.view(mv).partyRom.hold === 0 && C.view(mv).partyRom.moving === ID.Leftovers, 'Move picks the item up (member 1 held, the item with the cursor)', J(mv.party));
+    c.eq(C.view(mv).partyRom.line, L.party('moveWhere'), 'under the ROM\'s "Move to where?"');
+    const g2 = P(mv, 'down', 'a');                                    // the grid: DOWN is member 3
+    c.eq([g2.run.roster.map((x) => x.held), (C.view(g2).msg || []).join('\n')], [[0, ID.Potion, ID.Leftovers], L.party('givenHold', nameOf(g2, 2), K.info(ID.Leftovers).name)], 'to member 3 (holding nothing): given, with the ROM\'s line');
+    const s2 = P(mv, 'right', 'a');
+    c.eq([s2.run.roster.map((x) => x.held), (C.view(s2).msg || []).join('\n')], [[ID.Potion, ID.Leftovers, 0], L.party('swapAnd', nameOf(s2, 0), K.info(ID.Leftovers).name) + '\n' + L.party('swapped', nameOf(s2, 1), K.info(ID.Potion).name)], 'to member 2 (holding one): the two swapped, the ROM\'s two lines');
+    c.eq([P(mv, 'a').run.roster.map((x) => x.held), P(mv, 'a').party.say || null, P(mv, 'b').party.item, P(mv, 'b').run.roster[0].held], [[ID.Leftovers, ID.Potion, 0], null, -1, ID.Leftovers], 'to itself, or B: nothing moves, no line');
+    const e2 = P(mm, 'down', 'a', 'down', 'down', 'a', 'down', 'down', 'a');
+    c.eq([e2.party.item >= 0 ? e2.party.item : -1, (C.view(e2).msg || []).join('\n')], [-1, L.party('notHolding', nameOf(e2, 2))], 'Move on a member holding nothing: the ROM says so');
   }
   // A: the menu
   m = P(m, 'a');
   let a = ask(m);
   c.ok(m.party.menu && m.party.menu.kind === 'main', 'A on a member opens its menu (not straight to the summary)', J(m.party));
   c.eq(a && a.lines, L.party('partyDo'), 'the question is the ROM\'s');
-  c.eq(a && a.rows, ['Summary', 'Switch', 'Item', 'Cancel'], 'the rows are the ROM\'s words');
+  c.eq(a && a.rows, ['Summary', 'Switch', 'Item', L.party('partyDex'), 'Cancel'], 'the rows are the ROM\'s words (Pokedex after Item, as the running game shows)');
   png(G.render(m), 'party-menu');
   c.eq(P(m, 'b').party.menu, null, 'B closes the menu');
   c.eq(P(m, 'up', 'a').party.menu, null, 'UP wraps to Cancel; A on it closes the menu');
@@ -154,7 +186,7 @@ function toParty(bag, roster) {
   // Item -> Give
   let it = P(m, 'down', 'down', 'a');
   a = ask(it);
-  c.eq([it.party.menu.kind, a.rows], ['item', ['Give', 'Take', 'Cancel']], 'Item: Give / Take / Cancel');
+  c.eq([it.party.menu.kind, a.rows], ['item', ['Give', 'Take', 'Move', 'Cancel']], 'Item: Give / Take / Move / Cancel');
   c.eq(a.lines, L.party('itemDo'), 'under the ROM\'s own question');
   png(G.render(it), 'party-item-menu');
   c.eq(P(it, 'b').party.menu, { kind: 'main', cur: 2 }, 'B from the item menu: back on the first menu, on Item');

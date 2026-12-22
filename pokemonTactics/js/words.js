@@ -212,6 +212,7 @@ export const WORDS = Object.freeze({
   item: 'ITEM',
   bag: 'BAG',
   take: 'TAKE',
+  moveItem: 'MOVE',                     // [party-more] the item menu's MOVE (the ROM's word when it reads)
   hold: 'HOLD',
   noEffect: 'NO EFFECT',
   noneHeld: 'NO ITEM HELD',

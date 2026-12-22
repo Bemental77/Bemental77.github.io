@@ -15,7 +15,9 @@
 //         code's pool at 0x24C6B4 names), its front picture at (160, 50) over a shadow of the same shape at (165, 52) in OBJ colour 0x1118058;
 //         the cursor arrow 0x1118174 (16 x 16, OBJ palette 0x11181B8) at (0, rowY + 5); a status (FNT: the boxed "X FNT") from the sheet 0x1118238
 //         (eight 32 x 8 marks, the same order as the battle's status icons) in that palette, at (76, 15) of the row. No CANCEL: B goes back;
-//         UP / DOWN wrap.
+//         UP / DOWN wrap. A held item: the 8 x 8 mark 0x11181D8 (in that palette) at (20, 16) of the row, and the item's own icon beside "Held
+//         Item" at (216, 124). Its lines (given, taken, swapped) in the style's own dark box: sprites of the sheet 0x11180C4 (40 tiles: an end, the
+//         other end, a middle piece; the arrow's palette) laid y 112 / 128 across the screen, the words white on 0x6551DC's colours 1 / 2.
 // WHAT WAS READ FROM THE RUNNING GAME (the site's own mGBA core on the ROM and a save it wrote: palette RAM and BG0 of the party screen in each
 // style and state). Each slot is a window of its own 16-colour bank; the game builds that bank from the ROM palette's banks, the same rule in
 // both styles: bank 3 as it is; the slot under the cursor takes colours 1, 7, 8 from bank 6 and 4, 5, 6 from bank 7; a fainted member 1 and 4..8
@@ -35,7 +37,7 @@ export const PARTY_STYLES = Object.freeze({
   hgss: Object.freeze({ tilemap: 0x73c564, tiles: 0x73c850, palette: 0x73c650, slot: 0x73b624, empty: 0x73b66c, ball: 0x73c42c, ballPal: 0x73c368 }),
   bw: Object.freeze({ tilemap: 0x79f1ac, tiles: 0x79f4a8, palette: 0x79f2a8, slot: 0x79e394, empty: 0x79e3dc, ball: 0x79f19c, ballPal: 0x79f0d8, blend: Object.freeze([16, 8]) }),
   custom: Object.freeze({ kind: 'custom', tilemap: 0x1118400, tiles: 0x11186b4, palette: 0x1118554, patch: 0x24eb28, arrow: 0x1118174, arrowPal: 0x11181b8, shadowPal: 0x1118058, status: 0x1118238,
-    held: 0x11174a4, none: 0xf4493c }),
+    held: 0x11174a4, none: 0xf4493c, mark: 0x11181d8, msgSheet: 0x11180c4, msgPal: 0x6551dc }),
 });
 export const PARTY_STYLE_IDS = Object.freeze(['hgss', 'bw', 'custom']);
 /** [party-custom] the Custom list's rows: window i at (16, 16 + 24i), 112 x 24 (the highlighted one drawn 8 px left) */
@@ -224,8 +226,29 @@ export function readCustomScreen(rom, at = PARTY_STYLES.custom) {
     }
     cache.set(k, out); return out;
   };
+  const tile4 = (S, t, out, ow, ox, oy, P0, hf = false, vf = false) => {   // one 8 x 8 tile of sheet S into out (ow wide) at (ox, oy)
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      const sx = hf ? 7 - x : x, sy = vf ? 7 - y : y, b = S[t * 32 + sy * 4 + (sx >> 1)], v = sx & 1 ? b >> 4 : b & 15; if (!v) continue;
+      const c = P0[v], X = ox + x, Y = oy + y; if (X < 0 || Y < 0 || X >= ow) continue; const q = (Y * ow + X) * 4; out[q] = c[0]; out[q + 1] = c[1]; out[q + 2] = c[2]; out[q + 3] = 255;
+    }
+  };
+  let mark = null; try { const MP = pal(rom, at.arrowPal).slice(0, 16); mark = new Uint8Array(8 * 8 * 4); tile4(rom.subarray(at.mark, at.mark + 32), 0, mark, 8, 0, 0, MP); } catch (_e) { mark = null; }
+  let msgSheet = null; try { msgSheet = decompressAny(rom, at.msgSheet).data; } catch (_e) { msgSheet = null; }
+  /** the dark message box: 240 x 48 (screen y 112..159), the game's sixteen 32 x 32 sprites; their sheet: 0..15 one end, 8..23 the other, 24..39 the middle */
+  const msgBox = () => {
+    if (cache.has('msg')) return cache.get('msg');
+    let out = null;
+    if (msgSheet && msgSheet.length >= 40 * 32) {
+      out = new Uint8Array(240 * 48 * 4); const MP = pal(rom, at.arrowPal).slice(0, 16), XS = [0, 32, 64, 96, 128, 144, 176, 208];
+      const spr = (base, x, y, hf, vf) => { for (let k = 0; k < 16; k++) { const tx = k & 3, ty = k >> 2; tile4(msgSheet, base + k, out, 240, x + (hf ? 3 - tx : tx) * 8, y + (vf ? 3 - ty : ty) * 8, MP, hf, vf); } };
+      XS.forEach((x, i) => spr(i === 0 ? 0 : i === 7 ? 8 : 24, x, 0, i === 7, i === 7));            // the top row (y 112), drawn first
+      XS.forEach((x, i) => spr(i === 0 ? 8 : i === 7 ? 0 : 24, x, 16, i === 7, i > 0));             // the bottom row (y 128) over it
+    }
+    cache.set('msg', out); return out;
+  };
+  const MT = (() => { try { const p = pal(rom, at.msgPal).slice(0, 16); return { fg: p[1], shadow: p[2] }; } catch (_e) { return null; } })();
   return {
-    kind: 'custom', bg, row, arrow, status, heldLabel, noneLabel, shadow: rgb(u16(rom, at.shadowPal + 2)),
+    kind: 'custom', bg, row, arrow, status, mark, msgBox, msgText: MT, heldLabel, noneLabel, shadow: rgb(u16(rom, at.shadowPal + 2)),
     text: (o = {}) => { const c = customColours(C, o); return { fg: c[2], shadow: c[3] }; },
     gender: (o = {}) => { const c = customColours(C, o); return { fg: c[14], shadow: c[15] }; },
     /** the right panel's words (its BG2, bank 1): the species and "Held Item" colour 4 on 1, the level and the item colour 12 on 7 */

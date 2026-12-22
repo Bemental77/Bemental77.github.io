@@ -864,6 +864,11 @@ checks both and that no other file of the game writes the number.
   evolutions, money, the contest, the rematches and more. The ones for places this game doesn't have (the Battle Tower and the other battle
   facilities) stay locked. RULES.md "The Pokégear". Tests: `node tools/pokemonTactics_gear_test.mjs`, `node tools/pokemonTactics_trophy_test.mjs`,
   `node tools/pokemonTactics_dexnav_test.mjs`.
+- **v1.1.59** (2026-12-22): the party menu as SoulGold has it. A member's menu gains POKéDEX (it opens that Pokémon's own entry; B goes to
+  the list, B again back to the menu) and the item menu gains MOVE (the held item rides with the cursor to another member: given to one holding
+  nothing, or the two items swapped, each with the game's own line). The Custom screen now shows held items as the game does (its own mark
+  on the row, the item's icon beside "Held Item") and its lines in its own dark box. Lines name the Pokémon by its nickname, as the game does.
+  Tests: `node tools/pokemonTactics_party_test.mjs`, `node tools/pokemonTactics_field_test.mjs`.
 
 ## v1
 
