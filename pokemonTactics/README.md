@@ -852,6 +852,11 @@ checks both and that no other file of the game writes the number.
   (NONE / SOFT / HARD: the game's story caps and its EXP cut), TRAINER SCALING and WILD SCALING (trainers and wild Pokémon set by your party's
   level, as the game sets them) and DIFFICULTY HARD (the game's tougher teams for Gym Leaders, the Elite Four and other bosses).
   RULES.md "SoulGold's battle options". Test: `node tools/pokemonTactics_battleopts_test.mjs`.
+- **v1.1.57** (2026-12-22): OPTIONS > PARTY MENU gets SoulGold's third style, CUSTOM: the hack's own list of six rows beside the highlighted
+  member's picture, species, level and held item, read from the ROM and matched to the running game pixel for pixel (each row's colours for
+  the cursor, a fainted member and a switch, the hopping icon, the boxed FNT mark, the cursor arrow, the picture's shadow, and the member's
+  menu alone at the bottom right). UP and DOWN wrap round the list, and B goes back, as in the game. OPTIONS' guide for the row is now the
+  ROM's own line. Tests: `node tools/pokemonTactics_party_test.mjs`, `node tools/pokemonTactics_textspeed_test.mjs`.
 
 ## v1
 

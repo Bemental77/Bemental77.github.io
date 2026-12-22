@@ -120,9 +120,14 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     c.ok(i === ids.indexOf('dark') + 1 && rows[i].label === word('pstyleHgss'), 'PARTY MENU follows UI DARK, on HGSS', J(ids));
     const o = C.press({ ...m, opt: i }, 'a'); c.ok(o.model.pstyle === 'bw' && o.effects.some((e) => e.type === 'partyStyle' && e.value === 'bw'), 'A: BW (saved by the page)', J(o.effects));
     c.eq(C.view(o.model).title.menu.rows[i].label, word('pstyleBw'), 'the row says BW');
-    c.eq(C.press(o.model, 'right').model.pstyle, 'hgss', 'RIGHT: HGSS again');
-    c.eq([C.init({ seed: 1, pstyle: 'bw' }).pstyle, C.init({ seed: 1, pstyle: 'custom' }).pstyle, C.init({ seed: 1 }).pstyle], ['bw', 'hgss', 'hgss'], 'the page hands it back; anything else: HGSS');
-    const gd = C.view(C.press({ ...m, opt: i }, 'select').model).title.guide; c.ok(gd && !gd.rom && gd.lines[0] === word('guidePstyle'), 'its guide: the site\'s own line (SoulGold\'s also names its third style, Custom, not built)');
+    const o2 = C.press(o.model, 'right'); c.ok(o2.model.pstyle === 'custom' && o2.effects.some((e) => e.type === 'partyStyle' && e.value === 'custom'), 'RIGHT: CUSTOM (saved by the page)', J(o2.effects));   // [party-custom]
+    c.eq(C.view(o2.model).title.menu.rows[i].label, word('pstyleCustom'), 'the row says CUSTOM');
+    c.eq(C.press(o2.model, 'right').model.pstyle, 'hgss', 'RIGHT: HGSS again');
+    c.eq(C.press(o.model, 'left').model.pstyle, 'hgss', 'LEFT from BW: HGSS');
+    c.eq(C.press({ ...m, opt: i }, 'left').model.pstyle, 'custom', 'LEFT from HGSS: CUSTOM');
+    c.eq([C.init({ seed: 1, pstyle: 'bw' }).pstyle, C.init({ seed: 1, pstyle: 'custom' }).pstyle, C.init({ seed: 1, pstyle: 'x' }).pstyle, C.init({ seed: 1 }).pstyle], ['bw', 'custom', 'hgss', 'hgss'], 'the page hands it back; anything else: HGSS');
+    const t = G.kit.lines.opt('optPartyMenu'), gd = C.view(C.press({ ...m, opt: i }, 'select').model).title.guide;
+    c.ok(typeof t === 'string' && /^Custom uses the redesigned screen\./.test(t) && gd && gd.rom && gd.lines.join('\n') === t, 'its guide: the ROM\'s own line, now that all three styles are built', J(gd));
   }
   // the guide: SELECT opens the ROM's description of the row under the cursor
   const L = G.kit.lines;
