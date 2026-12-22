@@ -1672,8 +1672,8 @@ Test: `node tools/pokemonTactics_vflip_test.mjs`.
 
 ## The Pokégear (2026-12-22, v1.1.53; owner: "get to fucking work there is so fucking much to add")
 
-SoulGold's Pokégear (js/gear.js) is on the START menu once the game has given it, and opens on its radio. Its other apps (the map, the Dexnav and
-the trophies) are not built yet.
+SoulGold's Pokégear (js/gear.js) is on the START menu once the game has given it. It opens on its apps: the map, the DexNav (js/dexnav.js),
+the trophies (js/trophy.js) and the radio (v1.1.58 for all but the radio).
 
 | | Rule | Source |
 |---|---|---|
@@ -1689,8 +1689,18 @@ the trophies) are not built yet.
 | The day | the device's day count stands for the ROM's clock days; the password's per-save number is 0 | **site choice** |
 | The pictures | plain windows and a drawn dial; the ROM's Pokégear art is not drawn | **site choice** |
 | The row's word | POKéGEAR in capitals, as the menu's other rows | **site choice** |
+| The apps | Map (UP), Trophies (DOWN), Radio (LEFT), by their pad buttons; B goes back to the apps, B there closes the Pokégear; the radio's song stops when you leave it | ROM (the names and buttons at 0x087C4CE8); the layout **site choice** |
+| The map | the region map; the cursor starts on your place and the pad moves it to the nearest place that way; the place's ROM name below; your place blinks | ROM (the map sections and their names); the moves **site choice** |
+| The trophies | the ROM's 121, in its order: name, description, tier (marked bronze, silver, gold, platinum), "Locked" or a counter's progress ("0/100"); the count held at the top | ROM (the table at 0x083EE264, 0x087C4E60, 0x083F0740, 0x083F0748); the tier colours **site choice** |
+| Earning a trophy | checked once a second on the field: a badge's flag, a group of flags, a VAR, a species caught, a Pokemon at Lv. 100, a counter at its goal, a rematch trainer beaten; I Choose You! with the starter, Champion with the Hall of Fame, Bug Catcher with first place in the contest; Master of Johto once every other trophy is held | ROM (the check functions 0x0037CC..0x003FEC, 0x004458, 0x004534) |
+| The counters | Pokemon caught with a Ball, critical hits your side lands, Day-Care Eggs received, Eggs hatched, Pokemon evolved, money earned and spent are counted from the game; Berries planted and the title defended are the ROM's VARs 0x411B and 0x4115; TMs held and the Pokedex's caught count are read when checked | ROM (0x00490C, 0x00424C) |
+| Never earned here | this game has no Battle Tower, Pyramid, Factory, Arcade, Battle Café, Endless Challenge, Battle Points or shiny Pokemon, so those trophies stay locked, as do the ten whose award is not decoded (Let's Go!, Johto Professor, Mega Collector, Blood Moon, Crown Jewel, Paradoxical and the four Café ones); Master of Johto with them | **site choice** |
+| The legendary birds | their trophies have no check in the ROM's code; here each is held once its bird is caught | **inferred** from the text |
+| The DexNav | RIGHT on the Pokégear once flags 0x98D and 0x36B are set: the place's land Pokémon (up to 12) and water Pokémon (up to 5), each once; one not seen is "?", its name "--------"; the cursor's Pokémon: its name, "SEARCH Lv. n" (the times the DexNav found it) and "Capture first!" until it is caught | ROM (0x087C4E6C, 0x084D876C, 0x084D88C8, 0x084D8794); the counts **inferred** from pokeemerald-expansion |
+| The search | A on a Pokémon seen: it hides on a cell of its kind (grass or water) 3 to 8 cells away, marked by the ROM's "!" bubble; walk onto it for the wild battle, at a level in its table slot's range; no other wild Pokémon meanwhile. Running within 4 cells of it: "The Pokémon got away! Try moving more slowly." Leaving the map: "The Pokémon got away!" 15 seconds without reaching it: "There is no reaction. The signal was lost!" No cell of its kind in range: "It couldn't be found nearby. Try looking in a different area!" | ROM (the lines at 0x0836F3B2..); the distances and time **inferred** from pokeemerald-expansion; the mark **site choice** (the ROM shakes the grass) |
+| Not modelled | the DexNav's bonus levels, chains, potential, Hidden Abilities and Egg Moves (this game's wild Pokémon have none of them) | **site choice** |
 
-Test: `node tools/pokemonTactics_gear_test.mjs`.
+Test: `node tools/pokemonTactics_gear_test.mjs`, `node tools/pokemonTactics_trophy_test.mjs`, `node tools/pokemonTactics_dexnav_test.mjs`.
 
 ## SoulGold's battle options (2026-12-22, v1.1.56; owner: "everything!!!!")
 
@@ -1774,6 +1784,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.55**: OPTIONS' PARTY MENU: SoulGold's HGSS and BW party screens ("The screen" in the party table; no rule changes).
 - **v1.1.56**: SoulGold's battle options: LEVEL CAPS, TRAINER SCALING, WILD SCALING, DIFFICULTY ("SoulGold's battle options"; all OFF by default: no rule changes unless turned on).
 - **v1.1.57**: OPTIONS' PARTY MENU: SoulGold's third style, CUSTOM ("The screen" in the party table; no rule changes).
+- **v1.1.58**: THE POKéGEAR'S MAP, DEXNAV AND TROPHIES ("The Pokégear"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 

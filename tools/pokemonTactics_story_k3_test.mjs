@@ -444,8 +444,11 @@ const isleState = (flags, items, done = ['four-points'], seen = ['letter', 'lett
 sideRun('land-deed', 'vermilion', isleState([], { 350: 1, 339: 1 }), K0, (d, log) => {
   log.push('town=' + travel(d, '43.1')); log.push('cut=' + d.talk(1, () => 0));
   c.eq(d.c.ow.objs.find((o) => o.id === 1).vis, false, 'LAND DEED: CUT (HM01 in the bag, a unit that learns it) clears the ROM\'s tree');
+  // (corner) the ROCKSTAR's script asks $20,000 (checkmoney 20000, removemoney): since v1.1.43 the ROM's money checks are the run's money
+  d.c.run.money = 20000;
   log.push('house=' + travel(d, '43.2')); log.push('door=' + d.door(6)); log.push('rockstar=' + d.talk(1, () => 0));
   c.ok(flagGet(d.S(), 0x208), 'LAND DEED: the ROCKSTAR\'s deed sets the ROM\'s flag 0x208');
+  c.eq(d.c.run.money | 0, 0, 'LAND DEED: the $20,000 paid for it (the ROM\'s removemoney)');
 });
 const LATE = [0x208, 0x821, 0x822, 0x823, 0x824, 0x825, 0x826, 0x827], LBAG = { 350: 1, 339: 1, 342: 1, 347: 1, 314: 1, 341: 1, 344: 1 };   // 341: HM03 SURF, 342: HM04 STRENGTH
 sideRun('meteor-site', 'vermilion', isleState(LATE, LBAG, ['four-points', 'land-deed'], ['letter', 'letter-friend', 'land-deed']), K0, (d, log) => {

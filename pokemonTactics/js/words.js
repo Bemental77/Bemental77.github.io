@@ -658,6 +658,7 @@ export const WORDS = Object.freeze({
   card: 'TRAINER CARD',                // (card)
   ow_card: 'TRAINER CARD',
   ow_gear: 'POK{E}GEAR',                 // (gear) the START menu's Pokégear row (the ROM's own row is mixed case: the menu's other rows are capitals)
+  dexnavUnseen: '?',                     // (dexnav) a Pokemon of the place not seen yet (the ROM draws a question-mark picture)
   cardDex: 'POK{E}DEX {n}',
   cardKeys: 'B: BACK',
   // (pc) THE PC's boxes: the screen's two buttons (pictures in the ROM, not text), its keys, a level, the NAME entry's title (RULES.md "The PC")

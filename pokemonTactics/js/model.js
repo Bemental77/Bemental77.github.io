@@ -374,6 +374,7 @@ export function createTactics(env) {
         const dmg = !smove && hit && units[e.target] ? Math.max(0, units[e.target].hp - e.hp) : 0;
         m.sid = (m.sid | 0) + 1;
         m.queue.push({ k: 'strike', sid: m.sid, unit: e.unit, target: e.target, move: e.move, hit, smove, eff: ef, crit: !!e.crit, dmg, t: 0 });
+        if (e.crit && hit && !smove && a && a.side === 0) m.crits = (m.crits | 0) + 1;   // (trophy) the player's side's critical hits (campaign.js counts them)
         if (e.t === 'smove') continue;
         if (!e.hit) { m.queue.push(...msgSteps(e.avoid ? env.msg('avoid', { subj: subjOf(d) }) : env.msg('miss', { subj: subjOf(a) }))); continue; }   // [cx:model] (avoid: a semi-invulnerable target)
         if (e.status) continue;                                                 // a stat move: its 'stat' events say what happened

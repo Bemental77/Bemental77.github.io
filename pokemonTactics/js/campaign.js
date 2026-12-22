@@ -271,6 +271,7 @@ export function createCampaign(host) {
         if (!c.run || !pack.species[species]) return;
         const r = placeCatches(c.run, [{ species, level }], pack, (m) => STATS(m).maxHp);
         c.run = r.run;
+        if (SM() && SM().trophyOn) SM().trophyCount(c, 1, 1);   // (trophy) a Pokemon caught with a Ball
         c.caughtUi = { list: r.placed, i: 0, cur: 1, ask: true, after: 'ow' };
         c.scene = 'caught';
       },
@@ -989,6 +990,7 @@ export function createCampaign(host) {
     if (!end || !(end.caught && end.caught.length)) return null;
     const r = placeCatches(c.run, end.caught, pack, (m) => STATS(m).maxHp, featOn(end, 'genes') && c.battle ? c.battle.seed >>> 0 : null);   // [t5] 'genes': each catch rolls its own
     c.run = r.run;
+    if (SM() && SM().trophyOn) SM().trophyCount(c, 1, end.caught.length);   // (trophy) the Pokemon caught with a Ball
     // [story:k3] (merge v3b) a story wild battle's Pokemon caught on the board is CAUGHT for the ROM's script (B_OUTCOME_CAUGHT: LATIAS, then LATIOS)
     if (c.battle && c.battle.kind === 'wild') { const sp = (c.battle.foes || []).map((f) => f.species), hit = end.caught.find((e) => sp.includes(e.species)); if (hit) c.caught = hit.species; }
     return { list: r.placed, i: 0, cur: 1, ask: true };   // [catch-fix] the cursor starts on NO: A held through the catch never drops a keyboard player into the text entry
@@ -2052,6 +2054,7 @@ export function createCampaign(host) {
   /** A battle's end (its result screen, or settleOver after a reload): won -> cleared; [mart] a Poke Doll / Fluffy Tail escape -> back on the map;
    *  else lost. [catch] the catches and the bag are kept on a loss or an escape. WON / LOST carry the battle's id (counted once per id). */
   function battleOver(c, w, fx) {
+    if (SM() && SM().trophyOn && c.inner && c.inner.crits > 0) SM().trophyCount(c, 0, c.inner.crits | 0);   // (trophy) the critical hits the player's side landed
     if (w === 0) { cleared(c, fx); fx.push({ type: 'won', stage: c.battle.stage, kind: c.battle.kind, id: battleId(c.battle) }); }
     // [mart] begin -- a Poke Doll / Fluffy Tail (item_use.js escape): away safely, back on the map where it was fought, the bag as it was left
     else if (w === -1 && c.inner && c.inner.sim && c.inner.sim.over && c.inner.sim.over.fled) {
@@ -3120,7 +3123,21 @@ export function createCampaign(host) {
   function stage(c) { const g = innerGame(c); return g && c.inner ? { game: g, model: c.inner } : null; }
 
   const zoned = (f) => (c, ...a) => { use(c); return f(c, ...a); };
-  const tipped = (f) => zoned((c, ...a) => tipAfter(c, f(c, ...a)));   // (teachy) the first-ball hint
+  // (trophy) the Pokégear's counters (trophy.js): what a press / tick / tap changed -- the money earned or spent, the Eggs received and hatched,
+  // the evolutions -- added to the zone's record when its story mode keeps trophies (SoulGold)
+  function trophyNote(c0, r) {
+    const sm = SM(), c = r && r.model, fx = (r && r.effects) || [];
+    if (!sm || !sm.trophyOn || !c || !c.run || !c0 || !c0.run || c.scene === 'title' || c0.scene === 'title' || c.run.starter !== c0.run.starter) return r;
+    const dm = (c.run.money | 0) - (c0.run.money | 0);
+    if (dm > 0) sm.trophyCount(c, 0xf9, dm); else if (dm < 0) sm.trophyCount(c, 0xf8, -dm);
+    const hatched = fx.filter((e) => e && e.type === 'hatch').length, evolved = fx.filter((e) => e && e.type === 'evolved').length;
+    const eggs = ((c.run.eggs || []).length - (c0.run.eggs || []).length) + hatched;
+    if (hatched) sm.trophyCount(c, 4, hatched);
+    if (eggs > 0) sm.trophyCount(c, 3, eggs);
+    if (evolved) sm.trophyCount(c, 0xf6, evolved);
+    return r;
+  }
+  const tipped = (f) => zoned((c, ...a) => tipAfter(c, trophyNote(c, f(c, ...a))));   // (teachy) the first-ball hint
   return { init, press: tipped(press), pointer: tipped(pointer), tick: tipped(tick), view, saveRecord: zoned(saveRecord), stage: zoned(stage), titleRows, optionRows, menuRows: zoned(menuRows), CGEOM,
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,

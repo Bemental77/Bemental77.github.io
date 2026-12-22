@@ -254,7 +254,21 @@ export function loadRegion(rom, world, sm0, story) {
   });
   const start = nodes.findIndex((n) => n.id === W.start);
   if (start < 0) throw new WorldError('no start node ' + W.start, 'start');
-  return { picture, nodes, adj: adj.map((s) => [...s].sort((a, b) => a - b)), start, ...(stitched ? { stitched: { rects: stitched.rects, scale: stitched.scale } } : {}) };
+  // (gear) the Pokégear map's places: every ROM map section of the region with a box on the visible map and a name (the Emerald engine's picture; one per box),
+  // else the nodes
+  let places = nodes.map((n) => ({ section: n.section, box: n.box, cx: n.cx, cy: n.cy, name: n.name }));
+  if (!stitched && !frlg && W.sections) {
+    const seen = new Set(), out = [];
+    for (let sec = Math.max(0, (sm.sectionNames && sm.sectionNames.first) | 0); sec < 256; sec++) {   // the region's own sections (the table's names start there)
+      const o = W.sections.offset + sec * W.sections.stride; if (o + 4 > rom.length) break;
+      const x = rom[o], y = rom[o + 1], w = rom[o + 2], h = rom[o + 3], name = sectionName(rom, sm.sectionNames, sec), k = x + ',' + y + ',' + w + ',' + h;
+      if (!(w >= 1 && h >= 1 && (x + 1 + w) * 8 <= SCREEN.w && (y + 1 + h) * 8 <= SCREEN.h) || !name || seen.has(k)) continue;
+      seen.add(k); const box = { x: (x + 1) * 8, y: (y + 1) * 8, w: w * 8, h: h * 8 };
+      out.push({ section: sec, box, cx: box.x + box.w / 2, cy: box.y + box.h / 2, name });
+    }
+    if (out.length) places = out;
+  }
+  return { picture, nodes, places, adj: adj.map((s) => [...s].sort((a, b) => a - b)), start, ...(stitched ? { stitched: { rects: stitched.rects, scale: stitched.scale } } : {}) };
 }
 
 export const isOpen = (node, cleared) => cleared >= node.need;

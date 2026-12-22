@@ -161,6 +161,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
           // with the same ROM name (Oak's five POKe BALLS are Poke Balls, not kit id 4 = Master Ball); an item the kit does not have (TEACHY TV, a key
           // item) stays in the story state only
           nodeOf: (nid) => rg.nodes.find((n) => n.id === nid) || null,   // (playtest M4) STORY at a town starts in that town
+          regionNodes: () => rg.places || rg.nodes,   // (gear) the Pokégear's map: the ROM's map sections
           bagItem: zk.zoneRom === 'uv' ? frlgToKit(zk.rom, kit.items) : (it) => it,
           moveName: (mv) => (P.moves && P.moves[mv] ? P.moves[mv].name : ''), textAt: (a) => romText(zk.rom, a),
           // [story:full-2] a field move: its HM (the machine table's entry for it, item tmItem0 + k) in the story bag, and the first roster member whose species

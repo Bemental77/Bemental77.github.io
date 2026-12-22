@@ -89,7 +89,11 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owSlots) slots(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
       if (v.owSafari) safari(f, v.owSafari, v.tick | 0);             // (safari) the safari battle: the screen is its
       if (v.owVflip) vflip(f, v.owVflip, v.tick | 0);                // (vflip) Voltorb Flip: the screen is the board's
-      if (v.owGear) gear(f, v.owGear, v.tick | 0);                   // (gear) the Pokégear: the screen is its
+      if (v.owDexnav && v.ow && !v.owGear) {                         // (dexnav) the hiding cell: the ROM's "!" emote, bobbing (site choice: the ROM shakes the grass)
+        const em = world.emotes && world.emotes[0], x = v.owDexnav.x - v.ow.cam.x, y = v.owDexnav.y - v.ow.cam.y - 14 - ((v.tick >> 3) & 1);
+        if (em && x > -16 && x < 240 && y > -16 && y < 160) f.blit(16, 16, em.frames[(v.tick >> 4) % em.frames.length], x, y);
+      }
+      if (v.owGear) gear(f, v.owGear, v.tick | 0, v);                // (gear) the Pokégear: the screen is its
     }
     if (v.scene === 'chron' && v.chron) {
       const C = v.chron;
@@ -715,6 +719,9 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     const tri = (cx, cy, dx, dy) => { for (let i = 0; i < 4; i++) { if (dx) f.rect(cx + dx * i, cy - (3 - i), 1, 2 * (3 - i) + 1, ink); else f.rect(cx - (3 - i), cy + dy * i, 2 * (3 - i) + 1, 1, ink); } };
     if (key === 0x0b) { tri(x + 3, y + 7, -1, 0); tri(x + 9, y + 7, 1, 0); return 14; }      // DPAD_LEFTRIGHT
     if (key === 0x07) { tri(x + 4, y + 5, 0, 1); return 10; }                                  // DPAD_DOWN
+    if (key === 0x06) { tri(x + 4, y + 8, 0, -1); return 10; }                                 // (gear) DPAD_UP
+    if (key === 0x08) { tri(x + 3, y + 7, -1, 0); return 10; }                                 // (gear) DPAD_LEFT
+    if (key === 0x09) { tri(x + 5, y + 7, 1, 0); return 10; }                                  // (gear) DPAD_RIGHT
     if (key === 0x00 || key === 0x01) {                                                        // A_BUTTON, B_BUTTON
       f.rect(x + 1, y + 2, 10, 11, cap); f.rect(x, y + 3, 12, 9, cap);
       h.textCentre(f, 'small', key ? W.b : W.a, x + 6, y + 1, white, cap);
@@ -811,15 +818,76 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     }
     h.text(f, 'small', W.r, px + 9 + G.modes * 14 + 1, 61, white);
   }
-  /* ---- (gear) THE POKeGEAR'S RADIO (gear.js; RULES.md "The Pokégear"): the ROM's word "Radio", the dial (0..63) with its needle, the station's
-   *  name, its line of the moment in the message box, B and the ROM's "Back". The ROM's Pokégear pictures are not drawn (site choice) ---- */
-  function gear(f, G, tick) {
+  /* ---- (gear) THE POKeGEAR (gear.js, trophy.js; RULES.md "The Pokégear"): its four apps by their pad buttons; the RADIO: the ROM's word "Radio",
+   *  the dial (0..63) with its needle, the station's name, its line of the moment in the message box; the MAP: the region map, the cursor's place
+   *  and its ROM name, the player's place marked; the TROPHIES: the ROM's names and descriptions, each held or "Locked" (a counter: its progress).
+   *  B and the ROM's "Back". The ROM's Pokégear pictures are not drawn (site choice) ---- */
+  const TIER = [[184, 120, 72], [168, 176, 192], [232, 192, 56], [176, 232, 240]];   // site choice: bronze, silver, gold, platinum marks
+  function gear(f, G, tick, v) {
+    const W = G.words, red = [232, 64, 48];
+    if (G.app === 'map') {
+      const rg = regionOfView(v); if (rg && rg.picture) f.rgba.set(rg.picture.rgba); else f.rect(0, 0, 240, 160, [48, 64, 104]);
+      const hb = G.here >= 0 ? G.boxes[G.here] : null;
+      if (hb && ((tick >> 4) & 1)) { f.rect(Math.round(hb.x + hb.w / 2) - 2, Math.round(hb.y + hb.h / 2) - 2, 5, 5, red); }
+      const b = G.boxes[G.cur];
+      if (b) { const d = (tick >> 4) & 1; f.blit(6, 6, corners.tl, b.x - 4 - d, b.y - 4 - d); f.blit(6, 6, corners.tr, b.x + b.w - 2 + d, b.y - 4 - d); f.blit(6, 6, corners.bl, b.x - 4 - d, b.y + b.h - 2 + d); f.blit(6, 6, corners.br, b.x + b.w - 2 + d, b.y + b.h - 2 + d); }
+      const top = b && b.y > 100;
+      ui.drawWindow(f, 8, top ? 8 : 128, 224, 24);
+      if (G.name) h.text(f, 'normal', G.name, 16, top ? 7 : 127);
+      h.textRight(f, 'normal', W.b + ' ' + W.back, 224, top ? 7 : 127);
+      return;
+    }
     f.rect(0, 0, 240, 160, [48, 64, 104]);
-    const W = G.words, white = [248, 248, 248], dark = [40, 40, 40], red = [232, 64, 48];
+    if (G.app === 'dexnav') {                                     // (dexnav) the place's Pokemon: land (two rows of six), water; the cursor's Pokemon below
+      ui.drawWindow(f, 8, 8, 224, 24);
+      h.text(f, 'normal', W.title, 16, 7);
+      if (G.place) { const px = 16 + h.width('normal', W.title) + 8, pw = 224 - h.width('normal', W.b + ' ' + W.back) - 6 - px, pf = h.fitFont(G.place, pw, ['small', 'smallNarrow']); h.text(f, pf, h.fitText(pf, G.place, pw), px, 9); }
+      ui.drawWindow(f, 8, 40, 224, 72);
+      const L = G.rows.filter((r) => r.kind === 'land').length;
+      G.rows.forEach((r, i) => {
+        const land = i < L, k = land ? i : i - L, x = 14 + (k % 6) * 36, y = land ? 40 + Math.floor(k / 6) * 24 : 92;
+        if (r.seen) ui.drawIcon(f, r.species, x, y - 6, { bob: i === G.cur ? (tick >> 4) & 1 : 0 });
+        else h.textCentre(f, 'normal', W.unseen, x + 16, y);
+        if (i === G.cur) { f.rect(x, y + 20, 32, 1, [232, 64, 48]); f.rect(x, y - 4, 32, 1, [232, 64, 48]); }
+      });
+      const lines = [G.name + (G.level ? '  ' + G.level : ''), G.capture].filter(Boolean);
+      if (lines.length) h.drawMessage(f, lines);
+      h.textRight(f, 'normal', W.b + ' ' + W.back, 224, 7);
+      return;
+    }
+    if (G.app === 'home') {
+      ui.drawWindow(f, 8, 8, 224, 24);
+      h.text(f, 'normal', W.gear, 16, 7);
+      h.textRight(f, 'normal', W.b + ' ' + W.back, 224, 7);
+      const at = { up: [120, 44], down: [120, 116], left: [62, 80], right: [178, 80] };
+      for (const a of G.apps) {
+        const [cx, cy] = at[a.key], w = Math.max(64, h.width('normal', a.name) + 28);
+        ui.drawWindow(f, cx - (w >> 1), cy - 2, w, 24);
+        const kw = 12, tw = h.width('normal', a.name), x0 = cx - ((kw + 4 + tw) >> 1);
+        slotKey(f, a.glyph, x0, cy + 2, W);
+        h.text(f, 'normal', a.name, x0 + kw + 4, cy - 3);
+      }
+      return;
+    }
+    if (G.app === 'trophy') {
+      ui.drawWindow(f, 8, 8, 224, 24);
+      h.text(f, 'normal', W.title, 16, 7);
+      h.textRight(f, 'normal', G.held, 224, 7);
+      ui.drawWindow(f, 8, 40, 224, 5 * 13 + 4);
+      G.rows.forEach((r, k) => {
+        const y = 41 + k * 13, nf = h.fitFont(r.name, 136, ['small', 'smallNarrow']);
+        if (r.i === G.cur) h.text(f, 'small', '{CURSOR}', 10, y);
+        f.rect(20, y + 4, 7, 7, [56, 56, 56]); f.rect(21, y + 5, 5, 5, r.got ? TIER[r.tier] || TIER[0] : [248, 248, 248]);   // a held trophy's mark is filled
+        h.text(f, nf, h.fitText(nf, r.name, 136), 31, y);
+        if (r.right) h.textRight(f, 'smallNarrow', r.right, 226, y);
+      });
+      if (G.desc.length) h.drawMessage(f, G.desc.slice(0, 2));
+      return;
+    }
     ui.drawWindow(f, 8, 8, 224, 24);
     h.text(f, 'normal', W.title, 16, 7);
     // the dial: a scale of 64 steps, a tick at each station's place, the needle where the dial is
-    const x0 = 24, x1 = 216, y = 52, at = (d) => x0 + Math.round(((x1 - x0) * d) / G.max);
+    const dark = [40, 40, 40], x0 = 24, x1 = 216, y = 52, at = (d) => x0 + Math.round(((x1 - x0) * d) / G.max);
     f.rect(x0 - 4, y - 8, x1 - x0 + 8, 24, dark); f.rect(x0 - 3, y - 7, x1 - x0 + 6, 22, [232, 224, 200]);
     for (let d = 0; d <= G.max; d += 1) f.rect(at(d), y + (d % 8 === 0 ? 2 : 6), 1, d % 8 === 0 ? 8 : 4, dark);
     f.rect(at(G.dial) - 1, y - 6, 3, 20, red);

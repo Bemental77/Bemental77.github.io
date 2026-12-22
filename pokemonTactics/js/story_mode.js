@@ -20,13 +20,16 @@
 import { createTown, newStory, inArea, FADE_STEPS, mapConnections } from './town.js';
 import { loadBeats } from './beats.js';
 import { flagSet, flagGet, varRaw, varSet, VAR } from './script_vm.js';
-import { gearOk, stationAt, tune, radioStart, noKeys } from './gear.js';   // (gear) the Pokégear
+import { gearOk, stationAt, tune, radioStart, noKeys, nodeToward } from './gear.js';   // (gear) the Pokégear
+import { trophyOk, readTrophies, trophyState, trophyCheck, trophyAdd, counterValue, tmsHeld } from './trophy.js';   // (trophy) the Pokégear's trophies
+import { dexnavList, hideCell, searchStart, searchStep, searchTick, searchLevel } from './dexnav.js';   // (dexnav) the Pokégear's DexNav
 import { romFill } from './mart.js';   // (gear) a ROM line with its buffers filled
 import { chronicleRows, LOG_ROWS } from './chronicle.js';
 import { MAX_ROSTER } from './progress.js';   // [story:wild]
 import { levelUpMoves } from './units.js';                      // [story:k3] partyMove
 import { decodeText } from '../../pokemonarena/js/charset.js';
-import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine, wildRand, scentEncounter } from './wild_ow.js';   // [ow-wild]
+import { wildHeader, timeOfDay, tileKind, newWildState, validWild, stepCheck, owField, wildLine, wildRand, scentEncounter, WATER_ODDS } from './wild_ow.js';   // [ow-wild]
+import { LAND_ODDS } from './world.js';   // (dexnav) the land odds a DexNav battle's extra wild Pokemon are drawn with
 import { romText } from './story.js';   // (corner) a list row's two columns
 import { FISH_ROM, bestRod, rodItem, biteOdds, fishStart, fishTick, rodTable, fishPick, fishTexts, fishDot } from './fishing.js';   // (fish)
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
@@ -67,7 +70,7 @@ export function trainerField(m, p, f) {
   return inR(p) && inR(f) ? { x, y, w, h } : null;
 }
 export const MAX_COINS = 9999;   // (corner) the COIN CASE holds 9,999 (the ROM's addcoins refuses past it)
-export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abilityIdOf = () => 0 /* (fish) a roster member's ability id */, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, fieldMove = null /* [story:full-2] */, pack = null /* [story:k3] */, encounterMusic = () => 0, canFight = () => false /* (ow-sight) */ }) {
+export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abilityIdOf = () => 0 /* (fish) a roster member's ability id */, sectionName = () => '', rivalName = () => '', speciesName = () => '', itemName = () => '', bagItem = (it) => it, moveName = () => '', textAt = () => '', nodeOf = () => null, fieldMove = null /* [story:full-2] */, pack = null /* [story:k3] */, encounterMusic = () => 0, canFight = () => false /* (ow-sight) */, regionNodes = () => [] /* (gear) the region map's places */ }) {
   const B = loadBeats(beatFile);
   const stageIds = manifest.stages.map((s) => s.id);
   const stageIdx = (sid) => stageIds.indexOf(sid);
@@ -784,6 +787,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.replay || !c.run || !WILD || !c.run.roster.length || town.running(c.ow)) return false;
     const S = cur.S, W = wildOf(S, c);
     if (safariStep(c, S, api, fx)) return false;                      // (safari) the step's count first (the ROM's TryStartStepCountScript)
+    if (c.owDexnav) return dexnavStep(c, e, api, fx);                 // (dexnav) a search under way: no other wild Pokemon
     if (c.run.repel > 0) {
       W.rs = (W.rs | 0) + 1;
       if (W.rs >= 50) { W.rs = 0; c.run.repel--; if (c.run.repel === 0) { const t = api.repelOffText ? api.repelOffText() : ''; if (t) c.owNote = { text: t, lines: api.lines ? api.lines(t) : [t] }; fx.push({ type: 'repelOff', ow: true }); W.prev = e.beh | 0; return false; } }
@@ -1018,16 +1022,40 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       words: { coins: ops.boxText && ops.boxText.coins ? textAt(ops.boxText.coins) : '', lv: api.word('creditsLv'), l: api.word('vflipL'), r: api.word('vflipR') } };
   }
 
-  /* ---- (gear) THE POKeGEAR (gear.js): the START menu's row (flag 0x98E) opens it on its radio; the dial, the station's lines one at a time, its song
-   *  (audio.js plays owGear.radio.song); B closes it ---- */
+  /* ---- (gear) THE POKeGEAR (gear.js): the START menu's row (flag 0x98E) opens it on its four apps (the map UP, the trophies DOWN, the radio LEFT;
+   *  the Dexnav is not built yet); B goes back to them, B there closes it. The radio: the dial, the station's lines one at a time, its song (audio.js
+   *  plays owGear.radio.song). The map: the region map with a cursor on the player's place. (trophy) The trophies (trophy.js): the ROM's list, each held
+   *  or Locked, a counter's progress ---- */
   const GEAR = engine === 'emer' && ops.gear && gearOk(rom, ops.gear) ? ops.gear : null;
+  const TRO = GEAR && ops.trophy && trophyOk(rom, ops.trophy) ? ops.trophy : null;
+  const TROPHIES = TRO ? readTrophies(rom, TRO) : [];
+  const DN = GEAR && ops.dexnav && WILD ? ops.dexnav : null;             // (dexnav)
+  const dexnavOn = (c) => { const S = SOf(c); return !!DN && !!S && DN.flags.every((f) => flagGet(S, f)); };
   const gearHeld = (c) => { const S = SOf(c); return !!S && flagGet(S, GEAR.flag); };
   const gearText = (a, vals = []) => romFill(rom, a, vals).trim();
   const gearSlice = ([a, b]) => romFill(Uint8Array.from([...rom.subarray(a, b), 0xff]), 0).trim();
+  const gearApps = (c) => { const S = SOf(c), A = GEAR.apps; return A.ids.map((app, i) => ({ app, key: A.keys[i], glyph: A.glyphs[i], name: gearText(A.names[i]) })).filter((r) => (r.app !== 'dexnav' || dexnavOn(c)) && (r.app !== 'trophy' || TRO) && (r.app !== 'map' || regionNodes().length)); };
+  /** the region map's place the player is on: the node of the map's region section, else the node that holds the map */
+  function hereNode(c) {
+    const nodes = regionNodes(); if (!c.ow || !nodes.length) return -1;
+    const m = world.map(c.ow.map.group, c.ow.map.num), sec = m ? m.regionSection : -1;
+    let i = nodes.findIndex((n) => n && n.section === sec);
+    if (i < 0) i = nodes.findIndex((n) => n && (n.maps || []).some((q) => q[0] === c.ow.map.group && q[1] === c.ow.map.num));
+    return i;
+  }
   function openGear(c, fx) {
     if (!GEAR || !c.ow) return;
-    c.owGear = { app: 'radio', radio: radioStart() };
+    c.owGear = { app: 'home', radio: radioStart() };
     fx.push({ type: 'gear', region: id });
+  }
+  function openGearApp(c, app, api, fx) {
+    const G = c.owGear;
+    if (app === 'map') { const h = hereNode(c); G.map = { cur: Math.max(0, h), here: h }; }
+    if (app === 'trophy') { trophyTick(c, api, fx); G.trophy = { cur: 0, top: 0 }; }
+    if (app === 'dexnav') G.dexnav = { cur: 0 };
+    G.app = app;
+    if (app === 'radio') { G.radio = radioStart(); gearTune(c, api); }
+    fx.push({ type: 'gearApp', app, region: id });
   }
   function gearTune(c, api) {
     const S = SOf(c), G = c.owGear.radio, R = GEAR.radio;
@@ -1038,23 +1066,140 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     const t = tune(R, st, { rom, text: gearText, slice: gearSlice, rand, days: api.day ? api.day() : 0, hour: api.hour ? api.hour() : 12 });
     Object.assign(G, { state: st, lines: t.lines, line: 0, t: 0, song: t.song | 0 });
   }
+  const TROPHY_ROWS = 5;
   function gearPress(c, action, api, fx) {
-    const G = c.owGear.radio, R = GEAR.radio;
-    if (action === 'b' || action === 'start') { c.owGear = null; fx.push({ type: 'gearClose', region: id }); return; }
-    if (action === 'left' && G.dial > 0) G.dial--;
-    else if (action === 'right' && G.dial < R.dialMax) G.dial++;
+    const G = c.owGear;
+    if (G.app === 'home') {
+      if (action === 'b' || action === 'start') { c.owGear = null; fx.push({ type: 'gearClose', region: id }); return; }
+      const r = gearApps(c).find((x) => x.key === action);
+      if (r) openGearApp(c, r.app, api, fx);
+      return;
+    }
+    if (action === 'b') { G.app = 'home'; G.radio = radioStart(); fx.push({ type: 'gearBack', region: id }); return; }
+    if (action === 'start') { c.owGear = null; fx.push({ type: 'gearClose', region: id }); return; }
+    if (G.app === 'map') { if (['up', 'down', 'left', 'right'].includes(action)) G.map.cur = nodeToward(regionNodes(), G.map.cur, action); return; }
+    if (G.app === 'dexnav') { dexnavPress(c, action, api, fx); return; }
+    if (G.app === 'trophy') {
+      const T = G.trophy, n = TROPHIES.length;
+      if (action === 'up' || action === 'down') T.cur = Math.max(0, Math.min(n - 1, T.cur + (action === 'up' ? -1 : 1)));
+      else if (action === 'left' || action === 'right') T.cur = Math.max(0, Math.min(n - 1, T.cur + (action === 'left' ? -TROPHY_ROWS : TROPHY_ROWS)));
+      else return;
+      if (T.cur < T.top) T.top = T.cur; else if (T.cur >= T.top + TROPHY_ROWS) T.top = T.cur - TROPHY_ROWS + 1;
+      return;
+    }
+    const R = GEAR.radio, D = G.radio;
+    if (action === 'left' && D.dial > 0) D.dial--;
+    else if (action === 'right' && D.dial < R.dialMax) D.dial++;
     else return;
     gearTune(c, api);
   }
   function gearTick(c) {
+    if (c.owGear.app !== 'radio') return;
     const G = c.owGear.radio;
     if (G.state < 0) gearTune(c, cur0);
     if (G.lines.length > 1 && ++G.t >= GEAR.radio.lineFrames) { G.t = 0; G.line = (G.line + 1) % G.lines.length; }
   }
+  /** (trophy) the conditions read from the run and the story state */
+  function trophyCtx(c, S) {
+    const run = c.run || {}, P = pack && pack.species ? pack.species : [];
+    const caughtNo = new Set(), caughtIds = (run.dex && run.dex.caught) || [];
+    for (const sp of caughtIds) { const e = P[sp]; if (e && e.natDex > 0) caughtNo.add(e.natDex | 0); }
+    return {
+      flag: (f) => flagGet(S, f), var: (v) => varRaw(S, v),
+      caught: (sp) => { const e = P[sp]; return !!e && e.natDex > 0 && caughtNo.has(e.natDex | 0); },
+      caughtCount: () => caughtNo.size,
+      level100: () => (run.roster || []).some((m) => m && (m.level | 0) >= 100),
+      starter: () => run.starter > 0,
+      champion: () => (S.seen || []).includes('hall-of-fame'),
+      beaten: (t) => !!ops.trainerFlag && flagGet(S, ops.trainerFlag(t)),
+      tms: () => tmsHeld(TRO, run.bag, S.items),
+    };
+  }
+  /** the trophies whose conditions now hold are held (and "Master of Johto" after them): each new one an effect */
+  function trophyTick(c, api, fx) {
+    const S = SOf(c); if (!TRO || !S || !c.run) return;
+    for (const tid of trophyCheck(S, TROPHIES, trophyCtx(c, S))) fx.push({ type: 'trophy', id: tid, region: id });
+  }
+  /** (trophy) a counter of the record (campaign.js: a catch, an egg, an evolution, the money, a critical hit) */
+  function trophyCount(c, counter, amount) { const S = SOf(c); if (TRO && S) trophyAdd(S, counter, amount); }
+  /* ---- (dexnav) the area's Pokemon (dexnav.js): the map's land and water tables, each species once; A on one seen: the search ---- */
+  function dexnavHeader(c, api) {
+    if (!c.ow) return null;
+    const tod = engine === 'emer' ? timeOfDay(api.hour ? api.hour() : 12) : 0;
+    return wildHeader(rom, WILD, c.ow.map.group, c.ow.map.num, tod);
+  }
+  function dexnavRows(c, api) {
+    const L = dexnavList(DN, dexnavHeader(c, api));
+    return [...L.land.map((r) => ({ ...r, kind: 'land' })), ...L.water.map((r) => ({ ...r, kind: 'water' }))];
+  }
+  const dexSeen = (c, sp) => !!c.run && !!c.run.dex && (c.run.dex.seen || []).concat(c.run.dex.caught || []).includes(sp);
+  const dexCaught = (c, sp) => !!c.run && !!c.run.dex && (c.run.dex.caught || []).includes(sp);
+  function dexnavLine(c, api, at) { const t = romFill(rom, at, []).trim(); c.owNote = { text: t, lines: api.lines ? api.lines(t) : t.split('\n') }; }
+  function dexnavPress(c, action, api, fx) {
+    const G = c.owGear, D = G.dexnav, rows = dexnavRows(c, api), L = rows.filter((r) => r.kind === 'land').length;
+    if (!rows.length) return;
+    if (action === 'left' || action === 'right') D.cur = Math.max(0, Math.min(rows.length - 1, D.cur + (action === 'left' ? -1 : 1)));
+    else if (action === 'up' || action === 'down') {
+      const inLand = D.cur < L, col = inLand ? D.cur % 6 : D.cur - L;
+      if (action === 'down') D.cur = inLand ? (D.cur + 6 < L ? D.cur + 6 : L < rows.length ? L + Math.min(col, rows.length - L - 1) : D.cur) : D.cur;
+      else D.cur = inLand ? (D.cur >= 6 ? D.cur - 6 : D.cur) : (L ? Math.min(L - 1, (L > 6 ? 6 : 0) + col) : D.cur);
+    } else if (action === 'a') {
+      const r = rows[D.cur];
+      if (!r || !dexSeen(c, r.species)) return;
+      const S = SOf(c), m = world.map(c.ow.map.group, c.ow.map.num), p = c.ow.player;
+      const rnd = () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; };
+      const cell = hideCell(DN, p.x, p.y, (x, y) => m.inside(x, y) && tileKind(engine, m, x, y) === r.kind && !(c.ow.objs || []).some((o) => o.vis && o.x === x && o.y === y), rnd);
+      c.owGear = null;
+      fx.push({ type: 'gearClose', region: id });
+      if (!cell) { dexnavLine(c, api, DN.lines.notFound); fx.push({ type: 'dexnavNone', species: r.species, region: id }); return; }
+      c.owDexnav = searchStart(r.species, r.kind, cell, c.ow.map, r.min, r.max);
+      fx.push({ type: 'dexnavSearch', species: r.species, x: cell.x, y: cell.y, region: id });
+    }
+  }
+  /** a step during a search: on the cell, the wild battle; running near it, or another map: it is gone (the ROM's lines) -> true when a battle starts */
+  function dexnavStep(c, e, api, fx) {
+    const D = c.owDexnav, r = searchStep(DN, D, e, !!e.run);
+    if (!r) return false;
+    c.owDexnav = null;
+    if (r === 'slowly' || r === 'away') { dexnavLine(c, api, r === 'slowly' ? DN.lines.slowly : DN.lines.away); fx.push({ type: 'dexnavLost', why: r, region: id }); return false; }
+    const S = cur.S, W = wildOf(S, c), h = dexnavHeader(c, api), tab = h && h[D.kind];
+    if (!tab) return false;
+    const rnd = () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 16; };
+    const slot = tab.slots.findIndex((s) => s && s.species === D.species);
+    const enc = { area: D.kind, species: D.species, level: searchLevel(D, rnd), slot, table: tab, odds: D.kind === 'water' ? WATER_ODDS : LAND_ODDS };
+    if (!S.dexnav || typeof S.dexnav !== 'object') S.dexnav = { lv: {} };
+    S.dexnav.lv[String(D.species)] = Math.min(DN.levelMax, (S.dexnav.lv[String(D.species)] | 0) + 1);
+    return wildStart(c, e, D.kind, enc, h, W, fx);
+  }
+  function dexnavView(c, api) {
+    const rows = dexnavRows(c, api), D = c.owGear.dexnav, r = rows[D.cur], S = SOf(c);
+    const seen = (sp) => dexSeen(c, sp), m = c.ow ? world.map(c.ow.map.group, c.ow.map.num) : null;
+    return { app: 'dexnav', cur: D.cur, place: m ? sectionName(m.regionSection) : '',
+      rows: rows.map((x) => ({ species: x.species, kind: x.kind, seen: seen(x.species) })),
+      name: r && seen(r.species) ? speciesName(r.species) : romFill(rom, DN.none, []).trim(),
+      level: r && seen(r.species) ? romFill(rom, DN.level, [String((S && S.dexnav && S.dexnav.lv && S.dexnav.lv[String(r.species)]) | 0)]).replace('{34}', api.word('creditsLv')).trim() : '',   // the ROM's Lv glyph (0x34): the ledger's Lv
+      capture: r && seen(r.species) && !dexCaught(c, r.species) ? romFill(rom, DN.capture, []).trim() : '',
+      words: { title: gearText(DN.title), back: romFill(noKeys(rom, GEAR.radio.back), 0).trim(), b: api.word('slotB'), unseen: api.word('dexnavUnseen') } };
+  }
   function gearView(c, api) {
-    const G = c.owGear.radio, R = GEAR.radio;
-    return { app: c.owGear.app, dial: G.dial, max: R.dialMax, state: G.state, name: G.state >= 0 ? gearText(R.names[G.state]) : '', line: G.lines[G.line] || '', song: G.song,
-      words: { title: gearText(R.title), back: romFill(noKeys(rom, R.back), 0).trim(), b: api.word('slotB') } };
+    const G = c.owGear, S = SOf(c), W = { title: gearText(GEAR.radio.title), back: romFill(noKeys(rom, GEAR.radio.back), 0).trim(), b: api.word('slotB'), gear: gearText(GEAR.name) };
+    if (G.app === 'home') return { app: 'home', apps: gearApps(c), words: W };
+    if (G.app === 'dexnav') return dexnavView(c, api);
+    if (G.app === 'map') {
+      const nodes = regionNodes(), n = nodes[G.map.cur];
+      return { app: 'map', cur: G.map.cur, here: G.map.here, boxes: nodes.map((x) => (x ? x.box : null)), name: n ? (n.name || sectionName(n.section) || '') : '', words: W };
+    }
+    if (G.app === 'trophy') {
+      const R = S ? trophyState(S) : { got: [], n: {} }, ctx = S ? trophyCtx(c, S) : null, T = G.trophy;
+      const rows = TROPHIES.slice(T.top, T.top + TROPHY_ROWS).map((t, k) => {
+        const got = R.got.includes(t.id), prog = !got && t.counter !== 0xff && ctx ? gearText(TRO.frac, [String(Math.min(counterValue(S, t.counter, ctx), t.goal)), String(t.goal)]) : '';
+        return { i: T.top + k, name: gearText(t.name), tier: t.tier, got, right: got ? '' : prog || gearText(TRO.locked) };
+      });
+      const t = TROPHIES[T.cur];
+      return { app: 'trophy', cur: T.cur, top: T.top, rows, desc: t ? gearText(t.desc).split('\n') : [], held: gearText(TRO.frac, [String(R.got.length), String(TROPHIES.length)]), words: { ...W, title: gearText(TRO.title) } };
+    }
+    const D = G.radio, Rr = GEAR.radio;
+    return { app: 'radio', dial: D.dial, max: Rr.dialMax, state: D.state, name: D.state >= 0 ? gearText(Rr.names[D.state]) : '', line: D.lines[D.line] || '', song: D.song, words: W };
   }
 
   /* ---- (safari) THE SAFARI ZONE (safari.js): the entrance's own script takes the $500 and calls EnterSafariMode; each step counts down (S.safari);
@@ -1177,6 +1322,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
   function openMenu(c, row) { const i = menuRows(c).indexOf(row); if (!c.ow || c.scene !== 'ow' || i < 0) return; c.owMenu = { cur: i }; }   // a row this menu does not have: the field
   function tick(c, held, api, fx) {
     const S = bind(c, api, fx);
+    if (TRO && c.run && S && ((c.tick | 0) % 60) === 0) trophyTick(c, api, fx);   // (trophy) a trophy whose condition now holds is held, once a second
     if (c.scene === 'card') { c.card.t++; return; }
     if (c.owWild) { wildTick(c, api, fx); return; }                    // [ow-wild]
     if (c.owCredits) { creditsTick(c, held, api, fx); return; }        // [credits]
@@ -1185,6 +1331,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     if (c.owSafari) { safariTick(c.owSafari); safariSync(c, api, fx); return; }   // (safari)
     if (c.owGear) { gearTick(c); return; }                            // (gear)
     if (c.scene !== 'ow' || !c.ow || c.owMenu || c.owNote) return;
+    if (c.owDexnav && !town.running(c.ow) && searchTick(DN, c.owDexnav) === 'lost') { c.owDexnav = null; dexnavLine(c, api, DN.lines.lost); fx.push({ type: 'dexnavLost', why: 'lost', region: id }); return; }   // (dexnav) the signal lost
     if (c.owFish) { fishTickOw(c, api, fx); return; }                 // (fish)
     if (town.setTextSpeed) town.setTextSpeed(api.textSpeed ? api.textSpeed() : 'mid');   // [options] TEXT SPEED
     if (town.setAutorun) town.setAutorun(api.autorun ? api.autorun() : false);   // [optguide] AUTORUN
@@ -1293,6 +1440,7 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
       if (c.owVflip) v.owVflip = vflipView(c, api);                  // (vflip)
       if (c.owSafari) v.owSafari = safariView(c, api);               // (safari)
       if (c.owGear) v.owGear = gearView(c, api);                     // (gear)
+      if (c.owDexnav && c.ow && c.ow.map.group === c.owDexnav.map.group && c.ow.map.num === c.owDexnav.map.num) v.owDexnav = { x: c.owDexnav.x * 16, y: c.owDexnav.y * 16, kind: c.owDexnav.kind };   // (dexnav) the hiding cell
       if (c.owWild) { const w = c.owWild; v.owWild = { phase: w.phase, t: w.t, fx: w.fx, species: w.species, level: w.level, line: w.line, lines: api.lines ? api.lines(w.line) : [w.line], ready: w.phase === 'appear' && w.t >= WILD_INTRO.appear }; }   // [ow-wild]
       v.place = sectionName(world.map(c.ow.map.group, c.ow.map.num).regionSection);
       if (engine === 'emer' && OUTDOORS.includes(mapType(c.ow.map))) v.owTint = timeOfDay(api.hour ? api.hour() : 12);   // (daynight) Johto outdoors
@@ -1306,5 +1454,5 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     return v;
   }
   return { id, B, town, ops, newGame, press, tick, view, battleDone, stageCleared, catchUp, stageOpen, storyRows, marks, enterNode, settle, freshStory, runBeat, beatScript, trainerStage, stageIdx, repair, postsOf,
-    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari && !c.owVflip && !c.owGear, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec };
+    state: SOf, stops: () => stops.slice(), openMenu, fieldMove /* [field] */, owIdle: (c) => !!c.ow && !town.busy(c.ow) && !c.ow.pending && !c.replay && !c.owBattle && !c.owWild && !c.owCredits && !c.owFish && !c.owSafari && !c.owVflip && !c.owGear, FADE_STEPS, canEscape, escape, engine /* [ow-wild] */, wildHeaderAt: (g, n, tod = 1) => (WILD ? wildHeader(rom, WILD, g, n, tod) : null) /* (fish) */, trainerBeaten, trainerSpec, trophyCount /* (trophy) */, trophyOn: !!TRO };
 }
