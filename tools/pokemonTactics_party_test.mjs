@@ -31,6 +31,7 @@ const sg = readRom(), L = romLines(sg);
   c.eq(L.party('nope'), null, 'a key that is not the party\'s: nothing');
 }
 
+const V0hold = (C, m) => C.view(m).partyRom.hold;
 /* ---- 2. the menus, in the campaign ---- */
 const { buildCampaignGame } = await tmod('campaign_game.js');
 const rd = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -64,6 +65,31 @@ function toParty(bag, roster) {
     const t = C.pointer(m, { x: PARTY_SLOTS[1].x + 50, y: PARTY_SLOTS[1].y + 20, kind: 'click' }).model;
     c.ok(t.party.cur === 1 || (t.party.menu && t.party.cur === 1), 'a tap on the right slot picks member 2', J(t.party));
     c.eq(C.press(C.press(m, 'down').model, 'down').model.party.cur, 3, 'DOWN twice from slot 1: CANCEL (the last cell; three members)');
+  }
+  // [party-styles] OPTIONS > PARTY MENU: HGSS (the default) or BW; each slot the style's own ROM window for its state (cursor, fainted), the BW
+  // windows' layer blended over the background as the running game does (layer x 16/16 + background x 8/16)
+  {
+    const { createPartyArt, PARTY_SLOTS: SL, PARTY_STYLES } = await tmod('party_rom.js');
+    const A = createPartyArt(G.kit.rom);
+    c.eq(C.view(m).partyRom.style, 'hgss', 'the party screen is HGSS by default');
+    for (const style of ['hgss', 'bw']) {
+      const S = A.screen(style), mm = { ...m, pstyle: style }, V = C.view(mm), fr = G.render(mm).rgba, bg = S.bg(false);
+      c.ok(S && S.blend === (PARTY_STYLES[style].blend || null), style + ': the screen reads', J(S && S.blend));
+      let bad = 0, n = 0;
+      V.partyRom.slots.forEach((sl, i) => {
+        const st = i >= V.cells.length ? 'empty' : i === V.cursor ? 'sel' : 'normal', w = S.slot(st, i < V.cells.length ? V.partyRom.hp[i] : 0);
+        for (let y = 0; y < 40; y++) for (let x = 104; x < 112; x++) {         // the window's right edge: nothing is drawn over it
+          const q = (y * 112 + x) * 4; if (!w[q + 3]) continue; n++;
+          const o = ((sl.y + y) * 240 + sl.x + x) * 4, want = S.blend ? [0, 1, 2].map((k) => Math.min(248, (w[q + k] * S.blend[0] + bg[o + k] * S.blend[1]) >> 4)) : [w[q], w[q + 1], w[q + 2]];
+          if (want.some((v, k) => v !== fr[o + k])) bad++;
+        }
+      });
+      c.ok(n > 600 && bad === 0, style + ': every slot is the ROM window for its state (cursor on member 1; three empty)', J({ n, bad }));
+      c.ok(S.ball(false) ? style === 'hgss' : style === 'bw', style + ': ' + (style === 'hgss' ? 'its Poke Balls are drawn' : 'its ball sheet is blank: no balls'));
+    }
+    const S = A.screen('hgss'), g = S.gender('M'), gf = S.gender('F');
+    c.ok(g.fg.join() !== gf.fg.join(), 'the gender marks: the male and female colours of the ROM palette', J([g, gf]));
+    c.eq(V0hold(C, m), -1, 'nobody picked up to switch');
   }
   // A: the menu
   m = P(m, 'a');

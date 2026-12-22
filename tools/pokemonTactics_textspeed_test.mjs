@@ -114,6 +114,16 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     c.eq(C.view(o.model).title.menu.rows[i].label, word(off), id + ': the row says OFF');
     c.eq(C.init({ seed: 1, [key]: 'off' })[key], 'off', id + ': the page hands it back');
   }
+  // [party-styles] PARTY MENU: SoulGold's HGSS (today's screen, the default) or BW, after UI DARK
+  {
+    const i = ids.indexOf('pstyle');
+    c.ok(i === ids.indexOf('dark') + 1 && rows[i].label === word('pstyleHgss'), 'PARTY MENU follows UI DARK, on HGSS', J(ids));
+    const o = C.press({ ...m, opt: i }, 'a'); c.ok(o.model.pstyle === 'bw' && o.effects.some((e) => e.type === 'partyStyle' && e.value === 'bw'), 'A: BW (saved by the page)', J(o.effects));
+    c.eq(C.view(o.model).title.menu.rows[i].label, word('pstyleBw'), 'the row says BW');
+    c.eq(C.press(o.model, 'right').model.pstyle, 'hgss', 'RIGHT: HGSS again');
+    c.eq([C.init({ seed: 1, pstyle: 'bw' }).pstyle, C.init({ seed: 1, pstyle: 'custom' }).pstyle, C.init({ seed: 1 }).pstyle], ['bw', 'hgss', 'hgss'], 'the page hands it back; anything else: HGSS');
+    const gd = C.view(C.press({ ...m, opt: i }, 'select').model).title.guide; c.ok(gd && !gd.rom && gd.lines[0] === word('guidePstyle'), 'its guide: the site\'s own line (SoulGold\'s also names its third style, Custom, not built)');
+  }
   // the guide: SELECT opens the ROM's description of the row under the cursor
   const L = G.kit.lines;
   for (const [id, key] of [['surfmus', 'optSurfMusic'], ['bintro', 'optBattleIntro'], ['tspd', 'optTextSpeed'], ['gxAnim', 'optBattleScene'], ['stereo', 'optSound'], ['btn', 'optButton'], ['frame', 'optFrame'], ['auto', 'optAutorun'], ['back', 'optClose']]) {

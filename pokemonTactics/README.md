@@ -844,6 +844,10 @@ checks both and that no other file of the game writes the number.
   Rocket and the Unown, each with its own lines and music. RULES.md "The Pokégear". Test: `node tools/pokemonTactics_gear_test.mjs`.
 - **v1.1.54** (2026-12-22): a fix behind the scenes. When a Gym trainer stops you on the way to the leader and you win, the leader's after-battle
   script (the badge, the TM) ran twice in the background; it now runs once. Nothing a player saw changed. Test: `node tools/pokemonTactics_story_johto_test.mjs`.
+- **v1.1.55** (2026-12-22): OPTIONS > PARTY MENU picks SoulGold's party screen style: HGSS (the default, the screen v1.1.52 brought) or BW,
+  both read from the ROM and matched to the running game: each slot's colours for the cursor, a fainted member and a switch, the Poké Balls,
+  the gender marks, the HP numbers, every word at the game's own place, BW's see-through windows, and the prompt in the player's FRAME.
+  Tests: `node tools/pokemonTactics_party_test.mjs`, `node tools/pokemonTactics_textspeed_test.mjs`.
 
 ## v1
 
