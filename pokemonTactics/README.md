@@ -901,6 +901,10 @@ checks both and that no other file of the game writes the number.
 - **v1.1.67** (2026-12-22): the Game Corner games now sound like the game's: the slots' coin, stop and payout sounds, the win and jackpot
   fanfares and Reel Time's own music; the roulette's ball rolling, dropping, bouncing and landing, the hit fanfares and the miss. RULES.md
   "Goldenrod's slot machines", "Goldenrod's roulette". Tests: `node tools/pokemonTactics_slots_emer_test.mjs`, `node tools/pokemonTactics_roulette_test.mjs`.
+- **v1.1.68** (2026-12-22): the roulette plays frame for frame as the game's: when the ball gets stuck, Shroomish drops in and knocks it on
+  (the screen shakes) or Taillow swoops down, carries it and drops it into a free slot, with their cries and sounds; the wheel's colours and
+  icons flash for your choice and its rim for a hit; the selection box blinks; the question is asked over the Game Corner with the COINS
+  box, and the screen fades in and out as the game's does. RULES.md "Goldenrod's roulette". Test: `node tools/pokemonTactics_roulette_test.mjs`.
 
 ## v1
 

@@ -54,7 +54,7 @@ const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 
 const ptr = (b, o) => { const p = u32(b, o) - 0x08000000; return p >= 0 && p < b.length ? p : -1; };
 
 /** an animation (union AnimCmd, 4 bytes each): frames { img, dur, hf, vf }, then an end, a jump or a loop */
-function readAnim(rom, a) {
+export function readAnim(rom, a) {
   const cmds = [];
   for (let i = 0; i < 64; i++) {
     const w = u32(rom, a + 4 * i), t = w & 0xffff, arg = (w >> 16) & 63;
@@ -153,9 +153,9 @@ export function fadeBegin(S, from, to) {
 export const fading = (S) => !!(S.fade && S.fade.active);
 
 /* ---- the sprites' animations (BeginAnim / ContinueAnim) ---- */
-function animNew() { return { num: 0, idx: 0, delay: 0, ended: false, paused: false, loop: 0, img: 0, hf: false, vf: false, begin: true }; }
+export function animNew() { return { num: 0, idx: 0, delay: 0, ended: false, paused: false, loop: 0, img: 0, hf: false, vf: false, begin: true }; }
 function animFrame(A, c) { let d = c.dur; if (d) d--; A.delay = d; A.hf = c.hf; A.vf = c.vf; A.img = c.img; }
-function animStep(A, anims) {
+export function animStep(A, anims) {
   const L = anims[A.num]; if (!L) return;
   if (A.begin) {
     A.idx = 0; A.ended = false; A.loop = 0;
@@ -175,7 +175,7 @@ function animStep(A, anims) {
   }
   animFrame(A, c);
 }
-const startAnim = (A, n) => { A.num = n; A.begin = true; A.ended = false; };
+export const startAnim = (A, n) => { A.num = n; A.begin = true; A.ended = false; };
 const startAnimIfDifferent = (A, n) => { if (A.num !== n) startAnim(A, n); };
 
 /* ---- the panel (CreateDigitalDisplayScene, its routines, IsDigitalDisplayAnimFinished) ---- */
