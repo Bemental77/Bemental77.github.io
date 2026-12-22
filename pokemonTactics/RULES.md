@@ -1599,6 +1599,32 @@ runs (js/slots.js), with the ROM's reels, payouts, lines, odds and symbols.
 
 Test: `node tools/pokemonTactics_slots_test.mjs`.
 
+## Goldenrod's slot machines (2026-12-22, v1.1.61; owner: "get to fucking work there is so fucking much to add")
+
+SoulGold's Goldenrod Game Corner machines play: sit at one with a COIN CASE and the ROM's own machine runs (js/slots_emer.js). SoulGold's
+machine is the Emerald one, and every table is read from the ROM: the reels, the payouts, the six machines' draw odds, the Reel Time odds.
+
+| | Rule | Source |
+|---|---|---|
+| The seat | the seat's script sets its number; special 0x13D picks its machine (one of six) from the ROM's seed table | ROM script, special 0x13D |
+| Betting | DOWN bets one coin (taken at once), R bets up to three; A starts with any bet; the third coin starts the reels | ROM (the slot task) |
+| Lines | 1 coin lights the middle row, 2 adds the top and bottom rows, 3 adds the two diagonals | ROM (CheckMatch) |
+| Payouts | three red or blue 7s 300, red-red-blue or blue-blue-red 90, AZURILL 12, LOTAD 6, POWER 3, a cherry on the left 2 (top or bottom row: 4), REPLAY 0 | ROM payout table |
+| The draw | each spin the machine may draw a special bias (straight 7s, mixed 7s, Reel Time) and a regular one (POWER, AZURILL, LOTAD, cherry, REPLAY) at the ROM's odds for that machine and bet; a 7 bias stays until the 7s come | ROM (DrawMachineBias) |
+| Stopping | A stops the reels left to right; a reel goes on to its next symbol and up to 4 more toward the bias symbol; with no bias (or once it can't be lined up) the machine turns the reels away from every win | ROM (the stop routines) |
+| REPLAY | three REPLAYs spin again for the same bet, with no new coins | ROM |
+| POWER | every POWER win lights a bolt (16 at most); the bolts raise the Reel Time spins | ROM |
+| Reel Time | a Reel Time bias plays Pikachu's Reel Time machine: it lands on 0-5 free spins (or explodes), drawn from the ROM's odds by the bolts held; a won draw uses up the bolts; in its spins the reels may slow down and stop where A is pressed | ROM (the Reel Time tasks) |
+| The lucky game | a blue-7 win makes the game lucky (more POWER, less REPLAY, other Reel Time odds); a red-7 win makes it unlucky; the first game is a coin toss | ROM |
+| The pays | SELECT shows the payouts with the ROM's symbols, then the ROM's REEL TIME page | ROM pictures and words, **site choice** (the page's layout) |
+| Quitting | B: "Quit the game?"; YES gives back a bet not yet spun; out of coins: "You've run out of COINS. Game over!" | ROM words |
+| Coins | at most 9,999 ("You've got 9,999 COINS.") | ROM |
+| The seat's machine | the ROM adds a saved number from a part of Emerald the Johto story never shows; here it is 0, so each seat keeps one machine | **site choice** |
+| The digital display | the machine's little screen (INSERT, STOP, WIN) and its pictures are not drawn | **site choice** |
+| Replays | a replay or a headless run plays no slots | **site choice** |
+
+Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
+
 ## The Safari Zone (2026-12-18, v1.1.42; owner: "get to fucking work there is so fucking much to add")
 
 Ultra Violet's SAFARI ZONE plays its SAFARI GAME (js/safari.js): the entrance's own script takes the $500 and starts it, and a wild Pokémon met
@@ -1798,6 +1824,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.58**: THE POKéGEAR'S MAP, DEXNAV AND TROPHIES ("The Pokégear"; no rule changes in battle).
 - **v1.1.59**: the party menu's Pokédex and Move ("The party menu"; held items move between members, no rule changes in battle).
 - **v1.1.60**: OPTIONS' UI ANIMATIONS and FOLLOWERS ("UI animations and followers"; both OFF by default, no rule changes).
+- **v1.1.61**: GOLDENROD'S SLOT MACHINES ("Goldenrod's slot machines"; no rule changes in battle).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
