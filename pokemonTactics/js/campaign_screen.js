@@ -170,8 +170,62 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
    *  the name and level, a held item, the HP bar in the ROM party palette's colours and the HP numbers; the slot under the cursor lit and ringed.
    *  -> false when the ROM's bytes are not there (the old grid is drawn instead) */
   const PROMPT_Y = 137;
+  /** [party-custom] SoulGold's third style, CUSTOM: the list of six rows beside the highlighted member's picture (party_rom.js readCustomScreen),
+   *  each place measured on the running game's screen (BG0..BG2 and OAM) */
+  const CU = Object.freeze({ name: [32, 0], gender: [91, 0], hp: [32, 11], hpCur: 47, hpSlash: 47, hpMax: 67, lv: [80, 11], st: [76, 15], icon: [0, -6], arrow: [0, 5],
+    pName: [160, 6], pLv: [160, 18], pHeld: [160, 130], pItem: [160, 144], front: [160, 50], shade: [5, 2] });
+  function romCustom(f, v, S) {
+    const R = v.partyRom, n = v.cells.length, hold = R.hold, swap = hold >= 0, cur = Math.max(0, Math.min(n - 1, v.cursor));
+    const hiOf = (i) => i === cur || (swap && i === hold), outOf = (i) => (swap ? i === hold : i === cur);
+    const optsOf = (i) => ({ hi: hiOf(i), grey: !!R.fainted[i], gender: R.gender && R.gender[i] === 'F' ? 'F' : 'M' });
+    const xOf = (i) => R.rows[i].x - (outOf(i) ? 8 : 0);
+    UI_HOOK.run(() => {                                   // [darkui] the screen and its windows are UI pieces (UI DARK darkens them)
+      f.blit(240, 160, S.bg(), 0, 0);
+      for (let i = 0; i < n; i++) f.blit(112, 24, S.row(optsOf(i), R.hp[i]), xOf(i), R.rows[i].y);
+    });
+    v.cells.forEach((c, i) => {                           // the game's BG0 words: name, gender, "cur/ max", Lv
+      const x = xOf(i), y = R.rows[i].y, o = optsOf(i), T = S.text(o);
+      const nf = h.fitFont(c.name, 56, ['small', 'smallNarrow']);
+      h.text(f, nf, h.fitText(nf, c.name, 58), x + CU.name[0], y + CU.name[1], T.fg, T.shadow);
+      const g = R.gender && R.gender[i];
+      if (g === 'M' || g === 'F') { const G = S.gender(o); h.text(f, 'small', g === 'M' ? '{MALE}' : '{FEMALE}', x + CU.gender[0], y + CU.gender[1], G.fg, G.shadow); }
+      const hpN = R.hpN[i];
+      if (hpN) {                                          // the game's "cur/ max": each number right-aligned in its own field, the slash between
+        h.textRight(f, 'small', String(hpN[0]), x + CU.hpCur, y + CU.hp[1], T.fg, T.shadow);
+        h.text(f, 'small', '/', x + CU.hpSlash, y + CU.hp[1], T.fg, T.shadow);
+        h.textRight(f, 'small', String(hpN[1]), x + CU.hpMax, y + CU.hp[1], T.fg, T.shadow);
+      }
+      if (!R.fainted[i] && !c.st) h.text(f, 'small', '{LV}' + c.level, x + CU.lv[0], y + CU.lv[1], T.fg, T.shadow);
+    });
+    const m = v.cells[cur];                               // beside the list: the highlighted member's species, level, held item, picture
+    if (m) {
+      const P = S.panel, sp = R.kind[cur] || m.name, item = R.heldName[cur] || S.noneLabel;
+      h.text(f, 'normal', h.fitText('normal', sp, 78), CU.pName[0], CU.pName[1], P.name.fg, P.name.shadow);
+      h.text(f, 'small', '{LV}' + m.level, CU.pLv[0], CU.pLv[1], P.level.fg, P.level.shadow);
+      h.text(f, 'small', S.heldLabel, CU.pHeld[0], CU.pHeld[1], P.name.fg, P.name.shadow);
+      h.text(f, h.fitFont(item, 78), h.fitText(h.fitFont(item, 78), item, 78), CU.pItem[0], CU.pItem[1], P.level.fg, P.level.shadow);
+      let fr = null; try { fr = ui.sprite(m.species, 'foe', { frame: 0 }); } catch (_e) { fr = null; }
+      if (fr) {                                           // the shadow: the picture's own shape in one colour, 5 right and 2 down, under it
+        const sh = new Uint8Array(64 * 64 * 4), [r, g, b] = S.shadow;
+        for (let q = 0; q < 64 * 64 * 4; q += 4) if (fr.rgba[q + 3]) { sh[q] = r; sh[q + 1] = g; sh[q + 2] = b; sh[q + 3] = 255; }
+        f.blit(64, 64, sh, CU.front[0] + CU.shade[0], CU.front[1] + CU.shade[1]);
+        f.blit(64, 64, fr.rgba, CU.front[0], CU.front[1]);
+      }
+    }
+    v.cells.forEach((c, i) => {                           // the sprites: the icons, the status marks, the held items, the cursor arrow
+      const x = xOf(i), y = R.rows[i].y, on = i === cur && !(swap && i === hold);   // the member picked up to SWITCH sits still
+      const up = on && ((v.tick >> 4) & 1) === 1;         // the cursor's icon hops: 2 right, 3 up / 1 down (OAM on the running game's screen)
+      ui.drawIcon(f, c.species, x + CU.icon[0] + (on ? 2 : 0), y + CU.icon[1] + (on ? (up ? -3 : 1) : 0), { bob: on && !up });
+      if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, x + 20, y + 14); }
+      const st = R.fainted[i] ? S.status(8) : c.st ? S.status(c.st) : null;
+      if (st) f.blit(32, 8, st, x + CU.st[0], y + CU.st[1]);
+    });
+    if (S.arrow) f.blit(16, 16, S.arrow, CU.arrow[0], R.rows[cur].y + CU.arrow[1]);
+    return true;
+  }
   function romParty(f, v) {
     const R = v.partyRom, S = partyArt ? partyArt.screen(R.style) : null;
+    if (S && S.kind === 'custom' && R.rows && v.cells.length && v.cells.length <= 6) return romCustom(f, v, S);
     if (!S || !S.slot || v.cells.length > 6) return false;
     // [party-styles] each slot is the game's own window for its state, the places of its words measured on the running game's screen
     const n = v.cells.length, hold = R.hold, swap = hold >= 0;
@@ -233,11 +287,11 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     }
   }
   function menu(f, m) {
-    const p = m.pitch || 16;
-    ui.drawWindow(f, m.x, m.y, m.w, m.rows.length * p);
+    const p = m.pitch || 16, tx = m.textDx === undefined ? 12 : m.textDx, cx = m.curDx === undefined ? 2 : m.curDx;   // [party-custom] a window's own insets
+    ui.drawWindow(f, m.x, m.y, m.w, m.rows.length * p, m.exact ? { exact: true } : undefined);
     m.rows.forEach((row, i) => {
-      h.text(f, h.fitFont(row.label, m.w - 14), row.label, m.x + 12, m.y + i * p + 1);
-      if (i === m.cursor) h.text(f, 'normal', '{CURSOR}', m.x + 2, m.y + i * p + 1);
+      h.text(f, h.fitFont(row.label, m.w - tx - 2), row.label, m.x + tx, m.y + i * p + 1);
+      if (i === m.cursor) h.text(f, 'normal', '{CURSOR}', m.x + cx, m.y + i * p + 1);
     });
   }
   function cell(f, x, y, w, hh, c, sel, tick) {
@@ -1154,7 +1208,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     return full(f.rgba);
   }
   /** A NO / YES question: the lines in the ROM message box, the two rows in a ROM window above its right end. */
-  function askBox(f, a) { h.drawMessage(f, a.lines); menu(f, a.menu); }
+  function askBox(f, a) { if (!a.noBox) h.drawMessage(f, a.lines); menu(f, a.menu); }   // [party-custom] noBox: the menu alone
   /** CONTINUE's summary (F155): the zone, the place, the story so far, the play time and the party's ROM icons. */
   function summaryBox(f, s, tick) {
     ui.drawWindow(f, s.x, s.y, s.w, s.h);

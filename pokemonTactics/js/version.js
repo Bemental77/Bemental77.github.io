@@ -95,9 +95,10 @@
 // 1.1.54 = a Gym won through one of its trainers runs its leader's post-battle script once (it ran twice; the story_johto check's Falkner).
 // 1.1.55 = OPTIONS' PARTY MENU: SoulGold's HGSS and BW party screens (js/party_rom.js), matched to the running game.
 // 1.1.56 = SoulGold's battle options (js/battle_opts.js): LEVEL CAPS, TRAINER SCALING, WILD SCALING, DIFFICULTY, read from the game's code.
+// 1.1.57 = OPTIONS' PARTY MENU gets SoulGold's third style, CUSTOM (the hack's list beside the highlighted member), matched to the running game.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.56';
+export const GAME_VERSION = '1.1.57';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

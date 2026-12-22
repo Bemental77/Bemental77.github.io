@@ -78,7 +78,7 @@ import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fame
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { BAG_FRAMES } from './bag_rom.js';   // [bag-rom]
-import { PARTY_SLOTS, PARTY_CANCEL } from './party_rom.js';   // [party-rom]
+import { PARTY_SLOTS, PARTY_CANCEL, PARTY_STYLE_IDS, CUSTOM_ROWS } from './party_rom.js';   // [party-rom] [party-custom]
 import { FRAME_ROM } from './frames_rom.js';   // [frame]
 import { animOf, nextAnim } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
@@ -401,7 +401,7 @@ export function createCampaign(host) {
   const owsOf = (c) => (Number.isInteger(c.ows) && c.ows >= 1 && c.ows <= 4 ? c.ows : 1);   // [owspeed] SoulGold's OW SPEED: 1x..4x
   const owsRow = (c) => ({ id: 'ows', label: word('owSpeed', { n: owsOf(c) }) });
   const nextOws = (c, d) => { c.ows = ((owsOf(c) - 1 + 4 + (d < 0 ? -1 : 1)) % 4) + 1; return c.ows; };
-  const pstyleRow = (c) => ({ id: 'pstyle', label: word(c.pstyle === 'bw' ? 'pstyleBw' : 'pstyleHgss') });   // [party-styles] SoulGold's PARTY MENU (HGSS / BW)
+  const pstyleRow = (c) => ({ id: 'pstyle', label: word(c.pstyle === 'bw' ? 'pstyleBw' : c.pstyle === 'custom' ? 'pstyleCustom' : 'pstyleHgss') });   // [party-styles] SoulGold's PARTY MENU (HGSS / BW / CUSTOM)
   const surfRow = (c) => ({ id: 'surfmus', label: word(c.surfMus === 'off' ? 'surfMusOff' : 'surfMusOn') });   // [surfmus] SoulGold's SURF MUSIC ON / OFF
   // [battleopts] SoulGold's LEVEL CAPS, TRAINER SCALING, WILD SCALING and DIFFICULTY (battle_opts.js): off by default, so a run plays as before
   const lvcapRow = (c) => ({ id: 'lvcap', label: word({ none: 'lvCapNone', soft: 'lvCapSoft', hard: 'lvCapHard' }[LVCAPS.includes(c.lvcap) ? c.lvcap : 'none']) });
@@ -413,8 +413,8 @@ export function createCampaign(host) {
   const stereoRow = (c) => ({ id: 'stereo', label: word(c.mono ? 'sndMono' : 'sndStereo') });   // [optguide] SOUND: SoulGold's MONO / STEREO
   const nextStereo = (c) => { c.mono = !c.mono; return c.mono ? 'mono' : 'stereo'; };
   /** [optguide] SELECT on OPTIONS: the guide box -- the ROM's own description where SoulGold's options menu has the setting, the site's own line otherwise */
-  const OPT_GUIDE = Object.freeze({ lvcap: 'optLevelCaps', tscale: 'optTrainerScale', wscale: 'optWildScale' /* [battleopts] */, surfmus: 'optSurfMusic' /* [surfmus] */, bintro: 'optBattleIntro' /* [bintro] */, tspd: 'optTextSpeed', gxAnim: 'optBattleScene', stereo: 'optSound', btn: 'optButton', frame: 'optFrame', auto: 'optAutorun', back: 'optClose' });
-  const OPT_OWN = Object.freeze({ diff: 'guideDiff' /* [battleopts] */, dark: 'guideDark' /* [bagdark] */, pstyle: 'guidePstyle' /* [party-styles] */, ows: 'guideOws' /* [owspeed] */, controls: 'guideControls', gxSpeed: 'guideSpeed', enc: 'guideEnc', sound: 'guideSound', export: 'guideExport', import: 'guideImport' });
+  const OPT_GUIDE = Object.freeze({ pstyle: 'optPartyMenu' /* [party-custom] all three styles built: the ROM's own line */, lvcap: 'optLevelCaps', tscale: 'optTrainerScale', wscale: 'optWildScale' /* [battleopts] */, surfmus: 'optSurfMusic' /* [surfmus] */, bintro: 'optBattleIntro' /* [bintro] */, tspd: 'optTextSpeed', gxAnim: 'optBattleScene', stereo: 'optSound', btn: 'optButton', frame: 'optFrame', auto: 'optAutorun', back: 'optClose' });
+  const OPT_OWN = Object.freeze({ diff: 'guideDiff' /* [battleopts] */, dark: 'guideDark' /* [bagdark] */, ows: 'guideOws' /* [owspeed] */, controls: 'guideControls', gxSpeed: 'guideSpeed', enc: 'guideEnc', sound: 'guideSound', export: 'guideExport', import: 'guideImport' });
   function guideOf(row) {
     const k = OPT_GUIDE[row.id], L = LL(), rom = k && L && typeof L.opt === 'function' ? L.opt(k) : null;
     const head = (L && typeof L.opt === 'function' && L.opt('optGuide')) || word('options');
@@ -432,7 +432,7 @@ export function createCampaign(host) {
     return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, stereoRow(c) /* [optguide] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, lvcapRow(c) /* [battleopts] */, autoRow(c) /* [optguide] */, owsRow(c) /* [owspeed] */, speedRow(c), tscaleRow(c), wscaleRow(c), diffRow(c) /* [battleopts] */, bintroRow(c) /* [bintro] */, darkRow(c) /* [bagdark] */, pstyleRow(c) /* [party-styles] */, surfRow(c) /* [surfmus] */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
   function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null, auto = null, mono = null, dark = null, ows = null, surfMus = null, bintro = null, pstyle = null, lvcap = null, tscale = null, wscale = null, diff = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, dark: dark === true /* [bagdark] */, ows: Number.isInteger(ows) && ows >= 1 && ows <= 4 ? ows : 1 /* [owspeed] */, surfMus: surfMus === 'off' ? 'off' : 'on' /* [surfmus] */, bintro: bintro === 'off' ? 'off' : 'on' /* [bintro] */, pstyle: pstyle === 'bw' ? 'bw' : 'hgss' /* [party-styles] */, lvcap: LVCAPS.includes(lvcap) ? lvcap : 'none', tscale: tscale === 'on' ? 'on' : 'off', wscale: wscale === 'on' ? 'on' : 'off', diff: diff === 'hard' ? 'hard' : 'normal' /* [battleopts] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, dark: dark === true /* [bagdark] */, ows: Number.isInteger(ows) && ows >= 1 && ows <= 4 ? ows : 1 /* [owspeed] */, surfMus: surfMus === 'off' ? 'off' : 'on' /* [surfmus] */, bintro: bintro === 'off' ? 'off' : 'on' /* [bintro] */, pstyle: PARTY_STYLE_IDS.includes(pstyle) ? pstyle : 'hgss' /* [party-styles] */, lvcap: LVCAPS.includes(lvcap) ? lvcap : 'none', tscale: tscale === 'on' ? 'on' : 'off', wscale: wscale === 'on' ? 'on' : 'off', diff: diff === 'hard' ? 'hard' : 'normal' /* [battleopts] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -2185,7 +2185,7 @@ export function createCampaign(host) {
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'tscale') { c.tscale = c.tscale === 'on' ? 'off' : 'on'; fx.push({ type: 'trainerScale', value: c.tscale }); return out(); }
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'wscale') { c.wscale = c.wscale === 'on' ? 'off' : 'on'; fx.push({ type: 'wildScale', value: c.wscale }); return out(); }
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'diff') { c.diff = c.diff === 'hard' ? 'normal' : 'hard'; fx.push({ type: 'difficulty', value: c.diff }); return out(); }
-        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'pstyle') { c.pstyle = c.pstyle === 'bw' ? 'hgss' : 'bw'; fx.push({ type: 'partyStyle', value: c.pstyle }); return out(); }   // [party-styles]
+        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'pstyle') { const k = PARTY_STYLE_IDS.length, at = Math.max(0, PARTY_STYLE_IDS.indexOf(c.pstyle)); c.pstyle = PARTY_STYLE_IDS[(at + (lr || 1) + k) % k]; fx.push({ type: 'partyStyle', value: c.pstyle }); return out(); }   // [party-styles] HGSS / BW / CUSTOM
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'surfmus') { c.surfMus = c.surfMus === 'off' ? 'on' : 'off'; fx.push({ type: 'surfMusic', value: c.surfMus }); return out(); }   // [surfmus]
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'bintro') { c.bintro = c.bintro === 'off' ? 'on' : 'off'; fx.push({ type: 'battleIntro', value: c.bintro }); return out(); }   // [bintro]
         if (lr && rows[c.opt].id === 'ows') { fx.push({ type: 'owSpeed', value: nextOws(c, lr) }); return out(); }   // [owspeed]
@@ -2260,6 +2260,10 @@ export function createCampaign(host) {
         if (P.say) { if (action === 'a' || action === 'b' || action === 'start') P.say = null; return out(); }   // [party] a ROM line is read first
         if (P.menu) { partyMenuPress(c, action, fx); return out(); }                   // [party] the member's menu (Summary / Switch / Item)
         if (P.share && !ud && !lr) { sharePress(c, action, fx); return out(); }       // [field] SOFT-BOILED / MILK DRINK: the member to heal
+        const list = c.pstyle === 'custom' && n <= 6;                                  // [party-custom] the Custom list: one column, no CANCEL; UP / DOWN wrap
+        if (list && P.cur >= n) P.cur = n - 1;
+        if (list && ud) { P.cur = (P.cur + ud + n) % n; return out(); }
+        if (list && lr) return out();
         if (ud) { P.cur = Math.max(0, Math.min(total - 1, P.cur + ud * G.cols)); return out(); }
         if (lr) { P.cur = Math.max(0, Math.min(total - 1, P.cur + lr)); return out(); }
         if (action === 'b') { if (P.hold >= 0) P.hold = -1; else toWorld(c, 'party'); return out(); }
@@ -2738,17 +2742,23 @@ export function createCampaign(host) {
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
         v.hits = gridHits(v.cells.length, true);
         // [party-rom] SoulGold's own party screen (party_rom.js): the six ROM slots in reading order, the ROM's CANCEL, its prompt at the bottom left
-        v.partyRom = { style: c.pstyle === 'bw' ? 'bw' : 'hgss' /* [party-styles] */, hold: c.party.hold >= 0 ? c.party.hold : -1, slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
+        const custom = c.pstyle === 'custom';
+        v.partyRom = { style: PARTY_STYLE_IDS.includes(c.pstyle) ? c.pstyle : 'hgss' /* [party-styles] */, ...(custom ? { rows: CUSTOM_ROWS.slice(0, 6), kind: c.run.roster.map((m) => name(m.species)),
+            heldName: c.run.roster.map((m) => (m.held && host.items && host.items.info(m.held) ? host.items.info(m.held).name : null)) } : {}) /* [party-custom] the list beside the highlighted member */, hold: c.party.hold >= 0 ? c.party.hold : -1, slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
           line: c.party.hold >= 0 ? partySay('moveWhere') || word('moveWhere') : c.party.share ? partySay('useOnWhich') || word('party') : partySay('chooseMon') || word('party'),
           hp: c.run.roster.map((m) => { const h = hpOf(m); return h.max > 0 ? h.hp / h.max : 0; }), hpN: c.run.roster.map((m) => { const h = hpOf(m); return [h.hp, h.max]; }), gender: c.run.roster.map((m) => m.gender || '-'), fainted: c.run.roster.map((m) => hpOf(m).hp <= 0) };
-        if (c.run.roster.length <= 6) v.hits = v.cells.map((_, i) => ({ i, ...PARTY_SLOTS[i] })).concat([{ i: v.cells.length, ...PARTY_CANCEL }]);
+        if (c.run.roster.length <= 6) v.hits = custom ? v.cells.map((_, i) => ({ i, ...CUSTOM_ROWS[i] })) : v.cells.map((_, i) => ({ i, ...PARTY_SLOTS[i] })).concat([{ i: v.cells.length, ...PARTY_CANCEL }]);
         const P = c.party;                                                             // [party] the member's menu over the message box; a ROM line read
         if (P.say) { v.msg = P.say.slice(); v.hits = []; }
         else if (P.share) v.msg = sayLines(partySay('useOnWhich'), 'party');   // [field] the member to heal
         else if (P.menu) {
-          const acts = partyActs(c, P.menu.kind), g = { ...CGEOM.partyMenu, y: CGEOM.partyMenu.bottom - acts.length * CGEOM.partyMenu.pitch };
-          const lines = P.menu.kind === 'item' ? sayLines(partySay('itemDo'), 'item') : sayLines(partySay('partyDo'), 'party');
-          v.ask = { lines, menu: { rows: acts.map((k, i) => ({ id: String(i), label: partyLabel(k) })), cursor: P.menu.cur | 0, ...g } };
+          const acts = partyActs(c, P.menu.kind);
+          // [party-custom] the Custom screen's menu: no prompt; a window at the bottom right (content right edge 232, bottom 152), 16 px a row,
+          // 10 tiles wide (the member's menu) or 6 (the item's), the cursor 1 px and the words 8 px into it (the running game's screen)
+          const g = custom ? { x: 232 - (P.menu.kind === 'item' ? 48 : 80), w: P.menu.kind === 'item' ? 48 : 80, pitch: 16, y: 152 - acts.length * 16, textDx: 8, curDx: 1, exact: true }
+            : { ...CGEOM.partyMenu, y: CGEOM.partyMenu.bottom - acts.length * CGEOM.partyMenu.pitch };
+          const lines = custom ? [] : P.menu.kind === 'item' ? sayLines(partySay('itemDo'), 'item') : sayLines(partySay('partyDo'), 'party');
+          v.ask = { lines, ...(custom ? { noBox: true } : {}), menu: { rows: acts.map((k, i) => ({ id: String(i), label: partyLabel(k) })), cursor: P.menu.cur | 0, ...g } };
           v.hits = acts.map((_, i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
         }
         return v;

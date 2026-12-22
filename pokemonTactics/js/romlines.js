@@ -110,9 +110,10 @@ export const LINES = Object.freeze({
   optLevelCaps: Object.freeze({ at: 0x78bb00, has: 'gives full EXP at all', roles: Object.freeze({}) }),          // [battleopts]
   optTrainerScale: Object.freeze({ at: 0x78b904, has: 'scales trainer levels', roles: Object.freeze({}) }),
   optWildScale: Object.freeze({ at: 0x78b884, has: 'scales wild Pok', roles: Object.freeze({}) }),
+  optPartyMenu: Object.freeze({ at: 0x78b570, has: 'Custom uses the redesigned screen.', roles: Object.freeze({}) }),   // [party-custom]
 });
 /** [optguide] the options guide's lines, by L.opt(key) */
-export const OPT_KEYS = Object.freeze(['optGuide', 'optClose', 'optTextSpeed', 'optBattleScene', 'optSound', 'optButton', 'optFrame', 'optAutorun', 'optSurfMusic', 'optBattleIntro', 'optLevelCaps', 'optTrainerScale', 'optWildScale']);
+export const OPT_KEYS = Object.freeze(['optGuide', 'optClose', 'optTextSpeed', 'optBattleScene', 'optSound', 'optButton', 'optFrame', 'optAutorun', 'optSurfMusic', 'optBattleIntro', 'optLevelCaps', 'optTrainerScale', 'optWildScale', 'optPartyMenu']);
 /** [party] the party menu's words and lines, composed by L.party(key, ...args): givenHold(pk, item), takeItem(pk, item), notHolding(pk); Give / Cancel
  *  and "Move to where?" are the BAG's (the same ROM strings) */
 export const PARTY_KEYS = Object.freeze(['partyDo', 'partySummary', 'partySwitch', 'partyItem', 'partyTake', 'itemDo', 'givenHold', 'takeItem', 'notHolding', 'menuGive', 'menuCancel', 'moveWhere',

@@ -455,7 +455,7 @@ export const WORDS = Object.freeze({
   guideDiff: 'Normal uses standard trainer teams. Hard uses tougher teams for Gym Leaders, the Elite Four and other bosses.',
   pstyleHgss: 'PARTY MENU HGSS',          // [party-styles] SoulGold's OPTIONS > Party menu: the two DS-style screens
   pstyleBw: 'PARTY MENU BW',
-  guidePstyle: 'HGSS and BW use their respective DS-style layouts wherever the party menu is opened.',
+  pstyleCustom: 'PARTY MENU CUSTOM',     // [party-custom] the hack's own list
   bIntroOn: 'BATTLE INTRO ON',            // [bintro] SoulGold's BATTLE INTRO (the overworld's wild battle transition)
   bIntroOff: 'BATTLE INTRO OFF',
   bagLight: 'UI LIGHT',                   // [bagdark] [darkui] SoulGold's Battle/Bag UI LIGHT / DARK, on every screen

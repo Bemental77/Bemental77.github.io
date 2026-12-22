@@ -1,10 +1,21 @@
 // pokemonTactics/js/party_rom.js -- [party-rom] SoulGold's own PARTY screens, read from the ROM. The hack's OPTIONS > Party menu has three styles;
-// two are built here (the third, CUSTOM, a list beside the highlighted Pokemon's picture, is not):
+// all three are built here:
 //   HGSS  the cyan screen: background tilemap 0x73C564 (smol, 32 x 32), tiles 0x73C850, palette 0x73C650 (eleven 16-colour banks), named by the
 //         party menu code's literal pool at 0x17F080; each slot a 14 x 5-tile window drawn from the tile array 0x73B624 (0x73B66C: the one with no
 //         HP bar, for an empty slot)
 //   BW    the dark screen: tilemap 0x79F1AC, tiles 0x79F4A8, palette 0x79F2A8 (the copy of the party menu code whose pool is at 0x1CB420); slot
 //         array 0x79E394 (0x79E3DC with no HP bar)
+//   CUSTOM the hack's own list: background tilemap 0x1118400 (smol), tiles 0x11186B4, palette 0x1118554, named by the literal pool at
+//         0x24EB40 of the code that loads it (0x824EA1A); that code then patches two banks with its own literals (pool 0x24EB28: bank 5's colours
+//         1, 5..8 and bank 9's). Read from the running game (palette RAM, BG0..BG2 and OAM in each state): six rows, 14 x 3-tile windows of BG1's
+//         own tiles (64, 65 x 12, 68 / 69, 70 x 12, 71 / 72, 73 x 12, 76) at tile x 2, y 2 + 3i, each in a bank of its own built from the ROM banks
+//         (customColours); the highlighted row (the cursor's, or the member picked up to SWITCH) slides 8 px left; the name at (32, 4) of its
+//         window, the gender mark at (91, 4), a 64-px HP bar at (32, 12) (two rows of colour 10, empty part 13), "cur/ max" and Lv on the line
+//         below. Beside the list: the highlighted member's species, level, held item ("Held Item" at 0x11174A4, "None" at 0xF4493C, the string the
+//         code's pool at 0x24C6B4 names), its front picture at (160, 50) over a shadow of the same shape at (165, 52) in OBJ colour 0x1118058;
+//         the cursor arrow 0x1118174 (16 x 16, OBJ palette 0x11181B8) at (0, rowY + 5); a status (FNT: the boxed "X FNT") from the sheet 0x1118238
+//         (eight 32 x 8 marks, the same order as the battle's status icons) in that palette, at (76, 15) of the row. No CANCEL: B goes back;
+//         UP / DOWN wrap.
 // WHAT WAS READ FROM THE RUNNING GAME (the site's own mGBA core on the ROM and a save it wrote: palette RAM and BG0 of the party screen in each
 // style and state). Each slot is a window of its own 16-colour bank; the game builds that bank from the ROM palette's banks, the same rule in
 // both styles: bank 3 as it is; the slot under the cursor takes colours 1, 7, 8 from bank 6 and 4, 5, 6 from bank 7; a fainted member 1 and 4..8
@@ -18,11 +29,18 @@
 // Pure ES module: no DOM, no clock, no storage.
 
 import { decompressAny, smolDecode, smolTilemapDecode, renderTilemap } from '../../pokemonarena/js/gfxcodec.js';
+import { decodeText } from '../../pokemonarena/js/charset.js';
 
 export const PARTY_STYLES = Object.freeze({
   hgss: Object.freeze({ tilemap: 0x73c564, tiles: 0x73c850, palette: 0x73c650, slot: 0x73b624, empty: 0x73b66c, ball: 0x73c42c, ballPal: 0x73c368 }),
   bw: Object.freeze({ tilemap: 0x79f1ac, tiles: 0x79f4a8, palette: 0x79f2a8, slot: 0x79e394, empty: 0x79e3dc, ball: 0x79f19c, ballPal: 0x79f0d8, blend: Object.freeze([16, 8]) }),
+  custom: Object.freeze({ kind: 'custom', tilemap: 0x1118400, tiles: 0x11186b4, palette: 0x1118554, patch: 0x24eb28, arrow: 0x1118174, arrowPal: 0x11181b8, shadowPal: 0x1118058, status: 0x1118238,
+    held: 0x11174a4, none: 0xf4493c }),
 });
+export const PARTY_STYLE_IDS = Object.freeze(['hgss', 'bw', 'custom']);
+/** [party-custom] the Custom list's rows: window i at (16, 16 + 24i), 112 x 24 (the highlighted one drawn 8 px left) */
+export const CUSTOM_ROWS = Object.freeze([0, 1, 2, 3, 4, 5].map((i) => Object.freeze({ x: 16, y: 16 + 24 * i, w: 112, h: 24 })));
+export const CUSTOM_BAR = Object.freeze({ x: 32, y: 12, w: 64 });
 export const PARTY_ROM = PARTY_STYLES.hgss;
 export const PARTY_SLOTS = Object.freeze([[8, 0], [120, 8], [8, 40], [120, 48], [8, 80], [120, 88]].map(([x, y]) => Object.freeze({ x, y, w: 112, h: 40 })));
 export const PARTY_CANCEL = Object.freeze({ x: 187, y: 136, w: 52, h: 16 });
@@ -118,7 +136,108 @@ export function readPartyScreen(rom, at = PARTY_ROM) {
   };
 }
 
+const u16 = (rom, a) => rom[a] | (rom[a + 1] << 8);
+const rgb = (c) => [(c & 31) << 3, ((c >> 5) & 31) << 3, ((c >> 10) & 31) << 3];
+/** [party-custom] the Custom screen's palette: the ROM's eleven banks, then the loading code's own patch (its literal pool `patch`): bank 5's
+ *  colours 1 and 5..8, bank 9's the same (as the running game's palette RAM shows them) */
+export function customPalette(rom, at = PARTY_STYLES.custom) {
+  const C = pal(rom, at.palette), p = at.patch;
+  const put = (bank, ix, a) => { C[bank * 16 + ix] = rgb(u16(rom, a)); };
+  put(5, 1, p); put(5, 5, p + 4); put(5, 6, p + 6); put(5, 7, p + 8); put(5, 8, p + 10);
+  put(9, 1, p + 12); put(9, 5, p + 16); put(9, 6, p + 18); put(9, 7, p + 20); put(9, 8, p + 22);
+  return C;
+}
+/** [party-custom] a Custom row's 16 colours: bank 3; the highlighted row 1, 7, 8 from bank 6 and 4, 5, 6 from bank 7, its letters bank 7's 4 on its 3;
+ *  a fainted member 1 and 4..8 from (patched) bank 5, highlighted from bank 9 (letters bank 9's 4 on its 3); the HP bar's 9 and 10 from bank 3 / 4 / 5
+ *  (green / yellow / red); the gender mark's 14 and 15 from colours 11 and 12 of bank 3 (male) or 4 (female) */
+export function customColours(C, { hi = false, grey = false, hp = 'green', gender = 'M' } = {}) {
+  const b = (bank, i) => C[bank * 16 + i], out = [];
+  for (let i = 0; i < 16; i++) out.push(b(3, i));
+  const set = (bank, ids) => { for (const i of ids) out[i] = b(bank, i); };
+  if (grey) { set(hi ? 9 : 5, [1, 4, 5, 6, 7, 8]); if (hi) { out[2] = b(9, 4); out[3] = b(9, 3); } }
+  else if (hi) { set(6, [1, 7, 8]); set(7, [4, 5, 6]); out[2] = b(7, 4); out[3] = b(7, 3); }
+  const hb = hp === 'red' ? 5 : hp === 'yellow' ? 4 : 3; out[9] = b(hb, 9); out[10] = b(hb, 10);
+  const gb = gender === 'F' ? 4 : 3; out[14] = b(gb, 11); out[15] = b(gb, 12);
+  return out;
+}
+const romText = (rom, at, max = 24) => { let e = at; while (e < at + max && rom[e] !== 0xff) e++; if (rom[e] !== 0xff) return null; const t = decodeText(rom.subarray(at, e + 1)); return t && /^[\x20-\x7e]+$/.test(t) ? t : null; };
+const ROW_TILES = Object.freeze([[64, 65, 68], [69, 70, 71], [72, 73, 76]]);
+/** [party-custom] the status sheet's row for a status code (model.js ST; 8 = FNT): the order of the game's status icons */
+export const CUSTOM_ST_ROW = Object.freeze({ 1: 2, 2: 0, 3: 4, 4: 3, 5: 1, 6: 0, 7: 7, 8: 6 });
+/** [party-custom] -> { kind: 'custom', bg() -> rgba, row(opts, ratio) -> rgba 112 x 24 (clear outside the window), text(opts) -> {fg, shadow},
+ *  gender(opts) -> {fg, shadow}, panel: {name, level} colours, heldLabel, noneLabel, arrow -> rgba 16 x 16, shadow -> [r, g, b] } or null */
+export function readCustomScreen(rom, at = PARTY_STYLES.custom) {
+  if (!rom || rom.length < at.palette + 352 || rom.length < at.patch + 24) return null;
+  let t = null; try { t = decompressAny(rom, at.tiles); } catch (_e) { t = null; }
+  const m = smolTilemapDecode(rom, at.tilemap), T = t && t.data;
+  if (!T || T.length < 77 * 32 || !m || m.entries.length !== 1024) return null;
+  const C = customPalette(rom, at), bm = renderTilemap(T, m.entries, 32, 32), P = bm.pixels, cache = new Map();
+  const heldLabel = romText(rom, at.held), noneLabel = romText(rom, at.none);
+  if (!heldLabel || !noneLabel) return null;
+  const bg = () => {
+    let out = cache.get('bg'); if (out) return out;
+    out = new Uint8Array(W * H * 4);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = P[y * 256 + x], c = C[(v >> 4) * 16 + (v & 15)], o = (y * W + x) * 4; out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; out[o + 3] = 255; }
+    cache.set('bg', out); return out;
+  };
+  const hpOf = (r) => (r > 0.5 ? 'green' : r > 0.2 ? 'yellow' : 'red');
+  const row = (o = {}, ratio = 1) => {
+    const r = Math.max(0, Math.min(1, ratio)), fill = r > 0 ? Math.max(1, Math.floor(CUSTOM_BAR.w * r)) : 0, hp = hpOf(r);
+    const k = 'r' + (o.hi ? 1 : 0) + (o.grey ? 1 : 0) + ':' + fill + ':' + hp; let out = cache.get(k); if (out) return out;
+    const col = customColours(C, { ...o, hp });
+    out = new Uint8Array(112 * 24 * 4);
+    for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 14; tx++) {
+      const tile = ROW_TILES[ty][tx === 0 ? 0 : tx === 13 ? 2 : 1];
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+        const b = T[tile * 32 + y * 4 + (x >> 1)], v = x & 1 ? b >> 4 : b & 15; if (!v) continue;
+        const c = col[v], q = ((ty * 8 + y) * 112 + tx * 8 + x) * 4; out[q] = c[0]; out[q + 1] = c[1]; out[q + 2] = c[2]; out[q + 3] = 255;
+      }
+    }
+    for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < CUSTOM_BAR.w; dx++) {
+      const c = col[dx < fill ? 10 : 13], q = ((CUSTOM_BAR.y + dy) * 112 + CUSTOM_BAR.x + dx) * 4; out[q] = c[0]; out[q + 1] = c[1]; out[q + 2] = c[2]; out[q + 3] = 255;
+    }
+    if (cache.size > 96) cache.delete(cache.keys().next().value);
+    cache.set(k, out); return out;
+  };
+  let arrow = null;
+  try {
+    const A = decompressAny(rom, at.arrow).data, AP = pal(rom, at.arrowPal).slice(0, 16);
+    if (A && A.length >= 128) {
+      arrow = new Uint8Array(16 * 16 * 4);
+      for (let tl = 0; tl < 4; tl++) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+        const b = A[tl * 32 + y * 4 + (x >> 1)], v = x & 1 ? b >> 4 : b & 15; if (!v) continue;
+        const c = AP[v], q = ((((tl >> 1) * 8) + y) * 16 + (tl & 1) * 8 + x) * 4; arrow[q] = c[0]; arrow[q + 1] = c[1]; arrow[q + 2] = c[2]; arrow[q + 3] = 255;
+      }
+    }
+  } catch (_e) { arrow = null; }
+  let stSheet = null, AP = null; try { stSheet = decompressAny(rom, at.status).data; AP = pal(rom, at.arrowPal).slice(0, 16); } catch (_e) { stSheet = null; }
+  /** a status mark, 32 x 8: the sheet's row CUSTOM_ST_ROW[st] in the arrow's palette (OBJ palette 0 on the running game's screen) */
+  const status = (st) => {
+    const r = CUSTOM_ST_ROW[st], k = 'st' + st; if (cache.has(k)) return cache.get(k);
+    let out = null;
+    if (r !== undefined && stSheet && stSheet.length >= (r + 1) * 128) {
+      out = new Uint8Array(32 * 8 * 4);
+      for (let tl = 0; tl < 4; tl++) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+        const b = stSheet[(r * 4 + tl) * 32 + y * 4 + (x >> 1)], v = x & 1 ? b >> 4 : b & 15; if (!v) continue;
+        const c = AP[v], q = (y * 32 + tl * 8 + x) * 4; out[q] = c[0]; out[q + 1] = c[1]; out[q + 2] = c[2]; out[q + 3] = 255;
+      }
+    }
+    cache.set(k, out); return out;
+  };
+  return {
+    kind: 'custom', bg, row, arrow, status, heldLabel, noneLabel, shadow: rgb(u16(rom, at.shadowPal + 2)),
+    text: (o = {}) => { const c = customColours(C, o); return { fg: c[2], shadow: c[3] }; },
+    gender: (o = {}) => { const c = customColours(C, o); return { fg: c[14], shadow: c[15] }; },
+    /** the right panel's words (its BG2, bank 1): the species and "Held Item" colour 4 on 1, the level and the item colour 12 on 7 */
+    panel: { name: { fg: C[16 + 4], shadow: C[16 + 1] }, level: { fg: C[16 + 12], shadow: C[16 + 7] } },
+  };
+}
+
 export function createPartyArt(rom) {
   const s = {};
-  return { screen(style = 'hgss') { const k = PARTY_STYLES[style] ? style : 'hgss'; if (!(k in s)) { try { s[k] = readPartyScreen(rom, PARTY_STYLES[k]); } catch (_e) { s[k] = null; } } return s[k]; } };
+  return { screen(style = 'hgss') {
+    const k = PARTY_STYLES[style] ? style : 'hgss';
+    if (!(k in s)) { try { s[k] = k === 'custom' ? readCustomScreen(rom, PARTY_STYLES[k]) : readPartyScreen(rom, PARTY_STYLES[k]); } catch (_e) { s[k] = null; } }
+    return s[k];
+  } };
 }

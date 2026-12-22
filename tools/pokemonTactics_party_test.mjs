@@ -87,6 +87,48 @@ function toParty(bag, roster) {
       c.ok(n > 600 && bad === 0, style + ': every slot is the ROM window for its state (cursor on member 1; three empty)', J({ n, bad }));
       c.ok(S.ball(false) ? style === 'hgss' : style === 'bw', style + ': ' + (style === 'hgss' ? 'its Poke Balls are drawn' : 'its ball sheet is blank: no balls'));
     }
+    // [party-custom] the third style, CUSTOM: the hack's own list beside the highlighted member (read from the running game: see party_rom.js)
+    {
+      const { CUSTOM_ROWS, customPalette, customColours } = await tmod('party_rom.js');
+      const S = A.screen('custom'), r0 = m.run.roster.map((x) => ({ ...x }));
+      r0[2] = { ...r0[2], hp: 0 };                                              // member 3 fainted
+      const mm = { ...m, pstyle: 'custom', run: { ...m.run, roster: r0 } }, V = C.view(mm), fr = G.render(mm).rgba, R = V.partyRom;
+      c.ok(S && S.kind === 'custom' && R.style === 'custom' && R.rows.length === 6, 'custom: the screen reads, and the view uses it', J(S && Object.keys(S)));
+      c.eq([S.heldLabel, S.noneLabel], ['Held Item', 'None'], 'custom: the panel\'s ROM words');
+      const raw = (b, i) => { const a = PARTY_STYLES.custom.palette + (b * 16 + i) * 2; return G.kit.rom[a] | (G.kit.rom[a + 1] << 8); };
+      const pk = (b, i) => { const p0 = PARTY_STYLES.custom.patch, at = { '5:1': 0, '5:5': 4, '5:8': 10, '9:1': 12, '9:8': 22 }[b + ':' + i]; return G.kit.rom[p0 + at] | (G.kit.rom[p0 + at + 1] << 8); };
+      const CP = customPalette(G.kit.rom), five = (c5) => [(c5 & 31) << 3, ((c5 >> 5) & 31) << 3, ((c5 >> 10) & 31) << 3].join();
+      c.ok([[5, 1], [5, 5], [5, 8], [9, 1], [9, 8]].every(([b, i]) => CP[b * 16 + i].join() === five(pk(b, i))) && CP[3 * 16 + 1].join() === five(raw(3, 1)), 'custom: the palette is the ROM\'s, with its loading code\'s own patch of banks 5 and 9');
+      c.eq(J(V.hits.map((h) => [h.x, h.y])), J(CUSTOM_ROWS.slice(0, 3).map((h) => [h.x, h.y])), 'custom: the taps are the three rows; no CANCEL');
+      const at = (x, y) => [fr[(y * 240 + x) * 4], fr[(y * 240 + x) * 4 + 1], fr[(y * 240 + x) * 4 + 2]].join(), bg = S.bg(), atb = (x, y) => [bg[(y * 240 + x) * 4], bg[(y * 240 + x) * 4 + 1], bg[(y * 240 + x) * 4 + 2]].join();
+      c.ok([[2, 2], [236, 4], [150, 100], [200, 130], [20, 150]].every(([x, y]) => at(x, y) === atb(x, y)), 'custom: the screen around the rows is the ROM\'s, pixel for pixel');
+      let bad = 0, n = 0;
+      for (let i = 0; i < 3; i++) {
+        const w = S.row({ hi: i === 0, grey: i === 2, gender: R.gender[i] === 'F' ? 'F' : 'M' }, R.hp[i]), x0 = CUSTOM_ROWS[i].x - (i === 0 ? 8 : 0), y0 = CUSTOM_ROWS[i].y;
+        for (let y = 0; y < 24; y++) for (let x = 100; x < 112; x++) { const q = (y * 112 + x) * 4; if (!w[q + 3] || (y >= 15 && x < 108)) continue; n++; if ([w[q], w[q + 1], w[q + 2]].join() !== at(x0 + x, y0 + y)) bad++; }
+      }
+      c.ok(n > 150 && bad === 0, 'custom: each row is the ROM window for its state, the highlighted one 8 px left (cursor on 1; 3 fainted)', J({ n, bad }));
+      const hi = customColours(CP, { hi: true }), lo = customColours(CP, {}), gr = customColours(CP, { grey: true });
+      c.ok(hi[1].join() === CP[6 * 16 + 1].join() && hi[4].join() === CP[7 * 16 + 4].join() && hi[2].join() === CP[7 * 16 + 4].join() && gr[1].join() === CP[5 * 16 + 1].join() && lo[1].join() === CP[3 * 16 + 1].join(), 'custom: a row\'s colours by its state (bank 3; highlighted 6 and 7; fainted 5)');
+      const A0 = S.arrow; let ok = !!A0;
+      for (let y = 0; y < 16 && ok; y++) for (let x = 0; x < 16; x++) { const q = (y * 16 + x) * 4; if (A0[q + 3] && [A0[q], A0[q + 1], A0[q + 2]].join() !== at(x, CUSTOM_ROWS[0].y + 5 + y)) { ok = false; break; } }
+      c.ok(ok, 'custom: the ROM cursor arrow at the highlighted row');
+      const F = S.status(8); let fok = !!F;
+      for (let y = 0; y < 8 && fok; y++) for (let x = 0; x < 32; x++) { const q = (y * 32 + x) * 4; if (F[q + 3] && [F[q], F[q + 1], F[q + 2]].join() !== at(CUSTOM_ROWS[2].x + 76 + x, CUSTOM_ROWS[2].y + 15 + y)) { fok = false; break; } }
+      c.ok(fok, 'custom: the fainted member\'s ROM FNT mark (this style\'s own sheet)');
+      let shade = 0; for (let y = 50; y < 118; y++) for (let x = 160; x < 230; x++) if (at(x, y) === S.shadow.join()) shade++;
+      c.ok(shade > 40, 'custom: the highlighted member\'s picture over its shadow', J(shade));
+      c.eq([P(mm, 'up').party.cur, P(mm, 'down', 'down', 'down').party.cur, P(mm, 'left').party.cur, P(mm, 'right').party.cur], [2, 0, 0, 0], 'custom: UP / DOWN wrap round the list; LEFT / RIGHT do nothing');
+      const ma = P(mm, 'a'), Va = C.view(ma);
+      c.ok(Va.ask && Va.ask.noBox && !Va.ask.lines.length && Va.ask.menu.x === 152 && Va.ask.menu.w === 80 && Va.ask.menu.y + Va.ask.menu.rows.length * 16 === 152, 'custom: A opens the member\'s menu alone, at the bottom right, as the game draws it', J(Va.ask && Va.ask.menu));
+      const mi = P(ma, 'down', 'down', 'a'), Vi = C.view(mi);
+      c.ok(mi.party.menu.kind === 'item' && Vi.ask.menu.x === 184 && Vi.ask.menu.w === 48, 'custom: the item menu, six tiles wide', J(Vi.ask.menu));
+      const sw = P(ma, 'down', 'a', 'down'), Vs = C.view(sw), frs = G.render(sw).rgba;
+      c.eq([sw.party.hold, sw.party.cur], [0, 1], 'custom: Switch picks member 1 up; the cursor moves on');
+      const ws = S.row({ hi: true, gender: Vs.partyRom.gender[0] === 'F' ? 'F' : 'M' }, Vs.partyRom.hp[0]), q0 = (12 * 112 + 108) * 4;
+      c.ok([ws[q0], ws[q0 + 1], ws[q0 + 2]].join() === [frs[((16 + 12) * 240 + 8 + 108) * 4], frs[((16 + 12) * 240 + 8 + 108) * 4 + 1], frs[((16 + 12) * 240 + 8 + 108) * 4 + 2]].join(), 'custom: the member picked up stays highlighted, 8 px left');
+      png(G.render(mm), 'party-custom'); png(G.render(ma), 'party-custom-menu');
+    }
     const S = A.screen('hgss'), g = S.gender('M'), gf = S.gender('F');
     c.ok(g.fg.join() !== gf.fg.join(), 'the gender marks: the male and female colours of the ROM palette', J([g, gf]));
     c.eq(V0hold(C, m), -1, 'nobody picked up to switch');
