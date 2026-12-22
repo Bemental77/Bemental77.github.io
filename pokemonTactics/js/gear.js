@@ -2,7 +2,11 @@
 //
 //   the START menu     the hack's table at 0x08F3C7CC ({name, callback} pairs): Pokédex, Pokémon, Bag, Pokégear (its word at 0x08F3C858), ...;
 //                      the menu holds the Pokégear row once flag 0x98E is set (0x248092)
-//   the apps           four screens (0x1E9820 / 0x1EA28C): the map, the Dexnav (flags 0x98D and 0x36B), the trophies, the radio
+//   the apps           four screens (0x1E9820 / 0x1EA28C): the map, the Dexnav (flags 0x98D and 0x36B), the trophies, the radio; their names and the
+//                      pad's buttons beside them in the table at 0x087C4CE8 (Map UP, DexNav RIGHT, Trophies DOWN, Radio LEFT): the Pokégear opens on
+//                      the four and a button opens its app (SITE LAYOUT: the names around the screen's middle, each by its button); B goes back
+//   THE MAP            the region map (world.js's picture) with a cursor on the place the player is; the pad moves it from place to place, the
+//                      place's ROM name below (SITE CHOICE: the nearest place that way)
 //   THE RADIO (0x1EA36C, 0x1EAA6C)
 //     the dial         0..63 (LEFT / RIGHT); the stations sit at 13, 22, 32 and 41:
 //                        13  Oak's Pokémon Talk (Team Rocket instead while VAR 0x4059 is 6..9)
@@ -22,6 +26,7 @@
 export const GEAR_ROM = Object.freeze({
   emer: Object.freeze({
     flag: 0x98e, name: 0xf3c858,
+    apps: Object.freeze({ names: Object.freeze([0x7c4e74, 0x7c4e6c, 0x7c4e60, 0x7c4e58]), ids: Object.freeze(['map', 'dexnav', 'trophy', 'radio']), keys: Object.freeze(['up', 'right', 'down', 'left']), glyphs: Object.freeze([6, 9, 7, 8]), dexnav: Object.freeze([0x98d, 0x36b]) }),
     radio: Object.freeze({
       title: 0x7c4e58, back: 0x7c4cda, dialMax: 63, lineFrames: 90, maxLines: 12,
       stations: Object.freeze([[13, 1], [22, 2], [32, 3], [41, 4]]),
@@ -43,6 +48,20 @@ const ptr = (rom, o) => { const p = u32(rom, o); return p >= 0x08000000 && p - 0
 export function gearOk(rom, T) {
   if (!rom || !T || rom.length < T.radio.passwords + 4 * 30) return false;
   return ptr(rom, 0xf3c7e4) === T.name && ptr(rom, T.radio.passwords) > 0 && ptr(rom, T.radio.oak) > 0;
+}
+/** the map's cursor: the place nearest `from` in the pad's direction (centres; the other axis counts double) -> its index, or `from` when none */
+export function nodeToward(nodes, from, dir) {
+  const a = nodes[from]; if (!a) return from;
+  const dx = dir === 'left' ? -1 : dir === 'right' ? 1 : 0, dy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
+  let best = from, bd = Infinity;
+  nodes.forEach((n, i) => {
+    if (i === from || !n || !n.box) return;
+    const ex = n.cx - a.cx, ey = n.cy - a.cy, along = ex * dx + ey * dy, side = Math.abs(dx ? ey : ex);
+    if (along <= 0) return;
+    const d = along + 2 * side;
+    if (d < bd) { bd = d; best = i; }
+  });
+  return best;
 }
 /** a ROM line with its button pictures (F8 nn) left out -> the bytes, 0xFF-ended */
 export function noKeys(rom, at) { const out = []; for (let a = at; a < rom.length && out.length < 80 && rom[a] !== 0xff; a++) { if (rom[a] === 0xf8) { a++; continue; } out.push(rom[a]); } out.push(0xff); return Uint8Array.from(out); }

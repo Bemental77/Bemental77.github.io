@@ -1,8 +1,9 @@
 // tools/pokemonTactics_gear_test.mjs -- THE POKeGEAR (RULES.md "The Pokégear"). Checks, against SoulGold's own code and text: the module (the START
 //   table's Pokégear, the dial's stations, Team Rocket and the Unown's signal, the password's formula and its 30 words, the lines cut where the ROM
 //   cuts them, each station's lines and song); the live game: the START menu has the Pokégear row only once flag 0x98E is set, after the Bag; it
-//   opens on the radio; LEFT / RIGHT turn the dial (0..63); a station shows its name and its lines one at a time; the music is the station's song;
-//   B closes it. A screen in out/gear.
+//   opens on its apps (Map UP, Trophies DOWN, Radio LEFT: the ROM's names); LEFT opens the radio; LEFT / RIGHT turn the dial (0..63); a station shows
+//   its name and its lines one at a time; the music is the station's song; B goes back to the apps (no song), B again closes it; UP: the map, its
+//   cursor on the player's place and that place's ROM name, the pad moving it. Screens in out/gear.
 //   node tools/pokemonTactics_gear_test.mjs
 import path from 'node:path';
 import { makeCounter, tmod, J, outDir } from './pokemonTactics_lib.mjs';
@@ -71,7 +72,21 @@ const rowsOf = (d) => { d.press('start'); const r = d.view().owMenu.rows.map((x)
   c.eq(d.view().owMenu.rows.find((r) => r.id === 'gear').label, 'POK{E}GEAR', 'its word');
   for (let i = 0; i < rows.indexOf('gear'); i++) d.press('down');
   d.press('a'); d.tick(2);
-  c.ok(!!d.c.owGear && d.view().owGear.app === 'radio', 'A: the Pokégear, on its radio');
+  const home = d.view().owGear;
+  c.ok(!!d.c.owGear && home.app === 'home', 'A: the Pokégear, on its apps');
+  c.eq(home.apps.map((a) => [a.app, a.key, a.name]), [['map', 'up', 'Map'], ['trophy', 'down', 'Trophies'], ['radio', 'left', 'Radio']], 'its apps: the ROM\'s names by their pad buttons (0x087C4CE8)');
+  { const fr = d.render(); const s2 = scaleRGBA(240, 160, fr.rgba, 2); writePNG(path.join(SHOTS, 'home.png'), s2.width, s2.height, s2.rgba); }
+  d.press('up');
+  let mv = d.view().owGear;
+  c.ok(mv.app === 'map' && mv.here >= 0 && mv.cur === mv.here && mv.name === 'Goldenrod City', 'UP: the map, its cursor on the player\'s place (the Game Corner: Goldenrod City)', J([mv.here, mv.name]));
+  { const fr = d.render(); const s2 = scaleRGBA(240, 160, fr.rgba, 2); writePNG(path.join(SHOTS, 'map.png'), s2.width, s2.height, s2.rgba); }
+  const names = new Set([mv.name]);
+  for (const k of ['left', 'left', 'up', 'right', 'right', 'down', 'down']) { d.press(k); names.add(d.view().owGear.name); }
+  c.ok(names.size >= 4 && [...names].every((n) => n.length > 0), 'the pad moves it from place to place, each with its ROM name', J([...names]));
+  d.press('b');
+  c.eq(d.view().owGear.app, 'home', 'B: back to the apps');
+  d.press('left');
+  c.ok(d.view().owGear.app === 'radio', 'LEFT: the radio');
   c.eq([d.view().owGear.dial, d.view().owGear.state, d.view().owGear.name], [0, 0, '- - - -'], 'the dial at 0: noise');
   d.press('left'); c.eq(d.view().owGear.dial, 0, 'not below 0');
   for (let i = 0; i < 22; i++) d.press('right');
@@ -91,7 +106,9 @@ const rowsOf = (d) => { d.press('start'); const r = d.view().owMenu.rows.map((x)
   for (let i = 0; i < 40; i++) d.press('right');
   c.eq(d.view().owGear.dial, 63, 'not past 63');
   d.press('b');
-  c.ok(!d.c.owGear && !d.c.owMenu, 'B: closed');
+  c.ok(d.view().owGear.app === 'home' && !AU.songFor(d.c, plan).key.startsWith('song:' + 0x36b), 'B: back to the apps, the station\'s song stopped');
+  d.press('b');
+  c.ok(!d.c.owGear && !d.c.owMenu, 'B again: closed');
 }
 
 c.finish();

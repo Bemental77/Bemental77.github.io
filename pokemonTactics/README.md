@@ -857,6 +857,13 @@ checks both and that no other file of the game writes the number.
   the cursor, a fainted member and a switch, the hopping icon, the boxed FNT mark, the cursor arrow, the picture's shadow, and the member's
   menu alone at the bottom right). UP and DOWN wrap round the list, and B goes back, as in the game. OPTIONS' guide for the row is now the
   ROM's own line. Tests: `node tools/pokemonTactics_party_test.mjs`, `node tools/pokemonTactics_textspeed_test.mjs`.
+- **v1.1.58** (2026-12-22): THE POKéGEAR'S MAP, DEXNAV AND TROPHIES. The Pokégear now opens on its apps: press UP for the map (the region map,
+  the cursor on where you are, the pad moving it place to place with each place's name), RIGHT for the DexNav (once the game gives it: the
+  place's wild Pokémon; pick one you've seen and it hides nearby, marked, for you to walk up to), DOWN for the trophies, LEFT for the radio.
+  The trophies are SoulGold's own 121, earned as the ROM earns them: the badges, catching Pokemon and legendaries, the Pokedex, Eggs, TMs,
+  evolutions, money, the contest, the rematches and more. The ones for places this game doesn't have (the Battle Tower and the other battle
+  facilities) stay locked. RULES.md "The Pokégear". Tests: `node tools/pokemonTactics_gear_test.mjs`, `node tools/pokemonTactics_trophy_test.mjs`,
+  `node tools/pokemonTactics_dexnav_test.mjs`.
 
 ## v1
 

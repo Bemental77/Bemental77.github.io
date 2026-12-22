@@ -53,6 +53,7 @@
 // they stand (the ROM whites the player out to a Center instead). Directionally impassable metatiles are not modelled in the sight line.
 // NOTHING ROM-DERIVED IS WRITTEN HERE. Pure ES module: no DOM, no clock, no storage.
 
+import { trophyGive, GIVEN } from './trophy.js';   // (trophy)
 import { createVm, newRec, varGet, varRaw, varSet, flagGet, flagSet, VAR } from './script_vm.js';
 import { textScreens, screenLen, FAST, TEXT_RATE } from './scene_screen.js';
 import { FLDEFFOBJ, fxTemplate, animAt, animLength, behaviours, subOf, ELEV_PRIO } from './field_fx.js';
@@ -433,6 +434,7 @@ export function createTown(env) {
         const m = h('member', slot()), rnd = () => { S.rng = (Math.imul(S.rng >>> 0 || 1, 1103515245) + 12345) >>> 0; return S.rng >>> 0; };
         const r = judge({ level: m ? m.level | 0 : 1, shiny: false }, rnd(), rnd(), prizeTable(rom, T));
         if (m) R.bufs[0] = { species: m.species };          // STR_VAR_1: 0x25C put the name there at the map's load; the VM's buffers are each run's own
+        if (r.place === 1) trophyGive(S, GIVEN.contest);   // (trophy) Bug Catcher: the ROM gives it with first place (0x0FD30A)
         varSet(S, VAR.result, r.place); varSet(S, T.vars.prize, r.prize); return 0;
       }
       case 'contestKeep': varSet(S, VAR.result, h('keep', slot()) ? 1 : 2); return 0;
@@ -753,7 +755,7 @@ export function createTown(env) {
     if (w && !ow.justWarped) { warpTo(ow, S, w); return; }
     ow.justWarped = false;
     // [ow-wild] nothing started on the cell: the step is complete (the ROM checks wild Pokemon here: field_control_avatar.c, after the step scripts)
-    if (m.inside(p.x, p.y)) ow.events.push({ type: 'stepped', map: { ...ow.map }, x: p.x, y: p.y, beh: m.behavior[p.y * m.width + p.x] });
+    if (m.inside(p.x, p.y)) ow.events.push({ type: 'stepped', map: { ...ow.map }, x: p.x, y: p.y, beh: m.behavior[p.y * m.width + p.x], ...(p.ran ? { run: true } : {}) /* (dexnav) */ });
   }
   function interact(ow, S) {
     const p = ow.player, [dx, dy] = DXY[p.dir], m = mapOf(ow.map);
@@ -901,7 +903,7 @@ export function createTown(env) {
     for (const o of [ow.player, ow.cam, ...ow.objs]) { stepMove(o, ow); if (o.emote && !o.mv) { o.emote.t--; if (o.emote.t <= 0) o.emote = null; } }
     if (ow.sight) { sightStep(ow, S); if (ow.sight) return; }
     const p = ow.player;
-    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], px = p.x, py = p.y, from = [p.x, p.y], jump = !!p.walk.jump; p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; fxFinish(ow, p, from, jump); stepDone(ow, S, px, py); } }
+    if (p.walk) { p.walk.t++; if (p.walk.t >= p.walk.frames) { const [dx, dy] = DXY[p.walk.dir], px = p.x, py = p.y, from = [p.x, p.y], jump = !!p.walk.jump; p.ran = p.walk.frames === RUN_FRAMES; /* (dexnav) a running step */ p.x += dx * p.walk.tiles; p.y += dy * p.walk.tiles; p.walk = null; fxFinish(ow, p, from, jump); stepDone(ow, S, px, py); } }
     fxTick(ow);
     if (ow.msg) {   // [options] the TEXT SPEED setting: MID is the letter a frame it always was, SLOW one every other frame, FAST three a frame
       const sc = screensOf(ow), cur = sc[Math.min(ow.msg.sc, sc.length - 1)], len = screenLen(cur);

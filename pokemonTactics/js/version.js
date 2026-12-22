@@ -96,9 +96,10 @@
 // 1.1.55 = OPTIONS' PARTY MENU: SoulGold's HGSS and BW party screens (js/party_rom.js), matched to the running game.
 // 1.1.56 = SoulGold's battle options (js/battle_opts.js): LEVEL CAPS, TRAINER SCALING, WILD SCALING, DIFFICULTY, read from the game's code.
 // 1.1.57 = OPTIONS' PARTY MENU gets SoulGold's third style, CUSTOM (the hack's list beside the highlighted member), matched to the running game.
+// 1.1.58 = the Pokégear opens on its apps: the map, the DexNav and the trophies (SoulGold's 121) beside the radio.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.57';
+export const GAME_VERSION = '1.1.58';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

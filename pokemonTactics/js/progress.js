@@ -37,6 +37,7 @@
 // Site choices (RULES.md): a foe's EXP is paid only when it faints, to the units that fought it (the ROM's own getexp split, widened to the grid) with
 // a kill bonus for the KO-er (Fire Emblem); nothing else gives EXP; a fainted unit is back after the stage.
 
+import { validTrophy } from './trophy.js';   // (trophy)
 import { levelUpMoves } from './units.js';
 import { limitFor, DEPLOY_MAX } from './deploy_limit.js';   // [deploy5]
 import { fameOk } from './fame.js';                           // (fame)
@@ -597,7 +598,7 @@ export function packStory(S) {
   for (const k of Object.keys(S.flags || {})) { const f = +k; if (S.flags[k] && f >= 0 && f < STORY_FLAGS) bytes[f >> 3] |= 1 << (f & 7); }
   const vars = {}; for (const k of Object.keys(S.vars || {})) { const v = S.vars[k] & 0xffff; if (v) vars[(+k).toString(16)] = v; }
   const out = { v: 1, vars, flags: bitsToB64(bytes), seen: (S.seen || []).slice(), chapter: S.chapter | 0, log: (S.log || []).map((e) => [e[0] | 0, e[1] | 0]) };
-  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'post', 'wild' /* [ow-wild] */, 'berry' /* (berry) */, 'coins' /* (corner) */, 'safari' /* (safari) */, 'contest' /* (contest) */]) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
+  for (const k of ['at', 'done', 'carded', 'items', 'chapterId', 'rng', 'post', 'wild' /* [ow-wild] */, 'berry' /* (berry) */, 'coins' /* (corner) */, 'safari' /* (safari) */, 'contest' /* (contest) */, 'trophy' /* (trophy) */, 'dexnav' /* (dexnav) */]) if (S[k] !== undefined) out[k] = JSON.parse(JSON.stringify(S[k]));
   if (S.sideAt) out.sideAt = JSON.parse(JSON.stringify(S.sideAt));   // [playtest:sides] where a side story was left (none: not written)
   // the flags above the bitset (an engine's private trainer flags, 0x10000 + trainer: script_ops_emer.js) were dropped here before the Pewter fix: kept as a list
   const hi = Object.keys(S.flags || {}).map(Number).filter((f) => S.flags[f] && f >= STORY_FLAGS && f <= 0xfffff).sort((a, b) => a - b);
@@ -628,6 +629,8 @@ export function unpackStory(P) {
     ...(Number.isInteger(P.coins) && P.coins > 0 && P.coins <= 9999 ? { coins: P.coins } : {}) /* (corner) the COIN CASE's coins */,
     ...(P.safari && typeof P.safari === 'object' && Number.isInteger(P.safari.balls) && P.safari.balls >= 0 && P.safari.balls <= 30 && Number.isInteger(P.safari.steps) && P.safari.steps >= 0 && P.safari.steps <= 600 ? { safari: { balls: P.safari.balls, steps: P.safari.steps } } : {}) /* (safari) the SAFARI GAME under way */,
     ...(P.contest && typeof P.contest === 'object' && Number.isInteger(P.contest.t) && P.contest.t >= 0 && P.contest.t <= CONTEST_FRAMES && (P.contest.on === 0 || P.contest.on === 1) ? { contest: { t: P.contest.t, on: P.contest.on } } : {}) /* (contest) the Bug-Catching Contest's clock */,
+    ...(P.dexnav && typeof P.dexnav === 'object' && P.dexnav.lv && typeof P.dexnav.lv === 'object' && !Array.isArray(P.dexnav.lv) && Object.entries(P.dexnav.lv).every(([k, v]) => /^\d+$/.test(k) && Number.isInteger(v) && v >= 0 && v <= 9999) ? { dexnav: { lv: { ...P.dexnav.lv } } } : {}) /* (dexnav) the search levels */,
+    ...(validTrophy(P.trophy) ? { trophy: { got: [...new Set(P.trophy.got)], n: { ...P.trophy.n } } } : {}) /* (trophy) the Pokégear's trophies: a bad record starts again */,
     ...(validBerry(P.berry) ? { berry: JSON.parse(JSON.stringify(P.berry)) } : {}) /* (berry) the berry trees: a bad record is dropped (the trees start again from the new game's) */,
     // [playtest:sides] where a side story was left (its chapter id, the map and tile): a bad one is dropped (the side story walks from its start)
     ...(P.sideAt && typeof P.sideAt === 'object' && typeof P.sideAt.chapter === 'string' && P.sideAt.map && Number.isInteger(P.sideAt.map.group) && Number.isInteger(P.sideAt.map.num) && Number.isInteger(P.sideAt.x) && Number.isInteger(P.sideAt.y)
