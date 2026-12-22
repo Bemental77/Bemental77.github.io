@@ -891,6 +891,10 @@ checks both and that no other file of the game writes the number.
 - **v1.1.64** (2026-12-22): the Goldenrod roulette now looks like the game's: the ROM's own wheel turns with its twelve Pokémon (WYNAUT,
   AZURILL, SKITTY, MAKUHITA), the board has its own headers and icons, and CREDIT, the multiplier and the ball counter are the game's
   pictures, each where the game puts it. RULES.md "Goldenrod's roulette". Test: `node tools/pokemonTactics_roulette_test.mjs`.
+- **v1.1.65** (2026-12-22): the Goldenrod slot machine now looks and moves like the game's: the ROM's own machine, reels and shading, the
+  bet badges that light, the flashing won line and top lights, the POWER bolt spinning into its meter, the stop buttons, and the screen on the
+  right playing its own INSERT, STOP, WIN, LOSE, REEL TIME and BONUS scenes. SELECT opens the game's own info box. RULES.md "Goldenrod's slot
+  machines". Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
 
 ## v1
 

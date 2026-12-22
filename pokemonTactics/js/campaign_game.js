@@ -26,6 +26,7 @@ import { createBagArt } from './bag_rom.js';   // [bag-rom]
 import { createPartyArt, readFieldMoves } from './party_rom.js';   // [party-rom] [field-rom]
 import { createSlotArt } from './slots.js';   // (slots)
 import { rouletteArt, ROULETTE_ROM } from './roulette.js';   // (roulette) the tables' own pictures
+import { slotMachineArt } from './slots_emer_show.js';   // (slots-emer) the Goldenrod machine's own pictures
 import { createFrameArt } from './frames_rom.js';   // [frame]
 import { darkBegin, darkFinish, darkKit } from './dark_ui.js';   // [darkui]
 import { createPcRom } from './pcbox_rom.js';         // (pc) the PC's ROM wallpapers and words
@@ -217,6 +218,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
   // (card) the TRAINER CARD's badge pictures from the zone's own ROM (badges_rom.js)
   const BADGES = createBadgeArt({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });
   const BAGART = createBagArt(kit.rom);   // [bag-rom] SoulGold's bag screen and bag (the BAG is the kit's, SoulGold's, in every zone)
+  let slotEmerMemo; const SLOTEMERART = () => (slotEmerMemo !== undefined ? slotEmerMemo : (slotEmerMemo = slotMachineArt(kit.rom)));   // (slots-emer) read once
   let roulMemo; const ROULART = () => (roulMemo !== undefined ? roulMemo : (roulMemo = rouletteArt(kit.rom, ROULETTE_ROM.emer)));   // (roulette) read once
   const SLOTART = createSlotArt({ uv: () => (kits.uv ? kits.uv.rom : null), sg: () => kit.rom });   // (slots) the slot machine's reel symbols
   const PCROM = createPcRom({ sg: kit.rom, uv: () => (kits.uv ? kits.uv.rom : null) });   // (pc)
@@ -224,7 +226,7 @@ export function buildCampaignGame({ rom, manifest, storyManifest, textManifest =
     setPlayer: (name) => { playerName = name || word('playerDefault'); }, shop /* [mart] */,
     teachy: TV.teachy, pocketName: TV.pocketName, tipSeen: TV.tipSeen /* (teachy) */,
     romOf, dexEntry: DEX.entry /* (dex) */, pcRom: PCROM /* (pc) */, dcRom: (k) => (k === 'uv' ? (kits.uv ? kits.uv.rom : null) : kit.rom) /* (daycare) */ });
-  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */, bagArt: BAGART /* [bag-rom] */, partyArt: createPartyArt(kit.rom) /* [party-rom] */, pcWall: (z, k) => PCROM.wall(romOf(z), k) /* (pc) */, slotArt: (z) => SLOTART.icons(romOf(z)) /* (slots) */, rouletteArt: (z) => (romOf(z) === 'sg' ? ROULART() : null) /* (roulette) */, safariBall: () => kit.balls.frames(ballIdOf(kit.rom, SAFARI_BALL_ITEM)) /* (safari) */ });
+  const screen = createCampaignScreen({ ui: kit.ui, titleScreen: quick.screen, world: kit.world, region, regions, items: kit.items, art: kit.art, badgeArt: (z) => BADGES.badges(romOf(z)) /* (card) */, bagArt: BAGART /* [bag-rom] */, partyArt: createPartyArt(kit.rom) /* [party-rom] */, pcWall: (z, k) => PCROM.wall(romOf(z), k) /* (pc) */, slotArt: (z) => SLOTART.icons(romOf(z)) /* (slots) */, rouletteArt: (z) => (romOf(z) === 'sg' ? ROULART() : null) /* (roulette) */, slotEmerArt: (z) => (romOf(z) === 'sg' ? SLOTEMERART() : null) /* (slots-emer) */, safariBall: () => kit.balls.frames(ballIdOf(kit.rom, SAFARI_BALL_ITEM)) /* (safari) */ });
   const slot = createEntrySlot();
   let done = null;
   function opened(r) {

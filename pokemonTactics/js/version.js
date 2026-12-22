@@ -104,9 +104,10 @@
 //          the game moves them, the field moves are the ROM's own list.
 // 1.1.63 = Goldenrod's roulette: SoulGold's own two tables (the Emerald roulette), its board, its multipliers and the ball's own roll.
 // 1.1.64 = the roulette drawn with the ROM's own pictures: its turning wheel, its board, its headers and icons, CREDIT and the counters.
+// 1.1.65 = the slot machine drawn with the ROM's own pictures and its own show: the lit lines, the lights, the bolts, the panel's scenes.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.64';
+export const GAME_VERSION = '1.1.65';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

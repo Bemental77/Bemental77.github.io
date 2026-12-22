@@ -35,7 +35,8 @@ import { FISH_ROM, bestRod, rodItem, biteOdds, fishStart, fishTick, rodTable, fi
 import { demoMon, caughtSong } from './catch_demo.js';   // [teach]
 import { creditsPages, creditsStart, creditsFrame, creditsPress, creditsOver, pageLight } from './credits.js';   // [credits]
 import { readSlots, slotStart, slotPress, slotTick, MAX_BET } from './slots.js';   // (slots)
-import { readSlotsEmer, slotStartEmer, slotPressEmer, slotTickEmer, LINES as EMER_LINES, MAX_BET as EMER_BET, MAX_BOLTS, SYM as EMER_SYM, rtSymbol } from './slots_emer.js';   // (slots-emer) SoulGold's Goldenrod machines
+import { readSlotsEmer, slotStartEmer, slotPressEmer, slotTickEmer, LINES as EMER_LINES, MAX_BET as EMER_BET, MAX_BOLTS, SYM as EMER_SYM, rtSymbol, symbolAtRest as emerSymbolAt } from './slots_emer.js';
+import { showView as slotShowView } from './slots_emer_show.js';   // (slots-emer) the machine's own show   // (slots-emer) SoulGold's Goldenrod machines
 import { textScreens } from './scene_screen.js';   // (safari) the battle's lines with their buffer codes
 import { safariOk, safariRates, safariStart, safariPress, safariTick, menuWords, noBallsWarp } from './safari.js';   // (safari)
 import { contestOk } from './contest.js';   // (contest)
@@ -990,9 +991,11 @@ export function createStoryMode({ id, rom, ops, world, beatFile, manifest, abili
     const G = c.owSlots, T = ops.slots, tab = slotTab(), R = G.rt;
     const word = (a) => (a > 0 ? textAt(a) : '');
     return { kind: 'emer', phase: G.phase, t: G.t, coins: G.coins, bet: G.bet, max: EMER_BET, pix: G.pix.slice(), shake: G.shake.slice(), reel: G.reel,
-      moving: G.moving.slice(), cur: G.cur, page: G.page, reels: tab.reels.map((r) => r.slice()), lines: EMER_LINES.map((l) => ({ rows: l.rows.slice(), bet: l.bet })),
+      moving: G.moving.slice(), cur: G.cur, reels: tab.reels.map((r) => r.slice()), lines: EMER_LINES.map((l) => ({ rows: l.rows.slice(), bet: l.bet })),
       payouts: tab.payouts.slice(), win: G.win ? { lines: G.win.lines.slice(), matches: G.win.matches, coins: G.win.coins } : null, owed: G.payout,
-      bolts: G.bolts, maxBolts: MAX_BOLTS, rtLeft: G.rtLeft, sym: EMER_SYM,
+      bolts: G.bolts, maxBolts: MAX_BOLTS, rtLeft: G.rtLeft, sym: EMER_SYM, show: slotShowView(G.show), lineOffs: tab.show.linePalOffs.slice(), pikaTiles: tab.show.pikaTiles.map((p) => p.slice()), buttonOffs: tab.show.buttonOffs.slice(),
+      // the reel symbols' sprites (SpriteCB_ReelSymbol: five a reel, 40 px apart from x 48, y 28 + the reel's pixels mod 120, shaken)
+      reelSprites: [0, 1, 2].flatMap((r) => [0, 24, 48, 72, 96].map((j) => { const d = (G.pix[r] + j) % 120; return { x: 48 + 40 * r, y: (G.shake[r] | 0) + 28 + d, sym: emerSymbolAt(tab, G, r, Math.floor(d / 24)) }; })),
       rt: R ? { ph: R.ph, t: R.t, pix: R.pix, quake: R.quake | 0, draw: R.ph === 'react' || R.ph === 'clear' || R.ph === 'close' || R.ph === 'speed' ? R.draw : -1,
         nums: [-1, 0, 1, 2, 3].map((k) => rtSymbol(tab, R, k)) } : null,
       words: { coins: ops.boxText && ops.boxText.coins ? textAt(ops.boxText.coins).trim() : '', quit: word(T.quit), need3: word(T.need3), max: word(T.max),

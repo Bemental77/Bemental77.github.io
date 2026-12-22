@@ -25,6 +25,9 @@
 //     with no turning at all; the blue 7s make the next game lucky.
 // Pure ES module: no DOM, no clock, no storage. The random numbers come in (rnd: 0..65535, the GBA's Random()).
 
+import { SLOT_SHOW_ROM, readSlotShow, showNew, fadeBegin, fading, createScene, destroyScene, sceneDone, DIG, lightBet, flashLine,
+  linesDoneFlashing, tryStopLines, startLights, tryStopLights, addBolt, resetBolts, setMeter, pressButton, showTick } from './slots_emer_show.js';
+
 export const SLOT_EMER_ROM = Object.freeze({
   emer: Object.freeze({ kind: 'emer', reels: 0xf390f4, payouts: 0xf39654, symToMatch: 0xf39388, biasSyms: 0xf38f8c, drawOdds: 0xf39320,
     special: 0xf39348, specialOdds: 0xf39334, regular: 0xf39370, regularOdds: 0xf39350, rtNormal: 0xf394a0, rtLucky: 0xf39508, explode: 0xf390c4,
@@ -70,8 +73,10 @@ export function readSlotsEmer(rom, T) {
   const initPos = [0, 1, 2].map((r) => [s16(rom, T.initPos + 4 * r), s16(rom, T.initPos + 4 * r + 2)]);
   const seats = bytes(rom, T.seats, T.idCount), ids = bytes(rom, T.ids, T.idCount);
   if (ids.some((m) => m >= MACHINES)) return null;
+  const show = readSlotShow(rom, SLOT_SHOW_ROM.emer);                 // the machine's own show (slots_emer_show.js): the game waits on it
+  if (!show) return null;
   return { reels, payouts, symToMatch, biasSyms, drawOdds, special, specialOdds, regular, regularOdds, rtNormal, rtLucky, explode, rtSyms, speed, quarter,
-    shocks, initPos, seats, ids };
+    shocks, initPos, seats, ids, show };
 }
 
 /** special 0x13D (the ROM's 0x15CBE8): the machine a seat (VAR 0x8004) plays: ids[(trend + seed[seat]) % 12]. The ROM adds a save value (the
@@ -123,17 +128,18 @@ export function matchOf(tab, a, b, c) {
 
 /** CheckMatch: the stopped reels at the bet -> { matches (1 << match), payout, lines (the LINES that won) } */
 export function checkMatches(tab, G, bet) {
-  let matches = 0, payout = 0; const lines = [];
+  let matches = 0, payout = 0; const lines = [], flash = [];
   LINES.forEach((l, i) => {
     if (bet < l.bet) return;
     let m = matchOf(tab, symbolAtRest(tab, G, 0, l.rows[0]), symbolAtRest(tab, G, 1, l.rows[1]), symbolAtRest(tab, G, 2, l.rows[2]));
     if (m === MATCH.NONE) return;
-    lines.push(i);
+    flash.push(i);                                             // FlashMatchLine (a diagonal's cherry flashes too)
     if (l.bet === 2 && m === MATCH.CHERRY) m = MATCH.TOPBOT_CHERRY;
     if (l.bet === 3 && m === MATCH.CHERRY) return;             // the diagonals: a cherry was paid by its row
+    lines.push(i);
     payout += tab.payouts[m]; matches |= 1 << m;
   });
-  return { matches, payout, lines };
+  return { matches, payout, lines, flash };
 }
 
 /** A new game at machine `machine` with `coins` in the case (InitSlotMachine: the lucky game a coin toss, the reels at their first stops). */
@@ -142,10 +148,11 @@ export function slotStartEmer(tab, machine, coins, rnd) {
   const lucky = (rnd() & 1) === 1;
   const pix = [0, 1, 2].map((r) => mod(REEL_H - mod(tab.initPos[r][lucky ? 1 : 0], REEL) * ROW, REEL_H));
   const c = Math.max(0, Math.min(MAX_COINS, coins | 0));
-  return { kind: 'emer', machine: m, coins: c, bet: 0, phase: 'ready', pix, moving: [false, false, false], stopping: [false, false, false],
+  const show = showNew(); fadeBegin(show, 16, 0); setMeter(show, 0);   // SLOTTASK_UNFADE: the screen fades in
+  return { kind: 'emer', machine: m, coins: c, bet: 0, phase: 'unfade', show, info: null, pay: null, loseT: 0, pix, moving: [false, false, false], stopping: [false, false, false],
     extra: [0, 0, 0], turns: [0, 0, 0], rows: [0, 0, 0], shake: [0, 0, 0], mag: [0, 0, 0], shakeT: [0, 0, 0], reel: 0, bias: 0, didNotFail: false,
     biasSym: 0, lucky, bolts: 0, rtLeft: 0, rtUsed: 0, rtDraw: 0, net: 0, speed: SPEED, matches: 0, payout: 0, win: null, rt: null, cur: 0, t: 0,
-    page: 0, fast: false, done: false };
+    fast: false, done: false };
 }
 
 /* ---- the machine's draw (DrawMachineBias) ---- */
@@ -317,21 +324,44 @@ export function decideStop(tab, G, r) {
 function advance(G, r, v) { G.pix[r] = mod(G.pix[r] + v, REEL_H); }
 function toNext(G, r, v) { let o = G.pix[r] % ROW; if (o) { advance(G, r, o < v ? o : v); o = G.pix[r] % ROW; } return o; }
 
-/* ---- the game ---- */
-function readyNewSpin(G) {
+/* ---- the game (the ROM's slot tasks, SLOTTASK_UNFADE .. SLOTTASK_END) ---- */
+const SH = (G) => G.show;
+function readyNewSpin(tab, G) {                                       // SLOTTASK_READY_NEW_SPIN (then SLOTTASK_ASK_INSERT_BET, the same frame)
   G.payout = 0; G.bet = 0; G.reel = 0; G.bias &= BIAS_7; G.win = null; G.t = 0;
-  if (G.coins <= 0) G.phase = 'broke';
-  else if (G.coins >= MAX_COINS) G.phase = 'max';
-  else G.phase = 'bet';
+  if (G.coins <= 0) { G.phase = 'broke'; return; }
+  if (G.rtLeft) { createScene(SH(G), tab.show, DIG.REEL_TIME); G.phase = 'rtReady'; return; }
+  askInsertBet(tab, G);
 }
-function startSpin(tab, G, rnd, ev) {
+function askInsertBet(tab, G) {                                       // SLOTTASK_ASK_INSERT_BET
+  createScene(SH(G), tab.show, DIG.INSERT_BET);
+  G.phase = G.coins >= MAX_COINS ? 'max' : 'bet';
+}
+function startSpin(tab, G, rnd, ev) {                                 // SLOTTASK_START_SPIN
   drawBias(tab, G, rnd);
+  destroyScene(SH(G));
   G.moving = [true, true, true]; G.stopping = [false, false, false]; G.reel = 0; G.t = 0; G.win = null;
-  G.speed = SPEED;
   if (G.bias & BIAS.REELTIME) { G.rt = rtBegin(tab, G, rnd); G.phase = 'rt'; ev.push({ type: 'slotReelTime' }); }
-  else G.phase = 'wait';
+  else { createScene(SH(G), tab.show, DIG.STOP_REEL); G.phase = 'wait'; }
+  G.speed = SPEED;
   if (G.rtLeft) G.speed = rtSpeed(tab, G, rnd);
   ev.push({ type: 'slotSpin', bet: G.bet });
+}
+function betCoin(tab, G, ev) { lightBet(SH(G), tab.show, G.bet, true); G.coins--; G.bet++; ev.push({ type: 'slotBet', bet: G.bet }); }
+
+/* ---- the pays (SELECT: the info box; its fades, the ROM's payout picture and its REEL TIME words; B or SELECT goes back) ---- */
+function infoStep(tab, G) {
+  const S = SH(G), I = G.info;
+  switch (I.st) {
+    case 0: fadeBegin(S, 0, 16); I.st++; break;                                                  // InfoBox_FadeIn
+    case 1: case 3: case 5: case 7: case 9: case 11: case 13: if (!fading(S)) I.st++; break;   // InfoBox_WaitFade
+    case 2: destroyScene(S); S.map = 'info'; S.bg3 = false; S.meterOn = false; I.st++; break;     // InfoBox_DrawWindow
+    case 4: S.infoText = true; fadeBegin(S, 16, 0); I.st++; break;                               // InfoBox_AddText
+    case 6: break;                                                                                // InfoBox_WaitInput (B or SELECT)
+    case 8: S.map = 'menu'; S.bg3 = true; I.st++; break;                                          // InfoBox_LoadSlotMachineTilemap
+    case 10: createScene(S, tab.show, DIG.INSERT_BET); I.st++; break;                             // InfoBox_CreateDigitalDisplay
+    case 12: setMeter(S, G.bolts); fadeBegin(S, 16, 0); I.st++; break;                           // InfoBox_LoadPikaPowerMeter
+    default: G.info = null; G.phase = 'bet'; break;                                               // InfoBox_FreeTask
+  }
 }
 
 /** A button: 'a' 'b' 'up' 'down' 'left' 'right' 'start' 'select' 'r'. -> events [{ type }] */
@@ -339,48 +369,51 @@ export function slotPressEmer(G, tab, action, rnd) {
   const ev = [];
   if (!G || G.done) return ev;
   switch (G.phase) {
-    case 'bet':
-      if (action === 'select') { G.phase = 'info'; G.page = 0; break; }
+    case 'bet':                                                       // SLOTTASK_BET_INPUT
+      if (action === 'select') { G.phase = 'info'; G.info = { st: 0 }; infoStep(tab, G); break; }
       if (action === 'r') {
-        if (G.coins - (MAX_BET - G.bet) >= 0) { G.coins -= MAX_BET - G.bet; G.bet = MAX_BET; ev.push({ type: 'slotBet', bet: G.bet }); startSpin(tab, G, rnd, ev); }
-        else G.phase = 'need3';
+        if (G.coins - (MAX_BET - G.bet) >= 0) {
+          for (let i = G.bet; i < MAX_BET; i++) lightBet(SH(G), tab.show, i, true);
+          G.coins -= MAX_BET - G.bet; G.bet = MAX_BET; ev.push({ type: 'slotBet', bet: G.bet }); G.phase = 'start';
+        } else G.phase = 'need3';
         break;
       }
-      if (action === 'down' && G.coins !== 0) { G.coins--; G.bet++; ev.push({ type: 'slotBet', bet: G.bet }); }
-      if (G.bet >= MAX_BET || (G.bet !== 0 && action === 'a')) { startSpin(tab, G, rnd, ev); break; }
+      if (action === 'down' && G.coins !== 0) betCoin(tab, G, ev);
+      if (G.bet >= MAX_BET || (G.bet !== 0 && action === 'a')) { G.phase = 'start'; break; }
       if (action === 'b') { G.phase = 'quit'; G.cur = 0; }
       break;
     case 'info':
-      if (action === 'a' || action === 'right' || action === 'down') { if (G.page === 0) G.page = 1; else G.phase = 'bet'; }
-      else if (action === 'left' || action === 'up') G.page = 0;
-      else if (action === 'b' || action === 'select') G.phase = 'bet';
+      if (G.info && G.info.st === 6 && (action === 'b' || action === 'select')) { SH(G).infoText = false; fadeBegin(SH(G), 0, 16); G.info.st = 7; }
       break;
     case 'need3': case 'max':
       if (action === 'a' || action === 'b') G.phase = 'bet';
       break;
-    case 'wait':
-      if (action === 'a' && G.reel < 3 && G.moving[G.reel] && !G.stopping[G.reel] && G.t >= 30) {   // SlotTask_WaitReelStop (after the 30 frames)
+    case 'wait':                                                      // SLOTTASK_WAIT_REEL_STOP (after SLOTTASK_RESET_BIAS_FAILURE's 30 frames)
+      if (action === 'a' && G.reel < 3 && G.moving[G.reel] && !G.stopping[G.reel] && G.t >= 30) {
         decideStop(tab, G, G.reel); G.stopping[G.reel] = true; G.shakeT[G.reel] = 0;
+        pressButton(SH(G), G.reel);
         ev.push({ type: 'slotStop', reel: G.reel });
       }
       break;
     case 'pay':
       if (action === 'a') G.fast = true;
-      if (action === 'start') { G.coins = Math.min(MAX_COINS, G.coins + G.payout); G.payout = 0; }
+      if (action === 'start' && G.pay && G.pay.st === 'give') { G.coins = Math.min(MAX_COINS, G.coins + G.payout); G.payout = 0; }
       break;
-    case 'quit':
+    case 'quit':                                                      // SLOTTASK_HANDLE_QUIT_INPUT
       if (action === 'up' || action === 'down') G.cur ^= 1;
-      else if (action === 'a' && G.cur === 0) { G.coins = Math.min(MAX_COINS, G.coins + G.bet); G.bet = 0; G.done = true; ev.push({ type: 'slotEnd' }); }
-      else if (action === 'a' || action === 'b') G.phase = 'bet';
+      else if (action === 'a' && G.cur === 0) {
+        for (let i = 0; i < MAX_BET; i++) lightBet(SH(G), tab.show, i, false);
+        G.coins = Math.min(MAX_COINS, G.coins + G.bet); G.bet = 0; endGame(G, ev);
+      } else if (action === 'a' || action === 'b') G.phase = 'bet';
       break;
-    case 'broke':
-      if (action === 'a' || action === 'b') { G.done = true; ev.push({ type: 'slotEnd' }); }
+    case 'broke':                                                     // SLOTTASK_WAIT_MSG_NO_MORE_COINS
+      if (action === 'a' || action === 'b') endGame(G, ev);
       break;
     default: break;
   }
   return ev;
 }
-
+function endGame(G, ev) { G.phase = 'end'; fadeBegin(SH(G), 0, 16); ev.push({ type: 'slotEnding' }); }   // SLOTTASK_END: the fade out
 /* ---- the Reel Time machine (the ROM's ReelTime tasks): its six numbers turn, slow down and land on the draw, or (a draw of 0) it may explode ---- */
 function rtBegin(tab, G, rnd) {
   G.rtLeft = 0;
@@ -420,11 +453,11 @@ function rtTick(tab, G, rnd, ev) {
     case 'react':
       if (R.t >= 60) {
         R.ph = 'clear'; R.t = 0; R.wait = R.draw ? 0xc0 : 0xa0;
-        if (R.draw) G.bolts = 0;
+        if (R.draw && G.bolts) { resetBolts(G.show); G.bolts = 0; }   // the POWER meter empties, a cell each 20 frames
         ev.push({ type: R.draw ? 'slotReelTimeWin' : 'slotReelTimeLose', spins: R.draw });
       }
       break;
-    case 'clear': if (--R.wait <= 0) { R.ph = 'close'; R.t = 0; } break;
+    case 'clear': if ((R.wait === 0 || --R.wait === 0) && !G.show.bolt.busy) { R.ph = 'close'; R.t = 0; } break;   // ReelTime_WaitClearPikaPower
     case 'close':
       if (R.t >= 26) {
         G.rtUsed = 0; G.rtLeft = R.draw; G.speed = SPEED;
@@ -453,9 +486,48 @@ function rtEnd(G) { G.bias &= ~BIAS.REELTIME; G.rt = null; G.phase = 'wait'; G.t
 export function slotTickEmer(G, tab, rnd) {
   const ev = [];
   if (!G || G.done) return ev;
+  const S = SH(G), T = tab.show;
   G.t++;
-  if (G.phase === 'ready') { readyNewSpin(G); return ev; }
-  // the reels
+  // the slot task (SLOTTASK_*)
+  switch (G.phase) {
+    case 'unfade': if (!fading(S)) G.phase = 'ready'; break;
+    case 'ready': readyNewSpin(tab, G); break;
+    case 'rtReady': if (sceneDone(S)) G.phase = 'ask'; break;
+    case 'ask': askInsertBet(tab, G); break;
+    case 'start': startSpin(tab, G, rnd, ev); break;
+    case 'info': if (G.info) infoStep(tab, G); break;
+    case 'pay': if (!G.pay) G.phase = 'endPay'; break;               // SLOTTASK_WAIT_PAYOUT: the payout task gone
+    case 'endPay':                                                    // SLOTTASK_END_PAYOUT: the lights back at rest
+      if (tryStopLights(S)) {
+        const m = G.matches; G.phase = 'reset';
+        if (m & (1 << MATCH.REPLAY)) { G.reel = 0; G.phase = 'start'; }
+        if (m & (1 << MATCH.POWER)) G.phase = 'power';
+        if (G.rtLeft && m & (1 << MATCH.REPLAY)) { createScene(S, T, DIG.REEL_TIME); G.phase = 'rtAnim'; }
+      }
+      break;
+    case 'power':                                                     // SLOTTASK_MATCHED_POWER: the bolt in its cell
+      if (!S.bolt.busy) {
+        G.phase = 'reset';
+        if (G.matches & (1 << MATCH.REPLAY)) { G.phase = 'start'; if (G.rtLeft) { createScene(S, T, DIG.REEL_TIME); G.phase = 'rtAnim'; } }
+      }
+      break;
+    case 'rtAnim': if (sceneDone(S)) G.phase = G.matches & (1 << MATCH.REPLAY) ? 'start' : 'reset'; break;   // SLOTTASK_WAIT_RT_ANIM
+    case 'reset': for (let i = 0; i < MAX_BET; i++) lightBet(S, T, i, false); G.phase = 'ready'; break;      // SLOTTASK_RESET_BET_TILES
+    case 'lose': if (++G.loseT > 64) { G.loseT = 0; G.phase = 'reset'; } break;                                 // SLOTTASK_NO_MATCHES
+    case 'end': if (!fading(S)) { G.done = true; ev.push({ type: 'slotEnd' }); } break;
+    case 'rt': rtTick(tab, G, rnd, ev); if (!G.rt) { createScene(S, T, DIG.STOP_REEL); G.phase = 'wait'; G.t = 0; } break;
+    case 'wait':
+      if (G.t === 30) G.didNotFail = !!G.bias;                        // SlotTask_ResetBiasFailure (30 frames after the spin starts)
+      if (G.t > 30 && G.reel < 3 && !G.stopping[G.reel] && !G.moving[G.reel]) {   // SLOTTASK_WAIT_ALL_REELS_STOP: the next reel, or the judging
+        G.reel++;
+        if (G.reel >= 3) settle(tab, G, ev);
+      }
+      break;
+    default: break;
+  }
+  // the payout task (PayoutTask_*)
+  if (G.pay) payStep(G, S);
+  // the reels (Task_Reel)
   for (let r = 0; r < 3; r++) {
     if (!G.moving[r]) continue;
     if (!G.stopping[r]) { advance(G, r, G.speed); continue; }
@@ -470,49 +542,46 @@ export function slotTickEmer(G, tab, rnd) {
       if (G.mag[r] === 0) { G.moving[r] = false; G.stopping[r] = false; G.shake[r] = 0; G.shakeT[r] = 0; }
     }
   }
-  switch (G.phase) {
-    case 'rt': rtTick(tab, G, rnd, ev); break;
-    case 'wait':
-      if (G.t === 30) G.didNotFail = !!G.bias;                        // SlotTask_ResetBiasFailure (30 frames after the spin starts)
-      if (G.stopping[G.reel] === false && !G.moving[G.reel] && G.t > 30) {
-        G.reel++;
-        if (G.reel >= 3) settle(tab, G, ev);
-      }
-      break;
-    case 'pay':
-      if (G.payout > 0 && G.payT-- <= 0) { G.payout--; if (G.coins < MAX_COINS) G.coins++; G.payT = G.fast ? 4 : 8; }
-      if (G.payout <= 0) { G.payout = 0; if (++G.payEnd >= 32) endPayout(tab, G, rnd, ev); }
-      break;
-    case 'lose': if (G.t > 64) readyNewSpin(G); break;
-    default: break;
-  }
+  showTick(S, T, G);
   return ev;
+}
+
+/** PayoutTask_Init / _GivePayout / _Free */
+function payStep(G, S) {
+  const P = G.pay;
+  if (P.st === 'init') { if (linesDoneFlashing(S)) P.st = G.payout === 0 ? 'free' : 'give'; else return; if (P.st === 'free') return payStep(G, S); return; }
+  if (P.st === 'give') {
+    if (!P.timer--) { G.payout--; if (G.coins < MAX_COINS) G.coins++; P.timer = G.fast ? 4 : 8; }
+    if (G.payout <= 0) { G.payout = 0; P.st = 'free'; }
+    return;
+  }
+  if (P.st === 'free' && tryStopLines(S)) G.pay = null;
 }
 
 /** SlotTask_CheckMatches */
 function settle(tab, G, ev) {
+  const S = SH(G);
   G.bias &= BIAS_7;
   const w = checkMatches(tab, G, G.bet);
+  for (const l of w.flash) flashLine(S, l);
   G.matches = w.matches; G.payout += w.payout; G.win = { lines: w.lines, matches: w.matches, coins: w.payout };
   if (G.rtLeft) { G.rtLeft--; G.rtUsed++; }
   G.t = 0;
   if (!G.matches) {
-    G.phase = 'lose'; G.net = Math.min(MAX_COINS, G.net + G.bet);
+    createScene(S, tab.show, DIG.LOSE);
+    G.phase = 'lose'; G.loseT = 0; G.net = Math.min(MAX_COINS, G.net + G.bet);
     ev.push({ type: 'slotLose' });
     return;
   }
-  G.phase = 'pay'; G.payT = 0; G.payEnd = 0; G.fast = false;
+  G.phase = 'pay'; G.pay = { st: 'init', timer: 0 }; G.fast = false;
+  startLights(S);
   G.net = Math.max(0, G.net - G.payout);
   const m = G.matches, sevens = (1 << MATCH.RED_7) | (1 << MATCH.BLUE_7);
+  createScene(S, tab.show, m & sevens ? DIG.BONUS_BIG : m & (1 << MATCH.MIXED_7) ? DIG.BONUS_REG : DIG.WIN);
   if (m & (sevens | (1 << MATCH.MIXED_7))) {
     G.bias &= ~BIAS_7;
     if (m & sevens) { G.rtLeft = 0; G.rtUsed = 0; G.lucky = !!(m & (1 << MATCH.BLUE_7)); }
   }
-  if (m & (1 << MATCH.POWER) && G.bolts < MAX_BOLTS) G.bolts++;
+  if (m & (1 << MATCH.POWER) && G.bolts < MAX_BOLTS) { G.bolts++; addBolt(S); }
   ev.push({ type: 'slotWin', coins: w.payout, matches: m, big: !!(m & sevens), reg: !(m & sevens) && !!(m & (1 << MATCH.MIXED_7)) });
-}
-/** SlotTask_EndPayout: REPLAY spins again for the same bet */
-function endPayout(tab, G, rnd, ev) {
-  if (G.matches & (1 << MATCH.REPLAY)) { G.reel = 0; G.win = null; startSpin(tab, G, rnd, ev); return; }
-  readyNewSpin(G);
 }

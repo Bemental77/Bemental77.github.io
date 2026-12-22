@@ -15,6 +15,7 @@
 // units and windows are drawn by that stage's own screen.js. Words: ROM names (species, map sections) come in the view, the site's in words.js.
 // Pure ES module (browser + Node): no DOM, no timers.
 
+import { OAM_DIMS } from './slots_emer_show.js';   // (slots-emer) the OAM shapes
 import { Frame, makeHelpers, SCREEN_W, SCREEN_H, UI_HOOK } from './frame.js';
 import { bldy, statusIconsOf } from './screen.js';
 import { seeThrough } from './place.js';   // [uiclear]
@@ -42,7 +43,7 @@ import { iconAt, iconAnimOf } from './party_rom.js';                  // [party-
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
 export const WORLD_SHADE = Object.freeze({ locked: 8, off: 9 });
 
-export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null, bagArt = null, partyArt = null /* [party-rom] */, slotArt = null, rouletteArt = null /* (roulette) */, safariBall = null /* (safari) the SAFARI BALL's three frames */ }) {
+export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = null, region = null, regions = null, items = null, art = null, badgeArt = null, pcWall = null, bagArt = null, partyArt = null /* [party-rom] */, slotArt = null, slotEmerArt = null /* (slots-emer) the machine's own pictures */, rouletteArt = null /* (roulette) */, safariBall = null /* (safari) the SAFARI BALL's three frames */ }) {
   // (zones) a zone on the second ROM draws its own Pokemon (regions[id].ui: drawIcon / sprite) and its own maps (regions[id].world); render() points
   // ui / world at the view's zone. The windows, fonts, the player's look and the emotes are the same in every zone (SoulGold's).
   let ui = ui0, world = world0, ZID = '';
@@ -90,7 +91,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (v.owWildBox) wildBox(f, v.owWildBox, v.owWildBox.t | 0);           // [teach] who lives on this map, and how they are met
       if (v.owWild) wildIntro(f, v.owWild, v.tick | 0);              // [ow-wild]
       if (v.owCredits) credits(f, v.owCredits);                      // [credits] over everything: the screen is theirs
-      if (v.owSlots) (v.owSlots.kind === 'emer' ? slotsEmer : slots)(f, v.owSlots, v.zone || v.region, v.tick | 0);   // (slots) the slot machine: the screen is its
+      if (v.owSlots) { if (v.owSlots.kind === 'emer') { let A = null; try { A = slotEmerArt ? slotEmerArt(v.zone || v.region) : null; } catch (_e) { A = null; } if (A && v.owSlots.show) slotsEmerRom(f, v.owSlots, v.tick | 0, A); else slotsEmer(f, v.owSlots, v.zone || v.region, v.tick | 0); } else slots(f, v.owSlots, v.zone || v.region, v.tick | 0); }   // (slots) the slot machine: the screen is its
       if (v.owSafari) safari(f, v.owSafari, v.tick | 0);             // (safari) the safari battle: the screen is its
       if (v.owRoulette) { let A = null; try { A = rouletteArt ? rouletteArt(v.zone || v.region) : null; } catch (_e) { A = null; } roulette(f, v.owRoulette, v.tick | 0, A); }       // (roulette) the Goldenrod roulette: the screen is the table's
       if (v.owVflip) vflip(f, v.owVflip, v.tick | 0);                // (vflip) Voltorb Flip: the screen is the board's
@@ -863,8 +864,20 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
     if (G.owed > 0) h.textRight(f, 'normal', '+' + G.owed, 180, 128, gold);
     for (let i = 0; i < G.max; i++) f.rect(196 + i * 10, 131, 8, 8, i < G.bet ? gold : [120, 120, 120]);
     // the Reel Time window over the reels
-    const R = G.rt;
-    if (R) {
+    if (G.rt) slotsReelTimePlain(f, G, tick);
+    if (G.phase === 'quit') {
+      h.drawMessage(f, [W.quit]);
+      ui.drawWindow(f, 176, 72, 56, 32);
+      [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); });
+    }
+    if (G.phase === 'need3') h.drawMessage(f, String(W.need3).split('\n'));
+    if (G.phase === 'max') h.drawMessage(f, String(W.max).split('\n'));
+    if (G.phase === 'broke') h.drawMessage(f, String(W.broke).split('\n'));
+  }
+  /** the Reel Time window drawn plainly (its own pictures are not drawn yet) */
+  function slotsReelTimePlain(f, G, tick) {
+    const R = G.rt, W = G.words, white = [248, 248, 248], red = [232, 64, 48], dark = [56, 56, 56];
+    {
       const q = R.quake | 0, wx = 72 + q, wy = 30;
       ui.drawWindow(f, wx, wy, 96, 56);
       h.textCentre(f, 'small', String(W.info).split('\n')[0], wx + 48, wy + 2);
@@ -878,10 +891,115 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         ui.drawIcon(f, 25, wx + 20, wy + 24, { bob: (tick >> 3) & 1 });
       }
     }
+  }
+  /* ---- (slots-emer) THE MACHINE IN ITS OWN PICTURES (slots_emer_show.js; RULES.md "Goldenrod's slot machines"): the layers as the ROM sets
+   *  them up (SlotMachineSetup: BG2 the machine at priority 2, BG3 the reels' shading at priority 1 blended 9/16 over the reels, the sprites at
+   *  their priorities: the panel, the reels' white and the symbols at 3 under the machine, the coin digits and a POWER bolt at 2), the palettes
+   *  the show changes (the bet lines lit and flashing, the top lights, the POKé BALL's shine), the window that hides the panel's sprites, the
+   *  mosaic, the fades; the Reel Time window over it all ---- */
+  const SE_OVERLAY = [0x2051, 0x2851, 0x2061, 0x2861, 0x20be, 0x28be, 0x20bf];   // sReelOverlay_Tilemap (SlotMachineSetup_InitTilemaps)
+  function slotsEmerRom(f, G, tick, A) {
+    const V = G.show, W = G.words, N = 240 * 160;
+    const buf = new Uint8Array(N * 3), obj = new Uint8Array(N);          // 5-bit colours; 1 where the top layer so far is a sprite
+    // the palettes as the show has them (unfaded), then the line flashes (MultiplyPaletteRGBComponents)
+    const bg = A.bgPal.map((c) => c.slice());
+    if (V.lightPal >= 0) for (let i = 0; i < 16; i++) bg[16 + i] = A.lightPals[V.lightPal][i];
+    V.lit.forEach((on, i) => { const o = G.lineOffs[i]; bg[o] = on ? A.litPals[i] : A.bgPal[74 + i]; });
+    V.flash.forEach((k, i) => { if (!k) return; const o = G.lineOffs[i], c = bg[o]; bg[o] = c.map((v) => v - ((v * k) >> 4)); });
+    const sp = (tag) => A.sprPal[tag], digPal = V.shine >= 0 ? A.shinePals[V.shine] : sp(6);
+    const put = (X, Y, c, isObj) => { const o = Y * 240 + X; buf[3 * o] = c[0]; buf[3 * o + 1] = c[1]; buf[3 * o + 2] = c[2]; obj[o] = isObj ? 1 : 0; };
+    // the backdrop
+    for (let o = 0; o < N; o++) { buf[3 * o] = bg[0][0]; buf[3 * o + 1] = bg[0][1]; buf[3 * o + 2] = bg[0][2]; }
+    // a 4bpp tile row by row; `fn(X, Y, index)`
+    const tileAt = (data, t, x, y) => { const b = data[t * 32 + y * 4 + (x >> 1)]; return x & 1 ? b >> 4 : b & 15; };
+    const winHides = (X, Y) => !V.win.obj && X >= V.win.l && X < V.win.r && Y >= V.win.t && Y < V.win.b;
+    /** a sprite (1D tiles): w x h from `tile` of `data`, top-left (x0, y0), flips, mosaic */
+    const sprite = (data, pal, tile, w, h, x0, y0, hf = false, vf = false, mos = 0) => {
+      const tw = w >> 3;
+      for (let y = 0; y < h; y++) {
+        const Y = y0 + y; if (Y < 0 || Y >= 160) continue;
+        for (let x = 0; x < w; x++) {
+          const X = x0 + x; if (X < 0 || X >= 240 || winHides(X, Y)) continue;
+          let sx = x, sy = y; if (mos) { sx -= sx % (mos + 1); sy -= sy % (mos + 1); }
+          if (hf) sx = w - 1 - sx; if (vf) sy = h - 1 - sy;
+          const v = tileAt(data, tile + (sy >> 3) * tw + (sx >> 3), sx & 7, sy & 7); if (!v) continue;
+          put(X, Y, pal[v], true);
+        }
+      }
+    };
+    /** a BG (32 x 20 entries of the machine's tiles); `blend` for BG3 (9/16 over a sprite under it) */
+    const layer = (map, blend) => {
+      for (let ty = 0; ty < 20; ty++) for (let tx = 0; tx < 30; tx++) {
+        const e = map[ty * 32 + tx]; if (e === undefined) continue;
+        const t = e & 0x3ff, p = e >> 12;
+        for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+          const v = tileAt(A.tiles, t, e & 0x400 ? 7 - x : x, e & 0x800 ? 7 - y : y); if (!v) continue;
+          const X = tx * 8 + x, Y = ty * 8 + y, o = Y * 240 + X, c = bg[p * 16 + v];
+          if (blend && obj[o]) put(X, Y, [0, 1, 2].map((k) => Math.min(31, (c[k] * 9 + buf[3 * o + k] * 8) >> 4)), false);
+          else put(X, Y, c, false);
+        }
+      }
+    };
+    // OBJ priority 3: the panel (its sprites' pieces), the reels' white, the symbols
+    for (const s of V.spr) {
+      const D = A.tmpl[s.tmpl]; if (!D || s.inv || !D.frames.length) continue;
+      const data = D.frames[Math.min(s.img, D.frames.length - 1)], mos = s.mosaic ? V.mosaic : 0;
+      const pieces = D.tables.length ? D.tables[Math.min(s.sub, D.tables.length - 1)] : null;
+      if (!pieces) { const [w, h] = OAM_DIMS[D.shape][D.size]; sprite(data, digPal, 0, w, h, s.x - (w >> 1), s.y - (h >> 1), s.hf, s.vf, mos); continue; }
+      for (const pc of pieces) {
+        const [w, h] = OAM_DIMS[pc.shape][pc.size];
+        const px = s.hf ? -(pc.x + w) : pc.x, py = s.vf ? -(pc.y + h) : pc.y;
+        sprite(data, digPal, pc.tile, w, h, s.x + px, s.y + py, s.hf, s.vf, mos);
+      }
+    }
+    for (let k = 0; k < 4; k++) sprite(A.reelBg, sp(0), 0, 64, 64, 24 + 64 * (k & 1), 8 + 64 * (k >> 1));
+    for (const r of G.reelSprites) sprite(A.syms[r.sym], sp(0), 0, 32, 32, r.x - 16, r.y - 16);
+    // BG2: the machine (or the info box), the POWER meter's cells, a stop button held down
+    const map = (V.map === 'info' ? A.infoMap : A.menuMap).slice();
+    if (V.map === 'menu') {
+      if (V.meterOn) for (let i = 0; i < 16; i++) map[64 + 3 + i] = G.pikaTiles[i === 0 ? 1 : i === 15 ? 2 : 0][i < V.meter ? 0 : 1];
+      V.btn.forEach((on, r) => { if (!on) return; const c = G.buttonOffs[r]; map[15 * 32 + c] = 0x62; map[15 * 32 + c + 1] = 0x63; map[16 * 32 + c] = 0x72; map[16 * 32 + c + 1] = 0x73; });
+    }
+    layer(map, false);
+    // OBJ priority 2: CREDIT and PAYOUT's digits (8x16, the leading zeros too), the bolt spinning in
+    for (let k = 3, m = 1000; k >= 0; k--, m /= 10) {                  // the ones made first: they lie on top
+      sprite(A.nums[Math.floor((G.coins % (m * 10)) / m)], sp(4), 0, 8, 16, 203 - 7 * k - 4, 23 - 8);
+      sprite(A.nums[Math.floor(((G.owed | 0) % (m * 10)) / m)], sp(4), 0, 8, 16, 235 - 7 * k - 4, 23 - 8);
+    }
+    if (V.bolt) {                                                       // an 8x8 sprite, double size, turned by its spin (rot: 256 a turn)
+      const a = (V.bolt.rot * Math.PI) / 128, ca = Math.round(Math.cos(a) * 256), sa = Math.round(Math.sin(a) * 256), pal = sp(4);
+      for (let dy = -8; dy < 8; dy++) for (let dx = -8; dx < 8; dx++) {
+        const X = V.bolt.x + dx, Y = V.bolt.y + dy; if (X < 0 || Y < 0 || X >= 240 || Y >= 160 || winHides(X, Y)) continue;
+        const tx = ((ca * dx - sa * dy) >> 8) + 4, ty = ((sa * dx + ca * dy) >> 8) + 4; if (tx < 0 || ty < 0 || tx > 7 || ty > 7) continue;
+        const v = tileAt(A.bolt, 0, tx, ty); if (v) put(X, Y, pal[v], true);
+      }
+    }
+    // BG3: the shading over the reels (three columns of four tiles, rows 5-13), blended over the symbols
+    if (V.bg3) {
+      const m3 = new Array(32 * 20);
+      for (let x = 4; x < 18; x += 5) {
+        for (let dx = 0; dx < 4; dx++) { m3[5 * 32 + x + dx] = SE_OVERLAY[0]; m3[13 * 32 + x + dx] = SE_OVERLAY[1]; m3[6 * 32 + x + dx] = SE_OVERLAY[2]; m3[12 * 32 + x + dx] = SE_OVERLAY[3]; }
+        m3[6 * 32 + x] = SE_OVERLAY[4]; m3[12 * 32 + x] = SE_OVERLAY[5];
+        for (let y = 7; y <= 11; y++) m3[y * 32 + x] = SE_OVERLAY[6];
+      }
+      layer(m3, true);
+    }
+    // to the frame
+    for (let o = 0; o < N; o++) { f.rgba[4 * o] = buf[3 * o] << 3; f.rgba[4 * o + 1] = buf[3 * o + 1] << 3; f.rgba[4 * o + 2] = buf[3 * o + 2] << 3; f.rgba[4 * o + 3] = 255; }
+    // BG0: the info box's REEL TIME words (window 1, 3; text at 2, 5: white on the box's grey, a black shadow)
+    if (V.infoText) String(W.info).split('\n').forEach((t, i) => h.text(f, 'normal', t, 8 + 2, 24 + 5 + 16 * i, [248, 248, 248], [0, 0, 0]));
+    // the fades (the BG level on the layers, the OBJ level on the sprites)
+    if (V.fadeY.bg || V.fadeY.obj) for (let o = 0; o < N; o++) {
+      const y = obj[o] ? V.fadeY.obj : V.fadeY.bg; if (!y) continue;
+      for (let k = 0; k < 3; k++) { const c = f.rgba[4 * o + k] >> 3; f.rgba[4 * o + k] = (c - ((c * y) >> 4)) << 3; }
+    }
+    // the Reel Time window over the reels (not yet in its own pictures)
+    if (G.rt) slotsReelTimePlain(f, G, tick);
+    // the ROM's lines
     if (G.phase === 'quit') {
       h.drawMessage(f, [W.quit]);
-      ui.drawWindow(f, 176, 72, 56, 32);
-      [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 190, 72 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 180, 72 + i * 16); });
+      ui.drawWindow(f, 168, 56, 56, 32);
+      [W.yes, W.no].forEach((t, i) => { h.text(f, 'normal', t, 182, 56 + i * 16); if (i === G.cur) h.text(f, 'normal', '{CURSOR}', 172, 56 + i * 16); });
     }
     if (G.phase === 'need3') h.drawMessage(f, String(W.need3).split('\n'));
     if (G.phase === 'max') h.drawMessage(f, String(W.max).split('\n'));
