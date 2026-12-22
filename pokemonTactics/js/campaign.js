@@ -389,6 +389,7 @@ export function createCampaign(host) {
   const owsOf = (c) => (Number.isInteger(c.ows) && c.ows >= 1 && c.ows <= 4 ? c.ows : 1);   // [owspeed] SoulGold's OW SPEED: 1x..4x
   const owsRow = (c) => ({ id: 'ows', label: word('owSpeed', { n: owsOf(c) }) });
   const nextOws = (c, d) => { c.ows = ((owsOf(c) - 1 + 4 + (d < 0 ? -1 : 1)) % 4) + 1; return c.ows; };
+  const pstyleRow = (c) => ({ id: 'pstyle', label: word(c.pstyle === 'bw' ? 'pstyleBw' : 'pstyleHgss') });   // [party-styles] SoulGold's PARTY MENU (HGSS / BW)
   const surfRow = (c) => ({ id: 'surfmus', label: word(c.surfMus === 'off' ? 'surfMusOff' : 'surfMusOn') });   // [surfmus] SoulGold's SURF MUSIC ON / OFF
   const bintroRow = (c) => ({ id: 'bintro', label: word(c.bintro === 'off' ? 'bIntroOff' : 'bIntroOn') });   // [bintro] SoulGold's BATTLE INTRO ON / OFF
   const darkRow = (c) => ({ id: 'dark', label: word(c.dark ? 'bagDark' : 'bagLight') });   // [bagdark] [darkui] SoulGold's Battle/Bag UI: LIGHT / DARK (every screen: dark_ui.js)
@@ -396,7 +397,7 @@ export function createCampaign(host) {
   const nextStereo = (c) => { c.mono = !c.mono; return c.mono ? 'mono' : 'stereo'; };
   /** [optguide] SELECT on OPTIONS: the guide box -- the ROM's own description where SoulGold's options menu has the setting, the site's own line otherwise */
   const OPT_GUIDE = Object.freeze({ surfmus: 'optSurfMusic' /* [surfmus] */, bintro: 'optBattleIntro' /* [bintro] */, tspd: 'optTextSpeed', gxAnim: 'optBattleScene', stereo: 'optSound', btn: 'optButton', frame: 'optFrame', auto: 'optAutorun', back: 'optClose' });
-  const OPT_OWN = Object.freeze({ dark: 'guideDark' /* [bagdark] */, ows: 'guideOws' /* [owspeed] */, controls: 'guideControls', gxSpeed: 'guideSpeed', enc: 'guideEnc', sound: 'guideSound', export: 'guideExport', import: 'guideImport' });
+  const OPT_OWN = Object.freeze({ dark: 'guideDark' /* [bagdark] */, pstyle: 'guidePstyle' /* [party-styles] */, ows: 'guideOws' /* [owspeed] */, controls: 'guideControls', gxSpeed: 'guideSpeed', enc: 'guideEnc', sound: 'guideSound', export: 'guideExport', import: 'guideImport' });
   function guideOf(row) {
     const k = OPT_GUIDE[row.id], L = LL(), rom = k && L && typeof L.opt === 'function' ? L.opt(k) : null;
     const head = (L && typeof L.opt === 'function' && L.opt('optGuide')) || word('options');
@@ -411,10 +412,10 @@ export function createCampaign(host) {
   /** OPTIONS: the settings and the save file (EXPORT writes every saved run to a file, IMPORT reads one back: boot.js). */
   function optionRows(c) {
     // [optguide] SoulGold's order: TEXT SPEED, BATTLE SCENE, SOUND, BUTTON MODE, FRAME, .. AUTORUN; then the site's own rows
-    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, stereoRow(c) /* [optguide] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, autoRow(c) /* [optguide] */, owsRow(c) /* [owspeed] */, speedRow(c), bintroRow(c) /* [bintro] */, darkRow(c) /* [bagdark] */, surfRow(c) /* [surfmus] */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
+    return [{ id: 'controls', label: word('controls') }, tspdRow(c) /* [options] */, animRow(c) /* [options] the battle scene, as in the games' OPTIONS */, stereoRow(c) /* [optguide] */, btnRow(c) /* [options] */, frameRow(c) /* [frame] */, autoRow(c) /* [optguide] */, owsRow(c) /* [owspeed] */, speedRow(c), bintroRow(c) /* [bintro] */, darkRow(c) /* [bagdark] */, pstyleRow(c) /* [party-styles] */, surfRow(c) /* [surfmus] */, encRow(c) /* [ow-wild] */, { id: 'sound', label: word('sound') }, { id: 'export', label: word('exportSave') }, { id: 'import', label: word('importSave') }, { id: 'back', label: word('back') }];
   }
-  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null, auto = null, mono = null, dark = null, ows = null, surfMus = null, bintro = null } = {}) {
-    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, dark: dark === true /* [bagdark] */, ows: Number.isInteger(ows) && ows >= 1 && ows <= 4 ? ows : 1 /* [owspeed] */, surfMus: surfMus === 'off' ? 'off' : 'on' /* [surfmus] */, bintro: bintro === 'off' ? 'off' : 'on' /* [bintro] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
+  function init({ seed = 1, saved = null, quick = null, held = null, speed = null, anim = null, tick = null, note = null, enc = null, tspd = null, btn = null, frame = null, auto = null, mono = null, dark = null, ows = null, surfMus = null, bintro = null, pstyle = null } = {}) {
+    const c = { speed: speedOf(speed) /* [genre:tempo] */, tspd: TSPDS.includes(tspd) ? tspd : 'mid' /* [options] */, btn: BTNS.includes(btn) ? btn : 'normal' /* [options] */, frame: Number.isInteger(frame) && frame >= 0 && frame <= FRAME_ROM.count ? frame : 0 /* [frame] */, auto: auto === 'on' ? 'on' : 'off', mono: mono === true /* [optguide] */, dark: dark === true /* [bagdark] */, ows: Number.isInteger(ows) && ows >= 1 && ows <= 4 ? ows : 1 /* [owspeed] */, surfMus: surfMus === 'off' ? 'off' : 'on' /* [surfmus] */, bintro: bintro === 'off' ? 'off' : 'on' /* [bintro] */, pstyle: pstyle === 'bw' ? 'bw' : 'hgss' /* [party-styles] */, enc: ENC_MODES.includes(enc) ? enc : 'rom' /* [ow-wild] */, anim: animOf(anim), ctick: tick === true /* (tfix-4) [dpad-silent] default OFF */, v: CAMPAIGN_VERSION, scene: 'title', tick: 0, seed: seed >>> 0, cur: 0, saved: saved ? clone(saved) : null, quickSave: quick ? clone(quick) : null,
       held: held && typeof held.region === 'string' ? { region: held.region, ready: held.ready !== false, run: held.run && typeof held.run === 'object' ? clone(held.run) : null } : null,
       run: null, sel: 0, deploy: [], pending: null, battle: null, inner: null, pages: null, gain: null, recruit: null, confirm: null, lost: null, games: 0,
       zone: null, wsel: 0, walk: null, wmenu: null, wmsg: null, party: null, member: null, me: null, mestats: { won: 0, lost: 0 }, prof: null, bagUi: null, loot: null, ow: null, pre: null, card: null, chron: null, owMenu: null, owNote: null, owBattle: null, owResult: null, replay: null, prep: null, promo: null, bond: null /* [track-b] */,
@@ -2148,6 +2149,7 @@ export function createCampaign(host) {
         if (lr && rows[c.opt].id === 'btn') { fx.push({ type: 'buttonMode', value: nextBtn(c, lr) }); return out(); }   // [options]
         if (lr && rows[c.opt].id === 'auto') { fx.push({ type: 'autorun', value: nextAuto(c) }); return out(); }   // [optguide]
         if (lr && rows[c.opt].id === 'stereo') { fx.push({ type: 'stereo', value: nextStereo(c) }); return out(); }   // [optguide]
+        if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'pstyle') { c.pstyle = c.pstyle === 'bw' ? 'hgss' : 'bw'; fx.push({ type: 'partyStyle', value: c.pstyle }); return out(); }   // [party-styles]
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'surfmus') { c.surfMus = c.surfMus === 'off' ? 'on' : 'off'; fx.push({ type: 'surfMusic', value: c.surfMus }); return out(); }   // [surfmus]
         if ((lr || action === 'a' || action === 'start') && rows[c.opt].id === 'bintro') { c.bintro = c.bintro === 'off' ? 'on' : 'off'; fx.push({ type: 'battleIntro', value: c.bintro }); return out(); }   // [bintro]
         if (lr && rows[c.opt].id === 'ows') { fx.push({ type: 'owSpeed', value: nextOws(c, lr) }); return out(); }   // [owspeed]
@@ -2700,9 +2702,9 @@ export function createCampaign(host) {
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
         v.hits = gridHits(v.cells.length, true);
         // [party-rom] SoulGold's own party screen (party_rom.js): the six ROM slots in reading order, the ROM's CANCEL, its prompt at the bottom left
-        v.partyRom = { slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
+        v.partyRom = { style: c.pstyle === 'bw' ? 'bw' : 'hgss' /* [party-styles] */, hold: c.party.hold >= 0 ? c.party.hold : -1, slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
           line: c.party.hold >= 0 ? partySay('moveWhere') || word('moveWhere') : c.party.share ? partySay('useOnWhich') || word('party') : partySay('chooseMon') || word('party'),
-          hp: c.run.roster.map((m) => { const h = hpOf(m); return h.max > 0 ? h.hp / h.max : 0; }), fainted: c.run.roster.map((m) => hpOf(m).hp <= 0) };
+          hp: c.run.roster.map((m) => { const h = hpOf(m); return h.max > 0 ? h.hp / h.max : 0; }), hpN: c.run.roster.map((m) => { const h = hpOf(m); return [h.hp, h.max]; }), gender: c.run.roster.map((m) => m.gender || '-'), fainted: c.run.roster.map((m) => hpOf(m).hp <= 0) };
         if (c.run.roster.length <= 6) v.hits = v.cells.map((_, i) => ({ i, ...PARTY_SLOTS[i] })).concat([{ i: v.cells.length, ...PARTY_CANCEL }]);
         const P = c.party;                                                             // [party] the member's menu over the message box; a ROM line read
         if (P.say) { v.msg = P.say.slice(); v.hits = []; }

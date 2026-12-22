@@ -93,9 +93,10 @@
 // 1.1.52 = SoulGold's own PARTY screen (js/party_rom.js): its background, six slots, HP bars, CANCEL and "Choose a Pokemon.".
 // 1.1.53 = THE POKeGEAR: its START row and its radio (stations, Oak's shows, Buena's passwords, the songs), read from SoulGold.
 // 1.1.54 = a Gym won through one of its trainers runs its leader's post-battle script once (it ran twice; the story_johto check's Falkner).
+// 1.1.55 = OPTIONS' PARTY MENU: SoulGold's HGSS and BW party screens (js/party_rom.js), matched to the running game.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.54';
+export const GAME_VERSION = '1.1.55';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

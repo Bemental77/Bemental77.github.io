@@ -57,7 +57,8 @@ export function createFrameArt(rom) {
       for (let xx = 0; xx < w; xx += 8) { const cw = Math.min(8, w - xx); f.blit(cw, 8, crop(T[1], cw, 8), x + xx, Y0); f.blit(cw, 8, crop(T[7], cw, 8), x + xx, y + h); }
       for (let yy = 0; yy < h; yy += 8) { const ch = Math.min(8, h - yy); f.blit(8, ch, crop(T[3], 8, ch), X0, y + yy); f.blit(8, ch, crop(T[5], 8, ch), x + w, y + yy); }
       f.blit(8, 8, T[0], X0, Y0); f.blit(8, 8, T[2], x + w, Y0); f.blit(8, 8, T[6], X0, y + h); f.blit(8, 8, T[8], x + w, y + h);
-      f.rect(x - 2, y - 2, w + 4, h + 4, o.fill || white);             // the interior (and the frame's inner 2 px: the site's 6-px ring's place)
+      if (o.exact) f.rect(x, y, w, h, o.fill || white);                // [party-styles] the game's own window: the ring's 8 px all show
+      else f.rect(x - 2, y - 2, w + 4, h + 4, o.fill || white);        // the interior (and the frame's inner 2 px: the site's 6-px ring's place)
     };
   }
   return { get count() { const F = get(); return F ? F.length : 0; }, drawWindow };

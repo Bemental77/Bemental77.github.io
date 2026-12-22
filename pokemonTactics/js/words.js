@@ -443,6 +443,9 @@ export const WORDS = Object.freeze({
   guideOws: 'Sets how fast the overworld moves. Hold R for 1x.',
   surfMusOn: 'SURF MUSIC ON',             // [surfmus] SoulGold's SURF MUSIC
   surfMusOff: 'SURF MUSIC OFF',
+  pstyleHgss: 'PARTY MENU HGSS',          // [party-styles] SoulGold's OPTIONS > Party menu: the two DS-style screens
+  pstyleBw: 'PARTY MENU BW',
+  guidePstyle: 'HGSS and BW use their respective DS-style layouts wherever the party menu is opened.',
   bIntroOn: 'BATTLE INTRO ON',            // [bintro] SoulGold's BATTLE INTRO (the overworld's wild battle transition)
   bIntroOff: 'BATTLE INTRO OFF',
   bagLight: 'UI LIGHT',                   // [bagdark] [darkui] SoulGold's Battle/Bag UI LIGHT / DARK, on every screen

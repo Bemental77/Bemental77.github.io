@@ -169,32 +169,58 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   /** [party-rom] SoulGold's party screen (party_rom.js): the ROM background with its six slots and CANCEL; each member in its slot: the ROM icon,
    *  the name and level, a held item, the HP bar in the ROM party palette's colours and the HP numbers; the slot under the cursor lit and ringed.
    *  -> false when the ROM's bytes are not there (the old grid is drawn instead) */
+  const PROMPT_Y = 137;
   function romParty(f, v) {
-    const S = partyArt ? partyArt.screen() : null, R = v.partyRom;
-    if (!S || v.cells.length > 6) return false;
-    const n = v.cells.length, states = R.slots.map((_, i) => (i >= n ? 'empty' : i === v.cursor ? 'sel' : R.fainted[i] ? 'grey' : 'normal'));
-    UI_HOOK.run(() => f.blit(240, 160, S.draw(states, v.cursor === n), 0, 0));   // [darkui] the screen is a UI piece (UI DARK darkens it)
-    v.cells.forEach((c, i) => {
-      const s = R.slots[i], on = i === v.cursor, grey = R.fainted[i], fg = grey ? TEXT.white : TEXT.dark, sh = grey ? TEXT.dark : undefined;
-      ui.drawIcon(f, c.species, s.x + 2, s.y + 3, { bob: on && ((v.tick >> 4) & 1) === 1, clip: [s.y, s.y + s.h], centerIn: [s.y + 2, s.y + s.h - 2] });
-      if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, s.x + 22, s.y + 24); }
-      const lv = '{LV}' + c.level, lvw = h.width('small', lv), nf = h.fitFont(c.name, s.w - 40 - lvw, ['small', 'smallNarrow']);
-      h.text(f, nf, h.fitText(nf, c.name, s.w - 40 - lvw), s.x + 36, s.y + 2, fg, sh);
-      h.textRight(f, 'small', lv, s.x + s.w - 6, s.y + 2, fg, sh);
-      const r = Math.max(0, Math.min(1, R.hp[i] || 0)), bx = s.x + 36, by = s.y + 20, bw = 48;
-      f.rect(bx - 1, by - 1, bw + 2, 5, S.hp.edge); f.rect(bx, by, bw, 3, S.hp.empty);
-      if (r > 0) f.rect(bx, by, Math.max(1, Math.round(bw * r)), 3, r > 0.5 ? S.hp.green : r > 0.2 ? S.hp.yellow : S.hp.red);
-      const hpT = String(c.exp || '').replace(/^\D*/, '');
-      h.textRight(f, 'smallNarrow', hpT, s.x + s.w - 6, s.y + 23, fg, sh);
-      if (c.st) { const ic = stIcon(c.st); if (ic) f.blit(ic.w, ic.h, ic.rgba, s.x + 36, s.y + 27); }
-      if (c.tag) h.text(f, 'smallNarrow', c.tag, s.x + 60, s.y + 24, TEXT.red);
-      if (on) h.ring(f, s.x + 1, s.y + 1, s.w - 2, s.h - 2);
+    const R = v.partyRom, S = partyArt ? partyArt.screen(R.style) : null;
+    if (!S || !S.slot || v.cells.length > 6) return false;
+    // [party-styles] each slot is the game's own window for its state, the places of its words measured on the running game's screen
+    const n = v.cells.length, hold = R.hold, swap = hold >= 0;
+    const stateOf = (i) => (i >= n ? 'empty' : swap && i === hold && i !== v.cursor ? 'held' : swap && i === v.cursor ? 'target'
+      : i === v.cursor ? (R.fainted[i] ? 'greySel' : 'sel') : R.fainted[i] ? 'grey' : 'normal');
+    const bg = S.bg(v.cursor === n), C = R.cancel;
+    UI_HOOK.run(() => {                                   // [darkui] the screen and its windows are UI pieces (UI DARK darkens them)
+      f.blit(240, 160, bg, 0, 0);
+      R.slots.forEach((s, i) => f.blit(112, 40, S.slot(stateOf(i), i < n ? R.hp[i] : 0), s.x, s.y));
     });
-    const C = R.cancel;
-    h.textCentre(f, h.fitFont(C.label, C.w - 6), C.label, C.x + C.w / 2, C.y, TEXT.white, TEXT.dark);
-    ui.drawWindow(f, 8, 140, 170, 14);
-    const lf = h.fitFont(R.line, 168, ['normal', 'small', 'smallNarrow']);
-    h.text(f, lf, h.fitText(lf, R.line, 168), 10, 139);
+    // the game's text layer (BG0, with the windows): names, levels, HP, CANCEL's word
+    v.cells.forEach((c, i) => {
+      const s = R.slots[i], T = S.text(stateOf(i)), fg = T.fg, sh = T.shadow;
+      const nf = h.fitFont(c.name, 56, ['small', 'smallNarrow']);
+      h.text(f, nf, h.fitText(nf, c.name, 56), s.x + 40, s.y + 5, fg, sh);
+      if (!R.fainted[i] && !c.st) h.text(f, 'small', '{LV}' + c.level, s.x + 5, s.y + 25, fg, sh);
+      const g = R.gender && R.gender[i];
+      if (g === 'M' || g === 'F') { const G = S.gender(g); h.text(f, 'small', g === 'M' ? '{MALE}' : '{FEMALE}', s.x + 98, s.y + 5, G.fg, G.shadow); }
+      // the game's "cur/max": each number right-aligned in three places, the game's pad 6 px a place (measured: " 19/ 19" puts the 1s at x 65, 85)
+      const hpN = R.hpN[i];
+      if (hpN) {
+        let x = s.x + 59;
+        for (const [k, tail] of [[String(hpN[0]), '/'], [String(hpN[1]), '']]) { x += 6 * Math.max(0, 3 - k.length); const t = k + tail; h.text(f, 'small', t, x, s.y + 25, fg, sh); x += h.width('small', t); }
+      }
+    });
+    const ct = S.text(v.cursor === n ? 'sel' : 'normal');
+    h.text(f, h.fitFont(C.label, 34, ['small', 'smallNarrow']), C.label, 204, 137, ct.fg, ct.shadow);   // the game's CANCEL: x 204, letters' top 141
+    // BW blends that layer over the background (the running game's BLDCNT 0x3F41, BLDALPHA 0x0810: BG0 x 16/16 + what is under it x 8/16)
+    if (S.blend) {
+      const [ea, eb] = S.blend, P = f.rgba;
+      const mix = (o) => { for (let k = 0; k < 3; k++) P[o + k] = Math.min(248, (P[o + k] * ea + bg[o + k] * eb) >> 4); };
+      R.slots.forEach((s, i) => { const sl = S.slot(stateOf(i), i < n ? R.hp[i] : 0); for (let y = 0; y < 40; y++) for (let x = 0; x < 112; x++) if (sl[(y * 112 + x) * 4 + 3]) mix(((s.y + y) * 240 + s.x + x) * 4); });
+      for (let y = 136; y < 152; y++) for (let x = 200; x < 240; x++) { const o = (y * 240 + x) * 4; if (P[o] !== bg[o] || P[o + 1] !== bg[o + 1] || P[o + 2] !== bg[o + 2]) mix(o); }
+    }
+    // the sprites over it: the Poke Balls, the icons, the status marks, the held items
+    const bOn = S.ball && S.ball(true), bOff = S.ball && S.ball(false);
+    if (bOff) f.blit(32, 32, v.cursor === n ? bOn : bOff, C.x - 5, C.y - 4);
+    v.cells.forEach((c, i) => {
+      const s = R.slots[i], on = i === v.cursor;
+      if (bOff) f.blit(32, 32, on ? bOn : bOff, s.x, s.y);
+      ui.drawIcon(f, c.species, s.x + 6, s.y - 3, { bob: on && ((v.tick >> 4) & 1) === 1 });
+      if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, s.x + 26, s.y + 20); }
+      const ic = R.fainted[i] ? stIcon(8) : c.st ? stIcon(c.st) : null;
+      if (ic) f.blit(ic.w, ic.h, ic.rgba, s.x + 2, s.y + 29);
+      if (c.tag) h.text(f, 'smallNarrow', c.tag, s.x + 60, s.y + 15, TEXT.red);
+    });
+    ui.drawWindow(f, 8, 136, 168, 16, { exact: true });                  // the game's own window (tiles 0..22 x 16..19 of its BG2, in the player's FRAME)
+    const lf = h.fitFont(R.line, 166, ['normal', 'small', 'smallNarrow']);
+    h.text(f, lf, h.fitText(lf, R.line, 166), 8, PROMPT_Y);
     return true;
   }
   /** [bag] a pocket arrow: a 4 x 7 triangle in the text colour (the ROM font has no left arrow), pointing `d` (-1 left, 1 right) */
