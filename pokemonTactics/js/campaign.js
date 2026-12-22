@@ -65,7 +65,7 @@ import { hpGain } from './item_use.js';   // [mart]
 import { wildHeld, dropDraw } from './drops.js';
 import { word as wordOf } from './words.js';
 import { newTv, tvPress, tvPointer, tvView } from './tv.js';   // (teachy) the TEACHY TV / HOW TO PLAY
-import { openDexAt, dexPress, dexPointer, dexView } from './dex.js';   // (dex) the POKeDEX
+import { openDexAt, openDexEntryAt, dexPress, dexPointer, dexView } from './dex.js';   // (dex) the POKeDEX
 import { cardView, cardPress } from './card.js';   // (card) the TRAINER CARD
 import { openPcBox, pcBoxPress, pcBoxPointer, pcBoxView } from './pcbox.js';   // (pc) the PC's boxes
 import { rename as renameBox, NAME_MAX as BOX_NAME_MAX } from './storage.js';   // (pc)
@@ -1444,8 +1444,15 @@ export function createCampaign(host) {
     };
   }
   function openDex(c, from, fx) { c.dexUi = openDexAt(from, dexCtx(c)); c.scene = 'dex'; c.wmenu = null; if (fx) fx.push({ type: 'dex', from }); }
+  /** [party-more] the party menu's POKeDEX: the member's own entry (its cry plays as it opens, as from the list) */
+  function openDexEntry(c, sp, fx) {
+    c.dexUi = openDexEntryAt('party', dexCtx(c), sp); c.scene = 'dex';
+    if (fx) fx.push({ type: 'dex', from: 'party' });
+    if (c.dexUi.page && c.dexUi.sp) FX.push({ type: 'owAudio', kind: 'cry', id: c.dexUi.sp, region: RID });
+  }
   function closeDex(c) {
     const from = c.dexUi.from; c.dexUi = null;
+    if (from === 'party') { c.scene = 'party'; c.party.menu = { kind: 'main', cur: 0 }; return; }   // [party-more] back on the member's menu (the game: on its top row)
     toWorld(c, 'dex');                                                  // the node menu, or the overworld's START menu, on its POKeDEX row
     if (from === 'ow' && c.ow && c.scene !== 'ow') c.scene = 'ow';
   }
@@ -1828,8 +1835,11 @@ export function createCampaign(host) {
    * the item chosen is held ("<pk> was given the <item> to hold."; what it held goes back to the bag); Take puts the held item in the bag ("Received
    * the <item> from <pk>." / "<pk> isn't holding anything."). ---- */
   const partySay = (k, ...a) => romSay('party', k, ...a);
-  const PARTY_ACTS = Object.freeze({ main: ['partySummary', 'partySwitch', 'partyItem', 'menuCancel'], item: ['menuGive', 'partyTake', 'menuCancel'] });
-  const PARTY_WORD = Object.freeze({ partySummary: 'summary', partySwitch: 'swap', partyItem: 'item', partyTake: 'take', menuGive: 'bagGive', menuCancel: 'cancel' });
+  // [party-more] SoulGold's menus as the running game shows them: POKeDEX after Item (it opens the member's own entry), MOVE after Take (the held
+  // item rides with the cursor to another member: given, or the two swapped)
+  const PARTY_ACTS = Object.freeze({ main: ['partySummary', 'partySwitch', 'partyItem', 'partyDex', 'menuCancel'], item: ['menuGive', 'partyTake', 'partyMove', 'menuCancel'] });
+  const PARTY_WORD = Object.freeze({ partySummary: 'summary', partySwitch: 'swap', partyItem: 'item', partyTake: 'take', partyMove: 'moveItem', partyDex: 'dex', menuGive: 'bagGive', menuCancel: 'cancel' });
+  const nickOf = (mb) => (mb ? mb.nick || name(mb.species) : '');   // the game's lines name the member by its nickname
   const partyLabel = (k) => (k.startsWith('fm:') ? (pack.moves[Number(k.slice(3))] || {}).name || '' : partySay(k) || word(PARTY_WORD[k]));
   /* [field] THE FIELD MOVES on the party menu (the Emerald engine's party menu lists them above Summary): the moves the member knows that work on the
    * field, by the ROM move's name (**inferred**: the list is the Gen IV / expansion field moves, not read from the ROM's table). What each does:
@@ -1889,13 +1899,32 @@ export function createCampaign(host) {
     if (act === 'partySummary') { P.menu = null; c.scene = 'member'; c.member = { i, page: 0, mv: 0, swap: -1 }; return; }
     if (act === 'partySwitch') { P.menu = null; P.hold = i; return; }
     if (act === 'partyItem') { P.menu = { kind: 'item', cur: 0 }; return; }
+    if (act === 'partyDex') { P.menu = null; openDexEntry(c, mb.species, fx); return; }   // [party-more]
+    if (act === 'partyMove') {                                                          // [party-more]
+      P.menu = null;
+      if (mb && mb.held | 0) { P.item = i; fx.push({ type: 'partyMenu' }); }
+      else P.say = sayLines(partySay('notHolding', nickOf(mb)), 'noneHeld');
+      return;
+    }
     if (act === 'menuGive') { P.menu = null; openBag(c, 'party'); c.bagUi.giveTo = i; return; }
     if (act === 'partyTake') {
       P.menu = null;
       const held = mb && mb.held | 0, r = held ? unequip(c.run, i) : { ok: false };
-      if (r.ok) { c.run = r.run; fx.push({ type: 'unequip', member: i, item: held }); P.say = sayLines(partySay('takeItem', name(mb.species), kit.info(held).name), 'take'); }
-      else P.say = sayLines(partySay('notHolding', name(mb.species)), 'noneHeld');
+      if (r.ok) { c.run = r.run; fx.push({ type: 'unequip', member: i, item: held }); P.say = sayLines(partySay('takeItem', nickOf(mb), kit.info(held).name), 'take'); }
+      else P.say = sayLines(partySay('notHolding', nickOf(mb)), 'noneHeld');
     }
+  }
+  /** [party-more] MOVE's second press: the item of member s goes to member t ("<t> was given the <item> to hold."), or, when t holds one too, the two
+   *  change places ("<s>'s <item> and / <t>'s <item> were swapped!"); t = s puts it back with no line (the running game, held items in a save) */
+  function moveItemTo(c, s, t, fx) {
+    const P = c.party, r = c.run.roster, a = r[s], b = r[t]; P.item = -1;
+    if (!a || !b || s === t) return;
+    const ia = a.held | 0, ib = b.held | 0; if (!ia) return;
+    a.held = ib; b.held = ia;
+    fx.push({ type: 'moveItem', from: s, to: t, item: ia });
+    const iname = (id) => kit.info(id).name;
+    P.say = ib ? sayLines([partySay('swapAnd', nickOf(a), iname(ia)), partySay('swapped', nickOf(b), iname(ib))].filter(Boolean).join('\n'), 'hold')
+      : sayLines(partySay('givenHold', nickOf(b), iname(ia)), 'hold');
   }
   function giveFromParty(c, row, fx, out0) {
     const B = c.bagUi, i = B.giveTo, mb = c.run.roster[i], inf = row.mach ? null : kit.info(row.id);
@@ -1904,7 +1933,7 @@ export function createCampaign(host) {
     if (!r.ok) { B.note = 'noEffect'; return out0(); }
     c.run = r.run; fx.push({ type: 'equip', member: i, item: row.id });
     bagRemember(c); c.bagUi = null; c.scene = 'party';
-    c.party.say = sayLines(partySay('givenHold', name(mb.species), inf.name), 'hold');
+    c.party.say = sayLines(partySay('givenHold', nickOf(mb), inf.name), 'hold');
     return out0();
   }
   function bagView(c, v) {
@@ -2269,8 +2298,9 @@ export function createCampaign(host) {
         if (list && lr) return out();
         if (ud) { P.cur = Math.max(0, Math.min(total - 1, P.cur + ud * G.cols)); return out(); }
         if (lr) { P.cur = Math.max(0, Math.min(total - 1, P.cur + lr)); return out(); }
-        if (action === 'b') { if (P.hold >= 0) P.hold = -1; else toWorld(c, 'party'); return out(); }
+        if (action === 'b') { if (P.item >= 0) P.item = -1; else if (P.hold >= 0) P.hold = -1; else toWorld(c, 'party'); return out(); }
         if (action !== 'a' && action !== 'start') return out();
+        if (P.item >= 0) { if (P.cur < n) moveItemTo(c, P.item, P.cur, fx); else P.item = -1; return out(); }   // [party-more] MOVE: where the item goes
         if (P.cur === n) { toWorld(c, 'party'); return out(); }
         if (P.hold >= 0) {
           if (P.hold !== P.cur) { const r = c.run.roster, t = r[P.hold]; r[P.hold] = r[P.cur]; r[P.cur] = t; if (c.run.sup) c.run.sup = remapSwap(c.run.sup, P.hold, P.cur) /* [track-b:support] */; fx.push({ type: 'swap' }); }
@@ -2739,7 +2769,8 @@ export function createCampaign(host) {
       }
       case 'party': {
         // ONE SELECTION RULE (F30): the cursor's panel is the only highlighted one; a member picked for SWAP is marked with a word, and the header asks
-        v.header = c.party.hold >= 0 ? word('moveWhere') : word('party');
+        const itemAt = c.party.item >= 0 ? c.party.item : -1, holdAt = c.party.hold >= 0 ? c.party.hold : itemAt;   // [party-more] MOVE holds a member too
+        v.header = holdAt >= 0 ? word('moveWhere') : word('party');
         v.cells = c.run.roster.map((m, i) => { const h = hpOf(m); return memberView(m, { exp: word('hpOf', { a: h.hp, b: h.max }), held: m.held | 0, ...(m.st > 0 ? { st: m.st | 0 } /* [t5-fix] a carried status */ : {}), ...(i === c.party.hold ? { tag: word('swap') } : {}) }); });
         v.chip = { label: word('back'), ...CGEOM.chip };
         v.cursor = c.party.cur; v.grid = CGEOM.grid; v.hold = c.party.hold;
@@ -2747,8 +2778,8 @@ export function createCampaign(host) {
         // [party-rom] SoulGold's own party screen (party_rom.js): the six ROM slots in reading order, the ROM's CANCEL, its prompt at the bottom left
         const custom = c.pstyle === 'custom';
         v.partyRom = { style: PARTY_STYLE_IDS.includes(c.pstyle) ? c.pstyle : 'hgss' /* [party-styles] */, ...(custom ? { rows: CUSTOM_ROWS.slice(0, 6), kind: c.run.roster.map((m) => name(m.species)),
-            heldName: c.run.roster.map((m) => (m.held && host.items && host.items.info(m.held) ? host.items.info(m.held).name : null)) } : {}) /* [party-custom] the list beside the highlighted member */, hold: c.party.hold >= 0 ? c.party.hold : -1, slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
-          line: c.party.hold >= 0 ? partySay('moveWhere') || word('moveWhere') : c.party.share ? partySay('useOnWhich') || word('party') : partySay('chooseMon') || word('party'),
+            heldName: c.run.roster.map((m) => (m.held && host.items && host.items.info(m.held) ? host.items.info(m.held).name : null)) } : {}) /* [party-custom] the list beside the highlighted member */, hold: holdAt, ...(itemAt >= 0 ? { moving: c.run.roster[itemAt].held | 0 } : {}) /* [party-more] the item riding with the cursor */, slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
+          line: holdAt >= 0 ? partySay('moveWhere') || word('moveWhere') : c.party.share ? partySay('useOnWhich') || word('party') : partySay('chooseMon') || word('party'),
           hp: c.run.roster.map((m) => { const h = hpOf(m); return h.max > 0 ? h.hp / h.max : 0; }), hpN: c.run.roster.map((m) => { const h = hpOf(m); return [h.hp, h.max]; }), gender: c.run.roster.map((m) => m.gender || '-'), fainted: c.run.roster.map((m) => hpOf(m).hp <= 0) };
         if (c.run.roster.length <= 6) v.hits = custom ? v.cells.map((_, i) => ({ i, ...CUSTOM_ROWS[i] })) : v.cells.map((_, i) => ({ i, ...PARTY_SLOTS[i] })).concat([{ i: v.cells.length, ...PARTY_CANCEL }]);
         const P = c.party;                                                             // [party] the member's menu over the message box; a ROM line read
@@ -2757,10 +2788,12 @@ export function createCampaign(host) {
         else if (P.menu) {
           const acts = partyActs(c, P.menu.kind);
           // [party-custom] the Custom screen's menu: no prompt; a window at the bottom right (content right edge 232, bottom 152), 16 px a row,
-          // 10 tiles wide (the member's menu) or 6 (the item's), the cursor 1 px and the words 8 px into it (the running game's screen)
-          const g = custom ? { x: 232 - (P.menu.kind === 'item' ? 48 : 80), w: P.menu.kind === 'item' ? 48 : 80, pitch: 16, y: 152 - acts.length * 16, textDx: 8, curDx: 1, exact: true }
+          // 10 tiles wide (the member's menu) or 6 (the item's), the cursor at its edge and the words 8 px into it (the running game's screen); the item
+          // menu clears the panel's held-item words under it, as the game does
+          const g = custom ? { x: 232 - (P.menu.kind === 'item' ? 48 : 80), w: P.menu.kind === 'item' ? 48 : 80, pitch: 16, y: 152 - acts.length * 16, textDx: 8, curDx: 0, exact: true }
             : { ...CGEOM.partyMenu, y: CGEOM.partyMenu.bottom - acts.length * CGEOM.partyMenu.pitch };
           const lines = custom ? [] : P.menu.kind === 'item' ? sayLines(partySay('itemDo'), 'item') : sayLines(partySay('partyDo'), 'party');
+          if (custom && P.menu.kind === 'item') v.partyRom.panelOff = true;
           v.ask = { lines, ...(custom ? { noBox: true } : {}), menu: { rows: acts.map((k, i) => ({ id: String(i), label: partyLabel(k) })), cursor: P.menu.cur | 0, ...g } };
           v.hits = acts.map((_, i) => ({ kind: 'ask', i, x: g.x, y: g.y + i * g.pitch, w: g.w, h: g.pitch }));
         }

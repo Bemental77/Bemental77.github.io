@@ -177,7 +177,24 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   /** [party-custom] SoulGold's third style, CUSTOM: the list of six rows beside the highlighted member's picture (party_rom.js readCustomScreen),
    *  each place measured on the running game's screen (BG0..BG2 and OAM) */
   const CU = Object.freeze({ name: [32, 0], gender: [91, 0], hp: [32, 11], hpCur: 47, hpSlash: 47, hpMax: 67, lv: [80, 11], st: [76, 15], icon: [0, -6], arrow: [0, 5],
-    pName: [160, 6], pLv: [160, 18], pHeld: [160, 130], pItem: [160, 144], front: [160, 50], shade: [5, 2] });
+    pName: [160, 6], pLv: [160, 18], pIcon: [216, 124], mark: [20, 16], msg: [8, 121], pHeld: [160, 130], pItem: [160, 144], front: [160, 50], shade: [5, 2] });
+  /** [party-more] an item icon as the Custom screen shows it: the 24 x 24 icon in the top left of a 32 x 32 affine sprite, its matrix 1.2421875 both
+   *  ways (read from OAM on the running game's screen), so drawn about four-fifths size about the sprite's centre */
+  const shrunk = new Map();
+  function itemSmall(id) {
+    if (shrunk.has(id)) return shrunk.get(id);
+    const ic = items ? items.icon(id) : null; let out = null;
+    if (ic) {
+      out = new Uint8Array(32 * 32 * 4); const W0 = ic.width, H0 = ic.height;
+      for (let sy = 0; sy < 32; sy++) for (let sx = 0; sx < 32; sx++) {
+        const tx = ((318 * (sx - 16)) >> 8) + 16, ty = ((318 * (sy - 16)) >> 8) + 16;
+        if (tx < 0 || ty < 0 || tx >= W0 || ty >= H0) continue;
+        const q = (ty * W0 + tx) * 4; if (!ic.rgba[q + 3]) continue;
+        const o = (sy * 32 + sx) * 4; out[o] = ic.rgba[q]; out[o + 1] = ic.rgba[q + 1]; out[o + 2] = ic.rgba[q + 2]; out[o + 3] = 255;
+      }
+    }
+    shrunk.set(id, out); return out;
+  }
   function romCustom(f, v, S) {
     const R = v.partyRom, n = v.cells.length, hold = R.hold, swap = hold >= 0, cur = Math.max(0, Math.min(n - 1, v.cursor));
     const hiOf = (i) => i === cur || (swap && i === hold), outOf = (i) => (swap ? i === hold : i === cur);
@@ -206,8 +223,11 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       const P = S.panel, sp = R.kind[cur] || m.name, item = R.heldName[cur] || S.noneLabel;
       h.text(f, 'normal', h.fitText('normal', sp, 78), CU.pName[0], CU.pName[1], P.name.fg, P.name.shadow);
       h.text(f, 'small', '{LV}' + m.level, CU.pLv[0], CU.pLv[1], P.level.fg, P.level.shadow);
-      h.text(f, 'small', S.heldLabel, CU.pHeld[0], CU.pHeld[1], P.name.fg, P.name.shadow);
-      h.text(f, h.fitFont(item, 78), h.fitText(h.fitFont(item, 78), item, 78), CU.pItem[0], CU.pItem[1], P.level.fg, P.level.shadow);
+      if (!R.panelOff) {
+        h.text(f, 'small', S.heldLabel, CU.pHeld[0], CU.pHeld[1], P.name.fg, P.name.shadow);
+        h.text(f, h.fitFont(item, 78), h.fitText(h.fitFont(item, 78), item, 78), CU.pItem[0], CU.pItem[1], P.level.fg, P.level.shadow);
+      }
+      const pic = m.held && !R.moving && !R.panelOff ? itemSmall(m.held) : null; if (pic) f.blit(32, 32, pic, CU.pIcon[0], CU.pIcon[1]);   // [party-more] the item's own icon
       let fr = null; try { fr = ui.sprite(m.species, 'foe', { frame: 0 }); } catch (_e) { fr = null; }
       if (fr) {                                           // the shadow: the picture's own shape in one colour, 5 right and 2 down, under it
         const sh = new Uint8Array(64 * 64 * 4), [r, g, b] = S.shadow;
@@ -220,11 +240,20 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       const x = xOf(i), y = R.rows[i].y, on = i === cur && !(swap && i === hold);   // the member picked up to SWITCH sits still
       const up = on && ((v.tick >> 4) & 1) === 1;         // the cursor's icon hops: 2 right, 3 up / 1 down (OAM on the running game's screen)
       ui.drawIcon(f, c.species, x + CU.icon[0] + (on ? 2 : 0), y + CU.icon[1] + (on ? (up ? -3 : 1) : 0), { bob: on && !up });
-      if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, x + 20, y + 14); }
+      // [party-more] a held item: the style's own mark; while an item is being moved, the others' items shown as their icons, the moving one's none
+      if (c.held && R.moving) { const pi = i === hold ? null : itemSmall(c.held); if (pi) f.blit(32, 32, pi, x + 8, y + 4); }
+      else if (c.held && S.mark) f.blit(8, 8, S.mark, x + CU.mark[0], y + CU.mark[1]);
       const st = R.fainted[i] ? S.status(8) : c.st ? S.status(c.st) : null;
       if (st) f.blit(32, 8, st, x + CU.st[0], y + CU.st[1]);
     });
-    if (S.arrow) f.blit(16, 16, S.arrow, CU.arrow[0], R.rows[cur].y + CU.arrow[1]);
+    const mv = R.moving && items ? items.icon(R.moving) : null;           // [party-more] MOVE: the item rides with the cursor in the arrow's place
+    if (mv) f.blit(mv.width, mv.height, mv.rgba, 2, R.rows[cur].y - 6);
+    else if (S.arrow) f.blit(16, 16, S.arrow, CU.arrow[0], R.rows[cur].y + CU.arrow[1]);
+    if (v.msg && S.msgBox && S.msgBox() && S.msgText) {                   // [party-more] its lines in the style's own dark box (no frame window)
+      f.blit(240, 48, S.msgBox(), 0, 112);
+      v.msg.slice(0, 2).forEach((ln, k) => { const lf = h.fitFont(ln, 224); h.text(f, lf, h.fitText(lf, ln, 224), CU.msg[0], CU.msg[1] + k * 16, S.msgText.fg, S.msgText.shadow); });
+      return 'msg';                                                        // the line is drawn: the caller draws no message box
+    }
     return true;
   }
   function romParty(f, v) {
@@ -1184,7 +1213,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         break;
       }
       case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: case 'box': case 'caught': case 'pc': /* [catch] */ {
-        if (v.scene === 'party' && v.partyRom && romParty(f, v)) { if (v.msg) h.drawMessage(f, v.msg); break; }   // [party-rom] SoulGold's own party screen
+        if (v.scene === 'party' && v.partyRom) { const done = romParty(f, v); if (done) { if (v.msg && done !== 'msg') h.drawMessage(f, v.msg); break; } }   // [party-rom] SoulGold's own party screen
         bg(f, 0);
         if (v.prepChips) for (const ch of v.prepChips) h.chip(f, ch, ch.label, ch.on);   // [track-b:prep] PREPARATIONS: MAP, ITEMS (the stage name is on the MAP)
         else header(f, v.header, 8, v.count ? 98 : 156);

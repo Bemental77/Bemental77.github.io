@@ -42,7 +42,7 @@ const name = (k) => pack.moves[ID[k]].name;
   const m = P(party(base), 'a'), a = C.view(m).ask;
   c.eq(a.menu.rows.map((r) => r.label).slice(0, 5), [name('scent'), name('cut'), name('dig'), name('fly'), 'Summary'], 'the member\'s field moves stand above Summary, by their ROM names');
   const m2 = clone(base); m2.scene = 'party'; m2.party = { cur: 0, hold: -1, from: 'ow' }; m2.run.roster[0].moves = [ID.tackle];
-  c.eq(C.view(P(m2, 'a')).ask.menu.rows.map((r) => r.label), ['Summary', 'Switch', 'Item', 'Cancel'], 'a member with no field move: the menu as before');
+  c.eq(C.view(P(m2, 'a')).ask.menu.rows.map((r) => r.label), ['Summary', 'Switch', 'Item', 'Pok\u00e9dex', 'Cancel'], 'a member with no field move: the menu as before (Pokedex after Item)');
   const it = P(party(base), 'a', 'down', 'down', 'down', 'down', 'down', 'down', 'a');
   c.eq(it.party.menu && it.party.menu.kind, 'item', 'Item is still there under them');
   c.eq(P(it, 'b').party.menu, { kind: 'main', cur: 6 }, 'B from Item: back on the Item row');
