@@ -94,7 +94,8 @@ function toParty(bag, roster) {
       const { CUSTOM_ROWS, customPalette, customColours } = await tmod('party_rom.js');
       const S = A.screen('custom'), r0 = m.run.roster.map((x) => ({ ...x }));
       r0[2] = { ...r0[2], hp: 0 };                                              // member 3 fainted
-      const mm = { ...m, pstyle: 'custom', run: { ...m.run, roster: r0 } }, V = C.view(mm), fr = G.render(mm).rgba, R = V.partyRom;
+      const settle = (x) => ({ ...x, tick: (x.tick | 0) + 40 });                // [party-motion] the slides and the glide done
+      const mm = settle({ ...m, pstyle: 'custom', run: { ...m.run, roster: r0 } }), V = C.view(mm), fr = G.render(mm).rgba, R = V.partyRom;
       c.ok(S && S.kind === 'custom' && R.style === 'custom' && R.rows.length === 6, 'custom: the screen reads, and the view uses it', J(S && Object.keys(S)));
       c.eq([S.heldLabel, S.noneLabel], ['Held Item', 'None'], 'custom: the panel\'s ROM words');
       const raw = (b, i) => { const a = PARTY_STYLES.custom.palette + (b * 16 + i) * 2; return G.kit.rom[a] | (G.kit.rom[a + 1] << 8); };
@@ -125,7 +126,7 @@ function toParty(bag, roster) {
       c.ok(Va.ask && Va.ask.noBox && !Va.ask.lines.length && Va.ask.menu.x === 152 && Va.ask.menu.w === 80 && Va.ask.menu.y + Va.ask.menu.rows.length * 16 === 152, 'custom: A opens the member\'s menu alone, at the bottom right, as the game draws it', J(Va.ask && Va.ask.menu));
       const mi = P(ma, 'down', 'down', 'a'), Vi = C.view(mi);
       c.ok(mi.party.menu.kind === 'item' && Vi.ask.menu.x === 184 && Vi.ask.menu.w === 48, 'custom: the item menu, six tiles wide', J(Vi.ask.menu));
-      const sw = P(ma, 'down', 'a', 'down'), Vs = C.view(sw), frs = G.render(sw).rgba;
+      const sw = settle(P(ma, 'down', 'a', 'down')), Vs = C.view(sw), frs = G.render(sw).rgba;
       c.eq([sw.party.hold, sw.party.cur], [0, 1], 'custom: Switch picks member 1 up; the cursor moves on');
       const ws = S.row({ hi: true, gender: Vs.partyRom.gender[0] === 'F' ? 'F' : 'M' }, Vs.partyRom.hp[0]), q0 = (12 * 112 + 108) * 4;
       c.ok([ws[q0], ws[q0 + 1], ws[q0 + 2]].join() === [frs[((16 + 12) * 240 + 8 + 108) * 4], frs[((16 + 12) * 240 + 8 + 108) * 4 + 1], frs[((16 + 12) * 240 + 8 + 108) * 4 + 2]].join(), 'custom: the member picked up stays highlighted, 8 px left');
@@ -254,6 +255,30 @@ function toParty(bag, roster) {
   r = C.press(r.model, 'a'); c.eq(r.model.anim, 'off', 'A: the next one (ANIM OFF)');
   r = C.press(r.model, 'left'); c.eq(r.model.anim, 'map', 'LEFT: back');
   png(G.render(r.model), 'options-battle-scene');
+}
+
+
+/* ---- [party-icons] [party-motion] the icons' ROM animations and the Custom screen's motion (party_rom.js; measured on the running game) ---- */
+{
+  const PR = await tmod('party_rom.js');
+  const A = PR.readIconAnims(sg);
+  c.ok(A && A.length === 5 && A.every((a) => a.length === 2), 'the icons\' five ROM animations read (full, more than half, more than a fifth, the rest, fainted)', J(A));
+  const lens = (a) => { const out = []; let last = null, n = 0; for (let t = 0; t < 200; t++) { const x = PR.iconAt(a, t), k = x.k; if (last !== null && k !== last) { out.push(n); n = 0; } last = k; n++; } return out.slice(0, 2); };
+  c.eq(A.map((a) => lens(a)), A.map((a) => [a[0].dur + 1, a[1].dur + 2]), 'each command shows its duration + 1 frames, the last one a frame more (as the game shows them)');
+  c.eq([PR.iconAnimOf(1, false), PR.iconAnimOf(0.51, false), PR.iconAnimOf(0.5, false), PR.iconAnimOf(0.21, false), PR.iconAnimOf(0.2, false), PR.iconAnimOf(0, true)], [0, 1, 2, 2, 3, 4], 'the animation by HP: full, more than half, more than a fifth, the rest, fainted');
+  const roster = [0, 1, 2, 3, 4, 5].map((i) => { const x = newMember(pack, 155, 14); x.nick = 'M' + i; return x; });
+  let m = toParty({}, roster); m = { ...m, pstyle: 'custom' };
+  const R0 = C.view(m).partyRom;
+  c.eq(R0.motion.rows, [2, 0, 0, 0, 0, 0], 'Custom: as the screen opens, the highlighted row is on the first frame of its slide (2 of 8 px)');
+  const at = (mm, k) => C.view({ ...mm, tick: (mm.tick | 0) + k }).partyRom;
+  const d = P({ ...m, tick: (m.tick | 0) + 60 }, 'down');
+  c.eq([at(d, 0).motion.ay, at(d, 1).motion.ay, at(d, 2).motion.ay, at(d, 14).motion.ay, at(d, 40).motion.ay], [16, 19, 22, 39, 40], 'Custom: DOWN: the arrow holds on the press\'s own frame, then glides 3, 6 .. 24 px (the game\'s curve)');
+  c.eq([at(d, 0).motion.rows.slice(0, 2), at(d, 1).motion.rows.slice(0, 2), at(d, 8).motion.rows.slice(0, 2)], [[8, 0], [6, 2], [0, 8]], 'Custom: the row left slides back as the new one slides out, 8 frames');
+  c.eq(at(d, 0).lag, 0, 'Custom: on the press\'s own frame the panel still shows the member left');
+  const w = P({ ...m, tick: (m.tick | 0) + 60 }, 'up');
+  c.eq([at(w, 1).motion.ay, at(w, 17).motion.ay], [16 + Math.round(120 * 35 / 256), 136], 'Custom: UP from the first wraps to the last, gliding 120 px the same way');
+  const ics = [0, 30].map((k) => { const R = at(d, 40 + k); return PR.iconAt(A[PR.iconAnimOf(R.hp[3], R.fainted[3])], R.t).frame; });
+  c.ok(ics[0] !== ics[1] || PR.iconAt(A[0], 1).frame !== PR.iconAt(A[0], 8).frame, 'every member\'s icon flips, not only the cursor\'s', J(ics));
 }
 
 c.finish();

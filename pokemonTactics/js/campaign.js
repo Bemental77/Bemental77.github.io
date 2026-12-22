@@ -78,7 +78,7 @@ import { FAME_TEXT, fameLine, fameRecord, openFame, famePress, famePointer, fame
 // [genre:campaign] begin
 import { speedOf, nextSpeed } from './tempo.js';
 import { BAG_FRAMES } from './bag_rom.js';   // [bag-rom]
-import { PARTY_SLOTS, PARTY_CANCEL, PARTY_STYLE_IDS, CUSTOM_ROWS } from './party_rom.js';   // [party-rom] [party-custom]
+import { PARTY_SLOTS, PARTY_CANCEL, PARTY_STYLE_IDS, CUSTOM_ROWS, customMotion } from './party_rom.js';   // [party-rom] [party-custom]
 import { FRAME_ROM } from './frames_rom.js';   // [frame]
 import { animOf, nextAnim } from './genre.js';
 import { RULES_VERSION, GENRE_RULES, RULE_FEATURES, featOn } from './sim.js';   // [rules:features] (GENRE_RULES, RULE_FEATURES) [items3] (featOn)
@@ -1843,13 +1843,15 @@ export function createCampaign(host) {
   const PARTY_WORD = Object.freeze({ partySummary: 'summary', partySwitch: 'swap', partyItem: 'item', partyTake: 'take', partyMove: 'moveItem', partyDex: 'dex', menuGive: 'bagGive', menuCancel: 'cancel' });
   const nickOf = (mb) => (mb ? mb.nick || name(mb.species) : '');   // the game's lines name the member by its nickname
   const partyLabel = (k) => (k.startsWith('fm:') ? (pack.moves[Number(k.slice(3))] || {}).name || '' : partySay(k) || word(PARTY_WORD[k]));
-  /* [field] THE FIELD MOVES on the party menu (the Emerald engine's party menu lists them above Summary): the moves the member knows that work on the
-   * field, by the ROM move's name (**inferred**: the list is the Gen IV / expansion field moves, not read from the ROM's table). What each does:
-   * FIELD_KIND (story_mode.js fieldMove does the field's part). */
-  const FIELD_KIND = Object.freeze({ cut: 'cut', rocksmash: 'face', strength: 'face', headbutt: 'face', whirlpool: 'face', waterfall: 'face', rockclimb: 'face', surf: 'surf', fly: 'fly',
-    dig: 'escape', teleport: 'escape', flash: 'flash', softboiled: 'share', milkdrink: 'share', sweetscent: 'scent' });
+  /* [field] THE FIELD MOVES on the party menu (the Emerald engine's party menu lists them above Summary): the moves the member knows that are in
+   * the ROM's own field-move table (party_rom.js readFieldMoves: 16 in SoulGold, CUT .. WHIRLPOOL; no HEADBUTT), in the member's move order. What
+   * each does: FIELD_KIND (story_mode.js fieldMove does the field's part); DIVE and SECRET POWER are listed (the ROM lists them) and answer the
+   * ROM's "Can't use that here." (no dive or Secret Base is built). With no ROM table read: the names below. */
+  const FIELD_KIND = Object.freeze({ cut: 'cut', rocksmash: 'face', strength: 'face', whirlpool: 'face', waterfall: 'face', rockclimb: 'face', surf: 'surf', fly: 'fly',
+    dig: 'escape', teleport: 'escape', flash: 'flash', softboiled: 'share', milkdrink: 'share', sweetscent: 'scent', dive: 'none', secretpower: 'none' });
+  const FIELD_ROM = Array.isArray(host.fieldMoves) && host.fieldMoves.length ? new Set(host.fieldMoves.map((e) => e.move)) : null;
   const fieldKey = (id) => String((pack.moves[id] || {}).name || '').toLowerCase().replace(/[^a-z]/g, '');
-  const fieldMovesOf = (mb) => (mb ? movesOf(pack, mb).filter((id) => FIELD_KIND[fieldKey(id)]) : []);
+  const fieldMovesOf = (mb) => (mb ? movesOf(pack, mb).filter((id) => (FIELD_ROM ? FIELD_ROM.has(id) : FIELD_KIND[fieldKey(id)])) : []);
   const partyActs = (c, kind) => (kind === 'item' ? PARTY_ACTS.item : [...fieldMovesOf(c.run.roster[c.party.cur]).map((id) => 'fm:' + id), ...PARTY_ACTS.main]);
   const itemRow = (c) => partyActs(c, 'main').indexOf('partyItem');
   /** [field] use field move `id` of member i: on the field (the party opened from the story's START menu) story_mode.js does it; SOFT-BOILED / MILK DRINK
@@ -1857,6 +1859,7 @@ export function createCampaign(host) {
   function fieldUseMove(c, i, id, fx) {
     const P = c.party, kind = FIELD_KIND[fieldKey(id)], mb = c.run.roster[i], say = (k, ...a) => { P.say = sayLines(partySay(k, ...a), 'noEffect'); };
     P.menu = null;
+    if (!kind || kind === 'none') { say('cantUseHere'); return; }      // [field-rom] DIVE, SECRET POWER (and a table move with no field part here)
     if (kind === 'share') {                                            // the ROM's: a fifth of the user's max HP to another member (not with that little left)
       const h = hpOf(mb), n = Math.floor(h.max / 5);
       if (h.hp <= n) { say('notEnoughHp'); return; }
@@ -2781,7 +2784,7 @@ export function createCampaign(host) {
         v.hits = gridHits(v.cells.length, true);
         // [party-rom] SoulGold's own party screen (party_rom.js): the six ROM slots in reading order, the ROM's CANCEL, its prompt at the bottom left
         const custom = c.pstyle === 'custom';
-        v.partyRom = { style: PARTY_STYLE_IDS.includes(c.pstyle) ? c.pstyle : 'hgss' /* [party-styles] */, ...(custom ? { rows: CUSTOM_ROWS.slice(0, 6), kind: c.run.roster.map((m) => name(m.species)),
+        v.partyRom = { style: PARTY_STYLE_IDS.includes(c.pstyle) ? c.pstyle : 'hgss' /* [party-styles] */, t: iconClock(c.party, c.tick | 0), curT: iconClock(c.party, c.party && c.party.mv && (c.tick | 0) < c.party.mv.at ? c.party.mv.prevAt | 0 : (c.party && c.party.curAt) | 0) /* [party-icons] */, lag: c.party && c.party.mv && (c.tick | 0) < c.party.mv.at ? c.party.mv.prev : -1 /* [party-motion] the press's own frame: the cursor's icon and the panel still the member left */, motion: c.party ? customMotion(c.party, c.tick | 0) : null /* [party-motion] */, ...(custom ? { rows: CUSTOM_ROWS.slice(0, 6), kind: c.run.roster.map((m) => name(m.species)),
             heldName: c.run.roster.map((m) => (m.held && host.items && host.items.info(m.held) ? host.items.info(m.held).name : null)) } : {}) /* [party-custom] the list beside the highlighted member */, hold: holdAt, ...(itemAt >= 0 ? { moving: c.run.roster[itemAt].held | 0 } : {}) /* [party-more] the item riding with the cursor */, slots: PARTY_SLOTS.slice(0, 6), cancel: { ...PARTY_CANCEL, label: partySay('menuCancel') || word('back') },
           line: holdAt >= 0 ? partySay('moveWhere') || word('moveWhere') : c.party.share ? partySay('useOnWhich') || word('party') : partySay('chooseMon') || word('party'),
           hp: c.run.roster.map((m) => { const h = hpOf(m); return h.max > 0 ? h.hp / h.max : 0; }), hpN: c.run.roster.map((m) => { const h = hpOf(m); return [h.hp, h.max]; }), gender: c.run.roster.map((m) => m.gender || '-'), fainted: c.run.roster.map((m) => hpOf(m).hp <= 0) };
@@ -3244,7 +3247,26 @@ export function createCampaign(host) {
     const act = { id: 'follower', follower: true, gfx, dir: F.step ? F.step.dir : F.dir, frame, x, y, emote: null, prio: pl ? pl.prio : 2, sub: pl ? pl.sub + (y < pl.y ? 1 : -1) : 0, foot: y + 16 };
     o.actors = [...(o.actors || []), act].sort((a, b) => a.y - b.y || (a.player ? 1 : 0) - (b.player ? 1 : 0));
   }
-  const tipped = (f) => zoned((c, ...a) => follow(c, uiAnim(c, tipAfter(c, trophyNote(c, f(c, ...a))))));   // (teachy) the first-ball hint; [uianim] the slides; [follow]
+  /** [party-icons] the party screen's own clock: the frame it opened on (its icons' animations start there, as the game's sprites do when the
+   *  screen is built; coming back from the summary or the Pokedex builds it again) */
+  /** [party-icons] the icons' clock at tick: frames since the screen opened, less one for each new member the panel loaded (from that frame on) */
+  const iconClock = (P, tick) => (P ? tick - (P.t0 | 0) - ((P.lags | 0) - (tick < (P.lagAt | 0) ? 1 : 0)) : 0);
+  function partyClock(c0, r) {
+    const c = r && r.model;
+    if (!c || c === c0 || c.scene !== 'party' || !c.party) return r;
+    const P = c.party, T = c.tick | 0;
+    if (!c0 || c0.scene !== 'party' || !c0.party || P.t0 === undefined) { P.t0 = T; P.mv = null; P.curAt = T; P.lags = 0; P.lagAt = T; return r; }
+    // [party-motion] the cursor or the row out (the member picked up to SWITCH) changed: the slides and the glide start from where they were
+    const P0 = c0.party, out0 = P0.hold >= 0 ? P0.hold : P0.cur, out1 = P.hold >= 0 ? P.hold : P.cur;
+    if (P0.cur === P.cur && out0 === out1) return r;
+    // the press's own frame: the rows' colours change at once, all else holds (the panel still names the member left); the motion begins the next
+    const was = customMotion(P0, T - 1);
+    P.mv = { at: T + 1, o: was.rows, ay: was.ay, prev: P0.cur, prevAt: P0.curAt | 0 };
+    // a new member in the panel costs the game a frame (its picture loads): the icons' animations stand still for it
+    if (P0.cur !== P.cur) { P.curAt = T + 1; P.lags = (P0.lags | 0) + 1; P.lagAt = T; }
+    return r;
+  }
+  const tipped = (f) => zoned((c, ...a) => partyClock(c, follow(c, uiAnim(c, tipAfter(c, trophyNote(c, f(c, ...a)))))));   // (teachy) the first-ball hint; [uianim] the slides; [follow]
   return { init, press: tipped(press), pointer: tipped(pointer), tick: tipped(tick), view, saveRecord: zoned(saveRecord), stage: zoned(stage), titleRows, optionRows, menuRows: zoned(menuRows), CGEOM,
     saveResult, notice, away, summaryCard: zoned((c, m) => summaryCard(m)), stagePreview: zoned(stagePreview), stageTitle: zoned((c, s) => stageTitle(s)),
     region: REG[ORD()[0]].region, regions: REG, get order() { return ORD(); }, zoneOf,
