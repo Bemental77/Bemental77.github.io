@@ -888,6 +888,9 @@ checks both and that no other file of the game writes the number.
 - **v1.1.63** (2026-12-22): GOLDENROD'S ROULETTE. The Goldenrod Game Corner's two roulette tables play (1 coin and 3 coins a ball), with
   SoulGold's own game: bet on a square, a column or a colour, the ball rolls in and lands where the turning wheel puts it, and a hit pays the
   wager times its multiplier (up to 12). Six balls a board. RULES.md "Goldenrod's roulette". Test: `node tools/pokemonTactics_roulette_test.mjs`.
+- **v1.1.64** (2026-12-22): the Goldenrod roulette now looks like the game's: the ROM's own wheel turns with its twelve Pokémon (WYNAUT,
+  AZURILL, SKITTY, MAKUHITA), the board has its own headers and icons, and CREDIT, the multiplier and the ball counter are the game's
+  pictures, each where the game puts it. RULES.md "Goldenrod's roulette". Test: `node tools/pokemonTactics_roulette_test.mjs`.
 
 ## v1
 

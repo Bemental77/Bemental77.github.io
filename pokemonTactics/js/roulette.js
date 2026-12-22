@@ -18,12 +18,23 @@
 //   times the bet's multiplier (a square 12; a column 4, 6, 12 and a row 3, 4, 6, 12 as its other spaces are hit). Six balls a board, then it
 //   is cleared. "Keep playing?" after each ball; NO (or too few coins) ends it, VAR 0x8004 = 1 when the case holds less than the wager.
 //   The ball's roll is the ROM's own arithmetic (its 32-bit floats): where it lands follows from the wheel's turn when A is pressed.
+//   Its pictures (rouletteArt): the wheel (BG2, 8bpp tiles 0x66F660 and its 32x32 map 0xF32AA8, turned as the ROM's affine BG), the board
+//     (BG1, tiles 0x6709B4 and the 16x13 map 0xF32C44, its highlight pieces after the 208th entry), their 14 palettes 0xF32D04; the sprite
+//     sheets (0xF31700 the ball, 0xF31730 the wheel's centre, 0xF31750 CREDIT, 0xF31758 its digits, 0xF31760 the multipliers, 0xF31768 the
+//     ball counter, 0xF31770 the cursor, 0xF317F8 the board's headers, 0xF31800 its icons, 0xF31910 the wheel's icons), their palettes
+//     0xF31698 (12 x { pointer, tag }), the wheel icons' frames 0xF31D54
 // Pure ES module: no DOM, no clock, no storage. The random numbers come in (rnd: 0..65535, the GBA's Random()).
+
+import { decompressAny, smolTilemapProbe } from '../../pokemonarena/js/gfxcodec.js';
 
 export const ROULETTE_ROM = Object.freeze({
   emer: Object.freeze({ special: 0xad, tables: 0xf313f4, minBets: 0xf3133c, slots: 0xf314b0, grid: 0xf32918,
     words: Object.freeze({ wager: 0xf31360, short: 0xf3139c, won: 0xf313bc, keep: 0xf313dc, jackpot: 0xf31448, hit: 0xf31454, miss: 0xf31460,
-      cleared: 0xf3151d, full: 0xf31534, broke: 0xf31570 }) }),
+      cleared: 0xf3151d, full: 0xf31534, broke: 0xf31570 }),
+    art: Object.freeze({ wheelGfx: 0x66f660, wheelMap: 0xf32aa8, gridGfx: 0x6709b4, gridMap: 0xf32c44, bgPal: 0xf32d04, bgPals: 14,
+      sheets: Object.freeze({ ball: 0xf31700, center: 0xf31730, credit: 0xf31750, digits: 0xf31758, mult: 0xf31760, counter: 0xf31768, cursor: 0xf31770,
+        heads: 0xf317f8, icons: 0xf31800, wheel: 0xf31910 }), pals: 0xf31698, wheelFrames: 0xf31d54,
+      backdrop: Object.freeze([0x2898, 0x1a6a]) }) }),   // the backdrop: the code's 0x1A6A, plus 0x0E2E at the 1-coin table (0x22B18C)
 });
 export const SLOTS = 12, POKES = 4, COLORS = 3, BALLS = 6, DEG = 30, MID = 14, MAX_COINS = 9999;
 export const SEL = Object.freeze({ NONE: 0, ROW_ORANGE: 5, ROW_GREEN: 10, ROW_PURPLE: 15, LAST: 19 });
@@ -45,9 +56,45 @@ export function readRoulette(rom, T) {
   const minBets = Array.from(rom.subarray(T.minBets, T.minBets + 4));
   const slots = []; for (let i = 0; i < SLOTS; i++) { const o = T.slots + 8 * i; slots.push({ square: rom[o + 2], flag: u32(rom, o + 4) }); }
   if (slots.some((s) => s.square < 6 || s.square > SEL.LAST || s.flag !== (1 << s.square) >>> 0)) return null;
-  const grid = []; for (let i = 0; i <= SEL.LAST; i++) { const o = T.grid + 20 * i; grid.push({ base: rom[o + 1] & 15, flag: u32(rom, o + 8), covers: u32(rom, o + 12) }); }
+  const grid = []; for (let i = 0; i <= SEL.LAST; i++) { const o = T.grid + 20 * i; grid.push({ base: rom[o + 1] & 15, x: rom[o + 3], y: rom[o + 4], tmo: rom[o + 6], flag: u32(rom, o + 8), covers: u32(rom, o + 12) }); }
   if (grid[1].base !== POKES || grid[SEL.ROW_ORANGE].base !== COLORS || grid[6].base !== SLOTS) return null;
   return { tables, minBets, slots, grid };
+}
+
+const rgb = (v) => [(v & 31) << 3, ((v >> 5) & 31) << 3, ((v >> 10) & 31) << 3];
+/** The roulette's own pictures, or null: { wheel {tiles, map (u8 x 1024)}, grid {tiles, map (u16 x 384)}, bgPal (224 colours), sheets {name:
+ *  {data, pal (16 colours)}}, wheelFrames (12 tile starts), backdrop [the left table's, the right table's] } */
+export function rouletteArt(rom, T) {
+  const A = T && T.art; if (!rom || !A) return null;
+  const dec = (a) => { try { const d = decompressAny(rom, a); return d && d.data ? d.data : null; } catch (_e) { return null; } };
+  const wheelTiles = dec(A.wheelGfx), gridTiles = dec(A.gridGfx);
+  let wm = null, gm = null; try { wm = smolTilemapProbe(rom, A.wheelMap); gm = smolTilemapProbe(rom, A.gridMap); } catch (_e) { return null; }
+  if (!wheelTiles || !gridTiles || !wm || !gm || wm.entries.length < 512 || gm.entries.length < 208 + 21 * 3) return null;
+  const wheelMap = new Uint8Array(1024); for (let i = 0; i < 512; i++) { wheelMap[2 * i] = wm.entries[i] & 255; wheelMap[2 * i + 1] = wm.entries[i] >> 8; }
+  const bgPal = []; for (let i = 0; i < 16 * A.bgPals; i++) bgPal.push(rgb(u16(rom, A.bgPal + 2 * i)));
+  const palByTag = {}; for (let i = 0; i < 12; i++) { const o = A.pals + 8 * i, p = u32(rom, o) - 0x08000000; palByTag[u16(rom, o + 4)] = p; }
+  const pal16 = (tag) => { const p = palByTag[tag]; const c = []; for (let i = 0; i < 16; i++) c.push(rgb(u16(rom, p + 2 * i))); return c; };
+  const TAG_PAL = { ball: 2, center: 2, credit: 5, digits: 5, mult: 5, counter: 3, cursor: 5, heads: 8, icons: 8 };
+  const sheets = {};
+  for (const [k, a] of Object.entries(A.sheets)) {
+    const p = u32(rom, a) - 0x08000000, size = u16(rom, a + 4), data = dec(p);
+    if (!data || data.length < Math.min(size, 0x200)) return null;
+    sheets[k] = { data, pal: k === 'wheel' ? null : pal16(TAG_PAL[k]) };
+  }
+  const wheelPals = [9, 10, 11, 12].map(pal16);                      // the wheel icons: WYNAUT, AZURILL, SKITTY, MAKUHITA's palettes
+  const wheelFrames = []; for (let i = 0; i < SLOTS; i++) wheelFrames.push(u16(rom, A.wheelFrames + 4 * i));
+  return { wheel: { tiles: wheelTiles, map: wheelMap }, grid: { tiles: gridTiles, map: Array.from(gm.entries) }, bgPal, sheets, wheelPals, wheelFrames,
+    backdrop: A.backdrop.map(rgb) };
+}
+
+/** the ROM's slides (Task_SlideGridOffscreen / Task_SlideGridOnscreen): the board's x (0 on screen) and the wheel's sprite offset (-60 beside
+ *  the board, -2 in the middle while the ball rolls) */
+export function rouletteLayout(G) {
+  const t = G.t | 0;
+  if (G.phase === 'out') return { gridX: 4 * Math.min(t, 32), offX: -60 + 2 * Math.min(t, 29) };
+  if (G.phase === 'roll' || G.phase === 'landed') return { gridX: 128, offX: -2 };
+  if (G.phase === 'show') return { gridX: 128 - 4 * Math.min(t, 32), offX: -2 - 2 * Math.min(t, 29) };
+  return { gridX: 0, offX: -60 };
 }
 
 /** A new game at table `table` (VAR 0x8004: bit 0 the table, 0x80 the special rate) with `coins`; `hour` the clock's hour (the roll's start),
@@ -59,7 +106,7 @@ export function rouletteStart(tab, v8004, coins, hour = 12, party = {}) {
   const G = { table: id, minBet, coins: c, hour: hour | 0, flags: (party.shroomish ? 1 : 0) | (party.taillow ? 2 : 0),
     wheelAngle: 0, wheelSpeed: T.wheelSpeed, wheelDelay: T.wheelDelay, wheelTimer: 0,
     phase: c >= minBet ? 'ask' : 'short', cur: 0, t: 0, sel: SEL.NONE, bet: SEL.NONE, mult: 0, hitFlags: 0, pokeHits: [0, 0, 0, 0], colorHits: [0, 0, 0],
-    hitSquares: [], ballNum: 0, totalBalls: 0, ball: null, won: false, winSquare: 0, payout: 0, useTaillow: false, consecutive: 0, best: 0,
+    hitSquares: [], landed: [], ballNum: 0, totalBalls: 0, ball: null, won: false, winSquare: 0, payout: 0, useTaillow: false, consecutive: 0, best: 0,
     result: 0, done: false, v8004: 0 };
   return G;
 }
@@ -103,7 +150,7 @@ function firstEmpty(tab, G) {
   else { for (i = SEL.ROW_ORANGE + 1; i <= SEL.ROW_ORANGE + 4; i++) if (!(G.hitFlags & tab.grid[i].flag)) break; }
   return i;
 }
-function clearBoard(G) { G.ballNum = 0; G.hitFlags = 0; G.hitSquares = []; G.pokeHits = [0, 0, 0, 0]; G.colorHits = [0, 0, 0]; }
+function clearBoard(G) { G.ballNum = 0; G.hitFlags = 0; G.hitSquares = []; G.landed = []; G.pokeHits = [0, 0, 0, 0]; G.colorHits = [0, 0, 0]; }
 
 /* ---- the wheel and the ball (Task_SpinWheel, Task_InitBallRoll, the ball's sprite callbacks: 32-bit floats as the ROM's) ---- */
 function spinWheel(G) {
@@ -287,6 +334,7 @@ export function rouletteTick(G, tab, rnd) {
       const s = rollBall(tab, G, rnd);
       if (s >= 0) {
         const B = G.ball; B.landed = true; B.slot = s; B.wheel = (relAngle(G, B.sAngle) - (relAngle(G, B.sAngle) % DEG)) + 15;
+        G.landed.push(B.wheel);                                        // the ball stays in its slot, turning with the wheel
         const sq = recordHit(tab, G, s);
         G.won = isHit(sq, G.bet); G.phase = 'landed'; G.t = 0;
         if (G.won) { G.consecutive++; G.best = Math.max(G.best, G.consecutive); } else G.consecutive = 0;

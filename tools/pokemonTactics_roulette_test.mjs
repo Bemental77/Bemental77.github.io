@@ -33,6 +33,18 @@ c.eq(OPS_EMER.specials[0xad], 'roulette', 'special 0xAD: the roulette');
 const word = (a) => { let e = a; while (rom[e] !== 0xff) e++; return e - a; };
 c.ok(Object.values(T.words).every((a) => word(a) > 4 && word(a) < 90), 'the ROM\'s lines read', J(T.words));
 
+/* ---- the pictures ---- */
+{
+  const A = RL.rouletteArt(rom, T);
+  c.ok(!!A, 'the roulette\'s own pictures read from the ROM');
+  c.eq([A.wheel.tiles.length, A.wheel.map.length, A.grid.tiles.length, A.bgPal.length], [16384, 1024, 8192, 224], '... the wheel (8bpp, 32x32 map), the board\'s tiles, the 14 background palettes');
+  c.eq([A.sheets.heads.data.length, A.sheets.icons.data.length >= 0x200, A.sheets.wheel.data.length], [0x1600, true, 0xc00], '... the board\'s 11 headers, its 4 icons, the wheel\'s 12 icons');
+  c.eq(A.wheelFrames, [0, 32, 64, 72, 8, 40, 48, 80, 16, 24, 56, 88], '... each wheel slot\'s icon frame (the ROM\'s animation table)');
+  c.eq(A.backdrop, [[192, 32, 80], [80, 152, 48]], '... the backdrop: red at the 1-coin table, green at the 3-coin table (the code\'s colours)');
+  const drawn = (n) => { let k = 0; for (let i = 0; i < n.length; i++) if (n[i]) k++; return k; };
+  c.ok(drawn(A.sheets.heads.data) > 1000 && drawn(A.sheets.wheel.data) > 500, '... drawn, not blank');
+}
+
 /* ---- the board ---- */
 c.ok(RL.isHit(6, 1) && RL.isHit(11, 1) && RL.isHit(16, 1) && !RL.isHit(7, 1), 'a column: its Pokemon in every colour');
 c.ok(RL.isHit(6, SEL.ROW_ORANGE) && RL.isHit(9, SEL.ROW_ORANGE) && !RL.isHit(11, SEL.ROW_ORANGE), 'a row: its colour\'s four Pokemon');
@@ -110,6 +122,8 @@ function sit(d) {
     d.press('a'); d.tick(2);
     c.eq(d.view().owRoulette.phase, 'grid', 'YES: the board');
     png(d.render(), 'board');
+    { const fr = d.render(), px = (x, y) => Array.from(fr.rgba.slice((y * 240 + x) * 4, (y * 240 + x) * 4 + 3)), A = RL.rouletteArt(rom, T);
+      c.ok(J(px(4, 80)) !== J(A.backdrop[0]) && J(px(230, 150)) !== J(A.backdrop[0]), 'the board drawn: the ROM\'s wheel at the left, its board at the right', J([px(4, 80), px(230, 150)])); }
     d.press('right'); d.tick(1);
     d.press('a'); d.tick(2);
     c.eq(S().coins, 29, 'A: the bet, a coin gone from the COIN CASE');

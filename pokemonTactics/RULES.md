@@ -1621,6 +1621,7 @@ machine is the Emerald one, and every table is read from the ROM: the reels, the
 | Coins | at most 9,999 ("You've got 9,999 COINS.") | ROM |
 | The seat's machine | the ROM adds a saved number from a part of Emerald the Johto story never shows; here it is 0, so each seat keeps one machine | **site choice** |
 | The digital display | the machine's little screen (INSERT, STOP, WIN) and its pictures are not drawn | **site choice** |
+| Not yet as the ROM | the machine is drawn with the ROM's seven reel symbols but on plain reels and frames (the ROM's machine picture, its lights and its info box are not drawn); the Reel Time window is a plain window with the numbers in the ROM font and Pikachu's icon; there are no sounds yet (the reels, the stops, the wins, the jackpot fanfare); the payout's coins come every 9 frames, every 5 after A is pressed (the ROM: while A is held); the win's end waits 32 frames (the ROM: until the lights stop) | **site choice** |
 | Replays | a replay or a headless run plays no slots | **site choice** |
 
 Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
@@ -1628,7 +1629,7 @@ Test: `node tools/pokemonTactics_slots_emer_test.mjs`.
 ## Goldenrod's roulette (2026-12-22, v1.1.63; owner: "get to fucking work there is so fucking much to add")
 
 SoulGold's Goldenrod roulette tables play: special 0xAD is the Emerald roulette, and its tables, wheel, board and lines are read from the
-ROM (js/roulette.js). The ball's roll is the ROM's own arithmetic, in its 32-bit floats.
+ROM (js/roulette.js); from v1.1.64 it is drawn with the ROM's own pictures. The ball's roll is the ROM's own arithmetic, in its 32-bit floats.
 
 | | Rule | Source |
 |---|---|---|
@@ -1640,8 +1641,9 @@ ROM (js/roulette.js). The ball's roll is the ROM's own arithmetic, in its 32-bit
 | A hit | "It's a hit!" (a square: "Jackpot!") and the wager times the multiplier, coin by coin; a miss: "Nothing doing!" | ROM words |
 | The board | six balls, then "The ROULETTE board will be cleared."; "Keep playing?" after each ball; NO ends it; "No COINS left..." ends it; the case holds 9,999 at most | ROM |
 | The ending | VAR 0x8004 comes back 1 when the case holds less than the wager | ROM (ExitRoulette) |
-| The pictures | the ROM's wheel and board pictures are not drawn: plain wedges and squares in the board's three colours, each column's Pokemon shown by its number 1-4 (two of Emerald's four are not in this ROM) | **site choice** |
+| The pictures | the ROM's own: the wheel (its 8bpp background, turned by the wheel's angle as the ROM's affine background) with its twelve Pokemon icons and its centre, the board (its background and the highlight pieces on the choice), the Pokemon and colour headers, the icons of the squares not yet hit, the balls, CREDIT and its digits, the multiplier, the ball counter and the cursor on the square hit, each where the ROM puts it, sliding as the ROM slides them; the backdrop the code's red or green | ROM pictures (roulette.js rouletteArt) |
 | A stuck ball | Shroomish's and Taillow's flights are not drawn: the ball waits, then lands in the slot the ROM chose for it | **site choice** |
+| Not yet as the ROM | the wheel's colour flashes on the choice and on a hit are not drawn; a ball bounced to a free neighbour lands in it without the bounce's own arithmetic; the result's waits (the board's return, the win flash) are the ROM's counts but the fanfares' lengths are not waited for; there are no sounds (the roll, the bounce, the fanfares, the Reel Time music) yet; the helpers in the party are found by their national numbers (285 SHROOMISH, 276 TAILLOW), not read from the ROM's code | **site choice** |
 | Replays | a replay or a headless run plays no roulette | **site choice** |
 
 Test: `node tools/pokemonTactics_roulette_test.mjs`.
@@ -1865,6 +1867,7 @@ bottom-right corner (ROM font, words.js `version`) and the page's line under the
 - **v1.1.62**: the party screens' icons and Custom's motion as the running game shows them, the field moves from the ROM's table ("The party
   menu", "Party icons and motion"; no rule changes).
 - **v1.1.63**: GOLDENROD'S ROULETTE ("Goldenrod's roulette"; no rule changes in battle).
+- **v1.1.64**: the roulette drawn with the ROM's own pictures ("Goldenrod's roulette"; no rule changes).
 
 ## The story (Johto part 2: Route 32 .. Jasmine; `story.part.johto-2.json`)
 
