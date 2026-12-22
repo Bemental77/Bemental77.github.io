@@ -108,9 +108,11 @@
 // 1.1.66 = Reel Time's window drawn with the ROM's own pictures and sprites: Pikachu, the number machine, the bolts, the explosion.
 // 1.1.67 = the slot machines' and the roulette's own sounds and fanfares, and Reel Time's music.
 // 1.1.68 = the roulette frame by frame: Shroomish and Taillow clearing a stuck ball, the wheel's flashes, the selection box, the fades.
+// 1.1.69 = the follower comes out of its own Poke Ball and goes back in to surf, and walks and bobs on the game's clock; the party screen
+//          fades in, shows the half-loaded picture and slides its rows on the game's own tweens, frame for frame.
 // Pure ES module: no DOM, no clock, no storage.
 
-export const GAME_VERSION = '1.1.68';
+export const GAME_VERSION = '1.1.69';
 
 /** The version's three whole numbers: [major, minor, patch]. */
 export const VERSION_PARTS = Object.freeze(GAME_VERSION.split('.').map((s) => Number(s)));

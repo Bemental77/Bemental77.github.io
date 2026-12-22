@@ -905,6 +905,13 @@ checks both and that no other file of the game writes the number.
   (the screen shakes) or Taillow swoops down, carries it and drops it into a free slot, with their cries and sounds; the wheel's colours and
   icons flash for your choice and its rim for a hit; the selection box blinks; the question is asked over the Game Corner with the COINS
   box, and the screen fades in and out as the game's does. RULES.md "Goldenrod's roulette". Test: `node tools/pokemonTactics_roulette_test.mjs`.
+- **v1.1.69** (2026-12-22): the follower and the party screen checked against the running game frame by frame. With FOLLOWERS on, the
+  follower waits in the Poke Ball it was caught in after a door, a warp or a battle and comes out on the first step (the ball opening, a white
+  flash), goes back in as you start to surf, and walks and bobs on the game's own clock. The party screen fades in from black as the game's
+  does (all three styles); CUSTOM's panel shows the half-loaded picture on a press's frame, and its rows and arrow now run on the game's own
+  slide code, so quick presses match too. HGSS's HP numbers sit where the game puts them; BW's windows blend as the game's do. RULES.md "UI
+  animations and followers", "Party icons and motion". Tests: `node tools/pokemonTactics_follow_test.mjs`,
+  `node tools/pokemonTactics_party_test.mjs`.
 
 ## v1
 

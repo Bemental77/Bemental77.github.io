@@ -19,6 +19,7 @@ import { readPalette } from '../../pokemonarena/js/gfxcodec.js';
 import { screenAt } from './scene_screen.js';
 import { FIELD_FX, fxTemplate } from './field_fx.js';
 import { BERRY_ROM, berryPic } from './berry.js';   // (berry) the berry trees' pictures
+import { readBall, whiten } from './follower_ball.js';   // [follow-ball] the follower's own ball
 
 const u16 = (b, o) => b[o] | (b[o + 1] << 8);
 const s16 = (b, o) => (u16(b, o) << 16) >> 16;
@@ -74,6 +75,14 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
     cache.set(k, s);
     return s;
   }
+  // [follow-ball] the ball a follower comes out of: its frames (follower_ball.js, read from the ROM once a ball); the follower's picture all white
+  const balls = new Map(), whites = new Map();
+  function ballPic(id, k) {
+    const key = Number.isInteger(id) ? id : 1;
+    if (!balls.has(key)) { let b = null; try { b = rom && !frlg ? readBall(rom, key) : null; } catch (_e) { b = null; } balls.set(key, b); }
+    const b = balls.get(key); return b && b.frames[k] ? { width: b.w, height: b.h, rgba: b.frames[k] } : null;
+  }
+  function whitePic(gfx, dir, step, s) { const k = gfx + ':' + dir + ':' + step; if (!whites.has(k)) { if (whites.size > 64) whites.delete(whites.keys().next().value); whites.set(k, whiten(s)); } return whites.get(k); }
   // (berry) a berry tree: the ROM's picture for its berry and stage (berry.js berryPic), in the stage's palette, playing the stage's anim
   const treeCache = new Map();
   function treePic(be, tick) {
@@ -139,9 +148,10 @@ export function createSceneArt({ ui, h, world, sgWorld = null, rom = null, frlg 
     const drawFx = (e) => { const px = fxPic(e); if (px) f.blit(e.w, e.h, px, e.x - cx, e.y - cy); };
     for (const a of v.actors) {
       while (fi < fxs.length && (fxs[fi].prio > a.prio || (fxs[fi].prio === a.prio && fxs[fi].sub >= a.sub))) drawFx(fxs[fi++]);
-      const s = a.player ? (look ? lookSprite(look, a.dir, a.frame) : person(playerGfx, a.dir, a.frame)) : a.berry ? treePic(a.berry, v.tick) : person(a.gfx, a.dir, a.frame);
+      let s = a.player ? (look ? lookSprite(look, a.dir, a.frame) : person(playerGfx, a.dir, a.frame)) : a.berry ? treePic(a.berry, v.tick) : a.ballFrame !== undefined ? ballPic(a.ball, a.ballFrame) : person(a.gfx, a.dir, a.frame);
+      if (s && a.white) s = whitePic(a.gfx, a.dir, a.frame, s);   // [follow-ball] the follower all white (coming out of / going back into its ball)
       if (!s) continue;
-      const dx = a.x - cx + ((16 - s.width) >> 1), dy = a.y - cy + 16 - s.height;
+      const dx = a.x - cx + ((16 - s.width) >> 1), dy = a.y - cy + 16 - s.height + (a.bob | 0);   // [follow-ball] the follower's bob
       f.blit(s.width, s.height, s.rgba, dx, dy);
       if (a.emote) { const em = emoteOf(a.emote); if (em) f.blit(16, 16, em.frames[0], a.x - cx, dy - 14); }
     }

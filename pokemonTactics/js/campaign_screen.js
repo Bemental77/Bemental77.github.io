@@ -21,7 +21,7 @@ import { bldy, statusIconsOf } from './screen.js';
 import { seeThrough } from './place.js';   // [uiclear]
 import { GFX } from '../../pokemonarena/js/world_rom.js';
 import { lookPaint } from '../../pokemonarena/js/look_paint.js';
-import { trainerFront } from '../../pokemonarena/js/speciesgfx.js';
+import { trainerFront, speciesGfx } from '../../pokemonarena/js/speciesgfx.js';
 import { bitmapToRGBA } from '../../pokemonarena/js/gfxcodec.js';
 import { createTextEntryScreen } from '../../pokemonarena/js/textentry_screen.js';
 import { createSceneArt } from './scene.js';
@@ -37,7 +37,7 @@ import { drawDex } from './dex_screen.js';                            // (dex) t
 import { drawDayCare } from './daycare_screen.js';                    // (daycare) the DAY-CARE
 import { drawPcBox } from './pcbox_screen.js';                       // (pc) the PC's boxes
 import { tintFrame } from './daynight.js';                           // (daynight) the Johto overworld's light
-import { iconAt, iconAnimOf } from './party_rom.js';                  // [party-icons] the party icons' ROM animations
+import { iconAt, iconAnimOf, openFade, fadeToBlack } from './party_rom.js';                  // [party-icons] the party icons' ROM animations
 
 // BLDY EVY: a node the story has not reached yet; every square of the ROM map that is not a node of this game (F38 / F63: the places you can go stay
 // bright, the rest of the region steps back, as FE / FFT show only reachable places)
@@ -209,12 +209,34 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
   }
   /** [party-icons] the cursor's icon hops from the first command that begins once it is the cursor's (R.curT: the frame it became the cursor's) */
   const hopOf = (R, an) => (R.t | 0) - (an.since | 0) >= (R.curT | 0);
+  /** [party-fade] the party screen's sprites (OBJ) while it fades in: the game fades their palette a frame after the backgrounds', so the pixels a
+   *  sprite draws are marked and faded by the step before (OBJ: the mask, set by render0 only on those frames) */
+  /** [party-half] a species' front picture in another species' colours (the press's own frame in CUSTOM's panel), as the battle UI draws a front */
+  const halfPics = new Map();
+  function halfPic(oldSp, newSp) {
+    const k = ZID + ':' + oldSp + ':' + newSp;
+    if (!halfPics.has(k)) { let s = null; try { const go = speciesGfx(ui.rom, oldSp, {}), gn = speciesGfx(ui.rom, newSp, {}); s = { rgba: bitmapToRGBA(go.front.frames[0], gn.palettes.normal, { transparent0: true }) }; } catch (_e) { s = null; } halfPics.set(k, s); }
+    return halfPics.get(k);
+  }
+  let OBJ = null, OBJ_RGB = null, PREF = null;   // PREF: the picture as faded already (BW fades its layers before they blend)
+  function obj(f, draw) {
+    if (!OBJ) return draw();
+    const own = Object.prototype.hasOwnProperty.call(f, 'blit') ? f.blit : null, base = own || Object.getPrototypeOf(f).blit;
+    f.blit = function (sw, sh, src, dx, dy, ...rest) {               // every opaque pixel a sprite puts down, whatever its colour
+      const r = base.call(this, sw, sh, src, dx, dy, ...rest), X0 = Math.floor(dx), Y0 = Math.floor(dy);
+      for (let y = 0; y < sh; y++) { const Y = Y0 + y; if (Y < 0 || Y >= 160) continue; for (let x = 0; x < sw; x++) { const X = X0 + x; if (X < 0 || X >= 240 || !src[(y * sw + x) * 4 + 3]) continue; const p = Y * 240 + X; OBJ[p] = 1; OBJ_RGB.set(this.rgba.subarray(p * 4, p * 4 + 3), p * 3); } }
+      return r;
+    };
+    try { return draw(); } finally { if (own) f.blit = own; else delete f.blit; }
+  }
   function romCustom(f, v, S) {
     const R = v.partyRom, n = v.cells.length, hold = R.hold, swap = hold >= 0, cur = Math.max(0, Math.min(n - 1, v.cursor));
     const hiOf = (i) => i === cur || (swap && i === hold), outOf = (i) => (swap ? i === hold : i === cur);
     const optsOf = (i) => ({ hi: hiOf(i), grey: !!R.fainted[i], gender: R.gender && R.gender[i] === 'F' ? 'F' : 'M' });
     const xOf = (i) => R.rows[i].x - (R.motion ? R.motion.rows[i] : outOf(i) ? 8 : 0);   // [party-motion] the slides, as the game moves them
-    const arrowY = R.motion ? R.motion.ay : R.rows[cur].y;
+    // [party-fastpress] the sprites (icons, marks, the arrow) on the press's own frame: where the motion stood the frame before (the rows: two before)
+    const OM = R.motion && R.motion.obj ? R.motion.obj : R.motion, xObj = (i) => R.rows[i].x - (OM ? OM.rows[i] : outOf(i) ? 8 : 0);
+    const arrowY = OM ? OM.ay : R.rows[cur].y;
     UI_HOOK.run(() => {                                   // [darkui] the screen and its windows are UI pieces (UI DARK darkens them)
       f.blit(240, 160, S.bg(), 0, 0);
       for (let i = 0; i < n; i++) f.blit(112, 24, S.row(optsOf(i), R.hp[i]), xOf(i), R.rows[i].y);
@@ -242,17 +264,19 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         h.text(f, 'small', S.heldLabel, CU.pHeld[0], CU.pHeld[1], P.name.fg, P.name.shadow);
         h.text(f, h.fitFont(item, 78), h.fitText(h.fitFont(item, 78), item, 78), CU.pItem[0], CU.pItem[1], P.level.fg, P.level.shadow);
       }
-      const pic = m.held && !R.moving && !R.panelOff ? itemSmall(m.held) : null; if (pic) f.blit(32, 32, pic, CU.pIcon[0], CU.pIcon[1]);   // [party-more] the item's own icon
-      let fr = null; try { fr = ui.sprite(m.species, 'foe', { frame: 0 }); } catch (_e) { fr = null; }
+      const pic = m.held && !R.moving && !R.panelOff ? itemSmall(m.held) : null; if (pic) obj(f, () => f.blit(32, 32, pic, CU.pIcon[0], CU.pIcon[1]));   // [party-more] the item's own icon
+      // [party-half] the press's own frame: the game has loaded the new member's palette but not yet its picture, so the old picture shows in
+      // the new member's colours; the rest is still the old's
+      const nw = R.lag >= 0 && v.cells[cur] && v.cells[cur].species !== m.species ? v.cells[cur].species : 0;
+      let fr = null; try { fr = nw ? halfPic(m.species, nw) : ui.sprite(m.species, 'foe', { frame: 0 }); } catch (_e) { fr = null; }
       if (fr) {                                           // the shadow: the picture's own shape in one colour, 5 right and 2 down, under it
         const sh = new Uint8Array(64 * 64 * 4), [r, g, b] = S.shadow;
         for (let q = 0; q < 64 * 64 * 4; q += 4) if (fr.rgba[q + 3]) { sh[q] = r; sh[q + 1] = g; sh[q + 2] = b; sh[q + 3] = 255; }
-        f.blit(64, 64, sh, CU.front[0] + CU.shade[0], CU.front[1] + CU.shade[1]);
-        f.blit(64, 64, fr.rgba, CU.front[0], CU.front[1]);
+        obj(f, () => { f.blit(64, 64, sh, CU.front[0] + CU.shade[0], CU.front[1] + CU.shade[1]); f.blit(64, 64, fr.rgba, CU.front[0], CU.front[1]); });
       }
     }
-    v.cells.forEach((c, i) => {                           // the sprites: the icons, the status marks, the held items, the cursor arrow
-      const x = xOf(i), y = R.rows[i].y, on = i === (R.lag >= 0 ? R.lag : cur) && !(swap && i === hold);   // the member picked up to SWITCH sits still
+    obj(f, () => v.cells.forEach((c, i) => {             // the sprites: the icons, the status marks, the held items, the cursor arrow
+      const x = xObj(i), y = R.rows[i].y, on = i === (R.lag >= 0 ? R.lag : cur) && !(swap && i === hold);   // the member picked up to SWITCH sits still
       const an = iconOf(R, i), hop = on && hopOf(R, an);  // [party-icons] every icon flips by its HP; the cursor's: 2 right, 3 up / 1 down by the command
       ui.drawIcon(f, c.species, x + CU.icon[0] + (on ? 2 : 0), y + CU.icon[1] + (hop ? (an.k === 0 ? -3 : 1) : 0), { bob: an.frame === 1 });
       // [party-more] a held item: the style's own mark; while an item is being moved, the others' items shown as their icons, the moving one's none
@@ -260,10 +284,10 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       else if (c.held && S.mark) f.blit(8, 8, S.mark, x + CU.mark[0], y + CU.mark[1]);
       const st = R.fainted[i] ? S.status(8) : c.st ? S.status(c.st) : null;
       if (st) f.blit(32, 8, st, x + CU.st[0], y + CU.st[1]);
-    });
+    }));
     const mv = R.moving && items ? items.icon(R.moving) : null;           // [party-more] MOVE: the item rides with the cursor in the arrow's place
-    if (mv) f.blit(mv.width, mv.height, mv.rgba, 2, arrowY - 6);
-    else if (S.arrow) f.blit(16, 16, S.arrow, CU.arrow[0], arrowY + CU.arrow[1]);
+    if (mv) obj(f, () => f.blit(mv.width, mv.height, mv.rgba, 2, arrowY - 6));
+    else if (S.arrow) obj(f, () => f.blit(16, 16, S.arrow, CU.arrow[0], arrowY + CU.arrow[1]));
     if (v.msg && S.msgBox && S.msgBox() && S.msgText) {                   // [party-more] its lines in the style's own dark box (no frame window)
       f.blit(240, 48, S.msgBox(), 0, 112);
       v.msg.slice(0, 2).forEach((ln, k) => { const lf = h.fitFont(ln, 224); h.text(f, lf, h.fitText(lf, ln, 224), CU.msg[0], CU.msg[1] + k * 16, S.msgText.fg, S.msgText.shadow); });
@@ -292,33 +316,41 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       if (!R.fainted[i] && !c.st) h.text(f, 'small', '{LV}' + c.level, s.x + 5, s.y + 25, fg, sh);
       const g = R.gender && R.gender[i];
       if (g === 'M' || g === 'F') { const G = S.gender(g); h.text(f, 'small', g === 'M' ? '{MALE}' : '{FEMALE}', s.x + 98, s.y + 5, G.fg, G.shadow); }
-      // the game's "cur/max": each number right-aligned in three places, the game's pad 6 px a place (measured: " 19/ 19" puts the 1s at x 65, 85)
+      // the game's "cur/max": each number right-aligned in three places, 5 px a place (the font's digit advance; measured on the running game: " 20/ 20"
+      // puts the 2s at x 64, 84 and " 19/ 19" the 1s at x 65, 85)
       const hpN = R.hpN[i];
       if (hpN) {
         let x = s.x + 59;
-        for (const [k, tail] of [[String(hpN[0]), '/'], [String(hpN[1]), '']]) { x += 6 * Math.max(0, 3 - k.length); const t = k + tail; h.text(f, 'small', t, x, s.y + 25, fg, sh); x += h.width('small', t); }
+        for (const [k, tail] of [[String(hpN[0]), '/'], [String(hpN[1]), '']]) { x += 5 * Math.max(0, 3 - k.length); const t = k + tail; h.text(f, 'small', t, x, s.y + 25, fg, sh); x += h.width('small', t); }
       }
     });
     const ct = S.text(v.cursor === n ? 'sel' : 'normal');
     h.text(f, h.fitFont(C.label, 34, ['small', 'smallNarrow']), C.label, 204, 137, ct.fg, ct.shadow);   // the game's CANCEL: x 204, letters' top 141
     // BW blends that layer over the background (the running game's BLDCNT 0x3F41, BLDALPHA 0x0810: BG0 x 16/16 + what is under it x 8/16)
     if (S.blend) {
-      const [ea, eb] = S.blend, P = f.rgba;
-      const mix = (o) => { for (let k = 0; k < 3; k++) P[o + k] = Math.min(248, (P[o + k] * ea + bg[o + k] * eb) >> 4); };
+      const [ea, eb] = S.blend, P = f.rgba, cf = OBJ ? openFade(v.partyRom.open) : 0;
+      // [party-fade] while the screen fades in, both layers are faded before they blend (the game fades the palette; the blend is the hardware's)
+      const B = cf ? Uint8Array.from(bg) : bg; if (cf) { fadeToBlack(B, cf); fadeToBlack(P, cf); PREF = Uint8Array.from(P); }
+      // the blend as the site's own mGBA core draws it: each 5-bit colour widened to 8 bits (c << 3 | c >> 2), then min(255, (a x EVA + b x EVB) >> 4)
+      // (pixel-checked against the running game's frames: the 8-bit result is not a 5-bit colour)
+      const w8 = (x) => { const c = x >> 3; return (c << 3) | (c >> 2); };
+      const mix = (o) => { for (let k = 0; k < 3; k++) P[o + k] = Math.min(255, (w8(P[o + k]) * ea + w8(B[o + k]) * eb) >> 4); if (PREF) PREF.set(P.subarray(o, o + 3), o); };
       R.slots.forEach((s, i) => { const sl = S.slot(stateOf(i), i < n ? R.hp[i] : 0); for (let y = 0; y < 40; y++) for (let x = 0; x < 112; x++) if (sl[(y * 112 + x) * 4 + 3]) mix(((s.y + y) * 240 + s.x + x) * 4); });
-      for (let y = 136; y < 152; y++) for (let x = 200; x < 240; x++) { const o = (y * 240 + x) * 4; if (P[o] !== bg[o] || P[o + 1] !== bg[o + 1] || P[o + 2] !== bg[o + 2]) mix(o); }
+      for (let y = 136; y < 152; y++) for (let x = 200; x < 240; x++) { const o = (y * 240 + x) * 4; if (P[o] !== B[o] || P[o + 1] !== B[o + 1] || P[o + 2] !== B[o + 2]) mix(o); }
     }
     // the sprites over it: the Poke Balls, the icons, the status marks, the held items
     const bOn = S.ball && S.ball(true), bOff = S.ball && S.ball(false);
-    if (bOff) f.blit(32, 32, v.cursor === n ? bOn : bOff, C.x - 5, C.y - 4);
+    if (bOff) obj(f, () => f.blit(32, 32, v.cursor === n ? bOn : bOff, C.x - 5, C.y - 4));
     v.cells.forEach((c, i) => {
       const s = R.slots[i], on = i === v.cursor;
-      if (bOff) f.blit(32, 32, on ? bOn : bOff, s.x, s.y);
-      const an = iconOf(R, i), hop = on && hopOf(R, an);  // [party-icons] every icon flips by its HP; the cursor's: 4 right, 3 up / 1 down by the command
-      ui.drawIcon(f, c.species, s.x + 6 + (on ? 4 : 0), s.y - 3 + (hop ? (an.k === 0 ? -3 : 1) : 0), { bob: an.frame === 1 });
-      if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, s.x + 26, s.y + 20); }
-      const ic = R.fainted[i] ? stIcon(8) : c.st ? stIcon(c.st) : null;
-      if (ic) f.blit(ic.w, ic.h, ic.rgba, s.x + 2, s.y + 29);
+      obj(f, () => {
+        if (bOff) f.blit(32, 32, on ? bOn : bOff, s.x, s.y);
+        const an = iconOf(R, i), hop = on && hopOf(R, an);  // [party-icons] every icon flips by its HP; the cursor's: 4 right, 3 up / 1 down by the command
+        ui.drawIcon(f, c.species, s.x + 6 + (on ? 4 : 0), s.y - 3 + (hop ? (an.k === 0 ? -3 : 1) : 0), { bob: an.frame === 1 });
+        if (c.held && items) { const ic = items.mini(c.held); if (ic) f.blit(ic.width, ic.height, ic.rgba, s.x + 26, s.y + 20); }
+        const ic = R.fainted[i] ? stIcon(8) : c.st ? stIcon(c.st) : null;
+        if (ic) f.blit(ic.w, ic.h, ic.rgba, s.x + 2, s.y + 29);
+      });
       if (c.tag) h.text(f, 'smallNarrow', c.tag, s.x + 60, s.y + 15, TEXT.red);
     });
     ui.drawWindow(f, 8, 136, 168, 16, { exact: true });                  // the game's own window (tiles 0..22 x 16..19 of its BG2, in the player's FRAME)
@@ -1578,7 +1610,7 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
         break;
       }
       case 'deploy': case 'recruit': case 'gain': case 'party': case 'loot': case 'bond' /* [track-b:support] */: case 'box': case 'caught': case 'pc': /* [catch] */ {
-        if (v.scene === 'party' && v.partyRom) { const done = romParty(f, v); if (done) { if (v.msg && done !== 'msg') h.drawMessage(f, v.msg); break; } }   // [party-rom] SoulGold's own party screen
+        if (v.scene === 'party' && v.partyRom) { OBJ = v.partyRom.open >= 0 && v.partyRom.open < 16 ? new Uint8Array(240 * 160) : null; OBJ_RGB = OBJ ? new Uint8Array(240 * 160 * 3) : null; PREF = null; const done = romParty(f, v); if (done) { if (v.msg && done !== 'msg') h.drawMessage(f, v.msg); break; } }   // [party-rom] SoulGold's own party screen
         bg(f, 0);
         if (v.prepChips) for (const ch of v.prepChips) h.chip(f, ch, ch.label, ch.on);   // [track-b:prep] PREPARATIONS: MAP, ITEMS (the stage name is on the MAP)
         else header(f, v.header, 8, v.count ? 98 : 156);
@@ -1667,6 +1699,17 @@ export function createCampaignScreen({ ui: ui0, titleScreen, world: world0 = nul
       default: bg(f, 0);
     }
     if (v.ask) askBox(f, v.ask);
+    if (OBJ && !(v.scene === 'party' && v.partyRom)) OBJ = null;
+    if (OBJ) {                                                              // [party-fade] the screen fading in: its sprites a frame behind the rest
+      const k = v.partyRom.open, bg = openFade(k), ob = k <= 0 ? 16 : openFade(k - 1), one = new Uint8Array(4);
+      // a sprite pixel the screen drew over afterwards (the game's text and windows over a sprite of lower priority) is the background's
+      for (let p = 0, i = 0; p < OBJ.length; p++, i += 4) {
+        const o = OBJ[p] && f.rgba[i] === OBJ_RGB[p * 3] && f.rgba[i + 1] === OBJ_RGB[p * 3 + 1] && f.rgba[i + 2] === OBJ_RGB[p * 3 + 2];
+        if (!o && PREF && f.rgba[i] === PREF[i] && f.rgba[i + 1] === PREF[i + 1] && f.rgba[i + 2] === PREF[i + 2]) continue;   // faded already
+        one.set(f.rgba.subarray(i, i + 4)); fadeToBlack(one, o ? ob : bg); f.rgba.set(one.subarray(0, 3), i);
+      }
+      OBJ = null; PREF = null;
+    }
     return full(f.rgba);
   }
   /** A NO / YES question: the lines in the ROM message box, the two rows in a ROM window above its right end. */
